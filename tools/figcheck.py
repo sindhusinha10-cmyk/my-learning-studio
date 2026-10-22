@@ -81,6 +81,17 @@ def main(argv):
                 fail += 1
                 f_bad.append((i, probs))
         rows.append((f, len(svgs), f_bad))
+    # generated figures, kept as files rather than inline
+    for root, _dirs, files in os.walk(os.path.join(POL, 'assets')):
+        for name in sorted(files):
+            if not name.endswith('.svg'):
+                continue
+            svg = open(os.path.join(root, name), encoding='utf-8').read()
+            total += 1
+            probs = check(svg)
+            if probs:
+                fail += 1
+                rows.append((os.path.join('assets', name), 1, [(1, probs)]))
     for f, n, bad in rows:
         if not bad:
             continue

@@ -89,7 +89,7 @@ Coverage is then **provable**, and the exit condition is finite: no unlisted gap
 
 ### Pipeline C — figures from layouts
 
-`tools/figkit.py` draws from data through seven named layouts: **ladder** (a doctrine, case by case), **timeline** (how a provision came to exist), **flow** (a process with a fork), **tree** (a scheme's parts), **matrix** (a trade-off on two axes), **stack** (layered enabling clauses), **bars** (a comparison of numbers).
+`tools/figkit.py` draws from data through nine named layouts: **ladder** (a doctrine, case by case), **timeline** (how a provision came to exist), **flow** (a process with a fork), **tree** (a scheme's parts), **matrix** (a trade-off on two axes), **stack** (layered enabling clauses), **bars** (a comparison of numbers), **actors** (two institutions and the traffic between them), **delta** (the same map before and after one instrument).
 
 The renderer measures text, wraps it, sizes boxes to content, and refuses to emit a figure without a structural mark. Four of the seven, rendered:
 
@@ -99,6 +99,34 @@ The renderer measures text, wraps it, sizes boxes to content, and refuses to emi
 | **ladder** — the doctrine moving, one rung per case | **timeline** — the instruments that produced the next problem |
 | ![A two-by-two matrix of who a right binds](assets/lab/matrix.png) | ![A bar chart of four budget heads](assets/lab/bars.png) |
 | **matrix** — a trade-off, quadrant by quadrant | **bars** — a comparison with one baseline | `tools/figcheck.py` then checks the result. Rendering to PNG and looking at it is part of the loop, not an optional extra — the first three versions of the ladder were caught that way, not by reasoning.
+
+---
+
+## 3. The method I am copying
+
+The Bookstawa marathon you sent — *All Acts, 1773 to 1935* — is not a list of Acts with features. Its teaching unit is six beats, and the fourth is the one we have been skipping:
+
+1. **What it did**, in one sentence.
+2. **Whose power it cut.** "Obviously the Company would be hurt — until then it worked without Parliament looking over its shoulder."
+3. **The question.** Why did Parliament need to act at all?
+4. **The structure that already existed — taught before the instrument.** Shareholders (Court of Proprietors) elect 24 directors (Court of Directors); the directors rule three presidencies through a Governor with a council of two to eight; a letter takes six to nine months to cross. Once a student holds that map, the Regulating Act stops being a list of provisions and becomes the only thing Parliament could have done. The governors were not disobedient; they were six months from an answer.
+5. **The instrument, as the answer** to (3), inside the constraints of (4).
+6. **What broke next**, which becomes (3) for the following instrument.
+
+Our Genesis block has been "problem → instrument" and has skipped beat 4 entirely. That is why the reasoning reads as assertion: we explain what an instrument answered without ever showing the machine it was answering for. The rule that follows is absolute — **no instrument enters the page before its actor map does**, and the actor map is a figure, not a paragraph.
+
+Two of the nine layouts exist for exactly this beat:
+
+| | |
+|---|---|
+| ![Two institutional columns, London and India, with orders and reports crossing between them](assets/lab/01-actors.png) | ![Before and after 1773: three presidencies with no centre, then a Governor-General, a council of four, a Supreme Court](assets/lab/01-delta.png) |
+| **actors** — the machine before the instrument | **delta** — the same map after it |
+
+![Seven Acts from 1773 to 1935 on one axis, each transferring power from Company to Crown](assets/lab/01-timeline.png)
+
+**timeline** — the drift, when the chapter's argument is that the Acts are one motion rather than seven events.
+
+Numbers do the work in this method, not adjectives: 24 directors, 2 to 8 councillors, 6 to 9 months, a 15-year charter. Every one is checkable, and every one can appear in a Prelims option.
 
 ---
 
@@ -150,7 +178,7 @@ G2 and G3 are the two that would have caught the present state. G4 would have ca
 
 | Phase | Work | Exit test |
 |---|---|---|
-| **0 — today** | corpus, coverage ledger, figkit, figcheck, this plan | 27 corpus files (366,288 words); 79 figures measured, 78 failing; 7 layouts rendered and inspected |
+| **0 — today** | corpus, coverage ledger, figkit, figcheck, this plan, and the 1773 actor map drawn from the Bookstawa sequence | 27 corpus files (366,288 words); 82 figures measured, 78 failing; 9 layouts rendered, inspected, and 4 passing the checker |
 | **1 — pilot** | **08b Equality and Freedom** rebuilt end to end: fact sheet from 18,958 source words, 5 figures, all 14 blocks | All 8 gates; you read it and say it is right |
 | **2 — proof at scale** | 13, 16, 26 rebuilt the same way | All 8 gates × 3 |
 | **3 — the rest** | the other 25, batches of four, review after each batch | All 8 gates |

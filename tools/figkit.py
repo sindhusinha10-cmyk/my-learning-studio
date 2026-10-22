@@ -163,9 +163,9 @@ def ladder(rungs, title='', aria=''):
 # ---------------------------------------------------------------- a timeline
 def timeline(steps, title='', aria=''):
     """steps = [(year, label, tone)] on one horizontal axis."""
-    h = 206
+    h = 226
     n = len(steps)
-    left, right, axis = 66, W - 66, 138
+    left, right, axis = 66, W - 66, 128
     step = (right - left) / max(n - 1, 1)
     body = [line(left, axis, right + 6, axis, MUTE, 1.6, arrow=True)]
     for i, (year, label, tone) in enumerate(steps):
@@ -306,7 +306,69 @@ def bars(title, unit, series, caption='', aria=''):
     return frame(h, '\n'.join(body), title, aria), h
 
 
-LAYOUTS = {'bars': bars, 'ladder': ladder, 'timeline': timeline, 'flow': flow,
+
+# ---------------------------------------------------------------- actors
+def actors(left, right, links, title='', aria=''):
+    """Two institutional columns and the traffic between them.
+
+    left/right = (heading, [(name, role, tone)]); links = [(label, tone)] drawn
+    as arrows crossing the gap, down the page, in the order they happen.
+    """
+    top, row = 96, 62
+    n = max(len(left[1]), len(right[1]))
+    h = top + n * row + 20 + 26 * len(links)
+    lx, rx, bw = 40, W - 40 - 330, 330
+    body = []
+    for (head, items), x, tone in ((left, lx, 'indigo'), (right, rx, 'green')):
+        body.append(text(x, top - 22, head, 12.5, C[tone], True))
+        for i, (name, role, t) in enumerate(items):
+            t = t or tone
+            y = top + i * row
+            body.append(rect(x, y, bw, 46, TINT[t], C[t], 7, sw=1.1))
+            body.append(text(x + 14, y + 20, name, 12.3, INK, True))
+            body.append(text(x + 14, y + 36, role, 11, MUTE))
+    for j, link in enumerate(links):
+        label, tone = link[0], link[1]
+        direction = link[2] if len(link) > 2 else 'ltr'
+        tone = tone or 'crimson'
+        y = top + 30 + j * 26
+        if direction == 'rtl':
+            body.append(line(rx, y, lx + bw, y, C[tone], 1.4, arrow=True))
+        else:
+            body.append(line(lx + bw, y, rx, y, C[tone], 1.4, arrow=True))
+        body.append(text((lx + bw + rx) / 2, y - 6, label, 11.2, C[tone], False, 'middle'))
+    return frame(h, '\n'.join(body), title, aria), h
+
+
+# ---------------------------------------------------------------- before / after
+def delta(before, after, act, title='', aria=''):
+    """Two panels with the instrument between them.
+
+    before/after = (heading, [(line, tone)]); act = (name, year, tone).
+    """
+    bw, gap = 380, 60
+    n = max(len(before[1]), len(after[1]))
+    h = 130 + n * 40 + 40
+    body = []
+    for (head, items), x, tone in ((before, 40, 'gold'), (after, 40 + bw + gap + 120 - 0, 'green')):
+        pass
+    x1, x2 = 40, W - 40 - bw
+    for (head, items), x, tone in ((before, x1, 'gold'), (after, x2, 'green')):
+        body.append(rect(x, 74, bw, h - 110, 'white', C[tone], 8, sw=1.3))
+        body.append(text(x + 16, 98, head, 12.5, C[tone], True))
+        for i, (item, t) in enumerate(items):
+            t = t or tone
+            y = 124 + i * 40
+            body.append(f'<circle cx="{x + 22}" cy="{y - 4}" r="4" fill="{C[t]}"/>')
+            body.append(text(x + 36, y, item, 11.4, INK))
+    mx = (x1 + bw + x2) / 2
+    body.append(line(x1 + bw + 6, h / 2 - 4, x2 - 6, h / 2 - 4, MUTE, 1.6, arrow=True))
+    body.append(text(mx, h / 2 - 18, act[0], 11.6, C[act[2] or 'crimson'], True, 'middle'))
+    body.append(text(mx, h / 2 + 16, str(act[1]), 11.6, C[act[2] or 'crimson'], True, 'middle'))
+    return frame(h, '\n'.join(body), title, aria), h
+
+
+LAYOUTS = {'bars': bars, 'actors': actors, 'delta': delta, 'ladder': ladder, 'timeline': timeline, 'flow': flow,
            'tree': tree, 'matrix': matrix, 'stack': stack}
 
 
