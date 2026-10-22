@@ -354,3 +354,22 @@ Six rules:
 ## 14. The gate
 
 No chapter is written before its blueprint exists in `polity/blueprints/` and has been read. A blueprint that cannot state a figure's message in one sentence does not have a figure — it has a table. See `blueprints/08b-equality-and-freedom.md` for the form.
+
+---
+
+## Appendix · the class inventory
+
+The pages are hand-written HTML over `assets/notes.css`. **No new classes without adding them to the stylesheet first** — an invented class silently renders as plain text, which is how v1 accumulated containers that looked like design and behaved like paragraphs.
+
+| Group | Classes |
+|---|---|
+| Page shell | `.topbar` `.brand` `.toplinks` `.iconbtn` · `.shell` `.sidebar` `.main` · `.prevnext` `.footer` · `.readbar` |
+| Hero | `.hero` `.eyebrow` `.dek` `.hero-meta` · `.badge` with `.amber` `.indigo` `.green` `.crimson` |
+| Containers | `.c-story` (causal narrative) · `.c-concept` (definition) · `.c-legal` (verbatim + settled position) · `.c-exam` (exam lens) · `.c-trap` (a named wrong belief) · `.c-quote` (attributed quotation) |
+| Structure | `.cards.c2/.c3/.c4` > `.card` · `.statgrid` > `.stat(.amber/.indigo/.green/.crimson)` · `.tbl-wrap` > `table.compact` · `.cols2` · `.timeline` > `li` · `.keyline` > `.chip` · `.mnemonic` |
+| Figures | `figure.fig` > `svg` + `figcaption` · `.story` for a staged figure · `.replay` (injected) · `.step-count` |
+| Quiz | `.quiz` > `details` > `summary` + `.ans` |
+| SVG text | `.t-title` `.t-label` `.t-mute` `.t-year` `.t-strong` |
+| SVG shape | `.box` `.box-tint` `.box-amber` `.box-indigo` `.box-green` `.box-crimson` `.box-gold` · `.ln` `.ln-strong` `.ln-dash` · `.arrow` |
+
+Three rules that follow from the way CSS beats presentation attributes: put colour in `style="fill:var(--x)"` rather than in a `fill=` attribute when the element also carries a `.t-*` class; never use `&nbsp;` or `<br>` inside `<text>`; and remember that a class on a `<text>` overrides a presentation attribute, not the reverse.

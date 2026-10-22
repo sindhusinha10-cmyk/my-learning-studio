@@ -1,6 +1,6 @@
 # Master plan — the whole course, and how it gets built
 
-**Status:** active. Supersedes the phasing in `PLAN-v2.md` §7; everything else in that file stands.
+**Status:** active. This is the only planning document; the earlier plan it replaced has been folded into §2.
 **Reads with:** `TEACHING-SYSTEM.md` (the writing contract) · `WORK-ORDER.md` (what each chapter is missing) · `resource/README.md` (sources) · `resource/laxmikanth-index.md` (page numbers) · `CURRENT-AFFAIRS-REGISTER.md` (the rolling timeline).
 
 ---
@@ -9,7 +9,7 @@
 
 **Twenty-nine chapters. Twelve blocks each. Eight stages per chapter, with a gate between stage 3 and stage 4. Every page of the spine book is claimed by a chapter; every chapter carries its own 2020–2024 retrospective, its own 2024–today feed, and its own Madhya Pradesh panel.**
 
-The pipeline is the one you sent me in `tools/studyforge.html`, with the stages renamed for our material. Their flow was: *input → extraction + analysis → split → blueprint → approve → generate → global validation → export*. Ours is the same flow, and the approval gate is deliberately in the same place — **no chapter gets written before its blueprint is read and accepted.**
+The pipeline is the one in the StudyForge sketch you shared, with the stages renamed for our material. Its flow was: *input → extraction and analysis → split → blueprint → approve → generate → global validation → export*. Ours is the same flow, and the approval gate sits in the same place — **no chapter gets written before its blueprint is read and accepted.**
 
 ---
 
@@ -32,6 +32,17 @@ Measured, not remembered: `python3 tools/audit.py`.
 | Laxmikanth pages claimed | 942 of 950 (99%) + 8 deliberately out of scope | 950 |
 
 The gap is not evenly distributed: **08a is the reference implementation**, and 26 chapters are still v1 skeletons from before the contract existed. That is the honest baseline.
+
+### 2a. Why v2 exists — the four failures it fixes
+
+The v1 course was measured before any of this was planned, and four faults came out of the measurement. They are recorded here because every rule in §4 answers one of them.
+
+| Failure | Evidence | The rule it produced |
+|---|---|---|
+| **Depth collapses** | 01–05 run 1,900–5,700 words; 06–27 average **914**. Ch 13 gave 684 words to Articles 79–122 — the whole of Parliament. | 2,500–4,000 words per chapter (§4). A 900-word chapter can list; it cannot explain a mechanism, walk a case ladder and stage an argument. |
+| **Figures are tables in disguise** | 37 of 77 figures contained **no arrow, node or axis**; 0 mind maps, 0 axes, 0 labelled maps; only 2 decision shapes in the course. | The twelve permitted forms and the ban on bullets-in-a-box (§8, `TEACHING-SYSTEM` §5). |
+| **No verbatim layer** | Across 35,644 words the Constitution was quoted in full in a handful of places; everything else was paraphrase. That is why the notes could not produce "UPSC wording" — the wording was not in them. | The Verbatim and Decode blocks, and the rule that a quote is never reconstructed from memory (§4). |
+| **Reasoning is assertion-first** | Representative, from the old Ch 19: *"Article 249 is the one to remember … It has been used rarely."* Why the Rajya Sabha was given the power, what the one-year clock does, and whether it has ever been used were all absent — and "used rarely" was unfalsifiable. | The M-I-S-E standard and the Genesis chain (§3, S1), plus the source rule: a claim that cannot be traced is deleted, not softened. |
 
 ---
 
@@ -314,10 +325,9 @@ Why the contract matters: an answer in prose cannot be checked, and prose answer
 
 | File | Job |
 |---|---|
-| `prompts/00-master-protocol.md` | Source hierarchy, the honest-gap rule, rung tags, the three questions every chapter must answer |
-| `prompts/01-…`–`27-…` | One brief per chapter — provisions, cases, numbers to verify, the two CA windows, the MP slots, the PYQ ask |
-| `prompts/99-validator.md` | A **different** prompt: hand it a finished chapter and it returns a ranked defect list with quotations |
-| `prompts/_example-return.md` | A sample answer, containing two deliberate failures, so the format and the validation are both visible |
+| `prompts/01-…`–`27-…` | One standalone prompt per chapter — method, causal chain, provisions, cases, numbers to verify, both CA windows, the MP slots, the PYQ ask, the return format |
+| `prompts/_kit/99-validator.md` | A **different** prompt: hand it a finished chapter and it returns a ranked defect list with quotations |
+| `prompts/_kit/_example-return.md` | A sample answer, containing two deliberate failures, so the format and the validation are both visible |
 
 Expected yield per chapter: **60–120 claims**, of which roughly a third will be corrections to something we currently assert. Research is ingested before the batch that needs it, never after.
 

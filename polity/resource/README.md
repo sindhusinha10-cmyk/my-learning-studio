@@ -13,7 +13,7 @@ Everything the notes are built from, in one place. Two rules:
 | To pull the text of those pages | `python3 tools/pull_source.py laxmikanth --pages 113-125` |
 | The Mains register — how a question is phrased, how an answer is canvassed | [`mains365-2025/`](mains365-2025/) |
 | The writing contract | [`../TEACHING-SYSTEM.md`](../TEACHING-SYSTEM.md) |
-| The audit and roadmap | [`../PLAN-v2.md`](../PLAN-v2.md) |
+| The roadmap and the audit | [`../MASTER-PLAN.md`](../MASTER-PLAN.md) |
 
 ## The four layers, in order of authority
 

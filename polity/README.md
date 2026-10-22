@@ -20,7 +20,7 @@ Print-first, offline study notes for Indian Polity — **29 chapters in six modu
 
 ### Status
 
-Dashboard: `python3 tools/audit.py` (block coverage, source coverage, scale). Timeline: [`CURRENT-AFFAIRS-REGISTER.md`](CURRENT-AFFAIRS-REGISTER.md). Blueprints: [`blueprints/`](blueprints/).
+Dashboard: `python3 tools/audit.py` (block coverage, source coverage, scale). Timeline: [`CURRENT-AFFAIRS-REGISTER.md`](CURRENT-AFFAIRS-REGISTER.md). Blueprints: [`blueprints/`](blueprints/). Research prompts: [`prompts/`](prompts/README.md). Sources and page index: [`resource/`](resource/README.md). Writing contract: [`TEACHING-SYSTEM.md`](TEACHING-SYSTEM.md). Per-chapter gaps: [`WORK-ORDER.md`](WORK-ORDER.md).
 
 Chapters are being rebuilt to the v2 standard described in `TEACHING-SYSTEM.md`, in place, one at a time. **Rebuilt so far: 08a** (4,700 words, 4 figures, Answer Canvas, Lexicon, rung tags). 08b and 08c currently carry the v1 text for Articles 14–30 and are next.
 

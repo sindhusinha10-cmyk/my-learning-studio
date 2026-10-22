@@ -52,7 +52,7 @@ Not animated: it is a lookup table, and motion would add nothing.
 
 **08b.3 · The Article 21 ladder** — *case ladder with a rising axis, 7 rungs, animated in 6 steps*
 Message: **Article 21 grew by adding substance to “procedure”, not by adding new words.**
-Reuse of the prototype in `proto/art21.html`, re-drawn to the 12-form grammar.
+Seven rungs, rising axis: *Gopalan* → *Maneka* → *Minerva Mills* → *Olga Tellis* → *Puttaswamy*. Drawn to the 12-form grammar, and consistent with the version already inside 08a §8a.6.
 
 **08b.4 · Part III in one picture** — *mind map, one centre, six branches*
 Message: **the whole of the rights chapter, redrawable from memory in ninety seconds.** This is the recall figure.
