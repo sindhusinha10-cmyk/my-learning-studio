@@ -43,11 +43,11 @@ If any of the four fails, the chapter is not done, however long it is.
 
 One chapter cannot hold Articles 12–35. Three chapters, 29 in total:
 
-| New | Covers | Words | Figures |
-|---|---|---:|---|
-| **08a** The Architecture of Rights | Art 12 (State), 13 (laws inconsistent), 32/226 (enforcement), the six-cluster map, suspension in emergency | 3,000 | 3 — cluster mind map; the Art 12 "instrumentality" test as a decision tree; Art 13's four sub-clauses as a ladder |
-| **08b** Equality and Freedom | Arts 14–22, plus 23–24 | 4,000 | 4 — Art 14's "intelligible differentia" as a two-gate test; Art 15(3)–(6) as a **stack of enabling clauses**; Art 19's eight freedoms with the reasonableness ring; the Art 21 expansion timeline (the prototype in `proto/art21.html` already does Art 21 — reuse it) |
-| **08c** Against Exploitation to Remedies | Arts 23–32 with 25–28 (religious freedom), 29–30 (minorities), 32 (writs) | 3,500 | 3 — the five writs as a **grid of who-against-whom-what**; the essential religious practices test; Art 32 vs 226 (one figure, cited from both chapters) |
+| New | File | Covers | Words | Figures | Status |
+|---|---|---|---:|---|---|
+| **08a** The Architecture of Rights | `08a-architecture-of-rights` | Art 12 (State), 13 (void / eclipse / severability), 32 and 226 (enforcement, writs), 33–35 and the suspension provisions | 4,700 | **4 built** — Part III mind map; Art 12 instrumentality tree; Art 13's two deaths; the five-writ matrix | **Done** — renders verified |
+| **08b** Equality and Freedom | `08b-equality-and-freedom` | Arts 14–18 (equality, intelligible differentia, the enabling clauses 15(3)–(6), 16(4) and *Davinder Singh*), Arts 19–22 (the eight freedoms, Article 21's expansion, preventive detention) | 4,000 | 4 — two-gate Art 14 test; Art 15's stack of enabling clauses; Art 19's freedoms inside the reasonableness ring; the Art 21 ladder (reuse `proto/art21.html`) | Ported v1 text (747 w, 1 fig) — **next** |
+| **08c** Exploitation, Religion, Minorities | `08c-exploitation-religion-minorities` | Arts 23–24 (forced labour), 25–28 (freedom of religion, essential practices, the *Sabarimala* reference), 29–30 (culture, minority institutions) | 3,000 | 3 — religion articles as a **concentric map** (individual → denomination → institution); the essential-practices test as a decision tree; Art 29 vs 30 comparison rail | Ported v1 text (500 w, 0 figs) — queued |
 
 ## M3 · Government machinery
 
@@ -85,7 +85,7 @@ One chapter cannot hold Articles 12–35. Three chapters, 29 in total:
 
 ## Order of work
 
-1. **08a, 08b, 08c** — the prototype already proves the method on Article 21; finish the set, because 08b is the chapter every other one refers to.
+1. **08b, then 08c** — 08a is done; finish the set before moving on, because 08b is the chapter every other one refers to.
 2. **10** — the case ladder is the course's intellectual spine.
 3. **09** — cheap to make excellent, and it is where Mains answers are won.
 4. **13, 16, 26** — the three worst ratios, and the three most examined.

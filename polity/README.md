@@ -1,22 +1,26 @@
 # Polity Notes
 
-Print-first, offline study notes for Indian Polity — **27 chapters in six modules**, built as static HTML with hand-authored SVG diagrams. No build step is needed to read them, no dependencies, no CDN: open `index.html` directly from disk or serve the folder.
+Print-first, offline study notes for Indian Polity — **29 chapters in six modules**, built as static HTML with hand-authored SVG diagrams. No build step is needed to read them, no dependencies, no CDN: open `index.html` directly from disk or serve the folder.
 
 ## The course
 
 | Module | Chapters | Files | Diagrams |
 |---|---|---|---|
 | **M1 · Foundations** | 1–4 | `01-historical-background`, `02-making-of-constitution`, `03-elite-document`, `04-mains-answer` | 19 |
-| **M2 · The Constitutional Core** | 5–10 | `05-preamble`, `06-citizenship`, `07-union-and-territories`, `08-fundamental-rights`, `09-dpsp`, `10-amendment-basic-structure` | 19 |
+| **M2 · The Constitutional Core** | 5–10 | `05-preamble`, `06-citizenship`, `07-union-and-territories`, `08a-architecture-of-rights`, `08b-equality-and-freedom`, `08c-exploitation-religion-minorities`, `09-dpsp`, `10-amendment-basic-structure` | 21 |
 | **M3 · Government Machinery** | 11–15 | `11-system-of-government`, `12-union-executive`, `13-union-legislature`, `14-state-executive`, `15-state-legislature` | 10 |
 | **M4 · Judiciary & Emergency** | 16–18 | `16-supreme-court`, `17-high-courts`, `18-emergency` | 5 |
 | **M5 · Federalism & Local Government** | 19–22 | `19-centre-state-relations`, `20-inter-state-relations`, `21-local-government`, `22-uts-scheduled-tribal-areas` | 9 |
 | **M6 · Bodies, Elections & Governance** | 23–27 | `23-constitutional-bodies`, `24-non-constitutional-bodies`, `25-regulatory-quasi-judicial`, `26-elections-rpa`, `27-administration-governance` | 14 |
 | **Hub** | — | `index` | 1 |
 
-**77 diagrams in total.**
+**79 diagrams in total.** Part III is split across 08a, 08b and 08c — see `WORK-ORDER.md` §M2-A.
 
 `index.html` is the hub: course map, module table, a 30-day study path, the numbers grid, and the complete chapter grid.
+
+### Status
+
+Chapters are being rebuilt to the v2 standard described in `TEACHING-SYSTEM.md`, in place, one at a time. **Rebuilt so far: 08a** (4,700 words, 4 figures, Answer Canvas, Lexicon, rung tags). 08b and 08c currently carry the v1 text for Articles 14–30 and are next.
 
 ### Chapter architecture
 

@@ -233,7 +233,18 @@ Each subject gets the same four files: `src/` partials, a manifest in the build 
 
 ---
 
-## 8. Decisions I need from you
+## 8. Decisions — answered
+
+| Decision | Answer | Consequence |
+|---|---|---|
+| Language | **English body, Hindi gloss in the Lexicon** | Every chapter's Lexicon table gains a हिन्दी column. No Hindi inside SVG (font coverage), no bilingual duplication of prose. |
+| Depth | **2,500–4,000 prose words** | ~90,000 words across the course. 08a came in at 4,700 including tables and lexicon — prose is ~3,400. That is the shape to expect. |
+| Fundamental Rights | **Three chapters** | `08a` Architecture (Arts 12, 13, 32, 33–35) · `08b` Equality & Freedom (14–22) · `08c` Exploitation, Religion, Minorities (23–30). Course is now **29 chapters**. |
+| Landing | **Rewrite in place, chapter by chapter** | Each chapter is committed on its own so the site is always readable and each can be reviewed as it lands. |
+
+**Landed so far:** `08a` — 4,700 words, 4 figures, all four QA'd in isolation; 08b and 08c carry the ported v1 text and are next in the queue.
+
+## 8b. Original decision sheet (kept for the record)
 
 1. **Language.** The videos are Hindi; your earlier answer needed a Hindi version. Do the notes stay **English with a Hindi key-terms block**, become **bilingual paragraph by paragraph**, or **English only** with Hindi for the model answer?
 2. **Depth.** Confirm the **2,500–4,000 words per chapter** target — it is roughly a 4× expansion and about 90,000 words across the course. Or keep it leaner (1,500–2,000) and accept that reasoning stays compressed.

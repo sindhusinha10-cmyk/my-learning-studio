@@ -60,9 +60,15 @@ CHAPTERS = [
     ('07', 'union-and-territories', 'The Union and its Territory', 'M2',
      'Articles 1–4, the difference between “Union of States” and federation, and every reorganisation since 1953.',
      ['Article 3', 'states reorganisation'], 30),
-    ('08', 'fundamental-rights', 'Fundamental Rights', 'M2',
-     'Articles 12–35: six rights, five writs, Article 13, and the forty-year fight over property.',
-     ['Part III', 'writs', 'Article 21'], 62),
+    ('08a', 'architecture-of-rights', 'Rights I · The Architecture', 'M2',
+     'Articles 12, 13 and 32: who can be sued, what counts as a law, which court enforces it, and how a right may lawfully be cut.',
+     ['Article 12', 'Article 13', 'writs'], 44),
+    ('08b', 'equality-and-freedom', 'Rights II · Equality & Freedom', 'M2',
+     'Articles 14–22: intelligible differentia, the eight freedoms, and the article that grew — Article 21 from Gopalan to Puttaswamy.',
+     ['Articles 14–22', 'Article 21'], 52),
+    ('08c', 'exploitation-religion-minorities', 'Rights III · Exploitation, Religion, Minorities', 'M2',
+     'Articles 23–30: forced labour, the freedom of religion, the essential-practices test, and the minority institution.',
+     ['Articles 23–30', 'secularism'], 40),
     ('09', 'dpsp', 'Directive Principles & Fundamental Duties', 'M2',
      'Part IV and Part IVA: the conscience of the Constitution, and the conflict it was born into.',
      ['Part IV', 'welfare state', 'Minerva Mills'], 42),
@@ -142,7 +148,7 @@ def extract_outline(body):
         if not idm or not want:
             continue
         label = re.sub(r'<[^>]+>', '', text)
-        label = re.sub(r'^\s*\d+\.?\d*\s*', '', label)      # strip leading numbers
+        label = re.sub(r'^\s*\d+[a-z]?[\d.]*\s*', '', label)   # strip 8a.3 / 5.0 / 12
         label = ' '.join(label.split())
         if label:
             rows.append((level, idm.group(1), label))
@@ -275,7 +281,7 @@ def build(check=False):
         if slug == 'index':
             slug = 'index'
         else:
-            slug = re.sub(r'^\d+-', '', slug)
+            slug = re.sub(r'^\d+[a-z]?-', '', slug)
         chapter = BY_SLUG.get(slug)
         if not chapter:
             problems.append(f'{name}: no manifest entry')
