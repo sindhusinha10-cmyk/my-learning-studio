@@ -20,6 +20,8 @@ Print-first, offline study notes for Indian Polity — **29 chapters in six modu
 
 ### Status
 
+Dashboard: `python3 tools/audit.py` (block coverage, source coverage, scale). Timeline: [`CURRENT-AFFAIRS-REGISTER.md`](CURRENT-AFFAIRS-REGISTER.md). Blueprints: [`blueprints/`](blueprints/).
+
 Chapters are being rebuilt to the v2 standard described in `TEACHING-SYSTEM.md`, in place, one at a time. **Rebuilt so far: 08a** (4,700 words, 4 figures, Answer Canvas, Lexicon, rung tags). 08b and 08c currently carry the v1 text for Articles 14–30 and are next.
 
 ### Chapter architecture
@@ -36,6 +38,8 @@ Every chapter follows the same nine-part spine, so the reader always knows what 
 8. **Navigation** — prev/next in manifest order.
 
 ### Sources
+
+**Start here:** [`MASTER-PLAN.md`](MASTER-PLAN.md) — the production line, the twelve-block chapter, the current-affairs windows, the Madhya Pradesh panel, and the schedule.
 
 Source hierarchy, page index and extraction tooling: **[`resource/README.md`](resource/README.md)** and [`resource/laxmikanth-index.md`](resource/laxmikanth-index.md). The reference shelf (Laxmikanth 8th ed., Vision IAS, J.N. Pandey, PMF IAS and others) lives in `resource/`; pull any page with `python3 tools/pull_source.py laxmikanth --pages 113-125`.
 

@@ -1,6 +1,7 @@
 # Polity Notes v2 — the plan
 
 **Status:** proposed, waiting on four decisions (§8). Nothing rewritten yet.
+**Superseded in part by `MASTER-PLAN.md`** (production line, schedule, CA/MP blocks).
 **Reads with:** `TEACHING-SYSTEM.md` (the writing contract), `WORK-ORDER.md` (what each of the 27 chapters is missing), `resource/laxmikanth-index.md` (page numbers), and `proto/art21.html` (a working sample of the target style).
 
 ---

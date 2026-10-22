@@ -130,3 +130,35 @@
     hubFilter();
   });
 })();
+
+/* ---- story figures: reveal groups in reading order, once, on scroll ---- */
+(function () {
+  var svgs = document.querySelectorAll('svg[data-story]');
+  if (!svgs.length) return;
+
+  function play(svg) {
+    svg.classList.remove('is-live');
+    void svg.getBoundingClientRect();   /* force reflow so the animation restarts */
+    svg.classList.add('is-live');
+  }
+
+  svgs.forEach(function (svg) {
+    var fig = svg.closest('figure');
+    if (fig && !fig.querySelector('.replay')) {
+      var btn = document.createElement('button');
+      btn.className = 'replay';
+      btn.type = 'button';
+      btn.textContent = '↺ replay';
+      btn.addEventListener('click', function () { play(svg); });
+      fig.insertBefore(btn, svg);
+    }
+    if (!('IntersectionObserver' in window)) { play(svg); return; }
+    var seen = false;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting && !seen) { seen = true; play(svg); io.disconnect(); }
+      });
+    }, { threshold: 0.25 });
+    io.observe(svg);
+  });
+})();

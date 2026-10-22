@@ -22,12 +22,12 @@ python3 tools/pull_source.py laxmikanth --pages 113-125
 | `08 fundamental-rights` | **8** Fundamental Rights (113–159) | `--pages 113` |
 | `09 dpsp` | **9** Directive Principles of State Policy (160–173), **10** Fundamental Duties (174–178) | `--pages 160, 174` |
 | `10 amendment-basic-structure` | **11** Amendment of the Constitution (179–183), **12** Basic Structure of the Constitution (184–191) | `--pages 179, 184` |
-| `11 system-of-government` | **13** Parliamentary System (192–198), **14** Federal System (199–206) | `--pages 192, 199` |
+| `11 system-of-government` | **13** Parliamentary System (192–198), **14** Federal System (199–206), **95** World Constitutions (935–960) | `--pages 192, 199, 935` |
 | `12 union-executive` | **18** President (262–286), **19** Vice-President (287–293), **20** Prime Minister (294–300), **21** Central Council of Ministers (301–309), **22** Cabinet Committees (310–312) | `--pages 262, 287, 294, 301, 310` |
 | `13 union-legislature` | **23** Parliament (313–379), **24** Parliamentary Committees (380–395), **25** Indian Parliamentary Group (396–399) | `--pages 313, 380, 396` |
 | `14 state-executive` | **30** Governor (438–454), **31** Chief Minister (455–459), **32** State Council of Ministers (460–465) | `--pages 438, 455, 460` |
 | `15 state-legislature` | **33** State Legislature (466–493) | `--pages 466` |
-| `16 supreme-court` | **26** Supreme Court (400–416), **27** Judicial Review (417–423), **28** Judicial Activism (424–431), **29** Public Interest Litigation (432–437), **36** Tribunals (511–515) | `--pages 400, 417, 424, 432, 511` |
+| `16 supreme-court` | **26** Supreme Court (400–416), **27** Judicial Review (417–423), **28** Judicial Activism (424–431), **29** Public Interest Litigation (432–437), **36** Tribunals (511–515), **92** Judgements Expanding Fundamental Rights (894–897), **93** Judgements Relating to the Constitution (898–901), **94** Important Doctrines of Constitutional Interpretation (902–934) | `--pages 400, 417, 424, 432, 511, 894, 898, 902` |
 | `17 high-courts` | **34** High Court (494–507), **35** State Judiciary (508–510), **37** Consumer Commissions (516–521), **38** Lok Adalats and Other Courts (522–533) | `--pages 494, 508, 516, 522` |
 | `18 emergency` | **17** Emergency Provisions (245–261) | `--pages 245` |
 | `19 centre-state-relations` | **15** Centre–State Relations (207–236) | `--pages 207` |
@@ -38,7 +38,9 @@ python3 tools/pull_source.py laxmikanth --pages 113-125
 | `24 non-constitutional-bodies` | **56** NITI Aayog (653–663), **57** NHRC (664–668), **58** SHRC (669–672), **59** NCW (673–678), **60** NCPCR (679–686), **61** NCM (687–689), **64** CVC (697–701), **65** CBI (702–706), **66** Lokpal and Lokayuktas (707–714), **67** NIA (715–718), **68** NDMA (719–723), **69** Bar Council of India (724–730), **70** Law Commission (731–736), **71** Delimitation Commission (737–745) | `--pages 653, 664, 669, 673, 679, 687, 697, 702, 707, 715, 719, 724, 731, 737` |
 | `25 regulatory-quasi-judicial` | **36** Tribunals (511–515), **37** Consumer Commissions (516–521), **38** Lok Adalats and Other Courts (522–533), **62** CIC (690–692), **63** SIC (693–696) | `--pages 511, 516, 522, 690, 693` |
 | `26 elections-rpa` | **79** Political Parties (790–795), **80** Role of Regional Parties (796–798), **81** Elections (799–806), **82** Election Laws (807–810), **83** Electoral Reforms (811–820), **84** Voting Behaviour (821–824), **85** Coalition Government (825–829), **86** Anti-Defection Law (830–834) | `--pages 790, 796, 799, 807, 811, 821, 825, 830` |
-| `27 administration-governance` | **75** Public Services (763–770), **76** Rights and Liabilities of the Government (771–776), **87** Pressure Groups (835–839), **88** National Integration (840–844), **90** National Commission to Review the Working of the Constitution (853–866) | `--pages 763, 771, 835, 840, 853` |
+| `27 administration-governance` | **75** Public Services (763–770), **76** Rights and Liabilities of the Government (771–776), **87** Pressure Groups (835–839), **88** National Integration (840–844), **90** National Commission to Review the Working of the Constitution (853–866), **55** Constitutional Prescriptions (632–652), **74** Official Language (756–762) | `--pages 763, 771, 835, 840, 853, 632, 756` |
+
+**Unassigned by design:** chapter **89** Foreign Policy (845–852) belongs to GS-II International Relations, not to the polity course. Recorded here so the page count is complete; it is not a gap.
 
 ## Chapters with no Laxmikanth home
 

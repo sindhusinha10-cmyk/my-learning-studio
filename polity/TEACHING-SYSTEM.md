@@ -301,3 +301,56 @@ git add -A && git commit -m "polity: <num> <title> — v2 rewrite"
 4. **One fact, one home.**
 5. **A diagram must show a relationship**, or it is a table.
 6. **Depth over coverage** inside a chapter; coverage is the course's job, not the chapter's.
+
+---
+
+## 12. The three blocks added in v2.1
+
+The eight blocks of §2 stand. Three are added, and the Lexicon gains a Hindi column. The full budgets are in `MASTER-PLAN.md` §4.
+
+### Block 10 · CURRENT — two windows
+Window A covers **2020–2024** and is written for what has *settled*. Window B covers **2024 to today** and is written for what is *live*. Each item is four lines — date · fact · why it matters here · source — and carries a flag from `CURRENT-AFFAIRS-REGISTER.md`.
+
+An item is admitted only if it passes one of four tests: it changed the text, it settled a doctrine, it changed an institutional practice, or it supplies a number a Mains answer needs. Awards, personalities and party politics are excluded unless they illustrate a governance point.
+
+Never write "recently" — write the date. Where an item has been superseded, keep it and mark it superseded: the examiner still asks about the old position.
+
+### Block 11 · MADHYA PRADESH — a fixed eight-slot panel
+The same eight slots in every chapter, so a reader always knows where to look: constitutional footprint · state institutions · MP and the courts · MP policy 2020–24 · MP policy 2024–today · MP data · MP in a Mains answer · MP vocabulary.
+
+Two rules. **Every MP number is either `verified` with a source or marked `verify`** — never asserted from memory. And the panel must end with one sentence that shows how the MP material can be used in an answer; without that sentence the panel is trivia.
+
+### Block 12 · SOURCES — the audit trail
+The pages used, the rung table, and an "as of" date. This block is what makes the claim in `resource/README.md` checkable: a chapter that cannot list its pages has not used them.
+
+### The Hindi column
+Every lexicon row gains a हिन्दी gloss — recognition, not translation. Hindi never appears inside an SVG: the font stack in the renderer does not carry Devanagari, and a figure that renders boxes is worse than a figure in English.
+
+## 13. Story figures — the animation contract
+
+A figure may be animated only if the animation carries meaning. The mechanism is in `notes.css` §9 and `notes.js`; the authoring pattern is one attribute and one class per step:
+
+```html
+<figure class="fig story">
+  <svg viewBox="…" role="img" data-story="1" aria-label="the relationship, as a sentence">
+    <g class="s" style="--step:1"> … </g>
+    <g class="s" style="--step:2"> … </g>
+  </svg>
+  <figcaption><span class="step-count">5 STEPS</span><b>Figure n.m</b> — the takeaway.</figcaption>
+</figure>
+```
+
+Six rules:
+
+1. **Six steps maximum.** Each is a complete thought.
+2. **The static frame is the truth.** Print, reduced-motion and no-JS all show the finished diagram. Nothing is learned only from motion.
+3. **One runner per figure at most** — a travelling dot on a flow. No decorative motion, no pulsing, no parallax.
+4. **Every step must be legible in the still.** Render the figure with animations disabled and review the PNG; if the still is wrong, fix the still.
+5. **A replay control is mandatory** (it is injected automatically) because the value of the animation is the second viewing.
+6. **The caption still states the takeaway**, not "watch the animation".
+
+**Tier 3 — the case story strip.** Three or four panels narrating claim → objection → holding → consequence. Used where the doctrine is a story rather than a structure: 08b (Article 21), 10 (the amendment ladder), 18 (the Emergency). One per chapter at most.
+
+## 14. The gate
+
+No chapter is written before its blueprint exists in `polity/blueprints/` and has been read. A blueprint that cannot state a figure's message in one sentence does not have a figure — it has a table. See `blueprints/08b-equality-and-freedom.md` for the form.
