@@ -176,16 +176,19 @@ Use the internet in this order. Do not skip to newspapers.
 
 **Step 6 — Madhya Pradesh.** `mp.gov.in`, the department concerned, `mpvidhansabha.nic.in`, the MP Gazette, the MP Economic Survey, and the Madhya Pradesh High Court's site. State facts are the hardest to verify and the easiest to get wrong: prefer the gazette or a department release, and treat a coaching compilation as a lead rather than a source.
 
-**Six searches to start with.** Adapt them; they are a floor, not a ceiling.
+**Eight searches to start with.** Adapt them; they are a floor, not a ceiling.
 
 ```
-civil services India governance reform RTI Supreme Court judgment 2024 2025
-site:pib.gov.in civil services India governance reform RTI 2025
+civil services India governance reform RTI latest Supreme Court judgment 2025 2026
 civil services India governance reform RTI amendment act 2024 2025
+site:indiacode.nic.in civil services India governance reform RTI
 site:prsindia.org civil services India governance reform RTI
-civil services India governance reform RTI Madhya Pradesh 2025
-civil services India governance reform RTI UPSC question paper
+civil services India governance reform RTI Madhya Pradesh 2025 2026
+civil services India governance reform RTI UPSC prelims mains question paper 2023 2024 2025
+Any judgment on the RTI (Amendment) Act 2019 2019 Supreme Court judgment held ratio
 ```
+
+**One query per subtopic, not one per chapter.** The eight above cover the chapter's spine — the two leading judgments, the statute text, the bill tracker, the State angle and the exam angle. Once you have run them, write a fresh query for every subtopic in section 3.2 that they did not reach, and for every case in 3.4. A chapter that took eight searches is a chapter that was answered from memory.
 
 **How much searching is enough?** Not a number of searches — a standard. When every claim in your answer traces to a page you have actually opened, you are done. Expect 15–30 distinct sources for a chapter. If you find yourself writing from memory, stop and search.
 

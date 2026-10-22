@@ -172,16 +172,20 @@ Use the internet in this order. Do not skip to newspapers.
 
 **Step 6 — Madhya Pradesh.** `mp.gov.in`, the department concerned, `mpvidhansabha.nic.in`, the MP Gazette, the MP Economic Survey, and the Madhya Pradesh High Court's site. State facts are the hardest to verify and the easiest to get wrong: prefer the gazette or a department release, and treat a coaching compilation as a lead rather than a source.
 
-**Six searches to start with.** Adapt them; they are a floor, not a ceiling.
+**Eight searches to start with.** Adapt them; they are a floor, not a ceiling.
 
 ```
-Sixth Schedule autonomous district council Supreme Court judgment 2024 2025
-site:pib.gov.in Sixth Schedule autonomous district council 2025
+Sixth Schedule autonomous district council latest Supreme Court judgment 2025 2026
 Sixth Schedule autonomous district council amendment act 2024 2025
+site:indiacode.nic.in Sixth Schedule autonomous district council
 site:prsindia.org Sixth Schedule autonomous district council
-Sixth Schedule autonomous district council Madhya Pradesh 2025
-Sixth Schedule autonomous district council UPSC question paper
+Sixth Schedule autonomous district council Madhya Pradesh 2025 2026
+Sixth Schedule autonomous district council UPSC prelims mains question paper 2023 2024 2025
+Government of NCT of Delhi v. Union of India 2018 Supreme Court judgment held ratio
+Government of NCT of Delhi v. Union of India (services) 2023 Supreme Court judgment held ratio
 ```
+
+**One query per subtopic, not one per chapter.** The eight above cover the chapter's spine — the two leading judgments, the statute text, the bill tracker, the State angle and the exam angle. Once you have run them, write a fresh query for every subtopic in section 3.2 that they did not reach, and for every case in 3.4. A chapter that took eight searches is a chapter that was answered from memory.
 
 **How much searching is enough?** Not a number of searches — a standard. When every claim in your answer traces to a page you have actually opened, you are done. Expect 15–30 distinct sources for a chapter. If you find yourself writing from memory, stop and search.
 

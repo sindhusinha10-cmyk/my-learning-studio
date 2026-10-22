@@ -68,6 +68,20 @@ def genesis_table(rows):
     return '\n'.join(out)
 
 
+def queries(c):
+    """Eight ready-to-paste searches, specific to this chapter."""
+    a = ANCHOR[c['key']]
+    qs = [f'{a} latest Supreme Court judgment 2025 2026',
+          f'{a} amendment act 2024 2025',
+          f'site:indiacode.nic.in {a}',
+          f'site:prsindia.org {a}',
+          f'{a} Madhya Pradesh 2025 2026',
+          f'{a} UPSC prelims mains question paper 2023 2024 2025']
+    for name, year in c['judgments'][-2:]:
+        qs.append(f'{name} {year} Supreme Court judgment held ratio')
+    return '\n'.join(qs[:8])
+
+
 def build(c):
     tpl = open(TEMPLATE, encoding='utf-8').read()
     subs = {
@@ -82,7 +96,7 @@ def build(c):
         '@@FACTS@@': bullets(c['facts']),
         '@@CA@@': bullets(c['ca']),
         '@@MP@@': bullets(c['mp']),
-        '@@SEARCH_ANCHOR@@': ANCHOR[c['key']],
+        '@@QUERIES@@': queries(c),
     }
     for k, v in subs.items():
         tpl = tpl.replace(k, v)

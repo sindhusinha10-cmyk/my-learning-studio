@@ -173,16 +173,20 @@ Use the internet in this order. Do not skip to newspapers.
 
 **Step 6 — Madhya Pradesh.** `mp.gov.in`, the department concerned, `mpvidhansabha.nic.in`, the MP Gazette, the MP Economic Survey, and the Madhya Pradesh High Court's site. State facts are the hardest to verify and the easiest to get wrong: prefer the gazette or a department release, and treat a coaching compilation as a lead rather than a source.
 
-**Six searches to start with.** Adapt them; they are a floor, not a ceiling.
+**Eight searches to start with.** Adapt them; they are a floor, not a ceiling.
 
 ```
-UPSC GS Paper 2 answer writing Supreme Court judgment 2024 2025
-site:pib.gov.in UPSC GS Paper 2 answer writing 2025
+UPSC GS Paper 2 answer writing latest Supreme Court judgment 2025 2026
 UPSC GS Paper 2 answer writing amendment act 2024 2025
+site:indiacode.nic.in UPSC GS Paper 2 answer writing
 site:prsindia.org UPSC GS Paper 2 answer writing
-UPSC GS Paper 2 answer writing Madhya Pradesh 2025
-UPSC GS Paper 2 answer writing UPSC question paper
+UPSC GS Paper 2 answer writing Madhya Pradesh 2025 2026
+UPSC GS Paper 2 answer writing UPSC prelims mains question paper 2023 2024 2025
+Kesavananda Bharati 1973 Supreme Court judgment held ratio
+Maneka Gandhi 1978 Supreme Court judgment held ratio
 ```
+
+**One query per subtopic, not one per chapter.** The eight above cover the chapter's spine — the two leading judgments, the statute text, the bill tracker, the State angle and the exam angle. Once you have run them, write a fresh query for every subtopic in section 3.2 that they did not reach, and for every case in 3.4. A chapter that took eight searches is a chapter that was answered from memory.
 
 **How much searching is enough?** Not a number of searches — a standard. When every claim in your answer traces to a page you have actually opened, you are done. Expect 15–30 distinct sources for a chapter. If you find yourself writing from memory, stop and search.
 
