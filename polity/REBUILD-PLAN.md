@@ -75,6 +75,8 @@ Three pipelines, each with a machine check, so quality is not a matter of my opi
 
 `tools/corpus.py` reads the chapter→page map in `resource/laxmikanth-index.md`, pulls the actual pages, and writes `polity/corpus/NN-laxmikanth.txt`. Done: 27 files, 366,288 words.
 
+`tools/facts.py` then lifts **every fact-shaped sentence** out of that text — anything carrying a number, a date, an Article or a named body — with the printed page beside it. Chapter 08 alone yields **305 candidates**; the course yields **4,215**. The register is built by walking that list, not by remembering, and a candidate that is dropped is dropped on the record.
+
 The chapter is then written from a **fact sheet**: every claim in the chapter is one line, with the page it came from. If a line has no page, the line does not enter the chapter. This is the same discipline as the claim blocks in the research prompts, applied to the base text rather than to a model's answer.
 
 ### Pipeline B — the coverage ledger
@@ -130,6 +132,24 @@ Numbers do the work in this method, not adjectives: 24 directors, 2 to 8 council
 
 ---
 
+## 3.2 What a state PSC changes
+
+The chapters were scoped for UPSC, and UPSC asks *why*. A state commission asks *what*, and it asks in a fixed set of shapes. MPPSC's General Studies paper and its Mains polity paper both lean on the same five idioms, and none of them can be answered by a well-argued paragraph:
+
+| Idiom | What it looks like | What it needs from us |
+|---|---|---|
+| **Statement set** | "Consider the following statements about the Election Commission… 1 and 2 only / 2 and 3 only" | particulars with exact values — how many, appointed by whom, removable how |
+| **Matching** | List I of institutions, List II of articles or jurisdictions | one clean pairing per row, no ambiguity |
+| **Chronology** | "Arrange the following in order: *Gopalan*, *Champakam*, *Maneka*…" | the year on every instrument, which the Genesis table already carries |
+| **Assertion–Reason** | a claim and a justification, four standard options | the mechanism stated separately from the conclusion |
+| **State-specific** | "Which of the following is a scheme of the Madhya Pradesh government?" | MP particulars in every chapter, not one appendix |
+
+So each chapter gains two blocks, a **fact register** and a **PSC drill**, and the prompts gain a section that orders the answering model to enumerate rather than summarise. The register is where completeness lives; the drill is where it is tested. Neither is a summary of the chapter — both are written *from* it, after the argument, which is why they sit at the back.
+
+The exam scheme itself is not quoted anywhere in the notes. MPPSC revises its pattern, so a chapter may say "Prelims General Studies" and must not print a paper structure or mark distribution it has not checked against `mppsc.mp.gov.in` for the current cycle.
+
+---
+
 ## 3. The chapter, rebuilt
 
 Fourteen blocks. The first one is new and is the answer to "how do we know it covers everything".
@@ -150,14 +170,16 @@ Fourteen blocks. The first one is new and is the answer to "how do we know it co
 | 12 | Current | Window A 2020–24, window B 2024→today | 350 |
 | 13 | Madhya Pradesh | MP-1 … MP-8 with dates and sources | 300 |
 | 14 | Recall and sources | 8 questions; the claim table | 150 |
+| 15 | **Fact register** | Every particular in the chapter, one per row: particular · value · source · as of. 60 rows minimum, every subtopic represented | 700 |
+| 16 | **PSC drill** | 40 true/false statements, 4 matching sets, 3 chronology sets, 5 assertion–reason pairs, 10 MP questions, 3 Mains questions — all with keys | 900 |
 
-**Target 3,200–4,500 words, density 0.30–0.45 of the source.** The density figure is a guide, not a gate: for the four giant chapters (13, 16, 23, 24) the source runs to 35,000 words and 0.30 would mean 10,000 words, which is a book, not a chapter. For those, the binding test is the source map and named-entity coverage — see §4.
+**Target 3,200–4,500 words of prose, plus the register and the drill.** A chapter that carries both runs to roughly 6,000 words on the page and 12–15 minutes of reading, which is the intended length: the prose is for understanding, the back matter is for the week before the exam. The density figure is a guide, not a gate: for the four giant chapters (13, 16, 23, 24) the source runs to 35,000 words and 0.30 would mean 10,000 words, which is a book, not a chapter. For those, the binding test is the source map and named-entity coverage — see §4.
 
 ---
 
 ## 4. What counts as finished
 
-Eight gates. A chapter is published when all eight pass; `tools/check_polity.py` runs the last four today, the others are being wired in.
+Ten gates. A chapter is published when all ten pass; `tools/check_polity.py` runs G8 today, the rest are wired in as the pilot needs them.
 
 | Gate | Test | Threshold |
 |---|---|---|
@@ -169,6 +191,8 @@ Eight gates. A chapter is published when all eight pass; `tools/check_polity.py`
 | G6 Exam | PYQs 2013–2025 verbatim | ≥ 6 |
 | G7 Current | Both windows filled; MP ≥ 6 items | 100% |
 | G8 Build | `build_polity.py` + `check_polity.py` | clean |
+| G9 Register | Facts sourced to `polity/facts/NN-candidates.md`, each row dated | ≥ 60 rows, 100% dated |
+| G10 PSC drill | Six parts present, every question keyed, no statement answerable from another | 100% |
 
 G2 and G3 are the two that would have caught the present state. G4 would have caught all 78 figures.
 
@@ -178,7 +202,7 @@ G2 and G3 are the two that would have caught the present state. G4 would have ca
 
 | Phase | Work | Exit test |
 |---|---|---|
-| **0 — today** | corpus, coverage ledger, figkit, figcheck, this plan, and the 1773 actor map drawn from the Bookstawa sequence | 27 corpus files (366,288 words); 82 figures measured, 78 failing; 9 layouts rendered, inspected, and 4 passing the checker |
+| **0 — today** | corpus, fact candidates, coverage ledger, figkit, figcheck, the PSC layer, this plan, and the 1773 actor map | 27 corpus files (366,288 words); 4,215 fact candidates with page numbers; 82 figures measured, 78 failing; 9 layouts, 4 passing |
 | **1 — pilot** | **08b Equality and Freedom** rebuilt end to end: fact sheet from 18,958 source words, 5 figures, all 14 blocks | All 8 gates; you read it and say it is right |
 | **2 — proof at scale** | 13, 16, 26 rebuilt the same way | All 8 gates × 3 |
 | **3 — the rest** | the other 25, batches of four, review after each batch | All 8 gates |

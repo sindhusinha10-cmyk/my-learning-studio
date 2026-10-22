@@ -79,9 +79,10 @@ def pull(path, spans):
     for _ch, lo, hi in spans:
         for p in range(max(lo, 0), min(hi + 1, len(r.pages))):
             try:
-                chunks.append(r.pages[p].extract_text() or '')
+                page = r.pages[p].extract_text() or ''
             except Exception:
-                chunks.append('')
+                page = ''
+            chunks.append(f'\n[[page {p + 14}]]\n' + page)
     return '\n'.join(chunks)
 
 

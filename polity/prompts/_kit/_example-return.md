@@ -44,14 +44,27 @@
 
 **3.2.2 The turn.** *Maneka Gandhi* (1978) held the procedure must be fair, just and reasonable, and that Articles 14, 19 and 21 must be read together rather than as compartments.
 
-## 4. PROVISIONS
+## 4. FACT REGISTER
+
+| # | Particular | Value | Source | As of |
+|---|---|---|---|---|
+| 1 | Words in Article 14 | 25 | Constitution, Art 14 | 1950 |
+| 2 | Grounds on which Article 14 permits classification | intelligible differentia, rational nexus | *State of West Bengal v. Anwar Ali Sarkar* (1952) | 1952 |
+| 3 | Number of freedoms in Article 19(1) | 6 (after the 44th Amendment removed property) | Art 19(1); 44th Amendment, 1978 | 1978 |
+| 4 | Clauses of Article 19 that permit restriction | 6 — 19(2) to 19(6) | Art 19 | 1951 |
+| 5 | Amendment that inserted Article 15(4) | 1st Amendment, 1951 | Constitution (First Amendment) Act, 1951 | 1951 |
+| 6 | Ceiling on reservation fixed by *Indra Sawhney* | 50 per cent, subject to extraordinary situations | *Indra Sawhney* (1992), para 95 | 1992 |
+| 7 | Articles in the right to freedom | 19 to 22, plus 21A | Constitution, Part III | 2010 |
+| 8 | Amendment that inserted Article 21A | 86th Amendment, 2002 | Constitution (Eighty-sixth Amendment) Act, 2002 | 2002 |
+
+## 5. PROVISIONS
 
 | Provision | The text, quoted | Last amended | Why it exists | Leading case |
 |---|---|---|---|---|
 | Article 14 | "The State shall not deny to any person equality before the law or the equal protection of the laws within the territory of India." | Never | To bind the State twice: negatively (no privilege) and positively (equal protection). | *Maneka Gandhi* (1978) |
 | Article 15(4) | "Nothing in this article … shall prevent the State from making any special provision for the advancement of any socially and educationally backward classes of citizens or for the Scheduled Castes and the Scheduled Tribes." | 1st Amendment, 1951 | To reverse *Champakam Dorairajan*. | *Indra Sawhney* (1992) |
 
-## 5. JUDGMENTS
+## 6. JUDGMENTS
 
 ### J-1 · *A.K. Gopalan v. State of Madras* (1950)
 
@@ -69,7 +82,7 @@
 
 **Holding.** The essential religious practices doctrine was recently referred to a larger bench.
 
-## 6. CURRENT AFFAIRS
+## 7. CURRENT AFFAIRS
 
 ### 6A · 2020–2024 (settled)
 
@@ -80,7 +93,7 @@
 
 - **2025 — domicile reservation**: *Tanvi Behl v. Shrey Goel* struck down domicile reservation in postgraduate medical seats under Article 14.
 
-## 7. MADHYA PRADESH
+## 8. MADHYA PRADESH
 
 | Slot | Content |
 |---|---|
@@ -93,14 +106,34 @@
 | MP-7 | "The MP budget's 4% fiscal-deficit target shows the fiscal space constraint within which a State must fund an Article 15(3) measure." |
 | MP-8 | लाड़ली बहना (Ladli Behna) · आरक्षण (reservation) · पिछड़ा वर्ग (backward class) |
 
-## 8. PYQ
+## 9. PSC DRILL
+
+**9A. One-line statements**
+
+| Statement | True or False | Source |
+|---|---|---|
+| Article 14 permits classification if it has an intelligible differentia and a rational nexus. | True | *Anwar Ali Sarkar* (1952) |
+| Article 19 has seven freedoms. | False — six, after property was removed in 1978 | 44th Amendment |
+| Article 21A was inserted by the 86th Amendment. | True | 86th Amendment, 2002 |
+
+**9B. Matching** — List I: (A) Art 15(4) (B) Art 16(4) (C) Art 21A (D) Art 17. List II: 1. untouchability 2. education 3. backward classes in education 4. backward classes in employment 5. titles. Key: A-3, B-4, C-2, D-1.
+
+**9C. Chronology** — *Champakam* (1951), *Gopalan* (1950), *Maneka* (1978), *Indra Sawhney* (1992), *Davinder Singh* (2024). Correct order: *Gopalan*, *Champakam*, *Maneka*, *Indra Sawhney*, *Davinder Singh*.
+
+**9D. Assertion–Reason** — A: Article 14 forbids class legislation. R: Article 14 permits reasonable classification. Both true; R does not explain A; answer (b).
+
+**9E. Madhya Pradesh** — 1. Which article is the constitutional basis for Ladli Behna? (a) 15(3) (b) 16(4) (c) 21A (d) 39(b). Answer (a).
+
+**9F. Mains** — "Explain the two-gate test under Article 14 and examine whether sub-classification of Scheduled Castes satisfies it. (150 words)"
+
+## 10. PYQ
 
 | Year | Paper | Question |
 |---|---|---|
 | 2022 | Mains GS-II | "Discuss the desirability of greater representation to women in the higher judiciary." (15 marks) |
 | 2024 | Prelims | (example) |
 
-## 9. DIAGRAMS
+## 11. DIAGRAMS
 
 ```svg
 <svg viewBox="0 0 980 260" role="img" aria-label="Two-gate test showing that a classification must first be intelligible and then rationally connected to the object of the law">
@@ -121,7 +154,7 @@
 
 **Caption.** *Figure 08b.1 — the two gates are sequential: failing the first makes the second irrelevant.*
 
-## 10. CLAIMS
+## 12. CLAIMS
 
 ```
 ### [V-01] VERBATIM · Article 14
@@ -174,7 +207,7 @@ DATE: 2026-10-23
 CONFIDENCE: high
 ```
 
-## 11. GAPS AND SOURCES
+## 13. GAPS AND SOURCES
 
 ### GAPS
 - The 2025 domicile judgment needs a neutral citation.

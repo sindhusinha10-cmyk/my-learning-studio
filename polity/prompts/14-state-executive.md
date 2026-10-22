@@ -199,11 +199,44 @@ Rameshwar Prasad 2006 Supreme Court judgment held ratio
 
 **If you have no web access**, say so in section 1 of your answer, mark every claim `UNVERIFIED`, and still produce the structure. I will know how to use it and what to re-check.
 
+### 3.6 The fact register — enumerate, do not summarise
+
+This chapter is read for a **state PSC** as well as for UPSC, and both examine by recall of particulars: a name, a year, a number, a tenure, a threshold. A chapter that explains beautifully and cannot answer *how many members* has failed half its readers.
+
+So the answer also carries a **fact register**: every discrete, checkable particular in the chapter, one per row. Not a summary of the chapter — a census of it.
+
+Sweep each category below across **every subtopic in 3.2**, and write a row for each particular you find:
+
+- **Names** — institutions, offices, committees, commissions, schemes, statutes, cases, reports, indices.
+- **Numbers** — members, quorum, majorities, terms, tenures, ages, durations, thresholds, ceilings, percentages, rupee amounts, deadlines.
+- **Dates** — enactment, commencement, amendment, repeal, judgment, notification; and the year a thing first or last happened.
+- **Text** — article and schedule numbers, list entries, exact phrases, in quotation marks.
+- **Composition and appointment** — who appoints, who consults, who removes, on what ground, by what procedure.
+- **Jurisdiction and limits** — what it can do, what it cannot, which court hears an appeal.
+- **Firsts, lasts, onlys, largests, smallests** — the words PSC options are actually built from.
+- **Exceptions and amendments** — the carve-out, the proviso, and the amendment that changed it.
+- **Madhya Pradesh** — the same particulars for the State version of this institution, not a national average.
+
+Format: one Markdown table, **at least 60 rows** (fewer only if the chapter is genuinely small, and say so in one line):
+
+| # | Particular | Value | Source | As of |
+|---|---|---|---|---|
+| 1 | Members of the Election Commission | 3 — CEC and two ECs | Art 324; CEC Act 2023 | 2023 |
+
+Rules for the register:
+
+- **One particular per row.** "Article 324 provides for a three-member Commission appointed by the President" is three rows, not one.
+- **`Value` is what a question would test**, in the fewest words that stay exact.
+- **`Source` is where you read it** — article, section, case, page. Not "Laxmikanth".
+- **`As of` is the year the value was true.** A register without dates is a rumour.
+- **Disagreement is reported, not smoothed** — give both values and say which you followed.
+- **A particular you cannot source goes in GAPS**, never in the register.
+
 ---
 
 ## 8. The exact format to return
 
-Return **one Markdown document** with these eleven sections, using exactly these headings, in this order.
+Return **one Markdown document** with these thirteen sections, using exactly these headings, in this order. The order matters: the register and the drill are worthless if they are written before the reasoning, so write them after it, from it.
 
 ### 1. METADATA
 Chapter, date, your name or model, whether you had web access, how many sources you consulted, and a one-line statement of confidence (`high` / `medium` / `low`) with the reason.
@@ -212,31 +245,49 @@ Chapter, date, your name or model, whether you had web access, how many sources 
 The causal chain of section 3.1, expanded, as a table with four columns: **Year · The problem · The instrument · What it changed and what it broke.** 8–20 rows. This is the spine of the chapter; everything else hangs off it.
 
 ### 3. TOPIC TREE
-The content, organised as **topic → subtopic → content**, numbered (3.1, 3.1.1, …). This is the largest section. For each subtopic write 80–250 words of reasoned prose — not bullet fragments, not definitions alone. Say what it is, why it exists, how it works, and what is contested about it. Rules: at most three levels; every subtopic assignable to one topic; no subtopic may be a bare list of names; where sources disagree, say so in the prose rather than smoothing it over.
+The content, organised as **topic → subtopic → content**, numbered (3.1, 3.1.1, …). This is the largest section. For each subtopic write 80–250 words of reasoned prose — not bullet fragments, not definitions alone. Say what it is, why it exists, how it works, and what is contested about it. At most three levels; every subtopic assignable to one topic; no subtopic may be a bare list of names; where sources disagree, say so in the prose rather than smoothing it over.
 
-### 4. PROVISIONS
+### 4. FACT REGISTER
+The table of section 3.6, **60 rows or more**, covering every subtopic. Number continuously. This is the section a PSC aspirant will actually revise from, so it is judged on completeness and on the date on every row, not on elegance.
+
+### 5. PROVISIONS
 A table, one row per article or section: **Provision (exact number) · The text, quoted · Last amended (year and amendment) · The reason it exists · The leading case.** Quote in full the two or three provisions that carry the doctrine; summarise the rest, but still quote the operative words.
 
-### 5. JUDGMENTS
+### 6. JUDGMENTS
 One dossier per case, in the nine-part form of section 6. Number them J-1, J-2, … so they can be cited later.
 
-### 6. CURRENT AFFAIRS
-Two sub-sections: **6A · 2020 to 2024 (settled)** and **6B · 2024 to today (live)**. Each item: date, what happened, the provision or case involved, and — for 6B — a status of `current`, `superseded` or `withdrawn`.
+### 7. CURRENT AFFAIRS
+Two sub-sections: **7A · 2020 to 2024 (settled)** and **7B · 2024 to today (live)**. Each item: date, what happened, the provision or case involved, and — for 7B — a status of `current`, `superseded` or `withdrawn`.
 
-### 7. MADHYA PRADESH
+### 8. MADHYA PRADESH
 The eight slots of section 5, each filled or marked `No verified material`.
 
-### 8. PYQ
-Every UPSC question on this chapter from **2013 to 2025** — Prelims and Mains — reproduced **verbatim**, with the year, the paper and the marks. Never summarise a question; the phrasing is the point. For Mains questions add a two-line note on what the examiner was testing.
+### 9. PSC DRILL
+Written from the register, in the exact idiom of the papers — not comprehension questions about your own prose.
 
-### 9. DIAGRAMS
+**9A. One-line statements — 40 rows.** Table: **Statement · True or False · Source.** Every statement must be plausible enough to be an option: a wrong number, a swapped authority, a real institution in the wrong article. No statement may be absurd, and no pair may be answerable from the other.
+
+**9B. Matching — 4 sets.** List I of six items against List II of seven (one distractor), with the answer key in the standard form (`A-3, B-5, …`).
+
+**9C. Chronology — 3 sets of five events**, with the correct order given.
+
+**9D. Assertion–Reason — 5 pairs**, using the standard four options (both true and R explains A / both true, R does not explain A / A true, R false / A false, R true), with the answer and one line of reasoning each.
+
+**9E. Madhya Pradesh — 10 questions** drawn from this chapter's MP material, with four options each and the answer.
+
+**9F. Mains — 3 questions** in MPPSC wording (`150 words` / `250 words`), each with a five-point answer skeleton.
+
+### 10. PYQ
+Every UPSC question on this chapter from **2013 to 2025** — Prelims and Mains — reproduced **verbatim**, with the year, the paper and the marks. Never summarise a question; the phrasing is the point. Add **any MPPSC question from 2018 to 2025** you can verify, marking it `MPPSC` and giving the year and paper. For Mains questions add a two-line note on what the examiner was testing.
+
+### 11. DIAGRAMS
 Two to four figures as **SVG code blocks**, following section 9. For each, give the caption and the one sentence a student should remember from it.
 
-### 10. CLAIMS
+### 12. CLAIMS
 The machine-checkable extract of everything above, in the block format of section 10.
 
-### 11. GAPS AND SOURCES
-**GAPS**: what you could not verify, and what access would be needed to verify it. **SOURCES**: every URL or citation you actually opened, with a note on what each was used for. That list is read more carefully than anything else in your answer.
+### 13. GAPS AND SOURCES
+**GAPS**: what you could not verify, and what access would be needed to verify it — including any register category you could not complete. **SOURCES**: every URL or citation you actually opened, with a note on what each was used for. That list is read more carefully than anything else in your answer.
 
 ---
 
@@ -327,9 +378,9 @@ Number continuously: `V-01`, `V-02`; `J-01`, `J-02`; and so on. Never renumber a
 
 ### Length
 
-**4,000–7,000 words**, plus SVG. If your answer is shorter than 3,000 words, one of these has happened: you did not search enough, you summarised instead of explaining, or you skipped the judgments. Say which, rather than padding.
+**6,000–9,000 words**, plus SVG: the fact register alone is 60 rows and the PSC drill is roughly 70 items. If your answer is shorter than 3,000 words, one of these has happened: you did not search enough, you summarised instead of explaining, or you skipped the judgments. Say which, rather than padding.
 
-### The seven ways an answer fails
+### The eight ways an answer fails
 
 1. **Unsourced confidence** — "the Supreme Court has held" with no case and no year. Name the case, or cut the sentence.
 2. **The one-sided case** — the holding without the arguments that produced it. Give the case for both sides.
@@ -338,7 +389,13 @@ Number continuously: `V-01`, `V-02`; `J-01`, `J-02`; and so on. Never renumber a
 5. **The word "recently"** — give the date.
 6. **The table in disguise** — bullets in a box presented as a diagram. Add an arrow, a node or an axis, or make it a table.
 7. **The unexamined "important"** — sentences that assert significance instead of showing it. Delete them.
+8. **The summarised register** — a fact register of forty rows that reads like a table of contents ("Article 14 — equality") instead of particulars ("Article 14 — one word, 'law', and that word is why classification is allowed"). If a row could not become an option, it is not a fact.
 
 ### Final check before you send
+
+- Does the register hold **60 rows or more**, each with a date in `As of`?
+- Is every register category of 3.6 represented — names, numbers, dates, text, composition, jurisdiction, firsts, exceptions, MP?
+- Does the PSC drill contain all six parts (9A–9F), with answer keys, and are the distractors plausible rather than absurd?
+- Is any statement in 9A a paraphrase of another statement in 9A?
 
 Read your draft and ask, of every paragraph: *could someone prove this wrong by opening a source?* If yes — you have named the source. If no — you have written an opinion, and opinions are not wanted here.
