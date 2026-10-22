@@ -1,0 +1,687 @@
+INDIAN POLIY BY M LAXMIKANTH 8TH EDITION    
+160 
+ 
+1. The Supreme Court can issue writs only for the enforcement of fundamental rights whereas a 
+high court can issue writs not only for the enforcement of Fundamental Rights but also for any 
+other purpose. The expression ‘for any other purpose’ refers to the enforcement of an ordinary 
+legal right. Thus, the writ jurisdiction of the Supreme Court, in this respect, is narrower than that 
+of a high court. 
+2. The Supreme Court can issue writs against a person or government throughout the territory of 
+India whereas a high court can issue writs against a person residing or against a government or 
+authority located within its territorial jurisdiction only or outside its territorial jurisdiction only if 
+the cause of action arises within its territorial jurisdiction.15 Thus, the territorial jurisdiction of 
+the Supreme Court for the purpose of issuing writs is wider than that of a high court. 
+3. A remedy under Article 32 is in itself a Fundamental Right and hence, the Supreme Court may 
+not refuse to exercise its writ jurisdiction. On the other hand, a remedy under Article 226 is 
+discretionary and hence, a high court may refuse to exercise its writ jurisdiction. Article 32 does 
+not merely confer power on the Supreme Court as Article 226 does on a high court to issue writs 
+for the enforcement of fundamental rights or other rights as part of its general jurisdiction. The 
+Supreme Court is thus constituted as a defender and guarantor of the fundamental rights. 
+Now, we will proceed to understand the meaning and scope of different kinds of writs mentioned in 
+Articles 32 and 226 of the Constitution: 
+ Habeas Corpus 
+It is a Latin term which literally means ‘to have the body of’. It is an order issued by the court to a person 
+who has detained another person, to produce the body of the latter before it. The court then examines 
+the cause and legality of detention. It would set the detained person free, if the detention is found to be 
+illegal. Thus, this writ is a bulwark of individual liberty against arbitrary detention. 
+The writ of habeas corpus can be issued against both public authorities as well as private individuals. The 
+writ, on the other hand, is not issued where the (a) detention is lawful, ( b) the proceeding is for 
+contempt of a legislature or a court, (c) detention is by a competent court, and (d) detention is outside 
+the jurisdiction of the court. 
+ Mandamus 
+It literally means ‘we command’. It is a command issued by the court to a public official asking him/her to 
+perform his/her official duties that he/she has failed or refused to perform. It can also be issued against 
+any public body, a corporation, an inferior court, a tribunal or government for the same purpose. 
+The writ of mandamus cannot be issued (a) against a private individual or body; (b) to enforce 
+departmental instruction that does not possess statutory force; (c) when the duty is discretionary and 
+not mandatory; (d) to enforce a contractual obligation; and (e) against the president of India or the state 
+governors. 
+ Prohibition 
+
+INDIAN POLIY BY M LAXMIKANTH 8TH EDITION    
+161 
+ 
+Literally, it means ‘to forbid’. It is issued by a higher court to a lower court or tribunal to prevent the 
+latter from exceeding its jurisdiction or usurping a jurisdiction that it does not possess. Thus, 
+unlike mandamus that directs activity, the prohibition directs inactivity. 
+The writ of prohibition can be issued only against judicial and quasi-judicial authorities. It is not available 
+against administrative authorities. 
+ Certiorari 
+In the literal sense, it means ‘to be certified’ or ‘to be informed’. It is issued by a higher court to a lower 
+court or tribunal to quash the order passed by the latter in a case. It is issued on the grounds of excess of 
+jurisdiction or lack of jurisdiction. Thus, like the writ of prohibition, the writ of certiorari is also a 
+jurisdicitonal writ. However, they are issued at different stages of proceedings before a lower court or 
+tribunal. The prohibition is issued before the final order is passed for stopping the further continuance of 
+the proceedings, whereas the certiorari is issued after the final order is passed for quashing the same. 
+Initially, the writ of certiorari could be issued only against judicial and quasi-judicial authorities and not 
+against administrative authorities. However, later the Supreme Court ruled that the certiorari can be 
+issued even against administrative authorities affecting rights of individuals. 
+ Quo-Warranto 
+In the literal sense, it means ‘by what authority or warrant’. It is issued by the court to enquire into the 
+legality of claim of a person to a public office. Hence, it prevents illegal usurpation of public office by a 
+person. 
+This writ can be issued only in case of a substantive public office of a permanent character created by a 
+statute or by the Constitution. It cannot be issued in cases of ministerial office or private office. 
+This writ can be sought by any public minded person and not necessarily by the aggrieved person. 
+ARMED FORCES AND FUNDAMENTAL RIGHTS 
+Article 33 empowers the Parliament to restrict or abrogate the fundamental rights of the members of 
+armed forces, para-military forces, police forces, intelligence agencies and analogous forces. The 
+objective of this provision is to ensure the proper discharge of their duties and the maintenance of 
+discipline among them. 
+The power to make laws under Article 33 is conferred only on Parliament and not on state legislatures. 
+Any such law made by Parliament cannot be challenged in any court on the ground of contravention of 
+any of the fundamental rights. 
+Accordingly, the Parliament has enacted the Army Act (1950), the Navy Act (1950), the Air Force Act 
+(1950), the Police Forces (Restriction of Rights) Act, 1966, the Border Security Force Act and so on. These 
+impose restrictions on their freedom of speech, right to form associations, right to be members of trade 
+unions or political associations, right to communicate with the press, right to attend public meetings or 
+demonstrations, etc. 
+
+INDIAN POLIY BY M LAXMIKANTH 8TH EDITION    
+162 
+ 
+The expression‘members of the armed forces’ also covers such employees of the armed forces as 
+barbers, carpenters, mechanics, cooks, chowkidars, bootmakers, tailors who are non-combatants. 
+A parliamentary law enacted under Article 33 can also exclude the court martial (tribunals established 
+under the military law) from the writ jurisdiction of the Supreme Court and the high courts, so far as the 
+enforcement of Fundamental Rights is concerned. 
+MARTIAL LAW AND FUNDAMENTAL RIGHTS 
+Article 34 provides for the restrictions on fundamental rights while martial law is in force in any area 
+within the territory of India. It empowers the Parliament to indemnify any government servant or any 
+other person for any act done by him/her in connection with the maintenance or restoration of order in 
+any area where martial law was in force. The Parliament can also validate any sentence passed, 
+punishment inflicted, forfeiture ordered or other act done under martial law in such area. 
+The Act of Indemnity made by the Parliament cannot be challenged in any court on the ground of 
+contravention of any of the fundamental rights. 
+The concept of martial law has been borrowed in India from the English common law. However, the 
+expression ‘martial law’ has not been defined anywhere in the Constitution. Literally, it means ‘military 
+rule’. It refers to a situation where civil administration is run by the military authorities according to their 
+own rules and regulations framed outside the ordinary law. It thus implies the suspension of ordinary 
+law and the government by military tribunals. It is different from the military law that is applicable to the 
+armed forces. 
+There is also no specific or express provision in the Constitution that authorises the executive to declare 
+martial law. However, it is implicit in Article 34 under which martial law can be declared in any area 
+within the territory of India. The martial law is imposed under the extraordinary circumstances like war, 
+invasion, insurrection, rebellion, riot or any violent resistance to law. Its justification is to repel force by 
+force for maintaining or restoring order in the society. 
+During the operation of martial law, the military authorities are vested with abnormal powers to take all 
+necessary steps. They impose restrictions and regulations on the rights of the civilians, can punish the 
+civilians and even condemn them to death. 
+Table 8.7 Martial Law vs. National Emergency 
+Martial Law National Emergency 
+1. It affects only Fundamental 
+Rights. 
+1. It affects not only Fundamental Rights but also Centre–state 
+relations, distribution of revenues and legislative powers between 
+centre and states and may extend the tenure of the Parliament. 
+2. It suspends the government 
+and ordinary law courts. 
+2. It continues the government and ordinary law courts. 
+
+INDIAN POLIY BY M LAXMIKANTH 8TH EDITION    
+163 
+ 
+Martial Law National Emergency 
+3. It is imposed to restore the 
+breakdown of law and order 
+due to any reason. 
+3. It can be imposed only on three grounds—war, external 
+aggression or armed rebellion. 
+4. It is imposed in some specific 
+area of the country. 
+4. It is imposed either in the whole country or in any part of it. 
+5. It has no specific provision in 
+the Constitution. It is implicit. 
+5. It has specific and detailed provision in the Constitution. It is 
+explicit. 
+The Supreme Court held that the declaration of martial law does not ipso facto result in the suspension 
+of the writ of habeas corpus. 
+The declaration of a martial law under Article 34 is different from the declaration of a national 
+emergency under Article 352. The differences between the two are summarised in Table 8.7. 
+EFFECTING CERTAIN FUNDAMENTAL RIGHTS 
+Article 35 lays down that the power to make laws, to give effect to certain specified fundamental rights 
+shall vest only in the Parliament and not in the state legislatures. This provision ensures that there is 
+uniformity throughout India with regard to the nature of those fundamental rights and punishment for 
+their infringement. In this direction, Article 35 contains the following provisions: 
+1. The Parliament shall have (and the legislature of a state shall not have) power to make laws with 
+respect to the following matters: 
+1. Prescribing residence as a condition for certain employments or appointments in a state or 
+union territory or local authority or other authority (Article 16). 
+2. Empowering courts other than the Supreme Court and the high courts to issue directions, orders 
+and writs of all kinds for the enforcement of fundamental rights (Article 32). 
+3. Restricting or abrogating the application of Fundamental Rights to members of armed forces, 
+police forces, etc. (Article 33). 
+4. Indemnifying any government servant or any other person for any act done during the operation 
+of martial law in any area (Article 34). 
+2. Parliament shall have (and the legislature of a state shall not have) powers to make laws for 
+prescribing punishment for those acts that are declared to be offences under the fundamental rights. 
+These include the following: 
+1. Untouchability (Article 17). 
+2. Traffic in human beings and forced labour (Article 23). 
+
+INDIAN POLIY BY M LAXMIKANTH 8TH EDITION    
+164 
+ 
+Further, the Parliament shall, after the commencement of the Constitution, make laws for prescribing 
+punishment for the above acts, thus making it obligatory on the part of the Parliament to enact such 
+laws. 
+3. Any law in force at the commencement of the Constitution with respect to any of the matters 
+specified above is to continue in force until altered or repealed or amended by the Parliament. 
+It should be noted that Article 35 extends the competence of the Parliament to make a law on the 
+matters specified above, even though some of those matters may fall within the sphere of the state 
+legislatures (i.e., State List). 
+PRESENT POSITION OF RIGHT TO PROPERTY 
+Originally, the right to property was one of the seven fundamental rights under Part III of the 
+Constitution. It was dealt by Article 19(1)(f) and Article 31. Article 19(1)(f) guaranteed to every citizen 
+the right to acquire, hold and dispose of property. Article 31, on the other hand, guaranteed to every 
+person, whether citizen or non-citizen, right against deprivation of his/her property. It provided that no 
+person shall be deprived of his/her property except by authority of law. It empowered the State to 
+acquire or requisition the property of a person on two conditions: (a) it should be for public purpose, 
+and ( b) it should provide for payment of compensation (amount) to the owner. 
+Since the commencement of the Constitution, the Fundamental Right to Property has been the most 
+controversial. It has caused confrontations between the Supreme Court and the Parliament. It has led to 
+a number of Constitutional amendments, that is, 1st, 4th, 7th, 25th, 39th, 40th and 42nd Amendments. 
+Through these amendments, Articles 31A, 31B and 31C have been added and modified from time to 
+time to nullify the effect of Supreme Court judgements and to protect certain laws from being 
+challenged on the grounds of contravention of Fundamental Rights. Most of the litigation centred 
+around the obligation of the state to pay compensation for acquisition or requisition of private property. 
+Therefore, the 44th Amendment Act of 1978 abolished the right to property as a Fundamental Right by 
+repealing Article 19(1)(f) and Article 31 from Part III. Instead, the Act inserted a new Article 300A in Part 
+XII under the heading ‘Right to Property’. It provides that no person shall be deprived of his/her property 
+except by authority of law. Thus, the right to property still remains a legal right or a constitutional right, 
+though no longer a fundamental right. It is not a part of the basic structure of the Constitution. 
+The right to property as a legal right (as distinct from the Fundamental Rights) has the following 
+implications: 
+1. It can be regulated ie, curtailed, abridged or modified without constitutional amend-ment by an 
+ordinary law of the Parliament. 
+2. It protects private property against executive action but not against legislative action. 
+3. In case of violation, the aggrieved person cannot directly move the Supreme Court under Article 
+32 (right to constitutional remedies including writs) for its enforcement. He/she can move the 
+High Court under Article 226. 
+4. No guaranteed right to compensation in case of acquisition or requisition of the private property 
+by the state. 
+
+INDIAN POLIY BY M LAXMIKANTH 8TH EDITION    
+165 
+ 
+Though the Fundamental Right to Property under Part III has been abolished, the Part III still carries two 
+provisions which provide for the guaranteed right to compensation in case of acquisition or requisition of 
+the private property by the state. These two cases where compensation has to be paid are: 
+1. When the State acquires the property of a minority educational institution (Article 30); and 
+2. When the State acquires the land held by a person under his personal cultivation and the land is 
+within the statutory ceiling limits (Article 31 A). 
+The first provision was added by the 44th Amendment Act (1978), while the second provision was added 
+by the 17th Amendment Act (1964). 
+Further, Articles 31A, 31B and 31C have been retained as exceptions to the fundamental rights. 
+EXCEPTIONS TO FUNDAMENTAL RIGHTS 
+1.  Saving of Laws Providing for Acquisition of Estates, etc. 
+Article 31A16 saves five categories of laws from being challenged and invalidated on the ground of 
+contravention of the fundamental rights conferred by Article 14 (equality before law and equal 
+protection of laws) and Article 19 (protection of six rights in respect of speech, assembly, movement, 
+etc.). They are related to agricultural land reforms, industry and commerce and include the following: 
+1. Acquisition of estates17 and related rights by the State; 
+2. Taking over the management of properties by the State; 
+3. Amalgamation of corporations; 
+4. Extinguishment or modification of rights of directors or shareholders of corporations; and 
+5. Extinguishment or modification of mining leases. 
+Article 31A does not immunise a state law from judicial review unless it has been reserved for the 
+president’s consideration and has received his/her assent. 
+This Article also provides for the payment of compensation at market value when the state acquires the 
+land held by a person under his/her personal cultivation and the land is within the statutory ceiling limit. 
+2.  Validation of Certain Acts and Regulations 
+Article 31B saves the acts and regulations included in the Ninth Schedule18 from being challenged and 
+invalidated on the ground of contravention of any of the fundamental rights. Thus, the scope of Article 
+31B is wider than Article 31A. Article 31B immunises any law included in the Ninth Schedule from all the 
+fundamental rights whether or not the law falls under any of the five categories specified in Article 31A. 
+However, in the Kesavananda Bharati case18a (1973), the Supreme Court rules that the acts and 
+regulations that are included in the Ninth Schedule are open to challenge on the grounds of being 
+violative of the basic structure of the condition. This was later clarified by the court in the Waman 
+Rao case18b (1980) wherein it held that the various acts and regulations includes in the Ninth Schedule 
+after 24 April, 1973 (date of judgement in the Kesavananda Bharati case) are valid only if they do not 
+damage the basic structure of the constitution. 
+
+INDIAN POLIY BY M LAXMIKANTH 8TH EDITION    
+166 
+ 
+Again, in the I.R. Coelho case19 (2007), the Supreme Court reaffirmed the above view. In this case, the 
+court ruled that there could not be any blanket immunity from judicial review of the laws included in the 
+Ninth Schedule. It held that judicial review is a ‘basic feature’ of the constitution and it could not be 
+taken away putting a law under the Ninth Schedule. It said that the laws placed under the Ninth 
+Schedule after 24 April, 1973, are open to challenge in court if they violated fundamental rights 
+guaranteed under Articles 14, 15, 19 and 21 or the basic structure of the constitution. 
+Originally (in 1951), the Ninth Schedule contained only 13 acts and regulations but at present, their 
+number is 282.20 Of these, the acts and regulations of the state legislature deal with land reforms and 
+abolition of the zamindari system and that of the Parliament deal with other matters. 
+3.  Saving of Laws Giving Effect to Certain Directive Principles 
+Article 31C, inserted by the 25th Amendment Act of 1971, contains the following two provisions: 
+1. No law that seeks to implement the socialistic directive principles specified in Article 39(b)21 or 
+(c)22 shall be void on the ground of contravention of the fundamental rights conferred by Article 
+14 (equality before law and equal protection of laws) or Article 19 (protection of six rights in 
+respect of speech, assembly, movement, etc.) 
+2. No law containing a declaration that it is for giving effect to such policy shall be questioned in 
+any court on the ground that it does not give effect to such a policy. 
+In the Kesavananda Bharati case23 (1973), the Supreme Court declared the above (b) provision as 
+unconstitutional and invalid on the ground that judicial review is a basic feature of the Constitution and 
+hence, cannot be taken away. However, the above (a) provision was held to be constitutional and valid. 
+The 42nd Amendment Act (1976) extended the scope of the above (a) provision by including within its 
+protection any law to implement any of the directive principles specified in Part IV of the Constitution 
+and not merely in Article 39 (b) or (c). However, this extention was declared as unconstitutional and 
+invalid by the Supreme Court in the Minerva Mills case24 (1980). 
+Article 31C does not immunise a state law from judicial review unless it has been reserved for the 
+President’s consideration and has received his/her assent. 
+CRITICISM OF FUNDAMENTAL RIGHTS 
+The Fundamental Rights enshrined in Part III of the Constitution have met with a wide and varied 
+criticism. The arguments of the critics are as follows: 
+1.  Excessive Limitations 
+They are subjected to innumerable exceptions, restrictions, qualifications and explanations. Hence, the 
+critics remarked that the Constitution grants Fundamental Rights with one hand and takes them away 
+with the other. Jaspat Roy Kapoor went to the extent of saying that the chapter dealing with the 
+fundamental rights should be renamed as ‘Limitaions on Fundamental Rights’ or ‘fundamental rights and 
+Limitations Thereon’. 
+2.  No Social and Economic Rights 
+
+INDIAN POLIY BY M LAXMIKANTH 8TH EDITION    
+167 
+ 
+The list is not comprehensive as it mainly consists of political rights. It makes no provision for important 
+social and economic rights like right to social security, right to work, right to employment, right to rest 
+and leisure and so on. These rights are made available to the citizens of advanced democratic countries. 
+Also, the socialistic constitutions of erstwhile USSR or China provided for such rights. 
+3.  No Clarity 
+They are stated in a vague, indefinite and ambiguous manner. The various phrases and words used in the 
+chapter like ‘public order’ , ‘minorities’, ‘reasonable restriction’, ‘public interest’ and so on are not clearly 
+defined. The language used to describe them is very complicated and beyond the comprehension of the 
+common man. It is alleged that the Constitution was made by the lawyers for the lawyers. Sir Ivor 
+Jennings called the Constitution of India a ‘paradise for lawyers’. 
+4.  No Permanency 
+They are not sacrosanct or immutable as the Parliament can curtail or abolish them, as for example, the 
+abolition of the fundamental right to property in 1978. Hence, they can become a play tool in the hands 
+of politicians having majority support in the Parliament. The judicially innovated ‘doctrine of basic 
+structure’ is the only limitation on the authority of Parliament to curtail or abolish the fundamental right. 
+5.  Suspension During Emergency 
+The suspension of their enforcement during the operation of National Emergency (except Articles 20 and 
+21) is another blot on the efficacy of these rights. This provision cuts at the roots of democratic system in 
+the country by placing the rights of the millions of innocent people in continuous jeopardy. According to 
+the critics, the Fundamental Rights should be enjoyable in all situations—Emergency or no Emergency. 
+6.  Expensive Remedy 
+The judiciary has been made responsible for defending and protecting these rights against the 
+interference of the legislatures and executives. However, the judicial process is too expensive and 
+hinders the common man from getting his/her rights enforced through the courts. Hence, the critics say 
+that the rights benefit mainly the rich section of the Indian Society. 
+7.  Preventive Detention 
+The critics assert that the provision for preventive detention (Article 22) takes away the spirit and 
+substance of the chapter on fundamental rights. It confers arbitrary powers on the State and negates 
+individual liberty. It justifies the criticism that the Constitution of India deals more with the rights of the 
+State against the individual than with the rights of the individual against the State. Notably, no 
+democratic country in the world has made preventive detention as an integral part of their Constitutions 
+as has been made in India. 
+8.  No Consistent Philosophy 
+According to some critics, the chapter on fundamental rights is not the product of any philosophical 
+principle. Sir Ivor Jennings expressed this view when he said that the Fundamental Rights proclaimed by 
+the Indian Constitution are based on no consistent philosophy.25 The critics say that this creates difficulty 
+for the Supreme Court and the high courts in interpreting the fundamental rights. 
+SIGNIFICANCE OF FUNDAMENTAL RIGHTS 
+
+INDIAN POLIY BY M LAXMIKANTH 8TH EDITION    
+168 
+ 
+In spite of the above criticism and shortcomings, the Fundamental Rights are significant in the following 
+respects: 
+1. They constitute the bedrock of the democratic system in the country. 
+2. They provide necessary conditions for the material and moral protection of man. 
+3. They serve as a formidable bulwark of individual liberty. 
+4. They facilitate the establishment of rule of law in the country. 
+5. They protect the interests of minorities and weaker sections of society. 
+6. They strengthen the secular fabric of the Indian State. 
+7. They check the absoluteness of the authority of the government. 
+8. They lay down the foundation stone of social equality and social justice. 
+9. They ensure the dignity and respect of individuals. 
+10. They facilitate the participation of people in the political and administrative process. 
+RIGHTS OUTSIDE PART III 
+Besides the Fundamental Rights included in Part III, there are certain other rights contained in other 
+parts of the Constitution. These rights are known as constitutional rights or legal rights or non-
+fundamental rights. They are: 
+1. No tax shall be levied or collected except by authority of law (Article 265 in Part XII). 
+2. No person shall be deprived of his/her property save by authority of law (Article 300-A in Part 
+XII). 
+3. Trade, commerce and intercourse throughout the territory of India shall be free (Article 301 in 
+Part XIII). 
+4. The elections to the Lok Sabha and the State Legislative Assembly shall be on the basis of adult 
+suffrage (Article 326 in Part XV). 
+Even though the above rights are equally justiciable, they are different from the Fundamental Rights. In 
+case of violation of a Fundamental Right, the aggrieved person can directly move the Supreme Court for 
+its enforcement under Article 32, which is in itself a fundamental right. But, in case of violation of the 
+above rights, the aggrieved person cannot avail this constitutional remedy. He/she can move the High 
+Court by an ordinary suit or under Article 226 (writ jurisdiction of high court). 
+Table 8.8 Articles Related to Fundamental Rights at a Glance 
+
+INDIAN POLIY BY M LAXMIKANTH 8TH EDITION    
+169 
+ 
+Article 
+No. Subject Matter 
+General 
+12. Definition of State 
+13. Laws inconsistent with or in derogation of the Fundamental Rights 
+Right to Equality 
+14. Equality before law 
+15. Prohibition of discrimination on grounds of religion, race, caste, sex or place of birth 
+16. Equality of opportunity in matters of public employment 
+17. Abolition of untouchability 
+18. Abolition of titles 
+Right to Freedom 
+19. Protection of certain rights regarding freedom of speech, etc. 
+20. Protection in respect of conviction for offences 
+21. Protection of life and personal liberty 
+21A. Right to education 
+22. Protection against arrest and detention in certain cases 
+Right against Exploitation 
+
+INDIAN POLIY BY M LAXMIKANTH 8TH EDITION    
+170 
+ 
+Article 
+No. Subject Matter 
+23. Prohibition of traffic in human beings and forced labour 
+24. Prohibition of employment of children in factories, etc. 
+Right to Freedom of Religion 
+25. Freedom of conscience and free profession, practice and propagation of religion 
+26. Freedom to manage religious affairs 
+27. Freedom as to payment of taxes for promotion of any particular religion 
+28. Freedom as to attendance at religious instruction or religious worship in certain 
+educational institutions. 
+Cultural and Educational Rights 
+29. Protection of interests of minorities 
+30. Right of minorities to establish and administer educational institutions 
+Right to Property (Repealed) 
+31. Compulsory acquisition of property—(Repealed) 
+Saving of Certain Laws 
+31A. Saving of laws providing for acquisition of estates, etc. 
+31B. Validation of certain Acts and Regulations 
+31C. Saving of laws giving effect to certain directive principles 
+
+INDIAN POLIY BY M LAXMIKANTH 8TH EDITION    
+171 
+ 
+Article 
+No. Subject Matter 
+31D. Saving of laws in respect of anti-national activities—(Repealed) 
+Right to Constitutional Remedies 
+32. Remedies for enforcement of rights conferred by this part 
+32A. Constitutional validity of State laws not to be considered in proceedings under Article 
+32—(Repealed) 
+33. Power of Parliament to modify the rights conferred by this part in their application to 
+forces, etc. 
+34. Restriction on rights conferred by this part while martial law is in force in any area 
+35. Legislation to give effect to the provisions of this part 
+1‘Magna Carta’ is the Charter of Rights issued by King John of England in 1215 under pressure from the 
+barons. This is the first written document relating to the Fundamental Rights of citizens. 
+2Kesavananda Bharati vs. State of Kerala (1973). 
+3Dicey observe: “No man is above the law, but every man, whatever be his rank or condition, is subject 
+to the ordinary law of the realm and amenable to the jurisdiction of the ordinary tribunals. Every official 
+from the Prime Minister down to a constable or a collector of taxes, is under the same responsibility for 
+every act done without legal justification as any other citizen”. (A.V. Dicey, Introduction to the Study of 
+the Law of the Constitution, Macmillan, 1931 Edition pp. 183–191). 
+4This provision was added by the First Amendment Act of 1951. 
+5By virtue of Article 371D inserted by the 32nd Amendment Act of 1973. 
+5aArticle 371D has been extended to the state of Telangana by the Andhra Pradesh Reorganisation Act, 
+2014. 
+6The first Backward Classes Commission was appointed in 1953 under the chairmanship of Kaka Kalelkar. 
+It submitted its report in 1955. 
+7In 1963, the Supreme Court ruled that more than 50% reservation of jobs in a single year would be 
+unconstitutional. 
+8Indra Sawhney vs. Union of India (1992). 
+
+INDIAN POLIY BY M LAXMIKANTH 8TH EDITION    
+172 
+ 
+9The Tamil Nadu Backward Classes, Scheduled Castes and Scheduled Tribes (Reservation of seats in 
+educational institutions and of appointments or posts in the services under the state) Act, 1993. 
+9aPeople’s Union for Democratic Rights vs. Union of India (1982). 
+10Balaji Raghavan vs. Union of India (1995). 
+10aThe provision for “co-operative societies” was made by the 97th Constitutional Amendment Act of 
+2011. 
+10bIbid. 
+10cAnuradha Bhasin vs. Union of India (2020). 
+11A K Gopalan vs. State of Madras (1950). 
+12Maneka Gandhi vs. Union of India (1978). 
+12aUnni Krishnan vs. State of Andhra Pradesh (1993). 
+12bMohini Jain vs. State of Karnataka (1992). 
+13Originally known as the Suppression of Immoral Traffic in Women and Girls Act, 1956. 
+14In this clause, the reference to Hindus shall be construed as including a reference to persons professing 
+the Sikh, Jaina and Buddhist religion and the reference to Hindu religious institutions shall be construed 
+accordingly (Article 25). 
+14aSecretary of the Malankara Syrian Catholic College vs. T. Jose (2006). 
+15The second provision was added by the 15th Constitutional Amendment Act of 1963. 
+16Added by the 1st Constitutional Amendment Act of 1951 and amended by the 4th, 17th and 44th 
+Amendments. 
+17The expression ‘estate’ includes any jagir, inam, muafi or other similar grant, any janmam right in Tamil 
+Nadu and Kerala and any land held for agricultural purposes. 
+18Article 31B along with the Ninth Schedule was added by the 1st Constitutional Amendment Act of 
+1951. 
+18aKesavananda Bharati vs. State of Kerala (1973). 
+18bWaman Rao vs. Union of India (1980). 
+19I.R. Coelho vs. State of Tamil Nadu (2007). 
+20Though the last entry is numbered 284, the actual total number is 282. This is because, the three 
+entries (87, 92 and 130) have been deleted and one entry is numbered as 257A. 
+21Article 39 (b) says—The State shall direct its policy towards securing that the ownership and control of 
+the material resources of the community are so distributed as best to subserve the common good. 
+
+INDIAN POLIY BY M LAXMIKANTH 8TH EDITION    
+173 
+ 
+22Article 39 (c) says—The state shall direct its policy towards securing that the operation of the economic 
+system does not result in the concentration of wealth and means of production to the common 
+detriment. 
+23Kesavananda Bharati vs. State of Kerala (1973). 
+24Minerva Mills vs. Union of India (1980). 
+25Sir Ivor Jennings wrote: ‘A thread of nineteenth century liberalism runs through it; there are 
+consequences of the political problems of Britain in it; there are relics of the bitter experience in 
+opposition to British rule; and there is evidence of a desire to reform some of the social institutions which 
+time and circumstances have developed in India. The result is a series of complex formulae, in twenty-
+four articles, some of them lengthy, which must become the basis of a vast and complicated case law’. 
+  
+
+INDIAN POLIY BY M LAXMIKANTH 8TH EDITION    
+174 
+ 
+CHAPTER 9 Directive Principles of State Policy 
+The Directive Principles of State Policy are enumerated in Part IV of the Constitution from Articles 36 to 
+511. The framers of the Constitution borrowed this idea from the Irish Constitution of 1937, which had 
+copied it from the Spanish Constitution. Dr. B.R. Ambedkar described these principles as ‘novel features’ 
+of the Indian Constitution. The Directive Principles along with the Fundamental Rights contain the 
+philosophy of the Constitution and is the soul of the Constitution. Granville Austin has described the 
+Directive Principles and the Fundamental Rights as the ‘Conscience of the Constitution’2. 
+FEATURES OF THE DIRECTIVE PRINCIPLES 
+1. The phrase ‘Directive Principles of State Policy’ denotes the ideals that the State should keep in 
+mind while formulating policies and enacting laws. These are the constitutional instructions or 
+recommendations to the State in legislative, executive and administrative matters. According to 
+Article 36, the term ‘State’ in Part IV has the same meaning as in Part III dealing with 
+Fundamental Rights. Therefore, it includes the legislative and executive organs of the central and 
+state governments, all local authorities and all other public authorities in the country. 
+2. The Directive Principles resemble the ‘Instrument of Instructions’ enumerated in the 
+Government of India Act of 1935. In the words of Dr. B.R. Ambedkar, ‘the Directive Principles are 
+like the instrument of instructions, which were issued to the Governor-General and to the 
+Governors of the colonies of India by the British Government under the Government of India Act 
+of 1935. What is called Directive Principles is merely another name for the instrument of 
+instructions. The only difference is that they are instructions to the legislature and the executive’. 
+3. The Directive Principles constitute a very comprehensive economic, social and political 
+programme for a modern democratic State. They aim at realising the high ideals of justice, 
+liberty, equality and fraternity as outlined in the Preamble to the Constitution. They embody the 
+concept of a ‘welfare state’ and not that of a ‘police state’, which existed during the colonial era3. 
+In brief, they seek to establish economic and social democracy in the country. 
+4. The Directive Principles are non- justiciable in nature, that is, they are not legally enforceable by 
+the courts for their violation. Therefore, the government (Central, state and local) cannot be 
+compelled to implement them. Nevertheless, the Constitution (Article 37) itself says that these 
+principles are fundamental in the governance of the country and it shall be the duty of the State 
+to apply these principles in making laws. 
+5. The Directive Principles, though non-justiciable in nature, help the courts in examining and 
+determining the constitutional validity of a law. The Supreme Court has ruled many a times that 
+in determining the constitutionality of any law, if a court finds that the law in question seeks to 
+give effect to a Directive Principle, it may consider such law to be ‘reasonable’ in relation to 
+Article 14 (equality before law) or Article 19 (six freedoms) and thus save such law from 
+unconstitutionality. 
+CLASSIFICATION OF THE DIRECTIVE PRINCIPLES 
+The Constitution does not contain any classification of Directive Principles. However, on the basis of their 
+content and direction, they can be classified into three broad categories, viz, socialistic, Gandhian and 
+liberal–intellectual. 
+
+INDIAN POLIY BY M LAXMIKANTH 8TH EDITION    
+175 
+ 
+ Socialistic Principles 
+These principles reflect the ideology of socialism. They lay down the framework of a democratic socialist 
+state, aim at providing social and economic justice, and set the path towards welfare state. They direct 
+the state: 
+1. To promote the welfare of the people by securing a social order permeated by justice—social, 
+economic and political—and to minimise inequalities in income, status, facilities and 
+opportunities4 (Article 38). 
+2. To secure (a) the right to adequate means of livelihood for all citizens; (b) the equitable 
+distribution of material resources of the community for the common good; (c) prevention of 
+concentration of wealth and means of production; (d) equal pay for equal work for men and 
+women; (e) preservation of the health and strength of workers and children against forcible 
+abuse; and(f) opportunities for healthy development of children and protection of childhood and 
+youth against exploitation and against moral and material abandonment5 (Article 39). 
+3. To promote equal justice and to provide free legal aid to the poor6 (Article 39A). 
+4. To secure the right to work, to education and to public assistance in cases of unemployment, old 
+age, sickness and disablement (Article 41). 
+5. To make provision for just and humane conditions of work and maternity relief (Article 42). 
+6. To secure a living wage7, a decent standard of life and social and cultural opportunities for all 
+workers (Article 43). 
+7. To take steps to secure the participation of workers in the management of industries8 (Article 
+43A). 
+8. To raise the level of nutrition and the standard of living of people and to improve public health 
+(Article 47). 
+ Gandhian Principles 
+These principles are based on Gandhian ideology. They represent the programme of reconstruction 
+enunciated by Gandhi during the national movement. In order to fulfil the dreams of Gandhi, some of his 
+ideas were included as Directive Principles. They require the State: 
+1. To organise village panchayats and endow them with necessary powers and authority to enable 
+them to function as units of self-government (Article 40). 
+2. To promote cottage industries on an individual or co-operation basis in rural areas (Article 43). 
+3. To promote voluntary formation, autonomous functioning, democratic control and professional 
+management of co-operative societies8a (Article 43B). 
+4. To promote the educational and economic interests of SCs, STs, and other weaker sections of the 
+society and to protect them from social injustice and exploitation (Article 46). 
+
+INDIAN POLIY BY M LAXMIKANTH 8TH EDITION    
+176 
+ 
+5. To prohibit the consumption of intoxicating drinks and drugs which are injurious to health 
+(Article 47). 
+6. To prohibit the slaughter of cows, calves and other milch and draught cattle and to improve their 
+breeds (Article 48). 
+ Liberal–Intellectual Principles 
+The principles included in this category represent the ideology of liberalism. They direct the state: 
+1. To secure for all citizens a uniform civil code throughout the country (Article 44). 
+2. To provide early childhood care and education for all children until they complete the age of six 
+years9 (Article 45). 
+3. To organise agriculture and animal husbandry on modern and scientific lines (Article 48). 
+4. To protect and improve the environ ment and to safeguard forests and wild life10 (Article 48A). 
+5. To protect monuments, places and objects of artistic or historic interest which are declared to be 
+of national importance (Article 49). 
+6. To separate the judiciary from the executive in the public services of the State (Article 50). 
+7. To promote international peace and security and maintain just and honourable relations 
+between nations; to foster respect for international law and treaty obligations, and to encourage 
+settlement of international disputes by arbitration (Article 51). 
+NEW DIRECTIVE PRINCIPLES 
+The 42nd Amendment Act of 1976 added four new Directive Principles to the original list. They require 
+the State: 
+1. To secure opportunities for healthy development of children (Article 39). 
+2. To promote equal justice and to provide free legal aid to the poor (Article 39A). 
+3. To take steps to secure the participation of workers in the management of industries (Article 
+43A). 
+4. To protect and improve the environment and to safeguard forests and wild life (Article 48A). 
+The 44th Amendment Act of 1978 added one more Directive Principle, which requires the State to 
+minimise inequalities in income, status, facilities and opportunities (Article 38). 
+The 86th Amendment Act of 2002 changed the subject-matter of Article 45 and made elementary 
+education a fundamental right under Article 21A. The amended directive requires the State to provide 
+early childhood care and education for all children until they complete the age of six years. 
+
+INDIAN POLIY BY M LAXMIKANTH 8TH EDITION    
+177 
+ 
+The 97th Amendment Act of 2011 added a new Directive Principle relating to co-operative societies. It 
+requires the state to promote voluntary formation, autonomous functioning, democratic control and 
+professional management of co-operative societies (Article 43B). 
+SANCTION BEHIND DIRECTIVE PRINCIPLES 
+Sir B.N. Rau, the Constitutional Advisor to the Constituent Assembly, recommended that the rights of an 
+individual should be divided into two categories—justiciable and non- justiciable, which was accepted by 
+the Drafting Committee. Consequently, the Fundamental Rights, which are justiciable in nature, are 
+incorporated in Part III and the Directive Principles, which are non-justiciable in nature, are incorporated 
+in Part IV of the Constitution. The specific differences between the two are summarised in Table 9.1. 
+Though the Directive Principles are non-justiciable, the Constitution (Article 37) makes it clear that ‘these 
+principles are fundamental in the governance of the country and it shall be the duty of the state to apply 
+these principles in making laws’. Thus, they impose a moral obligation on the state authorities for their 
+application, but the real force behind them is political, that is, public opinion. As observed by Alladi 
+Krishna Swamy Ayyar, ‘no ministry responsible to the people can afford light-heartedly to ignore the 
+provisions in Part IV of the Constitution’. Similarly, Dr. B.R. Ambedkar said in the Constituent Assembly 
+that ‘a government which rests on popular vote can hardly ignore the Directive Principles while shaping 
+its policy. If any government ignores them, it will certainly have to answer for that before the electorate 
+at the election time’11. 
+The framers of the Constitution made the Directive Principles non-justiciable and legally non-enforceable 
+because: 
+1. The country did not possess sufficient financial resources to implement them. 
+2. The presence of vast diversity and backwardness in the country would stand in the way of their 
+implementation. 
+3. The newly born independent Indian State with its many preoccupations might be crushed under 
+the burden unless it was free to decide the order, the time, the place and the mode of fulfilling 
+them. 
+Table 9.1 Distinction Between Fundamental Rights and Directive Principles 
+Fundamental Rights Directive Principles 
+1. These are negative as they prohibit 
+the State from doing certain things. 
+1. These are positive as they require the State to do certain 
+things. 
+2. These are justiciable, that is, they 
+are legally enforceable by the courts 
+in case of their violation. 
+2. These are non-justiciable, that is, they are not legally 
+enforceable by the courts for their violation. 
+
+INDIAN POLIY BY M LAXMIKANTH 8TH EDITION    
+178 
+ 
+Fundamental Rights Directive Principles 
+3. They aim at establishing political 
+democracy in the country. 
+3. They aim at establishing social and economic democracy in 
+the country. 
+4. These have legal sanctions. 4. These have moral and political sanctions. 
+5. They promote the welfare of the 
+individual. Hence, they are personal 
+and individualistic. 
+5. They promote the welfare of the community. Hence, they 
+are societarian and socialistic. 
+6. They do not require any legislation 
+for their implementation. They are 
+automatically enforced. 
+6. They require legislation for their implementation. They are 
+not automatically enforced. 
+7. The courts are bound to declare a 
+law violative of any of the 
+Fundamental Rights as 
+unconstitutional and invalid. 
+7. The courts cannot declare a law violative of any of the 
+Directive Principles as unconstitutional and invalid. However, 
+they can uphold the validity of a law on the ground that it 
+was enacted to give effect to a directive. 
+‘The Constitution makers, therefore, taking a pragmatic view, refrained from giving teeth to these 
+principles. They believed more in an awakened public opinion rather than in court procedures as the 
+ultimate sanction for the fulfilment of these principles’12. 
+CRITICISM OF THE DIRECTIVE PRINCIPLES 
+The Directive Principles of State Policy have been criticised by some members of the Constituent 
+Assembly as well as other constitutional and political experts on the following grounds: 
+1.  No Legal Force 
+The Directives have been criticised mainly because of their non-justiciable character. While K.T. Shah 
+dubbed them as ‘pious superfluities’ and compared them with ‘a cheque on a bank, payable only when 
+the resources of the bank permit’13, Nasiruddin contended that these principles are ‘no better than the 
+new year’s resolutions, which are broken on the second of January’. Even as T.T. Krishnamachari 
+described the Directives as ‘a veritable dustbin of sentiments’, K C wheare called them as a ‘manifesto of 
+aims and aspirations’ and opined that they serve as mere ‘moral homily’, and Sir Ivor Jennings thought 
+they are only as ‘pious aspirations’. 
+2.  Illogically Arranged 
+Critics opine that the Directives are not arranged in a logical manner based on a consistent philosophy. 
+According to N Srinivasan, ‘the Directives are neither properly classified nor logically arranged. The 
+declaration mixes up relatively unimportant issues with the most vital economic and social questions. It 
+combines rather incongruously the modern with the old and provisions suggested by the reason and

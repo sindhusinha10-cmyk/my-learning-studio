@@ -39,7 +39,7 @@ Every chapter follows the same nine-part spine, so the reader always knows what 
 
 ### Sources
 
-**Start here:** [`MASTER-PLAN.md`](MASTER-PLAN.md) — the production line, the twelve-block chapter, the current-affairs windows, the Madhya Pradesh panel, and the schedule.
+**Start here:** [`REBUILD-PLAN.md`](REBUILD-PLAN.md) — what is wrong, measured, and how each chapter is rebuilt. Then [`MASTER-PLAN.md`](MASTER-PLAN.md) — the production line, the twelve-block chapter, the current-affairs windows, the Madhya Pradesh panel, and the schedule.
 
 Source hierarchy, page index and extraction tooling: **[`resource/README.md`](resource/README.md)** and [`resource/laxmikanth-index.md`](resource/laxmikanth-index.md). The reference shelf (Laxmikanth 8th ed., Vision IAS, J.N. Pandey, PMF IAS and others) lives in `resource/`; pull any page with `python3 tools/pull_source.py laxmikanth --pages 113-125`.
 

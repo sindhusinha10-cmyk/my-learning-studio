@@ -1,0 +1,96 @@
+#!/usr/bin/env python3
+"""Check every SVG in the course against the figure contract.
+
+A figure has to *show a relation*. A panel of sentences with a border is not a
+figure, however good it looks, and five rounds of hand-drawing produced 76 of
+them. This script measures each inline <svg> and fails the ones that break a
+rule.
+
+    python3 tools/figcheck.py            # report, exit 0
+    python3 tools/figcheck.py --strict   # exit 1 if anything fails
+
+The rules, in the order the report shows them:
+  structure   at least one arrow, axis or node link — otherwise it is a panel
+  prose       no more than 22 text nodes; a figure is not a paragraph
+  aria        role="img" and an aria-label that states the relation
+  portable    no <style>, CSS var(), <br>, &nbsp;, <image>, <foreignObject>
+  legible     no font-size below 11px
+  room        at least 14px of space below the lowest text baseline
+"""
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+POL = os.path.join(HERE, '..', 'polity')
+SVG = re.compile(r'<svg\b.*?</svg>', re.S)
+
+
+def lowest_baseline(svg):
+    ys = [float(y) for y in re.findall(r'<text[^>]*\by="([\d.]+)"', svg)]
+    return max(ys) if ys else 0
+
+
+def viewbox_h(svg):
+    m = re.search(r'viewBox="\s*0\s+0\s+[\d.]+\s+([\d.]+)"', svg)
+    return float(m.group(1)) if m else 0
+
+
+def check(svg):
+    bad = []
+    structural = ('marker-end' in svg or 'marker-start' in svg
+                  or '<polygon' in svg)
+    if not structural:
+        bad.append('no arrow or decision shape')
+    n_text = len(re.findall(r'<text\b', svg))
+    if n_text > 22:
+        bad.append(f'{n_text} text nodes (panel, not figure)')
+    if 'role="img"' not in svg:
+        bad.append('no role="img"')
+    m = re.search(r'aria-label="([^"]*)"', svg)
+    if not m or len(m.group(1)) < 40:
+        bad.append('aria-label missing or does not state the relation')
+    for tok, why in (('<style', 'has <style>'), ('var(--', 'uses CSS var()'),
+                     ('<br', 'has <br>'), ('&nbsp;', 'has &nbsp;'),
+                     ('<image', 'has <image>'), ('<foreignObject', 'has foreignObject')):
+        if tok in svg:
+            bad.append(why)
+    sizes = [float(s) for s in re.findall(r'font-size="([\d.]+)', svg)]
+    if sizes and min(sizes) < 11:
+        bad.append(f'smallest font {min(sizes):g}px')
+    h = viewbox_h(svg)
+    if h and h - lowest_baseline(svg) < 14:
+        bad.append('less than 14px below the last line')
+    return bad
+
+
+def main(argv):
+    strict = '--strict' in argv
+    total = fail = 0
+    rows = []
+    for f in sorted(os.listdir(POL)):
+        if not f.endswith('.html'):
+            continue
+        html = open(os.path.join(POL, f), encoding='utf-8').read()
+        svgs = SVG.findall(html)
+        f_bad = []
+        for i, svg in enumerate(svgs, 1):
+            total += 1
+            probs = check(svg)
+            if probs:
+                fail += 1
+                f_bad.append((i, probs))
+        rows.append((f, len(svgs), f_bad))
+    for f, n, bad in rows:
+        if not bad:
+            continue
+        print(f'\n{f}  — {len(bad)} of {n} figures fail')
+        for i, probs in bad:
+            print(f'  fig {i}: ' + '; '.join(probs))
+    print(f'\n{total} figures · {fail} fail · {total - fail} pass')
+    if strict and fail:
+        raise SystemExit(1)
+
+
+if __name__ == '__main__':
+    main(sys.argv[1:])

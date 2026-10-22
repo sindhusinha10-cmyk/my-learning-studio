@@ -11,6 +11,8 @@ Everything the notes are built from, in one place. Two rules:
 |---|---|
 | The page number for any Laxmikanth chapter | [`laxmikanth-index.md`](laxmikanth-index.md) |
 | To pull the text of those pages | `python3 tools/pull_source.py laxmikanth --pages 113-125` |
+| The extracted text, already pulled per chapter | `polity/corpus/NN-laxmikanth.txt` (`python3 tools/corpus.py`) |
+| What we still have not covered | [`../COVERAGE.md`](../COVERAGE.md) (`python3 tools/coverage.py`) |
 | The Mains register — how a question is phrased, how an answer is canvassed | [`mains365-2025/`](mains365-2025/) |
 | The writing contract | [`../TEACHING-SYSTEM.md`](../TEACHING-SYSTEM.md) |
 | The roadmap and the audit | [`../MASTER-PLAN.md`](../MASTER-PLAN.md) |

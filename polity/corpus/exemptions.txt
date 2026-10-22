@@ -1,0 +1,7 @@
+# Things the source names that a chapter deliberately does not.
+#
+# One line per item:  <item> | <chapter> | <reason>
+# Anything not listed here shows up in polity/COVERAGE.md as a gap.
+#
+# Example:
+# Mandal Commission | 08 | belongs to Ch 26, where reservation policy is treated

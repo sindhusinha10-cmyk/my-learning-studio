@@ -1,0 +1,162 @@
+#!/usr/bin/env python3
+"""Measure what a chapter actually covers against the source text it claims.
+
+For every chapter: read `polity/corpus/NN-laxmikanth.txt`, pull out the things
+that are countable — Article numbers, case names, Acts, institutions, years —
+and check which of them appear nowhere in the chapter's HTML. Write the result
+to `polity/COVERAGE.md` and print a summary.
+
+    python3 tools/coverage.py            # all chapters
+    python3 tools/coverage.py 08 13      # selected
+
+The point is not that every year must appear. The point is that the list is
+*honest and finite*: whatever is missing is either added to the chapter or
+listed in `polity/corpus/exemptions.txt` with a reason.
+"""
+import os
+import re
+import sys
+import unicodedata
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.join(HERE, '..')
+POL = os.path.join(ROOT, 'polity')
+CORP = os.path.join(POL, 'corpus')
+
+_W = r"(?:[A-Z][A-Za-z.&']*|of|the|and|In|re)"
+CASE = re.compile(r'\b(' + _W + r'(?:\s+' + _W + r'){0,3})\s+(?:v\.|vs\.?)\s+'
+                  r'(' + _W + r'(?:\s+' + _W + r'){0,3})')
+# Laxmikanth mostly names a case by the party and the word "case": "the Gopalan case".
+CASE2 = re.compile(r"\b([A-Z][A-Za-z.']*(?:\s+(?:[A-Z][A-Za-z.']*|of|and)){0,3})\s+case\b")
+ART = re.compile(r'\bArt(?:icle)?\.?\s*(\d{1,3}[A-Z]?)\b')
+YEAR = re.compile(r'\b(19[5-9]\d|20[0-2]\d)\b')
+BODY = re.compile(r'\b((?:[A-Z][a-z]+\s){1,3}(?:Commission|Committee|Council|Tribunal|'
+                  r'Board|Authority|Court|Assembly|Aayog|Scheme|Mission|Act))\b')
+
+
+GENERIC = {'act', 'amendment act', 'constitutional amendment act', 'national commission',
+           'state legislative assembly', 'state legislative council', 'people act',
+           'principal act', 'this act', 'indian mission', 'the indian mission',
+           'national commission', 'education act', 'children act', 'citizenship act'}
+
+
+GENERIC_CASE = {'landmark', 'same', 'above', 'present', 'particular', 'instant', 'each',
+               'the', 'this', 'a', 'an', 'that', 'such', 'any', 'every', 'one', 'main',
+               'first', 'second', 'third', 'said', 'aforesaid'}
+
+
+def norm(s):
+    s = unicodedata.normalize('NFKD', s)
+    s = s.replace('’', "'").replace('–', '-').replace('—', '-')
+    return re.sub(r'\s+', ' ', s).strip().lower()
+
+
+def entities(text):
+    out = {'article': set(), 'case': set(), 'act': set(), 'year': set()}
+    for a in ART.findall(text):
+        out['article'].add(a)
+    for m in CASE.finditer(text):
+        out['case'].add(f'{m.group(1)} v {m.group(2)}')
+    for m in CASE2.finditer(text):
+        name = re.sub(r'^(The|This|That|A|An)\s+', '', m.group(1)).strip()
+        if name and name.lower() not in GENERIC_CASE:
+            out['case'].add(name)
+    for b in BODY.findall(text):
+        b = re.sub(r'^(The|This|Principal)\s+', '', b).strip()
+        if b.lower() in GENERIC:
+            continue
+        out['act'].add(b)
+    for y in YEAR.findall(text):
+        out['year'].add(y)
+    return out
+
+
+def chapter_html(key):
+    """All HTML pages belonging to a chapter (08 -> 08a, 08b, 08c)."""
+    pats = [key + s for s in 'abc'] if key == '08' else [key]
+    hits = []
+    for p in pats:
+        g = sorted(f for f in os.listdir(POL)
+                   if f.startswith(p + '-') and f.endswith('.html'))
+        hits.extend(g)
+    return [open(os.path.join(POL, f), encoding='utf-8').read() for f in hits]
+
+
+def exemptions():
+    path = os.path.join(CORP, 'exemptions.txt')
+    if not os.path.exists(path):
+        return set()
+    return {norm(l.split('|')[0]) for l in open(path, encoding='utf-8')
+            if l.strip() and not l.startswith('#')}
+
+
+def main(argv):
+    only = [a for a in argv if not a.startswith('-')]
+    ex = exemptions()
+    rows, detail = [], []
+    for f in sorted(os.listdir(CORP)):
+        if not f.endswith('-laxmikanth.txt'):
+            continue
+        key = f.split('-')[0]
+        if only and key not in only:
+            continue
+        src = open(os.path.join(CORP, f), encoding='utf-8').read()
+        pages = chapter_html(key)
+        if not pages:
+            print(f'{key}: no html')
+            continue
+        ours_raw = ' '.join(pages)
+        ours = norm(ours_raw)
+        se = entities(src)
+        missing = {}
+        for kind in ('article', 'case', 'act', 'year'):
+            miss = sorted(e for e in se[kind]
+                          if norm(e) not in ours and norm(e) not in ex)
+            missing[kind] = miss
+        sw, ow = len(src.split()), len(ours_raw.split())
+        rows.append((key, sw, ow, len(se['article']), len(missing['article']),
+                     len(se['case']), len(missing['case']),
+                     len(se['act']), len(missing['act'])))
+        detail.append((key, missing))
+
+    out = ['# Coverage ledger — source text vs what the chapter says', '',
+           'Generated by `python3 tools/coverage.py`. Regenerate; do not edit.', '',
+           '**Coverage** is the share of the source\'s named things — Articles, cases,',
+           'Acts and institutions — that occur somewhere in the chapter. It is a floor,',
+           'not a grade: a chapter can name everything and explain nothing. But a chapter',
+           'that names 40% of them cannot be complete, and this is the only way to know.',
+           '',
+           '| Ch | Source words | Our words | Density | Articles | Cases | Acts/bodies |',
+           '|---|---:|---:|---:|---|---|---|',
+           ]
+    for k, sw, ow, sa, ma, sc, mc, sb, mb in rows:
+        dens = f'{ow / sw:.2f}' if sw else '—'
+        out.append(f'| {k} | {sw:,} | {ow:,} | {dens} | {sa - ma}/{sa} | {sc - mc}/{sc} | {sb - mb}/{sb} |')
+    out.append('')
+    out.append('**Density** is our words per source word. Under 0.30 the chapter is a')
+    out.append('summary of a summary; the contract target is **0.30–0.45** — shorter than')
+    out.append('the book because the book repeats itself for a print reader, denser because')
+    out.append('every line has to earn its place.')
+    out.append('')
+    for k, missing in detail:
+        if not any(missing.values()):
+            continue
+        out.append(f'## {k} — not in the chapter')
+        out.append('')
+        for kind, label in (('article', 'Articles'), ('case', 'Cases'),
+                            ('act', 'Acts and bodies'), ('year', 'Years')):
+            if missing[kind]:
+                out.append(f'**{label}** ({len(missing[kind])}): ' + ', '.join(missing[kind]))
+                out.append('')
+    open(os.path.join(POL, 'COVERAGE.md'), 'w', encoding='utf-8').write('\n'.join(out))
+
+    tot_a = sum(r[3] - r[4] for r in rows)
+    all_a = sum(r[3] for r in rows)
+    tot_c = sum(r[5] - r[6] for r in rows)
+    all_c = sum(r[5] for r in rows)
+    print(f'{len(rows)} chapters · Articles named {tot_a}/{all_a} · cases named {tot_c}/{all_c}')
+    print('wrote polity/COVERAGE.md')
+
+
+if __name__ == '__main__':
+    main(sys.argv[1:])

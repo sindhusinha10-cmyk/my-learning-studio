@@ -1,5 +1,7 @@
 # Master plan — the whole course, and how it gets built
 
+**Status:** active. The build method and the definition of finished have moved to [`REBUILD-PLAN.md`](REBUILD-PLAN.md); this document still owns the stage model, the block contract and the schedule.
+
 **Status:** active. This is the only planning document; the earlier plan it replaced has been folded into §2.
 **Reads with:** `TEACHING-SYSTEM.md` (the writing contract) · `WORK-ORDER.md` (what each chapter is missing) · `resource/README.md` (sources) · `resource/laxmikanth-index.md` (page numbers) · `CURRENT-AFFAIRS-REGISTER.md` (the rolling timeline).
 

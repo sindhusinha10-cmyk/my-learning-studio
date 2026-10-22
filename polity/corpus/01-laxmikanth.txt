@@ -1,0 +1,252 @@
+1
+2
+3
+4
+Published by McGraw Hill Education (India) Private Limited 
+Registered Office: Anjana Complex No: 5/90 A, Butt Road, St. Thomas Mount, Chennai 600 016 Indian Polity, 8e
+Copyright © 2026 by McGraw Hill Education (India) Private Limited. 
+This book is protected under copyright law. Any unauthorized copying, reproduction, distribution, adaptation, 
+conversion, transmission, storage or use of this publication or any part or extract of it, through any means or any 
+medium, including electronic, mechanical, photocopied, recorded, or otherwise, whether for any direct/indirect 
+commercial gain or not, and without the prior written consent of the publisher, is explicitly prohibited and will result 
+in severe legal consequences. Such restrictions apply to social media channels/groups, YouTube videos, audiobooks, 
+AI applications, and any other means of copying, reproducing, distributing, adapting, converting, transmitting, storing 
+the content of this book, using current or future technologies.
+This edition can be exported from India only by the publisher, McGraw Hill Education 
+(India) Private Limited 
+Print Edition:
+ISBN-13: 978-93-6444-767-6 ISBN-10: 93-6444-
+767-0 
+E-Book Edition:
+ISBN-13: 978-93-6444-471-2 
+ISBN-10: 93-6444-471-X 
+1 2 3 4 5 6 7 8 9  7101558  29 28 27 26 25
+Printed and bound in India. 
+Information contained in this work has been obtained by McGraw Hill Education (India), from sources 
+believed to be reliable. However, neither McGraw Hill Education (India) nor its authors guarantee the 
+accuracy or completeness of any information published herein, and neither McGraw Hill Education 
+(India) nor its authors shall be responsible for any errors, omissions, or damages arising out of use of this 
+information. This work is published with the understanding that McGraw Hill Education (India) and its 
+authors are supplying information but are not attempting to render engineering or other professional 
+services. If such services are required, the assistance of an appropriate professional should be sought. 
+Typeset at Transcend Content Solution, 163F Jaigirghat Road, Panchanantala, Kolkata – 700 063 
+Cover Designer: Yaman
+Visit us at: www.mheducation.co.in 
+Write to us at: support.india@mheducation.com 
+CIN: U80302TN2010PTC111532 
+Toll Free Number: 1800 103 5875
+INDIAN POLIY BY M LAXMIKANTH 8TH EDITION
+5
+Dedicated
+to 
+My Wife 
+Mamadgi Vidya
+and 
+My Daughters 
+Mamadgi Anjali 
+Mamadgi Aishwarya
+and 
+My Native Place 
+Dhanasiri (Zaheerabad – Telangana)
+INDIAN POLIY BY M LAXMIKANTH 8TH EDITION
+6
+About the Author 
+M Laxmikanth obtained his postgraduate degree in Political Science from Osmania University in 1989. He 
+is the former founder and director of an erstwhile coaching institute called Laxmikanth’s IAS Academy, 
+Hyderabad. Other books authored by him include Governance in India, Objective Indian Polity and Public 
+Administration.
+Preface to the Eighth Edition 
+Iam pleased to announce the release of the latest edition of Indian Polity, now structured as a 
+comprehensive courseware. This edition features two new chapters on North Eastern Council and 
+Judgements Expanding the Scope of Article 21, over 40 Conceptual Videos, Preliminary questions for 
+2024–2025 with answer keys, and Main questions for 2023-2024—making it both timely and highly 
+relevant for aspirants.
+Recognising that videos are now an integral part of the learning journey, we’ve included in-depth videos 
+on complex topics to help learners gain a clearer and deeper understanding of key concepts in Polity.
+With these enhancements, I firmly believe this edition stands as a thoroughly updated and holistic 
+manual for civil services preparation. It is a matter of immense satisfaction that the previous seven 
+editions have received an overwhelmingly positive response from readers, and I am confident that this 
+edition will continue to earn your trust and support.
+As always, constructive feedback and specific suggestions for improvement are most welcome and will 
+be sincerely appreciated.
+M Laxmikanth
+Preface to the First Edition 
+I have great pleasure in placing this book before the aspirants of the top administrative services. The 
+book has been written to meet the growing requirements of the candidates appearing for the Civil 
+Services Examinations (Preliminary and Main) conducted by the Union Public Service Commission. It 
+directly and fully covers the Indian Polity section of the paper on General Studies and is also useful for 
+certain optional subjects like Public Administration, Political Science, Law, Sociology and Anthropology.
+This comprehensive volume would enable the readers to acquire a complete and detailed understanding 
+of the subject. It covers all dimensions (constitutional, non-constitutional, political and administrative) of 
+the subject. My first-hand experience of coaching the candidates for the Civil Services Examinations has 
+been a great source of inspiration and has helped me immensely in writing this book.
+An effort has been made to make the contents of the book relevant, authentic, and up-to-date. The 
+constitutional provisions are explained in the light of the debates of the Constituent Assembly of India as 
+well as the judgements of the Supreme Court and the high courts. I have also used tables to make the 
+presentation more clear. The Appendices, provided at the end of the book, serve as a reference section.
+I welcome all constructive comments and concrete suggestions from the readers of this book. 
+M Laxmikanth
+Acknowledgements
+
+INDIAN POLIY BY M LAXMIKANTH 8TH EDITION
+7
+During the course of writing this book, I have received help, encouragement and assistance from my 
+teachers, students, family members, colleagues, friends, library staff and others. I am thankful to all of 
+them.
+I am particularly grateful to my wife, Smt. Mamadgi Vidya, for the encouragement and support that she 
+provided during the preparation of the book.
+I am deeply indebted to the eminent political scientists and constitutional experts (Granville Austin, 
+Moris Jones, K.C. Wheare, Rajni Kothari, Paul Appleby, K. Santhanam, N.A. Palkhivala, Soli Sorabji, D.D. 
+Basu, V.N. Shukla, M.P. Jain, Subhash Kashyap) and other scholars of repute whose valuable works have 
+been highly useful in the writing of this book.
+I have also used and included information, data, annual reports, other reports and 
+committee/commission reports available on the official websites of the various ministries, departments 
+and organisations of the Government of India. These include the Ministry of Home Affairs, Inter-State 
+Council Secretariat, Election Commission of India, Cabinet Secretariat, Lok Sabha Secretariat, Rajya 
+Sabha Secretariat, Digital Sansad, Ministry of Parliamentary Affairs, Ministry of Finance, Indian 
+Parliamentary Group, Supreme Court of India, Ministry of Personnel, Public Grievances and Pensions, 
+Ministry of Law and Justice, National Legal Services Authority, Ministry of Consumer Affairs, Food and 
+Public Distribution, Ministry of Panchayati Raj, Ministry of Housing and 
+Urban Affairs, Ministry of Tribal Affairs, Union Public Service Commission, Finance Commission of India, 
+Goods and Services Tax Council, National Commission for SCs, National Commission for STs, National 
+Commission for BCs, Commissioner for Linguistic Minorities, Comptroller and Auditor General of India, 
+NITI Aayog, National Human Rights Commission, Central Information Commission, Central Vigilance 
+Commission, Central Bureau of Investigation, Lokpal, National Investigation Agency, National Disaster 
+Management Authority, Ministry of Culture, Ministry of Social Justice and Empowerment, National 
+Foundation for Communal Harmony, Ministry of
+External Affairs, Press Information Bureau, National Commission for Women, National Commission for 
+Protection of Child Rights, National Commission for Minorities, Ministry of Minority Affairs, Bar Council 
+of India, Law Commission of India, North Eastern Council and others.
+The other sources of material were the news items and articles published in The Hindu, The Indian 
+Express, The Times of India, Yojana and Kurukshetra as well as the official websites of the Governments 
+of the USA, the UK, the France, the Japan, the Russia, the China and the Switzerland.
+My thanks are also due to Tanweer Ahmad, Nikhil Wadhera, Pankaj Dwivedi and Mausumi Mukherjee of 
+McGraw Hill Education (India) Private Limited for their unstinted cooperation in bringing out this revised 
+edition on time.
+M Laxmikanth
+Year wise break up of UPSC Questions on Indian Polity (General Studies–Preliminary)
+Sl.No. Year No. of Questions Asked
+1. 2010 10
+
+INDIAN POLIY BY M LAXMIKANTH 8TH EDITION    
+8 
+ 
+Sl.No. Year No. of Questions Asked 
+2. 2011 12 
+3. 2012 20 
+4. 2013 18 
+5. 2014 13 
+6. 2015 15 
+7. 2016 06 
+8. 2017 22 
+9. 2018 15 
+10. 2019 15 
+11. 2020 18 
+12. 2021 18 
+13. 2022 11 
+14. 2023 16 
+15. 2024 19 
+16. 2025 15 
+Note I: In 2011, the UPSC changed the pattern and syllabus of the Preliminary Examination. In the new scheme, the Indian Polity section has 
+been renamed as “Indian Polity and Governance”. It covers Constitution, Political System, Panchayati Raj, Public Policy, Rights Issues, etc. Also, 
+now each question carries two marks (previously one mark)Note II: In the above table, the number of questions asked on “Governance” (since 
+2011) are also included. 
+Year wise break up of UPSC Marks on Indian Polity (General Studies—Main) 
+Sl.No. Year No. of Marks Allotted 
+1. 2010 66 
+
+INDIAN POLIY BY M LAXMIKANTH 8TH EDITION    
+9 
+ 
+Sl.No. Year No. of Marks Allotted 
+2. 2011 111 
+3. 2012 47 
+4. 2013 100 
+5. 2014 88 
+6. 2015 100 
+7. 2016 112 
+8. 2017 110 
+9. 2018 125 
+10. 2019 125 
+11. 2020 125 
+12. 2021 125 
+13. 2022 125 
+14. 2023 125 
+15. 2024 110 
+Note I: In 2013, the UPSC changed the pattern and syllabus of the Main Examination. In the new scheme, 
+a separate and full paper on “Governance, Constitution, Polity, Social Justice and International Relations” 
+has been introduced. It carries 250 marks. 
+Note II: In the above table, the number of marks allotted to the questions relating to the “Governance, 
+Social Justice and International Relations” (since 2013) are not included. 
+UPSC Syllabus 
+Preliminary Examination 
+Paper-I (General Studies) 
+Indian Polity and Governance – Constitution, Political System, Panchayati Raj, Public Policy, Rights Issues, 
+etc. 
+MAIN EXAMINATION 
+Paper-II (General Studies-II) 
+(Governance, Constitution, Polity, Social Justice and International Relations) 
+• Indian Constitution – historical underpinnings, evolution, features, amendments, significant 
+provisions and basic structure 
+• Functions and responsibilities of the Union and the States, issues and challenges pertaining to 
+the federal structure, devolution of powers and finances up to local levels and challenges therein 
+• Separation of powers between various organs dispute redressal mechanisms and institutions 
+• Comparison of the Indian constitutional scheme with that of other countries 
+
+INDIAN POLIY BY M LAXMIKANTH 8TH EDITION    
+10 
+ 
+• Parliament and State Legislatures – structure, functioning, conduct of business, powers & 
+privileges and issues arising out of these 
+• Structure, organisation and functioning of the Executive and the Judiciary Ministries and 
+Departments of the Government; pressure groups and formal/informal associations and their 
+role in the Polity 
+• Salient features of the Representation of People’s Act 
+• Appointment to various Constitutional posts, powers, functions and responsibilities of various 
+Constitutional Bodies 
+• Statutory, regulatory and various quasi-judicial bodies 
+• Government policies and interventions for development in various sectors and issues arising out 
+of their design and implementation 
+• Development processes and the development industry – the role of NGOs, SHGs, various groups 
+and associations, donors, charities, institutional and other stakeholders 
+• Welfare schemes for vulnerable sections of the population by the Centre and States and the 
+performance of these schemes; mechanisms, laws, institutions and Bodies constituted for the 
+protection and betterment of these vulnerable sections 
+• Issues relating to development and management of Social Sector/Services relating to Health, 
+Education, Human Resources 
+• Issues relating to poverty and hunger 
+• Important aspects of governance, transparency and accountability, e-governance – applications, 
+models, successes, limitations, and potential; citizens charters, transparency & accountability 
+and institutional and other measures 
+• Role of civil services in a democracy 
+• India and its neighborhood – relations 
+• Bilateral, regional and global groupings and agreements involving India and/or affecting India’s 
+interests 
+• Effect of policies and politics of developed and developing countries on India’s interests, Indian 
+diaspora 
+• Important International institutions, agencies and fora – their structure, mandate 
+Note: This book focuses exclusively on topics relating to Indian Constitution and Political System and 
+does not include those topics that are covered in Laxmikanth’s Governance in India book. 
+ 
+  
+
+INDIAN POLIY BY M LAXMIKANTH 8TH EDITION    
+24 
+ 
+ 
+ 
+In this Part... 
+1. 1. Historical Background 
+2. 2. Making of the Constitution 
+3. 3. Concept of the Constitution 
+4. 4. Salient Features of the Constitution 
+5. 5. Preamble of the Constitution 
+6. 6. Union and Its Territory 
+7. 7. Citizenship 
+8. 8. Fundamental Rights 
+9. 9. Directive Principles of State Policy 
+10. 10. Fundamental Duties 
+11. 11. Amendment of the Constitution 
+12. 12. Basic Structure of the Constitution 
+  
+PART -I CONSTITUTIONAL FRAMEWORK
