@@ -1,5 +1,7 @@
 # Validator prompt — checking a finished chapter
 
+*Different job from the research briefs. Use this one on a **draft chapter**, not on a topic.*
+
 Different job from the research prompts. Here you give the model a **draft chapter** and ask it to find what is wrong. It is not asked to rewrite, and not asked for praise.
 
 ---
