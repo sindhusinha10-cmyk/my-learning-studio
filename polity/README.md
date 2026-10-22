@@ -33,6 +33,8 @@ Every chapter follows the same nine-part spine, so the reader always knows what 
 
 ### Sources
 
+Source hierarchy, page index and extraction tooling: **[`resource/README.md`](resource/README.md)** and [`resource/laxmikanth-index.md`](resource/laxmikanth-index.md). The reference shelf (Laxmikanth 8th ed., Vision IAS, J.N. Pandey, PMF IAS and others) lives in `resource/`; pull any page with `python3 tools/pull_source.py laxmikanth --pages 113-125`.
+
 - Chapters 1–2 follow the StudyIQ “Crux — Historical Background” handout closely.
 - Chapters 5–27 follow the StudyIQ GS-II polity handout series, chapter by chapter; figures, tables and the exam layer are built for these notes rather than copied.
 - Facts added outside the handouts (comparative borrowings, post-2020 legislation such as the 2023 CEC and tribunal laws, the 2024 electoral-bond judgment) are flagged in the text.

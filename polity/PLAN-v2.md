@@ -1,7 +1,7 @@
 # Polity Notes v2 — the plan
 
 **Status:** proposed, waiting on four decisions (§8). Nothing rewritten yet.
-**Reads with:** `TEACHING-SYSTEM.md` (the writing contract) and `proto/art21.html` (a working sample of the target style).
+**Reads with:** `TEACHING-SYSTEM.md` (the writing contract), `WORK-ORDER.md` (what each of the 27 chapters is missing), `resource/laxmikanth-index.md` (page numbers), and `proto/art21.html` (a working sample of the target style).
 
 ---
 
@@ -171,12 +171,44 @@ Ordered by **exam weight × reasoning debt**. Each phase ends with a green build
 |---|---|
 | Crash course video (`3I_4r9AVQjs`, 1:40:30, 1.2M views) | **Read.** 27 topics, two-voice conversational script, explains *need* before *content* ("why did India need a written constitution?"), then numbers, then structure. Its topic order matches our 27-chapter manifest — good validation of the map. |
 | Bookstawa playlist (68 videos) + one full video (*Article 21*, 8:08) | **Read.** The teaching move we should copy: bare sentence → unpack the four operative words → the case that broke the earlier reading (*Gopalan* → *Maneka*) → modern expansion → exam hook. |
-| Vision IAS polity PDF (`cdn.visionias.in/…/5ca16-polity.pdf`) | **Blocked — HTTP 500 on four attempts.** Nothing taken. If you can upload the PDF itself, I will mirror its chapter structure and its phrasing. |
+| Vision IAS *Polity MAINS 365* (Drive, `18oBJBuQkBkYZZa0_fWJUxw8fvyFxchx7`) | **Read — partially.** 102 pages, but the PDF parser stops at 30, so pages ~6–33 are captured: sections 1.1–1.9 and 3.4–4.1. Stored in `resources/mains365-2025/`. This is the direct answer to "proper UPSC wording": it supplies the Answer Canvas, the Key Words block and the arguments-for/against table. |
+| Vision IAS polity PDF (`cdn.visionias.in/…/5ca16-polity.pdf`) | **Blocked — HTTP 500 on five attempts.** Nothing taken. |
 | Google Doc | **Read — it is a link directory**, not content: Telegram channels and Drive links (Laxmikanth 8th ed., Vision IAS foundation lectures, toppers' copies). Two useful conclusions: **Laxmikanth 8th edition** is the base text to follow for wording, and **toppers' answer copies** are the right model for the Mains register. The Telegram/Drive links themselves are not reachable from this environment. |
+
+### The shelf arrived — what it changes
+
+The `polity/resource/` folder now holds fourteen reference works the earlier plan assumed we would never have. The consequence is large and it is structural, not cosmetic:
+
+| Now in hand | Consequence for the plan |
+|---|---|
+| **Laxmikanth, 8th ed., 1,186 pp, with a working text layer** | The "UPSC wording" problem is solved by *transcription rather than invention*. Each chapter is rebuilt on his sentences for the provision layer, then extended. [`resource/laxmikanth-index.md`](resource/laxmikanth-index.md) maps all 27 of our chapters to his chapter and page numbers; `tools/pull_source.py` pulls any range. |
+| **PMF IAS Prelims 2026 Magnum** (2024–25) | The freshest fact layer — schemes, Acts, indices — so a chapter no longer has to be frozen at 2021. |
+| **J.N. Pandey, 550 pp** | Doctrine and case detail deeper than Laxmikanth; use where a chapter must explain *why* a doctrine exists, not just that it does. |
+| **Manuj Jindal (AIR 53) notes** | The topper's register — how an answer opens and closes. Feeds the Answer Canvas. |
+| **Vision IAS 2021 Polity & Governance** | The governance half of GS-II, which Laxmikanth barely covers (Ch 27). |
+| D.D. Basu (image-only), Vision 2021 Parts 1–4 (encrypted) | Unusable by machine. Not a blocker; noted in `resource/README.md`. |
+
+Two consequences for phasing. First, **P1 no longer needs to start from a blank page** — Chapter 08 can be drafted against Laxmikanth ch. 8 (pages 113–159) and then extended, which is perhaps three times faster and materially more accurate than rewriting from our own earlier prose. Second, **the figure layer remains entirely ours**: not one of these fourteen books contains a diagram worth keeping, so the visual work is unchanged in cost and is now the only part of the plan that is pure authoring.
+
+### Still missing, and how to get it
+
+The last third of `MAINS 365` — sections 5 to 12 — contains **Previous Year Questions 2013–2024, syllabus-wise**. That is the highest-value single artefact in everything you have shared, because it tells us the *exact* phrasing of every question asked on each chapter. It cannot be fetched by URL (page cap). **To get it: download the PDF in a browser and drop it into `polity/resources/mains365-2025/`.** The same applies to the `cdn.visionias.in` polity PDF — a local file removes the 500 error entirely.
 
 **Source policy proposed:** Constitution + statutes + judgments are the authority for rungs 1–3; Laxmikanth 8th ed. and Vision IAS for structure and rung-5 phrasing; the videos for teaching order, never for facts.
 
 ---
+
+## 6b. What MAINS 365 changes in the spec
+
+Read of sections 1.1–1.9 and 3.4–4.1 produced five concrete amendments, now folded into `TEACHING-SYSTEM.md`:
+
+1. **Answer Canvas** replaces the loose "intro / body / conclusion" instruction in Block 6. Four columns, with an actual opening clause in each cell. Source pattern: *Introduction — "Recent context: caste census notification, October 2026…" · Body 1 — need · Body 2 — challenges · Conclusion — data-driven social reform.*
+2. **A Key Words block (Block 6b)** is now mandatory: 10–20 terms, each glossed in one clause, every term used in the chapter's argument. This is where "UPSC register" is installed mechanically rather than hoped for.
+3. **Arguments-for / against as a two-column table** becomes the default form for Block 5. The current notes argue in prose and lose the shape; the table forces both sides to be stated at equal weight.
+4. **"At a glance" tables** are adopted as the standard Prelims layer: provisions across the top, judgments underneath. That is a better container than our free-form `compact` table and will be the default for provision-heavy chapters.
+5. **A named-authority closing line** is now required in every chapter's conclusion ("In the words of Dr Ambedkar…"). One such line, correctly attributed, is worth more than three adjectives.
+
+What we deliberately do **not** take: its news-cycle organisation (our spine is the provision), and its near-total absence of diagrams — that gap is precisely our contribution.
 
 ## 7. Other subjects
 
@@ -208,4 +240,6 @@ Each subject gets the same four files: `src/` partials, a manifest in the build 
 3. **Split Fundamental Rights.** Ch. 08 is 1,823 words for Articles 12–35. Split into **three chapters** (12–18 / 19–22 / 23–32) — making the course 29 chapters — or keep one very long chapter?
 4. **Order.** Do we rewrite **in place** chapter by chapter (course always readable, some chapters old-style for a while), or **freeze the current build as v1** and write v2 into a fresh tree, switching over at the end?
 
-Once these are answered I will do Phase 0 and hand you the prototype chapter for sign-off.
+The prototype is already built and render-verified: `proto/art21.html` — hero, verbatim article, a two-gate Article 14 test, the seven-rung Article 21 ladder, and an eight-family mind map. Open it beside the current `08-fundamental-rights.html` and the difference in register should be obvious in about ten seconds.
+
+If you would rather not decide all four, say **"defaults"** and I will take: English with a Hindi key-terms block · 2,500–4,000 words · three-way FR split · rewrite in place, chapter by chapter, committing after each.

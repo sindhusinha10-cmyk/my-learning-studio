@@ -71,9 +71,15 @@ Cases, amendments or committee reports in chronological order. Each rung gets **
 A short prose section on the live debate: the criticism, the reply, and the residue. This is where Mains answers are actually won. Name the sides, do not adjudicate cheaply, and say what the Constitution leaves open.
 
 ### Block 6 · EXAM — the transaction with the examiner
-Two sub-blocks, always:
+Three sub-blocks, always:
 - **Prelims** — the traps, each as a "wrong → right" pair, not a paragraph.
-- **Mains** — one suggested structure (intro / body / conclusion, with what goes in each) and **two sentences** that are worth quoting: one framing sentence and one closing sentence.
+- **Mains — the Answer Canvas.** A practice question in the examiner's own phrasing, then a four-column skeleton: *Introduction · Body 1 · Body 2 · Conclusion*, with a phrase in each cell (not "write about X" — an actual opening clause). This format is taken from the Vision IAS Mains material and is the closest thing we have to a leaked marking scheme.
+- **Two quotable sentences** — one framing, one closing. They must be original, not borrowed, and must survive being read aloud.
+
+### Block 6b · LEXICON — the ten words that make it sound like an answer
+A short table of the terms an examiner expects in this chapter, each with a one-clause gloss: *"colourable legislation — a law that pursues an object outside the legislature's competence under the guise of an entry it does have."*
+
+Rules: ten to twenty terms, no term repeated from another chapter's lexicon unless its meaning differs there, and no term included that the chapter has not used in argument. The lexicon is where "UPSC wording" is actually installed; a student who can deploy these ten words in a sentence has the register.
 
 ### Block 7 · RECALL — the chapter as one picture
 A mind map that compresses the chapter to a single visual. Then a self-test of ≤ 8 questions that test application, not recall of the headings. Answers are hidden behind `<details>`.
@@ -227,7 +233,8 @@ Depth target: 2,500–4,000 words of prose (excluding tables and figures)
 [ ] MECHANISM: one process/authority/test diagram + M-I-S-E prose
 [ ] DOCTRINE LADDER: ≥ 3 rungs, each holding in one line, ends "today"
 [ ] THE ARGUMENT: criticism, reply, residue — named, not softened
-[ ] EXAM: ≥ 3 prelims traps as wrong→right pairs; Mains structure + 2 sentences
+[ ] EXAM: ≥ 3 prelims traps as wrong→right pairs; Answer Canvas (question + 4-column skeleton); 2 original quotable sentences
+[ ] LEXICON: 10–20 terms, each glossed in one clause, all used in the chapter's argument
 [ ] RECALL: mind map + ≤ 8 application questions
 [ ] 2–4 figures, each a permitted form, each with a takeaway caption
 [ ] Every claim tagged [C]/[S]/[J]/[R]/[T]/[N] where it is not self-evident

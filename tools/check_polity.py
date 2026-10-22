@@ -99,6 +99,31 @@ def check_svg(svg_text, where):
     return problems
 
 
+def check_structure(pages):
+    """Cross-page invariants the tag/SVG checks cannot see: duplicate ids,
+    a page missing its shell, and the course-wide nav graph."""
+    problems = []
+    seen = {}
+    for path in pages:
+        name = os.path.basename(path)
+        with open(path, encoding='utf-8') as fh:
+            html = fh.read()
+        local = {}
+        for m in re.finditer(r'\sid="([^"]+)"', html):
+            ident = m.group(1)
+            if ident in local:
+                problems.append(f'{name}: duplicate id "{ident}"')
+            local[ident] = True
+            seen.setdefault(ident, []).append(name)
+        for token in ('<!DOCTYPE html>', 'name="viewport"', 'notes.css',
+                      'notes.js', '<main'):
+            if token not in html:
+                problems.append(f'{name}: shell missing {token!r}')
+        if name != 'index.html' and '<nav class="toplinks">' not in html:
+            problems.append(f'{name}: no top navigation strip')
+    return problems
+
+
 def main():
     pages = sorted(glob.glob(os.path.join(ROOT, '*.html')))
     if not pages:
@@ -127,6 +152,8 @@ def main():
             if re.search(r'<svg[^>]*\s(width|height)=', svg.split('>', 1)[0] + '>'):
                 problems.append(
                     f'{name} svg#{idx}: fixed width/height (use viewBox only)')
+
+    problems.extend(check_structure(pages))
 
     print(f'checked {len(pages)} pages, {svg_total} diagrams')
     if problems:
