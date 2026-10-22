@@ -1,0 +1,329 @@
+#!/usr/bin/env python3
+"""Build the polity notes site.
+
+Every page is authored as a *partial* in polity/src/<file>.html containing only
+the article body (hero + sections). This script wraps each partial in the shared
+shell, generates the sidebar from the page's own <h2> ids, wires prev/next and
+rebuilds the hub grid. One source of truth for navigation across 27 pages.
+
+    python3 tools/build_polity.py          # build all
+    python3 tools/build_polity.py --check  # build to memory + verify only
+"""
+import argparse
+import html
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.join(HERE, '..', 'polity')
+SRC = os.path.join(ROOT, 'src')
+
+MODULES = [
+    ('M1', 'Foundations', 'How the Constitution came to exist: the colonial acts, '
+                          'the Assembly, and the argument about who wrote it.'),
+    ('M2', 'The Constitutional Core', 'The Preamble, citizenship, territory, rights, '
+                                      'directive principles and amendment.'),
+    ('M3', 'Government Machinery', 'The system of government, and the Executive and '
+                                   'Legislature at the Union and the State.'),
+    ('M4', 'Judiciary & Emergency', 'The Supreme Court, the High Courts, and the '
+                                    'three kinds of emergency.'),
+    ('M5', 'Federalism & Local Government', 'Centre–state and inter-state relations, '
+                                            'local government, UTs and tribal areas.'),
+    ('M6', 'Bodies, Elections & Governance', 'Constitutional and statutory bodies, '
+                                             'elections, administration and governance.'),
+]
+
+# num, slug, title, module, dek, tags, minutes
+CHAPTERS = [
+    ('00', 'index', 'Overview & study map', 'M1',
+     'The whole course on one page: how to read it, what to study in what order, and the numbers worth memorising.',
+     ['study map'], 6),
+    ('01', 'historical-background', 'Historical Background, 1773–1947', 'M1',
+     'Fifteen acts, from a bankrupt trading company to the transfer of power. Every concession became a tool.',
+     ['company rule', 'crown rule', 'evolution'], 48),
+    ('02', 'making-of-constitution', 'Making of the Constitution, 1946–50', 'M1',
+     'The Constituent Assembly: how it was designed, what it did, and the eleven sessions that wrote the text.',
+     ['constituent assembly', 'drafting committee'], 40),
+    ('03', 'elite-document', '“An Elite Document”?', 'M1',
+     'Six charges against the Constituent Assembly, six counters, and the verdict that survives both.',
+     ['debate', 'Austin', 'Ambedkar'], 26),
+    ('04', 'mains-answer', 'Mains Answer Lab', 'M1',
+     'Question decode, word budgets, a 249-word model answer, a Hindi version and the quote bank.',
+     ['15 marks', 'answer writing'], 22),
+    ('05', 'preamble', 'The Preamble', 'M2',
+     'The Constitution’s identity card: source of authority, nature of the state, objectives, and the date.',
+     ['42nd amendment', 'basic structure'], 30),
+    ('06', 'citizenship', 'Citizenship', 'M2',
+     'Part II, the Citizenship Act 1955, five ways to become a citizen and three ways to stop being one.',
+     ['Part II', 'CAA', 'OCI'], 28),
+    ('07', 'union-and-territories', 'The Union and its Territory', 'M2',
+     'Articles 1–4, the difference between “Union of States” and federation, and every reorganisation since 1953.',
+     ['Article 3', 'states reorganisation'], 30),
+    ('08', 'fundamental-rights', 'Fundamental Rights', 'M2',
+     'Articles 12–35: six rights, five writs, Article 13, and the forty-year fight over property.',
+     ['Part III', 'writs', 'Article 21'], 62),
+    ('09', 'dpsp', 'Directive Principles & Fundamental Duties', 'M2',
+     'Part IV and Part IVA: the conscience of the Constitution, and the conflict it was born into.',
+     ['Part IV', 'welfare state', 'Minerva Mills'], 42),
+    ('10', 'amendment-basic-structure', 'Amendment & Basic Structure', 'M2',
+     'Article 368, three routes of amendment, and the doctrine that Parliament discovered it could not cross.',
+     ['Article 368', 'Kesavananda'], 36),
+    ('11', 'system-of-government', 'System of Government', 'M3',
+     'Parliamentary, presidential and semi-presidential: why India chose the British model, and what it costs.',
+     ['parliamentary', 'presidential'], 28),
+    ('12', 'union-executive', 'Union Executive', 'M3',
+     'President, Vice-President, Prime Minister and the Council of Ministers — powers, elections and the real locus of authority.',
+     ['President', 'Article 74'], 44),
+    ('13', 'union-legislature', 'Union Legislature', 'M3',
+     'Lok Sabha and Rajya Sabha: composition, officers, procedures, committees and the money chain.',
+     ['Parliament', 'budget', 'committees'], 52),
+    ('14', 'state-executive', 'State Executive', 'M3',
+     'Governor, Chief Minister and the state council of ministers — and the office that answers to two masters.',
+     ['Governor', 'Article 356'], 34),
+    ('15', 'state-legislature', 'State Legislature', 'M3',
+     'Vidhan Sabha and Vidhan Parishad: composition, the council question, and state law-making.',
+     ['Vidhan Sabha', 'MLC'], 28),
+    ('16', 'supreme-court', 'Supreme Court', 'M4',
+     'Jurisdiction, judges, collegium, judicial review and the landmark cases that built Indian constitutional law.',
+     ['collegium', 'judicial review'], 48),
+    ('17', 'high-courts', 'High Courts', 'M4',
+     'Organisation, jurisdiction, writ powers and the subordinate judiciary below them.',
+     ['High Court', 'writs'], 30),
+    ('18', 'emergency', 'Emergency Provisions', 'M4',
+     'National, State and Financial emergency: the articles, the safeguards, and the 1975 precedent.',
+     ['Article 352', 'Article 356', '44th amendment'], 40),
+    ('19', 'centre-state-relations', 'Centre–State Relations', 'M5',
+     'Legislative, administrative and financial relations, plus the commissions and conflicts.',
+     ['three lists', 'Finance Commission'], 44),
+    ('20', 'inter-state-relations', 'Inter-State Relations', 'M5',
+     'Cooperative and contentious federalism: water disputes, councils, and the institutions of coordination.',
+     ['Article 262', 'Inter-State Council'], 26),
+    ('21', 'local-government', 'Local Government', 'M5',
+     'Panchayati Raj and municipalities: the 73rd and 74th Amendments, structures, finances and committees.',
+     ['73rd amendment', '74th amendment'], 38),
+    ('22', 'uts-scheduled-tribal-areas', 'UTs, Scheduled & Tribal Areas', 'M5',
+     'Union Territories, Articles 244 and 244A, the Sixth and Fifth Schedules, and the special provisions.',
+     ['Sixth Schedule', 'Article 371'], 32),
+    ('23', 'constitutional-bodies', 'Constitutional Bodies', 'M6',
+     'EC, CAG, UPSC, Finance Commission, AG and the rest: who appoints them, what they do, and how independent they are.',
+     ['ECI', 'CAG', 'UPSC'], 46),
+    ('24', 'non-constitutional-bodies', 'Non-Constitutional Bodies', 'M6',
+     'NITI Aayog, NHRC, CIC, CVC, CBI and Lokpal — statutory and executive bodies that do the state’s work.',
+     ['NITI Aayog', 'NHRC', 'CBI'], 40),
+    ('25', 'regulatory-quasi-judicial', 'Regulatory & Quasi-Judicial Bodies', 'M6',
+     'SEBI, TRAI, RBI, CCI, NCLT and tribunals: the fourth branch nobody voted for.',
+     ['regulators', 'tribunals'], 30),
+    ('26', 'elections-rpa', 'Elections & Electoral Reforms', 'M6',
+     'RPA 1950 and 1951, the Election Commission, expenditure limits, criminalisation and the reform debate.',
+     ['RPA', 'electoral reform'], 36),
+    ('27', 'administration-governance', 'Administration & Governance', 'M6',
+     'Civil services, the administrative structure, and the governance themes that dominate Mains GS-II.',
+     ['civil services', 'governance', 'transparency'], 40),
+]
+BY_SLUG = {c[1]: c for c in CHAPTERS}
+
+
+def nav_groups():
+    out = []
+    for mid, name, blurb in MODULES:
+        items = [c for c in CHAPTERS if c[3] == mid]
+        out.append((mid, name, blurb, items))
+    return out
+
+
+def extract_outline(body):
+    """Sidebar entries from the page's own headings."""
+    rows = []
+    for m in re.finditer(r'<h([23])\b([^>]*)>(.*?)</h\1>', body, re.S):
+        level, attrs, text = m.group(1), m.group(2), m.group(3)
+        idm = re.search(r'id="([^"]+)"', attrs)
+        want = level == '2' or 'data-nav' in attrs
+        if not idm or not want:
+            continue
+        label = re.sub(r'<[^>]+>', '', text)
+        label = re.sub(r'^\s*\d+\.?\d*\s*', '', label)      # strip leading numbers
+        label = ' '.join(label.split())
+        if label:
+            rows.append((level, idm.group(1), label))
+    return rows
+
+
+def sidebar(slug, body):
+    out = ['<aside class="sidebar">']
+    out.append('<h4>On this page</h4>')
+    rows = extract_outline(body)
+    if rows:
+        for level, hid, label in rows:
+            cls = ' class="sub"' if level == '3' else ''
+            out.append(f'<a href="#{hid}"{cls}>{html.escape(label)}</a>')
+    else:
+        out.append('<a href="#top">Contents</a>')
+    out.append('<h4>Course</h4>')
+    for mid, name, _, items in nav_groups():
+        for c in items:
+            if c[1] == 'index':
+                continue
+            active = ' class="active"' if c[1] == slug else ''
+            out.append(f'<a href="{c[0]}-{c[1]}.html"{active}>'
+                       f'<span>{c[0]}</span> {html.escape(c[2])}</a>')
+    out.append('</aside>')
+    return '\n    '.join(out)
+
+
+def topbar(slug):
+    links = ''.join(
+        f'<a href="index.html#{mid}">{html.escape(name)}</a>'
+        for mid, name, _ in MODULES)
+    return f"""<header class="topbar">
+  <button class="iconbtn" data-nav-toggle aria-label="Open contents">☰</button>
+  <a class="brand" href="index.html"><b>Polity</b><span>Notes</span></a>
+  <div class="spacer"></div>
+  <nav class="toplinks">{links}</nav>
+  <button class="iconbtn" data-theme-toggle aria-label="Toggle theme">◐</button>
+  <button class="iconbtn" data-print aria-label="Print">Print</button>
+</header>"""
+
+
+def prevnext(slug):
+    order = [c for c in CHAPTERS if c[1] != 'index']
+    idx = next((i for i, c in enumerate(order) if c[1] == slug), None)
+    if idx is None:
+        return ''
+    parts = ['<div class="prevnext">']
+    if idx > 0:
+        p = order[idx - 1]
+        parts.append(f'<a href="{p[0]}-{p[1]}.html"><span class="dir">Previous</span>'
+                     f'<span class="nm">← {p[0]} · {html.escape(p[2])}</span></a>')
+    else:
+        parts.append('<a href="index.html"><span class="dir">Back</span>'
+                     '<span class="nm">← Overview</span></a>')
+    if idx < len(order) - 1:
+        n = order[idx + 1]
+        parts.append(f'<a href="{n[0]}-{n[1]}.html"><span class="dir">Next</span>'
+                     f'<span class="nm">{n[0]} · {html.escape(n[2])} →</span></a>')
+    else:
+        parts.append('<a href="index.html"><span class="dir">Finish</span>'
+                     '<span class="nm">Back to overview →</span></a>')
+    parts.append('</div>')
+    return '\n      '.join(parts)
+
+
+def hub_grid(slug):
+    out = []
+    for mid, name, blurb, items in nav_groups():
+        out.append(f'<h2 id="{mid}" class="mod"><span class="num">{mid}</span>'
+                   f'{html.escape(name)}</h2>')
+        out.append(f'<p class="modblurb">{html.escape(blurb)}</p>')
+        out.append('<div class="topicgrid">')
+        for num, cslug, title, _m, dek, tags, mins in items:
+            if cslug == 'index':
+                continue
+            taghtml = ''.join(f'<span>{html.escape(t)}</span>' for t in tags)
+            out.append(
+                f'<a class="topic" href="{num}-{cslug}.html" data-filterable>'
+                f'<div class="n">{num} · {mins} min</div>'
+                f'<h3>{html.escape(title)}</h3>'
+                f'<p>{html.escape(dek)}</p>'
+                f'<div class="tags">{taghtml}</div></a>')
+        out.append('</div>')
+    return '\n      '.join(out)
+
+
+PAGE = """<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{title} — Polity Notes</title>
+<meta name="description" content="{desc}">
+<link rel="stylesheet" href="assets/notes.css">
+</head>
+<body>
+<div class="readbar"></div>
+
+{topbar}
+
+<div class="shell">
+  {sidebar}
+
+  <main class="main">
+    <div class="wrap">
+{body}
+      {prevnext}
+
+      <div class="footer">
+        <p>{footer}</p>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="assets/notes.js"></script>
+</body>
+</html>
+"""
+
+
+def build(check=False):
+    written, problems = 0, []
+    if not os.path.isdir(SRC):
+        sys.exit(f'missing {SRC}')
+    for name in sorted(os.listdir(SRC)):
+        if not name.endswith('.html'):
+            continue
+        slug = name[:-5]
+        if slug == 'index':
+            slug = 'index'
+        else:
+            slug = re.sub(r'^\d+-', '', slug)
+        chapter = BY_SLUG.get(slug)
+        if not chapter:
+            problems.append(f'{name}: no manifest entry')
+            continue
+        body = open(os.path.join(SRC, name), encoding='utf-8').read()
+
+        if '<!--CHAPTERS-->' in body:
+            body = body.replace('<!--CHAPTERS-->', hub_grid(slug))
+
+        if slug == 'index':
+            sb = '<aside class="sidebar"><h4>Modules</h4>' + ''.join(
+                f'<a href="#{m}">{html.escape(n)}</a>' for m, n, _ in MODULES
+            ) + '<h4>Reference</h4><a href="#numbers">Numbers</a>' \
+                '<a href="#sources">Sources</a></aside>'
+            pn = ''
+        else:
+            sb = sidebar(slug, body)
+            pn = prevnext(slug)
+
+        desc = html.escape(chapter[4])[:180]
+        footer = ('Source: StudyIQ handout for this topic, expanded with standard Polity references '
+                  'and original diagrams. Every figure is hand-authored SVG and prints at A4.'
+                  if slug != 'index' else
+                  'Polity Notes · complete GS-II course · static HTML, no dependencies, A4 print stylesheet.')
+
+        page = PAGE.format(
+            title=html.escape(chapter[2]), desc=desc, topbar=topbar(slug),
+            sidebar=sb, body=body, prevnext=pn, footer=footer)
+
+        out_path = os.path.join(ROOT, name)
+        if check:
+            if not os.path.exists(out_path):
+                problems.append(f'{name}: would create')
+        else:
+            with open(out_path, 'w', encoding='utf-8') as fh:
+                fh.write(page)
+            written += 1
+        print(f'  {"would build" if check else "built"}: {name}  '
+              f'({len(page)//1024} KB)')
+    return written, problems
+
+
+if __name__ == '__main__':
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--check', action='store_true')
+    args = ap.parse_args()
+    written, problems = build(check=args.check)
+    print(f'\n{written} page(s)')
+    for p in problems:
+        print(' !', p)
+    sys.exit(1 if problems else 0)
