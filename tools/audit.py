@@ -101,6 +101,23 @@ def lax_coverage():
     return claimed, total, len(ranges)
 
 
+def research_coverage():
+    """How much verified research has been ingested per chapter."""
+    d = os.path.join(ROOT, 'research')
+    out = {}
+    if not os.path.isdir(d):
+        return out
+    for name in sorted(os.listdir(d)):
+        if not name.endswith('.md') or name.startswith('_') or name == 'README.md':
+            continue
+        text = open(os.path.join(d, name), encoding='utf-8').read()
+        blocks = len(re.findall(r'^### \[', text, re.M))
+        errors = len(re.findall(r'\*\*ERROR\*\*', text))
+        gaps = '## GAPS' in text
+        out[name[:-3]] = (blocks, errors, gaps)
+    return out
+
+
 def main():
     if not os.path.isdir(SRC):
         sys.exit('missing ' + SRC)
@@ -128,6 +145,15 @@ def main():
         missing = [lbl for k, lbl, _ in BLOCKS if k not in have]
         if missing:
             print(f'  {key:<5} {" · ".join(missing)}')
+
+    res = research_coverage()
+    if res:
+        print('\nRESEARCH INGESTED')
+        for k, (n, e, g) in res.items():
+            print(f'  {k:<6} {n:>4} claims · {e} error(s) · gaps {"reported" if g else "not reported"}')
+    else:
+        print('\nRESEARCH INGESTED: none yet — run a prompt from polity/prompts/ '
+              'and ingest the answer.')
 
     claimed, total, nchap = lax_coverage()
     if total:

@@ -1,5 +1,8 @@
 # Prompt Pack — generating notes in this house style
 
+> **This file is the style pack** — diagram grammar, prose voice, the master drafting prompt. It is *not* the research system.
+> For **finding, verifying and dating the material**, use [`prompts/`](prompts/README.md): one brief per chapter, a fixed return contract, and `tools/ingest_research.py` to validate what comes back.
+
 This file is the reusable half of the project. The HTML chapters are one *output*; this is the *recipe* that produced them, so the next topic (Fundamental Rights, Parliament, Federalism, …) can be generated into the same design system instead of starting from a blank page.
 
 It is written to be pasted into the StudyForge pipeline (as an `AI_07A`-style task prompt) or straight into any capable model.

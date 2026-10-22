@@ -297,11 +297,38 @@ A chapter is published when all ten are true:
 
 ---
 
+## 11b. Parallel research — the prompt loop
+
+Every chapter has a **research brief** in `polity/prompts/` that can be handed to another AI or a researcher. That is how verification, currency and the MP layer scale without me guessing.
+
+```
+prompts/08b-equality-and-freedom.md
+   → (any model with web access)
+   → answer in the return contract (VERBATIM / JUDGMENT / FACT / CURRENT / MP / PYQ / CORRECTION blocks)
+   → python3 tools/ingest_research.py answer.md --chapter 08b
+   → polity/research/08b.md   (validated, with a GAPS section)
+   → chapter
+```
+
+Why the contract matters: an answer in prose cannot be checked, and prose answers quietly contain invented citations. The ingestion tool **rejects a claim that has no source**, flags "recently", flags a judgment with no year, and refuses a malformed date. The prompt asks; the tool enforces.
+
+| File | Job |
+|---|---|
+| `prompts/00-master-protocol.md` | Source hierarchy, the honest-gap rule, rung tags, the three questions every chapter must answer |
+| `prompts/01-…`–`27-…` | One brief per chapter — provisions, cases, numbers to verify, the two CA windows, the MP slots, the PYQ ask |
+| `prompts/99-validator.md` | A **different** prompt: hand it a finished chapter and it returns a ranked defect list with quotations |
+| `prompts/_example-return.md` | A sample answer, containing two deliberate failures, so the format and the validation are both visible |
+
+Expected yield per chapter: **60–120 claims**, of which roughly a third will be corrections to something we currently assert. Research is ingested before the batch that needs it, never after.
+
+This changes the schedule in §10 for the better: **B0, B1 and B2 can run in parallel with three research calls**, because the prompts do not depend on the prose.
+
 ## 12. What I need from you, and when
 
 | # | Item | Blocks | Needed by |
 |---|---|---|---|
 | 1 | **MAINS 365, pages 34–102** (the PYQ bank at p. 93) | Nothing, but it improves every chapter's Exam block | B2 at the latest |
+| 1a | **Run three prompts** — `08b`, `10`, `13` — through whichever model you use, and drop the answers anywhere in the repo | Cuts my research time per chapter by roughly half and adds an independent check | Before B0 |
 | 2 | **MP depth** — is the MP panel for MPPSC-level recall, or only as Mains illustration in a UPSC answer? | The MP panel's size (350 w vs 800 w) | B0 |
 | 3 | **MP source preference** — state government releases only, or coaching compilations acceptable? | MP validation rule | B0 |
 | 4 | **CA cut-off** — treat 23 Oct 2026 as the standing "as of" date? | Window B | B1 |
