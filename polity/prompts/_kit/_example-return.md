@@ -3,7 +3,7 @@
 > **This is a deliberately short worked example, not a real answer.** It exists to show the eleven output sections and the claim blocks, and it contains two deliberate faults so you can see the validator working. Ingest it with:
 >
 > ```
-> python3 tools/ingest_research.py polity/prompts/_example-return.md --chapter _example --dry-run
+> python3 tools/ingest_research.py polity/prompts/_kit/_example-return.md --chapter _example --dry-run
 > ```
 >
 > You should get two errors (a judgment and a fact with no source) and one warning ("recently"). A real answer is 4,000–7,000 words; this is 400.

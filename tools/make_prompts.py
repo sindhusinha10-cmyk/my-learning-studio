@@ -1,102 +1,107 @@
 #!/usr/bin/env python3
-"""Generate one self-contained research brief per chapter.
+"""Generate one standalone, copy-paste research prompt per chapter.
 
-The protocol (how to answer) lives in polity/prompts/_TEMPLATE.md.
-The briefs (what to research) live in tools/chapter_data_{a,b,c}.py.
-This script stitches them into one standalone file per chapter that assumes
-the reader has never seen this repository.
+The prompt protocol lives in polity/prompts/_TEMPLATE.md with @@TOKENS@@.
+The chapter-specific content lives in tools/chapter_data_{a,b,c}.py.
+This script substitutes one into the other, so each output file is a single
+self-contained instruction document — no references to this repository, no
+cross-references to other files, nothing the reader has to look up.
 
     python3 tools/make_prompts.py
 """
 import os
-import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
 import chapter_data_a  # noqa: E402
-import chapter_data_b  # noqa: F401,E402  (registers 11-20)
-import chapter_data_c  # noqa: F401,E402  (registers 21-27)
+import chapter_data_b  # noqa: F401,E402
+import chapter_data_c  # noqa: F401,E402
 
 OUT = os.path.join(HERE, '..', 'polity', 'prompts')
-TEMPLATE = os.path.join(OUT, '_TEMPLATE.md')
+TEMPLATE = os.path.join(OUT, '_kit', '_TEMPLATE.md')
+
+# short search anchor per chapter, used for the ready-made queries in the prompt
+ANCHOR = {
+    '01': 'Government of India Act 1935',
+    '02': 'Constituent Assembly of India',
+    '03': 'Constituent Assembly criticism elite',
+    '04': 'UPSC GS Paper 2 answer writing',
+    '05': 'Preamble of the Constitution of India',
+    '06': 'Citizenship Amendment Act 2019',
+    '07': 'Article 370 Jammu and Kashmir',
+    '08a': 'Article 32 Supreme Court writ jurisdiction',
+    '08b': 'Article 14 equality reservation sub-classification',
+    '08c': 'freedom of religion Article 25',
+    '09': 'Directive Principles of State Policy',
+    '10': 'basic structure doctrine Kesavananda Bharati',
+    '11': 'parliamentary system of government India',
+    '12': 'President of India powers Article 74',
+    '13': 'Parliament of India legislative process',
+    '14': 'Governor of state Article 163 discretion',
+    '15': 'State Legislature Vidhan Sabha',
+    '16': 'Supreme Court of India jurisdiction Article 131',
+    '17': 'High Court Article 226 writ jurisdiction',
+    '18': 'Emergency provisions Article 356 India',
+    '19': 'Centre State relations Finance Commission',
+    '20': 'Inter State River Water Disputes Act tribunal',
+    '21': 'Panchayati Raj 73rd Amendment',
+    '22': 'Sixth Schedule autonomous district council',
+    '23': 'Election Commission of India Article 324',
+    '24': 'NITI Aayog NHRC statutory bodies',
+    '25': 'tribunals India Madras Bar Association',
+    '26': 'Election Commission electoral bonds 2024',
+    '27': 'civil services India governance reform RTI',
+}
 
 
-def brief(c):
-    L = ['## PART A — WHAT TO RESEARCH FOR THIS CHAPTER', '']
+def bullets(items, indent=''):
+    return '\n'.join(f'{indent}- {x}' for x in items)
 
-    L += ['### A1 · The genesis chain (start here)', '',
-          'These are the instruments in this chapter and the problems that produced them. '
-          'They are **seeds, not a complete list** — add every instrument you find, and correct '
-          'any row you believe is wrong. Your expanded version becomes output section 2.', '',
-          '| Year | The problem | The instrument | What it changed, and what it broke |',
-          '|---|---|---|---|']
-    for y, p, i, e in c['genesis']:
-        L.append(f'| {y} | {p} | **{i}** | {e} |')
-    L.append('')
 
-    L += ['### A2 · Topics and subtopics to cover', '',
-          'Cover these at minimum. You may add subtopics; do not drop one without saying why in GAPS.', '']
-    L += [f'- {t}' for t in c['topics']]
-    L.append('')
+def genesis_table(rows):
+    out = ['| Year | The problem | The instrument | What it changed, and what it broke |',
+           '|---|---|---|---|']
+    for y, p, i, e in rows:
+        out.append(f'| {y} | {p} | **{i}** | {e} |')
+    return '\n'.join(out)
 
-    L += ['### A3 · Provisions to quote', '',
-          'Quote the operative words exactly, and name the amendment that last changed each.', '']
-    L += [f'- {a}' for a in c['articles']]
-    L.append('')
 
-    L += ['### A4 · Judgments to dossier', '',
-          "For each, use the nine-part structure in Part B §B3 (facts, the arguments on **both** sides, "
-          "issues, holding, ratio, dissent, later treatment). Add any case you think is missing — "
-          "particularly any case decided in 2024-26.", '']
-    L += [f'- ***{n}*** ({y})' for n, y in c['judgments']]
-    L.append('')
-
-    L += ['### A5 · Facts to verify or correct', '']
-    L += [f'- {f}' for f in c['facts']]
-    L.append('')
-
-    L += ['### A6 · Current affairs to search', '',
-          'Two windows: **2020–2024 (settled)** and **2024 to today (live)**. These are starting '
-          'points; search forward from each, and place every item in the correct window yourself.', '']
-    L += [f'- {x}' for x in c['ca']]
-    L.append('')
-
-    L += ['### A7 · Madhya Pradesh', '']
-    L += [f'- {x}' for x in c['mp']]
-    L += ['', 'Then fill the fixed eight-slot MP panel described in Part B §B5, output section 7.', '']
-
-    L += ['### A8 · The question this chapter must be able to answer', '',
-          f'> {c["question"]}', '',
-          'Every section of your answer should serve that question. If a fact does not, leave it out.', '',
-          '---', '']
-    return '\n'.join(L)
+def build(c):
+    tpl = open(TEMPLATE, encoding='utf-8').read()
+    subs = {
+        '@@KEY@@': c['key'],
+        '@@TITLE@@': c['title'],
+        '@@SCOPE@@': c['scope'],
+        '@@QUESTION@@': c['question'],
+        '@@GENESIS_TABLE@@': genesis_table(c['genesis']),
+        '@@TOPICS@@': bullets(c['topics']),
+        '@@PROVISIONS@@': bullets(c['articles']),
+        '@@JUDGMENTS@@': '\n'.join(f'- ***{n}*** ({y})' for n, y in c['judgments']),
+        '@@FACTS@@': bullets(c['facts']),
+        '@@CA@@': bullets(c['ca']),
+        '@@MP@@': bullets(c['mp']),
+        '@@SEARCH_ANCHOR@@': ANCHOR[c['key']],
+    }
+    for k, v in subs.items():
+        tpl = tpl.replace(k, v)
+    left = [t for t in subs if t in tpl]
+    if left:
+        raise SystemExit(f'placeholder not substituted: {left}')
+    return tpl
 
 
 def main():
-    tpl = open(TEMPLATE, encoding='utf-8').read()
-    tpl = re.sub(r'\A# .*?\n', '', tpl, count=1)          # drop the template H1
-    tpl = re.sub(r'^## ', '### ', tpl, flags=re.M)         # demote
-    tpl = re.sub(r'^### (\d)\. ', r'### B\1. ', tpl, flags=re.M)
-    tpl = re.sub(r'^### (\d+)\. ', r'### B\1. ', tpl, flags=re.M)
-    tpl = tpl.replace('§3 below', '§B3 below').replace('§5, section 7', '§B5, section 7')
-
     os.makedirs(OUT, exist_ok=True)
+    total = 0
     for c in chapter_data_a.C:
-        head = [
-            f'# RESEARCH BRIEF — {c["key"]} · {c["title"]}', '',
-            '**Hand this whole file to a researcher or to an AI with web access.** '
-            'It is self-contained: it never refers to a document you cannot see.', '',
-            '**Send back:** one Markdown file following the eleven output sections in Part B §B5, '
-            f'saved as `polity/prompts/responses/{c["key"]}-{c["slug"]}.md`.', '',
-            '**Expected effort:** 15–30 sources, 4,000–7,000 words, 2–4 SVG figures.', '',
-            '---', '']
-        body = '\n'.join(head) + brief(c) + '\n\n# PART B — HOW TO ANSWER\n\n' + tpl
-        path = os.path.join(OUT, f'{c["key"]}-{c["slug"]}.md')
+        body = build(c)
+        path = os.path.join(OUT, f"{c['key']}-{c['slug']}.md")
         open(path, 'w', encoding='utf-8').write(body)
-        print(f'wrote {os.path.basename(path)}  ({len(body.split())} words)')
-    print(f'\n{len(chapter_data_a.C)} briefs in {OUT}')
+        total += 1
+        print(f"wrote {os.path.basename(path):48s} {len(body.split()):>5} words")
+    print(f'\n{total} prompts')
 
 
 if __name__ == '__main__':

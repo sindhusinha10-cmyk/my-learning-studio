@@ -1,17 +1,60 @@
-# RESEARCH BRIEF — 25 · Regulatory and Quasi-Judicial Bodies
+# Research task — Indian Polity, Chapter 25: Regulatory and Quasi-Judicial Bodies
 
-**Hand this whole file to a researcher or to an AI with web access.** It is self-contained: it never refers to a document you cannot see.
+You are a research assistant for a study course on **Indian Polity and Governance**, written for the **UPSC Civil Services Examination** (Prelims and Mains GS-II) and, secondarily, the **Madhya Pradesh Public Service Commission**.
 
-**Send back:** one Markdown file following the eleven output sections in Part B §B5, saved as `polity/prompts/responses/25-regulatory-quasi-judicial.md`.
+Your job is **not** to write the chapter. It is to gather **verified, dated, well-organised raw material** from which the chapter will be written. Think of yourself as a research assistant preparing a brief for an author: the author will do the writing, but will not re-check your facts, so they must be right.
 
-**Expected effort:** 15–30 sources, 4,000–7,000 words, 2–4 SVG figures.
+Work through this document in order. Everything you need is in it.
 
 ---
-## PART A — WHAT TO RESEARCH FOR THIS CHAPTER
 
-### A1 · The genesis chain (start here)
+## 1. The chapter, and the one question it must answer
 
-These are the instruments in this chapter and the problems that produced them. They are **seeds, not a complete list** — add every instrument you find, and correct any row you believe is wrong. Your expanded version becomes output section 2.
+| | |
+|---|---|
+| **Chapter** | 25 — Regulatory and Quasi-Judicial Bodies |
+| **Scope** | Tribunals under Articles 323A and 323B; SEBI, TRAI, CCI, IRDAI and RBI; consumer commissions; Lok Adalats; CIC and SIC |
+| **The question the chapter must answer** | **What makes a body "quasi-judicial", and why does the label matter?** |
+
+Every fact you supply should help answer that question. Material that does not help is padding, and it will be cut.
+
+**Who reads it.** A graduate preparing seriously. They know the basic vocabulary of the Constitution — they have heard of Article 14 and of *Kesavananda* — but they need **reasons**, not slogans, and they need to be able to reproduce the exact provision, case and number in an exam. Write for that reader's needs, not for a beginner and not for a specialist.
+
+---
+
+## 2. The method that matters most: reason first
+
+This is the single most important instruction in this document.
+
+**Every instrument exists because something had become intolerable first.** An Act of the British Parliament, an Article of the Constitution, an amendment, a judgment — none appeared arbitrarily. Each was a response to a problem, and each created a new problem in turn. Your material must show that chain:
+
+```
+PROBLEM  →  who was affected, and what did they demand
+   ↓
+INSTRUMENT  →  the Act / Article / judgment, quoting its operative words
+   ↓
+CONSEQUENCE  →  what actually changed in practice
+   ↓
+NEW PROBLEM  →  which produced the next instrument
+```
+
+Here is the difference, in practice.
+
+**Wrong.** "The Government of India Act 1919 introduced dyarchy."
+
+**Right.** The First World War had produced an Indian demand for self-government that could not be ignored, and the Montagu–Chelmsford Report of 1918 promised "responsible government" as the goal while conceding as little as possible in the meantime. Hence dyarchy: elected Indian ministers were given "transferred" subjects such as health and education, while the Governor kept "reserved" subjects such as police and finance. The scheme then failed, because a minister without money is not responsible for anything — and that failure is precisely why the 1935 Act abandoned dyarchy for full provincial autonomy. **The failure of one Act is the cause of the next.**
+
+The chain for your own chapter is seeded in section 3.1 below. Treat every row of it the same way: if you cannot say what problem produced the instrument, you have not researched that row yet.
+
+So, for **every** Act, Article, amendment, institution and judgment in this chapter: give the reason it exists, and make that reason historical, political or doctrinal — never "because it is important". Where a Constituent Assembly debate exists on the point, quote it: who moved the amendment, what they said, what the reply was, and whether it was carried. That debate is the best source for why an Article is worded as it is, and it is almost never in the textbooks.
+
+---
+
+## 3. What this chapter must cover
+
+### 3.1 The causal chain — start here
+
+Below are the instruments I already know belong in this chapter, with the problem that produced each. **This is a seed, not a complete list.** Expand it, correct any row you believe is wrong, and add every instrument you find. Your expanded version becomes output section 2.
 
 | Year | The problem | The instrument | What it changed, and what it broke |
 |---|---|---|---|
@@ -20,9 +63,9 @@ These are the instruments in this chapter and the problems that produced them. T
 | 2019 | Tribunal vacancies and tenure become a crisis. | **Rojer Mathew** | The 2017 Finance Act tribunal provisions struck down. |
 | 2021 | Parliament responds with a new Act. | **Tribunals Reforms Act 2021** | Tenure and search-committee provisions revised again. |
 
-### A2 · Topics and subtopics to cover
+### 3.2 Topics and subtopics
 
-Cover these at minimum. You may add subtopics; do not drop one without saying why in GAPS.
+Cover at least these. You may add subtopics; do not drop one without explaining why in your GAPS section.
 
 - What "quasi-judicial" means: a body that decides disputes without being a court
 - Articles 323A and 323B: the difference, and which legislature may act
@@ -34,243 +77,183 @@ Cover these at minimum. You may add subtopics; do not drop one without saying wh
 - The CIC and SIC: the RTI Act, and the 2019 amendment
 - Why the label matters: procedure, appeal, and judicial review
 
-### A3 · Provisions to quote
+### 3.3 Provisions to quote
 
-Quote the operative words exactly, and name the amendment that last changed each.
+Quote the operative words exactly, and name the amendment that last changed each. Do not paraphrase a provision and present it as a quotation. If you cannot verify the text, write `verbatim not verified`.
 
 - Articles 323A and 323B
 - The RTI Act 2005 as amended in 2019
 - The Consumer Protection Act 2019
 
-### A4 · Judgments to dossier
+### 3.4 Judgments to dossier
 
-For each, use the nine-part structure in Part B §B3 (facts, the arguments on **both** sides, issues, holding, ratio, dissent, later treatment). Add any case you think is missing — particularly any case decided in 2024-26.
+For each case below, produce the full dossier described in section 6. Add any case you believe is missing — especially anything decided in **2024, 2025 or 2026**, which the standard textbooks will not have.
 
 - ***L. Chandra Kumar*** (1997)
 - ***Madras Bar Association*** (2010)
 - ***Rojer Mathew*** (2019)
 - ***Madras Bar Association*** (2021)
 
-### A5 · Facts to verify or correct
+### 3.5 Numbers and facts to verify or correct
+
+Each of these needs a **value, a year and a source**. If a figure has changed recently, give the current one and the date it changed.
 
 - Number of tribunals and vacancies today
 - Which regulators are statutory and which are executive
 
-### A6 · Current affairs to search
+---
 
-Two windows: **2020–2024 (settled)** and **2024 to today (live)**. These are starting points; search forward from each, and place every item in the correct window yourself.
+## 4. Current affairs — two windows
+
+Current affairs are used differently depending on how settled they are, so split them.
+
+**Window A — 1 January 2020 to 31 December 2024: what settled.** Amendments, judgments, statutory changes, changes in institutional practice. For each: the date, what happened, the provision or case involved, and why it will still be asked about in five years. Expect 6–12 items.
+
+**Window B — 1 January 2024 to today: what is live.** The same format, but each item carries a status — `current`, `superseded` or `withdrawn`. Keep superseded items and label them: an examiner still asks about the old position.
+
+**Excluded** unless they illustrate a point of governance: awards, appointments of individuals, party politics, ceremonial events, anything that will be false in two years.
+
+**Search forward from these seeds, and place each item in the correct window yourself.**
 
 - 2024-26: tribunal appointments; any regulator powers curtailed by a judgment
 
-### A7 · Madhya Pradesh
+---
+
+## 5. Madhya Pradesh
+
+The course carries a fixed eight-slot Madhya Pradesh panel in every chapter, because MPPSC aspirants and UPSC answers both benefit from a state illustration. Fill all eight slots. Where you cannot verify something, write `No verified material` — do not invent, and do not fill a slot with a national fact.
+
+| Slot | What goes in it |
+|---|---|
+| **MP-1 · Constitutional footprint** | Lok Sabha and Rajya Sabha seats, Assembly strength, High Court seats and benches, number of districts |
+| **MP-2 · State institutions** | The state-level analogue of whatever this chapter is about |
+| **MP-3 · MP and the courts** | A judgment of the Madhya Pradesh High Court, or a Supreme Court case arising in MP, on this subject |
+| **MP-4 · MP policy, 2020–2024** | Settled state policy that illustrates the chapter |
+| **MP-5 · MP policy, 2024 to today** | Current, dated |
+| **MP-6 · MP data** | Two or three numbers usable in an answer, each with year and source |
+| **MP-7 · MP in a Mains answer** | **One sentence** showing how to deploy the MP material without irrelevance. This slot decides whether the panel is worth having |
+| **MP-8 · MP vocabulary** | Three to five Hindi administrative terms an answer would use, with English equivalents |
+
+Chapter-specific hooks to check:
 
 - MP: State Consumer Commission pendency and the MP Electricity Regulatory Commission.
 
-Then fill the fixed eight-slot MP panel described in Part B §B5, output section 7.
-
-### A8 · The question this chapter must be able to answer
-
-> What makes a body "quasi-judicial", and why does the label matter?
-
-Every section of your answer should serve that question. If a fact does not, leave it out.
-
 ---
 
+## 6. How to write a judgment dossier
 
-# PART B — HOW TO ANSWER
+A case must never arrive as a name with a one-line holding attached. For every judgment, give all nine of these, in this order:
 
-
-**Read this whole page before you start.** It is written to be used on its own: you have no access to the notes this material will go into, so everything you need to know about the project, the reader, the sources and the required output is stated here.
-
----
-
-### B0. What this is for
-
-I am building a study course on **Indian Polity and Governance** for the **UPSC Civil Services Examination** (Prelims and Mains GS-II) and, as a secondary audience, the **Madhya Pradesh Public Service Commission**. The course is written in English, with Hindi glosses for technical terms. Each chapter must serve two readers at once:
-
-- a reader who wants to **understand** why the institution exists, what problem it solved, and how it has been argued about; and
-- a reader who must **reproduce** the answer in an exam: the exact provision, the exact case, the exact number, in the examiner's own register.
-
-Your job is **not** to write the chapter. Your job is to supply the **raw, verified, well-organised material** from which the chapter will be written — the way a good research assistant works for an author.
-
-### The one rule that governs everything
-
-**Nothing is asserted without a source, and nothing is dated "recently".**
-
-If you know something but cannot source it, write `UNKNOWN` and put it in the GAPS section at the end. An honest gap costs me nothing; a confident error costs a student a mark and costs me a day of correction. I would rather receive a short, sound brief than a long, plausible one.
-
----
-
-### B1. The chapter you are researching
-
-| | |
-|---|---|
-| **Chapter** | @@CHAPTER_KEY@@ — @@CHAPTER_TITLE@@ |
-| **The question this chapter must answer** | **@@QUESTION@@** |
-| **Scope** | @@SCOPE@@ |
-| **Reader's level** | Graduate, preparing seriously; knows the basic vocabulary of the Constitution but needs reasons, not slogans |
-
-Every section you write must serve that question. If a fact does not help answer it, leave it out — padding will be deleted.
-
----
-
-### B2. What "reason-first" means here — the core of this brief
-
-This is the difference between notes that pass an exam and notes that produce understanding, and it is the thing I most need from you.
-
-**Every instrument exists because something happened first.** An Act of the British Parliament, an Article of the Constitution, an amendment, a judgment — none of them appeared arbitrarily. Each was a response to a problem that had become intolerable, and each created a new problem in turn. Your material must show that chain:
-
-```
-PROBLEM  →  who was affected, and what they demanded
-   ↓
-INSTRUMENT  →  the Act / Article / judgment, quoting its operative words
-   ↓
-CONSEQUENCE  →  what actually changed in practice
-   ↓
-NEW PROBLEM  →  which produced the next instrument
-```
-
-Two concrete examples of what I mean:
-
-- **A British-era Act.** Do not write "The Government of India Act 1919 introduced dyarchy." Write *why*: the Montagu–Chelmsford Report of 1918, the Indian demand for self-government after the First World War, the need to concede something without conceding control — and therefore a scheme in which elected Indian ministers held "transferred" subjects (health, education) while the Governor kept "reserved" subjects (police, finance). Then the consequence: the scheme failed because the ministers had no money, which is why the 1935 Act abandoned dyarchy for provincial autonomy. **The failure of one Act is the cause of the next.** That is the story I need, for every instrument in the chapter.
-
-- **A constitutional Article.** Do not write "Article 356 permits President's Rule." Write *why it exists*: the Constituent Assembly had watched Partition, the collapse of law and order in Punjab and Bengal, and the integration of 500-odd princely states; Ambedkar's argument was that a Constitution must contain a mechanism for the failure of constitutional machinery, as a "dead letter" that would rarely be used — and then the consequence: its use 130-odd times, the Sarkaria Commission's criticism, *S.R. Bommai* (1994) and the floor test. Give me the debate, not just the provision.
-
-So: for **every** Act, Article, amendment, institution or judgment in this chapter, give me **the reason it exists**, and the reason must be historical, political or doctrinal — never "because it is important".
-
-Where a Constituent Assembly debate exists on the point, quote from it: who moved the amendment, what they said, what the reply was, and whether it was accepted. That is the single richest source for "why this article is worded this way", and it is almost never in the textbooks.
-
----
-
-### B3. The judgment dossier — what I need for every case
-
-A case must never be a name with a one-line holding attached. For each judgment in this chapter, give me **all nine** of these, in this order:
-
-1. **The facts** — what actually happened, in plain narrative, with dates. Who did what to whom, and what was the harm? A reader who does not know the facts cannot remember the holding.
-2. **The procedural history** — which court, which article or statute was invoked, and how it reached the Supreme Court.
-3. **The petitioner's arguments** — the *dalil* on one side, in numbered points, as counsel would have put them.
-4. **The respondent's arguments** — the *dalil* on the other side, equally fairly stated. **Never give me one side only.** The whole value of a case is that two reasonable positions collided.
+1. **The facts** — what happened, in plain narrative, with dates. Who did what to whom, and what was the harm? A reader who does not know the facts cannot remember the holding.
+2. **Procedural history** — which court, which article or statute was invoked, and how it reached the Supreme Court.
+3. **The petitioner's arguments** — the case for one side, in numbered points, as counsel would have put it.
+4. **The respondent's arguments** — the case for the other side, stated just as fairly. **Never give one side only.** The whole value of a case is that two reasonable positions collided.
 5. **The issues framed** — the questions the bench actually decided.
-6. **The holding** — what the Court decided, on each issue, in one sentence each.
-7. **The ratio** — the *reason*, stated as a rule another court could apply. Distinguish clearly between the ratio and any observation that is merely obiter.
-8. **The dissent** — if any, who wrote it, what they said, and whether the dissent later became the law. (In Indian constitutional law this is frequently the most examinable part.)
-9. **Later treatment and present status** — affirmed, distinguished, overruled, or doubted; by whom and in what year. If it is under review by a larger bench, say so and give the date of the reference.
+6. **The holding** — what the Court decided on each issue, in one sentence each.
+7. **The ratio** — the reason, stated as a rule another court could apply. Separate it clearly from any obiter observation.
+8. **The dissent** — if any: who wrote it, what they said, and whether it later became the law. In Indian constitutional law the dissent is frequently the most examinable part.
+9. **Later treatment and present status** — affirmed, distinguished, overruled or doubted; by whom, in what year. If it is pending before a larger bench, say so and give the date of the reference.
 
-Then add two short paragraphs:
+Then two short paragraphs: **why it matters** (the doctrine it created, in one sentence), and **exam use** (the kind of question it answers, and one sentence a candidate could write using it).
 
-- **Why it matters** — the doctrine it created, in one sentence.
-- **Exam use** — the specific kind of question it answers, and one sentence a candidate could write using it.
-
-Bench strength and year are mandatory. If you do not know the bench strength, say `bench: unverified`.
+Bench strength and year are mandatory. If you do not know the bench strength, write `bench unverified`.
 
 ---
 
-### B4. How to search — the part most answers get wrong
+## 7. How to search — the part most answers get wrong
 
 Use the internet in this order. Do not skip to newspapers.
 
-**Step 1 — the text.**
-The provision itself, as amended. Prefer `indiacode.nic.in`, `legislative.gov.in`, the Constitution's official text, and `main.sci.gov.in` for judgments. Quote the operative words exactly; note the amendment and year that last changed them.
+**Step 1 — the text.** The provision itself, as amended: `indiacode.nic.in`, `legislative.gov.in`, the official text of the Constitution, and `main.sci.gov.in` for judgments. Quote the operative words; note the amendment and year that last changed them.
 
-**Step 2 — the reason.**
-For an Act: the report or debate that produced it (Montagu–Chelmsford 1918, Simon Report 1930, Nehru Report 1928, Cabinet Mission 1946, the Constituent Assembly Debates at `parliamentofindia.nic.in` / `eparlib`). For an Article: the CAD volume and the specific amendment moved. For a policy: the committee report, the bill's statement of objects and reasons, and the department's own note.
+**Step 2 — the reason.** For an Act: the report or debate that produced it (Montagu–Chelmsford 1918, Simon Report 1930, Nehru Report 1928, the Cabinet Mission 1946, the Constituent Assembly Debates via `eparlib` or `parliamentofindia.nic.in`). For an Article: the CAD volume and the specific amendment moved. For a policy: the committee report, the bill's statement of objects and reasons, and the department's own note.
 
-**Step 3 — the case.**
-The judgment text first; then a standard commentary (Laxmikanth, J.N. Pandey, D.D. Basu) only to check that you have read it correctly. **Do not** take a holding from a news summary of a judgment. Indian Kanoon (`indiankanoon.org`) and the Supreme Court's own site are acceptable; a newspaper's three-line report is not.
+**Step 3 — the case.** The judgment text first; a standard commentary (Laxmikanth, J.N. Pandey, D.D. Basu) only to check you have read it correctly. **Never** take a holding from a news summary of a judgment. `indiankanoon.org` and the Supreme Court's own site are acceptable; a newspaper's three-line report is not.
 
-**Step 4 — the numbers.**
-`pib.gov.in`, `prsindia.org`, `eci.gov.in`, `ncrb.gov.in`, `mospi.gov.in`, the Finance Commission, the Law Commission, the 2nd ARC reports, and the annual report of the body concerned. Every number gets a **year, a unit and a source**.
+**Step 4 — the numbers.** `pib.gov.in`, `prsindia.org`, `eci.gov.in`, `ncrb.gov.in`, `mospi.gov.in`, the Finance Commission, the Law Commission, the Second ARC reports, and the annual report of the body concerned. Every number gets a year, a unit and a source.
 
-**Step 5 — the recent past (2020–2024) and the present (2024 to today).**
-PIB releases, PRS bill trackers, Supreme Court orders, ECI notifications, and one newspaper **for dates only**. If a newspaper is the only source for a legal fact, label the claim `reported` — not `settled`.
+**Step 5 — 2020 to today.** PIB releases, PRS bill trackers, Supreme Court orders, Election Commission notifications, and one newspaper **for dates only**. If a newspaper is the only source for a legal fact, label the claim `reported`, not `settled`.
 
-**Step 6 — Madhya Pradesh.**
-`mp.gov.in`, the department concerned, `mpvidhansabha.nic.in`, the MP Gazette, the MP Economic Survey, and the MP High Court's own site. State facts are the hardest to verify and the easiest to get wrong. Prefer the gazette or a department release; a coaching compilation is a lead, not a source.
+**Step 6 — Madhya Pradesh.** `mp.gov.in`, the department concerned, `mpvidhansabha.nic.in`, the MP Gazette, the MP Economic Survey, and the Madhya Pradesh High Court's site. State facts are the hardest to verify and the easiest to get wrong: prefer the gazette or a department release, and treat a coaching compilation as a lead rather than a source.
 
-**How much searching is enough?** Not a number of searches — a standard. When every claim in your answer can be traced to a page you have actually opened, you are done. Expect this to take 15–30 distinct sources per chapter. If you find yourself writing from memory, stop and search.
+**Six searches to start with.** Adapt them; they are a floor, not a ceiling.
 
-**If you have no web access:** say so in the METADATA block, mark every claim `UNVERIFIED`, and still produce the structure — I will know how to use it and what to re-check.
+```
+tribunals India Madras Bar Association Supreme Court judgment 2024 2025
+site:pib.gov.in tribunals India Madras Bar Association 2025
+tribunals India Madras Bar Association amendment act 2024 2025
+site:prsindia.org tribunals India Madras Bar Association
+tribunals India Madras Bar Association Madhya Pradesh 2025
+tribunals India Madras Bar Association UPSC question paper
+```
 
----
+**How much searching is enough?** Not a number of searches — a standard. When every claim in your answer traces to a page you have actually opened, you are done. Expect 15–30 distinct sources for a chapter. If you find yourself writing from memory, stop and search.
 
-### B5. The eleven sections your answer must contain
-
-Use these headings **exactly**, in this order, as `## 1. METADATA` and so on. The ingestion tool reads them.
-
-### `## 1. METADATA`
-Chapter, date, model or author, whether you had web access, how many sources you consulted, and a one-line statement of confidence (`high` / `medium` / `low`) with the reason.
-
-### `## 2. GENESIS`
-The causal chain for this chapter, in chronological order, as a table with four columns: **Year · The problem · The instrument (Act / Article / judgment) · What it changed and what it broke.** 8–20 rows. This section is the spine; everything else hangs off it.
-
-### `## 3. TOPIC TREE`
-The chapter's content, organised as **topic → subtopic → content**, numbered. This is the largest section. For each subtopic, 80–250 words of *reasoned* prose — not bullet fragments, not definitions alone. Say what it is, why it exists, how it works, and what is contested about it.
-
-Rules: at most three levels; every subtopic must be assignable to one topic; no subtopic may be a bare list of names; and where the sources disagree, say so *in the prose* rather than smoothing it over.
-
-### `## 4. PROVISIONS`
-A table, one row per article or section in scope: **Provision (exact number) · The text, quoted · Last amended (year, amendment) · The reason it exists · The leading case.** Quote the text in full for the two or three provisions that carry the doctrine; summarise the rest, but still quote the operative words.
-
-### `## 5. JUDGMENTS`
-One dossier per case, following the nine-part structure in §3 above. Number them J-1, J-2, … so they can be cited later.
-
-### `## 6. CURRENT AFFAIRS`
-Two sub-sections, because they are used differently.
-
-**6A · 2020 to 2024 — what settled.** Amendments, judgments, statutory changes, changes in institutional practice. For each: date, what happened, the provision or case involved, and why it will still be asked about in five years. 6–12 items.
-
-**6B · 2024 to today — what is live.** Same format, but each item carries a status: `current`, `superseded` or `withdrawn`. Keep superseded items and label them — the examiner still asks about the old position.
-
-Excluded unless they illustrate a governance point: awards, appointments of individuals, party politics, ceremonial events.
-
-### `## 7. MADHYA PRADESH`
-A fixed eight-slot panel. If a slot cannot be filled, write `No verified material` — do not invent.
-
-1. **MP-1 · Constitutional footprint** — Lok Sabha and Rajya Sabha seats, Assembly strength, High Court seats and benches, number of districts.
-2. **MP-2 · State institutions** — the state-level analogue of whatever this chapter is about.
-3. **MP-3 · MP and the courts** — a judgment of the MP High Court, or a Supreme Court case arising in MP, on this subject.
-4. **MP-4 · MP policy, 2020–2024** — settled state policy that illustrates the chapter.
-5. **MP-5 · MP policy, 2024 to today** — current, dated.
-6. **MP-6 · MP data** — two or three numbers usable in an answer, each with year and source.
-7. **MP-7 · MP in a Mains answer** — one sentence showing how to deploy the MP material without irrelevance. This is the slot that decides whether the panel is worth having.
-8. **MP-8 · MP vocabulary** — three to five Hindi administrative terms an answer would use, with their English equivalents.
-
-### `## 8. PYQ`
-Every UPSC question on this chapter from **2013 to 2025** — Prelims and Mains — reproduced **verbatim**, with the year, the paper, and the marks. Do not summarise a question; the phrasing is the point. Add, for Mains questions, a two-line note on what the examiner was testing.
-
-### `## 9. DIAGRAMS`
-Two to four figures, as **SVG code blocks**, following the specification in §6 below. For each, give the figure's caption and the one sentence a student should remember from it.
-
-### `## 10. CLAIMS`
-The machine-checkable extract of everything above, in the `[ID]` block format of §7. This is what gets validated automatically, so the fields matter more than the prose.
-
-### `## 11. GAPS AND SOURCES`
-Two lists. **GAPS** — what you could not verify, and what access would be needed to verify it. **SOURCES** — every URL or citation you actually opened, with a note on what each was used for.
+**If you have no web access**, say so in section 1 of your answer, mark every claim `UNVERIFIED`, and still produce the structure. I will know how to use it and what to re-check.
 
 ---
 
-### B6. Diagrams — draw them as SVG, in this exact style
+## 8. The exact format to return
 
-The notes are static HTML with hand-authored SVG. Your SVGs are rendered directly, so the constraints below are not stylistic preferences — break them and the figure fails to render.
+Return **one Markdown document** with these eleven sections, using exactly these headings, in this order.
+
+### 1. METADATA
+Chapter, date, your name or model, whether you had web access, how many sources you consulted, and a one-line statement of confidence (`high` / `medium` / `low`) with the reason.
+
+### 2. GENESIS
+The causal chain of section 3.1, expanded, as a table with four columns: **Year · The problem · The instrument · What it changed and what it broke.** 8–20 rows. This is the spine of the chapter; everything else hangs off it.
+
+### 3. TOPIC TREE
+The content, organised as **topic → subtopic → content**, numbered (3.1, 3.1.1, …). This is the largest section. For each subtopic write 80–250 words of reasoned prose — not bullet fragments, not definitions alone. Say what it is, why it exists, how it works, and what is contested about it. Rules: at most three levels; every subtopic assignable to one topic; no subtopic may be a bare list of names; where sources disagree, say so in the prose rather than smoothing it over.
+
+### 4. PROVISIONS
+A table, one row per article or section: **Provision (exact number) · The text, quoted · Last amended (year and amendment) · The reason it exists · The leading case.** Quote in full the two or three provisions that carry the doctrine; summarise the rest, but still quote the operative words.
+
+### 5. JUDGMENTS
+One dossier per case, in the nine-part form of section 6. Number them J-1, J-2, … so they can be cited later.
+
+### 6. CURRENT AFFAIRS
+Two sub-sections: **6A · 2020 to 2024 (settled)** and **6B · 2024 to today (live)**. Each item: date, what happened, the provision or case involved, and — for 6B — a status of `current`, `superseded` or `withdrawn`.
+
+### 7. MADHYA PRADESH
+The eight slots of section 5, each filled or marked `No verified material`.
+
+### 8. PYQ
+Every UPSC question on this chapter from **2013 to 2025** — Prelims and Mains — reproduced **verbatim**, with the year, the paper and the marks. Never summarise a question; the phrasing is the point. For Mains questions add a two-line note on what the examiner was testing.
+
+### 9. DIAGRAMS
+Two to four figures as **SVG code blocks**, following section 9. For each, give the caption and the one sentence a student should remember from it.
+
+### 10. CLAIMS
+The machine-checkable extract of everything above, in the block format of section 10.
+
+### 11. GAPS AND SOURCES
+**GAPS**: what you could not verify, and what access would be needed to verify it. **SOURCES**: every URL or citation you actually opened, with a note on what each was used for. That list is read more carefully than anything else in your answer.
+
+---
+
+## 9. Diagrams — SVG, in this exact style
+
+The notes are static HTML with hand-authored SVG, and your code is rendered directly. The constraints below are not preferences; break them and the figure fails.
 
 **Hard constraints**
 
-- `<svg viewBox="0 0 980 H" role="img" aria-label="…">` — **viewBox only**, never `width`/`height` attributes.
-- The `aria-label` must state the **relationship**, as a sentence (e.g. *"Flow showing that a pre-1950 inconsistent law goes dormant and can revive, while a post-1950 law is void from birth"*), not the title.
-- **No external fonts, no `<style>` blocks, no CSS variables, no `<foreignObject>`, no `<image>`, no JavaScript.** Put styling in `style="…"` attributes on each element. The renderer has only DejaVu Sans and DejaVu Serif.
-- **No `<br>` and no `&nbsp;` inside `<text>`.** Use separate `<text>` elements for separate lines.
-- Minimum 11px text at a 980-wide viewBox; body text 12px; labels 11px; headings 13–15px bold.
-- Every figure needs at least one arrow, node or axis. **A rectangle containing four bullet points is not a diagram** — it is a table in disguise, and it will be rejected.
-- Colour carries meaning: **amber `#c2410c` = given/duty · indigo `#3b3b98` = institution · green `#14684f` = protection/concession · crimson `#a51d2d` = failure/trap · gold `#8a6d1f` = thesis.** Text: `#16181d` bold, `#3d434e` body, `#6b7280` muted. Panels `#ffffff` with stroke `#cfc7b4`.
-- Arrow marker: define it once per SVG.
-- Leave at least 14px of space between the bottom of a text line and the bottom of its box; long strings overflow silently.
+- `<svg viewBox="0 0 980 H" role="img" aria-label="…">` — **viewBox only**, never `width` or `height` attributes.
+- The `aria-label` states the **relationship as a sentence**, e.g. *"Flow showing that a pre-1950 inconsistent law goes dormant and can revive, while a post-1950 law is void from birth"* — not the title.
+- **No external fonts, no `<style>` blocks, no CSS variables, no `<foreignObject>`, no `<image>`, no JavaScript.** Put styling in `style="…"` on each element. Only DejaVu Sans and DejaVu Serif are available.
+- **No `<br>` and no `&nbsp;` inside `<text>`.**
+- Minimum 11px text at a 980-wide viewBox; 12px body, 11px labels, 13–15px bold headings.
+- Every figure needs at least one arrow, node or axis. **A rectangle containing four bullet points is not a diagram** — it is a table in disguise and will be rejected.
+- Colour carries meaning: amber `#c2410c` = given or duty · indigo `#3b3b98` = institution · green `#14684f` = protection or concession · crimson `#a51d2d` = failure or trap · gold `#8a6d1f` = thesis. Text: `#16181d` bold, `#3d434e` body, `#6b7280` muted. Panels `#ffffff` with stroke `#cfc7b4`.
+- Define the arrow marker once per SVG.
+- Leave at least 14px between the bottom of a text line and the bottom of its box; long strings overflow silently.
 
-**Permitted forms** (choose by the shape of the content, not by taste): annotated text · process flow · comparison rail · timeline · authority chart · decision tree · case ladder · map · axis/graph · mind map · matrix · before/after.
+**Permitted forms**, chosen by the shape of the content: annotated text · process flow · comparison rail · timeline · authority chart · decision tree · case ladder · map · axis or graph · mind map · matrix · before and after.
 
-**Template to copy:**
+**Template to copy and adapt:**
 
 ```svg
-<svg viewBox="0 0 980 300" role="img" aria-label="Flow showing that an inconsistent pre-1950 law goes dormant while a post-1950 law is void from birth">
+<svg viewBox="0 0 980 220" role="img" aria-label="Flow showing that an inconsistent pre-1950 law goes dormant and revives, while a post-1950 law is void from birth">
   <defs>
     <marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
       <path d="M0,0 L0,6 L7,3 z" fill="#3d434e"/>
@@ -279,26 +262,26 @@ The notes are static HTML with hand-authored SVG. Your SVGs are rendered directl
   <text x="8" y="16" style="font:11px 'DejaVu Sans';fill:#6b7280;letter-spacing:.14em">ARTICLE 13 · TWO DEATHS</text>
   <rect x="330" y="36" width="320" height="44" rx="6" style="fill:#ffffff;stroke:#cfc7b4"/>
   <text x="490" y="63" text-anchor="middle" style="font:bold 13px 'DejaVu Sans';fill:#16181d">a law inconsistent with Part III</text>
-  <path d="M420 80 V120 H240 V150" style="stroke:#3d434e;stroke-width:1.8;fill:none;marker-end:url(#ar)"/>
-  <path d="M560 80 V120 H740 V150" style="stroke:#3d434e;stroke-width:1.8;fill:none;marker-end:url(#ar)"/>
-  <rect x="80" y="150" width="320" height="70" rx="6" style="fill:#e7f4ef;stroke:#14684f"/>
-  <text x="240" y="176" text-anchor="middle" style="font:bold 12px 'DejaVu Sans';fill:#14684f">Article 13(1) · eclipse</text>
-  <text x="240" y="196" text-anchor="middle" style="font:12px 'DejaVu Sans';fill:#3d434e">dormant, and revives if the bar is lifted</text>
-  <rect x="580" y="150" width="320" height="70" rx="6" style="fill:#fbeaec;stroke:#a51d2d"/>
-  <text x="740" y="176" text-anchor="middle" style="font:bold 12px 'DejaVu Sans';fill:#a51d2d">Article 13(2) · void from birth</text>
-  <text x="740" y="196" text-anchor="middle" style="font:12px 'DejaVu Sans';fill:#3d434e">stillborn; later amendment cannot revive it</text>
+  <path d="M420 80 V116 H240 V146" style="stroke:#3d434e;stroke-width:1.8;fill:none;marker-end:url(#ar)"/>
+  <path d="M560 80 V116 H740 V146" style="stroke:#3d434e;stroke-width:1.8;fill:none;marker-end:url(#ar)"/>
+  <rect x="80" y="146" width="320" height="60" rx="6" style="fill:#e7f4ef;stroke:#14684f"/>
+  <text x="240" y="170" text-anchor="middle" style="font:bold 12px 'DejaVu Sans';fill:#14684f">Article 13(1) · eclipse</text>
+  <text x="240" y="190" text-anchor="middle" style="font:12px 'DejaVu Sans';fill:#3d434e">dormant, and revives</text>
+  <rect x="580" y="146" width="320" height="60" rx="6" style="fill:#fbeaec;stroke:#a51d2d"/>
+  <text x="740" y="170" text-anchor="middle" style="font:bold 12px 'DejaVu Sans';fill:#a51d2d">Article 13(2) · void from birth</text>
+  <text x="740" y="190" text-anchor="middle" style="font:12px 'DejaVu Sans';fill:#3d434e">cannot be revived</text>
 </svg>
 ```
 
-**If you cannot produce SVG**, produce instead a precise **figure specification** — the form, the elements and their positions, every label, and every arrow's direction — so it can be drawn from your text. Never ASCII art.
+**If you cannot produce SVG**, give instead a precise figure specification — the form, the elements and their positions, every label, and the direction of every arrow — so the figure can be drawn from your text. Never use ASCII art.
 
-**What to draw.** Prefer the figures a student could redraw from memory: the mechanism, the ladder, the two-gate test, the timeline whose order changes the meaning, the before/after of an amendment. Do not draw decoration.
+**What to draw.** Prefer what a student could redraw from memory: the mechanism, the ladder, the two-gate test, the timeline whose order changes the meaning, the before-and-after of an amendment. Do not draw decoration.
 
 ---
 
-### B7. The claim blocks — for machine validation
+## 10. Claim blocks — the machine-readable extract
 
-At the end of the answer, extract your claims into blocks. These are what get parsed, so the field names are exact.
+At the end of your answer, extract the claims into blocks in exactly this form. They are the part that gets validated automatically, so the field names must match.
 
 ```
 ### [V-01] VERBATIM · Article 14
@@ -312,28 +295,42 @@ CONFIDENCE: high
 |---|---|---|
 | `V` | VERBATIM | CLAIM, SOURCE |
 | `J` | JUDGMENT | CLAIM, SOURCE, and the year inside the claim |
-| `F` | FACT | CLAIM (with a number), SOURCE, DATE |
+| `F` | FACT | CLAIM containing a number, SOURCE, DATE |
 | `C` | CURRENT | CLAIM, SOURCE, DATE, WINDOW (A or B), STATUS (current / superseded / withdrawn) |
 | `M` | MP | CLAIM, SLOT (MP-1 … MP-8), SOURCE, DATE |
 | `P` | PYQ | CLAIM (the question verbatim), SOURCE, DATE (year) |
 | `X` | CORRECTION | CLAIM, WRONG_IN, SOURCE |
 
-Number continuously: `V-01`, `V-02`; `J-01`, `J-02`; and so on. Never renumber across rounds — I may merge this answer with another and duplicate IDs are rejected.
+Number continuously: `V-01`, `V-02`; `J-01`, `J-02`; and so on. Never renumber across rounds — answers may be merged, and duplicate IDs are rejected.
 
 ---
 
-### B8. Length, and how to fail well
+## 11. Rules, and how answers fail
 
-**Expected length: 4,000–7,000 words**, plus SVG. If your answer is shorter than 3,000 words, one of these has happened: you did not search enough; you summarised instead of explaining; or you skipped the judgments. Say which, rather than padding.
+### Rules
 
-**The seven ways an answer fails**, in order of how often I see them:
+- **Never invent.** If you do not know, write `UNKNOWN`. An honest gap costs nothing; a confident error costs a student a mark and costs me a day of correction.
+- **Every number needs a value, a year and a source.** "About 40%" is not an answer.
+- **Every judgment needs a year**, and its bench strength where you can find it. "The Supreme Court has held" is not an answer.
+- **Date every change of position.** If 2019 and 2025 differ, give both and date the change.
+- **Primary beats secondary.** The Constitution, the statute, the judgment, PIB, PRS, ECI, NCRB, the Finance Commission, the state gazette.
+- **Say how settled each thing is**: `settled` (a court or a statute decided it), `contested` (live litigation or benches in tension), `reported` (a newspaper says so and nothing official confirms it), `unknown`.
+- **Do not pad.** Nothing should be present because the topic is "important".
 
-1. **Unsourced confidence.** "The Supreme Court has held…" with no case, no year. *Fix: name the case or cut the sentence.*
-2. **The one-sided case.** The holding, without the arguments that produced it. *Fix: give the dalil on both sides.*
-3. **Description without cause.** What the Act did, never why it was passed. *Fix: the Genesis chain.*
-4. **The floating number.** "Around 40%", "several thousand". *Fix: value, year, source, or `UNKNOWN`.*
-5. **The word "recently".** *Fix: the date.*
-6. **The table in disguise.** Boxes of bullets presented as a diagram. *Fix: an arrow, a node or an axis — or make it a table.*
-7. **The unexamined "important".** Sentences that assert significance instead of showing it. *Fix: delete.*
+### Length
 
-**A final check before you send.** Read your draft and ask, of each paragraph: *could someone prove this wrong by opening a source?* If yes, you have named the source. If no, you have written an opinion, and opinions are not wanted here.
+**4,000–7,000 words**, plus SVG. If your answer is shorter than 3,000 words, one of these has happened: you did not search enough, you summarised instead of explaining, or you skipped the judgments. Say which, rather than padding.
+
+### The seven ways an answer fails
+
+1. **Unsourced confidence** — "the Supreme Court has held" with no case and no year. Name the case, or cut the sentence.
+2. **The one-sided case** — the holding without the arguments that produced it. Give the case for both sides.
+3. **Description without cause** — what the Act did, never why it was passed. Use the causal chain.
+4. **The floating number** — "around 40%", "several thousand". Give value, year and source, or write `UNKNOWN`.
+5. **The word "recently"** — give the date.
+6. **The table in disguise** — bullets in a box presented as a diagram. Add an arrow, a node or an axis, or make it a table.
+7. **The unexamined "important"** — sentences that assert significance instead of showing it. Delete them.
+
+### Final check before you send
+
+Read your draft and ask, of every paragraph: *could someone prove this wrong by opening a source?* If yes — you have named the source. If no — you have written an opinion, and opinions are not wanted here.

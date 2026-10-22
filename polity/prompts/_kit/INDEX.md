@@ -1,8 +1,8 @@
 # Index of research briefs
 
-One brief per chapter. Give it to a model or a researcher; put the answer in `responses/`.
+One standalone prompt per chapter. Copy the whole file into any AI with web access; put the answer in `responses/` with the same filename.
 
-| # | Chapter | The question it must answer | Brief |
+| # | Chapter | The question it must answer | Prompt |
 |---|---|---|---|
 | 01 | Historical Background, 1773–1947 | Which colonial instruments actually survived into the 1950 Constitution, and through which article? | [`01-historical-background.md`](01-historical-background.md) |
 | 02 | Making of the Constitution, 1946–50 | What did Partition cost the Constituent Assembly, and why does that explain the Preamble's explicit secularism? | [`02-making-of-constitution.md`](02-making-of-constitution.md) |
