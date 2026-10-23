@@ -99,3 +99,41 @@ The blueprint now carries, per part, the **facts it must state** — lifted from
 own source pages with the year intact. Approval is therefore a check on facts,
 not on intentions: if a fact in that list is wrong or missing, the plan is wrong
 and it is cheap to fix.
+
+
+## The visual plan — five kinds, chosen by rule
+
+`pipeline.py visuals NN` writes `work/NN/05-visuals.md`, and `combine NN` folds it into
+the master blueprint.
+
+| Kind | Use it when | It cannot do |
+|---|---|---|
+| **SVG · diagram** (figkit: ladder, timeline, flow, tree, matrix, stack, bars, actors, delta) | the point is a relation — order, layers, a fork, a trade-off | show a place, a person or a crowd |
+| **SVG · story** | the argument has a sequence that must be watched | carry a fact by itself |
+| **SVG · map** | the point is *where* | stay accurate without data |
+| **IMAGE · scene** (generated) | the point is an event — a battle, a gathering, a movement | carry a date, a name or a number |
+| **CHART · bars** | the point is a comparison of numbers | explain why the numbers are what they are |
+
+Rules that follow, and are enforced in the plan rather than remembered:
+
+1. **A generated image never carries a fact.** No date, number or name inside the
+   picture; the caption we write carries it. A scene is atmosphere plus argument, not
+   evidence.
+2. **One story figure per chapter**, revealed in five to seven steps.
+3. **A diagram in every part**, its layout named in the blueprint before writing.
+4. **A scene only where something happened.** Articles do not need pictures of
+   Articles; battles, gatherings and movements do.
+5. **Every event appears in the register** — the curated list, plus everything the
+   detector found and the editorial layer declined, so the choice is visible.
+
+### The event layer
+
+`tools/events.py` scans the corpus for event-shaped sentences — battles, revolts,
+movements, gatherings, settlements, partitions — and prints year, page and a suggested
+visual. `tools/events_curated.py` is the editorial layer: the events the chapter is
+*read* for, each with the line that says what it changed.
+
+Local and small events are included when they altered something: the Partition of
+Bengal in 1905 is one line of administrative boundary-drawing that produced the
+first mass movement and, four years later, separate electorates. That is a
+constitutional consequence, so it is in the chapter and it is drawn.
