@@ -315,14 +315,24 @@ def build(check=False):
         if not chapter:
             problems.append(f'{name}: no manifest entry')
             continue
-        body = open(os.path.join(SRC, name), encoding='utf-8').read()
+        # Chapter 01 has one source of truth: the book chapter. The site page is
+        # the same text in the site's shell, so the two can never drift apart.
+        BOOK_SRC = os.path.join(ROOT, 'book', 'src', '01-historical-background.html')
+        if slug == 'historical-background' and os.path.exists(BOOK_SRC):
+            body = open(BOOK_SRC, encoding='utf-8').read()
+        else:
+            body = open(os.path.join(SRC, name), encoding='utf-8').read()
 
         # tokens -> generated figures, before the rest of the pipeline
         body = re.sub(r'<!--FIG:([\w-]+)(?:#([\w.]+))?-->',
                       lambda m: figures_all.figure_html(m.group(1), m.group(2) or ''),
                       body)
-        body = re.sub(r'<!--SCENE:([\w-]+)-->',
-                      lambda m: figures_all.scene_html(m.group(1)), body)
+        plates = {'n': 0}
+
+        def _scene(m):
+            plates['n'] += 1
+            return figures_all.scene_html(m.group(1), f'Plate {plates["n"]}')
+        body = re.sub(r'<!--SCENE:([\w-]+)-->', _scene, body)
 
         # every figure carries its own appearance, an id, and a visible label
         body = inline_svg.inline_all(body)

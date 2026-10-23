@@ -140,8 +140,34 @@ def inline_svg(svg):
 SVG_BLOCK = re.compile(r'<svg\b.*?</svg>', re.S)
 
 
+_IDS = re.compile(r'\bid="([^"]+)"')
+_URLREF = re.compile(r'url\(#([^)]+)\)')
+
+
+def unique_ids(svg, n):
+    """Give one SVG's internal ids a page-unique suffix.
+
+    Every figkit figure defines a marker called "ar", so a page holding more
+    than one figure has duplicate ids and the second figure's arrows come out
+    with no head at all. Renaming per figure fixes the whole class of bug.
+    """
+    ids = _IDS.findall(svg)
+    if not ids:
+        return svg
+    for old in set(ids):
+        svg = svg.replace(f'id="{old}"', f'id="{old}-{n}"')
+        svg = svg.replace(f'url(#{old})', f'url(#{old}-{n})')
+        svg = svg.replace(f'href="#{old}"', f'href="#{old}-{n}"')
+    return svg
+
+
 def inline_all(html):
-    return SVG_BLOCK.sub(lambda m: inline_svg(m.group(0)), html)
+    counter = {'n': 0}
+
+    def one(m):
+        counter['n'] += 1
+        return unique_ids(inline_svg(m.group(0)), counter['n'])
+    return SVG_BLOCK.sub(one, html)
 
 
 def anchor_figures(html, slug=''):

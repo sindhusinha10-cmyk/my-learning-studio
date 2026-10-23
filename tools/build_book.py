@@ -126,6 +126,15 @@ figcaption .what{display:block;margin-top:.35rem;color:var(--mute);font-size:.96
 .box p:last-child{margin-bottom:0}
 .box ul{margin-bottom:0}
 
+/* ---------- demands, cues, micro-stories ---------- */
+ol.demands{margin:1rem 0 1.2rem;padding-left:1.5rem}
+ol.demands li{margin:.35rem 0}
+.cue{display:block;font-family:var(--sans);font-size:.76rem;color:var(--mute);
+  border-left:2px dotted var(--rule-strong);padding:.25rem 0 .25rem .7rem;margin:.9rem 0}
+.cue::before{content:"▸ ";color:var(--saffron)}
+.box.story{border-top-color:var(--gold)}
+.box.story .tag{color:var(--gold)}
+
 /* ---------- tables ---------- */
 table{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:.8rem;
   margin:1.8rem 0;break-inside:avoid}
