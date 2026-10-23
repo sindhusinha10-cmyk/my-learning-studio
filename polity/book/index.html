@@ -114,6 +114,14 @@ table.pillar td.ok,table.pillar td.ch{font-size:.68rem;letter-spacing:.06em;
   text-transform:uppercase;font-weight:600;white-space:nowrap}
 table.pillar td.ok{color:var(--green)}
 table.pillar td.ch{color:var(--crimson)}
+/* comparison grid: six pillars x many Acts, horizontally scrollable */
+.gridwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;
+  border:1px solid var(--rule-strong,#d9d0bd);border-radius:10px}
+.gridwrap table.pillar{margin:0;min-width:920px;font-size:.73rem;border:0}
+.gridwrap table.pillar th{font-size:.62rem;padding:.45rem .5rem}
+.gridwrap table.pillar td{padding:.5rem .5rem;line-height:1.45}
+.gridwrap table.pillar td:first-child{min-width:120px}
+
 
 /* ---------- answer canvas ---------- */
 .answer{margin:2rem 0;border:1px solid var(--rule);background:#fff}
