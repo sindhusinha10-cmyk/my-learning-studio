@@ -190,3 +190,26 @@ it shows that the Act of 1935 granted in the provinces what it refused at the ce
 6. Run the verification log for the chapter, and publish the corrections in the same
    chapter, not in a separate erratum.
 7. Run the diagram check, and label every visual by kind.
+
+---
+
+## Part 4 · Decisions taken on 24 October 2026
+
+| Question | Decision |
+|---|---|
+| How deep the comparison goes | **Three layers**, as set out in Part 2: the system patch per instrument, the six pillar grid, and the cross instrument diagnosis under the four rules. To be applied to every chapter, not only chapter one |
+| What to print when the shelf disagrees | **Nothing guessed.** The divergence is marked, the more defensible figure is printed, and the question goes to `11-verification-queue.md`, where the user has it investigated and returns with a citation |
+| The build order for chapters 2 to 29 | **Prose first, records appended**, at the user's direction. The risk is recorded here: a sentence can predate its evidence, which is exactly how the Mountbatten error survived. The safeguard is a **post hoc verification log** in every chapter, run after the prose is written and before the chapter is called complete, and any sentence that fails is corrected in place |
+
+### The safeguard in detail, because the build order depends on it
+
+1. After the prose is drafted, every sentence carrying a date, a number or a name is
+   extracted.
+2. Each is put to the six tiers. A sentence that cannot be assigned a tier is deleted or
+   rewritten, not softened.
+3. The chapter gains a verification log, published in the chapter, listing what was checked
+   and what was changed.
+4. Rows that cannot be resolved from the shelf go to the queue, and the chapter prints the
+   defensible version with the mark.
+5. The log is part of the chapter's definition of done. A chapter without a log is not
+   complete, whatever its length.
