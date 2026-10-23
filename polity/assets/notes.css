@@ -770,3 +770,17 @@ ol.demands li{margin:.3rem 0}
 .gridwrap table.pillar th{font-size:.62rem;padding:.45rem .5rem}
 .gridwrap table.pillar td{padding:.5rem .5rem;line-height:1.45}
 .gridwrap table.pillar td:first-child{min-width:120px}
+
+/* ------------------- sidebar: labelled groups ------------------- */
+.sidebar .navgroup {
+  margin: 16px 10px 6px; padding-top: 10px;
+  border-top: 1px solid var(--rule);
+  font-size: 9.8px; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--ink-mute); font-weight: 700; line-height: 1.4;
+}
+.sidebar .navgroup:first-of-type { margin-top: 4px; border-top: 0; padding-top: 0; }
+.sidebar a { display: flex; gap: 6px; align-items: baseline; }
+.sidebar a span {
+  font-family: var(--font-mono); font-size: 9.5px; opacity: .75;
+  min-width: 22px; flex: 0 0 22px;
+}

@@ -145,7 +145,12 @@ def nav_groups():
 
 
 def extract_outline(body):
-    """Sidebar entries from the page's own headings."""
+    """Sidebar entries from the page's own headings.
+
+    Optional attributes on a heading:
+      data-nav="Short label"   shorter sidebar label than the printed heading
+      data-group="Part 1 ..."  starts a new labelled block in the sidebar
+    """
     rows = []
     for m in re.finditer(r'<h([23])\b([^>]*)>(.*?)</h\1>', body, re.S):
         level, attrs, text = m.group(1), m.group(2), m.group(3)
@@ -153,11 +158,19 @@ def extract_outline(body):
         want = level == '2' or 'data-nav' in attrs
         if not idm or not want:
             continue
+        num = re.search(r'<span class="n">([\d.]+)</span>', text)
+        short = re.search(r'data-nav="([^"]*)"', attrs)
+        grp = re.search(r'data-group="([^"]*)"', attrs)
         label = re.sub(r'<[^>]+>', '', text)
-        label = re.sub(r'^\s*\d+[a-z]?[\d.]*\s*', '', label)   # strip 8a.3 / 5.0 / 12
+        if short:
+            label = short.group(1)
+        else:
+            label = re.sub(r'^\s*\d+[a-z]?[\d.]*\s*', '', label)
         label = ' '.join(label.split())
         if label:
-            rows.append((level, idm.group(1), label))
+            rows.append((level, idm.group(1), label,
+                         num.group(1) if num else '',
+                         grp.group(1) if grp else ''))
     return rows
 
 
@@ -166,9 +179,12 @@ def sidebar(slug, body, figs=()):
     out.append('<h4>On this page</h4>')
     rows = extract_outline(body)
     if rows:
-        for level, hid, label in rows:
+        for level, hid, label, num, grp in rows:
+            if grp:
+                out.append(f'<div class="navgroup">{html.escape(grp)}</div>')
             cls = ' class="sub"' if level == '3' else ''
-            out.append(f'<a href="#{hid}"{cls}>{html.escape(label)}</a>')
+            badge = f'<span>{html.escape(num)}</span>' if num else ''
+            out.append(f'<a href="#{hid}"{cls}>{badge}{html.escape(label)}</a>')
     else:
         out.append('<a href="#top">Contents</a>')
     if figs:
@@ -270,7 +286,7 @@ PAGE = """<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{title} — Polity Notes</title>
+<title>{title} | Polity Notes</title>
 <meta name="description" content="{desc}">
 <link rel="stylesheet" href="assets/notes.css">
 </head>

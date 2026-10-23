@@ -9,7 +9,7 @@ Chapter source files carry a token where a figure belongs:
 
 `build_polity.py` resolves the tokens, so the prose stays readable in `src/`
 and no SVG is ever hand-maintained. Each figure is a small function returning
-(title, svg, caption) — the caption states the point, and the note inside the
+(title, svg, caption), the caption states the point, and the note inside the
 SVG states what is happening.
 """
 import os
@@ -46,17 +46,17 @@ def ch01_machine():
              'answered in the autumn, so a Governor facing a war, a famine or a revenue '
              'default could not wait for permission. Parliament could not govern India from '
              'Westminster either. The only thing left was to make the man on the spot '
-             'answerable to a body sitting in Calcutta — which is exactly what the Act did, '
+             'answerable to a body sitting in Calcutta, which is exactly what the Act did, '
              'and why it created a council rather than a phone line.')
-    return ('The Company machine, 1772 — and why distance was the problem', svg,
+    return ('The Company machine, 1772, and why distance was the problem', svg,
             'Three presidencies, each answerable only to London, six to nine months away. '
             'Every provision of 1773 follows from this single fact.')
 
 
 def ch01_1773():
     svg, _ = F.flow(
-        [('Governor-General of Bengal — Warren Hastings', 'indigo'),
-         ('Council of four — decision by majority', 'crimson'),
+        [('Governor-General of Bengal, Warren Hastings', 'indigo'),
+         ('Council of four, decision by majority', 'crimson'),
          ('Supreme Court at Calcutta, 1774', 'green'),
          ('Servants barred from private trade', 'amber'),
          ('Directors must report to the Treasury', 'gold')],
@@ -70,7 +70,7 @@ def ch01_1773():
              'Governor-General-in-Council, so the judges and the executive claimed the same '
              'authority over the same people. Hence the Amending Act of 1781, also called '
              'the Act of Settlement.')
-    return ('1773: one office, one council, one court — and two collisions built in', svg,
+    return ('1773: one office, one council, one court, and two collisions built in', svg,
             'The Act created a centre, but it created a divided one. The lines that are '
             'missing from this picture are the ones that produced the next two Acts.')
 
@@ -98,10 +98,10 @@ def ch01_charter():
 def ch01_dyarchy():
     svg, _ = F.tree(
         ('Province, 1919–1937\n(a Governor at the top)', 'indigo'),
-        [('TRANSFERRED — ministers answerable to the council',
+        [('TRANSFERRED, ministers answerable to the council',
           ['education, public health', 'local self-government, agriculture', 'no control of the purse'],
           'green'),
-         ('RESERVED — the Governor and his executive council',
+         ('RESERVED, the Governor and his executive council',
           ['police, justice, prisons', 'land revenue, finance', 'not answerable to anyone in India'],
           'crimson')],
         'Dyarchy in a province: the fork that made it fail',
@@ -112,7 +112,7 @@ def ch01_dyarchy():
              'the left-hand branch: ministers held education and public health, but finance '
              'sat on the right. A minister could promise a school and could not pay for it. '
              'The Simon Commission reported in 1930 what every provincial minister already '
-             'knew — that responsibility without money is not responsibility.')
+             'knew, that responsibility without money is not responsibility.')
     return ('Dyarchy: responsibility on one side of the fork, money on the other', svg,
             'The transferred list carried the credit and the reserved list carried the cash. '
             'That is why the experiment was abandoned, not the principle of responsibility.')
@@ -120,16 +120,16 @@ def ch01_dyarchy():
 
 def ch01_1935():
     svg, _ = F.delta(
-        ('1919 — dyarchy', [
+        ('1919, dyarchy', [
             ('Provincial subjects split in two', 'gold'),
             ('Ministers own education, not finance', 'gold'),
             ('Governor keeps reserved subjects', 'gold'),
             ('Bicameral centre; direct election begins', 'gold')]),
-        ('1935 — provincial autonomy', [
+        ('1935, provincial autonomy', [
             ('Dyarchy abolished in the provinces', 'green'),
             ('The province gets one list of 54 subjects', 'green'),
             ('Ministers answerable to the legislature', 'green'),
-            ('Dyarchy moves to the Centre — never used', 'green')]),
+            ('Dyarchy moves to the Centre, never used', 'green')]),
         ('Government of India Act', 1935, 'crimson'),
         '1919 against 1935: the same province, a different owner',
         'Two panels: on the left the province of 1919 with its subjects split between '
@@ -140,19 +140,19 @@ def ch01_1935():
              'up to the Centre, where it was never allowed to start. A constitution that '
              'postpones its own test is telling you who is not ready to be tested.')
     return ('1919 to 1935: the provinces were trusted before the Centre was', svg,
-            'What 1919 withheld, 1935 conceded — at the level where it could be withdrawn.')
+            'What 1919 withheld, 1935 conceded, at the level where it could be withdrawn.')
 
 
 def ch01_lists():
     svg, _ = F.tree(
         ('The three lists, 1935', 'indigo'),
-        [('FEDERAL — 59 items',
+        [('FEDERAL, 59 items',
           ['defence, foreign affairs, currency', '59 items \u2192 97 in the Union List'],
           'crimson'),
-         ('PROVINCIAL — 54 items',
+         ('PROVINCIAL, 54 items',
           ['police, education, public health', '54 items \u2192 66 in the State List'],
           'green'),
-         ('CONCURRENT — 36 items',
+         ('CONCURRENT, 36 items',
           ['criminal law, marriage and divorce', '36 items \u2192 47 in the Concurrent List'],
           'amber')],
         'The three lists, and their afterlife',
@@ -161,8 +161,8 @@ def ch01_lists():
         'become Schedules Seven, Eight and Nine of the 1950 Constitution.',
         note='This is the single most consequential page in the chapter. The 1935 lists survive '
              'into the 1950 Constitution as the Seventh, Eighth and Ninth Schedules almost '
-             'unchanged, and the same logic — a federal list, a state list, a shared list, and '
-             'residuary power held at the centre — is Article 246 read with Article 248. The '
+             'unchanged, and the same logic, a federal list, a state list, a shared list, and '
+             'residuary power held at the centre, is Article 246 read with Article 248. The '
              'federation itself never happened, because the princely states stayed out.')
     return ('Three lists, 1935: 59 federal, 54 provincial, 36 concurrent', svg,
             'The federation failed; the lists did not. They are Schedules Seven, Eight and '
@@ -220,7 +220,7 @@ def ch01_money():
         [(1861, 'A voice, no purse', 'members may be nominated to the council; the budget is '
           'the executive\u2019s, and the official majority decides it', 'crimson'),
          (1892, 'Discussion, not decision', 'the councils may discuss the budget and ask '
-          'questions \u2014 with no vote at the end of either', 'gold'),
+          'questions, with no vote at the end of either', 'gold'),
          (1909, 'Resolutions, still no vote', 'supplementary questions and budget resolutions '
           'become possible; the official majority at the Centre is retained', 'amber'),
          (1919, 'Provincial budgets separated', 'the province enacts its own budget and votes '
@@ -253,7 +253,7 @@ def ch01_emergency():
            '1950: Parliament\u2019s approval within two months'], 'amber'),
          ('Financial stability \u2192 Art. 360',
           ['1935: the financial safeguards of the Governor',
-           '1950: Financial Emergency \u2014 never proclaimed'], 'gold')],
+           '1950: Financial Emergency, never proclaimed'], 'gold')],
         'The emergency power: from a Governor\u2019s certificate to a Proclamation',
         'The 1935 Act let a Governor or Governor-General act on his own judgement; the 1950 '
         'text keeps the three crises and replaces the officer with a Proclamation that '
@@ -276,7 +276,7 @@ def ch01_mp():
          (1903, 'Berar leased from the Nizam and united with the Central Provinces', 'amber'),
          (1923, 'Flag Satyagraha at Jabalpur; the movement spreads to Nagpur', 'indigo'),
          (1930, 'Jungle Satyagraha in Betul and Seoni against forest law', 'indigo'),
-         (1931, 'Charan Paduka firing, Chhatarpur \u2014 the province\u2019s own Jallianwala', 'crimson'),
+         (1931, 'Charan Paduka firing, Chhatarpur, the province\u2019s own Jallianwala', 'crimson'),
          (1936, 'Nagpur High Court established by Letters Patent', 'gold'),
          (1937, 'Congress ministry takes office under provincial autonomy', 'green'),
          (1950, 'The province is renamed Madhya Pradesh', 'gold'),
@@ -326,24 +326,24 @@ FACTS = {
              'their conclusions reach the 1935 Act only through a British White '
              'Paper and a Joint Select Committee.',
     '01-I5': 'The partition of Bengal in 1905 produced the Swadeshi and boycott '
-             'movement \u2014 the first mass agitation, and the prelude to separate '
+             'movement, the first mass agitation, and the prelude to separate '
              'electorates in 1909.',
     '01-I6': 'The Simon Commission of 1927 had seven members and not one Indian; '
              'the boycott gave the national movement its first constitution-drafting '
              'exercise, the Nehru Report.',
     '01-I7': 'The Poona Pact, 1932: separate electorates for the Depressed Classes '
-             'are replaced by reserved seats inside the Hindu joint electorate \u2014 '
+             'are replaced by reserved seats inside the Hindu joint electorate, '
              'the device Articles 330 and 332 still use.',
     '01-I11': 'The Cossijurah standoff, 1779: the Supreme Court issues writs against revenue '
               'collectors, and the Governor-General answers with sepoys. Parliament settles the '
               'conflict in 1781 by exempting official acts and revenue from the Court.',
     '01-I8': 'The Flag Satyagraha at Jabalpur, March 1923: the arrest of satyagrahis for '
              'hoisting the national flag over the Town Hall turned a municipal dispute into a '
-             'provincial agitation that spread to Nagpur \u2014 Madhya Pradesh\u2019s own entry '
+             'provincial agitation that spread to Nagpur, Madhya Pradesh\u2019s own entry '
              'in the national movement.',
     '01-I9': 'The settlement of 1765 at Allahabad: the emperor grants the diwani of Bengal, '
              'Bihar and Orissa to the Company, which takes the revenue and leaves the '
-             'responsibility for order with the Nawab \u2014 power without accountability.',
+             'responsibility for order with the Nawab, power without accountability.',
     '01-I10': 'The Simla deputation of 1906 asks the Viceroy for separate representation; the '
               'Act of 1909 concedes it, and representation by community enters Indian statute '
               'for the first time.',
@@ -393,4 +393,4 @@ def figure_html(name, number=''):
     title, svg, caption = fn()
     num = f'<span class="fignum">{number}</span>' if number else ''
     return ('<figure class="fig">' + svg +
-            f'<figcaption>{num}<b>{title}</b> — {caption}</figcaption></figure>')
+            f'<figcaption>{num}<b>{title}</b>. {caption}</figcaption></figure>')
