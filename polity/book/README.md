@@ -16,7 +16,7 @@ and go to `/book/`.
 | File | State |
 |---|---|
 | `index.html` | title page and contents (built) |
-| `01-historical-background.html` | complete: 1773 to 1947, 24 sections, 7 figures, 7 plates |
+| `01-historical-background.html` | complete: 1773 to 1947 and its transmission to 1950, 26 sections, 11 figures, 10 plates, a 70-row fact register |
 | `src/01-historical-background.html` | the editable source of that chapter |
 
 Later chapters are listed in `tools/build_book.py` (`BOOK`) with the state
@@ -38,8 +38,8 @@ maintained by hand, and no figure appears twice.
 ## The two rules the book follows
 
 1. **One idea, one figure, one place.** A figure sits in the section whose
-   argument it makes; there are no plates of diagrams. This chapter carries 14
-   visuals across 24 sections.
+   argument it makes; there are no plates of diagrams. This chapter carries 21
+   visuals across 26 sections.
 2. **The figure explains itself.** Every diagram carries a `WHAT THIS SHOWS` band
    inside its own frame (`figkit.note_band`), so the reader knows what is being
    shown without reading the caption. The caption states the point instead of

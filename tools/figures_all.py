@@ -147,13 +147,13 @@ def ch01_lists():
     svg, _ = F.tree(
         ('The three lists, 1935', 'indigo'),
         [('FEDERAL — 59 items',
-          ['defence, foreign affairs, currency', 'residuary powers sat with the Viceroy'],
+          ['defence, foreign affairs, currency', '59 items \u2192 97 in the Union List'],
           'crimson'),
          ('PROVINCIAL — 54 items',
-          ['police, education, public health', 'land revenue, local government'],
+          ['police, education, public health', '54 items \u2192 66 in the State List'],
           'green'),
          ('CONCURRENT — 36 items',
-          ['criminal law, marriage and divorce', 'civil procedure, weights and measures'],
+          ['criminal law, marriage and divorce', '36 items \u2192 47 in the Concurrent List'],
           'amber')],
         'The three lists, and their afterlife',
         'One root box branches into the federal list of fifty-nine items, the provincial list '
@@ -188,6 +188,115 @@ def ch01_transfer():
             '1765 to 1919 in six moves. Read it as a staircase, not as a list of statutes.')
 
 
+def ch01_services():
+    svg, _ = F.ladder(
+        [(1773, 'Patronage of the Directors', 'places in India are the Directors\u2019 gift; '
+          'the Company\u2019s servants trade on their own account', 'crimson'),
+         (1833, 'A promise, disowned', 'the Charter Act says Indians shall not be debarred '
+          'and that competition should be tried; the Court of Directors defeats it', 'gold'),
+         (1853, 'Competition at last', 'open examination; the Macaulay Committee reports in '
+          '1854 and the first examination is held in 1855', 'amber'),
+         (1926, 'A commission of its own', 'the Lee Commission of 1924 recommends a statutory '
+          'body; the Central Public Service Commission opens on 1 October 1926', 'indigo'),
+         (1950, 'Constitutional guarantee', 'Articles 315\u2013323 give the Union and every '
+          'State a commission whose members can be removed only by the President on a '
+          'Supreme Court finding', 'green')],
+        'The civil service: from patronage to a constitutional body',
+        'Five rungs from 1773 to 1950: patronage, the promise of 1833 that was disowned, open '
+        'competition in 1853, a statutory commission in 1926, and Articles 315 to 323 in 1950.',
+        note='Read this ladder as a test of who controls recruitment. While the Directors '
+             'controlled it, a promise of open competition could be made in a statute and '
+             'quietly undone; the 1833 clause is the proof. A service recruited by examination '
+             'and removable only through a judicial finding is a service that can survive a '
+             'change of government, which is precisely why the Assembly wrote Articles 315 to '
+             '323 with the 1926 commission in view.')
+    return ('The civil service, 1773 to 1950: patronage, promise, examination, statute', svg,
+            'Every rung moves the power of appointment further from the executive. '
+            'Article 311 is the last rung: a civil servant can be dismissed only after inquiry.')
+
+
+def ch01_money():
+    svg, _ = F.ladder(
+        [(1861, 'A voice, no purse', 'members may be nominated to the council; the budget is '
+          'the executive\u2019s, and the official majority decides it', 'crimson'),
+         (1892, 'Discussion, not decision', 'the councils may discuss the budget and ask '
+          'questions \u2014 with no vote at the end of either', 'gold'),
+         (1909, 'Resolutions, still no vote', 'supplementary questions and budget resolutions '
+          'become possible; the official majority at the Centre is retained', 'amber'),
+         (1919, 'Provincial budgets separated', 'the province enacts its own budget and votes '
+          'demands; finance stays reserved, and the Governor can certify', 'indigo'),
+         (1935, 'The province owns its purse', 'provincial autonomy: the ministry answers to '
+          'the legislature for the whole provincial budget, subject to safeguards', 'green'),
+         (1950, 'The article of the purse', 'Articles 112\u2013117: no tax, no expenditure '
+          'without a vote of the House; the Rajya Sabha cannot amend a Money Bill', 'green')],
+        'The power of the purse, 1861 to 1950',
+        'Six rungs from a council that could only speak to a House that must vote before a '
+        'rupee is spent; each rung is a demand of the Congress conceded one Act late.',
+        note='The classical test of a legislature is not how many members it has but whether '
+             'the executive can spend without it. By that test 1861 and 1892 gave the councils '
+             'nothing, 1909 gave them a platform, 1919 gave the provinces a budget, and 1935 '
+             'gave them the purse. The 1950 text completes the move in Articles 112 to 117, '
+             'which is why a Money Bill can be introduced only in the Lok Sabha.')
+    return ('The power of the purse: six rungs, 1861 to 1950', svg,
+            'A council that can talk is not a legislature. The rungs mark the point at which '
+            'talking became voting.')
+
+
+def ch01_emergency():
+    svg, _ = F.tree(
+        ('A crisis the ordinary government cannot meet', 'crimson'),
+        [('War or external aggression \u2192 Art. 352',
+          ['1935: s. 102, federal emergency',
+           '1950: Proclamation; both Houses within a month'], 'crimson'),
+         ('Constitutional breakdown \u2192 Art. 356',
+          ['1935: s. 93, the Governor\u2019s rule in a province',
+           '1950: Parliament\u2019s approval within two months'], 'amber'),
+         ('Financial stability \u2192 Art. 360',
+          ['1935: the financial safeguards of the Governor',
+           '1950: Financial Emergency \u2014 never proclaimed'], 'gold')],
+        'The emergency power: from a Governor\u2019s certificate to a Proclamation',
+        'The 1935 Act let a Governor or Governor-General act on his own judgement; the 1950 '
+        'text keeps the three crises and replaces the officer with a Proclamation that '
+        'Parliament must approve.',
+        note='This is the clearest case of the Constitution graft: the machinery is 1935 and '
+             'the control is 1950. Section 93 of the 1935 Act let a Governor suspend the '
+             'province\u2019s constitution on his own certificate; Article 356 keeps the '
+             'suspension but makes it a Proclamation by the President, laid before Parliament, '
+             'with a time limit. Same crisis, different author. When you are asked whether the '
+             'Constitution is colonial, this figure is the answer: the power survived, the '
+             'discretion did not.')
+    return ('Emergency: three crises, one machinery, a new author', svg,
+            'Sections 93 and 102 survive as Articles 356 and 352. What changed is who may '
+            'pull the lever and who must ratify it.')
+
+
+def ch01_mp():
+    svg, _ = F.timeline(
+        [(1861, 'Central Provinces created, with Nagpur as its capital', 'green'),
+         (1903, 'Berar leased from the Nizam and united with the Central Provinces', 'amber'),
+         (1923, 'Flag Satyagraha at Jabalpur; the movement spreads to Nagpur', 'indigo'),
+         (1930, 'Jungle Satyagraha in Betul and Seoni against forest law', 'indigo'),
+         (1931, 'Charan Paduka firing, Chhatarpur \u2014 the province\u2019s own Jallianwala', 'crimson'),
+         (1936, 'Nagpur High Court established by Letters Patent', 'gold'),
+         (1937, 'Congress ministry takes office under provincial autonomy', 'green'),
+         (1950, 'The province is renamed Madhya Pradesh', 'gold'),
+         (1956, 'States Reorganisation: Bhopal the capital, Jabalpur the High Court', 'crimson')],
+        'Madhya Pradesh before it was Madhya Pradesh, 1861 to 1956',
+        'Nine dated beats from the creation of the Central Provinces in 1861 to the state of '
+        '1956, showing that the state\u2019s ancestry is both a British province and a group '
+        'of princely states.',
+        note='Two histories meet in this state. The Central Provinces were a British province '
+             'of the 1935 scheme, with a Governor, a ministry from 1937 and a High Court from '
+             '1936; Madhya Bharat, Vindhya Pradesh and Bhopal were princely India, which '
+             'joined by Instrument of Accession after paramountcy lapsed in 1947. The States '
+             'Reorganisation Act 1956 merged them under Article 3 and put the capital at '
+             'Bhopal. That is why the state\u2019s formation day is a constitutional event and '
+             'not merely an administrative one.')
+    return ('Madhya Pradesh: a British province and a group of princely states, 1861 to 1956', svg,
+            'The state has two ancestries, and both are constitutional: a province of 1935 and '
+            'units that acceded in 1947\u201349.')
+
+
 FIGS = {
     'ch01-machine': ch01_machine,
     'ch01-1773': ch01_1773,
@@ -196,6 +305,10 @@ FIGS = {
     'ch01-1935': ch01_1935,
     'ch01-lists': ch01_lists,
     'ch01-transfer': ch01_transfer,
+    'ch01-services': ch01_services,
+    'ch01-money': ch01_money,
+    'ch01-emergency': ch01_emergency,
+    'ch01-mp': ch01_mp,
 }
 
 
@@ -221,6 +334,19 @@ FACTS = {
     '01-I7': 'The Poona Pact, 1932: separate electorates for the Depressed Classes '
              'are replaced by reserved seats inside the Hindu joint electorate \u2014 '
              'the device Articles 330 and 332 still use.',
+    '01-I11': 'The Cossijurah standoff, 1779: the Supreme Court issues writs against revenue '
+              'collectors, and the Governor-General answers with sepoys. Parliament settles the '
+              'conflict in 1781 by exempting official acts and revenue from the Court.',
+    '01-I8': 'The Flag Satyagraha at Jabalpur, March 1923: the arrest of satyagrahis for '
+             'hoisting the national flag over the Town Hall turned a municipal dispute into a '
+             'provincial agitation that spread to Nagpur \u2014 Madhya Pradesh\u2019s own entry '
+             'in the national movement.',
+    '01-I9': 'The settlement of 1765 at Allahabad: the emperor grants the diwani of Bengal, '
+             'Bihar and Orissa to the Company, which takes the revenue and leaves the '
+             'responsibility for order with the Nawab \u2014 power without accountability.',
+    '01-I10': 'The Simla deputation of 1906 asks the Viceroy for separate representation; the '
+              'Act of 1909 concedes it, and representation by community enters Indian statute '
+              'for the first time.',
     '08b-I1': 'The Constituent Assembly, 1946\u201349: 389 members at the start, '
               'one vote each, and the text drafted in eleven sessions.',
     '08b-I2': 'Article 15(4) and the queue: preferential treatment needs a '

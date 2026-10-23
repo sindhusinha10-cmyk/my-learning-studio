@@ -187,6 +187,24 @@ SCENES = {
          'across a plain table, one side in white caps and cotton shawls, the other '
          'in dark coats, a document and an inkpot between them, guards standing back, '
          'flat hot light, no text', 4),
+        ('01-I8', 'The Flag Satyagraha, Jabalpur, 1923',
+         'Satyagrahis climbing the Town Hall steps in Jabalpur to hoist a hand-spun tricolour, '
+         'colonial police with lathis below, a dense crowd in the square, morning light, no '
+         'lettering, no flags with modern party symbols', 6),
+        ('01-I9', 'The Treaty of Allahabad, 1765',
+         'A Mughal ceremonial pavilion at Allahabad: a Mughal emperor seated on a low throne '
+         'handing a rolled farman to a British officer in eighteenth-century dress, Persian '
+         'scribes, red-coated sepoys at the edge of the tent, dust and shafts of light, no '
+         'lettering', 1),
+        ('01-I11', 'Cossijurah, 1779',
+         'A dusty Bengal village street at dusk in 1779: a group of armed Company sepoys with '
+         'muskets standing across the road, facing three British court bailiffs in dark coats '
+         'holding rolled writs, a mounted Indian landholder and villagers watching from a '
+         'mud-walled compound, no lettering', 1),
+        ('01-I10', 'The Simla Deputation, 1906',
+         'A viceregal reception room in Simla: a delegation of thirty-odd men in sherwanis and '
+         'turbans presenting a written address to a British viceroy seated at a table, tall '
+         'windows with pine forest beyond, heavy drapes, gaslight, no lettering', 4),
     ],
     '08b': [
         ('08b-I1', 'The Constituent Assembly, 1949',

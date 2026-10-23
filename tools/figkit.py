@@ -169,20 +169,28 @@ def ladder(rungs, title='', aria='', note=''):
                          11, MUTE, anchor='end'))
         return frame(h, '\n'.join(body), title, aria, note=note), h
 
-    bw, bh, gap, ramp, top = 716, 74, 20, 20, 88     # rising column
-    h = top + n * (bh + gap) + 46
-    for i, (year, name, hold, tone) in enumerate(rungs):
-        tone = tone or ('indigo' if i % 2 == 0 else 'amber')
-        x, y = 54 + i * ramp, top + i * (bh + gap)
+    ramp, top, x0 = 14, 88, 54                   # rising column
+    bw = W - x0 - 44 - (n - 1) * ramp
+    # each rung is as tall as its own wrapped holding needs, never one fixed height
+    boxes, y = [], top
+    for year, name, hold, tone in rungs:
+        tone = tone or 'indigo'
+        bh = 52 + 18 * len(wrap(hold, 11.6, bw - 100))
+        boxes.append((y, bh, tone, year, name, hold))
+        y += bh + 22
+    h = y + 34
+    for i, (y, bh, tone, year, name, hold) in enumerate(boxes):
+        x = x0 + i * ramp
         body.append(rect(x, y, bw, bh, TINT[tone], C[tone], 8, sw=1.2))
-        body.append(text(x + 16, y + 30, str(year), 13, C[tone], True))
-        body.append(text(x + 76, y + 30, name, 13.5, INK, True))
-        body.append(text(x + 76, y + 55, hold, 11.5, MUTE))
+        body.append(text(x + 18, y + 30, str(year), 13.5, C[tone], True))
+        body.append(text(x + 82, y + 30, name, 13.2, INK, True))
+        pp, _ = para(x + 82, y + 52, hold, 11.6, bw - 100, MUTE)
+        body.append(pp)
         if i < n - 1:
-            body.append(line(x + 30, y + bh, x + 30 + ramp, y + bh + gap,
+            body.append(line(x + 30, y + bh, x + 30 + ramp, y + bh + 22,
                              MUTE, 1.2, arrow=True))
-    body.append(path(f'M 40 {top - 6} L {40 + (n - 1) * ramp} {h - 40}', RULE, 1.2, dash='5 5'))
-    body.append(text(36, h - 20, 'earlier', 11, MUTE))
+    body.append(path(f'M 40 {top - 8} L {40 + (n - 1) * ramp} {h - 26}', RULE, 1.2, dash='5 5'))
+    body.append(text(36, h - 10, 'earlier', 11, MUTE))
     return frame(h, '\n'.join(body), title, aria, note=note), h
 
 

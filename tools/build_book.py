@@ -207,8 +207,12 @@ def nav(prev=None, nxt=None):
 
 
 def resolve(body):
-    body = re.sub(r'<!--FIG:([\w-]+)(?:\s+([\w.]+))?-->',
-                  lambda m: figures_all.figure_html(m.group(1), m.group(2) or ''), body)
+    figs = {'n': 0}
+
+    def fig(m):
+        figs['n'] += 1
+        return figures_all.figure_html(m.group(1), f'Figure 1.{figs["n"]}')
+    body = re.sub(r'<!--FIG:([\w-]+)(?:\s+[\w.]+)?-->', fig, body)
     plates = {'n': 0}
 
     def scene(m):
