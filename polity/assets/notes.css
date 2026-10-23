@@ -586,3 +586,121 @@ svg[data-story].is-live .runner {
   .story .replay { display: none; }
   svg[data-story] .s, svg[data-story] .runner { animation: none !important; opacity: 1 !important; transform: none !important; }
 }
+
+/* ---------------------- 10. figures, made unmissable -------------------- */
+/* The diagrams are the reason the course exists; on a 900px text column a
+   980-unit figure was being scaled to 0.9 and the 12px labels were rendering
+   at 10px. Figures now break the column and sit on their own paper. */
+figure.fig {
+  background: #fbfaf7;
+  border: 1px solid var(--rule);
+  box-shadow: 0 1px 0 rgba(22,24,29,.04), 0 18px 40px -34px rgba(22,24,29,.5);
+  padding: 22px 22px 14px;
+  margin: 34px 0 40px;
+}
+@media (min-width: 1280px) {
+  /* break out of the 900px text column, but only into the main column's own
+     padding, so nothing can cause a horizontal scrollbar */
+  figure.fig { width: calc(100% + 120px); margin-left: -60px; }
+}
+figure.fig svg { border-radius: 6px; }
+figure.fig:hover { border-color: var(--rule-strong); }
+figure.fig figcaption { font-size: 13px; }
+.fignum {
+  display: inline-block; margin-right: 9px; padding: 2px 8px;
+  border-radius: 999px; background: var(--ink); color: var(--paper);
+  font: 700 10.5px/1.7 var(--font-mono); letter-spacing: .06em;
+  vertical-align: 1px;
+}
+/* a jump list of this page's figures, in the sidebar */
+.sidebar a.figlink {
+  display: flex; gap: 8px; align-items: baseline;
+  font-size: 12.2px; line-height: 1.35; color: var(--ink-mute);
+  padding: 5px 10px; border-left: 2px solid var(--rule);
+  overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+}
+.sidebar a.figlink span {
+  flex: none; font: 700 10.5px/1.6 var(--font-mono);
+  color: var(--saffron); letter-spacing: .03em;
+}
+.sidebar a.figlink:hover { color: var(--ink); border-left-color: var(--saffron); background: transparent; }
+
+/* the search field on the hub */
+.searchwrap { position: sticky; top: 60px; z-index: 30; padding: 14px 0 10px;
+  background: linear-gradient(var(--paper) 70%, transparent); }
+.searchbox {
+  display: flex; align-items: center; gap: 10px;
+  width: 100%; padding: 11px 14px;
+  background: var(--panel); border: 1px solid var(--rule-strong); border-radius: 10px;
+  box-shadow: var(--shadow-sm);
+}
+.searchbox input {
+  flex: 1; border: 0; outline: 0; background: transparent; color: var(--ink);
+  font: 400 15px/1.4 var(--font-sans);
+}
+.searchbox kbd {
+  font: 600 11px/1 var(--font-mono); color: var(--ink-mute);
+  border: 1px solid var(--rule-strong); border-radius: 5px; padding: 3px 6px;
+}
+/* the gallery page */
+.gallery-note { font-size: 13px; color: var(--ink-mute); margin: -4px 0 26px; }
+
+/* --------------------------- breadcrumb in bar -------------------------- */
+.crumb {
+  display: flex; align-items: center; gap: 7px; min-width: 0;
+  font-size: 12.5px; color: var(--ink-mute); white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis;
+}
+.crumb a { color: var(--ink-mute); text-decoration: none; }
+.crumb a:hover { color: var(--ink); text-decoration: underline; }
+.crumb b { color: var(--ink-soft); font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
+.crumb .sep { color: var(--rule-strong); }
+@media (max-width: 900px) { .crumb { display: none; } }
+
+/* ------------------------------ how to use ------------------------------ */
+.howto { display: grid; gap: 12px; margin: 26px 0 8px; }
+@media (min-width: 900px) { .howto { grid-template-columns: repeat(3, 1fr); } }
+.howto .step {
+  display: flex; gap: 12px; padding: 16px 16px 12px;
+  background: var(--panel); border: 1px solid var(--rule); border-radius: 12px;
+}
+.howto .step .n {
+  flex: none; width: 26px; height: 26px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--indigo-soft); color: var(--indigo);
+  font: 700 12.5px/1 var(--font-mono);
+}
+.howto .step b { font-size: 14px; display: block; margin-bottom: 4px; }
+.howto .step p { margin: 0; font-size: 13px; color: var(--ink-mute); line-height: 1.5; }
+.howto a { color: var(--indigo); }
+
+/* module headings on the hub read as chapters, not decoration */
+h2.mod { display: flex; align-items: baseline; gap: 12px; }
+.modblurb { color: var(--ink-mute); font-size: 14px; margin: -6px 0 18px; max-width: 70ch; }
+
+/* ---------------------- sidebar: module navigation ---------------------- */
+.modnav { margin: 0 0 10px; }
+.modnav > a:first-child {
+  display: flex; gap: 7px; align-items: center;
+  padding: 7px 10px 4px; font-size: 10.5px; font-weight: 700;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--ink-mute);
+  border-radius: 6px;
+}
+.modnav > a:first-child .mn {
+  font-family: var(--font-mono); letter-spacing: 0; color: var(--saffron);
+  background: var(--saffron-soft); border-radius: 4px; padding: 1px 5px;
+}
+.modnav a.chap {
+  display: flex; gap: 8px; font-size: 13px; padding: 5px 10px 5px 14px;
+  color: var(--ink-soft); border-left: 2px solid transparent;
+}
+.modnav a.chap span {
+  font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-mute);
+  min-width: 20px; padding-top: 2px;
+}
+.modnav a.chap:hover { background: var(--rule); color: var(--ink); }
+.modnav a.chap.active {
+  background: var(--indigo-soft); color: var(--indigo); font-weight: 600;
+  border-left-color: var(--indigo);
+}
+.modnav a.chap.active span { color: var(--indigo); }

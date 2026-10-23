@@ -15,7 +15,12 @@ import os
 import re
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import inline_svg  # noqa: E402  (local module, next to this file)
+
 HERE = os.path.dirname(os.path.abspath(__file__))
+FIGS = {}
+GALLERY = []   # (slug, chapter title, figure html) in reading order
 ROOT = os.path.join(HERE, '..', 'polity')
 SRC = os.path.join(ROOT, 'src')
 
@@ -155,7 +160,7 @@ def extract_outline(body):
     return rows
 
 
-def sidebar(slug, body):
+def sidebar(slug, body, figs=()):
     out = ['<aside class="sidebar">']
     out.append('<h4>On this page</h4>')
     rows = extract_outline(body)
@@ -165,17 +170,39 @@ def sidebar(slug, body):
             out.append(f'<a href="#{hid}"{cls}>{html.escape(label)}</a>')
     else:
         out.append('<a href="#top">Contents</a>')
-    out.append('<h4>Course</h4>')
+    if figs:
+        out.append(f'<h4>Figures · {len(figs)}</h4>')
+        for fid, label, brief in figs:
+            out.append(f'<a class="figlink" href="#{fid}" title="{html.escape(brief)}">'
+                       f'<span>{label}</span> {html.escape(brief[:44])}'
+                       f'{"…" if len(brief) > 44 else ""}</a>')
+    out.append('<h4>The course</h4>')
     for mid, name, _, items in nav_groups():
-        for c in items:
-            if c[1] == 'index':
-                continue
+        live = [c for c in items if c[1] != 'index']
+        out.append(f'<div class="modnav"><a href="index.html#{mid}">'
+                   f'<span class="mn">{mid}</span>{html.escape(name)}</a>')
+        for c in live:
             active = ' class="active"' if c[1] == slug else ''
-            out.append(f'<a href="{c[0]}-{c[1]}.html"{active}>'
+            out.append(f'<a href="{c[0]}-{c[1]}.html"{active} class="chap">'
+                       f'<span>{c[0]}</span> {html.escape(c[2])}</a>'
+                       if not active else
+                       f'<a href="{c[0]}-{c[1]}.html" class="chap active">'
                        f'<span>{c[0]}</span> {html.escape(c[2])}</a>')
+        out.append('</div>')
     out.append('</aside>')
     return '\n    '.join(out)
 
+
+def crumb(slug):
+    c = BY_SLUG.get(slug)
+    if not c:
+        return ''
+    module = next((m for m in MODULES if m[0] == c[3]), None)
+    mod = (f'<a href="index.html#{c[3]}">{html.escape(module[1])}</a>' if module else '')
+    return (f'<nav class="crumb" aria-label="Breadcrumb">'
+            f'<span class="sep">/</span>{mod}'
+            f'<span class="sep">/</span><b>{html.escape(c[2])}</b></nav>')
+    
 
 def topbar(slug):
     links = ''.join(
@@ -184,8 +211,9 @@ def topbar(slug):
     return f"""<header class="topbar">
   <button class="iconbtn" data-nav-toggle aria-label="Open contents">☰</button>
   <a class="brand" href="index.html"><b>Polity</b><span>Notes</span></a>
+  {crumb(slug)}
   <div class="spacer"></div>
-  <nav class="toplinks">{links}</nav>
+  <nav class="toplinks"><a href="figures.html">Figures</a>{links}</nav>
   <button class="iconbtn" data-theme-toggle aria-label="Toggle theme">◐</button>
   <button class="iconbtn" data-print aria-label="Print">Print</button>
 </header>"""
@@ -288,6 +316,15 @@ def build(check=False):
             continue
         body = open(os.path.join(SRC, name), encoding='utf-8').read()
 
+        # every figure carries its own appearance, an id, and a visible label
+        body = inline_svg.inline_all(body)
+        body, figs = inline_svg.anchor_figures(body, slug)
+        body = inline_svg.number_figures(body)
+        FIGS[slug] = figs
+        if slug != 'index':
+            for blk in re.findall(r'<figure\b.*?</figure>', body, re.S):
+                GALLERY.append((slug, chapter[2], chapter[0], blk))
+
         if '<!--CHAPTERS-->' in body:
             body = body.replace('<!--CHAPTERS-->', hub_grid(slug))
 
@@ -298,7 +335,7 @@ def build(check=False):
                 '<a href="#sources">Sources</a></aside>'
             pn = ''
         else:
-            sb = sidebar(slug, body)
+            sb = sidebar(slug, body, figs)
             pn = prevnext(slug)
 
         desc = html.escape(chapter[4])[:180]
@@ -321,7 +358,38 @@ def build(check=False):
             written += 1
         print(f'  {"would build" if check else "built"}: {name}  '
               f'({len(page)//1024} KB)')
+    if inline_svg.UNRESOLVED:
+        problems.append('unresolved CSS variables in figures: '
+                        + ', '.join(sorted(inline_svg.UNRESOLVED)))
+    if not check:
+        write_gallery()
     return written, problems
+
+
+def write_gallery():
+    """Every figure in the course on one page, grouped by chapter."""
+    out = ['<div class="hero"><div class="eyebrow">All figures</div>',
+           '<h1>The diagrams, on one page</h1>',
+           f'<p class="dek">Every one of the {len(GALLERY)} figures in the course, in reading '
+           'order, each linked back to the paragraph it belongs to. If a diagram is doing its '
+           'job you should be able to redraw it from memory a day later.</p></div>']
+    seen = None
+    for slug, title, num, blk in GALLERY:
+        if slug != seen:
+            seen = slug
+            out.append(f'<h2 id="{slug}"><span class="num">{num}</span>'
+                       f'<a href="{num}-{slug}.html">{html.escape(title)}</a></h2>')
+        out.append(blk)
+    body = '\n'.join(out)
+    sb = ('<aside class="sidebar"><h4>Chapters</h4>' + ''.join(
+        f'<a href="#{c[1]}">{c[0]} · {html.escape(c[2])}</a>'
+        for c in {g[0]: (g[2], g[0], g[1]) for g in GALLERY}.values()) + '</aside>')
+    page = PAGE.format(title='All figures', desc='Every diagram in the Polity Notes course',
+                       topbar=topbar('figures'), sidebar=sb, body=body, prevnext='',
+                       footer='Hand-authored SVG. Each figure is self-contained: no stylesheet '
+                              'needed, so it prints, exports and embeds correctly.')
+    open(os.path.join(ROOT, 'figures.html'), 'w', encoding='utf-8').write(page)
+    print(f'  built: figures.html  ({len(GALLERY)} figures)')
 
 
 if __name__ == '__main__':
