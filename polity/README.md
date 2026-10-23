@@ -18,6 +18,10 @@ Print-first, offline study notes for Indian Polity — **29 chapters in six modu
 
 `index.html` is the hub: course map, module table, a 30-day study path, the numbers grid, and the complete chapter grid.
 
+### The book
+
+`book/` is a different object from the notes: one continuous, printable chapter per file, written to be read rather than revised. Chapter 1 is complete — 24 sections, 7 diagrams and 7 plates, from the Acts of 1773 to the transfer of power. Build it with `python3 tools/build_book.py`; read it at `book/index.html`. The rules are in [`book/README.md`](book/README.md): one idea, one figure, one place (no plates of diagrams), and every diagram carries a `WHAT THIS SHOWS` band inside its own SVG.
+
 ### Status
 
 Dashboard: `python3 tools/audit.py` (block coverage, source coverage, scale). Timeline: [`CURRENT-AFFAIRS-REGISTER.md`](CURRENT-AFFAIRS-REGISTER.md). Blueprints: [`blueprints/`](blueprints/). Research prompts: [`prompts/`](prompts/README.md). Sources and page index: [`resource/`](resource/README.md). Writing contract: [`TEACHING-SYSTEM.md`](TEACHING-SYSTEM.md). Per-chapter gaps: [`WORK-ORDER.md`](WORK-ORDER.md).
