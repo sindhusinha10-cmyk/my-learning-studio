@@ -104,7 +104,33 @@ DEFS = ('<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" '
         f'<path d="M 0 0 L 10 5 L 0 10 z" fill="{MUTE}"/></marker></defs>')
 
 
-def frame(h, body, title, aria, w=W):
+def note_band(y, note, w=W):
+    """A quiet band of explanation inside the figure itself.
+
+    A diagram should say what is happening in it, not leave the reader to
+    reconstruct the point from the caption. This draws that sentence inside
+    the frame, tinted, so it travels with the picture.
+    """
+    if not note:
+        return '', 0
+    lines = wrap(note, 12.4, w - 150)
+    band_h = 30 + len(lines) * 18
+    out = [f'<rect x="28" y="{y:.0f}" width="{w - 56:.0f}" height="{band_h:.0f}" '
+           f'rx="7" fill="{TINT["gold"]}" stroke="{RULE}" stroke-width="1"/>',
+           f'<rect x="28" y="{y:.0f}" width="4" height="{band_h:.0f}" '
+           f'fill="{C["gold"]}"/>',
+           text(46, y + 20, 'WHAT THIS SHOWS', 11.5, C['gold'], True)]
+    for i, line in enumerate(lines):
+        out.append(text(46, y + 42 + i * 18, line, 12.4, INK))
+    return '\n'.join(out), band_h + 22
+
+
+def frame(h, body, title, aria, w=W, note=''):
+    band, extra = note_band(h - 26 if note else 0, note, w)
+    if extra:
+        # the band sits below the drawing; the canvas grows to hold it
+        body = body + '\n' + band
+        h = h + extra - 12
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w:.0f} {h:.0f}" '
             f'role="img" aria-label="{esc(aria)}">{DEFS}'
             f'<rect x="0" y="0" width="{w:.0f}" height="{h:.0f}" fill="{PAPER}"/>'
@@ -113,7 +139,7 @@ def frame(h, body, title, aria, w=W):
 
 
 # ---------------------------------------------------------------- the ladder
-def ladder(rungs, title='', aria=''):
+def ladder(rungs, title='', aria='', note=''):
     """A rising sequence of cases. rungs = [(year, name, holding, tone)].
 
     Up to four rungs climb as a staircase across the page; five or more fall
@@ -141,7 +167,7 @@ def ladder(rungs, title='', aria=''):
         body.append(text(58, h - 14, 'earlier · narrower', 11, MUTE))
         body.append(text(58 + run * (n - 1) + bw, h - 14, 'later · wider',
                          11, MUTE, anchor='end'))
-        return frame(h, '\n'.join(body), title, aria), h
+        return frame(h, '\n'.join(body), title, aria, note=note), h
 
     bw, bh, gap, ramp, top = 716, 74, 20, 20, 88     # rising column
     h = top + n * (bh + gap) + 46
@@ -157,35 +183,58 @@ def ladder(rungs, title='', aria=''):
                              MUTE, 1.2, arrow=True))
     body.append(path(f'M 40 {top - 6} L {40 + (n - 1) * ramp} {h - 40}', RULE, 1.2, dash='5 5'))
     body.append(text(36, h - 20, 'earlier', 11, MUTE))
-    return frame(h, '\n'.join(body), title, aria), h
+    return frame(h, '\n'.join(body), title, aria, note=note), h
 
 
 # ---------------------------------------------------------------- a timeline
-def timeline(steps, title='', aria=''):
-    """steps = [(year, label, tone)] on one horizontal axis."""
-    h = 226
+def timeline(steps, title='', aria='', note=''):
+    """steps = [(year, label, tone)].
+
+    Up to three beats sit on one horizontal axis; four or more become a vertical
+    spine, because a horizontal axis with five labels makes every label too
+    narrow to read and they collide.
+    """
     n = len(steps)
-    left, right, axis = 66, W - 66, 128
-    step = (right - left) / max(n - 1, 1)
-    body = [line(left, axis, right + 6, axis, MUTE, 1.6, arrow=True)]
+    body = []
+    if n <= 3:
+        h = 226
+        left, right, axis = 66, W - 66, 128
+        step = (right - left) / max(n - 1, 1)
+        body.append(line(left, axis, right + 6, axis, MUTE, 1.6, arrow=True))
+        for i, (year, label, tone) in enumerate(steps):
+            x = left + i * step
+            tone = tone or ('indigo' if i % 2 else 'amber')
+            up = i % 2 == 0
+            body.append(f'<circle cx="{x:.1f}" cy="{axis}" r="7" fill="{C[tone]}" '
+                        f'stroke="{PAPER}" stroke-width="2"/>')
+            yy = axis - 24 if up else axis + 24
+            body.append(line(x, axis, x, yy, C[tone], 1.2))
+            body.append(text(x, yy - 8 if up else yy + 18, str(year), 12.5, C[tone],
+                             True, 'middle'))
+            pp, _ = para(x, yy - 28 if up else yy + 38, label, 11.6, 236,
+                         INK, anchor='middle')
+            body.append(pp)
+        return frame(h, '\n'.join(body), title, aria, note=note), h
+
+    top = 86
+    row = 58
+    h = top + row * n + 6
+    spine_x, dot = 172, 172
+    body.append(line(spine_x, top - 18, spine_x, top + row * (n - 1) + 12, RULE, 1.6,
+                     arrow=True))
     for i, (year, label, tone) in enumerate(steps):
-        x = left + i * step
         tone = tone or ('indigo' if i % 2 else 'amber')
-        up = i % 2 == 0
-        body.append(f'<circle cx="{x:.1f}" cy="{axis}" r="7" fill="{C[tone]}" '
+        y = top + i * row
+        body.append(text(58, y + 6, str(year), 13.5, C[tone], True))
+        body.append(f'<circle cx="{dot}" cy="{y}" r="7" fill="{C[tone]}" '
                     f'stroke="{PAPER}" stroke-width="2"/>')
-        yy = axis - 24 if up else axis + 24
-        body.append(line(x, axis, x, yy, C[tone], 1.2))
-        body.append(text(x, yy - 8 if up else yy + 18, str(year), 12.5, C[tone],
-                         True, 'middle'))
-        pp, _ = para(x, yy - 28 if up else yy + 38, label, 11.4, 152, INK,
-                     anchor='middle')
+        pp, lines = para(dot + 26, y + 6, label, 12.6, W - dot - 300, INK)
         body.append(pp)
-    return frame(h, '\n'.join(body), title, aria), h
+    return frame(h, '\n'.join(body), title, aria, note=note), h
 
 
 # ---------------------------------------------------------------- a flow
-def flow(boxes, title='', aria='', decision_at=None):
+def flow(boxes, title='', aria='', decision_at=None, note=''):
     """boxes = [(short label, tone)] left to right, one optional diamond."""
     h = 210
     n = len(boxes)
@@ -208,17 +257,17 @@ def flow(boxes, title='', aria='', decision_at=None):
             body.append(p)
         if i < n - 1:
             body.append(line(x + bw, y + 31, x + bw + gap - 4, y + 31, MUTE, 1.5, arrow=True))
-    return frame(h, '\n'.join(body), title, aria), h
+    return frame(h, '\n'.join(body), title, aria, note=note), h
 
 
 # ---------------------------------------------------------------- a tree
-def tree(root, branches, title='', aria=''):
+def tree(root, branches, title='', aria='', note=''):
     """root = (label, tone); branches = [(label, [leaves], tone)]."""
-    h = 84 + sum(38 + 26 * max(1, len(l)) for _b, l, _t in branches) + 10
+    h = 90 + sum(46 + 26 * max(1, len(l)) for _b, l, _t in branches) + 10
     body = []
     rx, ry, rw = 44, 82, 206
-    body.append(rect(rx, ry, rw, 54, TINT['indigo'], C['indigo'], 8, sw=1.4))
-    p, _ = para(rx + 14, ry + 24, root[0], 13, rw - 28, INK, bold=True)
+    body.append(rect(rx, ry, rw, 62, TINT['indigo'], C['indigo'], 8, sw=1.4))
+    p, _ = para(rx + 14, ry + 25, root[0], 12.6, rw - 30, INK, bold=True)
     body.append(p)
     spine = rx + rw + 34
     body.append(line(rx + rw, ry + 27, spine, ry + 27, C['indigo'], 1.5))
@@ -226,22 +275,22 @@ def tree(root, branches, title='', aria=''):
     y = ry + 6
     for label, leaves, tone in branches:
         tone = tone or 'green'
-        body.append(line(spine, y + 22, spine + 26, y + 22, C[tone], 1.4))
-        body.append(rect(spine + 26, y, 262, 44, TINT[tone], C[tone], 7, sw=1.1))
-        p, _ = para(spine + 40, y + 27, label, 12.5, 236, INK, bold=True)
+        body.append(line(spine, y + 22, spine + 26, y + 22, C[tone], 1.4, arrow=True))
+        body.append(rect(spine + 26, y, 288, 50, TINT[tone], C[tone], 7, sw=1.1))
+        p, _ = para(spine + 40, y + 24, label, 12.2, 258, INK, bold=True)
         body.append(p)
-        ly = y + 20
+        ly = y + 18
         for leaf in leaves:
             ly += 26
-            body.append(line(spine + 288, y + 22, spine + 322, ly, RULE, 1.1))
-            body.append(f'<circle cx="{spine + 326}" cy="{ly}" r="3" fill="{C[tone]}"/>')
-            body.append(text(spine + 338, ly + 4, leaf, 11.5, MUTE))
-        y += 38 + 26 * len(leaves)
-    return frame(max(h, y + 40), '\n'.join(body), title, aria), h
+            body.append(line(spine + 316, y + 24, spine + 348, ly, RULE, 1.1, arrow=True))
+            body.append(f'<circle cx="{spine + 352}" cy="{ly}" r="3" fill="{C[tone]}"/>')
+            body.append(text(spine + 364, ly + 4, leaf, 11.5, MUTE))
+        y += 46 + 26 * len(leaves)
+    return frame(max(h, y + 40), '\n'.join(body), title, aria, note=note), h
 
 
 # ---------------------------------------------------------------- a matrix
-def matrix(xlab, ylab, quads, title='', aria=''):
+def matrix(xlab, ylab, quads, title='', aria='', note=''):
     """quads = {(x, y): (heading, items, tone)} with x, y in {-1, +1}.
 
     Each quadrant is tinted and carries its own heading, because a label
@@ -265,11 +314,11 @@ def matrix(xlab, ylab, quads, title='', aria=''):
              line(cx - 40, cy + ht, cx - 40, cy - 16, MUTE, 1.5, arrow=True),
              text(cx + w + 24, cy + ht + 62, xlab, 12, MUTE, True, 'end'),
              text(cx - 52, cy + ht + 18, ylab, 12, MUTE, True)]
-    return frame(h, '\n'.join(body), title, aria), h
+    return frame(h, '\n'.join(body), title, aria, note=note), h
 
 
 # ---------------------------------------------------------------- a stack
-def stack(layers, title='', aria=''):
+def stack(layers, title='', aria='', note=''):
     """layers = [(clause, effect, tone)] drawn as a widening stack."""
     h = 96 + 56 * len(layers) + 16
     body = []
@@ -282,10 +331,10 @@ def stack(layers, title='', aria=''):
         body.append(text(58, y + 35, effect, 11.2, MUTE))
         if i:
             body.append(line(44 + bw / 2, y - 12, 44 + bw / 2, y, RULE, 1.2, arrow=True))
-    return frame(h, '\n'.join(body), title, aria), h
+    return frame(h, '\n'.join(body), title, aria, note=note), h
 
 
-def bars(title, unit, series, caption='', aria=''):
+def bars(title, unit, series, caption='', aria='', note=''):
     """series = [(label, value, tone)] drawn as a bar chart with a real axis."""
     top, row = 92, 46
     h = top + row * len(series) + 62
@@ -303,12 +352,12 @@ def bars(title, unit, series, caption='', aria=''):
     body.append(text(right + 26, h - 22, unit, 11, MUTE, False, 'end'))
     if caption:
         body.append(text(left, h - 8, caption, 10.8, MUTE))
-    return frame(h, '\n'.join(body), title, aria), h
+    return frame(h, '\n'.join(body), title, aria, note=note), h
 
 
 
 # ---------------------------------------------------------------- actors
-def actors(left, right, links, title='', aria=''):
+def actors(left, right, links, title='', aria='', note=''):
     """Two institutional columns and the traffic between them.
 
     left/right = (heading, [(name, role, tone)]); links = [(label, tone)] drawn
@@ -337,16 +386,16 @@ def actors(left, right, links, title='', aria=''):
         else:
             body.append(line(lx + bw, y, rx, y, C[tone], 1.4, arrow=True))
         body.append(text((lx + bw + rx) / 2, y - 6, label, 11.2, C[tone], False, 'middle'))
-    return frame(h, '\n'.join(body), title, aria), h
+    return frame(h, '\n'.join(body), title, aria, note=note), h
 
 
 # ---------------------------------------------------------------- before / after
-def delta(before, after, act, title='', aria=''):
+def delta(before, after, act, title='', aria='', note=''):
     """Two panels with the instrument between them.
 
     before/after = (heading, [(line, tone)]); act = (name, year, tone).
     """
-    bw, gap = 380, 60
+    bw, gap = 360, 180
     n = max(len(before[1]), len(after[1]))
     h = 130 + n * 40 + 40
     body = []
@@ -362,13 +411,49 @@ def delta(before, after, act, title='', aria=''):
             body.append(f'<circle cx="{x + 22}" cy="{y - 4}" r="4" fill="{C[t]}"/>')
             body.append(text(x + 36, y, item, 11.4, INK))
     mx = (x1 + bw + x2) / 2
+    body.append(text(mx, h / 2 - 34, str(act[1]), 11.6, C[act[2] or 'crimson'], True, 'middle'))
+    pp, _ = para(mx, h / 2 - 52, act[0], 11.4, 168, C[act[2] or 'crimson'], bold=True,
+                 anchor='middle')
+    body.append(pp)
     body.append(line(x1 + bw + 6, h / 2 - 4, x2 - 6, h / 2 - 4, MUTE, 1.6, arrow=True))
-    body.append(text(mx, h / 2 - 18, act[0], 11.6, C[act[2] or 'crimson'], True, 'middle'))
-    body.append(text(mx, h / 2 + 16, str(act[1]), 11.6, C[act[2] or 'crimson'], True, 'middle'))
-    return frame(h, '\n'.join(body), title, aria), h
+    return frame(h, '\n'.join(body), title, aria, note=note), h
 
 
-LAYOUTS = {'bars': bars, 'actors': actors, 'delta': delta, 'ladder': ladder, 'timeline': timeline, 'flow': flow,
+def story(steps, title='', aria='', note=''):
+    """A staged sequence: each beat appears in order when the figure is seen.
+
+    steps = [(label, detail, tone)] — drawn as one row of panels, wrapped into
+    two rows if there are more than four. The <g class="s" style="--step:n">
+    wrapper is what notes.js animates; with no JS every step is simply visible.
+    """
+    per_row = 4 if len(steps) > 4 else len(steps)
+    rows = (len(steps) + per_row - 1) // per_row
+    bw, gap = (W - 120 - (per_row - 1) * 18) / per_row, 18
+    bh, row_gap = 112, 40
+    h = 96 + rows * (bh + row_gap) + 20
+    body = [f'<g class="s" style="--step:0">', text(28, 62, 'STEP BY STEP', 11.5, MUTE, True), '</g>']
+    for i, (label, detail, tone) in enumerate(steps):
+        tone = tone or ('indigo' if i % 2 == 0 else 'amber')
+        r, c = divmod(i, per_row)
+        x = 60 + c * (bw + gap)
+        y = 88 + r * (bh + row_gap)
+        body.append(f'<g class="s" style="--step:{i + 1}">')
+        body.append(rect(x, y, bw, bh, TINT[tone], C[tone], 9, sw=1.3))
+        body.append(f'<circle cx="{x + 22:.1f}" cy="{y + 22:.1f}" r="11" fill="{C[tone]}"/>')
+        body.append(text(x + 22, y + 27, str(i + 1), 11.5, 'white', True, 'middle'))
+        pp, _ = para(x + 46, y + 27, label, 12.4, bw - 58, INK, bold=True)
+        body.append(pp)
+        pd, _ = para(x + 18, y + 56, detail, 11.4, bw - 34, MUTE)
+        body.append(pd)
+        body.append('</g>')
+        if c < per_row - 1 and i < len(steps) - 1:
+            body.append(line(x + bw + 2, y + bh / 2, x + bw + gap - 4, y + bh / 2,
+                             MUTE, 1.3, arrow=True))
+    svg = frame(h, '\n'.join(body), title, aria, note=note)
+    return svg.replace('<svg ', '<svg data-story="1" ', 1), h
+
+
+LAYOUTS = {'story': story, 'bars': bars, 'actors': actors, 'delta': delta, 'ladder': ladder, 'timeline': timeline, 'flow': flow,
            'tree': tree, 'matrix': matrix, 'stack': stack}
 
 

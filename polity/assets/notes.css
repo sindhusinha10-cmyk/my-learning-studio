@@ -704,3 +704,17 @@ h2.mod { display: flex; align-items: baseline; gap: 12px; }
   border-left-color: var(--indigo);
 }
 .modnav a.chap.active span { color: var(--indigo); }
+
+/* ------------------------------ scene figures --------------------------- */
+figure.fig.scene { padding: 0; overflow: hidden; }
+figure.fig.scene img {
+  display: block; width: 100%; height: auto; border-radius: 10px 10px 0 0;
+}
+figure.fig.scene figcaption {
+  margin: 0; padding: 14px 18px 16px; border-top: 1px solid var(--rule);
+  font-size: 13.5px; line-height: 1.55; color: var(--ink-soft);
+}
+figure.fig.scene figcaption b { display: block; color: var(--ink); font-size: 14.5px; margin-bottom: 4px; }
+figure.fig.scene .what { display: block; color: var(--ink-mute); }
+figure.fig.scene .what b { display: inline; font-size: inherit; color: var(--saffron); margin: 0 4px 0 0; }
+figure.fig.scene .fignum { float: right; margin: 0 0 6px 10px; }

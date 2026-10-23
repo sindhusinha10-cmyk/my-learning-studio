@@ -37,3 +37,13 @@ If you only run a few, run these, in this order:
 2. **`10`** — the amendment and basic-structure ladder is the spine of the whole course.
 3. **`13`** — Parliament, 688 words today, the worst ratio in the course.
 4. **`26`** — elections; the largest single gap in the current notes (no delimitation, no electoral bonds).
+
+## If the file disappears
+
+This workspace is periodically reset to the last commit; a file that was never
+committed is lost with it. So:
+
+- **Pasting the answer into chat is safest.** I will save it under this name and
+  commit it in the same turn, and then it cannot be lost.
+- If you drop a file here, say so in the same message — I ingest it and commit
+  the result immediately.

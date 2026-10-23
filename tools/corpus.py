@@ -45,11 +45,12 @@ def book_path(key):
 
 
 def page_map():
-    """Parse the index table: chapter key -> [(chapter label, first, last)] in pdf indices.
+    """Parse the index table: chapter key -> [(chapter no, first, last)] pypdf INDICES.
 
-    The table's parenthesised numbers are printed page numbers; pdf indices run
-    14 lower (printed 25 = index 11). The "Pull these pages" column holds the
-    first index, which is what we fall back to when a range is missing.
+    The ranges in laxmikanth-index.md are already pdf indices (chapter 1 is
+    11-24, printed 25-38). They are used as given; the offset is applied only
+    when writing the `[[page N]]` marker, so everything downstream speaks in
+    the book's own printed page numbers.
     """
     text = open(os.path.join(RES, 'laxmikanth-index.md'), encoding='utf-8').read()
     out = {}
@@ -60,10 +61,8 @@ def page_map():
         if not m:
             continue
         key, rest = m.group(1), m.group(3)
-        spans = []
-        for ch, name, lo, hi in re.findall(
-                r'\*\*(\d+)\*\*\s*([^()]*?)\(\s*(\d+)\s*[\u2013-]\s*(\d+)\s*\)', rest):
-            spans.append((ch, int(lo) - 14, int(hi) - 14))
+        spans = [(ch, int(lo), int(hi)) for ch, _name, lo, hi in re.findall(
+            r'\*\*(\d+)\*\*\s*([^()]*?)\(\s*(\d+)\s*[\u2013-]\s*(\d+)\s*\)', rest)]
         if not spans:
             m2 = re.search(r'--pages ([\d,\s]+)', line)
             if m2:
@@ -73,17 +72,40 @@ def page_map():
     return out
 
 
-def pull(path, spans):
+def calibrate(r):
+    """printed page = pdf index + offset, measured from the page numbers printed on the page."""
+    votes = {}
+    for i in range(min(len(r.pages), 300)):
+        try:
+            t = (r.pages[i].extract_text() or '')[:400]
+        except Exception:
+            continue
+        for line in t.split('\n')[:6]:
+            line = line.strip()
+            if line.isdigit() and 1 <= int(line) <= 1200:
+                off = int(line) - i
+                votes[off] = votes.get(off, 0) + 1
+                break
+    if not votes:
+        return None
+    return max(votes.items(), key=lambda kv: kv[1])[0]
+
+
+def pull(path, spans, offset):
+    """spans are pdf indices; markers carry the printed page number."""
     r = reader(path)
-    chunks = []
-    for _ch, lo, hi in spans:
-        for p in range(max(lo, 0), min(hi + 1, len(r.pages))):
+    chunks, missed = [], []
+    for ch, lo, hi in spans:
+        for idx in range(lo, hi + 1):
+            if not (0 <= idx < len(r.pages)):
+                missed.append((ch, idx))
+                continue
             try:
-                page = r.pages[p].extract_text() or ''
+                page = r.pages[idx].extract_text() or ''
             except Exception:
                 page = ''
-            chunks.append(f'\n[[page {p + 14}]]\n' + page)
-    return '\n'.join(chunks)
+            chunks.append(f'\n[[page {idx + (offset or 0)}]]\n' + page)
+    return '\n'.join(chunks), missed
 
 
 def main(argv):
@@ -95,12 +117,18 @@ def main(argv):
     os.makedirs(OUT, exist_ok=True)
     m = page_map()
     path = book_path(book)
+    from pypdf import PdfReader
+    r = PdfReader(path)
+    offset = calibrate(r)
+    print(f'{book}: {len(r.pages)} pages, printed = index + {offset}\n')
     made = 0
     for key, spans in m.items():
         if only and key not in only:
             continue
-        text = pull(path, spans)
+        text, missed = pull(path, spans, offset)
         label = ', '.join(f'ch {c}' for c, _lo, _hi in spans)
+        if missed:
+            print(f'   ! {key}: {len(missed)} page(s) outside the file: {missed[:4]}')
         text = re.sub(r'\n{3,}', '\n\n', text).strip()
         dst = os.path.join(OUT, f'{key}-{book}.txt')
         open(dst, 'w', encoding='utf-8').write(text)

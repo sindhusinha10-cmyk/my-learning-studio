@@ -11,6 +11,8 @@ S2 analyse    tools/pipeline.py analyze NN   -> polity/work/NN/01-analysis.md
 S3 split      tools/pipeline.py split NN     -> polity/work/NN/03-parts.md
 S4 blueprint  tools/pipeline.py blueprint NN -> polity/work/NN/04-blueprint.md
 S5 approve    tools/pipeline.py approve NN   -> polity/work/NN/approvals.json
+   check      tools/pipeline.py check NN     blueprint completeness, part by part
+   research   tools/pipeline.py research NN  ingests the answer from prompts/responses/
 S6 generate   one approved part at a time
 S7 validate   tools/pipeline.py validate NN  -> coverage, figures, gates
 S8 export     tools/build_polity.py
@@ -78,3 +80,60 @@ node is not a figure, and is rejected.
 blueprint's "read first" line is computed from those markers, so a part starts
 from the pages that actually discuss it. A claim that cannot be traced to one of
 those pages does not enter the chapter.
+
+
+## Commands, in the order they are used
+
+```
+python3 tools/pipeline.py analyze 01      # count the source, type the lists
+python3 tools/pipeline.py split 01        # 5-8 parts
+python3 tools/pipeline.py blueprint 01    # plan each part: blocks, genesis, figures, facts, pages
+python3 tools/pipeline.py check 01        # is the plan complete? (figures, pages, genesis per part)
+python3 tools/pipeline.py research 01     # ingest the answer dropped in prompts/responses/
+python3 tools/pipeline.py approve 01 --all
+python3 tools/pipeline.py gate 01         # refuses until every part is approved
+python3 tools/pipeline.py validate 01     # the built chapter against its plan
+```
+
+The blueprint now carries, per part, the **facts it must state** — lifted from its
+own source pages with the year intact. Approval is therefore a check on facts,
+not on intentions: if a fact in that list is wrong or missing, the plan is wrong
+and it is cheap to fix.
+
+
+## The visual plan — five kinds, chosen by rule
+
+`pipeline.py visuals NN` writes `work/NN/05-visuals.md`, and `combine NN` folds it into
+the master blueprint.
+
+| Kind | Use it when | It cannot do |
+|---|---|---|
+| **SVG · diagram** (figkit: ladder, timeline, flow, tree, matrix, stack, bars, actors, delta) | the point is a relation — order, layers, a fork, a trade-off | show a place, a person or a crowd |
+| **SVG · story** | the argument has a sequence that must be watched | carry a fact by itself |
+| **SVG · map** | the point is *where* | stay accurate without data |
+| **IMAGE · scene** (generated) | the point is an event — a battle, a gathering, a movement | carry a date, a name or a number |
+| **CHART · bars** | the point is a comparison of numbers | explain why the numbers are what they are |
+
+Rules that follow, and are enforced in the plan rather than remembered:
+
+1. **A generated image never carries a fact.** No date, number or name inside the
+   picture; the caption we write carries it. A scene is atmosphere plus argument, not
+   evidence.
+2. **One story figure per chapter**, revealed in five to seven steps.
+3. **A diagram in every part**, its layout named in the blueprint before writing.
+4. **A scene only where something happened.** Articles do not need pictures of
+   Articles; battles, gatherings and movements do.
+5. **Every event appears in the register** — the curated list, plus everything the
+   detector found and the editorial layer declined, so the choice is visible.
+
+### The event layer
+
+`tools/events.py` scans the corpus for event-shaped sentences — battles, revolts,
+movements, gatherings, settlements, partitions — and prints year, page and a suggested
+visual. `tools/events_curated.py` is the editorial layer: the events the chapter is
+*read* for, each with the line that says what it changed.
+
+Local and small events are included when they altered something: the Partition of
+Bengal in 1905 is one line of administrative boundary-drawing that produced the
+first mass movement and, four years later, separate electorates. That is a
+constitutional consequence, so it is in the chapter and it is drawn.

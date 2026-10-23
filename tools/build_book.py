@@ -1,0 +1,308 @@
+#!/usr/bin/env python3
+"""Build the book — one long, printable chapter per file.
+
+The notes site (build_polity.py) is for revision: dense, sidebar-navigated, one
+topic per page. A book is a different object, and this is a different build:
+
+  polity/book/index.html          the title page and the contents
+  polity/book/<slug>.html         one continuous chapter, print-ready
+  polity/book/book.css            the typography, shared by every page
+
+Chapter sources live in polity/book/src/<slug>.html and contain only the
+running text, with figure tokens:
+
+    <!--FIG:ch01-machine 1.2-->    a figkit diagram, numbered
+    <!--SCENE:01-i1-->             a generated illustration, captioned
+
+Figures are placed where the argument needs them — never collected into a
+plate. `python3 tools/build_book.py` builds; `--check` verifies.
+"""
+import argparse
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import inline_svg      # noqa: E402
+import figures_all     # noqa: E402
+import figcheck        # noqa: E402  (unchanged, reused for the SVG checks)
+
+ROOT = os.path.join(HERE, '..', 'polity', 'book')
+SRC = os.path.join(ROOT, 'src')
+
+# slug, number, title, state, blurb
+BOOK = [
+    ('01-historical-background', '1', 'The Historical Background, 1773–1947',
+     'written',
+     'Fifteen instruments, one question: how a trading company became a '
+     'government, and how its machinery survived into a republic.'),
+    ('02-making-of-constitution', '2', 'Making of the Constitution, 1946–50',
+     'planned', 'The Assembly, its committees, and the eleven sessions.'),
+    ('03-elite-document', '3', '“An Elite Document”?', 'planned',
+     'The six charges against the Assembly, and what survives them.'),
+    ('05-preamble', '4', 'The Preamble', 'planned',
+     'Source of authority, nature of the state, and the four words of 1976.'),
+    ('06-citizenship', '5', 'Citizenship', 'planned',
+     'Part II, the Act of 1955, and the amendments to 2024.'),
+    ('07-union-and-territories', '6', 'The Union and its Territory', 'planned',
+     'Articles 1–4 and every reorganisation since 1953.'),
+]
+
+CSS = r"""
+:root{
+  --ink:#14161b; --soft:#3f4551; --mute:#6d7480; --rule:#e0dbd0;
+  --paper:#fffdf9; --panel:#fbf8f1; --saffron:#b3491a; --indigo:#33397f;
+  --green:#14604a; --crimson:#9c1c2b; --gold:#7d6218;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{font-size:19px}
+body{margin:0;background:#efece4;color:var(--ink);font-family:var(--serif);
+     line-height:1.62;-webkit-font-smoothing:antialiased}
+.page{max-width:47rem;margin:0 auto;background:var(--paper);
+      padding:4.5rem 3.4rem 6rem;box-shadow:0 1px 24px rgba(0,0,0,.08)}
+a{color:var(--indigo);text-decoration:none;border-bottom:1px solid rgba(51,57,127,.3)}
+a:hover{border-bottom-color:var(--indigo)}
+
+/* ---------- running head and plates ---------- */
+.runhead{font-family:var(--sans);font-size:.66rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--mute);display:flex;justify-content:space-between;
+  border-bottom:1px solid var(--rule);padding-bottom:.5rem;margin-bottom:3rem}
+.chapopen{margin:0 0 3rem;border-bottom:3px double var(--rule);padding-bottom:2rem}
+.chapno{font-family:var(--sans);font-size:.72rem;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--saffron)}
+.chapopen h1{font-size:2.5rem;line-height:1.13;margin:.7rem 0 1rem;font-weight:600;
+  letter-spacing:-.01em}
+.dek{font-size:1.12rem;color:var(--soft);font-style:italic;margin:0 0 1.4rem;max-width:38rem}
+.settles{font-family:var(--sans);font-size:.86rem;line-height:1.55;color:var(--soft);
+  background:var(--panel);border-left:3px solid var(--gold);padding:.9rem 1.1rem}
+.settles b{color:var(--ink)}
+
+/* ---------- text ---------- */
+h2{font-size:1.36rem;margin:3.2rem 0 .9rem;font-weight:600;line-height:1.28;
+   letter-spacing:-.005em}
+h2 .n{font-family:var(--sans);font-size:.78rem;color:var(--saffron);
+  letter-spacing:.1em;display:block;margin-bottom:.35rem}
+h3{font-size:1.04rem;margin:2rem 0 .5rem;font-weight:600;font-family:var(--sans)}
+p{margin:0 0 1.05rem}
+p.lead{font-size:1.06rem;color:var(--soft)}
+p.lead::first-letter{float:left;font-size:3.1rem;line-height:.86;padding:.18rem .5rem 0 0;
+  color:var(--saffron);font-weight:600}
+em{font-style:italic}
+.hi{font-family:var(--sans);font-size:.92em;color:var(--soft);
+    background:rgba(125,98,24,.10);padding:0 .18em;border-radius:2px}
+strong{font-weight:600}
+blockquote{margin:1.6rem 0;padding:.2rem 0 .2rem 1.3rem;border-left:3px solid var(--rule);
+  font-style:italic;color:var(--soft)}
+ul,ol{margin:0 0 1.1rem;padding-left:1.4rem}
+li{margin:.3rem 0}
+
+/* ---------- figures: one idea, one figure, one place ---------- */
+figure.fig{margin:2.3rem 0;padding:0;break-inside:avoid;page-break-inside:avoid}
+figure.fig svg{width:100%;height:auto;display:block;background:#fff;
+  border:1px solid var(--rule);border-radius:3px;padding:.6rem}
+figure.fig.scene img{width:100%;height:auto;display:block;border-radius:3px;
+  border:1px solid var(--rule)}
+figcaption{font-family:var(--sans);font-size:.78rem;line-height:1.5;color:var(--soft);
+  margin-top:.7rem;padding-left:.2rem;border-left:2px solid var(--saffron);
+  padding-left:.8rem}
+figcaption b{color:var(--ink);font-weight:600}
+figcaption .fignum{display:block;font-size:.66rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--mute);margin-bottom:.2rem}
+figcaption .what{display:block;margin-top:.35rem;color:var(--mute);font-size:.96em}
+
+/* ---------- boxes ---------- */
+.box{font-family:var(--sans);font-size:.87rem;line-height:1.55;margin:1.9rem 0;
+  padding:1.1rem 1.2rem;background:var(--panel);border:1px solid var(--rule);
+  border-top:3px solid var(--indigo);break-inside:avoid}
+.box .tag{display:block;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--indigo);margin-bottom:.45rem}
+.box.trap{border-top-color:var(--crimson)}.box.trap .tag{color:var(--crimson)}
+.box.mp{border-top-color:var(--green)}.box.mp .tag{color:var(--green)}
+.box.arg{border-top-color:var(--gold)}.box.arg .tag{color:var(--gold)}
+.box.def{border-top-color:var(--saffron)}.box.def .tag{color:var(--saffron)}
+.box p:last-child{margin-bottom:0}
+.box ul{margin-bottom:0}
+
+/* ---------- tables ---------- */
+table{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:.8rem;
+  margin:1.8rem 0;break-inside:avoid}
+caption{caption-side:top;text-align:left;font-family:var(--sans);font-size:.72rem;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding-bottom:.5rem}
+th,td{text-align:left;vertical-align:top;padding:.5rem .6rem;border-bottom:1px solid var(--rule)}
+th{font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);
+   border-bottom:1.5px solid var(--soft)}
+tbody tr:nth-child(even){background:rgba(0,0,0,.017)}
+
+/* ---------- answer canvas ---------- */
+.answer{margin:2rem 0;border:1px solid var(--rule);background:#fff}
+.answer .q{font-family:var(--sans);font-size:.84rem;padding:.9rem 1.1rem;
+  border-bottom:1px solid var(--rule);background:var(--panel);color:var(--soft)}
+.answer .q b{color:var(--ink)}
+.answer .body{padding:1.1rem 1.2rem;font-size:.97rem}
+.answer .body p{line-height:1.7}
+.marks{font-family:var(--sans);font-size:.72rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--saffron)}
+
+/* ---------- contents page ---------- */
+.title-page{text-align:center;padding:5rem 3rem 4rem;max-width:42rem;margin:0 auto;
+  background:var(--paper);box-shadow:0 1px 24px rgba(0,0,0,.08)}
+.title-page .kicker{font-family:var(--sans);font-size:.7rem;letter-spacing:.3em;
+  text-transform:uppercase;color:var(--saffron)}
+.title-page h1{font-size:2.7rem;margin:1.2rem 0 .4rem;font-weight:600;line-height:1.15}
+.title-page .sub{font-style:italic;color:var(--soft);font-size:1.1rem;margin-bottom:2.4rem}
+.toc{text-align:left;margin-top:2.4rem;border-top:1px solid var(--rule);padding-top:1.6rem}
+.toc h2{font-family:var(--sans);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--mute);margin:0 0 1rem}
+.toc ol{list-style:none;padding:0;margin:0}
+.toc li{display:flex;gap:.8rem;align-items:baseline;padding:.55rem 0;
+  border-bottom:1px dotted var(--rule);font-size:.95rem}
+.toc li .num{font-family:var(--sans);font-size:.72rem;color:var(--mute);min-width:1.4rem}
+.toc li .t{flex:1}
+.toc li .state{font-family:var(--sans);font-size:.64rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--mute)}
+.toc li.ready .state{color:var(--green)}
+.toc li.pending .t{color:var(--mute)}
+.foot{font-family:var(--sans);font-size:.76rem;color:var(--mute);margin-top:3rem;
+  border-top:1px solid var(--rule);padding-top:1rem}
+
+/* ---------- screen-only furniture ---------- */
+.booknav{position:fixed;left:0;right:0;bottom:0;background:rgba(20,22,27,.94);
+  font-family:var(--sans);font-size:.76rem;padding:.55rem 1rem;display:flex;
+  gap:1.2rem;justify-content:center;color:#cfc9bd;z-index:9}
+.booknav a{color:#f0ece2;border:0}
+.booknav .sep{color:#6d7480}
+@media (max-width:720px){
+  html{font-size:17px}
+  .page{padding:2.4rem 1.2rem 5rem}
+  .chapopen h1{font-size:1.9rem}
+  .booknav{gap:.7rem;font-size:.68rem}
+}
+/* ---------- print: the actual book ---------- */
+@page{size:A4;margin:20mm 18mm 18mm}
+@media print{
+  html{font-size:11.2pt}
+  body{background:#fff}
+  .page{box-shadow:none;max-width:none;padding:0;margin:0;background:#fff}
+  .booknav{display:none}
+  a{color:var(--ink);border:0}
+  h2{break-after:avoid;page-break-after:avoid}
+  figure.fig,table,.box,.answer{break-inside:avoid;page-break-inside:avoid}
+  .chapopen{break-after:page;page-break-after:avoid}
+  .runhead{position:running(head);border:0}
+}
+"""
+
+
+def nav(prev=None, nxt=None):
+    bits = []
+    if prev:
+        bits.append(f'<a href="{prev[0]}">← {prev[1]}</a>')
+    bits.append('<a href="index.html">Contents</a>')
+    if nxt:
+        bits.append(f'<a href="{nxt[0]}">{nxt[1]} →</a>')
+    return '<nav class="booknav">' + '<span class="sep">·</span>'.join(bits) + '</nav>'
+
+
+def resolve(body):
+    body = re.sub(r'<!--FIG:([\w-]+)(?:\s+([\w.]+))?-->',
+                  lambda m: figures_all.figure_html(m.group(1), m.group(2) or ''), body)
+    plates = {'n': 0}
+
+    def scene(m):
+        plates['n'] += 1
+        return figures_all.scene_html(m.group(1), f'Plate {plates["n"]}')
+    return re.sub(r'<!--SCENE:([\w-]+)-->', scene, body)
+
+
+def page(title, body, extra=''):
+    return (f'<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
+            f'<meta name="viewport" content="width=device-width,initial-scale=1">\n'
+            f'<title>{title}</title>\n<style>{CSS}</style>\n</head>\n<body>\n'
+            f'{body}\n{extra}\n</body>\n</html>\n')
+
+
+def index_page():
+    rows = []
+    for slug, num, title, state, blurb in BOOK:
+        cls = 'ready' if state == 'written' else 'pending'
+        label = 'available' if state == 'written' else 'in preparation'
+        t = (f'<a href="{slug}.html">{title}</a>' if state == 'written' else title)
+        rows.append(f'<li class="{cls}"><span class="num">{num}</span>'
+                    f'<span class="t">{t}<br><span class="dek2">{blurb}</span></span>'
+                    f'<span class="state">{label}</span></li>')
+    body = f'''<div class="title-page">
+<span class="kicker">Indian Polity · for the Civil Services</span>
+<h1>The Constitution<br>and How It Was Made</h1>
+<p class="sub">A reading book, chapter by chapter, from the Company’s charter to the
+republic’s amendments — with the reasoning kept, not the bullet points.</p>
+<div class="toc">
+<h2>Contents</h2>
+<ol>{''.join(rows)}</ol>
+</div>
+<p class="foot">Chapter 1 is complete and written from the source text (Laxmikanth,
+<i>Indian Polity</i>, 8th edn, pp. 25–35) with every instrument between 1773 and 1947
+in its place. Each later chapter follows the same pattern: the instrument, the
+failure it answered, the figure that makes the mechanism visible, the examination
+traps, and the Madhya Pradesh section.</p>
+</div>
+{nav(nxt=('01-historical-background.html', 'Chapter 1'))}'''
+    return page('The Constitution and How It Was Made', body)
+
+
+def build(check=False):
+    if not os.path.isdir(SRC):
+        sys.exit(f'missing {SRC}')
+    os.makedirs(ROOT, exist_ok=True)
+    written, problems = [], []
+    for name in sorted(os.listdir(SRC)):
+        if not name.endswith('.html'):
+            continue
+        slug = name[:-5]
+        raw = open(os.path.join(SRC, name), encoding='utf-8').read()
+        if '<!--SCENE:' in raw or '<!--FIG:' in raw:
+            body = resolve(raw)
+        else:
+            body = raw
+        if '<!-- missing figure' in body:
+            problems.append(f'{slug}: missing figure token')
+        body = inline_svg.inline_all(body)
+        n = int(re.search(r'data-chapter="(\d+)"', body).group(1)) if re.search(
+            r'data-chapter="(\d+)"', body) else 0
+        idx = [i for i, b in enumerate(BOOK) if b[0] == slug]
+        prev = BOOK[idx[0] - 1] if idx and idx[0] > 0 else None
+        nxt = BOOK[idx[0] + 1] if idx and idx[0] + 1 < len(BOOK) else None
+        head = (f'<div class="runhead"><span>The Constitution and How It Was Made</span>'
+                f'<span>Chapter {n}</span></div>')
+        html_out = page(f'{BOOK[idx[0]][2] if idx else slug}', '<div class="page">'
+                        + head + body + '</div>',
+                        nav(prev=(prev[0] + '.html', f'Ch. {prev[1]}') if prev else None,
+                            nxt=(nxt[0] + '.html', f'Ch. {nxt[1]}') if nxt else None))
+        # every SVG in the book must pass the same structural checks as the notes
+        svgs = re.findall(r'<svg\b.*?</svg>', html_out, re.S)
+        for k, svg in enumerate(svgs, 1):
+            for bad in figcheck.check(svg):
+                # a figure that explains itself inside the frame is allowed to
+                # carry more text than a one-line diagram on a notes page
+                if 'WHAT THIS SHOWS' in svg and 'text nodes' in bad:
+                    continue
+                problems.append(f'{slug}: figure {k}: {bad}')
+        if not check:
+            open(os.path.join(ROOT, slug + '.html'), 'w', encoding='utf-8').write(html_out)
+        else:
+            written.append((slug, len(html_out)))
+    if not check:
+        open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8').write(index_page())
+    for slug, s in written:
+        print(f'{slug}: {s}')
+    if problems:
+        sys.exit('\n'.join(problems))
+    print('book built' if not check else 'book checks out')
+
+
+if __name__ == '__main__':
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--check', action='store_true')
+    build(ap.parse_args().check)
