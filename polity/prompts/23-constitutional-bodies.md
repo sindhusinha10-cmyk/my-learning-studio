@@ -238,7 +238,7 @@ Chapter, date, your name or model, whether you had web access, how many sources 
 The causal chain of section 3.1, expanded, as a table with four columns: **Year · The problem · The instrument · What it changed and what it broke.** 8–20 rows. This is the spine of the chapter; everything else hangs off it.
 
 ### 3. TOPIC TREE
-The content, organised as **topic → subtopic → content**, numbered (3.1, 3.1.1, …). This is the largest section. For each subtopic write 80–250 words of reasoned prose — not bullet fragments, not definitions alone. Say what it is, why it exists, how it works, and what is contested about it. At most three levels; every subtopic assignable to one topic; no subtopic may be a bare list of names; where sources disagree, say so in the prose rather than smoothing it over.
+The content, organised as **topic → subtopic → content**, numbered (3.1, 3.1.1, …). This is the largest section. For each subtopic write comprehensive, reasoned prose — not bullet fragments, not definitions alone. There is no word limit; explain in as much detail as required. Say what it is, why it exists, how it works, and what is contested about it. At most three levels; every subtopic assignable to one topic; no subtopic may be a bare list of names; where sources disagree, say so in the prose rather than smoothing it over.
 
 ### 4. FACT REGISTER
 The table of section 3.6, **60 rows or more**, covering every subtopic. Number continuously. This is the section a PSC aspirant will actually revise from, so it is judged on completeness and on the date on every row, not on elegance.
@@ -371,7 +371,7 @@ Number continuously: `V-01`, `V-02`; `J-01`, `J-02`; and so on. Never renumber a
 
 ### Length
 
-**6,000–9,000 words**, plus SVG: the fact register alone is 60 rows and the PSC drill is roughly 70 items. If your answer is shorter than 3,000 words, one of these has happened: you did not search enough, you summarised instead of explaining, or you skipped the judgments. Say which, rather than padding.
+**No word limit.** Cover every subtopic, case, provision, fact, and drill item with exhaustive completeness and depth. Do not artificially compress or summarize to meet an arbitrary ceiling. If your answer is incomplete, one of these has happened: you did not search enough, you summarised instead of explaining, or you skipped the judgments. Say which, rather than cutting substance.
 
 ### The eight ways an answer fails
 

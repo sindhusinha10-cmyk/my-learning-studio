@@ -58,29 +58,38 @@ Below are the instruments I already know belong in this chapter, with the proble
 
 | Year | The problem | The instrument | What it changed, and what it broke |
 |---|---|---|---|
-| 1773 | The East India Company is bankrupt and its servants trade on their own account; Parliament has paid for a war it did not control. | **Regulating Act 1773** | Governor of Bengal becomes Governor-General with a council; Calcutta Supreme Court created; the first parliamentary assertion of control. |
-| 1784 | The Company is still a commercial body exercising political power, and the two functions corrupt each other. | **Pitt's India Act 1784** | Board of Control created; the Company becomes a political instrument of the Crown in substance; the phrase "British possessions in India" enters statute. |
-| 1813 | The Company monopoly blocks British manufacturers and the missionary lobby wants entry. | **Charter Act 1813** | Trade monopoly ended except tea and China; Crown sovereignty asserted; one lakh rupees for education. |
-| 1833 | Law in India is a patchwork of Presidency regulations; Indians are excluded from higher office. | **Charter Act 1833** | Governor-General of India; exclusive legislative power; the Law Member and the first Law Commission; territory held "in trust for His Majesty". |
+| 1765 | Battle of Buxar (1764) results in Treaty of Allahabad; Shah Alam II grants Diwani rights of Bengal, Bihar, and Orissa to EIC. Robert Clive establishes "Dual Government" (Diwani with Company, Nizamat with Nawab). | **Treaty of Allahabad / Dual Government (1765–1772)** | Separated power from responsibility: Company amassed wealth while Bengal starved in the 1770 Famine; corrupt private trade led EIC to near bankruptcy, compelling request for a £1,000,000 state bailout. |
+| 1773 | The East India Company is bankrupt and its servants trade on their own account; Parliament has paid for a war it did not control. | **Regulating Act 1773** | Governor of Bengal becomes Governor-General with a 4-member council; Calcutta Supreme Court created (1774); first parliamentary control. Broke executive-judicial balance because jurisdiction was undefined. |
+| 1781 | Clashes between Supreme Court (Elijah Impey) and Supreme Council (Warren Hastings) paralyze governance (Patna and Cossijurah cases); revenue collection blocked by writs. | **Act of Settlement 1781 (Declaratory Act)** | Exempted Governor-General in Council, company servants acting officially, and revenue collection from Supreme Court jurisdiction; recognized personal laws. |
+| 1784 | The Company is still a commercial body exercising political power, and the two functions corrupt each other. | **Pitt's India Act 1784** | Board of Control (6 commissioners) created for civil/military/revenue, while Court of Directors keeps commerce ("Double Government"); "British possessions in India" enters statute. |
+| 1786 | Lord Cornwallis refuses Governor-Generalship unless granted supreme civil-military command and power to override his council in crises. | **Act of 1786** | Conferred overriding power over council in extraordinary emergencies and united Governor-General and Commander-in-Chief offices. |
+| 1793 | 20-year charter expires; company finances intermingled with home government expenses. | **Charter Act 1793** | Extended commercial privileges for 20 years; institutionalized "Home Charges" by mandating Board of Control salaries to be paid out of Indian revenues. |
+| 1813 | The Company monopoly blocks British manufacturers (Continental System crisis in Europe) and the missionary lobby wants entry. | **Charter Act 1813** | Trade monopoly ended except tea and China; Crown sovereignty asserted; Christian missionaries admitted; ₹1 lakh/year for education. |
+| 1833 | Law in India is a patchwork of Presidency regulations; Industrial Revolution peaks; liberal reform wave demands centralized codification. | **Charter Act 1833** | Commercial activities liquidated; Governor-General of Bengal becomes Governor-General of India with all-India legislative power; Law Member added; First Law Commission (Macaulay); territory held "in trust for His Majesty". |
+| 1853 | Demand to separate law-making from administration and open patronage civil service appointments to competitive merit. | **Charter Act 1853** | Executive and legislative functions of Governor-General's Council bifurcated; 6-member Indian (Central) Legislative Council created ("mini-Parliament"); open competition for Civil Services introduced (Macaulay Committee 1854); local representation from Madras, Bombay, Bengal, Agra. |
 | 1858 | The Revolt of 1857 destroys the Company's legitimacy. | **Government of India Act 1858** | Crown rule; Viceroy; Secretary of State with a 15-member Council; the "double government" abolished. |
-| 1861 | The Crown needs Indian collaboration and legislative help after 1857. | **Indian Councils Act 1861** | Portfolio system begins; non-official Indians nominated to the legislature; the ordinance power appears. |
-| 1892 | The Congress demand for representation cannot be ignored. | **Indian Councils Act 1892** | Indirect elections; the budget can be discussed, not voted. |
-| 1909 | The Morley-Minto reforms need to split the nationalist movement. | **Indian Councils Act 1909** | Separate electorates for Muslims: the most consequential institutional decision of the period. |
-| 1919 | The Montagu-Chelmsford Report promises responsible government while conceding as little as possible. | **Government of India Act 1919** | Dyarchy in the provinces; bicameralism and direct elections; the communal award extended; the central legislature gets some control of the budget. |
-| 1935 | Dyarchy failed because ministers had no money; the Simon Report and the Round Tables demand a federal solution. | **Government of India Act 1935** | Provincial autonomy; a federation that never came into force; the three lists; the Federal Court; the Reserve Bank. |
+| 1861 | The Crown needs Indian collaboration and legislative help after 1857. | **Indian Councils Act 1861** | Portfolio system begins; non-official Indians nominated to legislature; ordinance power appears; legislative decentralization initiated for Madras and Bombay. |
+| 1892 | The Congress demand for representation cannot be ignored; nationalist resentment of autocratic budgets. | **Indian Councils Act 1892** | Indirect elections; budget can be discussed and questions asked (with 6 days notice), but no voting or supplementary questions allowed. |
+| 1909 | The Morley-Minto reforms need to split the nationalist movement and appease moderates while communalizing the electorate. | **Indian Councils Act 1909** | Separate electorates for Muslims; supplementary questions and resolutions on budget allowed; non-official majority in provincial councils; first Indian (SP Sinha) on Viceroy's Executive Council. |
+| 1919 | The Montagu-Chelmsford Report promises responsible government while conceding as little as possible after WW1. | **Government of India Act 1919** | Dyarchy in the provinces (Transferred vs. Reserved lists); bicameralism and direct elections at Centre; separate electorates extended; statutory public service commission envisaged. Broke because ministers had no finances. |
+| 1935 | Dyarchy failed because ministers had no money; the Simon Report and the Round Tables demand a federal solution. | **Government of India Act 1935** | Provincial autonomy; a federation that never came into force; the three lists; the Federal Court; Federal/Provincial Public Service Commissions; the Reserve Bank. |
 | 1947 | Partition makes a federal India with a strong Centre the only workable option. | **Indian Independence Act 1947** | Two dominions; the Constituent Assembly becomes sovereign; the 1935 Act continues as the interim constitution until 26 January 1950. |
 
 ### 3.2 Topics and subtopics
 
 Cover at least these. You may add subtopics; do not drop one without explaining why in your GAPS section.
 
-- Company rule: the Regulating Act, the Amending Act 1781, Pitt's Act, the Charter Acts of 1786, 1793, 1813, 1833 and 1853, and what each was reacting to
+- Pre-1773 Foundation: 1765 Treaty of Allahabad and Clive's Dual Government (Dyarchy in Bengal 1765-1772)
+- Company rule: the Regulating Act 1773, the Act of Settlement 1781, Pitt's Act 1784, the Charter Acts of 1786, 1793, 1813, 1833 and 1853, and what each was reacting to
 - Crown rule: 1858, the Indian Councils Acts of 1861, 1892 and 1909, the 1919 Act and dyarchy, the 1935 Act and provincial autonomy, the Indian Independence Act
 - The Montagu-Chelmsford Report and the Simon Commission as the reasoning behind the two great Acts
 - Dyarchy: how it worked, why it failed, and how its failure produced the 1935 Act
 - The three lists of 1935 and their afterlife in the Seventh Schedule
 - The Federal Court of 1937 and the ancestry of Articles 32, 131 and 226
 - The communal award, the Poona Pact, and the institutional legacy of separate electorates
+- Cross-cutting ladder 1: Civil Services Evolution (1833 -> 1853 Macaulay -> 1919/1924 Lee Commission -> 1926 Central PSC -> 1935 Federal/Provincial PSC -> Art 315)
+- Cross-cutting ladder 2: Legislative & Financial Power Ladder (1861 nil -> 1892 discuss -> 1909 supplementaries -> 1919 vote/certification -> 1935 -> Art 112-117)
+- Cross-cutting ladder 3: Federal & Devolution Arc (1773-1833 peak centralization -> 1861 devolution -> 1919 dyarchy -> 1935 lists -> Seventh Schedule)
 - What the Constitution borrowed, what it rejected, and which article descends from which colonial clause
 
 ### 3.3 Provisions to quote
@@ -250,7 +259,7 @@ Chapter, date, your name or model, whether you had web access, how many sources 
 The causal chain of section 3.1, expanded, as a table with four columns: **Year · The problem · The instrument · What it changed and what it broke.** 8–20 rows. This is the spine of the chapter; everything else hangs off it.
 
 ### 3. TOPIC TREE
-The content, organised as **topic → subtopic → content**, numbered (3.1, 3.1.1, …). This is the largest section. For each subtopic write 80–250 words of reasoned prose — not bullet fragments, not definitions alone. Say what it is, why it exists, how it works, and what is contested about it. At most three levels; every subtopic assignable to one topic; no subtopic may be a bare list of names; where sources disagree, say so in the prose rather than smoothing it over.
+The content, organised as **topic → subtopic → content**, numbered (3.1, 3.1.1, …). This is the largest section. For each subtopic write comprehensive, reasoned prose — not bullet fragments, not definitions alone. There is no word limit; explain in as much detail as required. Say what it is, why it exists, how it works, and what is contested about it. At most three levels; every subtopic assignable to one topic; no subtopic may be a bare list of names; where sources disagree, say so in the prose rather than smoothing it over.
 
 ### 4. FACT REGISTER
 The table of section 3.6, **60 rows or more**, covering every subtopic. Number continuously. This is the section a PSC aspirant will actually revise from, so it is judged on completeness and on the date on every row, not on elegance.
@@ -383,7 +392,7 @@ Number continuously: `V-01`, `V-02`; `J-01`, `J-02`; and so on. Never renumber a
 
 ### Length
 
-**6,000–9,000 words**, plus SVG: the fact register alone is 60 rows and the PSC drill is roughly 70 items. If your answer is shorter than 3,000 words, one of these has happened: you did not search enough, you summarised instead of explaining, or you skipped the judgments. Say which, rather than padding.
+**No word limit.** Cover every subtopic, case, provision, fact, and drill item with exhaustive completeness and depth. Do not artificially compress or summarize to meet an arbitrary ceiling. If your answer is incomplete, one of these has happened: you did not search enough, you summarised instead of explaining, or you skipped the judgments. Say which, rather than cutting substance.
 
 ### The eight ways an answer fails
 
