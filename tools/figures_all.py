@@ -358,8 +358,13 @@ FACTS = {
 }
 
 
-def scene_html(sid, number=''):
-    """<figure> for a generated illustration, captioned with the fact it shows."""
+def scene_html(sid, number='', prefix='assets/'):
+    """<figure> for a generated illustration, captioned with the fact it shows.
+
+    `prefix` is the path to the assets folder from the page being built: the
+    notes pages sit at the site root, the book pages sit one level down in
+    book/, so the book passes '../assets/'.
+    """
     imgdir = os.path.join(HERE, '..', 'polity', 'assets', 'img')
     files = sorted(os.listdir(imgdir)) if os.path.isdir(imgdir) else []
     hits = [f for f in files if f.lower().startswith(sid.lower())
@@ -372,7 +377,7 @@ def scene_html(sid, number=''):
     fact = FACTS.get(sid.upper(), '')
     num = f'<span class="fignum">{number}</span>' if number else ''
     return ('<figure class="fig scene">'
-            f'<img src="assets/img/{hits[0]}" alt="{esc(title)}" loading="lazy">'
+            f'<img src="{prefix}img/{hits[0]}" alt="{esc(title)}" loading="lazy">'
             f'<figcaption>{num}<b>{esc(title)}</b>'
             f'<span class="what">{fact}</span></figcaption></figure>')
 

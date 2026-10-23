@@ -232,7 +232,8 @@ def resolve(body):
 
     def scene(m):
         plates['n'] += 1
-        return figures_all.scene_html(m.group(1), f'Plate {plates["n"]}')
+        return figures_all.scene_html(m.group(1), f'Plate {plates["n"]}',
+                                      prefix='../assets/')
     return re.sub(r'<!--SCENE:([\w-]+)-->', scene, body)
 
 
