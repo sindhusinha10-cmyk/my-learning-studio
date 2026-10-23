@@ -111,6 +111,17 @@
     });
   }
 
+  /* ---------- press "/" to search ---------- */
+  function hotkeySearch() {
+    var input = document.querySelector('[data-filter]');
+    if (!input) return;
+    document.addEventListener('keydown', function (e) {
+      if (e.key === '/' && document.activeElement !== input) {
+        e.preventDefault(); input.focus();
+      }
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     var tb = document.querySelector('[data-theme-toggle]');
     if (tb) {
@@ -128,6 +139,7 @@
     quizTools();
     headingAnchors();
     hubFilter();
+    hotkeySearch();
   });
 })();
 
