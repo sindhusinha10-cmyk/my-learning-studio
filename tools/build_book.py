@@ -35,8 +35,8 @@ SRC = os.path.join(ROOT, 'src')
 BOOK = [
     ('01-historical-background', '1', 'The Historical Background, 1773–1947',
      'written',
-     'Fifteen instruments, one question: how a trading company became a '
-     'government, and how its machinery survived into a republic.'),
+     'Fifteen instruments and the graft of 1950: how a trading company became a '
+     'government, and how its machinery was kept while its purpose was replaced.'),
     ('02-making-of-constitution', '2', 'Making of the Constitution, 1946–50',
      'planned', 'The Assembly, its committees, and the eleven sessions.'),
     ('03-elite-document', '3', '“An Elite Document”?', 'planned',
@@ -246,11 +246,13 @@ republic’s amendments — with the reasoning kept, not the bullet points.</p>
 <h2>Contents</h2>
 <ol>{''.join(rows)}</ol>
 </div>
-<p class="foot">Chapter 1 is complete and written from the source text (Laxmikanth,
-<i>Indian Polity</i>, 8th edn, pp. 25–35) with every instrument between 1773 and 1947
-in its place. Each later chapter follows the same pattern: the instrument, the
+<p class="foot">Chapter 1 is complete: fifteen instruments in causal order, the
+transmission to Articles 372 and 395, a 70-row fact register, eleven diagrams and
+ten plates, and the Madhya Pradesh section. Written from the source text
+(Laxmikanth, <i>Indian Polity</i>, 8th edn, pp. 25–35), with every fact outside it
+marked and named. Each later chapter follows the same pattern: the instrument, the
 failure it answered, the figure that makes the mechanism visible, the examination
-traps, and the Madhya Pradesh section.</p>
+traps, and the state section.</p>
 </div>
 {nav(nxt=('01-historical-background.html', 'Chapter 1'))}'''
     return page('The Constitution and How It Was Made', body)
