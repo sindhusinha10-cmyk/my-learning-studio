@@ -16,7 +16,7 @@ and go to `/book/`.
 | File | State |
 |---|---|
 | `index.html` | title page and contents (built) |
-| `01-historical-background.html` | complete: 1773 to 1947 and its transmission to 1950, 26 sections, 11 figures, 10 plates, a 70-row fact register |
+| `01-historical-background.html` | complete: 1773 to 1947 and its transmission to 1950, 26 sections, 11 figures, 11 plates, a 70-row fact register |
 | `src/01-historical-background.html` | the editable source of that chapter |
 
 Later chapters are listed in `tools/build_book.py` (`BOOK`) with the state
@@ -35,10 +35,30 @@ The build resolves the tokens, inlines every SVG's styling, checks each SVG with
 `tools/figcheck.py`, and writes one self-contained HTML file. No figure is
 maintained by hand, and no figure appears twice.
 
+## The shape of an Act
+
+From §1.1 the Acts are written as the same machine, so a reader always knows where
+they are:
+
+1. **Input** — the failure the previous Act left, the crisis that forced the issue,
+   and (after 1885) the specific Indian demand.
+2. **Processing** — one table of the **six pillars**: the trade monopoly, control in
+   London, administration in India, the central legislature, the provincial
+   legislatures, and revenue with the judiciary. Each row states the *previous*
+   baseline, marks the pillar **modified** or **unchanged ✓**, and then gives the new
+   mechanism — including the arithmetic, as in the council of 1773 (five votes, two
+   allies needed) against the council of 1784 (four votes, one ally and a casting
+   vote).
+3. **Output** — the new reality, the loophole it left, and the feed-forward into the
+   next Act.
+
+**Part 1** (§1.1–1.6: the baseline, 1773, 1781, 1784, 1786, 1793) is written to this
+template. Parts 2–4 — 1813 to 1947 — follow on request, in the same frame.
+
 ## The two rules the book follows
 
 1. **One idea, one figure, one place.** A figure sits in the section whose
-   argument it makes; there are no plates of diagrams. This chapter carries 21
+   argument it makes; there are no plates of diagrams. This chapter carries 22
    visuals across 26 sections.
 2. **The figure explains itself.** Every diagram carries a `WHAT THIS SHOWS` band
    inside its own frame (`figkit.note_band`), so the reader knows what is being

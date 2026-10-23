@@ -136,6 +136,21 @@ th{font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;color:var(--mut
    border-bottom:1.5px solid var(--soft)}
 tbody tr:nth-child(even){background:rgba(0,0,0,.017)}
 
+/* ---------- the input-processing-output frame ---------- */
+.stage{display:block;font-family:var(--sans);font-size:.64rem;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--mute);border-top:1px solid var(--rule);
+  padding-top:.55rem;margin:2.2rem 0 .9rem}
+.calc{font-family:var(--sans);font-size:.86em;color:var(--soft);
+  background:rgba(51,57,127,.07);padding:.05em .3em;border-radius:2px;
+  white-space:normal}
+table.pillar{font-size:.78rem}
+table.pillar th:nth-child(2){width:24%}
+table.pillar th:nth-child(3){width:14%}
+table.pillar td.ok,table.pillar td.ch{font-size:.68rem;letter-spacing:.06em;
+  text-transform:uppercase;font-weight:600;white-space:nowrap}
+table.pillar td.ok{color:var(--green)}
+table.pillar td.ch{color:var(--crimson)}
+
 /* ---------- answer canvas ---------- */
 .answer{margin:2rem 0;border:1px solid var(--rule);background:#fff}
 .answer .q{font-family:var(--sans);font-size:.84rem;padding:.9rem 1.1rem;
