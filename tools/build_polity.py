@@ -17,6 +17,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import inline_svg  # noqa: E402  (local module, next to this file)
+import figures_all  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FIGS = {}
@@ -213,7 +214,7 @@ def topbar(slug):
   <a class="brand" href="index.html"><b>Polity</b><span>Notes</span></a>
   {crumb(slug)}
   <div class="spacer"></div>
-  <nav class="toplinks"><a href="figures.html">Figures</a><a href="scenes.html">Scenes</a>{links}</nav>
+  <nav class="toplinks"><a href="book/index.html">Book</a><a href="figures.html">Figures</a><a href="scenes.html">Scenes</a>{links}</nav>
   <button class="iconbtn" data-theme-toggle aria-label="Toggle theme">◐</button>
   <button class="iconbtn" data-print aria-label="Print">Print</button>
 </header>"""
@@ -315,6 +316,13 @@ def build(check=False):
             problems.append(f'{name}: no manifest entry')
             continue
         body = open(os.path.join(SRC, name), encoding='utf-8').read()
+
+        # tokens -> generated figures, before the rest of the pipeline
+        body = re.sub(r'<!--FIG:([\w-]+)(?:#([\w.]+))?-->',
+                      lambda m: figures_all.figure_html(m.group(1), m.group(2) or ''),
+                      body)
+        body = re.sub(r'<!--SCENE:([\w-]+)-->',
+                      lambda m: figures_all.scene_html(m.group(1)), body)
 
         # every figure carries its own appearance, an id, and a visible label
         body = inline_svg.inline_all(body)
