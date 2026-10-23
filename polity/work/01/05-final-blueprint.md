@@ -24,7 +24,7 @@
 | Thesis | **The Constitution of 1950 is an act of deliberate grafting: it kept the administrative, federal and regulatory machinery of the Government of India Act 1935 — to prevent the collapse of the state it had just inherited — and replaced the colonial purpose (executive autocracy, communal electorates, irresponsible government) with popular sovereignty, fundamental rights and judicial review.** |
 | Scope | Regulating Act 1773 → Indian Independence Act 1947, plus the transmission to 1950 and the state ancestry of Madhya Pradesh |
 | Facts | `corpus/01` pp. 25–35 (the Acts) and `corpus/03` Table 4.4 (the borrowing ledger). Everything else is marked ‡ in the text and named in the closing note. |
-| Delivered | **15,000 words · 26 sections · 11 diagrams · 10 plates · 5 tables · 1 model answer · 70-row fact register** in `polity/book/01-historical-background.html` |
+| Delivered | **22,000 words · 26 sections · 11 diagrams · 11 plates · 1 model answer · 85-row fact register** in `polity/book/01-historical-background.html` |
 | Current layer | No live layer in the ordinary sense; the live edge is the repeal of the colonial codes under Article 372 (§1.24) |
 
 ## 2 · The spine: twelve blocks, 26 sections
@@ -112,6 +112,33 @@ events that carry the argument are illustrated.
 
 Framing: *"The 1935 Act gave India a government; the Assembly gave it a reason."*
 Closing: *"Nothing in the 1950 text is older than 1935 except the ambition."*
+
+## 7A · The Input–Processing–Output frame (adopted 2026-10)
+
+Every Act from §1.1 to §1.18 is now written as one machine:
+
+| Stage | Content |
+|---|---|
+| **Input** | the previous Act's failure, the geopolitical or economic crisis that forced the issue, and — from 1892 — the specific Indian demand, numbered |
+| **Processing** | one table of **six pillars**, each row giving the previous baseline, a status of **modified** or **unchanged ✓**, and the new mechanism including the arithmetic |
+| **Output** | the new governance reality, the loophole it left, and the **feed-forward** into the next Act |
+
+Two pillar sets, because the object being compared changes:
+
+| Company rule (1773–1853) | Crown rule (1858–1947) |
+|---|---|
+| 1 trade monopoly | 1 control of the Government of India in London |
+| 2 control of the Company in London | 2 administration in India (Viceroy, council, portfolios, ordinances) |
+| 3 administration in India (designation, council headcount, services) | 3 central legislature (houses, seat arithmetic, electorates, lists, dyarchy) |
+| 4 central legislature (voting math, veto, mini-Parliament) | 4 provincial legislature (devolution, dyarchy, autonomy, bicameralism) |
+| 5 provincial legislature | 5 revenue and franchise |
+| 6 revenue, judiciary and other | 6 assessment, impact and other provisions |
+
+The arithmetic is now stated wherever a change of numbers is the point: the council of
+1773 as five votes needing two allies against the council of 1784 as four votes needing
+one and a casting vote (§1.4); the sixty seats of 1909 read three ways; the 205 seats of
+1919 with the Lucknow Pact's one-third checked against the 41 Muslim seats actually
+created (§1.13–1.14).
 
 ## 8 · Approval
 

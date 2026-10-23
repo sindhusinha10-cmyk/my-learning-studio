@@ -52,8 +52,11 @@ they are:
 3. **Output** — the new reality, the loophole it left, and the feed-forward into the
    next Act.
 
-**Part 1** (§1.1–1.6: the baseline, 1773, 1781, 1784, 1786, 1793) is written to this
-template. Parts 2–4 — 1813 to 1947 — follow on request, in the same frame.
+**All four parts are written to this template** — §1.1–1.6 (the baseline, 1773, 1781,
+1784, 1786, 1793), §1.7–1.9 (1813, 1833, 1853), §1.10–1.13 (1858, 1861, 1892, 1909) and
+§1.14–1.18 (1919, Simon and the Round Tables, the Communal Award, 1935, 1947). Each Act
+carries the same three stages; what changes is the pillar set, because a firm and a
+government are not compared the same way.
 
 ## The two rules the book follows
 
