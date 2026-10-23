@@ -29,7 +29,7 @@
 
   /* ---------- scrollspy ---------- */
   function scrollspy() {
-    var links = [].slice.call(document.querySelectorAll('.sidebar a[href^="#"]'));
+    var links = [].slice.call(document.querySelectorAll('.sidebar a[data-spy]'));
     if (!links.length) return;
     var targets = links.map(function (a) {
       return document.getElementById(a.getAttribute('href').slice(1));

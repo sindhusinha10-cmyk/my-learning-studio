@@ -20,6 +20,7 @@ plate. `python3 tools/build_book.py` builds; `--check` verifies.
 import argparse
 import os
 import re
+import html
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -185,6 +186,19 @@ table.pillar td.ch{color:var(--crimson)}
   text-transform:uppercase;color:var(--saffron)}
 .title-page h1{font-size:2.7rem;margin:1.2rem 0 .4rem;font-weight:600;line-height:1.15}
 .title-page .sub{font-style:italic;color:var(--soft);font-size:1.1rem;margin-bottom:2.4rem}
+.bookpage{display:grid;grid-template-columns:216px minmax(0,1fr);gap:30px;align-items:start}
+.booktoc{position:sticky;top:18px;align-self:start;max-height:82vh;overflow:auto;
+  font-size:.78rem;line-height:1.5;border-right:1px solid var(--rule);padding-right:14px}
+.booktoc h2{font-family:var(--sans);font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--mute);margin:0 0 .6rem}
+.booktoc .grp{margin:.9rem 0 .3rem;font-family:var(--sans);font-size:.58rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--mute);border-top:1px solid var(--rule);padding-top:.5rem}
+.booktoc a{display:block;color:var(--ink-soft);text-decoration:none;padding:.22rem 0}
+.booktoc a:hover{color:var(--ink);text-decoration:underline}
+.booktoc a b{font-family:var(--sans);font-size:.62rem;color:var(--mute);margin-right:.4rem}
+.bookbody{min-width:0}
+@media (max-width:920px){.bookpage{grid-template-columns:1fr}.booktoc{position:static;max-height:none;
+  border-right:0;padding-right:0;border-bottom:1px solid var(--rule);padding-bottom:12px}}
 .toc{text-align:left;margin-top:2.4rem;border-top:1px solid var(--rule);padding-top:1.6rem}
 .toc h2{font-family:var(--sans);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;
   color:var(--mute);margin:0 0 1rem}
@@ -254,6 +268,25 @@ def resolve(body):
     return re.sub(r'<!--SCENE:([\w-]+)-->', scene, body)
 
 
+def chapter_toc(body):
+    """A sticky contents rail for the book, built from the chapter's own headings."""
+    rows = re.findall(r'<h2 id="([^"]+)"([^>]*)>', body)
+    if not rows:
+        return ''
+    out = ['<nav class="booktoc"><h2>On this page</h2>']
+    for hid, attrs in rows:
+        short = re.search(r'data-nav="([^"]*)"', attrs)
+        grp = re.search(r'data-group="([^"]*)"', attrs)
+        num = re.search(r'data-num="([^"]*)"', attrs)
+        if grp:
+            out.append(f'<div class="grp">{grp.group(1)}</div>')
+        label = short.group(1) if short else hid
+        badge = f'<b>{num.group(1)}</b>' if num else ''
+        out.append(f'<a href="#{hid}">{badge}{html.escape(label)}</a>')
+    out.append('</nav>')
+    return ''.join(out)
+
+
 def page(title, body, extra=''):
     return (f'<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
             f'<meta name="viewport" content="width=device-width,initial-scale=1">\n'
@@ -315,8 +348,11 @@ def build(check=False):
         nxt = BOOK[idx[0] + 1] if idx and idx[0] + 1 < len(BOOK) else None
         head = (f'<div class="runhead"><span>The Constitution and How It Was Made</span>'
                 f'<span>Chapter {n}</span></div>')
+        toc = chapter_toc(body)
+        inner = (f'<div class="bookpage">{toc}<div class="bookbody">{head}{body}</div></div>'
+                 if toc else head + body)
         html_out = page(f'{BOOK[idx[0]][2] if idx else slug}', '<div class="page">'
-                        + head + body + '</div>',
+                        + inner + '</div>',
                         nav(prev=(prev[0] + '.html', f'Ch. {prev[1]}') if prev else None,
                             nxt=(nxt[0] + '.html', f'Ch. {nxt[1]}') if nxt else None))
         # every SVG in the book must pass the same structural checks as the notes

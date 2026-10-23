@@ -184,16 +184,17 @@ def sidebar(slug, body, figs=()):
                 out.append(f'<div class="navgroup">{html.escape(grp)}</div>')
             cls = ' class="sub"' if level == '3' else ''
             badge = f'<span>{html.escape(num)}</span>' if num else ''
-            out.append(f'<a href="#{hid}"{cls}>{badge}{html.escape(label)}</a>')
+            out.append(f'<a href="#{hid}"{cls} data-spy="1">{badge}{html.escape(label)}</a>')
     else:
         out.append('<a href="#top">Contents</a>')
     if figs:
-        out.append(f'<h4>Figures · {len(figs)}</h4>')
+        out.append(f'<details class="navbox"><summary>Figures and plates · {len(figs)}</summary>')
         for fid, label, brief in figs:
             out.append(f'<a class="figlink" href="#{fid}" title="{html.escape(brief)}">'
-                       f'<span>{label}</span> {html.escape(brief[:44])}'
-                       f'{"…" if len(brief) > 44 else ""}</a>')
-    out.append('<h4>The course</h4>')
+                       f'<span>{label}</span> {html.escape(brief[:34])}'
+                       f'{"…" if len(brief) > 34 else ""}</a>')
+        out.append('</details>')
+    out.append('<details class="navbox"><summary>The course · 27 chapters</summary>')
     for mid, name, _, items in nav_groups():
         live = [c for c in items if c[1] != 'index']
         out.append(f'<div class="modnav"><a href="index.html#{mid}">'
@@ -206,6 +207,7 @@ def sidebar(slug, body, figs=()):
                        f'<a href="{c[0]}-{c[1]}.html" class="chap active">'
                        f'<span>{c[0]}</span> {html.escape(c[2])}</a>')
         out.append('</div>')
+    out.append('</details>')
     out.append('</aside>')
     return '\n    '.join(out)
 
