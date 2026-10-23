@@ -35,95 +35,55 @@ label, a scene, a cause, and a residue.**
 
 ---
 
-## 1. The category spine — ten categories, five verbs
+## 1. The comparison engine — four rules, two pillar sets
 
-The six pillars (Company 1–6, Crown 1–6) are *Act-level checklists*. They are not
-comparable across 175 years: "monopoly of trade" is meaningless after 1858, and
-"provincial autonomy" is meaningless before 1919. A reader cannot see the shape of
-the whole chapter through two different sets of six.
+**The ten-category spine is withdrawn.** It was invented when the criteria had already
+been given. The comparison is the six pillars, applied identically to every Act, in
+Bookstawa's four rules:
 
-So we add one spine that runs the full length, and each Act is scored on it. Ten
-categories, fixed for the whole chapter — and, later, for every other chapter that
-touches a constitutional text.
+1. **Previous state → new state.** Every row opens with what the last Act left behind.
+2. **The green tick.** A pillar an Act did not touch is marked `unchanged ✅` and left
+   alone. What an Act declined to do is usually the more revealing fact.
+3. **The voting math.** Wherever a council changes size, print the arithmetic. 1773:
+   five voters, the Governor-General needs two allies. 1784: four voters, one ally
+   forces a 2–2 tie which his casting vote carries. He did not gain power; he lost a
+   person to persuade.
+4. **The demand audit (1892 onward).** Number the INC / Muslim League demands first,
+   then tick each as accepted, diluted or refused.
 
-| Code | Category | The question it answers |
-|---|---|---|
-| **C1** | **Sovereignty & constitutional status** | Who is sovereign over British India — the Company, the Crown, or the Indian people? |
-| **C2** | **The executive** | Who heads the government, with what council, what portfolios, and what emergency power? |
-| **C3** | **Control from London** | Who in Britain directs Indian policy, and who can be made to answer for it? |
-| **C4** | **The central legislature** | Who makes law for all of British India, by what majority, with what veto, over what money? |
-| **C5** | **Provincial government & legislature** | How much of its own government does a province run? |
-| **C6** | **Federal division & territory** | How is power divided between centre and units, and where does residuary power sit? |
-| **C7** | **Judiciary, law & codification** | Which court is supreme, whose law applies to whom, and who writes the code? |
-| **C8** | **Revenue, finance & economic policy** | Who collects, who audits, who is paid first, and out of whose pocket? |
-| **C9** | **Civil services & administration** | Who staffs the state, chosen how, answerable to whom? |
-| **C10** | **Representation, rights & safeguards** | Is the Indian in the constitution as a subject, a petitioner, or a member? |
+### Pillar set A — Company rule, 1773 to 1853
 
-### The five verbs
+1. **Monopoly of trade** — the 1600 charter, Cape of Good Hope to Strait of Magellan,
+   twenty-year renewals, 1813 partial break, 1833 abolition.
+2. **Control of the Company in London** — Proprietors, the 24 Directors (18 after 1853),
+   the Board of Control of 1784, its restructuring in 1793.
+3. **Administration in India** — Governor of Bengal → Governor-General of Bengal →
+   Governor-General of India; council 4 → 3 → + Law Member; civil service by nomination
+   → open competition.
+4. **Central legislature** — voting math, veto, casting vote, Regulations vs Acts,
+   legislative councillors, the 1853 mini-Parliament.
+5. **Provincial legislature** — the presidencies' law-making, subordination, abolition in
+   1833, revival in 1861.
+6. **Revenue, judiciary, other** — trade vs territorial revenue, salt, *Maal Adalat*,
+   Home Charges, opium, Law Commission, Saint Helena, education and missionaries.
 
-Every cell in the matrix is one of five codes. This is what makes the matrix an
-argument rather than a table.
+### Pillar set B — Crown rule, 1858 to 1935
 
-| Verb | Code | Means | Example |
-|---|---|---|---|
-| **Created** | `NEW` | an institution that did not exist | Board of Control, 1784 |
-| **Widened** | `EXT` | an existing body given more members, money or scope | council 4 → 3 with a casting vote |
-| **Narrowed** | `CUT` | power removed from somebody | Supreme Court's revenue jurisdiction, 1781 |
-| **Transferred** | `MOVE` | power moved from one authority to another | Company → Crown, 1858 |
-| **Entrenched** | `ENT` | made hard to reverse — permanent, statutory, protected | dual control made permanent, 1793 |
-| `—` | unchanged | untouched, and worth saying so | `unchanged ✅` in the pillar tables |
+1. **Background and demand audit** — revolt, pacts, commissions, Round Tables.
+2. **Control in London** — Secretary of State, India Council 15 → 6 advisers, High
+   Commissioner, and who pays whose salary.
+3. **Administration in India** — Viceroy, executive council size, portfolios, six-month
+   ordinances, Indians in the executive (0 → 1 → 3).
+4. **Central legislature** — official vs non-official, nominated vs elected, seat math,
+   separate electorates, budget and question rights, the three lists.
+5. **Provincial legislature** — revival, expansion to 11 provinces, dyarchy, autonomy,
+   bicameralism in six provinces.
+6. **Assessment and other** — franchise size, Federal Court, RBI, communal impact,
+   Preamble or its absence.
 
-`MOVE` is the chapter's thesis made countable. **Every MOVE before 1919 goes in one
-direction: from Leadenhall Street to Westminster. After 1919 a second direction
-appears — from Westminster to New Delhi — and 1947 is the first MOVE that goes to
-Indians.** That sentence is the chapter, and the matrix proves it.
-
----
-
-## 2. The change matrix — 15 instruments × 10 categories
-
-Legend: `NEW` created · `EXT` widened · `CUT` narrowed · `MOVE` transferred ·
-`ENT` entrenched · `—` untouched. `†` marks an instrument that is not a Westminster
-statute. Every cell is verified against the source during drafting; nothing enters the
-prose that is not in this grid.
-
-| # | Instrument | C1 | C2 | C3 | C4 | C5 | C6 | C7 | C8 | C9 | C10 |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **Regulating Act 1773** | `EXT` | `NEW` | `EXT` | `NEW` | — | — | `NEW` | — | — | — |
-| 2 | **Amending Act 1781** | — | `EXT` | — | `EXT` | — | — | `CUT` | — | — | — |
-| 3 | **Pitt's India Act 1784** | `MOVE` | `EXT` | `NEW` | — | — | — | — | `EXT` | — | — |
-| 4 | **Charter Act 1793** | `ENT` | `EXT` | `ENT` | `EXT` | — | — | `CUT` | `EXT` | — | — |
-| 5 | **Charter Act 1813** | `EXT` | — | — | — | — | — | — | `CUT` | `NEW` | — |
-| 6 | **Charter Act 1833** | `MOVE` | `EXT` | — | `ENT` | `CUT` | — | `NEW` | `EXT` | `NEW` | — |
-| 7 | **Charter Act 1853** | — | — | — | `NEW` | — | — | — | — | `NEW` | — |
-| 8 | **GOI Act 1858** | `MOVE` | `NEW` | `NEW` | — | — | — | — | `EXT` | `EXT` | — |
-| 9 | **Indian Councils Act 1861** | — | `EXT` | — | `EXT` | `EXT` | — | — | — | — | `EXT` |
-| 10 | **Indian Councils Act 1892** | — | — | — | `EXT` | — | — | — | `EXT` | — | `EXT` |
-| 11 | **Indian Councils Act 1909** | — | `EXT` | — | `EXT` | `EXT` | — | — | — | — | `NEW` |
-| 12 | **GOI Act 1919** | — | `EXT` | `EXT` | `EXT` | `NEW` | `EXT` | `EXT` | `EXT` | `NEW` | `EXT` |
-| 13 | **Communal Award & Poona Pact 1932** † | — | — | — | — | — | — | — | — | — | `NEW` |
-| 14 | **GOI Act 1935** | — | `EXT` | `EXT` | `EXT` | `NEW` | `NEW` | `NEW` | `NEW` | `NEW` | `EXT` |
-| 15 | **Indian Independence Act 1947** | `MOVE` | `CUT` | `CUT` | `EXT` | `EXT` | `NEW` | — | — | — | `EXT` |
-
-### What the grid says, in six lines
-
-1. **C1 moves five times and never backwards** (1784, 1833, 1858, 1947) — each one a
-   statutory admission that the Company was never sovereign.
-2. **C3 is built in three strokes** — 1773 report, 1784 Board, 1858 Secretary of
-   State — and then only widened.
-3. **C4 is the slowest category**: created 1773, given a separate chamber 1853, a
-   second chamber 1919, and a *vote on the budget* only in 1921. Ninety-four years
-   from law-making to money.
-4. **C5 and C6 are almost empty until 1919** — the chapter's largest negative fact is
-   that for 146 years British India had a strong centre and no provinces worth the
-   name.
-5. **C10 is absent until 1861 and has no numbers until 1909.** Presence, then
-   questions, then electorates, then responsibility — in that order, never faster.
-6. **C9 is the quiet category**: 1853 exam, 1858 "natives may hold office", 1919
-   Public Service Commission, 1935 entrenched All-India Services. The state builds its
-   own continuity before it will share power.
-
----
+The master table for Company rule now sits in the chapter at **§1.6**, six pillars ×
+(baseline + five Acts), with the voting-math block beneath it. The Crown-rule table is
+built the same way when Part 3 is written.
 
 ## 3. The story spine — eighteen scenes
 

@@ -68,6 +68,7 @@ that no reader mistakes a drawing for a record.
 | Cossijurah and Patna writs, 1779 | ⚠ pending | Referred to in secondary summaries; check before it stays |
 | Pitt: MP 1781 at 21, Chancellor 1782 at 23, Prime Minister December 1783 at 24 | ⚠ pending | Standard biography; verify |
 | 1784 Board of Control: Secretary of State, Chancellor of the Exchequer, four Privy Councillors | ⚠ pending | Standard; verify before it stays |
+| 1784: Bombay and Madras councils reduced to three members | ⚠ pending | In the Bookstawa comparison table; verify against the 1784 Act before it stays |
 | “One-third of Bengal died in 1769–70” | ⚠ contested | Estimates range widely; print as a range with ⚠ |
 
 Statuses are updated in this table as parts are written; nothing marked ⚠ stays in the
