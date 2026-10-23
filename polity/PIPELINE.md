@@ -11,6 +11,8 @@ S2 analyse    tools/pipeline.py analyze NN   -> polity/work/NN/01-analysis.md
 S3 split      tools/pipeline.py split NN     -> polity/work/NN/03-parts.md
 S4 blueprint  tools/pipeline.py blueprint NN -> polity/work/NN/04-blueprint.md
 S5 approve    tools/pipeline.py approve NN   -> polity/work/NN/approvals.json
+   check      tools/pipeline.py check NN     blueprint completeness, part by part
+   research   tools/pipeline.py research NN  ingests the answer from prompts/responses/
 S6 generate   one approved part at a time
 S7 validate   tools/pipeline.py validate NN  -> coverage, figures, gates
 S8 export     tools/build_polity.py
@@ -78,3 +80,22 @@ node is not a figure, and is rejected.
 blueprint's "read first" line is computed from those markers, so a part starts
 from the pages that actually discuss it. A claim that cannot be traced to one of
 those pages does not enter the chapter.
+
+
+## Commands, in the order they are used
+
+```
+python3 tools/pipeline.py analyze 01      # count the source, type the lists
+python3 tools/pipeline.py split 01        # 5-8 parts
+python3 tools/pipeline.py blueprint 01    # plan each part: blocks, genesis, figures, facts, pages
+python3 tools/pipeline.py check 01        # is the plan complete? (figures, pages, genesis per part)
+python3 tools/pipeline.py research 01     # ingest the answer dropped in prompts/responses/
+python3 tools/pipeline.py approve 01 --all
+python3 tools/pipeline.py gate 01         # refuses until every part is approved
+python3 tools/pipeline.py validate 01     # the built chapter against its plan
+```
+
+The blueprint now carries, per part, the **facts it must state** — lifted from its
+own source pages with the year intact. Approval is therefore a check on facts,
+not on intentions: if a fact in that list is wrong or missing, the plan is wrong
+and it is cheap to fix.

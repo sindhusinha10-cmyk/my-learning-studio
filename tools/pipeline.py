@@ -132,6 +132,17 @@ FIG_FOR = [
 
 
 FIG_RULES = [
+    ('company rule', 'actors', 'the Company machine in London and India, before 1773'),
+    ('regulating act', 'actors', 'the structure the Regulating Act walked into'),
+    ('charter act', 'timeline', 'six Charter Acts, each handing over one more function'),
+    ('pitt', 'delta', 'the Company before 1784 and after: a board of control'),
+    ('1858', 'delta', 'the same government, a different owner'),
+    ('dyarchy', 'flow', 'how dyarchy worked in a province, and where it leaked'),
+    ('provincial autonomy', 'delta', '1919 dyarchy against 1935 autonomy'),
+    ('1935', 'timeline', '1773 to 1935 as one transfer of power'),
+    ('montagu', 'actors', 'the two levels of government the report proposed'),
+    ('simon', 'matrix', 'the three defects the Simon Commission named'),
+    ('independence act', 'flow', '1947: dominion status, partition, and the lapse of paramountcy'),
     ('article 14', 'ladder', 'the two-gate Article 14 test, as a decision path'),
     ('classification', 'ladder', 'intelligible differentia → rational nexus, case by case'),
     ('article 15', 'stack', "Article 15's enabling clauses widening downward"),
@@ -145,6 +156,14 @@ FIG_RULES = [
     ('article 22', 'flow', 'the advisory board and the ten-day clock'),
     ('article 20', 'tree', 'ex post facto, double jeopardy, self-incrimination'),
 ]
+
+
+DEFAULT_FIG = {
+    '01': [('timeline', 'the Acts of 1773-1947 as one transfer of power'),
+           ('actors', 'who held power before and after each transfer')],
+    '02': [('timeline', 'the Assembly from the Cabinet Mission to 26 January 1950'),
+           ('tree', 'the committees and what each one settled')],
+}
 
 
 def pages_for(text, topic, limit=8):
@@ -161,6 +180,31 @@ def pages_for(text, topic, limit=8):
             hits.append((score, m.group(1)))
     hits.sort(reverse=True)
     return [p for _s, p in hits[:limit]]
+
+
+def facts_on_pages(text, pages, limit=7):
+    """The fact-shaped sentences on the pages assigned to a part."""
+    want = set(pages)
+    out = []
+    for m in re.finditer(r'\[\[page (\d+)\]\](.*?)(?=\[\[page |\Z)', text, re.S):
+        if m.group(1) not in want:
+            continue
+        body = re.sub(r'\s+', ' ', m.group(2)).strip()
+        body = re.sub(r'INDIAN POL[IY]+ BY M LAXMIKANTH 8TH EDITION', '', body)
+        body = re.sub(r'^\s*\d{1,3}\s+', '', body)
+        for sent in re.split(r'(?<=[.;])\s+(?=[A-Z(])', body):
+            sent = sent.strip()
+            if not (40 < len(sent) < 230):
+                continue
+            if not re.search(r'\b(1[6-9]\d\d|20[0-4]\d)\b', sent):
+                continue
+            if re.search(r'\b(as follows|are explained|viz)\W*$|\s\d+\.$|\ufffd', sent):
+                continue
+            if len(sent.split()) < 7:
+                continue
+            if sent not in out:
+                out.append(sent)
+    return out[:limit]
 
 
 def assign(genesis, chunks):
@@ -203,10 +247,21 @@ def blueprint(key):
             for kw, layout, why in FIG_RULES:
                 if kw in t.lower() and layout not in [f[0] for f in figs]:
                     figs.append((layout, why))
+        if not figs:
+            figs = DEFAULT_FIG.get(key, [('timeline', 'the instruments on one axis, in order')])
         out += ['', '**Figures** (use the layout named; content comes from the source):']
-        for layout, why in figs[:2] or [('tree', 'the parts of this provision at a glance')]:
+        for layout, why in figs[:2]:
             out.append(f'- `{layout}` — {why}')
         pgs = sorted(set(sum((pages_for(text, t) for t in ch), [])), key=int)[:8]
+        if not pgs:                       # topic wording does not occur verbatim; widen
+            pgs = sorted({m.group(1) for m in
+                          re.finditer(r'\[\[page (\d+)\]\]', text)}, key=int)[:10]
+        facts = facts_on_pages(text, pgs) if pgs else []
+        if facts:
+            out += ['', '**Facts this part must state** (lifted from the pages above; the writer '
+                    'keeps the number and the year, and cites the page):']
+            for f in facts:
+                out.append(f'- {f}')
         out += ['', '**Read first — source pages for this part:** '
                 + (', '.join('p. ' + p for p in pgs) if pgs else 'none matched; widen the search'),
                 '', '**Gate before this part is written:** approved at S5, and every claim '
@@ -262,6 +317,70 @@ def gate(key):
 
 
 # ------------------------------------------------------------------ S7
+def find_response(key):
+    """The answer file the user dropped: responses/KEY*.md, newest first."""
+    d = os.path.join(ROOT, 'prompts', 'responses')
+    if not os.path.isdir(d):
+        return None
+    hits = [os.path.join(d, f) for f in os.listdir(d)
+            if f.startswith(key) and f.lower().endswith(('.md', '.txt'))
+            and f.lower() != 'readme.md']
+    hits.sort(key=os.path.getmtime, reverse=True)
+    return hits[0] if hits else None
+
+
+def research(key, path=None):
+    """Ingest the answer for this chapter, then report what came back."""
+    d = os.path.join(ROOT, 'prompts', 'responses')
+    path = path or find_response(key)
+    if not path:
+        present = sorted(f for f in os.listdir(d) if f.lower() != 'readme.md') if os.path.isdir(d) else []
+        raise SystemExit(
+            f'no answer file for {key} in polity/prompts/responses/\n'
+            f'  expected something starting with "{key}-"\n'
+            f'  present: {present or "nothing but README.md"}')
+    print(f'ingesting {os.path.relpath(path, os.path.dirname(ROOT))}')
+    rc = os.system(f'"{sys.executable}" "{os.path.join(HERE, "ingest_research.py")}" '
+                   f'"{path}" --chapter {key}')
+    return rc
+
+
+def check(key):
+    """Is the blueprint complete enough to generate from?"""
+    d = wdir(key)
+    bp = os.path.join(d, '04-blueprint.md')
+    if not os.path.exists(bp):
+        raise SystemExit(f'{key}: no blueprint yet — run blueprint {key}')
+    text = open(bp, encoding='utf-8').read()
+    parts = re.split(r'\n## Part ', text)[1:]
+    problems = []
+    for i, part in enumerate(parts, 1):
+        if '**Covers:**' not in part:
+            problems.append(f'part {i}: no scope')
+        figs = re.findall(r'- `(\w+)` —', part)
+        if not figs:
+            problems.append(f'part {i}: no figure planned')
+        if 'source pages for this part:** none' in part:
+            problems.append(f'part {i}: no source pages found')
+        if '**Genesis rows for this part:**' not in part:
+            problems.append(f'part {i}: genesis rows not assigned')
+    print(f'{key}: {len(parts)} part(s)')
+    for i, part in enumerate(parts, 1):
+        figs = re.findall(r'- `(\w+)` —', part)
+        pages = re.search(r'source pages for this part:\*\* (p\. .+?)\n', part)
+        gen = len(re.findall(r'^- \d', part, re.M))
+        title = part.split('\n')[0][:46]
+        pg = pages.group(1) if pages else '-'
+        print(f'  {i}. {title:48s} figs={",".join(figs) or "-":20s} gen={gen:<2} {pg[:44]}')
+    if problems:
+        print('\nISSUES')
+        for p in problems:
+            print('  - ' + p)
+    else:
+        print('\nblueprint complete — ready for S5 approval')
+    return problems
+
+
 def validate(key):
     rows = []
     html = None
@@ -302,6 +421,10 @@ def main(argv):
         status(key)
     elif cmd == 'gate':
         gate(key)
+    elif cmd == 'research':
+        research(key, argv[2] if len(argv) > 2 else None)
+    elif cmd == 'check':
+        check(key)
     elif cmd == 'validate':
         validate(key)
     else:

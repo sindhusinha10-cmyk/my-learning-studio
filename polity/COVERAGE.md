@@ -9,33 +9,33 @@ that names 40% of them cannot be complete, and this is the only way to know.
 
 | Ch | Source words | Our words | Density | Articles | Cases | Acts/bodies |
 |---|---:|---:|---:|---|---|---|
-| 01 | 2,018 | 8,718 | 4.32 | 1/1 | 0/0 | 3/13 |
-| 02 | 6,678 | 4,983 | 0.75 | 0/0 | 0/0 | 7/24 |
-| 03 | 9,611 | 3,206 | 0.33 | 18/25 | 0/0 | 6/33 |
-| 04 | 18,372 | 3,012 | 0.16 | 28/42 | 3/38 | 7/43 |
-| 05 | 1,776 | 3,595 | 2.02 | 0/0 | 0/0 | 2/6 |
-| 06 | 5,941 | 2,097 | 0.35 | 7/9 | 0/0 | 1/24 |
-| 07 | 9,788 | 2,072 | 0.21 | 10/16 | 1/9 | 3/19 |
-| 08 | 18,958 | 9,059 | 0.48 | 37/46 | 3/14 | 4/33 |
-| 09 | 7,420 | 2,436 | 0.33 | 39/45 | 1/17 | 2/13 |
-| 10 | 5,407 | 2,006 | 0.37 | 5/11 | 1/5 | 1/32 |
-| 11 | 16,076 | 1,891 | 0.12 | 7/16 | 1/89 | 4/18 |
-| 12 | 19,584 | 1,908 | 0.10 | 14/21 | 1/7 | 2/21 |
-| 13 | 35,269 | 1,767 | 0.05 | 14/37 | 1/13 | 7/43 |
-| 14 | 11,004 | 1,923 | 0.17 | 8/10 | 1/4 | 6/13 |
-| 15 | 11,496 | 1,789 | 0.16 | 3/14 | 1/6 | 4/20 |
-| 16 | 34,076 | 1,638 | 0.05 | 20/41 | 7/161 | 5/71 |
-| 17 | 11,185 | 1,798 | 0.16 | 3/7 | 1/4 | 4/38 |
-| 18 | 5,387 | 1,719 | 0.32 | 4/10 | 0/1 | 2/19 |
-| 19 | 14,197 | 2,139 | 0.15 | 12/20 | 1/3 | 6/27 |
-| 20 | 4,570 | 1,898 | 0.42 | 2/6 | 1/1 | 4/21 |
-| 21 | 17,337 | 2,036 | 0.12 | 3/7 | 1/2 | 10/61 |
-| 22 | 10,307 | 1,962 | 0.19 | 2/11 | 0/2 | 3/23 |
-| 23 | 15,848 | 2,337 | 0.15 | 9/10 | 1/2 | 8/38 |
-| 24 | 27,986 | 2,133 | 0.08 | 9/10 | 1/3 | 19/94 |
-| 25 | 10,129 | 2,078 | 0.21 | 3/6 | 0/4 | 3/33 |
-| 26 | 16,812 | 2,034 | 0.12 | 1/6 | 1/7 | 7/45 |
-| 27 | 19,466 | 1,991 | 0.10 | 10/20 | 0/5 | 4/60 |
+| 01 | 5,274 | 9,367 | 1.78 | 0/0 | 0/0 | 16/21 |
+| 02 | 4,728 | 5,465 | 1.16 | 1/1 | 0/0 | 20/28 |
+| 03 | 9,438 | 3,405 | 0.36 | 18/24 | 1/5 | 3/14 |
+| 04 | 19,381 | 3,239 | 0.17 | 27/40 | 2/72 | 5/35 |
+| 05 | 3,772 | 3,987 | 1.06 | 10/12 | 1/4 | 4/5 |
+| 06 | 6,394 | 2,395 | 0.37 | 7/12 | 0/0 | 3/6 |
+| 07 | 8,698 | 2,421 | 0.28 | 6/8 | 1/1 | 6/34 |
+| 08 | 19,530 | 9,643 | 0.49 | 35/46 | 4/30 | 4/36 |
+| 09 | 8,034 | 2,753 | 0.34 | 26/29 | 1/6 | 4/35 |
+| 10 | 3,682 | 2,266 | 0.62 | 4/8 | 2/27 | 2/7 |
+| 11 | 17,929 | 2,126 | 0.12 | 3/5 | 1/3 | 4/23 |
+| 12 | 19,044 | 2,102 | 0.11 | 14/19 | 1/8 | 3/28 |
+| 13 | 34,707 | 2,007 | 0.06 | 11/33 | 1/10 | 6/35 |
+| 14 | 11,104 | 2,141 | 0.19 | 6/9 | 1/6 | 4/15 |
+| 15 | 10,387 | 2,037 | 0.20 | 2/10 | 1/2 | 4/18 |
+| 16 | 33,371 | 1,805 | 0.05 | 19/39 | 7/192 | 5/55 |
+| 17 | 13,364 | 2,080 | 0.16 | 2/5 | 2/5 | 4/44 |
+| 18 | 7,466 | 1,961 | 0.26 | 8/10 | 2/4 | 2/8 |
+| 19 | 13,184 | 2,464 | 0.19 | 11/23 | 1/2 | 6/40 |
+| 20 | 3,587 | 2,139 | 0.60 | 3/4 | 0/0 | 9/20 |
+| 21 | 16,781 | 2,260 | 0.13 | 6/9 | 1/4 | 10/41 |
+| 22 | 8,684 | 2,218 | 0.26 | 4/6 | 1/1 | 5/32 |
+| 23 | 16,131 | 2,702 | 0.17 | 12/14 | 1/2 | 7/42 |
+| 24 | 30,132 | 2,433 | 0.08 | 1/4 | 1/6 | 20/104 |
+| 25 | 10,894 | 2,390 | 0.22 | 2/3 | 1/3 | 3/36 |
+| 26 | 17,350 | 2,358 | 0.14 | 1/3 | 0/4 | 7/35 |
+| 27 | 19,633 | 2,322 | 0.12 | 24/32 | 2/7 | 7/64 |
 
 **Density** is our words per source word. Under 0.30 the chapter is a
 summary of a summary; the contract target is **0.30–0.45** — shorter than
@@ -44,330 +44,327 @@ every line has to earn its place.
 
 ## 01 — not in the chapter
 
-**Acts and bodies** (10): Bar Council, Central Information Commission, Election Commission, Finance Commission, Management Authority, National Human Rights Commission, National Legal Services Authority, North Eastern Council, Services Tax Council, Union Public Service Commission
-
-**Years** (18): 1989, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026
-
-## 02 — not in the chapter
-
-**Acts and bodies** (17): Amending Act, Boundary Commission, Charter Act, Executive Council, Federal Court, Federal Public Service Commission, Federal Railway Authority, Indian Councils Act, Joint Public Service Commission, Joint Select Committee, Lee Commission, Legislative Assembly, Legislative Council, No Act, Provincial Public Service Commission, Regulating Act, Simon Commission
+**Acts and bodies** (5): Federal Railway Authority, Joint Public Service Commission, Lee Commission, Legislative Assembly, Provincial Public Service Commission
 
 **Years** (2): 2001, 2011
 
+## 02 — not in the chapter
+
+**Acts and bodies** (8): Business Committee, Congress Experts Committee, Drifting Committee, Experts Committee, Linguistic Provinces Commission, Mission Scheme, Privy Council Jurisdiction Act, Union Powers Committee
+
+**Years** (4): 1966, 1990, 2012, 2015
+
 ## 03 — not in the chapter
 
-**Articles** (7): 300, 352, 356, 360, 365, 368, 394
+**Articles** (6): 300, 352, 356, 360, 365, 368
 
-**Acts and bodies** (27): Advisory Committee, American Supreme Court, Business Committee, Congress Experts Committee, Credentials Committee, Drifting Committee, Election Commission, Expert Committee, Experts Committee, Federal Scheme, House Committee, India Act, Linguistic Provinces Commission, Mission Scheme, Press Gallery Committee, Privy Council Jurisdiction Act, Procedure Committee, Provincial Constitution Committee, Special Committee, Staff Committee, State Public Service Commission, States Committee, Steering Committee, Swaran Singh Committee, Union Constitution Committee, Union Powers Committee, Union Public Service Commission
+**Cases** (4): Bharati v State of Kerala, Mills v Union of India, State of Kerala, the Kesavananda Bharati v State of Kerala
 
-**Years** (25): 1951, 1952, 1954, 1956, 1961, 1964, 1965, 1973, 1975, 1976, 1978, 1980, 1987, 1988, 1989, 1990, 1992, 1994, 2002, 2011, 2012, 2015, 2017, 2019, 2021
+**Acts and bodies** (11): American Supreme Court, Election Commission, Federal Scheme, Finance Commission, India Act, Legislative Assembly, Legislative Council, Services Tax Council, State Public Service Commission, Swaran Singh Committee, Union Public Service Commission
+
+**Years** (27): 1951, 1953, 1954, 1956, 1961, 1963, 1964, 1965, 1967, 1971, 1973, 1975, 1976, 1978, 1980, 1985, 1988, 1989, 1992, 1994, 2002, 2003, 2011, 2015, 2017, 2019, 2021
 
 ## 04 — not in the chapter
 
-**Articles** (14): 105, 136, 213, 21A, 226, 243, 311, 31C, 329A, 352, 359, 365, 368, 370
+**Articles** (13): 136, 213, 21A, 226, 31B, 31C, 329A, 335, 352, 359, 365, 368, 370
 
-**Cases** (35): A.D.M. Jabalpur v Shivakant Shukla 
+**Cases** (70): A.D.M. Jabalpur v Shivakant Shukla 
 Year of, A.K. Gopalan v State of Madras 
-Year, Bachan Singh v State of Punjab 
-Year, Berubari Union v Unknown, Capitation Fee, Cross Roads, D.C. Wadhwa v State of Bihar 
-Year, Defection, First Judges, Fundamental Rights, Habeas Corpus, I.C. Golak Nath v State of Punjab 
-Year, Indira Nehru Gandhi v Raj Narain 
+Year, Anuradha Bhasin v Union of India 
+Year, Aruna Ramachandra Shanbaug v Union of India 
+Year, Ayodhya, Bachan Singh v State of Punjab 
+Year, Berubari Union v Unknown, Bharati v State of Kerala, Capitation Fee, Civil Liberties v Union of India 
+Year, Cross Roads, D.C. Wadhwa v State of Bihar 
+Year, Defection, First Judges, Fourth Judges, Fundamental Rights, Habeas Corpus, I.C. Golak Nath v State of Punjab 
+Year, I.R. Coelho v State of Tamil Nadu, Indian Young Lawyers Association v State of, Indira Nehru Gandhi v Raj Narain 
 Year of, Indra Sawhney v Union of India 
+Year, Jain Hawala, Joseph Shine v Union of India 
 Year, K.M. Nanavati v State of Maharashtra 
+Year, K.S. Puttaswamy v Union of India 
 Year, Kesavananda Bharati, Kesavananda Bharati v State of Kerala 
 Year, Kihoto Hollohan v Zachillhu 
-Year of Judgement, M.C. Mehta v Union of India 
+Year of Judgement, Lily Thomas v Union of India 
+Year, M. Nagaraj v Union of India 
+Year, M. Siddiq v Mahant Suresh Das 
+Year, M.C. Mehta v Union of India 
 Year, Mandal, Maneka Gandhi v Union of India 
-Year, Minerva Mills v Union of India 
-Year, Mohd. Ahmed Khan v Shah Bano 
+Year, Mills v Union of India, Minerva Mills v Union of India 
+Year, Mobile Association of India v Reserve Bank of India, Mohd. Ahmed Khan v Shah Bano 
 Year of, Mohini Jain v State of Karnataka 
-Year, Oleum Gas Leak, Personal Liberty, Preventive Detention, Record Association v Union of India 
+Year, NJAC, National Legal Services Authority v Union of India 
+Year, Navtej Singh Johar v Union of India 
+Year, Ninth Schedule, Oleum Gas Leak, Personal Liberty, Poll Reforms, Prakash Singh v Union of India 
+Year, Preventive Detention, Rambabu Singh Thakur v Sunil Arora 
+Year of, Record Association v Union of India 
 Year, Romesh Thappar v State of Madras 
 Year, S.R. Bommai v Union of India 
-Year, Second Judges, Shankari Prasad v Union of India 
-Year, State of Madras v Champakam Dorairajan 
-Year of, Unni Krishnan v State of A.P, Waman Rao v Union of India 
-Year
+Year, Sabarimala, Second Judges, Shankari Prasad v Union of India 
+Year, Shayara Bano v Union of India 
+Year, Shreya Singhal v Union of India, State of Kerala, State of Madras v Champakam Dorairajan 
+Year of, T.M.A. Pai Foundation v State of Karnataka 
+Year, T.S.R. Subramanian v Union of India 
+Year, Triple Talaq, Union of India v Association, Union of India v Naveen Jindal 
+Year of, Unni Krishnan v State of A.P, Vineet Narain v Union of India 
+Year, Vishaka v State of Rajasthan 
+Year, Waman Rao v Union of India 
+Year, the Kesavananda Bharati v State of Kerala
 
-**Acts and bodies** (36): American Supreme Court, Bihar Intermediate Education Council, Bombay High Court, Civil Rights Act, Commerce Commission, Commission, Delimitation Commission, Each High Court, Election Commission, Faith Commission, Federal Scheme, Foreigners Act, India Act, Internal Security Act, Justice Verma Committee, Law Commission, Legislation Committee, Madras High Court, National Authority, National Education Commission, National Immigration Council, National Judicial Commission, National Judicial Council, Nodal Standing Committee, Passport Act, Preventive Detention Act, Public Order Act, River Boards Act, Standing Constitution Committee, State Assembly, State Council, State Election Commission, State Public Service Commission, Swaran Singh Committee, Tribunal Act, Union Public Service Commission
+**Acts and bodies** (30): Aadhaar Act, American Supreme Court, Application Act, Bihar Intermediate Education Council, Bombay High Court, Central Waqf Board, Election Commission, Federal Scheme, Finance Commission, India Act, Information Technology Act, Internal Security Act, Legislative Assembly, Legislative Council, Madras High Court, National Judicial Appointments Commission, National Legal Services Authority, Passport Act, Police Complaints Authority, Police Establishment Board, Preventive Detention Act, Public Order Act, Services Tax Council, State Public Service Commission, State Security Commission, Sunni Central Waqf Board, Swaran Singh Committee, Triple Talaq Act, Union Public Service Commission, Vigilance Commission
 
-**Years** (40): 1951, 1952, 1954, 1955, 1956, 1958, 1960, 1961, 1964, 1965, 1967, 1971, 1973, 1975, 1976, 1978, 1980, 1981, 1985, 1986, 1988, 1989, 1990, 1991, 1992, 1993, 1994, 1995, 1998, 1999, 2000, 2001, 2002, 2009, 2011, 2012, 2015, 2017, 2019, 2021
+**Years** (49): 1951, 1953, 1954, 1955, 1956, 1958, 1960, 1961, 1962, 1963, 1964, 1965, 1967, 1971, 1973, 1975, 1976, 1978, 1980, 1981, 1985, 1986, 1988, 1989, 1991, 1992, 1993, 1994, 1995, 1997, 1998, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2009, 2010, 2011, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020
 
 ## 05 — not in the chapter
 
-**Acts and bodies** (4): Election Commission, Finance Commission, India Act, Services Tax Council
+**Articles** (2): 143, 368
 
-**Years** (3): 1956, 1992, 2011
+**Cases** (3): Bharati v State of Kerala, of Agriculture and Technology v State of Uttar Pradesh, of India v Consumer Education and Research
+
+**Acts and bodies** (1): Indian Independence Act
+
+**Years** (8): 1950, 1951, 1956, 1958, 1974, 1982, 1997, 2002
 
 ## 06 — not in the chapter
 
-**Articles** (2): 370, 371
+**Articles** (5): 124, 217, 370, 371, 66
 
-**Acts and bodies** (23): Andhra Pradesh Reorganisation Act, Andhra State Act, Arunachal Pradesh Act, Bihar Reorganisation Act, Bombay Reorganisation Act, Dhar Commission, Diu Reorganisation Act, Fazl Ali Commission, Himachal Pradesh Act, Indian Independence Act, Kashmir Reorganisation Act, Linguistic Provinces Commission, Linguistic Provinces Committee, Madhya Pradesh Reorganisation Act, Mizoram Act, Nagaland Act, Pradesh Act, Punjab Reorganisation Act, Reorganisation Act, Shah Commission, States Reorganisation Act, States Reorganisation Commission, Uttar Pradesh Reorganisation Act
+**Acts and bodies** (3): Andhra Pradesh Reorganisation Act, Foreign Exchange Management Act, Kashmir Reorganisation Act
 
-**Years** (23): 1951, 1953, 1954, 1956, 1957, 1958, 1959, 1960, 1963, 1966, 1968, 1969, 1970, 1972, 1973, 1974, 1979, 1991, 1992, 2000, 2006, 2011, 2020
+**Years** (11): 1954, 1957, 1966, 1973, 1974, 1992, 1999, 2002, 2004, 2016, 2020
 
 ## 07 — not in the chapter
 
-**Articles** (6): 143, 325, 326, 334, 39, 51
+**Articles** (2): 356, 371
 
-**Cases** (8): Bharati v State of Kerala, Fundamental Rights, Kesavananda Bharati, Mills v Union of India, State of Kerala, of Agriculture and Technology v State of Uttar Pradesh, of India v Consumer Education and Research, the Kesavananda Bharati v State of Kerala
+**Acts and bodies** (28): Advisory Committee, Andhra Pradesh Reorganisation Act, Andhra State Act, Arunachal Pradesh Act, Bihar Reorganisation Act, Bombay High Court, Bombay Reorganisation Act, Diu Reorganisation Act, Himachal Pradesh Act, Indian Independence Act, Kashmir Reorganisation Act, Ladakh High Court, Linguistic Provinces Commission, Linguistic Provinces Committee, Madhya Pradesh Reorganisation Act, Mizoram Act, Nagaland Act, Pradesh Act, Punjab Reorganisation Act, Reorganisation Act, Separate High Court, Shah Commission, States Reorganisation Act, Under Bombay High Court, Under Calcutta High Court, Under Kerala High Court, Under Madras High Court, Uttar Pradesh Reorganisation Act
 
-**Acts and bodies** (16): Cantonment Board, Cantonments Act, Council, Darjeeling Gorkha Hill Council, District Planning Committee, Drafting Committee, Federal Scheme, Finance Commission, Indian Independence Act, Legislative Assembly, Legislative Council, Metropolitan Planning Committee, Notified Area Committee, State Election Commission, State Municipal Act, Town Area Committee
-
-**Years** (24): 1950, 1951, 1955, 1958, 1963, 1967, 1971, 1973, 1976, 1978, 1980, 1982, 1985, 1991, 1992, 1993, 1995, 1997, 2001, 2002, 2003, 2006, 2011, 2015
+**Years** (25): 1950, 1951, 1954, 1955, 1958, 1959, 1961, 1962, 1963, 1968, 1970, 1971, 1972, 1973, 1975, 1979, 1986, 1987, 1991, 1992, 2001, 2006, 2011, 2015, 2020
 
 ## 08 — not in the chapter
 
-**Articles** (9): 105, 217, 21A, 335, 338, 340, 361, 371, 51A
+**Articles** (11): 105, 21A, 265, 300A, 301, 335, 338, 340, 361, 371D, 51A
 
-**Cases** (11): Francis Coralie Mullin v Administrator, Hussainara Khatoon v Home Secretary, K.S. Puttaswamy v Union of India, Litigation and Entitlement Kendra v State of Uttar Pradesh, M.H. Hoskot v State of Maharashtra, Mandal, Olga Tellis v Bombay Municipal Corporation, Parmanand Katara v Union of India, Satwant Singh Sawhney v Dr. Ramaratnam, Shantistar Builders v N.K. Totame, Sheela Barse v State of Maharashtra
+**Cases** (26): Bharati v State of Kerala, Bhasin v Union of India, Democratic Rights v Union of India, Francis Coralie Mullin v Administrator, Fundamental Rights. In, Gandhi v Union of India, Hussainara Khatoon v Home Secretary, Jain v State of Karnataka, K Gopalan v State of Madras, K.S. Puttaswamy v Union of India, Krishnan v State of Andhra Pradesh, Litigation and Entitlement Kendra v State of Uttar Pradesh, M.H. Hoskot v State of Maharashtra, Malankara Syrian Catholic College v T. Jose, Mandal, Martial Law v National Emergency 
+Martial Law, Mills v Union of India, Olga Tellis v Bombay Municipal Corporation, Parmanand Katara v Union of India, R. Coelho v State of Tamil Nadu, Raghavan v Union of India, Rao v Union of India, Satwant Singh Sawhney v Dr. Ramaratnam, Sawhney v Union of India, Shantistar Builders v N.K. Totame, Sheela Barse v State of Maharashtra
 
-**Acts and bodies** (29): Andhra Pradesh Reorganisation Act, Apprentices Act, Backward Classes Commission, Bombay High Court, Child Rights Act, Cigar Workers Act, Contract Labour Act, Equal Remuneration Act, Essential Commodities Act, Factories Act, Foreign Exchange Management Act, Foreigners Act, Internal Security Act, Kashmir Reorganisation Act, Mandal Commission, Merchant Shipping Act, Mines Act, Minimum Wages Act, Motor Transport Workers Act, Mysore High Court, National Security Act, Plantation Labour Act, Preventive Detention Act, Psychotropic Substances Act, Quota Act, Ram Nandan Committee, Ramakrishna Mission, Smuggling Activities Act, Terrorism Act
+**Acts and bodies** (32): Air Force Act, Andhra Pradesh Reorganisation Act, Apprentices Act, Army Act, Backward Classes Commission, Bombay High Court, Border Security Force Act, Child Rights Act, Cigar Workers Act, Contract Labour Act, Equal Remuneration Act, Essential Commodities Act, Factories Act, First Amendment Act, Girls Act, Internal Security Act, Mandal Commission, Merchant Shipping Act, Mines Act, Minimum Wages Act, Motor Transport Workers Act, Mysore High Court, National Security Act, Navy Act, Plantation Labour Act, Preventive Detention Act, Psychotropic Substances Act, Quota Act, Ram Nandan Committee, Ramakrishna Mission, Smuggling Activities Act, Terrorism Act
 
-**Years** (38): 1956, 1958, 1961, 1962, 1966, 1969, 1970, 1974, 1977, 1979, 1982, 1983, 1986, 1987, 1988, 1989, 1990, 1991, 1992, 1993, 1994, 1995, 1996, 1999, 2000, 2001, 2002, 2003, 2004, 2006, 2008, 2009, 2012, 2013, 2014, 2015, 2019, 2020
+**Years** (35): 1953, 1956, 1958, 1961, 1964, 1966, 1969, 1970, 1974, 1977, 1979, 1982, 1983, 1986, 1988, 1989, 1990, 1991, 1992, 1993, 1994, 1995, 1996, 2001, 2002, 2004, 2006, 2008, 2009, 2011, 2012, 2013, 2014, 2019, 2020
 
 ## 09 — not in the chapter
 
-**Articles** (6): 265, 300A, 301, 326, 352, 371D
+**Articles** (3): 335, 350, 351
 
-**Cases** (16): Bharati v State of Kerala, Bhasin v Union of India, Democratic Rights v Union of India, Fundamental Rights. In, Gandhi v Union of India, Jain v State of Karnataka, K Gopalan v State of Madras, Kesavananda Bharati, Krishnan v State of Andhra Pradesh, Malankara Syrian Catholic College v T. Jose, Martial Law v National Emergency 
-Martial Law, Mills v Union of India, R. Coelho v State of Tamil Nadu, Raghavan v Union of India, Rao v Union of India, Sawhney v Union of India
+**Cases** (5): Bharati v State of Kerala, Kumar Singhania v Union of India, Mills v Union of India, Nath v State of Punjab, of Madras v Champakam Dorairajan
 
-**Acts and bodies** (11): Air Force Act, Andhra Pradesh Reorganisation Act, Army Act, Backward Classes Commission, Border Security Force Act, Constituent Assembly, Drafting Committee, First Amendment Act, Girls Act, India Act, Navy Act
+**Acts and bodies** (31): Abolition Act, Bonus Act, Civil Rights Act, Coir Board, Compensation Act, Constituent Assembly, Drafting Committee, Equal Remuneration Act, Factories Act, First Amendment Act, Fourth Amendment Act, Handicrafts Board, Handloom Board, India Act, Industrial Disputes Act, Industries Board, Labour System Abolition Act, Legal Services Authorities Act, Maternity Benefit Act, Mines Act, Minimum Wages Act, National Honour Act, Planning Commission, Regulation Act, Remains Act, Seventeenth Amendment Act, Silk Board, Trade Unions Act, Village Industries Board, Village Industries Commission, Wages Act
 
-**Years** (16): 1950, 1953, 1955, 1956, 1963, 1964, 1966, 1978, 1982, 1992, 1993, 1995, 2006, 2007, 2014, 2020
+**Years** (34): 1950, 1952, 1953, 1955, 1956, 1960, 1961, 1964, 1965, 1966, 1969, 1970, 1972, 1974, 1975, 1977, 1978, 1986, 1987, 1988, 1989, 1990, 1991, 1992, 1993, 2001, 2003, 2006, 2007, 2012, 2015, 2016, 2018, 2019
 
 ## 10 — not in the chapter
 
-**Articles** (6): 31C, 335, 350, 351, 37, 51A
+**Articles** (4): 136, 142, 227, 279
 
-**Cases** (4): Bharati v State of Kerala, Mills v Union of India, Nath v State of Punjab, of Madras v Champakam Dorairajan
+**Cases** (25): Association v Union of India, Bar Association v Union of India, Bharati v State of Kerala, Chandra Kumar v Union of India, Golak Nath, Hollohan v Zachillhu, Jethmalani v Union of India, Judicial Service Association v State of Gujarat, Mills v Union of India, Nagaraj v Union of India, Nath v State of Punjab, Nayar v Union of India, Nehru Gandhi v Raj Narain, Padma Prasad v Union of India, Prasad v Union of India, R. Bommai v Union of India, R. Coelho v State of Tamil Nadu, Rao v Union of India, Sambamurthy v State of A.P, Sampath Kumar v Union of India, Sawhney II v Union of India, Sawhney v Union of India, Sharma v Union of India, Singh v State of Rajasthan, Singhji v Union of India
 
-**Acts and bodies** (31): Abolition Act, Bonus Act, Civil Rights Act, Coir Board, Compensation Act, Equal Remuneration Act, Factories Act, First Amendment Act, Fourth Amendment Act, Handicrafts Board, Handloom Board, Industrial Disputes Act, Industries Board, Labour System Abolition Act, Legal Services Authorities Act, Maternity Benefit Act, Mines Act, Minimum Wages Act, National Honour Act, Planning Commission, Regulation Act, Remains Act, Sardar Swaran Singh Committee, Seventeenth Amendment Act, Silk Board, Swaran Singh Committee, Trade Unions Act, Verma Committee, Village Industries Board, Village Industries Commission, Wages Act
+**Acts and bodies** (5): Assembly, Constituent Assembly, Constitutional Assembly, First Amendment Act, Seventeenth Amendment Act
 
-**Years** (36): 1950, 1952, 1953, 1955, 1956, 1960, 1961, 1965, 1966, 1969, 1970, 1972, 1974, 1976, 1977, 1978, 1986, 1987, 1988, 1989, 1990, 1991, 1992, 1993, 1999, 2001, 2002, 2003, 2006, 2007, 2011, 2012, 2015, 2016, 2018, 2019
+**Years** (17): 1966, 1976, 1986, 1991, 1992, 1993, 1994, 1997, 1999, 2001, 2006, 2007, 2008, 2011, 2012, 2014, 2016
 
 ## 11 — not in the chapter
 
-**Articles** (9): 136, 141, 142, 226, 227, 246, 254, 279, 368
-
-**Cases** (88): Ashok Hurra v Ashok Hurra, Association v Union of India, Bar Association v Union of India, Bhalchandra Karulkar v State of Gujarat, Bharati v State of Kerala, Brothers and Company Limited v Commissioner of Income, C. Gajapati Narayan Deo v State of Orissa, C. Golak Nath v State of Punjab, Chand v State of U.P, Chandra Kumar v Union of India, Collector of Central Excise v Dunlop India Limited, D.A.V. College v State 
-of Punjab, Dwivedi v Union of India, Fenton and James Fraser v John Stephen, Gas Co. v State of West Bengal, General v Raleigh Investment, Golak Nath, H. Wadia v Commissioner of Income, Hollohan v Zachillhu, Hotels and Investments Limited v Union of India, Hyderabad v B. Karunakar, Insurance Corporation of India v Manubhai D. Shah, Iron and Steel Company v State of Bihar, Jethmalani v Union of India, Judicial Service Association v State of Gujarat, K. Gopalan v State of Madras, Karunanidhi v Union of India, Kesavananda Bharati, Kesavananda Bharati v State of Kerala, Kumar Mukherjee v Bank of Commerce, Kumar Singhania v Union of India, Kumar v Union of India, Lal Chowdhary v Union of India, Lal Jain v State of U.P, Lever v State of Maharashtra, Lodh v IIIrd Additional District Judge, M.D. Chamarbaugwalla v State of Mysore, M.D. Chamarbaugwalla v Union of India, M.S.M. Sharma v Krishna Sinha, Mills v Union of India, Nagaraj v Union of India, Narain Dhakras v State of M.P, Nath v Commissioner of Income Tax, Nath v State of Punjab, Nayar v Union of India, Nehru Gandhi v Raj Narain, New South Wales v Brewerry Employees Union, O.N. Mohindroo v Bar 
-Council of Delhi, Padma Prasad v Union of India, Pharmaceuticals Limited v State of Bihar, Post Officer v K.P, Prasad Singh v Union of India, Prasad v Union of India, Provinces v Atiqa Begum, R. Bommai v Union of India, R. Chaudhuri v State of Punjab, R. Coelho v State of Tamil Nadu, Raju v Union of India, Ram Pal v Speaker of the Lok, Rao v Union of India, S. Bola v B.D. Sardana, S. Krishna v State of Madras, Sambamurthy v State of A.P, Sampath Kumar v Union of India, Sawhney II v Union of India, Sawhney v Union of India, Sharma v Union of India, Singh v State of Haryana, Singh v State of Rajasthan, Singh v State of U.P, Singhji v Union of India, Sri Venkataramana 
-Devaru v State of 
-Mysore, Sugar Corporation v State of U.P, Sugar Industries Limited v Prem Heavy Engineering Works, Suresh Kumar v Jagdeeshan, Venkataramana Devaru v State of Mysore, and Tobacco Merchants Association v State of Bombay, of Andhra Pradesh v A.P, of Bihar v Charusila Dasi, of Bihar v Kameshwar Singh, of Bombay v R.M.D. Chamarbaugwalla, of Commercial Taxes v R.S. Jhaver, of Gujarat v Shri Ambica Mills Ltd., of India v Gopal Chandra Misra, of India v Raghubir Singh, of Kerala v M, of Punjab v Salil Sabhlok, of Rajasthan v Vatan Medical and General
-
-**Acts and bodies** (14): Constitutional Assembly, Constitutional Council, Crown Act, Drafting Committee, Environmental Council, First Amendment Act, Fourth Amendment Act, Habeas Corpus Act, Judicial Authority, National Assembly, Privy Council, Representation Act, Sea Customs Act, Seventeenth Amendment Act
-
-**Years** (53): 1950, 1951, 1952, 1953, 1955, 1956, 1957, 1958, 1959, 1960, 1961, 1962, 1963, 1964, 1966, 1967, 1968, 1970, 1971, 1972, 1973, 1974, 1975, 1976, 1978, 1979, 1980, 1983, 1984, 1986, 1989, 1990, 1991, 1992, 1993, 1994, 1997, 1998, 1999, 2000, 2001, 2002, 2003, 2006, 2007, 2008, 2011, 2012, 2013, 2014, 2016, 2019, 2021
-
-## 12 — not in the chapter
-
-**Articles** (7): 111, 201, 355, 358, 359, 365, 53
-
-**Cases** (6): Bommai, C. Wadhwa v State of Bihar, Mills v Union of India, R. Bommai v Union of India, Ram v Union of India, Singh v Union of India
-
-**Acts and bodies** (19): Central Council, Constituent Assembly, Delhi High Court, Election Commission, Elections Act, Finance Act, Integration Council, Legislative Assembly, National Recovery Act, National Water Resources Council, Parliament Act, Pension Act, Pension Amendment Act, Presidential Elections Act, Sarkaria Commission, Shah Commission, State Assembly, State Council, Union Public Service Commission
-
-**Years** (52): 1950, 1951, 1952, 1953, 1954, 1956, 1957, 1960, 1961, 1962, 1965, 1966, 1967, 1968, 1969, 1970, 1971, 1973, 1974, 1975, 1977, 1979, 1980, 1981, 1982, 1984, 1986, 1987, 1988, 1989, 1990, 1991, 1994, 1995, 1996, 1997, 1998, 1999, 2000, 2001, 2002, 2004, 2007, 2008, 2012, 2014, 2016, 2017, 2018, 2019, 2022, 2026
-
-## 13 — not in the chapter
-
-**Articles** (23): 105, 107, 109, 112, 113, 114, 116, 124, 148, 217, 243K, 249, 265, 266, 267, 312, 324, 356, 360, 75, 88, 89, 99
-
-**Cases** (12): Adjournment v Prorogation 
-
-INDIAN POLIY BY, Bharati v State of Kerala, COUNCIL OF MINISTERS v CABINET 
-The, Censure Motion v No, Hollohan v Zachillhu, House of Parliament. In, Houses. In, N.R. Rao v Indira Gandhi, Ordinary Bill v Money Bill 
- Ordinary Bill, Prime Minister. In, Public Bill v Private Bill 
- Public Bill, Singh v State of Punjab
-
-**Acts and bodies** (36): Acworth Committee, Administrative Reforms Commission, Appointments Committee, Appropriation Act, Budget Management Act, Business Advisory Committee, Cabinet Committee, Calcutta High Court, Central Council, Central Legislative Assembly, Central Legislative Council, Constituent Assembly, Delimitation Commission, Distinction Between Council, Emergency Committee, Ethics Committee, Finance Act, Finance Commission, General Purposes Committee, House Committee, India Act, Joint Committee, Krishna Menon Committee, Library Committee, Local Area Development Scheme, Ministers Act, Official Languages Act, Parliament Act, Political Affairs Committee, Presidential Elections Act, Rules Committee, Second Administrative Reforms Commission, Select Committee, Tarkunde Committee, Taxes Act, Union Public Service Commission
-
-**Years** (55): 1950, 1951, 1952, 1953, 1954, 1956, 1957, 1960, 1962, 1963, 1964, 1965, 1966, 1968, 1969, 1970, 1971, 1972, 1973, 1974, 1975, 1976, 1977, 1979, 1980, 1984, 1985, 1986, 1988, 1989, 1990, 1991, 1992, 1993, 1996, 1997, 1998, 1999, 2000, 2001, 2003, 2004, 2005, 2006, 2007, 2009, 2010, 2011, 2013, 2014, 2017, 2018, 2019, 2022, 2026
-
-## 14 — not in the chapter
-
-**Articles** (2): 154, 31A
-
-**Cases** (3): Devaswom Managing Committee v C.K. Rajan, Employees Union v Union of India, of Uttaranchal v Balwant Singh Chaupal
-
-**Acts and bodies** (7): Constituent Assembly, Devaswom Managing Committee, Election Commission, Legislative Assembly, State Finance Commission, State Public Service Commission, Tribal District Council
-
-**Years** (23): 1967, 1972, 1976, 1979, 1981, 1983, 1986, 1987, 1989, 1991, 1993, 1996, 1997, 1998, 2000, 2001, 2004, 2009, 2010, 2013, 2015, 2017, 2018
-
-## 15 — not in the chapter
-
-**Articles** (11): 163, 166, 167, 169, 254, 288, 304, 31A, 31C, 360, 368
-
-**Cases** (5): C. Wadhwa v State of Bihar, Narain v Union of India, Pant v Raghukul Tilak, S.R. Bommai v Union of India, Singh v State of Punjab
-
-**Acts and bodies** (16): Andhra Pradesh Legislative Council, Business Advisory Committee, Constituent Assembly, Delimitation Commission, Election Commission, Finance Act, General Purpose Committee, Governing Council, Kashmir Legislative Council, Kashmir Reorganisation Act, Rules Committee, Sarkaria Commission, State Council, State Planning Board, Tamil Nadu Legislative Council, University Council
-
-**Years** (33): 1951, 1952, 1956, 1957, 1960, 1962, 1965, 1969, 1971, 1972, 1974, 1976, 1979, 1981, 1982, 1983, 1985, 1986, 1991, 1994, 2000, 2001, 2002, 2005, 2006, 2007, 2009, 2010, 2011, 2012, 2016, 2018, 2026
-
-## 16 — not in the chapter
-
-**Articles** (21): 105, 132, 133, 134, 135, 217, 227, 245, 246, 298, 316, 31B, 31C, 323A, 323B, 329A, 335, 368, 371D, 372, 74
-
-**Cases** (154): A. Inamdar v State of Maharashtra, A.K. Gopalan v State of 
-Madras, A.K. Gopalan v State of Madras, Ahmed Latifur 
-Rehman Sheikh v State 
-of Maharashtra, Ajit Singh Januja v State of Punjab, Anuradha Bhasin v Union of India 
-Year, Aruna Ramachandra Shanbaug v Union of India 
-Year, Ashok Kumar Gupta v State of U.P, Attorney General of India v Lachma Devi, Ayodhya, Bandhua Mukti Morcha v Union of India, Banga Khet Mazdoor Samity v State of West Bengal, Bank Nationalisation, Basheshar Nath v Commissioner of Income 
-Tax, Behram Khurshid Pesikaka v State of Bombay, Bharati v State of Kerala, Brij Bhushan v State of Delhi, C. Cooper v Union of India, C. Golak Nath v State of Punjab, Chakmas Migrants, Chandra Mohan v State of U.P, Charles Sobhraj v Superintendent, Chaturbhuj v Union of India, Civil Liberties v Union of India 
-Year, Cross Roads, D.M. Jabalpur v Shivakant Shukla, D.N. Banerji v P, DRSCs. In, Dahanukar v Kotak Mahindra, Defection, Dehradun Quarrying, Delhi v Registrar, Dr. B.L. Wadhera v Union of India, Education and Research Centre v Union of India, Election Commission v Venkata Rao, Fourth Judges, Francis Coralie Mullin v Administrator, Gandhi v Union of India, Godfrey Phillips 
-India Limited v State of U.P, Gupta v Union of India, Hussainara Khatoon v Home Secretary, I.C. Golak Nath v State of Punjab, I.R. Coelho v State of Tamil Nadu, Indian Young Lawyers Association v State of, Indira Nehru Ghandhi v Raj Narain, Indra Sawhney v Union of India, Jain Hawala, Joseph Shine v Union of India 
-Year, K.C. Gajupati Narayan 
-Deo v State of Orissa, K.S. Puttaswamy v Union of India, K.S. Puttaswamy v Union of India 
-Year, K.T. Moopil Nair v State of Kerala, Kesavananda Bharati v State of 
-Kerala, Kesavananda Bharati v State of Kerala, Kihoto Hollohan v Zachillhu, Kishore Singh Ravinder Dev v State of 
-Rajasthan, L. Chandra Kumar v Union of India, L.I.C. of India v Consumer Education and 
-Research, Lily Thomas v Union of India 
-Year, Litigation and Entitlement Kendra v State of U.P, Ltd. v Lt. Governor of 
-Delhi, M. Ismail Faruqui v Union of India, M. Nagaraj v Union of India 
-Year, M. Siddiq v Mahant Suresh Das 
-Year, M.H. Hoskot v State of Maharashtra, M.K. Ranjitsinh v Union of India, M.R. Balaji v State of 
-Mysore, Madhav Rao Scindia v Union of India, Mandal, Minerva Mills v Union of 
-India, Minerva Mills v Union of India, Misrilal Jain v State of Orissa, Mobile Association of India v Reserve Bank of India, N.B. Khare v Election Commission, N.D. Jayal v Union of India, NOTA, Nagaraj v Union of India, Nar Singh Pal v Union of 
-India, National Human Rights Commission v State 
-of Arunachal Pradesh, National Legal Services Authority v Union of India 
-Year, Navtej Singh Johar v Union of India 
-Year, Nehru Gandhi v Raj Narain, New India Sugar Mills v Commissioner of Sales Tax, Ninth Schedule, Olga Tellis v Bombay 
-Municipal Corporation, Olga Tellis v Bombay Municipal Corporation, Parmanand Katara v Union of India, Pathumma v State 
-of Kerala, Pavement Dwellers, Personal Liberty, Poll Reforms, Prabhakaran Nair v State of Tamil Nadu, Prakash Singh v Union of India 
-Year, Prasad v Union of India, Prem Shankar Shukla v Delhi Administration, Privy Purse, R. Coelho v State of Tamil Nadu, R.C. Cooper v Union of India, R.M.D. Chamarbaugwalla v Union of India, Rai Ramkrishna v State of Bihar, Rama Janma Bhumi, Rambabu Singh Thakur v Sunil Arora 
-Year of, Rao Scindia v Union of India, Rao v Union of India, Record 
-Association v Union of India, Record Association v Union of India, Record Association v Union of India 
-Year, Reliance Energy v M.S.R.D.C., Romesh Thappar v State of Madras, S. Vinod Kumar v Union of India, S.K. Mastan Bee v G.M., S.S. Bola v B.D. Sharma, Sabarimala, Saghir Ahmed v State of Uttar Pradesh, Sambamurthy v State of Andhra 
-Pradesh, Satwant Singh Sawhney v D. Ramarathnam, Second Judges, Shantistar Builders v N.K. Totame, Shayara Bano v Union of India 
-Year, Sheela Barse v State of Maharashtra, Shivkant Shukla, Shreya Singhal v Union of India 
-
-INDIAN, Singh v State of Rajasthan, State of Bihar v Kameshwar Singh, State of Bombay v F.N. 
-Balsara, State of Bombay v United Motors India, State of Gujarat v Shantilal Mangaldas, State of Haryana v Sant Lal, State of Himachal Pradesh v Associated Hotels of 
-India, State of Madras v Champakam Dorairajan, State of Madras v M, State of Madras v V.G. Row, State of Rajasthan v G. 
-Chawla, State of Rajasthan v Union of India, State of West Bengal v Bella Banerjee, Sunil Batra v Delhi Administration, T.M.A. Pai Foundation v State of Karnataka, T.M.A. Pai Foundation v State of Karnataka 
-Year, T.S.R. Subramanian v Union of India 
-Year, T.V. Vatheeswaran v State of Tamil Nadu, Third Judges, Triple Talaq, Union of India v Association, Union of India v Naveen Jindal 
-Year of, Union of India v Rajendra N Shah, Union of India v Virpal Singh Chauhan, Unni Krishnan v State of A.P, Vellore Citizens Welfare Forum v Union of 
-India, Vineet Narain v Union of India 
-Year, Vishaka v State of Rajasthan 
-Year, Vishu Agencies v Commercial Tax Officer, and Natural Gas Commission v State of Bihar, of Port of Bombay v Dilip 
-Kumar R. Nadkarni, the ADM Jabalpur v Shivkant Shukla
-
-**Acts and bodies** (66): Aadhaar Act, Agreements Act, Agricultural Land Ceiling Act, American Supreme Court, Apex Court, Application Act, Bengal Money Lenders Act, Bihar Land Reforms Act, Bombay Prohibition Act, British Privy Council, Business Advisory Committee, Calcutta High Court, Cauvery Water Disputes Tribunal, Central Waqf Board, Cochin Land Tax Act, Committee, Constituent Assembly, Consultation The Supreme Court, Contempt The Supreme Court, Court The Supreme Court, Courts Act, Delhi High Court, Delhi Laws Act, Drafting Committee, Election Commission, Ethics Committee, Federal Court, Finance Commission, General Purposes Committee, House Committee, India Act, Indian Supreme Court, Industrial Disputes Act, Informal Consultative Committee, Information Technology Act, Joint Committee, Judges Enquiry Act, Kashmir Resettlement Act, Labour Welfare Funct Act, Leave The Supreme Court, Legislative Assembly, Library Committee, Lok Sabha Committee, Matters The Supreme Court, Motor Vehicles Act, National Human Rights Commission, National Legal Services Authority, Natural Gas Commission, Our Supreme Court, Police Complaints Authority, Police Establishment Board, Preventive Detention Act, Privy Council, Prize Competitions Act, Railway Convention Committee, Rajasthan Act, River Water Disputes Act, Rules Committee, Sabha Committee, Sea Customs Act, State High Court, State Public Service Commission, State Security Commission, Sunni Central Waqf Board, Triple Talaq Act, Vigilance Commission
-
-**Years** (58): 1951, 1952, 1953, 1954, 1955, 1956, 1957, 1958, 1959, 1960, 1961, 1962, 1963, 1964, 1965, 1966, 1968, 1969, 1970, 1971, 1972, 1974, 1975, 1977, 1979, 1982, 1983, 1984, 1985, 1986, 1987, 1989, 1990, 1991, 1992, 1995, 1996, 1997, 1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2016, 2018, 2020, 2021, 2024
-
-## 17 — not in the chapter
-
-**Articles** (4): 143, 169, 188, 233
-
-**Cases** (3): Chandra Kumar v Union of India, Hollohan v Zachillhu, Record Association v Union of India
-
-**Acts and bodies** (34): Administrative Tribunals Act, Andhra Pradesh High Court, Andhra Pradesh Legislative Council, Assam High Court, Central Administrative Tribunal, Central Consumer Protection Authority, Consumer Disputes Redressal Commission, Consumer Protection Act, Courts Act, Disputes Redressal Commission, District Commission, Each District Commission, Each State Commission, Gauhati High Court, Haryana High Court, Ifthe State Commission, Indian High Courts Act, Karnataka High Court, Kashmir Reorganisation Act, Legislative Assembly, Legislative Council, Mysore High Court, National Judicial Appointments Commission, Orissa High Court, Punjab High Court, Punjab Legislative Council, Sessions Court, Seventh Amendment Act, State Commission, State Finance Commission, State Public Service Commission, Tamil Nadu Legislative Council, Tribunals Reforms Act, West Bengal Legislative Council
-
-**Years** (28): 1950, 1954, 1956, 1960, 1963, 1966, 1969, 1971, 1973, 1975, 1976, 1978, 1985, 1986, 1992, 1997, 2000, 2001, 2005, 2006, 2009, 2010, 2013, 2014, 2015, 2018, 2020, 2021
-
-## 18 — not in the chapter
-
-**Articles** (6): 131, 262, 263, 272, 286, 301
-
-**Cases** (1): R. Bommai v Union of India
-
-**Acts and bodies** (17): Central Council, Constituent Assembly, Council, Eastern Council, Eastern Council Act, Essential Commodities Act, Finance Commission, Governmental Council, Reorganisation Act, River Boards Act, River Water Disputes Act, Sea Customs Act, Services Tax Council, Standing Committee, State Commerce Commission, State Council, States Reorganisation Act
-
-**Years** (21): 1954, 1955, 1956, 1963, 1969, 1972, 1980, 1983, 1986, 1990, 1991, 1992, 1996, 2002, 2004, 2008, 2010, 2011, 2016, 2018, 2021
-
-## 19 — not in the chapter
-
-**Articles** (8): 213, 268, 269, 270, 271, 304, 352, 365
+**Articles** (2): 356, 370
 
 **Cases** (2): R. Bommai v Union of India, Ready Alternative Government In
 
-**Acts and bodies** (21): Alternative Scheme, Central Council, Constituent Assembly, District Council, Eastern Council, Election Commission, Geneva Convention Act, Hijacking Act, Human Organs Act, India Act, National Integration Council, Planning Commission, Prize Competition Act, Regional Council, Services Tax Council, State Finance Commission, State Public Service Commission, Swaran Singh Committee, Transport Development Council, Union Public Service Commission, University Grants Commission
+**Acts and bodies** (19): American Supreme Court, Central Military Commission, Constitutional Council, Crown Act, Election Commission, Environmental Council, Federal Assembly, Federation Council, Habeas Corpus Act, Higher Council, Japanese Supreme Court, Judicial Authority, National Assembly, Planning Commission, Privy Council, Representation Act, Standing Committee, State Council, Swaran Singh Committee
 
-**Years** (23): 1951, 1953, 1955, 1957, 1960, 1963, 1966, 1967, 1972, 1974, 1975, 1977, 1978, 1980, 1982, 1983, 1996, 1999, 2000, 2003, 2004, 2016, 2019
+**Years** (28): 1951, 1952, 1953, 1954, 1957, 1958, 1960, 1962, 1966, 1974, 1975, 1976, 1978, 1980, 1982, 1989, 1990, 1991, 1993, 1994, 1996, 1998, 1999, 2004, 2008, 2015, 2019, 2021
+
+## 12 — not in the chapter
+
+**Articles** (5): 111, 201, 365, 53, 88
+
+**Cases** (7): C. Wadhwa v State of Bihar, COUNCIL OF MINISTERS v CABINET 
+The, N.R. Rao v Indira Gandhi, Prime Minister. In, Ram v Union of India, Singh v State of Punjab, Singh v Union of India
+
+**Acts and bodies** (25): Administrative Reforms Commission, Appointments Committee, Cabinet Committee, Calcutta High Court, Central Council, Constituent Assembly, Delhi High Court, Distinction Between Council, Election Commission, Elections Act, Emergency Committee, Finance Act, Integration Council, Legislative Assembly, Ministers Act, National Water Resources Council, Parliament Act, Pension Act, Pension Amendment Act, Political Affairs Committee, Presidential Elections Act, Second Administrative Reforms Commission, State Council, Tarkunde Committee, Union Public Service Commission
+
+**Years** (53): 1951, 1952, 1953, 1954, 1956, 1957, 1960, 1961, 1962, 1966, 1967, 1968, 1969, 1970, 1971, 1973, 1974, 1975, 1977, 1979, 1980, 1981, 1982, 1984, 1986, 1987, 1988, 1989, 1990, 1991, 1993, 1995, 1996, 1997, 1998, 1999, 2001, 2002, 2004, 2005, 2007, 2008, 2009, 2011, 2012, 2013, 2014, 2016, 2017, 2018, 2019, 2022, 2026
+
+## 13 — not in the chapter
+
+**Articles** (22): 105, 107, 109, 112, 113, 114, 116, 124, 148, 217, 243K, 249, 265, 266, 267, 312, 324, 356, 360, 75, 89, 99
+
+**Cases** (9): Adjournment v Prorogation, Bharati v State of Kerala, Censure Motion v No, DRSCs. In, Hollohan v Zachillhu, House of Parliament. In, Houses. In, Ordinary Bill v Money Bill 
+ Ordinary Bill, Public Bill v Private Bill 
+ Public Bill
+
+**Acts and bodies** (29): Acworth Committee, Appropriation Act, Budget Management Act, Business Advisory Committee, Central Legislative Assembly, Central Legislative Council, Constituent Assembly, Delimitation Commission, Ethics Committee, Finance Act, Finance Commission, General Purposes Committee, House Committee, India Act, Informal Consultative Committee, Joint Committee, Krishna Menon Committee, Library Committee, Local Area Development Scheme, Lok Sabha Committee, Official Languages Act, Parliament Act, Presidential Elections Act, Railway Convention Committee, Rules Committee, Sabha Committee, Select Committee, Taxes Act, Union Public Service Commission
+
+**Years** (53): 1950, 1951, 1952, 1953, 1954, 1956, 1957, 1960, 1962, 1963, 1964, 1965, 1966, 1968, 1969, 1970, 1971, 1972, 1973, 1974, 1975, 1976, 1977, 1979, 1980, 1984, 1985, 1988, 1989, 1990, 1991, 1992, 1993, 1995, 1996, 1997, 1998, 1999, 2001, 2003, 2004, 2005, 2006, 2007, 2009, 2010, 2011, 2014, 2017, 2018, 2019, 2022, 2026
+
+## 14 — not in the chapter
+
+**Articles** (3): 154, 166, 31A
+
+**Cases** (5): C. Wadhwa v State of Bihar, Narain v Union of India, Pant v Raghukul Tilak, S.R. Bommai v Union of India, Singh v State of Punjab
+
+**Acts and bodies** (11): Constituent Assembly, Election Commission, Finance Act, Governing Council, Legislative Assembly, Legislative Council, State Finance Commission, State Planning Board, State Public Service Commission, Tribal District Council, University Council
+
+**Years** (13): 1967, 1974, 1976, 1979, 1981, 1982, 1983, 1985, 1986, 1989, 1991, 2012, 2018
+
+## 15 — not in the chapter
+
+**Articles** (8): 169, 254, 288, 304, 31A, 31C, 360, 368
+
+**Cases** (1): Hollohan v Zachillhu
+
+**Acts and bodies** (14): Andhra Pradesh Legislative Council, Business Advisory Committee, Constituent Assembly, Delimitation Commission, Election Commission, General Purpose Committee, Kashmir Legislative Council, Kashmir Reorganisation Act, Punjab Legislative Council, Rules Committee, Sarkaria Commission, State Finance Commission, Tamil Nadu Legislative Council, West Bengal Legislative Council
+
+**Years** (25): 1951, 1952, 1956, 1957, 1960, 1962, 1965, 1969, 1971, 1972, 1976, 1978, 1983, 1985, 1986, 1991, 2001, 2002, 2005, 2007, 2009, 2010, 2011, 2015, 2026
+
+## 16 — not in the chapter
+
+**Articles** (20): 105, 132, 133, 134, 135, 217, 227, 245, 246, 254, 298, 316, 31B, 31C, 323A, 323B, 329A, 368, 371D, 372
+
+**Cases** (185): A. Inamdar v State of Maharashtra, A.K. Gopalan v State of 
+Madras, A.K. Gopalan v State of Madras, Ahmed Latifur 
+Rehman Sheikh v State 
+of Maharashtra, Ajit Singh Januja v State of Punjab, Ashok Hurra v Ashok Hurra, Ashok Kumar Gupta v State of U.P, Attorney General of India v Lachma Devi, Bandhua Mukti Morcha v Union of India, Banga Khet Mazdoor Samity v State of West Bengal, Bank Nationalisation, Basheshar Nath v Commissioner of Income 
+Tax, Behram Khurshid Pesikaka v State of Bombay, Bhalchandra Karulkar v State of Gujarat, Bharati v State of Kerala, Brij Bhushan v State of Delhi, Brothers and Company Limited v Commissioner of Income, C. Cooper v Union of India, C. Gajapati Narayan Deo v State of Orissa, C. Golak Nath v State of Punjab, Chakmas Migrants, Chand v State of U.P, Chandra Kumar v Union of India, Chandra Mohan v State of U.P, Charles Sobhraj v Superintendent, Chaturbhuj v Union of India, Collector of Central Excise v Dunlop India Limited, Cross Roads, D.A.V. College v State 
+of Punjab, D.M. Jabalpur v Shivakant Shukla, D.N. Banerji v P, Dahanukar v Kotak Mahindra, Defection, Dehradun Quarrying, Delhi v Registrar, Devaswom Managing Committee v C.K. Rajan, Dr. B.L. Wadhera v Union of India, Dwivedi v Union of India, Education and Research Centre v Union of India, Election Commission v Venkata Rao, Employees Union v Union of India, Fenton and James Fraser v John Stephen, Fourth Judges, Francis Coralie Mullin v Administrator, Gandhi v Union of India, Gas Co. v State of West Bengal, General v Raleigh Investment, Godfrey Phillips 
+India Limited v State of U.P, Gupta v Union of India, H. Wadia v Commissioner of Income, Hotels and Investments Limited v Union of India, Hussainara Khatoon v Home Secretary, Hyderabad v B. Karunakar, I.C. Golak Nath v State of Punjab, Indira Nehru Ghandhi v Raj Narain, Indra Sawhney v Union of India, Insurance Corporation of India v Manubhai D. Shah, Iron and Steel Company v State of Bihar, K. Gopalan v State of Madras, K.C. Gajupati Narayan 
+Deo v State of Orissa, K.S. Puttaswamy v Union of India, K.T. Moopil Nair v State of Kerala, Karunanidhi v Union of India, Kesavananda Bharati v State of 
+Kerala, Kesavananda Bharati v State of Kerala, Kihoto Hollohan v Zachillhu, Kishore Singh Ravinder Dev v State of 
+Rajasthan, Kumar Mukherjee v Bank of Commerce, Kumar v Union of India, L. Chandra Kumar v Union of India, L.I.C. of India v Consumer Education and 
+Research, Lal Chowdhary v Union of India, Lal Jain v State of U.P, Lever v State of Maharashtra, Litigation and Entitlement Kendra v State of U.P, Lodh v IIIrd Additional District Judge, Ltd. v Lt. Governor of 
+Delhi, M. Ismail Faruqui v Union of India, M.D. Chamarbaugwalla v State of Mysore, M.D. Chamarbaugwalla v Union of India, M.H. Hoskot v State of Maharashtra, M.K. Ranjitsinh v Union of India, M.R. Balaji v State of 
+Mysore, M.S.M. Sharma v Krishna Sinha, Madhav Rao Scindia v Union of India, Mandal, Minerva Mills v Union of 
+India, Minerva Mills v Union of India, Misrilal Jain v State of Orissa, N.B. Khare v Election Commission, N.D. Jayal v Union of India, Nagaraj v Union of India, Nar Singh Pal v Union of 
+India, Narain Dhakras v State of M.P, Nath v Commissioner of Income Tax, National Human Rights Commission v State 
+of Arunachal Pradesh, Nehru Gandhi v Raj Narain, New India Sugar Mills v Commissioner of Sales Tax, New South Wales v Brewerry Employees Union, O.N. Mohindroo v Bar 
+Council of Delhi, Olga Tellis v Bombay 
+Municipal Corporation, Olga Tellis v Bombay Municipal Corporation, Parmanand Katara v Union of India, Pathumma v State 
+of Kerala, Pavement Dwellers, Personal Liberty, Pharmaceuticals Limited v State of Bihar, Post Officer v K.P, Prabhakaran Nair v State of Tamil Nadu, Prasad Singh v Union of India, Prasad v Union of India, Prem Shankar Shukla v Delhi Administration, Privy Purse, Provinces v Atiqa Begum, R. Chaudhuri v State of Punjab, R. Coelho v State of Tamil Nadu, R.C. Cooper v Union of India, R.M.D. Chamarbaugwalla v Union of India, Rai Ramkrishna v State of Bihar, Raju v Union of India, Ram Pal v Speaker of the Lok, Rama Janma Bhumi, Rao Scindia v Union of India, Rao v Union of India, Record 
+Association v Union of India, Record Association v Union of India, Reliance Energy v M.S.R.D.C., Romesh Thappar v State of Madras, S. Bola v B.D. Sardana, S. Krishna v State of Madras, S. Vinod Kumar v Union of India, S.K. Mastan Bee v G.M., S.S. Bola v B.D. Sharma, Saghir Ahmed v State of Uttar Pradesh, Sambamurthy v State of Andhra 
+Pradesh, Satwant Singh Sawhney v D. Ramarathnam, Sawhney v Union of India, Second Judges, Shantistar Builders v N.K. Totame, Sheela Barse v State of Maharashtra, Shivkant Shukla, Singh v State of Haryana, Singh v State of Rajasthan, Singh v State of U.P, Sri Venkataramana 
+Devaru v State of 
+Mysore, State of Bihar v Kameshwar Singh, State of Bombay v F.N. 
+Balsara, State of Bombay v United Motors India, State of Gujarat v Shantilal Mangaldas, State of Haryana v Sant Lal, State of Himachal Pradesh v Associated Hotels of 
+India, State of Madras v Champakam Dorairajan, State of Madras v M, State of Madras v V.G. Row, State of Rajasthan v G. 
+Chawla, State of Rajasthan v Union of India, State of West Bengal v Bella Banerjee, Sugar Corporation v State of U.P, Sugar Industries Limited v Prem Heavy Engineering Works, Sunil Batra v Delhi Administration, Suresh Kumar v Jagdeeshan, T.M.A. Pai Foundation v State of Karnataka, T.V. Vatheeswaran v State of Tamil Nadu, Union of India v Rajendra N Shah, Union of India v Virpal Singh Chauhan, Unni Krishnan v State of A.P, Vellore Citizens Welfare Forum v Union of 
+India, Venkataramana Devaru v State of Mysore, Vishu Agencies v Commercial Tax Officer, and Natural Gas Commission v State of Bihar, and Tobacco Merchants Association v State of Bombay, of Andhra Pradesh v A.P, of Bihar v Charusila Dasi, of Bihar v Kameshwar Singh, of Bombay v R.M.D. Chamarbaugwalla, of Commercial Taxes v R.S. Jhaver, of Gujarat v Shri Ambica Mills Ltd., of India v Gopal Chandra Misra, of India v Raghubir Singh, of Kerala v M, of Port of Bombay v Dilip 
+Kumar R. Nadkarni, of Punjab v Salil Sabhlok, of Rajasthan v Vatan Medical and General, of Uttaranchal v Balwant Singh Chaupal, the ADM Jabalpur v Shivkant Shukla
+
+**Acts and bodies** (50): Administrative Tribunals Act, Agreements Act, Agricultural Land Ceiling Act, American Supreme Court, Apex Court, Bengal Money Lenders Act, Bihar Land Reforms Act, Bombay Prohibition Act, British Privy Council, Calcutta High Court, Cauvery Water Disputes Tribunal, Central Administrative Tribunal, Cochin Land Tax Act, Constituent Assembly, Consultation The Supreme Court, Contempt The Supreme Court, Court The Supreme Court, Courts Act, Delhi High Court, Delhi Laws Act, Devaswom Managing Committee, Drafting Committee, Election Commission, Federal Court, Finance Commission, First Amendment Act, Fourth Amendment Act, India Act, Indian Supreme Court, Industrial Disputes Act, Judges Enquiry Act, Kashmir Resettlement Act, Labour Welfare Funct Act, Leave The Supreme Court, Matters The Supreme Court, Motor Vehicles Act, National Human Rights Commission, Natural Gas Commission, Our Supreme Court, Preventive Detention Act, Privy Council, Prize Competitions Act, Rajasthan Act, River Water Disputes Act, Sea Customs Act, Seventeenth Amendment Act, State Council, State High Court, State Public Service Commission, Tribunals Reforms Act
+
+**Years** (55): 1951, 1952, 1953, 1954, 1955, 1956, 1957, 1958, 1959, 1960, 1961, 1962, 1963, 1964, 1966, 1968, 1969, 1970, 1971, 1972, 1974, 1975, 1977, 1979, 1982, 1983, 1984, 1985, 1986, 1987, 1988, 1989, 1990, 1991, 1992, 1995, 1996, 1997, 1999, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2018, 2021, 2024
+
+## 17 — not in the chapter
+
+**Articles** (3): 143, 233, 39A
+
+**Cases** (3): Chandra Kumar v Union of India, Record Association v Union of India, T. Thomas v Thomas Job
+
+**Acts and bodies** (40): Andhra Pradesh High Court, Assam High Court, Authorities Act, Central Consumer Protection Authority, Civil Court, Commercial Courts Act, Consumer Disputes Redressal Commission, Consumer Protection Act, Courts Act, Disputes Redressal Commission, District Commission, District Court, District Legal Services Authority, Each District Commission, Each State Commission, Family Court, Family Courts Act, Gauhati High Court, Gram Nyayalayas Act, Haryana High Court, Ifthe State Commission, Indian High Courts Act, Karnataka High Court, Law Commission, Legal Services Authorities Act, Legal Services Committee, Mysore High Court, National Judicial Appointments Commission, National Legal Services Authority, Negotiable Instruments Act, Orissa High Court, Punjab High Court, Services Authorities Act, Sessions Court, Seventh Amendment Act, Specialized Court, State Commission, State Legal Services Authority, State Public Service Commission, Tribunals Reforms Act
+
+**Years** (28): 1950, 1954, 1956, 1960, 1963, 1966, 1971, 1973, 1974, 1975, 1976, 1982, 1984, 1986, 1987, 1994, 1995, 1997, 2002, 2005, 2008, 2009, 2013, 2014, 2015, 2018, 2020, 2021
+
+## 18 — not in the chapter
+
+**Articles** (2): 355, 365
+
+**Cases** (2): Mills v Union of India, R. Bommai v Union of India
+
+**Acts and bodies** (6): Central Council, Constituent Assembly, Election Commission, National Recovery Act, Shah Commission, State Assembly
+
+**Years** (10): 1950, 1951, 1965, 1968, 1977, 1980, 1987, 1989, 1991, 1992
+
+## 19 — not in the chapter
+
+**Articles** (12): 163, 213, 268, 269, 270, 271, 272, 286, 304, 307, 352, 365
+
+**Cases** (1): R. Bommai v Union of India
+
+**Acts and bodies** (34): Administrative Reforms Commission, Alternative Scheme, Central Council, Commerce Commission, Committee, Constituent Assembly, Development Council, District Council, Eastern Council, Empowered Committee, Essential Commodities Act, First Administrative Reforms Commission, Geneva Convention Act, Governmental Council, Hijacking Act, Human Organs Act, India Act, Legislative Assembly, National Development Council, National Integration Council, Planning Commission, Prize Competition Act, Punchhi Commission, Rajamannar Committee, Reforms Commission, Regional Council, Sea Customs Act, Services Tax Council, Standing Committee, State Finance Commission, State Public Service Commission, Transport Development Council, Union Public Service Commission, University Grants Commission
+
+**Years** (22): 1955, 1960, 1963, 1966, 1967, 1969, 1971, 1972, 1973, 1974, 1977, 1982, 1983, 1988, 1992, 1996, 2003, 2007, 2008, 2010, 2016, 2021
 
 ## 20 — not in the chapter
 
-**Articles** (4): 163, 307, 355, 356
+**Articles** (1): 301
 
-**Acts and bodies** (17): Administrative Reforms Commission, Advocates Act, Commerce Commission, Committee, Development Council, Empowered Committee, Finance Commission, First Administrative Reforms Commission, Governmental Council, Law Commission, Legislative Assembly, National Development Council, Planning Commission, Punchhi Commission, Rajamannar Committee, Reforms Commission, Standing Committee
+**Acts and bodies** (11): Central Council, Committee, Eastern Council Act, Eastern Council Revitalisation Committee, Essential Commodities Act, Governmental Council, Member Committee, North Eastern Council Act, River Boards Act, Standing Committee, State Commerce Commission
 
-**Years** (27): 1955, 1958, 1961, 1964, 1966, 1968, 1973, 1974, 1979, 1980, 1981, 1983, 1985, 1988, 1991, 1994, 1995, 1997, 2001, 2003, 2006, 2009, 2012, 2013, 2016, 2017, 2020
+**Years** (10): 1954, 1955, 1970, 1972, 1983, 1986, 1991, 1996, 2003, 2011
 
 ## 21 — not in the chapter
 
-**Articles** (4): 330, 332, 334, 39A
+**Articles** (3): 263, 334, 368
 
-**Cases** (1): T. Thomas v Thomas Job
+**Cases** (3): Government. 
+In, N. Shah v Union of India, of India v Rajendra N. Shah
 
-**Acts and bodies** (51): Administrative Reforms Commission, Assembly, Authorities Act, Cantonments Act, Central Finance Commission, Civil Court, Commercial Courts Act, Consultative Committee, Courts Act, Darjeeling Gorkha Hill Council, Delimitation Act, Delimitation Commission, Delimitation Commission Act, District Commission, District Court, District Legal Services Authority, Expert Committee, Extension Act, Family Court, Family Courts Act, First Administrative Reforms Commission, Fourth Delimitation Commission, Gadgil Committee, Gram Nyayalayas Act, Hanumantha Rao Committee, India Act, Information Act, Law Commission, Legal Services Authorities Act, Legal Services Committee, Legislative Assembly, Local Finance Enquiry Committee, National Development Council, National Legal Services Authority, Negotiable Instruments Act, One Assembly, Order Of The Commission, Pesa Act, Rao Committee, Reorganisation Act, Royal Commission, Second Administrative Reforms Commission, Services Authorities Act, Singhvi Committee, Specialized Court, State Assembly, State Legal Services Authority, Taxation Enquiry Commission, Thungon Committee, Tribunals Reforms Act, Urban Relationship Committee
+**Acts and bodies** (31): Administrative Reforms Commission, Ahmed Committee, Cantonment Board, Cantonments Act, Central Act, Central Council, Central Finance Commission, Consultative Committee, Darjeeling Gorkha Hill Council, Expert Committee, Extension Act, First Administrative Reforms Commission, Gadgil Committee, Gujarat High Court, Hanumantha Rao Committee, India Act, Local Finance Enquiry Committee, National Development Council, Notified Area Committee, Pesa Act, Rao Committee, Royal Commission, Second Administrative Reforms Commission, Singhvi Committee, State Act, State Cooperative Society Act, State Municipal Act, Taxation Enquiry Commission, Thungon Committee, Town Area Committee, Urban Relationship Committee
 
-**Years** (50): 1952, 1953, 1958, 1960, 1961, 1962, 1963, 1965, 1966, 1969, 1971, 1972, 1973, 1974, 1975, 1976, 1978, 1981, 1982, 1984, 1987, 1988, 1989, 1990, 1991, 1994, 1995, 2000, 2001, 2002, 2003, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2015, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2026
+**Years** (35): 1952, 1953, 1954, 1958, 1960, 1961, 1962, 1963, 1965, 1966, 1967, 1968, 1969, 1972, 1974, 1976, 1978, 1982, 1984, 1988, 1989, 1990, 1991, 1994, 2001, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2021
 
 ## 22 — not in the chapter
 
-**Articles** (9): 263, 309, 310, 311, 312, 312A, 313, 314, 368
+**Articles** (2): 342A, 371
 
-**Cases** (2): Kasturilal, O Steam 
-Navigation Company
+**Acts and bodies** (27): Administrative Tribunal, Advisory Committee, Andhra Pradesh Administrative Tribunal, Any Act, Arunachal Pradesh Legislative Assembly, Assam Legislative Assembly, Backward Classes Commission, Bombay High Court, Election Commission, Finance Commission, Goa Legislative Assembly, Ladakh High Court, Legislative Council, Mizoram Legislative Assembly, Nagaland Legislative Assembly, Separate High Court, Services Tax Council, Sikkim Legislative Assembly, State Council, State Legislature Assembly, State Public Service Commission, States Reorganisation Act, Under Bombay High Court, Under Calcutta High Court, Under Kerala High Court, Under Madras High Court, Union Public Service Commission
 
-**Acts and bodies** (20): Ahmed Committee, Cantonment Board, Cantonments Act, Central Council, Constituent Assembly, Crown Proceedings Act, Darjeeling Gorkha Hill Council, District Planning Committee, Drafting Committee, Finance Commission, First Pay Commission, India Services Act, Judicial Officers Protection Act, Maritime Zones Act, Metropolitan Planning Committee, Notified Area Committee, State Election Commission, State Municipal Act, Third Pay Commission, Town Area Committee
-
-**Years** (23): 1950, 1951, 1954, 1958, 1964, 1965, 1966, 1967, 1968, 1970, 1972, 1973, 1974, 1976, 1978, 1985, 1992, 1993, 1994, 1999, 2000, 2001, 2006
+**Years** (31): 1950, 1951, 1953, 1955, 1959, 1960, 1961, 1962, 1966, 1969, 1971, 1973, 1975, 1976, 1979, 1980, 1986, 1987, 1989, 1990, 1992, 1993, 1999, 2001, 2002, 2004, 2006, 2009, 2010, 2012, 2014
 
 ## 23 — not in the chapter
 
-**Articles** (1): 356
+**Articles** (2): 143, 149
 
 **Cases** (1): Sawhney v Union of India
 
-**Acts and bodies** (30): Advisory Committee, Backward Classes Act, Bombay High Court, Central Board, Central Vigilance Commission, Delimitation Commission, Delimitation Commission Act, Finance Commission Act, Fourth Finance Commission, Guiding Principles The Commission, Kashmir Reorganisation Act, Ladakh High Court, Mission The Election Commission, National Human Rights Commission, Planning Commission, Separate High Court, Services Tax Council, Seventh Constitutional Amendment Act, State Public Service Commission, State Vigilance Commission, States Reorganisation Act, States Reorganisation Commission, Under Bombay High Court, Under Calcutta High Court, Under Kerala High Court, Under Madras High Court, Union Public Service Commission, Urban Relationship Committee, Vision And Mission, Vision The Election Commission
+**Acts and bodies** (35): Administrative Reforms Commission, Appropriation Act, Backward Classes Act, Backward Classes Commission, Central Board, Central Vigilance Commission, Commerce Commission, Companies Act, Delimitation Commission, Delimitation Commission Act, District Planning Committee, Finance Commission Act, Fourth Finance Commission, Guiding Principles The Commission, Kashmir Reorganisation Act, Legislative Assembly, Metropolitan Planning Committee, Mission The Election Commission, National Human Rights Commission, Official Language Commission, Official Language Committee, Planning Commission, Public Accounts Committee, Scheduled Tribes Commission, Second Administrative Reforms Commission, Services Tax Council, Seventh Constitutional Amendment Act, State Election Commission, State Finance Commission, State Public Service Commission, State Vigilance Commission, States Reorganisation Commission, Union Public Service Commission, Vision And Mission, Vision The Election Commission
 
-**Years** (52): 1950, 1951, 1952, 1953, 1956, 1957, 1958, 1960, 1961, 1962, 1963, 1964, 1965, 1966, 1968, 1969, 1972, 1973, 1974, 1976, 1977, 1978, 1979, 1982, 1984, 1985, 1987, 1989, 1991, 1992, 1994, 1995, 1996, 1998, 1999, 2000, 2001, 2002, 2004, 2005, 2006, 2007, 2009, 2010, 2013, 2014, 2015, 2017, 2019, 2020, 2021, 2025
+**Years** (52): 1950, 1951, 1952, 1953, 1956, 1957, 1958, 1960, 1961, 1962, 1963, 1964, 1965, 1966, 1968, 1969, 1971, 1972, 1973, 1974, 1976, 1977, 1978, 1979, 1982, 1984, 1985, 1987, 1989, 1991, 1992, 1994, 1995, 1996, 1998, 1999, 2001, 2002, 2004, 2005, 2006, 2007, 2009, 2010, 2013, 2014, 2015, 2017, 2019, 2020, 2021, 2025
 
 ## 24 — not in the chapter
 
-**Articles** (1): 372
+**Articles** (3): 330, 332, 372
 
-**Cases** (2): CBI v STATE POLICE 
-The, DDMA. In
+**Cases** (5): CBI v STATE POLICE 
+The, DDMA. In, R.C. Poudyal v Union of India, Union of India, the Vishaka v State of Rajasthan
 
-**Acts and bodies** (75): Advisory Planning Board, Advocates Act, All India Bar Committee, All India Bar Council, Any State Bar Council, Backward Classes Commission, Bar Council, Central Information Commission, Central Vigilance Commission, Central Vigilance Commission Act, Child Rights Act, Corruption Act, Das Committee, Delimitation Commission, Disaster Management Act, Disciplinary Committee, District Council, District Disaster Management Authority, Divisional Vigilance Board, Enrolment Committee, Erstwhile Planning Commission, Examination Committee, Executive Committee, Federal Court, Finance Commission, First Administrative Reforms Commission, First Law Commission, Fourth Finance Commission, Fourth Law Commission, General Assembly, High Powered Committee, Human Rights Court, Indian Contract Act, Indian Evidence Act, Information Act, Inquiry Act, Investigation Agency Act, Law Commission, Legal Aid Committee, Legal Education Committee, Legislative Assembly, Legislative Council, Management Authority, Minorities Act, Minorities Commission, National Committee, National Disaster Management Authority, North Eastern Council, Official Language Commission, Official Language Committee, Permanent Committee, Powered Committee, Privy Council, Property Act, Regional Council, Regulation Act, Rti Amendment Act, Search Committee, Second Administrative Reforms Commission, Second Law Commission, Societies Registration Act, State Bar Council, State Disaster Management Authority, State Executive Committee, State Finance Commission, State High Court, State Human Rights Commission, State Information Commission, Statutory Commission, Third Law Commission, Union Council, Vigilance Commission, Whistle Blowers Protection Act, Whistleblowers Protection Act, Women Act
+**Acts and bodies** (84): Advisory Planning Board, Advocates Act, All India Bar Committee, All India Bar Council, Any State Bar Council, Assembly, Bar Council, Central Administrative Tribunal, Central Information Commission, Central Social Welfare Board, Central Vigilance Commission, Central Vigilance Commission Act, Child Rights Act, Corruption Act, Courts Act, Das Committee, Delimitation Act, Delimitation Commission, Delimitation Commission Act, Disaster Management Act, Disciplinary Committee, District Disaster Management Authority, District Legal Service Authority, Divisional Vigilance Board, Enrolment Committee, Erstwhile Planning Commission, Examination Committee, Executive Committee, Federal Court, Finance Commission, First Administrative Reforms Commission, First Law Commission, Fourth Delimitation Commission, Fourth Finance Commission, Fourth Law Commission, General Assembly, High Powered Committee, Human Rights Court, Indian Contract Act, Indian Evidence Act, Information Act, Inquiry Act, Inquiry Committee, Investigation Agency Act, Law Commission, Legal Aid Committee, Legal Education Committee, Legislative Assembly, Legislative Council, Management Authority, Minorities Act, Minorities Commission, National Committee, National Disaster Management Authority, North Eastern Council, One Assembly, Order Of The Commission, Permanent Committee, Powered Committee, Privy Council, Property Act, Regulation Act, Search Committee, Second Administrative Reforms Commission, Second Law Commission, Services Tax Council, Societies Registration Act, Staff Selection Commission, State Assembly, State Bar Council, State Council, State Disaster Management Authority, State Executive Committee, State High Court, State Human Rights Commission, State Legal Service Authority, Statutory Commission, Third Law Commission, Union Council, Union Public Service Commission, Vigilance Commission, Whistle Blowers Protection Act, Whistleblowers Protection Act, Women Act
 
-**Years** (43): 1950, 1951, 1953, 1954, 1955, 1958, 1959, 1960, 1961, 1962, 1965, 1966, 1967, 1968, 1969, 1970, 1971, 1974, 1977, 1978, 1979, 1985, 1988, 1989, 1992, 1995, 1996, 1998, 1999, 2001, 2002, 2004, 2007, 2008, 2009, 2010, 2011, 2012, 2016, 2017, 2020, 2021, 2022
+**Years** (55): 1950, 1951, 1953, 1954, 1955, 1957, 1958, 1959, 1960, 1961, 1962, 1965, 1966, 1967, 1968, 1969, 1970, 1971, 1972, 1973, 1974, 1975, 1977, 1978, 1979, 1980, 1981, 1985, 1988, 1989, 1991, 1992, 1994, 1995, 1996, 1998, 1999, 2001, 2002, 2004, 2007, 2008, 2009, 2010, 2011, 2012, 2016, 2017, 2018, 2020, 2021, 2022, 2023, 2024, 2026
 
 ## 25 — not in the chapter
 
-**Articles** (3): 143, 226, 233
+**Articles** (1): 39A
 
-**Cases** (4): Chandra Kumar v Union of India, Record Association v Union of India, Third Judges, the Vishaka v State of Rajasthan
+**Cases** (2): Chandra Kumar v Union of India, T. Thomas v Thomas Job
 
-**Acts and bodies** (30): Andhra Pradesh High Court, Assam High Court, Central Administrative Tribunal, Central Consumer Protection Authority, Child Rights Act, Commission, Consumer Disputes Redressal Commission, Consumer Protection Act, Courts Act, Disputes Redressal Commission, District Commission, District Legal Service Authority, Each District Commission, Each State Commission, Gauhati High Court, Haryana High Court, Ifthe State Commission, Indian High Courts Act, Inquiry Committee, Karnataka High Court, Mysore High Court, Orissa High Court, Punjab High Court, Rights Act, Sessions Court, State Commission, State Legal Service Authority, State Public Service Commission, Statutory Commission, Tribunals Reforms Act
+**Acts and bodies** (33): Authorities Act, Central Administrative Tribunal, Central Consumer Protection Authority, Central Information Commission, Civil Court, Commercial Courts Act, Commission, Consumer Disputes Redressal Commission, Consumer Protection Act, Disputes Redressal Commission, District Commission, District Court, District Legal Services Authority, Each District Commission, Each State Commission, Family Court, Family Courts Act, Gram Nyayalayas Act, Ifthe State Commission, Information Act, Law Commission, Legal Services Authorities Act, Legal Services Committee, Legislative Assembly, National Legal Services Authority, Negotiable Instruments Act, Rti Amendment Act, Services Authorities Act, Specialized Court, State Commission, State Information Commission, State Legal Services Authority, Tribunals Reforms Act
 
-**Years** (23): 1950, 1954, 1956, 1960, 1963, 1966, 1971, 1973, 1975, 1976, 1977, 1986, 1989, 1994, 1998, 2000, 2005, 2006, 2007, 2009, 2012, 2015, 2020
+**Years** (15): 1973, 1974, 1976, 1982, 1984, 1986, 1987, 1995, 2005, 2006, 2008, 2009, 2015, 2018, 2020
 
 ## 26 — not in the chapter
 
-**Articles** (5): 171, 323B, 338, 342A, 371
+**Articles** (2): 171, 323B
 
-**Cases** (6): Chandra Kumar v Union of India, Co. v State of Andhra Pradesh, Election Commissioner v Jan Chaukidar, Oriental Steam Navigation Company v Secretary of State, Registered Society v Union of India, Thomas v Union of India
+**Cases** (4): Chandra Kumar v Union of India, Election Commissioner v Jan Chaukidar, Hollohan v Zachillhu, Thomas v Union of India
 
-**Acts and bodies** (38): Administrative Tribunal, Andhra Pradesh Administrative Tribunal, Any Act, Appellate Authority, Army Act, Arunachal Pradesh Legislative Assembly, Asifnagar Assembly, Assam Legislative Assembly, Backward Classes Commission, Core Committee, Delhi Act, Delimitation Act, Delimitation Commission, Dinesh Goswami Committee, Elections The Election Commission, Goa Legislative Assembly, Indrajit Gupta Committee, Joint Parliamentary Committee, Law Commission, Legislative Assembly, Legislative Council, Mizoram Legislative Assembly, Nagaland Legislative Assembly, National Honour Act, Noksen Assembly, Observers The Election Commission, Patna High Court, Presidential Elections Act, Reorganisation Act, Second Administrative Reforms Commission, Sikkim Legislative Assembly, State Council, State Legislature Assembly, Tankha Committee, Tarkunde Committee, Union Territories Act, Verma Committee, Vohra Committee
+**Acts and bodies** (28): Appellate Authority, Army Act, Asifnagar Assembly, Central Council, Core Committee, Deciding Authority, Delhi Act, Delimitation Act, Delimitation Commission, Dinesh Goswami Committee, Elections The Election Commission, Indrajit Gupta Committee, Joint Parliamentary Committee, Law Commission, Legislative Assembly, Legislative Council, National Honour Act, Noksen Assembly, Observers The Election Commission, Patna High Court, Presidential Elections Act, Second Administrative Reforms Commission, Steering Committee, Tankha Committee, Tarkunde Committee, Union Territories Act, Verma Committee, Vohra Committee
 
-**Years** (55): 1952, 1953, 1955, 1956, 1957, 1959, 1960, 1961, 1962, 1963, 1964, 1966, 1967, 1968, 1969, 1971, 1972, 1973, 1974, 1976, 1977, 1979, 1980, 1982, 1984, 1985, 1986, 1987, 1989, 1990, 1991, 1993, 1994, 1996, 1997, 1998, 1999, 2000, 2001, 2002, 2003, 2004, 2007, 2008, 2009, 2010, 2011, 2012, 2014, 2015, 2017, 2018, 2019, 2020, 2021
+**Years** (50): 1952, 1956, 1957, 1959, 1960, 1961, 1962, 1963, 1964, 1966, 1967, 1968, 1969, 1971, 1972, 1974, 1976, 1977, 1979, 1980, 1982, 1984, 1985, 1986, 1989, 1990, 1991, 1993, 1995, 1996, 1997, 1998, 1999, 2001, 2002, 2003, 2004, 2007, 2008, 2009, 2010, 2011, 2012, 2014, 2015, 2017, 2018, 2019, 2020, 2021
 
 ## 27 — not in the chapter
 
-**Articles** (10): 143, 148, 149, 150, 151, 165, 191, 279, 368, 43
+**Articles** (8): 105, 243, 312A, 313, 314, 352, 356, 368
 
-**Cases** (5): Government. 
-In, N. Shah v Union of India, R.C. Poudyal v Union of India, Union of India, of India v Rajendra N. Shah
+**Cases** (5): Co. v State of Andhra Pradesh, Kasturilal, O Steam 
+Navigation Company, Oriental Steam Navigation Company v Secretary of State, Registered Society v Union of India
 
-**Acts and bodies** (56): Administrative Reforms Commission, Appropriation Act, Backward Classes Commission, Bar Council, Central Act, Central Administrative Tribunal, Central Council, Central Social Welfare Board, Central Vigilance Commission, Commerce Commission, Committee, Companies Act, Council, Delimitation Act, Delimitation Commission, District Council, District Planning Committee, Eastern Council Revitalisation Committee, Executive Council, Finance Commission, General Assembly, Gujarat High Court, Law Commission, Legislative Assembly, Legislative Council, Member Committee, Metropolitan Planning Committee, National Disaster Management Authority, National Human Rights Commission, National Integration Council, North Eastern Council, North Eastern Council Act, Nuclear Command Authority, Official Language Commission, Official Language Committee, Official Languages Act, Political Council, Public Accounts Committee, Reorganisation Commission, Scheduled Tribes Commission, Second Administrative Reforms Commission, Security Council, Services Tax Council, Staff Selection Commission, State Act, State Administrative Tribunal, State Cooperative Society Act, State Council, State Election Commission, State Finance Commission, State Public Service Commission, Steering Committee, Tribes Advisory Council, Tribes Commission, Union Public Service Commission, University Grants Commission
+**Acts and bodies** (57): Backward Classes Commission, Bar Council, Central Council, Central Vigilance Commission, Civil Rights Act, Commerce Commission, Committee, Constituent Assembly, Crown Proceedings Act, Delimitation Commission, District Council, District Planning Committee, Drafting Committee, Each High Court, Faith Commission, Finance Commission, First Pay Commission, Foreigners Act, India Services Act, Judicial Officers Protection Act, Justice Verma Committee, Law Commission, Legislation Committee, Legislative Assembly, Legislative Council, Maritime Zones Act, National Authority, National Disaster Management Authority, National Education Commission, National Human Rights Commission, National Immigration Council, National Integration Council, National Judicial Commission, National Judicial Council, National Socialist Council, Nodal Standing Committee, North Eastern Council, Official Language Commission, Official Language Committee, Official Languages Act, Regional Council, Reorganisation Commission, River Boards Act, Scheduled Tribes Commission, Standing Constitution Committee, State Administrative Tribunal, State Assembly, State Council, State Election Commission, State Finance Commission, State High Court, State Human Rights Commission, Third Pay Commission, Tribes Advisory Council, Tribes Commission, Tribunal Act, University Grants Commission
 
-**Years** (54): 1950, 1952, 1953, 1954, 1955, 1956, 1957, 1960, 1961, 1962, 1963, 1964, 1965, 1967, 1968, 1969, 1970, 1971, 1972, 1973, 1974, 1976, 1977, 1979, 1980, 1983, 1984, 1986, 1988, 1989, 1990, 1991, 1992, 1993, 1994, 1995, 1996, 1998, 1999, 2000, 2001, 2002, 2003, 2004, 2006, 2008, 2009, 2011, 2012, 2013, 2014, 2016, 2021, 2022
+**Years** (35): 1950, 1951, 1953, 1955, 1956, 1957, 1960, 1961, 1962, 1963, 1964, 1965, 1967, 1970, 1972, 1973, 1974, 1976, 1978, 1988, 1989, 1990, 1992, 1993, 1994, 1998, 1999, 2001, 2002, 2003, 2004, 2008, 2011, 2013, 2014

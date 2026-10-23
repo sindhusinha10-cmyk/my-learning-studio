@@ -1,20 +1,76 @@
 # Chapter 01 — fact candidates from the source
 
-12 sentences carry a number, a date, an Article or a named body.
+68 sentences carry a number, a date, an Article or a named body.
 Each is a candidate register row. Turn it into one line with a value and
 an `As of` year, or record why it is not being used.
 
 | # | p. | Sentence |
 |---:|---:|---|
-| 1 | 17 | Thomas Mount, Chennai 600 016 Indian Polity, 8e Copyright © 2026 by McGraw Hill Education (India) Private Limited. |
-| 2 | 19 | INDIAN POLIY BY M LAXMIKANTH 8TH EDITION 6 About the Author M Laxmikanth obtained his postgraduate degree in Political Science from Osmania University in 1989. |
-| 3 | 19 | This edition features two new chapters on North Eastern Council and Judgements Expanding the Scope of Article 21, over 40 Conceptual Videos, Preliminary questions for 2024–2025 with answer keys, and Main questions for 2023-2024—making it both timely and highly relevant for aspirants. |
-| 4 | 20 | Year No. of Questions Asked 1. 2010 10 |
-| 5 | 21 | Year No. of Questions Asked 2. 2011 12 3. 2012 20 4. 2013 18 5. 2014 13 6. 2015 15 7. 2016 06 8. 2017 22 9. 2018 15 10. 2019 15 11. 2020 18 12. 2021 18 13. 2022 11 14. 2023 16 15. 2024 19 16. 2025 15 Note I: |
-| 6 | 21 | In 2011, the UPSC changed the pattern and syllabus of the Preliminary Examination. |
-| 7 | 21 | In the above table, the number of questions asked on “Governance” (since 2011) are also included. |
-| 8 | 21 | Year No. of Marks Allotted 1. 2010 66 |
-| 9 | 22 | Year No. of Marks Allotted 2. 2011 111 3. 2012 47 4. 2013 100 5. 2014 88 6. 2015 100 7. 2016 112 8. 2017 110 9. 2018 125 10. 2019 125 11. 2020 125 12. 2021 125 13. 2022 125 14. 2023 125 15. 2024 110 Note I: |
-| 10 | 22 | In 2013, the UPSC changed the pattern and syllabus of the Main Examination. |
-| 11 | 22 | In the above table, the number of marks allotted to the questions relating to the “Governance, Social Justice and International Relations” (since 2013) are not included. |
-| 12 | 24 | Amendment of the Constitution 12. 12. |
+| 1 | 25 | This rule continued until India was granted independence on August 15, 1947. |
+| 2 | 25 | Hence, a Constituent Assembly was formed for this purpose in 1946 and on January 26, 1950, the Constitution came into being. |
+| 3 | 25 | The Crown Rule (1858–1947) THE COMPANY RULE (1773–1858) Regulating Act of 1773 This act was of great constitutional importance as (a) it was the first step taken by the British Government to control and regulate the affairs of the East India Company in India; |
+| 4 | 25 | The features of this Act were as follows:� 1. |
+| 5 | 25 | It provided for the establishment of a Supreme Court at Calcutta (1774) comprising one chief justice and three other judges. 4. |
+| 6 | 26 | INDIAN POLIY BY M LAXMIKANTH 8TH EDITION 26 Amending Act of 1781 In a bid to rectify the defects of the Regulating Act of 1773, the British Parliament passed the Amending Act of 1781, also known as the Act of Settlement. |
+| 7 | 26 | Similarly, it also exempted the servants of the Company from the jurisdiction of the Supreme Court for their official actions. 2. |
+| 8 | 26 | It excluded the revenue matters and the matters arising in the collection of revenue from the jurisdiction of the Supreme Court. 3. |
+| 9 | 26 | It also required the Court to administer the personal law of the defendants i.e., Hindus were to be tried according to the Hindu law and Muslims were to be tried according to the Mohammedan law. 4. |
+| 10 | 26 | It laid down that the appeals from the Provincial Courts could be taken to the Governor-General- in-Council and not to the Supreme Court. 5. |
+| 11 | 26 | Pitt’s India Act of 1784 The next important act was the Pitt’s India Act2 of 1784. |
+| 12 | 26 | Act of 1786 In 1786, Lord Cornwallis was appointed as the Governor-General of Bengal. |
+| 13 | 27 | Accordingly, the Act of 1786 was enacted to make both the provisions. |
+| 14 | 27 | Charter Act of 1793 The features of this Act were as follows:� 1. |
+| 15 | 27 | Charter Act of 1813 The features of this Act were as follows:� 1. |
+| 16 | 27 | Charter Act of 1833 This Act was the final step towards centralisation in British India. |
+| 17 | 28 | The Charter Act of 1833 attempted to introduce a system of open competition for selection of civil servants and stated that the Indians should not be debarred from holding any place, office and employment under the Company. |
+| 18 | 28 | Charter Act of 1853 This was the last of the series of Charter Acts passed by the British Parliament between 1793 and 1853. |
+| 19 | 28 | Accordingly, the Macaulay Committee (the Committee on the Indian Civil Service) was appointed in 1854. 3. |
+| 20 | 29 | INDIAN POLIY BY M LAXMIKANTH 8TH EDITION 29 Government of India Act of 1858 This significant Act was enacted in the wake of the Revolt of 1857—also known as the First War of Independence or the ‘sepoy mutiny’. |
+| 21 | 29 | It ended the system of double Government by abolishing the Board of Control and Court of Directors. 3. |
+| 22 | 29 | Indian Councils Act of 1861 After the great revolt of 1857, the British Government felt the necessity of seeking cooperation of the Indians in the administration of their country. |
+| 23 | 29 | In pursuance of this policy of association, three acts were enacted by the British Parliament in 1861, 1892 and 1909. |
+| 24 | 29 | The Indian Councils Act of 1861 is an important landmark in the constitutional and political history of India. |
+| 25 | 29 | It, thus, reversed the centralising tendency that started from the Regulating Act of 1773 and reached its climax under the Charter Act of 1833. |
+| 26 | 30 | INDIAN POLIY BY M LAXMIKANTH 8TH EDITION 30 legislative devolution resulted in the grant of almost complete internal autonomy to the provinces in 1937. 3. |
+| 27 | 30 | Indian Councils Act of 1892 The features of this Act were as follows: 1. |
+| 28 | 30 | Indian Councils Act of 1909 This Act is also known as Morley-Minto Reforms (Lord Morley was the then Secretary of State for India and Lord Minto was the then viceroy of India). |
+| 29 | 31 | Thus, the Act ‘legalised communalism’ and Lord Minto came to be known as the Father of Communal Electorate. 6. |
+| 30 | 31 | Government of India Act of 1919 On August 20, 1917, the British Government declared, for the first time, that its objective was the gradual introduction of responsible Government in India7. |
+| 31 | 31 | The Government of India Act of 1919 was thus enacted, which came into force in 1921. |
+| 32 | 32 | It required that the three of the six members of the Viceroy’s executive Council (other than the Commander-in-Chief) were to be Indian. 5. |
+| 33 | 32 | Hence, a Central Public Service Commission was set up in 1926 for recruiting civil servants8. 9. |
+| 34 | 32 | The chamber was inagurated in 1921. |
+| 35 | 32 | It consisted of 120 members i.e., Princes of 108 states and 12 representatives of other states. |
+| 36 | 32 | Simon Commission In November 1927 (i.e., 2 years before the schedule), the British Government announced the appointment of a seven-member statutory commission under the chairmanship of Sir John Simon to report on the condition of India under its new Constitution. |
+| 37 | 32 | The commission submitted its report in 1930 and recommended the abolition of dyarchy, extension of responsible Government in the provinces, establishment of a federation of British India and princely states, continuation of communal electorate and so on. |
+| 38 | 32 | The recommendations of this committee were incorporated (with certain changes) in the next Government of India Act of 1935. |
+| 39 | 32 | Communal Award In August 1932, Ramsay MacDonald, the British Prime Minister, announced a scheme of representation of the minorities, which came to be known as the Communal Award. |
+| 40 | 33 | Subsequently, the provisions of the Poona Pact were incorporated in the next Government of India Act of 1935. |
+| 41 | 33 | In other words, the composition of the central and provincial legislatures under the 1935 Act was based on this modified Communal Award. |
+| 42 | 33 | Government of India Act of 1935 The Act marked a second milestone towards a completely responsible government in India. |
+| 43 | 33 | The Act divided the powers between the Centre and units in terms of three lists—Federal List (for Centre, with 59 items), Provincial List (for provinces, with 54 items) and the Concurrent List (for both, with 36 items). |
+| 44 | 33 | This came into effect in 1937 and was discontinued in 1939. 3. |
+| 45 | 33 | However, this provision of the Act did not come into operation at all. 4. |
+| 46 | 33 | It abolished the Council of India, established by the Government of India Act of 1858. |
+| 47 | 33 | About 14 per cent of the total population got the voting right. 8. |
+| 48 | 34 | It provided for the establishment of not only a Federal Public Service Commission, but also a Provincial Public Service Commission and Joint Public Service Commission for two or more provinces. 10. |
+| 49 | 34 | It provided for the establishment of a Federal Court, which was set up in 1937. 11. |
+| 50 | 34 | It provided for the establishment of a Federal Railway Authority to look after the administration of railways. 15. |
+| 51 | 34 | Indian Independence Act of 1947 On February 20, 1947, the British Prime Minister Clement Atlee declared that the British rule in India would end by June 30, 1948; after which the power would be transferred to responsible Indian hands. |
+| 52 | 34 | Again on June 3, 1947, the British Government made it clear that any Constitution framed by the Constituent Assembly of India (formed in 1946) cannot apply to those parts of the country which were unwilling to accept it. |
+| 53 | 34 | On the same day (June 3, 1947), Lord Mountbatten, the Viceroy of India, put forth the partition plan, known as the Mountbatten Plan. |
+| 54 | 34 | Immediate effect was given to the plan by enacting the Indian Independence Act9 (1947). |
+| 55 | 34 | It ended the British rule in India and declared India as an independent state from August 15, 1947. 2. |
+| 56 | 35 | INDIAN POLIY BY M LAXMIKANTH 8TH EDITION 35 passed after August 15, 1947 was to extend to either of the new dominions unless it was extended thereto by a law of the legislature of the dominion. 6. |
+| 57 | 35 | It proclaimed the lapse of British paramountcy over the Indian princely states and treaty relations with tribal areas from August 15, 1947. 8. |
+| 58 | 35 | It provided for the governance of each of the dominions and the provinces by the Government of India Act of 1935, till the new Constitutions were framed. |
+| 59 | 35 | The dominions were, however, authorised to make modifications in the Act. 10. |
+| 60 | 35 | The members of the civil services appointed before August 15, 1947 would continue to enjoy all benefits that they were entitled to till that time. |
+| 61 | 35 | At the stroke of midnight of 14–15 August, 1947, the British rule came to an end and power was transferred to the two new independent Dominions of India and Pakistan10. |
+| 62 | 35 | The Constituent Assembly of India formed in 1946 became the Parliament of the Indian Dominion. |
+| 63 | 35 | The members of both, the Interim Government (1946) and the First Cabinet of Independent India (1947), are mentioned in Tables 1.1 and 1.2 respectively. |
+| 64 | 35 | Table 1.1 Interim Government (1946) Sl. |
+| 65 | 36 | Table 1.2 First Cabinet of Independent India (1947) |
+| 66 | 38 | Chand & Company Ltd., New Delhi, Fifth Edition, 2011, p. 16. 5The system of Budget was introduced in British India in 1860. 6V. |
+| 67 | 38 | Shukla, The Constitution of India, Eastern Book Company, Tenth Edition, 2001, p. |
+| 68 | 38 | The act came into force on August 15, 1947. 10The boundaries between the two Dominions were determined by a Boundary Commission headed by Radcliff. |
