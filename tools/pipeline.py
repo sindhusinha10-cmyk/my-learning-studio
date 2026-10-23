@@ -507,7 +507,7 @@ def visuals(key):
     for sid, title, prompt, part in scenes:
         imgdir = os.path.join(ROOT, 'assets', 'img')
         hits = sorted(f for f in os.listdir(imgdir)) if os.path.isdir(imgdir) else []
-        hits = [f for f in hits if f.lower().startswith(sid.lower()) and f.endswith('.png')]
+        hits = [f for f in hits if f.lower().startswith(sid.lower()) and f.endswith(('.png', '.webp'))]
         out += [f'### {sid} · {title} · part {part}', '']
         if hits:
             out += [f'![{title}](../assets/img/{hits[0]})', '',

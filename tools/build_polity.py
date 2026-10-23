@@ -213,7 +213,7 @@ def topbar(slug):
   <a class="brand" href="index.html"><b>Polity</b><span>Notes</span></a>
   {crumb(slug)}
   <div class="spacer"></div>
-  <nav class="toplinks"><a href="figures.html">Figures</a>{links}</nav>
+  <nav class="toplinks"><a href="figures.html">Figures</a><a href="scenes.html">Scenes</a>{links}</nav>
   <button class="iconbtn" data-theme-toggle aria-label="Toggle theme">◐</button>
   <button class="iconbtn" data-print aria-label="Print">Print</button>
 </header>"""
@@ -363,7 +363,62 @@ def build(check=False):
                         + ', '.join(sorted(inline_svg.UNRESOLVED)))
     if not check:
         write_gallery()
+        scenes_page()
     return written, problems
+
+
+CHAPTERS_TITLE = {'01': 'Historical Background', '08b': 'Rights II · Equality and Freedom'}
+
+
+def scenes_page():
+    """All generated scenes, in chapter order, each with the fact it illustrates.
+
+    A scene carries no fact inside the picture, so the caption beside it does the
+    work: the event, the year, and the one line saying what it changed.
+    """
+    sys.path.insert(0, HERE)
+    import events_curated as E
+    imgdir = os.path.join(ROOT, 'assets', 'img')
+    have = {}
+    if os.path.isdir(imgdir):
+        for f in os.listdir(imgdir):
+            if f.endswith(('.webp', '.png')):
+                have[f.split('-')[0] + '-' + f.split('-')[1]] = f
+    out = ['<div class="hero"><div class="eyebrow">Illustrated</div>',
+           '<h1>The scenes</h1>',
+           '<p class="dek">Every event in the course that has to be <em>seen</em> rather '
+           'than tabulated — a battle, a crowd, a committee room. The picture carries the '
+           'scene; the caption carries the fact, because a drawing must never become an '
+           'unverifiable claim.</p></div>',
+           '<p class="gallery-note">One scene per event, drawn in a single style. '
+           'Diagrams are on <a href="figures.html">the figures page</a>.</p>']
+    for key, scenes in E.SCENES.items():
+        cur = {e[1]: e for e in E.CURATED.get(key, []) if e[3] == 'IMAGE'}
+        out.append(f'<h2 id="ch{key}"><span class="num">{key}</span>'
+                   f'{CHAPTERS_TITLE.get(key, key)}</h2>')
+        for sid, title, _prompt, part in scenes:
+            want = have.get(sid.lower())
+            if not want:
+                continue
+            # the curated row whose title matches this scene's title
+            row = next((v for k, v in cur.items() if v[1].lower()[:14] in title.lower()
+                        or title.lower()[:10] in v[1].lower()), None)
+            fact = (f'<b>{row[0]}</b> — {html.escape(row[2])}') if row else ''
+            out.append(
+                f'<figure class="fig scene" id="{sid.lower()}">'
+                f'<img src="assets/img/{want}" alt="{html.escape(title)}" loading="lazy">'
+                f'<figcaption><span class="fignum">{sid}</span>'
+                f'<b>{html.escape(title)}</b>'
+                f'<span class="what">{fact}</span></figcaption></figure>')
+    body = '\n'.join(out)
+    sb = ('<aside class="sidebar"><h4>Scenes</h4>' + ''.join(
+        f'<a href="#ch{k}">{k}</a>' for k in E.SCENES) + '</aside>')
+    page = PAGE.format(title='The scenes', desc='Every illustrated event in the polity course',
+                       topbar=topbar('scenes'), sidebar=sb, body=body, prevnext='',
+                       footer='Generated illustrations in one house style. No date, name or '
+                              'number appears inside a picture; the caption carries it.')
+    open(os.path.join(ROOT, 'scenes.html'), 'w', encoding='utf-8').write(page)
+    print(f'  built: scenes.html')
 
 
 def write_gallery():

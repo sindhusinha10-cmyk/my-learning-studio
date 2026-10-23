@@ -172,6 +172,21 @@ SCENES = {
          'A long table in a London room, three rows of Indian delegates in achkan and '
          'turban beside British ministers in dark suits, tall windows, papers and '
          'inkstands, no text', 4),
+        ('01-I5', 'The Partition of Bengal, 1905',
+         'A crowded bazaar street in Bengal in 1905: a notice pasted on a wall with a '
+         'small crowd reading it, a boy holding up a handbill, a shopkeeper pulling '
+         'down a shutter, bolts of mill cloth piled outside a shop, monsoon light, '
+         'no legible writing on the notice, no text', 3),
+        ('01-I6', 'The Simon Commission arrives, 1928',
+         'A railway platform in an Indian city in 1928: a line of policemen holding '
+         'back a large crowd, black flags raised above the crowd, a few men in '
+         'western suits on the platform, steam from a stopped train, high contrast '
+         'afternoon light, no legible slogans, no text', 4),
+        ('01-I7', 'The Poona Pact, 1932',
+         'An Indian prison courtyard in 1932 under a canvas awning: two groups seated '
+         'across a plain table, one side in white caps and cotton shawls, the other '
+         'in dark coats, a document and an inkpot between them, guards standing back, '
+         'flat hot light, no text', 4),
     ],
     '08b': [
         ('08b-I1', 'The Constituent Assembly, 1949',
@@ -181,6 +196,15 @@ SCENES = {
         ('08b-I2', 'The queue',
          'A plain government office verandah in a small Indian town: a queue of men and '
          'women of different ages and dress waiting at a counter, a clerk at a ledger, '
-         'a ceiling fan, muted light — ordinary, not pitiful, no text', 2),
+         'a ceiling fan, muted light — ordinary, not pitiful, no text', 3),
+        ('08b-I3', 'The courtroom',
+         'The interior of the Supreme Court of India: a high bench of five judges in '
+         'robes seen from the well of the court, advocates in black gowns at two '
+         'tables, a packed gallery behind, cool light from the colonnade, no text',
+         3),
+        ('08b-I4', 'The amendment',
+         'The two houses of an Indian parliament in joint sitting, seen from the '
+         'Speaker gallery: members rising, a marshalled aisle, the chair in the '
+         'centre, warm lamplight under a high dome, no text, no legible banners', 2),
     ],
 }

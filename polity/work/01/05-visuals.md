@@ -30,8 +30,11 @@ Every visual is one of five kinds, and the choice is a rule, not a mood:
 | 01-I2 | IMAGE · scene | `The Revolt, 1857` | A North Indian cantonment in 1857: sepoys breaking formation, a mounted officer trying to hold the line, a burning bungalow behind, families and camp followers in the middle distance, smoke, no text | 3 |
 | 01-I3 | IMAGE · scene | `Jallianwala Bagh, 1919` | A walled open ground in Amritsar seen from above, a dense crowd seated and standing, narrow entry lanes, one figure at the wall, dust, harsh afternoon light, restrained — no bodies, no blood, no text | 4 |
 | 01-I4 | IMAGE · scene | `Round Table, 1931` | A long table in a London room, three rows of Indian delegates in achkan and turban beside British ministers in dark suits, tall windows, papers and inkstands, no text | 4 |
+| 01-I5 | IMAGE · scene | `The Partition of Bengal, 1905` | A crowded bazaar street in Bengal in 1905: a notice pasted on a wall with a small crowd reading it, a boy holding up a handbill, a shopkeeper pulling down a shutter, bolts of mill cloth piled outside a shop, monsoon light, no legible writing on the notice, no text | 3 |
+| 01-I6 | IMAGE · scene | `The Simon Commission arrives, 1928` | A railway platform in an Indian city in 1928: a line of policemen holding back a large crowd, black flags raised above the crowd, a few men in western suits on the platform, steam from a stopped train, high contrast afternoon light, no legible slogans, no text | 4 |
+| 01-I7 | IMAGE · scene | `The Poona Pact, 1932` | An Indian prison courtyard in 1932 under a canvas awning: two groups seated across a plain table, one side in white caps and cotton shawls, the other in dark coats, a document and an inkpot between them, guards standing back, flat hot light, no text | 4 |
 
-**12 SVG, 4 generated image(s).** One story figure per chapter; a diagram in every part; a scene only where an event has to be seen.
+**12 SVG, 7 generated image(s).** One story figure per chapter; a diagram in every part; a scene only where an event has to be seen.
 
 ## Images to generate
 
@@ -39,7 +42,7 @@ Copy-paste prompts. A generated image **never carries a fact** — no date, no n
 
 ### 01-I1 · Buxar, 1764 · part 1
 
-![Buxar, 1764](../assets/img/01-i1-buxar.png)
+![Buxar, 1764](../assets/img/01-i1-buxar.webp)
 
 _Generated. The caption under the figure in the chapter carries the fact; the picture carries only the scene._
 
@@ -49,7 +52,7 @@ editorial history illustration, flat vector shapes with soft grain, warm paper b
 
 ### 01-I2 · The Revolt, 1857 · part 3
 
-![The Revolt, 1857](../assets/img/01-i2-revolt-1857.png)
+![The Revolt, 1857](../assets/img/01-i2-revolt-1857.webp)
 
 _Generated. The caption under the figure in the chapter carries the fact; the picture carries only the scene._
 
@@ -59,7 +62,7 @@ editorial history illustration, flat vector shapes with soft grain, warm paper b
 
 ### 01-I3 · Jallianwala Bagh, 1919 · part 4
 
-![Jallianwala Bagh, 1919](../assets/img/01-i3-jallianwala.png)
+![Jallianwala Bagh, 1919](../assets/img/01-i3-jallianwala.webp)
 
 _Generated. The caption under the figure in the chapter carries the fact; the picture carries only the scene._
 
@@ -69,12 +72,42 @@ editorial history illustration, flat vector shapes with soft grain, warm paper b
 
 ### 01-I4 · Round Table, 1931 · part 4
 
-![Round Table, 1931](../assets/img/01-i4-round-table.png)
+![Round Table, 1931](../assets/img/01-i4-round-table.webp)
 
 _Generated. The caption under the figure in the chapter carries the fact; the picture carries only the scene._
 
 ```
 editorial history illustration, flat vector shapes with soft grain, warm paper background #fbfaf7, palette of saffron #c2410c, indigo #3b3b98, green #14684f, crimson #a51d2d and gold #8a6d1f, muted and restrained, no text, no lettering, no flags with invented symbols, 16:9. Scene: A long table in a London room, three rows of Indian delegates in achkan and turban beside British ministers in dark suits, tall windows, papers and inkstands, no text
+```
+
+### 01-I5 · The Partition of Bengal, 1905 · part 3
+
+![The Partition of Bengal, 1905](../assets/img/01-i5-partition-bengal.webp)
+
+_Generated. The caption under the figure in the chapter carries the fact; the picture carries only the scene._
+
+```
+editorial history illustration, flat vector shapes with soft grain, warm paper background #fbfaf7, palette of saffron #c2410c, indigo #3b3b98, green #14684f, crimson #a51d2d and gold #8a6d1f, muted and restrained, no text, no lettering, no flags with invented symbols, 16:9. Scene: A crowded bazaar street in Bengal in 1905: a notice pasted on a wall with a small crowd reading it, a boy holding up a handbill, a shopkeeper pulling down a shutter, bolts of mill cloth piled outside a shop, monsoon light, no legible writing on the notice, no text
+```
+
+### 01-I6 · The Simon Commission arrives, 1928 · part 4
+
+![The Simon Commission arrives, 1928](../assets/img/01-i6-simon-boycott.webp)
+
+_Generated. The caption under the figure in the chapter carries the fact; the picture carries only the scene._
+
+```
+editorial history illustration, flat vector shapes with soft grain, warm paper background #fbfaf7, palette of saffron #c2410c, indigo #3b3b98, green #14684f, crimson #a51d2d and gold #8a6d1f, muted and restrained, no text, no lettering, no flags with invented symbols, 16:9. Scene: A railway platform in an Indian city in 1928: a line of policemen holding back a large crowd, black flags raised above the crowd, a few men in western suits on the platform, steam from a stopped train, high contrast afternoon light, no legible slogans, no text
+```
+
+### 01-I7 · The Poona Pact, 1932 · part 4
+
+![The Poona Pact, 1932](../assets/img/01-i7-poona-pact.webp)
+
+_Generated. The caption under the figure in the chapter carries the fact; the picture carries only the scene._
+
+```
+editorial history illustration, flat vector shapes with soft grain, warm paper background #fbfaf7, palette of saffron #c2410c, indigo #3b3b98, green #14684f, crimson #a51d2d and gold #8a6d1f, muted and restrained, no text, no lettering, no flags with invented symbols, 16:9. Scene: An Indian prison courtyard in 1932 under a canvas awning: two groups seated across a plain table, one side in white caps and cotton shawls, the other in dark coats, a document and an inkpot between them, guards standing back, flat hot light, no text
 ```
 
 ## Event register

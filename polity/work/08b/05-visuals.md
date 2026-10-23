@@ -28,9 +28,11 @@ Every visual is one of five kinds, and the choice is a rule, not a mood:
 | 08b-D6 | SVG · diagram | `ladder` | Gopalan to Puttaswamy, one rung per case | 6 |
 | 08b-D7 | SVG · diagram | `flow` | ordinary arrest against preventive detention | 7 |
 | 08b-I1 | IMAGE · scene | `The Constituent Assembly, 1949` | A large hall with a curved seating bank, members in white and Gandhi caps, a raised table with the draft Constitution open, a single speaker at a microphone, afternoon light through high windows, no text | 1 |
-| 08b-I2 | IMAGE · scene | `The queue` | A plain government office verandah in a small Indian town: a queue of men and women of different ages and dress waiting at a counter, a clerk at a ledger, a ceiling fan, muted light — ordinary, not pitiful, no text | 2 |
+| 08b-I2 | IMAGE · scene | `The queue` | A plain government office verandah in a small Indian town: a queue of men and women of different ages and dress waiting at a counter, a clerk at a ledger, a ceiling fan, muted light — ordinary, not pitiful, no text | 3 |
+| 08b-I3 | IMAGE · scene | `The courtroom` | The interior of the Supreme Court of India: a high bench of five judges in robes seen from the well of the court, advocates in black gowns at two tables, a packed gallery behind, cool light from the colonnade, no text | 3 |
+| 08b-I4 | IMAGE · scene | `The amendment` | The two houses of an Indian parliament in joint sitting, seen from the Speaker gallery: members rising, a marshalled aisle, the chair in the centre, warm lamplight under a high dome, no text, no legible banners | 2 |
 
-**13 SVG, 2 generated image(s).** One story figure per chapter; a diagram in every part; a scene only where an event has to be seen.
+**13 SVG, 4 generated image(s).** One story figure per chapter; a diagram in every part; a scene only where an event has to be seen.
 
 ## Images to generate
 
@@ -38,7 +40,7 @@ Copy-paste prompts. A generated image **never carries a fact** — no date, no n
 
 ### 08b-I1 · The Constituent Assembly, 1949 · part 1
 
-![The Constituent Assembly, 1949](../assets/img/08b-i1-constituent-assembly.png)
+![The Constituent Assembly, 1949](../assets/img/08b-i1-constituent-assembly.webp)
 
 _Generated. The caption under the figure in the chapter carries the fact; the picture carries only the scene._
 
@@ -46,10 +48,34 @@ _Generated. The caption under the figure in the chapter carries the fact; the pi
 editorial history illustration, flat vector shapes with soft grain, warm paper background #fbfaf7, palette of saffron #c2410c, indigo #3b3b98, green #14684f, crimson #a51d2d and gold #8a6d1f, muted and restrained, no text, no lettering, no flags with invented symbols, 16:9. Scene: A large hall with a curved seating bank, members in white and Gandhi caps, a raised table with the draft Constitution open, a single speaker at a microphone, afternoon light through high windows, no text
 ```
 
-### 08b-I2 · The queue · part 2
+### 08b-I2 · The queue · part 3
+
+![The queue](../assets/img/08b-i2-the-queue.webp)
+
+_Generated. The caption under the figure in the chapter carries the fact; the picture carries only the scene._
 
 ```
 editorial history illustration, flat vector shapes with soft grain, warm paper background #fbfaf7, palette of saffron #c2410c, indigo #3b3b98, green #14684f, crimson #a51d2d and gold #8a6d1f, muted and restrained, no text, no lettering, no flags with invented symbols, 16:9. Scene: A plain government office verandah in a small Indian town: a queue of men and women of different ages and dress waiting at a counter, a clerk at a ledger, a ceiling fan, muted light — ordinary, not pitiful, no text
+```
+
+### 08b-I3 · The courtroom · part 3
+
+![The courtroom](../assets/img/08b-i3-the-courtroom.webp)
+
+_Generated. The caption under the figure in the chapter carries the fact; the picture carries only the scene._
+
+```
+editorial history illustration, flat vector shapes with soft grain, warm paper background #fbfaf7, palette of saffron #c2410c, indigo #3b3b98, green #14684f, crimson #a51d2d and gold #8a6d1f, muted and restrained, no text, no lettering, no flags with invented symbols, 16:9. Scene: The interior of the Supreme Court of India: a high bench of five judges in robes seen from the well of the court, advocates in black gowns at two tables, a packed gallery behind, cool light from the colonnade, no text
+```
+
+### 08b-I4 · The amendment · part 2
+
+![The amendment](../assets/img/08b-i4-the-amendment.webp)
+
+_Generated. The caption under the figure in the chapter carries the fact; the picture carries only the scene._
+
+```
+editorial history illustration, flat vector shapes with soft grain, warm paper background #fbfaf7, palette of saffron #c2410c, indigo #3b3b98, green #14684f, crimson #a51d2d and gold #8a6d1f, muted and restrained, no text, no lettering, no flags with invented symbols, 16:9. Scene: The two houses of an Indian parliament in joint sitting, seen from the Speaker gallery: members rising, a marshalled aisle, the chair in the centre, warm lamplight under a high dome, no text, no legible banners
 ```
 
 ## Event register
