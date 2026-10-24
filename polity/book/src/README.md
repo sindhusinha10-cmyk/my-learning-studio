@@ -29,3 +29,9 @@ To check that the drawings would actually paint, and to get them out as image fi
 
 The second command writes one PNG per figure plus a contact sheet, so the figures exist as images and
 not only as markup.
+
+A room is the layout for a negotiation: who sat there, what each of them wanted, what each would not
+give, and what came out of it. The rooms currently in the course are collected as one image at
+`polity/figures/01-rooms.png`. Each Act in chapter 1 also opens with an HTML band (`.actband` in
+`polity/assets/notes.css`) that gives its number in the series, the years it ran, the one fact worth
+remembering and the statute that replaced it, so the reader can see where one enactment ends.
