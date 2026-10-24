@@ -49,7 +49,9 @@ PASSWORDS = ['8578']
 
 # --------------------------------------------------------------- the chapters
 # Each subtopic is (slug, name, patterns). Patterns are case-insensitive regex.
-CHAPTERS = {
+# Chapter 03's spec is kept here because it is the one the tool was written for;
+# every new chapter goes into chapter_specs.py, which is merged below.
+CHAPTERS_LEGACY = {
     '03': dict(
         title='03 · “An Elite Document”?',
         question='Is the charge true in authorship and false in purpose?',
@@ -106,6 +108,15 @@ CHAPTERS = {
                 r'article 372', r'repeal(ed)? the.{0,30}act']),
         ]),
 }
+
+
+# Specs added after the tool was generalised. A chapter in this dict can be
+# mined with the same command as chapter 03.
+try:
+    from chapter_specs import SPECS
+except ImportError:                                   # pragma: no cover
+    SPECS = {}
+CHAPTERS = {**SPECS, **CHAPTERS_LEGACY}
 
 
 # --------------------------------------------------------------------- reading
@@ -394,8 +405,14 @@ def main(argv):
     ap = argparse.ArgumentParser()
     ap.add_argument('chapter', nargs='?', default='03')
     ap.add_argument('--books', action='store_true')
+    ap.add_argument('--chapters', action='store_true')
     ap.add_argument('--list', default='')
     args = ap.parse_args(argv)
+    if args.chapters:
+        for key in sorted(CHAPTERS):
+            spec = CHAPTERS[key]
+            print(f"{key}  {spec['title']}  ({len(spec['topics'])} subtopics)")
+        return
     if args.books:
         for kind, label, pages, why in shelf_books():
             print(f'{kind or "SKIP":5s} {len(pages):5d}p {len("".join(pages)):8d}ch '

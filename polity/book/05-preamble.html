@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Preamble</title>
+<style>
+:root{
+  --ink:#14161b; --soft:#3f4551; --mute:#6d7480; --rule:#e0dbd0;
+  --paper:#fffdf9; --panel:#fbf8f1; --saffron:#b3491a; --indigo:#33397f;
+  --green:#14604a; --crimson:#9c1c2b; --gold:#7d6218;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{font-size:19px}
+body{margin:0;background:#efece4;color:var(--ink);font-family:var(--serif);
+     line-height:1.62;-webkit-font-smoothing:antialiased}
+.page{max-width:47rem;margin:0 auto;background:var(--paper);
+      padding:4.5rem 3.4rem 6rem;box-shadow:0 1px 24px rgba(0,0,0,.08)}
+a{color:var(--indigo);text-decoration:none;border-bottom:1px solid rgba(51,57,127,.3)}
+a:hover{border-bottom-color:var(--indigo)}
+
+/* ---------- running head and plates ---------- */
+.runhead{font-family:var(--sans);font-size:.66rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--mute);display:flex;justify-content:space-between;
+  border-bottom:1px solid var(--rule);padding-bottom:.5rem;margin-bottom:3rem}
+.chapopen{margin:0 0 3rem;border-bottom:3px double var(--rule);padding-bottom:2rem}
+.chapno{font-family:var(--sans);font-size:.72rem;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--saffron)}
+.chapopen h1{font-size:2.5rem;line-height:1.13;margin:.7rem 0 1rem;font-weight:600;
+  letter-spacing:-.01em}
+.dek{font-size:1.12rem;color:var(--soft);font-style:italic;margin:0 0 1.4rem;max-width:38rem}
+.settles{font-family:var(--sans);font-size:.86rem;line-height:1.55;color:var(--soft);
+  background:var(--panel);border-left:3px solid var(--gold);padding:.9rem 1.1rem}
+.settles b{color:var(--ink)}
+
+/* ---------- text ---------- */
+h2{font-size:1.36rem;margin:3.2rem 0 .9rem;font-weight:600;line-height:1.28;
+   letter-spacing:-.005em}
+h2 .n{font-family:var(--sans);font-size:.78rem;color:var(--saffron);
+  letter-spacing:.1em;display:block;margin-bottom:.35rem}
+h3{font-size:1.04rem;margin:2rem 0 .5rem;font-weight:600;font-family:var(--sans)}
+p{margin:0 0 1.05rem}
+p.lead{font-size:1.06rem;color:var(--soft)}
+p.lead::first-letter{float:left;font-size:3.1rem;line-height:.86;padding:.18rem .5rem 0 0;
+  color:var(--saffron);font-weight:600}
+em{font-style:italic}
+/* Hindi gloss line on a card: a sentence of terms, not a sentence of prose */
+p.hi{font-family:var(--sans);font-size:.82rem;color:var(--soft);
+  border-left:3px solid rgba(125,98,24,.45);padding:.1rem 0 .1rem .7rem;margin:.7rem 0 0}
+p.hi b{color:var(--ink);font-weight:600}
+.hi{font-family:var(--sans);font-size:.92em;color:var(--soft);
+    background:rgba(125,98,24,.10);padding:0 .18em;border-radius:2px}
+strong{font-weight:600}
+blockquote{margin:1.6rem 0;padding:.2rem 0 .2rem 1.3rem;border-left:3px solid var(--rule);
+  font-style:italic;color:var(--soft)}
+ul,ol{margin:0 0 1.1rem;padding-left:1.4rem}
+li{margin:.3rem 0}
+
+/* ---------- figures: one idea, one figure, one place ---------- */
+figure.fig{margin:2.3rem 0;padding:0;break-inside:avoid;page-break-inside:avoid}
+figure.fig svg{width:100%;height:auto;display:block;background:#fff;
+  border:1px solid var(--rule);border-radius:3px;padding:.6rem}
+figure.fig.scene img{width:100%;height:auto;display:block;border-radius:3px;
+  border:1px solid var(--rule)}
+figcaption{font-family:var(--sans);font-size:.78rem;line-height:1.5;color:var(--soft);
+  margin-top:.7rem;padding-left:.2rem;border-left:2px solid var(--saffron);
+  padding-left:.8rem}
+figcaption b{color:var(--ink);font-weight:600}
+figcaption .fignum{display:block;font-size:.66rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--mute);margin-bottom:.2rem}
+figcaption .what{display:block;margin-top:.35rem;color:var(--mute);font-size:.96em}
+
+/* ---------- boxes ---------- */
+.box{font-family:var(--sans);font-size:.87rem;line-height:1.55;margin:1.9rem 0;
+  padding:1.1rem 1.2rem;background:var(--panel);border:1px solid var(--rule);
+  border-top:3px solid var(--indigo);break-inside:avoid}
+.box .tag{display:block;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--indigo);margin-bottom:.45rem}
+.box.trap{border-top-color:var(--crimson)}.box.trap .tag{color:var(--crimson)}
+.box.mp{border-top-color:var(--green)}.box.mp .tag{color:var(--green)}
+.box.arg{border-top-color:var(--gold)}.box.arg .tag{color:var(--gold)}
+.box.def{border-top-color:var(--saffron)}.box.def .tag{color:var(--saffron)}
+.box.card{border-top-color:var(--indigo);background:var(--panel)}
+.box.card .tag{color:var(--indigo)}
+.box.card p{margin:.45rem 0}
+.box.card b{font-family:var(--sans);font-size:.72rem;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--mute)}
+
+.box p:last-child{margin-bottom:0}
+.box ul{margin-bottom:0}
+
+/* ---------- demands, cues, micro-stories ---------- */
+ol.demands{margin:1rem 0 1.2rem;padding-left:1.5rem}
+ol.demands li{margin:.35rem 0}
+.cue{display:block;font-family:var(--sans);font-size:.76rem;color:var(--mute);
+  border-left:2px dotted var(--rule-strong);padding:.25rem 0 .25rem .7rem;margin:.9rem 0}
+.cue::before{content:"▸ ";color:var(--saffron)}
+.box.story{border-top-color:var(--gold)}
+.box.story .tag{color:var(--gold)}
+
+/* ---------- tables ---------- */
+table{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:.8rem;
+  margin:1.8rem 0;break-inside:avoid}
+caption{caption-side:top;text-align:left;font-family:var(--sans);font-size:.72rem;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding-bottom:.5rem}
+th,td{text-align:left;vertical-align:top;padding:.5rem .6rem;border-bottom:1px solid var(--rule)}
+th{font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);
+   border-bottom:1.5px solid var(--soft)}
+tbody tr:nth-child(even){background:rgba(0,0,0,.017)}
+
+/* ---------- the input-processing-output frame ---------- */
+.stage{display:block;font-family:var(--sans);font-size:.64rem;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--mute);border-top:1px solid var(--rule);
+  padding-top:.55rem;margin:2.2rem 0 .9rem}
+.calc{font-family:var(--sans);font-size:.86em;color:var(--soft);
+  background:rgba(51,57,127,.07);padding:.05em .3em;border-radius:2px;
+  white-space:normal}
+table.pillar{font-size:.78rem}
+table.pillar th:nth-child(2){width:24%}
+table.pillar th:nth-child(3){width:14%}
+table.pillar td.ok,table.pillar td.ch{font-size:.68rem;letter-spacing:.06em;
+  text-transform:uppercase;font-weight:600;white-space:nowrap}
+table.pillar td.ok{color:var(--green)}
+table.pillar td.ch{color:var(--crimson)}
+/* comparison grid: six pillars x many Acts, horizontally scrollable */
+.gridwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;
+  border:1px solid var(--rule-strong,#d9d0bd);border-radius:10px}
+.gridwrap table.pillar{margin:0;min-width:920px;font-size:.73rem;border:0}
+.gridwrap table.pillar th{font-size:.62rem;padding:.45rem .5rem}
+.gridwrap table.pillar td{padding:.5rem .5rem;line-height:1.45}
+.gridwrap{position:relative;cursor:grab;scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
+.gridwrap.dragging{cursor:grabbing;user-select:none}
+.gridwrap::-webkit-scrollbar{height:10px}
+.gridwrap::-webkit-scrollbar-thumb{background:var(--rule);border-radius:10px}
+.gridwrap table.pillar th:first-child,.gridwrap table.pillar td:first-child{
+  position:sticky;left:0;z-index:2;background:var(--panel);box-shadow:1px 0 0 var(--rule)}
+.panhint{font-family:var(--sans);font-size:.7rem;line-height:1.5;color:var(--mute);
+  margin:-.6rem 0 1.8rem}
+.panhint::before{content:"\2194 ";font-weight:700}
+/* ---------- the exam hall ---------- */
+ol.drill{counter-reset:q;list-style:none;padding:0;margin:1.2rem 0}
+ol.drill>li{position:relative;padding:.75rem 0 .75rem 2.4rem;border-bottom:1px solid var(--rule);
+  font-size:.92rem;line-height:1.6}
+ol.drill>li::before{counter-increment:q;content:counter(q);position:absolute;left:0;top:.8rem;
+  font-family:var(--sans);font-size:.66rem;font-weight:700;color:var(--saffron);
+  background:var(--panel);border:1px solid var(--rule);border-radius:99px;
+  width:1.6rem;height:1.6rem;display:flex;align-items:center;justify-content:center}
+p.statusline{font-family:var(--sans);font-size:.78rem;line-height:1.55;color:var(--soft);background:var(--panel);border-left:3px solid var(--green);padding:.55rem .8rem;margin:-.2rem 0 1.6rem}
+ol.drill .mk{display:block;font-family:var(--sans);font-size:.72rem;color:var(--mute);
+  margin-top:.3rem}
+
+.gridwrap table.pillar td:first-child{min-width:120px}
+
+
+/* ---------- answer canvas ---------- */
+.answer{margin:2rem 0;border:1px solid var(--rule);background:#fff}
+.answer .q{font-family:var(--sans);font-size:.84rem;padding:.9rem 1.1rem;
+  border-bottom:1px solid var(--rule);background:var(--panel);color:var(--soft)}
+.answer .q b{color:var(--ink)}
+.answer .body{padding:1.1rem 1.2rem;font-size:.97rem}
+.answer .body p{line-height:1.7}
+.marks{font-family:var(--sans);font-size:.72rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--saffron)}
+
+/* ---------- contents page ---------- */
+.title-page{text-align:center;padding:5rem 3rem 4rem;max-width:42rem;margin:0 auto;
+  background:var(--paper);box-shadow:0 1px 24px rgba(0,0,0,.08)}
+.title-page .kicker{font-family:var(--sans);font-size:.7rem;letter-spacing:.3em;
+  text-transform:uppercase;color:var(--saffron)}
+.title-page h1{font-size:2.7rem;margin:1.2rem 0 .4rem;font-weight:600;line-height:1.15}
+.title-page .sub{font-style:italic;color:var(--soft);font-size:1.1rem;margin-bottom:2.4rem}
+.bookpage{display:grid;grid-template-columns:216px minmax(0,1fr);gap:30px;align-items:start}
+.booktoc{position:sticky;top:18px;align-self:start;max-height:82vh;overflow:auto;
+  font-size:.78rem;line-height:1.5;border-right:1px solid var(--rule);padding-right:14px}
+.booktoc h2{font-family:var(--sans);font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--mute);margin:0 0 .6rem}
+.booktoc .grp{margin:.9rem 0 .3rem;font-family:var(--sans);font-size:.58rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--mute);border-top:1px solid var(--rule);padding-top:.5rem}
+.booktoc a{display:block;color:var(--ink-soft);text-decoration:none;padding:.22rem 0}
+.booktoc a:hover{color:var(--ink);text-decoration:underline}
+.booktoc a b{font-family:var(--sans);font-size:.62rem;color:var(--mute);margin-right:.4rem}
+.bookbody{min-width:0}
+@media (max-width:920px){.bookpage{grid-template-columns:1fr}.booktoc{position:static;max-height:none;
+  border-right:0;padding-right:0;border-bottom:1px solid var(--rule);padding-bottom:12px}}
+.toc{text-align:left;margin-top:2.4rem;border-top:1px solid var(--rule);padding-top:1.6rem}
+.toc h2{font-family:var(--sans);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--mute);margin:0 0 1rem}
+.toc ol{list-style:none;padding:0;margin:0}
+.toc li{display:flex;gap:.8rem;align-items:baseline;padding:.55rem 0;
+  border-bottom:1px dotted var(--rule);font-size:.95rem}
+.toc li .num{font-family:var(--sans);font-size:.72rem;color:var(--mute);min-width:1.4rem}
+.toc li .t{flex:1}
+.toc li .state{font-family:var(--sans);font-size:.64rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--mute)}
+.toc li.ready .state{color:var(--green)}
+.toc li.pending .t{color:var(--mute)}
+.foot{font-family:var(--sans);font-size:.76rem;color:var(--mute);margin-top:3rem;
+  border-top:1px solid var(--rule);padding-top:1rem}
+
+/* ---------- screen-only furniture ---------- */
+.booknav{position:fixed;left:0;right:0;bottom:0;background:rgba(20,22,27,.94);
+  font-family:var(--sans);font-size:.76rem;padding:.55rem 1rem;display:flex;
+  gap:1.2rem;justify-content:center;color:#cfc9bd;z-index:9}
+.booknav a{color:#f0ece2;border:0}
+.booknav .sep{color:#6d7480}
+@media (max-width:720px){
+  html{font-size:17px}
+  .page{padding:2.4rem 1.2rem 5rem}
+  .chapopen h1{font-size:1.9rem}
+  .booknav{gap:.7rem;font-size:.68rem}
+}
+/* ---------- print: the actual book ---------- */
+@page{size:A4;margin:20mm 18mm 18mm}
+@media print{
+  html{font-size:11.2pt}
+  body{background:#fff}
+  .page{box-shadow:none;max-width:none;padding:0;margin:0;background:#fff}
+  .booknav{display:none}
+  a{color:var(--ink);border:0}
+  h2{break-after:avoid;page-break-after:avoid}
+  figure.fig,table,.box,.answer{break-inside:avoid;page-break-inside:avoid}
+  .chapopen{break-after:page;page-break-after:avoid}
+  .runhead{position:running(head);border:0}
+}
+</style>
+</head>
+<body>
+<div class="page"><div class="bookpage"><nav class="booktoc"><h2>On this page</h2><div class="grp">Part 0 · The map</div><a href="#s4-0"><b>4.0</b>The map</a><div class="grp">Part 1 · The text</div><a href="#s4-1"><b>4.1</b>The text</a><div class="grp">Part 1 · The text</div><a href="#s4-2"><b>4.2</b>Where the words came from</a><div class="grp">Part 2 · The identity</div><a href="#s4-3"><b>4.3</b>The six words</a><div class="grp">Part 2 · The identity</div><a href="#s4-4"><b>4.4</b>The four promises</a><div class="grp">Part 3 · The doctrine</div><a href="#s4-5"><b>4.5</b>Is it law?</a><div class="grp">Part 3 · The doctrine</div><a href="#s4-6"><b>4.6</b>The one amendment</a><div class="grp">Part 3 · The doctrine</div><a href="#s4-7"><b>4.7</b>The Hindi Preamble</a><div class="grp">Part 4 · The examination</div><a href="#s4-8"><b>4.8</b>The examination</a><div class="grp">Part 5 · Madhya Pradesh and the present</div><a href="#s4-9"><b>4.9</b>Madhya Pradesh</a><div class="grp">Part 5 · Madhya Pradesh and the present</div><a href="#s4-10"><b>4.10</b>Current affairs</a><div class="grp">Part 5 · Madhya Pradesh and the present</div><a href="#s4-11"><b>4.11</b>The ledger</a></nav><div class="bookbody"><div class="runhead"><span>The Constitution and How It Was Made</span><span>Chapter 4</span></div><div class="chapopen" data-chapter="4">
+<span class="chapno">Chapter 4</span>
+<h1>The Preamble</h1>
+<p class="dek">Eleven lines that name the author of the Constitution, describe the state it creates,
+list what that state is for, and carry a date. They have been amended once, upheld once, and
+argued over for fifty years.</p>
+<div class="settles"><b>What this chapter settles.</b> What the Preamble does and what it cannot do;
+where every phrase came from; what each of the six words of the identity means and does not mean;
+the doctrine from Berubari to the judgment of 25 November 2024; the one amendment ever made to it;
+the Hindi text under Article 394A; ten prelims items with their traps; a model Mains answer; and
+eight Madhya Pradesh items. Facts beyond the shelf carry a ‡, as always.</div>
+</div>
+
+<h2 id="s4-0" data-num="4.0" data-nav="The map" data-group="Part 0 · The map"><span class="n">4.0</span>The map: five jobs, eleven lines</h2>
+
+<p>The Preamble is the shortest part of the Constitution and the most quoted. It performs five
+jobs, and every question ever asked about it is a question about one of those five.</p>
+
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 286" data-layout="flow" role="img" aria-label="Five boxes run left to right: the Preamble names the people as author, describes the state in six words, states four objectives, fixes the date of adoption, and guides the interpretation of the rest of the text."><defs><marker id="ar-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="286" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Five jobs of eleven lines</text><rect x="60.0" y="88.0" width="151.2" height="62.0" rx="8" fill="#ececf7" stroke="#3b3b98" stroke-width="1.2"/>
+<text x="72.0" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">We, the People</text>
+<line x1="211.2" y1="119.0" x2="233.2" y2="119.0" stroke="#6b6558" stroke-width="1.5" marker-end="url(#ar-1)"/>
+<rect x="237.2" y="88.0" width="151.2" height="62.0" rx="8" fill="#fdf0e6" stroke="#c2410c" stroke-width="1.2"/>
+<text x="249.2" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Six words</text>
+<line x1="388.4" y1="119.0" x2="410.4" y2="119.0" stroke="#6b6558" stroke-width="1.5" marker-end="url(#ar-1)"/>
+<rect x="414.4" y="88.0" width="151.2" height="62.0" rx="8" fill="#e6f2ec" stroke="#14684f" stroke-width="1.2"/>
+<text x="426.4" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Four promises</text>
+<line x1="565.6" y1="119.0" x2="587.6" y2="119.0" stroke="#6b6558" stroke-width="1.5" marker-end="url(#ar-1)"/>
+<rect x="591.6" y="88.0" width="151.2" height="62.0" rx="8" fill="#f7f0dc" stroke="#8a6d1f" stroke-width="1.2"/>
+<text x="603.6" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">One date</text>
+<line x1="742.8" y1="119.0" x2="764.8" y2="119.0" stroke="#6b6558" stroke-width="1.5" marker-end="url(#ar-1)"/>
+<rect x="768.8" y="88.0" width="151.2" height="62.0" rx="8" fill="#fbeaec" stroke="#a51d2d" stroke-width="1.2"/>
+<text x="780.8" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">A rule of reading</text>
+<rect x="28" y="184" width="924" height="66" rx="7" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1"/>
+<rect x="28" y="184" width="4" height="66" fill="#8a6d1f"/>
+<text x="46.0" y="204.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT THIS SHOWS</text>
+<text x="46.0" y="226.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Each box is a separate function, and each has its own law. The first three are read by courts, the fourth is read by</text>
+<text x="46.0" y="244.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">historians, and the fifth is the one the basic structure doctrine was built on.</text></svg><figcaption><span class="fignum">Figure 1.1</span><b>What the Preamble does, in five moves</b>. Authority, description, purpose, date, interpretation. Every question on the Preamble is a question about one of the five.</figcaption></figure>
+
+<p><b>It names the author.</b> "We, the People of India" is not a flourish. It is the answer to the
+question of where the Constitution gets its authority, and it is the reason the Preamble cannot be
+read as a grant from Parliament or from the Crown.</p>
+
+<p><b>It describes the state.</b> Sovereign, socialist, secular, democratic, republic, and
+integrity. Six words in all, and every one of them is a claim that a court can be asked to enforce
+against a government.</p>
+
+<p><b>It states the objectives.</b> Justice, liberty, equality and fraternity, each with its own
+list. These are the four promises against which the rest of the text is read.</p>
+
+<p><b>It fixes the date.</b> The twenty-sixth day of November, 1949, in the Constituent Assembly.
+That date is the adoption; the commencement is 26 January 1950, under Article 394.</p>
+
+<p><b>It guides interpretation.</b> Since 1973 the Preamble has been part of the Constitution, and
+since 1980 it has been treated as evidence of the basic structure that Parliament may not
+destroy.</p>
+
+<p>Read the five jobs in that order and the doctrine becomes obvious rather than arbitrary. A
+document that names the people as its author, and then binds the state to four promises, is a
+document whose opening lines a court will use when the operative clauses are ambiguous. The
+argument of this chapter is that the Preamble is <b>the Constitution's statement of purpose</b>,
+and that the two things it cannot do, confer power and create a right, follow from what it is
+rather than from any defect in it.</p>
+
+<h2 id="s4-1" data-num="4.1" data-nav="The text" data-group="Part 1 · The text"><span class="n">4.1</span>The text, clause by clause</h2>
+
+<p>Here is the Preamble as it stands, with the three insertions of 1976 in capitals and the rest
+exactly as adopted.</p>
+
+<div class="box"><span class="tag">The Preamble · as amended by the 42nd Amendment, 1976</span>
+<p>WE, THE PEOPLE OF INDIA, having solemnly resolved to constitute India into a SOVEREIGN
+SOCIALIST SECULAR DEMOCRATIC REPUBLIC and to secure to all its citizens:</p>
+<p>JUSTICE, social, economic and political;</p>
+<p>LIBERTY of thought, expression, belief, faith and worship;</p>
+<p>EQUALITY of status and of opportunity; and to promote among them all</p>
+<p>FRATERNITY assuring the dignity of the individual and the unity and integrity of the
+Nation;</p>
+<p>IN OUR CONSTITUENT ASSEMBLY this twenty-sixth day of November, 1949, do HEREBY ADOPT, ENACT AND
+GIVE TO OURSELVES THIS CONSTITUTION.</p>
+</div>
+
+<figure class="fig"><svg data-kind="plate" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 562" data-layout="ch04_text" role="img" aria-label="The Preamble is set in five blocks on the left, and each block is matched on the right with the function it performs: naming the author, describing the state, stating objectives, dating the document and enacting it."><defs><marker id="ar-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="562" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The Preamble, clause by clause</text><text x="54.0" y="72.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#6b6558" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">THE TEXT</text>
+<text x="560.0" y="72.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#6b6558" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT IT DOES</text>
+<line x1="50.0" y1="132.0" x2="940.0" y2="132.0" stroke="#d9d0bd" stroke-width="1.0"/>
+<text x="54.0" y="104.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.0" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WE, THE PEOPLE OF INDIA</text>
+<text x="560.0" y="104.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#3b3b98" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">the author, and the source of authority</text>
+<line x1="50.0" y1="206.0" x2="940.0" y2="206.0" stroke="#d9d0bd" stroke-width="1.0"/>
+<text x="54.0" y="178.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.0" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">having solemnly resolved to constitute India into a SOVEREIGN</text>
+<text x="54.0" y="194.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.0" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">SOCIALIST SECULAR DEMOCRATIC REPUBLIC</text>
+<text x="560.0" y="178.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#c2410c" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">the description of the state</text>
+<line x1="50.0" y1="280.0" x2="940.0" y2="280.0" stroke="#d9d0bd" stroke-width="1.0"/>
+<text x="54.0" y="252.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.0" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">to secure to all its citizens JUSTICE, LIBERTY, EQUALITY,</text>
+<text x="54.0" y="268.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.0" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">FRATERNITY</text>
+<text x="560.0" y="252.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#14684f" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">the four objectives, each with its own list</text>
+<line x1="50.0" y1="354.0" x2="940.0" y2="354.0" stroke="#d9d0bd" stroke-width="1.0"/>
+<text x="54.0" y="326.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.0" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">IN OUR CONSTITUENT ASSEMBLY this twenty-sixth day of November,</text>
+<text x="54.0" y="342.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.0" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1949</text>
+<text x="560.0" y="326.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#8a6d1f" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">the body, and the date of adoption</text>
+<line x1="50.0" y1="428.0" x2="940.0" y2="428.0" stroke="#d9d0bd" stroke-width="1.0"/>
+<text x="54.0" y="400.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.0" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">do HEREBY ADOPT, ENACT AND GIVE TO OURSELVES THIS CONSTITUTION</text>
+<text x="560.0" y="400.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#a51d2d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">the act, and the sovereignty inside it</text>
+<line x1="50.0" y1="460.0" x2="190.0" y2="460.0" stroke="#6b6558" stroke-width="1.4" marker-end="url(#ar-2)"/>
+<text x="200.0" y="464.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">read down the right column: each line has a job</text>
+<rect x="28" y="460" width="924" height="66" rx="7" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1"/>
+<rect x="28" y="460" width="4" height="66" fill="#8a6d1f"/>
+<text x="46.0" y="480.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT THIS SHOWS</text>
+<text x="46.0" y="502.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The left column is the text as amended in 1976. The right column is the reading a court gives it. The prose of the</text>
+<text x="46.0" y="520.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Preamble is deliberately one sentence: the people resolve, and then secure, and then enact.</text></svg><figcaption><span class="fignum">Figure 1.2</span><b>Eleven lines, five jobs</b>. One sentence, five functions. The republic is the means; the four promises are the end.</figcaption></figure>
+
+<p>Six things in that text are worth noticing before any case is cited.</p>
+
+<p><b>One, the order of the first sentence.</b> The people resolve <i>to constitute</i> India into
+a republic, and then <i>to secure</i> four things to all its citizens. The republic is the means;
+the four things are the end. An interpretation that protects the form of the state and defeats the
+purposes in the second half has read the sentence backwards.</p>
+
+<p><b>Two, "all its citizens".</b> The promises are owed to citizens, not to persons. That is why
+the rights chapter, not the Preamble, is where a foreigner's claim is decided: Article 14 and
+Article 21 speak of persons, and Article 15 and Article 19 of citizens. The Preamble's word is the
+clue.</p>
+
+<p><b>Three, the four nouns are paired with lists.</b> Justice is qualified three ways, social,
+economic and political. Liberty is qualified by four objects, thought, expression, belief, faith
+and worship. Equality is qualified twice, status and opportunity. Fraternity has a purpose, the
+dignity of the individual and the unity and integrity of the Nation. A preamble that lists
+qualifiers is a preamble that expects to be applied.</p>
+
+<p><b>Four, "dignity of the individual" comes before unity.</b> The order is not accidental. The
+individual's dignity is the object, and national unity is what fraternity is meant to assure, not
+the other way round. Every judgment that has read dignity into Article 21, from <i>Maneka
+Gandhi</i> in 1978 to <i>Puttaswamy</i> in 2017, has leaned on this clause.<sup>‡</sup></p>
+
+<p><b>Five, "give to ourselves".</b> This is the sovereignty clause in miniature. A people that
+gives itself a constitution is not a people that has had one given to it, and the phrase is the
+textual rebuttal of the argument that Indian sovereignty was transferred by the Indian
+Independence Act 1947.</p>
+
+<p><b>Six, the date.</b> The Preamble bears 26 November 1949, the date of adoption. It does not
+bear 26 January 1950, the date of commencement. The Constitution is dated from the day the people's
+representatives adopted it, and that is the date the republic celebrates on Constitution Day.</p>
+
+<div class="box trap"><span class="tag">A trap inside the text</span>
+<p>The Preamble was not adopted on 26 November 1949. The Assembly took it up on <b>17 October
+1949</b>, when the President put the question "that the Preamble stand part of the Constitution",
+and the motion was carried after the debate on the words "In the name of God" was defeated. The
+date in the text is the date of the Constitution's adoption, not of the Preamble's own passage.
+Most textbooks conflate the two, and a question that asks when the Preamble was adopted is testing
+exactly that.</p>
+</div>
+
+<h2 id="s4-2" data-num="4.2" data-nav="Where the words came from" data-group="Part 1 · The text"><span class="n">4.2</span>Where the words came from</h2>
+
+<p>The Preamble was not drafted from nothing, and it was not copied from one place. It is the
+<b>Objectives Resolution</b> turned into a legal sentence and fitted with phrases the Assembly's
+members had learned from four other constitutions.</p>
+
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 608" data-layout="tree" role="img" aria-label="A root box for the Preamble branches into five sources, India with the Objectives Resolution, the United States with We the People, France with liberty and equality, Russia with the threefold justice, and Ireland with the directive principles."><defs><marker id="ar-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="608" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">One sentence assembled from five traditions</text><rect x="44.0" y="82.0" width="206.0" height="62.0" rx="8" fill="#ececf7" stroke="#3b3b98" stroke-width="1.4"/>
+<text x="58.0" y="107.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The Preamble</text>
+<line x1="250.0" y1="109.0" x2="284.0" y2="109.0" stroke="#3b3b98" stroke-width="1.5"/>
+<line x1="284.0" y1="109.0" x2="284.0" y2="426.0" stroke="#3b3b98" stroke-width="1.5"/>
+<line x1="284.0" y1="110.0" x2="310.0" y2="110.0" stroke="#c2410c" stroke-width="1.4" marker-end="url(#ar-3)"/>
+<rect x="310.0" y="88.0" width="288.0" height="50.0" rx="7" fill="#fdf0e6" stroke="#c2410c" stroke-width="1.1"/>
+<text x="324.0" y="112.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">India, 1946 to 1947</text>
+<line x1="600.0" y1="112.0" x2="632.0" y2="132.0" stroke="#d9d0bd" stroke-width="1.1" marker-end="url(#ar-3)"/>
+<circle cx="636" cy="132" r="3" fill="#c2410c"/>
+<text x="648.0" y="136.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">the Objectives Resolution</text>
+<line x1="600.0" y1="112.0" x2="632.0" y2="158.0" stroke="#d9d0bd" stroke-width="1.1" marker-end="url(#ar-3)"/>
+<circle cx="636" cy="158" r="3" fill="#c2410c"/>
+<text x="648.0" y="162.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">give to ourselves</text>
+<line x1="284.0" y1="208.0" x2="310.0" y2="208.0" stroke="#3b3b98" stroke-width="1.4" marker-end="url(#ar-3)"/>
+<rect x="310.0" y="186.0" width="288.0" height="50.0" rx="7" fill="#ececf7" stroke="#3b3b98" stroke-width="1.1"/>
+<text x="324.0" y="210.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">United States, 1787</text>
+<line x1="600.0" y1="210.0" x2="632.0" y2="230.0" stroke="#d9d0bd" stroke-width="1.1" marker-end="url(#ar-3)"/>
+<circle cx="636" cy="230" r="3" fill="#3b3b98"/>
+<text x="648.0" y="234.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">We, the People</text>
+<line x1="284.0" y1="280.0" x2="310.0" y2="280.0" stroke="#a51d2d" stroke-width="1.4" marker-end="url(#ar-3)"/>
+<rect x="310.0" y="258.0" width="288.0" height="50.0" rx="7" fill="#fbeaec" stroke="#a51d2d" stroke-width="1.1"/>
+<text x="324.0" y="282.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">France, 1789</text>
+<line x1="600.0" y1="282.0" x2="632.0" y2="302.0" stroke="#d9d0bd" stroke-width="1.1" marker-end="url(#ar-3)"/>
+<circle cx="636" cy="302" r="3" fill="#a51d2d"/>
+<text x="648.0" y="306.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">liberty, equality, fraternity</text>
+<line x1="284.0" y1="352.0" x2="310.0" y2="352.0" stroke="#8a6d1f" stroke-width="1.4" marker-end="url(#ar-3)"/>
+<rect x="310.0" y="330.0" width="288.0" height="50.0" rx="7" fill="#f7f0dc" stroke="#8a6d1f" stroke-width="1.1"/>
+<text x="324.0" y="354.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Russia, 1917</text>
+<line x1="600.0" y1="354.0" x2="632.0" y2="374.0" stroke="#d9d0bd" stroke-width="1.1" marker-end="url(#ar-3)"/>
+<circle cx="636" cy="374" r="3" fill="#8a6d1f"/>
+<text x="648.0" y="378.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">justice, social and economic</text>
+<line x1="284.0" y1="424.0" x2="310.0" y2="424.0" stroke="#14684f" stroke-width="1.4" marker-end="url(#ar-3)"/>
+<rect x="310.0" y="402.0" width="288.0" height="50.0" rx="7" fill="#e6f2ec" stroke="#14684f" stroke-width="1.1"/>
+<text x="324.0" y="426.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Ireland, 1937</text>
+<line x1="600.0" y1="426.0" x2="632.0" y2="446.0" stroke="#d9d0bd" stroke-width="1.1" marker-end="url(#ar-3)"/>
+<circle cx="636" cy="446" r="3" fill="#14684f"/>
+<text x="648.0" y="450.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">directive principles, Part IV</text>
+<rect x="28" y="488" width="924" height="84" rx="7" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1"/>
+<rect x="28" y="488" width="4" height="84" fill="#8a6d1f"/>
+<text x="46.0" y="508.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT THIS SHOWS</text>
+<text x="46.0" y="530.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The Indian contribution is the structure: a resolution moved in December 1946 and adopted in January 1947, compressed</text>
+<text x="46.0" y="548.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">into one legal sentence. The borrowed parts are phrases and a doctrine, not a plan. That is why the Preamble reads as</text>
+<text x="46.0" y="566.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">one voice.</text></svg><figcaption><span class="fignum">Figure 1.3</span><b>Where every phrase came from</b>. The Objectives Resolution supplies the plan, America the author, France the three slogans, Russia the order of justice, Ireland the delivery mechanism.</figcaption></figure>
+
+<p><b>The Indian source.</b> Jawaharlal Nehru moved the Objectives Resolution on <b>13 December
+1946</b>, and the Assembly adopted it on <b>22 January 1947</b>. Its clauses declared that the
+Constituent Assembly was resolved to proclaim India as an independent sovereign republic, to
+secure justice, liberty, equality and fraternity, and to safeguard the rights of minorities. Those
+are the four nouns and the six words, in draft. Ambedkar's Preamble is the Resolution compressed
+into a single sentence of legal prose.</p>
+
+<p><b>The American phrase.</b> "We, the People" comes from the Constitution of the United States,
+1787. The borrowing matters because it carries a doctrine: in American law the Preamble is not a
+source of power either, and the Indian courts read Berubari with that precedent in view.</p>
+
+<p><b>The French promises.</b> Liberty, equality and fraternity are the slogan of the French
+Revolution, and the Assembly used all three, adding justice and giving each a list.</p>
+
+<p><b>The Russian ordering.</b> The threefold division of justice into social, economic and
+political follows the declaration of the Russian Revolution of 1917, which is why the phrase reads
+in that order rather than the reverse.</p>
+
+<p><b>The Irish instrument.</b> The directive principles are the Irish contribution, and although
+they sit in Part IV rather than in the Preamble, they are the machinery by which the Preamble's
+promises are meant to be kept. A chapter on the Preamble that ignores Part IV is describing a
+promise with no delivery system.</p>
+
+<p><b>What was refused.</b> Two words were moved and lost. "Socialist" and "secular" were proposed
+in 1948 and refused, and "In the name of God" was negatived on 17 October 1949 by 68 votes to 41.
+The Preamble of 1950 therefore read "sovereign democratic republic", and the two words that
+describe India today were not in it. That fact is the hinge of section 4.6.</p>
+
+<h2 id="s4-3" data-num="4.3" data-nav="The six words" data-group="Part 2 · The identity"><span class="n">4.3</span>The six words of the identity</h2>
+
+<p>Each word in the description of the state is a promise with a boundary. This is the table to
+learn, because a prelims item on any of the six is a question about the boundary.</p>
+
+<figure class="fig"><svg data-kind="plate" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 514" data-layout="ch04_six" role="img" aria-label="A six row board gives each word in the description of the state, what it means, and the reading it does not support, from sovereign to integrity."><defs><marker id="ar-4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="514" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The six words, and the boundary of each</text><text x="54.0" y="72.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#6b6558" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">THE WORD</text>
+<text x="300.0" y="72.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#6b6558" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT IT MEANS</text>
+<text x="690.0" y="72.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#6b6558" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT IT DOES NOT MEAN</text>
+<line x1="50.0" y1="124.0" x2="940.0" y2="124.0" stroke="#d9d0bd" stroke-width="1.0"/>
+<text x="54.0" y="110.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.0" fill="#3b3b98" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Sovereign</text>
+<text x="300.0" y="100.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">no external authority; can cede territory by amendment</text>
+<text x="690.0" y="100.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">not a licence to ignore treaties</text>
+<line x1="50.0" y1="176.0" x2="940.0" y2="176.0" stroke="#d9d0bd" stroke-width="1.0"/>
+<text x="54.0" y="162.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.0" fill="#a51d2d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Socialist</text>
+<text x="300.0" y="152.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">a welfare state; removal of exploitation</text>
+<text x="690.0" y="152.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">not nationalisation or a command</text>
+<text x="690.0" y="167.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">economy</text>
+<line x1="50.0" y1="228.0" x2="940.0" y2="228.0" stroke="#d9d0bd" stroke-width="1.0"/>
+<text x="54.0" y="214.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.0" fill="#14684f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Secular</text>
+<text x="300.0" y="204.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">equal respect; the state has no religion</text>
+<text x="690.0" y="204.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">not a wall between state and religion</text>
+<line x1="50.0" y1="280.0" x2="940.0" y2="280.0" stroke="#d9d0bd" stroke-width="1.0"/>
+<text x="54.0" y="266.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.0" fill="#c2410c" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Democratic</text>
+<text x="300.0" y="256.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">adult suffrage, and social and economic democracy</text>
+<text x="690.0" y="256.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">not elections alone</text>
+<line x1="50.0" y1="332.0" x2="940.0" y2="332.0" stroke="#d9d0bd" stroke-width="1.0"/>
+<text x="54.0" y="318.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.0" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Republic</text>
+<text x="300.0" y="308.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">an elected head of state, for a fixed term</text>
+<text x="690.0" y="308.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">not a hereditary crown</text>
+<line x1="50.0" y1="384.0" x2="940.0" y2="384.0" stroke="#d9d0bd" stroke-width="1.0"/>
+<text x="54.0" y="370.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.0" fill="#3b3b98" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Integrity</text>
+<text x="300.0" y="360.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">not being dismembered</text>
+<text x="690.0" y="360.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">not a freeze on state boundaries</text>
+<line x1="50.0" y1="414.0" x2="180.0" y2="414.0" stroke="#6b6558" stroke-width="1.4" marker-end="url(#ar-4)"/>
+<text x="190.0" y="418.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">every word is a promise with a boundary</text>
+<rect x="28" y="412" width="924" height="66" rx="7" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1"/>
+<rect x="28" y="412" width="4" height="66" fill="#8a6d1f"/>
+<text x="46.0" y="432.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT THIS SHOWS</text>
+<text x="46.0" y="454.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The third column is the examinable one. "Socialist" is a welfare state and not nationalisation, "secular" is equal</text>
+<text x="46.0" y="472.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">respect and not separation, and "integrity" constrains the purpose of redrawing boundaries and does not freeze them.</text></svg><figcaption><span class="fignum">Figure 1.4</span><b>Six words, six boundaries</b>. Each word carries a meaning and a limit. The limits are what the courts have actually decided.</figcaption></figure>
+
+<p><b>Sovereign.</b> India is not subject to any external authority. It can acquire territory, and
+it can cede territory, but cession requires a constitutional amendment, which is why the Berubari
+transfer needed the <b>Ninth Amendment in 1960</b>. Membership of the Commonwealth from 1949 does
+not qualify sovereignty, because the Crown is not the head of the Indian state.</p>
+
+<p><b>Socialist.</b> The word entered in 1976. It does not mean nationalisation, and it does not
+mean a command economy. In the judgment of <b>25 November 2024</b> the Supreme Court read it as a
+commitment to a welfare state and to the removal of exploitation, and held expressly that it does
+not restrict private entrepreneurship or the right to trade under Article 19(1)(g).<sup>‡</sup>
+The operative content of Indian socialism is in Articles 38, 39, 41 to 43 and 46, and the argument
+about Article 39(b) decided in November 2024 is its most recent chapter.</p>
+
+<p><b>Secular.</b> Also inserted in 1976, and also narrower than it sounds. Indian secularism is
+not the separation of church and state in the French sense, and not the wall of the American
+first amendment. It is equal respect for all religions, with the state having no religion of its
+own, and it is a basic structure under <i>S. R. Bommai</i> in 1994. Articles 25 to 30 are its
+operative clauses, and Article 44, the uniform civil code, sits inside the same scheme rather than
+outside it.</p>
+
+<p><b>Democratic.</b> The word has three layers in Indian usage. Political democracy is adult
+suffrage and free elections under Article 326. Social democracy is the abolition of inherited
+hierarchy, which is why Article 17 sits in the same Constitution as Article 326. Economic
+democracy is the direction of Part IV. A question that asks whether India is a democracy and
+expects only the first layer is a question set by someone who has not read the Preamble's second
+half.</p>
+
+<p><b>Republic.</b> The head of state is elected, not hereditary, and holds office for a fixed
+term. Articles 52 to 54 give the office, Articles 55 and 56 the election and the term, and Article
+58 the qualifications. The word distinguishes India from the British and Canadian model, which the
+Constitution copies in every other respect, and it is the single largest departure from the
+Westminster inheritance.</p>
+
+<p><b>Integrity.</b> The 1976 amendment added the word to "unity", so the Preamble now reads "unity
+and integrity of the Nation". Unity is about holding together; integrity is about not being
+dismembered. Article 1 declares India a Union of States, Article 3 permits redrawing the states,
+and the pair of words explains why a reorganisation that weakens the whole is a constitutional
+problem even when Parliament has the power.</p>
+
+<h2 id="s4-4" data-num="4.4" data-nav="The four promises" data-group="Part 2 · The identity"><span class="n">4.4</span>The four promises, and why they are in that order</h2>
+
+<p>Justice, liberty, equality, fraternity. Most answers treat the four as a list to be recited.
+They are a chain, and the chain is the argument.</p>
+
+<figure class="fig"><svg data-kind="plate" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 417" data-layout="cascade" role="img" aria-label="Four staged cards run left to right: justice, which makes liberty usable; liberty, which makes equality meaningful; equality, which produces fraternity; and fraternity, which assures dignity before unity."><defs><marker id="ar-5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="417" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Four promises, in the order that makes them work</text><rect x="26.0" y="96.0" width="218.5" height="201.0" rx="8" fill="#ececf7" stroke="#3b3b98" stroke-width="1.3"/>
+<text x="38.0" y="120.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#3b3b98" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1</text>
+<text x="38.0" y="142.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Justice</text>
+<text x="38.0" y="192.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Free and equal access to</text>
+<text x="38.0" y="207.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">courts, and to the conditions</text>
+<text x="38.0" y="223.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">of a decent life. Article 32</text>
+<text x="38.0" y="238.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">is the machinery, and Ambedkar</text>
+<text x="38.0" y="254.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">called it the heart of the</text>
+<text x="38.0" y="269.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Constitution.</text>
+<line x1="247.5" y1="196.5" x2="259.5" y2="196.5" stroke="#a51d2d" stroke-width="1.8" marker-end="url(#ar-5)"/>
+<rect x="262.5" y="96.0" width="218.5" height="201.0" rx="8" fill="#fdf0e6" stroke="#c2410c" stroke-width="1.3"/>
+<text x="274.5" y="120.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#c2410c" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">2</text>
+<text x="274.5" y="142.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Liberty</text>
+<text x="274.5" y="192.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Thought, expression, belief,</text>
+<text x="274.5" y="207.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">faith and worship. Four</text>
+<text x="274.5" y="223.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">objects, in that order,</text>
+<text x="274.5" y="238.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">protected by Articles 19 and</text>
+<text x="274.5" y="254.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">25 and bounded by reasonable</text>
+<text x="274.5" y="269.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">restriction.</text>
+<line x1="484.0" y1="196.5" x2="496.0" y2="196.5" stroke="#a51d2d" stroke-width="1.8" marker-end="url(#ar-5)"/>
+<rect x="499.0" y="96.0" width="218.5" height="201.0" rx="8" fill="#e6f2ec" stroke="#14684f" stroke-width="1.3"/>
+<text x="511.0" y="120.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#14684f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">3</text>
+<text x="511.0" y="142.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Equality</text>
+<text x="511.0" y="192.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Of status and of opportunity.</text>
+<text x="511.0" y="207.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The words are those of</text>
+<text x="511.0" y="223.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Articles 15 and 16, which is</text>
+<text x="511.0" y="238.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">why special provision for</text>
+<text x="511.0" y="254.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">backward classes does not</text>
+<text x="511.0" y="269.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">contradict it.</text>
+<line x1="720.5" y1="196.5" x2="732.5" y2="196.5" stroke="#a51d2d" stroke-width="1.8" marker-end="url(#ar-5)"/>
+<rect x="735.5" y="96.0" width="218.5" height="201.0" rx="8" fill="#fbeaec" stroke="#a51d2d" stroke-width="1.3"/>
+<text x="747.5" y="120.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#a51d2d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">4</text>
+<text x="747.5" y="142.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Fraternity</text>
+<text x="747.5" y="192.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Dignity of the individual</text>
+<text x="747.5" y="207.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">first, unity and integrity of</text>
+<text x="747.5" y="223.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">the Nation second. The order</text>
+<text x="747.5" y="238.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">is the argument, and it is the</text>
+<text x="747.5" y="254.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">clause dignity is read from.</text>
+<rect x="28" y="315" width="924" height="66" rx="7" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1"/>
+<rect x="28" y="315" width="4" height="66" fill="#8a6d1f"/>
+<text x="46.0" y="335.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT THIS SHOWS</text>
+<text x="46.0" y="357.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Read as a list, the four are recited. Read as a chain, they explain why Part III and Part IV are not rivals: the</text>
+<text x="46.0" y="375.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">rights are the machinery of the first three promises, and the directives are the machinery of the fourth.</text></svg><figcaption><span class="fignum">Figure 1.5</span><b>Why justice comes before liberty</b>. Each promise makes the next possible. Fraternity is the outcome, and dignity is named before unity inside it.</figcaption></figure>
+
+<p><b>Justice comes first because it is the condition of the other three.</b> A person without
+access to justice cannot use liberty, cannot claim equality and cannot practise fraternity. This
+is why Article 32, the right to move the Supreme Court for enforcement of fundamental rights, was
+called by Ambedkar the heart and soul of the Constitution: it is the machinery that makes the
+first promise real.</p>
+
+<p><b>Liberty comes second because it is what justice protects.</b> The four objects, thought,
+expression, belief and worship, map onto Articles 19 and 25. The order matters: freedom of
+expression is listed before freedom of religion, and both are bounded by the same word,
+reasonable restriction.</p>
+
+<p><b>Equality comes third because liberty without it is a privilege.</b> The Preamble qualifies
+equality as status and opportunity, which is the exact language of Articles 15 and 16, and it is
+why the Assembly could write both "equality of status" and special provision for backward classes
+without contradiction.</p>
+
+<p><b>Fraternity comes last because it is the outcome.</b> It has two objects, the dignity of the
+individual and the unity and integrity of the Nation, and the first is prior to the second. A
+constitutional argument that sacrifices dignity for unity has reversed the clause, and the
+Supreme Court has said so in the privacy and dignity line of cases.</p>
+
+<div class="box arg"><span class="tag">The one sentence that earns the mark</span>
+<p>The Preamble is not a list of four ideals but a sequence: justice makes liberty usable,
+liberty makes equality meaningful, and equality practised across a society produces fraternity.
+Read as a sequence, Part III and Part IV stop competing and become two halves of one argument.</p>
+</div>
+
+<h2 id="s4-5" data-num="4.5" data-nav="Is it law?" data-group="Part 3 · The doctrine"><span class="n">4.5</span>Is it law? The doctrine from 1960 to 1995</h2>
+
+<p>Three questions are asked about the Preamble's legal status, and they have different answers.
+It is part of the Constitution. It is not a source of power. It is not enforceable by itself. An
+answer that gives one answer to all three is wrong.</p>
+
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 658" data-layout="ladder" role="img" aria-label="Five judgments climb a staircase: Berubari in 1960 held the Preamble outside the Constitution, Kesavananda in 1973 brought it inside and made it amendable, Minerva Mills in 1980 read rights and directives together, Bommai in 1994 found secularism in it, and LIC in 1995 called it integral but not enforceable."><defs><marker id="ar-6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="658" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">From "not part of it" to "integral to it", in thirty five years</text><rect x="54.0" y="88.0" width="826.0" height="70.0" rx="8" fill="#fbeaec" stroke="#a51d2d" stroke-width="1.2"/>
+<text x="72.0" y="118.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#a51d2d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1960</text>
+<text x="136.0" y="118.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.2" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Berubari</text>
+<text x="136.0" y="140.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">not part of the Constitution; no power, no prohibition</text>
+<line x1="84.0" y1="158.0" x2="98.0" y2="180.0" stroke="#6b6558" stroke-width="1.2" marker-end="url(#ar-6)"/>
+<rect x="68.0" y="180.0" width="826.0" height="70.0" rx="8" fill="#fdf0e6" stroke="#c2410c" stroke-width="1.2"/>
+<text x="86.0" y="210.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#c2410c" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1973</text>
+<text x="150.0" y="210.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.2" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Kesavananda</text>
+<text x="150.0" y="232.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">part of it; amendable within the basic structure</text>
+<line x1="98.0" y1="250.0" x2="112.0" y2="272.0" stroke="#6b6558" stroke-width="1.2" marker-end="url(#ar-6)"/>
+<rect x="82.0" y="272.0" width="826.0" height="70.0" rx="8" fill="#f7f0dc" stroke="#8a6d1f" stroke-width="1.2"/>
+<text x="100.0" y="302.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1980</text>
+<text x="164.0" y="302.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.2" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Minerva Mills</text>
+<text x="164.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">rights and directives are complementary</text>
+<line x1="112.0" y1="342.0" x2="126.0" y2="364.0" stroke="#6b6558" stroke-width="1.2" marker-end="url(#ar-6)"/>
+<rect x="96.0" y="364.0" width="826.0" height="70.0" rx="8" fill="#e6f2ec" stroke="#14684f" stroke-width="1.2"/>
+<text x="114.0" y="394.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#14684f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1994</text>
+<text x="178.0" y="394.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.2" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Bommai</text>
+<text x="178.0" y="416.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">secularism is basic structure, read from the Preamble</text>
+<line x1="126.0" y1="434.0" x2="140.0" y2="456.0" stroke="#6b6558" stroke-width="1.2" marker-end="url(#ar-6)"/>
+<rect x="110.0" y="456.0" width="826.0" height="70.0" rx="8" fill="#ececf7" stroke="#3b3b98" stroke-width="1.2"/>
+<text x="128.0" y="486.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#3b3b98" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1995</text>
+<text x="192.0" y="486.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.2" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">LIC of India</text>
+<text x="192.0" y="508.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">integral part; still not enforceable</text>
+<path d="M 40 80 L 96 556" fill="none" stroke="#d9d0bd" stroke-width="1.2" stroke-dasharray="5 5"/>
+<text x="36.0" y="572.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">earlier</text>
+<rect x="28" y="556" width="924" height="66" rx="7" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1"/>
+<rect x="28" y="556" width="4" height="66" fill="#8a6d1f"/>
+<text x="46.0" y="576.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT THIS SHOWS</text>
+<text x="46.0" y="598.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The last step is the one candidates miss. Being part of the Constitution and being enforceable are different</text>
+<text x="46.0" y="616.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">questions.</text></svg><figcaption><span class="fignum">Figure 1.6</span><b>The doctrine, in five cases</b>. Berubari is overruled on status and still good on power. Both halves of the sentence have to be written.</figcaption></figure>
+
+<p><b>Berubari, 1960.</b> In <i>In re Berubari Union and Exchange of Enclaves</i> the Supreme Court
+held that the Preamble is <b>not part of the Constitution</b>, that it is not a source of
+substantive power and not a source of prohibition either, and that it may be used only where the
+text is ambiguous. The Court did accept that the Preamble is "a key to open the mind of the
+makers". On that reasoning, the cession of territory to Pakistan required an amendment, and the
+Ninth Amendment was passed to supply it.</p>
+
+<p><b>Kesavananda, 1973.</b> The thirteen judge bench overruled the status holding. The Preamble
+was moved, debated and adopted like any other part, the President having put the question "that
+the Preamble stand part of the Constitution", and it is therefore <b>part of the Constitution</b>.
+It follows that it can be amended under Article 368, and it follows equally that it cannot be
+amended in a way that destroys the basic structure, because the Preamble is where that structure is
+stated.</p>
+
+<p><b>Minerva Mills, 1980.</b> The Court used the Preamble to hold that fundamental rights and
+directive principles are not rivals but complementary, and that a Constitution which destroys
+either has destroyed its own identity. This is the case to cite for the proposition that the
+Preamble is a rule of interpretation with consequences, not a pious preface.</p>
+
+<p><b>S. R. Bommai, 1994.</b> Secularism, drawn from the Preamble, was declared part of the basic
+structure. A state government that acts against secularism can be dismissed under Article 356, and
+the Preamble is the source of that limitation.</p>
+
+<p><b>LIC of India, 1995.</b> The Court described the Preamble as an <b>integral part</b> of the
+Constitution and as a guide to interpretation, while repeating that it is not directly
+enforceable. This is the settled formulation, and it is the one to write in an answer: part of the
+Constitution, not a source of power, not a source of a cause of action.</p>
+
+<div class="gridwrap"><table class="tbl">
+<caption>The four status questions, answered separately</caption>
+<thead><tr><th>Question</th><th>Answer</th><th>Authority</th></tr></thead>
+<tbody>
+<tr><td>Is it part of the Constitution?</td><td><b>Yes</b></td><td><i>Kesavananda</i>, 1973;
+<i>LIC</i>, 1995</td></tr>
+<tr><td>Does it confer power?</td><td><b>No</b></td><td><i>Berubari</i>, 1960</td></tr>
+<tr><td>Is it enforceable on its own?</td><td><b>No</b></td><td><i>Berubari</i>; <i>LIC</i></td></tr>
+<tr><td>Can it be amended?</td><td><b>Yes, within the basic structure</b></td>
+<td><i>Kesavananda</i>; 42nd Amendment; judgment of 25 November 2024</td></tr>
+</tbody></table></div>
+
+<p>There is a fifth proposition, and it is the one that matters for Mains. Because the Preamble is
+part of the Constitution, the values it states can be used to <b>limit</b> the amending power even
+though they cannot be used to <b>confer</b> a power. A clause that gives nothing can still take
+something away. That asymmetry is the whole of the basic structure doctrine in one sentence.</p>
+
+<h2 id="s4-6" data-num="4.6" data-nav="The one amendment" data-group="Part 3 · The doctrine"><span class="n">4.6</span>The one amendment, and the judgment that kept it</h2>
+
+<p>The Preamble has been amended once in seventy six years. The story of that amendment explains
+more about the Indian Constitution than any list of its words.</p>
+
+<figure class="fig"><svg data-kind="plate" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 420" data-layout="cascade" role="img" aria-label="Four staged cards run left to right: Kesavananda in 1973 opens the amending route, the Emergency of 1975 removes the political constraint, the 42nd Amendment of 1976 inserts the three words, and the judgment of November 2024 upholds them."><defs><marker id="ar-7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="420" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">How three words entered the Preamble, and why they stayed</text><rect x="26.0" y="96.0" width="218.5" height="185.5" rx="8" fill="#fdf0e6" stroke="#c2410c" stroke-width="1.3"/>
+<text x="38.0" y="120.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#c2410c" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1973</text>
+<text x="38.0" y="142.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The door opens</text>
+<text x="38.0" y="192.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Kesavananda holds that the</text>
+<text x="38.0" y="207.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Preamble is part of the</text>
+<text x="38.0" y="223.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Constitution and may be</text>
+<text x="38.0" y="238.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">amended, provided the basic</text>
+<text x="38.0" y="254.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">structure survives.</text>
+<line x1="247.5" y1="188.8" x2="259.5" y2="188.8" stroke="#a51d2d" stroke-width="1.8" marker-end="url(#ar-7)"/>
+<rect x="262.5" y="96.0" width="218.5" height="185.5" rx="8" fill="#fbeaec" stroke="#a51d2d" stroke-width="1.3"/>
+<text x="274.5" y="120.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#a51d2d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1975</text>
+<text x="274.5" y="142.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The Emergency</text>
+<text x="274.5" y="192.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Ordinary political constraints</text>
+<text x="274.5" y="207.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">are removed, and a</text>
+<text x="274.5" y="223.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">constitutional majority is</text>
+<text x="274.5" y="238.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">available to the government of</text>
+<text x="274.5" y="254.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">the day.</text>
+<line x1="484.0" y1="188.8" x2="496.0" y2="188.8" stroke="#a51d2d" stroke-width="1.8" marker-end="url(#ar-7)"/>
+<rect x="499.0" y="96.0" width="218.5" height="185.5" rx="8" fill="#ececf7" stroke="#3b3b98" stroke-width="1.3"/>
+<text x="511.0" y="120.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#3b3b98" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1976</text>
+<text x="511.0" y="142.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The 42nd Amendment</text>
+<text x="511.0" y="192.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Three changes: socialist,</text>
+<text x="511.0" y="207.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">secular, and integrity. The</text>
+<text x="511.0" y="223.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">stated object is to spell out</text>
+<text x="511.0" y="238.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">the high ideals behind the</text>
+<text x="511.0" y="254.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">text.</text>
+<line x1="720.5" y1="188.8" x2="732.5" y2="188.8" stroke="#a51d2d" stroke-width="1.8" marker-end="url(#ar-7)"/>
+<rect x="735.5" y="96.0" width="218.5" height="185.5" rx="8" fill="#e6f2ec" stroke="#14684f" stroke-width="1.3"/>
+<text x="747.5" y="120.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#14684f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">2024</text>
+<text x="747.5" y="142.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Upheld</text>
+<text x="747.5" y="192.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Forty four years later the</text>
+<text x="747.5" y="207.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Supreme Court refuses to</text>
+<text x="747.5" y="223.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">disturb the words, and defines</text>
+<text x="747.5" y="238.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">them: a welfare state, and</text>
+<text x="747.5" y="254.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">equal respect.</text>
+<rect x="28" y="300" width="924" height="84" rx="7" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1"/>
+<rect x="28" y="300" width="4" height="84" fill="#8a6d1f"/>
+<text x="46.0" y="319.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT THIS SHOWS</text>
+<text x="46.0" y="341.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The first card is the cause and the last is the consequence. Without Kesavananda the amendment would have been</text>
+<text x="46.0" y="359.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">incompetent; without the Emergency it would not have been attempted; without the 2024 judgment the argument would</text>
+<text x="46.0" y="377.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">still be open.</text></svg><figcaption><span class="fignum">Figure 1.7</span><b>The one amendment, from cause to consequence</b>. A court decision opened the door, an emergency pushed it, a Parliament walked through, and a later court held the door open.</figcaption></figure>
+
+<p><b>Why it happened.</b> Three things came together in 1976. The Kesavananda judgment of 1973 had
+established that the Preamble is part of the Constitution and can be amended. The government of
+Indira Gandhi had a programme of land reform and poverty removal that it believed the courts were
+blocking. And the Emergency of 1975 had removed the ordinary political constraints on a
+constitutional majority. The <b>42nd Amendment</b> was the result, and its stated object was to
+spell out "the high ideals of socialism, secularism and the integrity of the nation" and to give
+the directive principles precedence over the fundamental rights relied on to frustrate
+socio-economic reform.<sup>‡</sup></p>
+
+<p><b>What it changed.</b> Three changes in the Preamble, and they are all that a question can ask.
+"SOVEREIGN DEMOCRATIC REPUBLIC" became "SOVEREIGN SOCIALIST SECULAR DEMOCRATIC REPUBLIC". "Unity
+of the Nation" became "unity and integrity of the Nation". And nothing else: the date stayed, the
+promises stayed, and "In the name of God" stayed out.</p>
+
+<p><b>What followed.</b> The amendment was challenged for forty four years and finally upheld on
+<b>25 November 2024</b> by a bench of Chief Justice Sanjiv Khanna and Justice Sanjay Kumar, on
+petitions by Subramanian Swamy and Ashwini Upadhyay. The Court held four things. Parliament's
+power under Article 368 extends to the Preamble, so the fact that the Constitution was adopted in
+1949 does not freeze its opening words. The retrospectivity argument fails, because the date of
+adoption does not curtail the amending power. There was no legitimate cause to challenge an
+amendment after forty four years. And the words themselves are descriptive rather than
+programmatic: "socialist" denotes a welfare state and does not impede private enterprise,
+"secular" denotes equal respect for all religions and neither favours nor penalises any
+faith.<sup>‡</sup></p>
+
+<p><b>Why the judgment matters for this chapter.</b> It settles the argument that began in 1948.
+K. T. Shah moved "Socialist" on 15 November 1948 and Ambedkar replied that the directive
+principles were already socialistic and that the word would be superfluous. The Assembly refused
+it. Twenty eight years later Parliament inserted it, and in 2024 the Court said the insertion was
+valid because the meaning the Court gives it is the meaning the Assembly had already enacted in
+Part IV. The refusal of 1948 and the insertion of 1976 are therefore not opposites. They are the
+same commitment expressed twice, once as a directive and once as a description.</p>
+
+<h2 id="s4-7" data-num="4.7" data-nav="The Hindi Preamble" data-group="Part 3 · The doctrine"><span class="n">4.7</span>The Hindi Preamble, and Article 394A</h2>
+
+<p>The Preamble has a second authoritative text, and most candidates do not know it exists. The
+Hindi version begins <span class="hi">हम भारत के लोग, भारत को एक सम्पूर्ण प्रभुत्व-सम्पन्न
+समाजवादी पंथनिरपेक्ष लोकतंत्रात्मक गणराज्य बनाने के लिए</span>, and the translation was placed before the
+Assembly at its last sitting, on 24 January 1950, when the President signed it.</p>
+
+<p>For thirty seven years the Hindi text had no constitutional status of its own. <b>Article
+394A</b>, inserted by the <b>58th Amendment in 1987</b>, changed that: it provides that the
+President shall cause to be published under his authority the translation of the Constitution in
+Hindi, and that the translation shall be deemed to be the authoritative text in Hindi.<sup>‡</sup>
+The Hindi Preamble is therefore not a translation for convenience. It is an authoritative text,
+and a question that asks which article gives it that status is asking for 394A and not for
+Article 343, which deals with the official language of the Union.</p>
+
+<p>Two words in the Hindi text repay attention. <b>पंथनिरपेक्ष</b>, the word used for secular,
+means indifferent to sect, which is closer to the Court's "equal respect" than the English word
+"secular" is. And <b>सम्पूर्ण प्रभुत्व-सम्पन्न</b> renders sovereign as complete supremacy, which
+carries the external sovereignty point more sharply than the English does. A Hindi answer that
+uses the constitutional vocabulary is using the authoritative text.</p>
+
+<h2 id="s4-8" data-num="4.8" data-nav="The examination" data-group="Part 4 · The examination"><span class="n">4.8</span>Ten items, four traps, and the Mains answer</h2>
+
+<div class="gridwrap"><table class="tbl">
+<caption>Ten prelims items, and the sentence that decides each</caption>
+<thead><tr><th>#</th><th>Item</th><th>Answer</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Words added to the Preamble by the 42nd Amendment</td>
+<td><b>Socialist, secular, integrity</b></td><td>three changes, no others</td></tr>
+<tr><td>2</td><td>Number of times the Preamble has been amended</td><td><b>Once, in 1976</b></td>
+<td>Article 368 applies to it after <i>Kesavananda</i></td></tr>
+<tr><td>3</td><td>Is the Preamble part of the Constitution?</td><td><b>Yes</b></td>
+<td><i>Kesavananda</i>, 1973, overruling <i>Berubari</i>, 1960</td></tr>
+<tr><td>4</td><td>Is it a source of power or of prohibition?</td><td><b>Neither</b></td>
+<td><i>Berubari</i>; repeated in <i>LIC</i>, 1995</td></tr>
+<tr><td>5</td><td>Can it be enforced in court on its own?</td><td><b>No</b></td>
+<td>it is an aid to interpretation, not a cause of action</td></tr>
+<tr><td>6</td><td>"We, the People" is borrowed from</td><td><b>The United States</b></td>
+<td>1787; the doctrine of popular sovereignty travels with it</td></tr>
+<tr><td>7</td><td>Justice in three parts follows</td><td><b>The Russian Revolution</b></td>
+<td>social, economic and political, in that order</td></tr>
+<tr><td>8</td><td>The Preamble was carried by the Assembly on</td><td><b>17 October 1949</b></td>
+<td>the date in the text, 26 November 1949, is the Constitution's adoption</td></tr>
+<tr><td>9</td><td>Authoritative Hindi text</td><td><b>Article 394A, 58th Amendment, 1987</b></td>
+<td>Article 343 is about the official language, not the text</td></tr>
+<tr><td>10</td><td>The words "socialist" and "secular" were upheld on</td>
+<td><b>25 November 2024</b></td><td>CJI Sanjiv Khanna and Justice Sanjay Kumar</td></tr>
+</tbody></table></div>
+<p class="panhint">Drag the table sideways to see every column.</p>
+
+<div class="box trap"><span class="tag">Four traps</span>
+<p><b>Adoption and commencement.</b> The Preamble's date is 26 November 1949. The Constitution came
+into force on 26 January 1950. A question that offers both is testing Article 394.</p>
+<p><b>Part of the Constitution and enforceable.</b> Both halves matter. Candidates who learn only
+<i>Kesavananda</i> write that the Preamble is enforceable; candidates who learn only <i>Berubari</i>
+write that it is not part of the Constitution. The correct sentence has two clauses.</p>
+<p><b>"Socialist" and "secular" in 1949.</b> They were refused, not inserted. An answer that dates
+them to the Assembly contradicts the record.</p>
+<p><b>Article 394A against Article 343.</b> 394A is the Hindi text of the Constitution; 343 is the
+official language of the Union. They are different questions and both are asked.</p>
+</div>
+
+<div class="box arg"><span class="tag">Mains · 15 marks, 250 words</span>
+<p><b>"The Preamble to the Constitution of India is part of the Constitution but not a source of
+power." Examine.</b></p>
+<p><b>Introduction.</b> The Preamble names the people as the author of the Constitution, describes
+the state and states four objectives. Whether it is law has been answered in two stages, and the
+two answers are not contradictory.</p>
+<p><b>Part of the Constitution.</b> In <i>Berubari</i> (1960) the Supreme Court held that the
+Preamble was not part of the Constitution and could be used only where the text was ambiguous.
+<i>Kesavananda</i> (1973) overruled that holding: the Preamble was moved, debated and adopted like
+any other article. <i>LIC</i> (1995) described it as an integral part of the Constitution.</p>
+<p><b>Not a source of power.</b> The Preamble confers no legislative competence, imposes no
+prohibition on its own, and creates no cause of action. <i>Berubari</i> is still good law on this
+point. The cession of territory in 1960 required the Ninth Amendment precisely because the
+Preamble could not authorise it.</p>
+<p><b>Why the distinction matters.</b> Because it is asymmetric. A provision that gives nothing can
+still take something away: the values in the Preamble, read with <i>Bommai</i> (1994) and the
+judgment of 25 November 2024, limit what Article 368 may destroy. The Preamble cannot create a
+power, but it can forbid a destruction.</p>
+<p><b>Conclusion.</b> The Preamble is law for the purpose of interpretation and of limitation, and
+not law for the purpose of authorisation. That is not a defect in its drafting. It is what a
+statement of purpose is for.</p>
+</div>
+
+<h2 id="s4-9" data-num="4.9" data-nav="Madhya Pradesh" data-group="Part 5 · Madhya Pradesh and the present"><span class="n">4.9</span>Madhya Pradesh</h2>
+
+<div class="box mp"><span class="tag">MP 1 to MP 8</span>
+<p><b>MP 1 · The Hindi Preamble in the state.</b> Madhya Pradesh is a Hindi speaking state, and
+the authoritative Hindi text under Article 394A is the version read in its courts and its
+assembly. The opening words are <span class="hi">हम भारत के लोग</span>, not a translation made
+locally.</p>
+<p><b>MP 2 · Official language.</b> The state adopted Hindi as its official language under Article
+345, and the constitutional text and the state's language policy therefore run in the same
+direction. A question that asks whether Hindi is the national language has a different answer:
+Article 343 makes it the official language of the Union, and the Preamble does not mention
+language at all.</p>
+<p><b>MP 3 · The state and Article 1.</b> Madhya Pradesh is a State in the First Schedule, and its
+boundaries can be altered by Parliament under Article 3. The Preamble's "unity and integrity"
+does not freeze those boundaries; it constrains the purpose for which they may be redrawn.</p>
+<p><b>MP 4 · Formation.</b> The present state was constituted on <b>1 November 1956</b> by the
+States Reorganisation Act, from Madhya Bharat, Vindhya Pradesh, Bhopal and the Mahakoshal region
+of the former Central Provinces and Berar, with the Sironj subdivision of Rajasthan. It is a
+creature of the same Constitution whose Preamble it recites.</p>
+<p><b>MP 5 · The High Court.</b> The Madhya Pradesh High Court sits at Jabalpur, with benches at
+Indore and Gwalior, and it exercises the writ jurisdiction under Articles 226 and 227. When it
+quashes an order for violating Article 14, the reasoning begins with equality in the Preamble and
+ends with the article.</p>
+<p><b>MP 6 · The Hindi belt's role.</b> The state's members in the Constituent Assembly, notably
+Ravi Shankar Shukla and Seth Govind Das, pressed for Hindi and for the name Bharat. The Preamble
+kept the English name India and, after 1950, acquired a Hindi text by amendment rather than by
+original drafting.</p>
+<p><b>MP 7 · The words in the state's politics.</b> "Socialist" and "secular" are used in every
+Madhya Pradesh election campaign, and since 25 November 2024 both sides can cite a Supreme Court
+judgment for their reading of the words. The judgment's definition, welfare state and equal
+respect, is the one to quote.</p>
+<p><b>MP 8 · Constitution Day.</b> The state observes 26 November, the date in the Preamble, with
+a reading of the Preamble in schools and offices, as the Union does. The practice dates from 2015,
+the 125th birth anniversary year of Ambedkar, and it is the one civic ritual built directly on this
+chapter's text.</p>
+</div>
+
+<h2 id="s4-10" data-num="4.10" data-nav="Current affairs" data-group="Part 5 · Madhya Pradesh and the present"><span class="n">4.10</span>Current affairs: two windows</h2>
+
+<p>No chapter in this course has a shorter distance between its text and the news. The Preamble's
+words are litigated, and the litigation is recent.</p>
+
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 632" data-layout="timeline" role="img" aria-label="A vertical spine of eight beats: the Objectives Resolution of 1946 and 1947, the Preamble carried in October 1949 and adopted in November, commencement in 1950, the 42nd Amendment of 1976, the Hindi text of 1987, Constitution Day in 2015 and the judgment of 2024."><defs><marker id="ar-8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="632" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The Preamble's public life, 1946 to 2024</text><line x1="172.0" y1="68.0" x2="172.0" y2="504.0" stroke="#d9d0bd" stroke-width="1.6" marker-end="url(#ar-8)"/>
+<text x="58.0" y="92.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#c2410c" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1946</text>
+<circle cx="172" cy="86" r="7" fill="#c2410c" stroke="#fbf7ef" stroke-width="2"/>
+<text x="198.0" y="92.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">13 December: the Objectives Resolution is moved</text>
+<text x="58.0" y="150.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#3b3b98" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1947</text>
+<circle cx="172" cy="144" r="7" fill="#3b3b98" stroke="#fbf7ef" stroke-width="2"/>
+<text x="198.0" y="150.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">22 January: the Resolution is adopted</text>
+<text x="58.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#a51d2d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1949</text>
+<circle cx="172" cy="202" r="7" fill="#a51d2d" stroke="#fbf7ef" stroke-width="2"/>
+<text x="198.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">17 October: the Preamble is carried; 26 November: adopted</text>
+<text x="58.0" y="266.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#14684f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1950</text>
+<circle cx="172" cy="260" r="7" fill="#14684f" stroke="#fbf7ef" stroke-width="2"/>
+<text x="198.0" y="266.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">26 January: the Constitution comes into force</text>
+<text x="58.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1976</text>
+<circle cx="172" cy="318" r="7" fill="#8a6d1f" stroke="#fbf7ef" stroke-width="2"/>
+<text x="198.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">42nd Amendment: socialist, secular, integrity</text>
+<text x="58.0" y="382.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#3b3b98" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1987</text>
+<circle cx="172" cy="376" r="7" fill="#3b3b98" stroke="#fbf7ef" stroke-width="2"/>
+<text x="198.0" y="382.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">58th Amendment: Article 394A, the Hindi text</text>
+<text x="58.0" y="440.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#c2410c" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">2015</text>
+<circle cx="172" cy="434" r="7" fill="#c2410c" stroke="#fbf7ef" stroke-width="2"/>
+<text x="198.0" y="440.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Constitution Day instituted, on 26 November</text>
+<text x="58.0" y="498.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#14684f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">2024</text>
+<circle cx="172" cy="492" r="7" fill="#14684f" stroke="#fbf7ef" stroke-width="2"/>
+<text x="198.0" y="498.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">25 November: the words are upheld; 26 November: 75 years</text>
+<rect x="28" y="530" width="924" height="66" rx="7" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1"/>
+<rect x="28" y="530" width="4" height="66" fill="#8a6d1f"/>
+<text x="46.0" y="550.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT THIS SHOWS</text>
+<text x="46.0" y="572.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The spine is the chapter in one line: a draft in 1946, a text in 1949, two words in 1976, a second authoritative</text>
+<text x="46.0" y="590.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">language in 1987, and a civic ritual in 2015 that finally made the adoption date the one the country marks.</text></svg><figcaption><span class="fignum">Figure 1.8</span><b>Eighty years of the same eleven lines</b>. Drafted in 1946, carried in 1949, amended in 1976, translated in 1987, celebrated from 2015 and litigated until 2024.</figcaption></figure>
+
+<div class="gridwrap"><table class="tbl">
+<caption>Window A, 2020 to 2024</caption>
+<thead><tr><th>Date</th><th>What happened</th><th>What it proves</th></tr></thead>
+<tbody>
+<tr><td><b>2020 to 2024</b></td><td>petitions by Subramanian Swamy and Ashwini Upadhyay
+challenging the 1976 insertions, pending before the Supreme Court</td>
+<td>the argument was about whether a later Parliament could alter the founders' description of
+the state</td></tr>
+<tr><td><b>22 November 2024</b></td><td>the bench of Chief Justice Sanjiv Khanna and Justice Sanjay
+Kumar reserved judgment, declining to refer the matter to a larger bench</td>
+<td>the Court treated the question as settled enough not to need a Constitution Bench</td></tr>
+<tr><td><b>25 November 2024</b></td><td>the petitions were dismissed; the words were upheld</td>
+<td>Parliament's amending power extends to the Preamble; "socialist" is a welfare state and
+"secular" is equal respect</td></tr>
+<tr><td><b>26 November 2024</b></td><td>the seventy fifth anniversary of adoption, marked by the
+government and the Opposition with rival readings of the same text</td>
+<td>the Preamble is now a site of political contest, not a settled inheritance</td></tr>
+</tbody></table></div>
+<p class="panhint">Drag the table sideways to see every column.</p>
+
+<div class="gridwrap"><table class="tbl">
+<caption>Window B, 2024 to today</caption>
+<thead><tr><th>Date</th><th>What happened</th><th>What it proves</th></tr></thead>
+<tbody>
+<tr><td><b>26 January 2025</b></td><td>seventy five years of the Constitution in force, with the
+Preamble read at the Republic Day ceremony</td>
+<td>the working anniversary is the commencement date, while the civic one is the adoption date</td></tr>
+<tr><td><b>2025 to 2026</b></td><td>the judgment of 25 November 2024 cited in the political argument
+about "socialist" and "secular", by both sides</td>
+<td>a judicial definition has become the common vocabulary of the debate</td></tr>
+<tr><td><b>26 November 2026</b></td><td>the seventy seventh Constitution Day, the next date on the
+calendar</td><td>the ritual is now annual and institutional</td></tr>
+</tbody></table></div>
+<p class="panhint">Drag the table sideways to see every column.</p>
+
+<div class="box trap"><span class="tag">How to use this in an answer</span>
+<p>Cite the date and the bench, not the newspaper. "On 25 November 2024 a bench of Chief Justice
+Sanjiv Khanna and Justice Sanjay Kumar held that the words describe a welfare state and equal
+respect, and that Parliament may amend the Preamble under Article 368." That sentence does the
+work of a paragraph of commentary.</p>
+</div>
+
+<h2 id="s4-11" data-num="4.11" data-nav="The ledger" data-group="Part 5 · Madhya Pradesh and the present"><span class="n">4.11</span>The ledger, and the card</h2>
+
+<p><b>What the shelf gave.</b> 26 books carry this chapter, 1,910 passages, 978 distinct. That is
+the opposite of chapter 03: the Preamble is a subject the coaching shelf covers well, and the
+chapter's structure follows the shelf rather than fighting it. Laxmikanth and Ghatna Chakra supply
+the six words, the sources and the case list; Vision Part-1 supplies the exam framing.</p>
+
+<p><b>What the shelf gets wrong.</b> Three things, all repeated across books. The Preamble is
+repeatedly said to have been adopted on 26 November 1949, which conflates the date in the text with
+the date of its own passage on 17 October 1949. "Socialist" is repeatedly explained as if it had
+been in the original. And the Berubari holding is often stated without the fact that Kesavananda
+overruled it, leaving the reader with two contradictory sentences from two pages of the same
+book.</p>
+
+<p><b>What the chapter adds from outside the shelf.</b> The judgment of 25 November 2024, with its
+bench and its two definitions; the amendment's own statement of objects; and Article 394A, which
+most books mention in a footnote if at all. All three are marked ‡.</p>
+
+<p><b>What is still open.</b> The exact paragraph numbers of the 17 October 1949 debate in Volume X
+of the Debates are cited here from the reported extract rather than from the volume itself, and the
+Hindi text's signing on 24 January 1950 rests on the record of that sitting rather than on a
+facsimile of the page. Both are named as limits rather than smoothed over.</p>
+
+<div class="box card" data-card="s4-11"><span class="tag">The card · The Preamble</span>
+<p><b>What it is.</b> Eleven lines: the author (We, the People), the state (sovereign socialist
+secular democratic republic), the objectives (justice, liberty, equality, fraternity), the date
+(26 November 1949).</p>
+<p><b>What it does.</b> Names the source of authority, describes the state, states the objectives,
+dates the document, guides interpretation.</p>
+<p><b>What it cannot do.</b> Confer power, create a right, be enforced on its own
+(<i>Berubari</i>, 1960).</p>
+<p><b>What it is.</b> Part of the Constitution (<i>Kesavananda</i>, 1973), integral to it
+(<i>LIC</i>, 1995), and evidence of the basic structure (<i>Minerva Mills</i>, 1980;
+<i>Bommai</i>, 1994).</p>
+<p><b>The one amendment.</b> 42nd Amendment, 1976: socialist, secular, and integrity. Upheld on
+25 November 2024.</p>
+<p><b>The Hindi text.</b> Article 394A, 58th Amendment, 1987.</p>
+<p><b>For the paper.</b> Part of the Constitution, not a source of power, not enforceable, amendable
+within the basic structure. Four clauses, one sentence.</p>
+<p class="hi"><b>हिंदी में</b> · प्रस्तावना · संप्रभु · समाजवादी · पंथनिरपेक्ष · लोकतंत्रात्मक गणराज्य · न्याय · स्वतंत्रता · समता · बंधुत्व</p>
+</div>
+</div></div></div>
+<nav class="booknav"><a href="03c-the-legacy.html">← Ch. 3C</a><span class="sep">·</span><a href="index.html">Contents</a><span class="sep">·</span><a href="06-citizenship.html">Ch. 5 →</a></nav>
+</body>
+</html>

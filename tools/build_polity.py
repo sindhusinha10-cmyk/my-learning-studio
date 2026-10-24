@@ -348,7 +348,8 @@ def build(check=False):
                     'crown-rule': '01b-crown-rule.html',
                     'the-assembly': '03a-the-assembly.html',
                     'the-charges': '03b-the-charges.html',
-                    'the-legacy': '03c-the-legacy.html'}.get(slug, '')
+                    'the-legacy': '03c-the-legacy.html',
+                    'preamble': '05-preamble.html'}.get(slug, '')
         if BOOK_SRC:
             BOOK_SRC = os.path.join(ROOT, 'book', 'src', BOOK_SRC)
         if BOOK_SRC and os.path.exists(BOOK_SRC):

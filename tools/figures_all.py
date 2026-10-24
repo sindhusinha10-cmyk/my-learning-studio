@@ -1114,3 +1114,229 @@ FIGS.update({'ch03-ladder': ch03_ladder, 'ch03-seats': ch03_seats,
              'ch03-absent': ch03_absent, 'ch03-charges': ch03_charges,
              'ch03-defeated': ch03_defeated, 'ch03-social': ch03_social,
              'ch03-legacy': ch03_legacy})
+
+
+# ---------------------------------------------------------------- chapter 04
+# The Preamble: five jobs, the text, the sources, the six words, the four
+# promises, the doctrine, the one amendment, and the public calendar.
+def ch04_jobs():
+    svg, _ = F.flow([
+        ('We, the People', 'indigo'),
+        ('Six words', 'amber'),
+        ('Four promises', 'green'),
+        ('One date', 'gold'),
+        ('A rule of reading', 'crimson'),
+    ], 'Five jobs of eleven lines',
+        'Five boxes run left to right: the Preamble names the people as author, describes the '
+        'state in six words, states four objectives, fixes the date of adoption, and guides the '
+        'interpretation of the rest of the text.',
+        note='Each box is a separate function, and each has its own law. The first three are '
+             'read by courts, the fourth is read by historians, and the fifth is the one the '
+             'basic structure doctrine was built on.')
+    return ('What the Preamble does, in five moves',
+            svg,
+            'Authority, description, purpose, date, interpretation. Every question on the '
+            'Preamble is a question about one of the five.')
+
+
+def ch04_text():
+    """The Preamble annotated: each clause beside the job it performs."""
+    rows = [
+        ('WE, THE PEOPLE OF INDIA', 'the author, and the source of authority', 'indigo'),
+        ('having solemnly resolved to constitute India into a SOVEREIGN SOCIALIST SECULAR '
+         'DEMOCRATIC REPUBLIC', 'the description of the state', 'amber'),
+        ('to secure to all its citizens JUSTICE, LIBERTY, EQUALITY, FRATERNITY',
+         'the four objectives, each with its own list', 'green'),
+        ('IN OUR CONSTITUENT ASSEMBLY this twenty-sixth day of November, 1949',
+         'the body, and the date of adoption', 'gold'),
+        ('do HEREBY ADOPT, ENACT AND GIVE TO OURSELVES THIS CONSTITUTION',
+         'the act, and the sovereignty inside it', 'crimson'),
+    ]
+    top, gap = 86, 74
+    h = top + gap * len(rows) + 30
+    body = [F.text(54, top - 14, 'THE TEXT', 11, F.MUTE, True),
+            F.text(560, top - 14, 'WHAT IT DOES', 11, F.MUTE, True)]
+    for i, (clause, job, tone) in enumerate(rows):
+        y = top + i * gap
+        body.append(F.line(50, y + 46, F.W - 40, y + 46, F.RULE, 1.0))
+        pp, _ = F.para(54, y + 18, clause, 12.0, 470, F.INK, bold=True)
+        body.append(pp)
+        pq, _ = F.para(560, y + 18, job, 11.4, 340, F.C[tone])
+        body.append(pq)
+    body.append(F.line(50, h - 26, 190, h - 26, F.MUTE, 1.4, arrow=True))
+    body.append(F.text(200, h - 22, 'read down the right column: each line has a job',
+                       11.2, F.MUTE))
+    svg = F.frame(h, '\n'.join(body), 'The Preamble, clause by clause',
+                  'The Preamble is set in five blocks on the left, and each block is matched on '
+                  'the right with the function it performs: naming the author, describing the '
+                  'state, stating objectives, dating the document and enacting it.',
+                  note='The left column is the text as amended in 1976. The right column is the '
+                       'reading a court gives it. The prose of the Preamble is deliberately one '
+                       'sentence: the people resolve, and then secure, and then enact.')
+    return ('Eleven lines, five jobs',
+            svg.replace('<svg ', '<svg data-kind="plate" ', 1),
+            'One sentence, five functions. The republic is the means; the four promises are the '
+            'end.')
+
+
+def ch04_origins():
+    svg, _ = F.tree(('The Preamble', 'indigo'), [
+        ('India, 1946 to 1947', ['the Objectives Resolution', 'give to ourselves'], 'amber'),
+        ('United States, 1787', ['We, the People'], 'indigo'),
+        ('France, 1789', ['liberty, equality, fraternity'], 'crimson'),
+        ('Russia, 1917', ['justice, social and economic'], 'gold'),
+        ('Ireland, 1937', ['directive principles, Part IV'], 'green'),
+    ], 'One sentence assembled from five traditions',
+        'A root box for the Preamble branches into five sources, India with the Objectives '
+        'Resolution, the United States with We the People, France with liberty and equality, '
+        'Russia with the threefold justice, and Ireland with the directive principles.',
+        note='The Indian contribution is the structure: a resolution moved in December 1946 and '
+             'adopted in January 1947, compressed into one legal sentence. The borrowed parts are '
+             'phrases and a doctrine, not a plan. That is why the Preamble reads as one voice.')
+    return ('Where every phrase came from',
+            svg,
+            'The Objectives Resolution supplies the plan, America the author, France the three '
+            'slogans, Russia the order of justice, Ireland the delivery mechanism.')
+
+
+def ch04_six():
+    """Six words of the identity: what each means, and what it does not."""
+    rows = [
+        ('Sovereign', 'no external authority; can cede territory by amendment',
+         'not a licence to ignore treaties', 'indigo'),
+        ('Socialist', 'a welfare state; removal of exploitation',
+         'not nationalisation or a command economy', 'crimson'),
+        ('Secular', 'equal respect; the state has no religion',
+         'not a wall between state and religion', 'green'),
+        ('Democratic', 'adult suffrage, and social and economic democracy',
+         'not elections alone', 'amber'),
+        ('Republic', 'an elected head of state, for a fixed term',
+         'not a hereditary crown', 'gold'),
+        ('Integrity', 'not being dismembered', 'not a freeze on state boundaries', 'indigo'),
+    ]
+    top, row = 86, 52
+    h = top + row * len(rows) + 40
+    body = [F.text(54, top - 14, 'THE WORD', 11, F.MUTE, True),
+            F.text(300, top - 14, 'WHAT IT MEANS', 11, F.MUTE, True),
+            F.text(690, top - 14, 'WHAT IT DOES NOT MEAN', 11, F.MUTE, True)]
+    for i, (word, means, nots, tone) in enumerate(rows):
+        y = top + i * row
+        body.append(F.line(50, y + 38, F.W - 40, y + 38, F.RULE, 1.0))
+        body.append(F.text(54, y + 24, word, 13.0, F.C[tone], True))
+        pp, _ = F.para(300, y + 14, means, 11.4, 380, F.INK)
+        body.append(pp)
+        pq, _ = F.para(690, y + 14, nots, 11.4, 250, F.MUTE)
+        body.append(pq)
+    body.append(F.line(50, h - 24, 180, h - 24, F.MUTE, 1.4, arrow=True))
+    body.append(F.text(190, h - 20, 'every word is a promise with a boundary', 11.2, F.MUTE))
+    svg = F.frame(h, '\n'.join(body), 'The six words, and the boundary of each',
+                  'A six row board gives each word in the description of the state, what it '
+                  'means, and the reading it does not support, from sovereign to integrity.',
+                  note='The third column is the examinable one. "Socialist" is a welfare state and '
+                       'not nationalisation, "secular" is equal respect and not separation, and '
+                       '"integrity" constrains the purpose of redrawing boundaries and does not '
+                       'freeze them.')
+    return ('Six words, six boundaries',
+            svg.replace('<svg ', '<svg data-kind="plate" ', 1),
+            'Each word carries a meaning and a limit. The limits are what the courts have '
+            'actually decided.')
+
+
+def ch04_promises():
+    svg, _ = F.cascade([
+        ('1', 'Justice', 'Free and equal access to courts, and to the conditions of a decent '
+         'life. Article 32 is the machinery, and Ambedkar called it the heart of the '
+         'Constitution.', 'indigo'),
+        ('2', 'Liberty', 'Thought, expression, belief, faith and worship. Four objects, in that '
+         'order, protected by Articles 19 and 25 and bounded by reasonable restriction.',
+         'amber'),
+        ('3', 'Equality', 'Of status and of opportunity. The words are those of Articles 15 and '
+         '16, which is why special provision for backward classes does not contradict it.',
+         'green'),
+        ('4', 'Fraternity', 'Dignity of the individual first, unity and integrity of the Nation '
+         'second. The order is the argument, and it is the clause dignity is read from.',
+         'crimson'),
+    ], 'Four promises, in the order that makes them work',
+        'Four staged cards run left to right: justice, which makes liberty usable; liberty, '
+        'which makes equality meaningful; equality, which produces fraternity; and fraternity, '
+        'which assures dignity before unity.',
+        note='Read as a list, the four are recited. Read as a chain, they explain why Part III and '
+             'Part IV are not rivals: the rights are the machinery of the first three promises, '
+             'and the directives are the machinery of the fourth.')
+    return ('Why justice comes before liberty',
+            svg,
+            'Each promise makes the next possible. Fraternity is the outcome, and dignity is '
+            'named before unity inside it.')
+
+
+def ch04_doctrine():
+    svg, _ = F.ladder([
+        (1960, 'Berubari', 'not part of the Constitution; no power, no prohibition', 'crimson'),
+        (1973, 'Kesavananda', 'part of it; amendable within the basic structure', 'amber'),
+        (1980, 'Minerva Mills', 'rights and directives are complementary', 'gold'),
+        (1994, 'Bommai', 'secularism is basic structure, read from the Preamble', 'green'),
+        (1995, 'LIC of India', 'integral part; still not enforceable', 'indigo'),
+    ], 'From "not part of it" to "integral to it", in thirty five years',
+        'Five judgments climb a staircase: Berubari in 1960 held the Preamble outside the '
+        'Constitution, Kesavananda in 1973 brought it inside and made it amendable, Minerva Mills '
+        'in 1980 read rights and directives together, Bommai in 1994 found secularism in it, and '
+        'LIC in 1995 called it integral but not enforceable.',
+        note='The last step is the one candidates miss. Being part of the Constitution and being '
+             'enforceable are different questions.')
+    return ('The doctrine, in five cases',
+            svg,
+            'Berubari is overruled on status and still good on power. Both halves of the '
+            'sentence have to be written.')
+
+
+def ch04_amend():
+    svg, _ = F.cascade([
+        ('1973', 'The door opens', 'Kesavananda holds that the Preamble is part of the '
+         'Constitution and may be amended, provided the basic structure survives.', 'amber'),
+        ('1975', 'The Emergency', 'Ordinary political constraints are removed, and a '
+         'constitutional majority is available to the government of the day.', 'crimson'),
+        ('1976', 'The 42nd Amendment', 'Three changes: socialist, secular, and integrity. '
+         'The stated object is to spell out the high ideals behind the text.', 'indigo'),
+        ('2024', 'Upheld', 'Forty four years later the Supreme Court refuses to disturb the '
+         'words, and defines them: a welfare state, and equal respect.', 'green'),
+    ], 'How three words entered the Preamble, and why they stayed',
+        'Four staged cards run left to right: Kesavananda in 1973 opens the amending route, the '
+        'Emergency of 1975 removes the political constraint, the 42nd Amendment of 1976 inserts '
+        'the three words, and the judgment of November 2024 upholds them.',
+        note='The first card is the cause and the last is the consequence. Without Kesavananda '
+             'the amendment would have been incompetent; without the Emergency it would not have '
+             'been attempted; without the 2024 judgment the argument would still be open.')
+    return ('The one amendment, from cause to consequence',
+            svg,
+            'A court decision opened the door, an emergency pushed it, a Parliament walked '
+            'through, and a later court held the door open.')
+
+
+def ch04_75():
+    svg, _ = F.timeline([
+        (1946, '13 December: the Objectives Resolution is moved', 'amber'),
+        (1947, '22 January: the Resolution is adopted', 'indigo'),
+        (1949, '17 October: the Preamble is carried; 26 November: adopted', 'crimson'),
+        (1950, '26 January: the Constitution comes into force', 'green'),
+        (1976, '42nd Amendment: socialist, secular, integrity', 'gold'),
+        (1987, '58th Amendment: Article 394A, the Hindi text', 'indigo'),
+        (2015, 'Constitution Day instituted, on 26 November', 'amber'),
+        (2024, '25 November: the words are upheld; 26 November: 75 years', 'green'),
+    ], 'The Preamble\'s public life, 1946 to 2024',
+        'A vertical spine of eight beats: the Objectives Resolution of 1946 and 1947, the '
+        'Preamble carried in October 1949 and adopted in November, commencement in 1950, the '
+        '42nd Amendment of 1976, the Hindi text of 1987, Constitution Day in 2015 and the '
+        'judgment of 2024.',
+        note='The spine is the chapter in one line: a draft in 1946, a text in 1949, two words in '
+             '1976, a second authoritative language in 1987, and a civic ritual in 2015 that '
+             'finally made the adoption date the one the country marks.')
+    return ('Eighty years of the same eleven lines',
+            svg,
+            'Drafted in 1946, carried in 1949, amended in 1976, translated in 1987, celebrated '
+            'from 2015 and litigated until 2024.')
+
+
+FIGS.update({'ch04-jobs': ch04_jobs, 'ch04-text': ch04_text,
+             'ch04-origins': ch04_origins, 'ch04-six': ch04_six,
+             'ch04-promises': ch04_promises, 'ch04-doctrine': ch04_doctrine,
+             'ch04-amend': ch04_amend, 'ch04-75': ch04_75})

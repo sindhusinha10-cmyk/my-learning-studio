@@ -37,6 +37,10 @@ most often and it is the one that most needs a machine behind it.
 ## 2. Pass one, the foundation (before any new chapter)
 
 These four jobs are done once and pay for themselves over twenty four chapters.
+**Status on 24 October 2026: P1 and P2 done, P4 done, P3 and P5 outstanding.** `chapter_specs.py`
+holds the specs for 03 and 05 and `extract_chapter.py --chapters` lists them;
+`check_chapter.py` scores every chapter against the twelve rules; the two orphan pages are in
+`polity/archive/`.
 
 **P1 · Generalise the miner.** `extract_chapter.py` holds chapter 03's twelve subtopics as a
 literal. Move every chapter's subtopics and anchor patterns into `tools/chapter_specs.py`, one
@@ -77,7 +81,7 @@ leaving a half chapter.
 |---|---|---|---|
 | **0** | 02 | the mainline chapter, currently 3,646 words over 17 sections, and it collides with 3A | 5,000 |
 | **1** | 08b, 08c, then 08a topped up | the worst pages in the course, and the highest value: Articles 14 to 30 | 4,500 · 4,000 · 5,600 |
-| **2** | 05, 06, 07 | the Preamble, citizenship, territory: short subjects, each with a live current affairs edge | 3,500 |
+| **2** | **05 done**, then 06, 07 | the Preamble, citizenship, territory: short subjects, each with a live current affairs edge | 3,500 |
 | **3** | 09, 10 | directive principles and amendment: the two chapters every Mains answer borrows from | 4,000 |
 | **4** | 04 | the mains lab, written last in M2 because it must draw on all of them | 3,500 |
 | **5** | 11 to 15 | system of government, the two executives, the two legislatures | 3,500 |

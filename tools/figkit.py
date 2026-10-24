@@ -131,7 +131,11 @@ def frame(h, body, title, aria, w=W, note=''):
         # the band sits below the drawing; the canvas grows to hold it
         body = body + '\n' + band
         h = h + extra - 12
+    # The layout's own name labels the drawing, so a checker can count distinct
+    # figure kinds without guessing from the geometry.
+    kind = sys._getframe(1).f_code.co_name
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w:.0f} {h:.0f}" '
+            f'data-layout="{kind}" '
             f'role="img" aria-label="{esc(aria)}">{DEFS}'
             f'<rect x="0" y="0" width="{w:.0f}" height="{h:.0f}" fill="{PAPER}"/>'
             + (text(28, 40, title, 17, INK, bold=True) if title else '')
