@@ -383,16 +383,16 @@ def build(check=False):
         else:
             body = open(os.path.join(SRC, name), encoding='utf-8').read()
 
-        # tokens -> generated figures, before the rest of the pipeline
-        body = re.sub(r'<!--FIG:([\w-]+)(?:#([\w.]+))?-->',
-                      lambda m: figures_all.figure_html(m.group(1), m.group(2) or ''),
-                      body)
-        plates = {'n': 0}
+        # tokens -> figures. The numbering is done once, at the end of the page,
+        # by inline_svg.number_figures, so drawings and photographs share one
+        # sequence (Fig 1 to Fig N) instead of two competing ones.
+        def _marker(m):
+            kind, name = m.group(1), m.group(2)
+            if kind == 'SCENE':
+                return figures_all.scene_html(name, '')
+            return figures_all.figure_html(name, '')
 
-        def _scene(m):
-            plates['n'] += 1
-            return figures_all.scene_html(m.group(1), f'Plate {plates["n"]}')
-        body = re.sub(r'<!--SCENE:([\w-]+)-->', _scene, body)
+        body = re.sub(r'<!--(FIG|SCENE):([\w-]+)(?:#[\w.]+)?-->', _marker, body)
 
         # A marker the substitution did not recognise stays behind as an HTML
         # comment: an invisible hole where a figure should be. Say so loudly.

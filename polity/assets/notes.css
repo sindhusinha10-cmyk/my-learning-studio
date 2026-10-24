@@ -9,24 +9,26 @@
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
 
-  --paper: #fbfaf7;
+  --paper: #faf9f6;
   --panel: #ffffff;
-  --ink: #16181d;
-  --ink-soft: #3d434e;
-  --ink-mute: #6b7280;
-  --rule: #e3ded2;
-  --rule-strong: #cfc7b4;
+  --ink: #1b1f24;
+  --ink-soft: #3c454f;
+  --ink-mute: #5e6b76;
+  --rule: #e2ded5;
+  --rule-strong: #cdc7ba;
 
-  --saffron: #c2410c;
-  --saffron-soft: #fdf1e3;
-  --indigo: #3b3b98;
-  --indigo-soft: #ecebfa;
-  --green: #14684f;
-  --green-soft: #e7f4ef;
-  --crimson: #a51d2d;
-  --crimson-soft: #fbeaec;
-  --gold: #8a6d1f;
-  --gold-soft: #f8f1dc;
+  /* One restrained set: navy for structure, teal for what followed, clay for
+     what went wrong, ochre for money and notes. The figures use the same six. */
+  --saffron: #a04b2a;
+  --saffron-soft: #f6ece6;
+  --indigo: #1f3b57;
+  --indigo-soft: #e9eef3;
+  --green: #18615a;
+  --green-soft: #e6efed;
+  --crimson: #7d2e37;
+  --crimson-soft: #f4e8e9;
+  --gold: #7a6122;
+  --gold-soft: #f4efdf;
 
   --shadow-sm: 0 1px 2px rgba(22, 24, 29, .06);
   --shadow-md: 0 6px 24px -12px rgba(22, 24, 29, .28);
@@ -43,11 +45,16 @@ html[data-theme="dark"] {
   --rule: #2c313a;
   --rule-strong: #3d444f;
 
-  --saffron-soft: #2a1d12;
-  --indigo-soft: #1d1e33;
-  --green-soft: #11241f;
-  --crimson-soft: #2b1418;
-  --gold-soft: #2a2414;
+  --saffron-soft: #2a1e15;
+  --indigo-soft: #17222c;
+  --green-soft: #12241f;
+  --crimson-soft: #241417;
+  --gold-soft: #241f14;
+  --saffron: #c9793f;
+  --indigo: #6f93b5;
+  --green: #4f9c8f;
+  --crimson: #b8787f;
+  --gold: #b59a4e;
   --shadow-md: 0 6px 24px -12px rgba(0, 0, 0, .7);
 }
 

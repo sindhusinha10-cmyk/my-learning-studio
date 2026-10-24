@@ -87,12 +87,20 @@ kind by choosing what question the reader must be able to answer.
 | 17 | Seat funnel | who could vote, and how did the electorate widen? | to build | the franchise, 1909 to 2024 |
 | 18 | Before and after | what existed on either side of this one instrument? | `switch` (new) | 1773 before and after |
 | 19 | Defect chain | what did this instrument settle, what hole did it leave, and what did the hole cause? | `chain` (new) | six Acts, six crises |
-| 20 | Meeting room | who was in the room, what did each want, and what would each not give? | `room` (new) | Simla, 1 October 1906 |
+| 20 | Meeting room | who was in the room, what did each want, and what would each not give? | `room` | Simla, 1 October 1906 |
+| 21 | Storyboard | why it happened, what was done, on what terms, and what followed, each beat carrying its own glyph | `storyboard` (new) | the Treaty of Allahabad, 1765 |
 
 The courtroom is the most important of the three new ones, because this course is examined on
 cases and until now a case has always been handled as a paragraph or as a rung on a ladder. The
 bench above, the question at the bar, the two parties arguing upward into it, and the holding
 below is the shape of the thing itself.
+
+The storyboard is the answer to the question the reader asked of the Treaty of Allahabad in
+October 2026: what happened, why did it happen, on what terms, and what did it change. Four or five
+panels read downwards, each opened by a line glyph that names the kind of fact in it (a battle, a
+document, a payment, a ledger), and a strip of five numbers at the foot for the figures worth
+carrying away. It is the layout for any event that has to be understood as a transaction rather than
+as a date, and chapter 1 carries the first one.
 
 The event card is the answer to a standing instruction: any event, however small, gets its own
 visual. A dated fact drawn as a card can sit beside a paragraph of four lines and still carry

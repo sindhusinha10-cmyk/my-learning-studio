@@ -35,3 +35,10 @@ give, and what came out of it. The rooms currently in the course are collected a
 `polity/figures/01-rooms.png`. Each Act in chapter 1 also opens with an HTML band (`.actband` in
 `polity/assets/notes.css`) that gives its number in the series, the years it ran, the one fact worth
 remembering and the statute that replaced it, so the reader can see where one enactment ends.
+
+Every figure on a page carries one number, `Fig 1` to `Fig n`, in the order it appears. Drawings and
+photographs share the sequence, because to a reader they are both figures; the old `Plate 2` beside
+`Fig 6` was a puzzle with no answer. To put chosen drawings on one sheet as a PNG:
+
+    PYTHONPATH=/tmp/vp python3 tools/figure_sheet.py polity/figures/01-rooms.png \
+        ch01-room1784 ch01-room1931 --title="THE ROOMS"

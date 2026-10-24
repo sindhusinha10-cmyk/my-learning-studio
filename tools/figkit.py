@@ -24,15 +24,19 @@ import math
 import os
 import sys
 
-INK = '#23211d'
-MUTE = '#6b6558'
-RULE = '#d9d0bd'
-PAPER = '#fbf7ef'
+INK = '#1b1f24'
+MUTE = '#5e6b76'
+RULE = '#d7d3ca'
+PAPER = '#ffffff'
 FONT = "'DejaVu Sans',Verdana,sans-serif"
-C = {'amber': '#c2410c', 'indigo': '#3b3b98', 'green': '#14684f',
-     'crimson': '#a51d2d', 'gold': '#8a6d1f', 'slate': '#4a5568'}
-TINT = {'amber': '#fdf0e6', 'indigo': '#ececf7', 'green': '#e6f2ec',
-        'crimson': '#fbeaec', 'gold': '#f7f0dc', 'slate': '#eceef1'}
+# One restrained set, so a page of six figures reads as one book. Navy carries
+# structure, teal carries what followed, clay carries what went wrong, ochre
+# carries money and notes, slate carries the secondary voice. Saturated primaries
+# were the previous set and they turned every drawing into a fairground.
+C = {'amber': '#a04b2a', 'indigo': '#1f3b57', 'green': '#18615a',
+     'crimson': '#7d2e37', 'gold': '#7a6122', 'slate': '#44566a'}
+TINT = {'amber': '#f6ece6', 'indigo': '#e9eef3', 'green': '#e6efed',
+        'crimson': '#f4e8e9', 'gold': '#f4efdf', 'slate': '#eceff2'}
 
 W = 980.0
 
@@ -136,7 +140,8 @@ def frame(h, body, title, aria, w=W, note=''):
     # The layout's own name labels the drawing, so a checker can count distinct
     # figure kinds without guessing from the geometry.
     kind = sys._getframe(1).f_code.co_name
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w:.0f} {h:.0f}" '
+    plate = ' data-kind="plate"' if kind in ('storyboard',) else ''
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w:.0f} {h:.0f}"' + plate + ' '
             # No width/height attributes: the layout must size itself from the
             # viewBox. The inline style keeps the drawing full width even when the
             # page's stylesheet has not loaded, which is how these pages are
@@ -505,7 +510,146 @@ def story(steps, title='', aria='', note=''):
     return svg.replace('<svg ', '<svg data-story="1" ', 1), h
 
 
-LAYOUTS = {'story': story, 'bars': bars, 'actors': actors, 'delta': delta, 'ladder': ladder, 'timeline': timeline, 'flow': flow,
+
+# ---------------------------------------------------------------- icons
+# A small line-art set, drawn on a 24 by 24 grid and scaled to whatever the
+# layout asks for. Nothing here is decorative: each glyph names the kind of fact
+# in the panel it sits beside, so a reader can see at a glance whether a beat is
+# a battle, a treaty, a payment or a consequence.
+GLYPHS = {
+    'sword': [('l', 5, 19, 18, 6), ('l', 5, 5, 18, 18), ('l', 8, 16, 11, 19),
+              ('l', 8, 8, 11, 5)],
+    'scroll': [('r', 5, 4, 14, 16, 2), ('l', 8, 9, 16, 9), ('l', 8, 13, 16, 13),
+               ('l', 8, 17, 13, 17)],
+    'coin': [('c', 12, 12, 8.5), ('c', 12, 12, 3.6)],
+    'ledger': [('r', 4, 3, 16, 18, 2), ('l', 4, 8, 20, 8), ('l', 9, 8, 9, 21)],
+    'crown': [('p', 'M4 18 L4 8 L9 12 L12 5 L15 12 L20 8 L20 18 Z'), ('l', 4, 21, 20, 21)],
+    'map': [('p', 'M3 6 L9 4 L15 7 L21 5 L21 18 L15 20 L9 17 L3 19 Z'),
+            ('p', 'M9 4 L9 17'), ('p', 'M15 7 L15 20')],
+    'scale': [('l', 12, 4, 12, 20), ('l', 4, 7, 20, 7), ('p', 'M4 7 L1 14 L7 14 Z'),
+              ('p', 'M20 7 L17 14 L23 14 Z'), ('l', 8, 20, 16, 20)],
+    'flag': [('l', 5, 3, 5, 21), ('p', 'M5 4 L19 8 L5 12 Z')],
+    'factory': [('p', 'M3 20 L3 11 L9 14 L9 11 L15 14 L15 11 L21 14 L21 20 Z'),
+                ('l', 3, 20, 21, 20), ('l', 17, 4, 17, 10)],
+    'ship': [('p', 'M3 15 L21 15 L17 20 L7 20 Z'), ('l', 12, 3, 12, 15),
+             ('p', 'M12 4 L19 11 L12 11 Z')],
+    'fort': [('r', 4, 9, 16, 11, 1),
+             ('p', 'M4 9 L4 5 L7 5 L7 8 L10 8 L10 5 L14 5 L14 8 L17 8 L17 5 L20 5 L20 9'),
+             ('l', 10, 20, 10, 15), ('l', 14, 20, 14, 15)],
+    'hourglass': [('p', 'M6 3 L18 3 L12 12 L18 21 L6 21 L12 12 Z')],
+    'globe': [('c', 12, 12, 9), ('p', 'M12 3 C7.5 8 7.5 16 12 21'),
+              ('p', 'M12 3 C16.5 8 16.5 16 12 21'), ('l', 3, 12, 21, 12)],
+    'temple': [('p', 'M12 3 L21 9 L3 9 Z'), ('l', 6, 9, 6, 19), ('l', 12, 9, 12, 19),
+               ('l', 18, 9, 18, 19), ('l', 3, 20, 21, 20)],
+    'ballot': [('r', 4, 9, 12, 11, 2), ('l', 7, 13, 16, 13), ('p', 'M13 6 L18 2 L21 5 L16 9')],
+    'handshake': [('p', 'M3 12 L8 7 L12 11 L16 7 L21 12'), ('p', 'M8 7 L8 14 L12 18 L16 14 L16 7')],
+    'people': [('c', 8, 8, 3.2), ('p', 'M2.5 20 C2.5 15 5 13 8 13 C11 13 13.5 15 13.5 20'),
+               ('c', 17, 9, 2.6), ('p', 'M14 20 C14 16 15.5 14.2 17.5 14.2 C20 14.2 21.5 16 21.5 20')],
+}
+
+
+def icon(glyph, x, y, s, color, tint=None):
+    """A glyph in a tinted tile, with its top left corner at x, y."""
+    out = []
+    if tint:
+        out.append(rect(x, y, s, s, tint, 'none', s * 0.22, sw=0))
+    k = s / 24.0
+    ox, oy = x + s * 0.16, y + s * 0.16
+    kk = s * 0.68 / 24.0
+    sw = max(1.2, 1.9 * s / 54.0)
+    for item in GLYPHS.get(glyph, GLYPHS['scroll']):
+        kind = item[0]
+        if kind == 'c':
+            _, cx, cy, r = item
+            out.append(f'<circle cx="{ox + cx * kk:.2f}" cy="{oy + cy * kk:.2f}" '
+                       f'r="{r * kk:.2f}" fill="none" stroke="{color}" stroke-width="{sw:.2f}"/>')
+        elif kind == 'l':
+            _, x1, y1, x2, y2 = item
+            out.append(f'<line x1="{ox + x1 * kk:.2f}" y1="{oy + y1 * kk:.2f}" '
+                       f'x2="{ox + x2 * kk:.2f}" y2="{oy + y2 * kk:.2f}" '
+                       f'stroke="{color}" stroke-width="{sw:.2f}" stroke-linecap="round"/>')
+        elif kind == 'r':
+            _, rx, ry, rw, rh, rr = item
+            out.append(f'<rect x="{ox + rx * kk:.2f}" y="{oy + ry * kk:.2f}" '
+                       f'width="{rw * kk:.2f}" height="{rh * kk:.2f}" rx="{rr * kk:.2f}" '
+                       f'fill="none" stroke="{color}" stroke-width="{sw:.2f}"/>')
+        elif kind == 'p':
+            d = item[1]
+            pts = []
+            for token in d.replace('M', ' M ').replace('L', ' L ').replace('C', ' C ').split():
+                if token in 'MLCZ':
+                    pts.append(token)
+                else:
+                    try:
+                        px, py = token.split(',')
+                        pts.append(f'{ox + float(px) * kk:.2f},{oy + float(py) * kk:.2f}')
+                    except ValueError:
+                        pts.append(token)
+            out.append(f'<path d="{" ".join(pts)}" fill="none" stroke="{color}" '
+                       f'stroke-width="{sw:.2f}" stroke-linejoin="round" '
+                       f'stroke-linecap="round"/>')
+    return '\n'.join(out)
+
+
+# ---------------------------------------------------------------- the storyboard
+def storyboard(panels, title='', aria='', note='', chips=None, chips_head='THE NUMBERS'):
+    """A story of four or five beats, each beat drawn with its own glyph.
+
+    panels = [(glyph, kicker, head, [line, ...], tone)] read downwards as a
+    filmstrip: why it happened, what was done, what it cost or paid, and what
+    followed. `chips` is an optional row of numbers, [(value, label)], for the
+    figures a reader is expected to carry away.
+    """
+    pad, tile, gap = 40.0, 54.0, 16.0
+    tx = pad + tile + 22
+    col_w = W - tx - pad - 26
+    rows = []
+    for glyph, kicker, head, lines, tone in panels:
+        tone = tone or 'indigo'
+        hl = wrap(head, 15.0, col_w, bold=True)
+        ll = [(ln, wrap(ln, 12.4, col_w)) for ln in lines]
+        h = 18 + len(hl) * 20 + 12 + sum(len(w) * 17 for _t, w in ll) + 10 * (len(ll) - 1) + 14
+        rows.append((glyph, kicker, hl, ll, tone, max(h, tile + 30)))
+    chip_w = (W - 2 * pad - (len(chips) - 1) * 12) / len(chips) if chips else 0.0
+    chip_lines = [wrap(lab, 11.0, chip_w - 26) for _v, lab in chips] if chips else []
+    chip_h = 34 + max((len(c) for c in chip_lines), default=0) * 14 if chips else 0.0
+    y0 = 96.0
+    total = y0 + sum(r[5] for r in rows) + 12 * (len(rows) - 1) + 24
+    if chips:
+        total += 10 + 20 + chip_h + 34
+    body = []
+    y = y0
+    for i, (glyph, kicker, hl, ll, tone, h) in enumerate(rows):
+        body.append(rect(pad, y, W - 2 * pad - 26, h, 'white', RULE, 10, sw=1.1))
+        body.append(f'<rect x="{pad}" y="{y}" width="5" height="{h}" fill="{C[tone]}"/>')
+        body.append(icon(glyph, pad + 16, y + (h - tile) / 2, tile, C[tone], TINT[tone]))
+        body.append(text(tx, y + 22, kicker, 11.2, C[tone], True))
+        for j, ln in enumerate(hl):
+            body.append(text(tx, y + 22 + 21 + j * 20, ln, 15.0, INK, True))
+        ly = y + 22 + 21 + len(hl) * 20 + 8
+        for _t, wl in ll:
+            for ln in wl:
+                body.append(text(tx, ly, ln, 12.4, INK))
+                ly += 17
+            ly += 10
+        if i < len(rows) - 1:
+            cx = pad + 16 + tile / 2
+            body.append(line(cx, y + h + 1, cx, y + h + 11, RULE, 1.6, arrow=True))
+        y += h + 12
+    if chips:
+        y += 10
+        body.append(text(pad, y + 12, chips_head, 11.2, MUTE, True))
+        yy = y + 20
+        for j, (value, label) in enumerate(chips):
+            x = pad + j * (chip_w + 12)
+            body.append(rect(x, yy, chip_w, chip_h, TINT['gold'], RULE, 8, sw=0.9))
+            body.append(text(x + 13, yy + 24, str(value), 15.5, C['gold'], True))
+            for k, ln in enumerate(chip_lines[j]):
+                body.append(text(x + 13, yy + 42 + k * 14, ln, 11.0, MUTE))
+    return frame(total, '\n'.join(body), title, aria, note=note), total
+
+
+LAYOUTS = {'story': story, 'storyboard': storyboard, 'bars': bars, 'actors': actors, 'delta': delta, 'ladder': ladder, 'timeline': timeline, 'flow': flow,
            'tree': tree, 'matrix': matrix, 'stack': stack}
 
 

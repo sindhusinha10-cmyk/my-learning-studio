@@ -5149,37 +5149,6 @@ def ch01b_lineage():
 
 FIGS.update({'ch01b-strategy': ch01b_strategy, 'ch01b-lineage': ch01b_lineage})
 
-def ch01_room1765():
-    svg, _ = F.room(
-        'Allahabad, 12 August 1765. The Company is to collect the revenue of Bengal, Bihar and '
-        'Orissa, for an emperor it has just defeated.',
-        [('Robert Clive, for the Company',
-          'The diwani: the right to collect the revenue of Bengal without the cost of governing it',
-          'Any responsibility for the people whose revenue it would collect', 'indigo'),
-         ('Shah Alam II, the Mughal emperor',
-          'Bengal restored to him, and the Company army to protect him from the Marathas and from '
-          'Awadh',
-          'The authority that granting the diwani would hand to the Company', 'amber'),
-         ('Shuja ud Daula, Nawab of Awadh',
-          'Awadh kept after Buxar, and the emperor kept out of it',
-          'The indemnity and the territory that the treaty took from him', 'crimson')],
-        ('Revenue without government', [
-            'The Company became the diwan of Bengal, Bihar and Orissa: it appointed the '
-            'collectors, kept the money, and answered to nobody for the administration it did '
-            'not perform.',
-            'Awadh became a buffer state paying for the army that guarded it, and the emperor '
-            'became a pensioner who conferred legitimacy on his own dispossession.'], 'green'),
-        'The room where the revenue changed hands, 1765',
-        'Three parties at Allahabad in 1765: Clive taking the diwani of Bengal for the Company, '
-        'Shah Alam II trading authority for protection, and Shuja ud Daula keeping Awadh, with '
-        'the result that the Company held the revenue of a province it did not govern.',
-        note='This is the arrangement the Regulating Act was written to regulate. The Act of '
-             '1773 is a statute about a company\u2019s accounts because in 1765 the company had '
-             'been handed an empire\u2019s revenue and kept its own books.')
-    return ('The diwani, 1765: revenue without government', svg,
-            'Clive, Shah Alam II and Shuja ud Daula at Allahabad, and what each got and gave up.')
-
-
 def ch01_room1784():
     svg, _ = F.room(
         'Westminster, November 1783 to August 1784. Two India bills, one king, and the question '
@@ -5336,7 +5305,7 @@ def ch01_room1946():
             'and the refusals that ended it.')
 
 
-FIGS.update({'ch01-room1765': ch01_room1765, 'ch01-room1784': ch01_room1784,
+FIGS.update({'ch01-room1784': ch01_room1784,
              'ch01-room1931': ch01_room1931, 'ch01-room1932': ch01_room1932,
              'ch01-room1942': ch01_room1942, 'ch01-room1946': ch01_room1946})
 
@@ -5438,3 +5407,66 @@ def ch19_room2016():
 
 
 FIGS['ch19-room2016'] = ch19_room2016
+
+
+def ch01_allahabad():
+    """One event, drawn as a storyboard: the battle, the two treaties, the
+    arithmetic, and the statute that answered for it."""
+    svg, _ = F.storyboard(
+        [('sword', 'WHY IT HAPPENED \u00b7 22 OCTOBER 1764',
+          'Buxar settled who could fight. It did not settle who could tax.',
+          ['Mir Qasim of Bengal, Shuja ud Daula of Awadh and the emperor Shah Alam II fought the '
+           'Company at Buxar and lost. The Company was left holding an army it could not pay '
+           'for out of trade.',
+           'It had collected the revenue of Bengal by force since Plassey in 1757, and by no '
+           'legal title at all. What it needed in 1765 was a document.'],
+          'amber'),
+         ('scroll', 'WHAT HAPPENED \u00b7 12 AND 16 AUGUST 1765',
+          'Two agreements at Allahabad, four days apart',
+          ['The emperor issued a farman on 12 August granting the Company the diwani of Bengal, '
+           'Bihar and Orissa, in return for 26 lakh rupees a year, and was given Kara and '
+           'Allahabad and the Company\u2019s protection.',
+           'Shuja ud Daula was restored to Awadh on 16 August without those two districts, '
+           'paid 50 lakh rupees as war indemnity, confirmed Balwant Singh at Banaras, and gave '
+           'the Company duty free trade across Awadh.'],
+          'indigo'),
+         ('coin', 'THE TERMS',
+          'The Company took the revenue and left the responsibility',
+          ['Diwani was the revenue and the civil courts; nizamat was the police, the criminal '
+           'courts and the army. The Company took the first and left the second with the '
+           'Nawab of Bengal, who was paid 53 lakh rupees a year to exercise it.',
+           'Awadh was not annexed. It became a buffer that paid for the Company brigade '
+           'stationed on its soil, which is the arrangement the chapter calls a subsidiary '
+           'alliance.'],
+          'gold'),
+         ('ledger', 'WHAT FOLLOWED \u00b7 1765 TO 1773',
+          'Dual government, a famine, and the first statute',
+          ['The Company held an army, a treasury and three provinces, and answered to nobody '
+           'in India and nobody in London for either: the dual government ran from 1765 to '
+           '1772, with Muhammad Reza Khan collecting and the Company keeping the accounts.',
+           'Revenue was collected by force through the famine of 1770, which killed a third '
+           'of Bengal. Hastings ended the system in 1772, and the Regulating Act of 1773 made '
+           'Parliament supervise the Company. Every statute in this chapter begins there.'],
+          'green')],
+        'The Treaty of Allahabad, 1765: why, what, on what terms, and what followed',
+        'A four beat storyboard of 1765: the battle of Buxar and the Company\u2019s need for a '
+        'legal title to revenue; the farman of 12 August 1765 granting the diwani for 26 lakh '
+        'rupees a year; the treaty of 16 August 1765 with Awadh and its 50 lakh indemnity; and '
+        'the dual government, the famine of 1770 and the Regulating Act that followed.',
+        note='The distinction to carry away is between power and responsibility. After 1765 the '
+             'Company could tax three provinces, appoint the men who collected, and spend what '
+             'came in, while the officer answerable for order was paid a salary out of the '
+             'money it had collected. The statutes from 1773 to 1858 are attempts to make '
+             'somebody accountable for that gap.',
+        chips=[('12 Aug 1765', 'farman of the diwani'),
+               ('26 lakh', 'a year to the emperor'),
+               ('50 lakh', 'indemnity from Awadh'),
+               ('53 lakh', 'a year for nizamat'),
+               ('1772', 'dual government ends')])
+    return ('The Treaty of Allahabad: why, what, on what terms, and after', svg,
+            'The four beats of 1765 with their glyphs, terms and numbers: Buxar, the two '
+            'Allahabad agreements, the diwani and nizamat split, and the famine and statute '
+            'that answered for it.')
+
+
+FIGS['ch01-allahabad'] = ch01_allahabad
