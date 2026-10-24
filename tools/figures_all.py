@@ -2506,3 +2506,126 @@ def ch09_story():
 FIGS.update({'ch09-map': ch09_map, 'ch09-37': ch09_37, 'ch09-matrix': ch09_matrix,
              'ch09-timeline': ch09_timeline, 'ch09-duties': ch09_duties,
              'ch09-story': ch09_story})
+
+
+# ---------------------------------------------------------------- chapter 10
+def ch10_routes():
+    svg, _ = F.stack([
+        ('Simple majority', 'outside Article 368: new states, names, councils, schedules five and six', 'green'),
+        ('Special majority', 'Article 368(2): a majority of the House and two thirds of those voting', 'indigo'),
+        ('Special majority and ratification', 'half the states, for the federal provisions', 'crimson'),
+    ], 'Three routes to a change, and what each one can reach',
+        'Three stacked bands set out the simple majority route, the special majority route and the '
+        'route that also needs half the states, with the subjects each can reach.',
+        note='The first route is not an amendment at all in the constitutional sense: a law under '
+             'Article 3 or Article 4 changes the map and the schedules without touching Article 368. '
+             'The third route is the one that protects the federal bargain, and it applies to the '
+             'election of the President, the powers of the Union, the Supreme Court and the High '
+             'Courts, the distribution of legislative power, the Seventh Schedule, the '
+             'representation of the states and Article 368 itself.')
+    return ('Three routes, three depths', svg,
+            'Ordinary law, special majority, and special majority with the states. The deeper the '
+            'change, the wider the consent.')
+
+
+def ch10_procedure():
+    svg, _ = F.flow([
+        ('A bill in either House', 'gold'),
+        ('Special majority in each House separately', 'indigo'),
+        ('Half the states, if the subject is federal', 'amber'),
+        ('The President assents, and must', 'green'),
+    ], 'The Article 368 procedure, step by step',
+        'Four boxes give the procedure for an amendment, from introduction in either House to the '
+        'assent that the Twenty fourth Amendment made obligatory.',
+        note='Two details are examined every year. There is no joint sitting for an amendment bill, '
+             'so the two Houses must agree separately, and a deadlock kills the bill. And the '
+             'President has no power to withhold assent since 1971: the Twenty fourth Amendment '
+             'replaced the earlier discretion with a duty.')
+    return ('How an amendment is made', svg,
+            'Either House, both Houses separately, the states when the subject is federal, and an '
+            'assent that cannot be refused.')
+
+
+def ch10_matrix():
+    svg, _ = F.matrix('what the change touches', 'which route it needs', {
+        (1, 1): ('The federal bargain', ['ratification by half the states',
+                                          'the Seventh Schedule, the courts, the states'], 'crimson'),
+        (-1, 1): ('Rights and directives', ['special majority only', 'no state ratification'], 'indigo'),
+        (1, -1): ('The map', ['simple majority under Article 3', 'Article 4 keeps it outside 368'], 'green'),
+        (-1, -1): ('Procedure inside the House', ['simple majority, by the rules', 'not an amendment'],
+                   'amber'),
+    }, 'Which change needs which majority',
+        'A matrix sets the subject of a change against the route it requires, placing federal '
+        'provisions, rights, the map and the rules of procedure in their squares.',
+        note='The bottom left square is the one candidates miss. Creating a state, renaming one or '
+             'altering a boundary is a change to the First Schedule and the Fourth Schedule, and '
+             'Article 4 says it is not an amendment, so a simple majority is enough. The top left '
+             'square is the one the Constitution protects most heavily, because it is the bargain '
+             'between the Union and the states.')
+    return ('Four subjects, three routes', svg,
+            'Federal provisions need the states. Rights need a special majority. The map needs a '
+            'simple one.')
+
+
+def ch10_timeline():
+    svg, _ = F.timeline([
+        ('1951', 'The First Amendment and the first land reform cases', 'amber'),
+        ('1971', 'The Twenty fourth Amendment puts amendments outside Article 13', 'indigo'),
+        ('1973', 'Kesavananda: the basic structure, by seven to six', 'crimson'),
+        ('1976', 'The Forty second Amendment tries to end judicial review of amendments', 'gold'),
+        ('1980', 'Minerva Mills restores the review and calls the limit basic', 'green'),
+        ('2015 and 2024', 'The NJAC is struck down, and the Preamble is held amendable', 'indigo'),
+    ], 'Six moments in the law of amendment',
+        'A spine of six dates runs from the First Amendment to the judgments of 2015 and 2024, '
+        'naming the change each one made to the amending power.',
+        note='The sequence is a contest between two propositions. Parliament says the Constitution '
+             'can be amended because it is a living instrument; the Court says the power to amend '
+             'is itself a provision of the Constitution and cannot be used to abolish it. The '
+             'second proposition has survived every attempt to repeal it, including the emergency.')
+    return ('Six moments that made Article 368', svg,
+            'A case, an amendment, a judgment, an overreach, a correction, and two later tests.')
+
+
+def ch10_basic():
+    svg, _ = F.tree(('The basic structure', 'crimson'), [
+        ('Democracy', ['free and fair elections, universal adult franchise'], 'green'),
+        ('The rule of law', ['judicial review, supremacy of the Constitution'], 'indigo'),
+        ('Federalism', ['the distribution of powers, the states as units'], 'amber'),
+        ('Secularism', ['equal respect, no state religion'], 'gold'),
+        ('The individual', ['dignity, the freedoms, and Article 32'], 'crimson'),
+    ], 'Five things the amending power cannot destroy',
+        'A tree gives the core of the basic structure doctrine in five branches, each with what it '
+        'protects, as the judgments have described it.',
+        note='The list is not closed and the Court has never closed it, which is both the doctrine '
+             'strength and its criticism. What the branches have in common is that they describe '
+             'the conditions under which the Constitution is a constitution at all, rather than a '
+             'particular policy that a majority might prefer.')
+    return ('What cannot be amended away', svg,
+            'Democracy, the rule of law, federalism, secularism and the individual. The list is '
+            'open and the core is not.')
+
+
+def ch10_story():
+    svg, _ = F.story([
+        ('1967', 'Golaknath: an amendment that takes a right away is void', 'amber'),
+        ('1971', 'Parliament replies with the Twenty fourth Amendment', 'indigo'),
+        ('1973', 'Kesavananda accepts the power and invents the limit', 'green'),
+        ('1975 and 1976', 'The emergency tests the limit, and the Forty second amends it away', 'crimson'),
+        ('1980', 'Minerva Mills restores it, and the doctrine becomes settled', 'gold'),
+    ], 'The five moves that produced the basic structure',
+        'Five numbered panels follow the contest between the Court and Parliament from 1967 to '
+        '1980, showing how each side answered the other.',
+        note='No other doctrine in Indian law has this history. It was made against a Parliament '
+             'that had just amended the Constitution to remove the basis of the judgment that '
+             'made it, it was tested during an emergency, and it survived both. The reason it is '
+             'examined so often is that it is the one question on which the answer is a story '
+             'rather than a section.')
+    svg = svg.replace('<svg ', '<svg data-kind="plate" ', 1)
+    return ('Five moves, one doctrine', svg,
+            'A judgment, a reply, a compromise, an emergency and a restoration. The doctrine is '
+            'the compromise.')
+
+
+FIGS.update({'ch10-routes': ch10_routes, 'ch10-procedure': ch10_procedure,
+             'ch10-matrix': ch10_matrix, 'ch10-timeline': ch10_timeline,
+             'ch10-basic': ch10_basic, 'ch10-story': ch10_story})

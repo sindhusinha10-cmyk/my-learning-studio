@@ -352,6 +352,7 @@ def build(check=False):
                     'exploitation-religion-minorities': '08c-exploitation-religion-minorities.html',
                     'architecture-of-rights': '08a-architecture-of-rights.html',
                     'dpsp': '09-dpsp.html',
+                    'amendment-basic-structure': '10-amendment-basic-structure.html',
                     'crown-rule': '01b-crown-rule.html',
                     'the-assembly': '03a-the-assembly.html',
                     'the-charges': '03b-the-charges.html',

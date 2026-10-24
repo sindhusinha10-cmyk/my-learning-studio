@@ -64,6 +64,8 @@ BOOK = [
     ('08b-equality-and-freedom', '7B', 'Rights II: Equality and Freedom', 'written',
      'Articles 14 to 22: the classification test, reservation, the six freedoms, and the growth '
      'of Article 21.'),
+    ('10-amendment-basic-structure', '9', 'Amendment and Basic Structure', 'written',
+     'Article 368, the three routes, and the doctrine from Kesavananda to 2024.'),
     ('09-dpsp', '8', 'Directive Principles and Fundamental Duties', 'written',
      'Part IV, the balance with the rights, and the eleven duties of Article 51A.'),
     ('08c-exploitation-religion-minorities', '7C',
