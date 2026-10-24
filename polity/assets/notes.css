@@ -837,3 +837,74 @@ p.statusline{font-family:var(--sans);font-size:.78rem;line-height:1.55;color:var
 p.hi{font-family:var(--sans);font-size:.82rem;color:var(--soft);
   border-left:3px solid rgba(125,98,24,.45);padding:.1rem 0 .1rem .7rem;margin:.7rem 0 0}
 p.hi b{color:var(--ink);font-weight:600}
+
+/* ===================== 11. where one statute ends and the next begins =====
+   A reader who cannot see a statute's edge cannot hold the sequence. Each Act
+   opens with a band that states its number in the series, the years it ran, the
+   one fact that makes it worth remembering, and the statute that replaced it.
+   The band is HTML rather than an SVG so that it reflows on a phone, prints as
+   text, and can be selected and copied. */
+
+h2 {
+  margin-top: 76px;
+  padding-top: 30px;
+  border-top: 1px solid var(--rule-strong);
+  border-bottom: 2px solid var(--rule);
+}
+h2:first-of-type { border-top: none; padding-top: 0; margin-top: 34px; }
+
+.actband {
+  display: grid;
+  grid-template-columns: 116px minmax(0, 1fr);
+  gap: 0 20px;
+  margin: 0 0 24px;
+  padding: 15px 18px;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-left: 6px solid var(--saffron);
+  border-radius: 8px;
+}
+.actband .ab-side { border-right: 1px solid var(--rule); padding-right: 14px; }
+.actband .ab-no {
+  display: block;
+  font-family: var(--font-mono); font-size: 10.5px; font-weight: 700;
+  letter-spacing: .13em; text-transform: uppercase; color: var(--saffron);
+}
+.actband .ab-years {
+  display: block; margin-top: 5px;
+  font-family: var(--font-mono); font-size: 12px; color: var(--ink-mute);
+}
+.actband .ab-body { min-width: 0; }
+.actband .ab-fact { margin: 0; font-size: 14.5px; line-height: 1.55; }
+.actband .ab-fact b { color: var(--saffron); letter-spacing: .02em; }
+.actband .ab-hand {
+  margin: 8px 0 0; font-size: 12.5px; color: var(--ink-mute);
+}
+.actband .ab-hand b { color: var(--ink-soft); font-weight: 650; }
+
+/* the act's own analysis starts under its band, so give it a hairline lead */
+.actband + p { margin-top: 0; }
+
+@media (max-width: 620px) {
+  .actband { grid-template-columns: 1fr; }
+  .actband .ab-side { border-right: none; border-bottom: 1px solid var(--rule); padding: 0 0 8px; }
+  .actband .ab-body { padding-top: 10px; }
+}
+@media print {
+  h2 { margin-top: 18pt; padding-top: 10pt; }
+  h2:first-of-type { margin-top: 0; padding-top: 0; }
+  .actband { break-inside: avoid; border-left-width: 4px; margin-bottom: 12pt; }
+}
+
+/* ------------------- tables that survive a narrow screen ----------------- */
+.tablewrap {
+  margin: 22px 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 10px;
+}
+.tablewrap table { margin: 0; min-width: 560px; }
+.tablewrap thead th { position: sticky; top: 0; background: var(--panel); z-index: 1; }
+.tablewrap::-webkit-scrollbar { height: 8px; }
+.tablewrap::-webkit-scrollbar-thumb { background: var(--rule-strong); border-radius: 8px; }
+@media print { .tablewrap { overflow: visible; } .tablewrap table { min-width: 0; } }

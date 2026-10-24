@@ -399,6 +399,13 @@ def build(check=False):
         for stray in re.findall(r'<!--(?:FIG|SCENE|STORY)[^>]*-->', body):
             print(f'  UNEXPANDED {stray}  in {name}')
 
+        # a wide table on a narrow screen should scroll, not shear the page
+        if '<div class="tablewrap">' not in body:
+            body, n_wrapped = re.subn(
+                r'(<table\b[^>]*>)(.*?)(</table>)',
+                r'<div class="tablewrap">\1\2\3</div>',
+                body, flags=re.S)
+
         # every figure carries its own appearance, an id, and a visible label
         body = inline_svg.inline_all(body)
         body, figs = inline_svg.anchor_figures(body, slug)

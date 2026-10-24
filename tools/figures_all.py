@@ -5148,3 +5148,194 @@ def ch01b_lineage():
 
 
 FIGS.update({'ch01b-strategy': ch01b_strategy, 'ch01b-lineage': ch01b_lineage})
+
+def ch01_room1765():
+    svg, _ = F.room(
+        'Allahabad, 12 August 1765. The Company is to collect the revenue of Bengal, Bihar and '
+        'Orissa, for an emperor it has just defeated.',
+        [('Robert Clive, for the Company',
+          'The diwani: the right to collect the revenue of Bengal without the cost of governing it',
+          'Any responsibility for the people whose revenue it would collect', 'indigo'),
+         ('Shah Alam II, the Mughal emperor',
+          'Bengal restored to him, and the Company army to protect him from the Marathas and from '
+          'Awadh',
+          'The authority that granting the diwani would hand to the Company', 'amber'),
+         ('Shuja ud Daula, Nawab of Awadh',
+          'Awadh kept after Buxar, and the emperor kept out of it',
+          'The indemnity and the territory that the treaty took from him', 'crimson')],
+        ('Revenue without government', [
+            'The Company became the diwan of Bengal, Bihar and Orissa: it appointed the '
+            'collectors, kept the money, and answered to nobody for the administration it did '
+            'not perform.',
+            'Awadh became a buffer state paying for the army that guarded it, and the emperor '
+            'became a pensioner who conferred legitimacy on his own dispossession.'], 'green'),
+        'The room where the revenue changed hands, 1765',
+        'Three parties at Allahabad in 1765: Clive taking the diwani of Bengal for the Company, '
+        'Shah Alam II trading authority for protection, and Shuja ud Daula keeping Awadh, with '
+        'the result that the Company held the revenue of a province it did not govern.',
+        note='This is the arrangement the Regulating Act was written to regulate. The Act of '
+             '1773 is a statute about a company\u2019s accounts because in 1765 the company had '
+             'been handed an empire\u2019s revenue and kept its own books.')
+    return ('The diwani, 1765: revenue without government', svg,
+            'Clive, Shah Alam II and Shuja ud Daula at Allahabad, and what each got and gave up.')
+
+
+def ch01_room1784():
+    svg, _ = F.room(
+        'Westminster, November 1783 to August 1784. Two India bills, one king, and the question '
+        'of who governs India.',
+        [('Charles James Fox',
+          'A board of seven commissioners named in the bill, and the end of the Company\u2019s '
+          'patronage',
+          'Any arrangement that left the Crown\u2019s influence over the Company intact', 'indigo'),
+         ('George III',
+          'The Company\u2019s patronage kept where the Crown could reach it',
+          'A bill that put that patronage into hands he had not chosen', 'crimson'),
+         ('William Pitt',
+          'Control of India without a new constitutional settlement, and office on the wreck of '
+          'the coalition',
+          'A measure that would make the Commons, rather than the ministry, master of India',
+          'amber')],
+        ('Control, without a new charter of rights', [
+            'Fox\u2019s India Bill passed the Commons in November 1783 and was defeated in the '
+            'Lords on 18 December, after the King let it be known that anyone voting for it was '
+            'no friend of his.',
+            'Pitt\u2019s India Act received royal assent on 13 August 1784: a Board of Control '
+            'of six commissioners, and a secret committee of three that could send orders the '
+            'Company\u2019s directors never saw.'], 'green'),
+        'The fight over the India bills, 1783 to 1784',
+        'Fox, George III and Pitt over the two India bills, what each wanted and would not give, '
+        'and the Board of Control of six that came out of it.',
+        note='The loser\u2019s design was the more coherent one. Fox wanted to abolish the '
+             'Company\u2019s government; Pitt kept the Company and put a minister on top, which '
+             'is why the double government survived until 1858.')
+    return ('Two bills, one king, and the Board of Control', svg,
+            'The parliamentary fight of 1783 and 1784, and the double government it produced.')
+
+
+def ch01_room1931():
+    svg, _ = F.room(
+        'Viceroy\u2019s House, Delhi, 17 February to 5 March 1931. Eight meetings, and the '
+        'question whether a movement can be traded for a conference.',
+        [('Gandhi',
+          'Salt freed from the tax, prisoners released, confiscated property returned, and the '
+          'movement\u2019s demands on the table',
+          'Any undertaking to abandon independence, or to accept the Round Table as a substitute '
+          'for it', 'amber'),
+         ('Lord Irwin, the Viceroy',
+          'Civil disobedience ended, and Congress at the second Round Table in London',
+          'A concession on dominion status, which he had no authority to make', 'indigo')],
+        ('The pact, and the conference that followed', [
+            'Civil disobedience was suspended, prisoners not convicted of violence were released, '
+            'the salt tax was not repealed but salt could be made for personal use in defined '
+            'areas, and Congress went to London.',
+            'The second Round Table produced nothing, because the British would not concede '
+            'responsible government at the centre and Congress would not accept a federation '
+            'with the princes on the terms offered.'], 'gold'),
+        'The Gandhi Irwin pact, 1931',
+        'Gandhi and Lord Irwin in Delhi in 1931: what each wanted, what neither would give, and '
+        'the pact that traded a movement for a conference that failed.',
+        note='The clearest example in the chapter of a settlement that buys time. Each side got '
+             'the thing it needed that year, and neither got the thing it wanted.')
+    return ('Eight meetings, one pact, and a conference that failed', svg,
+            'The Gandhi Irwin pact of 1931, its terms, and the Round Table it led to.')
+
+
+def ch01_room1932():
+    svg, _ = F.room(
+        'Yerawada Jail, Poona, 24 September 1932. A fast, an award, and 148 seats where there '
+        'had been 71.',
+        [('Gandhi',
+          'Separate electorates withdrawn, and the Depressed Classes inside the Hindu electorate',
+          'Any settlement that left the Depressed Classes a permanently separate political body',
+          'amber'),
+         ('Ambedkar',
+          'Representation that could not be outvoted by the caste Hindu majority',
+          'The withdrawal of separate electorates without a substitute that carried real weight',
+          'indigo'),
+         ('The British government',
+          'Its Communal Award implemented, announced on 16 August 1932',
+          'Any revision that looked like a surrender to a fast', 'crimson')],
+        ('Joint electorates, and reserved seats', [
+            'Seventy one separate seats became 148 seats reserved in joint electorates, with a '
+            'primary election of the Depressed Classes in each constituency.',
+            'The pact also reserved 18 per cent of the central legislature, was written into the '
+            '1935 Act, and from there became Articles 330 and 332.'], 'green'),
+        'The Poona Pact, 1932: 71 seats become 148',
+        'Gandhi, Ambedkar and the government at Poona in 1932: separate electorates against '
+        'reserved seats, and the settlement of 71 into 148.',
+        note='Carry two things into the hall: the number, 71 into 148, and the fact that the '
+             'settlement was made by two Indians who disagreed, under pressure from a fast, and '
+             'then legislated by a government that had been bypassed.')
+    return ('71 into 148: the room at Poona', svg,
+            'The Poona Pact of 1932: who was in the room, what each would not give, and the '
+            'seats that replaced separate electorates.')
+
+
+def ch01_room1942():
+    svg, _ = F.room(
+        'New Delhi, March and April 1942. A mission with a plan for after the war, sent while '
+        'the Japanese were at the gate.',
+        [('Sir Stafford Cripps',
+          'A constituent assembly elected by the provincial legislatures, dominion status after '
+          'the war, and provinces free to stay out',
+          'Any transfer of power during the war', 'indigo'),
+         ('The Congress',
+          'Immediate transfer, one indivisible India, and a national government at the centre now',
+          'A right of non accession for provinces, which it read as Pakistan by another route',
+          'amber'),
+         ('The Muslim League',
+          'Pakistan conceded in principle, and parity with the Congress in any settlement',
+          'A single assembly in which the majority would write the constitution', 'crimson')],
+        ('Three refusals', [
+            'Cripps brought a plan that conceded a constituent assembly and postponed the '
+            'transfer until the war ended. Congress refused it; the League refused it because the '
+            'grouping of provinces was not Pakistan.',
+            'Gandhi called it a post dated cheque on a failing bank, and the phrase outlived the '
+            'mission.'], 'gold'),
+        'The Cripps mission, 1942',
+        'Cripps, Congress and the Muslim League in 1942: dominion status after the war, a '
+        'constituent assembly, and the refusal that produced three refusals.',
+        note='The mission matters because it fixed the vocabulary of 1946 and 1947: a '
+             'constituent assembly, provincial grouping, and a province\u2019s right to stay '
+             'out. All three became clauses of the transfer of power.')
+    return ('The post dated cheque: Cripps, 1942', svg,
+            'The Cripps mission of 1942, its three parties, and why all three refused.')
+
+
+def ch01_room1946():
+    svg, _ = F.room(
+        'New Delhi, 24 March to 29 June 1946. Three cabinet ministers, a union with a weak '
+        'centre, and an assembly of 389.',
+        [('Pethick Lawrence, Cripps and Alexander',
+          'A union whose centre held only foreign affairs, defence and communications, with '
+          'provinces grouped in three sections',
+          'Partition, which they had concluded would ruin Bengal and the Punjab', 'indigo'),
+         ('The Congress',
+          'A strong centre, and one constitution written by an elected assembly',
+          'Compulsory grouping of provinces, which it read as Pakistan in instalments', 'amber'),
+         ('The Muslim League',
+          'Pakistan, or at least parity and a guaranteed grouping of the Muslim majority provinces',
+          'An assembly in which the Congress majority could write the constitution alone',
+          'crimson')],
+        ('An assembly of 389, and a plan that failed', [
+            'The mission proposed 296 seats for British India and 93 for the princely states, '
+            'grouped in three sections, with the assembly elected by the provincial legislatures.',
+            'The League accepted on 6 June and withdrew on 29 July; Congress accepted with '
+            'reservations on grouping; Direct Action Day followed on 16 August 1946, and the plan '
+            'died in the violence.'], 'gold'),
+        'The Cabinet Mission, 1946',
+        'The three cabinet ministers, Congress and the Muslim League in 1946, the assembly of '
+        '389 with 296 and 93, and the plan that failed on grouping.',
+        note='Remember the numbers, 389, 296 and 93, and the three sections. Remember the '
+             'judgment too: the mission wrote that a united India was worth more than a '
+             'partitioned one, which is why the plan broke on the one point the League would not '
+             'trade.')
+    return ('389 seats, three sections, and a plan that failed', svg,
+            'The Cabinet Mission of 1946: the union with a weak centre, the assembly of 389, '
+            'and the refusals that ended it.')
+
+
+FIGS.update({'ch01-room1765': ch01_room1765, 'ch01-room1784': ch01_room1784,
+             'ch01-room1931': ch01_room1931, 'ch01-room1932': ch01_room1932,
+             'ch01-room1942': ch01_room1942, 'ch01-room1946': ch01_room1946})
