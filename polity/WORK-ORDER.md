@@ -98,3 +98,19 @@ One chapter cannot hold Articles 12–35. Three chapters, 29 in total:
 - No sentence that begins "It is important to note".
 - Every figure must contain an arrow, a node, or an axis. A boxed list is not a figure.
 - Laxmikanth's sentence is the default wording for anything he covers; where we depart from him, the departure is a fact newer than 2021 or a judgment he omits.
+
+---
+
+## Queued: one site wide repair, after chapter 27
+
+**Chapter numbers.** The page for Centre–State Relations calls itself Chapter 18 and numbers its
+sections 18.0 to 18.19, while this work order, the site index and every blueprint call it 19. The
+cause is the split of Part I into 1A and 1B, Part III into 3A to 3C and the rights chapter into 7A,
+7B and 7C: the rendered numbers were never reissued after those splits, so from chapter 09 onwards
+the page number is one behind the plan number, on every page of the course.
+
+It is queued rather than fixed now because the repair is mechanical but wide: every `chapno`, every
+`data-chapter`, every section id and label, every "see chapter 17" in twenty chapters of prose, the
+index, the read page and `build_polity.py`'s own tables. It is one commit done with the builders, and
+it is done after chapter 27 so that the chapter writing is not interrupted by a diff that touches
+every file in the book.
