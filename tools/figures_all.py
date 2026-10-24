@@ -3837,3 +3837,162 @@ FIGS.update({'ch17-common': ch17_common, 'ch17-writ': ch17_writ, 'ch17-delta': c
              'ch17-transfer': ch17_transfer, 'ch17-below': ch17_below,
              'ch17-statutes': ch17_statutes, 'ch17-story': ch17_story,
              'ch17-timeline': ch17_timeline, 'ch17-mp': ch17_mp})
+
+
+# ---------------------------------------------------------------- chapter 18
+def ch18_three():
+    svg, _ = F.tree(('Part XVIII, Articles 352 to 360', 'indigo'), [
+        ('Article 352', ['war, external aggression or armed rebellion', 'the whole country or a '
+                                                                        'part, and no time limit'],
+         'crimson'),
+        ('Article 356', ['the government of a state cannot be carried on', 'a state, and three '
+                                                                           'years at the most'],
+         'amber'),
+        ('Article 360', ['a threat to the financial stability or credit of India', 'never used in '
+                                                                                   'seventy five '
+                                                                                   'years'], 'green'),
+    ], 'Three proclamations, three different clocks',
+        'A tree of the three emergencies: Article 352 for war, external aggression or armed '
+        'rebellion, Article 356 for a failure of the constitutional machinery in a state, and '
+        'Article 360 for a threat to financial stability, which has never been used.',
+        note='Only the first is called an emergency by the Constitution. The second is a '
+             'proclamation about a state, and the third is a proclamation about money. The three '
+             'differ in their grounds, in the majority needed to approve them, in their maximum '
+             'duration, and in their effect on fundamental rights, which is the whole of the '
+             'examination on this chapter.')
+    return ('Three proclamations', svg,
+            'The three emergencies of Part XVIII, with the ground and the outer limit of each.')
+
+
+def ch18_clock():
+    svg, _ = F.flow([
+        ('Proclamation by the President', 'crimson'),
+        ('One month, special majority', 'amber'),
+        ('Six months at a time', 'green'),
+        ('No outer limit', 'indigo'),
+        ('Disapproval by the Lok Sabha', 'gold'),
+    ], 'The clock on Article 352',
+        'A five step flow for a national emergency: the proclamation, approval by both Houses '
+        'within one month by special majority, continuance for six months at a time, no outer '
+        'limit, and revocation if the Lok Sabha disapproves.',
+        note='The last step is the safeguard that the 44th Amendment added. One tenth of the '
+             'members of the Lok Sabha may give notice, the Speaker must convene a sitting within '
+             'fourteen days, and a resolution of disapproval passed by a simple majority obliges '
+             'the President to revoke the proclamation.')
+    return ('One month, then six months at a time', svg,
+            'The approval and continuance of a national emergency, and the way out of it.')
+
+
+def ch18_toggle():
+    svg, _ = F.delta(
+        ('In normal times', [('the states have their own executive', 'gold'),
+                             ('the State List belongs to the states', 'gold'),
+                             ('the states receive their share of revenue', 'gold'),
+                             ('the Assembly lives its five years', 'gold')]),
+        ('Under Article 352', [('the Union may direct a state on any matter', 'crimson'),
+                               ('Parliament may legislate on the State List', 'crimson'),
+                               ('the President may alter the sharing of revenue', 'crimson'),
+                               ('the House may be extended a year at a time', 'crimson')]),
+        ('Article 352', '', 'amber'),
+        'The switch that turns a federation into a union',
+        'Two panels compare the constitutional position in normal times and under a national '
+        'emergency: the executive, the legislative list, the sharing of revenue and the life of '
+        'the Assembly all change, and none of them is amended.',
+        note='Ambedkar said in the Assembly that other federations are placed in a tight mould and '
+             'cannot change their form, while this Constitution can be federal or unitary according '
+             'to the time and the circumstance. That sentence is the design of Part XVIII, and the '
+             'cost of the design is the whole of the criticism that follows in this chapter.')
+    return ('Federal in peace, unitary in emergency', svg,
+            'What changes in the working of the Constitution when Article 352 is proclaimed.')
+
+
+def ch18_fr():
+    svg, _ = F.stack([
+        ('Article 358', 'the six freedoms of Article 19 fall silent, but only for a war or an '
+                        'external aggression since 1978', 'crimson'),
+        ('What is protected', 'only a law related to the emergency, and executive action under '
+                              'that law', 'amber'),
+        ('Article 359', 'the enforcement of other rights may be suspended by presidential order, '
+                        'not the rights themselves', 'indigo'),
+        ('What cannot be touched', 'Articles 20 and 21, since the 44th Amendment', 'green'),
+        ('What survives', 'no remedy for what was done while the order was in force', 'gold'),
+    ], 'Two articles and one exception',
+        'Five bands set out the effect of an emergency on fundamental rights: Article 358 on the '
+        'freedoms of Article 19, the protection limited to emergency laws, Article 359 on the '
+        'enforcement of other rights, the bar on touching Articles 20 and 21, and the survival of '
+        'past acts.',
+        note='The difference between the two articles is the difference between the right and the '
+             'remedy. Article 358 suspends the rights themselves and needs no order. Article 359 '
+             'suspends only the right to move a court, and needs a presidential order that '
+             'specifies the rights. A right that cannot be enforced is, for the person detained, '
+             'the same as a right that does not exist, which is what the 44th Amendment was '
+             'repairing when it protected Articles 20 and 21.')
+    return ('The right and the remedy', svg,
+            'How Articles 358 and 359 work after the 44th Amendment.')
+
+
+def ch18_mp():
+    svg, _ = F.cascade([
+        ('6 Dec 1992', 'The mosque is demolished', 'the state government is held responsible',
+         'crimson'),
+        ('16 Dec 1992', 'President rule', 'the Assembly is suspended and the state is run from '
+                                          'Delhi', 'amber'),
+        ('Nov 1993', 'The election', 'the state votes while the proclamation is still in force',
+         'indigo'),
+        ('11 Mar 1994', 'Bommai', 'the Court upholds the dismissal on the ground of secularism',
+         'green'),
+    ], 'Madhya Pradesh, December 1992',
+        'Four stages of the 1992 President rule in Madhya Pradesh: the demolition on 6 December, '
+        'the proclamation on 16 December, the election of November 1993 and the judgment of 11 '
+        'March 1994 that upheld the dismissal.',
+        note='The state is one of the three on which the Bommai holding was made. The Court held '
+             'that secularism is a basic feature, that a state government which acts against it '
+             'may be dismissed, and that the proclamation is nevertheless subject to review on the '
+             'material before the President. Both halves of that holding are used in every later '
+             'case, by whichever side finds them convenient.')
+    return ('The state that made the case', svg,
+            'The 1992 proclamation in Madhya Pradesh and the judgment that upheld it.')
+
+
+def ch18_story():
+    svg, _ = F.story([
+        ('25 Jun 1975', 'An internal disturbance is proclaimed, without the Cabinet', 'crimson'),
+        ('1975 to 1977', 'The press is censored and the election is postponed', 'amber'),
+        ('Mar 1977', 'The election is held and the government is defeated', 'indigo'),
+        ('1978', 'The 44th Amendment repairs the clauses that allowed it', 'green'),
+    ], 'How the emergency of 1975 was closed',
+        'Four beats from the proclamation of 25 June 1975 through the censorship and the postponed '
+        'election to the defeat of 1977 and the 44th Amendment of 1978.',
+        note='Why it happened: the Constitution of 1950 allowed a proclamation on the vague ground '
+             'of internal disturbance, on the advice of the Prime Minister alone, approved by a '
+             'simple majority, with no limit and no route to disapproval. What followed: an '
+             'election that removed the government, and an amendment that substituted armed '
+             'rebellion for internal disturbance, required the Cabinet in writing, raised the '
+             'majority, fixed a six month cycle and gave the Lok Sabha a way to disapprove. What '
+             'remains is a chapter that was rewritten by the experience of nineteen months.')
+    svg = svg.replace('<svg ', '<svg data-kind="plate" ', 1)
+    return ('Nineteen months, and the repair', svg,
+            'The emergency of 1975 and the amendment that followed it.')
+
+
+def ch18_timeline():
+    svg, _ = F.timeline([
+        ('1962', 'A national emergency is proclaimed during the China war', 'amber'),
+        ('1971', 'A second is proclaimed during the war with Pakistan', 'indigo'),
+        ('1975', 'A third is proclaimed on internal disturbance', 'crimson'),
+        ('1978', 'The 44th Amendment rewrites the chapter', 'green'),
+        ('2018', 'President rule begins in Jammu and Kashmir, and lasts to 2019', 'gold'),
+    ], 'Five dates, and only three emergencies',
+        'A timeline of the emergency provisions: the proclamations of 1962, 1971 and 1975, the '
+        '44th Amendment of 1978, and the President rule in Jammu and Kashmir from 2018 to 2019.',
+        note='A national emergency has been proclaimed three times and a financial emergency never. '
+             'The chapter that was written to be used has been used least, and the provision that '
+             'was meant to remain a dead letter, Article 356, has been used more than a hundred '
+             'times.')
+    return ('Three emergencies, and one article used too often', svg,
+            'The national emergencies, the amendment and the longest recent use of Article 356.')
+
+
+FIGS.update({'ch18-three': ch18_three, 'ch18-clock': ch18_clock, 'ch18-toggle': ch18_toggle,
+             'ch18-fr': ch18_fr, 'ch18-mp': ch18_mp, 'ch18-story': ch18_story,
+             'ch18-timeline': ch18_timeline})

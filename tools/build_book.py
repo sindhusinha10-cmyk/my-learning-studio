@@ -75,6 +75,9 @@ BOOK = [
     ('11-system-of-government', '10', 'The System of Government', 'written',
      'Why India chose the parliamentary model, the five clauses that carry it, what it costs, and '
      'the six tests it survived.'),
+    ('18-emergency', '17', 'Emergency Provisions', 'written',
+     'Three proclamations, the clocks that now run on them, and the chapter that was rewritten by '
+     'its own use.'),
     ('17-high-courts', '16', 'The High Courts', 'written',
      'A colonial court that the Constitution continued and enlarged, with the writ that is wider '
      'below than above.'),
