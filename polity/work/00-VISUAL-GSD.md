@@ -135,6 +135,35 @@ with scene setting. A room panel that says who was present and what each wanted 
 plate that says what it felt like to be there is not, and the standing rule against invented scenes
 still holds.
 
+### What chapter 19 forced, 25 October 2026
+
+Chapter 19 is the first chapter written after the layout repairs of the audit response, and it
+broke five of the layouts that the earlier chapters had been using inside their margins. Each
+break was repaired in `figkit.py` rather than in the figure, so every later chapter inherits it.
+
+1. `actors` placed its link arrows on a fixed 26 pixel pitch whatever the row height was, so on a
+   figure with three rows a side the arrows floated between rows. It now measures from `row`.
+2. `flow` ended 9 pixels above the bottom edge and `cascade` 16 pixels short, both clipping the
+   note band. Both now clear it.
+3. `timeline` sized its canvas without reference to how many lines its last caption takes, so a
+   three line caption was cut. The height is now derived from the wrapped last label.
+4. `delta` drew a long action label straight across the gap between its panels and did not wrap
+   its items. Items wrap inside the panel now, the action caption is anchored below the arrow and
+   wrapped to the gap, and the layout stamps `data-kind="plate"` so the text ceiling does not
+   reject a plate that is supposed to be dense.
+5. `bench` let the dissent band sit on the note band; the frame now carries 22 pixels of clearance.
+
+Two figures were rebuilt rather than repaired. `ch19-repugnancy` began as a `flow` and became a
+`tree`, because repugnancy has three outcomes and not a single path, and the assent branch is the
+one students lose marks on. `ch19-chain` is a `cascade` because the chapter's central argument is
+that a higher share does not close a fiscal gap: each link must be seen to cause the next.
+
+**Figures built that were not planned.** The plan named eight. The chapter needed sixteen, and the
+eight that were not planned are the ones carrying the argument: the three ledgers, the repugnancy
+tree, the command chain into Article 365, the sixteen Commission weights, the two courtrooms, the
+cascade and the current affairs rail. The register and `tools/plancheck.py` agree; 61 figures remain
+unbuilt across chapters 20 to 27.
+
 ## 2A · The rule now in force
 
 The scope decision taken on 24 October 2026, in the user's words, and it overrides any earlier
@@ -189,16 +218,26 @@ has not been built or has been built and not used.
 
 ### Chapter 19 · Centre and state relations
 
+Built 25 October 2026: sixteen figures, all placed, all rendered and looked at.
+
 | Key | Kind | The question |
 |---|---|---|
+| `ch19-three` | stack | what does each of the three ledgers actually decide? |
 | `ch19-lists` | bars | how are the three lists weighted, and which one has grown? |
+| `ch19-repugnancy` | tree | Article 254, the assent, and the two ways a state law still dies |
 | `ch19-instruments` | demand | five ways Parliament reaches into a state, and what each one needs |
+| `ch19-command` | flow | from an administrative direction to Article 365 |
 | `ch19-money` | actors | which way does money move, and who decides the share? |
 | `ch19-devolution` | bars | how the states' share of the divisible pool rose from 32 to 41 per cent |
+| `ch19-criteria` | delta (plate) | what the 15th Commission weighed, and what the 16th weighs instead |
 | `ch19-gst` | flow | how the GST Council decides, and where the veto sits |
-| `ch19-story` | plate | from the Sarkaria Commission to the 15th Finance Commission |
+| `ch19-bench-wb` | bench | *West Bengal v. Union of India*, 1962: is India federal at all? |
+| `ch19-bench-mohit` | bench | *Mohit Minerals*, 2022: is the Council's advice binding? |
+| `ch19-story` | story | four commissions and the same complaint |
 | `ch19-timeline` | timeline | five dates in the quarrel over the federal balance |
-| `ch19-mp` | stat | what devolution means for one state's budget |
+| `ch19-chain` | cascade (plate) | why the fiscal gap survives a 41 per cent share |
+| `ch19-mp` | stat | what 7.35 per cent means for one state's budget |
+| `ch19-ca` | timeline | the last four years in four beats |
 
 ### Chapter 20 · Inter state relations
 
