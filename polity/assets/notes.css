@@ -832,3 +832,8 @@ p.statusline{font-family:var(--sans);font-size:.78rem;line-height:1.55;color:var
 .box.card p{margin:.45rem 0}
 .box.card b{font-family:var(--sans);font-size:.72rem;letter-spacing:.04em;
   text-transform:uppercase;color:#6b7280}
+
+/* Hindi gloss line on a card: a sentence of terms, not a sentence of prose */
+p.hi{font-family:var(--sans);font-size:.82rem;color:var(--soft);
+  border-left:3px solid rgba(125,98,24,.45);padding:.1rem 0 .1rem .7rem;margin:.7rem 0 0}
+p.hi b{color:var(--ink);font-weight:600}

@@ -77,3 +77,23 @@ in the chapter with the defensible figure and the discrepancy stated, never reso
   (plates), `ch01-movement` (timeline), `ch01_lifespan` (bar chart). 185 diagrams, 34 pages.
 - `figkit.cascade` is the plate base; plates are marked `data-kind="plate"` and held to a
   sixty text node ceiling, diagrams to twenty two.
+
+## Turn 27 — the open rows closed
+
+- **OCR.** `tools/ocr_shelf.py` reads the scanned books through `rapidocr-onnxruntime` and
+  `pymupdf`, caching text in `polity/work/01/ocr/`. Basu (22 pages of Chapter 1) and the Vision
+  Governance compendium (5 pages) came out readable; J N Pandey, Khan Sir, Raj Holkar and the
+  handwritten set are Devanagari page images and produce noise with an English model.
+- **Encrypted.** Vision Polity Parts 1 to 4 need a user password and cannot be opened by any
+  parser. Recorded as unreadable, not as unaudited.
+- **Audit now 28 rows, 1,327 passages, 1,125 carried (85%)**, with OCR files read beside the
+  PDFs and names matched with spaces removed.
+- **1,585 resolved** from Hansard, 7 April 1936 (1,585 seats, 1,275 constituencies). The wrong
+  "635 seats in 1935" line in §1.30 is corrected to a Federal Assembly of 375 and 1,585
+  provincial seats.
+- **New §1.18C**, the Crown phase demand ledger: eleven demands, accepted or diluted or rejected.
+- **Hindi gloss line on all fourteen cards** (`tools/gloss_cards.py`, `p.hi` in both style sheets).
+- **Added:** the offer of October 1943 in the missions table; the fact that the central half of
+  the 1935 Act never operated and the 1919 Executive Council advised the Governor-General until
+  the appointed day of 15 August 1947.
+- Chapter 1 is complete against every readable source. Chapters 2 to 29 remain.

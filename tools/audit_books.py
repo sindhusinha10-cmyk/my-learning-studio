@@ -25,6 +25,7 @@ SRC = [os.path.join(HERE, '..', 'polity', 'book', 'src', f) for f in
        ('01a-historical-background.html', '01b-crown-rule.html')]
 OUT = os.path.join(HERE, '..', 'polity', 'work', '01', '14-book-audit.md')
 CACHE = '/tmp/shelf'
+POL = os.path.join(HERE, '..', 'polity')
 
 INSTRUMENTS = [
     ('1773', ['Regulating Act']),
@@ -107,6 +108,19 @@ def book_texts():
                 continue
             seen.add(rel)
             yield f, rel, text
+    # The scanned books have no text layer, so they arrive through the OCR
+    # window in tools/ocr_shelf.py instead. Each one is audited on the same
+    # terms as a PDF, so a passage from Basu can be quoted beside a passage
+    # from Laxmikanth without a footnote about method.
+    ocr = os.path.join(POL, 'work', '01', 'ocr')
+    if os.path.isdir(ocr):
+        for f in sorted(os.listdir(ocr)):
+            if not f.endswith('.txt'):
+                continue
+            text = open(os.path.join(ocr, f), encoding='utf-8', errors='ignore').read()
+            if len(text.strip()) < 2000:
+                continue
+            yield f, 'OCR · ' + f[:-4], text
 
 
 def sentences(text):
@@ -124,15 +138,26 @@ def particulars(s):
     return nums, caps
 
 
+_CH = {'raw': None, 'flat': None}
+
+
 def present(s, ch):
-    """How much of this sentence's particulars the chapter already carries."""
+    """How much of this sentence's particulars the chapter already carries.
+
+    OCR output glues words together ("theCouncilofIndia"), so a name is also
+    looked for with every space removed on both sides. Without that, an OCR
+    book scores low for a reason that has nothing to do with the chapter.
+    """
+    if _CH['raw'] is not ch:
+        _CH['raw'] = ch
+        _CH['flat'] = re.sub(r'[\s,.]', '', ch.lower())
     nums, caps = particulars(s)
     keys = [n.replace(',', '') for n in nums] + [c.lower() for c in caps]
     if not keys:
         return None, []
     hit, miss = 0, []
     for k in keys:
-        if k in ch.replace(',', ''):
+        if k in ch.replace(',', '') or re.sub(r'[\s,.]', '', k) in _CH['flat']:
             hit += 1
         else:
             miss.append(k)

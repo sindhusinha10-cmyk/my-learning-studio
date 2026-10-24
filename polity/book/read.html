@@ -46,6 +46,10 @@ p.lead{font-size:1.06rem;color:var(--soft)}
 p.lead::first-letter{float:left;font-size:3.1rem;line-height:.86;padding:.18rem .5rem 0 0;
   color:var(--saffron);font-weight:600}
 em{font-style:italic}
+/* Hindi gloss line on a card: a sentence of terms, not a sentence of prose */
+p.hi{font-family:var(--sans);font-size:.82rem;color:var(--soft);
+  border-left:3px solid rgba(125,98,24,.45);padding:.1rem 0 .1rem .7rem;margin:.7rem 0 0}
+p.hi b{color:var(--ink);font-weight:600}
 .hi{font-family:var(--sans);font-size:.92em;color:var(--soft);
     background:rgba(125,98,24,.10);padding:0 .18em;border-radius:2px}
 strong{font-weight:600}
@@ -274,7 +278,7 @@ body.reader{background:#ece9e0}
 </style>
 </head>
 <body class="reader">
-<div class="rtop"><span class="ttl">The Constitution and How It Was Made</span><button id="zout" title="smaller">A-</button><button id="zin" title="larger">A+</button><button id="zfit" title="full width">wide</button><span>|</span><button onclick="window.print()">print or save as PDF</button><span>|</span><span>arrow keys move between sections</span></div><div id="prog"></div><div class="rwrap"><nav class="rrail"><h2>Contents</h2><div class="grp">1A · Company Rule, 1773–1858</div><div class="grp">Part 0 · The map, read this first</div><a href="#s1-0"><b>1.0</b>The map</a><div class="grp">Part 1 · Company rule, 1773 to 1793</div><a href="#s1-1"><b>1.1</b>Baseline, 1600 to 1772</a><a href="#s1-2"><b>1.2</b>Regulating Act 1773</a><a href="#s1-3"><b>1.3</b>Amending Act 1781</a><a href="#s1-4"><b>1.4</b>Pitt’s India Act 1784</a><a href="#s1-5"><b>1.5</b>Charter Act 1793</a><a href="#s1-6"><b>1.6</b>Comparison engine</a><div class="grp">Part 2 · Charter Acts, 1813 to 1853</div><a href="#s1-7"><b>1.7</b>Charter Act 1813</a><a href="#s1-8"><b>1.8</b>Charter Act 1833</a><a href="#s1-9"><b>1.9</b>Charter Act 1853</a><div class="grp">1B · Crown Rule and the Republic, 1858–1950</div><a href="#s1-9b"><b>1.9B</b>The map, second half</a><div class="grp">Part 3 · Crown rule, 1858 to 1932</div><a href="#s1-10"><b>1.10</b>Act of 1858</a><a href="#s1-11"><b>1.11</b>Councils Act 1861</a><a href="#s1-12"><b>1.12</b>Councils Act 1892</a><a href="#s1-12b"><b>1.12B</b>The pressure from below</a><a href="#s1-13"><b>1.13</b>Councils Act 1909</a><a href="#s1-14"><b>1.14</b>Act of 1919</a><a href="#s1-15"><b>1.15</b>Simon Commission</a><a href="#s1-16"><b>1.16</b>Award and Poona Pact</a><div class="grp">Part 4 · 1935 to 1947</div><a href="#s1-17"><b>1.17</b>Act of 1935</a><a href="#s1-18"><b>1.18</b>Independence Act 1947</a><a href="#s1-18b"><b>1.18B</b>Categories, 1858 to 1950</a><div class="grp">Part 5 · The Republic and the graft</div><a href="#s1-19"><b>1.19</b>What the Constitution took</a><a href="#s1-20"><b>1.20</b>The graft</a><div class="grp">Part 6 · The examination and the apparatus</div><a href="#s1-21"><b>1.21</b>The examination</a><a href="#s1-22"><b>1.22</b>Mains answer</a><a href="#s1-23"><b>1.23</b>Madhya Pradesh</a><a href="#s1-24"><b>1.24</b>Current affairs</a><a href="#s1-25"><b>1.25</b>Lexicon</a><a href="#s1-26"><b>1.26</b>Recall</a><div class="grp">Part 7 · The exam hall and the memory hall</div><a href="#s1-28"><b>1.28</b>The exam hall</a><div class="grp">Part 7 · The exam hall and the memory hall</div><a href="#s1-29"><b>1.29</b>The memory hall</a><a href="#s1-27"><b>1.30</b>Coverage ledger</a></nav><div class="rbody"><section class="rchap" id="ch1A"><div class="chapopen" data-chapter="1">
+<div class="rtop"><span class="ttl">The Constitution and How It Was Made</span><button id="zout" title="smaller">A-</button><button id="zin" title="larger">A+</button><button id="zfit" title="full width">wide</button><span>|</span><button onclick="window.print()">print or save as PDF</button><span>|</span><span>arrow keys move between sections</span></div><div id="prog"></div><div class="rwrap"><nav class="rrail"><h2>Contents</h2><div class="grp">1A · Company Rule, 1773–1858</div><div class="grp">Part 0 · The map, read this first</div><a href="#s1-0"><b>1.0</b>The map</a><div class="grp">Part 1 · Company rule, 1773 to 1793</div><a href="#s1-1"><b>1.1</b>Baseline, 1600 to 1772</a><a href="#s1-2"><b>1.2</b>Regulating Act 1773</a><a href="#s1-3"><b>1.3</b>Amending Act 1781</a><a href="#s1-4"><b>1.4</b>Pitt’s India Act 1784</a><a href="#s1-5"><b>1.5</b>Charter Act 1793</a><a href="#s1-6"><b>1.6</b>Comparison engine</a><div class="grp">Part 2 · Charter Acts, 1813 to 1853</div><a href="#s1-7"><b>1.7</b>Charter Act 1813</a><a href="#s1-8"><b>1.8</b>Charter Act 1833</a><a href="#s1-9"><b>1.9</b>Charter Act 1853</a><div class="grp">1B · Crown Rule and the Republic, 1858–1950</div><a href="#s1-9b"><b>1.9B</b>The map, second half</a><div class="grp">Part 3 · Crown rule, 1858 to 1932</div><a href="#s1-10"><b>1.10</b>Act of 1858</a><a href="#s1-11"><b>1.11</b>Councils Act 1861</a><a href="#s1-12"><b>1.12</b>Councils Act 1892</a><a href="#s1-12b"><b>1.12B</b>The pressure from below</a><a href="#s1-13"><b>1.13</b>Councils Act 1909</a><a href="#s1-14"><b>1.14</b>Act of 1919</a><a href="#s1-15"><b>1.15</b>Simon Commission</a><a href="#s1-16"><b>1.16</b>Award and Poona Pact</a><div class="grp">Part 4 · 1935 to 1947</div><a href="#s1-17"><b>1.17</b>Act of 1935</a><a href="#s1-18"><b>1.18</b>Independence Act 1947</a><a href="#s1-18b"><b>1.18B</b>Categories, 1858 to 1950</a><a href="#s1-18c"><b>1.18C</b>The demand ledger, 1885 to 1947</a><div class="grp">Part 5 · The Republic and the graft</div><a href="#s1-19"><b>1.19</b>What the Constitution took</a><a href="#s1-20"><b>1.20</b>The graft</a><div class="grp">Part 6 · The examination and the apparatus</div><a href="#s1-21"><b>1.21</b>The examination</a><a href="#s1-22"><b>1.22</b>Mains answer</a><a href="#s1-23"><b>1.23</b>Madhya Pradesh</a><a href="#s1-24"><b>1.24</b>Current affairs</a><a href="#s1-25"><b>1.25</b>Lexicon</a><a href="#s1-26"><b>1.26</b>Recall</a><div class="grp">Part 7 · The exam hall and the memory hall</div><a href="#s1-28"><b>1.28</b>The exam hall</a><div class="grp">Part 7 · The exam hall and the memory hall</div><a href="#s1-29"><b>1.29</b>The memory hall</a><a href="#s1-27"><b>1.30</b>Coverage ledger</a></nav><div class="rbody"><section class="rchap" id="ch1A"><div class="chapopen" data-chapter="1">
 <span class="chapno">Chapter 1A</span>
 <h1>Company Rule,<br>1773–1858</h1>
 <p class="dek">Fifteen instruments, one question: how did a trading company become a
@@ -783,6 +787,8 @@ settlement. So was India’s, in 1781.</p>
 <p><b>What it left open.</b> The council can outvote him on any question, and the Supreme Court can cite him for acts done in his official capacity.</p>
 <p><b>Verdict.</b> Created the office and gave it four colleagues, any three of whom could outvote him.</p>
 <p><b>For the paper.</b> The council of four, the Supreme Court of 1774, and the fact that the Governor-General had no veto until 1786.</p>
+
+<p class="hi"><b>हिंदी में</b> · नियंत्रक अधिनियम · गवर्नर जनरल · परिषद · उच्चतम न्यायालय · निजी व्यापार</p>
 </div>
 <h2 id="s1-3" data-num="1.3" data-nav="Amending Act 1781"><span class="n">1.3</span>The Amending Act of 1781: the Act of Settlement</h2>
 
@@ -853,6 +859,8 @@ other. That was the next problem, and it was not a judicial one.</p>
 <p><b>What it left open.</b> The personal law of the defendant is applied, which is the first legal recognition of a plural society, and the exemption of the state from its own courts survives to 1950.</p>
 <p><b>Verdict.</b> Told the Supreme Court that revenue and the government’s official acts were not its business.</p>
 <p><b>For the paper.</b> Three petitions of 1 February 1781, the exclusion of revenue and official acts, appeals to the Governor-General in Council, and the defendant’s personal law.</p>
+
+<p class="hi"><b>हिंदी में</b> · समझौता अधिनियम · अपीलीय क्षेत्राधिकार · राजस्व · न्यायिक व्यवस्था</p>
 </div>
 <h2 id="s1-4" data-num="1.4" data-nav="Pitt’s India Act 1784"><span class="n">1.4</span>Pitt’s India Act, 1784</h2>
 
@@ -988,6 +996,8 @@ the renewal.</p>
 <p><b>What it left open.</b> The Board has no say in appointments, so a Governor-General can still be chosen by the Directors, and the Board and the Directors can disagree for seventy four years.</p>
 <p><b>Verdict.</b> Split the Company in two, commerce to the Directors and politics to a Board chosen by the Crown.</p>
 <p><b>For the paper.</b> Board of Control of six, the loss of the Proprietors’ veto, and the arithmetic that made a majority of four easier than a majority of five.</p>
+
+<p class="hi"><b>हिंदी में</b> · बोर्ड ऑफ कंट्रोल · संयुक्त शासन · गुप्त परिषद · व्यापारिक एकाधिकार</p>
 </div>
 <h2 id="s1-5" data-num="1.5" data-nav="Charter Act 1793"><span class="n">1.5</span>The Charter Act of 1793</h2>
 
@@ -1125,6 +1135,8 @@ India. Both of those are Part 2.</p>
 <p><b>What it left open.</b> The veto is now part of an office that nobody in India can remove, and the home charges begin here.</p>
 <p><b>Verdict.</b> Let one Governor-General override his own council, and made that override permanent in the office.</p>
 <p><b>For the paper.</b> Cornwallis’s two conditions, the ten per cent dividend, the half million pounds, and the Board paid out of India.</p>
+
+<p class="hi"><b>हिंदी में</b> · चार्टर नवीनीकरण · राजस्व प्रशासन · व्यय पर नियंत्रण · स्थायी निपटान</p>
 </div>
 <h2 id="s1-6" data-num="1.6" data-nav="Comparison engine"><span class="n">1.6</span>The comparison engine: six pillars, nine columns, 1600–1853</h2>
 
@@ -1796,6 +1808,8 @@ chose to fix both.</p>
 <p><b>What it left open.</b> Crown sovereignty is asserted in words for the first time, and nothing is done about it for forty five years. The education clause produces the Anglicist and Orientalist quarrel of 1835.</p>
 <p><b>Verdict.</b> Sold the Indian monopoly for a clause on missionaries and a lakh of rupees for education.</p>
 <p><b>For the paper.</b> 1813 ends the monopoly in India but keeps tea and China, asserts sovereignty, and gives one lakh rupees. Statement questions on all three are common.</p>
+
+<p class="hi"><b>हिंदी में</b> · एकाधिकार की समाप्ति · धार्मिक तटस्थता · शिक्षा अनुदान · मिशनरी</p>
 </div>
 <h2 id="s1-8" data-num="1.8" data-nav="Charter Act 1833"><span class="n">1.8</span>The Charter Act of 1833: one government, one law-maker</h2>
 
@@ -1891,6 +1905,8 @@ procedure, a membership and a place to meet. That is the business of 1853.</p>
 <p><b>What it left open.</b> The Law Member sits without a vote except on legislation, and section 87 gives a right with no appointment behind it until 1863.</p>
 <p><b>Verdict.</b> Gave India one government, one legislature and one law-maker, and said no office was closed by birth or religion.</p>
 <p><b>For the paper.</b> Bentinck the first Governor-General of India, Macaulay the first Law Member, section 87, and the abolition of provincial law-making.</p>
+
+<p class="hi"><b>हिंदी में</b> · केंद्रीयकरण · भारत का गवर्नर जनरल · विधान परिषद · खुली प्रतिस्पर्धा</p>
 </div>
 <h2 id="s1-9" data-num="1.9" data-nav="Charter Act 1853"><span class="n">1.9</span>The Charter Act of 1853: legislation becomes a function</h2>
 
@@ -2024,6 +2040,8 @@ that had already been told, in 1853, that its charter was no longer a term of ye
 <p><b>What it left open.</b> The examination is held only in London, which makes it useless to most Indians and becomes a Congress demand in 1885. The Company’s twenty year term is dropped altogether.</p>
 <p><b>Verdict.</b> Separated law-making from governing and opened the service to an examination held in London.</p>
 <p><b>For the paper.</b> The council of twelve, the separation of functions, the Directors cut to eighteen, and the examination of 1855 held in London.</p>
+
+<p class="hi"><b>हिंदी में</b> · विधायी कार्य का पृथक्करण · खुली प्रतियोगिता · स्थायी सेवा · परीक्षा</p>
 </div>
 </section><section class="rchap" id="ch1B"><div class="chapopen" data-chapter="1">
 <span class="chapno">Chapter 1B</span>
@@ -2252,6 +2270,8 @@ next Act was an attempt to buy consent cheaply.</p>
 <p><b>What it left open.</b> The Governor-General becomes a Viceroy without any change of powers, and the Indian is still absent from every office. The Queen’s Proclamation promises equality of treatment, which becomes the standing grievance of the next fifty years.</p>
 <p><b>Verdict.</b> Abolished the Company, put a Secretary of State in its place, and left the administration in India untouched.</p>
 <p><b>For the paper.</b> Secretary of State with a Council of fifteen, Lord Canning as first Viceroy, and the point that no office in India changed.</p>
+
+<p class="hi"><b>हिंदी में</b> · सत्ता हस्तांतरण · भारत सचिव · वायसराय · देशी रियासतें · महाभियोग</p>
 </div>
 <h2 id="s1-11" data-num="1.11" data-nav="Councils Act 1861"><span class="n">1.11</span>The Indian Councils Act of 1861: the first Indian in the room</h2>
 
@@ -2324,6 +2344,8 @@ complaint acquired an organisation.</p>
 <p><b>What it left open.</b> Nomination is not representation, and the ordinance allows six months of legislation without a chamber.</p>
 <p><b>Verdict.</b> Brought Indians into the legislature by nomination, restored law-making to the presidencies, and armed the Viceroy with an ordinance.</p>
 <p><b>For the paper.</b> Six to twelve additional members, at least half non-official, the portfolio system, and the ordinance power of six months.</p>
+
+<p class="hi"><b>हिंदी में</b> · गैर-सरकारी सदस्य · पोर्टफोलियो प्रणाली · कानून बनाने की शक्ति · बजट</p>
 </div>
 <h2 id="s1-12" data-num="1.12" data-nav="Councils Act 1892"><span class="n">1.12</span>The Indian Councils Act of 1892: functions without power</h2>
 
@@ -2439,6 +2461,8 @@ Simla deputation of 1906, asked not for more seats but for a <b>separate elector
 <p><b>What it left open.</b> The word election is avoided, and the member still cannot vote the executive out of office. The gap between voice and power is the politics of the next twenty years.</p>
 <p><b>Verdict.</b> Let the councils talk about the budget and ask questions, and let them decide nothing.</p>
 <p><b>For the paper.</b> 1892 gives discussion and questions, keeps the official majority, and introduces election without the word.</p>
+
+<p class="hi"><b>हिंदी में</b> · बजट पर चर्चा · प्रश्न पूछने का अधिकार · अप्रत्यक्ष चुनाव · नामांकन</p>
 </div>
 <h2 id="s1-12b" data-num="1.12B" data-nav="The pressure from below"><span class="n">1.12B</span>The pressure from below, 1805 to 1936</h2>
 
@@ -2723,6 +2747,8 @@ next, and greatest, step.</p>
 <p><b>What it left open.</b> Separate electorates will be extended in 1919, to the provinces in 1932 and into the Constitution’s scheme of reserved seats. Communal representation begins here.</p>
 <p><b>Verdict.</b> Made the Muslim electorate a separate constituency and put one Indian inside the executive.</p>
 <p><b>For the paper.</b> Sixty seats, twenty eight and thirty two, five Muslim seats, and Sinha as the first Indian in the executive council.</p>
+
+<p class="hi"><b>हिंदी में</b> · पृथक निर्वाचन · सांप्रदायिक प्रतिनिधित्व · साम्प्रदायिकता · सुरक्षा</p>
 </div>
 <h2 id="s1-14" data-num="1.14" data-nav="Act of 1919"><span class="n">1.14</span>The Government of India Act of 1919: dyarchy, and why it failed</h2>
 
@@ -2962,6 +2988,8 @@ Englishmen.</p>
 <p><b>What it left open.</b> Finance is reserved, so a minister cannot raise the money for his own department. The centre is untouched, and the statutory commission promised after ten years arrives in eight.</p>
 <p><b>Verdict.</b> Gave the provinces dyarchy with finance reserved, gave the centre two chambers and no responsibility, and promised a commission in ten years.</p>
 <p><b>For the paper.</b> Dyarchy, the two lists of subjects, the Assembly of 145 and the Council of 60, and the statutory commission clause.</p>
+
+<p class="hi"><b>हिंदी में</b> · द्वैध शासन · हस्तांतरित विषय · आरक्षित विषय · केंद्रीय विधानमंडल</p>
 </div>
 <h2 id="s1-15" data-num="1.15" data-nav="Simon Commission"><span class="n">1.15</span>The Simon Commission and the Round Tables</h2>
 
@@ -3064,6 +3092,15 @@ too. And it preserved the <b>governor's discretionary powers</b>, including the 
 internal security and minorities, which the 1935 Act preserved in section 93 and in the
 special responsibilities of governors. It said nothing at all about <b>dominion
 status</b>.<sup>‡</sup></p>
+
+<p>One consequence of the failure is examined less often than the failure itself. Because the
+federation never came into being, <b>the central half of the Act never operated</b>. No Council
+of Ministers responsible to the Federal Assembly was ever appointed, and the Governor-General
+went on being advised by the Executive Council created by the Act of 1919 until
+<b>15 August 1947</b>, the day the Independence Act called the <b>appointed day</b>. A reader
+who asks what government India had between 1937 and 1947 should be told: provincial autonomy
+in eleven provinces, and at the centre the machinery of 1919, with a legislature that had been
+enlarged by an Act whose principal chapter was stillborn.<sup>‡</sup></p>
 
 <div class="tbl-wrap">
 <table class="tbl">
@@ -3405,6 +3442,8 @@ and became who would write it.</p>
 <p><b>What it left open.</b> The federation needs the accession of states holding half the seats, and the princes refuse. The centre keeps its reserved powers, and section 93 survives as Article 356.</p>
 <p><b>Verdict.</b> Gave the provinces autonomy, wrote a federation the princes declined, and drafted the machinery the Republic would use.</p>
 <p><b>For the paper.</b> The three lists with their counts, the Federal Court, the Reserve Bank, the abolition of provincial dyarchy, and the reason the federation failed.</p>
+
+<p class="hi"><b>हिंदी में</b> · प्रांतीय स्वायत्तता · संघीय संरचना · तीन सूचियाँ · मताधिकार · अल्पसंख्यक</p>
 </div>
 <h2 id="s1-18" data-num="1.18" data-nav="Independence Act 1947"><span class="n">1.18</span>The Indian Independence Act, 1947: nine months, two dominions</h2>
 
@@ -3492,9 +3531,10 @@ three British missions failed to produce an agreed constitution, and each failur
 the options until partition became the only one that the parties would sign.</p>
 
 <table class="pillar">
-<caption>Three missions, three failures</caption>
+<caption>Three missions and one offer, and why each one failed</caption>
 <thead><tr><th>Mission</th><th>Year</th><th>What was offered</th><th>Why it failed</th></tr></thead>
 <tbody>
+<tr><td><b>The offer of October 1943</b> (Wavell)</td><td>1943</td><td>Dominion status after the war, with the constitution framed by Indians, and the Viceroy&#8217;s warning that the British would not leave a vacuum behind them<sup>‡</sup></td><td>Both parties read it as a restatement of 1942 with a longer delay. Jinnah could not accept a settlement that left partition undecided, and the Congress was still paying for Quit India, with its leaders in prison.</td></tr>
 <tr><td><b>Cripps Mission</b> (Stafford Cripps)</td><td>1942</td><td>Dominion status after the war, a constitution framed by an elected body, and a right for any province to stay out of the union<sup>‡</sup></td><td>The Congress rejected the offer as a promise about the future rather than a transfer of power now. The League read the provincial opt out as a denial of Pakistan. Gandhi described it as a post dated cheque.</td></tr>
 <tr><td><b>Wavell Plan</b> (Simla Conference)</td><td>1945</td><td>An executive council with Indians in all but the defence portfolio, and equal representation of caste Hindus and Muslims<sup>‡</sup></td><td>The League insisted that it alone should nominate the Muslim members. The Congress refused to accept a communal veto inside the executive, and the conference collapsed.</td></tr>
 <tr><td><b>Cabinet Mission</b> (Pethick Lawrence, Cripps, Alexander)</td><td>1946</td><td>A union of provinces and princely states in three tiers, with the provinces grouped in three sections, and a constituent assembly of 389 members<sup>‡</sup></td><td>The Mission refused Pakistan. The League accepted the plan in June and withdrew in July, calling for direct action. The Assembly met in December without the League.</td></tr>
@@ -3605,6 +3645,8 @@ The rest of this book is what the Assembly did with that inheritance.</p>
 <p><b>What it left open.</b> Partition leaves the Assembly drafting for a divided country, and the Act leaves the princely states free to accede or not, which produces the war in Kashmir within months.</p>
 <p><b>Verdict.</b> Ended the Crown’s sovereignty, made two dominions, and left the Assembly free to write what it liked.</p>
 <p><b>For the paper.</b> Two dominions, the lapse of paramountcy, the Assembly of 389, the Objectives Resolution, and the date on which each of these happened.</p>
+
+<p class="hi"><b>हिंदी में</b> · स्वतंत्रता · विभाजन · प्रभुत्व · सीमा आयोग · संविधान सभा</p>
 </div>
 <h2 id="s1-18b" data-num="1.18B" data-nav="Categories, 1858 to 1950"><span class="n">1.18B</span>Category by category: ninety two years, six ledgers</h2>
 
@@ -3725,7 +3767,7 @@ nomenclature that outlived the office it described · status: <b>modified</b>.</
 <li><b>4.6 The federal chamber</b> · Federal Assembly of 375 and Council of State of 260, with 296 of the 375 from British India, and communal seats · <em>1935</em> · status: <b>modified</b>.</li>
 <li><b>4.7 Sovereignty</b> · The Constituent Assembly becomes the sovereign legislature, and in 1950 the Parliament of India under Articles 79 to 122 · <em>1947</em> · status: <b>replaced</b>.</li>
 </ul>
-<p class="statusline"><b>Verdict.</b> Every Act from 1861 to 1935 added a room to the same building without ever giving the occupants the keys. The chamber grew from twelve members in 1853 to 635 seats in 1935 and could not dismiss a single officer.</p><p><b>5 · Provincial and local government.</b></p>
+<p class="statusline"><b>Verdict.</b> Every Act from 1861 to 1935 added a room to the same building without ever giving the occupants the keys. The chamber grew from twelve members in 1853 to a Federal Assembly of 375, which never met, and provincial lower houses totalling 1,585 seats, and it could not dismiss a single officer.</p><p><b>5 · Provincial and local government.</b></p>
 <ul>
 <li><b>5.1 Restoration</b> · Law-making restored to Madras and Bombay, with councils enlarged by nominated non-officials · <em>1861</em> · status: <b>created</b>.</li>
 <li><b>5.2 Enlargement</b> · Provincial councils enlarged; non-official majorities in the larger provinces from 1909 · <em>1892 and 1909</em> · status: <b>modified</b>.</li>
@@ -3776,6 +3818,107 @@ were reformed and one was refused. Sovereignty, administration, both legislature
 provincial government all received a new mechanism in some Act or other. Rights did not, and
 the absence of a bill of rights in every statute from 1858 to 1947 is the single sharpest
 contrast between the colonial constitution and the one that replaced it.</p>
+
+<h2 id="s1-18c" data-num="1.18C" data-nav="The demand ledger, 1885 to 1947"><span class="n">1.18C</span>The demand ledger, 1885 to 1947: what was asked, and what came back</h2>
+
+<p>Chapter 1A kept a ledger of the demands made from 1892 and marked each one accepted,
+diluted or rejected against the Act that answered it. That ledger stopped at the Company.
+This is the Crown phase, and the pattern is different in one respect worth stating before the
+table: <b>the Company answered a demand by refusing it, and the Crown answered a demand by
+redefining it</b>. A demand for elected members came back as a demand for a franchise, a
+demand for a franchise came back as a demand for a constitution, and by 1940 the Government was
+conceding in principle what it had refused in detail.</p>
+
+<div class="gridwrap"><table class="grid">
+<caption>The demand ledger, Crown phase: eleven demands and their fate</caption>
+<thead><tr><th>Demand</th><th>Asked</th><th>Answered by</th><th>Fate</th></tr></thead>
+<tbody>
+<tr><td>Congress, 1885</td>
+<td>Elected members in the legislative councils, discussion of the budget, and simultaneous
+civil service examinations in India</td>
+<td>Councils Act 1892</td>
+<td><b>Diluted.</b> The Act allowed nomination on the recommendation of boards and a budget
+discussion without a vote. The word election was deliberately avoided, and the examinations
+stayed in London.</td></tr>
+
+<tr><td>Congress, 1885 to 1919</td>
+<td>Expansion of the councils into a legislature with real power</td>
+<td>Councils Acts 1892, 1909 and the Act of 1919</td>
+<td><b>Diluted three times.</b> Seats were added and powers were not. The official majority
+was kept in 1892 and in 1909, and was given up only in the provinces, in 1919.</td></tr>
+
+<tr><td>Simla deputation, 1 October 1906</td>
+<td>Separate electorates for Muslims, and a share in the services</td>
+<td>Councils Act 1909</td>
+<td><b>Accepted.</b> Separate electorates were granted, and the principle then spread to
+Sikhs, Europeans, Indian Christians and, in 1919, to the depressed classes.</td></tr>
+
+<tr><td>Lucknow Pact, 1916</td>
+<td>Separate electorates with weightage for Muslims, elected majorities in the councils, and
+half the members of the Governor-General's Executive Council drawn from Indians</td>
+<td>Act of 1919</td>
+<td><b>Partly accepted, partly diluted.</b> Separate electorates and elected provincial
+majorities came; the Executive Council went from no Indian to three out of eight. Half was
+refused.</td></tr>
+
+<tr><td>Home Rule and self-government, 1916 to 1919</td>
+<td>Responsible government, meaning a ministry answerable to the legislature</td>
+<td>Act of 1919</td>
+<td><b>Diluted into a test.</b> Dyarchy made responsibility an experiment in the transferred
+half of provincial government, with reserved subjects, a veto and certification held by the
+Governor.</td></tr>
+
+<tr><td>Lahore, 19 December 1929</td>
+<td><b>Purna swaraj</b>, complete independence, proclaimed on 26 January 1930</td>
+<td>Round Tables 1930 to 1932, and the Act of 1935</td>
+<td><b>Rejected as a goal and diluted as a method.</b> The 1935 Act offered provincial autonomy
+and an all India federation of the Act's own design, and offered nothing on independence.</td></tr>
+
+<tr><td>Karachi Resolution, 1931</td>
+<td>A bill of fundamental rights, adult suffrage, and economic and social justice in the
+future constitution</td>
+<td>Act of 1935</td>
+<td><b>Rejected and then absorbed.</b> The Act carried no bill of rights and no adult
+suffrage, and raised the franchise from about three per cent to about fourteen per cent of the
+population. The rights themselves reappeared as the Fundamental Rights of 1950.<sup>‡</sup></td></tr>
+
+<tr><td>Poona settlement, 24 September 1932</td>
+<td>Reserved seats for the depressed classes within a joint electorate, instead of separate
+electorates</td>
+<td>Act of 1935</td>
+<td><b>Accepted.</b> The Act carried reserved seats in joint electorates, which is the one
+demand in this table that entered the statute exactly as agreed.</td></tr>
+
+<tr><td>Congress, 1934 to 1939</td>
+<td>A federation only on the basis of a constitution framed by an elected assembly</td>
+<td>Act of 1935 and the Cabinet Mission</td>
+<td><b>Rejected in 1935, accepted in 1946.</b> The 1935 federation was to be built by
+accession of princes and not by election; the Cabinet Mission's Constituent Assembly was the
+demand as originally made.</td></tr>
+
+<tr><td>Lahore Resolution, 23 March 1940</td>
+<td>Independent states in the Muslim majority areas of the north west and the east</td>
+<td>Cabinet Mission 1946, and the plan of 3 June 1947</td>
+<td><b>Rejected in 1946, accepted in 1947.</b> The Mission refused partition and proposed a
+three tier union with grouped provinces; the League rejected the grouping it had first
+accepted, and the plan of 3 June 1947 conceded partition.</td></tr>
+
+<tr><td>Quit India, 8 August 1942</td>
+<td>Immediate withdrawal of British power</td>
+<td>The Indian Independence Act 1947</td>
+<td><b>Rejected at the time, granted in five years.</b> The leadership was imprisoned within a
+day; the transfer of power in 1947 was the demand, and it was conceded by a Parliament that
+had called the demand sedition.</td></tr>
+</tbody></table></div>
+<p class="panhint">Drag the table sideways to see every column.</p>
+
+<p>Read down the fate column and one thing is visible that the narrative sections cannot show
+in a single line. <b>Nothing was refused for ever.</b> The three demands marked rejected in
+1885 were conceded in 1919, the demand rejected in 1929 was conceded in substance in 1946, and
+the demand called sedition in 1942 was granted in 1947. The instrument changed when the reason
+for refusal changed, and no instrument in this chapter was ever the last word on its own
+subject.</p>
+
 
 <h2 id="s1-19" data-num="1.19" data-nav="What the Constitution took" data-group="Part 5 · The Republic and the graft"><span class="n">1.19</span>What the Constitution took, and what it refused</h2>
 
