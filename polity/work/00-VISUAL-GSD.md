@@ -188,6 +188,26 @@ The ten courtrooms already placed under this rule are listed in the register und
 they are the template: bench, question, two parties, holding, dissent, and a note saying why the case
 belongs to that chapter.
 
+### The chapter 1 additions of 25 October 2026
+
+The new audit material for chapter 1 was checked before anything was built, and the check is in
+`polity/work/01/17-audit-check-2026-10-25.md`. Two figures came out of it, both of them shapes the
+course did not have in chapter 1:
+
+| Key | Kind | The question |
+|---|---|---|
+| `ch01b-strategy` | demand (plate) | which method did each section of the national movement use, and what did the Raj give back? |
+| `ch01b-lineage` | cascade (plate) | how did one power, the ordinance, travel from 1861 to Articles 123 and 213? |
+
+The strategy figure is a `demand` because the movement's methods are a set of asks with verdicts, and
+the verdict is the argument. The lineage figure is a `cascade` because a lineage is a sequence with
+a reason at each join, and the reason here is the clock: six months in 1861, six weeks in 1950.
+
+Two proposed visual modes were refused, and the refusal is the same one the audit met in October:
+a reconstructed newspaper front page and a protest poster are invented documents, and the standing
+rule forbids inventing scenes, objects and numbers. What the chapter gained instead is the lineage
+drawing, which is the mode that was genuinely missing.
+
 ## 3 · The contract every figure obeys
 
 These are the rules already enforced by `figcheck`, restated because a plan is where they belong.

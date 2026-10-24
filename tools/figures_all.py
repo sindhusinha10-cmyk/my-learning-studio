@@ -5080,3 +5080,71 @@ FIGS.update({'ch19-three': ch19_three, 'ch19-lists': ch19_lists,
              'ch19-bench-mohit': ch19_bench_mohit, 'ch19-story': ch19_story,
              'ch19-timeline': ch19_timeline, 'ch19-chain': ch19_chain,
              'ch19-mp': ch19_mp, 'ch19-ca': ch19_ca})
+
+def ch01b_strategy():
+    svg, _ = F.demand([
+        ('The Moderates, 1885 to 1905', 'Resolutions, deputations, evidence to Parliament, '
+         'and the drain argument that put Indian poverty into the colonial accounts.',
+         'The Indian Councils Act 1892: budget discussion, and the principle of indirect '
+         'election.', 'a hearing, not a vote', 'indigo'),
+        ('The Extremists, 1905 to 1918', 'Swadeshi and boycott, national education, the '
+         'vernacular press, and festivals turned into platforms.',
+         'The Indian Councils Act 1909: larger councils, and separate electorates conceded '
+         'to the Simla Deputation.', 'a concession, and a division', 'amber'),
+        ('Gandhi, 1919 to 1942', 'Satyagraha, non cooperation, the salt march, and Quit '
+         'India, each aimed at making the Raj unworkable rather than unconvincing.',
+         'The failure of dyarchy, provincial autonomy in 1935, and a settlement in 1947 that '
+         'the British had to negotiate.', 'the method that set the timetable', 'crimson'),
+        ('Ambedkar, 1920 to 1950', 'The courts, the legislature, the Round Tables, and then '
+         'the drafting table itself.',
+         'The Poona Pact of 1932, reserved seats in joint electorates, Article 17, and Part '
+         'III.', 'the method that wrote the text', 'green'),
+        ('Bose and the INA, 1943 to 1945', 'An army raised abroad, and the trials that '
+         'followed it in India.',
+         'The ratings strike and the naval mutiny of 1946, and a British conclusion that the '
+         'Indian armed forces could no longer be relied on.', 'pressure from outside', 'gold'),
+        ('The princes, 1935 to 1947', 'Refusal to accede to the federation the 1935 Act '
+         'had designed for them.',
+         'A federation that never came into being, and then the Instrument of Accession of '
+         '1947, signed under a deadline.', 'a refusal that emptied a statute', 'indigo'),
+    ], 'Six strategies, and what each one produced',
+        'Six rows: the Moderates, the Extremists, Gandhi, Ambedkar, Bose and the INA, and the '
+        'princes, each with its method, what the British did in response, and a verdict on '
+        'what the method produced.',
+        left_head='WHO, AND WHEN', right_head='WHAT IT PRODUCED',
+        note='The point of the table is the last column. No single method produced any '
+             'settlement: 1892 answers petition, 1909 answers agitation with a division, 1935 '
+             'answers both with autonomy, and 1947 answers the combination. An answer that '
+             'names one leader as the cause of a statute has stopped thinking.')
+    return ('Six strategies, and what each one moved', svg,
+            'The methods of the Moderates, the Extremists, Gandhi, Ambedkar, Bose and the '
+            'princes, set against what each one actually produced in statute.')
+
+
+def ch01b_lineage():
+    svg, _ = F.cascade([
+        ('1861', 'Section 48', 'The Governor General may issue ordinances between sessions. '
+         'They last six months unless the legislature renews them.', 'amber'),
+        ('1935', 'Section 42', 'The same power, redrawn for a federation: the Governor '
+         'General legislates for the centre when the legislature is not in session.', 'crimson'),
+        ('1950', 'Articles 123 and 213', 'The President, and the Governor, may promulgate '
+         'ordinances when either House is not in session. Six weeks from reassembly, not six '
+         'months.', 'indigo'),
+        ('1957 to 1987', 'The abuse', 'Bihar re promulgated ordinances for fourteen years '
+         'without a session. In 1987 the Court held the practice unconstitutional.', 'gold'),
+        ('2026', 'The rule now', 'An ordinance is a gap filler with a clock on it: the '
+         'legislature must meet, and a re promulgated ordinance is a fraud on the '
+         'Constitution.', 'green'),
+    ], 'One power, five texts: the ordinance from 1861 to now',
+        'Five stages: section 48 of the Indian Councils Act 1861, section 42 of the '
+        'Government of India Act 1935, Articles 123 and 213 of the Constitution, the Bihar '
+        're promulgation that the Court stopped in 1987, and the rule that applies today.',
+        note='This is the chapter\u2019s thesis in one drawing: the 1950 text kept the '
+             'machinery and shortened the clock. The six months of 1861 became six weeks in '
+             '1950, and the change of duration is the whole of the reform.')
+    return ('The ordinance, 1861 to today', svg,
+            'The ordinance power from section 48 of 1861 through section 42 of 1935 to '
+            'Articles 123 and 213, and the 1987 judgment that stopped re promulgation.')
+
+
+FIGS.update({'ch01b-strategy': ch01b_strategy, 'ch01b-lineage': ch01b_lineage})
