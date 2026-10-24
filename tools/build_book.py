@@ -177,6 +177,17 @@ table.pillar td.ch{color:var(--crimson)}
 .panhint{font-family:var(--sans);font-size:.7rem;line-height:1.5;color:var(--mute);
   margin:-.6rem 0 1.8rem}
 .panhint::before{content:"\2194 ";font-weight:700}
+/* ---------- the exam hall ---------- */
+ol.drill{counter-reset:q;list-style:none;padding:0;margin:1.2rem 0}
+ol.drill>li{position:relative;padding:.75rem 0 .75rem 2.4rem;border-bottom:1px solid var(--rule);
+  font-size:.92rem;line-height:1.6}
+ol.drill>li::before{counter-increment:q;content:counter(q);position:absolute;left:0;top:.8rem;
+  font-family:var(--sans);font-size:.66rem;font-weight:700;color:var(--saffron);
+  background:var(--panel);border:1px solid var(--rule);border-radius:99px;
+  width:1.6rem;height:1.6rem;display:flex;align-items:center;justify-content:center}
+ol.drill .mk{display:block;font-family:var(--sans);font-size:.72rem;color:var(--mute);
+  margin-top:.3rem}
+
 .gridwrap table.pillar td:first-child{min-width:120px}
 
 
