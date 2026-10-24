@@ -419,22 +419,62 @@
   {
    "slug": "retrofit",
    "num": "12 to 18",
-   "title": "Retrofit into chapters 12 to 18",
+   "title": "Courtrooms and panels in chapters 12 to 18",
    "figures": [
+    [
+     "ch12-kehar",
+     "bench",
+     "Kehar Singh 1988, the mercy power"
+    ],
+    [
+     "ch12-wadhwa",
+     "bench",
+     "D. C. Wadhwa 1986, re-promulgation"
+    ],
+    [
+     "ch12-shamsher",
+     "bench",
+     "Shamsher Singh 1974, whose satisfaction"
+    ],
+    [
+     "ch13-kihoto",
+     "bench",
+     "Kihoto Hollohan 1992, defection and review"
+    ],
+    [
+     "ch14-punjab",
+     "bench",
+     "State of Punjab 2023, the pocket veto"
+    ],
+    [
+     "ch16-coelho",
+     "bench",
+     "I. R. Coelho 2007, the Ninth Schedule"
+    ],
+    [
+     "ch17-chandrakumar",
+     "bench",
+     "L. Chandra Kumar 1997, tribunals and the writ"
+    ],
+    [
+     "ch18-minerva",
+     "bench",
+     "Minerva Mills 1980, review and the proclamation"
+    ],
+    [
+     "ch18-adm",
+     "bench",
+     "ADM Jabalpur 1976, the majority and the dissent"
+    ],
+    [
+     "ch18-bommai",
+     "bench",
+     "S. R. Bommai 1994, review of Article 356"
+    ],
     [
      "ch12-stat",
      "stat",
-     "how many electors, how many votes"
-    ],
-    [
-     "ch13-bench",
-     "bench",
-     "a bill kept on the Governor's desk"
-    ],
-    [
-     "ch14-event",
-     "event",
-     "8 April 2025, ten bills deemed assented"
+     "the electors and the value of a vote"
     ],
     [
      "ch15-stat",
@@ -442,19 +482,9 @@
      "two hundred and thirty seats, one House"
     ],
     [
-     "ch16-bench",
-     "bench",
-     "the Second Judges case"
-    ],
-    [
      "ch17-stat",
      "stat",
      "fifty three posts, thirty three judges"
-    ],
-    [
-     "ch18-event",
-     "event",
-     "25 June 1975"
     ]
    ]
   },

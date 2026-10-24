@@ -99,6 +99,30 @@ The number panel exists because a figure with a single number in it is not a cha
 with the sentence each proves is an argument, and it is the cheapest way to make a Madhya Pradesh
 block visual without inventing data.
 
+## 2A · The rule now in force
+
+The scope decision taken on 24 October 2026, in the user's words, and it overrides any earlier
+suggestion of a cap:
+
+1. **Every case discussed in any chapter gets a courtroom figure**, with the parties on both sides,
+   wherever the argument needs them. There is no count. Five in a chapter or fifty in the course are
+   both acceptable; what is not acceptable is a case that carries an argument and is left in prose.
+2. **The same applies to every other kind of picture.** A story that happened gets a story plate or
+   an event card. A tragedy gets an event card and, where the sequence matters, a cascade. A process
+   gets a flowchart. A sequence of dates gets a timeline. A set of numbers gets a bar chart or a
+   number panel. A comparison gets a delta or a matrix. A scheme gets a tree. An institution with
+   layers gets a stack.
+3. **Several figures for one episode are normal.** A single event may need an event card for the
+   moment, a courtroom for the litigation, a cascade for what followed and a timeline for where it
+   sits. Each answers a different question; none repeats another.
+4. **The choice of figure follows the question, not the chapter's quota.** The register records what
+   is planned; the plan is revised upward whenever reading a chapter shows an argument without a
+   picture.
+
+The ten courtrooms already placed under this rule are listed in the register under the retrofit, and
+they are the template: bench, question, two parties, holding, dissent, and a note saying why the case
+belongs to that chapter.
+
 ## 3 · The contract every figure obeys
 
 These are the rules already enforced by `figcheck`, restated because a plan is where they belong.

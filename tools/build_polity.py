@@ -393,6 +393,11 @@ def build(check=False):
             return figures_all.scene_html(m.group(1), f'Plate {plates["n"]}')
         body = re.sub(r'<!--SCENE:([\w-]+)-->', _scene, body)
 
+        # A marker the substitution did not recognise stays behind as an HTML
+        # comment: an invisible hole where a figure should be. Say so loudly.
+        for stray in re.findall(r'<!--(?:FIG|SCENE|STORY)[^>]*-->', body):
+            print(f'  UNEXPANDED {stray}  in {name}')
+
         # every figure carries its own appearance, an id, and a visible label
         body = inline_svg.inline_all(body)
         body, figs = inline_svg.anchor_figures(body, slug)
