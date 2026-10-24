@@ -345,13 +345,17 @@ republic’s amendments — with the reasoning kept, not the bullet points.</p>
 <h2>Contents</h2>
 <ol>{''.join(rows)}</ol>
 </div>
-<p class="foot">Chapter 1 is complete: fifteen instruments in causal order, the
-transmission to Articles 372 and 395, a 70-row fact register, eleven diagrams and
-ten plates, and the Madhya Pradesh section. Written from the source text
-(Laxmikanth, <i>Indian Polity</i>, 8th edn, pp. 25–35), with every fact outside it
-marked and named. Each later chapter follows the same pattern: the instrument, the
-failure it answered, the figure that makes the mechanism visible, the examination
-traps, and the state section.</p>
+<p class="foot">Chapter 1 is complete, in two halves: <b>1A, Company rule 1773 to 1858</b>,
+and <b>1B, Crown rule 1858 to 1950</b>. Each half opens with a map, runs every instrument
+through the same six categories, closes each Act with a card, and ends with a revision set.
+Between them they carry fifteen instruments, sixteen diagrams and eleven plates, six category
+ledgers, forty prelims items with a keyed answer table, twelve mains questions, two written
+skeletons, and fifteen verdict sentences for the night before the paper. Written from the
+source text (Laxmikanth, <i>Indian Polity</i>, 8th edn, pages 25 to 35) and from the shelf in
+<code>polity/resource/</code>, with every fact outside it marked. Each later chapter follows
+the same pattern: the map, the instrument, the failure it answered, the card, the figure that
+makes the mechanism visible, the state section, and the examination material.
+</p>
 </div>
 {nav(nxt=('01a-historical-background.html', 'Chapter 1A'))}'''
     return page('The Constitution and How It Was Made', body)
