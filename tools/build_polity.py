@@ -45,9 +45,12 @@ CHAPTERS = [
     ('00', 'index', 'Overview & study map', 'M1',
      'The whole course on one page: how to read it, what to study in what order, and the numbers worth memorising.',
      ['study map'], 6),
-    ('01', 'historical-background', 'Historical Background, 1773–1947', 'M1',
+    ('01', 'historical-background', 'Historical Background, 1773–1858', 'M1',
      'Fifteen acts, from a bankrupt trading company to the transfer of power. Every concession became a tool.',
      ['company rule', 'crown rule', 'evolution'], 48),
+    ('01b', 'crown-rule', 'Crown Rule and the Republic, 1858–1950', 'M1',
+     'Nine instruments from the Company’s abolition to the Constitution: dyarchy, the federation that never formed, the transfer of power, and the machinery a republic kept.',
+     ['crown rule', 'dyarchy', 'transfer of power'], 40),
     ('02', 'making-of-constitution', 'Making of the Constitution, 1946–50', 'M1',
      'The Constituent Assembly: how it was designed, what it did, and the eleven sessions that wrote the text.',
      ['constituent assembly', 'drafting committee'], 40),
@@ -335,8 +338,11 @@ def build(check=False):
             continue
         # Chapter 01 has one source of truth: the book chapter. The site page is
         # the same text in the site's shell, so the two can never drift apart.
-        BOOK_SRC = os.path.join(ROOT, 'book', 'src', '01-historical-background.html')
-        if slug == 'historical-background' and os.path.exists(BOOK_SRC):
+        BOOK_SRC = {'historical-background': '01a-historical-background.html',
+                    'crown-rule': '01b-crown-rule.html'}.get(slug, '')
+        if BOOK_SRC:
+            BOOK_SRC = os.path.join(ROOT, 'book', 'src', BOOK_SRC)
+        if BOOK_SRC and os.path.exists(BOOK_SRC):
             body = open(BOOK_SRC, encoding='utf-8').read()
         else:
             body = open(os.path.join(SRC, name), encoding='utf-8').read()
@@ -465,7 +471,14 @@ def write_gallery():
            'order, each linked back to the paragraph it belongs to. If a diagram is doing its '
            'job you should be able to redraw it from memory a day later.</p></div>']
     seen = None
+    nfig = 0
     for slug, title, num, blk in GALLERY:
+        # every figure carries the same internal marker ids; make them unique on
+        # this page, or two figures on one page share a marker and one renders wrong
+        nfig += 1
+        for mid in set(re.findall(r'id="(ar-\d+)"', blk)):
+            blk = blk.replace(f'id="{mid}"', f'id="{mid}-{nfig}"')
+            blk = blk.replace(f'url(#{mid})', f'url(#{mid}-{nfig})')
         if slug != seen:
             seen = slug
             out.append(f'<h2 id="{slug}"><span class="num">{num}</span>'

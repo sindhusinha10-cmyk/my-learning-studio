@@ -36,10 +36,14 @@ SRC = os.path.join(ROOT, 'src')
 
 # slug, number, title, state, blurb
 BOOK = [
-    ('01-historical-background', '1', 'The Historical Background, 1773–1947',
+    ('01a-historical-background', '1A', 'Company Rule, 1773–1858',
      'written',
-     'Fifteen instruments and the graft of 1950: how a trading company became a '
-     'government, and how its machinery was kept while its purpose was replaced.'),
+     'Eight instruments, from a bankrupt trading company to the end of its charter: '
+     'the map, the pillar grid, the votes, and the arithmetic of every concession.'),
+    ('01b-crown-rule', '1B', 'Crown Rule and the Republic, 1858–1950',
+     'written',
+     'Nine instruments, one assembly, and the machinery a republic decided to keep: '
+     'dyarchy, the federation that never formed, the transfer of power, and the graft.'),
     ('02-making-of-constitution', '2', 'Making of the Constitution, 1946–50',
      'planned', 'The Assembly, its committees, and the eleven sessions.'),
     ('03-elite-document', '3', '“An Elite Document”?', 'planned',
