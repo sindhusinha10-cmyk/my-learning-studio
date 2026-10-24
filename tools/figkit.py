@@ -114,14 +114,16 @@ def note_band(y, note, w=W):
     if not note:
         return '', 0
     lines = wrap(note, 12.4, w - 150)
-    band_h = 30 + len(lines) * 18
+    # 34 above the first baseline for the label, 18 per line, and 10 below the
+    # last one so descenders clear the border.
+    band_h = 34 + len(lines) * 18
     out = [f'<rect x="28" y="{y:.0f}" width="{w - 56:.0f}" height="{band_h:.0f}" '
            f'rx="7" fill="{TINT["gold"]}" stroke="{RULE}" stroke-width="1"/>',
            f'<rect x="28" y="{y:.0f}" width="4" height="{band_h:.0f}" '
            f'fill="{C["gold"]}"/>',
            text(46, y + 20, 'WHAT THIS SHOWS', 11.5, C['gold'], True)]
     for i, line in enumerate(lines):
-        out.append(text(46, y + 42 + i * 18, line, 12.4, INK))
+        out.append(text(46, y + 40 + i * 18, line, 12.4, INK))
     return '\n'.join(out), band_h + 22
 
 
@@ -135,6 +137,11 @@ def frame(h, body, title, aria, w=W, note=''):
     # figure kinds without guessing from the geometry.
     kind = sys._getframe(1).f_code.co_name
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w:.0f} {h:.0f}" '
+            # No width/height attributes: the layout must size itself from the
+            # viewBox. The inline style keeps the drawing full width even when the
+            # page's stylesheet has not loaded, which is how these pages are
+            # reviewed outside the site.
+            f'style="display:block;width:100%;height:auto" '
             f'data-layout="{kind}" '
             f'role="img" aria-label="{esc(aria)}">{DEFS}'
             f'<rect x="0" y="0" width="{w:.0f}" height="{h:.0f}" fill="{PAPER}"/>'
@@ -230,7 +237,9 @@ def timeline(steps, title='', aria='', note=''):
     last_lines = len(wrap(steps[-1][1], 12.6, W - 172 - 300)) or 1
     h = top + (n - 1) * row + 6 + (last_lines - 1) * 17 + 44
     spine_x, dot = 172, 172
-    body.append(line(spine_x, top - 18, spine_x, top + row * (n - 1) + 12, RULE, 1.6,
+    # The rail points at the last dot and stops at its edge. Ending below the dot
+    # put an arrowhead in empty space, which reads as a sixth, undated beat.
+    body.append(line(spine_x, top - 18, spine_x, top + row * (n - 1) - 11, RULE, 1.6,
                      arrow=True))
     for i, (year, label, tone) in enumerate(steps):
         tone = tone or ('indigo' if i % 2 else 'amber')
@@ -246,28 +255,37 @@ def timeline(steps, title='', aria='', note=''):
 # ---------------------------------------------------------------- a flow
 def flow(boxes, title='', aria='', decision_at=None, note=''):
     """boxes = [(short label, tone)] left to right, one optional diamond."""
-    # 88 + 62 is the foot of the tallest box; 44 below it keeps the note band clear
-    h = 88 + 62 + 44
     n = len(boxes)
     gap = 26
     bw = (W - 120 - gap * (n - 1)) / n
+    # A box has to hold its own caption. Four short boxes across the page are
+    # narrow, and a caption that wraps to four lines used to spill out of the
+    # 62 pixel box and over the note band, so the height is measured first.
+    most = 1
+    for i, (label, tone) in enumerate(boxes):
+        if decision_at == i:
+            continue
+        most = max(most, len(wrap(label, 12, bw - 24)) or 1)
+    bh = max(62, 26 + (most - 1) * 16 + 16)
+    h = 88 + bh + 44
     body, y = [], 88
     for i, (label, tone) in enumerate(boxes):
         x = 60 + i * (bw + gap)
         tone = tone or 'indigo'
         if decision_at == i:
-            cx, cy = x + bw / 2, y + 30
+            cx, cy = x + bw / 2, y + bh / 2
             body.append(f'<polygon points="{cx},{cy-34} {cx+44},{cy} {cx},{cy+34} '
                         f'{cx-44},{cy}" fill="{TINT["crimson"]}" stroke="{C["crimson"]}" '
                         f'stroke-width="1.3"/>')
             p, _ = para(cx, cy - 4, label, 11, 62, INK, anchor='middle')
             body.append(p)
         else:
-            body.append(rect(x, y, bw, 62, TINT[tone], C[tone], 8, sw=1.2))
+            body.append(rect(x, y, bw, bh, TINT[tone], C[tone], 8, sw=1.2))
             p, lines = para(x + 12, y + 26, label, 12, bw - 24, INK)
             body.append(p)
         if i < n - 1:
-            body.append(line(x + bw, y + 31, x + bw + gap - 4, y + 31, MUTE, 1.5, arrow=True))
+            body.append(line(x + bw, y + bh / 2, x + bw + gap - 4, y + bh / 2, MUTE, 1.5,
+                             arrow=True))
     return frame(h, '\n'.join(body), title, aria, note=note), h
 
 

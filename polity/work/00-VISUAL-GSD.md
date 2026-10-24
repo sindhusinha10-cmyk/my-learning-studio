@@ -237,7 +237,7 @@ Built 25 October 2026: sixteen figures, all placed, all rendered and looked at.
 | `ch19-timeline` | timeline | five dates in the quarrel over the federal balance |
 | `ch19-chain` | cascade (plate) | why the fiscal gap survives a 41 per cent share |
 | `ch19-mp` | stat | what 7.35 per cent means for one state's budget |
-| `ch19-ca` | timeline | the last four years in four beats |
+| `ch19-ca` | timeline | the last four years in five beats |
 
 ### Chapter 20 · Inter state relations
 

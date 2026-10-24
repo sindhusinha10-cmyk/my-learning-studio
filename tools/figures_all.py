@@ -4868,7 +4868,7 @@ def ch19_criteria():
             ('Contribution to GDP, 10 per cent, new; tax effort removed', 'green'),
         ]),
         ('the formula', 'the 16th', 'indigo'),
-        'Six weights, five of them changed',
+        'Six weights, and five of them differ',
         'Two panels of criteria weights, the 15th Finance Commission on the left and the 16th on '
         'the right, with the Commission itself between them: income distance falls, population '
         'rises, area falls, tax effort is removed and contribution to GDP is added.',
@@ -4957,7 +4957,7 @@ def ch19_story():
         ('Rajamannar, 1969', 'Maximum autonomy: delete Articles 356 and 365', 'crimson'),
         ('Sarkaria, 1983', 'Structure sound, 247 functional repairs', 'amber'),
         ('Punchhi, 2007', 'Seven volumes, 310 recommendations', 'indigo'),
-        ('The 16th Commission, 2023', 'The share kept at 41 per cent', 'green'),
+        ('16th Commission, 2023', 'The vertical share kept at 41 per cent', 'green'),
     ], 'Four commissions, and the same complaint for fifty years',
         'Four cards in order: the Rajamannar Committee of 1969 asking for maximum autonomy, the '
         'Sarkaria Commission of 1983 refusing structural change, the Punchhi Commission of 2007 '
@@ -5009,8 +5009,8 @@ def ch19_chain():
          'The Union funds a state subject through a scheme, requires a matching share, and sets '
          'the priority.', 'gold'),
         ('5 · the result', 'A gap that survives 41 per cent',
-         'The state spends about seventy per cent of the public money, raises about forty, and a '
-         'commission negotiates the difference every five years.', 'indigo'),
+         'The states spend about sixty per cent of the public money, raise a little over a third, '
+         'and a commission negotiates the difference every five years.', 'indigo'),
     ], 'Why the fiscal gap survives a 41 per cent share',
         'Five stages from a slow growing state tax base and a fast growing set of state duties '
         'through the cess and surcharge leak and centrally sponsored schemes to the gap that the '
@@ -5051,21 +5051,24 @@ def ch19_ca():
                'guarantee ends in June', 'crimson'),
         (2023, 'The 16th Finance Commission is constituted on 31 December under Arvind Panagariya',
          'amber'),
+        (2024, 'The eighteenth Lok Sabha is elected in June, and the 129th Amendment Bill on '
+               'simultaneous elections is introduced in December', 'indigo'),
         (2025, 'The 56th GST Council adopts two slabs on 3 September, and the 16th Commission '
                'submits its report on 17 November', 'green'),
         (2026, 'The report is tabled on 1 February, the award begins on 1 April, and Madhya '
                'Pradesh is at 7.35 per cent', 'gold'),
     ], 'Two windows: 2022 to 2024, and 2024 to today',
-        'Four dated beats: the 2022 judgment and the end of the compensation guarantee, the 2023 '
-        'constitution of the 16th Commission, the 2025 GST reform and the Commission\u2019s report, '
-        'and the 2026 award with Madhya Pradesh at 7.35 per cent.',
+        'Five dated beats: the 2022 judgment and the end of the compensation guarantee, the 2023 '
+        'constitution of the 16th Commission, the 2024 general election and the simultaneous '
+        'elections bill, the 2025 GST reform and the Commission\u2019s report, and the 2026 award '
+        'with Madhya Pradesh at 7.35 per cent.',
         note='Every item in this figure is also a question. The judgment is a question about who '
              'decides tax; the compensation guarantee ending is a question about how a state is '
              'made whole after a reform; the new formula is a question about what fairness means; '
              'and the award is a question about what a state does when its share falls. A current '
              'affairs answer that lists the events without the questions is a list, not an answer.')
-    return ('The last four years, in four beats', svg,
-            'Four dated developments from 2022 to 2026 in the federal argument, each with the '
+    return ('The last four years, in five beats', svg,
+            'Five dated developments from 2022 to 2026 in the federal argument, each with the '
             'question it raises.')
 
 
