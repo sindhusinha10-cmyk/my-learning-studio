@@ -2239,3 +2239,146 @@ FIGS.update({'ch08c-2324': ch08c_2324, 'ch08c-25': ch08c_25,
              'ch08c-26': ch08c_26, 'ch08c-timeline': ch08c_timeline,
              'ch08c-30': ch08c_30, 'ch08c-matrix': ch08c_matrix,
              'ch08c-story': ch08c_story})
+
+
+# ---------------------------------------------------------------- chapter 08a
+def ch08a_12():
+    svg, _ = F.tree(('State, Article 12', 'indigo'), [
+        ('The Union', ['the Government and Parliament'], 'green'),
+        ('The States', ['the Government and the legislature'], 'amber'),
+        ('Local authorities', ['panchayats and municipalities'], 'gold'),
+        ('Other authorities', ['bodies created by statute and under control'], 'crimson'),
+    ], 'What counts as the State for the purpose of Part III',
+        'A tree sets out the four limbs of the definition of State in Article 12, from the Union '
+        'and the States to local authorities and the open ended fourth limb.',
+        note='The fourth limb is where the litigation lives. The courts have read it to include a '
+             'statutory corporation, a society that is functionally a department of government, and '
+             'a private body that performs a public function with State support. The test is '
+             'functional and not formal, which is why a cricket board was held not to be a State '
+             'while an electricity board was.')
+    return ('Four limbs, and the open one', svg,
+            'Union, States, local bodies, and any other authority. The fourth limb decides the '
+            'hard cases.')
+
+
+def ch08a_13():
+    svg, _ = F.stack([
+        ('13(1)', 'pre constitutional law is void to the extent of the inconsistency', 'indigo'),
+        ('13(2)', 'the State may not make a law that takes away a right', 'amber'),
+        ('13(3)', 'law includes ordinance, order, bye law, rule, regulation, custom and usage', 'green'),
+        ('13(4)', 'an amendment under Article 368 is not law for this purpose', 'crimson'),
+    ], 'Article 13 in four bands: what the word law covers, and what it does not',
+        'Four stacked bands give Article 13 from the voiding of inconsistent pre constitutional law '
+        'to the clause that keeps constitutional amendments outside its reach.',
+        note='Clause 4 was inserted by the Twenty fourth Amendment in 1971, after the Court had held '
+             'that a constitutional amendment was law within the meaning of Article 13. Once '
+             'amendments were outside Article 13, the question became whether they were outside all '
+             'review, and the answer was the basic structure doctrine of 1973.')
+    return ('What Article 13 covers', svg,
+            'Existing law, future law, the definition of law, and the amendment kept outside it.')
+
+
+def ch08a_writs():
+    svg, _ = F.flow([
+        ('Habeas corpus: produce the body', 'green'),
+        ('Mandamus: command a duty', 'indigo'),
+        ('Prohibition: stop a court', 'amber'),
+        ('Certiorari: quash an order', 'gold'),
+        ('Quo warranto: by what authority', 'crimson'),
+    ], 'Five writs, five different jobs',
+        'Five boxes give the five writs available under Articles 32 and 226, each with the single '
+        'job it does, from producing a detained person to questioning a claim to office.',
+        note='The order is a memory aid and not a hierarchy. Habeas corpus lies against detention, '
+             'mandamus against a public duty that has been refused, prohibition to stop proceedings '
+             'that are continuing, certiorari to quash an order already made, and quo warranto '
+             'against a person who claims a public office without authority. Prohibition is '
+             'preventive and certiorari is curative.')
+    return ('The five writs', svg,
+            'Produce, command, stop, quash, question. Each writ answers a different failure of '
+            'public authority.')
+
+
+def ch08a_32():
+    svg, _ = F.delta(
+        ('Article 32: the Supreme Court', [
+            ('Only a fundamental right', 'indigo'),
+            ('A right in itself, not a remedy', 'green'),
+            ('The Court may not refuse to hear', 'crimson'),
+        ]),
+        ('Article 226: the High Court', [
+            ('A fundamental right or any legal right', 'gold'),
+            ('A power of the court, not a right of the person', 'amber'),
+            ('Wider, and discretionary', 'green'),
+        ]),
+        ('The two remedies, side by side', '1950', 'indigo'),
+        'Article 32 and Article 226: two doors to a writ',
+        'Two panels compare the Supreme Court remedy under Article 32 with the High Court power '
+        'under Article 226, showing the narrower scope and stronger right of the first.',
+        note='Article 32 is itself a fundamental right, which is why it cannot be refused when a '
+             'fundamental right is violated, and Article 226 is not, which is why a High Court may '
+             'decline. The difference in scope is the one that matters in practice: a contract '
+             'dispute can go to a High Court under 226 and cannot go to the Supreme Court under 32.')
+    return ('Two writ jurisdictions', svg,
+            'A right to the Supreme Court for fundamental rights, a discretionary power in the High '
+            'Court for any legal right.')
+
+
+def ch08a_3334():
+    svg, _ = F.tree(('The State and the rest of Part III', 'crimson'), [
+        ('Article 33', ['Parliament may restrict the rights of the armed forces and police'], 'amber'),
+        ('Article 34', ['indemnity for acts done under martial law'], 'indigo'),
+        ('Article 35', ['only Parliament may legislate to give effect to the restrictions'], 'green'),
+    ], 'Three articles that hand powers to Parliament alone',
+        'A tree gives the three provisions that complete Part III, on the armed forces, martial law '
+        'and the exclusive legislative competence of Parliament.',
+        note='Article 35 is the one that is asked. Only Parliament, and not a state legislature, may '
+             'make a law to give effect to the restrictions in Part III, which is why a state cannot '
+             'invent its own restriction on a fundamental right. Article 33 is why a soldier does '
+             'not hold Article 19 in the same measure as a civilian, and Article 34 is the reason a '
+             'martial law administration can be indemnified.')
+    return ('The three closing articles', svg,
+            'Armed forces, martial law, and Parliament alone. Article 35 keeps the states out of '
+            'fundamental rights.')
+
+
+def ch08a_matrix():
+    svg, _ = F.matrix('what happens to the law', 'which doctrine applies', {
+        (1, 1): ('Only part of the law dies', ['severability: the valid part survives'], 'green'),
+        (-1, 1): ('The law is dormant', ['eclipse: it revives if the right is amended'], 'amber'),
+        (1, -1): ('The right is given up', ['waiver: not permitted, Basheshar Nath 1959'], 'crimson'),
+        (-1, -1): ('A judgment is limited in time', ['prospective overruling, Golaknath 1967'], 'indigo'),
+    }, 'Four answers to a law that conflicts with a right',
+        'A matrix sets what happens to an inconsistent law against the doctrine that governs it, '
+        'placing severability, eclipse, waiver and prospective overruling in their squares.',
+        note='These four doctrines decide what a court does after it finds a conflict, and they are '
+             'asked as separately as the rights themselves. A law that is void to the extent of the '
+             'inconsistency survives in part. A law that is eclipsed is not dead but suspended. A '
+             'right cannot be waived. And a judgment that changes the law may be made prospective '
+             'so that past transactions are not disturbed.')
+    return ('What a court does with an inconsistent law', svg,
+            'Cut it down, suspend it, refuse the waiver, or limit the judgment in time.')
+
+
+def ch08a_story():
+    svg, _ = F.story([
+        ('1951', 'Shankari Prasad: an amendment is not law, so land reform survives', 'indigo'),
+        ('1967', 'Golaknath: an amendment is law, and rights cannot be taken away', 'amber'),
+        ('1971', 'The Twenty fourth Amendment puts amendments outside Article 13', 'green'),
+        ('1973', 'Kesavananda: the amendment power is wide, and the basic structure is not', 'crimson'),
+    ], 'The four steps that produced the basic structure',
+        'Four numbered panels follow the conflict between Article 13 and Article 368 from 1951 to '
+        '1973, showing how each step produced the next.',
+        note='The sequence is the most important in Indian constitutional history. Each time the '
+             'Court asserted a limit, Parliament amended the Constitution to remove it, until in '
+             '1973 the Court accepted the power and invented the one limit that Parliament could '
+             'not remove. Article 13 is where the argument started, which is why this chapter comes '
+             'before the chapter on amendment.')
+    svg = svg.replace('<svg ', '<svg data-kind="plate" ', 1)
+    return ('Four steps to the basic structure', svg,
+            'A case, a reversal, an amendment, and a doctrine. Article 13 begins the story that '
+            'Article 368 ends.')
+
+
+FIGS.update({'ch08a-12': ch08a_12, 'ch08a-13': ch08a_13, 'ch08a-writs': ch08a_writs,
+             'ch08a-32': ch08a_32, 'ch08a-3334': ch08a_3334,
+             'ch08a-matrix': ch08a_matrix, 'ch08a-story': ch08a_story})
