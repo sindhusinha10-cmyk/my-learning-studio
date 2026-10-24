@@ -59,6 +59,9 @@ BOOK = [
      'Part II, the five ways in, the three ways out, the OCI card and the CAA.'),
     ('07-union-and-territories', '6', 'The Union and its Territory', 'written',
      'Articles 1 to 4, cession and boundary, and every reorganisation since 1953.'),
+    ('08b-equality-and-freedom', '7B', 'Rights II: Equality and Freedom', 'written',
+     'Articles 14 to 22: the classification test, reservation, the six freedoms, and the growth '
+     'of Article 21.'),
 ]
 
 CSS = r"""

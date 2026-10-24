@@ -1937,3 +1937,158 @@ FIGS.update({'ch07-articles': ch07_articles, 'ch07-procedure': ch07_procedure,
              'ch07-territory': ch07_territory, 'ch07-delta': ch07_delta,
              'ch07-map': ch07_map, 'ch07-reorg': ch07_reorg,
              'ch07-story': ch07_story})
+
+
+# ---------------------------------------------------------------- chapter 08b
+def ch08b_matrix():
+    svg, _ = F.matrix('how the law treats the two groups', 'whether the difference is justified', {
+        (1, 1): ('Different treatment, justified', ['reservation for backward classes',
+                                                     'special provision for women'], 'green'),
+        (-1, 1): ('Same treatment, justified', ['one criminal law for all', 'one tax rate'], 'indigo'),
+        (1, -1): ('Different treatment, unjustified', ['discrimination: the Article 14 vice',
+                                                        'no differentia, or no nexus'], 'crimson'),
+        (-1, -1): ('Same treatment, unjustified', ['a neutral rule with a unequal effect',
+                                                    'the newest battleground'], 'gold'),
+    }, 'Article 14: classification is permitted, discrimination is not',
+        'A matrix sets different and same treatment against justified and unjustified difference, '
+        'placing reservation, neutral law and discrimination in their proper squares.',
+        note='The left column is the part candidates forget. Article 14 does not require that every '
+             'law treat everybody alike; it requires that a difference have an intelligible basis '
+             'and a rational connection with the object of the law. The bottom right square is the '
+             'newest one, where a rule that is neutral on its face is attacked for its unequal '
+             'effect.')
+    return ('Four squares under Article 14', svg,
+            'Different treatment is lawful when it is justified. The vice is not difference but '
+            'difference without a reason the court can test.')
+
+
+def ch08b_15():
+    svg, _ = F.stack([
+        ('15(1)', 'no discrimination by the State on religion, race, caste, sex or place of birth', 'indigo'),
+        ('15(2)', 'no disability in shops, restaurants, hotels and wells, tanks and roads', 'amber'),
+        ('15(3)', 'special provisions for women and children are permitted', 'green'),
+        ('15(4)', 'special provisions for backward classes, Scheduled Castes and Tribes', 'gold'),
+        ('15(5)', 'reservation in education, including private institutions, but not minority ones', 'crimson'),
+        ('15(6)', 'ten per cent for economically weaker sections, added in 2019', 'indigo'),
+    ], 'Article 15 in six bands: the prohibition and its five exceptions',
+        'Six stacked bands give Article 15 from the general prohibition to the five clauses that '
+        'permit the State to treat some groups differently.',
+        note='The structure is the lesson. Clause 1 forbids discrimination, clause 2 extends the '
+             'forbidding to private premises that are open to the public, and clauses 3 to 6 are '
+             'the Constitution telling the State where it may discriminate and for what purpose. '
+             'An answer that calls reservation an exception to equality has missed the point: '
+             'clauses 3 to 6 are part of the guarantee.')
+    return ('The prohibition and its permissions', svg,
+            'One prohibition, five permissions. Clause 3 for women and children, 4 for backward '
+            'classes, 5 for education, 6 for the economically weaker.')
+
+
+def ch08b_19():
+    svg, _ = F.tree(('Article 19(1): six freedoms', 'indigo'), [
+        ('Speech and expression', ['19(2): sovereignty, security, public order, decency, contempt'], 'indigo'),
+        ('Assembly and association', ['19(3) and 19(4): public order and sovereignty'], 'amber'),
+        ('Movement and residence', ['19(5): public interest and protection of tribal areas'], 'green'),
+        ('Profession and trade', ['19(6): professional qualification, and the State monopoly'], 'crimson'),
+    ], 'Six freedoms, four clauses of restriction',
+        'A tree sets the freedoms of Article 19(1) against the restriction clauses that qualify '
+        'them, so that each freedom is read with its own limit.',
+        note='The freedoms were seven until 1978, when the right to property was removed by the '
+             'Forty fourth Amendment. The restriction clauses are not exceptions read into the '
+             'right: they are part of it, and a law that falls outside the relevant clause cannot '
+             'restrict the freedom at all. That is the single most examined sentence in the '
+             'article.')
+    return ('The six freedoms and their own limits', svg,
+            'Every freedom carries the clause that limits it. A restriction must fit its own '
+            'clause, not just be reasonable.')
+
+
+def ch08b_22():
+    svg, _ = F.delta(
+        ('Ordinary arrest: 22(1) and (2)', [
+            ('Grounds of arrest to be communicated', 'indigo'),
+            ('Right to a lawyer of choice', 'green'),
+            ('Production before a magistrate in 24 hours', 'amber'),
+        ]),
+        ('Preventive detention: 22(4) to (7)', [
+            ('Detention without charge, on suspicion', 'crimson'),
+            ('Three months without an advisory board, two after 1978', 'gold'),
+            ('Grounds within five days, and a right to representation', 'amber'),
+        ]),
+        ('Article 22, the compromise of 1949', '1949', 'crimson'),
+        'Article 22: the rights of an arrested person, and the exception beside them',
+        'Two panels compare the safeguards for an ordinary arrest with the regime of preventive '
+        'detention, showing that the Constitution protects the first and permits the second.',
+        note='The article is the clearest survival of the colonial order in Part III. The Assembly '
+             'knew what preventive detention had been used for and wrote it into the text anyway, '
+             'with safeguards that have been described ever since as inadequate. The Forty fourth '
+             'Amendment shortened the period without an advisory board from three months to two, '
+             'and left the institution standing.')
+    return ('Two regimes in one article', svg,
+            'An arrest has rights. A suspicion has a procedure. The Constitution wrote both, and '
+            'the second is why Article 22 is examined as a compromise.')
+
+
+def ch08b_21():
+    svg, _ = F.timeline([
+        ('1950', 'A.K. Gopalan: liberty and procedure are separate compartments', 'crimson'),
+        ('1978', 'Maneka Gandhi: procedure must be fair, just and reasonable', 'amber'),
+        ('1979 to 1997', 'Speedy trial, legal aid, livelihood, environment and dignity are read in', 'indigo'),
+        ('2002', 'Article 21A: free education for children of six to fourteen', 'green'),
+        ('2017', 'Puttaswamy: privacy is a fundamental right under Article 21', 'gold'),
+    ], 'Article 21 from a narrow rule to the heart of Part III',
+        'A spine of five dates runs from the first interpretation of Article 21 in 1950 to the '
+        'privacy judgment of 2017, naming what each case added.',
+        note='The expansion is the most important story in Indian constitutional law. In 1950 the '
+             'article protected liberty against a procedure, whatever the procedure was. In 1978 '
+             'the procedure itself had to be fair, and from that point the article became the '
+             'source of rights the Assembly never wrote: privacy, livelihood, a clean environment, '
+             'speedy trial and legal aid.')
+    return ('How Article 21 grew', svg,
+            'From procedure to substance in twenty eight years, and then to privacy in 2017. The '
+            'text never changed.')
+
+
+def ch08b_14test():
+    svg, _ = F.flow([
+        ('A law treats one class differently from another', 'gold'),
+        ('Differentia: is the class distinct?', 'indigo'),
+        ('Nexus: does the difference serve the object?', 'amber'),
+        ('Then it is a classification, and Article 14 allows it', 'green'),
+    ], 'The two question test for a classification',
+        'Four boxes run from a law that treats a class differently to the conclusion that it is a '
+        'valid classification, with the two questions a court asks in between.',
+        decision_at=1,
+        note='The test is short and it is applied to every equality case. First, is there an '
+             'intelligible differentia between those included and those left out? Second, does the '
+             'differentia have a rational relation to the object the law seeks to achieve? If both '
+             'answers are yes, the law is a classification. If either is no, it is discrimination '
+             'and Article 14 strikes it down.')
+    return ('Two questions decide every equality case', svg,
+            'Differentia and nexus. Answer both and the classification stands; fail either and it '
+            'falls.')
+
+
+def ch08b_story():
+    svg, _ = F.story([
+        ('6 December 1948', 'The Assembly refuses to write due process into Article 21', 'crimson'),
+        ('1950', 'Gopalan reads the refusal literally: procedure is whatever the law says', 'amber'),
+        ('1978', 'Maneka Gandhi reads fairness into the procedure, and the text changes meaning', 'green'),
+        ('2017', 'Puttaswamy finds privacy in the same sentence, by a bench of nine', 'indigo'),
+    ], 'One sentence, four readings: the story of Article 21',
+        'Four numbered panels follow Article 21 from the refusal of due process in 1948 to the '
+        'privacy judgment of 2017, showing that the text stayed still while its meaning moved.',
+        note='The Assembly was asked to write "without due process of law" and refused, on the '
+             'argument that a court should not be able to sit in judgment on the substance of a '
+             'statute. Thirty years later the Court achieved a similar result by holding that the '
+             'procedure itself must be fair. The story is the best example in the course of a text '
+             'that means what the institution reading it says it means.')
+    svg = svg.replace('<svg ', '<svg data-kind="plate" ', 1)
+    return ('A refusal, a reading, and a reversal', svg,
+            'The words did not change. The institution that reads them did, and the meaning '
+            'followed.')
+
+
+FIGS.update({'ch08b-matrix': ch08b_matrix, 'ch08b-15': ch08b_15,
+             'ch08b-19': ch08b_19, 'ch08b-22': ch08b_22,
+             'ch08b-21': ch08b_21, 'ch08b-14test': ch08b_14test,
+             'ch08b-story': ch08b_story})
