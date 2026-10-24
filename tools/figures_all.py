@@ -5684,3 +5684,68 @@ def ch01_answerdiagram():
 
 
 FIGS['ch01-answerdiagram'] = ch01_answerdiagram
+
+
+def ch01_arrival():
+    """How the Company arrived: a charter, three ports, a farman, and then a war."""
+    svg, _ = F.storyboard(
+        [('document', 'THE CHARTER \u00b7 31 DECEMBER 1600',
+          'A monopoly to trade, granted by a queen who granted nothing else',
+          ['Elizabeth I chartered the Governor and Company of Merchants of London trading into the '
+           'East Indies, with a monopoly of English trade east of the Cape of Good Hope.',
+           'The first voyage sailed in 1601 for pepper and spices. The Company wanted goods, not '
+           'territory, and for a century and a half it kept that distinction.'],
+          'indigo'),
+         ('ship', 'THE FACTORIES \u00b7 1613 TO 1717',
+          'Three ports, a farman, and a private army to guard a warehouse',
+          ['Surat in 1613 with a farman from Jahangir, Madras in 1639, Bombay in 1661 as part of '
+           'a royal dowry, and Calcutta in 1690: each a walled factory with a governor and a '
+           'garrison.',
+           'The farman of 1717 from Farrukhsiyar exempted the Company\u2019s trade in Bengal from '
+           'duty for a fixed annual payment. Bengal\u2019s nawabs read it narrowly, and the '
+           'argument about it is the argument that produced Plassey.'],
+          'green'),
+         ('sword', 'THE WAR \u00b7 1757',
+          'Plassey turns a trading company into a power in Bengal, by accident',
+          ['Siraj ud Daula took Calcutta in June 1756. Clive retook it, and on 23 June 1757 beat '
+           'him at Plassey with a conspiracy inside the nawab\u2019s own court.',
+           'The Company installed Mir Jafar and collected a sum from his treasury. It had '
+           'conquered a province and still had no legal right to its revenue.'],
+          'amber'),
+         ('cannon', 'THE SETTLEMENT \u00b7 1764 AND 1765',
+          'Buxar, and then the diwani: the arrival is complete when the revenue is legal',
+          ['Buxar in October 1764 destroyed the last army that could threaten the Company in the '
+           'north. In 1765 the emperor granted the diwani of Bengal, Bihar and Orissa for 26 lakh '
+           'rupees a year, and Awadh became a buffer that paid for its own garrison.',
+           'That is where this chapter begins: a company with an empire\u2019s revenue, a '
+           'company\u2019s accounts, and no constitution at all.'],
+          'gold')],
+        'How the British arrived: 1600 to 1765, in four moves',
+        'The arrival of the East India Company told in four beats: the charter of 1600, the '
+        'factories and the farman of 1717, Plassey in 1757, and Buxar with the grant of the diwani '
+        'in 1765.',
+        cast=[('Elizabeth I', 'queen of England',
+               'A monopoly that would keep the Dutch and the Portuguese out of English trade',
+               'indigo'),
+              ('Farrukhsiyar', 'Mughal emperor, 1713 to 1719',
+               'A fixed payment from the Company, and no free trade beyond it', 'gold'),
+              ('Siraj ud Daula', 'Nawab of Bengal, 1756 to 1757',
+               'The revenue of Bengal, and the Company confined to its factory', 'amber'),
+              ('Robert Clive', 'Company servant, then Governor of Bengal',
+               'A fortune in Bengal, and a legal title to what the Company had taken', 'crimson'),
+              ('Shah Alam II', 'Mughal emperor after 1759',
+               'Bengal restored to him, and an army to hold it against Awadh and the Marathas',
+               'green')],
+        note='The point of the four beats is that nothing in them was planned as a step towards '
+             'empire. A charter for pepper, three warehouses with walls, one battle won with a '
+             'bribe, and one farman bought with a tribute: the empire is the by product of a '
+             'commercial argument about duty.',
+        chips=[('1600', 'the charter'), ('1717', 'the farman of Bengal'),
+               ('1757', 'Plassey'), ('1764', 'Buxar'), ('1765', 'the diwani')])
+    return ('How the British arrived, 1600 to 1765', svg,
+            'The arrival of the Company in four beats with its five principals: the charter of 1600, '
+            'the factories from Surat to Calcutta and the farman of 1717, Plassey in 1757, and Buxar '
+            'with the diwani in 1765.')
+
+
+FIGS['ch01-arrival'] = ch01_arrival

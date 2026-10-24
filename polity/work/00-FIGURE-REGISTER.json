@@ -8,6 +8,11 @@
    "notes": "Built and placed. The storyboard is the layout for an event read as a transaction; the rooms are the layout for a negotiation.",
    "figures": [
     [
+     "ch01-arrival",
+     "storyboard",
+     "how the Company arrived, 1600 to 1765"
+    ],
+    [
      "ch01-allahabad",
      "storyboard",
      "the Treaty of Allahabad, 1765: why, what, terms, what followed"
@@ -625,6 +630,11 @@
    "num": "01 audit response",
    "title": "What the audit of chapter 1 asked for, and what was drawn",
    "figures": [
+    [
+     "ch01-arrival",
+     "storyboard",
+     "how the Company arrived, 1600 to 1765"
+    ],
     [
      "ch01-ba1773",
      "switch",

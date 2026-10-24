@@ -915,3 +915,27 @@ h2:first-of-type { border-top: none; padding-top: 0; margin-top: 34px; }
 .tablewrap::-webkit-scrollbar { height: 8px; }
 .tablewrap::-webkit-scrollbar-thumb { background: var(--rule-strong); border-radius: 8px; }
 @media print { .tablewrap { overflow: visible; } .tablewrap table { min-width: 0; } }
+
+/* --------------------------- how far the ladder has been climbed ---------- */
+/* After every Act: the whole fifteen step line, with the steps taken so far
+   filled and the rung reached named. The reader should never have to go back
+   to a chart at the front of the chapter to know where the story has got to. */
+.progress {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px;
+  margin: -10px 0 30px; padding: 8px 14px;
+  background: color-mix(in srgb, var(--panel) 60%, var(--paper));
+  border: 1px dashed var(--rule-strong); border-radius: 8px;
+  font-size: 11px; color: var(--ink-mute);
+}
+.progress .p-lab {
+  font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--ink-mute);
+}
+.progress .p-bar { display: flex; gap: 3px; }
+.progress .p-bar i { width: 12px; height: 6px; border-radius: 2px; background: var(--rule); }
+.progress .p-bar i.on { background: var(--saffron); }
+.progress .p-rung {
+  font-family: var(--font-mono); font-size: 10.5px; font-weight: 700;
+  letter-spacing: .04em; color: var(--saffron);
+}
+@media print { .progress { break-inside: avoid; } }
