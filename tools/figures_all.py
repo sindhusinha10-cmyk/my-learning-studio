@@ -572,3 +572,188 @@ def ch01_crowntrack():
 
 
 FIGS.update({'ch01-crowntrack': ch01_crowntrack})
+
+
+# ------------------------------------------------- events, as causes to laws
+def ch01_1857():
+    svg, _ = F.cascade([
+        ('1600 to 1856', 'Doctrine of lapse and annexation',
+         'Satara, Jhansi, Nagpur and Awadh taken in eight years; pensions cut and princes '
+         'told they would be the last of their line.', 'amber'),
+        ('Jan 1857', 'The cartridge and the rumour',
+         'New Enfield cartridges, greased and to be bitten, and a rumour of forced conversion '
+         'that runs through the Bengal army.', 'crimson'),
+        ('10 May 1857', 'Meerut, then Delhi',
+         'The garrison rises, marches to Delhi and proclaims the aged Mughal emperor; the '
+         'revolt reaches Kanpur, Lucknow, Jhansi and the central Indian stations.', 'crimson'),
+        ('1857 to 1858', 'Suppression, and a reckoning',
+         'The Company retakes the cities, and the question in London stops being how to '
+         'reform the Company and becomes whether it should exist.', 'indigo'),
+        ('2 Aug 1858', 'The Government of India Act',
+         'The Company is abolished, the Crown assumes sovereignty, a Secretary of State sits '
+         'in the Cabinet, and the administration in India is left exactly as it was.',
+         'green'),
+    ], 'From a cartridge to a statute in eighteen months',
+        'A five stage chain from the annexations of 1848 to 1856 through the cartridge of '
+        'January 1857 and the rising at Meerut to the suppression and the Act of 1858, with '
+        'the reason each stage followed marked on the arrow.',
+        note='The Act of 1858 answered a question about sovereignty, not about government. '
+             'That is why the machine in India did not change on the day the sovereign did.')
+    return ('Why 1857 produced the Act of 1858, and not a better government', svg,
+            'Every stage is dated and each arrow is a cause. The last card is the only one that '
+            'is a law, and it is the smallest step in the picture.')
+
+
+def ch01_congress():
+    svg, _ = F.cascade([
+        ('1885', 'Seventy two men at Bombay',
+         'The Indian National Congress meets for the first time, asking for councils with '
+         'elected members and the right to discuss the budget.', 'amber'),
+        ('1885 to 1892', 'The same demand, seven times',
+         'A resolution every year, a deputation every season, and a Government that answers '
+         'by enlarging the councils without giving them power.', 'indigo'),
+        ('1892', 'The Councils Act',
+         'Additional members raised to sixteen, at least half non-official, questions and a '
+         'budget discussion allowed, the word election carefully avoided.', 'green'),
+        ('1892 to 1909', 'Voice without power',
+         'The member can speak and cannot vote out a government; the gap becomes the '
+         'grievance that produces the demand for swaraj.', 'crimson'),
+    ], 'A demand, seven petitions, and the smallest possible answer',
+        'A four stage chain from the first Congress session of 1885 through seven years of '
+        'petitions to the Councils Act of 1892 and the grievance it left, showing that the '
+        'Act answered the form of the demand and not its substance.')
+    return ('What the Congress of 1885 actually produced', svg,
+            'The 1892 Act is the first law in this chapter that exists because somebody asked '
+            'for it. It gave the asking and withheld the power.')
+
+
+def ch01_rowlatt():
+    svg, _ = F.cascade([
+        ('1919', 'The Rowlatt Act',
+         'Detention without trial extended in peacetime, passed over the opposition of every '
+         'elected Indian member of the Imperial Council.', 'crimson'),
+        ('6 Apr 1919', 'The hartal',
+         'Gandhi calls a general strike; Punjab answers, and the administration reads it as '
+         'a conspiracy.', 'amber'),
+        ('13 Apr 1919', 'Jallianwala Bagh',
+         'Dyer fires on an unassembled crowd in a walled enclosure at Amritsar; the official '
+         'figure is 379 dead.', 'crimson'),
+        ('1920', 'Non-cooperation',
+         'The Congress adopts non-violent non-cooperation; the Hunter Committee is boycotted '
+         'and the moral case against the Raj becomes a mass programme.', 'indigo'),
+        ('1921 to 1927', 'The Act works, the promise does not',
+         'Dyarchy is set up; a commission is promised for 1929 and appointed in 1927, with no '
+         'Indian on it.', 'green'),
+    ], 'How a detention law produced a mass movement',
+        'A five stage chain from the Rowlatt Act of 1919 through the hartal and the firing at '
+        'Jallianwala Bagh to non-cooperation and the appointment of the Simon Commission, '
+        'showing how an emergency statute created the politics that undid it.')
+    return ('The shortest route from a statute to a movement', svg,
+            'Rowlatt is the clearest case in the chapter of a law creating its own opposition. '
+            'The Act survived, the argument for it did not.')
+
+
+def ch01_quit():
+    svg, _ = F.cascade([
+        ('Mar 1942', 'Cripps arrives',
+         'Dominion status after the war and a right for provinces to stay out; the Congress '
+         'calls it a post-dated cheque, the League calls it a trap.', 'amber'),
+        ('8 Aug 1942', 'Quit India',
+         'The Congress demands immediate withdrawal; the leadership is jailed within a day '
+         'and the movement runs without them.', 'crimson'),
+        ('1943 to 1945', 'The war ends, the Raj cannot hold',
+         'The Bengal famine, the INA trials and the mutinies of 1946 convince London that '
+         'the Indian army can no longer be relied on.', 'indigo'),
+        ('Mar 1946', 'The Cabinet Mission',
+         'Three ministers arrive with a plan for a three tier union; the League accepts and '
+         'then rejects, and the plan collapses into Direct Action.', 'indigo'),
+        ('3 Jun 1947', 'The transfer of power',
+         'Two dominions, a boundary commission, and a Constituent Assembly that becomes '
+         'sovereign.', 'green'),
+    ], 'From a mission that failed to a dominion in five years',
+        'A five stage chain from the Cripps mission of 1942 through Quit India, the end of the '
+        'war and the Cabinet Mission to the transfer of power in 1947, with the reason for '
+        'each shift on the arrow.')
+    return ('1942 to 1947: five stages, each one narrower than the last', svg,
+            'The British did not concede in 1947 because the argument was won. They conceded '
+            'because the instrument of coercion had stopped working.')
+
+
+FIGS.update({'ch01-1857': ch01_1857, 'ch01-congress': ch01_congress,
+             'ch01-rowlatt': ch01_rowlatt, 'ch01-quit': ch01_quit})
+
+
+def ch01_lifespan():
+    """How long each settlement lasted before the next Act replaced it."""
+    svg, _ = F.bars(
+        'How long each settlement lasted', 'years on the statute book before the next Act',
+        [('Regulating Act 1773', 8, 'crimson'), ('Pitt\u2019s Act 1784', 9, 'crimson'),
+         ('Charter Act 1793', 20, 'amber'),
+         ('Councils Act 1861', 31, 'indigo'), ('Act of 1919', 16, 'indigo'),
+         ('Act of 1935', 12, 'green'), ('Independence Act 1947', 3, 'green')],
+        'years on the statute book before replacement, seven of the fourteen instruments',
+        'A bar chart of seven colonial statutes showing the years each remained in force '
+        'before the next Act replaced it: 1773 eight years, 1784 nine, 1793 twenty, 1861 '
+        'thirty one, 1919 sixteen, 1935 twelve and 1947 three.',
+        note='Two facts fall out of the shape. The settlements of the reforming era lasted '
+             'about twenty years each, which is one charter renewal, so the Company legislated '
+             'in rhythm with its own monopoly. And the last settlement lasted three years, '
+             'because it was overtaken by a question it had not been written to answer.')
+    return ('The rhythm of colonial legislation', svg,
+            'Twenty years is one charter renewal, and the chart shows it. The Acts of the '
+            'Company era were written to a commercial calendar, not a political one.')
+
+
+def ch01_peasant():
+    svg, _ = F.cascade([
+        ('1859', 'Indigo, Bengal',
+         'Ryots refuse to sow indigo on the best land at prices fixed by the planter; the '
+         'refusal is organised village by village.', 'amber'),
+        ('1860', 'The Commission, and the order',
+         'The Indigo Commission reports, and a notification of November 1860 declares that '
+         'no ryot can be compelled to grow indigo.', 'green'),
+        ('1873', 'Pabna, East Bengal',
+         'An agrarian league in Yusufshahi pargana answers illegal rent enhancement with a '
+         'rent strike and a litigation fund.', 'indigo'),
+        ('1875', 'The Deccan',
+         'At Supa in Poona district the bonds and account books of the moneylender are burnt, '
+         'and the Commission that follows reports on debt.', 'crimson'),
+        ('1879 and 1885', 'Two statutes',
+         'The Deccan Agriculturists\u2019 Relief Act 1879 restricts imprisonment for debt, '
+         'and the Bengal Tenancy Act 1885 strengthens occupancy rights.', 'green'),
+    ], 'Three village disputes, two statutes, and a habit of asking',
+        'A five stage chain from the indigo refusal of 1859 through the Commission of 1860, '
+        'the Pabna rent strike of 1873 and the Deccan riots of 1875 to the Deccan '
+        'Agriculturists\u2019 Relief Act of 1879 and the Bengal Tenancy Act of 1885.')
+    return ('The pressure that never reached Westminster', svg,
+            'None of these movements asked for a constitution. Each asked for one clause, and '
+            'each got it, which is why the Crown had to legislate for a countryside it never '
+            'consulted.')
+
+
+def ch01_movement():
+    svg, _ = F.timeline([
+        (1805, 'Regulation XII imposes a pilgrim tax at Puri; the Company collects at the '
+               'temple gate', 'crimson'),
+        (1840, 'Act X of 1840 abolishes the pilgrim tax at Puri, Gaya and Allahabad; '
+               'collection stops on 3 May', 'green'),
+        (1855, 'Santhal hool against zamindars and moneylenders in the Rajmahal hills',
+         'crimson'),
+        (1859, 'Indigo refusal in Bengal; the Indigo Commission follows in 1860', 'amber'),
+        (1875, 'Deccan riots at Supa; the Relief Act follows in 1879', 'amber'),
+        (1885, 'Bengal Tenancy Act answers the Pabna leagues of 1873', 'green'),
+        (1924, 'Vaikom satyagraha opens the roads around a Travancore temple; the '
+               'satyagraha ends in 1925', 'indigo'),
+        (1936, 'Temple Entry Proclamation in Travancore, 12 November', 'green'),
+    ], 'What the countryside and the temple gate asked for, 1805 to 1936',
+        'A vertical timeline of eight agitations and the measures that followed them, from '
+        'the pilgrim tax of 1805 and its abolition in 1840 through the Santhal, indigo and '
+        'Deccan risings to the Vaikom satyagraha of 1924 and the Temple Entry Proclamation '
+        'of 1936.',)
+    return ('Eight demands the statutes had to answer', svg,
+            'Read the dates in pairs: almost every measure arrives within five years of the '
+            'disturbance it answers, and never in the same year.')
+
+
+FIGS.update({'ch01-lifespan': ch01_lifespan, 'ch01-peasant': ch01_peasant,
+             'ch01-movement': ch01_movement})

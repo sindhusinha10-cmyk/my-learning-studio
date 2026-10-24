@@ -63,3 +63,17 @@ in the chapter with the defensible figure and the discrepancy stated, never reso
 4. **The demand ledger from 1892** is written in the chapter but has not been extended to the
    Crown phase as a table of its own.
 5. **Hindi glosses** are present on key terms and not on the cards.
+
+## Turn 26 — audit and plates
+
+- `14-book-audit.md` — 25 readable books, 1,310 passages naming an instrument, 1,085 carried (83%).
+- `15-coverage-and-visuals.md` — the report: gaps closed, the visual form per category and fact
+  type, and the four layer recipe for image plus text.
+- Chapter 1 gained: 1608 arrival (§1.1), President and Deputy President of the central chamber
+  (§4.4a), Ripon 1882 with the Royal Commission on Decentralisation and the 1919 transferred
+  subject (§5.6a), the Criminal Tribes Act 1871 to denotification 1952 (1B, before the current
+  affairs windows), and a new section **1.12B**, the pressure from below, 1805 to 1936.
+- Seven new figures: `ch01-1857`, `ch01-congress`, `ch01-rowlatt`, `ch01-quit`, `ch01-peasant`
+  (plates), `ch01-movement` (timeline), `ch01_lifespan` (bar chart). 185 diagrams, 34 pages.
+- `figkit.cascade` is the plate base; plates are marked `data-kind="plate"` and held to a
+  sixty text node ceiling, diagrams to twenty two.
