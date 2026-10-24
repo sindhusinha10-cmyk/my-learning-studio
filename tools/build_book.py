@@ -353,7 +353,7 @@ marked and named. Each later chapter follows the same pattern: the instrument, t
 failure it answered, the figure that makes the mechanism visible, the examination
 traps, and the state section.</p>
 </div>
-{nav(nxt=('01-historical-background.html', 'Chapter 1'))}'''
+{nav(nxt=('01a-historical-background.html', 'Chapter 1A'))}'''
     return page('The Constitution and How It Was Made', body)
 
 
