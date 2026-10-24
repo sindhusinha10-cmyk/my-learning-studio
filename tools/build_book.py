@@ -39,15 +39,15 @@ BOOK = [
      'Fifteen instruments and the graft of 1950: how a trading company became a '
      'government, and how its machinery was kept while its purpose was replaced.'),
     ('02-making-of-constitution', '2', 'Making of the Constitution, 1946–50',
-     'planned', 'The Assembly, its committees, and the eleven sessions.'),
-    ('03-elite-document', '3', '“An Elite Document”?', 'planned',
-     'The six charges against the Assembly, and what survives them.'),
-    ('05-preamble', '4', 'The Preamble', 'planned',
+     'written', 'The Assembly, its committees, and the eleven sessions.'),
+    ('03-preamble', '3', 'The Preamble', 'planned',
      'Source of authority, nature of the state, and the four words of 1976.'),
-    ('06-citizenship', '5', 'Citizenship', 'planned',
+    ('06-citizenship', '4', 'Citizenship', 'planned',
      'Part II, the Act of 1955, and the amendments to 2024.'),
-    ('07-union-and-territories', '6', 'The Union and its Territory', 'planned',
+    ('07-union-and-territories', '5', 'The Union and its Territory', 'planned',
      'Articles 1–4 and every reorganisation since 1953.'),
+    ('28-elite-document', '28', '“An Elite Document”?', 'planned',
+     'The six charges against the Assembly, and what survives them.'),
 ]
 
 CSS = r"""

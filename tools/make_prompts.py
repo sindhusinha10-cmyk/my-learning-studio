@@ -26,9 +26,7 @@ TEMPLATE = os.path.join(OUT, '_kit', '_TEMPLATE.md')
 ANCHOR = {
     '01': 'Government of India Act 1935',
     '02': 'Constituent Assembly of India',
-    '03': 'Constituent Assembly criticism elite',
-    '04': 'UPSC GS Paper 2 answer writing',
-    '05': 'Preamble of the Constitution of India',
+    '03': 'Preamble of the Constitution of India',
     '06': 'Citizenship Amendment Act 2019',
     '07': 'Article 370 Jammu and Kashmir',
     '08a': 'Article 32 Supreme Court writ jurisdiction',
@@ -53,6 +51,8 @@ ANCHOR = {
     '25': 'tribunals India Madras Bar Association',
     '26': 'Election Commission electoral bonds 2024',
     '27': 'civil services India governance reform RTI',
+    '28': 'Constituent Assembly criticism elite',
+    '29': 'UPSC GS Paper 2 answer writing',
 }
 
 
