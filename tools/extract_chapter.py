@@ -42,6 +42,11 @@ SHELF = os.path.join(POL, 'resource')
 OCR = os.path.join(POL, 'work', '01', 'ocr')
 CACHE = '/tmp/shelf3'
 
+# Files on the shelf that carry a user password. Kept here so the extractor can
+# read them like any other book; a password is a property of the file, not of
+# the analysis, and hiding it behind a flag only means the file goes unread.
+PASSWORDS = ['8578']
+
 # --------------------------------------------------------------- the chapters
 # Each subtopic is (slug, name, patterns). Patterns are case-insensitive regex.
 CHAPTERS = {
@@ -104,6 +109,48 @@ CHAPTERS = {
 
 
 # --------------------------------------------------------------------- reading
+def read_pdf(path):
+    """Read a PDF page by page, through PyMuPDF if it is there, else pypdf.
+
+    PyMuPDF decrypts AES natively; pypdf needs `cryptography` and raises a
+    DependencyError per page if it is missing, which quietly turns an encrypted
+    book into an empty one. That silence is the thing this tool exists to
+    prevent, so the reader is chosen once, here.
+    """
+    try:
+        import pymupdf
+        doc = pymupdf.open(path)
+        if doc.needs_pass:
+            for pw in PASSWORDS:
+                if doc.authenticate(pw):
+                    break
+        pages = [(page.get_text() or '') for page in doc]
+        doc.close()
+        if sum(len(p) for p in pages) > 5000:
+            return pages
+    except Exception:
+        pass
+    try:
+        import pypdf
+        r = pypdf.PdfReader(path)
+        if getattr(r, 'is_encrypted', False):
+            for pw in PASSWORDS:
+                try:
+                    r.decrypt(pw)
+                    break
+                except Exception:
+                    continue
+        pages = []
+        for pg in r.pages:
+            try:
+                pages.append(pg.extract_text() or '')
+            except Exception:
+                pages.append('')
+        return pages
+    except Exception:
+        return []
+
+
 def cache_path(rel):
     key = hashlib.sha1(rel.encode('utf-8')).hexdigest()[:16]
     return os.path.join(CACHE, key + '.json')
@@ -112,7 +159,6 @@ def cache_path(rel):
 def shelf_books():
     """Yield (label, [page text, ...]) for every readable file on the shelf."""
     import json
-    import pypdf
     os.makedirs(CACHE, exist_ok=True)
     for dirpath, _, files in os.walk(SHELF):
         for f in sorted(files):
@@ -121,19 +167,15 @@ def shelf_books():
             path = os.path.join(dirpath, f)
             rel = os.path.relpath(path, SHELF)
             cp = cache_path(rel)
+            pages = []
             if os.path.exists(cp):
                 pages = json.load(open(cp, encoding='utf-8'))
-            else:
-                try:
-                    r = pypdf.PdfReader(path)
+                # A cached empty read is not a fact about the file: it may have
+                # been made before the password was known. Retry those once.
+                if sum(len(p) for p in pages) < 5000:
                     pages = []
-                    for pg in r.pages:
-                        try:
-                            pages.append(pg.extract_text() or '')
-                        except Exception:
-                            pages.append('')
-                except Exception:
-                    pages = []
+            if not pages:
+                pages = read_pdf(path)
                 json.dump(pages, open(cp, 'w', encoding='utf-8'))
             text = ''.join(pages)
             if len(text.strip()) < 5000:
@@ -203,6 +245,11 @@ def key(s):
 
 
 # ------------------------------------------------------------------- the mine
+def text_fingerprint(pages):
+    body = '\n'.join(pages)
+    return hashlib.sha1(re.sub(r'\W+', '', body).lower().encode('utf-8', 'ignore')).hexdigest()
+
+
 def mine(code, spec):
     """Collect sentences that match a topic *and* an anchor for this chapter.
 
@@ -217,10 +264,17 @@ def mine(code, spec):
     book_pages = defaultdict(int)
     pages_with_hits = defaultdict(set)
     unreadable = []
+    fingerprints = {}
+    duplicates = []
     for kind, label, pages, why in shelf_books():
         if kind is None:
             unreadable.append((label, why))
             continue
+        fp = text_fingerprint(pages)
+        if fp in fingerprints:
+            duplicates.append((label, fingerprints[fp]))
+            continue
+        fingerprints[fp] = label
         book_pages[label] = len(pages)
         for n, ptext in enumerate(pages, 1):
             if not ptext:
@@ -234,11 +288,11 @@ def mine(code, spec):
                         hits[(label, n)].append((slug, s))
                         per_book[label][slug] += 1
                         pages_with_hits[label].add(n)
-    return hits, per_book, book_pages, unreadable, pages_with_hits
+    return hits, per_book, book_pages, unreadable, pages_with_hits, duplicates
 
 
 def report(code, spec):
-    hits, per_book, book_pages, unreadable, pages_with_hits = mine(code, spec)
+    hits, per_book, book_pages, unreadable, pages_with_hits, duplicates = mine(code, spec)
     topics = [t[0] for t in spec['topics']]
     names = {t[0]: t[1] for t in spec['topics']}
 
@@ -268,6 +322,11 @@ def report(code, spec):
     total = sum(sum(c.values()) for _b, c in rows)
     out += ['', f'**{len(rows)} books carry something on this chapter**, '
                 f'{total} passages in all, {len(by_sentence)} of them distinct.', '']
+    if duplicates:
+        out += ['Identical copies, counted once:', '']
+        for label, first in duplicates:
+            out.append(f'* {label[:64]} is the same file as {first[:58]}')
+        out.append('')
     if unreadable:
         out += ['Files that yielded nothing:', '']
         for label, why in unreadable:

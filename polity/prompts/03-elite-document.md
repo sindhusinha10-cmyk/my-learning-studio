@@ -37,6 +37,16 @@ part was actually verified.
 
 Every fact still needs its value, its year and its source, whatever pass it arrives in.
 
+**The three passes and the three parts of the chapter are not the same triple.** Pass A feeds
+part 3A, pass B feeds 3B, and pass C feeds 3C. Keep the words "Pass" and "3A" separate in your
+answers so that a later reader can see which was verified and which was argued.
+
+**What the shelf already holds, and therefore what you should not spend a pass on.** Measured
+this turn across 24 books and 1,130 passages: the composition of the Assembly is in every book,
+the committees in fifteen, the sessions in thirteen, and the six charges are in one sentence
+each in at most nine books. **No book on the shelf describes a single defeated amendment.**
+Pass A exists for that hole.
+
 ---
 
 ## 2. The method that matters most: reason first
@@ -478,7 +488,9 @@ Read your draft and ask, of every paragraph: *could someone prove this wrong by 
 
 ## 12. Division of labour: what the shelf already holds, so do not re-research it
 
-Measured this turn by `tools/extract_chapter.py`, 22 books, 1,105 passages. The shelf is strong
+Measured this turn by `tools/extract_chapter.py`, 24 books, 1,130 passages, 640 of
+them distinct. The Vision Polity Parts 1 to 4 are readable with the supplied password and are
+included in that count; Part-1 is the only Vision volume that covers this chapter. The shelf is strong
 where the table says strong, and you should **not** spend a pass re-transcribing it. Where the
 table says nothing, the record is the only source.
 
