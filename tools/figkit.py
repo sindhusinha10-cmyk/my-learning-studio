@@ -30,9 +30,9 @@ RULE = '#d9d0bd'
 PAPER = '#fbf7ef'
 FONT = "'DejaVu Sans',Verdana,sans-serif"
 C = {'amber': '#c2410c', 'indigo': '#3b3b98', 'green': '#14684f',
-     'crimson': '#a51d2d', 'gold': '#8a6d1f'}
+     'crimson': '#a51d2d', 'gold': '#8a6d1f', 'slate': '#4a5568'}
 TINT = {'amber': '#fdf0e6', 'indigo': '#ececf7', 'green': '#e6f2ec',
-        'crimson': '#fbeaec', 'gold': '#f7f0dc'}
+        'crimson': '#fbeaec', 'gold': '#f7f0dc', 'slate': '#eceef1'}
 
 W = 980.0
 
@@ -581,3 +581,95 @@ def cascade(stages, title='', aria='', note=''):
     # A plate carries prose inside the drawing by design; mark it so the figure
     # contract can hold it to a plate ceiling instead of the figure ceiling.
     return svg.replace('<svg ', '<svg data-kind="plate" ', 1), top + ch + 44
+
+
+# ---------------------------------------------------------------- a house of seats
+def seats(groups, title, aria, note='', cols=40, cell=12, gap=9, footer=''):
+    """A legislature drawn seat by seat, coloured by category.
+
+    groups = [(label, count, tone)] in seating order. The reader can count the
+    blocks, which is the point: a table of 145 numbers tells you nothing about
+    who could outvote whom, and a grid tells you at a glance.
+    """
+    n = sum(g[1] for g in groups)
+    rows = max(1, math.ceil(n / cols))
+    left, top = 54.0, 96.0
+    cw = cell + gap
+    body, idx = [], 0
+    for label, count, tone in groups:
+        for _ in range(count):
+            r, c = divmod(idx, cols)
+            x, y = left + c * cw, top + r * cw
+            body.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell}" height="{cell}" '
+                        f'rx="2.5" fill="{C[tone]}" stroke="{PAPER}" stroke-width="0.7"/>')
+            idx += 1
+    grid_h = rows * cw
+    y_axis = top + grid_h + 16
+    body.append(line(left, y_axis, left + cols * cw - 10, y_axis, MUTE, 1.4, arrow=True))
+    body.append(text(left + cols * cw - 12, y_axis + 16, f'{n} seats, in seating order',
+                     11, MUTE, anchor='end'))
+    # the legend: two columns of chips, since six categories is normal
+    y = y_axis + 34
+    per_col = math.ceil(len(groups) / 2)
+    for i, (label, count, tone) in enumerate(groups):
+        col, row = divmod(i, per_col)
+        x = left + col * 460
+        yy = y + row * 22
+        body.append(f'<rect x="{x:.1f}" y="{yy - 9:.1f}" width="12" height="12" rx="2.5" '
+                    f'fill="{C[tone]}"/>')
+        body.append(text(x + 20, yy + 1, f'{label}', 11.4, INK))
+        body.append(text(x + 20 + tw(label, 11.4) + 8, yy + 1, str(count), 11.4, C[tone], True))
+    y += per_col * 22 + 8
+    if footer:
+        pp, lines = para(left, y, footer, 11.6, W - 110, INK)
+        body.append(pp)
+        y += 18 * lines
+    svg = frame(y + 18, '\n'.join(body), title, aria, note=note)
+    return svg.replace('<svg ', '<svg data-kind="plate" ', 1), y + 18
+
+
+# ---------------------------------------------------------------- asked vs granted
+def demand(rows, title, aria, note='', left_head='WHAT WAS ASKED', right_head='WHAT THE ACT GAVE'):
+    """One row per demand: who asked, what they asked, what the statute did.
+
+    This is the shape of every colonial Act, and of half the Constitution's
+    amendments: a group asks for something, and the enacted text answers it
+    fully, partly or not at all. The verdict chip is the row's whole point.
+    """
+    lx, lw = 46.0, 372.0
+    ax = lx + lw + 14
+    rx, rw = ax + 30, 320.0
+    cx = rx + rw + 12
+    cw = W - cx - 42
+    top = 96.0
+    body = [text(lx, top - 16, left_head, 11, MUTE, True),
+            text(rx, top - 16, right_head, 11, MUTE, True),
+            text(cx, top - 16, 'VERDICT', 11, MUTE, True)]
+    y = top
+    for who, asked, gave, verdict, tone in rows:
+        pa, la = para(lx + 6, y + 30, asked, 11.3, lw - 22, INK)
+        pg, lg = para(rx + 6, y + 16, gave, 11.3, rw - 22, MUTE)
+        n = max(la + 1, lg)
+        bh = 14 + n * 15.4 + 8
+        body.append(rect(lx - 6, y - 6, lw, bh, TINT['gold'], RULE, 6, sw=1.0))
+        body.append(rect(rx - 6, y - 6, rw, bh, TINT['indigo'], RULE, 6, sw=1.0))
+        body.append(text(lx + 2, y + 12, who, 11.0, C[tone], True))
+        body.append(pa)
+        body.append(pg)
+        body.append(line(ax + 2, y + bh / 2 - 6, rx - 12, y + bh / 2 - 6, C['crimson'], 1.6,
+                         arrow=True))
+        vlines = wrap(verdict, 11.2, cw - 18)[:2]
+        ch = 16 + len(vlines) * 14
+        cy = y + max(0, (bh - ch) / 2)
+        body.append(rect(cx - 4, cy, cw, ch, TINT[tone], C[tone], 5, sw=1.1))
+        for j, ln in enumerate(vlines):
+            body.append(text(cx + 7, cy + 15 + j * 14, ln, 11.2, C[tone], True))
+        y += bh + 18
+    body.append(line(lx - 6, y + 2, lx + 150, y + 2, MUTE, 1.3, arrow=True))
+    body.append(text(lx + 160, y + 6, 'read down: each row is one demand and one answer',
+                     11, MUTE))
+    svg = frame(y + 46, '\n'.join(body), title, aria, note=note)
+    return svg.replace('<svg ', '<svg data-kind="plate" ', 1), y + 46
+
+
+LAYOUTS.update({'seats': seats, 'demand': demand})

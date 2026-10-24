@@ -1340,3 +1340,92 @@ FIGS.update({'ch04-jobs': ch04_jobs, 'ch04-text': ch04_text,
              'ch04-origins': ch04_origins, 'ch04-six': ch04_six,
              'ch04-promises': ch04_promises, 'ch04-doctrine': ch04_doctrine,
              'ch04-amend': ch04_amend, 'ch04-75': ch04_75})
+
+
+# ---------------------------------------------------------------- the seat boards
+# The user's point: a chapter that is nothing but seat tables should be read as a
+# picture of a room. These three are the prototypes for a general "who sat where"
+# grammar, applied to 1919 and to 1935.
+def ch01b_seats1919():
+    svg, _ = F.seats([
+        ('nominated, official', 26, 'crimson'),
+        ('nominated, non-official', 15, 'slate'),
+        ('elected, general', 52, 'indigo'),
+        ('elected, Muslim', 30, 'green'),
+        ('elected, European', 9, 'amber'),
+        ('elected, landlords', 7, 'gold'),
+        ('elected, Indian commerce', 4, 'amber'),
+        ('elected, Sikh', 2, 'green'),
+    ], 'The Assembly of 1919, seat by seat',
+        'A grid of 145 seats in seating order, coloured in eight categories: twenty six '
+        'nominated officials in crimson, fifteen nominated non-officials in slate, and one '
+        'hundred and four elected seats in five communal colours; forty one nominated seats '
+        'sit beside one hundred and four elected ones, so the government could not be outvoted.',
+        note='This is the table of 1919 turned into the room it describes. The 41 seats at the '
+             'left are the government; the 104 after them are the country, and they are divided '
+             'by community rather than by party. Count the green: 30 Muslim out of 104 elected, '
+             'which is where the Lucknow Pact\'s one third went.',
+        footer='41 nominated (26 official) against 104 elected: an enlargement of the chamber '
+               'that could not change a majority.')
+    return ('A chamber that grew without changing hands',
+            svg,
+            'Every square is a seat. The government\'s 41 are on the left, and the country\'s '
+            '104 are split by community, which is the whole of the 1919 settlement.')
+
+
+def ch01b_seats1935():
+    svg, _ = F.seats([
+        ('provincial, British India', 250, 'indigo'),
+        ('princely states', 125, 'gold'),
+    ], 'The Federal Assembly of 1935: 375 seats, and 125 of them never arrived',
+        'A grid of 375 seats in two blocks, 250 for the provinces of British India and 125 '
+        'for the princely states; the 125 are the seats without which the chamber could not '
+        'meet, and the federation never came into being.',
+        note='The block on the right is the point of the figure. A chamber of 375 was created, '
+             'a third of its seats were reserved for rulers who never joined, and the Act\'s '
+             'central half therefore never operated. No Council of Ministers was appointed and '
+             'the Governor-General went on being advised by the executive council of 1919 '
+             'until 15 August 1947.',
+        footer='375 = 250 provincial + 125 princely. The Council of State was 260, of which '
+               '156 for British India and 104 for the states, and it was never convened.')
+    return ('The house that was built and never sat',
+            svg,
+            'One third of the Federal Assembly was reserved for princes who did not join. The '
+            'empty block is why the 1935 federation is a chapter, not an event.')
+
+
+def ch01b_demand1916():
+    svg, _ = F.demand([
+        ('Lucknow Pact, 1916', 'self-government for India as the declared goal',
+         'the preamble of 1919 declares responsible government a goal, with no date',
+         'PARTLY', 'gold'),
+        ('Lucknow Pact, 1916', 'the Secretary of State\'s salary to be paid from British funds',
+         'still charged on Indian revenues; the demand was refused',
+         'REFUSED', 'crimson'),
+        ('Lucknow Pact, 1916', 'a central legislature of about 150 seats, at least 75 Indians',
+         'a central legislature of 205: 145 Assembly and 60 Council of State, 125 Indian seats',
+         'GRANTED, AND ENLARGED', 'green'),
+        ('Lucknow Pact, 1916', 'one third of the Indian seats, about 25, reserved for Muslims',
+         '41 of 125 Indian seats are Muslim: 30 in the Assembly and 11 in the Council of State',
+         'GRANTED', 'green'),
+        ('Lucknow Pact, 1916', 'a five year term for the central legislature',
+         'the Assembly is three years, the Council of State five',
+         'SPLIT', 'amber'),
+    ], 'Five demands of 1916, and what the Act of 1919 did with each',
+        'Five rows give the Lucknow Pact demands in the left column, the statutory answer in '
+        'the right column, and a verdict for each: two granted, one granted and enlarged, one '
+        'split and one refused.',
+        note='This is the grammar the whole colonial chapter needs. A demand is made by named '
+             'people, the statute answers it, and the answer can be measured. The fourth row is '
+             'the one that changed Indian representation for ever: a joint demand in 1916 came '
+             'back in 1919 as communal seats in a statute, and every community thereafter could '
+             'count its seats and ask for the next instalment.')
+    return ('What was asked in 1916, and what was given in 1919',
+            svg,
+            'Two grants, one enlargement, one split and one refusal. Read the right-hand column '
+            'downward: the Act answered the arithmetic, not the argument.')
+
+
+FIGS.update({'ch01b-seats1919': ch01b_seats1919,
+             'ch01b-seats1935': ch01b_seats1935,
+             'ch01b-demand1916': ch01b_demand1916})
