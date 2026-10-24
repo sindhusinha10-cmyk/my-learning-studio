@@ -394,3 +394,135 @@ def figure_html(name, number=''):
     num = f'<span class="fignum">{number}</span>' if number else ''
     return ('<figure class="fig">' + svg +
             f'<figcaption>{num}<b>{title}</b>. {caption}</figcaption></figure>')
+
+
+# ------------------------------------------------- chapter 01, the categories
+def ch01_rungmap():
+    """The staircase: which crisis lifted the country to which rung."""
+    steps = [
+        ('L0', '1765', 'Company rule'),
+        ('L1', '1858', 'Crown rule'),
+        ('L2', '1861', 'Presence'),
+        ('L3', '1892', 'Voice'),
+        ('L4', '1919', 'Dyarchy'),
+        ('L5', '1937', 'Autonomy'),
+        ('L6', '1947', 'Dominion'),
+        ('L7', '1950', 'Republic'),
+    ]
+    risers = {0: '1857', 4: 'the war', 5: 'Simon', 6: 'the war'}
+    x0, y0, sw, sh = 54, 96, (F.W - 108) / 8.0, 38
+    body = []
+    for i, (code, year, name) in enumerate(steps):
+        x = x0 + i * sw
+        y = y0 + 300 - i * 34
+        tone = 'green' if i >= 6 else ('indigo' if i >= 4 else 'amber')
+        body.append(F.rect(x + 2, y, sw - 4, sh, F.TINT[tone], F.C[tone], 5, sw=1.2))
+        body.append(F.text(x + 9, y + 16, f'{code} · {year}', 11.4, F.C[tone], True))
+        body.append(F.text(x + 9, y + 31, name, 11.0, F.INK))
+        if i in risers:
+            body.append(F.line(x + sw / 2, y - 2, x + sw / 2, y - 30,
+                               F.MUTE, 1.4, arrow=True))
+            body.append(F.text(x + sw / 2 + 5, y - 14, risers[i], 11.0, F.MUTE))
+    body.append(F.line(x0, y0 + 358, F.W - 54, y0 + 358, F.MUTE, 1.5, arrow=True))
+    body.append(F.text(F.W - 56, y0 + 376, 'time, 1765 to 1950', 11.2, F.MUTE,
+                       True, 'end'))
+    svg = F.frame(y0 + 392, '\n'.join(body),
+                  'Each rung was climbed after a crisis, never before one',
+                  'A staircase of eight rungs from Company rule in 1765 to the republic in '
+                  '1950, with the crisis named on the risers that lifted the country from '
+                  'one rung to the next.')
+    return ('The ladder, and what stood under each rung', svg,
+            'No Act moved the country two rungs at once, and no rung was climbed without a '
+            'crisis underneath it. Read the risers rather than the steps: they are the '
+            'causes, and they are what a mains answer is asking for.')
+
+
+def ch01_pillarheat():
+    """Which of the six pillars moved in which instrument, as a heat strip."""
+    acts = ['1773', '1781', '1784', '1786', '1793', '1813', '1833', '1853',
+            '1858', '1861', '1892', '1909', '1919', '1935', '1947']
+    # 0 nothing, 1 modified, 2 created, 3 abolished  (read from the pillar tables)
+    P = {
+        'Trade':            [1, 0, 0, 0, 1, 1, 3, 0, 0, 0, 0, 0, 0, 0, 0],
+        'London control':   [1, 0, 2, 0, 1, 0, 1, 1, 3, 0, 0, 1, 1, 1, 2],
+        'Administration':   [2, 1, 1, 1, 1, 0, 1, 1, 2, 1, 0, 1, 1, 1, 1],
+        'Central house':    [1, 1, 0, 1, 1, 0, 2, 1, 3, 1, 1, 1, 2, 1, 3],
+        'Provincial house': [0, 0, 1, 0, 1, 0, 1, 0, 0, 2, 1, 1, 1, 1, 0],
+        'Revenue, courts':  [1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1],
+    }
+    colr = {0: ('#eeeae0', '#c9c2b2'), 1: (F.C['amber'], F.C['amber']),
+            2: (F.C['green'], F.C['green']), 3: (F.C['crimson'], F.C['crimson'])}
+    left, top, cw, ch = 176, 118, (F.W - 176 - 60) / len(acts), 40
+    body = []
+    for j, act in enumerate(acts):
+        if j % 2 == 0 or act in ('1935', '1947'):
+            body.append(F.text(left + j * cw + cw / 2, top - 12, act, 11.2, F.MUTE,
+                               True, 'middle'))
+    for i, (name, row) in enumerate(P.items()):
+        y = top + i * ch
+        body.append(F.text(left - 14, y + 26, name, 12.0, F.INK, True, 'end'))
+        for j, v in enumerate(row):
+            fill, stroke = colr[v]
+            body.append(F.rect(left + j * cw + 2, y + 4, cw - 4, ch - 8, fill, stroke,
+                               3, sw=1.0))
+    body.append(F.text(left, top + 6 * ch + 26,
+                       'grey nothing · amber modified · green created · red abolished',
+                       11.4, F.MUTE))
+    body.append(F.line(left, top + 6 * ch + 40, F.W - 60, top + 6 * ch + 40,
+                       F.MUTE, 1.4, arrow=True))
+    body.append(F.text(F.W - 60, top + 6 * ch + 58, 'fifteen instruments, in order',
+                       11.2, F.MUTE, True, 'end'))
+    svg = F.frame(top + 6 * ch + 74, '\n'.join(body),
+                  'Six categories, fifteen instruments, one glance',
+                  'A grid of six categories of government against fifteen instruments from '
+                  '1773 to 1947, each cell showing whether that category was left unchanged, '
+                  'modified, created or abolished by that instrument.')
+    return ('What moved, and what did not, in every instrument', svg,
+            'The empty cells are the finding. Trade stops moving after 1833, the provincial '
+            'house is created in 1861 and barely touched for seventy years, and the central '
+            'house is rebuilt in 1833, 1858 and 1947.')
+
+
+def ch01_legisize():
+    """The size of the central legislature, and how much of it was elected."""
+    rows = [('1773, the Governor-General\'s council', 5, 0),
+            ('1853, the legislative council', 12, 0),
+            ('1909, the Imperial Legislative Council', 60, 32),
+            ('1919, Assembly and Council of State', 205, 108)]
+    top, rw = 96, 48
+    mx = 205
+    left, right = 300, F.W - 130
+    body = [F.line(left, top - 22, left, top + rw * len(rows) + 4, F.MUTE, 1.4)]
+    for i, (label, total, elected) in enumerate(rows):
+        y = top + i * rw
+        body.append(F.text(left - 14, y + 24, label, 11.6, F.INK, False, 'end'))
+        bw = (right - left) * total / mx
+        body.append(F.rect(left + 2, y + 6, bw, 26, '#ddd7c8', F.RULE, 3, sw=1))
+        if elected:
+            ew = (right - left) * elected / mx
+            body.append(F.rect(left + 2, y + 6, ew, 26, F.C['green'], F.C['green'], 3, sw=0))
+        body.append(F.text(left + bw + 10, y + 25, f'{total:,}', 11.4, F.MUTE, True))
+    body.append(F.line(left, top + rw * len(rows) + 22, right + 26,
+                       top + rw * len(rows) + 22, F.MUTE, 1.4, arrow=True))
+    body.append(F.text(right + 26, top + rw * len(rows) + 42, 'seats in the chamber',
+                       11.0, F.MUTE, True, 'end'))
+    body.append(F.rect(left + 2, top + rw * len(rows) + 56, 14, 10, F.C['green'],
+                       F.C['green'], 2, sw=0))
+    body.append(F.text(left + 24, top + rw * len(rows) + 66,
+                       'elected, non-official, or Indian', 11.0, F.MUTE))
+    svg = F.frame(top + rw * len(rows) + 86, '\n'.join(body),
+                  'Bigger rooms, and who was allowed to fill them',
+                  'Six bars showing the number of seats in the central legislature at six '
+                  'dates from 1773 to 1935, with the elected or Indian share shaded, so that '
+                  'the growth of the chamber can be compared with the growth of the vote.')
+    return ('The room grew before the vote did', svg,
+            'Between 1773 and 1919 the chamber went from five seats to two hundred and five, '
+            'but the shaded share, the part that was elected or Indian, appears only after '
+            '1909. Size is not power, which is why the sixty seats of 1909 matter more than '
+            'they look.')
+
+
+# the figures defined above, registered after their definitions
+FIGS.update({'ch01-rungmap': ch01_rungmap,
+             'ch01-pillarheat': ch01_pillarheat,
+             'ch01-legisize': ch01_legisize})

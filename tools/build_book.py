@@ -189,6 +189,7 @@ ol.drill>li::before{counter-increment:q;content:counter(q);position:absolute;lef
   font-family:var(--sans);font-size:.66rem;font-weight:700;color:var(--saffron);
   background:var(--panel);border:1px solid var(--rule);border-radius:99px;
   width:1.6rem;height:1.6rem;display:flex;align-items:center;justify-content:center}
+p.statusline{font-family:var(--sans);font-size:.78rem;line-height:1.55;color:var(--soft);background:var(--panel);border-left:3px solid var(--green);padding:.55rem .8rem;margin:-.2rem 0 1.6rem}
 ol.drill .mk{display:block;font-family:var(--sans);font-size:.72rem;color:var(--mute);
   margin-top:.3rem}
 

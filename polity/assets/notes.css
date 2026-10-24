@@ -822,3 +822,7 @@ ol.drill>li::before{counter-increment:q;content:counter(q);position:absolute;lef
   width:1.6rem;height:1.6rem;display:flex;align-items:center;justify-content:center}
 ol.drill .mk{display:block;font-family:var(--sans);font-size:.72rem;color:var(--mute);
   margin-top:.3rem}
+
+p.statusline{font-family:var(--sans);font-size:.78rem;line-height:1.55;color:var(--ink-soft);
+  background:var(--panel,#fff);border-left:3px solid var(--green,#14684f);
+  padding:.55rem .8rem;margin:-.2rem 0 1.6rem}
