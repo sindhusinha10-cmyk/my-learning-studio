@@ -3646,3 +3646,194 @@ FIGS.update({'ch16-strength': ch16_strength, 'ch16-consultation': ch16_consultat
              'ch16-jurisdiction': ch16_jurisdiction, 'ch16-removal': ch16_removal,
              'ch16-independence': ch16_independence, 'ch16-story': ch16_story,
              'ch16-timeline': ch16_timeline, 'ch16-mp': ch16_mp})
+
+
+# ---------------------------------------------------------------- chapter 17
+def ch17_common():
+    svg, _ = F.tree(('Twenty five High Courts', 'indigo'), [
+        ('Three serve more than one state', ['Guwahati, for four states', 'Punjab and Haryana, '
+                                                                          'with Chandigarh',
+         'Jammu and Kashmir with Ladakh'], 'crimson'),
+        ('One union territory stands alone', ['Delhi has had its own court since 1966',
+                                              'the others do not'], 'amber'),
+        ('The rest follow the states', ['the territories of a High Court are the territories',
+                                        'of the states and territories it serves'], 'green'),
+    ], 'Article 214, read with Article 231',
+        'A tree of the twenty five High Courts: three with jurisdiction over more than one state, '
+        'Delhi as the only union territory with a separate court, and the remainder following the '
+        'state boundaries.',
+        note='The Seventh Amendment of 1956 made the common High Court possible, and Article 231 '
+             'gives Parliament the power to establish one for two or more states or for states and '
+             'a union territory. Parliament may also extend or exclude a court jurisdiction over '
+             'a union territory, which is why Lakshadweep is in Kerala and Puducherry in Madras.')
+    return ('Three common, one alone', svg,
+            'How the twenty five High Courts map onto twenty eight states and eight territories.')
+
+
+def ch17_writ():
+    svg, _ = F.stack([
+        ('Who may be approached', 'the High Court under Article 226, or the Supreme Court under '
+                                  'Article 32, at the choice of the litigant', 'indigo'),
+        ('What may be enforced', 'a fundamental right in either court, and any other legal right '
+                                 'in the High Court alone', 'green'),
+        ('Against whom', 'any person, authority or government, including one outside the state '
+                         'where the cause of action arises inside it', 'amber'),
+        ('How safe the power is', 'part of the basic structure since 1997, and so beyond amendment',
+         'crimson'),
+    ], 'Article 226 against Article 32',
+        'Four bands compare the writ powers: who may be approached, what may be enforced, against '
+        'whom the writ runs, and the holding of 1997 that keeps both powers beyond amendment.',
+        note='The common answer in an examination, that the Supreme Court is the higher court and '
+             'therefore the wider one, is the wrong answer. Article 32 is confined to fundamental '
+             'rights, and Article 226 covers any legal right. The remedy at the top is narrower '
+             'than the remedy below it.')
+    return ('The lower court has the wider writ', svg,
+            'The writ jurisdiction of a High Court and of the Supreme Court compared point by '
+            'point.')
+
+
+def ch17_delta():
+    svg, _ = F.delta(
+        ('Before 26 January 1950', [('jurisdiction as the Letters Patent gave it', 'gold'),
+                                    ('original civil business in the presidency towns', 'gold'),
+                                    ('no writs, and no revenue jurisdiction', 'gold'),
+                                    ('no power over tribunals', 'gold')]),
+        ('After the Constitution', [('Article 226 writs for rights and other purposes', 'green'),
+                                    ('revenue jurisdiction added by Article 225', 'green'),
+                                    ('superintendence under Article 227', 'green'),
+                                    ('control over the subordinate courts', 'green')]),
+        ('The Constitution', '1950', 'crimson'),
+        'What the Constitution added to a court that already existed',
+        'Two panels of jurisdiction, before and after 26 January 1950, with four additions made by '
+        'the Constitution: the writ power, revenue jurisdiction, superintendence over tribunals and '
+        'control over the subordinate courts.',
+        note='The High Court is not a creation of the Constitution. It is a colonial court that the '
+             'Constitution continued, and Article 225 froze its jurisdiction at the 1950 position '
+             'before adding to it. That is why the powers of the court differ from state to state '
+             'even now.')
+    return ('A colonial court, continued and enlarged', svg,
+            'The jurisdiction of the High Court before and after the commencement of the '
+            'Constitution.')
+
+
+def ch17_transfer():
+    svg, _ = F.flow([
+        ('The collegium of four', 'indigo'),
+        ('The Chief Justice advises', 'amber'),
+        ('The President orders', 'green'),
+        ('The judge may challenge', 'crimson'),
+    ], 'How a judge is transferred',
+        'A four step flow for the transfer of a High Court judge: the collegium of four considers '
+        'the proposal, the Chief Justice of India advises, the President orders the transfer, and '
+        'the transferred judge alone may challenge it.',
+        note='Everything here comes from case law and not from the text. Article 222 says only that '
+             'the President may transfer a judge after consulting the Chief Justice. The collegium, '
+             'the consultation with the two chief justices and the right of the judge to challenge '
+             'were added by the Court, in 1977, in 1994 and in 1998.')
+    return ('Transfer, and who may object', svg,
+            'The procedure for transferring a High Court judge, which the Constitution states in '
+            'one sentence.')
+
+
+def ch17_below():
+    svg, _ = F.cascade([
+        ('1', 'The High Court', 'appeals, writs and superintendence', 'indigo'),
+        ('2', 'District and Sessions', 'one officer, two capacities, civil and criminal', 'amber'),
+        ('3', 'Civil Judge and Chief Judicial Magistrate', 'unlimited civil value, crimes to seven '
+                                                          'years', 'green'),
+        ('4', 'Judicial Magistrates', 'the first court a litigant or an accused meets', 'crimson'),
+    ], 'Four tiers, and one officer with two names',
+        'Four tiers of courts below the High Court: the High Court, the district and sessions '
+        'court, the court of the civil judge and the chief judicial magistrate, and the courts of '
+        'the judicial magistrates.',
+        note='The district judge and the sessions judge are the same person, called by one name on '
+             'the civil side and the other on the criminal side. A death sentence passed by the '
+             'sessions judge must be confirmed by the High Court whether or not there is an appeal, '
+             'which is the only place in the hierarchy where confirmation is automatic.')
+    return ('Four tiers', svg,
+            'The subordinate judiciary below a High Court, tier by tier.')
+
+
+def ch17_statutes():
+    svg, _ = F.demand([
+        ('Family Court', 'Marriage and family disputes, with conciliation first',
+         'The Family Courts Act', '1984', 'green'),
+        ('Lok Adalat', 'Settles pending and pre litigation disputes by consent',
+         'The Legal Services Authorities Act', '1987', 'amber'),
+        ('Permanent Lok Adalat', 'A standing forum for public utility services',
+         'The amendment to the Act of 1987', '2002', 'indigo'),
+        ('Gram Nyayalaya', 'A court reachable from the village',
+         'The Gram Nyayalayas Act, on the 114th Law Commission report', '2008', 'gold'),
+        ('Commercial Court', 'High value commercial suits, on a fast track',
+         'The Commercial Courts Act, on the 253rd Law Commission report', '2015', 'crimson'),
+    ], 'Five courts Parliament invented',
+        'Five statutory courts listed against the reason for each: family courts, lok adalats, '
+        'permanent lok adalats, gram nyayalayas and commercial courts, with the Act that created '
+        'each and the Law Commission report behind two of them.',
+        left_head='THE COURT', right_head='THE INSTRUMENT', footer='read down: each row is one '
+                                                                   'court, the statute that made '
+                                                                   'it and the year it came')
+    return ('Five courts outside the Constitution', svg,
+            'The statutory courts that sit beside the constitutional hierarchy, and the Act behind '
+            'each.')
+
+
+def ch17_story():
+    svg, _ = F.story([
+        ('1936', 'Letters Patent establishes the Nagpur High Court', 'amber'),
+        ('1956', 'The court moves to Jabalpur with the new state', 'indigo'),
+        ('1968', 'The Indore and Gwalior benches are made permanent', 'crimson'),
+        ('2000', 'Chhattisgarh is carved out, and a new court takes half the districts', 'gold'),
+    ], 'A court that moved, and then divided',
+        'Four beats in the history of the Madhya Pradesh High Court: the Letters Patent of 1936, '
+        'the move to Jabalpur in 1956, the permanent benches of 1968, and the creation of a '
+        'separate High Court for Chhattisgarh in 2000.',
+        note='Why it happened: a province of the Central Provinces and Berar needed a court, and '
+             'after 1956 the state needed one that sat inside it. What followed: two benches to '
+             'serve Malwa and the Chambal, and then a partition of the court itself when '
+             'Chhattisgarh was made a state. What remains is one principal seat, two benches, and '
+             'a sanctioned strength that the state has never filled.')
+    svg = svg.replace('<svg ', '<svg data-kind="plate" ', 1)
+    return ('A court that moved, and then divided', svg,
+            'The Madhya Pradesh High Court from 1936 to the partition of 2000.')
+
+
+def ch17_timeline():
+    svg, _ = F.timeline([
+        ('1862', 'High Courts are set up at Calcutta, Bombay and Madras', 'amber'),
+        ('1866', 'A fourth is established at Allahabad', 'indigo'),
+        ('1956', 'The Seventh Amendment permits one court for two or more states', 'green'),
+        ('1997', 'The writ power is held to be part of the basic structure', 'crimson'),
+        ('2024', 'Three new criminal codes change the work of every sessions court', 'gold'),
+    ], 'Five dates for the court below',
+        'A timeline of the High Courts: the Letters Patent courts of 1862 and 1866, the common High '
+        'Court permitted in 1956, the basic structure holding on writs in 1997, and the new '
+        'criminal codes of 2024.',
+        note='The two dates that matter to a litigant are the last two. In 1997 the Court held that '
+             'the writ jurisdiction cannot be taken away even by an amendment, and in 2024 the '
+             'codes changed the procedure that every appeal below the High Court runs on.')
+    return ('Five dates', svg,
+            'The High Court at five moments between 1862 and 2024.')
+
+
+def ch17_mp():
+    svg, _ = F.bars('The court and its vacancies', 'judges', [
+        ('Sanctioned strength', 53, 'indigo'),
+        ('Working strength, September 2026', 33, 'amber'),
+        ('Vacant', 20, 'crimson'),
+    ], 'forty permanent and thirteen additional posts, twenty of them empty',
+        'Three bars for the Madhya Pradesh High Court in September 2026: fifty three sanctioned '
+        'posts, thirty three judges in office and twenty vacancies.',
+        note='The gap is the ordinary condition of the High Courts, and it is why the figures in '
+             'this chapter matter: a court that is a third empty takes longer to hear an appeal, '
+             'and the delay is what the litigant experiences as the law. The sanctioned strength '
+             'has stood at fifty three in recent years, and the gap is filled only when the '
+             'collegium and the government agree.')
+    return ('Fifty three posts, thirty three judges', svg,
+            'The sanctioned and working strength of the Madhya Pradesh High Court.')
+
+
+FIGS.update({'ch17-common': ch17_common, 'ch17-writ': ch17_writ, 'ch17-delta': ch17_delta,
+             'ch17-transfer': ch17_transfer, 'ch17-below': ch17_below,
+             'ch17-statutes': ch17_statutes, 'ch17-story': ch17_story,
+             'ch17-timeline': ch17_timeline, 'ch17-mp': ch17_mp})
