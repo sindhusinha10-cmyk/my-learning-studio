@@ -980,3 +980,36 @@ h2:first-of-type { border-top: none; padding-top: 0; margin-top: 34px; }
   letter-spacing: .04em; color: var(--saffron);
 }
 @media print { .progress { break-inside: avoid; } }
+
+/* ---- scene plates: a picture, the people marked on it, and three facts ---- */
+figure.fig.sceneplate{margin:2rem 0 2.4rem}
+.sceneplate .plate-img{position:relative;border:1px solid var(--rule-strong);
+  border-radius:6px;overflow:hidden;background:var(--panel);line-height:0}
+.sceneplate .plate-img img{display:block;width:100%;height:auto}
+.sceneplate .pin{position:absolute;transform:translate(-50%,-50%);
+  width:1.6rem;height:1.6rem;border-radius:50%;background:var(--panel);
+  border:1.5px solid var(--crimson);color:var(--crimson);font-family:var(--font-mono);
+  font-size:.72rem;font-weight:700;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 1px 3px rgba(0,0,0,.22);line-height:1}
+.sceneplate figcaption{font-size:.88rem;line-height:1.55;color:var(--ink-soft);
+  margin-top:.7rem;padding-top:.6rem;border-top:1px solid var(--rule)}
+.sceneplate figcaption b{display:block;font-family:var(--font-serif);font-size:1rem;
+  font-weight:600;color:var(--ink);margin-bottom:.35rem}
+.sceneplate .pinlegend{list-style:none;margin:.55rem 0 0;padding:0;counter-reset:pin;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:.28rem .9rem;
+  font-family:var(--font-sans);font-size:.8rem;line-height:1.45}
+.sceneplate .pinlegend li{counter-increment:pin;position:relative;padding-left:1.7rem;margin:0}
+.sceneplate .pinlegend li::before{content:counter(pin);position:absolute;left:0;top:.05rem;
+  width:1.15rem;height:1.15rem;border-radius:50%;border:1px solid var(--crimson);
+  color:var(--crimson);font-family:var(--font-mono);font-size:.62rem;
+  display:flex;align-items:center;justify-content:center}
+.sceneplate .factstrip{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin-top:1rem}
+.sceneplate .fc{background:var(--panel);border:1px solid var(--rule);border-top:2px solid var(--gold);
+  border-radius:5px;padding:.6rem .75rem}
+.sceneplate .fc:nth-child(2){border-top-color:var(--saffron)}
+.sceneplate .fc:nth-child(3){border-top-color:var(--green)}
+.sceneplate .fh{display:block;font-family:var(--font-sans);font-size:.64rem;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--ink-mute);margin-bottom:.3rem;font-weight:700}
+.sceneplate .fc p{margin:0;font-size:.9rem;line-height:1.5}
+@media (max-width:720px){.sceneplate .factstrip{grid-template-columns:1fr}}
+@media print{.sceneplate{break-inside:avoid}}

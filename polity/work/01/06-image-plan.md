@@ -101,3 +101,34 @@ paper, with plate titles in a serif. Bright primaries are gone from both the dra
 Still open, in order: the eleven remaining Stage A and Stage C blocks of chapter 1; the same
 treatment for chapters 2 to 27; and four generated scenes if photographs are wanted as well as
 drawings.
+
+## 7. Scene plates, first ten
+
+A scene plate is a picture of the event, the people marked on it with their office, a caption, and a
+three cell strip: what happened, why it happened, what followed. Pins are percentages of the picture,
+so the same plate works at any width; nothing inside the picture carries a date or a number, because
+those live in the pins and the strip and can be corrected without redrawing.
+
+Built and placed, chapter 1:
+
+| Key | Event | Section | Pins |
+|---|---|---|---|
+| Plassey | 23 June 1757 | 1.1 | sepoys, Clive, Mughal cavalry |
+| Commons 1772 | the House in committee on the Company | 1.1 | committee table, speaker, gallery |
+| Buxar 1764 | 22 October 1764 | 1.1 | infantry, artillery, Awadh cavalry |
+| Nandakumar 1775 | the trial at Calcutta | 1.2 | bench, accused, counsel |
+| Hastings 1788 | the impeachment at Westminster | 1.3 | accused, managers, peers |
+| Meerut 1857 | 10 May 1857 | 1.10 | the 3rd Cavalry, the officer, the cantonment |
+| Jallianwala 1919 | 13 April 1919 | 1.14 | crowd, wall, entry lane |
+| Dandi 1930 | April 1930 | 1.15 | marchers, head of column, salt flats |
+| Assembly 1946 | 9 December 1946 | 1.18 | president's chair, provinces, states |
+| August 1947 | 15 August 1947 | 1.18b | crowd, platform, ramparts |
+
+Tool: `tools/plates.py`, marker `<!--PLATE:Key-->`, styles in `notes.css` under scene plates.
+Pictures are stored as webp at 1400 px, about 190 KB each.
+
+Still to generate, in order: Rowlatt hartal 1919, Non-cooperation 1920, Tilak 1908, Partition of
+Bengal 1905, Congress 1885, Simla deputation 1906, Simon boycott 1928, Round Table 1931, Poona Pact
+1932, the 1937 elections, Quit India 1942, INA trials 1945, RIN mutiny 1946, Cabinet Mission 1946,
+Objectives Resolution, Permanent Settlement 1793, Vellore 1806, sati 1829, first examination 1855,
+the Queen's Proclamation 1858, Ilbert Bill 1883, Delhi 1857, Lucknow 1857, the Regulating Act signed.

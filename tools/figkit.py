@@ -1322,3 +1322,214 @@ def room(head, seats, result, title='', aria='', note=''):
 
 
 LAYOUTS.update({'switch': switch, 'chain': chain, 'room': room})
+
+
+# ---------------------------------------------------------------- a scene
+# Poster style: solid silhouettes in one tone, no faces, no shading. A scene is
+# read at a glance and then read again in the caption, so the drawing states
+# place, cast and action, and the three cells underneath state the facts.
+ROLES = ('leader', 'soldier', 'woman', 'clerk', 'monk', 'seated')
+
+
+def _sil(role, x, base, h, tone):
+    """One silhouette. Height is the whole person, head included."""
+    c = C[tone]
+    r = h * 0.10
+    hy = base - h + r
+    o = [f'<circle cx="{x:.1f}" cy="{hy:.1f}" r="{r:.1f}" fill="{PAPER}" stroke="{c}" stroke-width="1.6"/>']
+    if role == 'soldier':
+        o.append(f'<path d="M{x - h*0.13:.1f} {base:.1f} L{x - h*0.13:.1f} {base - h*0.62:.1f} '
+                 f'Q{x:.1f} {base - h*0.78:.1f} {x + h*0.13:.1f} {base - h*0.62:.1f} '
+                 f'L{x + h*0.13:.1f} {base:.1f} Z" fill="{c}"/>')
+        o.append(f'<rect x="{x - r*1.25:.1f}" y="{hy - r*1.55:.1f}" width="{r*2.5:.1f}" '
+                 f'height="{r*0.8:.1f}" rx="{r*0.2:.1f}" fill="{c}"/>')
+        o.append(f'<line x1="{x + h*0.09:.1f}" y1="{base - h*0.02:.1f}" x2="{x + h*0.16:.1f}" '
+                 f'y2="{base - h*0.86:.1f}" stroke="{c}" stroke-width="2.4"/>')
+    elif role == 'woman':
+        o.append(f'<path d="M{x - h*0.10:.1f} {base - h*0.70:.1f} Q{x:.1f} {base - h*0.80:.1f} '
+                 f'{x + h*0.10:.1f} {base - h*0.70:.1f} L{x + h*0.20:.1f} {base:.1f} '
+                 f'L{x - h*0.20:.1f} {base:.1f} Z" fill="{c}"/>')
+    elif role == 'clerk':
+        o.append(f'<path d="M{x - h*0.11:.1f} {base - h*0.72:.1f} Q{x:.1f} {base - h*0.80:.1f} '
+                 f'{x + h*0.11:.1f} {base - h*0.72:.1f} L{x + h*0.14:.1f} {base - h*0.02:.1f} '
+                 f'L{x - h*0.14:.1f} {base - h*0.02:.1f} Z" fill="{c}"/>')
+        o.append(f'<rect x="{x + h*0.05:.1f}" y="{base - h*0.44:.1f}" width="{h*0.13:.1f}" '
+                 f'height="{h*0.09:.1f}" fill="{PAPER}" stroke="{c}" stroke-width="1"/>')
+    elif role == 'monk':
+        o.append(f'<path d="M{x - h*0.12:.1f} {base:.1f} L{x - h*0.09:.1f} {base - h*0.68:.1f} '
+                 f'Q{x:.1f} {base - h*0.82:.1f} {x + h*0.09:.1f} {base - h*0.68:.1f} '
+                 f'L{x + h*0.14:.1f} {base:.1f} Z" fill="{c}"/>')
+    elif role == 'seated':
+        o.append(f'<path d="M{x - h*0.13:.1f} {base:.1f} L{x - h*0.12:.1f} {base - h*0.50:.1f} '
+                 f'Q{x:.1f} {base - h*0.68:.1f} {x + h*0.12:.1f} {base - h*0.50:.1f} '
+                 f'L{x + h*0.13:.1f} {base:.1f} Z" fill="{c}"/>')
+    else:  # leader
+        o.append(f'<path d="M{x - h*0.12:.1f} {base - h*0.72:.1f} Q{x:.1f} {base - h*0.82:.1f} '
+                 f'{x + h*0.12:.1f} {base - h*0.72:.1f} L{x + h*0.17:.1f} {base:.1f} '
+                 f'L{x - h*0.17:.1f} {base:.1f} Z" fill="{c}"/>')
+        o.append(f'<circle cx="{x:.1f}" cy="{base - h*0.30:.1f}" r="{r*0.28:.1f}" fill="{PAPER}" opacity="0.5"/>')
+    return o
+
+
+def _crowd(x, base, h, tone):
+    r = h * 0.16
+    return [f'<circle cx="{x:.1f}" cy="{base - h + r:.1f}" r="{r:.1f}" fill="{C[tone]}" opacity="0.55"/>',
+            f'<path d="M{x - h*0.22:.1f} {base:.1f} Q{x:.1f} {base - h*0.72:.1f} '
+            f'{x + h*0.22:.1f} {base:.1f} Z" fill="{C[tone]}" opacity="0.55"/>']
+
+
+def _prop(kind, x, base, tone):
+    c, ink = C[tone], C['slate']
+    if kind == 'elephant':
+        return [f'<ellipse cx="{x:.1f}" cy="{base - 52:.1f}" rx="62" ry="38" fill="{TINT["slate"]}" stroke="{ink}" stroke-width="2"/>',
+                f'<circle cx="{x - 58:.1f}" cy="{base - 66:.1f}" r="26" fill="{TINT["slate"]}" stroke="{ink}" stroke-width="2"/>',
+                f'<path d="M{x - 80:.1f} {base - 58:.1f} q-14 34 2 56 q8 -2 6 -18 q-4 -20 6 -32" fill="none" stroke="{ink}" stroke-width="3"/>',
+                f'<path d="M{x - 70:.1f} {base - 30:.1f} l22 6" stroke="{PAPER}" stroke-width="4"/>',
+                f'<rect x="{x - 26:.1f}" y="{base - 104:.1f}" width="56" height="26" rx="3" fill="{TINT["gold"]}" stroke="{C["gold"]}" stroke-width="2"/>',
+                f'<line x1="{x - 34:.1f}" y1="{base - 16:.1f}" x2="{x - 34:.1f}" y2="{base:.1f}" stroke="{ink}" stroke-width="6"/>',
+                f'<line x1="{x + 26:.1f}" y1="{base - 16:.1f}" x2="{x + 26:.1f}" y2="{base:.1f}" stroke="{ink}" stroke-width="6"/>']
+    if kind == 'horse':
+        return [f'<path d="M{x - 44:.1f} {base - 40:.1f} q10 -34 40 -38 l26 -16 l10 10 l-16 14 q14 10 12 30 '
+                f'l-4 40 l-8 0 l-2 -30 q-24 10 -46 4 l-2 26 l-8 0 Z" fill="{TINT["slate"]}" stroke="{ink}" stroke-width="2"/>']
+    if kind == 'cannon':
+        return [f'<path d="M{x - 34:.1f} {base:.1f} L{x - 22:.1f} {base - 26:.1f} L{x + 26:.1f} {base - 26:.1f} '
+                f'L{x + 36:.1f} {base:.1f} Z" fill="{TINT["amber"]}" stroke="{ink}" stroke-width="2"/>',
+                f'<line x1="{x - 6:.1f}" y1="{base - 30:.1f}" x2="{x + 56:.1f}" y2="{base - 52:.1f}" stroke="{ink}" stroke-width="8" stroke-linecap="round"/>',
+                f'<circle cx="{x - 14:.1f}" cy="{base - 12:.1f}" r="11" fill="{PAPER}" stroke="{ink}" stroke-width="2"/>',
+                f'<circle cx="{x + 22:.1f}" cy="{base - 12:.1f}" r="11" fill="{PAPER}" stroke="{ink}" stroke-width="2"/>']
+    if kind == 'tent':
+        return [f'<path d="M{x - 58:.1f} {base:.1f} L{x:.1f} {base - 78:.1f} L{x + 58:.1f} {base:.1f} Z" fill="{PAPER}" stroke="{ink}" stroke-width="2"/>',
+                f'<line x1="{x:.1f}" y1="{base - 78:.1f}" x2="{x:.1f}" y2="{base:.1f}" stroke="{ink}" stroke-width="1.2"/>']
+    if kind == 'table':
+        return [f'<rect x="{x - 72:.1f}" y="{base - 40:.1f}" width="144" height="8" fill="{PAPER}" stroke="{ink}" stroke-width="2"/>',
+                f'<line x1="{x - 58:.1f}" y1="{base - 32:.1f}" x2="{x - 58:.1f}" y2="{base:.1f}" stroke="{ink}" stroke-width="2"/>',
+                f'<line x1="{x + 58:.1f}" y1="{base - 32:.1f}" x2="{x + 58:.1f}" y2="{base:.1f}" stroke="{ink}" stroke-width="2"/>']
+    if kind == 'dais':
+        return [f'<rect x="{x - 96:.1f}" y="{base - 26:.1f}" width="192" height="26" fill="{TINT["gold"]}" stroke="{C["gold"]}" stroke-width="2"/>']
+    if kind == 'arch':
+        return [f'<path d="M{x - 70:.1f} {base:.1f} L{x - 70:.1f} {base - 96:.1f} Q{x:.1f} {base - 150:.1f} '
+                f'{x + 70:.1f} {base - 96:.1f} L{x + 70:.1f} {base:.1f}" fill="none" stroke="{ink}" stroke-width="2.4"/>']
+    if kind == 'notice':
+        return [f'<rect x="{x - 26:.1f}" y="{base - 104:.1f}" width="52" height="40" fill="{PAPER}" stroke="{ink}" stroke-width="2"/>',
+                f'<line x1="{x - 18:.1f}" y1="{base - 92:.1f}" x2="{x + 18:.1f}" y2="{base - 92:.1f}" stroke="{ink}" stroke-width="1.6"/>',
+                f'<line x1="{x - 18:.1f}" y1="{base - 84:.1f}" x2="{x + 6:.1f}" y2="{base - 84:.1f}" stroke="{ink}" stroke-width="1.6"/>']
+    if kind == 'train':
+        return [f'<rect x="{x - 110:.1f}" y="{base - 86:.1f}" width="200" height="60" rx="6" fill="{TINT["indigo"]}" stroke="{ink}" stroke-width="2"/>',
+                f'<rect x="{x - 146:.1f}" y="{base - 66:.1f}" width="38" height="40" fill="{ink}" opacity="0.65"/>',
+                f'<circle cx="{x - 70:.1f}" cy="{base - 16:.1f}" r="10" fill="{PAPER}" stroke="{ink}" stroke-width="2"/>',
+                f'<circle cx="{x + 60:.1f}" cy="{base - 16:.1f}" r="10" fill="{PAPER}" stroke="{ink}" stroke-width="2"/>']
+    if kind == 'bars':
+        return [f'<line x1="{x - 48 + i * 24:.1f}" y1="{base:.1f}" x2="{x - 48 + i * 24:.1f}" y2="{base - 96:.1f}" '
+                f'stroke="{ink}" stroke-width="3"/>' for i in range(5)]
+    if kind == 'flag':
+        return [f'<line x1="{x:.1f}" y1="{base:.1f}" x2="{x:.1f}" y2="{base - 130:.1f}" stroke="{ink}" stroke-width="3"/>',
+                f'<path d="M{x:.1f} {base - 130:.1f} l52 16 l-52 16 Z" fill="{c}" opacity="0.9"/>']
+    return []
+
+
+def _ground(setting, x0, x1, top, base, tone):
+    c, tint = C[tone], TINT[tone]
+    o = [f'<rect x="{x0}" y="{top}" width="{x1 - x0}" height="{base - top}" fill="{PAPER}"/>',
+         f'<rect x="{x0}" y="{top}" width="{x1 - x0}" height="26" fill="{tint}"/>']
+    if setting in ('parliament', 'assembly', 'press'):
+        for i in range(7):
+            cx = x0 + 60 + i * (x1 - x0 - 120) / 6
+            o.append(f'<rect x="{cx - 16:.1f}" y="{top + 26:.1f}" width="32" height="{base - top - 120:.1f}" '
+                     f'fill="{tint}" stroke="{RULE}" stroke-width="1"/>')
+        o.append(f'<line x1="{x0 + 40}" y1="{base - 44}" x2="{x1 - 40}" y2="{base - 44}" stroke="{c}" stroke-width="1.4"/>')
+    elif setting == 'court':
+        o.append(f'<rect x="{x0 + 90}" y="{top + 30}" width="{x1 - x0 - 180}" height="{base - top - 130}" '
+                 f'fill="{tint}" stroke="{RULE}" stroke-width="1.4"/>')
+        o.append(f'<rect x="{(x0 + x1) / 2 - 180:.1f}" y="{top + 40:.1f}" width="360" height="56" '
+                 f'fill="{PAPER}" stroke="{c}" stroke-width="1.6"/>')
+    elif setting == 'durbar':
+        for i in range(5):
+            cx = x0 + 110 + i * (x1 - x0 - 220) / 4
+            o.append(f'<rect x="{cx - 12:.1f}" y="{top + 30:.1f}" width="24" height="{base - top - 130:.1f}" '
+                     f'fill="{tint}" stroke="{RULE}" stroke-width="1"/>')
+        o.append(f'<path d="M{x0 + 70} {top + 34} Q{(x0 + x1) / 2} {top - 2} {x1 - 70} {top + 34}" '
+                 f'fill="{tint}" stroke="{c}" stroke-width="1.6"/>')
+    elif setting in ('field', 'maidan', 'river'):
+        o.append(f'<path d="M{x0} {base - 60} Q{(x0 + x1) * 0.3} {base - 96} {(x0 + x1) / 2} {base - 66} '
+                 f'T{x1} {base - 80} L{x1} {base} L{x0} {base} Z" fill="{tint}" stroke="none"/>')
+        if setting == 'maidan':
+            o.append(f'<rect x="{x0 + 50}" y="{top + 60}" width="{x1 - x0 - 100}" height="{base - top - 120}" '
+                     f'fill="none" stroke="{c}" stroke-width="2.4"/>')
+        if setting == 'river':
+            o.append(f'<rect x="{x0}" y="{base - 96}" width="{x1 - x0}" height="26" fill="{tint}" stroke="none"/>')
+    elif setting == 'street':
+        for i in range(4):
+            bx = x0 + 40 + i * (x1 - x0 - 80) / 4
+            o.append(f'<rect x="{bx:.1f}" y="{top + 40}" width="{(x1 - x0 - 80) / 4 - 18:.1f}" '
+                     f'height="{base - top - 120}" fill="{PAPER}" stroke="{RULE}" stroke-width="1.4"/>')
+            o.append(f'<rect x="{bx + 14:.1f}" y="{top + 64}" width="{(x1 - x0 - 80) / 4 - 46:.1f}" '
+                     f'height="{base - top - 180}" fill="{tint}" stroke="{c}" stroke-width="1"/>')
+    elif setting == 'platform':
+        o.append(f'<rect x="{x0}" y="{top + 20}" width="{x1 - x0}" height="{base - top - 150}" '
+                 f'fill="{tint}" stroke="none"/>')
+        o.append(f'<rect x="{x0}" y="{base - 50}" width="{x1 - x0}" height="14" fill="{PAPER}" stroke="{c}" stroke-width="1.6"/>')
+    elif setting == 'prison':
+        o.append(f'<rect x="{x0 + 60}" y="{top + 40}" width="{x1 - x0 - 120}" height="{base - top - 130}" '
+                 f'fill="{tint}" stroke="{c}" stroke-width="2.4"/>')
+    o.append(f'<line x1="{x0}" y1="{base:.1f}" x2="{x1}" y2="{base:.1f}" stroke="{c}" stroke-width="2.4"/>')
+    return o
+
+
+SETTINGS = ('parliament', 'assembly', 'court', 'durbar', 'field', 'street',
+            'platform', 'prison', 'press', 'river', 'maidan')
+
+
+def scene(setting, cast, facts, title='', aria='', note='', head='', tone='indigo',
+          props=(), crowd=(), width=W):
+    """One event, drawn as a poster plate.
+
+    cast   [(role, x fraction, height, tone, name, post)] with a role from ROLES
+    facts  (what happened, why, what followed)
+    head   place and date, one line, above the drawing
+    props  [(kind, x fraction)]
+    crowd  [(x from, x to, count)] blocks of people in the middle distance
+    """
+    assert setting in SETTINGS, setting
+    body = []
+    lab_h = 46.0
+    top = 78.0 if head else 58.0
+    if head:
+        body.append(rect(28, 58, width - 56, 28, TINT['gold'], C['gold'], 4, None, 0.9))
+        body.append(text(42, 76, head, 11.4, INK))
+    base = top + lab_h + 236.0
+    body += _ground(setting, 28.0, width - 28.0, top + lab_h - 10, base, tone)
+    for kind, frac in props:
+        body += _prop(kind, 34 + frac * (width - 68), base, tone)
+    for x0f, x1f, n in (crowd or ((0.0, 1.0, 20),)):
+        span = (x1f - x0f) * (width - 88)
+        for row, (hh, cnt) in enumerate(((34, n), (40, int(n * 0.75)), (46, int(n * 0.55)))):
+            cnt = max(cnt, 3)
+            for i in range(cnt):
+                fx = 44 + x0f * (width - 88) + (i + (0.3 if row % 2 else 0.8)) * span / cnt
+                body += _crowd(fx, base + 2, hh + (i % 3) * 4, tone)
+    for role, frac, h, ftone, name, post in cast:
+        x = 34 + frac * (width - 68)
+        body += _sil(role, x, base, h, ftone)
+        ly = top + 14 if (frac * 3) % 2 < 1 else top + 34
+        wn = tw(name, 10.4, True)
+        lx = min(max(x, wn / 2 + 36), width - 36 - wn / 2)
+        body.append(line(x, base - h - 2, x, ly + 5, C[ftone], 0.8, '3 3'))
+        body.append(text(lx, ly, name, 10.4, C[ftone], True, 'middle'))
+        if post:
+            body.append(text(lx, ly + 11.5, post, 9.2, MUTE, False, 'middle'))
+    fy = base + 24
+    cellw = (width - 56 - 24) / 3
+    for i, (h_, txt) in enumerate(zip(('WHAT HAPPENED', 'WHY IT HAPPENED', 'WHAT FOLLOWED'), facts)):
+        cx = 28 + i * (cellw + 12)
+        lines = wrap(txt, 10.8, cellw - 22)
+        hh = 30 + len(lines) * 14.4
+        body.append(rect(cx, fy, cellw, hh, TINT['slate'] if i < 2 else TINT['green'], RULE, 4, None, 0.9))
+        body.append(text(cx + 11, fy + 16, h_, 9.4,
+                         C['gold'] if i == 0 else (C['amber'] if i == 1 else C['green']), True))
+        for j, ln in enumerate(lines):
+            body.append(text(cx + 11, fy + 32 + j * 14.4, ln, 10.8, INK))
+    h_total = fy + 30 + 3 * 14.4 + 34
+    return frame(h_total, '\n'.join(body), title, aria, note=note, plate=True), h_total
+
+
+LAYOUTS.update({'scene': scene})

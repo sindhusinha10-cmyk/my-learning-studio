@@ -17,6 +17,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import inline_svg  # noqa: E402  (local module, next to this file)
+import plates
 import figures_all  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -390,13 +391,15 @@ def build(check=False):
             kind, name = m.group(1), m.group(2)
             if kind == 'SCENE':
                 return figures_all.scene_html(name, '')
+            if kind == 'PLATE':
+                return plates.plate_html(name, '')
             return figures_all.figure_html(name, '')
 
-        body = re.sub(r'<!--(FIG|SCENE):([\w-]+)(?:#[\w.]+)?-->', _marker, body)
+        body = re.sub(r'<!--(FIG|SCENE|PLATE):([\w][\w -]*?)(?:#[\w.]+)?-->', _marker, body)
 
         # A marker the substitution did not recognise stays behind as an HTML
         # comment: an invisible hole where a figure should be. Say so loudly.
-        for stray in re.findall(r'<!--(?:FIG|SCENE|STORY)[^>]*-->', body):
+        for stray in re.findall(r'<!--(?:FIG|SCENE|PLATE|STORY)[^>]*-->', body):
             print(f'  UNEXPANDED {stray}  in {name}')
 
         # a wide table on a narrow screen should scroll, not shear the page
