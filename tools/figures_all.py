@@ -526,3 +526,49 @@ def ch01_legisize():
 FIGS.update({'ch01-rungmap': ch01_rungmap,
              'ch01-pillarheat': ch01_pillarheat,
              'ch01-legisize': ch01_legisize})
+
+
+def ch01_crowntrack():
+    """When each category reached the state it held in 1950."""
+    rows = [('Provincial legislature', 1937, 'autonomy in force'),
+            ('Trade and revenue', 1935, 'RBI, provincial revenue'),
+            ('Sovereignty', 1947, 'Independence Act'),
+            ('Administration', 1947, 'Viceroy abolished'),
+            ('Central legislature', 1947, 'sovereign Assembly'),
+            ('Rights and courts', 1950, 'Part III, Supreme Court')]
+    left, right = 300, F.W - 110
+    top, rw = 96, 46
+    y0, y1 = 1858, 1950
+
+    def X(year):
+        return left + (right - left) * (year - y0) / (y1 - y0)
+    body = [F.line(left, top - 20, left, top + rw * len(rows), F.MUTE, 1.4)]
+    for yr in (1858, 1885, 1909, 1919, 1935):
+        x = X(yr)
+        body.append(F.line(x, top - 20, x, top + rw * len(rows), F.RULE, 1.0, dash='3 4'))
+        body.append(F.text(x, top - 26, str(yr), 11.0, F.MUTE, False, 'middle'))
+    for i, (name, year, what) in enumerate(rows):
+        y = top + i * rw
+        body.append(F.text(left - 14, y + 22, name, 11.6, F.INK, True, 'end'))
+        body.append(F.rect(left, y + 10, X(year) - left, 18, F.TINT['indigo'],
+                           F.C['indigo'], 3, sw=1))
+        body.append(f'<circle cx="{X(year):.1f}" cy="{y + 19}" r="6" fill="{F.C["green"]}" '
+                    f'stroke="{F.PAPER}" stroke-width="2"/>')
+        body.append(F.text(X(year) + 10, y + 23, str(year), 11.4, F.C['green'], True))
+    body.append(F.line(left, top + rw * len(rows) + 16, right + 20,
+                       top + rw * len(rows) + 16, F.MUTE, 1.4, arrow=True))
+    body.append(F.text(right + 20, top + rw * len(rows) + 36,
+                       'year the category reached its 1950 state', 11.0, F.MUTE,
+                       True, 'end'))
+    svg = F.frame(top + rw * len(rows) + 52, '\n'.join(body),
+                  'Categories did not finish together',
+                  'Six bars, one for each category of government, running from 1858 to the '
+                  'year in which that category reached the state it held in 1950, showing '
+                  'that provincial autonomy finished first and sovereignty last.')
+    return ('Which category finished when, 1858 to 1950', svg,
+            'Provincial government was settled by 1937, revenue and the currency by 1935, and '
+            'sovereignty and the central legislature only in 1947. Rights arrived last of all, '
+            'and not from the British statute book.')
+
+
+FIGS.update({'ch01-crowntrack': ch01_crowntrack})
