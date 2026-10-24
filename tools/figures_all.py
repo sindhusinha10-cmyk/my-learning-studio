@@ -757,3 +757,360 @@ def ch01_movement():
 
 FIGS.update({'ch01-lifespan': ch01_lifespan, 'ch01-peasant': ch01_peasant,
              'ch01-movement': ch01_movement})
+
+
+# ---------------------------------------------------------------- chapter 03
+# The Assembly: the record (3A), the charges (3B), the legacy (3C).
+def ch03_ladder():
+    svg, _ = F.ladder([
+        ('16 May 1946', 'The mandate', '389 seats: 296 elected indirectly, 93 nominated.',
+         'amber'),
+        ('Jul to Aug 1946', 'The election', 'Congress 208, League 73, others 15.',
+         'indigo'),
+        ('9 Dec 1946', 'The sitting', '207 present at 11 a.m.; the League stays away.',
+         'crimson'),
+        ('29 Aug 1947', 'The Draft', 'Seven members; published for comment in Feb 1948.',
+         'gold'),
+        ('26 Nov 1949', 'The text', 'Adopted, signed by 284; in force 26 January 1950.',
+         'green'),
+    ], 'From a British paragraph to an Indian constitution',
+        'Five rungs climb from the Cabinet Mission of 16 May 1946 through the indirect election '
+        'of July 1946, the first sitting of 9 December 1946 and the Drafting Committee of 29 '
+        'August 1947 to the adoption of 26 November 1949 and commencement on 26 January 1950; '
+        'each rung is one legal step and no step is a general election.',
+        note='Read the rungs as a chain of authority, not a timetable. The body that began as '
+             'a nominated and indirectly elected house ended by conferring adult suffrage on '
+             'the country, which is the answer to the first charge.')
+    return ('How the Assembly came to exist, and what it left behind',
+            svg,
+            'The last rung is the answer to the first charge. A body chosen by one adult in six '
+            'wrote Article 326, which gave the vote to every adult.')
+
+
+def ch03_seats():
+    svg, _ = F.bars('The seat arithmetic, 1946 to 1949', 'seats', [
+        ('Allotted in 1946', 389, 'indigo'),
+        ('British India', 296, 'amber'),
+        ('Princely states', 93, 'gold'),
+        ('After Partition', 299, 'green'),
+        ('From the provinces', 229, 'indigo'),
+        ('From the states', 70, 'crimson'),
+    ], 'the 93 princely seats were never filled; Partition removed 90 members',
+        'Six bars share one baseline: the plan allotted 389 seats, British India was to send '
+        '296 and the princes 93, and the Assembly that adopted the text had 299 members, 229 '
+        'from the provinces and 70 from the states.',
+        note='The two falls are different in kind. The 93 princely seats were never filled, '
+             'because the states stayed out; the drop from 389 to 299 is Partition, which '
+             'removed the members from the areas that became Pakistan. A candidate who says '
+             '"the Assembly had 389 members" is describing a house that never met.')
+    return ('The Assembly shrank by ninety members before it wrote anything',
+            svg,
+            '389 planned, 296 elected, 93 nominated and never filled, 299 after Partition. '
+            'The House that adopted the Constitution is not the House that was elected in 1946.')
+
+
+def ch03_parties():
+    svg, _ = F.bars('The elected half, July and August 1946', 'seats of 296', [
+        ('Congress', 208, 'green'),
+        ('Muslim League', 73, 'crimson'),
+        ('Independents and small parties', 15, 'gold'),
+    ], 'the League won 73 and then boycotted the Assembly',
+        'Three bars for the 296 elected seats: the Congress held 208, the Muslim League 73 '
+        'and independents and small parties 15, so the majority party held seventy per cent '
+        'of the elected half and the League held a quarter.',
+        note='This is the arithmetic behind two of the six charges. Charge two says one party '
+             'meant no debate, and charge five says the largest minority was outside the room. '
+             'Both are true of these numbers. What the numbers cannot show is that the Congress '
+             'majority defeated its own members on due process, on language and on God, which '
+             'is why 3B keeps the table of defeated amendments.')
+    return ('Seventy per cent of the elected half, and a quarter of it absent',
+            svg,
+            'Congress 208, League 73, others 15. The majority could not lose a vote, and it '
+            'lost arguments anyway.')
+
+
+def ch03_chain():
+    svg, _ = F.flow([
+        ('About 41 million voters, 1946', 'amber'),
+        ('Provincial legislators', 'indigo'),
+        ('Constituent Assembly, 296 elected', 'green'),
+    ], 'Two filters between the people and the Assembly',
+        'An arrow runs from about forty one million provincial voters to the provincial '
+        'legislative assemblies and from them to the 296 elected members of the Constituent '
+        'Assembly, with a note that the 93 princely state seats were nominated rather than '
+        'elected.',
+        note='The textbooks usually describe the second filter, the indirect election, and stop '
+             'there. The first filter is the one that did the work: the franchise of 1935 was '
+             'about one sixth of adults, so the provincial legislator himself answered to a '
+             'fraction of the population. Two restricted links, not one, and the communal roll '
+             'made the second link communal as well. Article 325 is the answer to both, written '
+             'by the body that was elected that way.')
+    return ('Who chose whom, in 1946',
+            svg,
+            'A voter chose a provincial legislator, and the legislator chose a member of the '
+            'Assembly. The Assembly was twice removed from the people, and communally chosen '
+            'at the second step.')
+
+
+def ch03_room():
+    """207 dots: the room on the first day, with the nine women marked."""
+    cols, rows = 23, 9
+    x0, y0, dx, dy, r = 62, 108, 37, 26, 6.4
+    body = []
+    n = 0
+    for row in range(rows):
+        for col in range(cols):
+            if n >= 207:
+                break
+            x = x0 + col * dx
+            y = y0 + row * dy
+            woman = n < 9
+            body.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}" '
+                        f'fill="{F.C["crimson"] if woman else F.C["indigo"]}" '
+                        f'stroke="{F.PAPER}" stroke-width="1.2"/>')
+            n += 1
+    yb = y0 + rows * dy + 18
+    body.append(F.line(62, yb, 190, yb, F.C['crimson'], 1.6, arrow=True))
+    body.append(F.text(200, yb + 4, 'nine women, positions not recorded', 11.6,
+                       F.C['crimson'], True))
+    body.append(F.text(62, yb + 30, 'Each dot is one member present at 11 a.m. on '
+                       '9 December 1946. 207 dots: 198 men, 9 women.', 11.6, F.MUTE))
+    return ('The room on the first day: 207 members, nine of them women',
+            F.frame(yb + 52, '\n'.join(body),
+                    'The room on 9 December 1946, at eleven in the morning',
+                    'A grid of 207 dots, one for each member present at the first sitting, '
+                    'with nine dots marked in crimson for the nine women; the League benches '
+                    'were empty.',
+                    note='This is the only composition figure the record can carry honestly. '
+                         'The count of 207 and the count of 9 are both sourced; the proportion '
+                         'of lawyers, landlords and teachers is not, and no such figure is '
+                         'drawn here. Where a figure would need an estimate, the chapter states '
+                         'the counts it can defend instead.'),
+            'Every dot is a member who signed the attendance register on 9 December 1946. '
+            'Nine of the 207 were women, and fifteen women served in the Assembly in all.')
+
+
+def ch03_committees():
+    svg, _ = F.tree(('The Assembly', 'indigo'), [
+        ('Nehru · three committees', ['Union Powers', 'Union Constitution',
+                                      'States, negotiating with the princes'], 'green'),
+        ('Patel · two', ['Provincial Constitution',
+                         'Advisory: rights, minorities, tribal areas'], 'amber'),
+        ('Prasad · two', ['Steering', 'Rules of Procedure'], 'gold'),
+        ('Ambedkar · one', ['Drafting, seven members from 29 August 1947'], 'crimson'),
+    ], 'Eight committees, four chairmen, one Drafting Committee',
+        'A root box for the Assembly branches into four chairmen, Nehru with three committees, '
+        'Patel with two, Prasad with two and Ambedkar with the Drafting Committee, and each '
+        'branch lists the committees under it.',
+        note='The concentration is the point. Three of the four chairmen were the men who '
+             'would have formed a government in any case, and the fourth was the lawyer who '
+             'had drafted the constitutional case for the depressed classes. The Assembly did '
+             'not distribute work by seniority; it distributed it by who could carry a '
+             'majority. The rights and the federation came from the two men with the largest '
+             'political followings, which is what a working constitution needs.')
+    return ('Who chaired what, and why it mattered',
+            svg,
+            'Nehru took the federation, Patel the rights and the provinces, Prasad the '
+            'procedure, Ambedkar the Draft. The Drafting Committee had seven members and lost '
+            'two of them to resignation and death.')
+
+
+def ch03_sessions():
+    svg, _ = F.timeline([
+        (1946, '9 December: first sitting, 207 present', 'crimson'),
+        (1947, '22 January: the Objectives Resolution adopted', 'green'),
+        (1947, '29 August: the Drafting Committee is appointed', 'gold'),
+        (1948, 'February: the draft is published for comment', 'indigo'),
+        (1948, '15 November: second reading begins', 'amber'),
+        (1949, '17 October: second reading ends, 114 days on the Draft', 'gold'),
+        (1949, '26 November: adopted, and signed by 284', 'green'),
+        (1950, '24 January: last sitting. 26 January: in force', 'crimson'),
+    ], 'Eleven sessions, 165 days, and the dates that carry them',
+        'A vertical spine of nine dated beats from the first sitting on 9 December 1946 through '
+        'the Objectives Resolution, the Drafting Committee, the published draft and the second '
+        'reading to the adoption of 26 November 1949 and the last sitting of 24 January 1950.',
+        note='Eleven sessions are compressed here into the nine beats that change something. '
+             'The number to remember from the spine is 114: that is how many of the 165 sitting '
+             'days went on the Draft, clause by clause. The Assembly spent more than a year '
+             'deciding what it was for before it began deciding what it would say, which is the '
+             'answer to the charge of haste.')
+    return ('Eleven sessions, and the beat that matters',
+            svg,
+            'The Spine runs 1946 to 1950. One hundred and fourteen of the 165 sitting days went '
+            'on the Draft, and most of them were spent in the second reading.')
+
+
+def ch03_drafting():
+    svg, _ = F.flow([
+        ('Drafting Committee, 29 Aug 1947', 'gold'),
+        ('Draft published, Feb 1948', 'indigo'),
+        ('First reading, Nov 1948', 'amber'),
+        ('Second reading, 114 days', 'crimson'),
+        ('Third reading, 14 to 26 Nov 1949', 'green'),
+    ], 'How a clause became text',
+        'Five boxes run left to right from the appointment of the Drafting Committee on 29 '
+        'August 1947 through the published draft of February 1948 and the first reading of '
+        'November 1948 to the clause by clause second reading and the third reading of '
+        'November 1949.',
+        note='The first reading allowed general discussion and no amendments; the second '
+             'reading is where the Assembly actually legislated, article by article, for 114 '
+             'days; the third reading allowed only amendments that followed from what had '
+             'already been decided. A member who wanted to change the text had one window, and '
+             'the window was open for eleven months.')
+    return ('The five stages every article passed through',
+            svg,
+            'A draft published in February 1948, eleven months of clause by clause debate, and '
+            'three weeks of third reading. That is what the 165 days bought.')
+
+
+def ch03_absent():
+    svg, _ = F.delta(
+        ('If the League had sat', [
+            ('separate electorates kept', 'crimson'),
+            ('communal rolls in the text', 'crimson'),
+            ('the Union put to a bargain', 'gold'),
+        ]),
+        ('What the text actually says', [
+            ('Article 325: one general roll', 'green'),
+            ('reserved seats, not separate', 'green'),
+            ('Articles 25 to 30 protect', 'green'),
+        ]),
+        ('Article 325', 1949, 'green'),
+        title='What the empty benches foreclosed, and what the text says instead',
+        aria='A before and after panel: on the left, what the League presence would have required, '
+        'separate electorates and communal rolls; on the right, what the text says, one general '
+        'electoral roll, reserved seats and the minority protections of Articles 25 to 30.',
+        note='The absence is a fact and the consequence runs against the intuition. The League '
+             'had made separate electorates its condition, and a House containing the League '
+             'could not have written Article 325. It does not follow that the exclusion was '
+             'acceptable; it follows that the text is less communal than the politics that '
+             'produced it, and that its authority among those who lost the partition argument '
+             'was never settled by the text itself.')
+    return ('What the empty benches changed',
+            svg,
+            'Separate electorates were the League position and its price. Without the League, '
+            'the Assembly wrote one general roll, and the Constitution became less communal and '
+            'less legitimate in the same move.')
+
+
+def ch03_charges():
+    """Six charges in one board: the charge, the evidence it needs, the verdict."""
+    rows = [
+        ('1 · Not elected', 'franchise, method, turnout', 'TRUE', 'crimson'),
+        ('2 · One party, no debate', 'defeated amendments', 'HALF', 'gold'),
+        ('3 · A lawyers\' document', 'the social articles', 'FALSE', 'green'),
+        ('4 · Fast, and copied', 'sittings, and what was borrowed', 'HALF', 'gold'),
+        ('5 · The League absent', 'the electoral clauses', 'TRUE, AND IT CUTS BOTH WAYS',
+         'amber'),
+        ('6 · No social revolution', 'Articles 17, 23, 24, 39', 'HALF', 'gold'),
+    ]
+    top, row = 84, 44
+    h = top + row * len(rows) + 44
+    body = [F.text(62, top - 8, 'THE CHARGE', 11, F.MUTE, True),
+            F.text(420, top - 8, 'THE EVIDENCE IT NEEDS', 11, F.MUTE, True),
+            F.text(700, top - 8, 'VERDICT', 11, F.MUTE, True)]
+    for i, (charge, evidence, verdict, tone) in enumerate(rows):
+        y = top + i * row
+        body.append(F.line(58, y + 30, F.W - 40, y + 30, F.RULE, 1.0))
+        body.append(F.text(62, y + 20, charge, 12.4, F.INK, True))
+        body.append(F.text(420, y + 20, evidence, 11.6, F.MUTE))
+        body.append(F.text(700, y + 20, verdict, 11.4, F.C[tone], True))
+    body.append(F.line(58, h - 44, 210, h - 44, F.MUTE, 1.4, arrow=True))
+    body.append(F.text(220, h - 40, 'a verdict is a sentence, not an adjective', 11.2, F.MUTE))
+    svg = F.frame(h, '\n'.join(body), 'Six charges, the evidence each one needs, and the verdict',
+                  'A six row board lists each charge against the Constituent Assembly with the '
+                  'record that would settle it and the verdict this chapter defends: two true, '
+                  'three half true, one false of the text.',
+                  note='The board is the whole of 3B on one page. Read the third column down: '
+                       'the charge that survives completely is the first, the charge that fails '
+                       'completely is the third, and the rest are half true in the way that '
+                       'makes an answer interesting rather than in the way that makes it safe.')
+    return ('Six charges on one board',
+            svg.replace('<svg ', '<svg data-kind="plate" ', 1),
+            'Not elected is true; lawyers is false of the content; the other four are half true, '
+            'and the halves that are true are the ones the chapter concedes first.')
+
+
+def ch03_defeated():
+    svg, _ = F.bars('The minority on each defeat', 'votes in favour', [
+        ('"In the name of God", 17 Oct 1949', 41, 'crimson'),
+        ('"Hindustani", 14 Sep 1949', 14, 'amber'),
+        ('"and Urdu", 14 Sep 1949', 12, 'gold'),
+        ('Devanagari numerals, 14 Sep 1949', 6, 'indigo'),
+    ], 'every other member voted against; each amendment was negatived',
+        'Four bars give the number of votes cast in favour of each defeated amendment: 41 for '
+        'the phrase in the name of God, 14 for Hindustani, 12 for and Urdu and 6 for Devanagari '
+        'numerals, with the rest of the House against each one.',
+        note='The bars measure the size of a minority, and that is the point. These are not '
+             'unanimous refusals; they are divisions in which a substantial group of members '
+             'took a position and lost. The God amendment was defeated 68 to 41, which is the '
+             'only one of the four with a full division recorded. Ten amendments were defeated '
+             'in this Assembly, and not one of the twenty four books on the shelf mentions '
+             'any of them.')
+    return ('How large the losing side was',
+            svg,
+            'Forty one members voted for God in the Preamble and 68 against. The Assembly was '
+            'not of one mind, and the divisions are in the Debates.')
+
+
+def ch03_social():
+    svg, _ = F.cascade([
+        ('Article 17', 'Untouchability abolished',
+         'Practice in any form is an offence. The clause puts the State on the side of the '
+         'person excluded, against the social order that excluded him.', 'crimson'),
+        ('Article 15(2)', 'The well, the tank, the shop',
+         'No citizen may be denied shops, restaurants, hotels, wells, tanks, roads or public '
+         'resorts. The three places where exclusion was enforced are named.', 'amber'),
+        ('Articles 23 and 24', 'Labour, and the child',
+         'Forced labour is prohibited and no child under fourteen may work in a factory, a '
+         'mine or hazardous employment. These clauses reach the household.', 'indigo'),
+        ('Articles 38, 39, 46', 'The duty to redistribute',
+         'The State shall distribute material resources to subserve the common good, prevent '
+         'concentration of wealth, and promote the interests of the Scheduled Castes and '
+         'Tribes.', 'green'),
+    ], 'The social clauses, in the order the Assembly wrote them',
+        'Four staged cards run left to right: Article 17 abolishes untouchability, Article '
+        '15(2) opens public places, Articles 23 and 24 prohibit forced and child labour, and '
+        'Articles 38, 39 and 46 impose a duty on the State to redistribute.',
+        note='Each card is a clause that costs the majority something. None of them protects a '
+             'client, and none of them could have been drafted in the interest of the men who '
+             'voted for it. That is the answer to charge three, and it is why the chapter says '
+             'the Assembly was elite in authorship and the opposite in purpose.')
+    return ('Four clauses a lawyers\' document would not have written',
+            svg,
+            'Untouchability, the well and the tank, the child in the factory, and the duty to '
+            'redistribute: four places where the text turns against the class that wrote it.')
+
+
+def ch03_legacy():
+    svg, _ = F.timeline([
+        (1951, 'First Amendment: 31A, 31B and the Ninth Schedule save land reform', 'green'),
+        (1976, '42nd Amendment: the two words enter the Preamble; duties added', 'crimson'),
+        (1978, '44th Amendment: property leaves Part III for Article 300A',
+         'gold'),
+        (1992, '73rd and 74th Amendments: panchayats, after forty two years', 'indigo'),
+        (2017, 'Puttaswamy: privacy is read into Article 21',
+         'amber'),
+        (2024, 'Balram Singh: the Preamble keeps the two words', 'green'),
+    ], 'The Assembly\'s unfinished sentences, completed and abandoned',
+        'A vertical spine of six later instruments from the First Amendment of 1951 through the '
+        '42nd Amendment of 1976, the 44th of 1978, the panchayat amendments of 1992 and '
+        'Puttaswamy in 2017 to the judgment of 2024 upholding the Preamble.',
+        note='Five of the six are completions: land reform, the two words, the panchayats, '
+             'privacy, and the Preamble. One is an abandonment: the property right the Assembly '
+             'wrote was removed in 1978. A constitution that can be completed and abandoned by '
+             'later generations is a document with a purpose, which is the chapter\'s answer to '
+             'the charge that it produced nothing.')
+    return ('What later generations did with it',
+            svg,
+            'Five completions and one abandonment. The document was not finished in 1949, and '
+            'the later amendments are the proof of what it was for.')
+
+
+FIGS.update({'ch03-ladder': ch03_ladder, 'ch03-seats': ch03_seats,
+             'ch03-parties': ch03_parties, 'ch03-chain': ch03_chain,
+             'ch03-room': ch03_room, 'ch03-committees': ch03_committees,
+             'ch03-sessions': ch03_sessions, 'ch03-drafting': ch03_drafting,
+             'ch03-absent': ch03_absent, 'ch03-charges': ch03_charges,
+             'ch03-defeated': ch03_defeated, 'ch03-social': ch03_social,
+             'ch03-legacy': ch03_legacy})

@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Assembly: Who Was in the Room</title>
+<style>
+:root{
+  --ink:#14161b; --soft:#3f4551; --mute:#6d7480; --rule:#e0dbd0;
+  --paper:#fffdf9; --panel:#fbf8f1; --saffron:#b3491a; --indigo:#33397f;
+  --green:#14604a; --crimson:#9c1c2b; --gold:#7d6218;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{font-size:19px}
+body{margin:0;background:#efece4;color:var(--ink);font-family:var(--serif);
+     line-height:1.62;-webkit-font-smoothing:antialiased}
+.page{max-width:47rem;margin:0 auto;background:var(--paper);
+      padding:4.5rem 3.4rem 6rem;box-shadow:0 1px 24px rgba(0,0,0,.08)}
+a{color:var(--indigo);text-decoration:none;border-bottom:1px solid rgba(51,57,127,.3)}
+a:hover{border-bottom-color:var(--indigo)}
+
+/* ---------- running head and plates ---------- */
+.runhead{font-family:var(--sans);font-size:.66rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--mute);display:flex;justify-content:space-between;
+  border-bottom:1px solid var(--rule);padding-bottom:.5rem;margin-bottom:3rem}
+.chapopen{margin:0 0 3rem;border-bottom:3px double var(--rule);padding-bottom:2rem}
+.chapno{font-family:var(--sans);font-size:.72rem;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--saffron)}
+.chapopen h1{font-size:2.5rem;line-height:1.13;margin:.7rem 0 1rem;font-weight:600;
+  letter-spacing:-.01em}
+.dek{font-size:1.12rem;color:var(--soft);font-style:italic;margin:0 0 1.4rem;max-width:38rem}
+.settles{font-family:var(--sans);font-size:.86rem;line-height:1.55;color:var(--soft);
+  background:var(--panel);border-left:3px solid var(--gold);padding:.9rem 1.1rem}
+.settles b{color:var(--ink)}
+
+/* ---------- text ---------- */
+h2{font-size:1.36rem;margin:3.2rem 0 .9rem;font-weight:600;line-height:1.28;
+   letter-spacing:-.005em}
+h2 .n{font-family:var(--sans);font-size:.78rem;color:var(--saffron);
+  letter-spacing:.1em;display:block;margin-bottom:.35rem}
+h3{font-size:1.04rem;margin:2rem 0 .5rem;font-weight:600;font-family:var(--sans)}
+p{margin:0 0 1.05rem}
+p.lead{font-size:1.06rem;color:var(--soft)}
+p.lead::first-letter{float:left;font-size:3.1rem;line-height:.86;padding:.18rem .5rem 0 0;
+  color:var(--saffron);font-weight:600}
+em{font-style:italic}
+/* Hindi gloss line on a card: a sentence of terms, not a sentence of prose */
+p.hi{font-family:var(--sans);font-size:.82rem;color:var(--soft);
+  border-left:3px solid rgba(125,98,24,.45);padding:.1rem 0 .1rem .7rem;margin:.7rem 0 0}
+p.hi b{color:var(--ink);font-weight:600}
+.hi{font-family:var(--sans);font-size:.92em;color:var(--soft);
+    background:rgba(125,98,24,.10);padding:0 .18em;border-radius:2px}
+strong{font-weight:600}
+blockquote{margin:1.6rem 0;padding:.2rem 0 .2rem 1.3rem;border-left:3px solid var(--rule);
+  font-style:italic;color:var(--soft)}
+ul,ol{margin:0 0 1.1rem;padding-left:1.4rem}
+li{margin:.3rem 0}
+
+/* ---------- figures: one idea, one figure, one place ---------- */
+figure.fig{margin:2.3rem 0;padding:0;break-inside:avoid;page-break-inside:avoid}
+figure.fig svg{width:100%;height:auto;display:block;background:#fff;
+  border:1px solid var(--rule);border-radius:3px;padding:.6rem}
+figure.fig.scene img{width:100%;height:auto;display:block;border-radius:3px;
+  border:1px solid var(--rule)}
+figcaption{font-family:var(--sans);font-size:.78rem;line-height:1.5;color:var(--soft);
+  margin-top:.7rem;padding-left:.2rem;border-left:2px solid var(--saffron);
+  padding-left:.8rem}
+figcaption b{color:var(--ink);font-weight:600}
+figcaption .fignum{display:block;font-size:.66rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--mute);margin-bottom:.2rem}
+figcaption .what{display:block;margin-top:.35rem;color:var(--mute);font-size:.96em}
+
+/* ---------- boxes ---------- */
+.box{font-family:var(--sans);font-size:.87rem;line-height:1.55;margin:1.9rem 0;
+  padding:1.1rem 1.2rem;background:var(--panel);border:1px solid var(--rule);
+  border-top:3px solid var(--indigo);break-inside:avoid}
+.box .tag{display:block;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--indigo);margin-bottom:.45rem}
+.box.trap{border-top-color:var(--crimson)}.box.trap .tag{color:var(--crimson)}
+.box.mp{border-top-color:var(--green)}.box.mp .tag{color:var(--green)}
+.box.arg{border-top-color:var(--gold)}.box.arg .tag{color:var(--gold)}
+.box.def{border-top-color:var(--saffron)}.box.def .tag{color:var(--saffron)}
+.box.card{border-top-color:var(--indigo);background:var(--panel)}
+.box.card .tag{color:var(--indigo)}
+.box.card p{margin:.45rem 0}
+.box.card b{font-family:var(--sans);font-size:.72rem;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--mute)}
+
+.box p:last-child{margin-bottom:0}
+.box ul{margin-bottom:0}
+
+/* ---------- demands, cues, micro-stories ---------- */
+ol.demands{margin:1rem 0 1.2rem;padding-left:1.5rem}
+ol.demands li{margin:.35rem 0}
+.cue{display:block;font-family:var(--sans);font-size:.76rem;color:var(--mute);
+  border-left:2px dotted var(--rule-strong);padding:.25rem 0 .25rem .7rem;margin:.9rem 0}
+.cue::before{content:"▸ ";color:var(--saffron)}
+.box.story{border-top-color:var(--gold)}
+.box.story .tag{color:var(--gold)}
+
+/* ---------- tables ---------- */
+table{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:.8rem;
+  margin:1.8rem 0;break-inside:avoid}
+caption{caption-side:top;text-align:left;font-family:var(--sans);font-size:.72rem;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding-bottom:.5rem}
+th,td{text-align:left;vertical-align:top;padding:.5rem .6rem;border-bottom:1px solid var(--rule)}
+th{font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);
+   border-bottom:1.5px solid var(--soft)}
+tbody tr:nth-child(even){background:rgba(0,0,0,.017)}
+
+/* ---------- the input-processing-output frame ---------- */
+.stage{display:block;font-family:var(--sans);font-size:.64rem;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--mute);border-top:1px solid var(--rule);
+  padding-top:.55rem;margin:2.2rem 0 .9rem}
+.calc{font-family:var(--sans);font-size:.86em;color:var(--soft);
+  background:rgba(51,57,127,.07);padding:.05em .3em;border-radius:2px;
+  white-space:normal}
+table.pillar{font-size:.78rem}
+table.pillar th:nth-child(2){width:24%}
+table.pillar th:nth-child(3){width:14%}
+table.pillar td.ok,table.pillar td.ch{font-size:.68rem;letter-spacing:.06em;
+  text-transform:uppercase;font-weight:600;white-space:nowrap}
+table.pillar td.ok{color:var(--green)}
+table.pillar td.ch{color:var(--crimson)}
+/* comparison grid: six pillars x many Acts, horizontally scrollable */
+.gridwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;
+  border:1px solid var(--rule-strong,#d9d0bd);border-radius:10px}
+.gridwrap table.pillar{margin:0;min-width:920px;font-size:.73rem;border:0}
+.gridwrap table.pillar th{font-size:.62rem;padding:.45rem .5rem}
+.gridwrap table.pillar td{padding:.5rem .5rem;line-height:1.45}
+.gridwrap{position:relative;cursor:grab;scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
+.gridwrap.dragging{cursor:grabbing;user-select:none}
+.gridwrap::-webkit-scrollbar{height:10px}
+.gridwrap::-webkit-scrollbar-thumb{background:var(--rule);border-radius:10px}
+.gridwrap table.pillar th:first-child,.gridwrap table.pillar td:first-child{
+  position:sticky;left:0;z-index:2;background:var(--panel);box-shadow:1px 0 0 var(--rule)}
+.panhint{font-family:var(--sans);font-size:.7rem;line-height:1.5;color:var(--mute);
+  margin:-.6rem 0 1.8rem}
+.panhint::before{content:"\2194 ";font-weight:700}
+/* ---------- the exam hall ---------- */
+ol.drill{counter-reset:q;list-style:none;padding:0;margin:1.2rem 0}
+ol.drill>li{position:relative;padding:.75rem 0 .75rem 2.4rem;border-bottom:1px solid var(--rule);
+  font-size:.92rem;line-height:1.6}
+ol.drill>li::before{counter-increment:q;content:counter(q);position:absolute;left:0;top:.8rem;
+  font-family:var(--sans);font-size:.66rem;font-weight:700;color:var(--saffron);
+  background:var(--panel);border:1px solid var(--rule);border-radius:99px;
+  width:1.6rem;height:1.6rem;display:flex;align-items:center;justify-content:center}
+p.statusline{font-family:var(--sans);font-size:.78rem;line-height:1.55;color:var(--soft);background:var(--panel);border-left:3px solid var(--green);padding:.55rem .8rem;margin:-.2rem 0 1.6rem}
+ol.drill .mk{display:block;font-family:var(--sans);font-size:.72rem;color:var(--mute);
+  margin-top:.3rem}
+
+.gridwrap table.pillar td:first-child{min-width:120px}
+
+
+/* ---------- answer canvas ---------- */
+.answer{margin:2rem 0;border:1px solid var(--rule);background:#fff}
+.answer .q{font-family:var(--sans);font-size:.84rem;padding:.9rem 1.1rem;
+  border-bottom:1px solid var(--rule);background:var(--panel);color:var(--soft)}
+.answer .q b{color:var(--ink)}
+.answer .body{padding:1.1rem 1.2rem;font-size:.97rem}
+.answer .body p{line-height:1.7}
+.marks{font-family:var(--sans);font-size:.72rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--saffron)}
+
+/* ---------- contents page ---------- */
+.title-page{text-align:center;padding:5rem 3rem 4rem;max-width:42rem;margin:0 auto;
+  background:var(--paper);box-shadow:0 1px 24px rgba(0,0,0,.08)}
+.title-page .kicker{font-family:var(--sans);font-size:.7rem;letter-spacing:.3em;
+  text-transform:uppercase;color:var(--saffron)}
+.title-page h1{font-size:2.7rem;margin:1.2rem 0 .4rem;font-weight:600;line-height:1.15}
+.title-page .sub{font-style:italic;color:var(--soft);font-size:1.1rem;margin-bottom:2.4rem}
+.bookpage{display:grid;grid-template-columns:216px minmax(0,1fr);gap:30px;align-items:start}
+.booktoc{position:sticky;top:18px;align-self:start;max-height:82vh;overflow:auto;
+  font-size:.78rem;line-height:1.5;border-right:1px solid var(--rule);padding-right:14px}
+.booktoc h2{font-family:var(--sans);font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--mute);margin:0 0 .6rem}
+.booktoc .grp{margin:.9rem 0 .3rem;font-family:var(--sans);font-size:.58rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--mute);border-top:1px solid var(--rule);padding-top:.5rem}
+.booktoc a{display:block;color:var(--ink-soft);text-decoration:none;padding:.22rem 0}
+.booktoc a:hover{color:var(--ink);text-decoration:underline}
+.booktoc a b{font-family:var(--sans);font-size:.62rem;color:var(--mute);margin-right:.4rem}
+.bookbody{min-width:0}
+@media (max-width:920px){.bookpage{grid-template-columns:1fr}.booktoc{position:static;max-height:none;
+  border-right:0;padding-right:0;border-bottom:1px solid var(--rule);padding-bottom:12px}}
+.toc{text-align:left;margin-top:2.4rem;border-top:1px solid var(--rule);padding-top:1.6rem}
+.toc h2{font-family:var(--sans);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--mute);margin:0 0 1rem}
+.toc ol{list-style:none;padding:0;margin:0}
+.toc li{display:flex;gap:.8rem;align-items:baseline;padding:.55rem 0;
+  border-bottom:1px dotted var(--rule);font-size:.95rem}
+.toc li .num{font-family:var(--sans);font-size:.72rem;color:var(--mute);min-width:1.4rem}
+.toc li .t{flex:1}
+.toc li .state{font-family:var(--sans);font-size:.64rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--mute)}
+.toc li.ready .state{color:var(--green)}
+.toc li.pending .t{color:var(--mute)}
+.foot{font-family:var(--sans);font-size:.76rem;color:var(--mute);margin-top:3rem;
+  border-top:1px solid var(--rule);padding-top:1rem}
+
+/* ---------- screen-only furniture ---------- */
+.booknav{position:fixed;left:0;right:0;bottom:0;background:rgba(20,22,27,.94);
+  font-family:var(--sans);font-size:.76rem;padding:.55rem 1rem;display:flex;
+  gap:1.2rem;justify-content:center;color:#cfc9bd;z-index:9}
+.booknav a{color:#f0ece2;border:0}
+.booknav .sep{color:#6d7480}
+@media (max-width:720px){
+  html{font-size:17px}
+  .page{padding:2.4rem 1.2rem 5rem}
+  .chapopen h1{font-size:1.9rem}
+  .booknav{gap:.7rem;font-size:.68rem}
+}
+/* ---------- print: the actual book ---------- */
+@page{size:A4;margin:20mm 18mm 18mm}
+@media print{
+  html{font-size:11.2pt}
+  body{background:#fff}
+  .page{box-shadow:none;max-width:none;padding:0;margin:0;background:#fff}
+  .booknav{display:none}
+  a{color:var(--ink);border:0}
+  h2{break-after:avoid;page-break-after:avoid}
+  figure.fig,table,.box,.answer{break-inside:avoid;page-break-inside:avoid}
+  .chapopen{break-after:page;page-break-after:avoid}
+  .runhead{position:running(head);border:0}
+}
+</style>
+</head>
+<body>
+<div class="page"><div class="bookpage"><nav class="booktoc"><h2>On this page</h2><div class="grp">Part A · The record</div><a href="#s3a-0"><b>3A.0</b>The map</a><div class="grp">Part A · The record</div><a href="#s3a-1"><b>3A.1</b>The mandate and the arithmetic</a><div class="grp">Part A · The record</div><a href="#s3a-2"><b>3A.2</b>Who voted, and how a member was chosen</a><div class="grp">Part A · The record</div><a href="#s3a-3"><b>3A.3</b>Who sat in the room</a><div class="grp">Part A · The record</div><a href="#s3a-4"><b>3A.4</b>The committees</a><div class="grp">Part A · The record</div><a href="#s3a-5"><b>3A.5</b>Eleven sessions, 165 days</a><div class="grp">Part A · The record</div><a href="#s3a-6"><b>3A.6</b>How a clause was made</a><div class="grp">Part A · The record</div><a href="#s3a-7"><b>3A.7</b>Who was not in the room</a><div class="grp">Part A · The record</div><a href="#s3a-8"><b>3A.8</b>The card</a></nav><div class="bookbody"><div class="runhead"><span>The Constitution and How It Was Made</span><span>Chapter 3</span></div><div class="chapopen" data-chapter="3">
+<span class="chapno">Chapter 3A</span>
+<h1>Who Was in the Room,<br>1946 to 1950</h1>
+<p class="dek">The Assembly was not elected by the people, sat for two years and eleven months,
+and wrote a document that gave the vote to every adult. This part is the record: the mandate, the
+franchise, the committees, the sittings and the amendments that were moved and lost.</p>
+<div class="settles"><b>What this part settles.</b> The seat arithmetic from 389 to 299; the two
+filters between a voter and a member; who sat on 9 December 1946; the eight committees and their
+chairmen; eleven sessions and 165 days; and the ten defeated amendments that no book on the shelf
+records. Every number is sourced, and where two sources disagree the disagreement is printed.</div>
+</div>
+
+<h2 id="s3a-0" data-num="3A.0" data-nav="The map" data-group="Part A · The record"><span class="n">3A.0</span>The map, in one page</h2>
+
+<p>This half of the chapter answers a single question: <b>who was in the room, and on whose
+authority</b>. It runs from the Cabinet Mission's arithmetic of May 1946 to the signature of
+November 1949, and it holds to the record rather than to the story. Dates come from the
+Constituent Assembly Debates, quoted in the notes, and where the record and the textbooks
+disagree the disagreement is shown to you rather than hidden.</p>
+
+<p><b>How this part relates to chapter 02.</b> Chapter 02 tells the story of how the Assembly
+came to be. This part is the evidence file for chapter 03: the arithmetic, the franchise, the
+committees, the sittings and the divisions, set out so that each of the six charges can be tested
+against a number rather than against an impression. Where the two overlap, the overlap is the point
+of the argument and not repetition for its own sake.</p>
+
+<p>Five numbers carry the half. <b>389</b> seats were allotted in 1946, and <b>299</b> remained
+after Partition. <b>207</b> members sat on the first day. <b>165</b> days were spent, of which
+<b>114</b> went on the Draft. Two years, eleven months and seventeen days elapsed between the
+first sitting and the last.</p>
+
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 658" role="img" aria-label="Five rungs climb from the Cabinet Mission of 16 May 1946 through the indirect election of July 1946, the first sitting of 9 December 1946 and the Drafting Committee of 29 August 1947 to the adoption of 26 November 1949 and commencement on 26 January 1950; each rung is one legal step and no step is a general election."><defs><marker id="ar-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="658" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">From a British paragraph to an Indian constitution</text><rect x="54.0" y="88.0" width="826.0" height="70.0" rx="8" fill="#fdf0e6" stroke="#c2410c" stroke-width="1.2"/>
+<text x="72.0" y="118.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#c2410c" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">16 May 1946</text>
+<text x="136.0" y="118.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.2" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The mandate</text>
+<text x="136.0" y="140.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">389 seats: 296 elected indirectly, 93 nominated.</text>
+<line x1="84.0" y1="158.0" x2="98.0" y2="180.0" stroke="#6b6558" stroke-width="1.2" marker-end="url(#ar-1)"/>
+<rect x="68.0" y="180.0" width="826.0" height="70.0" rx="8" fill="#ececf7" stroke="#3b3b98" stroke-width="1.2"/>
+<text x="86.0" y="210.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#3b3b98" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Jul to Aug 1946</text>
+<text x="150.0" y="210.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.2" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The election</text>
+<text x="150.0" y="232.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Congress 208, League 73, others 15.</text>
+<line x1="98.0" y1="250.0" x2="112.0" y2="272.0" stroke="#6b6558" stroke-width="1.2" marker-end="url(#ar-1)"/>
+<rect x="82.0" y="272.0" width="826.0" height="70.0" rx="8" fill="#fbeaec" stroke="#a51d2d" stroke-width="1.2"/>
+<text x="100.0" y="302.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#a51d2d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">9 Dec 1946</text>
+<text x="164.0" y="302.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.2" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The sitting</text>
+<text x="164.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">207 present at 11 a.m.; the League stays away.</text>
+<line x1="112.0" y1="342.0" x2="126.0" y2="364.0" stroke="#6b6558" stroke-width="1.2" marker-end="url(#ar-1)"/>
+<rect x="96.0" y="364.0" width="826.0" height="70.0" rx="8" fill="#f7f0dc" stroke="#8a6d1f" stroke-width="1.2"/>
+<text x="114.0" y="394.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">29 Aug 1947</text>
+<text x="178.0" y="394.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.2" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The Draft</text>
+<text x="178.0" y="416.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Seven members; published for comment in Feb 1948.</text>
+<line x1="126.0" y1="434.0" x2="140.0" y2="456.0" stroke="#6b6558" stroke-width="1.2" marker-end="url(#ar-1)"/>
+<rect x="110.0" y="456.0" width="826.0" height="70.0" rx="8" fill="#e6f2ec" stroke="#14684f" stroke-width="1.2"/>
+<text x="128.0" y="486.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#14684f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">26 Nov 1949</text>
+<text x="192.0" y="486.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.2" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The text</text>
+<text x="192.0" y="508.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Adopted, signed by 284; in force 26 January 1950.</text>
+<path d="M 40 80 L 96 556" fill="none" stroke="#d9d0bd" stroke-width="1.2" stroke-dasharray="5 5"/>
+<text x="36.0" y="572.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">earlier</text>
+<rect x="28" y="556" width="924" height="66" rx="7" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1"/>
+<rect x="28" y="556" width="4" height="66" fill="#8a6d1f"/>
+<text x="46.0" y="576.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT THIS SHOWS</text>
+<text x="46.0" y="598.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Read the rungs as a chain of authority, not a timetable. The body that began as a nominated and indirectly elected</text>
+<text x="46.0" y="616.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">house ended by conferring adult suffrage on the country, which is the answer to the first charge.</text></svg><figcaption><span class="fignum">Figure 1.1</span><b>How the Assembly came to exist, and what it left behind</b>. The last rung is the answer to the first charge. A body chosen by one adult in six wrote Article 326, which gave the vote to every adult.</figcaption></figure>
+
+<p>The ladder is the shape of the half. Law comes first, in the Cabinet Mission's plan; election
+comes second, in the summer of 1946; the sitting comes third, in December; the drafting comes
+fourth, and takes the longest; the vote and the signature come last, in November 1949.</p>
+
+<h2 id="s3a-1" data-num="3A.1" data-nav="The mandate and the arithmetic" data-group="Part A · The record"><span class="n">3A.1</span>The mandate: 389 seats, and why 299 was a different Assembly</h2>
+
+<p>The Assembly was not created by an Indian law. It was created by a paragraph in a British
+plan. The <b>Cabinet Mission</b> of 1946, three ministers sent by Attlee, proposed on
+<b>16 May 1946</b> a constitution making body of <b>389</b> members. British India was to send
+<b>296</b>, of whom 292 came from the eleven Governors' Provinces and four from the Chief
+Commissioners' Provinces of Delhi, Ajmer-Merwara, Coorg and British Baluchistan. The princely
+states were to send <b>93</b>, and those members were to be <b>nominated by the rulers</b>.
+Seats were allotted at roughly <b>one for every million people</b>.<sup>‡</sup></p>
+
+<p>Two features of that arithmetic decide everything that follows. The first is that the
+Assembly was <b>partly elected and partly nominated</b>. The second is that the election was
+<b>indirect</b>: the voters were the members of the provincial legislative assemblies, not the
+people, and they voted community by community, General, Muslim and Sikh, by proportional
+representation with a single transferable vote.<sup>‡</sup></p>
+
+<p>Elections to the 296 British Indian seats were held in <b>July and August 1946</b>. The
+Congress won <b>208</b>, the Muslim League <b>73</b>, and independents and small groups
+<b>15</b>. The 93 princely state seats were never filled, because the states stayed away. Then
+Partition cut the Assembly in half. The members from the areas that became Pakistan ceased to
+attend, and the House settled at <b>299</b>, of whom <b>229</b> came from the provinces and
+<b>70</b> from the states that acceded.<sup>‡</sup></p>
+
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 524" role="img" aria-label="Six bars share one baseline: the plan allotted 389 seats, British India was to send 296 and the princes 93, and the Assembly that adopted the text had 299 members, 229 from the provinces and 70 from the states."><defs><marker id="ar-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="524" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The seat arithmetic, 1946 to 1949</text><line x1="250.0" y1="74.0" x2="250.0" y2="386.0" stroke="#6b6558" stroke-width="1.4"/>
+<line x1="250.0" y1="386.0" x2="886.0" y2="386.0" stroke="#6b6558" stroke-width="1.4" marker-end="url(#ar-2)"/>
+<text x="236.0" y="112.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" text-anchor="end" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Allotted in 1946</text>
+<rect x="252.0" y="96.0" width="610.0" height="24.0" rx="4" fill="#3b3b98" stroke="#3b3b98" stroke-width="0"/>
+<text x="872.0" y="113.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#3b3b98" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">389</text>
+<text x="236.0" y="158.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" text-anchor="end" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">British India</text>
+<rect x="252.0" y="142.0" width="464.2" height="24.0" rx="4" fill="#c2410c" stroke="#c2410c" stroke-width="0"/>
+<text x="726.2" y="159.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#c2410c" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">296</text>
+<text x="236.0" y="204.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" text-anchor="end" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Princely states</text>
+<rect x="252.0" y="188.0" width="145.8" height="24.0" rx="4" fill="#8a6d1f" stroke="#8a6d1f" stroke-width="0"/>
+<text x="407.8" y="205.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">93</text>
+<text x="236.0" y="250.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" text-anchor="end" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">After Partition</text>
+<rect x="252.0" y="234.0" width="468.9" height="24.0" rx="4" fill="#14684f" stroke="#14684f" stroke-width="0"/>
+<text x="730.9" y="251.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#14684f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">299</text>
+<text x="236.0" y="296.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" text-anchor="end" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">From the provinces</text>
+<rect x="252.0" y="280.0" width="359.1" height="24.0" rx="4" fill="#3b3b98" stroke="#3b3b98" stroke-width="0"/>
+<text x="621.1" y="297.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#3b3b98" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">229</text>
+<text x="236.0" y="342.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" text-anchor="end" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">From the states</text>
+<rect x="252.0" y="326.0" width="109.8" height="24.0" rx="4" fill="#a51d2d" stroke="#a51d2d" stroke-width="0"/>
+<text x="371.8" y="343.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#a51d2d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">70</text>
+<text x="886.0" y="408.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#6b6558" text-anchor="end" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">seats</text>
+<text x="250.0" y="422.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">the 93 princely seats were never filled; Partition removed 90 members</text>
+<rect x="28" y="404" width="924" height="84" rx="7" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1"/>
+<rect x="28" y="404" width="4" height="84" fill="#8a6d1f"/>
+<text x="46.0" y="424.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT THIS SHOWS</text>
+<text x="46.0" y="446.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The two falls are different in kind. The 93 princely seats were never filled, because the states stayed out; the drop</text>
+<text x="46.0" y="464.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">from 389 to 299 is Partition, which removed the members from the areas that became Pakistan. A candidate who says "the</text>
+<text x="46.0" y="482.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Assembly had 389 members" is describing a house that never met.</text></svg><figcaption><span class="fignum">Figure 1.2</span><b>The Assembly shrank by ninety members before it wrote anything</b>. 389 planned, 296 elected, 93 nominated and never filled, 299 after Partition. The House that adopted the Constitution is not the House that was elected in 1946.</figcaption></figure>
+
+<p>This is the first place where the room and the country part company, and it is worth putting
+plainly. The Assembly that adopted the Constitution in November 1949 was <b>not the Assembly
+that was elected in 1946</b>. It was smaller by ninety members, it had lost the party that spoke
+for a quarter of the population, and it had gained, in exchange, the freedom to write a
+Constitution for a state that no longer had to hold together a Muslim-majority east and west.
+Every argument in 3B about what the Assembly was and was not runs through this one fact.</p>
+
+<h2 id="s3a-2" data-num="3A.2" data-nav="Who voted, and how a member was chosen" data-group="Part A · The record"><span class="n">3A.2</span>Who voted, and how a member was chosen</h2>
+
+<p>The chain from the people to the Assembly had two restricted links, and most accounts mention
+only one. The second link, the indirect election, is well known. The first, the franchise, is
+where the real restriction lay.</p>
+
+<p>Voting for the provincial assemblies in 1946 was governed by the franchise of the
+<b>Government of India Act 1935</b>. That franchise was property and tax and education based. It
+enfranchised about <b>30 million</b> people in the provincial elections of 1937, roughly
+<b>one sixth of the adult population</b>, and by 1946 the provincial rolls had grown to about
+<b>41 million</b>, which careful counts put between a fifth and a quarter of adults. For the
+central assembly the electorate was smaller still, about <b>one per cent of adults</b>.<sup>‡</sup></p>
+
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 322" role="img" aria-label="An arrow runs from about forty one million provincial voters to the provincial legislative assemblies and from them to the 296 elected members of the Constituent Assembly, with a note that the 93 princely state seats were nominated rather than elected."><defs><marker id="ar-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="322" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Two filters between the people and the Assembly</text><rect x="60.0" y="88.0" width="269.3" height="62.0" rx="8" fill="#fdf0e6" stroke="#c2410c" stroke-width="1.2"/>
+<text x="72.0" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">About 41 million voters, 1946</text>
+<line x1="329.3" y1="119.0" x2="351.3" y2="119.0" stroke="#6b6558" stroke-width="1.5" marker-end="url(#ar-3)"/>
+<rect x="355.3" y="88.0" width="269.3" height="62.0" rx="8" fill="#ececf7" stroke="#3b3b98" stroke-width="1.2"/>
+<text x="367.3" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Provincial legislators</text>
+<line x1="624.7" y1="119.0" x2="646.7" y2="119.0" stroke="#6b6558" stroke-width="1.5" marker-end="url(#ar-3)"/>
+<rect x="650.7" y="88.0" width="269.3" height="62.0" rx="8" fill="#e6f2ec" stroke="#14684f" stroke-width="1.2"/>
+<text x="662.7" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Constituent Assembly, 296 elected</text>
+<rect x="28" y="184" width="924" height="102" rx="7" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1"/>
+<rect x="28" y="184" width="4" height="102" fill="#8a6d1f"/>
+<text x="46.0" y="204.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT THIS SHOWS</text>
+<text x="46.0" y="226.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The textbooks usually describe the second filter, the indirect election, and stop there. The first filter is the one</text>
+<text x="46.0" y="244.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">that did the work: the franchise of 1935 was about one sixth of adults, so the provincial legislator himself answered</text>
+<text x="46.0" y="262.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">to a fraction of the population. Two restricted links, not one, and the communal roll made the second link communal as</text>
+<text x="46.0" y="280.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">well. Article 325 is the answer to both, written by the body that was elected that way.</text></svg><figcaption><span class="fignum">Figure 1.3</span><b>Who chose whom, in 1946</b>. A voter chose a provincial legislator, and the legislator chose a member of the Assembly. The Assembly was twice removed from the people, and communally chosen at the second step.</figcaption></figure>
+
+<p>Follow the figure from left to right and the arithmetic of the charge becomes visible. An
+elector chose a member of a provincial assembly. That member, with his colleagues, chose the
+members of the Constituent Assembly. A member of the Constituent Assembly therefore answered to
+a few hundred provincial legislators, and those legislators answered to a fraction of the adult
+population. <b>Two filters, not one.</b></p>
+
+<p>There is a further wrinkle that the textbooks usually skip. Because the election was
+community-wise, the provincial legislator did not vote for the Assembly as a citizen but as a
+member of his community's electoral college. The Assembly was therefore not only indirectly
+chosen but <b>communally chosen</b>, and the same communal principle it was elected on had to be
+dismantled by the Constitution it wrote. Article 325, one general electoral roll, is the answer
+to the method of the Assembly's own election.</p>
+
+<h2 id="s3a-3" data-num="3A.3" data-nav="Who sat in the room" data-group="Part A · The record"><span class="n">3A.3</span>Who sat in the room</h2>
+
+<p>On <b>9 December 1946, at eleven in the morning</b>, the Assembly met in the Constitution Hall
+in New Delhi. <b>207</b> members were present, and <b>nine of them were women</b>. The League's
+members were not there. The Assembly elected <b>Sachchidananda Sinha</b>, its oldest member, as
+temporary Chairman on what Indian accounts call the French practice, and two days later chose
+<b>Rajendra Prasad</b> as its permanent President, with <b>H. C. Mookherjee</b> and
+<b>V. T. Krishnamachari</b> as Vice Presidents. <b>B. N. Rau</b> was Constitutional
+Adviser.<sup>‡</sup></p>
+
+<p>Fifteen women served in the Assembly over its life. The list is worth knowing because it is
+asked: <b>Ammu Swaminathan, Annie Mascarene, Begum Aizaz Rasul, Dakshayani Velayudhan, Durgabai
+Deshmukh, Hansa Mehta, Kamla Chaudhri, Leela Roy, Malati Choudhury, Purnima Banerji, Rajkumari
+Amrit Kaur, Renuka Ray, Sarojini Naidu, Sucheta Kripalani</b> and <b>Vijayalakshmi
+Pandit</b>.<sup>‡</sup></p>
+
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 506" role="img" aria-label="A grid of 207 dots, one for each member present at the first sitting, with nine dots marked in crimson for the nine women; the League benches were empty."><defs><marker id="ar-4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="506" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The room on 9 December 1946, at eleven in the morning</text><circle cx="62.0" cy="108.0" r="6.4" fill="#a51d2d" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="99.0" cy="108.0" r="6.4" fill="#a51d2d" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="136.0" cy="108.0" r="6.4" fill="#a51d2d" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="173.0" cy="108.0" r="6.4" fill="#a51d2d" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="210.0" cy="108.0" r="6.4" fill="#a51d2d" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="247.0" cy="108.0" r="6.4" fill="#a51d2d" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="284.0" cy="108.0" r="6.4" fill="#a51d2d" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="321.0" cy="108.0" r="6.4" fill="#a51d2d" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="358.0" cy="108.0" r="6.4" fill="#a51d2d" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="395.0" cy="108.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="432.0" cy="108.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="469.0" cy="108.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="506.0" cy="108.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="543.0" cy="108.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="580.0" cy="108.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="617.0" cy="108.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="654.0" cy="108.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="691.0" cy="108.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="728.0" cy="108.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="765.0" cy="108.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="802.0" cy="108.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="839.0" cy="108.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="876.0" cy="108.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="62.0" cy="134.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="99.0" cy="134.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="136.0" cy="134.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="173.0" cy="134.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="210.0" cy="134.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="247.0" cy="134.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="284.0" cy="134.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="321.0" cy="134.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="358.0" cy="134.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="395.0" cy="134.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="432.0" cy="134.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="469.0" cy="134.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="506.0" cy="134.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="543.0" cy="134.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="580.0" cy="134.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="617.0" cy="134.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="654.0" cy="134.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="691.0" cy="134.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="728.0" cy="134.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="765.0" cy="134.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="802.0" cy="134.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="839.0" cy="134.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="876.0" cy="134.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="62.0" cy="160.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="99.0" cy="160.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="136.0" cy="160.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="173.0" cy="160.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="210.0" cy="160.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="247.0" cy="160.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="284.0" cy="160.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="321.0" cy="160.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="358.0" cy="160.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="395.0" cy="160.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="432.0" cy="160.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="469.0" cy="160.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="506.0" cy="160.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="543.0" cy="160.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="580.0" cy="160.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="617.0" cy="160.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="654.0" cy="160.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="691.0" cy="160.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="728.0" cy="160.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="765.0" cy="160.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="802.0" cy="160.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="839.0" cy="160.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="876.0" cy="160.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="62.0" cy="186.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="99.0" cy="186.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="136.0" cy="186.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="173.0" cy="186.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="210.0" cy="186.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="247.0" cy="186.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="284.0" cy="186.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="321.0" cy="186.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="358.0" cy="186.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="395.0" cy="186.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="432.0" cy="186.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="469.0" cy="186.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="506.0" cy="186.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="543.0" cy="186.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="580.0" cy="186.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="617.0" cy="186.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="654.0" cy="186.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="691.0" cy="186.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="728.0" cy="186.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="765.0" cy="186.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="802.0" cy="186.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="839.0" cy="186.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="876.0" cy="186.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="62.0" cy="212.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="99.0" cy="212.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="136.0" cy="212.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="173.0" cy="212.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="210.0" cy="212.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="247.0" cy="212.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="284.0" cy="212.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="321.0" cy="212.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="358.0" cy="212.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="395.0" cy="212.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="432.0" cy="212.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="469.0" cy="212.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="506.0" cy="212.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="543.0" cy="212.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="580.0" cy="212.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="617.0" cy="212.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="654.0" cy="212.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="691.0" cy="212.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="728.0" cy="212.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="765.0" cy="212.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="802.0" cy="212.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="839.0" cy="212.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="876.0" cy="212.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="62.0" cy="238.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="99.0" cy="238.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="136.0" cy="238.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="173.0" cy="238.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="210.0" cy="238.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="247.0" cy="238.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="284.0" cy="238.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="321.0" cy="238.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="358.0" cy="238.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="395.0" cy="238.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="432.0" cy="238.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="469.0" cy="238.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="506.0" cy="238.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="543.0" cy="238.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="580.0" cy="238.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="617.0" cy="238.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="654.0" cy="238.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="691.0" cy="238.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="728.0" cy="238.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="765.0" cy="238.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="802.0" cy="238.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="839.0" cy="238.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="876.0" cy="238.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="62.0" cy="264.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="99.0" cy="264.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="136.0" cy="264.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="173.0" cy="264.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="210.0" cy="264.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="247.0" cy="264.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="284.0" cy="264.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="321.0" cy="264.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="358.0" cy="264.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="395.0" cy="264.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="432.0" cy="264.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="469.0" cy="264.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="506.0" cy="264.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="543.0" cy="264.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="580.0" cy="264.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="617.0" cy="264.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="654.0" cy="264.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="691.0" cy="264.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="728.0" cy="264.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="765.0" cy="264.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="802.0" cy="264.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="839.0" cy="264.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="876.0" cy="264.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="62.0" cy="290.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="99.0" cy="290.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="136.0" cy="290.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="173.0" cy="290.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="210.0" cy="290.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="247.0" cy="290.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="284.0" cy="290.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="321.0" cy="290.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="358.0" cy="290.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="395.0" cy="290.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="432.0" cy="290.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="469.0" cy="290.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="506.0" cy="290.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="543.0" cy="290.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="580.0" cy="290.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="617.0" cy="290.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="654.0" cy="290.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="691.0" cy="290.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="728.0" cy="290.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="765.0" cy="290.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="802.0" cy="290.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="839.0" cy="290.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="876.0" cy="290.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="62.0" cy="316.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="99.0" cy="316.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="136.0" cy="316.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="173.0" cy="316.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="210.0" cy="316.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="247.0" cy="316.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="284.0" cy="316.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="321.0" cy="316.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="358.0" cy="316.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="395.0" cy="316.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="432.0" cy="316.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="469.0" cy="316.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="506.0" cy="316.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="543.0" cy="316.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="580.0" cy="316.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="617.0" cy="316.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="654.0" cy="316.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="691.0" cy="316.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="728.0" cy="316.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="765.0" cy="316.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="802.0" cy="316.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="839.0" cy="316.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<circle cx="876.0" cy="316.0" r="6.4" fill="#3b3b98" stroke="#fbf7ef" stroke-width="1.2"/>
+<line x1="62.0" y1="360.0" x2="190.0" y2="360.0" stroke="#a51d2d" stroke-width="1.6" marker-end="url(#ar-4)"/>
+<text x="200.0" y="364.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#a51d2d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">nine women, positions not recorded</text>
+<text x="62.0" y="390.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Each dot is one member present at 11 a.m. on 9 December 1946. 207 dots: 198 men, 9 women.</text>
+<rect x="28" y="386" width="924" height="84" rx="7" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1"/>
+<rect x="28" y="386" width="4" height="84" fill="#8a6d1f"/>
+<text x="46.0" y="406.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT THIS SHOWS</text>
+<text x="46.0" y="428.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">This is the only composition figure the record can carry honestly. The count of 207 and the count of 9 are both</text>
+<text x="46.0" y="446.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">sourced; the proportion of lawyers, landlords and teachers is not, and no such figure is drawn here. Where a figure</text>
+<text x="46.0" y="464.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">would need an estimate, the chapter states the counts it can defend instead.</text></svg><figcaption><span class="fignum">Figure 1.4</span><b>The room on the first day: 207 members, nine of them women</b>. Every dot is a member who signed the attendance register on 9 December 1946. Nine of the 207 were women, and fifteen women served in the Assembly in all.</figcaption></figure>
+
+<p>Every figure in the picture is from the record, and none of them is an estimate. What the
+picture cannot show is the thing the charge is really about: the <b>professions</b> of the
+members. No reliable aggregate exists, and this chapter will not invent one. What can be said is
+that lawyers were numerous enough to shape the drafting, that the Drafting Committee of seven
+was composed of lawyers and administrators, one of whom was also an economist, and that the House also contained landlords, trade
+unionists, doctors, journalists and teachers who had spent their lives in jail rather than in
+court. The composition of the House is therefore <b>mixed and documented in parts</b>, and a
+candidate who writes "mainly lawyers and landlords" is stating a plausible impression, not a
+measured fact. Say what is measured, and say the rest as an argument.</p>
+
+<h2 id="s3a-4" data-num="3A.4" data-nav="The committees" data-group="Part A · The record"><span class="n">3A.4</span>The committees, and the men who chaired them</h2>
+
+<p>The Assembly did its thinking in committees and its deciding in the House. Eight major
+committees carried the work, and the largest had subcommittees beneath it.</p>
+
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 632" role="img" aria-label="A root box for the Assembly branches into four chairmen, Nehru with three committees, Patel with two, Prasad with two and Ambedkar with the Drafting Committee, and each branch lists the committees under it."><defs><marker id="ar-5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="632" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Eight committees, four chairmen, one Drafting Committee</text><rect x="44.0" y="82.0" width="206.0" height="62.0" rx="8" fill="#ececf7" stroke="#3b3b98" stroke-width="1.4"/>
+<text x="58.0" y="107.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The Assembly</text>
+<line x1="250.0" y1="109.0" x2="284.0" y2="109.0" stroke="#3b3b98" stroke-width="1.5"/>
+<line x1="284.0" y1="109.0" x2="284.0" y2="432.0" stroke="#3b3b98" stroke-width="1.5"/>
+<line x1="284.0" y1="110.0" x2="310.0" y2="110.0" stroke="#14684f" stroke-width="1.4" marker-end="url(#ar-5)"/>
+<rect x="310.0" y="88.0" width="288.0" height="50.0" rx="7" fill="#e6f2ec" stroke="#14684f" stroke-width="1.1"/>
+<text x="324.0" y="112.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Nehru · three committees</text>
+<line x1="600.0" y1="112.0" x2="632.0" y2="132.0" stroke="#d9d0bd" stroke-width="1.1" marker-end="url(#ar-5)"/>
+<circle cx="636" cy="132" r="3" fill="#14684f"/>
+<text x="648.0" y="136.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Union Powers</text>
+<line x1="600.0" y1="112.0" x2="632.0" y2="158.0" stroke="#d9d0bd" stroke-width="1.1" marker-end="url(#ar-5)"/>
+<circle cx="636" cy="158" r="3" fill="#14684f"/>
+<text x="648.0" y="162.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Union Constitution</text>
+<line x1="600.0" y1="112.0" x2="632.0" y2="184.0" stroke="#d9d0bd" stroke-width="1.1" marker-end="url(#ar-5)"/>
+<circle cx="636" cy="184" r="3" fill="#14684f"/>
+<text x="648.0" y="188.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">States, negotiating with the princes</text>
+<line x1="284.0" y1="234.0" x2="310.0" y2="234.0" stroke="#c2410c" stroke-width="1.4" marker-end="url(#ar-5)"/>
+<rect x="310.0" y="212.0" width="288.0" height="50.0" rx="7" fill="#fdf0e6" stroke="#c2410c" stroke-width="1.1"/>
+<text x="324.0" y="236.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Patel · two</text>
+<line x1="600.0" y1="236.0" x2="632.0" y2="256.0" stroke="#d9d0bd" stroke-width="1.1" marker-end="url(#ar-5)"/>
+<circle cx="636" cy="256" r="3" fill="#c2410c"/>
+<text x="648.0" y="260.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Provincial Constitution</text>
+<line x1="600.0" y1="236.0" x2="632.0" y2="282.0" stroke="#d9d0bd" stroke-width="1.1" marker-end="url(#ar-5)"/>
+<circle cx="636" cy="282" r="3" fill="#c2410c"/>
+<text x="648.0" y="286.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Advisory: rights, minorities, tribal areas</text>
+<line x1="284.0" y1="332.0" x2="310.0" y2="332.0" stroke="#8a6d1f" stroke-width="1.4" marker-end="url(#ar-5)"/>
+<rect x="310.0" y="310.0" width="288.0" height="50.0" rx="7" fill="#f7f0dc" stroke="#8a6d1f" stroke-width="1.1"/>
+<text x="324.0" y="334.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Prasad · two</text>
+<line x1="600.0" y1="334.0" x2="632.0" y2="354.0" stroke="#d9d0bd" stroke-width="1.1" marker-end="url(#ar-5)"/>
+<circle cx="636" cy="354" r="3" fill="#8a6d1f"/>
+<text x="648.0" y="358.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Steering</text>
+<line x1="600.0" y1="334.0" x2="632.0" y2="380.0" stroke="#d9d0bd" stroke-width="1.1" marker-end="url(#ar-5)"/>
+<circle cx="636" cy="380" r="3" fill="#8a6d1f"/>
+<text x="648.0" y="384.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Rules of Procedure</text>
+<line x1="284.0" y1="430.0" x2="310.0" y2="430.0" stroke="#a51d2d" stroke-width="1.4" marker-end="url(#ar-5)"/>
+<rect x="310.0" y="408.0" width="288.0" height="50.0" rx="7" fill="#fbeaec" stroke="#a51d2d" stroke-width="1.1"/>
+<text x="324.0" y="432.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Ambedkar · one</text>
+<line x1="600.0" y1="432.0" x2="632.0" y2="452.0" stroke="#d9d0bd" stroke-width="1.1" marker-end="url(#ar-5)"/>
+<circle cx="636" cy="452" r="3" fill="#a51d2d"/>
+<text x="648.0" y="456.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Drafting, seven members from 29 August 1947</text>
+<rect x="28" y="494" width="924" height="102" rx="7" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1"/>
+<rect x="28" y="494" width="4" height="102" fill="#8a6d1f"/>
+<text x="46.0" y="514.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT THIS SHOWS</text>
+<text x="46.0" y="536.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The concentration is the point. Three of the four chairmen were the men who would have formed a government in any</text>
+<text x="46.0" y="554.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">case, and the fourth was the lawyer who had drafted the constitutional case for the depressed classes. The Assembly</text>
+<text x="46.0" y="572.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">did not distribute work by seniority; it distributed it by who could carry a majority. The rights and the federation</text>
+<text x="46.0" y="590.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">came from the two men with the largest political followings, which is what a working constitution needs.</text></svg><figcaption><span class="fignum">Figure 1.5</span><b>Who chaired what, and why it mattered</b>. Nehru took the federation, Patel the rights and the provinces, Prasad the procedure, Ambedkar the Draft. The Drafting Committee had seven members and lost two of them to resignation and death.</figcaption></figure>
+
+<p>Three committee facts are examined again and again. The <b>Drafting Committee</b> was
+appointed on <b>29 August 1947</b> and had <b>seven</b> members, chaired by Ambedkar, and two of
+the seven did not finish: <b>B. L. Mitter</b> resigned on grounds of health and was replaced by
+<b>N. Madhava Rau</b>, and <b>D. P. Khaitan</b> died in 1948 and was replaced by <b>T. T.
+Krishnamachari</b>. The <b>Union Powers</b>, <b>Union Constitution</b> and <b>States</b>
+committees were chaired by <b>Nehru</b>. The <b>Provincial Constitution</b> committee and the
+<b>Advisory Committee on Fundamental Rights, Minorities and Tribal and Excluded Areas</b> were
+chaired by <b>Patel</b>, with <b>Kripalani</b> chairing the Fundamental Rights subcommittee and
+<b>Mookherjee</b> the Minorities subcommittee.<sup>‡</sup></p>
+
+<p>Notice what the distribution of chairmanships does to the elite charge. The two men who
+chaired the committees that produced the <i>rights</i> and the <i>federation</i> were the two
+men who would have been in government in any case. The Assembly did not distribute its work by
+seniority; it distributed it by who could carry a majority. That is a political body's
+behaviour, not a seminar's.</p>
+
+<h2 id="s3a-5" data-num="3A.5" data-nav="Eleven sessions, 165 days" data-group="Part A · The record"><span class="n">3A.5</span>Eleven sessions, 165 days, and the number that is wrong in the books</h2>
+
+<p>Here the record and the textbooks part company, and the chapter follows the record. On
+<b>25 November 1949</b>, in the speech that closes the drafting, Ambedkar gave the account in his
+own words: two years, eleven months and seventeen days since the Assembly first met; eleven
+sessions; and "<b>these eleven sessions of the Constituent Assembly have consumed 165 days. Out
+of these, the Assembly spent 114 days for the consideration of the Draft
+Constitution</b>."<sup>‡</sup></p>
+
+<p>Most textbooks say <b>166 days</b>, and most say <b>eighteen days</b> rather than seventeen.
+One widely used archive gives 167 on one page and 166 on another. The safest line for a paper is
+the one the Chairman of the Drafting Committee gave on the floor of the House: <b>eleven
+sessions, 165 days, 114 of them on the Draft</b>. If a question offers 166 and 165, that is the
+kind of item that turns on which source the setter used, and an answer that says "165 by
+Ambedkar's own count, 166 in the textbooks" cannot be marked wrong.</p>
+
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 650" role="img" aria-label="A vertical spine of nine dated beats from the first sitting on 9 December 1946 through the Objectives Resolution, the Drafting Committee, the published draft and the second reading to the adoption of 26 November 1949 and the last sitting of 24 January 1950."><defs><marker id="ar-6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="650" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Eleven sessions, 165 days, and the dates that carry them</text><line x1="172.0" y1="68.0" x2="172.0" y2="504.0" stroke="#d9d0bd" stroke-width="1.6" marker-end="url(#ar-6)"/>
+<text x="58.0" y="92.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#a51d2d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1946</text>
+<circle cx="172" cy="86" r="7" fill="#a51d2d" stroke="#fbf7ef" stroke-width="2"/>
+<text x="198.0" y="92.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">9 December: first sitting, 207 present</text>
+<text x="58.0" y="150.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#14684f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1947</text>
+<circle cx="172" cy="144" r="7" fill="#14684f" stroke="#fbf7ef" stroke-width="2"/>
+<text x="198.0" y="150.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">22 January: the Objectives Resolution adopted</text>
+<text x="58.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1947</text>
+<circle cx="172" cy="202" r="7" fill="#8a6d1f" stroke="#fbf7ef" stroke-width="2"/>
+<text x="198.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">29 August: the Drafting Committee is appointed</text>
+<text x="58.0" y="266.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#3b3b98" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1948</text>
+<circle cx="172" cy="260" r="7" fill="#3b3b98" stroke="#fbf7ef" stroke-width="2"/>
+<text x="198.0" y="266.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">February: the draft is published for comment</text>
+<text x="58.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#c2410c" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1948</text>
+<circle cx="172" cy="318" r="7" fill="#c2410c" stroke="#fbf7ef" stroke-width="2"/>
+<text x="198.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">15 November: second reading begins</text>
+<text x="58.0" y="382.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1949</text>
+<circle cx="172" cy="376" r="7" fill="#8a6d1f" stroke="#fbf7ef" stroke-width="2"/>
+<text x="198.0" y="382.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">17 October: second reading ends, 114 days on the Draft</text>
+<text x="58.0" y="440.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#14684f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1949</text>
+<circle cx="172" cy="434" r="7" fill="#14684f" stroke="#fbf7ef" stroke-width="2"/>
+<text x="198.0" y="440.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">26 November: adopted, and signed by 284</text>
+<text x="58.0" y="498.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#a51d2d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1950</text>
+<circle cx="172" cy="492" r="7" fill="#a51d2d" stroke="#fbf7ef" stroke-width="2"/>
+<text x="198.0" y="498.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">24 January: last sitting. 26 January: in force</text>
+<rect x="28" y="530" width="924" height="84" rx="7" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1"/>
+<rect x="28" y="530" width="4" height="84" fill="#8a6d1f"/>
+<text x="46.0" y="550.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT THIS SHOWS</text>
+<text x="46.0" y="572.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Eleven sessions are compressed here into the nine beats that change something. The number to remember from the spine</text>
+<text x="46.0" y="590.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">is 114: that is how many of the 165 sitting days went on the Draft, clause by clause. The Assembly spent more than a</text>
+<text x="46.0" y="608.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">year deciding what it was for before it began deciding what it would say, which is the answer to the charge of haste.</text></svg><figcaption><span class="fignum">Figure 1.6</span><b>Eleven sessions, and the beat that matters</b>. The Spine runs 1946 to 1950. One hundred and fourteen of the 165 sitting days went on the Draft, and most of them were spent in the second reading.</figcaption></figure>
+
+<p>The eleven sessions divide into two halves, and the division is the one Ambedkar himself
+drew. The <b>first six</b> were spent on the Objectives Resolution and on the reports of the
+committees. The <b>seventh to the eleventh</b> were spent on the Draft Constitution. In other
+words, the Assembly spent more than a year deciding what it was for before it began deciding
+what it would say.</p>
+
+<h2 id="s3a-6" data-num="3A.6" data-nav="How a clause was made" data-group="Part A · The record"><span class="n">3A.6</span>How a clause was actually made</h2>
+
+<p>The speed charge is answered or not answered by this sequence, so it is worth having in the
+hand.</p>
+
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 322" role="img" aria-label="Five boxes run left to right from the appointment of the Drafting Committee on 29 August 1947 through the published draft of February 1948 and the first reading of November 1948 to the clause by clause second reading and the third reading of November 1949."><defs><marker id="ar-7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="322" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">How a clause became text</text><rect x="60.0" y="88.0" width="151.2" height="62.0" rx="8" fill="#f7f0dc" stroke="#8a6d1f" stroke-width="1.2"/>
+<text x="72.0" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Drafting</text>
+<text x="72.0" y="130.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Committee, 29 Aug</text>
+<text x="72.0" y="146.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1947</text>
+<line x1="211.2" y1="119.0" x2="233.2" y2="119.0" stroke="#6b6558" stroke-width="1.5" marker-end="url(#ar-7)"/>
+<rect x="237.2" y="88.0" width="151.2" height="62.0" rx="8" fill="#ececf7" stroke="#3b3b98" stroke-width="1.2"/>
+<text x="249.2" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Draft published,</text>
+<text x="249.2" y="130.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Feb 1948</text>
+<line x1="388.4" y1="119.0" x2="410.4" y2="119.0" stroke="#6b6558" stroke-width="1.5" marker-end="url(#ar-7)"/>
+<rect x="414.4" y="88.0" width="151.2" height="62.0" rx="8" fill="#fdf0e6" stroke="#c2410c" stroke-width="1.2"/>
+<text x="426.4" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">First reading, Nov</text>
+<text x="426.4" y="130.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1948</text>
+<line x1="565.6" y1="119.0" x2="587.6" y2="119.0" stroke="#6b6558" stroke-width="1.5" marker-end="url(#ar-7)"/>
+<rect x="591.6" y="88.0" width="151.2" height="62.0" rx="8" fill="#fbeaec" stroke="#a51d2d" stroke-width="1.2"/>
+<text x="603.6" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Second reading,</text>
+<text x="603.6" y="130.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">114 days</text>
+<line x1="742.8" y1="119.0" x2="764.8" y2="119.0" stroke="#6b6558" stroke-width="1.5" marker-end="url(#ar-7)"/>
+<rect x="768.8" y="88.0" width="151.2" height="62.0" rx="8" fill="#e6f2ec" stroke="#14684f" stroke-width="1.2"/>
+<text x="780.8" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Third reading, 14</text>
+<text x="780.8" y="130.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">to 26 Nov 1949</text>
+<rect x="28" y="184" width="924" height="102" rx="7" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1"/>
+<rect x="28" y="184" width="4" height="102" fill="#8a6d1f"/>
+<text x="46.0" y="204.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT THIS SHOWS</text>
+<text x="46.0" y="226.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The first reading allowed general discussion and no amendments; the second reading is where the Assembly actually</text>
+<text x="46.0" y="244.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">legislated, article by article, for 114 days; the third reading allowed only amendments that followed from what had</text>
+<text x="46.0" y="262.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">already been decided. A member who wanted to change the text had one window, and the window was open for eleven</text>
+<text x="46.0" y="280.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">months.</text></svg><figcaption><span class="fignum">Figure 1.7</span><b>The five stages every article passed through</b>. A draft published in February 1948, eleven months of clause by clause debate, and three weeks of third reading. That is what the 165 days bought.</figcaption></figure>
+
+<p>The <b>Objectives Resolution</b> was moved by Nehru on <b>13 December 1946</b> and adopted on
+<b>22 January 1947</b>. That is six weeks of debate on a statement of aims, before a single
+article existed. The <b>Drafting Committee</b> was appointed on <b>29 August 1947</b>, eight
+months after the Assembly first sat. Its draft was published in <b>February 1948</b> for public
+comment, and comment came in. The <b>first reading</b> ran in November 1948, as a general
+discussion on the draft as a whole with no amendments allowed. The <b>second reading</b> ran from
+<b>15 November 1948 to 17 October 1949</b>, clause by clause, and this is where the 114 days
+went. The <b>third reading</b> ran from <b>14 to 26 November 1949</b>, and the Constitution was
+adopted on <b>26 November 1949</b>, signed by <b>284</b> members, and brought into force on
+<b>26 January 1950</b>.<sup>‡</sup></p>
+
+<p>Set the two facts side by side. In calendar time the Assembly took under three years. In
+working time it sat 165 days, which is about five and a half months of ordinary office days, and
+it spent two thirds of them arguing one clause at a time. The charge of haste is, on this
+record, a charge about the calendar and not about the work.</p>
+
+<h2 id="s3a-7" data-num="3A.7" data-nav="Who was not in the room" data-group="Part A · The record"><span class="n">3A.7</span>Who was not in the room</h2>
+
+<p>The Muslim League's absence is the largest fact in the half and the easiest to state too
+quickly. The League had won <b>73</b> of the 78 Muslim seats in the elected half and had every
+reason to attend. It stayed away from the first sitting because it insisted on Pakistan, and its
+members left for good as Partition was executed. So the Constitution was written without the
+party that spoke for the largest minority, and it was written by a House that had to answer the
+question the League had posed.</p>
+
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 402" role="img" aria-label="A before and after panel: on the left, what the League presence would have required, separate electorates and communal rolls; on the right, what the text says, one general electoral roll, reserved seats and the minority protections of Articles 25 to 30."><defs><marker id="ar-8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="402" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">What the empty benches foreclosed, and what the text says instead</text><rect x="40.0" y="74.0" width="360.0" height="180.0" rx="8" fill="white" stroke="#8a6d1f" stroke-width="1.3"/>
+<text x="56.0" y="98.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">If the League had sat</text>
+<circle cx="62" cy="120" r="4" fill="#a51d2d"/>
+<text x="76.0" y="124.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">separate electorates kept</text>
+<circle cx="62" cy="160" r="4" fill="#a51d2d"/>
+<text x="76.0" y="164.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">communal rolls in the text</text>
+<circle cx="62" cy="200" r="4" fill="#8a6d1f"/>
+<text x="76.0" y="204.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">the Union put to a bargain</text>
+<rect x="580.0" y="74.0" width="360.0" height="180.0" rx="8" fill="white" stroke="#14684f" stroke-width="1.3"/>
+<text x="596.0" y="98.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#14684f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">What the text actually says</text>
+<circle cx="602.0" cy="120" r="4" fill="#14684f"/>
+<text x="616.0" y="124.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Article 325: one general roll</text>
+<circle cx="602.0" cy="160" r="4" fill="#14684f"/>
+<text x="616.0" y="164.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">reserved seats, not separate</text>
+<circle cx="602.0" cy="200" r="4" fill="#14684f"/>
+<text x="616.0" y="204.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Articles 25 to 30 protect</text>
+<text x="490.0" y="111.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#14684f" text-anchor="middle" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1949</text>
+<text x="490.0" y="93.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#14684f" text-anchor="middle" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Article 325</text>
+<line x1="406.0" y1="141.0" x2="574.0" y2="141.0" stroke="#6b6558" stroke-width="1.6" marker-end="url(#ar-8)"/>
+<rect x="28" y="264" width="924" height="102" rx="7" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1"/>
+<rect x="28" y="264" width="4" height="102" fill="#8a6d1f"/>
+<text x="46.0" y="284.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT THIS SHOWS</text>
+<text x="46.0" y="306.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The absence is a fact and the consequence runs against the intuition. The League had made separate electorates its</text>
+<text x="46.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">condition, and a House containing the League could not have written Article 325. It does not follow that the exclusion</text>
+<text x="46.0" y="342.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">was acceptable; it follows that the text is less communal than the politics that produced it, and that its authority</text>
+<text x="46.0" y="360.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">among those who lost the partition argument was never settled by the text itself.</text></svg><figcaption><span class="fignum">Figure 1.8</span><b>What the empty benches changed</b>. Separate electorates were the League position and its price. Without the League, the Assembly wrote one general roll, and the Constitution became less communal and less legitimate in the same move.</figcaption></figure>
+
+<p>The consequence runs against the intuition. With the League in the room, the constitutional
+settlement would have had to accommodate <b>separate electorates</b>, because that was the
+League's settled position and its price for participation. Without the League, the Assembly could
+do what the Congress had always said it wanted: <b>one general electoral roll</b>, in Article
+325, with reserved seats for the Scheduled Castes and Tribes instead of separate electorates.
+The absence made the Constitution <b>less communal in its machinery</b>, not more.</p>
+
+<p>That is not a justification for exclusion, and the chapter does not offer one. It is an
+explanation of a result, and it carries an uncomfortable corollary that a good answer should
+state: the secular settlement of 1950 was written by the winners of the partition argument, and
+its authority among those who lost that argument was never settled by the text. Everything in
+the current affairs of this chapter, from the word "secular" in the Preamble to the politics of
+1976, runs back to this room and this absence.</p>
+
+<h2 id="s3a-8" data-num="3A.8" data-nav="The card" data-group="Part A · The record"><span class="n">3A.8</span>The card</h2>
+
+<div class="box card" data-card="s3a-8"><span class="tag">The card · The Assembly, 1946 to 1950</span>
+<p><b>Why it existed.</b> The Cabinet Mission needed a body that could write a constitution
+without the British dictating its content. It got a partly elected, partly nominated House whose
+election was indirect and whose election was communal.</p>
+<p><b>What it was.</b> 389 seats in 1946, 296 elected and 93 nominated; 299 after Partition, 229
+and 70. Congress 208, League 73, others 15. 207 members present on 9 December 1946, nine of them
+women. Fifteen women in all.</p>
+<p><b>The arithmetic.</b> About 30 million voters in 1937, one in six adults; about 41 million by
+1946; one per cent of adults for the central assembly. Two filters between the people and the
+Assembly.</p>
+<p><b>Who ran it.</b> Sinha temporary, Prasad permanent from 11 December 1946, Mookherjee and
+Krishnamachari Vice Presidents, Rau as adviser, Ambedkar over the Drafting Committee of seven.</p>
+<p><b>What it cost in time.</b> Eleven sessions, 165 days, 114 of them on the Draft, two years
+eleven months and seventeen days. Adopted 26 November 1949, in force 26 January 1950.</p>
+<p><b>For the paper.</b> 389 and 299; 296 and 93; 208, 73, 15; 207 and nine; 165 and 114; 284
+signatures. Six numbers, and every one of them is asked.</p>
+<p class="hi"><b>हिंदी में</b> · संविधान सभा · अप्रत्यक्ष निर्वाचन · सीमित मताधिकार · प्रतिनिधित्व का अनुपात · प्रारूप समिति · उद्देश्य प्रस्ताव</p>
+</div>
+</div></div></div>
+<nav class="booknav"><a href="02-making-of-constitution.html">← Ch. 2</a><span class="sep">·</span><a href="index.html">Contents</a><span class="sep">·</span><a href="03b-the-charges.html">Ch. 3B →</a></nav>
+</body>
+</html>

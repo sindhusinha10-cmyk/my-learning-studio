@@ -54,9 +54,15 @@ CHAPTERS = [
     ('02', 'making-of-constitution', 'Making of the Constitution, 1946–50', 'M1',
      'The Constituent Assembly: how it was designed, what it did, and the eleven sessions that wrote the text.',
      ['constituent assembly', 'drafting committee'], 40),
-    ('03', 'elite-document', '“An Elite Document”?', 'M1',
-     'Six charges against the Constituent Assembly, six counters, and the verdict that survives both.',
-     ['debate', 'Austin', 'Ambedkar'], 26),
+    ('03a', 'the-assembly', 'The Assembly · Who Was in the Room', 'M1',
+     'The mandate, the franchise, the committees, the sittings and the divisions: the evidence file for the six charges.',
+     ['constituent assembly', 'franchise', 'committees'], 30),
+    ('03b', 'the-charges', '“An Elite Document”? · The Six Charges', 'M1',
+     'Not elected, one party, lawyers, hurried, the League absent, no social revolution: six charges at their strongest, and the verdict.',
+     ['debate', 'Austin', 'defeated amendments'], 34),
+    ('03c', 'the-legacy', 'The Legacy, the Exam and the Present', 'M1',
+     'What later generations did with the text, a model Mains answer, ten prelims items, Madhya Pradesh, and the two current affairs windows.',
+     ['Mains', 'current affairs', 'Madhya Pradesh'], 28),
     ('04', 'mains-answer', 'Mains Answer Lab', 'M1',
      'Question decode, word budgets, a 249-word model answer, a Hindi version and the quote bank.',
      ['15 marks', 'answer writing'], 22),
@@ -339,7 +345,10 @@ def build(check=False):
         # Chapter 01 has one source of truth: the book chapter. The site page is
         # the same text in the site's shell, so the two can never drift apart.
         BOOK_SRC = {'historical-background': '01a-historical-background.html',
-                    'crown-rule': '01b-crown-rule.html'}.get(slug, '')
+                    'crown-rule': '01b-crown-rule.html',
+                    'the-assembly': '03a-the-assembly.html',
+                    'the-charges': '03b-the-charges.html',
+                    'the-legacy': '03c-the-legacy.html'}.get(slug, '')
         if BOOK_SRC:
             BOOK_SRC = os.path.join(ROOT, 'book', 'src', BOOK_SRC)
         if BOOK_SRC and os.path.exists(BOOK_SRC):
