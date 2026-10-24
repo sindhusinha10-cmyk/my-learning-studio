@@ -22,6 +22,7 @@ Rules the renderer enforces, because five rounds of hand-drawn SVG broke them:
 """
 import math
 import os
+import re
 import sys
 
 INK = '#1b1f24'
@@ -131,7 +132,7 @@ def note_band(y, note, w=W):
     return '\n'.join(out), band_h + 22
 
 
-def frame(h, body, title, aria, w=W, note=''):
+def frame(h, body, title, aria, w=W, note='', plate=False):
     band, extra = note_band(h - 26 if note else 0, note, w)
     if extra:
         # the band sits below the drawing; the canvas grows to hold it
@@ -140,8 +141,9 @@ def frame(h, body, title, aria, w=W, note=''):
     # The layout's own name labels the drawing, so a checker can count distinct
     # figure kinds without guessing from the geometry.
     kind = sys._getframe(1).f_code.co_name
-    plate = ' data-kind="plate"' if kind in ('storyboard',) else ''
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w:.0f} {h:.0f}"' + plate + ' '
+    is_plate = plate or kind in ('storyboard',)
+    plate_attr = ' data-kind="plate"' if is_plate else ''
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w:.0f} {h:.0f}"' + plate_attr + ' '
             # No width/height attributes: the layout must size itself from the
             # viewBox. The inline style keeps the drawing full width even when the
             # page's stylesheet has not loaded, which is how these pages are
@@ -542,9 +544,65 @@ GLYPHS = {
     'temple': [('p', 'M12 3 L21 9 L3 9 Z'), ('l', 6, 9, 6, 19), ('l', 12, 9, 12, 19),
                ('l', 18, 9, 18, 19), ('l', 3, 20, 21, 20)],
     'ballot': [('r', 4, 9, 12, 11, 2), ('l', 7, 13, 16, 13), ('p', 'M13 6 L18 2 L21 5 L16 9')],
-    'handshake': [('p', 'M3 12 L8 7 L12 11 L16 7 L21 12'), ('p', 'M8 7 L8 14 L12 18 L16 14 L16 7')],
+    'handshake': [('l', 2, 8, 9, 12), ('l', 22, 8, 15, 12),
+                  ('r', 8, 10, 8, 6, 3), ('l', 11, 16, 9, 19), ('l', 13, 16, 15, 19)],
     'people': [('c', 8, 8, 3.2), ('p', 'M2.5 20 C2.5 15 5 13 8 13 C11 13 13.5 15 13.5 20'),
                ('c', 17, 9, 2.6), ('p', 'M14 20 C14 16 15.5 14.2 17.5 14.2 C20 14.2 21.5 16 21.5 20')],
+    'crowd': [('c', 12, 6.5, 2.6), ('c', 5.5, 9, 2.2), ('c', 18.5, 9, 2.2),
+              ('p', 'M6 20 C6 15 8.5 13 12 13 C15.5 13 18 15 18 20'),
+              ('p', 'M1 20 C1 16 3 14.2 5.5 14.2'), ('p', 'M23 20 C23 16 21 14.2 18.5 14.2')],
+    'masjid': [('p', 'M5 20 L5 12 C5 6.5 19 6.5 19 12 L19 20 Z'), ('l', 2, 20, 22, 20),
+               ('l', 12, 6, 12, 3), ('l', 3, 20, 3, 11), ('l', 21, 20, 21, 11),
+               ('p', 'M7 20 L7 15 C7 12 17 12 17 15 L17 20')],
+    'church': [('p', 'M7 20 L7 9 L12 4 L17 9 L17 20'), ('l', 12, 4, 12, 0.5),
+               ('l', 10, 2.5, 14, 2.5), ('l', 2, 20, 22, 20), ('l', 10, 20, 10, 14),
+               ('l', 14, 20, 14, 14)],
+    'cannon': [('l', 5, 15, 19, 7), ('l', 17, 4, 21, 8), ('c', 9, 17.5, 3.6),
+               ('l', 2, 20.5, 15, 20.5), ('l', 15, 20.5, 21, 15)],
+    'musket': [('p', 'M2 21 L8 15'), ('l', 8, 15, 20, 4), ('l', 6, 17, 5, 14),
+               ('l', 12, 11, 15, 14)],
+    'palace': [('p', 'M4 20 L4 11 C4 5.5 20 5.5 20 11 L20 20 Z'), ('l', 1.5, 20, 22.5, 20),
+               ('l', 12, 5.5, 12, 2.5), ('p', 'M8 20 L8 16 C8 13 16 13 16 16 L16 20')],
+    'parliament': [('p', 'M2.5 8.5 L12 3.5 L21.5 8.5 Z'), ('l', 4, 9, 4, 18),
+                   ('l', 9, 9, 9, 18), ('l', 15, 9, 15, 18), ('l', 20, 9, 20, 18),
+                   ('l', 1.5, 19.5, 22.5, 19.5)],
+    'gavel': [('p', 'M5 19 L11 13'), ('l', 9, 8, 16, 15), ('l', 13, 5, 19, 11),
+              ('l', 2.5, 21.5, 8.5, 21.5)],
+    'prison': [('r', 4, 3, 16, 18, 1.5), ('l', 9, 3, 9, 21), ('l', 12, 3, 12, 21),
+               ('l', 15, 3, 15, 21)],
+    'quill': [('p', 'M3 21 C9 17 15 11 21 3 C13 4 7 10 3 21 Z'), ('l', 7, 16, 13, 10)],
+    'seal': [('c', 12, 10, 7), ('p', 'M9 16 L7.5 22 L12 19.5 L16.5 22 L15 16')],
+    'stamp': [('r', 5, 12, 14, 8, 1.5), ('l', 8, 12, 10, 6), ('l', 16, 12, 14, 6),
+              ('l', 9.5, 6, 14.5, 6)],
+    'telegraph': [('l', 8, 21, 8, 4), ('l', 4, 7, 12, 7),
+                  ('p', 'M14 6 C17 8 17 12 14 14'), ('p', 'M16 3.5 C21 7 21 15 16 18.5')],
+    'railway': [('l', 4, 3, 10, 21), ('l', 20, 3, 14, 21), ('l', 5, 18, 19, 18),
+                ('l', 6, 13, 18, 13), ('l', 7.5, 8, 16.5, 8)],
+    'press': [('r', 3, 13, 18, 8, 1.5), ('l', 12, 13, 12, 7), ('l', 5, 7, 19, 7),
+              ('c', 12, 4, 1.8)],
+    'school': [('p', 'M3 20 L3 10 L12 3.5 L21 10 L21 20 Z'), ('l', 1.5, 20, 22.5, 20),
+               ('r', 10, 14, 4, 6, 0.6), ('l', 7, 12, 12, 12)],
+    'famine': [('p', 'M3 13 L21 13 C21 19 3 19 3 13 Z'), ('l', 6, 21, 18, 21),
+               ('p', 'M8 9 C9 6 11 6 12 9'), ('p', 'M15 9 C16 6 18 6 19 9')],
+    'plough': [('l', 3, 9, 21, 9), ('l', 3, 14, 21, 14), ('l', 3, 19, 21, 19),
+               ('l', 12, 9, 12, 3), ('l', 9, 3, 15, 3)],
+    'loom': [('r', 4, 6, 16, 13, 1), ('l', 8, 6, 8, 19), ('l', 12, 6, 12, 19),
+             ('l', 16, 6, 16, 19), ('l', 2, 3, 22, 3)],
+    'anchor': [('l', 12, 3, 12, 20), ('p', 'M5 14 C5 20.5 19 20.5 19 14'),
+               ('l', 8, 7, 16, 7), ('c', 12, 3, 1.6)],
+    'clock': [('c', 12, 12, 9), ('l', 12, 5, 12, 12), ('l', 12, 12, 17, 14)],
+    'briefcase': [('r', 2.5, 7, 19, 13, 2), ('l', 9, 7, 9, 4), ('l', 15, 7, 15, 4),
+                  ('l', 9, 4, 15, 4), ('l', 2.5, 13, 21.5, 13)],
+    'document': [('p', 'M6 3 L15 3 L19 7 L19 21 L6 21 Z'), ('p', 'M15 3 L15 7 L19 7'),
+                 ('l', 9, 11, 16, 11), ('l', 9, 15, 16, 15)],
+    'treaty': [('r', 3, 5, 11, 15, 1), ('r', 10, 4, 11, 15, 1), ('c', 16, 17, 2.6),
+               ('l', 6, 10, 10, 10), ('l', 6, 14, 10, 14)],
+    'fist': [('p', 'M8 20 L8 10 C8 8 11 8 11 10 L11 6 C11 4 14 4 14 6 L14 10'),
+             ('l', 8, 20, 17, 20), ('l', 17, 20, 17, 13)],
+    'lamp': [('p', 'M4 12 C4 7 20 7 20 12 C16 9 8 9 4 12 Z'), ('l', 12, 4, 12, 8),
+             ('l', 9, 20, 15, 20), ('l', 12, 12, 12, 20)],
+    'vote': [('r', 3, 8, 13, 12, 1.5), ('l', 6, 12, 13, 12), ('l', 13, 8, 18, 3),
+             ('l', 20, 5, 22, 7)],
 }
 
 
@@ -574,25 +632,72 @@ def icon(glyph, x, y, s, color, tint=None):
                        f'width="{rw * kk:.2f}" height="{rh * kk:.2f}" rx="{rr * kk:.2f}" '
                        f'fill="none" stroke="{color}" stroke-width="{sw:.2f}"/>')
         elif kind == 'p':
-            d = item[1]
-            pts = []
-            for token in d.replace('M', ' M ').replace('L', ' L ').replace('C', ' C ').split():
-                if token in 'MLCZ':
-                    pts.append(token)
+            # Path data is written in the 24 by 24 grid, with numbers separated by
+            # spaces or commas. Walk the token stream and scale every coordinate
+            # pair; a naive substitution here silently collapses a curve to the
+            # origin, which is how a crown once came out as a dash.
+            tokens = re.findall(r'[A-Za-z]|-?\d*\.?\d+', item[1])
+            pending, out_tokens = [], []
+
+            def flush():
+                for i in range(0, len(pending) - 1, 2):
+                    out_tokens.append(f'{ox + pending[i] * kk:.2f}')
+                    out_tokens.append(f'{oy + pending[i + 1] * kk:.2f}')
+                pending.clear()
+
+            for tok in tokens:
+                if tok.isalpha():
+                    flush()
+                    out_tokens.append(tok)
                 else:
-                    try:
-                        px, py = token.split(',')
-                        pts.append(f'{ox + float(px) * kk:.2f},{oy + float(py) * kk:.2f}')
-                    except ValueError:
-                        pts.append(token)
-            out.append(f'<path d="{" ".join(pts)}" fill="none" stroke="{color}" '
+                    pending.append(float(tok))
+            flush()
+            out.append(f'<path d="{" ".join(out_tokens)}" fill="none" stroke="{color}" '
                        f'stroke-width="{sw:.2f}" stroke-linejoin="round" '
                        f'stroke-linecap="round"/>')
     return '\n'.join(out)
 
 
+# ---------------------------------------------------------------- hand drawn
+def rough(x1, y1, x2, y2, color=None, sw=1.4, jitter=2.2, seed=0):
+    """A line drawn twice, off true, the way a pen leaves a line on paper.
+
+    Answer diagrams in an examination are drawn by hand, so a printed one that is
+    too straight teaches the wrong thing: the candidate has to be shown what a
+    sketch that scores looks like, and a sketch is never ruled.
+    """
+    color = color or MUTE
+    import random
+    rnd = random.Random(seed)
+    out = []
+    for k in range(2):
+        mx, my = (x1 + x2) / 2 + rnd.uniform(-jitter, jitter), (y1 + y2) / 2 + rnd.uniform(-jitter, jitter)
+        out.append(f'<path d="M{x1 + rnd.uniform(-jitter, jitter):.1f} {y1 + rnd.uniform(-jitter, jitter):.1f} '
+                   f'Q{mx:.1f} {my:.1f} {x2 + rnd.uniform(-jitter, jitter):.1f} '
+                   f'{y2 + rnd.uniform(-jitter, jitter):.1f}" fill="none" stroke="{color}" '
+                   f'stroke-width="{sw}" stroke-linecap="round" opacity="{0.85 if k else 0.55}"/>')
+    return '\n'.join(out)
+
+
+def rough_box(x, y, w, h, color=None, sw=1.4, seed=1):
+    color = color or MUTE
+    return '\n'.join([rough(x, y, x + w, y, color, sw, seed=seed),
+                      rough(x + w, y, x + w, y + h, color, sw, seed=seed + 1),
+                      rough(x + w, y + h, x, y + h, color, sw, seed=seed + 2),
+                      rough(x, y + h, x, y, color, sw, seed=seed + 3)])
+
+
+def rough_arrow(x1, y1, x2, y2, color=None, sw=1.6, seed=7):
+    color = color or INK
+    # a real triangle, so the drawing reads as an arrow to a reader and to a checker
+    head = (f'<polygon points="{x2:.1f},{y2:.1f} {x2 - 10:.1f},{y2 - 5.5:.1f} '
+            f'{x2 - 10:.1f},{y2 + 5.5:.1f}" fill="{color}" stroke="{color}" '
+            f'stroke-width="1"/>')
+    return rough(x1, y1, x2, y2, color, sw, seed=seed) + head
+
+
 # ---------------------------------------------------------------- the storyboard
-def storyboard(panels, title='', aria='', note='', chips=None, chips_head='THE NUMBERS'):
+def storyboard(panels, title='', aria='', note='', chips=None, chips_head='THE NUMBERS', cast=None):
     """A story of four or five beats, each beat drawn with its own glyph.
 
     panels = [(glyph, kicker, head, [line, ...], tone)] read downwards as a
@@ -600,7 +705,7 @@ def storyboard(panels, title='', aria='', note='', chips=None, chips_head='THE N
     followed. `chips` is an optional row of numbers, [(value, label)], for the
     figures a reader is expected to carry away.
     """
-    pad, tile, gap = 40.0, 54.0, 16.0
+    pad, tile = 40.0, 54.0
     tx = pad + tile + 22
     col_w = W - tx - pad - 26
     rows = []
@@ -613,11 +718,48 @@ def storyboard(panels, title='', aria='', note='', chips=None, chips_head='THE N
     chip_w = (W - 2 * pad - (len(chips) - 1) * 12) / len(chips) if chips else 0.0
     chip_lines = [wrap(lab, 11.0, chip_w - 26) for _v, lab in chips] if chips else []
     chip_h = 34 + max((len(c) for c in chip_lines), default=0) * 14 if chips else 0.0
-    y0 = 96.0
+    cast_rows, cast_h = [], 0.0
+    if cast:
+        cols_c = min(4, len(cast))
+        cw_c = (W - 2 * pad - (cols_c - 1) * 12) / cols_c
+        cards = []
+        for name, office, aim, tone in cast:
+            nm = wrap(name, 12.6, cw_c - 36, bold=True)
+            off = wrap(office, 11.0, cw_c - 36)
+            am = wrap(aim, 11.2, cw_c - 36)
+            hh = 12 + len(nm) * 16 + 6 + len(off) * 14 + 6 + len(am) * 15 + 10
+            cards.append((nm, off, am, tone or 'slate', hh))
+        cast_rows = [cards[i:i + cols_c] for i in range(0, len(cards), cols_c)]
+        cast_h = 24 + sum(max(c[4] for c in row) for row in cast_rows) + 10 * (len(cast_rows) - 1) + 14
+
+    y0 = 96.0 + cast_h
     total = y0 + sum(r[5] for r in rows) + 12 * (len(rows) - 1) + 24
     if chips:
         total += 10 + 20 + chip_h + 34
     body = []
+    if cast:
+        cols_c = min(4, len(cast))
+        cw_c = (W - 2 * pad - (cols_c - 1) * 12) / cols_c
+        body.append(text(pad, 100, 'WHO WAS IN IT, THE OFFICE EACH HELD, AND WHAT EACH WANTED', 11.2, MUTE, True))
+        yy = 110
+        for row in cast_rows:
+            rh = max(c[4] for c in row)
+            for j, (nm, off, am, tone, hh) in enumerate(row):
+                x = pad + j * (cw_c + 12)
+                body.append(rect(x, yy, cw_c, rh, 'white', RULE, 8, sw=1.0))
+                body.append(f'<rect x="{x}" y="{yy}" width="4" height="{rh}" fill="{C[tone]}"/>')
+                body.append(text(x + 14, yy + 20, nm[0] if nm else '', 12.6, INK, True))
+                ty = yy + 20
+                for k, ln in enumerate(nm):
+                    if k:
+                        body.append(text(x + 14, ty + k * 16, ln, 12.6, INK, True))
+                ty += (len(nm) - 1) * 16 + 18
+                for k, ln in enumerate(off):
+                    body.append(text(x + 14, ty + k * 14, ln, 11.0, C[tone], True))
+                ty += len(off) * 14 + 4
+                for k, ln in enumerate(am):
+                    body.append(text(x + 14, ty + k * 15, ln, 11.2, MUTE))
+            yy += rh + 10
     y = y0
     for i, (glyph, kicker, hl, ll, tone, h) in enumerate(rows):
         body.append(rect(pad, y, W - 2 * pad - 26, h, 'white', RULE, 10, sw=1.1))

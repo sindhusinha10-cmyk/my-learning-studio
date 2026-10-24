@@ -88,6 +88,8 @@ kind by choosing what question the reader must be able to answer.
 | 18 | Before and after | what existed on either side of this one instrument? | `switch` (new) | 1773 before and after |
 | 19 | Defect chain | what did this instrument settle, what hole did it leave, and what did the hole cause? | `chain` (new) | six Acts, six crises |
 | 20 | Meeting room | who was in the room, what did each want, and what would each not give? | `room` | Simla, 1 October 1906 |
+| 22 | Dossier | the same storyboard with its cast: who was in it, the office each held, and what each wanted | `storyboard` with `cast` | the revolt of 1857 |
+| 23 | Answer sketch | the diagram a candidate draws in the margin of a mains answer, drawn rough on purpose | `rough_box`, `rough_arrow` | 1935 gave, 1950 kept |
 | 21 | Storyboard | why it happened, what was done, on what terms, and what followed, each beat carrying its own glyph | `storyboard` (new) | the Treaty of Allahabad, 1765 |
 
 The courtroom is the most important of the three new ones, because this course is examined on
@@ -431,3 +433,15 @@ Take the figures of a chapter, in order, and tell its story. For chapter 19 that
 three lists, then the five instruments, then the money moving, then the share rising; for chapter
 26 it means seeing who could vote in 1952, then the House of 543, then the process, then the
 promises and the statute. That is the whole standard, and everything in this plan serves it.
+
+### The dossier rule, 26 October 2026
+
+The reader's objection was specific: a treaty or a movement was covered as a cause and an effect, with
+nobody in it. From this date every treaty, rising, statute or settlement that the chapter treats as an
+event carries a **dossier**, which is a storyboard with a cast. The cast gives, for each principal, the
+name, the office held and the thing that person wanted, because a Public Service examination asks who
+held what, not only what happened. The party that was absent is named as absent.
+
+Two further rules follow from the same objection. A chart carries the information that explains it, not
+only the shape of it. And a fact is stated once, in the place where it is argued, and referred to
+elsewhere by article or section number rather than restated.

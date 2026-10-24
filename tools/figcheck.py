@@ -44,10 +44,10 @@ def check(svg):
         bad.append('no arrow or decision shape')
     n_text = len(re.findall(r'<text\b', svg))
     # A figure shows a relation and must stay under 22 text nodes. A *plate* is
-    # the one deliberate exception: a narrative step with its cause, outcome and
-    # consequence written inside the drawing, which the reader asked for. It is
-    # marked data-kind="plate" at the root and is held to a looser ceiling.
-    ceiling = 60 if 'data-kind="plate"' in svg else 22
+    # the one deliberate exception: a storyboard or a room, with its cast, its
+    # cause, its outcome and its numbers written inside the drawing. It is marked
+    # data-kind="plate" at the root and is held to a looser ceiling.
+    ceiling = 90 if 'data-kind="plate"' in svg else 22
     if n_text > ceiling:
         bad.append(f'{n_text} text nodes (panel, not figure)')
     if 'role="img"' not in svg:

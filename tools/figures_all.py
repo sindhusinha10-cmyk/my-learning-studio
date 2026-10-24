@@ -5458,6 +5458,20 @@ def ch01_allahabad():
              'came in, while the officer answerable for order was paid a salary out of the '
              'money it had collected. The statutes from 1773 to 1858 are attempts to make '
              'somebody accountable for that gap.',
+        cast=[('Robert Clive', 'Governor of Bengal, the Company',
+               'A legal title to the revenue, and no bill for an army sent home',
+               'amber'),
+              ('Shah Alam II', 'Mughal emperor, the source of legality',
+               'Bengal restored to him, and an army to protect him from Awadh and the Marathas',
+               'indigo'),
+              ('Shuja ud Daula', 'Nawab of Awadh, the defeated ally',
+               'Awadh kept after Buxar, and the emperor kept out of it', 'gold'),
+              ('Najm ud Daula', 'Nawab of Bengal, a boy on the masnad',
+               'The throne, and the revenue that paid for it', 'green'),
+              ('Muhammad Reza Khan', 'deputy diwan, the man who collected',
+               'The collection in his own hands, and the Company behind him', 'slate'),
+              ('Balwant Singh', 'zamindar of Banaras, a Company client',
+               'His estate confirmed against the Nawab who had taxed it', 'crimson')],
         chips=[('12 Aug 1765', 'farman of the diwani'),
                ('26 lakh', 'a year to the emperor'),
                ('50 lakh', 'indemnity from Awadh'),
@@ -5470,3 +5484,203 @@ def ch01_allahabad():
 
 
 FIGS['ch01-allahabad'] = ch01_allahabad
+
+
+def ch01_1857_dossier():
+    """The revolt as a dossier: who led it and what each of them held, why it
+    spread, why it lost, and what the Crown did with the answer."""
+    svg, _ = F.storyboard(
+        [('cannon', 'WHY THE BENGAL ARMY ROSE',
+          'A sepoy army whose pay, pension and patrons had all been taken away',
+          ['The Bengal army was recruited largely from Awadh and the eastern districts, '
+           'from Brahmin and Rajput families whose standing came from service.',
+           'The annexation of Awadh in 1856 removed the court and the estates that many of '
+           'them served. Then came the General Service Enlistment Act, the order to serve '
+           'overseas, and the greased cartridge of January 1857.'],
+          'amber'),
+         ('telegraph', 'WHY IT DID NOT WIN',
+          'No command, no programme, and an enemy with the telegraph',
+          ['There was no single leader and no agreed aim beyond restoring the order that had '
+           'been taken away, so the risings of 1857 were many wars fought at once.',
+           'The telegraph and the railway let the British concentrate troops; the Punjab, '
+           'Sindh, Bombay and Madras armies stayed largely loyal, and Sikh, Gurkha and Pathan '
+           'regiments were used against the rebels.'],
+          'indigo'),
+         ('prison', 'HOW IT ENDED',
+          'Cities retaken, leaders killed or exiled, and a war that went on into 1859',
+          ['Delhi was retaken on 20 September 1857. Bahadur Shah Zafar was tried in 1858 and '
+           'sent to Rangoon, where he died in 1862.',
+           'Rani Lakshmibai died at Gwalior on 17 June 1858, Tantia Tope was hanged on 18 '
+           'April 1859, and the last bands were hunted down through 1859.'],
+          'crimson'),
+         ('parliament', 'WHAT THE CROWN DID WITH IT',
+          'Sovereignty moved to the Crown, and the government of India was not touched',
+          ['The Act for the Better Government of India, 2 August 1858, abolished the Company, '
+           'transferred its territories to the Crown and created the Secretary of State for '
+           'India in Council. Canning became the first Viceroy.',
+           'The Queen\u2019s Proclamation of 1 November 1858 promised no further annexation, '
+           'respect for treaties and religious neutrality. The army was reorganised with the '
+           'artillery kept in European hands, and recruitment shifted to the theory of martial '
+           'races.'],
+          'green')],
+        'The revolt of 1857: who rose, why it spread, why it lost, and what followed',
+        'A dossier of the revolt of 1857: the Bengal army and the annexations behind it, the '
+        'lack of command and the telegraph against it, the retaking of Delhi and the deaths of '
+        'its leaders, and the Act of 1858 with the Queen\u2019s Proclamation.',
+        cast=[('Bahadur Shah Zafar', 'Mughal emperor in Delhi',
+               'The throne of his ancestors, and the authority the sepoys gave him on 11 May',
+               'amber'),
+              ('Nana Saheb', 'adopted heir of the last Peshwa, Kanpur',
+               'The pension and the title that adoption was held not to earn him', 'indigo'),
+              ('Rani Lakshmibai', 'Rani of Jhansi',
+               'Jhansi, annexed in 1854 under the doctrine of lapse', 'crimson'),
+              ('Kunwar Singh', 'zamindar of Jagdishpur, Bihar',
+               'The estate and the standing the revenue settlements had taken from him',
+               'gold'),
+              ('Tantia Tope', 'commander under Nana Saheb',
+               'A war that could still be won in the field', 'slate'),
+              ('Lord Canning', 'Governor General, and the first Viceroy',
+               'Calcutta held, the revolt confined, and no reprisal he could not answer for',
+               'green')],
+        note='1857 is the hinge of the chapter because it changes the question. Until 1858 '
+             'Parliament asked how a company should be supervised; after 1858 it asked how a '
+             'Crown should govern. The answer it gave, that the machinery could stay exactly as '
+             'it was, is why the administrative half of the Constitution of 1950 is a Victorian '
+             'machine.',
+        chips=[('10 May 1857', 'Meerut rises'), ('20 Sep 1857', 'Delhi retaken'),
+               ('17 Jun 1858', 'Gwalior and Jhansi'), ('2 Aug 1858', 'Company abolished'),
+               ('1 Nov 1858', 'the Queen\u2019s Proclamation')])
+    return ('1857: who rose, why it lost, and what the Crown did', svg,
+            'The revolt of 1857 as a dossier with its six leaders and their offices, the reasons '
+            'it spread and failed, its suppression, and the Act of 1858 and the Queen\u2019s '
+            'Proclamation that followed.')
+
+
+FIGS['ch01-1857-dossier'] = ch01_1857_dossier
+
+
+def ch01_jallianwala():
+    """Jallianwala Bagh as a dossier: the statute behind it, the firing, the
+    inquiry, and what the memory did to the reforms."""
+    svg, _ = F.storyboard(
+        [('document', 'WHY IT HAPPENED',
+          'A statute that allowed detention without trial, and a city under order',
+          ['The Rowlatt Act passed the Imperial Legislative Council on 18 March 1919 over the '
+           'opposition of every Indian member: it allowed arrest and detention without trial.',
+           'Gandhi called a satyagraha and the country a hartal on 6 April. In Amritsar the '
+           'leaders Saifuddin Kitchlew and Satyapal were arrested on 10 April, the crowd that '
+           'protested was fired on, and General Dyer banned meetings and posted a proclamation '
+           'on 13 April.'],
+          'amber'),
+         ('crowd', 'WHAT HAPPENED, 13 APRIL 1919',
+          'A walled garden with one narrow way out, and fifty rifles at the mouth of it',
+          ['It was Baisakhi, and a crowd that the proclamation had not reached gathered in '
+           'Jallianwala Bagh, perhaps twenty thousand people, with one main entrance and no way '
+           'out at the back.',
+           'Dyer arrived with about fifty soldiers, blocked the entrance, and fired for some '
+           'ten minutes, about 1,650 rounds, until the ammunition was nearly gone, and left '
+           'without counting the dead.'],
+          'crimson'),
+         ('scale', 'WHAT THE INQUIRY FOUND',
+          'A government figure that was too low, and a general who was not prosecuted',
+          ['The official figure was 379 dead and over 1,200 wounded. The Hunter Committee put '
+           'the dead higher, and the Congress\u2019s own inquiry higher still.',
+           'The Committee found that Dyer had exceeded his authority; he was removed from his '
+           'command but never tried. The Commons censured him in July 1920 and the Lords voted '
+           'in his favour.'],
+          'gold'),
+         ('flag', 'WHAT FOLLOWED',
+          'Not a scandal that passed, but a movement that began',
+          ['Tagore renounced his knighthood on 30 May 1919. Gandhi returned his medals and '
+           'launched non cooperation in 1920, with the Punjab wrongs as its first count.',
+           'The Government of India Act 1919 came into force in 1921 and was discredited before '
+           'it began: a statute offering responsible government, applied by a government that '
+           'had just shot a crowd in a garden.'],
+          'green')],
+        'Jallianwala Bagh, 13 April 1919: the statute, the firing, the inquiry, the movement',
+        'A dossier of Jallianwala Bagh: the Rowlatt Act and the arrests that led to it, the '
+        'firing by Dyer in a walled garden with one exit, the Hunter Committee and the failure '
+        'to prosecute, and the non cooperation movement that followed.',
+        cast=[('General Reginald Dyer', 'Brigadier, commanding the Jalandhar brigade',
+               'The province quiet, and an example that would be remembered', 'crimson'),
+              ('Sir Michael O\u2019Dwyer', 'Lieutenant Governor of the Punjab',
+               'A province governed firmly, and the men who stirred it punished', 'amber'),
+              ('Mohandas Gandhi', 'leader of the Rowlatt satyagraha',
+               'A statute withdrawn, or at least not obeyed', 'indigo'),
+              ('Saifuddin Kitchlew and Satyapal', 'barrister and doctor, leaders in Amritsar',
+               'Their release, and a city left free to meet', 'green'),
+              ('Lord Hunter', 'chairman of the Disorders Inquiry Committee',
+               'A record of what happened, whatever it cost the government', 'slate')],
+        note='The figure has to do one thing that a paragraph cannot: put the statute, the order, '
+             'the garden and the inquiry in one frame, so that the reforms of 1919 and the firing '
+             'of 1919 are read as the same event. A government that legislates detention without '
+             'trial and then shoots a crowd that has not heard of its order has answered the '
+             'question the Montagu declaration asked, and answered it in the wrong direction.',
+        chips=[('18 Mar 1919', 'the Rowlatt Act'), ('13 Apr 1919', 'the firing'),
+               ('1,650', 'rounds fired'), ('379', 'dead, official'),
+               ('30 May 1919', 'Tagore renounces his knighthood')])
+    return ('Jallianwala Bagh: the statute, the firing, the inquiry, the movement', svg,
+            'Jallianwala Bagh as a dossier with its five principals and their offices, the '
+            'Rowlatt Act and the arrests behind the firing, the numbers fired and killed, the '
+            'Hunter Committee, and the non cooperation movement that followed.')
+
+
+FIGS['ch01-jallianwala'] = ch01_jallianwala
+
+
+def ch01_answerdiagram():
+    """A hand drawn answer diagram: what 1935 gave, what 1950 kept, what it added.
+
+    Drawn rough on purpose. An answer diagram in the examination is a pen sketch,
+    and a printed one that is too straight teaches the wrong thing.
+    """
+    pad = 40.0
+    lx, rx, bw, by, bh = pad, F.W - pad - 250, 250.0, 104.0, 210.0
+    h = 470.0
+    body = [F.text(pad, 84, 'A sketch that would earn its marks', 11.5, F.MUTE, True),
+            F.text(pad, 100, 'draw it in the margin before the first sentence', 11.2, F.MUTE)]
+
+    body.append(F.rough_box(lx, by, bw, bh, F.C['amber'], 1.3, seed=11))
+    body.append(F.text(lx + 16, by + 26, 'Government of India Act', 13.0, F.INK, True))
+    body.append(F.text(lx + 16, by + 44, '1935', 13.0, F.C['amber'], True))
+    for i, line in enumerate(['three lists', 'Governor and his', 'special powers',
+                              'Federal Court', 'Public Service', 'Commission', 'no bill of rights']):
+        body.append(F.text(lx + 16, by + 70 + i * 17, line, 11.4, F.INK))
+
+    body.append(F.rough_box(rx, by, bw, bh, F.C['indigo'], 1.3, seed=21))
+    body.append(F.text(rx + 16, by + 26, 'The Constitution', 13.0, F.INK, True))
+    body.append(F.text(rx + 16, by + 44, '1950', 13.0, F.C['indigo'], True))
+    for i, line in enumerate(['Seventh Schedule', 'Articles 155, 163', 'Supreme Court',
+                              'Articles 315 to 323', 'Preamble', 'Part III rights']):
+        body.append(F.text(rx + 16, by + 70 + i * 17, line, 11.4, F.INK))
+
+    ax1, ax2 = lx + bw + 10, rx - 10
+    body.append(F.rough_arrow(ax1, by + 52, ax2, by + 52, F.C['green'], 1.6, seed=31))
+    body.append(F.text(ax1 + 18, by + 42, 'the machinery, kept', 11.4, F.C['green'], True))
+    body.append(F.rough_arrow(ax2, by + 120, ax1, by + 120, F.C['crimson'], 1.6, seed=41))
+    body.append(F.text(ax1 + 18, by + 138, 'the purpose, replaced', 11.4, F.C['crimson'], True))
+
+    body.append(F.text(lx, by + bh + 34, 'Struck out:', 11.6, F.C['crimson'], True))
+    for i, line in enumerate(['communal electorates, Article 325',
+                              'the Viceroy\u2019s veto, Article 111',
+                              'residuary power with the Governor General']):
+        body.append(F.text(lx, by + bh + 54 + i * 17, '\u2022 ' + line, 11.4, F.INK))
+    body.append(F.text(rx, by + bh + 34, 'Added after 1947:', 11.6, F.C['indigo'], True))
+    for i, line in enumerate(['a preamble locating sovereignty in the people',
+                              'enforceable rights, and Article 32',
+                              'an indissoluble Union, Articles 1 to 4']):
+        body.append(F.text(rx, by + bh + 54 + i * 17, '\u2022 ' + line, 11.4, F.INK))
+
+    return ('The answer diagram: what 1935 gave and what 1950 did with it',
+            F.frame(h, '\n'.join(body), '', 'A hand drawn two column diagram for a mains answer: the '
+                    'Government of India Act 1935 on the left, the Constitution of 1950 on the right, '
+                    'an arrow marked the machinery kept and an arrow marked the purpose replaced, with '
+                    'the articles struck out and the articles added listed beneath.',
+                    note='Draw four boxes and two arrows before you write. The examiner reads the '
+                         'diagram first, and it disciplines the answer: machinery kept, purpose '
+                         'changed.',
+                    plate=True),
+            h)
+
+
+FIGS['ch01-answerdiagram'] = ch01_answerdiagram
