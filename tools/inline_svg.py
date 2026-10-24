@@ -161,12 +161,34 @@ def unique_ids(svg, n):
     return svg
 
 
+SIZING = 'display:block;width:100%;height:auto'
+
+
+def sized(svg):
+    """Make the drawing take the width of whatever contains it.
+
+    Rules and colours are only half of self-containment. An <svg> with a
+    viewBox and no width, opened without the site stylesheet, falls back to the
+    browser's default replaced size of 300 by 150 pixels: the drawing is there,
+    the words inside it are unreadable, and the page looks as though no figures
+    were generated. The layout rule belongs on the element, not in the sheet.
+    """
+    head, sep, rest = svg.partition('>')
+    if f'width:100%' in head.replace(' ', ''):
+        return svg
+    if 'style="' in head:
+        head = head.replace('style="', f'style="{SIZING};', 1)
+    else:
+        head = head + f' style="{SIZING}"'
+    return head + sep + rest
+
+
 def inline_all(html):
     counter = {'n': 0}
 
     def one(m):
         counter['n'] += 1
-        return unique_ids(inline_svg(m.group(0)), counter['n'])
+        return unique_ids(sized(inline_svg(m.group(0))), counter['n'])
     return SVG_BLOCK.sub(one, html)
 
 
