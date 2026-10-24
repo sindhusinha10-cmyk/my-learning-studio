@@ -4671,3 +4671,409 @@ FIGS.update({'ch01-ba1773': ch01_ba1773, 'ch01-ba1858': ch01_ba1858,
              'ch01-ba1919': ch01_ba1919, 'ch01-ba1947': ch01_ba1947,
              'ch01-chain': ch01_chain, 'ch01-room1906': ch01_room1906,
              'ch01-mp1857': ch01_mp1857})
+
+
+# ------------------------------------------------------------ chapter 19 figures
+def ch19_three():
+    svg, _ = F.stack([
+        ('Legislative, Articles 245 to 255',
+         'Three lists and five emergency doors: the Union decides which law prevails, and the '
+         'residuary power is its own', 'indigo'),
+        ('Administrative, Articles 256 to 263',
+         'Directions that can end in a takeover under Article 365, delegated functions, and the '
+         'All-India Services recruited at the Centre', 'amber'),
+        ('Financial, Articles 268 to 293',
+         'Thirteen Union taxes against eighteen state taxes, a divisible pool, and grants that '
+         'the Union may design and withhold', 'green'),
+        ('Judicial, not divided at all',
+         'One Supreme Court and one set of high courts, enforcing central and state law in the '
+         'same proceeding', 'crimson'),
+    ], 'Three ledgers, and the power that was never on the table',
+        'Four layers: the legislative, administrative and financial relations are divided between '
+        'the Union and the states, and the judicial power is not divided at all, which leaves one '
+        'court system applying both laws.',
+        note='The fourth layer is the one to remember in an answer. A federation that divides '
+             'courts has two final authorities; this one has a single judiciary appointed, '
+             'transferred and removable by the Union, which is a smaller problem than a conflict '
+             'of courts and a real problem for a state that wants its own law interpreted its own '
+             'way.')
+    return ('Three ledgers and an undivided judiciary', svg,
+            'The three divided powers stacked against the fourth, the judicial power, which the '
+            'Constitution did not divide.')
+
+
+def ch19_lists():
+    svg, _ = F.bars('Where the subjects sit, and how few of them are taxes',
+                    'entries',
+                    [('Union List', 98, 'indigo'),
+                     ('State List', 59, 'green'),
+                     ('Concurrent List', 52, 'amber'),
+                     ('Union tax entries', 13, 'crimson'),
+                     ('State tax entries', 18, 'gold'),
+                     ('Concurrent tax entries', 0, 'crimson')],
+                    caption='in 1950 the counts were 97, 66 and 47',
+                    aria='Six bars: 98 entries in the Union List, 59 in the State List, 52 in the '
+                         'Concurrent List, and then the tax entries, which are thirteen in the '
+                         'Union List, eighteen in the State List and none at all in the Concurrent '
+                         'List.',
+                    note='A federal division of subjects is not a federal division of money. The '
+                         'Concurrent List has no tax entry, which is why GST needed an amendment '
+                         'in 2016, and the Union taxes income while the states tax land, stamps '
+                         'and liquor.')
+    return ('The three lists, by entries and by taxes', svg,
+            'The lists by the number of entries, and the tax entries separated out, where the '
+            'imbalance begins.')
+
+
+def ch19_repugnancy():
+    svg, _ = F.tree(('Two laws on a concurrent subject, Article 254', 'indigo'), [
+        ('No conflict', ['both stand', 'the state law fills the space'], 'green'),
+        ('Conflict', ['the central law prevails', 'the state law is void to that extent'], 'crimson'),
+        ('Conflict, but the state law was reserved and assented',
+         ['it prevails in that state', 'Parliament may still override it later'], 'gold'),
+    ], 'Article 254: three ways two laws can meet',
+        'A fork with three outcomes: where the two laws do not conflict both stand, where they '
+        'conflict the central law prevails and the state law is void to that extent, and where the '
+        'state law was reserved and received the President\u2019s assent it prevails in that state '
+        'until Parliament legislates again.',
+        note='The assent branch is the one that costs marks, because it is half a rule. It saves the '
+             'state law in that state only, and only against the central law that already existed. '
+             'A candidate who says the assent makes the law permanently valid has lost the second '
+             'half.')
+    return ('Repugnancy, and the assent that only half saves a state law', svg,
+            'The three outcomes of Article 254, including the branch in which an assented state law '
+            'prevails within its own state.')
+
+
+def ch19_instruments():
+    svg, _ = F.demand([
+        ('Article 249', 'The Rajya Sabha resolves, by two thirds of members present and voting, '
+         'that it is necessary in the national interest.',
+         'Parliament may legislate on that state subject; the state legislature keeps its power '
+         'and the central law prevails in a conflict.',
+         'one year at a time', 'indigo'),
+        ('Article 250', 'A proclamation of national emergency is in operation.',
+         'Parliament may legislate on any state subject, and the state legislature is not '
+         'suspended.',
+         'lapses six months after', 'crimson'),
+        ('Article 252', 'Two or more state legislatures pass resolutions asking Parliament to '
+         'legislate for them.',
+         'Parliament legislates for those states, and only Parliament may amend or repeal the '
+         'law thereafter.',
+         'the state surrenders it', 'amber'),
+        ('Article 253', 'An international treaty or convention has to be implemented.',
+         'Parliament may legislate on any state subject to give effect to the agreement.',
+         'as long as the obligation', 'green'),
+        ('Article 356', 'The government of a state cannot be carried on under the Constitution.',
+         'Parliament may legislate for that state on any state subject, and the law survives the '
+         'proclamation.',
+         'survives the return', 'gold'),
+    ], 'Five doors into the state field, and who holds each key',
+        'Five rows, one for each article through which Parliament legislates on a state subject, '
+        'with what opens the door, what the door lets through, and how long it stays open.',
+        left_head='THE DOOR', right_head='WHAT IT OPENS',
+        note='Four of the five are confused with each other in every examination. Article 249 '
+             'keeps the state\u2019s power and Article 252 removes it; Article 250 ends six months '
+             'after the emergency and Article 356 outlives the proclamation; and Article 253 is '
+             'not a federal device at all, it is the consequence of India being one actor in '
+             'international law.',
+        footer='read down: the key changes, and so does the way the door closes')
+    return ('Five doors, four confusions', svg,
+            'The five articles through which Parliament legislates on a state subject, with the '
+            'key, the effect and the duration of each.')
+
+
+def ch19_command():
+    svg, _ = F.flow([
+        ('A duty under Article 256 or 257', 'indigo'),
+        ('The Union gives a direction', 'amber'),
+        ('Comply?', 'gold'),
+        ('Refusal engages Article 365', 'crimson'),
+        ('The ground for Article 356 exists', 'crimson'),
+    ], 'From an administrative direction to a constitutional takeover',
+        'Five stages: a state duty under Article 256 or 257, a Union direction, compliance or '
+        'refusal, a refusal engaging Article 365, and the ground for a proclamation under Article '
+        '356.',
+        decision_at=2,
+        note='This is the shortest route in the Constitution from administration to emergency. A '
+             'direction that is ignored is not a dead letter; it is a written ground for '
+             'replacing the government that ignored it.')
+    return ('The direction, and the door behind it', svg,
+            'How a direction under Article 256 or 257 becomes, through Article 365, a ground for '
+            'Article 356.')
+
+
+def ch19_money():
+    svg, _ = F.actors(
+        ('THE UNION', [('Thirteen tax entries', 'income, corporation, customs, excise', 'indigo'),
+                       ('Surcharge, Article 271', 'kept wholly, outside the pool', 'crimson'),
+                       ('Article 282 grants', 'discretionary and tied', 'amber')]),
+        ('THE STATES', [('41 per cent of the pool', 'divided by formula', 'gold'),
+                        ('Eighteen tax entries', 'land, stamps, liquor, vehicles', 'green'),
+                        ('Article 293 borrowing', 'only with the Union\u2019s consent', 'indigo')]),
+        [('the divisible pool and grants', 'gold'),
+         ('surcharge and cess: no share', 'crimson'),
+         ('borrowing needs consent', 'indigo', 'rtl')],
+        'Which way the money moves, and which way it does not',
+        'Two columns of revenue sources, the Union on the left and the states on the right, with '
+        'two arrows: the divisible pool moving to the states, and a cess or surcharge staying '
+        'with the Union.',
+        note='The first arrow is the textbook and the second is the argument. A cess or a '
+             'surcharge is a Union levy with no state share, so a Union that wants to spend '
+             'without sharing does not need to amend the Constitution; it needs to call the levy '
+             'a cess.')
+    return ('The money, in two arrows', svg,
+            'Union and state revenue sources, the divisible pool moving to the states, and the '
+            'cess that does not move at all.')
+
+
+def ch19_devolution():
+    svg, _ = F.bars('The vertical share, and the three times it changed',
+                    'per cent of the divisible pool',
+                    [('13th Commission, 2010 to 2015', 32, 'slate'),
+                     ('14th Commission, 2015 to 2020', 42, 'green'),
+                     ('15th Commission, 2021 to 2026', 41, 'amber'),
+                     ('16th Commission, 2026 to 2031', 41, 'indigo')],
+                    caption='the 16th Commission kept the 15th Commission\u2019s figure',
+                    aria='Four bars showing the states\u2019 share of the divisible pool rising from '
+                         '32 per cent under the 13th Commission to 42 under the 14th, then falling '
+                         'to 41 and staying at 41 under the 16th.',
+                    note='The jump from 32 to 42 is the 14th Commission acting on the '
+                         'recommendation of the 14th Finance Commission\u2019s terms of reference, '
+                         'and the fall from 42 to 41 is the 15th Commission deducting the share '
+                         'that the abolished Planning Commission used to channel. Since 2021 the '
+                         'number has not moved, which is why the argument has moved to what the '
+                         'pool contains.')
+    return ('The vertical share, 32 to 41 per cent', svg,
+            'The states\u2019 collective share of the divisible pool under the last four Finance '
+            'Commissions.')
+
+
+def ch19_criteria():
+    svg, _ = F.delta(
+        ('THE 15TH COMMISSION, 2021 to 2026', [
+            ('Income distance, 45 per cent', 'gold'),
+            ('Population of 2011, 15 per cent', 'gold'),
+            ('Demographic performance, 12.5 per cent', 'gold'),
+            ('Area, 15 per cent', 'gold'),
+            ('Forest and ecology, 10 per cent', 'gold'),
+            ('Tax and fiscal effort, 2.5 per cent', 'gold'),
+        ]),
+        ('THE 16TH COMMISSION, 2026 to 2031', [
+            ('Income distance, 42.5 per cent', 'green'),
+            ('Population of 2011, 17.5 per cent', 'green'),
+            ('Demographic performance, 10 per cent', 'green'),
+            ('Area, 10 per cent', 'green'),
+            ('Forest and ecology, 10 per cent, open forest counted', 'green'),
+            ('Contribution to GDP, 10 per cent, new; tax effort removed', 'green'),
+        ]),
+        ('the formula', 'the 16th', 'indigo'),
+        'Six weights, five of them changed',
+        'Two panels of criteria weights, the 15th Finance Commission on the left and the 16th on '
+        'the right, with the Commission itself between them: income distance falls, population '
+        'rises, area falls, tax effort is removed and contribution to GDP is added.',
+        note='Nothing in this figure is about the size of the pool. It is about how 41 per cent is '
+             'divided, and the change is a transfer from the poorest large states towards the '
+             'richest, because a criterion that rewards contribution to national output rewards '
+             'the states that already produce most. That is the whole of the political argument '
+             'about the 16th Commission in one picture.')
+    return ('The formula changed, and the pool did not', svg,
+            'The six criteria of the 15th Finance Commission against the six of the 16th, with tax '
+            'effort removed and contribution to GDP added.')
+
+
+def ch19_gst():
+    svg, _ = F.flow([
+        ('The Council recommends, by three quarters of the weighted votes', 'indigo'),
+        ('Parliament and each state legislature legislate, Article 246A', 'amber'),
+        ('The executive notifies rates, bound by the recommendation', 'gold'),
+        ('The taxpayer pays one tax on a supply, and the place of supply decides who keeps it', 'green'),
+    ], 'From a recommendation to a rate, and the judgment in between',
+        'A flow of four stages from the GST Council\u2019s weighted recommendation to the '
+        'legislatures legislating under Article 246A, the executive notifying rates, and the '
+        'taxpayer paying, with the place of supply deciding which state keeps the revenue.',
+        note='Mohit Minerals in 2022 is the reason the second box exists as a separate step. The '
+             'Council recommends; the legislatures legislate; the government, making rules under a '
+             'delegated power, is bound by the recommendation it received. Remove the second box '
+             'and the Council becomes a legislature, which is what the Union argued and the Court '
+             'refused.')
+    return ('The GST chain: council, legislature, notification, taxpayer', svg,
+            'The four stages from a Council recommendation to a rate paid on a supply, with the '
+            'legislature in the middle.')
+
+
+def ch19_bench_wb():
+    svg, _ = F.bench(
+        'Six judges, Chief Justice B. P. Sinha presiding, 1962',
+        'May Parliament acquire coal bearing land that is vested in a state government?',
+        [('The State of West Bengal', 'a federation of sovereign states cannot allow one unit to '
+                                     'take another unit\u2019s property', 'amber'),
+         ('The Union of India', 'entry 42 of the Concurrent List covers all property, and the '
+                                'Constitution does not make the states sovereign', 'crimson')],
+        'Parliament may acquire it. The states hold no sovereignty, Parliament may alter their '
+        'boundaries under Article 3, and acquisition extends to property vested in a state.',
+        'Subba Rao J.: the Constitution is federal, and a sovereign cannot acquire its own '
+        'property.',
+        'A case that told the states what the Constitution is',
+        'The bench above, the question at the bar, West Bengal and the Union arguing into it, the '
+        'majority holding below and the dissent under it, on the acquisition of coal bearing land '
+        'in 1962.',
+        note='Read the holding twice. The Court did not say that the states have no powers; it '
+             'said that their powers are not sovereignty, which is the difference between a '
+             'federation of states and a distribution of functions. Every later federal argument, '
+             'from Bommai to the Finance Commission, begins from that sentence.')
+    return ('West Bengal against the Union, 1962', svg,
+            'The 1962 bench, the question whether Parliament may acquire state property, the '
+            'majority holding that the states hold no sovereignty, and the dissent.')
+
+
+def ch19_bench_mohit():
+    svg, _ = F.bench(
+        'Three judges, Justice Chandrachud authoring, 19 May 2022',
+        'Do the recommendations of the GST Council bind Parliament and the state legislatures?',
+        [('The Union of India', 'the notification rests on the Council\u2019s recommendation, so '
+                                'the recommendation has the force of law', 'amber'),
+         ('Mohit Minerals', 'the Council is a forum under Article 279A, and a forum does not '
+                            'legislate', 'crimson')],
+        'They do not bind. Article 246A gives legislative power to Parliament and to each state '
+        'legislature independently, so the Council advises; the government is bound only when it '
+        'makes rules under a delegated power. The bench was unanimous.',
+        '',
+        'The case that made cooperative federalism a method and not a merger',
+        'The bench, the question whether a GST Council recommendation binds the legislatures, the '
+        'Union and the taxpayer arguing into it, and the unanimous holding that the Council '
+        'advises and the legislatures legislate.',
+        note='The judgment is also the clearest statement of what cooperative federalism is not. '
+             'It is not a transfer of legislative power to a joint body; it is a duty to consult '
+             'before using a power that remains each legislature\u2019s own. The 56th Council\u2019s '
+             'two slab reform of September 2025 was carried out exactly this way.')
+    return ('Mohit Minerals, 2022: a council that advises', svg,
+            'The 2022 bench, the question of whether GST Council recommendations bind the '
+            'legislatures, and the unanimous holding that legislative power stays with them.')
+
+
+def ch19_story():
+    svg, _ = F.story([
+        ('Rajamannar, 1969', 'Maximum autonomy: delete Articles 356 and 365', 'crimson'),
+        ('Sarkaria, 1983', 'Structure sound, 247 functional repairs', 'amber'),
+        ('Punchhi, 2007', 'Seven volumes, 310 recommendations', 'indigo'),
+        ('The 16th Commission, 2023', 'The share kept at 41 per cent', 'green'),
+    ], 'Four commissions, and the same complaint for fifty years',
+        'Four cards in order: the Rajamannar Committee of 1969 asking for maximum autonomy, the '
+        'Sarkaria Commission of 1983 refusing structural change, the Punchhi Commission of 2007 '
+        'adopting cooperative federalism, and the 16th Finance Commission of 2023 keeping the '
+        'vertical share at 41 per cent.',
+        note='The states ask for a new constitution and are given a new formula: the argument is '
+             'now settled by a percentage, which is cheaper than an amendment.')
+    return ('From maximum autonomy to a percentage', svg,
+            'Four commissions from 1969 to 2023, and the shift from a demand to amend the '
+            'Constitution to a demand about a formula.')
+
+
+def ch19_timeline():
+    svg, _ = F.timeline([
+        (1950, 'Articles 245 to 293 come into force, and the first Finance Commission is '
+               'appointed the same year', 'indigo'),
+        (1967, 'The Congress loses nine states, and the autonomy argument becomes practical '
+               'politics', 'amber'),
+        (1990, 'The Inter-State Council is set up under Article 263, twenty one years after the '
+               'ARC asked for it', 'green'),
+        (2016, 'The 101st Amendment inserts Articles 246A and 279A, and the Council meets for the '
+               'first time', 'crimson'),
+        (2026, 'The 16th Commission\u2019s award begins on 1 April, with the share retained at 41 '
+               'per cent', 'gold'),
+    ], 'Five dates in the federal quarrel',
+        'A vertical spine of five dates: 1950 and the articles, 1967 and the loss of nine states, '
+        '1990 and the Inter-State Council, 2016 and GST, and 2026 and the sixteenth award.',
+        note='Three of the five dates are about machinery and two are about politics, and the '
+             'interval between them is the argument: the Inter-State Council was recommended in '
+             '1969 and created in 1990, while the GST Council was recommended and created in the '
+             'same year, because a tax needed every state to agree.')
+    return ('Five dates, and two of them are thirty years late', svg,
+            'The chapter in five dates, from the articles of 1950 to the award that begins in '
+            '2026.')
+
+
+def ch19_chain():
+    svg, _ = F.cascade([
+        ('1 · the base', 'Own taxes grow slowly',
+         'Land revenue is fixed and stamps, liquor and vehicles follow consumption, so none of '
+         'them grows with national income as income tax does.', 'green'),
+        ('2 · the duty', 'Expenditure grows fast',
+         'Schools, hospitals, roads and law and order are state subjects, and the demand for each '
+         'rises with income and population.', 'amber'),
+        ('3 · the leak', 'Cesses and surcharges',
+         'A levy under Article 271 or a cess is outside the divisible pool, so the Union can raise '
+         'revenue without raising the share.', 'crimson'),
+        ('4 · the channel', 'Schemes under Article 282',
+         'The Union funds a state subject through a scheme, requires a matching share, and sets '
+         'the priority.', 'gold'),
+        ('5 · the result', 'A gap that survives 41 per cent',
+         'The state spends about seventy per cent of the public money, raises about forty, and a '
+         'commission negotiates the difference every five years.', 'indigo'),
+    ], 'Why the fiscal gap survives a 41 per cent share',
+        'Five stages from a slow growing state tax base and a fast growing set of state duties '
+        'through the cess and surcharge leak and centrally sponsored schemes to the gap that the '
+        'share does not close.',
+        note='The figure is the answer to the question of why states that receive 41 per cent '
+             'still complain. The percentage is calculated on a pool that the Union defines, and '
+             'the two exclusions in the definition, cesses and surcharges, grow faster than the '
+             'taxes inside it. A state can win the formula and still lose the year.')
+    return ('Five stages, and the gap at the end', svg,
+            'The mechanism of the fiscal gap in five stages, from a slow state tax base to the '
+            'split between what a state spends and what it raises.')
+
+
+def ch19_mp():
+    svg, _ = F.stat([
+        ('7.85', 'per cent', 'Madhya Pradesh\u2019s share of the divisible pool under the 15th '
+                             'Commission', 'green'),
+        ('7.35', 'per cent', 'the share under the 16th, for the five years from 1 April 2026',
+         'crimson'),
+        ('0.50', 'points', 'the cut, the largest among the large states, and it repeats every '
+                           'year of the award', 'amber'),
+    ], 'Madhya Pradesh, in three numbers',
+        'Three numbers: the share of 7.85 per cent under the 15th Commission, the 7.35 per cent '
+        'of the 16th, and the half point cut that repeats in every year of the award.',
+        note='Madhya Pradesh is a claimant state, receiving more than it contributes, and its '
+             'share has still fallen by half a point because the formula now rewards output as '
+             'well as need. That is a change in the idea of fairness, not a penalty for the '
+             'state.',
+        footer='read across: the share falls while the state remains a net recipient')
+    return ('Madhya Pradesh: 7.85 to 7.35', svg,
+            'The state\u2019s devolution share under the last two Commissions, the size of the cut, '
+            'and the margin by which it receives more than it contributes.')
+
+
+def ch19_ca():
+    svg, _ = F.timeline([
+        (2022, 'Mohit Minerals holds that the GST Council advises; the five year compensation '
+               'guarantee ends in June', 'crimson'),
+        (2023, 'The 16th Finance Commission is constituted on 31 December under Arvind Panagariya',
+         'amber'),
+        (2025, 'The 56th GST Council adopts two slabs on 3 September, and the 16th Commission '
+               'submits its report on 17 November', 'green'),
+        (2026, 'The report is tabled on 1 February, the award begins on 1 April, and Madhya '
+               'Pradesh is at 7.35 per cent', 'gold'),
+    ], 'Two windows: 2022 to 2024, and 2024 to today',
+        'Four dated beats: the 2022 judgment and the end of the compensation guarantee, the 2023 '
+        'constitution of the 16th Commission, the 2025 GST reform and the Commission\u2019s report, '
+        'and the 2026 award with Madhya Pradesh at 7.35 per cent.',
+        note='Every item in this figure is also a question. The judgment is a question about who '
+             'decides tax; the compensation guarantee ending is a question about how a state is '
+             'made whole after a reform; the new formula is a question about what fairness means; '
+             'and the award is a question about what a state does when its share falls. A current '
+             'affairs answer that lists the events without the questions is a list, not an answer.')
+    return ('The last four years, in four beats', svg,
+            'Four dated developments from 2022 to 2026 in the federal argument, each with the '
+            'question it raises.')
+
+
+FIGS.update({'ch19-three': ch19_three, 'ch19-lists': ch19_lists,
+             'ch19-repugnancy': ch19_repugnancy, 'ch19-instruments': ch19_instruments,
+             'ch19-command': ch19_command, 'ch19-money': ch19_money,
+             'ch19-devolution': ch19_devolution, 'ch19-criteria': ch19_criteria,
+             'ch19-gst': ch19_gst, 'ch19-bench-wb': ch19_bench_wb,
+             'ch19-bench-mohit': ch19_bench_mohit, 'ch19-story': ch19_story,
+             'ch19-timeline': ch19_timeline, 'ch19-chain': ch19_chain,
+             'ch19-mp': ch19_mp, 'ch19-ca': ch19_ca})

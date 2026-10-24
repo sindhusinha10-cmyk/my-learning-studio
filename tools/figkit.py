@@ -226,7 +226,9 @@ def timeline(steps, title='', aria='', note=''):
 
     top = 86
     row = 58
-    h = top + row * n + 6
+    # the canvas must clear the last caption, which may wrap to two or three lines
+    last_lines = len(wrap(steps[-1][1], 12.6, W - 172 - 300)) or 1
+    h = top + (n - 1) * row + 6 + (last_lines - 1) * 17 + 44
     spine_x, dot = 172, 172
     body.append(line(spine_x, top - 18, spine_x, top + row * (n - 1) + 12, RULE, 1.6,
                      arrow=True))
@@ -244,7 +246,8 @@ def timeline(steps, title='', aria='', note=''):
 # ---------------------------------------------------------------- a flow
 def flow(boxes, title='', aria='', decision_at=None, note=''):
     """boxes = [(short label, tone)] left to right, one optional diamond."""
-    h = 210
+    # 88 + 62 is the foot of the tallest box; 44 below it keeps the note band clear
+    h = 88 + 62 + 44
     n = len(boxes)
     gap = 26
     bw = (W - 120 - gap * (n - 1)) / n
@@ -385,7 +388,9 @@ def actors(left, right, links, title='', aria='', note=''):
     """
     top, row = 96, 62
     n = max(len(left[1]), len(right[1]))
-    h = top + n * row + 20 + 26 * len(links)
+    # the boxes end at top + (n-1)*row + 46; the canvas needs room for them and
+    # for the note band that frame() will add underneath
+    h = top + (n - 1) * row + 46 + 34
     lx, rx, bw = 40, W - 40 - 330, 330
     body = []
     for (head, items), x, tone in ((left, lx, 'indigo'), (right, rx, 'green')):
@@ -400,7 +405,7 @@ def actors(left, right, links, title='', aria='', note=''):
         label, tone = link[0], link[1]
         direction = link[2] if len(link) > 2 else 'ltr'
         tone = tone or 'crimson'
-        y = top + 30 + j * 26
+        y = top + 23 + j * row
         if direction == 'rtl':
             body.append(line(rx, y, lx + bw, y, C[tone], 1.4, arrow=True))
         else:
@@ -424,19 +429,28 @@ def delta(before, after, act, title='', aria='', note=''):
     x1, x2 = 40, W - 40 - bw
     for (head, items), x, tone in ((before, x1, 'gold'), (after, x2, 'green')):
         body.append(rect(x, 74, bw, h - 110, 'white', C[tone], 8, sw=1.3))
-        body.append(text(x + 16, 98, head, 12.5, C[tone], True))
+        for hl in wrap(head, 12.5, bw - 32, bold=True)[:2]:
+            body.append(text(x + 16, 98, hl, 12.5, C[tone], True))
+            break
         for i, (item, t) in enumerate(items):
             t = t or tone
             y = 124 + i * 40
             body.append(f'<circle cx="{x + 22}" cy="{y - 4}" r="4" fill="{C[t]}"/>')
-            body.append(text(x + 36, y, item, 11.4, INK))
+            # wrap the item inside its own panel: a long criterion is a line and
+            # a half, not a line that runs off the page
+            for j, ln in enumerate(wrap(item, 11.4, bw - 46)[:2]):
+                body.append(text(x + 36, y + j * 15, ln, 11.4, INK))
     mx = (x1 + bw + x2) / 2
-    body.append(text(mx, h / 2 - 34, str(act[1]), 11.6, C[act[2] or 'crimson'], True, 'middle'))
-    pp, _ = para(mx, h / 2 - 52, act[0], 11.4, 168, C[act[2] or 'crimson'], bold=True,
-                 anchor='middle')
+    gap_w = x2 - x1 - bw - 12
+    body.append(text(mx, h / 2 - 30, str(act[1]), 11.6, C[act[2] or 'crimson'], True, 'middle'))
+    pp, _ = para(mx, h / 2 + 22, act[0], 11.2, gap_w, C[act[2] or 'crimson'],
+                 bold=True, anchor='middle')
     body.append(pp)
     body.append(line(x1 + bw + 6, h / 2 - 4, x2 - 6, h / 2 - 4, MUTE, 1.6, arrow=True))
-    return frame(h, '\n'.join(body), title, aria, note=note), h
+    # sixteen wrapped lines is a plate and not a figure, by the same rule as every
+    # other layout that carries prose inside the drawing
+    svg = frame(h, '\n'.join(body), title, aria, note=note)
+    return svg.replace('<svg ', '<svg data-kind="plate" ', 1), h
 
 
 def story(steps, title='', aria='', note=''):
@@ -544,7 +558,8 @@ def bench(bench_line, question, parties, holding, dissent='', title='', aria='',
         body.append(text(62, y_d + 20, 'THE DISSENT', 11, C['crimson'], True))
         for i, ln in enumerate(dis_lines):
             body.append(text(62, y_d + 40 + i * 17, ln, 11.4, INK))
-    return frame(h, '\n'.join(body), title, aria, note=note), h
+    # the dissent band runs into the note band without this padding
+    return frame(h + 22, '\n'.join(body), title, aria, note=note), h + 22
 
 
 # ---------------------------------------------------------------- the event card
@@ -740,10 +755,10 @@ def cascade(stages, title='', aria='', note=''):
             ax = x + cw + 3
             body.append(line(ax, top + ch / 2, ax + gap - 6, top + ch / 2,
                              C['crimson'], 1.8, arrow=True))
-    svg = frame(top + ch + 44, '\n'.join(body), title, aria, note=note)
+    svg = frame(top + ch + 62, '\n'.join(body), title, aria, note=note)
     # A plate carries prose inside the drawing by design; mark it so the figure
     # contract can hold it to a plate ceiling instead of the figure ceiling.
-    return svg.replace('<svg ', '<svg data-kind="plate" ', 1), top + ch + 44
+    return svg.replace('<svg ', '<svg data-kind="plate" ', 1), top + ch + 62
 
 
 # ---------------------------------------------------------------- a house of seats
