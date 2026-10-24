@@ -20,8 +20,19 @@ import figures_all  # noqa: E402
 import resvg_py  # noqa: E402
 from PIL import Image, ImageDraw  # noqa: E402
 
-PAD, GAP, HEAD, COLS = 28, 26, 78, 2
+PAD, GAP, HEAD, COLS = 28, 26, 96, 2
 INK, MUTE, PAPER = '#1b1f24', '#5e6b76', '#faf9f6'
+
+
+def font(size, bold=False):
+    from PIL import ImageFont
+    for path in ('/usr/share/fonts/truetype/dejavu/DejaVuSans%s.ttf' % ('-Bold' if bold else ''),
+                 '/usr/share/fonts/truetype/liberation/LiberationSans%s.ttf' % ('-Bold' if bold else '')):
+        try:
+            return ImageFont.truetype(path, size)
+        except OSError:
+            continue
+    return ImageFont.load_default()
 
 
 def sheet(out, names, title='', subtitle=''):
@@ -32,22 +43,23 @@ def sheet(out, names, title='', subtitle=''):
         _t, svg, _c = figures_all.FIGS[name]()
         png = bytes(resvg_py.svg_to_bytes(svg_string=svg, zoom=1.0))
         ims.append(Image.open(io.BytesIO(png)).convert('RGB'))
+    cols = min(COLS, len(ims))
     cw = max(im.width for im in ims)
-    rows = [max(im.height for im in ims[r * COLS:(r + 1) * COLS])
-            for r in range((len(ims) + COLS - 1) // COLS)]
-    head = HEAD + (18 if subtitle else 0)
-    w = PAD * 2 + cw * COLS + GAP * (COLS - 1)
+    rows = [max(im.height for im in ims[r * cols:(r + 1) * cols])
+            for r in range((len(ims) + cols - 1) // cols)]
+    head = HEAD + (24 if subtitle else 0)
+    w = PAD * 2 + cw * cols + GAP * (cols - 1)
     h = head + sum(rows) + GAP * (len(rows) - 1) + PAD
     page = Image.new('RGB', (w, h), PAPER)
     d = ImageDraw.Draw(page)
     if title:
-        d.text((PAD, 26), title, fill=INK)
+        d.text((PAD, 24), title, fill=INK, font=font(24, bold=True))
     if subtitle:
-        d.text((PAD, 46), subtitle, fill=MUTE)
+        d.text((PAD, 56), subtitle, fill=MUTE, font=font(16))
     y = head
     for r, rh in enumerate(rows):
         x = PAD
-        for c in range(COLS):
+        for c in range(cols):
             i = r * COLS + c
             if i >= len(ims):
                 break

@@ -2,6 +2,56 @@
  "note": "Every figure this course plans to draw. plancheck.py compares this with figures_all.FIGS and with the chapter sources.",
  "chapters": [
   {
+   "slug": "01-historical-background",
+   "num": "1",
+   "title": "Historical Background, 1773 to 1950",
+   "notes": "Built and placed. The storyboard is the layout for an event read as a transaction; the rooms are the layout for a negotiation.",
+   "figures": [
+    [
+     "ch01-allahabad",
+     "storyboard",
+     "the Treaty of Allahabad, 1765: why, what, terms, what followed"
+    ],
+    [
+     "ch01-room1784",
+     "room",
+     "the two India bills and the Board of Control, 1783 to 1784"
+    ],
+    [
+     "ch01-room1931",
+     "room",
+     "the Gandhi Irwin pact and the conference that failed"
+    ],
+    [
+     "ch01-room1932",
+     "room",
+     "the Poona Pact: 71 seats become 148"
+    ],
+    [
+     "ch01-room1942",
+     "room",
+     "the Cripps mission and the post dated cheque"
+    ],
+    [
+     "ch01-room1946",
+     "room",
+     "the Cabinet Mission and the 389 seats"
+    ]
+   ]
+  },
+  {
+   "slug": "02-making-of-constitution",
+   "num": "2",
+   "title": "Making of the Constitution",
+   "figures": [
+    [
+     "ch02-room1947",
+     "room",
+     "the 3 June 1947 plan: four parties and one date"
+    ]
+   ]
+  },
+  {
    "slug": "19-centre-state-relations",
    "num": "19",
    "title": "Centre and State Relations",
@@ -85,6 +135,11 @@
      "ch19-ca",
      "timeline",
      "the last four years in five beats"
+    ],
+    [
+     "ch19-room2016",
+     "room",
+     "the GST Council in 2016: three quarters, a cess, a recommendation"
     ]
    ]
   },
