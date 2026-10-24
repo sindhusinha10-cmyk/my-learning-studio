@@ -5339,3 +5339,102 @@ def ch01_room1946():
 FIGS.update({'ch01-room1765': ch01_room1765, 'ch01-room1784': ch01_room1784,
              'ch01-room1931': ch01_room1931, 'ch01-room1932': ch01_room1932,
              'ch01-room1942': ch01_room1942, 'ch01-room1946': ch01_room1946})
+
+
+def ch02_room1947():
+    svg, _ = F.room(
+        'Viceroy\u2019s House, New Delhi, 3 June 1947. A plan to leave, and the three questions '
+        'it had to settle: who leaves, when, and whether Punjab and Bengal are divided.',
+        [('The Congress',
+          'A transfer of power now, to a centre strong enough to hold what remained, and a '
+          'boundary that did not leave the Sikhs and the Bengali Hindus with nothing',
+          'Acceptance of the Cabinet Mission\u2019s grouping, which the League read as a '
+          'compulsory road to Pakistan, or another year of waiting', 'amber'),
+         ('The Muslim League',
+          'Pakistan, and if not the whole of the six provinces then the part that could be '
+          'had, with Bengal and Punjab given the chance to stay whole',
+          'A constitution framed by an Assembly it had refused to join, or a union with a '
+          'centre that had real powers', 'indigo'),
+         ('The Sikhs, through Baldev Singh',
+          'A Punjab undivided, and failing that a boundary and a weight in the new province '
+          'that protected them',
+          'Consent to a division of Punjab that left them a permanent minority on both sides '
+          'of the line', 'crimson'),
+         ('The British government',
+          'A transfer by a date of its own choosing, with the consent of both parties if that '
+          'could be had, and without it if it could not',
+          'A further attempt to impose a settlement, after the Cabinet Mission and the '
+          'interim government had shown that it could no longer arbitrate', 'slate')],
+        ('What the plan decided, and what it handed to others', [
+            'Power would pass on 15 August 1947 to two dominions, and the Assembly that met in '
+            'December 1946 would be the constitution making body for India alone.',
+            'The Assemblies of Bengal and Punjab would vote in two parts, the Hindu majority '
+            'districts and the Muslim majority districts, on whether the province should be '
+            'divided; Sindh would decide in its own Assembly, and the North West Frontier '
+            'Province and Sylhet by referendum.',
+            'Paramountcy would lapse, the states would be free to accede or to stand aside, '
+            'and the boundary would be drawn by a commission that reported on 17 August, '
+            'after independence had already been celebrated.'], 'gold'),
+        'The 3 June plan: four parties, one date, and a line drawn afterwards',
+        'The Mountbatten plan of 3 June 1947 as a room: the Congress, the Muslim League, the '
+        'Sikhs and the British government, what each wanted, what none would give, and the '
+        'partition and boundary that followed.',
+        note='The exam asks this room in three forms: why the Congress accepted a partition '
+             'it had opposed, why the League accepted less than Pakistan, and who drew the '
+             'boundary. The first two answers are in the third column; the third answer is '
+             'that nobody in the room drew it.')
+    return ('Four parties, one date, and a line drawn afterwards', svg,
+            'The 3 June 1947 plan as a negotiation: the four parties, their demands, their '
+            'refusals, and the partition and boundary commission that followed.')
+
+
+FIGS['ch02-room1947'] = ch02_room1947
+
+
+def ch19_room2016():
+    svg, _ = F.room(
+        'North Block, New Delhi, 2016. The GST Council meets for the first time: one tax, one '
+        'market, and the question of who carries the loss.',
+        [('The Union government',
+          'One tax on one base, one national market, and a standard rate that would not cost '
+          'the Union revenue',
+          'A veto for any single state over the rate, or compensation that ran without a '
+          'ceiling and without a source of its own', 'amber'),
+         ('The manufacturing states',
+          'Compensation for what they would lose when the tax moved to the point of '
+          'consumption, and a share of the cess that funded it',
+          'The destination principle on its own, because the tax would leave their budgets '
+          'and arrive in the states that consumed the goods', 'indigo'),
+         ('The consuming states',
+          'The tax collected where the goods are consumed, a standard rate that did not '
+          'raise the price of essentials, and a floor under their revenue',
+          'An origin based tax, which would have made their consumers pay for another '
+          'state\u2019s industry', 'green'),
+         ('The states as a body',
+          'A vote that could not be outvoted by the Union, and a dispute mechanism that '
+          'decided rather than advised',
+          'A Council whose decisions were binding, since a binding council would have taken '
+          'the power to tax away from their own legislatures', 'slate')],
+        ('The bargain written into Article 279A', [
+            'Every decision needs three quarters of the weighted votes present and voting, '
+            'the Union holding one third and all the states together two thirds: neither side '
+            'can decide alone, and the states cannot be outvoted by the Centre.',
+            'The loss was bought for five years with a cess on demerit goods, so that the '
+            'compensation had a source that did not compete with the divisible pool.',
+            'The recommendation was made persuasive and not binding. The Supreme Court held '
+            'in Mohit Minerals in 2022 that the Council advises and the legislatures decide, '
+            'which is why the compromise survives: each side kept the power it would not '
+            'give.'], 'gold'),
+        'One tax, one market, and who carries the loss',
+        'The GST Council in 2016 as a room: the Union, the manufacturing states, the '
+        'consuming states and the states as a body, and the weighted vote, cess and '
+        'persuasive recommendation that came out of it.',
+        note='This is the chapter\u2019s only written example of cooperative federalism, and '
+             'the room shows why it works: the majority that made the reform also protects '
+             'the minority that signed it.')
+    return ('The Council as a room: three quarters, a cess, and a recommendation', svg,
+            'The 2016 GST bargain as a negotiation: four sets of demands, the weighted vote, '
+            'the compensation cess, and the recommendation that is not binding.')
+
+
+FIGS['ch19-room2016'] = ch19_room2016
