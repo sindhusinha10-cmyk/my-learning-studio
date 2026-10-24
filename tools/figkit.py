@@ -544,26 +544,35 @@ def cascade(stages, title='', aria='', note=''):
     row of dates.
     """
     n = len(stages)
-    pad, top = 40.0, 96.0
-    gap = 26.0
+    pad, top = 26.0, 96.0
+    gap = 18.0
     cw = (W - 2 * pad - gap * (n - 1)) / n
-    ch = 250.0
+    # The card grows to fit its text instead of clipping it. A stage that needs
+    # more than ten lines is not a stage, it is a paragraph, and the writer has
+    # to split the event rather than shrink the type.
+    wrapped = []
+    for date, head, what, _tone in stages:
+        lines = wrap(what, 11.2, cw - 24)
+        if len(lines) > 10:
+            raise ValueError(f'cascade stage {date!r} needs {len(lines)} lines; '
+                             'shorten it or split the event')
+        wrapped.append((wrap(head, 12.6, cw - 24)[:2], lines))
+    ch = 96 + max(len(l) for _h, l in wrapped) * 15.5 + 12
     body = []
     for i, (date, head, what, tone) in enumerate(stages):
         tone = tone or ('amber' if i == 0 else 'indigo')
         x = pad + i * (cw + gap)
         body.append(rect(x, top, cw, ch, TINT[tone], C[tone], 8, sw=1.3))
         body.append(text(x + 12, top + 24, date, 12.4, C[tone], True))
-        for j, ln in enumerate(wrap(head, 12.6, cw - 24, bold=True)[:2]):
+        hlines, wlines = wrapped[i]
+        for j, ln in enumerate(hlines):
             body.append(text(x + 12, top + 46 + j * 16, ln, 12.6, INK, True))
-        for j, ln in enumerate(wrap(what, 11.2, cw - 24)[:7]):
+        for j, ln in enumerate(wlines):
             body.append(text(x + 12, top + 96 + j * 15.5, ln, 11.2, MUTE))
         if i < n - 1:
             ax = x + cw + 3
             body.append(line(ax, top + ch / 2, ax + gap - 6, top + ch / 2,
                              C['crimson'], 1.8, arrow=True))
-    body.append(text(pad, top + ch + 26, 'read left to right: each arrow is the reason '
-                     'the next event followed', 11.2, MUTE, True))
     svg = frame(top + ch + 44, '\n'.join(body), title, aria, note=note)
     # A plate carries prose inside the drawing by design; mark it so the figure
     # contract can hold it to a plate ceiling instead of the figure ceiling.
