@@ -1429,3 +1429,197 @@ def ch01b_demand1916():
 FIGS.update({'ch01b-seats1919': ch01b_seats1919,
              'ch01b-seats1935': ch01b_seats1935,
              'ch01b-demand1916': ch01b_demand1916})
+
+
+# ---------------------------------------------------------------- chapter 02
+def ch02_ladder():
+    svg, _ = F.ladder([
+        (1946, 'The design', 'A Cabinet Mission paragraph allots 389 seats and invents the '
+                             'electoral college that will fill them', 'gold'),
+        (1946, 'The election', 'Provincial assemblies choose the members, one seat for every '
+                               'million people, by community', 'amber'),
+        (1946, 'The room', '207 members sit on 9 December; the League stays away, and the '
+                           'arithmetic begins to move', 'indigo'),
+        (1947, 'The drafting', 'Sovereignty arrives on 15 August; seven men are told to turn '
+                               'a resolution into clauses', 'green'),
+        (1949, 'The text', 'Three readings, 165 sitting days, and a document adopted on '
+                           '26 November', 'crimson'),
+    ], 'Five stages between a paragraph in a British plan and a written constitution',
+        'The figure runs from the Cabinet Mission design of 1946 to the adoption of the text in '
+        '1949, naming what each stage actually did rather than what it is usually called.',
+        note='Read the rungs as a chain of custody. The Mission writes the arithmetic, the '
+             'provincial assemblies write the membership, the membership writes the resolution, '
+             'the resolution becomes the draft, and the draft becomes the text. Every later '
+             'argument about the Assembly, whether it was representative, whether it was '
+             'hurried, whether it was free, is an argument about one of these five links.')
+    return ('Five stages, 1946 to 1949', svg,
+            'Design, election, room, drafting, text. The first two were decided by others; the '
+            'last three by the Assembly itself.')
+
+
+def ch02_seats():
+    svg, _ = F.seats([
+        ('Congress', 208, 'indigo'),
+        ('Muslim League', 73, 'green'),
+        ('Others and independents', 15, 'gold'),
+        ('Princely states, nominated', 93, 'amber'),
+    ], 'The Assembly of 1946, seat by seat: 389 planned, 296 elected, 93 nominated',
+        'The board draws all 389 seats in seating order: 208 Congress, 73 Muslim League, 15 '
+        'others and 93 nominees of the princely states, so that the size of the nominated block '
+        'can be seen rather than read.',
+        cols=44, footer='The 93 were never filled by election. They were the price of bringing '
+                        'the states in, and after Partition the board was redrawn at 299.')
+    return ('Who was entitled to sit, and who was sent', svg,
+            'Two thirds of the House was elected, indirectly and by community; one quarter was '
+            'nominated. The nominated block is the part textbooks forget.')
+
+
+def ch02_elect():
+    svg, _ = F.flow([
+        ('A voter on the 1935 roll, about one adult in six', 'gold'),
+        ('The provincial assembly, itself elected in 1946', 'amber'),
+        ('One seat per million, filled by the assembly members of that community', 'indigo'),
+        ('A seat in the Constituent Assembly', 'green'),
+    ], 'How a vote became a seat: the two filters of 1946',
+        'Four boxes run left to right from the restricted electorate of 1935 to a seat in the '
+        'Constituent Assembly, showing that the choice was made by provincial members and not by '
+        'the voters directly.',
+        note='This is the chain a question about indirect election is asking for. The voter did '
+             'not choose a constitution maker. The voter chose a provincial assembly, and the '
+             'provincial assembly chose the constitution maker, in a ratio of one seat per '
+             'million. Two filters, not one, and the second one was communal.')
+    return ('From the roll to the seat: two filters, not one', svg,
+            'The voter chose an assembly; the assembly chose the Constituent Assembly, by '
+            'community, at one seat per million.')
+
+
+def ch02_objectives():
+    svg, _ = F.stack([
+        ('Sovereignty', 'power from the people, not from the Crown or the Mission', 'indigo'),
+        ('Justice', 'social, economic and political, promised together', 'amber'),
+        ('Equality', 'of status, of opportunity, and before the law', 'green'),
+        ('Freedom', 'thought, expression, belief, faith, worship, vocation, association, action', 'gold'),
+        ('Safeguards', 'for minorities, backward classes and the tribal areas', 'crimson'),
+    ], 'The Objectives Resolution, clause by clause, 13 December 1946',
+        'Five stacked bands give the promises of the Objectives Resolution in order, from '
+        'sovereignty to safeguards, each with the words the Assembly actually used.',
+        note='Nehru moved this resolution on 13 December 1946 and the Assembly adopted it on 22 '
+             'January 1947. It is the ancestor of the Preamble, and the order of the bands is the '
+             'order of the argument: first who holds power, then what the power is for, and only '
+             'then who must be protected from it.')
+    return ('The promise before the machinery', svg,
+            'Sovereignty, justice, equality, freedom, safeguards. The Preamble of 1950 is this '
+            'list, polished and shortened.')
+
+
+def ch02_partition():
+    svg, _ = F.delta(
+        ('May 1946: the plan', [
+            ('389 seats in all', 'gold'),
+            ('296 elected from British India', 'indigo'),
+            ('93 nominated by the princely states', 'amber'),
+            ('Congress 208, League 73, others 15', 'green'),
+        ]),
+        ('January 1950: the House that signed', [
+            ('299 members after Partition', 'gold'),
+            ('229 from the provinces of the new Union', 'indigo'),
+            ('70 from the acceding states', 'amber'),
+            ('284 signed on 24 January 1950', 'crimson'),
+        ]),
+        ('Partition and the Act of 1947', '1947', 'crimson'),
+        'What Partition did to the arithmetic of the Assembly',
+        'Two panels stand either side of the year 1947: the plan of May 1946 with 389 seats on '
+        'the left, and the House of January 1950 with 299 members on the right.',
+        note='The left panel is what the Cabinet Mission designed; the right is what remained '
+             'when the Muslim League members left and the states acceded. The drop of ninety is '
+             'not a rounding error. It changed the House from one in which every community could '
+             'block, to one in which a single party could decide, and it is the fact behind the '
+             'charge that the Constitution was written by the winners of Partition.')
+    return ('The board was redrawn in 1947', svg,
+            '389 planned, 299 signed. The absent ninety are the reason the federal and minority '
+            'clauses read as they do.')
+
+
+def ch02_committees():
+    svg, _ = F.tree(('Constituent Assembly', 'indigo'), [
+        ('Union Constitution and Union Powers, Nehru', ['the frame and its list'], 'indigo'),
+        ('States, Nehru', [], 'amber'),
+        ('Provincial Constitution, Patel', [], 'amber'),
+        ('Fundamental Rights and Minorities, Patel', ['rights and safeguards'], 'green'),
+        ('Steering and Rules of Procedure, Rajendra Prasad', ['the order of business'], 'green'),
+        ('Drafting, Ambedkar', ['the text, clause by clause'], 'crimson'),
+    ], 'The eight committees that did the work before the House voted',
+        'A tree runs from the Assembly to its eight principal committees, each with its chairman '
+        'and the part of the Constitution it prepared.',
+        note='These eight are the ones a textbook calls major. The Assembly created a longer tail '
+             'of smaller committees, and the count of twenty two that circulates has no list '
+             'behind it. What matters for an answer is not the total but the division of labour: '
+             'Nehru took the structure, Patel took rights and the states, Prasad took procedure, '
+             'and Ambedkar took the text.')
+    return ('Eight committees, four chairmen, one text', svg,
+            'Nehru built the frame, Patel settled rights and accession, Prasad ran the House, '
+            'Ambedkar wrote the draft.')
+
+
+def ch02_draft():
+    svg, _ = F.flow([
+        ('B. N. Rau drafts; the seven member Committee is appointed, 29 August 1947', 'gold'),
+        ('The draft is published, February 1948', 'amber'),
+        ('The country comments, and the comments are printed for the House', 'green'),
+        ('The second reading begins, 15 November 1948', 'crimson'),
+    ], 'How the draft was made, and who was allowed to answer it',
+        'Five boxes trace the draft from the adviser to the published text and the public '
+        'comment that followed it, ending with the opening of the second reading.',
+        note='The order surprises candidates: the Committee was appointed in August 1947, before '
+             'the adviser had finished. Rau supplied a working draft, the Committee reworked it, '
+             'and the published draft of February 1948 was circulated for comment in a way that '
+             'no colonial bill had ever been. The comments came back into the House as printed '
+             'material, which is why the second reading took eleven months.')
+    return ('A draft, a committee, and a country asked to comment', svg,
+            'Rau wrote, the Committee reworked, the public replied, and the House sat for eleven '
+            'months on the reply.')
+
+
+def ch02_readings():
+    svg, _ = F.timeline([
+        ('4 Nov 1948', 'First reading: the House takes the draft as a whole and debates it '
+                       'without amending a clause', 'gold'),
+        ('15 Nov 1948', 'Second reading opens: clause by clause, amendment by amendment, '
+                        '114 sitting days', 'indigo'),
+        ('14 Nov 1949', 'Third reading opens; the text is adopted on 26 November 1949', 'green'),
+    ], 'Three readings, thirteen months, one text',
+        'A horizontal axis places the first, second and third readings of the draft between '
+        'November 1948 and November 1949, with the work each stage did.',
+        note='The three readings are the spine of every chronology question. The first is '
+             'general, the second is where every defeated amendment in chapter 3B was fought, and '
+             'the third allows only the correction of errors. The second reading lasted eleven '
+             'months because it was the only stage at which the text could still change.')
+    return ('The three readings', svg,
+            'General debate, clause by clause, and a final vote. The middle stage is where the '
+            'Constitution was actually decided.')
+
+
+def ch02_signing():
+    svg, _ = F.story([
+        ('26 November 1949', 'The Assembly adopts the Constitution, and the Preamble with it', 'indigo'),
+        ('24 January 1950', '284 of 299 members sign the English and the Hindi originals', 'amber'),
+        ('24 January 1950', 'The same sitting elects Rajendra Prasad the first President', 'green'),
+        ('26 January 1950', 'The Constitution comes into force, twenty years after Purna Swaraj', 'crimson'),
+    ], 'The last three months: adoption, signature, commencement',
+        'Four numbered panels run from adoption on 26 November 1949 to commencement on 26 '
+        'January 1950, separating the three acts that are often collapsed into one.',
+        note='Three different acts, three different dates, and a question that asks for one of '
+             'them will mark the others wrong. Adoption is 26 November 1949, signature is 24 '
+             'January 1950, and commencement is 26 January 1950, the anniversary of the Lahore '
+             'resolution of 1930.')
+    svg = svg.replace('<svg ', '<svg data-kind="plate" ', 1)
+    return ('Adopted, signed, commenced: three dates, not one', svg,
+            'The text was finished in November, signed in January, and began to govern two days '
+            'later. Only the middle date is the signature.')
+
+
+FIGS.update({'ch02-ladder': ch02_ladder, 'ch02-seats': ch02_seats,
+             'ch02-elect': ch02_elect, 'ch02-objectives': ch02_objectives,
+             'ch02-partition': ch02_partition, 'ch02-committees': ch02_committees,
+             'ch02-draft': ch02_draft, 'ch02-readings': ch02_readings,
+             'ch02-signing': ch02_signing})

@@ -49,7 +49,9 @@ def score(name, s):
     mp = bool(re.search(r'\bMP[ -]?1\b', s))
     ca = bool(re.search(r'\b202[0-4]\b', s)) and bool(re.search(r'\b202[4-6]\b', s))
     src = bool(re.search(r'‡|Source|CAD |INSC', s))
-    dash = re.search(r'—|\s–\s|(?<!-)--(?!-)', s)
+    # CSS custom properties in story figures look like '--step:1'; the rule is about prose
+    prose = re.sub(r'style="[^"]*"', '', s)
+    dash = re.search(r'—|\s–\s|(?<!-)--(?!-)', prose)
     lo, hi_w = BAND.get(name, (2500, None))
     rows = [
         ('words', w >= lo and (hi_w is None or w <= hi_w), f'{w}',

@@ -345,6 +345,7 @@ def build(check=False):
         # Chapter 01 has one source of truth: the book chapter. The site page is
         # the same text in the site's shell, so the two can never drift apart.
         BOOK_SRC = {'historical-background': '01a-historical-background.html',
+                    'making-of-constitution': '02-making-of-constitution.html',
                     'crown-rule': '01b-crown-rule.html',
                     'the-assembly': '03a-the-assembly.html',
                     'the-charges': '03b-the-charges.html',

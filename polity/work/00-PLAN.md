@@ -97,7 +97,7 @@ leaving a half chapter.
 
 | Wave | Chapters | Why here | Depth |
 |---|---|---|---|
-| **0** | 02 | the mainline chapter, currently 3,646 words over 17 sections, and it collides with 3A | 5,000 |
+| **0** | **02 done** | the mainline chapter, rewritten on 24 October 2026 as narrative with 3A as its evidence file | full |
 | **1** | 08b, 08c, then 08a topped up | the worst pages in the course, and the highest value: Articles 14 to 30 | 4,500 · 4,000 · 5,600 |
 | **2** | **05 done**, then 06, 07 | the Preamble, citizenship, territory: short subjects, each with a live current affairs edge | 3,500 |
 | **3** | 09, 10 | directive principles and amendment: the two chapters every Mains answer borrows from | 4,000 |

@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Making of the Constitution, 1946–50</title>
+<style>
+:root{
+  --ink:#14161b; --soft:#3f4551; --mute:#6d7480; --rule:#e0dbd0;
+  --paper:#fffdf9; --panel:#fbf8f1; --saffron:#b3491a; --indigo:#33397f;
+  --green:#14604a; --crimson:#9c1c2b; --gold:#7d6218;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{font-size:19px}
+body{margin:0;background:#efece4;color:var(--ink);font-family:var(--serif);
+     line-height:1.62;-webkit-font-smoothing:antialiased}
+.page{max-width:47rem;margin:0 auto;background:var(--paper);
+      padding:4.5rem 3.4rem 6rem;box-shadow:0 1px 24px rgba(0,0,0,.08)}
+a{color:var(--indigo);text-decoration:none;border-bottom:1px solid rgba(51,57,127,.3)}
+a:hover{border-bottom-color:var(--indigo)}
+
+/* ---------- running head and plates ---------- */
+.runhead{font-family:var(--sans);font-size:.66rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--mute);display:flex;justify-content:space-between;
+  border-bottom:1px solid var(--rule);padding-bottom:.5rem;margin-bottom:3rem}
+.chapopen{margin:0 0 3rem;border-bottom:3px double var(--rule);padding-bottom:2rem}
+.chapno{font-family:var(--sans);font-size:.72rem;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--saffron)}
+.chapopen h1{font-size:2.5rem;line-height:1.13;margin:.7rem 0 1rem;font-weight:600;
+  letter-spacing:-.01em}
+.dek{font-size:1.12rem;color:var(--soft);font-style:italic;margin:0 0 1.4rem;max-width:38rem}
+.settles{font-family:var(--sans);font-size:.86rem;line-height:1.55;color:var(--soft);
+  background:var(--panel);border-left:3px solid var(--gold);padding:.9rem 1.1rem}
+.settles b{color:var(--ink)}
+
+/* ---------- text ---------- */
+h2{font-size:1.36rem;margin:3.2rem 0 .9rem;font-weight:600;line-height:1.28;
+   letter-spacing:-.005em}
+h2 .n{font-family:var(--sans);font-size:.78rem;color:var(--saffron);
+  letter-spacing:.1em;display:block;margin-bottom:.35rem}
+h3{font-size:1.04rem;margin:2rem 0 .5rem;font-weight:600;font-family:var(--sans)}
+p{margin:0 0 1.05rem}
+p.lead{font-size:1.06rem;color:var(--soft)}
+p.lead::first-letter{float:left;font-size:3.1rem;line-height:.86;padding:.18rem .5rem 0 0;
+  color:var(--saffron);font-weight:600}
+em{font-style:italic}
+/* Hindi gloss line on a card: a sentence of terms, not a sentence of prose */
+p.hi{font-family:var(--sans);font-size:.82rem;color:var(--soft);
+  border-left:3px solid rgba(125,98,24,.45);padding:.1rem 0 .1rem .7rem;margin:.7rem 0 0}
+p.hi b{color:var(--ink);font-weight:600}
+.hi{font-family:var(--sans);font-size:.92em;color:var(--soft);
+    background:rgba(125,98,24,.10);padding:0 .18em;border-radius:2px}
+strong{font-weight:600}
+blockquote{margin:1.6rem 0;padding:.2rem 0 .2rem 1.3rem;border-left:3px solid var(--rule);
+  font-style:italic;color:var(--soft)}
+ul,ol{margin:0 0 1.1rem;padding-left:1.4rem}
+li{margin:.3rem 0}
+
+/* ---------- figures: one idea, one figure, one place ---------- */
+figure.fig{margin:2.3rem 0;padding:0;break-inside:avoid;page-break-inside:avoid}
+figure.fig svg{width:100%;height:auto;display:block;background:#fff;
+  border:1px solid var(--rule);border-radius:3px;padding:.6rem}
+figure.fig.scene img{width:100%;height:auto;display:block;border-radius:3px;
+  border:1px solid var(--rule)}
+figcaption{font-family:var(--sans);font-size:.78rem;line-height:1.5;color:var(--soft);
+  margin-top:.7rem;padding-left:.2rem;border-left:2px solid var(--saffron);
+  padding-left:.8rem}
+figcaption b{color:var(--ink);font-weight:600}
+figcaption .fignum{display:block;font-size:.66rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--mute);margin-bottom:.2rem}
+figcaption .what{display:block;margin-top:.35rem;color:var(--mute);font-size:.96em}
+
+/* ---------- boxes ---------- */
+.box{font-family:var(--sans);font-size:.87rem;line-height:1.55;margin:1.9rem 0;
+  padding:1.1rem 1.2rem;background:var(--panel);border:1px solid var(--rule);
+  border-top:3px solid var(--indigo);break-inside:avoid}
+.box .tag{display:block;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--indigo);margin-bottom:.45rem}
+.box.trap{border-top-color:var(--crimson)}.box.trap .tag{color:var(--crimson)}
+.box.mp{border-top-color:var(--green)}.box.mp .tag{color:var(--green)}
+.box.arg{border-top-color:var(--gold)}.box.arg .tag{color:var(--gold)}
+.box.def{border-top-color:var(--saffron)}.box.def .tag{color:var(--saffron)}
+.box.card{border-top-color:var(--indigo);background:var(--panel)}
+.box.card .tag{color:var(--indigo)}
+.box.card p{margin:.45rem 0}
+.box.card b{font-family:var(--sans);font-size:.72rem;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--mute)}
+
+.box p:last-child{margin-bottom:0}
+.box ul{margin-bottom:0}
+
+/* ---------- demands, cues, micro-stories ---------- */
+ol.demands{margin:1rem 0 1.2rem;padding-left:1.5rem}
+ol.demands li{margin:.35rem 0}
+.cue{display:block;font-family:var(--sans);font-size:.76rem;color:var(--mute);
+  border-left:2px dotted var(--rule-strong);padding:.25rem 0 .25rem .7rem;margin:.9rem 0}
+.cue::before{content:"▸ ";color:var(--saffron)}
+.box.story{border-top-color:var(--gold)}
+.box.story .tag{color:var(--gold)}
+
+/* ---------- tables ---------- */
+table{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:.8rem;
+  margin:1.8rem 0;break-inside:avoid}
+caption{caption-side:top;text-align:left;font-family:var(--sans);font-size:.72rem;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding-bottom:.5rem}
+th,td{text-align:left;vertical-align:top;padding:.5rem .6rem;border-bottom:1px solid var(--rule)}
+th{font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);
+   border-bottom:1.5px solid var(--soft)}
+tbody tr:nth-child(even){background:rgba(0,0,0,.017)}
+
+/* ---------- the input-processing-output frame ---------- */
+.stage{display:block;font-family:var(--sans);font-size:.64rem;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--mute);border-top:1px solid var(--rule);
+  padding-top:.55rem;margin:2.2rem 0 .9rem}
+.calc{font-family:var(--sans);font-size:.86em;color:var(--soft);
+  background:rgba(51,57,127,.07);padding:.05em .3em;border-radius:2px;
+  white-space:normal}
+table.pillar{font-size:.78rem}
+table.pillar th:nth-child(2){width:24%}
+table.pillar th:nth-child(3){width:14%}
+table.pillar td.ok,table.pillar td.ch{font-size:.68rem;letter-spacing:.06em;
+  text-transform:uppercase;font-weight:600;white-space:nowrap}
+table.pillar td.ok{color:var(--green)}
+table.pillar td.ch{color:var(--crimson)}
+/* comparison grid: six pillars x many Acts, horizontally scrollable */
+.gridwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;
+  border:1px solid var(--rule-strong,#d9d0bd);border-radius:10px}
+.gridwrap table.pillar{margin:0;min-width:920px;font-size:.73rem;border:0}
+.gridwrap table.pillar th{font-size:.62rem;padding:.45rem .5rem}
+.gridwrap table.pillar td{padding:.5rem .5rem;line-height:1.45}
+.gridwrap{position:relative;cursor:grab;scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
+.gridwrap.dragging{cursor:grabbing;user-select:none}
+.gridwrap::-webkit-scrollbar{height:10px}
+.gridwrap::-webkit-scrollbar-thumb{background:var(--rule);border-radius:10px}
+.gridwrap table.pillar th:first-child,.gridwrap table.pillar td:first-child{
+  position:sticky;left:0;z-index:2;background:var(--panel);box-shadow:1px 0 0 var(--rule)}
+.panhint{font-family:var(--sans);font-size:.7rem;line-height:1.5;color:var(--mute);
+  margin:-.6rem 0 1.8rem}
+.panhint::before{content:"\2194 ";font-weight:700}
+/* ---------- the exam hall ---------- */
+ol.drill{counter-reset:q;list-style:none;padding:0;margin:1.2rem 0}
+ol.drill>li{position:relative;padding:.75rem 0 .75rem 2.4rem;border-bottom:1px solid var(--rule);
+  font-size:.92rem;line-height:1.6}
+ol.drill>li::before{counter-increment:q;content:counter(q);position:absolute;left:0;top:.8rem;
+  font-family:var(--sans);font-size:.66rem;font-weight:700;color:var(--saffron);
+  background:var(--panel);border:1px solid var(--rule);border-radius:99px;
+  width:1.6rem;height:1.6rem;display:flex;align-items:center;justify-content:center}
+p.statusline{font-family:var(--sans);font-size:.78rem;line-height:1.55;color:var(--soft);background:var(--panel);border-left:3px solid var(--green);padding:.55rem .8rem;margin:-.2rem 0 1.6rem}
+ol.drill .mk{display:block;font-family:var(--sans);font-size:.72rem;color:var(--mute);
+  margin-top:.3rem}
+
+.gridwrap table.pillar td:first-child{min-width:120px}
+
+
+/* ---------- answer canvas ---------- */
+.answer{margin:2rem 0;border:1px solid var(--rule);background:#fff}
+.answer .q{font-family:var(--sans);font-size:.84rem;padding:.9rem 1.1rem;
+  border-bottom:1px solid var(--rule);background:var(--panel);color:var(--soft)}
+.answer .q b{color:var(--ink)}
+.answer .body{padding:1.1rem 1.2rem;font-size:.97rem}
+.answer .body p{line-height:1.7}
+.marks{font-family:var(--sans);font-size:.72rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--saffron)}
+
+/* ---------- contents page ---------- */
+.title-page{text-align:center;padding:5rem 3rem 4rem;max-width:42rem;margin:0 auto;
+  background:var(--paper);box-shadow:0 1px 24px rgba(0,0,0,.08)}
+.title-page .kicker{font-family:var(--sans);font-size:.7rem;letter-spacing:.3em;
+  text-transform:uppercase;color:var(--saffron)}
+.title-page h1{font-size:2.7rem;margin:1.2rem 0 .4rem;font-weight:600;line-height:1.15}
+.title-page .sub{font-style:italic;color:var(--soft);font-size:1.1rem;margin-bottom:2.4rem}
+.bookpage{display:grid;grid-template-columns:216px minmax(0,1fr);gap:30px;align-items:start}
+.booktoc{position:sticky;top:18px;align-self:start;max-height:82vh;overflow:auto;
+  font-size:.78rem;line-height:1.5;border-right:1px solid var(--rule);padding-right:14px}
+.booktoc h2{font-family:var(--sans);font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--mute);margin:0 0 .6rem}
+.booktoc .grp{margin:.9rem 0 .3rem;font-family:var(--sans);font-size:.58rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--mute);border-top:1px solid var(--rule);padding-top:.5rem}
+.booktoc a{display:block;color:var(--ink-soft);text-decoration:none;padding:.22rem 0}
+.booktoc a:hover{color:var(--ink);text-decoration:underline}
+.booktoc a b{font-family:var(--sans);font-size:.62rem;color:var(--mute);margin-right:.4rem}
+.bookbody{min-width:0}
+@media (max-width:920px){.bookpage{grid-template-columns:1fr}.booktoc{position:static;max-height:none;
+  border-right:0;padding-right:0;border-bottom:1px solid var(--rule);padding-bottom:12px}}
+.toc{text-align:left;margin-top:2.4rem;border-top:1px solid var(--rule);padding-top:1.6rem}
+.toc h2{font-family:var(--sans);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--mute);margin:0 0 1rem}
+.toc ol{list-style:none;padding:0;margin:0}
+.toc li{display:flex;gap:.8rem;align-items:baseline;padding:.55rem 0;
+  border-bottom:1px dotted var(--rule);font-size:.95rem}
+.toc li .num{font-family:var(--sans);font-size:.72rem;color:var(--mute);min-width:1.4rem}
+.toc li .t{flex:1}
+.toc li .state{font-family:var(--sans);font-size:.64rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--mute)}
+.toc li.ready .state{color:var(--green)}
+.toc li.pending .t{color:var(--mute)}
+.foot{font-family:var(--sans);font-size:.76rem;color:var(--mute);margin-top:3rem;
+  border-top:1px solid var(--rule);padding-top:1rem}
+
+/* ---------- screen-only furniture ---------- */
+.booknav{position:fixed;left:0;right:0;bottom:0;background:rgba(20,22,27,.94);
+  font-family:var(--sans);font-size:.76rem;padding:.55rem 1rem;display:flex;
+  gap:1.2rem;justify-content:center;color:#cfc9bd;z-index:9}
+.booknav a{color:#f0ece2;border:0}
+.booknav .sep{color:#6d7480}
+@media (max-width:720px){
+  html{font-size:17px}
+  .page{padding:2.4rem 1.2rem 5rem}
+  .chapopen h1{font-size:1.9rem}
+  .booknav{gap:.7rem;font-size:.68rem}
+}
+/* ---------- print: the actual book ---------- */
+@page{size:A4;margin:20mm 18mm 18mm}
+@media print{
+  html{font-size:11.2pt}
+  body{background:#fff}
+  .page{box-shadow:none;max-width:none;padding:0;margin:0;background:#fff}
+  .booknav{display:none}
+  a{color:var(--ink);border:0}
+  h2{break-after:avoid;page-break-after:avoid}
+  figure.fig,table,.box,.answer{break-inside:avoid;page-break-inside:avoid}
+  .chapopen{break-after:page;page-break-after:avoid}
+  .runhead{position:running(head);border:0}
+}
+</style>
+</head>
+<body>
+<div class="page"><div class="bookpage"><nav class="booktoc"><h2>On this page</h2><div class="grp">Part 1 · The design</div><a href="#s2-0"><b>2.0</b>Three dates and one question</a><div class="grp">Part 1 · The design</div><a href="#s2-1"><b>2.1</b>The demand, 1934 to 1946</a><div class="grp">Part 1 · The design</div><a href="#s2-2"><b>2.2</b>The design: 389 seats</a><div class="grp">Part 1 · The design</div><a href="#s2-3"><b>2.3</b>The election of 1946</a><div class="grp">Part 2 · The room</div><a href="#s2-4"><b>2.4</b>The first sitting</a><div class="grp">Part 2 · The room</div><a href="#s2-5"><b>2.5</b>The Objectives Resolution</a><div class="grp">Part 2 · The room</div><a href="#s2-6"><b>2.6</b>1947: the room changes</a><div class="grp">Part 2 · The room</div><a href="#s2-7"><b>2.7</b>The committees</a><div class="grp">Part 3 · The draft</div><a href="#s2-8"><b>2.8</b>The draft and the country&#x27;s reply</a><div class="grp">Part 3 · The draft</div><a href="#s2-9"><b>2.9</b>Three readings</a><div class="grp">Part 4 · After the text</div><a href="#s2-10"><b>2.10</b>The other Parliament</a><div class="grp">Part 4 · After the text</div><a href="#s2-11"><b>2.11</b>The signature and the commencement</a><div class="grp">Part 4 · After the text</div><a href="#s2-12"><b>2.12</b>What the Assembly thought a constitution was</a><div class="grp">Part 5 · The record</div><a href="#s2-13"><b>2.13</b>The Hindi text</a><div class="grp">Part 5 · The record</div><a href="#s2-14"><b>2.14</b>Who did what</a><div class="grp">Part 5 · The record</div><a href="#s2-15"><b>2.15</b>The exam lens</a><div class="grp">Part 6 · Madhya Pradesh and the present</div><a href="#s2-16"><b>2.16</b>Madhya Pradesh</a><div class="grp">Part 6 · Madhya Pradesh and the present</div><a href="#s2-17"><b>2.17</b>Current affairs</a><div class="grp">Part 6 · Madhya Pradesh and the present</div><a href="#s2-18"><b>2.18</b>The card</a></nav><div class="bookbody"><div class="runhead"><span>The Constitution and How It Was Made</span><span>Chapter 2</span></div><div class="chapopen" data-chapter="2">
+<span class="chapno">Chapter 2</span>
+<h1>A Nation Writes<br>Itself Down</h1>
+<p class="dek">Between May 1946 and January 1950 a body that no voter had directly chosen wrote a
+constitution for a country of 340 million people. This chapter tells that story in order, from the
+paragraph in a British plan to the signature on the last page. The arithmetic, the quotations and
+the divisions are kept in 3A, which stands immediately after it as the evidence file.</p>
+<div class="settles"><b>What this chapter settles.</b> Why the demand for a Constituent Assembly
+arose, how the Assembly was designed and elected, who was in the room on 9 December 1946, what the
+Objectives Resolution promised, how Partition changed the House, who wrote the draft, how three
+readings worked, what the Assembly did besides constitution making, and why three different dates
+in 1949 and 1950 are constantly confused.</div>
+</div>
+
+<h2 id="s2-0" data-num="2.0" data-nav="Three dates and one question" data-group="Part 1 · The design"><span class="n">2.0</span>Three dates and one question</h2>
+
+<p>Three dates carry the whole chapter, and most candidates carry only one of them. On <b>16 May
+1946</b> the Cabinet Mission published a plan that created a Constituent Assembly and fixed its
+arithmetic. On <b>26 November 1949</b> that Assembly adopted the Constitution. On <b>26 January
+1950</b> the Constitution came into force. The first is the date of the instrument, the second of
+the text, and the third of the law. A question that asks when India got its Constitution is asking
+which of the three, and the marks turn on the answer.</p>
+
+<p>There is a fourth date that belongs in the same list and is usually left out. <b>24 January
+1950</b> is the day the members signed, two days before commencement. Adoption and signature were
+therefore two months and two days apart, and the gap is not a technicality. A text is adopted by a
+vote and signed by hand, and the hand is what makes the original.</p>
+
+<p>The question the chapter answers is narrower than "how was the Constitution made", because that
+question invites a list. It is this: <b>how did a body that nobody had elected directly come to
+possess the authority to bind everybody</b>. There are four answers in the record, and each of them
+is tested somewhere in the paper. It was created by a plan that the British and the Indian parties
+had both accepted. It was elected, indirectly, on a franchise far wider than any previous Indian
+electorate. It debated in public for two years and eleven months, and it lost arguments that a
+docile body would have won. And it was recognised, after the fact, by the Constitution it wrote,
+which is the only body of law that could give the Assembly's text the force of law.</p>
+
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 694" data-layout="ladder" role="img" aria-label="The figure runs from the Cabinet Mission design of 1946 to the adoption of the text in 1949, naming what each stage actually did rather than what it is usually called."><defs><marker id="ar-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="694" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Five stages between a paragraph in a British plan and a written constitution</text><rect x="54.0" y="88.0" width="826.0" height="70.0" rx="8" fill="#f7f0dc" stroke="#8a6d1f" stroke-width="1.2"/>
+<text x="72.0" y="118.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1946</text>
+<text x="136.0" y="118.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.2" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The design</text>
+<text x="136.0" y="140.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">A Cabinet Mission paragraph allots 389 seats and invents the electoral college that will fill them</text>
+<line x1="84.0" y1="158.0" x2="98.0" y2="180.0" stroke="#6b6558" stroke-width="1.2" marker-end="url(#ar-1)"/>
+<rect x="68.0" y="180.0" width="826.0" height="70.0" rx="8" fill="#fdf0e6" stroke="#c2410c" stroke-width="1.2"/>
+<text x="86.0" y="210.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#c2410c" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1946</text>
+<text x="150.0" y="210.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.2" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The election</text>
+<text x="150.0" y="232.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Provincial assemblies choose the members, one seat for every million people, by community</text>
+<line x1="98.0" y1="250.0" x2="112.0" y2="272.0" stroke="#6b6558" stroke-width="1.2" marker-end="url(#ar-1)"/>
+<rect x="82.0" y="272.0" width="826.0" height="70.0" rx="8" fill="#ececf7" stroke="#3b3b98" stroke-width="1.2"/>
+<text x="100.0" y="302.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#3b3b98" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1946</text>
+<text x="164.0" y="302.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.2" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The room</text>
+<text x="164.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">207 members sit on 9 December; the League stays away, and the arithmetic begins to move</text>
+<line x1="112.0" y1="342.0" x2="126.0" y2="364.0" stroke="#6b6558" stroke-width="1.2" marker-end="url(#ar-1)"/>
+<rect x="96.0" y="364.0" width="826.0" height="70.0" rx="8" fill="#e6f2ec" stroke="#14684f" stroke-width="1.2"/>
+<text x="114.0" y="394.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#14684f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1947</text>
+<text x="178.0" y="394.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.2" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The drafting</text>
+<text x="178.0" y="416.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Sovereignty arrives on 15 August; seven men are told to turn a resolution into clauses</text>
+<line x1="126.0" y1="434.0" x2="140.0" y2="456.0" stroke="#6b6558" stroke-width="1.2" marker-end="url(#ar-1)"/>
+<rect x="110.0" y="456.0" width="826.0" height="70.0" rx="8" fill="#fbeaec" stroke="#a51d2d" stroke-width="1.2"/>
+<text x="128.0" y="486.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#a51d2d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1949</text>
+<text x="192.0" y="486.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.2" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The text</text>
+<text x="192.0" y="508.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Three readings, 165 sitting days, and a document adopted on 26 November</text>
+<path d="M 40 80 L 96 556" fill="none" stroke="#d9d0bd" stroke-width="1.2" stroke-dasharray="5 5"/>
+<text x="36.0" y="572.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">earlier</text>
+<rect x="28" y="556" width="924" height="102" rx="7" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1"/>
+<rect x="28" y="556" width="4" height="102" fill="#8a6d1f"/>
+<text x="46.0" y="576.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT THIS SHOWS</text>
+<text x="46.0" y="598.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Read the rungs as a chain of custody. The Mission writes the arithmetic, the provincial assemblies write the</text>
+<text x="46.0" y="616.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">membership, the membership writes the resolution, the resolution becomes the draft, and the draft becomes the text.</text>
+<text x="46.0" y="634.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Every later argument about the Assembly, whether it was representative, whether it was hurried, whether it was free,</text>
+<text x="46.0" y="652.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">is an argument about one of these five links.</text></svg><figcaption><span class="fignum">Figure 1.1</span><b>Five stages, 1946 to 1949</b>. Design, election, room, drafting, text. The first two were decided by others; the last three by the Assembly itself.</figcaption></figure>
+
+<p>Read the five rungs as a chain of custody. The Mission wrote the arithmetic, the provincial
+assemblies wrote the membership, the membership wrote the resolution, the resolution became a
+draft, and the draft became the text. Every objection to the Assembly attacks one of those links,
+which is why the objection is easier to answer when the link is named.</p>
+
+<h2 id="s2-1" data-num="2.1" data-nav="The demand, 1934 to 1946" data-group="Part 1 · The design"><span class="n">2.1</span>The demand, and why the British finally agreed</h2>
+
+<p>The idea was not the Congress's invention. <b>M. N. Roy</b>, the communist who had spent the
+1920s outside India, proposed a constituent assembly in <b>1934</b>, and the Congress adopted the
+demand as its own position in <b>1935</b>. In <b>1938</b> Jawaharlal Nehru gave it the form that
+survived: the constitution of free India must be framed, without outside interference, by a
+Constituent Assembly elected on the basis of adult franchise.<sup>‡</sup> For a decade the demand
+was a slogan rather than a plan. The British position was that India's constitution was a matter
+for Parliament, and the Government of India Act 1935 had just been passed by that Parliament
+without any Indian body being asked.</p>
+
+<p>Three things changed between 1939 and 1946, and only the third was constitutional. The war put
+India's manpower and industry at the disposal of the Crown while the Congress ministries resigned
+in protest. The <b>Cripps Mission</b> of 1942 brought the first British offer to concede the
+principle, in the form of a constitution making body elected after the war, and the offer failed
+on the question of who could refuse to join it. The <b>Cabinet Mission</b> of 1946 arrived with the
+war over, a Labour government in London, and a mutiny in the navy, and it did what Cripps had not:
+it published the arithmetic of the body, in a plan dated <b>16 May 1946</b>, and left the parties
+to fight over the seats rather than over the principle.</p>
+
+<p>The bargain was this. The British retained control of the transfer of power but conceded the
+authorship of the text. The Congress accepted a body elected on a restricted franchise it had spent
+a decade condemning. The Muslim League accepted a body it did not want, because the alternative was
+exclusion from the room where the future would be decided. Each of the three accepted something it
+had publicly rejected, which is why the Assembly's mandate has been questioned ever since.</p>
+
+<h2 id="s2-2" data-num="2.2" data-nav="The design: 389 seats" data-group="Part 1 · The design"><span class="n">2.2</span>The design of the House: 389 seats, and one seat per million</h2>
+
+<p>The plan's arithmetic was simple and its politics were not. The Assembly would have <b>389</b>
+seats. Of these, <b>296</b> were allotted to British India and <b>93</b> to the princely states. The
+296 divided into <b>292</b> for the eleven Governors' Provinces and <b>4</b> for the Chief
+Commissioners' Provinces of Delhi, Ajmer Merwara, Coorg and British Baluchistan. The ratio was
+roughly one seat for every million people, which made the Assembly a population map of India drawn
+in seats.</p>
+
+<p>The states' 93 were not elected at all. They were to be nominated by the rulers, and the rulers
+were in no hurry, which is why most of those seats were still empty when the Assembly first sat and
+why the body that met in December was smaller than the body the plan had designed.</p>
+
+<figure class="fig"><svg data-kind="plate" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 441" data-layout="seats" role="img" aria-label="The board draws all 389 seats in seating order: 208 Congress, 73 Muslim League, 15 others and 93 nominees of the princely states, so that the size of the nominated block can be seen rather than read."><defs><marker id="ar-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="441" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The Assembly of 1946, seat by seat: 389 planned, 296 elected, 93 nominated</text><rect x="54.0" y="96.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="75.0" y="96.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="96.0" y="96.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="117.0" y="96.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="138.0" y="96.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="159.0" y="96.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="180.0" y="96.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="201.0" y="96.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="222.0" y="96.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="243.0" y="96.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="264.0" y="96.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="285.0" y="96.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="306.0" y="96.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="327.0" y="96.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="348.0" y="96.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="369.0" y="96.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="390.0" y="96.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="411.0" y="96.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="432.0" y="96.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="453.0" y="96.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="474.0" y="96.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="495.0" y="96.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="516.0" y="96.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="537.0" y="96.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="558.0" y="96.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="579.0" y="96.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="600.0" y="96.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="621.0" y="96.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="642.0" y="96.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="663.0" y="96.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="684.0" y="96.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="705.0" y="96.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="726.0" y="96.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="747.0" y="96.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="768.0" y="96.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="789.0" y="96.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="810.0" y="96.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="831.0" y="96.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="852.0" y="96.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="873.0" y="96.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="894.0" y="96.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="915.0" y="96.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="936.0" y="96.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="957.0" y="96.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="54.0" y="117.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="75.0" y="117.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="96.0" y="117.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="117.0" y="117.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="138.0" y="117.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="159.0" y="117.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="180.0" y="117.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="201.0" y="117.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="222.0" y="117.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="243.0" y="117.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="264.0" y="117.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="285.0" y="117.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="306.0" y="117.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="327.0" y="117.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="348.0" y="117.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="369.0" y="117.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="390.0" y="117.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="411.0" y="117.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="432.0" y="117.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="453.0" y="117.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="474.0" y="117.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="495.0" y="117.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="516.0" y="117.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="537.0" y="117.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="558.0" y="117.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="579.0" y="117.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="600.0" y="117.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="621.0" y="117.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="642.0" y="117.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="663.0" y="117.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="684.0" y="117.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="705.0" y="117.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="726.0" y="117.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="747.0" y="117.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="768.0" y="117.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="789.0" y="117.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="810.0" y="117.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="831.0" y="117.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="852.0" y="117.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="873.0" y="117.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="894.0" y="117.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="915.0" y="117.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="936.0" y="117.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="957.0" y="117.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="54.0" y="138.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="75.0" y="138.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="96.0" y="138.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="117.0" y="138.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="138.0" y="138.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="159.0" y="138.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="180.0" y="138.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="201.0" y="138.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="222.0" y="138.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="243.0" y="138.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="264.0" y="138.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="285.0" y="138.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="306.0" y="138.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="327.0" y="138.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="348.0" y="138.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="369.0" y="138.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="390.0" y="138.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="411.0" y="138.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="432.0" y="138.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="453.0" y="138.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="474.0" y="138.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="495.0" y="138.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="516.0" y="138.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="537.0" y="138.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="558.0" y="138.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="579.0" y="138.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="600.0" y="138.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="621.0" y="138.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="642.0" y="138.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="663.0" y="138.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="684.0" y="138.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="705.0" y="138.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="726.0" y="138.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="747.0" y="138.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="768.0" y="138.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="789.0" y="138.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="810.0" y="138.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="831.0" y="138.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="852.0" y="138.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="873.0" y="138.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="894.0" y="138.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="915.0" y="138.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="936.0" y="138.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="957.0" y="138.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="54.0" y="159.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="75.0" y="159.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="96.0" y="159.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="117.0" y="159.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="138.0" y="159.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="159.0" y="159.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="180.0" y="159.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="201.0" y="159.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="222.0" y="159.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="243.0" y="159.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="264.0" y="159.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="285.0" y="159.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="306.0" y="159.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="327.0" y="159.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="348.0" y="159.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="369.0" y="159.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="390.0" y="159.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="411.0" y="159.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="432.0" y="159.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="453.0" y="159.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="474.0" y="159.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="495.0" y="159.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="516.0" y="159.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="537.0" y="159.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="558.0" y="159.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="579.0" y="159.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="600.0" y="159.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="621.0" y="159.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="642.0" y="159.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="663.0" y="159.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="684.0" y="159.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="705.0" y="159.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="726.0" y="159.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="747.0" y="159.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="768.0" y="159.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="789.0" y="159.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="810.0" y="159.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="831.0" y="159.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="852.0" y="159.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="873.0" y="159.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="894.0" y="159.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="915.0" y="159.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="936.0" y="159.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="957.0" y="159.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="54.0" y="180.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="75.0" y="180.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="96.0" y="180.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="117.0" y="180.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="138.0" y="180.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="159.0" y="180.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="180.0" y="180.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="201.0" y="180.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="222.0" y="180.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="243.0" y="180.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="264.0" y="180.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="285.0" y="180.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="306.0" y="180.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="327.0" y="180.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="348.0" y="180.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="369.0" y="180.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="390.0" y="180.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="411.0" y="180.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="432.0" y="180.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="453.0" y="180.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="474.0" y="180.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="495.0" y="180.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="516.0" y="180.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="537.0" y="180.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="558.0" y="180.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="579.0" y="180.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="600.0" y="180.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="621.0" y="180.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="642.0" y="180.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="663.0" y="180.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="684.0" y="180.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="705.0" y="180.0" width="12" height="12" rx="2.5" fill="#3b3b98" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="726.0" y="180.0" width="12" height="12" rx="2.5" fill="#14684f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="747.0" y="180.0" width="12" height="12" rx="2.5" fill="#14684f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="768.0" y="180.0" width="12" height="12" rx="2.5" fill="#14684f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="789.0" y="180.0" width="12" height="12" rx="2.5" fill="#14684f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="810.0" y="180.0" width="12" height="12" rx="2.5" fill="#14684f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="831.0" y="180.0" width="12" height="12" rx="2.5" fill="#14684f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="852.0" y="180.0" width="12" height="12" rx="2.5" fill="#14684f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="873.0" y="180.0" width="12" height="12" rx="2.5" fill="#14684f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="894.0" y="180.0" width="12" height="12" rx="2.5" fill="#14684f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="915.0" y="180.0" width="12" height="12" rx="2.5" fill="#14684f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="936.0" y="180.0" width="12" height="12" rx="2.5" fill="#14684f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="957.0" y="180.0" width="12" height="12" rx="2.5" fill="#14684f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="54.0" y="201.0" width="12" height="12" rx="2.5" fill="#14684f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="75.0" y="201.0" width="12" height="12" rx="2.5" fill="#14684f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="96.0" y="201.0" width="12" height="12" rx="2.5" fill="#14684f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="117.0" y="201.0" width="12" height="12" rx="2.5" fill="#14684f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="138.0" y="201.0" width="12" height="12" rx="2.5" fill="#14684f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="159.0" y="201.0" width="12" height="12" rx="2.5" fill="#14684f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="180.0" y="201.0" width="12" height="12" rx="2.5" fill="#14684f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="201.0" y="201.0" width="12" height="12" rx="2.5" fill="#14684f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="222.0" y="201.0" width="12" height="12" rx="2.5" fill="#14684f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="243.0" y="201.0" width="12" height="12" rx="2.5" fill="#14684f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="264.0" y="201.0" width="12" height="12" rx="2.5" fill="#14684f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="285.0" y="201.0" width="12" height="12" rx="2.5" fill="#14684f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="306.0" y="201.0" width="12" height="12" rx="2.5" fill="#14684f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="327.0" y="201.0" width="12" height="12" rx="2.5" fill="#14684f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="348.0" y="201.0" width="12" height="12" rx="2.5" fill="#14684f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="369.0" y="201.0" width="12" height="12" rx="2.5" fill="#14684f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="390.0" y="201.0" width="12" height="12" rx="2.5" fill="#14684f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="411.0" y="201.0" width="12" height="12" rx="2.5" fill="#14684f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="432.0" y="201.0" width="12" height="12" rx="2.5" fill="#14684f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="453.0" y="201.0" width="12" height="12" rx="2.5" fill="#14684f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="474.0" y="201.0" width="12" height="12" rx="2.5" fill="#14684f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="495.0" y="201.0" width="12" height="12" rx="2.5" fill="#14684f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="516.0" y="201.0" width="12" height="12" rx="2.5" fill="#14684f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="537.0" y="201.0" width="12" height="12" rx="2.5" fill="#14684f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="558.0" y="201.0" width="12" height="12" rx="2.5" fill="#14684f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="579.0" y="201.0" width="12" height="12" rx="2.5" fill="#14684f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="600.0" y="201.0" width="12" height="12" rx="2.5" fill="#14684f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="621.0" y="201.0" width="12" height="12" rx="2.5" fill="#14684f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="642.0" y="201.0" width="12" height="12" rx="2.5" fill="#14684f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="663.0" y="201.0" width="12" height="12" rx="2.5" fill="#14684f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="684.0" y="201.0" width="12" height="12" rx="2.5" fill="#14684f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="705.0" y="201.0" width="12" height="12" rx="2.5" fill="#14684f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="726.0" y="201.0" width="12" height="12" rx="2.5" fill="#14684f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="747.0" y="201.0" width="12" height="12" rx="2.5" fill="#14684f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="768.0" y="201.0" width="12" height="12" rx="2.5" fill="#14684f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="789.0" y="201.0" width="12" height="12" rx="2.5" fill="#14684f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="810.0" y="201.0" width="12" height="12" rx="2.5" fill="#14684f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="831.0" y="201.0" width="12" height="12" rx="2.5" fill="#14684f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="852.0" y="201.0" width="12" height="12" rx="2.5" fill="#14684f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="873.0" y="201.0" width="12" height="12" rx="2.5" fill="#14684f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="894.0" y="201.0" width="12" height="12" rx="2.5" fill="#14684f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="915.0" y="201.0" width="12" height="12" rx="2.5" fill="#14684f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="936.0" y="201.0" width="12" height="12" rx="2.5" fill="#14684f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="957.0" y="201.0" width="12" height="12" rx="2.5" fill="#14684f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="54.0" y="222.0" width="12" height="12" rx="2.5" fill="#14684f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="75.0" y="222.0" width="12" height="12" rx="2.5" fill="#14684f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="96.0" y="222.0" width="12" height="12" rx="2.5" fill="#14684f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="117.0" y="222.0" width="12" height="12" rx="2.5" fill="#14684f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="138.0" y="222.0" width="12" height="12" rx="2.5" fill="#14684f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="159.0" y="222.0" width="12" height="12" rx="2.5" fill="#14684f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="180.0" y="222.0" width="12" height="12" rx="2.5" fill="#14684f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="201.0" y="222.0" width="12" height="12" rx="2.5" fill="#14684f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="222.0" y="222.0" width="12" height="12" rx="2.5" fill="#14684f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="243.0" y="222.0" width="12" height="12" rx="2.5" fill="#14684f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="264.0" y="222.0" width="12" height="12" rx="2.5" fill="#14684f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="285.0" y="222.0" width="12" height="12" rx="2.5" fill="#14684f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="306.0" y="222.0" width="12" height="12" rx="2.5" fill="#14684f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="327.0" y="222.0" width="12" height="12" rx="2.5" fill="#14684f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="348.0" y="222.0" width="12" height="12" rx="2.5" fill="#14684f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="369.0" y="222.0" width="12" height="12" rx="2.5" fill="#14684f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="390.0" y="222.0" width="12" height="12" rx="2.5" fill="#14684f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="411.0" y="222.0" width="12" height="12" rx="2.5" fill="#8a6d1f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="432.0" y="222.0" width="12" height="12" rx="2.5" fill="#8a6d1f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="453.0" y="222.0" width="12" height="12" rx="2.5" fill="#8a6d1f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="474.0" y="222.0" width="12" height="12" rx="2.5" fill="#8a6d1f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="495.0" y="222.0" width="12" height="12" rx="2.5" fill="#8a6d1f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="516.0" y="222.0" width="12" height="12" rx="2.5" fill="#8a6d1f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="537.0" y="222.0" width="12" height="12" rx="2.5" fill="#8a6d1f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="558.0" y="222.0" width="12" height="12" rx="2.5" fill="#8a6d1f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="579.0" y="222.0" width="12" height="12" rx="2.5" fill="#8a6d1f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="600.0" y="222.0" width="12" height="12" rx="2.5" fill="#8a6d1f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="621.0" y="222.0" width="12" height="12" rx="2.5" fill="#8a6d1f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="642.0" y="222.0" width="12" height="12" rx="2.5" fill="#8a6d1f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="663.0" y="222.0" width="12" height="12" rx="2.5" fill="#8a6d1f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="684.0" y="222.0" width="12" height="12" rx="2.5" fill="#8a6d1f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="705.0" y="222.0" width="12" height="12" rx="2.5" fill="#8a6d1f" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="726.0" y="222.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="747.0" y="222.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="768.0" y="222.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="789.0" y="222.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="810.0" y="222.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="831.0" y="222.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="852.0" y="222.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="873.0" y="222.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="894.0" y="222.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="915.0" y="222.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="936.0" y="222.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="957.0" y="222.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="54.0" y="243.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="75.0" y="243.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="96.0" y="243.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="117.0" y="243.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="138.0" y="243.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="159.0" y="243.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="180.0" y="243.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="201.0" y="243.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="222.0" y="243.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="243.0" y="243.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="264.0" y="243.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="285.0" y="243.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="306.0" y="243.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="327.0" y="243.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="348.0" y="243.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="369.0" y="243.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="390.0" y="243.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="411.0" y="243.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="432.0" y="243.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="453.0" y="243.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="474.0" y="243.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="495.0" y="243.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="516.0" y="243.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="537.0" y="243.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="558.0" y="243.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="579.0" y="243.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="600.0" y="243.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="621.0" y="243.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="642.0" y="243.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="663.0" y="243.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="684.0" y="243.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="705.0" y="243.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="726.0" y="243.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="747.0" y="243.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="768.0" y="243.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="789.0" y="243.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="810.0" y="243.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="831.0" y="243.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="852.0" y="243.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="873.0" y="243.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="894.0" y="243.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="915.0" y="243.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="936.0" y="243.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="957.0" y="243.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="54.0" y="264.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="75.0" y="264.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="96.0" y="264.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="117.0" y="264.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="138.0" y="264.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="159.0" y="264.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="180.0" y="264.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="201.0" y="264.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="222.0" y="264.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="243.0" y="264.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="264.0" y="264.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="285.0" y="264.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="306.0" y="264.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="327.0" y="264.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="348.0" y="264.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="369.0" y="264.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="390.0" y="264.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="411.0" y="264.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="432.0" y="264.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="453.0" y="264.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="474.0" y="264.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="495.0" y="264.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="516.0" y="264.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="537.0" y="264.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="558.0" y="264.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="579.0" y="264.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="600.0" y="264.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="621.0" y="264.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="642.0" y="264.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="663.0" y="264.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="684.0" y="264.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="705.0" y="264.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="726.0" y="264.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="747.0" y="264.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="768.0" y="264.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="789.0" y="264.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<rect x="810.0" y="264.0" width="12" height="12" rx="2.5" fill="#c2410c" stroke="#fbf7ef" stroke-width="0.7"/>
+<line x1="54.0" y1="301.0" x2="968.0" y2="301.0" stroke="#6b6558" stroke-width="1.4" marker-end="url(#ar-2)"/>
+<text x="966.0" y="317.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#6b6558" text-anchor="end" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">389 seats, in seating order</text>
+<rect x="54.0" y="326.0" width="12" height="12" rx="2.5" fill="#3b3b98"/>
+<text x="74.0" y="336.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Congress</text>
+<text x="133.5" y="336.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#3b3b98" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">208</text>
+<rect x="54.0" y="348.0" width="12" height="12" rx="2.5" fill="#14684f"/>
+<text x="74.0" y="358.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Muslim League</text>
+<text x="165.7" y="358.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#14684f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">73</text>
+<rect x="514.0" y="326.0" width="12" height="12" rx="2.5" fill="#8a6d1f"/>
+<text x="534.0" y="336.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Others and independents</text>
+<text x="690.1" y="336.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">15</text>
+<rect x="514.0" y="348.0" width="12" height="12" rx="2.5" fill="#c2410c"/>
+<text x="534.0" y="358.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Princely states, nominated</text>
+<text x="709.5" y="358.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#c2410c" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">93</text>
+<text x="54.0" y="387.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The 93 were never filled by election. They were the price of bringing the states in, and after Partition the board was redrawn at</text>
+<text x="54.0" y="402.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">299.</text></svg><figcaption><span class="fignum">Figure 1.2</span><b>Who was entitled to sit, and who was sent</b>. Two thirds of the House was elected, indirectly and by community; one quarter was nominated. The nominated block is the part textbooks forget.</figcaption></figure>
+
+<p>The method of election was the part that made the House unrepresentative in a way no ratio can
+repair. Members were not chosen by voters but by the members of the provincial assemblies, and were
+chosen <b>by community</b>, in constituencies that mirrored the communal award. A general seat was
+filled by the general members of the provincial assembly, a Muslim seat by the Muslim members, and
+so on. The voter therefore chose a provincial assembly, and the provincial assembly chose the
+constitution maker. Two filters stood between the people and the text, and the second one sorted
+the electors by religion.</p>
+
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 304" data-layout="flow" role="img" aria-label="Four boxes run left to right from the restricted electorate of 1935 to a seat in the Constituent Assembly, showing that the choice was made by provincial members and not by the voters directly."><defs><marker id="ar-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="304" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">How a vote became a seat: the two filters of 1946</text><rect x="60.0" y="88.0" width="195.5" height="62.0" rx="8" fill="#f7f0dc" stroke="#8a6d1f" stroke-width="1.2"/>
+<text x="72.0" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">A voter on the 1935 roll,</text>
+<text x="72.0" y="130.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">about one adult in six</text>
+<line x1="255.5" y1="119.0" x2="277.5" y2="119.0" stroke="#6b6558" stroke-width="1.5" marker-end="url(#ar-3)"/>
+<rect x="281.5" y="88.0" width="195.5" height="62.0" rx="8" fill="#fdf0e6" stroke="#c2410c" stroke-width="1.2"/>
+<text x="293.5" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The provincial assembly,</text>
+<text x="293.5" y="130.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">itself elected in 1946</text>
+<line x1="477.0" y1="119.0" x2="499.0" y2="119.0" stroke="#6b6558" stroke-width="1.5" marker-end="url(#ar-3)"/>
+<rect x="503.0" y="88.0" width="195.5" height="62.0" rx="8" fill="#ececf7" stroke="#3b3b98" stroke-width="1.2"/>
+<text x="515.0" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">One seat per million,</text>
+<text x="515.0" y="130.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">filled by the assembly</text>
+<text x="515.0" y="146.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">members of that community</text>
+<line x1="698.5" y1="119.0" x2="720.5" y2="119.0" stroke="#6b6558" stroke-width="1.5" marker-end="url(#ar-3)"/>
+<rect x="724.5" y="88.0" width="195.5" height="62.0" rx="8" fill="#e6f2ec" stroke="#14684f" stroke-width="1.2"/>
+<text x="736.5" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">A seat in the Constituent</text>
+<text x="736.5" y="130.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Assembly</text>
+<rect x="28" y="184" width="924" height="84" rx="7" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1"/>
+<rect x="28" y="184" width="4" height="84" fill="#8a6d1f"/>
+<text x="46.0" y="204.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT THIS SHOWS</text>
+<text x="46.0" y="226.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">This is the chain a question about indirect election is asking for. The voter did not choose a constitution maker. The</text>
+<text x="46.0" y="244.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">voter chose a provincial assembly, and the provincial assembly chose the constitution maker, in a ratio of one seat</text>
+<text x="46.0" y="262.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">per million. Two filters, not one, and the second one was communal.</text></svg><figcaption><span class="fignum">Figure 1.3</span><b>From the roll to the seat: two filters, not one</b>. The voter chose an assembly; the assembly chose the Constituent Assembly, by community, at one seat per million.</figcaption></figure>
+
+<p>This is the first of the six charges in chapter 3B, and it is true as stated. The Assembly was
+not elected by the people of India, and it sat on a franchise of about one adult in six. What
+follows from the fact, however, is less often said. A body chosen this way could have written a
+document that preserved the franchise that produced it. It wrote the opposite, an adult suffrage in
+Article 326, and then submitted to it in 1952. That is the answer to the charge, and it is an
+answer of conduct rather than of origin.</p>
+
+<h2 id="s2-3" data-num="2.3" data-nav="The election of 1946" data-group="Part 1 · The design"><span class="n">2.3</span>The election of 1946, and the League's two decisions</h2>
+
+<p>The elections were held through July and August 1946, in the provincial assemblies that had
+themselves been elected in the spring. Of the 296 British Indian seats, the <b>Congress</b> won
+<b>208</b>, the <b>Muslim League</b> <b>73</b>, and <b>others and independents 15</b>. The League's
+73 were won almost entirely in the constituencies reserved for Muslims, and the figure was the
+strongest evidence it ever had that it spoke for that constituency.</p>
+
+<p>The League then made two decisions that shaped the chapter. It joined the Cabinet, in an interim
+government formed in September 1946, and it stayed out of the Assembly when the Assembly met in
+December. The first decision gave it a share of executive power; the second left the room to its
+opponents. It is important to keep the two apart, because the standard charge says the League was
+excluded. It was not excluded. It declined to sit, and it declined while holding office in the same
+government.</p>
+
+<p>The arithmetic of the boycott deserves a line of its own. With 73 members absent, the Congress's
+208 became a majority of those present, and every vote in the Assembly thereafter was a vote among
+the parties that had accepted the plan. The Assembly's opponents describe this as a one party
+house. Its defenders describe it as a house in which the largest minority had chosen to be absent
+and had been offered, repeatedly, the chance to return. Both descriptions fit the same set of
+facts, which is why the argument has never been closed by evidence.</p>
+
+<h2 id="s2-4" data-num="2.4" data-nav="The first sitting" data-group="Part 2 · The room"><span class="n">2.4</span>9 December 1946: the first sitting</h2>
+
+<p>The Assembly met at eleven in the morning on <b>9 December 1946</b> in the Constitution Hall of
+the Council Chamber in New Delhi. <b>207 members</b> were present, and <b>nine</b> of them were
+women. The figure 211, which several books print, is a later count of membership and not the
+attendance on the first day. The difference matters only because a question sometimes asks for the
+first day, and the first day is 207.<sup>‡</sup></p>
+
+<p><b>Sachchidananda Sinha</b>, the oldest member, presided as temporary chairman, on the practice
+of the House of Commons that the senior member takes the chair until a Speaker is chosen. Two days
+later the Assembly elected <b>Rajendra Prasad</b> its permanent President, with <b>H. C.
+Mookherjee</b> and <b>V. T. Krishnamachari</b> as Vice Presidents. The officers were in place before
+the House had decided what it was, which is the ordinary sequence in a constituent body: procedure
+first, substance afterwards.</p>
+
+<p>The seating told the story of the year. The League benches were empty. The members who were
+present belonged to the Congress, to the smaller parties that had accepted the plan, and to the
+Scheduled Caste and Sikh and women's constituencies that the plan had created. The Assembly of 9
+December was therefore not the Assembly of the plan, and it never became it. It became a different
+body three times over, in 1947, in 1949 and in 1950, and the text it produced carries the marks of
+all three.</p>
+
+<h2 id="s2-5" data-num="2.5" data-nav="The Objectives Resolution" data-group="Part 2 · The room"><span class="n">2.5</span>The Objectives Resolution: the promise before the machinery</h2>
+
+<p>Five days after the first sitting, on <b>13 December 1946</b>, Jawaharlal Nehru moved the
+resolution that gave the Assembly its purpose. It is remembered as the Objectives Resolution, and
+it is the single most quoted document of the Assembly after the Constitution itself. Its first
+sentence is the hinge of the whole course: the Assembly resolved to proclaim India as an
+<b>independent sovereign republic</b>, and to draw up a constitution in which all power and
+authority would be derived from the people.</p>
+
+<p>The rest of the resolution is a list, and the list is worth knowing in its own order. Justice,
+social, economic and political. Equality of status, of opportunity and before the law. Freedom of
+thought, expression, belief, faith, worship, vocation, association and action. Safeguards for
+minorities, for backward classes and for the tribal areas. And a warning in the last clause, that
+the independence of the judiciary would be guaranteed and that the integrity of the territory would
+be maintained.</p>
+
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 486" data-layout="stack" role="img" aria-label="Five stacked bands give the promises of the Objectives Resolution in order, from sovereignty to safeguards, each with the words the Assembly actually used."><defs><marker id="ar-4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="486" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The Objectives Resolution, clause by clause, 13 December 1946</text><rect x="44.0" y="88.0" width="260.0" height="44.0" rx="6" fill="#ececf7" stroke="#3b3b98" stroke-width="1.2"/>
+<text x="58.0" y="107.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#3b3b98" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Sovereignty</text>
+<text x="58.0" y="123.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">power from the people, not from the Crown or the Mission</text>
+<rect x="44.0" y="144.0" width="322.0" height="44.0" rx="6" fill="#fdf0e6" stroke="#c2410c" stroke-width="1.2"/>
+<text x="58.0" y="163.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#c2410c" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Justice</text>
+<text x="58.0" y="179.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">social, economic and political, promised together</text>
+<line x1="205.0" y1="132.0" x2="205.0" y2="144.0" stroke="#d9d0bd" stroke-width="1.2" marker-end="url(#ar-4)"/>
+<rect x="44.0" y="200.0" width="384.0" height="44.0" rx="6" fill="#e6f2ec" stroke="#14684f" stroke-width="1.2"/>
+<text x="58.0" y="219.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#14684f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Equality</text>
+<text x="58.0" y="235.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">of status, of opportunity, and before the law</text>
+<line x1="236.0" y1="188.0" x2="236.0" y2="200.0" stroke="#d9d0bd" stroke-width="1.2" marker-end="url(#ar-4)"/>
+<rect x="44.0" y="256.0" width="446.0" height="44.0" rx="6" fill="#f7f0dc" stroke="#8a6d1f" stroke-width="1.2"/>
+<text x="58.0" y="275.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Freedom</text>
+<text x="58.0" y="291.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">thought, expression, belief, faith, worship, vocation, association, action</text>
+<line x1="267.0" y1="244.0" x2="267.0" y2="256.0" stroke="#d9d0bd" stroke-width="1.2" marker-end="url(#ar-4)"/>
+<rect x="44.0" y="312.0" width="508.0" height="44.0" rx="6" fill="#fbeaec" stroke="#a51d2d" stroke-width="1.2"/>
+<text x="58.0" y="331.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#a51d2d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Safeguards</text>
+<text x="58.0" y="347.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">for minorities, backward classes and the tribal areas</text>
+<line x1="298.0" y1="300.0" x2="298.0" y2="312.0" stroke="#d9d0bd" stroke-width="1.2" marker-end="url(#ar-4)"/>
+<rect x="28" y="366" width="924" height="84" rx="7" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1"/>
+<rect x="28" y="366" width="4" height="84" fill="#8a6d1f"/>
+<text x="46.0" y="386.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT THIS SHOWS</text>
+<text x="46.0" y="408.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Nehru moved this resolution on 13 December 1946 and the Assembly adopted it on 22 January 1947. It is the ancestor of</text>
+<text x="46.0" y="426.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">the Preamble, and the order of the bands is the order of the argument: first who holds power, then what the power is</text>
+<text x="46.0" y="444.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">for, and only then who must be protected from it.</text></svg><figcaption><span class="fignum">Figure 1.4</span><b>The promise before the machinery</b>. Sovereignty, justice, equality, freedom, safeguards. The Preamble of 1950 is this list, polished and shortened.</figcaption></figure>
+
+<p>The resolution was debated for six days and adopted on <b>22 January 1947</b>. Every phrase in
+it reappears in the Preamble of 1950, shortened and rearranged, and one phrase does not. The
+Preamble speaks of liberty of thought, expression, belief, faith and worship, and drops vocation,
+association and action. The omission is not an accident of drafting. The rights that were left out
+of the Preamble were put into Part III, which is where an enforceable freedom belongs, and the
+Preamble kept the list that describes a citizen rather than a claimant.</p>
+
+<p>What the resolution did, in institutional terms, was to settle the argument about sovereignty
+before the British had left. The Assembly was claiming to derive its authority from the people of
+India rather than from the plan that created it, and it did so in a document it had no legal power
+to pass. The claim was political, and it was made good by events. When sovereignty arrived on 15
+August 1947, the Assembly was the only body in India that could plausibly claim to have been
+waiting for it.</p>
+
+<h2 id="s2-6" data-num="2.6" data-nav="1947: the room changes" data-group="Part 2 · The room"><span class="n">2.6</span>1947: the year the room changed</h2>
+
+<p>The Mountbatten Plan of <b>3 June 1947</b> divided the country and, with the same stroke, divided
+the Assembly. The <b>Indian Independence Act</b> of <b>18 July 1947</b> gave legal form to the
+division, ended British authority on <b>15 August 1947</b>, and provided that the existing Assembly
+would continue as the constitution making body for the part of India that remained. Two things
+followed immediately.</p>
+
+<p>First, the Assembly became <b>sovereign</b>. Until August 1947 it was a body whose text would
+have had to be enacted by the British Parliament. After August it was a body whose text would be
+the law of India, subject to nobody. The change is visible in the language of the debates, which
+moves in a single month from petition to enactment.</p>
+
+<p>Second, the House became smaller and more homogeneous. The Muslim League members who had stayed
+away now belonged to a state that had left, and those who remained in India withdrew. The seats of
+the provinces that went to Pakistan went with them. The 389 seats of the plan became <b>299</b>
+members, of whom <b>229</b> came from the provinces of the new Union and <b>70</b> from the
+acceding states. The 93 princely seats of 1946 became the 70 of 1949, and the difference is the
+story of the accession of the states.</p>
+
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 442" data-layout="delta" role="img" aria-label="Two panels stand either side of the year 1947: the plan of May 1946 with 389 seats on the left, and the House of January 1950 with 299 members on the right."><defs><marker id="ar-5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="442" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">What Partition did to the arithmetic of the Assembly</text><rect x="40.0" y="74.0" width="360.0" height="220.0" rx="8" fill="white" stroke="#8a6d1f" stroke-width="1.3"/>
+<text x="56.0" y="98.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">May 1946: the plan</text>
+<circle cx="62" cy="120" r="4" fill="#8a6d1f"/>
+<text x="76.0" y="124.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">389 seats in all</text>
+<circle cx="62" cy="160" r="4" fill="#3b3b98"/>
+<text x="76.0" y="164.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">296 elected from British India</text>
+<circle cx="62" cy="200" r="4" fill="#c2410c"/>
+<text x="76.0" y="204.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">93 nominated by the princely states</text>
+<circle cx="62" cy="240" r="4" fill="#14684f"/>
+<text x="76.0" y="244.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Congress 208, League 73, others 15</text>
+<rect x="580.0" y="74.0" width="360.0" height="220.0" rx="8" fill="white" stroke="#14684f" stroke-width="1.3"/>
+<text x="596.0" y="98.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#14684f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">January 1950: the House that signed</text>
+<circle cx="602.0" cy="120" r="4" fill="#8a6d1f"/>
+<text x="616.0" y="124.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">299 members after Partition</text>
+<circle cx="602.0" cy="160" r="4" fill="#3b3b98"/>
+<text x="616.0" y="164.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">229 from the provinces of the new Union</text>
+<circle cx="602.0" cy="200" r="4" fill="#c2410c"/>
+<text x="616.0" y="204.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">70 from the acceding states</text>
+<circle cx="602.0" cy="240" r="4" fill="#a51d2d"/>
+<text x="616.0" y="244.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">284 signed on 24 January 1950</text>
+<text x="490.0" y="131.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#a51d2d" text-anchor="middle" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1947</text>
+<text x="490.0" y="113.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#a51d2d" text-anchor="middle" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Partition and the Act of</text>
+<text x="490.0" y="128.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#a51d2d" text-anchor="middle" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1947</text>
+<line x1="406.0" y1="161.0" x2="574.0" y2="161.0" stroke="#6b6558" stroke-width="1.6" marker-end="url(#ar-5)"/>
+<rect x="28" y="304" width="924" height="102" rx="7" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1"/>
+<rect x="28" y="304" width="4" height="102" fill="#8a6d1f"/>
+<text x="46.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT THIS SHOWS</text>
+<text x="46.0" y="346.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The left panel is what the Cabinet Mission designed; the right is what remained when the Muslim League members left</text>
+<text x="46.0" y="364.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">and the states acceded. The drop of ninety is not a rounding error. It changed the House from one in which every</text>
+<text x="46.0" y="382.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">community could block, to one in which a single party could decide, and it is the fact behind the charge that the</text>
+<text x="46.0" y="400.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Constitution was written by the winners of Partition.</text></svg><figcaption><span class="fignum">Figure 1.5</span><b>The board was redrawn in 1947</b>. 389 planned, 299 signed. The absent ninety are the reason the federal and minority clauses read as they do.</figcaption></figure>
+
+<p>This is the fact behind the third charge in 3B, and it is worth stating plainly. The Constitution
+was written by a House from which the largest minority party had withdrawn, in the same year in
+which that party obtained a separate state. A constitution written in that year could have been
+expected to write the majority's preferences into the text and call them principles. Some of it
+does. But the text also abolished untouchability, opened public places, banned forced labour and
+child labour, and guaranteed every adult the vote, and those provisions were not the preferences of
+the majority that elected the Assembly. They were the preferences of the movement that had promised
+them for twenty years, and the Assembly wrote them because it was the instrument of that movement,
+not because it was a mirror of the country.</p>
+
+<h2 id="s2-7" data-num="2.7" data-nav="The committees" data-group="Part 2 · The room"><span class="n">2.7</span>The committees, and the seven who wrote the draft</h2>
+
+<p>A house of 299 cannot draft a constitution in plenary session, and the Assembly never tried. It
+divided the work among committees, and the committees did most of the thinking before the House did
+any voting. Eight of them are called major, and each has a chairman whose name is worth knowing
+because the assignment explains the argument that followed.</p>
+
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 644" data-layout="tree" role="img" aria-label="A tree runs from the Assembly to its eight principal committees, each with its chairman and the part of the Constitution it prepared."><defs><marker id="ar-6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="644" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The eight committees that did the work before the House voted</text><rect x="44.0" y="82.0" width="206.0" height="62.0" rx="8" fill="#ececf7" stroke="#3b3b98" stroke-width="1.4"/>
+<text x="58.0" y="107.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Constituent Assembly</text>
+<line x1="250.0" y1="109.0" x2="284.0" y2="109.0" stroke="#3b3b98" stroke-width="1.5"/>
+<line x1="284.0" y1="109.0" x2="284.0" y2="472.0" stroke="#3b3b98" stroke-width="1.5"/>
+<line x1="284.0" y1="110.0" x2="310.0" y2="110.0" stroke="#3b3b98" stroke-width="1.4" marker-end="url(#ar-6)"/>
+<rect x="310.0" y="88.0" width="288.0" height="50.0" rx="7" fill="#ececf7" stroke="#3b3b98" stroke-width="1.1"/>
+<text x="324.0" y="112.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Union Constitution and Union</text>
+<text x="324.0" y="128.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Powers, Nehru</text>
+<line x1="600.0" y1="112.0" x2="632.0" y2="132.0" stroke="#d9d0bd" stroke-width="1.1" marker-end="url(#ar-6)"/>
+<circle cx="636" cy="132" r="3" fill="#3b3b98"/>
+<text x="648.0" y="136.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">the frame and its list</text>
+<line x1="284.0" y1="182.0" x2="310.0" y2="182.0" stroke="#c2410c" stroke-width="1.4" marker-end="url(#ar-6)"/>
+<rect x="310.0" y="160.0" width="288.0" height="50.0" rx="7" fill="#fdf0e6" stroke="#c2410c" stroke-width="1.1"/>
+<text x="324.0" y="184.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">States, Nehru</text>
+<line x1="284.0" y1="228.0" x2="310.0" y2="228.0" stroke="#c2410c" stroke-width="1.4" marker-end="url(#ar-6)"/>
+<rect x="310.0" y="206.0" width="288.0" height="50.0" rx="7" fill="#fdf0e6" stroke="#c2410c" stroke-width="1.1"/>
+<text x="324.0" y="230.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Provincial Constitution, Patel</text>
+<line x1="284.0" y1="274.0" x2="310.0" y2="274.0" stroke="#14684f" stroke-width="1.4" marker-end="url(#ar-6)"/>
+<rect x="310.0" y="252.0" width="288.0" height="50.0" rx="7" fill="#e6f2ec" stroke="#14684f" stroke-width="1.1"/>
+<text x="324.0" y="276.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Fundamental Rights and Minorities,</text>
+<text x="324.0" y="292.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Patel</text>
+<line x1="600.0" y1="276.0" x2="632.0" y2="296.0" stroke="#d9d0bd" stroke-width="1.1" marker-end="url(#ar-6)"/>
+<circle cx="636" cy="296" r="3" fill="#14684f"/>
+<text x="648.0" y="300.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">rights and safeguards</text>
+<line x1="284.0" y1="346.0" x2="310.0" y2="346.0" stroke="#14684f" stroke-width="1.4" marker-end="url(#ar-6)"/>
+<rect x="310.0" y="324.0" width="288.0" height="50.0" rx="7" fill="#e6f2ec" stroke="#14684f" stroke-width="1.1"/>
+<text x="324.0" y="348.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Steering and Rules of Procedure,</text>
+<text x="324.0" y="364.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Rajendra Prasad</text>
+<line x1="600.0" y1="348.0" x2="632.0" y2="368.0" stroke="#d9d0bd" stroke-width="1.1" marker-end="url(#ar-6)"/>
+<circle cx="636" cy="368" r="3" fill="#14684f"/>
+<text x="648.0" y="372.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">the order of business</text>
+<line x1="284.0" y1="418.0" x2="310.0" y2="418.0" stroke="#a51d2d" stroke-width="1.4" marker-end="url(#ar-6)"/>
+<rect x="310.0" y="396.0" width="288.0" height="50.0" rx="7" fill="#fbeaec" stroke="#a51d2d" stroke-width="1.1"/>
+<text x="324.0" y="420.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Drafting, Ambedkar</text>
+<line x1="600.0" y1="420.0" x2="632.0" y2="440.0" stroke="#d9d0bd" stroke-width="1.1" marker-end="url(#ar-6)"/>
+<circle cx="636" cy="440" r="3" fill="#a51d2d"/>
+<text x="648.0" y="444.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">the text, clause by clause</text>
+<rect x="28" y="506" width="924" height="102" rx="7" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1"/>
+<rect x="28" y="506" width="4" height="102" fill="#8a6d1f"/>
+<text x="46.0" y="526.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT THIS SHOWS</text>
+<text x="46.0" y="548.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">These eight are the ones a textbook calls major. The Assembly created a longer tail of smaller committees, and the</text>
+<text x="46.0" y="566.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">count of twenty two that circulates has no list behind it. What matters for an answer is not the total but the</text>
+<text x="46.0" y="584.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">division of labour: Nehru took the structure, Patel took rights and the states, Prasad took procedure, and Ambedkar</text>
+<text x="46.0" y="602.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">took the text.</text></svg><figcaption><span class="fignum">Figure 1.6</span><b>Eight committees, four chairmen, one text</b>. Nehru built the frame, Patel settled rights and accession, Prasad ran the House, Ambedkar wrote the draft.</figcaption></figure>
+
+<p>Nehru took the structure, in the Union Constitution Committee and the Union Powers Committee,
+and he took the states as well. Sardar Patel took the two committees that decided what the
+individual could claim against the state: fundamental rights, and minorities. Rajendra Prasad took
+the Steering Committee and the Rules of Procedure, which is to say the order in which everything
+else would be considered. Ambedkar took the Drafting Committee, which had no power to decide a
+question of policy and every power to decide how a question of policy would read.</p>
+
+<p>That last distinction is the most examinable thing in the section. The Drafting Committee was
+appointed on <b>29 August 1947</b> with <b>seven</b> members under Ambedkar: N. Gopalaswami
+Ayyangar, Alladi Krishnaswamy Ayyar, K. M. Munshi, Syed Mohammad Saadulla, B. L. Mitter and D. P.
+Khaitan. Two of the seven did not serve to the end. Mitter resigned and was replaced by <b>N.
+Madhava Rau</b>, and Khaitan died in 1948 and was replaced by <b>T. T. Krishnamachari</b>. The
+committee met in a room with a chairman who had lost every argument he had made on the floor of the
+House about due process and about the states, and it produced the text that chapter 3B describes
+clause by clause.</p>
+
+<p>The chairman's authority came from the text rather than from the room. Ambedkar had been the
+principal author of the draft that the Committee was reworking, he had the lawyer's habit of
+settling a dispute by drafting the sentence that dissolved it, and he had no party following in the
+Assembly. A man with no votes and a pen is exactly what a drafting committee needs, which is why the
+phrase Father of the Constitution attaches to him and not to Nehru or Patel, both of whom had more
+power and less to do with the words.</p>
+
+<h2 id="s2-8" data-num="2.8" data-nav="The draft and the country's reply" data-group="Part 3 · The draft"><span class="n">2.8</span>The draft, the comment, and the first reading</h2>
+
+<p>B. N. Rau, the constitutional adviser, produced the first working draft in October 1947. The
+Drafting Committee reworked it through the winter, and the draft was <b>published in February
+1948</b>. Publication was the decision that separates this constitution making from every colonial
+exercise before it. The draft was circulated, comments were invited, and the comments came back
+into the House as printed material. Associations, courts, universities, chambers of commerce and
+individual lawyers wrote in, and the Assembly's second reading was conducted with that material on
+the table.</p>
+
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 322" data-layout="flow" role="img" aria-label="Five boxes trace the draft from the adviser to the published text and the public comment that followed it, ending with the opening of the second reading."><defs><marker id="ar-7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="322" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">How the draft was made, and who was allowed to answer it</text><rect x="60.0" y="88.0" width="195.5" height="62.0" rx="8" fill="#f7f0dc" stroke="#8a6d1f" stroke-width="1.2"/>
+<text x="72.0" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">B. N. Rau drafts; the</text>
+<text x="72.0" y="130.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">seven member Committee is</text>
+<text x="72.0" y="146.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">appointed, 29 August 1947</text>
+<line x1="255.5" y1="119.0" x2="277.5" y2="119.0" stroke="#6b6558" stroke-width="1.5" marker-end="url(#ar-7)"/>
+<rect x="281.5" y="88.0" width="195.5" height="62.0" rx="8" fill="#fdf0e6" stroke="#c2410c" stroke-width="1.2"/>
+<text x="293.5" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The draft is published,</text>
+<text x="293.5" y="130.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">February 1948</text>
+<line x1="477.0" y1="119.0" x2="499.0" y2="119.0" stroke="#6b6558" stroke-width="1.5" marker-end="url(#ar-7)"/>
+<rect x="503.0" y="88.0" width="195.5" height="62.0" rx="8" fill="#e6f2ec" stroke="#14684f" stroke-width="1.2"/>
+<text x="515.0" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The country comments, and</text>
+<text x="515.0" y="130.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">the comments are printed</text>
+<text x="515.0" y="146.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">for the House</text>
+<line x1="698.5" y1="119.0" x2="720.5" y2="119.0" stroke="#6b6558" stroke-width="1.5" marker-end="url(#ar-7)"/>
+<rect x="724.5" y="88.0" width="195.5" height="62.0" rx="8" fill="#fbeaec" stroke="#a51d2d" stroke-width="1.2"/>
+<text x="736.5" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The second reading</text>
+<text x="736.5" y="130.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">begins, 15 November 1948</text>
+<rect x="28" y="184" width="924" height="102" rx="7" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1"/>
+<rect x="28" y="184" width="4" height="102" fill="#8a6d1f"/>
+<text x="46.0" y="204.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT THIS SHOWS</text>
+<text x="46.0" y="226.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The order surprises candidates: the Committee was appointed in August 1947, before the adviser had finished. Rau</text>
+<text x="46.0" y="244.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">supplied a working draft, the Committee reworked it, and the published draft of February 1948 was circulated for</text>
+<text x="46.0" y="262.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">comment in a way that no colonial bill had ever been. The comments came back into the House as printed material, which</text>
+<text x="46.0" y="280.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">is why the second reading took eleven months.</text></svg><figcaption><span class="fignum">Figure 1.7</span><b>A draft, a committee, and a country asked to comment</b>. Rau wrote, the Committee reworked, the public replied, and the House sat for eleven months on the reply.</figcaption></figure>
+
+<p>The first reading opened on <b>4 November 1948</b> and was general by design. The House took the
+draft as a whole, debated its principles, and amended nothing. The device is borrowed from
+legislative practice, and its purpose is to stop a house from arguing about commas before it has
+decided what the document is for. The general debate closed on <b>9 November 1948</b>, and the
+second reading opened six days later.</p>
+
+<p>The second reading is the heart of the chapter, and it is where chapter 3B lives. From <b>15
+November 1948</b> to <b>17 October 1949</b> the Assembly took the draft article by article and
+amendment by amendment, and it spent <b>114 sitting days</b> doing it. The due process amendment
+was defeated in December 1948, the language amendments and the preventive detention clauses in
+September 1949, and the words "In the name of God" in October 1949. Each of those defeats is
+recorded in 3B with its mover, its date and its division, and none of them is repeated here.</p>
+
+<h2 id="s2-9" data-num="2.9" data-nav="Three readings" data-group="Part 3 · The draft"><span class="n">2.9</span>Three readings, and the arithmetic of the time</h2>
+
+<p>The Assembly sat for <b>165 days</b> in <b>eleven sessions</b> over <b>two years, eleven months
+and seventeen days</b>, and 114 of those days went on the draft. The numbers come from Ambedkar's
+own account of the work, given on 25 November 1949, the day before adoption, and they are the
+figures to use when a question asks how long the Assembly took. The variant 166 days and the
+variant two years eleven months and eighteen days both circulate; the difference is a matter of
+whether the last sitting is counted in the same way, and the chapter prints Ambedkar's count
+because it is the one made in the House.</p>
+
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 320" data-layout="timeline" role="img" aria-label="A horizontal axis places the first, second and third readings of the draft between November 1948 and November 1949, with the work each stage did."><defs><marker id="ar-8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="320" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Three readings, thirteen months, one text</text><line x1="66.0" y1="128.0" x2="920.0" y2="128.0" stroke="#6b6558" stroke-width="1.6" marker-end="url(#ar-8)"/>
+<circle cx="66.0" cy="128" r="7" fill="#8a6d1f" stroke="#fbf7ef" stroke-width="2"/>
+<line x1="66.0" y1="128.0" x2="66.0" y2="104.0" stroke="#8a6d1f" stroke-width="1.2"/>
+<text x="66.0" y="96.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#8a6d1f" text-anchor="middle" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">4 Nov 1948</text>
+<text x="66.0" y="76.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#23211d" text-anchor="middle" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">First reading: the House takes the</text>
+<text x="66.0" y="91.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#23211d" text-anchor="middle" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">draft as a whole and debates it</text>
+<text x="66.0" y="107.3" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#23211d" text-anchor="middle" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">without amending a clause</text>
+<circle cx="490.0" cy="128" r="7" fill="#3b3b98" stroke="#fbf7ef" stroke-width="2"/>
+<line x1="490.0" y1="128.0" x2="490.0" y2="152.0" stroke="#3b3b98" stroke-width="1.2"/>
+<text x="490.0" y="170.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#3b3b98" text-anchor="middle" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">15 Nov 1948</text>
+<text x="490.0" y="190.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#23211d" text-anchor="middle" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Second reading opens: clause by</text>
+<text x="490.0" y="205.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#23211d" text-anchor="middle" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">clause, amendment by amendment, 114</text>
+<text x="490.0" y="221.3" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#23211d" text-anchor="middle" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">sitting days</text>
+<circle cx="914.0" cy="128" r="7" fill="#14684f" stroke="#fbf7ef" stroke-width="2"/>
+<line x1="914.0" y1="128.0" x2="914.0" y2="104.0" stroke="#14684f" stroke-width="1.2"/>
+<text x="914.0" y="96.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#14684f" text-anchor="middle" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">14 Nov 1949</text>
+<text x="914.0" y="76.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#23211d" text-anchor="middle" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Third reading opens; the text is</text>
+<text x="914.0" y="91.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#23211d" text-anchor="middle" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">adopted on 26 November 1949</text>
+<rect x="28" y="200" width="924" height="84" rx="7" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1"/>
+<rect x="28" y="200" width="4" height="84" fill="#8a6d1f"/>
+<text x="46.0" y="220.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT THIS SHOWS</text>
+<text x="46.0" y="242.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The three readings are the spine of every chronology question. The first is general, the second is where every</text>
+<text x="46.0" y="260.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">defeated amendment in chapter 3B was fought, and the third allows only the correction of errors. The second reading</text>
+<text x="46.0" y="278.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">lasted eleven months because it was the only stage at which the text could still change.</text></svg><figcaption><span class="fignum">Figure 1.8</span><b>The three readings</b>. General debate, clause by clause, and a final vote. The middle stage is where the Constitution was actually decided.</figcaption></figure>
+
+<p>The third reading opened on <b>14 November 1949</b> and allowed only the correction of errors.
+It closed on <b>26 November 1949</b>, when the Assembly adopted the Constitution, the Preamble
+included, and the President put the question that the Constitution as settled be passed. The House
+rose to sing. The text that was adopted had 395 articles, 22 parts and 8 schedules, and it was
+already the longest constitution in the world.</p>
+
+<p>One question about the third reading is asked more often than its importance deserves, and it is
+worth settling here. The Preamble was not separately voted on 26 November. It had been taken up and
+carried on <b>17 October 1949</b> on the question "That the Preamble stand part of the Constitution",
+and the debate on that day included the defeat of the words "In the name of God". What happened on
+26 November was the adoption of the whole, Preamble included. Both dates are correct for their own
+proposition, and chapter 4 sets out the distinction in full.</p>
+
+<h2 id="s2-10" data-num="2.10" data-nav="The other Parliament" data-group="Part 4 · After the text"><span class="n">2.10</span>The Assembly's other life: legislating a country into existence</h2>
+
+<p>The Assembly was two bodies in one, and the second body is the one candidates forget. Under the
+Independence Act it was also the <b>Dominion Legislature</b>, and from 1947 to 1950 it passed the
+ordinary laws of India in the mornings and wrote the Constitution in the afternoons. When the
+Constitution came into force it became the <b>Provisional Parliament</b>, and it governed until the
+first general election returned a new House in 1952.</p>
+
+<p>Its legislative record is part of the making of the Constitution, because the two functions
+argued with each other. The Assembly legislated the integration of the princely states, it admitted
+states into the Union one instrument at a time, and it ratified the decision in May 1949 that India
+would remain in the Commonwealth as a republic. That last decision is the clearest instance of the
+Assembly using sovereign power before it had a constitution that described it: the Commonwealth
+formula was invented because the Assembly needed a way to be a republic and a member at once.</p>
+
+<p>The most instructive failure belongs here too. The <b>Hindu Code Bill</b>, which would have
+reformed marriage, succession and the status of women, was introduced in the Assembly's legislative
+capacity in 1948, referred to a select committee, and never carried in the form Ambedkar proposed.
+The opposition came from members of his own side, and the bill's failure is the reason Ambedkar
+left the Cabinet in 1951.<sup>‡</sup> A house that could abolish untouchability in the text could
+not reform the family in a statute, and the difference between those two achievements tells you
+what kind of body it was.</p>
+
+<h2 id="s2-11" data-num="2.11" data-nav="The signature and the commencement" data-group="Part 4 · After the text"><span class="n">2.11</span>24 January and 26 January 1950</h2>
+
+<p>The Assembly met for the last time on <b>24 January 1950</b>. It elected Rajendra Prasad the
+first President of the Republic, and then the members signed. <b>284</b> of the 299 signed the two
+calligraphed originals, one in English and one in Hindi. The Constitution had been adopted two
+months earlier and had not yet begun to operate, and the signing was the act that turned a text into
+an original.</p>
+
+<figure class="fig"><svg data-kind="plate" data-story="1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 362" data-layout="story" role="img" aria-label="Four numbered panels run from adoption on 26 November 1949 to commencement on 26 January 1950, separating the three acts that are often collapsed into one."><defs><marker id="ar-9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="362" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The last three months: adoption, signature, commencement</text><g style="--step:0">
+<text x="28.0" y="62.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6b6558" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">STEP BY STEP</text>
+</g>
+<g style="--step:1">
+<rect x="60.0" y="88.0" width="201.5" height="112.0" rx="9" fill="#ececf7" stroke="#3b3b98" stroke-width="1.3"/>
+<circle cx="82.0" cy="110.0" r="11" fill="#3b3b98"/>
+<text x="82.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="white" text-anchor="middle" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1</text>
+<text x="106.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">26 November 1949</text>
+<text x="78.0" y="144.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The Assembly adopts the</text>
+<text x="78.0" y="159.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Constitution, and the</text>
+<text x="78.0" y="174.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Preamble with it</text>
+</g>
+<line x1="263.5" y1="144.0" x2="275.5" y2="144.0" stroke="#6b6558" stroke-width="1.3" marker-end="url(#ar-9)"/>
+<g style="--step:2">
+<rect x="279.5" y="88.0" width="201.5" height="112.0" rx="9" fill="#fdf0e6" stroke="#c2410c" stroke-width="1.3"/>
+<circle cx="301.5" cy="110.0" r="11" fill="#c2410c"/>
+<text x="301.5" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="white" text-anchor="middle" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">2</text>
+<text x="325.5" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">24 January 1950</text>
+<text x="297.5" y="144.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">284 of 299 members sign</text>
+<text x="297.5" y="159.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">the English and the Hindi</text>
+<text x="297.5" y="174.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">originals</text>
+</g>
+<line x1="483.0" y1="144.0" x2="495.0" y2="144.0" stroke="#6b6558" stroke-width="1.3" marker-end="url(#ar-9)"/>
+<g style="--step:3">
+<rect x="499.0" y="88.0" width="201.5" height="112.0" rx="9" fill="#e6f2ec" stroke="#14684f" stroke-width="1.3"/>
+<circle cx="521.0" cy="110.0" r="11" fill="#14684f"/>
+<text x="521.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="white" text-anchor="middle" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">3</text>
+<text x="545.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">24 January 1950</text>
+<text x="517.0" y="144.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The same sitting elects</text>
+<text x="517.0" y="159.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Rajendra Prasad the first</text>
+<text x="517.0" y="174.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">President</text>
+</g>
+<line x1="702.5" y1="144.0" x2="714.5" y2="144.0" stroke="#6b6558" stroke-width="1.3" marker-end="url(#ar-9)"/>
+<g style="--step:4">
+<rect x="718.5" y="88.0" width="201.5" height="112.0" rx="9" fill="#fbeaec" stroke="#a51d2d" stroke-width="1.3"/>
+<circle cx="740.5" cy="110.0" r="11" fill="#a51d2d"/>
+<text x="740.5" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="white" text-anchor="middle" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">4</text>
+<text x="764.5" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">26 January 1950</text>
+<text x="736.5" y="144.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The Constitution comes</text>
+<text x="736.5" y="159.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">into force, twenty years</text>
+<text x="736.5" y="174.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">after Purna Swaraj</text>
+</g>
+<rect x="28" y="242" width="924" height="84" rx="7" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1"/>
+<rect x="28" y="242" width="4" height="84" fill="#8a6d1f"/>
+<text x="46.0" y="262.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT THIS SHOWS</text>
+<text x="46.0" y="284.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Three different acts, three different dates, and a question that asks for one of them will mark the others wrong.</text>
+<text x="46.0" y="302.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Adoption is 26 November 1949, signature is 24 January 1950, and commencement is 26 January 1950, the anniversary of</text>
+<text x="46.0" y="320.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">the Lahore resolution of 1930.</text></svg><figcaption><span class="fignum">Figure 1.9</span><b>Adopted, signed, commenced: three dates, not one</b>. The text was finished in November, signed in January, and began to govern two days later. Only the middle date is the signature.</figcaption></figure>
+
+<p>The date of commencement was chosen, not inherited. <b>26 January</b> was the anniversary of the
+Lahore resolution of 1930, when the Congress had declared Purna Swaraj and asked the country to
+observe the day as independence day. The Constitution was therefore brought into force on a date
+that already belonged to the freedom movement, which is the sort of decision a constituent assembly
+makes without debate and a historian notices afterwards.</p>
+
+<p>Three dates, then, and one sentence to hold them: the Constitution was <b>adopted</b> on 26
+November 1949, <b>signed</b> on 24 January 1950, and <b>commenced</b> on 26 January 1950. The
+difference between the first and the third is the difference between a text that has been agreed
+and a text that has the force of law.</p>
+
+<h2 id="s2-12" data-num="2.12" data-nav="What the Assembly thought a constitution was" data-group="Part 4 · After the text"><span class="n">2.12</span>What the Assembly thought a constitution was for</h2>
+
+<p>The clearest statement of the Assembly's theory came in an argument it won easily. On 15 November
+1948 K. T. Shah moved to describe India as a "Secular, Federal, Socialist Union of States".
+Ambedkar refused it in two sentences that are worth memorising, because they are the answer to
+every question about why a word is or is not in the text. The Constitution, he said, is a mechanism
+for regulating the work of the organs of the state. It is not a mechanism for installing a
+particular policy, because what the policy of the state should be is a matter for the people to
+decide from time to time, and to write it into the Constitution is to destroy democracy
+altogether.<sup>‡</sup></p>
+
+<p>The second objection was that the amendment was superfluous, since the Directive Principles
+already carried the socialism that Shah wanted in the Preamble. Both objections were accepted by
+the House, and both were overtaken by events. In 1976 the Preamble acquired exactly the two words
+that Shah had proposed, by an amendment that used the procedure the Assembly had written, and the
+argument about whether a constitution is a mechanism or a manifesto has been running ever since.
+Chapter 4 takes it up where the Assembly left it.</p>
+
+<p>The other half of the theory is the phrase Ambedkar used on 25 November 1949, in the speech that
+closed the debate. A constitution, he said, can provide only the organs of the state, and the
+working of those organs depends on the people and the political parties. What the Assembly could
+give was what he called <b>constitutional morality</b>, and what it could not give was the
+sentiment that would make the morality work. The distinction is the reason this course treats the
+text and the practice as two subjects rather than one.</p>
+
+<h2 id="s2-13" data-num="2.13" data-nav="The Hindi text" data-group="Part 5 · The record"><span class="n">2.13</span>The Hindi text of the Constitution</h2>
+
+<p>The Constitution has two originals. The English original was calligraphed by Prem Behari Narain
+Raizada, and the Hindi original by Vasant Krishan Vaidya, and both were signed on 24 January 1950.
+The Hindi text was therefore an original from the day it was signed, and it had no legal authority
+for thirty seven years. The authority came with <b>Article 394A</b>, inserted by the <b>58th
+Amendment</b> in <b>1987</b>, which requires the President to cause the translation to be published
+under his authority and provides that the translation shall be deemed to be the authoritative text
+in Hindi.<sup>‡</sup></p>
+
+<p>Two things follow, and both are examinable. A signed original is not the same thing as an
+authoritative text, which is the distinction Article 394A created. And the Hindi version is not a
+translation for convenience: it is a text with equal authority in its own language, which is why
+the Hindi Preamble can be quoted as law and not as paraphrase. Chapter 4 quotes it.</p>
+
+<h2 id="s2-14" data-num="2.14" data-nav="Who did what" data-group="Part 5 · The record"><span class="n">2.14</span>Who did what, and why the answer is not one name</h2>
+
+<p>The question "who wrote the Constitution" has three correct answers and one wrong one. The wrong
+answer is a single name. The correct answers are the Drafting Committee, which wrote the clauses;
+the eight committees, which decided what the clauses would say; and the Assembly, which decided
+which of the clauses would survive a vote. Ambedkar is the name attached to the first, and the
+attachment is deserved, but the other two bodies had more to do with the text than he did.</p>
+
+<p>The distribution of work is visible in the record. <b>Nehru</b> supplied the frame and the
+objectives, and his speeches set the terms in which the Assembly argued. <b>Patel</b> supplied the
+settlements, on rights and on the states, and he delivered the votes that made them hold.
+<b>Prasad</b> supplied the procedure and the patience, and a House that sat for 165 days needed both.
+<b>Ambedkar</b> supplied the drafting and the legal argument, and he lost the arguments he cared
+most about, on due process and on the states, which is itself evidence that the House was not taking
+dictation.</p>
+
+<p>The second rank is where the examinable detail lives. <b>K. M. Munshi</b> and <b>N. Gopalaswami
+Ayyangar</b> produced the language compromise that settled the official language. <b>Alladi
+Krishnaswamy Ayyar</b> wrote much of the chapter on the Supreme Court. <b>B. N. Rau</b> wrote the
+first draft and is the least known of the authors. <b>H. V. Kamath</b> moved the amendments that
+lost, and <b>Kazi Syed Karimuddin</b> moved the due process substitution that the House refused in
+December 1948. A candidate who can name the losers has understood the House better than one who can
+name only the winners.</p>
+
+<h2 id="s2-15" data-num="2.15" data-nav="The exam lens" data-group="Part 5 · The record"><span class="n">2.15</span>The exam lens: what is actually asked</h2>
+
+<p>Four kinds of question come from this chapter, and each has a fixed shape. The first asks for a
+date, and the trap is the difference between adoption, signature and commencement. The second asks
+for a number, and the traps are 389 against 299, 296 against 292, and 207 against 211. The third
+asks for a name, and the trap is the committee: Nehru for the frame, Patel for rights, Prasad for
+procedure, Ambedkar for the draft. The fourth asks for an argument, and the argument is always the
+same one, whether an indirectly elected body could write a democratic text.</p>
+
+<p>For the argument, the structure that scores is four steps. Concede the origin: the Assembly was
+not directly elected, and it sat on a restricted and communal franchise. Establish the conduct: it
+met in public, published its draft, invited comment, and debated for 165 days. Establish the
+outcome: it wrote adult suffrage, equality before the law and the abolition of untouchability, and
+then submitted to the electorate it had created. And state the limit: it wrote without the League,
+and the federal and minority provisions carry the marks of that absence.</p>
+
+<p>One habit is worth forming early. Every number in this chapter has a source in the record, and
+the record is in 3A. A candidate who cites 207 or 284 or 114 without knowing which volume it comes
+from is reciting; a candidate who knows that 284 is the signature and not the adoption is answering.</p>
+
+<h2 id="s2-16" data-num="2.16" data-nav="Madhya Pradesh" data-group="Part 6 · Madhya Pradesh and the present"><span class="n">2.16</span>Madhya Pradesh in the Assembly</h2>
+
+<div class="box mp"><span class="tag">Madhya Pradesh</span>
+<p><b>MP 1 · The province in the room.</b> The Central Provinces and Berar returned a group of
+members who between them touched almost every argument in this chapter. <b>Ravi Shankar Shukla</b>
+spoke for the province's administration, <b>Seth Govind Das</b> of Jabalpur fought for Hindi,
+<b>Hari Vishnu Kamath</b> moved the amendments that lost, <b>Kazi Syed Karimuddin</b> moved the due
+process substitution, and <b>Panjabrao Deshmukh</b> and <b>R. K. Sidhwa</b> spoke on detention and
+on the language clause. A candidate from the state has a local route into the national argument.</p>
+
+<p><b>MP 2 · Bhopal was not in the province.</b> Bhopal was a Chief Commissioner's province under
+a Nawab, and it acceded in 1949, after the Assembly had already begun its second reading. It became
+a Part C state, with a Chief Commissioner and its own administration, and it kept that status until
+the reorganisation of 1956. The state's capital today sits in a city that was not part of the
+province whose name the state carries, which is a fact worth one sentence in an answer.</p>
+
+<p><b>MP 3 · Two states became one.</b> Madhya Bharat was formed in 1948 from Gwalior, Indore and
+the smaller central Indian states, and Vindhya Pradesh in the same year from the Baghelkhand and
+Bundelkhand states. Neither was part of the Central Provinces. The state of 1956 was assembled from
+four units, Madhya Bharat, Vindhya Pradesh, Bhopal and the Mahakoshal region of the Central
+Provinces and Berar, and the assembly of those units is the subject of the next chapter's MP block.</p>
+
+<p><b>MP 4 · The state and the text.</b> Two provisions of the Constitution matter more in Madhya
+Pradesh than their word counts suggest. Article 244 and the Fifth Schedule govern the tribal
+districts, which cover a large part of the state, and Article 371 does not apply here while several
+other states have special clauses. A question that asks why Madhya Pradesh has a scheduled area and
+no special status is asking about the difference between the Fifth Schedule and Article 371.</p>
+
+<p class="hi"><b>हिंदी में</b> · संविधान सभा · उद्देश्य प्रस्ताव · प्रारूप समिति · अधिवक्ता समिति ·
+रियासतों का विलय · भारत का संविधान</p>
+</div>
+
+<h2 id="s2-17" data-num="2.17" data-nav="Current affairs" data-group="Part 6 · Madhya Pradesh and the present"><span class="n">2.17</span>Current affairs: two windows</h2>
+
+<p><b>Window one, 2020 to 2024.</b> Constitution Day on 26 November became a settled ritual in this
+window, with readings of the Preamble in schools and offices. On <b>19 September 2023</b>, at the
+opening of the special session of Parliament, the old Central Hall was renamed <b>Samvidhan
+Sadan</b>, which put the Assembly's room back into the news after seventy years. In the same window
+the question of the Preamble's words moved from the classroom to the court, and the judgments of
+2024 are dealt with in chapter 4.</p>
+
+<p><b>Window two, 2024 to today.</b> The <b>75th year</b> of the Constitution began in November
+2024, and the government's commemoration was accompanied by an opposition argument about the
+document's founding promises. The Supreme Court's judgment of <b>25 November 2024</b> held that the
+amending power under Article 368 extends to the Preamble, and read "socialist" as a welfare state
+and "secular" as equal respect for all faiths. A textbook answer written before that date and a
+textbook answer written after it differ on exactly one sentence, and the sentence is in 4.6.</p>
+
+<p>For the state, the live item is different. The Madhya Pradesh Legislative Assembly has 230 seats
+and its composition is governed by the Delimitation Act, not by the Assembly of 1946. What survives
+from this chapter is the argument rather than the arithmetic: a body that was not elected by the
+people it governed wrote the rules under which the state now elects its government.</p>
+
+<h2 id="s2-18" data-num="2.18" data-nav="The card" data-group="Part 6 · Madhya Pradesh and the present"><span class="n">2.18</span>The card</h2>
+
+<div class="box card" data-card="s2-18"><span class="tag">The card · The making of the Constitution</span>
+<p><b>Why it happened.</b> The demand ran from M. N. Roy in 1934 to the Cabinet Mission in 1946. The
+British conceded the authorship of the text while keeping the transfer of power, and the parties
+accepted a body none of them had asked for in that form.</p>
+<p><b>The design.</b> 389 seats, 296 elected from British India and 93 nominated by the states;
+292 of the 296 from the Governors' Provinces and 4 from the Chief Commissioners' Provinces; one
+seat per million; indirect election; communal constituencies.</p>
+<p><b>The election.</b> Congress 208, League 73, others 15. The League joined the interim government
+in September 1946 and stayed out of the Assembly in December, and the House it left behind passed
+every clause that follows.</p>
+<p><b>The room.</b> 207 members on 9 December 1946, nine of them women. Sinha temporary, Prasad
+permanent from 11 December. The Objectives Resolution moved on 13 December 1946 and adopted on 22
+January 1947.</p>
+<p><b>The work.</b> Eight major committees, four chairmen, and a Drafting Committee of seven
+appointed on 29 August 1947. The draft was published in February 1948, the first reading opened on
+4 November 1948, the second on 15 November 1948, and the third on 14 November 1949.</p>
+<p><b>The arithmetic of time.</b> Eleven sessions, 165 days, 114 on the draft, two years eleven
+months and seventeen days. 299 members after Partition. 284 signed on 24 January 1950, and the
+Constitution commenced on 26 January 1950.</p>
+<p><b>For the paper.</b> Adoption, signature and commencement are three dates. 389 and 299, 296 and
+93, 208 and 73 and 15, 207 and nine, 165 and 114, 284. Say which one the question is asking for.</p>
+<p class="hi"><b>हिंदी में</b> · संविधान सभा · अप्रत्यक्ष निर्वाचन · सीमित मताधिकार · प्रारूप समिति ·
+उद्देश्य प्रस्ताव · संविधान दिवस</p>
+</div>
+</div></div></div>
+<nav class="booknav"><a href="01b-crown-rule.html">← Ch. 1B</a><span class="sep">·</span><a href="index.html">Contents</a><span class="sep">·</span><a href="03a-the-assembly.html">Ch. 3A →</a></nav>
+</body>
+</html>

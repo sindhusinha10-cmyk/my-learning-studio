@@ -45,7 +45,8 @@ BOOK = [
      'Nine instruments, one assembly, and the machinery a republic decided to keep: '
      'dyarchy, the federation that never formed, the transfer of power, and the graft.'),
     ('02-making-of-constitution', '2', 'Making of the Constitution, 1946–50',
-     'planned', 'The Assembly, its committees, and the eleven sessions.'),
+     'written', 'The demand, the design, the election, the room, the draft, three readings, and '
+                'the three dates that end it.'),
     ('03a-the-assembly', '3A', 'The Assembly: Who Was in the Room', 'written',
      'The mandate, the franchise, the committees, the sittings and the divisions.'),
     ('03b-the-charges', '3B', 'Six Charges, and What Survives Them', 'written',
