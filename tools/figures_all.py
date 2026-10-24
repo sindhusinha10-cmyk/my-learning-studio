@@ -2382,3 +2382,127 @@ def ch08a_story():
 FIGS.update({'ch08a-12': ch08a_12, 'ch08a-13': ch08a_13, 'ch08a-writs': ch08a_writs,
              'ch08a-32': ch08a_32, 'ch08a-3334': ch08a_3334,
              'ch08a-matrix': ch08a_matrix, 'ch08a-story': ch08a_story})
+
+
+# ---------------------------------------------------------------- chapter 09
+def ch09_map():
+    svg, _ = F.tree(('Part IV: sixteen articles', 'indigo'), [
+        ('Socialistic', ['38, 39, 39A, 41, 42, 43, 43A, 47'], 'crimson'),
+        ('Gandhian', ['40, 43, 43B, 46, 47, 48'], 'green'),
+        ('Liberal and intellectual', ['44, 45, 48, 48A, 49, 50, 51'], 'amber'),
+    ], 'Three families of directive, and the articles in each',
+        'A tree groups the directives of Part IV into their three conventional families, the '
+        'socialistic, the Gandhian and the liberal intellectual, with the articles in each.',
+        note='The classification is a teaching device rather than a text, but it is the one the '
+             'papers use. The socialistic group tells the State to redistribute and to secure a '
+             'living, the Gandhian group tells it to build from the village, and the liberal group '
+             'tells it to codify, to conserve and to keep the judiciary separate.')
+    return ('Three families of directive', svg,
+            'Redistribution, the village, and the liberal State. Every answer on Part IV can be '
+            'organised by these three.')
+
+
+def ch09_37():
+    svg, _ = F.flow([
+        ('A directive in Part IV', 'indigo'),
+        ('Not enforceable in a court, Article 37', 'crimson'),
+        ('Fundamental in governance, and a guide to interpretation', 'amber'),
+        ('A statute, a scheme or a judgment gives it effect', 'green'),
+    ], 'How a directive that cannot be enforced still binds the State',
+        'Four boxes trace a directive from the text of Part IV through the bar on enforcement to '
+        'its use in interpretation and its implementation by statute.',
+        note='Article 37 says two things that pull in opposite directions: the directives are not '
+             'enforceable by any court, and they are nevertheless fundamental in the governance of '
+             'the country. The courts have resolved the tension by using Part IV as an aid to '
+             'interpretation, as a source of the reasonableness of a restriction, and as a '
+             'legitimate basis for a policy that a later government may not abandon without '
+             'reason.')
+    return ('Not enforceable, still binding', svg,
+            'A court cannot order a directive. It can read the Constitution in its light, and '
+            'Parliament can legislate on it.')
+
+
+def ch09_matrix():
+    svg, _ = F.matrix('what the law does', 'which part of the Constitution decides', {
+        (1, 1): ('Gives effect to 39(b) or (c)', ['protected by Article 31C',
+                                                    'cannot fall on 14 or 19 alone'], 'green'),
+        (-1, 1): ('Gives effect to any other directive', ['the extension of 1976 was struck down',
+                                                           'Minerva Mills, 1980'], 'crimson'),
+        (1, -1): ('Restricts a fundamental right', ['tested under the right itself',
+                                                     'reasonableness and proportionality'], 'amber'),
+        (-1, -1): ('Destroys a fundamental right', ['void, and no directive can save it',
+                                                     'the balance is basic structure'], 'indigo'),
+    }, 'Directives against rights: four squares and one balance',
+        'A matrix sets laws that implement directives against laws that restrict rights, placing '
+        'the Article 31C protection, the Minerva Mills limit and the basic structure balance in '
+        'their squares.',
+        note='The fourth square is the one to remember. No directive can be used to destroy a '
+             'fundamental right, because the balance between Parts III and IV is itself part of the '
+             'basic structure. The third square is ordinary: a law that restricts a right is tested '
+             'under that right, and a directive in the background may help to show that the '
+             'restriction is reasonable.')
+    return ('The balance between Parts III and IV', svg,
+            'Article 31C protects two directives and no more. Every other directive has to live '
+            'with the rights.')
+
+
+def ch09_timeline():
+    svg, _ = F.timeline([
+        ('1971', 'The Twenty fifth Amendment inserts Article 31C for 39(b) and (c)', 'amber'),
+        ('1976', 'The Forty second Amendment adds 39A, 43A, 48A and the ten duties', 'crimson'),
+        ('1978', 'The Forty fourth Amendment inserts Article 38(2) on inequality', 'indigo'),
+        ('2002', 'The Eighty sixth Amendment adds Article 21A and the eleventh duty', 'green'),
+        ('2011', 'The Ninety seventh Amendment adds 43B on co operatives', 'gold'),
+    ], 'Five amendments that changed Part IV and Part IVA',
+        'A spine of five dates runs from the insertion of Article 31C in 1971 to the co operative '
+        'directive of 2011, naming what each amendment added.',
+        note='Part IV has been amended less often than Part III and more consequentially. The '
+             'amendment of 1976 is the largest, because it added three directives and the whole of '
+             'the fundamental duties. The amendment of 2002 is the only one that moved a directive '
+             'into the enforceable part, by turning the right to education into Article 21A.')
+    return ('Five amendments to the directive part', svg,
+            '1971, 1976, 1978, 2002, 2011. The biggest is 1976, and the most important is 2002.')
+
+
+def ch09_duties():
+    svg, _ = F.stack([
+        ('51A(a) to (c)', 'respect the Constitution and the national symbols, cherish the freedom '
+                          'struggle, uphold sovereignty', 'indigo'),
+        ('51A(d) and (e)', 'defend the country, and promote harmony and the dignity of women', 'amber'),
+        ('51A(f) to (h)', 'preserve the composite culture, protect the environment, develop '
+                          'scientific temper', 'green'),
+        ('51A(i) and (j)', 'safeguard public property and abjure violence, strive for excellence', 'gold'),
+        ('51A(k)', 'a parent or guardian provides education to a child between six and fourteen', 'crimson'),
+    ], 'Eleven duties in five bands',
+        'Five stacked bands group the eleven fundamental duties of Article 51A by subject, from '
+        'the Constitution and the flag to the duty of a parent added in 2002.',
+        note='The duties are not enforceable by a court and they are not a condition of citizenship. '
+             'Their use is in interpretation, in the reasonableness of a restriction, and in the '
+             'conduct of the State: a court may read a duty as a standard against which an act is '
+             'judged, which is what happened to the duty to protect the environment.')
+    return ('Eleven duties, five groups', svg,
+            'Ten duties in 1976 and an eleventh in 2002. None is enforceable, and all are cited.')
+
+
+def ch09_story():
+    svg, _ = F.story([
+        ('1949', 'The Assembly chooses to make the directives unenforceable', 'indigo'),
+        ('1971', 'Article 31C protects laws on 39(b) and (c) from Articles 14 and 19', 'amber'),
+        ('1976', 'The Forty second Amendment tries to give every directive precedence over rights', 'crimson'),
+        ('1980', 'Minerva Mills restores the balance and calls it basic structure', 'green'),
+    ], 'The story of the balance between rights and directives',
+        'Four numbered panels follow the conflict between Part III and Part IV from 1949 to 1980, '
+        'showing how a preference for the directives was tried and undone.',
+        note='The choice of 1949 was to promise without enforcing. The choice of 1971 was to shield '
+             'two promises from two rights. The choice of 1976 was to reverse the priority of the '
+             'whole Constitution, and the answer of 1980 was that the balance cannot be reversed at '
+             'all. Every later argument about a welfare statute runs through that answer.')
+    svg = svg.replace('<svg ', '<svg data-kind="plate" ', 1)
+    return ('Four panels on a balance', svg,
+            'Promise without enforcement, shield two, prefer all, restore the balance. The fourth '
+            'step is the doctrine.')
+
+
+FIGS.update({'ch09-map': ch09_map, 'ch09-37': ch09_37, 'ch09-matrix': ch09_matrix,
+             'ch09-timeline': ch09_timeline, 'ch09-duties': ch09_duties,
+             'ch09-story': ch09_story})

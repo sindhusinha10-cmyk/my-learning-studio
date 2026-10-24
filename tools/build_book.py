@@ -64,6 +64,8 @@ BOOK = [
     ('08b-equality-and-freedom', '7B', 'Rights II: Equality and Freedom', 'written',
      'Articles 14 to 22: the classification test, reservation, the six freedoms, and the growth '
      'of Article 21.'),
+    ('09-dpsp', '8', 'Directive Principles and Fundamental Duties', 'written',
+     'Part IV, the balance with the rights, and the eleven duties of Article 51A.'),
     ('08c-exploitation-religion-minorities', '7C',
      'Rights III: Exploitation, Religion, Minorities', 'written',
      'Articles 23 to 30: forced labour, the freedom of religion, the essential practices test and '
