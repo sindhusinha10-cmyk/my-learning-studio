@@ -75,6 +75,9 @@ BOOK = [
     ('11-system-of-government', '10', 'The System of Government', 'written',
      'Why India chose the parliamentary model, the five clauses that carry it, what it costs, and '
      'the six tests it survived.'),
+    ('14-state-executive', '13', 'The State Executive', 'written',
+     'The Governor, the Chief Minister and the state Council of Ministers, with the two judgments '
+     'that closed the pocket veto.'),
     ('13-union-legislature', '12', 'Parliament', 'written',
      'The two Houses, the four majorities, the passage of a bill, and the committees of the purse.'),
     ('12-union-executive', '11', 'The Union Executive', 'written',

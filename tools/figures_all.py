@@ -3172,3 +3172,159 @@ FIGS.update({'ch13-architecture': ch13_architecture, 'ch13-majority': ch13_major
              'ch13-route': ch13_route, 'ch13-money': ch13_money,
              'ch13-lapsing': ch13_lapsing, 'ch13-committees': ch13_committees,
              'ch13-sessions': ch13_sessions, 'ch13-story': ch13_story})
+
+
+# ---------------------------------------------------------------- chapter 14
+def ch14_duality():
+    svg, _ = F.actors(
+        ('THE GOVERNOR', [('As head of the state', 'advises him under Article 163', 'indigo'),
+                          ('As the Union man', 'warrant, pleasure, and reports', 'amber')]),
+        ('THE TWO SIDES', [('State Council of Ministers', 'the real executive of the state',
+                            'green'),
+                           ('President and Union Council', 'appoints, may remove, receives the '
+                                                           'report', 'green')]),
+        [('Article 163: the advice', 'amber', 'rtl'),
+         ('Article 200: the reservation', 'crimson'),
+         ('Article 356: the report', 'gold'),
+         ('Article 155: the warrant', 'indigo', 'rtl')],
+        'One office, two sets of ties',
+        'Two columns, the Governor and the two sides he answers, joined by four arrows: advice '
+        'under Article 163, reservation under Article 200, the report under Article 356 and the '
+        'warrant of appointment under Article 155.',
+        note='This is the whole difficulty of the office in one picture. The Governor is the '
+             'constitutional head of a state, bound by the advice of its ministers in ordinary '
+             'matters, and he is also the President representative, appointed by warrant and '
+             'removable at pleasure. No other office in the Constitution has two masters.')
+    return ('Two sets of ties, one office', svg,
+            'The Governor between the state government and the Union, which is the source of every '
+            'controversy about the office.')
+
+
+def ch14_fouroptions():
+    svg, _ = F.flow([
+        ('A bill passes the House', 'indigo'),
+        ('Article 200', 'amber'),
+        ('Return with a message', 'green'),
+        ('Assent cannot be withheld', 'crimson'),
+    ], 'Article 200, and the proviso that closes it',
+        'A state bill reaches the Governor, who may assent, withhold assent, return it with a '
+        'message, or reserve it for the President; a bill passed again after a return cannot have '
+        'assent withheld.',
+        decision_at=1,
+        note='The first proviso says the Governor shall return the bill as soon as possible with a '
+             'message, and shall not withhold assent if the House passes it again. The second '
+             'proviso allows reservation where the bill derogates from the powers of the High '
+             'Court. The words as soon as possible are what the Supreme Court used in 2023 and '
+             '2025 to close the pocket veto.')
+    return ('Four options, one that closes', svg,
+            'The four courses open under Article 200, and the proviso that removes one of them on '
+            'a second passage.')
+
+
+def ch14_discretion():
+    svg, _ = F.stack([
+        ('Reserve a bill', 'for the consideration of the President, a discretion the Constitution '
+                           'names', 'indigo'),
+        ('Recommend President rule', 'a report under Article 356, which the Supreme Court has held '
+                                     'to be reviewable', 'amber'),
+        ('Administer a union territory', 'where the Governor holds additional charge', 'gold'),
+        ('Royalty for tribal councils', 'the amount payable in Assam, Meghalaya, Tripura and '
+                                        'Mizoram', 'green'),
+    ], 'Four discretions the text itself gives',
+        'Four bands list the constitutional discretions: reservation of a bill, a recommendation '
+        'for President rule, the administration of an adjoining union territory, and the royalty '
+        'payable to tribal district councils in four north eastern states.',
+        note='Article 163(2) says that if a question arises whether a matter falls within the '
+             'discretion, the decision of the Governor is final, and the validity of what he does '
+             'cannot be questioned on the ground that he ought or ought not to have acted in his '
+             'discretion. That finality is textual, and the courts have still reviewed the '
+             'decisions that follow from it.')
+    return ('The named discretions', svg,
+            'The four matters in which the Constitution itself lets the Governor act without '
+            'advice.')
+
+
+def ch14_pardon():
+    svg, _ = F.tree(('Article 161, against Article 72', 'indigo'), [
+        ('State law', ['the Governor may pardon', 'the President acts for a Union law'], 'green'),
+        ('Death sentence', ['the Governor may commute', 'only the President may pardon'],
+         'crimson'),
+        ('Court martial', ['the Governor has no power', 'the President may pardon'], 'amber'),
+    ], 'Three classes of case, two offices',
+        'A tree comparing the pardoning powers of the Governor and the President in three classes '
+        'of case: offences against state law, death sentences and court martial convictions.',
+        note='The comparison is examined as a table and is easy to remember as a subtraction: the '
+             'Governor has everything the President has, minus the death pardon and minus the '
+             'court martial. On a death sentence the two have concurrent power over suspension, '
+             'remission and commutation.')
+    return ('What the Governor cannot pardon', svg,
+            'Three classes of case, and the two in which the Governor has no power to pardon.')
+
+
+def ch14_tribal():
+    svg, _ = F.tree(('Article 164(1), first proviso', 'indigo'), [
+        ('Madhya Pradesh', ['a minister in charge of tribal welfare'], 'crimson'),
+        ('Chhattisgarh', ['the same provision, from 2000'], 'amber'),
+        ('Jharkhand', ['the same provision, from 2000'], 'gold'),
+        ('Odisha', ['the same provision'], 'green'),
+    ], 'Four states with a minister for tribal welfare',
+        'A tree of the four states in which the Governor must appoint a minister in charge of '
+        'tribal welfare under the first proviso to Article 164(1): Madhya Pradesh, Chhattisgarh, '
+        'Jharkhand and Odisha.',
+        note='Bihar was in the list until the 94th Amendment of 2006 removed it, which is exactly '
+             'the sort of detail a prelims question turns on. The provision exists because these '
+             'states have large Scheduled Tribe populations and the Constitution wanted the '
+             'portfolio to be a cabinet obligation rather than a choice.')
+    return ('A portfolio the Constitution requires', svg,
+            'The four states where a tribal welfare minister is a constitutional requirement.')
+
+
+def ch14_timeline():
+    svg, _ = F.timeline([
+        ('1956', 'The 7th Amendment allows one person to be Governor of two or more states',
+         'amber'),
+        ('1979', 'Hargovind Pant holds the office is not an employment under the Union', 'indigo'),
+        ('1981', 'Surya Narain holds that the pleasure of the President is not justiciable',
+         'crimson'),
+        ('2023', 'Punjab: the Governor cannot keep a bill pending indefinitely', 'gold'),
+        ('2025', 'Tamil Nadu: no absolute or pocket veto, and bills deemed assented', 'green'),
+    ], 'Five dates that built the office',
+        'A vertical timeline from the 7th Amendment of 1956 to the Tamil Nadu judgment of 2025, '
+        'with the two cases of 1979 and 1981 that fixed tenure and status.',
+        note='The first three dates settle who the Governor is: a shared office, an independent '
+             'constitutional post, and a tenure with no security. The last two settle what the '
+             'office can do to legislation, and they are the reason this chapter is examined in '
+             'the present tense.')
+    return ('Five dates, one office', svg,
+            'The making of the office, from the amendment of 1956 to the judgments of 2023 and '
+            '2025.')
+
+
+def ch14_story():
+    svg, _ = F.story([
+        ('The text', 'Article 200 offers four courses, and the proviso says as soon as possible',
+         'amber'),
+        ('The practice', 'Governors sit on bills for months and years, and the proviso is ignored',
+         'crimson'),
+        ('The first check', 'Punjab, 2023: a bill cannot be kept pending indefinitely', 'indigo'),
+        ('The second check', 'Tamil Nadu, 2025: reservation after re-passage is illegal', 'gold'),
+        ('The remedy', 'the Court uses Article 142 to deem the bills assented', 'green'),
+    ], 'How the pocket veto was closed',
+        'Five numbered beats trace Article 200 from its text through the practice of indefinite '
+        'delay, the Punjab judgment of 2023, the Tamil Nadu judgment of 2025 and the deemed assent '
+        'granted under Article 142.',
+        note='Why it happened: the text gave the Governor a proviso with a time limit in words and '
+             'no remedy for breach. What followed: two judgments that read the words as a duty and '
+             'supplied the remedy themselves. What remains open is the reference of May 2025, in '
+             'which the President asked the Supreme Court whether timelines can be imposed on '
+             'Governors and on the President.')
+    svg = svg.replace('<svg ', '<svg data-kind="plate" ', 1)
+    return ('Five beats, one proviso', svg,
+            'The closing of the pocket veto in five beats, from the text of Article 200 to a '
+            'deemed assent ordered by the Court.')
+
+
+FIGS.update({'ch14-duality': ch14_duality, 'ch14-fouroptions': ch14_fouroptions,
+             'ch14-discretion': ch14_discretion, 'ch14-pardon': ch14_pardon,
+             'ch14-tribal': ch14_tribal, 'ch14-timeline': ch14_timeline,
+             'ch14-story': ch14_story})
