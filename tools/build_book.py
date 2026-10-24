@@ -130,6 +130,12 @@ figcaption .what{display:block;margin-top:.35rem;color:var(--mute);font-size:.96
 .box.mp{border-top-color:var(--green)}.box.mp .tag{color:var(--green)}
 .box.arg{border-top-color:var(--gold)}.box.arg .tag{color:var(--gold)}
 .box.def{border-top-color:var(--saffron)}.box.def .tag{color:var(--saffron)}
+.box.card{border-top-color:var(--indigo);background:var(--panel)}
+.box.card .tag{color:var(--indigo)}
+.box.card p{margin:.45rem 0}
+.box.card b{font-family:var(--sans);font-size:.72rem;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--mute)}
+
 .box p:last-child{margin-bottom:0}
 .box ul{margin-bottom:0}
 
