@@ -1,0 +1,484 @@
+{
+ "note": "Every figure this course plans to draw. plancheck.py compares this with figures_all.FIGS and with the chapter sources.",
+ "chapters": [
+  {
+   "slug": "19-centre-state-relations",
+   "num": "19",
+   "title": "Centre and State Relations",
+   "figures": [
+    [
+     "ch19-lists",
+     "bars",
+     "how the three lists are weighted"
+    ],
+    [
+     "ch19-instruments",
+     "demand",
+     "five ways Parliament reaches into a state"
+    ],
+    [
+     "ch19-money",
+     "actors",
+     "which way money moves"
+    ],
+    [
+     "ch19-devolution",
+     "bars",
+     "the share of the divisible pool, 32 to 41 per cent"
+    ],
+    [
+     "ch19-gst",
+     "flow",
+     "how the GST Council decides"
+    ],
+    [
+     "ch19-story",
+     "story",
+     "Sarkaria to the fifteenth Finance Commission"
+    ],
+    [
+     "ch19-timeline",
+     "timeline",
+     "five dates in the federal quarrel"
+    ],
+    [
+     "ch19-mp",
+     "stat",
+     "what devolution means for one state"
+    ]
+   ]
+  },
+  {
+   "slug": "20-inter-state-relations",
+   "num": "20",
+   "title": "Inter State Relations",
+   "figures": [
+    [
+     "ch20-water",
+     "flow",
+     "a river dispute from tribunal to award"
+    ],
+    [
+     "ch20-councils",
+     "tree",
+     "the Inter State Council and the zonal councils"
+    ],
+    [
+     "ch20-compacts",
+     "demand",
+     "four articles by which states act together"
+    ],
+    [
+     "ch20-cauvery",
+     "bench",
+     "what the Court held on enforcement"
+    ],
+    [
+     "ch20-story",
+     "story",
+     "one river, four states"
+    ],
+    [
+     "ch20-timeline",
+     "timeline",
+     "the disputes that made the law"
+    ],
+    [
+     "ch20-mp",
+     "stat",
+     "the Narmada and the state"
+    ]
+   ]
+  },
+  {
+   "slug": "21-local-government",
+   "num": "21",
+   "title": "Local Government",
+   "figures": [
+    [
+     "ch21-pyramid",
+     "ladder",
+     "three tiers, and what each amendment added"
+    ],
+    [
+     "ch21-subjects",
+     "stat",
+     "twenty nine and eighteen subjects"
+    ],
+    [
+     "ch21-reservation",
+     "stack",
+     "who must be represented, and the rotation"
+    ],
+    [
+     "ch21-money",
+     "actors",
+     "the four ways a panchayat is funded"
+    ],
+    [
+     "ch21-election",
+     "flow",
+     "from the State Election Commission to the first meeting"
+    ],
+    [
+     "ch21-story",
+     "story",
+     "why the amendments came in 1992"
+    ],
+    [
+     "ch21-timeline",
+     "timeline",
+     "community development to the 74th Amendment"
+    ],
+    [
+     "ch21-mp",
+     "stat",
+     "the state's panchayat structure"
+    ]
+   ]
+  },
+  {
+   "slug": "22-uts-scheduled-tribal-areas",
+   "num": "22",
+   "title": "Union Territories and the Schedules",
+   "figures": [
+    [
+     "ch22-uts",
+     "tree",
+     "eight territories, three with a legislature"
+    ],
+    [
+     "ch22-delhi",
+     "flow",
+     "how Article 239AA splits power"
+    ],
+    [
+     "ch22-fifth",
+     "stack",
+     "what the Fifth Schedule requires of a Governor"
+    ],
+    [
+     "ch22-sixth",
+     "tree",
+     "the autonomous councils"
+    ],
+    [
+     "ch22-pesa",
+     "bench",
+     "what the Court held about the gram sabha"
+    ],
+    [
+     "ch22-story",
+     "story",
+     "a schedule written for one kind of district"
+    ],
+    [
+     "ch22-timeline",
+     "timeline",
+     "excluded areas to PESA"
+    ],
+    [
+     "ch22-mp",
+     "stat",
+     "the state's scheduled districts"
+    ]
+   ]
+  },
+  {
+   "slug": "23-constitutional-bodies",
+   "num": "23",
+   "title": "Constitutional Bodies",
+   "figures": [
+    [
+     "ch23-map",
+     "tree",
+     "every body, sorted by who appoints it"
+    ],
+    [
+     "ch23-removal",
+     "flow",
+     "how a Public Service Commission member is removed"
+    ],
+    [
+     "ch23-cag",
+     "stack",
+     "the four roles of the Comptroller and Auditor General"
+    ],
+    [
+     "ch23-ec",
+     "bench",
+     "the 2023 Act and the split verdict of 2026"
+    ],
+    [
+     "ch23-fc",
+     "bars",
+     "what the Finance Commissions have awarded"
+    ],
+    [
+     "ch23-story",
+     "story",
+     "the Election Commission from one to three"
+    ],
+    [
+     "ch23-timeline",
+     "timeline",
+     "five moments in the life of a body"
+    ],
+    [
+     "ch23-mp",
+     "stat",
+     "the state's own commissions"
+    ]
+   ]
+  },
+  {
+   "slug": "24-non-constitutional-bodies",
+   "num": "24",
+   "title": "Non Constitutional Bodies",
+   "figures": [
+    [
+     "ch24-map",
+     "tree",
+     "statutory, executive and advisory bodies"
+    ],
+    [
+     "ch24-nhrc",
+     "flow",
+     "the route of a complaint"
+    ],
+    [
+     "ch24-cbi",
+     "stack",
+     "consent, general and specific"
+    ],
+    [
+     "ch24-lokpal",
+     "tree",
+     "who sits on the Lokpal"
+    ],
+    [
+     "ch24-story",
+     "story",
+     "the withdrawal of consent"
+    ],
+    [
+     "ch24-timeline",
+     "timeline",
+     "the CVC, the NHRC, the CIC and the Lokpal"
+    ],
+    [
+     "ch24-mp",
+     "stat",
+     "the state's human rights commission"
+    ]
+   ]
+  },
+  {
+   "slug": "25-regulatory-quasi-judicial",
+   "num": "25",
+   "title": "Regulatory Bodies",
+   "figures": [
+    [
+     "ch25-map",
+     "tree",
+     "regulators, tribunals and commissions by function"
+    ],
+    [
+     "ch25-tribunal",
+     "stack",
+     "what a tribunal may and may not do"
+    ],
+    [
+     "ch25-appeal",
+     "flow",
+     "from a tribunal order to the High Court"
+    ],
+    [
+     "ch25-story",
+     "story",
+     "the Tribunals Reforms Act and the cases"
+    ],
+    [
+     "ch25-timeline",
+     "timeline",
+     "the tribunal movement, 1985 to now"
+    ],
+    [
+     "ch25-mp",
+     "stat",
+     "the state's consumer commissions"
+    ]
+   ]
+  },
+  {
+   "slug": "26-elections-rpa",
+   "num": "26",
+   "title": "Elections and Representation",
+   "figures": [
+    [
+     "ch26-funnel",
+     "funnel",
+     "who could vote in 1952 and who can vote now"
+    ],
+    [
+     "ch26-loksabha",
+     "seats",
+     "the eighteenth Lok Sabha"
+    ],
+    [
+     "ch26-process",
+     "flow",
+     "from notification to declaration"
+    ],
+    [
+     "ch26-reform",
+     "demand",
+     "what the Commission asked for and what the statute did"
+    ],
+    [
+     "ch26-story",
+     "story",
+     "the election of 2024 in five beats"
+    ],
+    [
+     "ch26-timeline",
+     "timeline",
+     "the Representation of the People Act"
+    ],
+    [
+     "ch26-mp",
+     "stat",
+     "turnout and seats in one state"
+    ]
+   ]
+  },
+  {
+   "slug": "27-administration-governance",
+   "num": "27",
+   "title": "Administration and Governance",
+   "figures": [
+    [
+     "ch27-services",
+     "tree",
+     "all India, central and state services"
+    ],
+    [
+     "ch27-pleasure",
+     "stack",
+     "Articles 309, 310 and 311"
+    ],
+    [
+     "ch27-rti",
+     "flow",
+     "a request, an appeal and a penalty"
+    ],
+    [
+     "ch27-missions",
+     "demand",
+     "what a mission promises and what it is measured on"
+    ],
+    [
+     "ch27-story",
+     "story",
+     "one civil servant and Article 311"
+    ],
+    [
+     "ch27-timeline",
+     "timeline",
+     "administrative reform from 1947"
+    ],
+    [
+     "ch27-mp",
+     "stat",
+     "the state's administration"
+    ]
+   ]
+  },
+  {
+   "slug": "28-practice",
+   "num": "28",
+   "title": "The Practice Chapter",
+   "figures": [
+    [
+     "ch28-traps",
+     "matrix",
+     "the four ways a prelims question is made to look right"
+    ],
+    [
+     "ch28-answer",
+     "ladder",
+     "the four moves of a mains answer"
+    ],
+    [
+     "ch28-syllabus",
+     "tree",
+     "which chapter answers which part of the syllabus"
+    ]
+   ]
+  },
+  {
+   "slug": "retrofit",
+   "num": "12 to 18",
+   "title": "Retrofit into chapters 12 to 18",
+   "figures": [
+    [
+     "ch12-stat",
+     "stat",
+     "how many electors, how many votes"
+    ],
+    [
+     "ch13-bench",
+     "bench",
+     "a bill kept on the Governor's desk"
+    ],
+    [
+     "ch14-event",
+     "event",
+     "8 April 2025, ten bills deemed assented"
+    ],
+    [
+     "ch15-stat",
+     "stat",
+     "two hundred and thirty seats, one House"
+    ],
+    [
+     "ch16-bench",
+     "bench",
+     "the Second Judges case"
+    ],
+    [
+     "ch17-stat",
+     "stat",
+     "fifty three posts, thirty three judges"
+    ],
+    [
+     "ch18-event",
+     "event",
+     "25 June 1975"
+    ]
+   ]
+  },
+  {
+   "slug": "debt",
+   "num": "01 to 03",
+   "title": "Debt, and the figures it owes",
+   "figures": [
+    [
+     "ch01-1909",
+     "seats",
+     "the council of sixty after the Act of 1909"
+    ],
+    [
+     "ch03-empty",
+     "seats",
+     "the ninety three princely seats that were never filled"
+    ],
+    [
+     "ch26-franchise",
+     "funnel",
+     "the franchise widening, 1909 to 1952"
+    ]
+   ]
+  }
+ ]
+}

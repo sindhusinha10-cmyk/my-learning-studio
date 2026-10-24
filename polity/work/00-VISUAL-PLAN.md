@@ -1,5 +1,9 @@
 # Seeing the numbers · a plan for visual notes
 
+> Superseded as the working plan by `00-VISUAL-GSD.md`, which keeps the grammar set out here and
+> adds the chapter by chapter register. This document stays as the record of how the grammar was
+> argued and what it was meant to fix.
+
 Written after the observation that chapters 1A and 1B are full of seat arithmetic in prose and
 tables, and that a reader who wants to know who could outvote whom has to rebuild the room in his
 head. The same is true, in different forms, of every chapter in the course.

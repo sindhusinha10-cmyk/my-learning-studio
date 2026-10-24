@@ -481,6 +481,140 @@ def render(kind, *a, **kw):
     return LAYOUTS[kind](*a, **kw)
 
 
+# ---------------------------------------------------------------- the bench
+def bench(bench_line, question, parties, holding, dissent='', title='', aria='',
+          note=''):
+    """A courtroom seen from the bar: who sat, what was asked, how it was answered.
+
+    bench_line  the court and its composition, e.g. 'Five judges, Chief Justice Chandrachud'
+    question    the question the case had to answer, in one sentence
+    parties     [(who, what they argued, tone)] exactly two, petitioner and respondent
+    holding     the answer the majority gave
+    dissent     the minority view, or '' where the bench was unanimous
+
+    The shape is deliberate. The bench sits above, the question hangs between the
+    parties, and the arrows run from the arguments up to the question and from the
+    question up to the court, because that is the direction in which a case moves.
+    """
+    party_tone = ['amber', 'crimson']
+    top, bw = 78.0, 660.0
+    bx = (W - bw) / 2
+    q_w = 520.0
+    qx = (W - q_w) / 2
+    y_q = top + 96
+    q_lines = wrap(question, 11.6, q_w - 44)
+    q_h = 26 + len(q_lines) * 16
+    p_w = 410.0
+    p_lines = [wrap(what, 11.4, p_w - 32) for _w, what, _t in parties[:2]]
+    p_h = 40 + 17 * max(len(l) for l in p_lines) if p_lines else 60.0
+    y_p = y_q + q_h + 46
+    y_h = y_p + p_h + 40
+    hold_lines = wrap(holding, 11.4, W - 150)
+    h_h = 30 + len(hold_lines) * 17
+    y_d = y_h + h_h + 16
+    dis_lines = wrap(dissent, 11.4, W - 150) if dissent else []
+    d_h = 30 + len(dis_lines) * 17 if dissent else 0
+    h = y_d + d_h + (34 if dissent else 0)
+
+    body = [rect(bx, top, bw, 52, TINT['indigo'], C['indigo'], 8, sw=1.3),
+            text(bx + 18, top + 22, 'THE BENCH', 11, C['indigo'], True),
+            text(bx + 18, top + 40, bench_line, 12.2, INK)]
+    # the case rises: question to bench, arguments to question
+    body.append(line(W / 2, y_q - 10, W / 2, top + 56, MUTE, 1.5, arrow=True))
+    body.append(rect(qx, y_q, q_w, q_h, TINT['gold'], C['gold'], 7, sw=1.2))
+    body.append(text(qx + 16, y_q + 18, 'THE QUESTION AT THE BAR', 11, C['gold'], True))
+    for i, ln in enumerate(q_lines):
+        body.append(text(qx + 16, y_q + 36 + i * 16, ln, 11.6, INK))
+    for i, (who, what, tone) in enumerate(parties[:2]):
+        tone = tone or party_tone[i]
+        x = 46 if i == 0 else W - 46 - p_w
+        body.append(rect(x, y_p, p_w, p_h, TINT[tone], C[tone], 8, sw=1.2))
+        body.append(text(x + 16, y_p + 22, who, 12, C[tone], True))
+        body.append(para(x + 16, y_p + 44, what, 11.4, p_w - 32, INK)[0])
+        sx = x + p_w / 2
+        ex = qx + 70 if i == 0 else qx + q_w - 70
+        body.append(path(f'M {sx} {y_p - 4} C {sx} {y_p - 26}, {ex} {y_q + q_h + 26}, {ex} '
+                         f'{y_q + q_h + 4}', MUTE, 1.4, arrow=True))
+    body.append(rect(46, y_h, W - 92, h_h, TINT['green'], C['green'], 8, sw=1.3))
+    body.append(text(62, y_h + 20, 'WHAT THE COURT HELD', 11, C['green'], True))
+    for i, ln in enumerate(hold_lines):
+        body.append(text(62, y_h + 40 + i * 17, ln, 11.4, INK))
+    if dissent:
+        body.append(rect(46, y_d, W - 92, d_h, TINT['crimson'], C['crimson'], 8, sw=1.1))
+        body.append(text(62, y_d + 20, 'THE DISSENT', 11, C['crimson'], True))
+        for i, ln in enumerate(dis_lines):
+            body.append(text(62, y_d + 40 + i * 17, ln, 11.4, INK))
+    return frame(h, '\n'.join(body), title, aria, note=note), h
+
+
+# ---------------------------------------------------------------- the event card
+def event(when, where, what, why, after, tone='amber', title='', aria='', note=''):
+    """One dated fact, drawn as an image: when, where, what, why, and what followed.
+
+    This is the layout for an event that a reader has to remember as an event
+    rather than as a clause: a demolition, a dismissal, an assassination, a
+    swearing in. The spine down the left is a real arrow, so the card reads as a
+    moment in a sequence rather than as a box of text.
+    """
+    tone = tone or 'amber'
+    dx = 56.0
+    spine = 300.0
+    tx = spine + 34
+    col_w = W - tx - 46
+    rows = [('WHAT HAPPENED', what, tone), ('WHY IT HAPPENED', why, 'indigo'),
+            ('WHAT FOLLOWED', after, 'green')]
+    wrapped = [(lab, wrap(txt, 11.6, col_w), t) for lab, txt, t in rows]
+    heights = [34 + 17 * len(ls) for _l, ls, _t in wrapped]
+    y0 = 108.0
+    h = y0 + sum(heights) + 24 * 2 + 74
+    body = [rect(dx - 12, 84, 230, 56, TINT[tone], 'none', 6, sw=0),
+            text(dx, 104, str(when), 25, C[tone], True),
+            text(dx, 128, where, 12, MUTE)]
+    body.append(line(spine, 96, spine, h - 46, RULE, 1.6, arrow=True))
+    body.append(f'<circle cx="{spine}" cy="96" r="6" fill="{C[tone]}"/>')
+    y = y0
+    for (lab, lines, t), bh in zip(wrapped, heights):
+        body.append(f'<circle cx="{spine}" cy="{y + 18}" r="4.5" fill="{C[t]}"/>')
+        body.append(text(tx, y + 16, lab, 11, C[t], True))
+        for i, ln in enumerate(lines):
+            body.append(text(tx, y + 36 + i * 17, ln, 11.6, INK))
+        y += bh + 24
+    return frame(h, '\n'.join(body), title, aria, note=note), h
+
+
+# ---------------------------------------------------------------- the stat panel
+def stat(items, title='', aria='', note='', footer=''):
+    """An infographic of three or four numbers, each with the sentence it proves.
+
+    items = [(value, unit, what it means, tone)]. A number on its own is trivia;
+    the caption underneath is why the figure exists. The axis under the row is
+    the structural mark that keeps this a figure rather than a panel.
+    """
+    n = max(1, len(items))
+    gap = 20.0
+    cw = (W - 92 - gap * (n - 1)) / n
+    top = 92.0
+    ch = 132.0
+    h = top + ch + 96
+    body = []
+    for i, (value, unit, meaning, tone) in enumerate(items):
+        tone = tone or 'indigo'
+        x = 46 + i * (cw + gap)
+        body.append(rect(x, top, cw, ch, TINT[tone], C[tone], 9, sw=1.3))
+        body.append(text(x + 16, top + 52, str(value), 34, C[tone], True))
+        ux = x + 16 + tw(str(value), 34, True) + 8
+        if unit:
+            body.append(text(ux, top + 50, unit, 11.6, MUTE, True))
+        lines = wrap(meaning, 11.4, cw - 32)
+        for j, ln in enumerate(lines[:3]):
+            body.append(text(x + 16, top + 78 + j * 16, ln, 11.4, INK))
+    y_axis = top + ch + 26
+    body.append(line(46, y_axis, W - 46, y_axis, MUTE, 1.4, arrow=True))
+    if footer:
+        body.append(text(46, y_axis + 20, footer, 11, MUTE))
+    return frame(h, '\n'.join(body), title, aria, note=note), h
+
+
 # ---------------------------------------------------------------- demo
 DEMO = {
     'ladder': ([(1950, 'A.K. Gopalan', 'Art 19 and 21 are separate cells', 'crimson'),
@@ -522,6 +656,26 @@ DEMO = {
               ('Roads', 12500, 'indigo'), ('Health', 9800, 'crimson')],
              'budget estimates, not revised', 'Four bars share one baseline, so the '
              'comparison between them is the point of the figure.'),
+    'bench': ('Five judges, Chief Justice Chandrachud',
+              'Whether a Governor may keep a bill on his desk for ever',
+              [('The State of Punjab', 'the bill was passed twice and is still on the file', 'amber'),
+               ('The Governor', 'the Constitution prescribes no time limit', 'crimson')],
+              'He must return the bill as soon as possible, and there is no pocket veto',
+              'One judge dissented on the reach of Article 142',
+              'A case at the bar',
+              'A bench above, two parties arguing into a question, and the holding below.'),
+    'event': ('16 Dec 1992', 'Bhopal',
+              'President rule is imposed and the Assembly is suspended',
+              'the state government was held responsible for the demolition at Ayodhya',
+              'an election in November 1993, and a judgment in March 1994',
+              'crimson', 'A dated fact, as an image',
+              'A date, a place, and three labelled rows for what happened, why and what followed.'),
+    'stat': ([('34', 'judges', 'the sanctioned strength since 2019', 'indigo'),
+              ('53', 'posts', 'sanctioned in the state High Court', 'amber'),
+              ('33', 'sitting', 'in September 2026, twenty short', 'crimson')],
+             'The judiciary by the numbers',
+             'Three numbers, each with the sentence it proves, on one axis.',
+             '', 'read across: the gap is the story'),
     'stack': ([('15(4)', 'backward classes, SC/ST', 'green'),
                ('15(5)', 'SEBCs in aided institutions', 'amber'),
                ('15(6)', 'EWS, 103rd Amendment', 'indigo')],
@@ -542,7 +696,8 @@ def main(argv):
     print('\nopen the .svg files; rasterise with resvg-py to inspect')
 
 
-if __name__ == '__main__':
+# the entry point sits at the foot of the file, after every layout is registered
+def _cli():
     main(sys.argv)
 
 
@@ -680,4 +835,9 @@ def demand(rows, title, aria, note='', left_head='WHAT WAS ASKED', right_head='W
     return svg.replace('<svg ', '<svg data-kind="plate" ', 1), y + 46
 
 
-LAYOUTS.update({'seats': seats, 'demand': demand})
+LAYOUTS.update({'seats': seats, 'demand': demand, 'bench': bench,
+                'event': event, 'stat': stat})
+
+
+if __name__ == '__main__':
+    _cli()
