@@ -1027,17 +1027,17 @@ def ch03_defeated():
         ('"In the name of God", 17 Oct 1949', 41, 'crimson'),
         ('"Hindustani", 14 Sep 1949', 14, 'amber'),
         ('"and Urdu", 14 Sep 1949', 12, 'gold'),
-        ('Devanagari numerals, 14 Sep 1949', 6, 'indigo'),
+        ('New Article 301B, 14 Sep 1949', 6, 'indigo'),
     ], 'every other member voted against; each amendment was negatived',
         'Four bars give the number of votes cast in favour of each defeated amendment: 41 for '
-        'the phrase in the name of God, 14 for Hindustani, 12 for and Urdu and 6 for Devanagari '
-        'numerals, with the rest of the House against each one.',
+        'the phrase in the name of God, 14 for Hindustani, 12 for and Urdu and 6 for the '
+        'proposed Article 301B, with the rest of the House against each one.',
         note='The bars measure the size of a minority, and that is the point. These are not '
              'unanimous refusals; they are divisions in which a substantial group of members '
              'took a position and lost. The God amendment was defeated 68 to 41, which is the '
-             'only one of the four with a full division recorded. Ten amendments were defeated '
-             'in this Assembly, and not one of the twenty four books on the shelf mentions '
-             'any of them.')
+             'only one of the four with a full division recorded. Eleven amendments were moved '
+             'and defeated in this Assembly, and not one of the twenty four books on the shelf '
+             'mentions any of them.')
     return ('How large the losing side was',
             svg,
             'Forty one members voted for God in the Preamble and 68 against. The Assembly was '
@@ -2629,3 +2629,52 @@ def ch10_story():
 FIGS.update({'ch10-routes': ch10_routes, 'ch10-procedure': ch10_procedure,
              'ch10-matrix': ch10_matrix, 'ch10-timeline': ch10_timeline,
              'ch10-basic': ch10_basic, 'ch10-story': ch10_story})
+
+
+def ch03_calendar():
+    svg, _ = F.timeline([
+        ('6 Dec 1948', 'Karimuddin moves "without due process of law" for "according to procedure '
+                       'established by law"', 'crimson'),
+        ('13 Dec 1948', 'Every form of the substitution is negatived; the narrow words stay',
+         'amber'),
+        ('26 Aug 1949', 'Kamath fails to delete "swear in the name of God"; Naziruddin Ahmad '
+                        'fails to add "and sincerely"', 'indigo'),
+        ('14 Sep 1949', '"Hindustani" is negatived with 14 ayes, "and Urdu" with 12, and the '
+                        'new Article 301B with 6', 'gold'),
+        ('15 to 16 Sep 1949', 'Kamath\'s bar on physical or mental ill treatment of a detenue is '
+                             'negatived', 'green'),
+        ('17 Oct 1949', '"In the name of God" is negatived, 41 ayes to 68 noes, and the Preamble '
+                        'is carried as drafted', 'crimson'),
+    ], 'Five sittings, one year',
+        'A vertical timeline from 6 December 1948 to 17 October 1949 shows the six sittings at '
+        'which amendments were moved and defeated: due process in December 1948, the oath in '
+        'August 1949, the language and the numerals in September 1949, detention safeguards in '
+        'September 1949, and the name of God in October 1949.',
+        note='The defeats are spread across eleven months, which is why they are easy to miss. '
+             'A reader who looks only at the Preamble debate sees one division; the year holds '
+             'six, on the three subjects the Assembly cared about most: the power of the courts, '
+             'the language of the Union, and the character of the document.')
+    return ('The year of the defeats', svg,
+            'Six sittings between December 1948 and October 1949 at which a substantial minority '
+            'moved an amendment and lost.')
+
+
+def ch03_movers():
+    svg, _ = F.tree(('Eleven amendments, six movers', 'indigo'), [
+        ('Kazi Syed Karimuddin', ['No. 512, due process, lost 13 Dec 1948'], 'crimson'),
+        ('Thakur Dass Bhargava', ['No. 525, the same words, lost with it'], 'amber'),
+        ('Hari Vishnu Kamath', ['No. 109, detenues, lost 16 Sep 1949'], 'indigo'),
+        ('Naziruddin Ahmad', ['"and sincerely", lost 26 Aug 1949'], 'gold'),
+        ('K. T. Shah', ['"Secular, Federal, Socialist", lost 15 Nov 1948'], 'green'),
+        ('Hasrat Mohani and others', ['A socialist republic, lost 17 Oct 1949'], 'crimson'),
+    ], 'Who moved what',
+        'A tree of six movers and the defeated amendment each is known for, from K. T. Shah in '
+        'November 1948 to the Preamble debate of October 1949, with the date each was lost.',
+        note='Due process is Karimuddin\'s, with Bhargava moving the same substitution; '
+             'Kamath\'s defeats are the oath, the detenue and the Preamble.')
+    return ('Six men, and what each of them lost', svg,
+            'A tree naming the mover of each defeated amendment, so that the attributions can be '
+            'checked one by one.')
+
+
+FIGS.update({'ch03-calendar': ch03_calendar, 'ch03-movers': ch03_movers})
