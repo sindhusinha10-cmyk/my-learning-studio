@@ -7,6 +7,24 @@ those three facts in that order.
 
 ---
 
+## 0. Decisions of 24 October 2026
+
+Four decisions were taken after the validation pass, and they govern everything below.
+
+1. **Chapter 02 becomes the narrative, 03A stays the evidence file.** The two are to be merged, so
+   that the same events are not told twice in two voices: the telling in 02, the quotations, numbers
+   and citations in 03A, with 02 pointing to it. The object of the merge is being confirmed before
+   the restructuring starts.
+2. **Superseded material is archived, never deleted.** `polity/archive/` is the shelf, with a table
+   in its README naming what each file was superseded by and when.
+3. **Preliminary and mains questions move to the end of the course**, in one block after the last
+   chapter, instead of sitting inside each chapter's exam section. The per-chapter sections keep
+   their technique, their traps and their one-line answers; the question sets themselves migrate.
+4. **No word limit.** The 2,500 to 5,500 band is withdrawn, in this file, in `check_chapter.py` and
+   in the habit of compressing a chapter to fit. Nothing is shortened to hit a number.
+
+---
+
 ## 1. The standard: one contract for every chapter
 
 Chapter 03 is the reference. Everything below is the checklist a chapter must pass before it is
@@ -15,7 +33,7 @@ not a memory.
 
 | # | Rule | Test |
 |---|---|---|
-| 1 | **Words** 2,500 to 5,500 of prose, excluding figures, tables and cards | counted by the checker |
+| 1 | **Length** no ceiling. A chapter runs as long as its subject needs; the old 2,500 to 5,500 band was withdrawn on 24 October 2026, and the checker counts words without capping them | counted, not capped |
 | 2 | **Parts** three where the subject has a record, an argument and a legacy; two where it does not | heading structure |
 | 3 | **Figures** at least one per 400 words, minimum six, every one passing `figcheck` | `figcheck` |
 | 4 | **Figure kinds** at least four distinct layouts, and no two consecutive figures of the same kind | registry |
@@ -77,7 +95,7 @@ Order is by exam weight and by dependency, not by chapter number. Each wave is r
 arranged, approved, written, checked and committed as a unit, so that a wave can be stopped without
 leaving a half chapter.
 
-| Wave | Chapters | Why here | Words each |
+| Wave | Chapters | Why here | Depth |
 |---|---|---|---|
 | **0** | 02 | the mainline chapter, currently 3,646 words over 17 sections, and it collides with 3A | 5,000 |
 | **1** | 08b, 08c, then 08a topped up | the worst pages in the course, and the highest value: Articles 14 to 30 | 4,500 · 4,000 · 5,600 |
@@ -87,7 +105,7 @@ leaving a half chapter.
 | **5** | 11 to 15 | system of government, the two executives, the two legislatures | 3,500 |
 | **6** | 16 to 18 | Supreme Court, High Courts, emergency | 4,000 |
 | **7** | 19 to 22 | centre state, inter state, local government, UT and tribal areas | 3,000 |
-| **8** | 23 to 27 | the bodies, elections and governance chapters: necessary, less examined | 2,500 |
+| **8** | 23 to 27 | the bodies, elections and governance chapters: necessary, less examined | full |
 
 **Twenty four chapters, about fifty five working passes.** A pass here means one of the nine
 stages: mine, verdict, record, argument, exam and present, arrangement, write, build, ledger. Two
@@ -139,7 +157,7 @@ the sample sheet.
 | The miner does not know a chapter's subtopics | research returns the wrong passages | P1, and a shelf verdict gate before any prose |
 | Current affairs rot | a 2026 chapter cites 2024 as "today" | every chapter's window is refreshed at write time, and the ledger records the date it was closed |
 | Figures are never seen | collisions ship | P5 contact sheets, one per chapter, kept in `work/<chapter>/preview` |
-| Scope creep in M6 | eighteen months on bodies nobody examines | hard budget of 2,500 words for wave 8 |
+| Scope creep in M6 | eighteen months on bodies nobody examines | write five chapters, not fifteen; length is set by the subject |
 | Hindi glosses are decorative | the gloss line becomes a list of nouns | the checker requires glosses on technical terms in the body, not only in the card |
 | The old pages are silently served | readers find a stale chapter 03 | P4 archives them and a link check runs in the build |
 
@@ -164,11 +182,9 @@ chapter order, 02 to 27. (c) Finish M2 entirely before touching M3.
 *Recommendation: (a).* The rights cluster is the worst written and the most examined; the order in
 the book is preserved anyway, because the waves fill gaps in sequence rather than rewriting it.
 
-**Q4 · Depth in M6.** (a) The full 2,500 to 5,500 band for all five. (b) A compact 2,000 to 2,500
-band, with the full treatment only for the Election Commission chapter.
-*Recommendation: (b), declared in the chapter's own plan.* Bodies and governance are thin in the
-examination and the course's credibility is better served by four excellent rights chapters than by
-five dutiful ones.
+**Q4 · Depth in M6.** Answered on 24 October 2026: no compacting, so all five get the full
+treatment and the old band is withdrawn. The question is kept for the record.
+*The answer: (a), the full treatment for all five.*
 
 ---
 

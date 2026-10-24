@@ -23,7 +23,9 @@ BOOK_SRC = os.path.join(POL, 'book', 'src')
 
 # pages that are not chapters, and the band each is held to
 EXEMPT = {'index', 'figures', 'scenes'}
-BAND = {'04-mains-answer': (1800, 5000), '03c-the-legacy': (2500, 5500)}
+# No upper bound: the word caps were withdrawn on 24 October 2026.
+# A chapter runs as long as its subject needs, and the floor is only a sanity check.
+BAND = {'04-mains-answer': (1800, None), '03c-the-legacy': (2500, None)}
 
 
 def manifest():
@@ -48,9 +50,10 @@ def score(name, s):
     ca = bool(re.search(r'\b202[0-4]\b', s)) and bool(re.search(r'\b202[4-6]\b', s))
     src = bool(re.search(r'‡|Source|CAD |INSC', s))
     dash = re.search(r'—|\s–\s|(?<!-)--(?!-)', s)
-    lo, hi_w = BAND.get(name, (2500, 5500))
+    lo, hi_w = BAND.get(name, (2500, None))
     rows = [
-        ('words', lo <= w <= hi_w, f'{w}', 'advisory' if not (lo <= w <= hi_w) else ''),
+        ('words', w >= lo and (hi_w is None or w <= hi_w), f'{w}',
+         'advisory' if w < lo else ''),
         ('figures', figs >= (6 if w > 2500 else 3), f'{figs}', 'advisory'),
         ('figure kinds', len(kinds) >= 3, f'{len(kinds)}', ''),
         ('story plate', plates >= 1, f'{plates}', ''),

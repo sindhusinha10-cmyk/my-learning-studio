@@ -1247,7 +1247,7 @@ def ch04_promises():
         ('1', 'Justice', 'Free and equal access to courts, and to the conditions of a decent '
          'life. Article 32 is the machinery, and Ambedkar called it the heart of the '
          'Constitution.', 'indigo'),
-        ('2', 'Liberty', 'Thought, expression, belief, faith and worship. Four objects, in that '
+        ('2', 'Liberty', 'Thought, expression, belief, faith and worship. Five objects, in that '
          'order, protected by Articles 19 and 25 and bounded by reasonable restriction.',
          'amber'),
         ('3', 'Equality', 'Of status and of opportunity. The words are those of Articles 15 and '
