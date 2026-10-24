@@ -22,6 +22,23 @@ Every fact you supply should help answer that question. Material that does not h
 
 ---
 
+## 1A. How this prompt is worked: three parts
+
+This document is one brief, but it is worked in **three passes**, because the shelf audit for
+this chapter found that the books on hand carry the setting and not the case. Do the passes in
+order, and return a separate answer for each. Do not merge them: a merged answer hides which
+part was actually verified.
+
+| Part | What it covers | Sections of this document | Why it comes here |
+|---|---|---|---|
+| **A · The record** | Primary material, quoted, with volume and paragraph: composition, franchise, sessions, committees, drafting stages, defeated amendments, and the three speeches of November 1949 | 3.1, 3.7, 3.8, 3.9, 3.3, 3.4 | The shelf has **zero** passages on defeated amendments and about thirty on all six charges together. Only the record can supply this |
+| **B · The argument** | The six charges in their strongest published form, the replies the record permits, the scholarship, and the honest list of what the Assembly got wrong | 3.2, 3.5, 3.6, 6, 7 | This is where a model can go wrong quietly, so it is checked against Part A |
+| **C · The examination and the present** | PYQs, MP PSC questions, the two current affairs windows, Hindi terminology, diagram briefs, the claims block | 4, 5, 8, 9, 10 | Depends on A and B being settled first |
+
+Every fact still needs its value, its year and its source, whatever pass it arrives in.
+
+---
+
 ## 2. The method that matters most: reason first
 
 This is the single most important instruction in this document.
@@ -101,6 +118,54 @@ Each of these needs a **value, a year and a source**. If a figure has changed re
 
 ---
 
+### 3.7 The six charges, each in its strongest form, with the evidence required
+
+The shelves hold almost nothing on these, so this is the part of the brief that matters most.
+For each charge: state it as its ablest critic stated it, name the critic and the year, give the
+evidence that supports it, give the evidence that answers it, and end with a verdict of your own
+in one sentence. Do not soften a charge to make it easy to answer.
+
+| Charge | The strongest form of it | Evidence you must return |
+|---|---|---|
+| **1 · Representation** | The Assembly was not elected by the people; it was chosen by provincial legislatures that were themselves chosen on a franchise of a few per cent, and it was not a sovereign body when it met | The franchise figure for 1946 with a source; the share of the adult population entitled to vote; the indirect chain; the 9 December 1946 status |
+| **2 · One party** | One party held a crushing majority, the opposition was small and unorganised, so the "debate" was internal to the Congress | Party-wise strength in the Assembly with numbers; how many non-Congress members; examples of the opposition winning a point |
+| **3 · Lawyers** | The document is the work of lawyers and professional politicians, and reads as a pleader's draft, not a people's charter | The lawyer share of the Assembly with a source; the counter evidence from the Directive Principles and the language of the Preamble |
+| **4 · Speed and borrowing** | A constitution for a sixth of mankind was written in under three years and lifted from the Government of India Act 1935 | Days actually sat; words borrowed, clause by clause, with the 1935 sections named; the defence that the borrowing was deliberate and selective |
+| **5 · Communal settlement** | The Assembly legislated for minorities in the absence of the largest minority's party | League strength before the boycott and after; what Articles 25 to 30 and 350A do; what the absence foreclosed |
+| **6 · No social revolution** | A body of notables wrote a conservative document that left land, caste and capital untouched | The provisions that do disturb the social order, with article numbers; the critics who say they were never enforced |
+
+### 3.8 The defeated amendments: at least ten, or the chapter has no proof
+
+This is the single largest hole in the shelf: **not one passage in any book on hand describes an
+amendment that was moved and lost.** Yet a debate in which nothing was ever defeated is not a
+debate, and the charge of one-party dominance rests on the answer. Return at least ten defeated
+or withdrawn amendments in this format:
+
+| # | Date | Article or clause | Mover | What it sought | Argument made | How it was disposed of | CAD volume and paragraph |
+|---|---|---|---|---|---|---|---|
+
+Priorities: an amendment on **sovereignty** (Somnath Lahiri), one on **due process** against
+preventive detention (H V Kamath and the replacement by "procedure established by law"), one on
+the **Preamble** (Naziruddin Ahmad on "We, the People" and on God), one on **Hindi and
+national language** (Shibban Lal Saxena and the Hindi belt members), one on **the right to
+property and compensation** (T T Krishnamachari), and anything on **adult suffrage** or on the
+abolition of separate electorates. Where a division was taken, give the numbers.
+
+### 3.9 The quantitative profile: a table, not an adjective
+
+"Elite" is a claim about a distribution, so return the distribution. Every cell needs a number
+and a source, or the word "unverified".
+
+| Dimension | Categories wanted | Notes |
+|---|---|---|
+| Occupation | Lawyers, teachers and academics, journalists, doctors, businessmen, landlords and zamindars, trade unionists, civil servants, full time politicians | shares of the House, not counts alone |
+| Education | University educated, called to the bar, doctorates | with the source |
+| Community | Caste Hindu, Muslim, Sikh, Christian, Parsi, Scheduled Caste, Scheduled Tribe, Backward Class | counts against the 1946 scheme and again after Partition |
+| Women | Number of women members, named | the usual figure is fifteen; verify it |
+| Age | Median age, youngest and oldest | only if a source exists; otherwise say so |
+| Party | Congress, League, Akali, Communist, independents, nominated | the count before and after the boycott |
+
+
 ## 4. Current affairs — two windows
 
 Current affairs are used differently depending on how settled they are, so split them.
@@ -116,6 +181,22 @@ Current affairs are used differently depending on how settled they are, so split
 - Any 2024-26 reassessment of the Assembly composition or legitimacy
 
 ---
+
+### 4.1 The current affairs this chapter can actually use
+
+The chapter is historical, so the panel is deliberately thin: **four to six items, three in
+each window, and every one of them usable in an answer about legitimacy or intent.** Verify
+each before it is used; the dates below are seeds to check, not facts to copy.
+
+- Constitution Day on 26 November, and the year it was instituted (2015), and the seventy fifth
+  year of adoption (2024) and of commencement (2025).
+- The 2024 notification of **25 June as Samvidhan Hatya Diwas**, and the argument about
+  commemorating the Constitution's own history in that form.
+- A Supreme Court decision of 2024 or later that reasons from the **intent of the Assembly**,
+  most obviously the Article 39(b) line of cases on material resources of the community.
+- Any 2024 to 2026 public controversy in which one party calls the Constitution "elite" or
+  "borrowed", with the date and the exact claim.
+
 
 ## 5. Madhya Pradesh
 
@@ -392,3 +473,41 @@ Number continuously: `V-01`, `V-02`; `J-01`, `J-02`; and so on. Never renumber a
 - Is any statement in 9A a paraphrase of another statement in 9A?
 
 Read your draft and ask, of every paragraph: *could someone prove this wrong by opening a source?* If yes — you have named the source. If no — you have written an opinion, and opinions are not wanted here.
+
+---
+
+## 12. Division of labour: what the shelf already holds, so do not re-research it
+
+Measured this turn by `tools/extract_chapter.py`, 22 books, 1,105 passages. The shelf is strong
+where the table says strong, and you should **not** spend a pass re-transcribing it. Where the
+table says nothing, the record is the only source.
+
+| Topic | Shelf status | What to do |
+|---|---|---|
+| Composition and the indirect election | strong, 22 books | confirm the numbers, do not repeat the narrative |
+| Committees and chairmen | strong, 15 books | confirm names and membership; the drafting committee of seven is well covered |
+| Sessions and the three dates | adequate, 13 books | confirm sittings and dates; the rest is in the record |
+| Charges 1, 3, 4 and 6 | one passing sentence each in three to nine books | **research from scratch, Part B** |
+| Charges 2 and 5 | a single passage each in the whole library | **research from scratch, Part B** |
+| Defeated amendments | **nothing at all** | **Part A, and nothing else will do** |
+| What the Assembly got wrong | three passages | **Part B** |
+
+## 13. Source hierarchy for this chapter, in order of authority
+
+1. **Constituent Assembly Debates**, Official Reports, volumes I to XII, Lok Sabha Secretariat
+   reprint. Quote with volume, date and paragraph. This outranks every textbook.
+2. **The Cabinet Mission Plan**, 16 May 1946, and the statement of 3 June 1947, for the mandate
+   and the seat scheme.
+3. **B Shiva Rao, The Framing of India's Constitution**, volumes I to V, for documents and the
+   composition tables.
+4. **Granville Austin, The Indian Constitution: Cornerstone of a Nation**, 1966, for the
+   argument, with page numbers.
+5. **Ivor Jennings, Some Characteristics of the Indian Constitution**, 1953, for the criticism,
+   quoted exactly, since it is usually misquoted.
+6. **Ambedkar's 25 November 1949 speech**, **Rajendra Prasad's 26 November 1949 address**, and
+   **Nehru's speech of the same day**, from the Debates rather than from a secondary summary.
+7. Coaching material, including Vision and Laxmikanth, **only** to see how the chapter is
+   examined. Never as the source of a fact.
+
+Where a secondary source and the Debates disagree, the Debates win, and you should say in the
+GAPS section that they disagreed.
