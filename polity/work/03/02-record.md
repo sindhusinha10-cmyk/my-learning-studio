@@ -36,7 +36,7 @@ where the source numbers its paragraphs.
 | Days sat | **165**, of which **114** on the Draft Constitution | Ambedkar, CAD XI, 25 November 1949 |
 | Elapsed time | **two years, eleven months and seventeen days**, in Ambedkar's own words | CAD XI, 25 November 1949 |
 | Adopted | **26 November 1949** | CAD XI |
-| Signed | **284** members | standard accounts; verify against the signature register |
+| Signed | **284** of 299 members, on **24 January 1950**, at the last sitting; two calligraphed copies, one English and one Hindi | CAD XII, 24 January 1950; Ministry of Law factsheet |
 | Last sitting | **24 January 1950** | CAD XII |
 | Commenced | **26 January 1950** | Article 394 |
 | Then | the Assembly sat as the **Provisional Parliament** until the general election of 1952 | standard accounts |
@@ -103,8 +103,8 @@ and the fate.
 |---|---|---|---|---|---|
 | 1 | **15 November 1948** | draft Article 1(1) | **K. T. Shah** | insert "Secular, Federal, Socialist" before "Union of States" | **negatived** (CAD 7.53.24 to 7.53.46). Ambedkar's reply: the Directive Principles are already socialistic, and the words would be "purely superfluous" |
 | 2 | **6 and 13 December 1948** | draft Article 15 (now 21) | **H. V. Kamath** and others | substitute "without due process of law" for "except according to procedure established by law" | **negatived** twice (CAD 7.67; 13 December 1948) |
-| 3 | **26 August 1949** | Third Schedule, form of oath | **H. V. Kamath** | delete "swear in the name of God" | **negatived** (CAD 9.?) |
-| 4 | **26 August 1949** | Third Schedule, form of oath | **Naziruddin Ahmad** | insert "and sincerely" after "solemnly" | **negatived** |
+| 3 | **26 August 1949** | Third Schedule, form of oath | **H. V. Kamath** | delete "swear in the name of God" | **negatived** (CAD IX, 26 August 1949) |
+| 4 | **26 August 1949** | Third Schedule, form of oath | **Naziruddin Ahmad** | insert "and sincerely" after "solemnly" | **negatived** in the same sitting (CAD IX) |
 | 5 | **14 September 1949** | draft Article 301A | **Hindi belt members** | substitute "Hindustani" for "Hindi" | **negatived, 14 ayes**, the rest against (CAD 9.140.415) |
 | 6 | **14 September 1949** | draft Article 301A | **Hindi belt members** | insert "and Urdu" after "Devanagari" | **negatived, 12 ayes** (CAD 9.140.418) |
 | 7 | **14 September 1949** | draft Article 301A | **Hindi belt members** | Devanagari numerals instead of the international form | **negatived, 6 ayes** (CAD 9.140.420); the Munshi and Ayyangar formula was then **adopted** (9.140.486) |
@@ -140,9 +140,20 @@ Court declined to remove them, holding that the amending power extends to the Pr
 
 Three things are not yet sourced to a paragraph, and the chapter marks them:
 
-1. The **signed** figure of 284, which needs the signature register.
+1. ~~The **signed** figure of 284.~~ **Closed on 24 October 2026.** The figure is **284 of 299**,
+   and the signing is a separate event from the adoption: **24 January 1950**, the last sitting,
+   two calligraphed copies. Textbooks that place the signature on 26 November 1949 are conflating
+   adoption with signature.
 2. The **eight major committees** list is from secondary accounts; the Assembly's own list of
    committees is longer and the count of "twenty two" is not verified.
 3. The **occupational and educational profile** of the House. No reliable aggregate has been
    found, and rather than invent one the chapter uses only counts it can defend: 389 seats, 299
    after Partition, 15 women, 208 Congress, 73 League, 207 present on day one.
+
+## 9. Closed on 24 October 2026
+
+| Question | Answer | Source |
+|---|---|---|
+| How many signed, and when | **284** of 299, on **24 January 1950**, the last sitting; English and Hindi copies | CAD XII, 24 January 1950; Ministry of Law and Justice factsheet; Press Information Bureau note |
+| The oath amendments of 26 August 1949 | both negatived in the same sitting; the debate records the dispute over which form comes first | CAD IX, 26 August 1949 |
+| The Preamble case of 25 November 2024 | petitions by Subramanian Swamy and Ashwini Upadhyay; **CJI Sanjiv Khanna and Justice Sanjay Kumar**; 42nd Amendment within Article 368; "socialist" read as welfare state; "secular" as equal respect | The Hindu, Indian Express, Bar and Bench, 25 November 2024 |
