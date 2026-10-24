@@ -232,7 +232,7 @@ def topbar(slug):
   <a class="brand" href="index.html"><b>Polity</b><span>Notes</span></a>
   {crumb(slug)}
   <div class="spacer"></div>
-  <nav class="toplinks"><a href="book/index.html">Book</a><a href="figures.html">Figures</a><a href="scenes.html">Scenes</a>{links}</nav>
+  <nav class="toplinks"><a href="book/read.html"><b>Read</b></a><a href="book/index.html">Book</a><a href="figures.html">Figures</a><a href="scenes.html">Scenes</a>{links}</nav>
   <button class="iconbtn" data-theme-toggle aria-label="Toggle theme">◐</button>
   <button class="iconbtn" data-print aria-label="Print">Print</button>
 </header>"""

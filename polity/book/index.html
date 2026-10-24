@@ -120,6 +120,15 @@ table.pillar td.ch{color:var(--crimson)}
 .gridwrap table.pillar{margin:0;min-width:920px;font-size:.73rem;border:0}
 .gridwrap table.pillar th{font-size:.62rem;padding:.45rem .5rem}
 .gridwrap table.pillar td{padding:.5rem .5rem;line-height:1.45}
+.gridwrap{position:relative;cursor:grab;scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
+.gridwrap.dragging{cursor:grabbing;user-select:none}
+.gridwrap::-webkit-scrollbar{height:10px}
+.gridwrap::-webkit-scrollbar-thumb{background:var(--rule);border-radius:10px}
+.gridwrap table.pillar th:first-child,.gridwrap table.pillar td:first-child{
+  position:sticky;left:0;z-index:2;background:var(--panel);box-shadow:1px 0 0 var(--rule)}
+.panhint{font-family:var(--sans);font-size:.7rem;line-height:1.5;color:var(--mute);
+  margin:-.6rem 0 1.8rem}
+.panhint::before{content:"\2194 ";font-weight:700}
 .gridwrap table.pillar td:first-child{min-width:120px}
 
 

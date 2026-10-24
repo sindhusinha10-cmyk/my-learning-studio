@@ -800,3 +800,14 @@ ol.demands li{margin:.3rem 0}
   font-size: 12px; padding: 4px 10px;
 }
 .sidebar a.figlink span { flex: 0 0 auto; }
+
+
+/* ---------- wide tables: drag to pan, first column pinned ---------- */
+.gridwrap{position:relative;cursor:grab;scrollbar-width:thin;scrollbar-color:var(--rule-strong) transparent}
+.gridwrap.dragging{cursor:grabbing;user-select:none}
+.gridwrap::-webkit-scrollbar{height:10px}
+.gridwrap::-webkit-scrollbar-thumb{background:var(--rule-strong);border-radius:10px}
+.gridwrap table.pillar th:first-child,.gridwrap table.pillar td:first-child{
+  position:sticky;left:0;z-index:2;background:var(--panel);box-shadow:1px 0 0 var(--rule)}
+.panhint{font-family:var(--sans);font-size:.7rem;color:var(--ink-mute);margin:-.6rem 0 1.8rem}
+.panhint::before{content:"\2194 ";font-weight:700}

@@ -26,6 +26,8 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import inline_svg      # noqa: E402
+import reader          # noqa: E402
+import reader          # noqa: E402
 import figures_all     # noqa: E402
 import figcheck        # noqa: E402  (unchanged, reused for the SVG checks)
 
@@ -166,6 +168,15 @@ table.pillar td.ch{color:var(--crimson)}
 .gridwrap table.pillar{margin:0;min-width:920px;font-size:.73rem;border:0}
 .gridwrap table.pillar th{font-size:.62rem;padding:.45rem .5rem}
 .gridwrap table.pillar td{padding:.5rem .5rem;line-height:1.45}
+.gridwrap{position:relative;cursor:grab;scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
+.gridwrap.dragging{cursor:grabbing;user-select:none}
+.gridwrap::-webkit-scrollbar{height:10px}
+.gridwrap::-webkit-scrollbar-thumb{background:var(--rule);border-radius:10px}
+.gridwrap table.pillar th:first-child,.gridwrap table.pillar td:first-child{
+  position:sticky;left:0;z-index:2;background:var(--panel);box-shadow:1px 0 0 var(--rule)}
+.panhint{font-family:var(--sans);font-size:.7rem;line-height:1.5;color:var(--mute);
+  margin:-.6rem 0 1.8rem}
+.panhint::before{content:"\2194 ";font-weight:700}
 .gridwrap table.pillar td:first-child{min-width:120px}
 
 
@@ -328,7 +339,7 @@ def build(check=False):
     if not os.path.isdir(SRC):
         sys.exit(f'missing {SRC}')
     os.makedirs(ROOT, exist_ok=True)
-    written, problems = [], []
+    written, problems, collected = [], [], []
     for name in sorted(os.listdir(SRC)):
         if not name.endswith('.html'):
             continue
@@ -364,12 +375,16 @@ def build(check=False):
                 if 'WHAT THIS SHOWS' in svg and 'text nodes' in bad:
                     continue
                 problems.append(f'{slug}: figure {k}: {bad}')
+        collected.append((slug, BOOK[idx[0]][1] if idx else '',
+                          BOOK[idx[0]][2] if idx else slug, body))
         if not check:
             open(os.path.join(ROOT, slug + '.html'), 'w', encoding='utf-8').write(html_out)
         else:
             written.append((slug, len(html_out)))
     if not check:
         open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8').write(index_page())
+        open(os.path.join(ROOT, 'read.html'), 'w', encoding='utf-8').write(
+            reader.reader_page(collected, CSS))
     for slug, s in written:
         print(f'{slug}: {s}')
     if problems:

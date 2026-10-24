@@ -174,3 +174,25 @@
     io.observe(svg);
   });
 })();
+
+/* wide comparison tables: drag to pan, and a vertical wheel moves them sideways */
+document.querySelectorAll('.gridwrap').forEach(function (g) {
+  var down = false, sx = 0, sl = 0;
+  g.addEventListener('pointerdown', function (e) {
+    if (e.target.closest('a')) return;
+    down = true; sx = e.clientX; sl = g.scrollLeft; g.classList.add('dragging');
+    try { g.setPointerCapture(e.pointerId); } catch (_) {}
+  });
+  g.addEventListener('pointermove', function (e) {
+    if (!down) return;
+    g.scrollLeft = sl - (e.clientX - sx);
+  });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (t) {
+    g.addEventListener(t, function () { down = false; g.classList.remove('dragging'); });
+  });
+  g.addEventListener('wheel', function (e) {
+    if (e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+      g.scrollLeft += e.deltaY; e.preventDefault();
+    }
+  }, { passive: false });
+});
