@@ -101,6 +101,11 @@
      "ch01-holdpower",
      "actors",
      "who held power at the start and at the end"
+    ],
+    [
+     "ch01-ipo",
+     "process",
+     "the frame every Act follows, worked once"
     ]
    ]
   },
@@ -784,6 +789,11 @@
      "ch01-holdpower",
      "actors",
      "who held power at the start and at the end"
+    ],
+    [
+     "ch01-ipo",
+     "process",
+     "the frame every Act follows, worked once"
     ]
    ]
   }

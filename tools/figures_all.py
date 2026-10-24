@@ -425,6 +425,7 @@ PLAN = {
     'ch01-tl-1947': ['01-D4'],
     'ch01-simon': ['01-D2', '01-D2b'],
     'ch01-holdpower': ['01-D4b'],
+    'ch01-ipo': ['01-D0'],
 }
 
 
@@ -5986,3 +5987,125 @@ def ch01_holdpower():
 
 
 FIGS['ch01-holdpower'] = ch01_holdpower
+
+
+# ------------------------------------------------- the frame every Act follows
+def ch01_ipo():
+    """The Input, Processing, Output frame, drawn as a process and worked once.
+
+    The chapter says fifteen times that each Act is read the same way. A reader told
+    that in prose has to hold the shape in his head; this drawing holds it for him,
+    and puts the six pillars where the processing actually happens.
+    """
+    inv = [('A', 'INPUT', 'what had failed', 'amber',
+            [('A named failure, never a mood',
+              'A famine, a war, a scandal, a deputation, a report nobody trusted: named, dated '
+              'and sourced, because the Act will answer this and nothing else.'),
+             ('Who carried the cost',
+              'A treasury, a district, an army, a community. The party that paid is the party '
+              'whose grievance Parliament is answering.'),
+             ('What Parliament diagnosed',
+              'The sentence in the debate that names the defect. Everything the Act then does '
+              'has to follow from that sentence.')]),
+           ('B', 'PROCESSING', 'the six pillars after the Act', 'indigo',
+            [('Six pillars, one table',
+              'Monopoly of trade, control in London, administration in India, central '
+              'legislature, provincial legislature, revenue and judiciary.'),
+             ('Four verdicts per pillar',
+              'Unchanged, modified, created or abolished, each with the clause that proves it '
+              'and the number the clause turns on.'),
+             ('What the table is for',
+              'Two Acts compared pillar by pillar is an argument; fifteen compared that way is '
+              'the constitutional history of British India.')]),
+           ('C', 'OUTPUT', 'what followed, and what it cost', 'green',
+            [('Who now exercises the power',
+              'The office the Act created, and the person who first held it. An office with no '
+              'first holder has not been tested.'),
+             ('Who can refuse it',
+              'The veto, the vote, the appeal, the audit. Power that nobody can refuse is the '
+              'input to the next Act.'),
+             ('The defect it creates',
+              'Every settlement here fails within a generation, and that failure is the Stage A '
+              'of the next instrument.')])]
+
+    left = 28.0
+    gap = 16.0
+    colw = (980 - 2 * 28 - 2 * gap) / 3
+    notch = 17.0
+    body = []
+    y = 74.0
+    ch_h = 54.0
+    for i, (letter, kind, sub, tone, _items) in enumerate(inv):
+        x = left + i * (colw + gap)
+        d = (f'M{x + 2:.1f} {y:.1f} L{x + colw - notch:.1f} {y:.1f} '
+             f'L{x + colw - 2:.1f} {y + ch_h / 2:.1f} L{x + colw - notch:.1f} {y + ch_h:.1f} '
+             f'L{x + 2:.1f} {y + ch_h:.1f} L{x + notch:.1f} {y + ch_h / 2:.1f} Z')
+        body.append(F.path(d, F.C[tone], 0, None, False, F.C[tone]))
+        body.append(F.text(x + notch + 12, y + 23, f'{letter} · {kind}', 14, F.PAPER, True))
+        body.append(F.text(x + notch + 12, y + 41, sub, 11.8, F.TINT[tone]))
+
+    yb = y + ch_h + 16
+    for i in range(3):
+        cx = left + i * (colw + gap) + colw / 2
+        body.append(F.line(cx, y + ch_h + 2, cx, yb - 3, F.MUTE, 1.2, None, True))
+
+    bottom = yb
+    for i, (letter, kind, sub, tone, items) in enumerate(inv):
+        x = left + i * (colw + gap)
+        yy = yb
+        for head, txt in items:
+            ppt, nlines = F.para(x + 13, yy + 34, txt, 11.4, colw - 26, F.INK)
+            h = 30 + 15.4 * max(nlines, 1)
+            body.append(F.rect(x, yy, colw, h, F.TINT[tone], F.RULE, 7, None, 1.0))
+            body.append(F.rect(x, yy, 3.4, h, F.C[tone], F.C[tone], 2))
+            body.append(F.text(x + 13, yy + 17, head, 11.6, F.C[tone], True))
+            body.append(ppt)
+            yy += h + 9
+        bottom = max(bottom, yy)
+
+    # the six pillars, three to a row, because six across is unreadable
+    yp = bottom + 4
+    body.append(F.text(left, yp + 12,
+                       'THE SIX PILLARS, AND THE ONLY SIX THINGS AN ACT HERE CAN CHANGE',
+                       11.0, F.MUTE, True))
+    chips = ['1 · Monopoly of trade', '2 · Control of the Company in London',
+             '3 · Administration in India', '4 · Central legislature',
+             '5 · Provincial legislature', '6 · Revenue, judiciary, other']
+    cw = (980 - 2 * 28 - 2 * 8) / 3
+    for i, name in enumerate(chips):
+        cx = left + (i % 3) * (cw + 8)
+        cy = yp + 26 + (i // 3) * 32
+        body.append(F.rect(cx, cy, cw, 26, F.PAPER, F.C['slate'], 6, None, 0.9))
+        body.append(F.text(cx + 11, cy + 17.5, name, 11.2, F.INK))
+
+    # one worked example, so the frame is not an abstraction
+    ye = yp + 26 + 2 * 32 + 8
+    eg = ('A: three presidencies, one treasury, private trade, no audit, and no head of British '
+          'India.     B: a Governor-General with four councillors, Bombay and Madras '
+          'subordinated, a Supreme Court at Calcutta, the Directors reporting to the '
+          'government.     C: a council that could outvote its own Governor-General, and a court '
+          'that would hang a man the government was trying.')
+    boxw = 980 - 2 * 28
+    eppt, elines = F.para(left + 14, ye + 36, eg, 11.4, boxw - 28, F.INK)
+    eh = 24 + 15.6 * max(elines, 1) + 10
+    band = F.rect(left, ye, boxw, eh, F.TINT['gold'], F.RULE, 7, None, 1.0)
+    body.append(band)
+    body.append(F.text(left + 14, ye + 19, 'WORKED ONCE · THE REGULATING ACT, 1773', 11.0,
+                       F.C['gold'], True))
+    body.append(eppt)
+
+    svg = F.frame(ye + eh + 40, '\n'.join(body),
+                  'One frame, fifteen times: input, processing, output',
+                  'Three chevrons, input, processing and output, each with three labelled boxes, '
+                  'the six pillars in two rows, and the Regulating Act of 1773 worked through the '
+                  'frame as an example.',
+                  note='The frame is the reason the chapter is read in order. Stage A names the '
+                       'failure, Stage B shows which of the six pillars moved and which did not, '
+                       'and Stage C states the power that resulted, including the one it broke.',
+                  plate=True)
+    return ('One frame, fifteen times: input, processing, output', svg,
+            'Every Act is read the same way: what had failed, what the six pillars became, and '
+            'what followed. The Regulating Act of 1773 is worked through the frame underneath.')
+
+
+FIGS['ch01-ipo'] = ch01_ipo
