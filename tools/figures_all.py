@@ -2092,3 +2092,150 @@ FIGS.update({'ch08b-matrix': ch08b_matrix, 'ch08b-15': ch08b_15,
              'ch08b-19': ch08b_19, 'ch08b-22': ch08b_22,
              'ch08b-21': ch08b_21, 'ch08b-14test': ch08b_14test,
              'ch08b-story': ch08b_story})
+
+
+# ---------------------------------------------------------------- chapter 08c
+def ch08c_2324():
+    svg, _ = F.stack([
+        ('23(1)', 'traffic in human beings, begar and every similar form of forced labour', 'crimson'),
+        ('23(2)', 'compulsory service for public purposes is permitted, and only for that', 'amber'),
+        ('24', 'no child below fourteen in a factory, a mine or hazardous work', 'indigo'),
+        ('The statutes', 'bonded labour abolished in 1976, child labour regulated in 1986', 'green'),
+    ], 'Articles 23 and 24: the two rights against exploitation',
+        'Four stacked bands give the prohibition of traffic and forced labour, the public purpose '
+        'exception, the bar on child labour and the statutes that enforce both.',
+        note='These are two of the four rights that reach private persons, which is why they matter '
+             'to a bonded labourer. The Supreme Court held in 1982 that payment of less than the '
+             'minimum wage is a form of begar, reading the article as a guarantee against economic '
+             'exploitation and not only against physical coercion.')
+    return ('Exploitation, and the exception that proves the rule', svg,
+            'Traffic and begar are forbidden outright, child labour below fourteen is forbidden, '
+            'and compulsory service survives only for a public purpose.')
+
+
+def ch08c_25():
+    svg, _ = F.tree(('Article 25: freedom of religion', 'indigo'), [
+        ('The freedom', ['conscience, profession, practice, propagation'], 'green'),
+        ('The limits', ['public order, morality, health, other rights'], 'crimson'),
+        ('25(2)(a)', ['the State may regulate secular activity'], 'amber'),
+        ('25(2)(b)', ['welfare and reform, temples open to all classes'], 'gold'),
+    ], 'Article 25: the freedom, and the limits written into it',
+        'A tree sets the elements of the religious freedom against the limits of public order, '
+        'morality and health, and against the two clauses that let the State regulate and reform.',
+        note='The structure is the lesson. The freedom is not absolute and it is not a licence to do '
+             'anything in the name of religion: the limits are in the article, and clause 2 gives '
+             'the State power over the secular part of a religious institution and over social '
+             'reform. That is how temple entry became constitutional without an amendment.')
+    return ('Freedom of religion, and where it stops', svg,
+            'Conscience, profession, practice and propagation, bounded by public order, morality '
+            'and health, and by the State power to reform.')
+
+
+def ch08c_26():
+    svg, _ = F.flow([
+        ('Establish institutions', 'indigo'),
+        ('Maintain them', 'amber'),
+        ('Manage their own affairs', 'green'),
+        ('Own and administer property', 'gold'),
+    ], 'Article 26: four rights of a religious denomination',
+        'Four boxes give the rights of a denomination under Article 26, from establishing and '
+        'maintaining institutions to managing its affairs and its property.',
+        note='The four rights belong to a denomination, which is a body with a common faith, a '
+             'common organisation and a distinctive name, and not to an individual. The difference '
+             'between Article 25 and Article 26 is asked directly: 25 is the person and 26 is the '
+             'community, and the property clause in 26 generates most of the litigation.')
+    return ('The denomination and its four rights', svg,
+            'Establish, maintain, manage, own. Article 25 protects the believer and Article 26 the '
+            'body of believers.')
+
+
+def ch08c_timeline():
+    svg, _ = F.timeline([
+        ('1954', 'Shirur Mutt invents the essential practices test', 'indigo'),
+        ('1986', 'Bijoe Emmanuel: an anthem and a conscience', 'green'),
+        ('1994', 'Ayodhya: the mosque and the doctrine', 'amber'),
+        ('2018', 'Sabarimala: the test is questioned and referred', 'crimson'),
+        ('2019', 'Ayodhya: the Court decides title and leaves faith alone', 'gold'),
+    ], 'The religious freedom cases, 1954 to 2019',
+        'A spine of five dates runs from the essential practices test of 1954 to the title suit of '
+        '2019, giving the holding of each case in one line.',
+        note='The sequence is a story about judicial method. In 1954 the Court began to decide what '
+             'was essential to a religion. In 2018 a bench questioned whether a court should decide '
+             'that question at all and referred it to a larger bench, where it still waits. The '
+             'doctrine has not been overruled and it is no longer applied with confidence.')
+    return ('Five cases, one doubtful doctrine', svg,
+            'A test applied for sixty years, questioned in 2018, still awaiting a larger bench.')
+
+
+def ch08c_30():
+    svg, _ = F.delta(
+        ('A majority institution', [
+            ('Regulated by the State', 'indigo'),
+            ('Admissions prescribed by law', 'amber'),
+            ('Aid may carry conditions', 'gold'),
+        ]),
+        ('A minority institution', [
+            ('Right to establish and administer', 'green'),
+            ('Its own admission policy, within the law', 'crimson'),
+            ('No discrimination in aid', 'indigo'),
+        ]),
+        ('Article 30, written in 1949', '1949', 'green'),
+        'Article 30: what a minority institution may insist on',
+        'Two panels set an ordinary institution against a minority institution, showing the rights '
+        'of establishment, administration and admission that Article 30 protects.',
+        note='The right belongs to religious and linguistic minorities, and it is a right to '
+             'establish and administer, not a licence to maladminister. The Court has held that '
+             'regulation for standards is permitted and regulation that destroys the minority '
+             'character is not. The exclusion of minority institutions from Article 15(5) follows '
+             'the same logic.')
+    return ('Two kinds of institution, two sets of rules', svg,
+            'A minority institution controls its admissions and administration. The State may '
+            'regulate for standards and may not take the character away.')
+
+
+def ch08c_matrix():
+    svg, _ = F.matrix('who makes the claim', 'what is claimed', {
+        (1, 1): ('The individual, religion', ['Article 25: conscience, practice, propagation',
+                                               'Article 27: no tax for a religion'], 'green'),
+        (-1, 1): ('The denomination, religion', ['Article 26: institutions, affairs, property',
+                                                  'Article 28: no forced worship in school'], 'indigo'),
+        (1, -1): ('The individual, culture', ['Article 29(1): conserve language and culture',
+                                               'Article 29(2): no exclusion from State institutions'], 'amber'),
+        (-1, -1): ('The group, culture and education', ['Article 30: establish and administer',
+                                                         'minority institutions, aided or unaided'], 'crimson'),
+    }, 'Religious and cultural rights: four claims, four articles',
+        'A matrix sets individual and group claims against religion and culture, placing Articles '
+        '25 to 30 in the square where each belongs.',
+        note='Candidates lose marks by using the wrong article for the claim. A person prevented '
+             'from practising his faith is an Article 25 case. A denomination whose property is '
+             'taken is an Article 26 case. A language community that wants a school is an Article '
+             '29 or 30 case depending on whether it is a minority.')
+    return ('Which article for which claim', svg,
+            'Individual or group, religion or culture. The four squares are Articles 25 to 30, and '
+            'the answer follows from the claim.')
+
+
+def ch08c_story():
+    svg, _ = F.story([
+        ('1949', 'The Assembly writes freedom of religion and permits reform', 'indigo'),
+        ('1954', 'The Court invents the essential practices test', 'amber'),
+        ('1986', 'A conscience is protected against a national ritual', 'green'),
+        ('2018', 'The test is questioned and sent to a larger bench', 'crimson'),
+    ], 'The story of the essential practices test',
+        'Four numbered panels follow the doctrine from its invention in 1954 to the reference of '
+        '2018, showing how a court became the arbiter of what counts as religion.',
+        note='The doctrine is the most criticised in Part III and the most useful to understand. '
+             'Once a court decides what is essential to a faith it must read the theology it is '
+             'protecting, and the reading becomes contestable. The alternative is to defer to the '
+             'community, which has its own problems. The reference of 2018 exists because both '
+             'answers are unsatisfying.')
+    svg = svg.replace('<svg ', '<svg data-kind="plate" ', 1)
+    return ('Four panels on a doubtful doctrine', svg,
+            'Written in 1949, invented in 1954, doubted in 2018. Still the law and no longer '
+            'certain.')
+
+
+FIGS.update({'ch08c-2324': ch08c_2324, 'ch08c-25': ch08c_25,
+             'ch08c-26': ch08c_26, 'ch08c-timeline': ch08c_timeline,
+             'ch08c-30': ch08c_30, 'ch08c-matrix': ch08c_matrix,
+             'ch08c-story': ch08c_story})
