@@ -355,6 +355,7 @@ def build(check=False):
                     'amendment-basic-structure': '10-amendment-basic-structure.html',
                     'system-of-government': '11-system-of-government.html',
                     'union-executive': '12-union-executive.html',
+                    'union-legislature': '13-union-legislature.html',
                     'crown-rule': '01b-crown-rule.html',
                     'the-assembly': '03a-the-assembly.html',
                     'the-charges': '03b-the-charges.html',

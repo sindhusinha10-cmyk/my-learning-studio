@@ -153,8 +153,8 @@ def ladder(rungs, title='', aria='', note=''):
     n = len(rungs)
     body = []
     if n <= 4:                                   # staircase
-        bw, bh, run, rise, top = 200, 92, 232, 62, 92
-        h = top + rise * (n - 1) + bh + 62
+        bw, bh, run, rise, top = 200, 104, 232, 62, 92
+        h = top + rise * (n - 1) + bh + 96
         for i, (year, name, hold, tone) in enumerate(rungs):
             tone = tone or ('indigo' if i % 2 == 0 else 'amber')
             x, y = 58 + i * run, top + (n - 1 - i) * rise
@@ -163,13 +163,9 @@ def ladder(rungs, title='', aria='', note=''):
             body.append(text(x + 14, y + 45, name, 13, INK, True))
             pp, _ = para(x + 14, y + 66, hold, 11.2, bw - 26, MUTE)
             body.append(pp)
-            if i:
-                px, py = x - 26, y + bh
-                body.append(path(f'M {px - run + bw - 4} {py} L {px} {py} L {px} {y + bh + 26}',
-                                 RULE, 1.2, dash='4 4'))
-        body.append(line(58, h - 34, 58 + run * (n - 1) + bw, h - 34, RULE, 1.5, arrow=True))
-        body.append(text(58, h - 14, 'earlier · narrower', 11, MUTE))
-        body.append(text(58 + run * (n - 1) + bw, h - 14, 'later · wider',
+        body.append(line(58, h - 62, 58 + run * (n - 1) + bw, h - 62, RULE, 1.5, arrow=True))
+        body.append(text(58, h - 42, 'earlier · narrower', 11, MUTE))
+        body.append(text(58 + run * (n - 1) + bw, h - 42, 'later · wider',
                          11, MUTE, anchor='end'))
         return frame(h, '\n'.join(body), title, aria, note=note), h
 
@@ -331,18 +327,29 @@ def matrix(xlab, ylab, quads, title='', aria='', note=''):
 
 # ---------------------------------------------------------------- a stack
 def stack(layers, title='', aria='', note=''):
-    """layers = [(clause, effect, tone)] drawn as a widening stack."""
-    h = 96 + 56 * len(layers) + 16
-    body = []
+    """layers = [(clause, effect, tone)] drawn as a widening stack.
+
+    Each band is as tall as its wrapped effect needs, and no band is wider than
+    the frame, because a band that outruns the canvas loses its own text.
+    """
+    n = len(layers)
+    step = min(62, max(18, int((W - 120 - 300) / max(n - 1, 1))))
+    widths = [min(W - 190, 300 + i * step) for i in range(n)]
+    wrapped = [wrap(effect, 11.2, w - 28) for (_c, effect, _t), w in zip(layers, widths)]
+    heights = [34 + 15.5 * len(w) for w in wrapped]
+    h = 88 + sum(heights) + 24 * (n - 1) + 52
+    body, y = [], 88
     for i, (clause, effect, tone) in enumerate(layers):
         tone = tone or 'green'
-        y = 88 + i * 56
-        bw = 260 + i * 62
-        body.append(rect(44, y, bw, 44, TINT[tone], C[tone], 6, sw=1.2))
-        body.append(text(58, y + 19, clause, 12.5, C[tone], True))
-        body.append(text(58, y + 35, effect, 11.2, MUTE))
+        bw, bh = widths[i], heights[i]
+        body.append(rect(44, y, bw, bh, TINT[tone], C[tone], 6, sw=1.2))
+        body.append(text(58, y + 20, clause, 12.5, C[tone], True))
+        for j, line_txt in enumerate(wrapped[i]):
+            body.append(text(58, y + 37 + j * 15.5, line_txt, 11.2, MUTE))
         if i:
-            body.append(line(44 + bw / 2, y - 12, 44 + bw / 2, y, RULE, 1.2, arrow=True))
+            body.append(line(44 + min(bw, widths[i - 1]) / 2, y - 20,
+                             44 + min(bw, widths[i - 1]) / 2, y, RULE, 1.2, arrow=True))
+        y += bh + 24
     return frame(h, '\n'.join(body), title, aria, note=note), h
 
 

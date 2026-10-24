@@ -3007,3 +3007,168 @@ FIGS.update({'ch12-college': ch12_college, 'ch12-value': ch12_value,
              'ch12-veto': ch12_veto, 'ch12-mercy': ch12_mercy,
              'ch12-story': ch12_story, 'ch12-vp': ch12_vp,
              'ch12-timeline': ch12_timeline})
+
+
+# ---------------------------------------------------------------- chapter 13
+def ch13_architecture():
+    svg, _ = F.tree(('Article 79: Parliament', 'indigo'), [
+        ('The President', ['assent, summons, ordinances'], 'crimson'),
+        ('Council of States', ['245: 225 states, 8 UTs, 12 nominated'], 'amber'),
+        ('House of the People', ['543: 524 states, 19 UTs'], 'green'),
+    ], 'Three parts, one institution',
+        'A tree of the three parts of Parliament under Article 79: the President, the Council of '
+        'States with its 245 members, and the House of the People with its 543.',
+        note='The Hindi names Rajya Sabha and Lok Sabha were adopted in 1954. The President is not '
+             'a member of either House and does not sit in it, and yet is part of Parliament, '
+             'because no bill becomes law without the assent. That is the British pattern, and '
+             'not the American one, in which the President stands outside the Congress.')
+    return ('Three parts, one institution', svg,
+            'Parliament as the Constitution defines it: the President and the two Houses, with the '
+            'present strength of each.')
+
+
+def ch13_majority():
+    svg, _ = F.ladder([
+        ('Article 100', 'Simple', 'of the members present and voting', 'indigo'),
+        ('Article 67', 'Effective', 'of all the then members', 'amber'),
+        ('Article 368', 'Absolute', 'of the total membership', 'gold'),
+        ('Article 61', 'Special', 'two thirds, and for 368 two thirds plus half', 'crimson'),
+    ], 'Four majorities, and where each is used',
+        'Four rising rungs define the simple, effective, absolute and special majorities, each '
+        'with the article that uses it and what it counts.',
+        note='The distinctions are arithmetic. Effective counts the seats that are filled, '
+             'absolute counts every seat, and Article 368 needs both halves at once.')
+    return ('Four majorities', svg,
+            'The four majorities of parliamentary practice, from the ordinary vote to the special '
+            'majority of Article 368.')
+
+
+def ch13_route():
+    svg, _ = F.flow([
+        ('First reading', 'indigo'),
+        ('Second reading', 'amber'),
+        ('Third reading', 'indigo'),
+        ('Second House', 'green'),
+        ('Assent', 'crimson'),
+    ], 'An ordinary bill, in five stages',
+        'An ordinary bill moves through three readings in the originating House, then to the other '
+        'House, then to the President for assent, with a joint sitting available if the Houses '
+        'disagree.',
+        decision_at=3,
+        note='A disagreement at the fourth stage is the only point at which the Constitution offers '
+             'a way out: the President may summon a joint sitting under Article 108, which has '
+             'been used three times, for the Dowry Prohibition Bill in 1960, the Banking Service '
+             'Commission (Repeal) Bill in 1977 and the Prevention of Terrorism Bill in 2002.')
+    return ('A bill, in five stages', svg,
+            'The passage of an ordinary bill through the readings, the second House and assent, '
+            'with the joint sitting as the escape clause.')
+
+
+def ch13_money():
+    svg, _ = F.stack([
+        ('Lok Sabha only', 'a money bill may be introduced only in the House of the People', 'indigo'),
+        ('The Speaker certifies', 'and the Speaker decision on whether a bill is a money bill is '
+                                  'final', 'amber'),
+        ('Fourteen days', 'the Council of States must return it within fourteen days, with or '
+                          'without recommendations', 'crimson'),
+        ('No veto, no amendment', 'the Council cannot reject or amend it, and the House may accept '
+                                  'or reject its recommendations', 'gold'),
+        ('No joint sitting', 'there is no deadlock to resolve, so Article 108 does not apply',
+         'green'),
+    ], 'A money bill, in five rules',
+        'Five widening bands state the rules of a money bill: introduction only in the Lok Sabha, '
+        'the Speaker certificate, the fourteen day limit in the Rajya Sabha, the absence of a '
+        'veto, and the absence of a joint sitting.',
+        note='Article 110 defines a money bill by six subjects, of which taxation and borrowing are '
+             'the first two. A financial bill that is not a money bill is an ordinary bill in '
+             'procedure, and the difference between the two is examined every year.')
+    return ('The five rules of a money bill', svg,
+            'What makes a money bill different: one House, one certificate, fourteen days and no '
+            'veto.')
+
+
+def ch13_lapsing():
+    svg, _ = F.stack([
+        ('Pending in the Lok Sabha', 'lapses on dissolution', 'crimson'),
+        ('Passed below, held above', 'lapses', 'crimson'),
+        ('Pending in the Rajya Sabha only', 'survives, because that House is not dissolved',
+         'green'),
+        ('Passed by both Houses, awaiting assent', 'survives', 'green'),
+        ('Returned by the President for reconsideration', 'survives', 'green'),
+    ], 'What survives a dissolution',
+        'Five bands set out which bills lapse when the Lok Sabha is dissolved and which survive: '
+        'anything pending in the House lapses, anything only in the Council of States or already '
+        'passed by both Houses survives.',
+        note='The rule follows the House and not the bill. A bill waiting in the Rajya Sabha has '
+             'not been before the House that was dissolved, so the dissolution cannot kill it, and '
+             'a bill that has passed both Houses has left the legislature and is with the '
+             'President.')
+    return ('What a dissolution kills', svg,
+            'Five situations, three of which survive a dissolution of the Lok Sabha, which is a '
+            'standing prelims question.')
+
+
+def ch13_committees():
+    svg, _ = F.tree(('The financial committees', 'indigo'), [
+        ('Public Accounts', ['22 members: 15 Lok Sabha, 7 Rajya Sabha', 'set up in 1921, chairman '
+                                                                       'from the Opposition since 1967'],
+         'crimson'),
+        ('Estimates', ['30 members, all from the Lok Sabha', 'the largest committee, examines the '
+                                                              'budget estimates'], 'amber'),
+        ('Public Undertakings', ['22 members: 15 Lok Sabha, 7 Rajya Sabha',
+                                 'examines the CAG reports on public sector firms'], 'green'),
+    ], 'Three committees of the purse',
+        'A tree of the three financial committees with their membership and their work: the Public '
+        'Accounts Committee of 22, the Estimates Committee of 30, and the Committee on Public '
+        'Undertakings of 22.',
+        note='A minister cannot be a member of any of the three. The Public Accounts Committee '
+             'examines the audit reports of the Comptroller and Auditor General, the Estimates '
+             'Committee examines the estimates before the money is spent, and the Committee on '
+             'Public Undertakings examines the firms the government owns.')
+    return ('Three committees of the purse', svg,
+            'The three financial committees, their size, and the point in the spending cycle at '
+            'which each one works.')
+
+
+def ch13_sessions():
+    svg, _ = F.flow([
+        ('Adjournment', 'indigo'),
+        ('Prorogation', 'amber'),
+        ('Dissolution', 'crimson'),
+    ], 'Three ways a sitting ends',
+        'Three boxes distinguish adjournment, which ends a sitting, prorogation, which ends a '
+        'session, and dissolution, which ends the life of the House.',
+        note='Adjournment and adjournment sine die are the presiding officer business; prorogation '
+             'is the President business; dissolution applies only to the Lok Sabha and is '
+             'irrevocable. Pending notices, other than notices for introducing bills, lapse on '
+             'prorogation, which is a difference from Britain, where prorogation kills pending '
+             'bills as well.')
+    return ('Three ways a sitting ends', svg,
+            'Adjournment, prorogation and dissolution, separated by what each one ends.')
+
+
+def ch13_story():
+    svg, _ = F.story([
+        ('Introduced', 'the Waqf (Amendment) Bill is introduced on 8 August 2024', 'amber'),
+        ('Committed', 'a Joint Committee of 21 Lok Sabha and 10 Rajya Sabha members is set up',
+         'indigo'),
+        ('Reported', 'the report is presented on 31 January 2025 and laid on 13 February', 'gold'),
+        ('Voted', 'the Lok Sabha passes it 288 to 232, the Rajya Sabha 128 to 95', 'green'),
+        ('Assented', 'the President assents on 5 April 2025 and it becomes an Act', 'crimson'),
+    ], 'One bill, five stages, 2024 and 2025',
+        'Five numbered beats follow the Waqf (Amendment) Bill from its introduction in August 2024 '
+        'through the Joint Committee, its report, the two votes in April 2025, and the assent.',
+        note='Why it happened: a bill with a large opposition objection went to a committee rather '
+             'than straight to a vote, which is what committees are for. What followed: the '
+             'committee reported, the government accepted its own members amendments, the '
+             'opposition amendments were voted down, and each House voted separately. What the '
+             'episode shows is the whole route of an ordinary bill in one piece of legislation.')
+    svg = svg.replace('<svg ', '<svg data-kind="plate" ', 1)
+    return ('One bill, five stages', svg,
+            'The complete passage of a bill in five beats, using a law of 2025 as the example.')
+
+
+FIGS.update({'ch13-architecture': ch13_architecture, 'ch13-majority': ch13_majority,
+             'ch13-route': ch13_route, 'ch13-money': ch13_money,
+             'ch13-lapsing': ch13_lapsing, 'ch13-committees': ch13_committees,
+             'ch13-sessions': ch13_sessions, 'ch13-story': ch13_story})
