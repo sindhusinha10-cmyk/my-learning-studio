@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The System of Government</title>
+<style>
+:root{
+  --ink:#14161b; --soft:#3f4551; --mute:#6d7480; --rule:#e0dbd0;
+  --paper:#fffdf9; --panel:#fbf8f1; --saffron:#b3491a; --indigo:#33397f;
+  --green:#14604a; --crimson:#9c1c2b; --gold:#7d6218;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{font-size:19px}
+body{margin:0;background:#efece4;color:var(--ink);font-family:var(--serif);
+     line-height:1.62;-webkit-font-smoothing:antialiased}
+.page{max-width:47rem;margin:0 auto;background:var(--paper);
+      padding:4.5rem 3.4rem 6rem;box-shadow:0 1px 24px rgba(0,0,0,.08)}
+a{color:var(--indigo);text-decoration:none;border-bottom:1px solid rgba(51,57,127,.3)}
+a:hover{border-bottom-color:var(--indigo)}
+
+/* ---------- running head and plates ---------- */
+.runhead{font-family:var(--sans);font-size:.66rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--mute);display:flex;justify-content:space-between;
+  border-bottom:1px solid var(--rule);padding-bottom:.5rem;margin-bottom:3rem}
+.chapopen{margin:0 0 3rem;border-bottom:3px double var(--rule);padding-bottom:2rem}
+.chapno{font-family:var(--sans);font-size:.72rem;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--saffron)}
+.chapopen h1{font-size:2.5rem;line-height:1.13;margin:.7rem 0 1rem;font-weight:600;
+  letter-spacing:-.01em}
+.dek{font-size:1.12rem;color:var(--soft);font-style:italic;margin:0 0 1.4rem;max-width:38rem}
+.settles{font-family:var(--sans);font-size:.86rem;line-height:1.55;color:var(--soft);
+  background:var(--panel);border-left:3px solid var(--gold);padding:.9rem 1.1rem}
+.settles b{color:var(--ink)}
+
+/* ---------- text ---------- */
+h2{font-size:1.36rem;margin:3.2rem 0 .9rem;font-weight:600;line-height:1.28;
+   letter-spacing:-.005em}
+h2 .n{font-family:var(--sans);font-size:.78rem;color:var(--saffron);
+  letter-spacing:.1em;display:block;margin-bottom:.35rem}
+h3{font-size:1.04rem;margin:2rem 0 .5rem;font-weight:600;font-family:var(--sans)}
+p{margin:0 0 1.05rem}
+p.lead{font-size:1.06rem;color:var(--soft)}
+p.lead::first-letter{float:left;font-size:3.1rem;line-height:.86;padding:.18rem .5rem 0 0;
+  color:var(--saffron);font-weight:600}
+em{font-style:italic}
+/* Hindi gloss line on a card: a sentence of terms, not a sentence of prose */
+p.hi{font-family:var(--sans);font-size:.82rem;color:var(--soft);
+  border-left:3px solid rgba(125,98,24,.45);padding:.1rem 0 .1rem .7rem;margin:.7rem 0 0}
+p.hi b{color:var(--ink);font-weight:600}
+.hi{font-family:var(--sans);font-size:.92em;color:var(--soft);
+    background:rgba(125,98,24,.10);padding:0 .18em;border-radius:2px}
+strong{font-weight:600}
+blockquote{margin:1.6rem 0;padding:.2rem 0 .2rem 1.3rem;border-left:3px solid var(--rule);
+  font-style:italic;color:var(--soft)}
+ul,ol{margin:0 0 1.1rem;padding-left:1.4rem}
+li{margin:.3rem 0}
+
+/* ---------- figures: one idea, one figure, one place ---------- */
+figure.fig{margin:2.3rem 0;padding:0;break-inside:avoid;page-break-inside:avoid}
+figure.fig svg{width:100%;height:auto;display:block;background:#fff;
+  border:1px solid var(--rule);border-radius:3px;padding:.6rem}
+figure.fig.scene img{width:100%;height:auto;display:block;border-radius:3px;
+  border:1px solid var(--rule)}
+figcaption{font-family:var(--sans);font-size:.78rem;line-height:1.5;color:var(--soft);
+  margin-top:.7rem;padding-left:.2rem;border-left:2px solid var(--saffron);
+  padding-left:.8rem}
+figcaption b{color:var(--ink);font-weight:600}
+figcaption .fignum{display:block;font-size:.66rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--mute);margin-bottom:.2rem}
+figcaption .what{display:block;margin-top:.35rem;color:var(--mute);font-size:.96em}
+
+/* ---------- boxes ---------- */
+.box{font-family:var(--sans);font-size:.87rem;line-height:1.55;margin:1.9rem 0;
+  padding:1.1rem 1.2rem;background:var(--panel);border:1px solid var(--rule);
+  border-top:3px solid var(--indigo);break-inside:avoid}
+.box .tag{display:block;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--indigo);margin-bottom:.45rem}
+.box.trap{border-top-color:var(--crimson)}.box.trap .tag{color:var(--crimson)}
+.box.mp{border-top-color:var(--green)}.box.mp .tag{color:var(--green)}
+.box.arg{border-top-color:var(--gold)}.box.arg .tag{color:var(--gold)}
+.box.def{border-top-color:var(--saffron)}.box.def .tag{color:var(--saffron)}
+.box.card{border-top-color:var(--indigo);background:var(--panel)}
+.box.card .tag{color:var(--indigo)}
+.box.card p{margin:.45rem 0}
+.box.card b{font-family:var(--sans);font-size:.72rem;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--mute)}
+
+.box p:last-child{margin-bottom:0}
+.box ul{margin-bottom:0}
+
+/* ---------- demands, cues, micro-stories ---------- */
+ol.demands{margin:1rem 0 1.2rem;padding-left:1.5rem}
+ol.demands li{margin:.35rem 0}
+.cue{display:block;font-family:var(--sans);font-size:.76rem;color:var(--mute);
+  border-left:2px dotted var(--rule-strong);padding:.25rem 0 .25rem .7rem;margin:.9rem 0}
+.cue::before{content:"▸ ";color:var(--saffron)}
+.box.story{border-top-color:var(--gold)}
+.box.story .tag{color:var(--gold)}
+
+/* ---------- tables ---------- */
+table{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:.8rem;
+  margin:1.8rem 0;break-inside:avoid}
+caption{caption-side:top;text-align:left;font-family:var(--sans);font-size:.72rem;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding-bottom:.5rem}
+th,td{text-align:left;vertical-align:top;padding:.5rem .6rem;border-bottom:1px solid var(--rule)}
+th{font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);
+   border-bottom:1.5px solid var(--soft)}
+tbody tr:nth-child(even){background:rgba(0,0,0,.017)}
+
+/* ---------- the input-processing-output frame ---------- */
+.stage{display:block;font-family:var(--sans);font-size:.64rem;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--mute);border-top:1px solid var(--rule);
+  padding-top:.55rem;margin:2.2rem 0 .9rem}
+.calc{font-family:var(--sans);font-size:.86em;color:var(--soft);
+  background:rgba(51,57,127,.07);padding:.05em .3em;border-radius:2px;
+  white-space:normal}
+table.pillar{font-size:.78rem}
+table.pillar th:nth-child(2){width:24%}
+table.pillar th:nth-child(3){width:14%}
+table.pillar td.ok,table.pillar td.ch{font-size:.68rem;letter-spacing:.06em;
+  text-transform:uppercase;font-weight:600;white-space:nowrap}
+table.pillar td.ok{color:var(--green)}
+table.pillar td.ch{color:var(--crimson)}
+/* comparison grid: six pillars x many Acts, horizontally scrollable */
+.gridwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;
+  border:1px solid var(--rule-strong,#d9d0bd);border-radius:10px}
+.gridwrap table.pillar{margin:0;min-width:920px;font-size:.73rem;border:0}
+.gridwrap table.pillar th{font-size:.62rem;padding:.45rem .5rem}
+.gridwrap table.pillar td{padding:.5rem .5rem;line-height:1.45}
+.gridwrap{position:relative;cursor:grab;scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
+.gridwrap.dragging{cursor:grabbing;user-select:none}
+.gridwrap::-webkit-scrollbar{height:10px}
+.gridwrap::-webkit-scrollbar-thumb{background:var(--rule);border-radius:10px}
+.gridwrap table.pillar th:first-child,.gridwrap table.pillar td:first-child{
+  position:sticky;left:0;z-index:2;background:var(--panel);box-shadow:1px 0 0 var(--rule)}
+.panhint{font-family:var(--sans);font-size:.7rem;line-height:1.5;color:var(--mute);
+  margin:-.6rem 0 1.8rem}
+.panhint::before{content:"\2194 ";font-weight:700}
+/* ---------- the exam hall ---------- */
+ol.drill{counter-reset:q;list-style:none;padding:0;margin:1.2rem 0}
+ol.drill>li{position:relative;padding:.75rem 0 .75rem 2.4rem;border-bottom:1px solid var(--rule);
+  font-size:.92rem;line-height:1.6}
+ol.drill>li::before{counter-increment:q;content:counter(q);position:absolute;left:0;top:.8rem;
+  font-family:var(--sans);font-size:.66rem;font-weight:700;color:var(--saffron);
+  background:var(--panel);border:1px solid var(--rule);border-radius:99px;
+  width:1.6rem;height:1.6rem;display:flex;align-items:center;justify-content:center}
+p.statusline{font-family:var(--sans);font-size:.78rem;line-height:1.55;color:var(--soft);background:var(--panel);border-left:3px solid var(--green);padding:.55rem .8rem;margin:-.2rem 0 1.6rem}
+ol.drill .mk{display:block;font-family:var(--sans);font-size:.72rem;color:var(--mute);
+  margin-top:.3rem}
+
+.gridwrap table.pillar td:first-child{min-width:120px}
+
+
+/* ---------- answer canvas ---------- */
+.answer{margin:2rem 0;border:1px solid var(--rule);background:#fff}
+.answer .q{font-family:var(--sans);font-size:.84rem;padding:.9rem 1.1rem;
+  border-bottom:1px solid var(--rule);background:var(--panel);color:var(--soft)}
+.answer .q b{color:var(--ink)}
+.answer .body{padding:1.1rem 1.2rem;font-size:.97rem}
+.answer .body p{line-height:1.7}
+.marks{font-family:var(--sans);font-size:.72rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--saffron)}
+
+/* ---------- contents page ---------- */
+.title-page{text-align:center;padding:5rem 3rem 4rem;max-width:42rem;margin:0 auto;
+  background:var(--paper);box-shadow:0 1px 24px rgba(0,0,0,.08)}
+.title-page .kicker{font-family:var(--sans);font-size:.7rem;letter-spacing:.3em;
+  text-transform:uppercase;color:var(--saffron)}
+.title-page h1{font-size:2.7rem;margin:1.2rem 0 .4rem;font-weight:600;line-height:1.15}
+.title-page .sub{font-style:italic;color:var(--soft);font-size:1.1rem;margin-bottom:2.4rem}
+.bookpage{display:grid;grid-template-columns:216px minmax(0,1fr);gap:30px;align-items:start}
+.booktoc{position:sticky;top:18px;align-self:start;max-height:82vh;overflow:auto;
+  font-size:.78rem;line-height:1.5;border-right:1px solid var(--rule);padding-right:14px}
+.booktoc h2{font-family:var(--sans);font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--mute);margin:0 0 .6rem}
+.booktoc .grp{margin:.9rem 0 .3rem;font-family:var(--sans);font-size:.58rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--mute);border-top:1px solid var(--rule);padding-top:.5rem}
+.booktoc a{display:block;color:var(--ink-soft);text-decoration:none;padding:.22rem 0}
+.booktoc a:hover{color:var(--ink);text-decoration:underline}
+.booktoc a b{font-family:var(--sans);font-size:.62rem;color:var(--mute);margin-right:.4rem}
+.bookbody{min-width:0}
+@media (max-width:920px){.bookpage{grid-template-columns:1fr}.booktoc{position:static;max-height:none;
+  border-right:0;padding-right:0;border-bottom:1px solid var(--rule);padding-bottom:12px}}
+.toc{text-align:left;margin-top:2.4rem;border-top:1px solid var(--rule);padding-top:1.6rem}
+.toc h2{font-family:var(--sans);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--mute);margin:0 0 1rem}
+.toc ol{list-style:none;padding:0;margin:0}
+.toc li{display:flex;gap:.8rem;align-items:baseline;padding:.55rem 0;
+  border-bottom:1px dotted var(--rule);font-size:.95rem}
+.toc li .num{font-family:var(--sans);font-size:.72rem;color:var(--mute);min-width:1.4rem}
+.toc li .t{flex:1}
+.toc li .state{font-family:var(--sans);font-size:.64rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--mute)}
+.toc li.ready .state{color:var(--green)}
+.toc li.pending .t{color:var(--mute)}
+.foot{font-family:var(--sans);font-size:.76rem;color:var(--mute);margin-top:3rem;
+  border-top:1px solid var(--rule);padding-top:1rem}
+
+/* ---------- screen-only furniture ---------- */
+.booknav{position:fixed;left:0;right:0;bottom:0;background:rgba(20,22,27,.94);
+  font-family:var(--sans);font-size:.76rem;padding:.55rem 1rem;display:flex;
+  gap:1.2rem;justify-content:center;color:#cfc9bd;z-index:9}
+.booknav a{color:#f0ece2;border:0}
+.booknav .sep{color:#6d7480}
+@media (max-width:720px){
+  html{font-size:17px}
+  .page{padding:2.4rem 1.2rem 5rem}
+  .chapopen h1{font-size:1.9rem}
+  .booknav{gap:.7rem;font-size:.68rem}
+}
+/* ---------- print: the actual book ---------- */
+@page{size:A4;margin:20mm 18mm 18mm}
+@media print{
+  html{font-size:11.2pt}
+  body{background:#fff}
+  .page{box-shadow:none;max-width:none;padding:0;margin:0;background:#fff}
+  .booknav{display:none}
+  a{color:var(--ink);border:0}
+  h2{break-after:avoid;page-break-after:avoid}
+  figure.fig,table,.box,.answer{break-inside:avoid;page-break-inside:avoid}
+  .chapopen{break-after:page;page-break-after:avoid}
+  .runhead{position:running(head);border:0}
+}
+</style>
+</head>
+<body>
+<div class="page"><div class="bookpage"><nav class="booktoc"><h2>On this page</h2><div class="grp">Part 1 · The choice</div><a href="#s10-0"><b>10.0</b>The choice</a><div class="grp">Part 1 · The choice</div><a href="#s10-1"><b>10.1</b>Two models, one test</a><div class="grp">Part 1 · The choice</div><a href="#s10-2"><b>10.2</b>Why this model</a><div class="grp">Part 2 · The machinery</div><a href="#s10-3"><b>10.3</b>The clauses</a><div class="grp">Part 2 · The machinery</div><a href="#s10-4"><b>10.4</b>Not a replica</a><div class="grp">Part 2 · The machinery</div><a href="#s10-5"><b>10.5</b>The cost</a><div class="grp">Part 3 · The record</div><a href="#s10-6"><b>10.6</b>Six tests</a><div class="grp">Part 3 · The record</div><a href="#s10-7"><b>10.7</b>The exam lens</a><div class="grp">Part 4 · Madhya Pradesh and the present</div><a href="#s10-8"><b>10.8</b>Madhya Pradesh</a><div class="grp">Part 4 · Madhya Pradesh and the present</div><a href="#s10-9"><b>10.9</b>Current affairs</a><div class="grp">Part 4 · Madhya Pradesh and the present</div><a href="#s10-10"><b>10.10</b>The card</a></nav><div class="bookbody"><div class="runhead"><span>The Constitution and How It Was Made</span><span>Chapter 10</span></div><div class="chapopen" data-chapter="10">
+<span class="chapno">Chapter 10</span>
+<h1>The System of Government,<br>and What It Costs</h1>
+<p class="dek">India did not stumble into the parliamentary system. The Constituent Assembly chose it
+over the American presidential model after a short and unusually candid debate, and the choice has a
+price that is written into the Constitution: Article 74 puts the real executive in the Council of
+Ministers, Article 75(3) makes that Council answerable to one House, and the same House can end a
+government in an afternoon. This chapter is about the choice, the machinery, and the bill.</p>
+<div class="settles"><b>What this chapter settles.</b> The two models and the single test that
+separates them; the four reasons the Assembly gave and which of them is a principle; the five clauses
+that make the system work; the six points at which India is not Britain; the costs, with the Indian
+evidence for each; the six occasions on which the model was tested and survived; and the live
+proposal to synchronise elections, which is a proposal to change the rhythm this chapter
+describes.</div>
+</div>
+
+<h2 id="s10-0" data-num="10.0" data-nav="The choice" data-group="Part 1 · The choice"><span class="n">10.0</span>The choice a constitution makes first</h2>
+
+<p>Before a constitution divides powers between the Union and the states, it decides something more
+basic: where the executive comes from and to whom it answers. There are only two answers in the
+textbooks, and a third in practice. In a <b>parliamentary</b> system the executive is drawn from the
+legislature and is responsible to it for its policies and its acts. In a <b>presidential</b> system
+the executive is elected separately, holds a fixed term, and is not removable by the legislature
+except by impeachment. The <b>semi presidential</b> model, which India did not adopt and which France
+made famous, splits the difference: an elected president with real powers and a prime minister
+answerable to the assembly.</p>
+
+<p>The test that separates them is not who holds power but <b>who can remove whom</b>. A ministry
+that can be voted out by the House is parliamentary. A president whom the House cannot remove is
+presidential. Everything else, the ceremony, the titles, the seating plan, follows from that one
+question. The Indian Constitution answers it in Articles 74 and 75 for the Union and in Articles 163
+and 164 for the states, and the answer is parliamentary at both levels. The Hindi term for the model
+is <span class="hi">संसदीय शासन प्रणाली</span>, and the term for the principle that holds it together
+is <span class="hi">सामूहिक उत्तरदायित्व</span>.</p>
+
+<h2 id="s10-1" data-num="10.1" data-nav="Two models, one test" data-group="Part 1 · The choice"><span class="n">10.1</span>Two models, and the traffic between the organs</h2>
+
+<p>The parliamentary model has eight features, and they are worth learning as a set because prelims
+questions pick one at random. There is a <b>nominal executive</b> and a <b>real executive</b>: the
+President is the head of state, the Prime Minister is the head of government. There is <b>majority
+party rule</b>, because the party or coalition that commands the Lok Sabha forms the government.
+There is <b>collective responsibility</b>, which is the bedrock: the ministers sink or swim together
+and the House can remove the whole Council with one vote. There is usually <b>political homogeneity</b>,
+a single party or a coalition bound by a common programme. There is <b>double membership</b>, since a
+minister must be a member of one House or acquire membership within six months. There is the
+<b>leadership of the Prime Minister</b>, who leads the Council, the party and the House. There is the
+<b>dissolution of the Lower House</b>, which lets the executive appeal to the electorate before its
+term ends. And there is <b>secrecy</b>, enforced by the oath of office.</p>
+
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 412" data-layout="actors" role="img" aria-label="Two columns, the Executive and the Legislature, joined by four arrows: collective responsibility, the six month rule, dissolution, and the duty to inform the House."><defs><marker id="ar-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="412" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The traffic between the two organs</text><text x="40.0" y="74.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#3b3b98" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">THE EXECUTIVE</text>
+<rect x="40.0" y="96.0" width="330.0" height="46.0" rx="7" fill="#ececf7" stroke="#3b3b98" stroke-width="1.1"/>
+<text x="54.0" y="116.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.3" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">President</text>
+<text x="54.0" y="132.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">nominal head, acts on advice</text>
+<rect x="40.0" y="158.0" width="330.0" height="46.0" rx="7" fill="#ececf7" stroke="#3b3b98" stroke-width="1.1"/>
+<text x="54.0" y="178.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.3" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Council of Ministers</text>
+<text x="54.0" y="194.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">real executive, headed by the Prime Minister</text>
+<text x="610.0" y="74.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#14684f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">THE LEGISLATURE</text>
+<rect x="610.0" y="96.0" width="330.0" height="46.0" rx="7" fill="#e6f2ec" stroke="#14684f" stroke-width="1.1"/>
+<text x="624.0" y="116.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.3" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Lok Sabha</text>
+<text x="624.0" y="132.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">confidence, and the power to withdraw it</text>
+<rect x="610.0" y="158.0" width="330.0" height="46.0" rx="7" fill="#e6f2ec" stroke="#14684f" stroke-width="1.1"/>
+<text x="624.0" y="178.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.3" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Rajya Sabha</text>
+<text x="624.0" y="194.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">revises bills, cannot vote out the ministry</text>
+<line x1="370.0" y1="126.0" x2="610.0" y2="126.0" stroke="#a51d2d" stroke-width="1.4" marker-end="url(#ar-1)"/>
+<text x="490.0" y="120.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#a51d2d" text-anchor="middle" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">75(3) responsibility</text>
+<line x1="370.0" y1="152.0" x2="610.0" y2="152.0" stroke="#c2410c" stroke-width="1.4" marker-end="url(#ar-1)"/>
+<text x="490.0" y="146.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#c2410c" text-anchor="middle" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">75(5) six months</text>
+<line x1="610.0" y1="178.0" x2="370.0" y2="178.0" stroke="#3b3b98" stroke-width="1.4" marker-end="url(#ar-1)"/>
+<text x="490.0" y="172.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#3b3b98" text-anchor="middle" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">85 dissolution</text>
+<rect x="28" y="292" width="924" height="84" rx="7" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1"/>
+<rect x="28" y="292" width="4" height="84" fill="#8a6d1f"/>
+<text x="46.0" y="312.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT THIS SHOWS</text>
+<text x="46.0" y="334.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">This traffic is what makes the system parliamentary. The executive is drawn from the legislature, answers to it daily,</text>
+<text x="46.0" y="352.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">and can end it; the legislature can end the executive with a single vote. Article 78 adds the duty to inform the</text>
+<text x="46.0" y="370.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">House, and a presidential system has none of these arrows.</text></svg><figcaption><span class="fignum">Figure 1.1</span><b>The fusion, drawn as traffic</b>. Four arrows between the executive and the legislature, which is the whole difference between a parliamentary and a presidential constitution.</figcaption></figure>
+
+<p>Read the figure as a set of permissions. The House may remove the ministry, the ministry may
+dissolve the House, the ministry sits inside the House, and the Prime Minister must tell the House
+what the government is doing. Four arrows, and each of them is a clause. A presidential constitution
+has none of them: the president and the Congress are elected separately, the president's secretaries
+do not sit in Congress, and neither can end the other's term. That is why the American model is
+called the <b>fixed executive</b> and the parliamentary model the <b>responsible executive</b>, and it
+is why a question that asks for the difference between the two is really asking about arrows.</p>
+
+<p>Two labels are used loosely and should be used precisely. Ivor Jennings called the parliamentary
+system the <b>cabinet system</b>, because the cabinet and not the head of state is the nucleus of
+power. It is also called the <b>Westminster model</b>, after the place where it began. British
+commentators once described the Prime Minister as <i>primus inter pares</i>, first among equals; later
+analysts, Crossman and Mackintosh among them, described the same system as <b>prime ministerial
+government</b>, because the Prime Minister's office had outgrown the cabinet. Both descriptions are
+used of India, and the chapter returns to that argument in 10.6.</p>
+
+<h2 id="s10-2" data-num="10.2" data-nav="Why this model" data-group="Part 1 · The choice"><span class="n">10.2</span>Why the Assembly chose it, and which reason is a principle</h2>
+
+<p>A plea for the American model was made in the Assembly, and it was made by a member who is worth
+naming: <b>K. T. Shah</b> argued for the presidential system. He lost, and the reasons the Assembly
+gave are four.</p>
+
+<p><b>Familiarity.</b> Responsible government had been running the provinces since the Montagu
+Chelmsford reforms of 1919 and the Government of India Act 1935 had extended it. K. M. Munshi put the
+case bluntly: for thirty or forty years some kind of responsibility had been introduced into the
+governance of the country, the constitutional traditions had become parliamentary, and there was no
+reason to buy a novel experience after that. <b>A preference for responsibility over stability.</b>
+This is the only reason in the list that is an argument rather than a circumstance. Ambedkar told the
+Assembly that a democratic executive must satisfy two conditions, stability and responsibility, that
+no system had yet secured both in equal degree, that the American system gave more stability with
+less responsibility and the British system the reverse, and that the draft had <b>preferred more
+responsibility to more stability</b>. <b>A wish to avoid deadlock.</b> The framers thought an infant
+democracy could not afford a permanent conflict between two elected organs. <b>The nature of Indian
+society.</b> A country of that heterogeneity, they reasoned, needed an executive drawn from the House
+so that regions, communities and interests could be carried into the government.</p>
+
+<figure class="fig"><svg data-kind="plate" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 420" data-layout="cascade" role="img" aria-label="Four staged panels run left to right: familiarity with responsible government, a preference for responsibility over stability, a wish to avoid deadlock, and the need to represent a plural society."><defs><marker id="ar-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="420" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Four reasons, in the order the Assembly gave them</text><rect x="26.0" y="96.0" width="218.5" height="185.5" rx="8" fill="#fdf0e6" stroke="#c2410c" stroke-width="1.3"/>
+<text x="38.0" y="120.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#c2410c" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1919 to 1949</text>
+<text x="38.0" y="142.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Familiarity</text>
+<text x="38.0" y="192.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Responsible government had run</text>
+<text x="38.0" y="207.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">the provinces since 1919, and</text>
+<text x="38.0" y="223.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">the Assembly had lived inside</text>
+<text x="38.0" y="238.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">it.</text>
+<line x1="247.5" y1="188.8" x2="259.5" y2="188.8" stroke="#a51d2d" stroke-width="1.8" marker-end="url(#ar-2)"/>
+<rect x="262.5" y="96.0" width="218.5" height="185.5" rx="8" fill="#fbeaec" stroke="#a51d2d" stroke-width="1.3"/>
+<text x="274.5" y="120.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#a51d2d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1948</text>
+<text x="274.5" y="142.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Responsibility first</text>
+<text x="274.5" y="192.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Ambedkar: the American system</text>
+<text x="274.5" y="207.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">gives stability with less</text>
+<text x="274.5" y="223.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">responsibility, the British</text>
+<text x="274.5" y="238.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">the reverse, and the draft</text>
+<text x="274.5" y="254.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">chose responsibility.</text>
+<line x1="484.0" y1="188.8" x2="496.0" y2="188.8" stroke="#a51d2d" stroke-width="1.8" marker-end="url(#ar-2)"/>
+<rect x="499.0" y="96.0" width="218.5" height="185.5" rx="8" fill="#ececf7" stroke="#3b3b98" stroke-width="1.3"/>
+<text x="511.0" y="120.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#3b3b98" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1948</text>
+<text x="511.0" y="142.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">No permanent deadlock</text>
+<text x="511.0" y="192.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">An infant democracy, the</text>
+<text x="511.0" y="207.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">framers thought, could not</text>
+<text x="511.0" y="223.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">carry a standing conflict</text>
+<text x="511.0" y="238.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">between two elected organs.</text>
+<line x1="720.5" y1="188.8" x2="732.5" y2="188.8" stroke="#a51d2d" stroke-width="1.8" marker-end="url(#ar-2)"/>
+<rect x="735.5" y="96.0" width="218.5" height="185.5" rx="8" fill="#e6f2ec" stroke="#14684f" stroke-width="1.3"/>
+<text x="747.5" y="120.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#14684f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1948</text>
+<text x="747.5" y="142.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">A plural society</text>
+<text x="747.5" y="192.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">A ministry drawn from the</text>
+<text x="747.5" y="207.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">House can carry regions,</text>
+<text x="747.5" y="223.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">castes and interests into the</text>
+<text x="747.5" y="238.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">government.</text>
+<rect x="28" y="300" width="924" height="84" rx="7" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1"/>
+<rect x="28" y="300" width="4" height="84" fill="#8a6d1f"/>
+<text x="46.0" y="319.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT THIS SHOWS</text>
+<text x="46.0" y="341.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Only the second reason is a principle. The other three are circumstances, and the chapter says so, because a question</text>
+<text x="46.0" y="359.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">that asks why India chose the parliamentary system is asking for the list, while a question that asks whether the</text>
+<text x="46.0" y="377.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">choice was argued is asking for the second.</text></svg><figcaption><span class="fignum">Figure 1.2</span><b>Why the Assembly chose it</b>. Four reasons from the debate, three of them circumstances rather than theory.</figcaption></figure>
+
+<p>The distinction in the second paragraph is examinable and almost never made. Three of the four
+reasons are circumstances: India had the habit, India was new, India was plural. Only the second is a
+principle, and it is a principle with a cost attached, stated by the man who proposed it. When a
+question asks why India adopted the parliamentary system, the four reasons are the answer. When a
+question asks whether the choice was reasoned, the answer is Ambedkar's sentence, and the rest is
+context.</p>
+
+<h2 id="s10-3" data-num="10.3" data-nav="The clauses" data-group="Part 2 · The machinery"><span class="n">10.3</span>The five clauses that carry the system</h2>
+
+<p>The machinery is small enough to hold in one hand. <b>Article 74(1)</b> provides a Council of
+Ministers headed by the Prime Minister to aid and advise the President, and since the Forty second
+Amendment of 1976 that advice is binding. The Forty fourth Amendment of 1978 added a single right:
+the President may return the advice once for reconsideration, and must then act on it. <b>Article
+74(2)</b> says that the question whether any, and if so what, advice was tendered shall not be
+inquired into by any court. <b>Article 75(3)</b> makes the Council collectively responsible to the Lok
+Sabha. <b>Article 75(5)</b> gives a minister who is not a member of either House six consecutive
+months, and no more. <b>Article 78</b> imposes a duty on the Prime Minister to communicate to the
+President all decisions of the Council and to furnish the information the President asks for.</p>
+
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 593" data-layout="stack" role="img" aria-label="Five widening bands, one per clause: Article 74(1) on binding advice, 74(2) on what courts cannot inquire into, 75(3) on collective responsibility, 75(5) on the six month rule, and 78 on the duty to inform the House."><defs><marker id="ar-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="593" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Five clauses carry the whole system</text><rect x="44.0" y="88.0" width="300.0" height="65.0" rx="6" fill="#ececf7" stroke="#3b3b98" stroke-width="1.2"/>
+<text x="58.0" y="108.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#3b3b98" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Article 74(1)</text>
+<text x="58.0" y="125.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">aid and advise, binding on the President</text>
+<text x="58.0" y="140.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">since 1976 and 1978</text>
+<rect x="44.0" y="177.0" width="362.0" height="49.5" rx="6" fill="#fdf0e6" stroke="#c2410c" stroke-width="1.2"/>
+<text x="58.0" y="197.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#c2410c" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Article 74(2)</text>
+<text x="58.0" y="214.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">no court may inquire into the advice tendered</text>
+<line x1="194.0" y1="157.0" x2="194.0" y2="177.0" stroke="#d9d0bd" stroke-width="1.2" marker-end="url(#ar-3)"/>
+<rect x="44.0" y="250.5" width="424.0" height="49.5" rx="6" fill="#fbeaec" stroke="#a51d2d" stroke-width="1.2"/>
+<text x="58.0" y="270.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#a51d2d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Article 75(3)</text>
+<text x="58.0" y="287.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">the Council is collectively responsible to the Lok Sabha</text>
+<line x1="225.0" y1="230.5" x2="225.0" y2="250.5" stroke="#d9d0bd" stroke-width="1.2" marker-end="url(#ar-3)"/>
+<rect x="44.0" y="324.0" width="486.0" height="49.5" rx="6" fill="#f7f0dc" stroke="#8a6d1f" stroke-width="1.2"/>
+<text x="58.0" y="344.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Article 75(5)</text>
+<text x="58.0" y="361.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">a minister without a seat ceases to hold office in six months</text>
+<line x1="256.0" y1="304.0" x2="256.0" y2="324.0" stroke="#d9d0bd" stroke-width="1.2" marker-end="url(#ar-3)"/>
+<rect x="44.0" y="397.5" width="548.0" height="49.5" rx="6" fill="#e6f2ec" stroke="#14684f" stroke-width="1.2"/>
+<text x="58.0" y="417.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#14684f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Article 78</text>
+<text x="58.0" y="434.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">the Prime Minister must communicate decisions and give information</text>
+<line x1="287.0" y1="377.5" x2="287.0" y2="397.5" stroke="#d9d0bd" stroke-width="1.2" marker-end="url(#ar-3)"/>
+<rect x="28" y="473" width="924" height="84" rx="7" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1"/>
+<rect x="28" y="473" width="4" height="84" fill="#8a6d1f"/>
+<text x="46.0" y="493.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT THIS SHOWS</text>
+<text x="46.0" y="515.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The clauses are short and the order matters. 74(1) hands power to the Council, 74(2) puts the advice beyond inquiry,</text>
+<text x="46.0" y="533.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">75(3) makes the Council answerable to one House, and 75(5) keeps the executive tied to the legislature. Read together</text>
+<text x="46.0" y="551.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">they are a machine, not a list of powers.</text></svg><figcaption><span class="fignum">Figure 1.3</span><b>Five clauses, one machine</b>. The five constitutional clauses that make the parliamentary executive work, from binding advice to collective responsibility.</figcaption></figure>
+
+<p>The order of the clauses is the argument. Article 74(1) transfers power to the Council, Article
+74(2) puts the exercise of that power beyond judicial inquiry, Article 75(3) makes the Council
+answerable to one House, Article 75(5) keeps the executive tethered to the legislature, and Article 78
+keeps the head of state informed. A reader who learns only 74(1) learns that the President is bound by
+advice. A reader who learns all five learns why the binding is not a transfer of sovereignty: the
+Council that advises is itself removable by the House the electorate has just elected.</p>
+
+<figure class="fig"><svg data-kind="plate" data-story="1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 532" data-layout="story" role="img" aria-label="Five numbered panels follow a government from the election result to the appointment, the swearing in of the council, the confidence that keeps it in office, and the vote or dissolution that ends it."><defs><marker id="ar-4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="532" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">How a government is made, and how it ends</text><g style="--step:0">
+<text x="28.0" y="62.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6b6558" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">STEP BY STEP</text>
+</g>
+<g style="--step:1">
+<rect x="60.0" y="88.0" width="201.5" height="112.0" rx="9" fill="#fdf0e6" stroke="#c2410c" stroke-width="1.3"/>
+<circle cx="82.0" cy="110.0" r="11" fill="#c2410c"/>
+<text x="82.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="white" text-anchor="middle" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1</text>
+<text x="106.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The result</text>
+<text x="78.0" y="144.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">One party, or a coalition,</text>
+<text x="78.0" y="159.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">commands a majority in the</text>
+<text x="78.0" y="174.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Lok Sabha</text>
+</g>
+<line x1="263.5" y1="144.0" x2="275.5" y2="144.0" stroke="#6b6558" stroke-width="1.3" marker-end="url(#ar-4)"/>
+<g style="--step:2">
+<rect x="279.5" y="88.0" width="201.5" height="112.0" rx="9" fill="#ececf7" stroke="#3b3b98" stroke-width="1.3"/>
+<circle cx="301.5" cy="110.0" r="11" fill="#3b3b98"/>
+<text x="301.5" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="white" text-anchor="middle" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">2</text>
+<text x="325.5" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The appointment</text>
+<text x="297.5" y="144.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The President appoints its</text>
+<text x="297.5" y="159.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">leader as Prime Minister</text>
+</g>
+<line x1="483.0" y1="144.0" x2="495.0" y2="144.0" stroke="#6b6558" stroke-width="1.3" marker-end="url(#ar-4)"/>
+<g style="--step:3">
+<rect x="499.0" y="88.0" width="201.5" height="112.0" rx="9" fill="#f7f0dc" stroke="#8a6d1f" stroke-width="1.3"/>
+<circle cx="521.0" cy="110.0" r="11" fill="#8a6d1f"/>
+<text x="521.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="white" text-anchor="middle" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">3</text>
+<text x="545.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The council</text>
+<text x="517.0" y="144.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Ministers are appointed on</text>
+<text x="517.0" y="159.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">that advice and swear</text>
+<text x="517.0" y="174.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">secrecy</text>
+</g>
+<line x1="702.5" y1="144.0" x2="714.5" y2="144.0" stroke="#6b6558" stroke-width="1.3" marker-end="url(#ar-4)"/>
+<g style="--step:4">
+<rect x="718.5" y="88.0" width="201.5" height="112.0" rx="9" fill="#e6f2ec" stroke="#14684f" stroke-width="1.3"/>
+<circle cx="740.5" cy="110.0" r="11" fill="#14684f"/>
+<text x="740.5" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="white" text-anchor="middle" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">4</text>
+<text x="764.5" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Confidence</text>
+<text x="736.5" y="144.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The ministry lasts while</text>
+<text x="736.5" y="159.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">it holds the confidence of</text>
+<text x="736.5" y="174.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">the House</text>
+</g>
+<g style="--step:5">
+<rect x="60.0" y="240.0" width="201.5" height="112.0" rx="9" fill="#fbeaec" stroke="#a51d2d" stroke-width="1.3"/>
+<circle cx="82.0" cy="262.0" r="11" fill="#a51d2d"/>
+<text x="82.0" y="267.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="white" text-anchor="middle" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">5</text>
+<text x="106.0" y="267.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The end</text>
+<text x="78.0" y="296.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">A lost confidence vote, a</text>
+<text x="78.0" y="311.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">resignation, or a</text>
+<text x="78.0" y="326.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">dissolution</text>
+</g>
+<rect x="28" y="394" width="924" height="102" rx="7" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1"/>
+<rect x="28" y="394" width="4" height="102" fill="#8a6d1f"/>
+<text x="46.0" y="414.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT THIS SHOWS</text>
+<text x="46.0" y="436.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Why it happened: the Assembly wanted an executive that could be removed without a constitutional crisis. What</text>
+<text x="46.0" y="454.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">followed: a ministry that can fall in an afternoon, and a head of state whose principal discretion is whom to call</text>
+<text x="46.0" y="472.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">after an election. What the system then asks of the Prime Minister is Article 78, the duty to tell the House what the</text>
+<text x="46.0" y="490.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">government is doing.</text></svg><figcaption><span class="fignum">Figure 1.4</span><b>Five beats of a government</b>. The making and unmaking of a government in five beats, from the result to the confidence vote.</figcaption></figure>
+
+<h2 id="s10-4" data-num="10.4" data-nav="Not a replica" data-group="Part 2 · The machinery"><span class="n">10.4</span>Six points at which India is not Britain</h2>
+
+<p>The Indian system is described as the Westminster model, and the description is accurate only up
+to a point. The differences are six, and they are examined.</p>
+
+<p><b>The head of state is elected.</b> India is a republic; the President is chosen by an electoral
+college, the Crown is hereditary. <b>Parliament is not sovereign.</b> Britain has no written
+constitution and Parliament can do anything; in India a written constitution, a federal division, a
+bill of rights and judicial review all limit Parliament. <b>The Prime Minister may sit in either
+House.</b> In Britain the Prime Minister must be in the Commons; in India Indira Gandhi in 1966, Deve
+Gowda in 1996 and Manmohan Singh in 2004 held the office from the Rajya Sabha.<sup>‡</sup> <b>A
+minister may come from outside Parliament</b> for six months, which is not the British practice.
+<b>There is no legal responsibility.</b> British ministers countersign the acts of the head of state
+and carry legal responsibility for them; Indian ministers do not, and the President's acts do not
+require a countersignature of that kind. <b>There is no shadow cabinet.</b> The British opposition
+forms a shadow ministry and prepares for office; India has no such institution.</p>
+
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 654" data-layout="tree" role="img" aria-label="A tree of six differences between the Indian and British systems: the head of state, sovereignty, the Prime Minister place in the Houses, ministers from outside, legal responsibility, and the shadow cabinet."><defs><marker id="ar-5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="654" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Six differences that are examined</text><rect x="44.0" y="82.0" width="206.0" height="62.0" rx="8" fill="#ececf7" stroke="#3b3b98" stroke-width="1.4"/>
+<text x="58.0" y="107.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Westminster, and not a</text>
+<text x="58.0" y="124.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">replica</text>
+<line x1="250.0" y1="109.0" x2="284.0" y2="109.0" stroke="#3b3b98" stroke-width="1.5"/>
+<line x1="284.0" y1="109.0" x2="284.0" y2="472.0" stroke="#3b3b98" stroke-width="1.5"/>
+<line x1="284.0" y1="110.0" x2="310.0" y2="110.0" stroke="#3b3b98" stroke-width="1.4" marker-end="url(#ar-5)"/>
+<rect x="310.0" y="88.0" width="288.0" height="50.0" rx="7" fill="#ececf7" stroke="#3b3b98" stroke-width="1.1"/>
+<text x="324.0" y="112.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The head of state</text>
+<line x1="600.0" y1="112.0" x2="632.0" y2="132.0" stroke="#d9d0bd" stroke-width="1.1" marker-end="url(#ar-5)"/>
+<circle cx="636" cy="132" r="3" fill="#3b3b98"/>
+<text x="648.0" y="136.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">an elected President, not a hereditary Crown</text>
+<line x1="284.0" y1="182.0" x2="310.0" y2="182.0" stroke="#a51d2d" stroke-width="1.4" marker-end="url(#ar-5)"/>
+<rect x="310.0" y="160.0" width="288.0" height="50.0" rx="7" fill="#fbeaec" stroke="#a51d2d" stroke-width="1.1"/>
+<text x="324.0" y="184.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Sovereignty</text>
+<line x1="600.0" y1="184.0" x2="632.0" y2="204.0" stroke="#d9d0bd" stroke-width="1.1" marker-end="url(#ar-5)"/>
+<circle cx="636" cy="204" r="3" fill="#a51d2d"/>
+<text x="648.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">a written Constitution, rights and judicial review</text>
+<line x1="284.0" y1="254.0" x2="310.0" y2="254.0" stroke="#c2410c" stroke-width="1.4" marker-end="url(#ar-5)"/>
+<rect x="310.0" y="232.0" width="288.0" height="50.0" rx="7" fill="#fdf0e6" stroke="#c2410c" stroke-width="1.1"/>
+<text x="324.0" y="256.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The Prime Minister</text>
+<line x1="600.0" y1="256.0" x2="632.0" y2="276.0" stroke="#d9d0bd" stroke-width="1.1" marker-end="url(#ar-5)"/>
+<circle cx="636" cy="276" r="3" fill="#c2410c"/>
+<text x="648.0" y="280.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">may sit in either House</text>
+<line x1="284.0" y1="326.0" x2="310.0" y2="326.0" stroke="#8a6d1f" stroke-width="1.4" marker-end="url(#ar-5)"/>
+<rect x="310.0" y="304.0" width="288.0" height="50.0" rx="7" fill="#f7f0dc" stroke="#8a6d1f" stroke-width="1.1"/>
+<text x="324.0" y="328.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Ministers</text>
+<line x1="600.0" y1="328.0" x2="632.0" y2="348.0" stroke="#d9d0bd" stroke-width="1.1" marker-end="url(#ar-5)"/>
+<circle cx="636" cy="348" r="3" fill="#8a6d1f"/>
+<text x="648.0" y="352.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">may be outside Parliament for six months</text>
+<line x1="284.0" y1="398.0" x2="310.0" y2="398.0" stroke="#14684f" stroke-width="1.4" marker-end="url(#ar-5)"/>
+<rect x="310.0" y="376.0" width="288.0" height="50.0" rx="7" fill="#e6f2ec" stroke="#14684f" stroke-width="1.1"/>
+<text x="324.0" y="400.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Legal responsibility</text>
+<line x1="600.0" y1="400.0" x2="632.0" y2="420.0" stroke="#d9d0bd" stroke-width="1.1" marker-end="url(#ar-5)"/>
+<circle cx="636" cy="420" r="3" fill="#14684f"/>
+<text x="648.0" y="424.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">no countersignature of the head of state acts</text>
+<line x1="284.0" y1="470.0" x2="310.0" y2="470.0" stroke="#3b3b98" stroke-width="1.4" marker-end="url(#ar-5)"/>
+<rect x="310.0" y="448.0" width="288.0" height="50.0" rx="7" fill="#ececf7" stroke="#3b3b98" stroke-width="1.1"/>
+<text x="324.0" y="472.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The shadow cabinet</text>
+<line x1="600.0" y1="472.0" x2="632.0" y2="492.0" stroke="#d9d0bd" stroke-width="1.1" marker-end="url(#ar-5)"/>
+<circle cx="636" cy="492" r="3" fill="#3b3b98"/>
+<text x="648.0" y="496.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">no such institution in India</text>
+<rect x="28" y="534" width="924" height="84" rx="7" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1"/>
+<rect x="28" y="534" width="4" height="84" fill="#8a6d1f"/>
+<text x="46.0" y="554.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT THIS SHOWS</text>
+<text x="46.0" y="576.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Three Prime Ministers have sat in the Rajya Sabha while in office: Indira Gandhi in 1966, Deve Gowda in 1996 and</text>
+<text x="46.0" y="594.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Manmohan Singh in 2004. In Britain the Prime Minister must be in the Commons, which is why the Indian rule is a real</text>
+<text x="46.0" y="612.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">difference and not a footnote.</text></svg><figcaption><span class="fignum">Figure 1.5</span><b>Not a replica</b>. Six points at which the Indian parliamentary system departs from the British one.</figcaption></figure>
+
+<p>The third and fourth differences matter more than they look. A Prime Minister from the Rajya Sabha
+is not answerable to the House that can remove the government, and a minister from outside Parliament
+is not answerable to either House for six months. Both are permitted, both have been used, and both
+are reminders that the Indian executive is tied to the legislature by the confidence of one House
+rather than by the requirement that every minister hold a seat on the day of appointment.</p>
+
+<h2 id="s10-5" data-num="10.5" data-nav="The cost" data-group="Part 2 · The machinery"><span class="n">10.5</span>The cost of the model, with the Indian evidence</h2>
+
+<p>Every system has a bill, and the parliamentary bill has five items. It is <b>unstable</b>: there
+is no guarantee that a government survives its term, and a no confidence motion, a defection or a
+coalition quarrel can end it. It gives <b>no continuity of policy</b>, because a change of ruling
+party is usually followed by a change of policy. It produces the <b>dictatorship of the cabinet</b>
+when a single party holds an absolute majority; Laski said the system gave the executive an
+opportunity for tyranny, and Ramsay Muir complained of exactly this. It is <b>against the separation
+of powers</b>, because the executive sits inside the legislature and leads it; Bagehot's image is
+still the best, that the cabinet is the hyphen that joins the buckle which binds the two together.
+And it is <b>government by amateurs</b>, because a Prime Minister must choose from members of
+Parliament and cannot reach outside for expertise.</p>
+
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 556" data-layout="matrix" role="img" aria-label="A two by two matrix of responsibility to the House against stability of tenure, placing parliamentary government at its best and worst, presidential government, and the quadrant with neither."><defs><marker id="ar-6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="556" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The trade Ambedkar named</text><rect x="96.0" y="66.0" width="780.0" height="300.0" rx="6" fill="white" stroke="#d9d0bd" stroke-width="1.2"/>
+<rect x="488.0" y="68.0" width="386.0" height="146.0" rx="0" fill="#e6f2ec" stroke="none" stroke-width="0"/>
+<text x="508.0" y="100.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13" fill="#14684f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Parliamentary, working well</text>
+<text x="508.0" y="124.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">- a majority, and a House that can remove it</text>
+<text x="508.0" y="143.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">- the House can still vote it out</text>
+<rect x="98.0" y="68.0" width="386.0" height="146.0" rx="0" fill="#ececf7" stroke="none" stroke-width="0"/>
+<text x="118.0" y="100.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13" fill="#3b3b98" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Presidential</text>
+<text x="118.0" y="124.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">- a fixed term the House cannot end</text>
+<text x="118.0" y="143.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">- the United States, Brazil</text>
+<rect x="488.0" y="218.0" width="386.0" height="146.0" rx="0" fill="#fbeaec" stroke="none" stroke-width="0"/>
+<text x="508.0" y="250.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13" fill="#a51d2d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Parliamentary, at its worst</text>
+<text x="508.0" y="274.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">- responsibility without a majority</text>
+<text x="508.0" y="293.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">- India 1979, 1990, 1996 to 1998</text>
+<rect x="98.0" y="218.0" width="386.0" height="146.0" rx="0" fill="#f7f0dc" stroke="none" stroke-width="0"/>
+<text x="118.0" y="250.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The quadrant nobody designs</text>
+<text x="118.0" y="274.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">- neither responsibility nor stability</text>
+<text x="118.0" y="293.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">- a warning, not a model</text>
+<line x1="486.0" y1="66.0" x2="486.0" y2="366.0" stroke="#d9d0bd" stroke-width="1.6"/>
+<line x1="96.0" y1="216.0" x2="876.0" y2="216.0" stroke="#d9d0bd" stroke-width="1.6"/>
+<line x1="96.0" y1="406.0" x2="900.0" y2="406.0" stroke="#6b6558" stroke-width="1.5" marker-end="url(#ar-6)"/>
+<line x1="56.0" y1="366.0" x2="56.0" y2="50.0" stroke="#6b6558" stroke-width="1.5" marker-end="url(#ar-6)"/>
+<text x="876.0" y="394.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#6b6558" text-anchor="end" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">responsibility to the House</text>
+<text x="44.0" y="384.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#6b6558" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">stability of tenure</text>
+<rect x="28" y="436" width="924" height="84" rx="7" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1"/>
+<rect x="28" y="436" width="4" height="84" fill="#8a6d1f"/>
+<text x="46.0" y="456.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT THIS SHOWS</text>
+<text x="46.0" y="478.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Ambedkar put the choice in exactly these terms in the Assembly: the American system gives more stability and less</text>
+<text x="46.0" y="496.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">responsibility, the British the reverse, and the draft preferred responsibility. The lower right quadrant is what that</text>
+<text x="46.0" y="514.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">preference costs when no party has a majority.</text></svg><figcaption><span class="fignum">Figure 1.6</span><b>The trade, drawn</b>. Responsibility and stability plotted against each other, with the Indian experience in two of the four quadrants.</figcaption></figure>
+
+<p>The matrix is Ambedkar's sentence drawn as a space. Responsibility and stability are two axes, and
+no system sits at the top right of both. Parliamentary government at its best has a majority and a
+House that can still remove it; at its worst it has responsibility without a majority. Presidential
+government buys stability by giving up the daily answerability that the House provides. The bottom
+left quadrant, neither responsibility nor stability, is not a model anyone designs; it is what a
+hybrid produces when the majority has gone and the term has not.</p>
+
+<h2 id="s10-6" data-num="10.6" data-nav="Six tests" data-group="Part 3 · The record"><span class="n">10.6</span>Six tests, and the question of who really governs</h2>
+
+<p>The charge that the parliamentary system is unstable is true of Indian politics and false of the
+Indian Constitution, and the difference is visible in the record. In <b>1979</b> Charan Singh was
+sworn in as Prime Minister without a majority and never faced the House.<sup>‡</sup> Between <b>1989
+and 1991</b> two governments fell in quick succession. Between <b>1996 and 1998</b> there were three
+general elections in three years. In <b>1999</b> the Vajpayee ministry lost a confidence motion by a
+single vote, 269 to 270, and resigned.<sup>‡</sup> In <b>2014</b> a single party majority returned for
+the first time since 1984, and in <b>2024</b> a coalition returned and was absorbed without a
+constitutional crisis.<sup>‡</sup></p>
+
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 516" data-layout="timeline" role="img" aria-label="A vertical timeline from 1979 to 2024 listing six moments at which the parliamentary system was tested: a minority government, two unstable governments, three elections in three years, a one vote defeat, the return of a majority, and a coalition in 2024."><defs><marker id="ar-7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="516" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Six tests of the model</text><line x1="172.0" y1="68.0" x2="172.0" y2="388.0" stroke="#d9d0bd" stroke-width="1.6" marker-end="url(#ar-7)"/>
+<text x="58.0" y="92.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#a51d2d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1979</text>
+<circle cx="172" cy="86" r="7" fill="#a51d2d" stroke="#fbf7ef" stroke-width="2"/>
+<text x="198.0" y="92.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Charan Singh is sworn in without a majority and never faces the House</text>
+<text x="58.0" y="150.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#c2410c" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1989 to 1991</text>
+<circle cx="172" cy="144" r="7" fill="#c2410c" stroke="#fbf7ef" stroke-width="2"/>
+<text x="198.0" y="150.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Two governments, neither with a stable majority</text>
+<text x="58.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#3b3b98" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1996 to 1998</text>
+<circle cx="172" cy="202" r="7" fill="#3b3b98" stroke="#fbf7ef" stroke-width="2"/>
+<text x="198.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Three general elections in three years</text>
+<text x="58.0" y="266.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1999</text>
+<circle cx="172" cy="260" r="7" fill="#8a6d1f" stroke="#fbf7ef" stroke-width="2"/>
+<text x="198.0" y="266.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The Vajpayee ministry loses a confidence motion by one vote, 269 to 270</text>
+<text x="58.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#14684f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">2014</text>
+<circle cx="172" cy="318" r="7" fill="#14684f" stroke="#fbf7ef" stroke-width="2"/>
+<text x="198.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">A single party majority returns for the first time since 1984</text>
+<text x="58.0" y="382.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#a51d2d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">2024</text>
+<circle cx="172" cy="376" r="7" fill="#a51d2d" stroke="#fbf7ef" stroke-width="2"/>
+<text x="198.0" y="382.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">A coalition again, absorbed without a constitutional crisis</text>
+<rect x="28" y="414" width="924" height="66" rx="7" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1"/>
+<rect x="28" y="414" width="4" height="66" fill="#8a6d1f"/>
+<text x="46.0" y="434.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT THIS SHOWS</text>
+<text x="46.0" y="456.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The same constitution produced all six outcomes. That is the answer to the charge that the system is unstable:</text>
+<text x="46.0" y="474.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">instability came from the party system, and the constitutional machinery carried every case without a breakdown.</text></svg><figcaption><span class="fignum">Figure 1.7</span><b>Six tests, one constitution</b>. Six occasions on which the parliamentary system was tested, and survived, between 1979 and 2024.</figcaption></figure>
+
+<p>Six outcomes, one constitution. Every one of those changes was made under the same Articles, by
+the same machinery, without a breakdown: a government was removed by a vote, a head of state
+commissioned a new one, and the House continued. That is what the system promises. What it does not
+promise is that the executive will be weak. When a single party has a majority, the cabinet leads the
+House, the House rarely defeats the government, and the Prime Minister's office dominates the cabinet.
+That is the phenomenon British analysts called prime ministerial government, and the Indian record
+since 2014 fits it more closely than the cabinet government model does.</p>
+
+<p>The constitutional question underneath is the one Article 74(2) creates. If the advice tendered by
+the Council cannot be inquired into by any court, then the legal location of power is the President
+and the political location is the Prime Minister, and the two are joined by a clause that is
+deliberately opaque. The courts have worked around it rather than through it: in <i>Shamsher
+Singh</i> (1974) the Supreme Court held that the President and the Governor must act on ministerial
+advice save in the narrow discretions the Constitution itself confers, and in <i>S. R. Bommai</i>
+(1994) it held that the majority of a government is a question of fact for the floor of the House and
+not for the Governor's assessment.<sup>‡</sup></p>
+
+<h2 id="s10-7" data-num="10.7" data-nav="The exam lens" data-group="Part 3 · The record"><span class="n">10.7</span>The exam lens: four questions and their traps</h2>
+
+<div class="gridwrap"><table class="grid">
+<caption>The four ways this chapter is asked</caption>
+<thead><tr><th>Question</th><th>The answer</th><th>The trap</th></tr></thead>
+<tbody>
+<tr><td>The defining feature of the parliamentary system</td>
+<td>Responsibility of the executive to the legislature</td>
+<td>"Fusion of powers" is a consequence, not the definition; a presidential system can also have
+overlapping personnel in practice</td></tr>
+<tr><td>Why India chose it</td><td>Familiarity, responsibility, no deadlock, plural society</td>
+<td>Answering "the British legacy" alone, which is the first reason and not the argument</td></tr>
+<tr><td>The source of binding advice</td><td>Article 74(1), as amended in 1976 and 1978</td>
+<td>Naming the Forty second Amendment alone; the right to return advice once is the Forty
+fourth</td></tr>
+<tr><td>Who can remove the Council of Ministers</td><td>The Lok Sabha, by a vote of no confidence</td>
+<td>Saying Parliament; the Rajya Sabha can criticise but cannot vote out a government</td></tr>
+</tbody></table></div>
+<p class="panhint">Drag the table sideways to see every column.</p>
+
+<p>The mains version is not a definition but a judgment. A question that asks whether India should
+move to the presidential system expects the trade to be stated: stability against responsibility,
+fixed tenure against daily answerability, separation against harmony, and the Indian experience of
+both. The Swaran Singh Committee, appointed in 1975, considered the question and concluded that the
+parliamentary system was working and need not be replaced. That conclusion is forty years old and the
+argument has not gone away, which is why the current affairs section of this chapter is about a
+proposal that changes the rhythm of the system rather than its form.</p>
+
+<h2 id="s10-8" data-num="10.8" data-nav="Madhya Pradesh" data-group="Part 4 · Madhya Pradesh and the present"><span class="n">10.8</span>Madhya Pradesh: a floor test in Bhopal</h2>
+
+<div class="box mp"><span class="tag">Madhya Pradesh</span>
+<p><b>MP 1 · The House.</b> The Madhya Pradesh Legislative Assembly has <b>230</b> members, and it is
+a unicameral legislature: the state has no Legislative Council. In the election of November 2023 the
+Bharatiya Janata Party won <b>163</b> seats, the Congress <b>66</b> and the Bharat Adivasi Party
+<b>1</b>, on a turnout of 77.82 per cent.<sup>‡</sup></p>
+<p><b>MP 2 · The crisis of March 2020.</b> On 10 March 2020 twenty two Congress members resigned from
+the Assembly, and the Kamal Nath ministry lost its majority. The Supreme Court ordered a floor test
+by 5 p.m. on 20 March. The Chief Minister resigned about an hour before the test was due, the
+Governor accepted the resignation, and on 23 March 2020 Shivraj Singh Chouhan was sworn in as Chief
+Minister.<sup>‡</sup></p>
+<p><b>MP 3 · What the episode proves.</b> The government did not fall because a court said so. It fell
+because the number in the House had changed, which is the only currency the parliamentary system
+recognises. The court's order fixed the time of the test, not its result, and the resignation was a
+concession to arithmetic rather than to the bench.</p>
+<p><b>MP 4 · The Governor's part.</b> The whole episode ran through Raj Bhavan at Bhopal: the
+resignation was tendered to the Governor, the floor test was directed by the court and communicated
+through the Governor's office, and the new Chief Minister was sworn in there. The state executive
+chapter returns to this office, because it is the one office in the Constitution that answers to both
+the President and the assembly.</p>
+<p><b>MP 5 · The consequence for the defectors.</b> The twenty two members who resigned had to seek
+re election, and the by elections of 2020 became a referendum on the defection itself. The
+constitutional instrument that governs their case is the Tenth Schedule, inserted by the Fifty second
+Amendment in 1985, which disqualifies a member who voluntarily gives up membership of his party or
+votes against its direction.</p>
+<p><b>MP 6 · The state's weight in Parliament.</b> Madhya Pradesh sends <b>29</b> members to the Lok
+Sabha and <b>11</b> to the Rajya Sabha, which is why a state-level realignment can matter to the
+confidence of a Union government in a close House.</p>
+<p><b>MP 7 · The state's own executive.</b> The Chief Minister of Madhya Pradesh holds office on the
+same terms as the Prime Minister: Articles 163 and 164 reproduce the Union scheme, the Council is
+collectively responsible to the Assembly under Article 164(1), and a minister from outside the House
+has six months under Article 164(4).</p>
+<p><b>MP 8 · Why the state asks this.</b> The State Public Service Commission asks the state variant
+of this chapter, and the local answer is always the same shape: the same clauses, a smaller House, and
+a Governor whose discretion is exercised in the capital of the state rather than in New Delhi.</p>
+</div>
+
+<h2 id="s10-9" data-num="10.9" data-nav="Current affairs" data-group="Part 4 · Madhya Pradesh and the present"><span class="n">10.9</span>Current affairs: two windows</h2>
+
+<p><b>Window one, 2020 to 2024.</b> Three items. On <b>26 July 2023</b> the Lok Sabha took up a motion
+of no confidence against the Union government, debated it for three days and negatived it by voice
+vote, which is the mechanism of Article 75(3) used in full public view and defeated on numbers. On
+<b>2 September 2023</b> the Union government constituted a high level committee under <b>Ram Nath
+Kovind</b> to examine simultaneous elections; it reported on <b>14 March 2024</b>, in a document of
+18,626 pages, having consulted 47 political parties of which 32 supported the proposal, and it
+recommended a two step synchronisation beginning with the Lok Sabha and the assemblies.<sup>‡</sup>
+Between them, the crisis in Bhopal in March 2020 showed the same machinery at state level, where a
+majority was lost on the floor rather than at the ballot.<sup>‡</sup></p>
+
+<p><b>Window two, 2024 to today.</b> The general election of <b>4 June 2024</b> returned a House in
+which no single party had a majority, and a coalition government was sworn in on 9 June 2024, the
+first since 2014.<sup>‡</sup> The model absorbed the result without a negotiation outside the
+Constitution, which is the strongest evidence the chapter can offer for the system it describes. On
+<b>17 December 2024</b> the Constitution (One hundred and twenty ninth Amendment) Bill was introduced
+in the Lok Sabha, carried on a division of 269 to 198, and referred to a Joint Parliamentary Committee
+of 39 members under <b>P. P. Chaudhary</b>.<sup>‡</sup> The Committee's tenure has been extended more
+than once and no report had been tabled when this chapter was written. The proposal matters here
+because it is an argument about the rhythm the parliamentary system sets: a House with a fixed
+five year term and assemblies with their own five year terms produce the rolling election calendar
+that the parliamentary model, unlike the presidential one, makes inevitable.</p>
+
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 436" data-layout="timeline" role="img" aria-label="A vertical timeline with four dates: the committee in September 2023, its report in March 2024, the amendment bill and its reference to a joint committee in December 2024, and the extensions of 2025 and 2026."><defs><marker id="ar-8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="436" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">One nation, one election, in four dates</text><line x1="172.0" y1="68.0" x2="172.0" y2="272.0" stroke="#d9d0bd" stroke-width="1.6" marker-end="url(#ar-8)"/>
+<text x="58.0" y="92.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#c2410c" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">2 Sep 2023</text>
+<circle cx="172" cy="86" r="7" fill="#c2410c" stroke="#fbf7ef" stroke-width="2"/>
+<text x="198.0" y="92.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The Kovind committee is constituted</text>
+<text x="58.0" y="150.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#3b3b98" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">14 Mar 2024</text>
+<circle cx="172" cy="144" r="7" fill="#3b3b98" stroke="#fbf7ef" stroke-width="2"/>
+<text x="198.0" y="150.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">A report of 18,626 pages recommends synchronising the elections</text>
+<text x="58.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#a51d2d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">17 Dec 2024</text>
+<circle cx="172" cy="202" r="7" fill="#a51d2d" stroke="#fbf7ef" stroke-width="2"/>
+<text x="198.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The 129th Amendment Bill is introduced, 269 to 198, and sent to a JPC</text>
+<text x="58.0" y="266.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">2025 and 2026</text>
+<circle cx="172" cy="260" r="7" fill="#8a6d1f" stroke="#fbf7ef" stroke-width="2"/>
+<text x="198.0" y="266.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The committee tenure is extended more than once; no report is tabled</text>
+<rect x="28" y="298" width="924" height="102" rx="7" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1"/>
+<rect x="28" y="298" width="4" height="102" fill="#8a6d1f"/>
+<text x="46.0" y="318.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT THIS SHOWS</text>
+<text x="46.0" y="340.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Whether the proposal is wise is a policy question. Whether it can be done by ordinary amendment is a constitutional</text>
+<text x="46.0" y="358.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">one, and the answer is that changing the terms of the House and the assemblies touches Articles 83 and 172, which need</text>
+<text x="46.0" y="376.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">a special majority but not ratification, while a single electoral roll touches Article 325 and does need half the</text>
+<text x="46.0" y="394.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">states.</text></svg><figcaption><span class="fignum">Figure 1.8</span><b>The proposal, in four dates</b>. Four dates that carry the simultaneous elections proposal from committee to a bill still in committee.</figcaption></figure>
+
+<h2 id="s10-10" data-num="10.10" data-nav="The card" data-group="Part 4 · Madhya Pradesh and the present"><span class="n">10.10</span>The card, and what this chapter admits</h2>
+
+<div class="box card" data-card="s10-10"><span class="tag">The card · The system of government</span>
+<p><b>The test.</b> Who can remove whom. A ministry removable by the House is parliamentary; a
+president who cannot be removed is presidential.</p>
+<p><b>The clauses.</b> 74(1) advice, binding since 1976 and 1978; 74(2) no inquiry into advice; 75(3)
+collective responsibility to the Lok Sabha; 75(5) six months; 78 the duty to inform. States: 163 and
+164.</p>
+<p><b>The reasons.</b> Familiarity, responsibility over stability, no deadlock, plural society. Only
+the second is a principle.</p>
+<p><b>The cost.</b> Instability, no continuity, cabinet dictatorship, no separation, amateur
+government. The matrix places each.</p>
+<p><b>Not Britain.</b> Elected head of state, limited Parliament, Prime Minister from either House,
+ministers from outside, no countersignature, no shadow cabinet.</p>
+<p><b>The Indian record.</b> 1979, 1989 to 1991, 1996 to 1998, 1999, 2014 and 2024: six tests, one
+constitution.</p>
+<p><b>The live question.</b> The 129th Amendment Bill and the Kovind report, which propose to
+synchronise the elections and so to change the rhythm rather than the form.</p>
+<p class="hi">संक्षेप में: प्रणाली वही है, केवल चुनावों की लय बदलने का प्रस्ताव है।</p>
+</div>
+
+<p><b>What this chapter admits.</b> The four reasons are taken from the Assembly debate as the shelf
+reports it, and the Ambedkar and Munshi quotations are the standard extracts rather than a fresh
+transcription of the volume; the page references in the books (Volume VII, pages 32 and 284 to 285)
+have not been checked line by line.<sup>‡</sup> The six tests in 10.6 are drawn from the record of
+governments, not from a single table, and the counts of seats in 2024 and 2023 are from the Election
+Commission's results as reported. The status of the 129th Amendment Bill is stated as at the date of
+writing and will date; a reader in a later year should check the Committee's report before using the
+last paragraph.</p>
+</div></div></div>
+<nav class="booknav"><a href="08c-exploitation-religion-minorities.html">← Ch. 7C</a><span class="sep">·</span><a href="index.html">Contents</a><span class="sep">·</span><a href="18-emergency.html">Ch. 17 →</a></nav>
+</body>
+</html>

@@ -217,26 +217,23 @@ def ch01_services():
 
 def ch01_money():
     svg, _ = F.ladder(
-        [(1861, 'A voice, no purse', 'members may be nominated to the council; the budget is '
-          'the executive\u2019s, and the official majority decides it', 'crimson'),
-         (1892, 'Discussion, not decision', 'the councils may discuss the budget and ask '
-          'questions, with no vote at the end of either', 'gold'),
-         (1909, 'Resolutions, still no vote', 'supplementary questions and budget resolutions '
-          'become possible; the official majority at the Centre is retained', 'amber'),
-         (1919, 'Provincial budgets separated', 'the province enacts its own budget and votes '
-          'demands; finance stays reserved, and the Governor can certify', 'indigo'),
-         (1935, 'The province owns its purse', 'provincial autonomy: the ministry answers to '
-          'the legislature for the whole provincial budget, subject to safeguards', 'green'),
-         (1950, 'The article of the purse', 'Articles 112\u2013117: no tax, no expenditure '
-          'without a vote of the House; the Rajya Sabha cannot amend a Money Bill', 'green')],
+        [(1861, 'A voice, no purse', 'nominated members; the budget is the executive\u2019s, and '
+          'the official majority decides', 'crimson'),
+         (1892, 'Discussion, no decision', 'the councils discuss the budget and ask questions, '
+          'with no vote at the end', 'gold'),
+         (1909, 'Resolutions, still no vote', 'budget resolutions become possible; the official '
+          'majority at the Centre remains', 'amber'),
+         (1919, 'Provincial budgets separated', 'the province votes its demands; finance is '
+          'reserved, and the Governor may certify', 'indigo'),
+         (1935, 'The province owns its purse', 'provincial autonomy: the ministry answers for the '
+          'whole budget, subject to safeguards', 'green'),
+         (1950, 'The article of the purse', 'Articles 112 to 117: no expenditure without a vote; '
+          'a Money Bill starts in the House', 'green')],
         'The power of the purse, 1861 to 1950',
         'Six rungs from a council that could only speak to a House that must vote before a '
-        'rupee is spent; each rung is a demand of the Congress conceded one Act late.',
-        note='The classical test of a legislature is not how many members it has but whether '
-             'the executive can spend without it. By that test 1861 and 1892 gave the councils '
-             'nothing, 1909 gave them a platform, 1919 gave the provinces a budget, and 1935 '
-             'gave them the purse. The 1950 text completes the move in Articles 112 to 117, '
-             'which is why a Money Bill can be introduced only in the Lok Sabha.')
+        'rupee is spent.',
+        note='A council that can talk is not a legislature: each rung is the point at which '
+             'talking became voting on money.')
     return ('The power of the purse: six rungs, 1861 to 1950', svg,
             'A council that can talk is not a legislature. The rungs mark the point at which '
             'talking became voting.')
@@ -272,29 +269,23 @@ def ch01_emergency():
 
 def ch01_mp():
     svg, _ = F.timeline(
-        [(1861, 'Central Provinces created, with Nagpur as its capital', 'green'),
-         (1903, 'Berar leased from the Nizam and united with the Central Provinces', 'amber'),
-         (1923, 'Flag Satyagraha at Jabalpur; the movement spreads to Nagpur', 'indigo'),
-         (1930, 'Jungle Satyagraha in Betul and Seoni against forest law', 'indigo'),
-         (1931, 'Charan Paduka firing, Chhatarpur, the province\u2019s own Jallianwala', 'crimson'),
-         (1936, 'Nagpur High Court established by Letters Patent', 'gold'),
-         (1937, 'Congress ministry takes office under provincial autonomy', 'green'),
+        [(1861, 'Central Provinces created, capital Nagpur', 'green'),
+         (1903, 'Berar leased from the Nizam and united with it', 'amber'),
+         (1923, 'Flag Satyagraha at Jabalpur', 'indigo'),
+         (1930, 'Jungle Satyagraha in Betul and Seoni', 'indigo'),
+         (1931, 'Charan Paduka firing, Chhatarpur', 'crimson'),
+         (1936, 'Nagpur High Court by Letters Patent', 'gold'),
+         (1937, 'Congress ministry under provincial autonomy', 'green'),
          (1950, 'The province is renamed Madhya Pradesh', 'gold'),
-         (1956, 'States Reorganisation: Bhopal the capital, Jabalpur the High Court', 'crimson')],
+         (1956, 'Bhopal the capital, Jabalpur the High Court', 'crimson')],
         'Madhya Pradesh before it was Madhya Pradesh, 1861 to 1956',
         'Nine dated beats from the creation of the Central Provinces in 1861 to the state of '
-        '1956, showing that the state\u2019s ancestry is both a British province and a group '
-        'of princely states.',
-        note='Two histories meet in this state. The Central Provinces were a British province '
-             'of the 1935 scheme, with a Governor, a ministry from 1937 and a High Court from '
-             '1936; Madhya Bharat, Vindhya Pradesh and Bhopal were princely India, which '
-             'joined by Instrument of Accession after paramountcy lapsed in 1947. The States '
-             'Reorganisation Act 1956 merged them under Article 3 and put the capital at '
-             'Bhopal. That is why the state\u2019s formation day is a constitutional event and '
-             'not merely an administrative one.')
+        '1956, showing that the ancestry is both a province and a group of princely states.',
+        note='Two histories meet here: a British province of the 1935 scheme, and princely '
+             'units that acceded in 1947 to 1949 and were merged by the Act of 1956.')
     return ('Madhya Pradesh: a British province and a group of princely states, 1861 to 1956', svg,
             'The state has two ancestries, and both are constitutional: a province of 1935 and '
-            'units that acceded in 1947\u201349.')
+            'units that acceded in 1947 to 1949.')
 
 
 FIGS = {
@@ -394,3 +385,3614 @@ def figure_html(name, number=''):
     num = f'<span class="fignum">{number}</span>' if number else ''
     return ('<figure class="fig">' + svg +
             f'<figcaption>{num}<b>{title}</b>. {caption}</figcaption></figure>')
+
+
+# ------------------------------------------------- chapter 01, the categories
+def ch01_rungmap():
+    """The staircase: which crisis lifted the country to which rung."""
+    steps = [
+        ('L0', '1765', 'Company rule'),
+        ('L1', '1858', 'Crown rule'),
+        ('L2', '1861', 'Presence'),
+        ('L3', '1892', 'Voice'),
+        ('L4', '1919', 'Dyarchy'),
+        ('L5', '1937', 'Autonomy'),
+        ('L6', '1947', 'Dominion'),
+        ('L7', '1950', 'Republic'),
+    ]
+    risers = {0: '1857', 4: 'the war', 5: 'Simon', 6: 'the war'}
+    x0, y0, sw, sh = 54, 96, (F.W - 108) / 8.0, 38
+    body = []
+    for i, (code, year, name) in enumerate(steps):
+        x = x0 + i * sw
+        y = y0 + 300 - i * 34
+        tone = 'green' if i >= 6 else ('indigo' if i >= 4 else 'amber')
+        body.append(F.rect(x + 2, y, sw - 4, sh, F.TINT[tone], F.C[tone], 5, sw=1.2))
+        body.append(F.text(x + 9, y + 16, f'{code} · {year}', 11.4, F.C[tone], True))
+        body.append(F.text(x + 9, y + 31, name, 11.0, F.INK))
+        if i in risers:
+            body.append(F.line(x + sw / 2, y - 2, x + sw / 2, y - 30,
+                               F.MUTE, 1.4, arrow=True))
+            body.append(F.text(x + sw / 2 + 5, y - 14, risers[i], 11.0, F.MUTE))
+    body.append(F.line(x0, y0 + 358, F.W - 54, y0 + 358, F.MUTE, 1.5, arrow=True))
+    body.append(F.text(F.W - 56, y0 + 376, 'time, 1765 to 1950', 11.2, F.MUTE,
+                       True, 'end'))
+    svg = F.frame(y0 + 392, '\n'.join(body),
+                  'Each rung was climbed after a crisis, never before one',
+                  'A staircase of eight rungs from Company rule in 1765 to the republic in '
+                  '1950, with the crisis named on the risers that lifted the country from '
+                  'one rung to the next.')
+    return ('The ladder, and what stood under each rung', svg,
+            'No Act moved the country two rungs at once, and no rung was climbed without a '
+            'crisis underneath it. Read the risers rather than the steps: they are the '
+            'causes, and they are what a mains answer is asking for.')
+
+
+def ch01_pillarheat():
+    """Which of the six pillars moved in which instrument, as a heat strip."""
+    acts = ['1773', '1781', '1784', '1786', '1793', '1813', '1833', '1853',
+            '1858', '1861', '1892', '1909', '1919', '1935', '1947']
+    # 0 nothing, 1 modified, 2 created, 3 abolished  (read from the pillar tables)
+    P = {
+        'Trade':            [1, 0, 0, 0, 1, 1, 3, 0, 0, 0, 0, 0, 0, 0, 0],
+        'London control':   [1, 0, 2, 0, 1, 0, 1, 1, 3, 0, 0, 1, 1, 1, 2],
+        'Administration':   [2, 1, 1, 1, 1, 0, 1, 1, 2, 1, 0, 1, 1, 1, 1],
+        'Central house':    [1, 1, 0, 1, 1, 0, 2, 1, 3, 1, 1, 1, 2, 1, 3],
+        'Provincial house': [0, 0, 1, 0, 1, 0, 1, 0, 0, 2, 1, 1, 1, 1, 0],
+        'Revenue, courts':  [1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1],
+    }
+    colr = {0: ('#eeeae0', '#c9c2b2'), 1: (F.C['amber'], F.C['amber']),
+            2: (F.C['green'], F.C['green']), 3: (F.C['crimson'], F.C['crimson'])}
+    left, top, cw, ch = 176, 118, (F.W - 176 - 60) / len(acts), 40
+    body = []
+    for j, act in enumerate(acts):
+        if j % 2 == 0 or act in ('1935', '1947'):
+            body.append(F.text(left + j * cw + cw / 2, top - 12, act, 11.2, F.MUTE,
+                               True, 'middle'))
+    for i, (name, row) in enumerate(P.items()):
+        y = top + i * ch
+        body.append(F.text(left - 14, y + 26, name, 12.0, F.INK, True, 'end'))
+        for j, v in enumerate(row):
+            fill, stroke = colr[v]
+            body.append(F.rect(left + j * cw + 2, y + 4, cw - 4, ch - 8, fill, stroke,
+                               3, sw=1.0))
+    body.append(F.text(left, top + 6 * ch + 26,
+                       'grey nothing · amber modified · green created · red abolished',
+                       11.4, F.MUTE))
+    body.append(F.line(left, top + 6 * ch + 40, F.W - 60, top + 6 * ch + 40,
+                       F.MUTE, 1.4, arrow=True))
+    body.append(F.text(F.W - 60, top + 6 * ch + 58, 'fifteen instruments, in order',
+                       11.2, F.MUTE, True, 'end'))
+    svg = F.frame(top + 6 * ch + 74, '\n'.join(body),
+                  'Six categories, fifteen instruments, one glance',
+                  'A grid of six categories of government against fifteen instruments from '
+                  '1773 to 1947, each cell showing whether that category was left unchanged, '
+                  'modified, created or abolished by that instrument.')
+    return ('What moved, and what did not, in every instrument', svg,
+            'The empty cells are the finding. Trade stops moving after 1833, the provincial '
+            'house is created in 1861 and barely touched for seventy years, and the central '
+            'house is rebuilt in 1833, 1858 and 1947.')
+
+
+def ch01_legisize():
+    """The size of the central legislature, and how much of it was elected."""
+    rows = [('1773, the Governor-General\'s council', 5, 0),
+            ('1853, the legislative council', 12, 0),
+            ('1909, the Imperial Legislative Council', 60, 32),
+            ('1919, Assembly and Council of State', 205, 108)]
+    top, rw = 96, 48
+    mx = 205
+    left, right = 300, F.W - 130
+    body = [F.line(left, top - 22, left, top + rw * len(rows) + 4, F.MUTE, 1.4)]
+    for i, (label, total, elected) in enumerate(rows):
+        y = top + i * rw
+        body.append(F.text(left - 14, y + 24, label, 11.6, F.INK, False, 'end'))
+        bw = (right - left) * total / mx
+        body.append(F.rect(left + 2, y + 6, bw, 26, '#ddd7c8', F.RULE, 3, sw=1))
+        if elected:
+            ew = (right - left) * elected / mx
+            body.append(F.rect(left + 2, y + 6, ew, 26, F.C['green'], F.C['green'], 3, sw=0))
+        body.append(F.text(left + bw + 10, y + 25, f'{total:,}', 11.4, F.MUTE, True))
+    body.append(F.line(left, top + rw * len(rows) + 22, right + 26,
+                       top + rw * len(rows) + 22, F.MUTE, 1.4, arrow=True))
+    body.append(F.text(right + 26, top + rw * len(rows) + 42, 'seats in the chamber',
+                       11.0, F.MUTE, True, 'end'))
+    body.append(F.rect(left + 2, top + rw * len(rows) + 56, 14, 10, F.C['green'],
+                       F.C['green'], 2, sw=0))
+    body.append(F.text(left + 24, top + rw * len(rows) + 66,
+                       'elected, non-official, or Indian', 11.0, F.MUTE))
+    svg = F.frame(top + rw * len(rows) + 86, '\n'.join(body),
+                  'Bigger rooms, and who was allowed to fill them',
+                  'Six bars showing the number of seats in the central legislature at six '
+                  'dates from 1773 to 1935, with the elected or Indian share shaded, so that '
+                  'the growth of the chamber can be compared with the growth of the vote.')
+    return ('The room grew before the vote did', svg,
+            'Between 1773 and 1919 the chamber went from five seats to two hundred and five, '
+            'but the shaded share, the part that was elected or Indian, appears only after '
+            '1909. Size is not power, which is why the sixty seats of 1909 matter more than '
+            'they look.')
+
+
+# the figures defined above, registered after their definitions
+FIGS.update({'ch01-rungmap': ch01_rungmap,
+             'ch01-pillarheat': ch01_pillarheat,
+             'ch01-legisize': ch01_legisize})
+
+
+def ch01_crowntrack():
+    """When each category reached the state it held in 1950."""
+    rows = [('Provincial legislature', 1937, 'autonomy in force'),
+            ('Trade and revenue', 1935, 'RBI, provincial revenue'),
+            ('Sovereignty', 1947, 'Independence Act'),
+            ('Administration', 1947, 'Viceroy abolished'),
+            ('Central legislature', 1947, 'sovereign Assembly'),
+            ('Rights and courts', 1950, 'Part III, Supreme Court')]
+    left, right = 300, F.W - 110
+    top, rw = 96, 46
+    y0, y1 = 1858, 1950
+
+    def X(year):
+        return left + (right - left) * (year - y0) / (y1 - y0)
+    body = [F.line(left, top - 20, left, top + rw * len(rows), F.MUTE, 1.4)]
+    for yr in (1858, 1885, 1909, 1919, 1935):
+        x = X(yr)
+        body.append(F.line(x, top - 20, x, top + rw * len(rows), F.RULE, 1.0, dash='3 4'))
+        body.append(F.text(x, top - 26, str(yr), 11.0, F.MUTE, False, 'middle'))
+    for i, (name, year, what) in enumerate(rows):
+        y = top + i * rw
+        body.append(F.text(left - 14, y + 22, name, 11.6, F.INK, True, 'end'))
+        body.append(F.rect(left, y + 10, X(year) - left, 18, F.TINT['indigo'],
+                           F.C['indigo'], 3, sw=1))
+        body.append(f'<circle cx="{X(year):.1f}" cy="{y + 19}" r="6" fill="{F.C["green"]}" '
+                    f'stroke="{F.PAPER}" stroke-width="2"/>')
+        body.append(F.text(X(year) + 10, y + 23, str(year), 11.4, F.C['green'], True))
+    body.append(F.line(left, top + rw * len(rows) + 16, right + 20,
+                       top + rw * len(rows) + 16, F.MUTE, 1.4, arrow=True))
+    body.append(F.text(right + 20, top + rw * len(rows) + 36,
+                       'year the category reached its 1950 state', 11.0, F.MUTE,
+                       True, 'end'))
+    svg = F.frame(top + rw * len(rows) + 52, '\n'.join(body),
+                  'Categories did not finish together',
+                  'Six bars, one for each category of government, running from 1858 to the '
+                  'year in which that category reached the state it held in 1950, showing '
+                  'that provincial autonomy finished first and sovereignty last.')
+    return ('Which category finished when, 1858 to 1950', svg,
+            'Provincial government was settled by 1937, revenue and the currency by 1935, and '
+            'sovereignty and the central legislature only in 1947. Rights arrived last of all, '
+            'and not from the British statute book.')
+
+
+FIGS.update({'ch01-crowntrack': ch01_crowntrack})
+
+
+# ------------------------------------------------- events, as causes to laws
+def ch01_1857():
+    svg, _ = F.cascade([
+        ('1600 to 1856', 'Doctrine of lapse and annexation',
+         'Satara, Jhansi, Nagpur and Awadh taken in eight years; pensions cut and princes '
+         'told they would be the last of their line.', 'amber'),
+        ('Jan 1857', 'The cartridge and the rumour',
+         'New Enfield cartridges, greased and to be bitten, and a rumour of forced conversion '
+         'that runs through the Bengal army.', 'crimson'),
+        ('10 May 1857', 'Meerut, then Delhi',
+         'The garrison rises, marches to Delhi and proclaims the aged Mughal emperor; the '
+         'revolt reaches Kanpur, Lucknow, Jhansi and the central Indian stations.', 'crimson'),
+        ('1857 to 1858', 'Suppression, and a reckoning',
+         'The Company retakes the cities, and the question in London stops being how to '
+         'reform the Company and becomes whether it should exist.', 'indigo'),
+        ('2 Aug 1858', 'The Government of India Act',
+         'The Company is abolished, the Crown assumes sovereignty, a Secretary of State sits '
+         'in the Cabinet, and the administration in India is left exactly as it was.',
+         'green'),
+    ], 'From a cartridge to a statute in eighteen months',
+        'A five stage chain from the annexations of 1848 to 1856 through the cartridge of '
+        'January 1857 and the rising at Meerut to the suppression and the Act of 1858, with '
+        'the reason each stage followed marked on the arrow.',
+        note='The Act of 1858 answered a question about sovereignty, not about government. '
+             'That is why the machine in India did not change on the day the sovereign did.')
+    return ('Why 1857 produced the Act of 1858, and not a better government', svg,
+            'Every stage is dated and each arrow is a cause. The last card is the only one that '
+            'is a law, and it is the smallest step in the picture.')
+
+
+def ch01_congress():
+    svg, _ = F.cascade([
+        ('1885', 'Seventy two men at Bombay',
+         'The Indian National Congress meets for the first time, asking for councils with '
+         'elected members and the right to discuss the budget.', 'amber'),
+        ('1885 to 1892', 'The same demand, seven times',
+         'A resolution every year, a deputation every season, and a Government that answers '
+         'by enlarging the councils without giving them power.', 'indigo'),
+        ('1892', 'The Councils Act',
+         'Additional members raised to sixteen, at least half non-official, questions and a '
+         'budget discussion allowed, the word election carefully avoided.', 'green'),
+        ('1892 to 1909', 'Voice without power',
+         'The member can speak and cannot vote out a government; the gap becomes the '
+         'grievance that produces the demand for swaraj.', 'crimson'),
+    ], 'A demand, seven petitions, and the smallest possible answer',
+        'A four stage chain from the first Congress session of 1885 through seven years of '
+        'petitions to the Councils Act of 1892 and the grievance it left, showing that the '
+        'Act answered the form of the demand and not its substance.')
+    return ('What the Congress of 1885 actually produced', svg,
+            'The 1892 Act is the first law in this chapter that exists because somebody asked '
+            'for it. It gave the asking and withheld the power.')
+
+
+def ch01_rowlatt():
+    svg, _ = F.cascade([
+        ('1919', 'The Rowlatt Act',
+         'Detention without trial extended in peacetime, passed over the opposition of every '
+         'elected Indian member of the Imperial Council.', 'crimson'),
+        ('6 Apr 1919', 'The hartal',
+         'Gandhi calls a general strike; Punjab answers, and the administration reads it as '
+         'a conspiracy.', 'amber'),
+        ('13 Apr 1919', 'Jallianwala Bagh',
+         'Dyer fires on an unassembled crowd in a walled enclosure at Amritsar; the official '
+         'figure is 379 dead.', 'crimson'),
+        ('1920', 'Non-cooperation',
+         'The Congress adopts non-violent non-cooperation; the Hunter Committee is boycotted '
+         'and the moral case against the Raj becomes a mass programme.', 'indigo'),
+        ('1921 to 1927', 'The Act works, the promise does not',
+         'Dyarchy is set up; a commission is promised for 1929 and appointed in 1927, with no '
+         'Indian on it.', 'green'),
+    ], 'How a detention law produced a mass movement',
+        'A five stage chain from the Rowlatt Act of 1919 through the hartal and the firing at '
+        'Jallianwala Bagh to non-cooperation and the appointment of the Simon Commission, '
+        'showing how an emergency statute created the politics that undid it.')
+    return ('The shortest route from a statute to a movement', svg,
+            'Rowlatt is the clearest case in the chapter of a law creating its own opposition. '
+            'The Act survived, the argument for it did not.')
+
+
+def ch01_quit():
+    svg, _ = F.cascade([
+        ('Mar 1942', 'Cripps arrives',
+         'Dominion status after the war and a right for provinces to stay out; the Congress '
+         'calls it a post-dated cheque, the League calls it a trap.', 'amber'),
+        ('8 Aug 1942', 'Quit India',
+         'The Congress demands immediate withdrawal; the leadership is jailed within a day '
+         'and the movement runs without them.', 'crimson'),
+        ('1943 to 1945', 'The war ends, the Raj cannot hold',
+         'The Bengal famine, the INA trials and the mutinies of 1946 convince London that '
+         'the Indian army can no longer be relied on.', 'indigo'),
+        ('Mar 1946', 'The Cabinet Mission',
+         'Three ministers arrive with a plan for a three tier union; the League accepts and '
+         'then rejects, and the plan collapses into Direct Action.', 'indigo'),
+        ('3 Jun 1947', 'The transfer of power',
+         'Two dominions, a boundary commission, and a Constituent Assembly that becomes '
+         'sovereign.', 'green'),
+    ], 'From a mission that failed to a dominion in five years',
+        'A five stage chain from the Cripps mission of 1942 through Quit India, the end of the '
+        'war and the Cabinet Mission to the transfer of power in 1947, with the reason for '
+        'each shift on the arrow.')
+    return ('1942 to 1947: five stages, each one narrower than the last', svg,
+            'The British did not concede in 1947 because the argument was won. They conceded '
+            'because the instrument of coercion had stopped working.')
+
+
+FIGS.update({'ch01-1857': ch01_1857, 'ch01-congress': ch01_congress,
+             'ch01-rowlatt': ch01_rowlatt, 'ch01-quit': ch01_quit})
+
+
+def ch01_lifespan():
+    """How long each settlement lasted before the next Act replaced it."""
+    svg, _ = F.bars(
+        'How long each settlement lasted', 'years on the statute book before the next Act',
+        [('Regulating Act 1773', 8, 'crimson'), ('Pitt\u2019s Act 1784', 9, 'crimson'),
+         ('Charter Act 1793', 20, 'amber'),
+         ('Councils Act 1861', 31, 'indigo'), ('Act of 1919', 16, 'indigo'),
+         ('Act of 1935', 12, 'green'), ('Independence Act 1947', 3, 'green')],
+        'years on the statute book before replacement, seven of the fourteen instruments',
+        'A bar chart of seven colonial statutes showing the years each remained in force '
+        'before the next Act replaced it: 1773 eight years, 1784 nine, 1793 twenty, 1861 '
+        'thirty one, 1919 sixteen, 1935 twelve and 1947 three.',
+        note='Two facts fall out of the shape. The settlements of the reforming era lasted '
+             'about twenty years each, which is one charter renewal, so the Company legislated '
+             'in rhythm with its own monopoly. And the last settlement lasted three years, '
+             'because it was overtaken by a question it had not been written to answer.')
+    return ('The rhythm of colonial legislation', svg,
+            'Twenty years is one charter renewal, and the chart shows it. The Acts of the '
+            'Company era were written to a commercial calendar, not a political one.')
+
+
+def ch01_peasant():
+    svg, _ = F.cascade([
+        ('1859', 'Indigo, Bengal',
+         'Ryots refuse to sow indigo on the best land at prices fixed by the planter; the '
+         'refusal is organised village by village.', 'amber'),
+        ('1860', 'The Commission, and the order',
+         'The Indigo Commission reports, and a notification of November 1860 declares that '
+         'no ryot can be compelled to grow indigo.', 'green'),
+        ('1873', 'Pabna, East Bengal',
+         'An agrarian league in Yusufshahi pargana answers illegal rent enhancement with a '
+         'rent strike and a litigation fund.', 'indigo'),
+        ('1875', 'The Deccan',
+         'At Supa in Poona district the bonds and account books of the moneylender are burnt, '
+         'and the Commission that follows reports on debt.', 'crimson'),
+        ('1879 and 1885', 'Two statutes',
+         'The Deccan Agriculturists\u2019 Relief Act 1879 restricts imprisonment for debt, '
+         'and the Bengal Tenancy Act 1885 strengthens occupancy rights.', 'green'),
+    ], 'Three village disputes, two statutes, and a habit of asking',
+        'A five stage chain from the indigo refusal of 1859 through the Commission of 1860, '
+        'the Pabna rent strike of 1873 and the Deccan riots of 1875 to the Deccan '
+        'Agriculturists\u2019 Relief Act of 1879 and the Bengal Tenancy Act of 1885.')
+    return ('The pressure that never reached Westminster', svg,
+            'None of these movements asked for a constitution. Each asked for one clause, and '
+            'each got it, which is why the Crown had to legislate for a countryside it never '
+            'consulted.')
+
+
+def ch01_movement():
+    svg, _ = F.timeline([
+        (1805, 'Regulation XII imposes a pilgrim tax at Puri; the Company collects at the '
+               'temple gate', 'crimson'),
+        (1840, 'Act X of 1840 abolishes the pilgrim tax at Puri, Gaya and Allahabad; '
+               'collection stops on 3 May', 'green'),
+        (1855, 'Santhal hool against zamindars and moneylenders in the Rajmahal hills',
+         'crimson'),
+        (1859, 'Indigo refusal in Bengal; the Indigo Commission follows in 1860', 'amber'),
+        (1875, 'Deccan riots at Supa; the Relief Act follows in 1879', 'amber'),
+        (1885, 'Bengal Tenancy Act answers the Pabna leagues of 1873', 'green'),
+        (1924, 'Vaikom satyagraha opens the roads around a Travancore temple; the '
+               'satyagraha ends in 1925', 'indigo'),
+        (1936, 'Temple Entry Proclamation in Travancore, 12 November', 'green'),
+    ], 'What the countryside and the temple gate asked for, 1805 to 1936',
+        'A vertical timeline of eight agitations and the measures that followed them, from '
+        'the pilgrim tax of 1805 and its abolition in 1840 through the Santhal, indigo and '
+        'Deccan risings to the Vaikom satyagraha of 1924 and the Temple Entry Proclamation '
+        'of 1936.',)
+    return ('Eight demands the statutes had to answer', svg,
+            'Read the dates in pairs: almost every measure arrives within five years of the '
+            'disturbance it answers, and never in the same year.')
+
+
+FIGS.update({'ch01-lifespan': ch01_lifespan, 'ch01-peasant': ch01_peasant,
+             'ch01-movement': ch01_movement})
+
+
+# ---------------------------------------------------------------- chapter 03
+# The Assembly: the record (3A), the charges (3B), the legacy (3C).
+def ch03_ladder():
+    svg, _ = F.ladder([
+        ('16 May 1946', 'The mandate', '389 seats: 296 elected indirectly, 93 nominated.',
+         'amber'),
+        ('Jul to Aug 1946', 'The election', 'Congress 208, League 73, others 15.',
+         'indigo'),
+        ('9 Dec 1946', 'The sitting', '207 present at 11 a.m.; the League stays away.',
+         'crimson'),
+        ('29 Aug 1947', 'The Draft', 'Seven members; published for comment in Feb 1948.',
+         'gold'),
+        ('26 Nov 1949', 'The text', 'Adopted, signed by 284; in force 26 January 1950.',
+         'green'),
+    ], 'From a British paragraph to an Indian constitution',
+        'Five rungs climb from the Cabinet Mission of 16 May 1946 through the indirect election '
+        'of July 1946, the first sitting of 9 December 1946 and the Drafting Committee of 29 '
+        'August 1947 to the adoption of 26 November 1949 and commencement on 26 January 1950; '
+        'each rung is one legal step and no step is a general election.',
+        note='Read the rungs as a chain of authority, not a timetable. The body that began as '
+             'a nominated and indirectly elected house ended by conferring adult suffrage on '
+             'the country, which is the answer to the first charge.')
+    return ('How the Assembly came to exist, and what it left behind',
+            svg,
+            'The last rung is the answer to the first charge. A body chosen by one adult in six '
+            'wrote Article 326, which gave the vote to every adult.')
+
+
+def ch03_seats():
+    svg, _ = F.bars('The seat arithmetic, 1946 to 1949', 'seats', [
+        ('Allotted in 1946', 389, 'indigo'),
+        ('British India', 296, 'amber'),
+        ('Princely states', 93, 'gold'),
+        ('After Partition', 299, 'green'),
+        ('From the provinces', 229, 'indigo'),
+        ('From the states', 70, 'crimson'),
+    ], 'the 93 princely seats were never filled; Partition removed 90 members',
+        'Six bars share one baseline: the plan allotted 389 seats, British India was to send '
+        '296 and the princes 93, and the Assembly that adopted the text had 299 members, 229 '
+        'from the provinces and 70 from the states.',
+        note='The two falls are different in kind. The 93 princely seats were never filled, '
+             'because the states stayed out; the drop from 389 to 299 is Partition, which '
+             'removed the members from the areas that became Pakistan. A candidate who says '
+             '"the Assembly had 389 members" is describing a house that never met.')
+    return ('The Assembly shrank by ninety members before it wrote anything',
+            svg,
+            '389 planned, 296 elected, 93 nominated and never filled, 299 after Partition. '
+            'The House that adopted the Constitution is not the House that was elected in 1946.')
+
+
+def ch03_parties():
+    svg, _ = F.bars('The elected half, July and August 1946', 'seats of 296', [
+        ('Congress', 208, 'green'),
+        ('Muslim League', 73, 'crimson'),
+        ('Independents and small parties', 15, 'gold'),
+    ], 'the League won 73 and then boycotted the Assembly',
+        'Three bars for the 296 elected seats: the Congress held 208, the Muslim League 73 '
+        'and independents and small parties 15, so the majority party held seventy per cent '
+        'of the elected half and the League held a quarter.',
+        note='This is the arithmetic behind two of the six charges. Charge two says one party '
+             'meant no debate, and charge five says the largest minority was outside the room. '
+             'Both are true of these numbers. What the numbers cannot show is that the Congress '
+             'majority defeated its own members on due process, on language and on God, which '
+             'is why 3B keeps the table of defeated amendments.')
+    return ('Seventy per cent of the elected half, and a quarter of it absent',
+            svg,
+            'Congress 208, League 73, others 15. The majority could not lose a vote, and it '
+            'lost arguments anyway.')
+
+
+def ch03_chain():
+    svg, _ = F.flow([
+        ('About 41 million voters, 1946', 'amber'),
+        ('Provincial legislators', 'indigo'),
+        ('Constituent Assembly, 296 elected', 'green'),
+    ], 'Two filters between the people and the Assembly',
+        'An arrow runs from about forty one million provincial voters to the provincial '
+        'legislative assemblies and from them to the 296 elected members of the Constituent '
+        'Assembly, with a note that the 93 princely state seats were nominated rather than '
+        'elected.',
+        note='The textbooks usually describe the second filter, the indirect election, and stop '
+             'there. The first filter is the one that did the work: the franchise of 1935 was '
+             'about one sixth of adults, so the provincial legislator himself answered to a '
+             'fraction of the population. Two restricted links, not one, and the communal roll '
+             'made the second link communal as well. Article 325 is the answer to both, written '
+             'by the body that was elected that way.')
+    return ('Who chose whom, in 1946',
+            svg,
+            'A voter chose a provincial legislator, and the legislator chose a member of the '
+            'Assembly. The Assembly was twice removed from the people, and communally chosen '
+            'at the second step.')
+
+
+def ch03_room():
+    """207 dots: the room on the first day, with the nine women marked."""
+    cols, rows = 23, 9
+    x0, y0, dx, dy, r = 62, 108, 37, 26, 6.4
+    body = []
+    n = 0
+    for row in range(rows):
+        for col in range(cols):
+            if n >= 207:
+                break
+            x = x0 + col * dx
+            y = y0 + row * dy
+            woman = n < 9
+            body.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}" '
+                        f'fill="{F.C["crimson"] if woman else F.C["indigo"]}" '
+                        f'stroke="{F.PAPER}" stroke-width="1.2"/>')
+            n += 1
+    yb = y0 + rows * dy + 18
+    body.append(F.line(62, yb, 190, yb, F.C['crimson'], 1.6, arrow=True))
+    body.append(F.text(200, yb + 4, 'nine women, positions not recorded', 11.6,
+                       F.C['crimson'], True))
+    body.append(F.text(62, yb + 30, 'Each dot is one member present at 11 a.m. on '
+                       '9 December 1946. 207 dots: 198 men, 9 women.', 11.6, F.MUTE))
+    return ('The room on the first day: 207 members, nine of them women',
+            F.frame(yb + 52, '\n'.join(body),
+                    'The room on 9 December 1946, at eleven in the morning',
+                    'A grid of 207 dots, one for each member present at the first sitting, '
+                    'with nine dots marked in crimson for the nine women; the League benches '
+                    'were empty.',
+                    note='This is the only composition figure the record can carry honestly. '
+                         'The count of 207 and the count of 9 are both sourced; the proportion '
+                         'of lawyers, landlords and teachers is not, and no such figure is '
+                         'drawn here. Where a figure would need an estimate, the chapter states '
+                         'the counts it can defend instead.'),
+            'Every dot is a member who signed the attendance register on 9 December 1946. '
+            'Nine of the 207 were women, and fifteen women served in the Assembly in all.')
+
+
+def ch03_committees():
+    svg, _ = F.tree(('The Assembly', 'indigo'), [
+        ('Nehru · three committees', ['Union Powers', 'Union Constitution',
+                                      'States, negotiating with the princes'], 'green'),
+        ('Patel · two', ['Provincial Constitution',
+                         'Advisory: rights, minorities, tribal areas'], 'amber'),
+        ('Prasad · two', ['Steering', 'Rules of Procedure'], 'gold'),
+        ('Ambedkar · one', ['Drafting, seven members from 29 August 1947'], 'crimson'),
+    ], 'Eight committees, four chairmen, one Drafting Committee',
+        'A root box for the Assembly branches into four chairmen, Nehru with three committees, '
+        'Patel with two, Prasad with two and Ambedkar with the Drafting Committee, and each '
+        'branch lists the committees under it.',
+        note='The concentration is the point. Three of the four chairmen were the men who '
+             'would have formed a government in any case, and the fourth was the lawyer who '
+             'had drafted the constitutional case for the depressed classes. The Assembly did '
+             'not distribute work by seniority; it distributed it by who could carry a '
+             'majority. The rights and the federation came from the two men with the largest '
+             'political followings, which is what a working constitution needs.')
+    return ('Who chaired what, and why it mattered',
+            svg,
+            'Nehru took the federation, Patel the rights and the provinces, Prasad the '
+            'procedure, Ambedkar the Draft. The Drafting Committee had seven members and lost '
+            'two of them to resignation and death.')
+
+
+def ch03_sessions():
+    svg, _ = F.timeline([
+        (1946, '9 December: first sitting, 207 present', 'crimson'),
+        (1947, '22 January: the Objectives Resolution adopted', 'green'),
+        (1947, '29 August: the Drafting Committee is appointed', 'gold'),
+        (1948, 'February: the draft is published for comment', 'indigo'),
+        (1948, '15 November: second reading begins', 'amber'),
+        (1949, '17 October: second reading ends, 114 days on the Draft', 'gold'),
+        (1949, '26 November: adopted, and signed by 284', 'green'),
+        (1950, '24 January: last sitting. 26 January: in force', 'crimson'),
+    ], 'Eleven sessions, 165 days, and the dates that carry them',
+        'A vertical spine of nine dated beats from the first sitting on 9 December 1946 through '
+        'the Objectives Resolution, the Drafting Committee, the published draft and the second '
+        'reading to the adoption of 26 November 1949 and the last sitting of 24 January 1950.',
+        note='Eleven sessions are compressed here into the nine beats that change something. '
+             'The number to remember from the spine is 114: that is how many of the 165 sitting '
+             'days went on the Draft, clause by clause. The Assembly spent more than a year '
+             'deciding what it was for before it began deciding what it would say, which is the '
+             'answer to the charge of haste.')
+    return ('Eleven sessions, and the beat that matters',
+            svg,
+            'The Spine runs 1946 to 1950. One hundred and fourteen of the 165 sitting days went '
+            'on the Draft, and most of them were spent in the second reading.')
+
+
+def ch03_drafting():
+    svg, _ = F.flow([
+        ('Drafting Committee, 29 Aug 1947', 'gold'),
+        ('Draft published, Feb 1948', 'indigo'),
+        ('First reading, Nov 1948', 'amber'),
+        ('Second reading, 114 days', 'crimson'),
+        ('Third reading, 14 to 26 Nov 1949', 'green'),
+    ], 'How a clause became text',
+        'Five boxes run left to right from the appointment of the Drafting Committee on 29 '
+        'August 1947 through the published draft of February 1948 and the first reading of '
+        'November 1948 to the clause by clause second reading and the third reading of '
+        'November 1949.',
+        note='The first reading allowed general discussion and no amendments; the second '
+             'reading is where the Assembly actually legislated, article by article, for 114 '
+             'days; the third reading allowed only amendments that followed from what had '
+             'already been decided. A member who wanted to change the text had one window, and '
+             'the window was open for eleven months.')
+    return ('The five stages every article passed through',
+            svg,
+            'A draft published in February 1948, eleven months of clause by clause debate, and '
+            'three weeks of third reading. That is what the 165 days bought.')
+
+
+def ch03_absent():
+    svg, _ = F.delta(
+        ('If the League had sat', [
+            ('separate electorates kept', 'crimson'),
+            ('communal rolls in the text', 'crimson'),
+            ('the Union put to a bargain', 'gold'),
+        ]),
+        ('What the text actually says', [
+            ('Article 325: one general roll', 'green'),
+            ('reserved seats, not separate', 'green'),
+            ('Articles 25 to 30 protect', 'green'),
+        ]),
+        ('Article 325', 1949, 'green'),
+        title='What the empty benches foreclosed, and what the text says instead',
+        aria='A before and after panel: on the left, what the League presence would have required, '
+        'separate electorates and communal rolls; on the right, what the text says, one general '
+        'electoral roll, reserved seats and the minority protections of Articles 25 to 30.',
+        note='The absence is a fact and the consequence runs against the intuition. The League '
+             'had made separate electorates its condition, and a House containing the League '
+             'could not have written Article 325. It does not follow that the exclusion was '
+             'acceptable; it follows that the text is less communal than the politics that '
+             'produced it, and that its authority among those who lost the partition argument '
+             'was never settled by the text itself.')
+    return ('What the empty benches changed',
+            svg,
+            'Separate electorates were the League position and its price. Without the League, '
+            'the Assembly wrote one general roll, and the Constitution became less communal and '
+            'less legitimate in the same move.')
+
+
+def ch03_charges():
+    """Six charges in one board: the charge, the evidence it needs, the verdict."""
+    rows = [
+        ('1 · Not elected', 'franchise, method, turnout', 'TRUE', 'crimson'),
+        ('2 · One party, no debate', 'defeated amendments', 'HALF', 'gold'),
+        ('3 · A lawyers\' document', 'the social articles', 'FALSE', 'green'),
+        ('4 · Fast, and copied', 'sittings, and what was borrowed', 'HALF', 'gold'),
+        ('5 · The League absent', 'the electoral clauses', 'TRUE, AND IT CUTS BOTH WAYS',
+         'amber'),
+        ('6 · No social revolution', 'Articles 17, 23, 24, 39', 'HALF', 'gold'),
+    ]
+    top, row = 84, 44
+    h = top + row * len(rows) + 44
+    body = [F.text(62, top - 8, 'THE CHARGE', 11, F.MUTE, True),
+            F.text(420, top - 8, 'THE EVIDENCE IT NEEDS', 11, F.MUTE, True),
+            F.text(700, top - 8, 'VERDICT', 11, F.MUTE, True)]
+    for i, (charge, evidence, verdict, tone) in enumerate(rows):
+        y = top + i * row
+        body.append(F.line(58, y + 30, F.W - 40, y + 30, F.RULE, 1.0))
+        body.append(F.text(62, y + 20, charge, 12.4, F.INK, True))
+        body.append(F.text(420, y + 20, evidence, 11.6, F.MUTE))
+        body.append(F.text(700, y + 20, verdict, 11.4, F.C[tone], True))
+    body.append(F.line(58, h - 44, 210, h - 44, F.MUTE, 1.4, arrow=True))
+    body.append(F.text(220, h - 40, 'a verdict is a sentence, not an adjective', 11.2, F.MUTE))
+    svg = F.frame(h, '\n'.join(body), 'Six charges, the evidence each one needs, and the verdict',
+                  'A six row board lists each charge against the Constituent Assembly with the '
+                  'record that would settle it and the verdict this chapter defends: two true, '
+                  'three half true, one false of the text.',
+                  note='The board is the whole of 3B on one page. Read the third column down: '
+                       'the charge that survives completely is the first, the charge that fails '
+                       'completely is the third, and the rest are half true in the way that '
+                       'makes an answer interesting rather than in the way that makes it safe.')
+    return ('Six charges on one board',
+            svg.replace('<svg ', '<svg data-kind="plate" ', 1),
+            'Not elected is true; lawyers is false of the content; the other four are half true, '
+            'and the halves that are true are the ones the chapter concedes first.')
+
+
+def ch03_defeated():
+    svg, _ = F.bars('The minority on each defeat', 'votes in favour', [
+        ('"In the name of God", 17 Oct 1949', 41, 'crimson'),
+        ('"Hindustani", 14 Sep 1949', 14, 'amber'),
+        ('"and Urdu", 14 Sep 1949', 12, 'gold'),
+        ('New Article 301B, 14 Sep 1949', 6, 'indigo'),
+    ], 'every other member voted against; each amendment was negatived',
+        'Four bars give the number of votes cast in favour of each defeated amendment: 41 for '
+        'the phrase in the name of God, 14 for Hindustani, 12 for and Urdu and 6 for the '
+        'proposed Article 301B, with the rest of the House against each one.',
+        note='The bars measure the size of a minority, and that is the point. These are not '
+             'unanimous refusals; they are divisions in which a substantial group of members '
+             'took a position and lost. The God amendment was defeated 68 to 41, which is the '
+             'only one of the four with a full division recorded. Eleven amendments were moved '
+             'and defeated in this Assembly, and not one of the twenty four books on the shelf '
+             'mentions any of them.')
+    return ('How large the losing side was',
+            svg,
+            'Forty one members voted for God in the Preamble and 68 against. The Assembly was '
+            'not of one mind, and the divisions are in the Debates.')
+
+
+def ch03_social():
+    svg, _ = F.cascade([
+        ('Article 17', 'Untouchability abolished',
+         'Practice in any form is an offence. The clause puts the State on the side of the '
+         'person excluded, against the social order that excluded him.', 'crimson'),
+        ('Article 15(2)', 'The well, the tank, the shop',
+         'No citizen may be denied shops, restaurants, hotels, wells, tanks, roads or public '
+         'resorts. The three places where exclusion was enforced are named.', 'amber'),
+        ('Articles 23 and 24', 'Labour, and the child',
+         'Forced labour is prohibited and no child under fourteen may work in a factory, a '
+         'mine or hazardous employment. These clauses reach the household.', 'indigo'),
+        ('Articles 38, 39, 46', 'The duty to redistribute',
+         'The State shall distribute material resources to subserve the common good, prevent '
+         'concentration of wealth, and promote the interests of the Scheduled Castes and '
+         'Tribes.', 'green'),
+    ], 'The social clauses, in the order the Assembly wrote them',
+        'Four staged cards run left to right: Article 17 abolishes untouchability, Article '
+        '15(2) opens public places, Articles 23 and 24 prohibit forced and child labour, and '
+        'Articles 38, 39 and 46 impose a duty on the State to redistribute.',
+        note='Each card is a clause that costs the majority something. None of them protects a '
+             'client, and none of them could have been drafted in the interest of the men who '
+             'voted for it. That is the answer to charge three, and it is why the chapter says '
+             'the Assembly was elite in authorship and the opposite in purpose.')
+    return ('Four clauses a lawyers\' document would not have written',
+            svg,
+            'Untouchability, the well and the tank, the child in the factory, and the duty to '
+            'redistribute: four places where the text turns against the class that wrote it.')
+
+
+def ch03_legacy():
+    svg, _ = F.timeline([
+        (1951, 'First Amendment: 31A, 31B and the Ninth Schedule save land reform', 'green'),
+        (1976, '42nd Amendment: the two words enter the Preamble; duties added', 'crimson'),
+        (1978, '44th Amendment: property leaves Part III for Article 300A',
+         'gold'),
+        (1992, '73rd and 74th Amendments: panchayats, after forty two years', 'indigo'),
+        (2017, 'Puttaswamy: privacy is read into Article 21',
+         'amber'),
+        (2024, 'Balram Singh: the Preamble keeps the two words', 'green'),
+    ], 'The Assembly\'s unfinished sentences, completed and abandoned',
+        'A vertical spine of six later instruments from the First Amendment of 1951 through the '
+        '42nd Amendment of 1976, the 44th of 1978, the panchayat amendments of 1992 and '
+        'Puttaswamy in 2017 to the judgment of 2024 upholding the Preamble.',
+        note='Five of the six are completions: land reform, the two words, the panchayats, '
+             'privacy, and the Preamble. One is an abandonment: the property right the Assembly '
+             'wrote was removed in 1978. A constitution that can be completed and abandoned by '
+             'later generations is a document with a purpose, which is the chapter\'s answer to '
+             'the charge that it produced nothing.')
+    return ('What later generations did with it',
+            svg,
+            'Five completions and one abandonment. The document was not finished in 1949, and '
+            'the later amendments are the proof of what it was for.')
+
+
+FIGS.update({'ch03-ladder': ch03_ladder, 'ch03-seats': ch03_seats,
+             'ch03-parties': ch03_parties, 'ch03-chain': ch03_chain,
+             'ch03-room': ch03_room, 'ch03-committees': ch03_committees,
+             'ch03-sessions': ch03_sessions, 'ch03-drafting': ch03_drafting,
+             'ch03-absent': ch03_absent, 'ch03-charges': ch03_charges,
+             'ch03-defeated': ch03_defeated, 'ch03-social': ch03_social,
+             'ch03-legacy': ch03_legacy})
+
+
+# ---------------------------------------------------------------- chapter 04
+# The Preamble: five jobs, the text, the sources, the six words, the four
+# promises, the doctrine, the one amendment, and the public calendar.
+def ch04_jobs():
+    svg, _ = F.flow([
+        ('We, the People', 'indigo'),
+        ('Six words', 'amber'),
+        ('Four promises', 'green'),
+        ('One date', 'gold'),
+        ('A rule of reading', 'crimson'),
+    ], 'Five jobs of eleven lines',
+        'Five boxes run left to right: the Preamble names the people as author, describes the '
+        'state in six words, states four objectives, fixes the date of adoption, and guides the '
+        'interpretation of the rest of the text.',
+        note='Each box is a separate function, and each has its own law. The first three are '
+             'read by courts, the fourth is read by historians, and the fifth is the one the '
+             'basic structure doctrine was built on.')
+    return ('What the Preamble does, in five moves',
+            svg,
+            'Authority, description, purpose, date, interpretation. Every question on the '
+            'Preamble is a question about one of the five.')
+
+
+def ch04_text():
+    """The Preamble annotated: each clause beside the job it performs."""
+    rows = [
+        ('WE, THE PEOPLE OF INDIA', 'the author, and the source of authority', 'indigo'),
+        ('having solemnly resolved to constitute India into a SOVEREIGN SOCIALIST SECULAR '
+         'DEMOCRATIC REPUBLIC', 'the description of the state', 'amber'),
+        ('to secure to all its citizens JUSTICE, LIBERTY, EQUALITY, FRATERNITY',
+         'the four objectives, each with its own list', 'green'),
+        ('IN OUR CONSTITUENT ASSEMBLY this twenty-sixth day of November, 1949',
+         'the body, and the date of adoption', 'gold'),
+        ('do HEREBY ADOPT, ENACT AND GIVE TO OURSELVES THIS CONSTITUTION',
+         'the act, and the sovereignty inside it', 'crimson'),
+    ]
+    top, gap = 86, 74
+    h = top + gap * len(rows) + 30
+    body = [F.text(54, top - 14, 'THE TEXT', 11, F.MUTE, True),
+            F.text(560, top - 14, 'WHAT IT DOES', 11, F.MUTE, True)]
+    for i, (clause, job, tone) in enumerate(rows):
+        y = top + i * gap
+        body.append(F.line(50, y + 46, F.W - 40, y + 46, F.RULE, 1.0))
+        pp, _ = F.para(54, y + 18, clause, 12.0, 470, F.INK, bold=True)
+        body.append(pp)
+        pq, _ = F.para(560, y + 18, job, 11.4, 340, F.C[tone])
+        body.append(pq)
+    body.append(F.line(50, h - 26, 190, h - 26, F.MUTE, 1.4, arrow=True))
+    body.append(F.text(200, h - 22, 'read down the right column: each line has a job',
+                       11.2, F.MUTE))
+    svg = F.frame(h, '\n'.join(body), 'The Preamble, clause by clause',
+                  'The Preamble is set in five blocks on the left, and each block is matched on '
+                  'the right with the function it performs: naming the author, describing the '
+                  'state, stating objectives, dating the document and enacting it.',
+                  note='The left column is the text as amended in 1976. The right column is the '
+                       'reading a court gives it. The prose of the Preamble is deliberately one '
+                       'sentence: the people resolve, and then secure, and then enact.')
+    return ('Eleven lines, five jobs',
+            svg.replace('<svg ', '<svg data-kind="plate" ', 1),
+            'One sentence, five functions. The republic is the means; the four promises are the '
+            'end.')
+
+
+def ch04_origins():
+    svg, _ = F.tree(('The Preamble', 'indigo'), [
+        ('India, 1946 to 1947', ['the Objectives Resolution', 'give to ourselves'], 'amber'),
+        ('United States, 1787', ['We, the People'], 'indigo'),
+        ('France, 1789', ['liberty, equality, fraternity'], 'crimson'),
+        ('Russia, 1917', ['justice, social and economic'], 'gold'),
+        ('Ireland, 1937', ['directive principles, Part IV'], 'green'),
+    ], 'One sentence assembled from five traditions',
+        'A root box for the Preamble branches into five sources, India with the Objectives '
+        'Resolution, the United States with We the People, France with liberty and equality, '
+        'Russia with the threefold justice, and Ireland with the directive principles.',
+        note='The Indian contribution is the structure: a resolution moved in December 1946 and '
+             'adopted in January 1947, compressed into one legal sentence. The borrowed parts are '
+             'phrases and a doctrine, not a plan. That is why the Preamble reads as one voice.')
+    return ('Where every phrase came from',
+            svg,
+            'The Objectives Resolution supplies the plan, America the author, France the three '
+            'slogans, Russia the order of justice, Ireland the delivery mechanism.')
+
+
+def ch04_six():
+    """Six words of the identity: what each means, and what it does not."""
+    rows = [
+        ('Sovereign', 'no external authority; can cede territory by amendment',
+         'not a licence to ignore treaties', 'indigo'),
+        ('Socialist', 'a welfare state; removal of exploitation',
+         'not nationalisation or a command economy', 'crimson'),
+        ('Secular', 'equal respect; the state has no religion',
+         'not a wall between state and religion', 'green'),
+        ('Democratic', 'adult suffrage, and social and economic democracy',
+         'not elections alone', 'amber'),
+        ('Republic', 'an elected head of state, for a fixed term',
+         'not a hereditary crown', 'gold'),
+        ('Integrity', 'not being dismembered', 'not a freeze on state boundaries', 'indigo'),
+    ]
+    top, row = 86, 52
+    h = top + row * len(rows) + 40
+    body = [F.text(54, top - 14, 'THE WORD', 11, F.MUTE, True),
+            F.text(300, top - 14, 'WHAT IT MEANS', 11, F.MUTE, True),
+            F.text(690, top - 14, 'WHAT IT DOES NOT MEAN', 11, F.MUTE, True)]
+    for i, (word, means, nots, tone) in enumerate(rows):
+        y = top + i * row
+        body.append(F.line(50, y + 38, F.W - 40, y + 38, F.RULE, 1.0))
+        body.append(F.text(54, y + 24, word, 13.0, F.C[tone], True))
+        pp, _ = F.para(300, y + 14, means, 11.4, 380, F.INK)
+        body.append(pp)
+        pq, _ = F.para(690, y + 14, nots, 11.4, 250, F.MUTE)
+        body.append(pq)
+    body.append(F.line(50, h - 24, 180, h - 24, F.MUTE, 1.4, arrow=True))
+    body.append(F.text(190, h - 20, 'every word is a promise with a boundary', 11.2, F.MUTE))
+    svg = F.frame(h, '\n'.join(body), 'The six words, and the boundary of each',
+                  'A six row board gives each word in the description of the state, what it '
+                  'means, and the reading it does not support, from sovereign to integrity.',
+                  note='The third column is the examinable one. "Socialist" is a welfare state and '
+                       'not nationalisation, "secular" is equal respect and not separation, and '
+                       '"integrity" constrains the purpose of redrawing boundaries and does not '
+                       'freeze them.')
+    return ('Six words, six boundaries',
+            svg.replace('<svg ', '<svg data-kind="plate" ', 1),
+            'Each word carries a meaning and a limit. The limits are what the courts have '
+            'actually decided.')
+
+
+def ch04_promises():
+    svg, _ = F.cascade([
+        ('1', 'Justice', 'Free and equal access to courts, and to the conditions of a decent '
+         'life. Article 32 is the machinery, and Ambedkar called it the heart of the '
+         'Constitution.', 'indigo'),
+        ('2', 'Liberty', 'Thought, expression, belief, faith and worship. Five objects, in that '
+         'order, protected by Articles 19 and 25 and bounded by reasonable restriction.',
+         'amber'),
+        ('3', 'Equality', 'Of status and of opportunity. The words are those of Articles 15 and '
+         '16, which is why special provision for backward classes does not contradict it.',
+         'green'),
+        ('4', 'Fraternity', 'Dignity of the individual first, unity and integrity of the Nation '
+         'second. The order is the argument, and it is the clause dignity is read from.',
+         'crimson'),
+    ], 'Four promises, in the order that makes them work',
+        'Four staged cards run left to right: justice, which makes liberty usable; liberty, '
+        'which makes equality meaningful; equality, which produces fraternity; and fraternity, '
+        'which assures dignity before unity.',
+        note='Read as a list, the four are recited. Read as a chain, they explain why Part III and '
+             'Part IV are not rivals: the rights are the machinery of the first three promises, '
+             'and the directives are the machinery of the fourth.')
+    return ('Why justice comes before liberty',
+            svg,
+            'Each promise makes the next possible. Fraternity is the outcome, and dignity is '
+            'named before unity inside it.')
+
+
+def ch04_doctrine():
+    svg, _ = F.ladder([
+        (1960, 'Berubari', 'not part of the Constitution; no power, no prohibition', 'crimson'),
+        (1973, 'Kesavananda', 'part of it; amendable within the basic structure', 'amber'),
+        (1980, 'Minerva Mills', 'rights and directives are complementary', 'gold'),
+        (1994, 'Bommai', 'secularism is basic structure, read from the Preamble', 'green'),
+        (1995, 'LIC of India', 'integral part; still not enforceable', 'indigo'),
+    ], 'From "not part of it" to "integral to it", in thirty five years',
+        'Five judgments climb a staircase: Berubari in 1960 held the Preamble outside the '
+        'Constitution, Kesavananda in 1973 brought it inside and made it amendable, Minerva Mills '
+        'in 1980 read rights and directives together, Bommai in 1994 found secularism in it, and '
+        'LIC in 1995 called it integral but not enforceable.',
+        note='The last step is the one candidates miss. Being part of the Constitution and being '
+             'enforceable are different questions.')
+    return ('The doctrine, in five cases',
+            svg,
+            'Berubari is overruled on status and still good on power. Both halves of the '
+            'sentence have to be written.')
+
+
+def ch04_amend():
+    svg, _ = F.cascade([
+        ('1973', 'The door opens', 'Kesavananda holds that the Preamble is part of the '
+         'Constitution and may be amended, provided the basic structure survives.', 'amber'),
+        ('1975', 'The Emergency', 'Ordinary political constraints are removed, and a '
+         'constitutional majority is available to the government of the day.', 'crimson'),
+        ('1976', 'The 42nd Amendment', 'Three changes: socialist, secular, and integrity. '
+         'The stated object is to spell out the high ideals behind the text.', 'indigo'),
+        ('2024', 'Upheld', 'Forty four years later the Supreme Court refuses to disturb the '
+         'words, and defines them: a welfare state, and equal respect.', 'green'),
+    ], 'How three words entered the Preamble, and why they stayed',
+        'Four staged cards run left to right: Kesavananda in 1973 opens the amending route, the '
+        'Emergency of 1975 removes the political constraint, the 42nd Amendment of 1976 inserts '
+        'the three words, and the judgment of November 2024 upholds them.',
+        note='The first card is the cause and the last is the consequence. Without Kesavananda '
+             'the amendment would have been incompetent; without the Emergency it would not have '
+             'been attempted; without the 2024 judgment the argument would still be open.')
+    return ('The one amendment, from cause to consequence',
+            svg,
+            'A court decision opened the door, an emergency pushed it, a Parliament walked '
+            'through, and a later court held the door open.')
+
+
+def ch04_75():
+    svg, _ = F.timeline([
+        (1946, '13 December: the Objectives Resolution is moved', 'amber'),
+        (1947, '22 January: the Resolution is adopted', 'indigo'),
+        (1949, '17 October: the Preamble is carried; 26 November: adopted', 'crimson'),
+        (1950, '26 January: the Constitution comes into force', 'green'),
+        (1976, '42nd Amendment: socialist, secular, integrity', 'gold'),
+        (1987, '58th Amendment: Article 394A, the Hindi text', 'indigo'),
+        (2015, 'Constitution Day instituted, on 26 November', 'amber'),
+        (2024, '25 November: the words are upheld; 26 November: 75 years', 'green'),
+    ], 'The Preamble\'s public life, 1946 to 2024',
+        'A vertical spine of eight beats: the Objectives Resolution of 1946 and 1947, the '
+        'Preamble carried in October 1949 and adopted in November, commencement in 1950, the '
+        '42nd Amendment of 1976, the Hindi text of 1987, Constitution Day in 2015 and the '
+        'judgment of 2024.',
+        note='The spine is the chapter in one line: a draft in 1946, a text in 1949, two words in '
+             '1976, a second authoritative language in 1987, and a civic ritual in 2015 that '
+             'finally made the adoption date the one the country marks.')
+    return ('Eighty years of the same eleven lines',
+            svg,
+            'Drafted in 1946, carried in 1949, amended in 1976, translated in 1987, celebrated '
+            'from 2015 and litigated until 2024.')
+
+
+FIGS.update({'ch04-jobs': ch04_jobs, 'ch04-text': ch04_text,
+             'ch04-origins': ch04_origins, 'ch04-six': ch04_six,
+             'ch04-promises': ch04_promises, 'ch04-doctrine': ch04_doctrine,
+             'ch04-amend': ch04_amend, 'ch04-75': ch04_75})
+
+
+# ---------------------------------------------------------------- the seat boards
+# The user's point: a chapter that is nothing but seat tables should be read as a
+# picture of a room. These three are the prototypes for a general "who sat where"
+# grammar, applied to 1919 and to 1935.
+def ch01b_seats1919():
+    svg, _ = F.seats([
+        ('nominated, official', 26, 'crimson'),
+        ('nominated, non-official', 15, 'slate'),
+        ('elected, general', 52, 'indigo'),
+        ('elected, Muslim', 30, 'green'),
+        ('elected, European', 9, 'amber'),
+        ('elected, landlords', 7, 'gold'),
+        ('elected, Indian commerce', 4, 'amber'),
+        ('elected, Sikh', 2, 'green'),
+    ], 'The Assembly of 1919, seat by seat',
+        'A grid of 145 seats in seating order, coloured in eight categories: twenty six '
+        'nominated officials in crimson, fifteen nominated non-officials in slate, and one '
+        'hundred and four elected seats in five communal colours; forty one nominated seats '
+        'sit beside one hundred and four elected ones, so the government could not be outvoted.',
+        note='This is the table of 1919 turned into the room it describes. The 41 seats at the '
+             'left are the government; the 104 after them are the country, and they are divided '
+             'by community rather than by party. Count the green: 30 Muslim out of 104 elected, '
+             'which is where the Lucknow Pact\'s one third went.',
+        footer='41 nominated (26 official) against 104 elected: an enlargement of the chamber '
+               'that could not change a majority.')
+    return ('A chamber that grew without changing hands',
+            svg,
+            'Every square is a seat. The government\'s 41 are on the left, and the country\'s '
+            '104 are split by community, which is the whole of the 1919 settlement.')
+
+
+def ch01b_seats1935():
+    svg, _ = F.seats([
+        ('provincial, British India', 250, 'indigo'),
+        ('princely states', 125, 'gold'),
+    ], 'The Federal Assembly of 1935: 375 seats, and 125 of them never arrived',
+        'A grid of 375 seats in two blocks, 250 for the provinces of British India and 125 '
+        'for the princely states; the 125 are the seats without which the chamber could not '
+        'meet, and the federation never came into being.',
+        note='The block on the right is the point of the figure. A chamber of 375 was created, '
+             'a third of its seats were reserved for rulers who never joined, and the Act\'s '
+             'central half therefore never operated. No Council of Ministers was appointed and '
+             'the Governor-General went on being advised by the executive council of 1919 '
+             'until 15 August 1947.',
+        footer='375 = 250 provincial + 125 princely. The Council of State was 260, of which '
+               '156 for British India and 104 for the states, and it was never convened.')
+    return ('The house that was built and never sat',
+            svg,
+            'One third of the Federal Assembly was reserved for princes who did not join. The '
+            'empty block is why the 1935 federation is a chapter, not an event.')
+
+
+def ch01b_demand1916():
+    svg, _ = F.demand([
+        ('Lucknow Pact, 1916', 'self-government for India as the declared goal',
+         'the preamble of 1919 declares responsible government a goal, with no date',
+         'PARTLY', 'gold'),
+        ('Lucknow Pact, 1916', 'the Secretary of State\'s salary to be paid from British funds',
+         'still charged on Indian revenues; the demand was refused',
+         'REFUSED', 'crimson'),
+        ('Lucknow Pact, 1916', 'a central legislature of about 150 seats, at least 75 Indians',
+         'a central legislature of 205: 145 Assembly and 60 Council of State, 125 Indian seats',
+         'GRANTED, AND ENLARGED', 'green'),
+        ('Lucknow Pact, 1916', 'one third of the Indian seats, about 25, reserved for Muslims',
+         '41 of 125 Indian seats are Muslim: 30 in the Assembly and 11 in the Council of State',
+         'GRANTED', 'green'),
+        ('Lucknow Pact, 1916', 'a five year term for the central legislature',
+         'the Assembly is three years, the Council of State five',
+         'SPLIT', 'amber'),
+    ], 'Five demands of 1916, and what the Act of 1919 did with each',
+        'Five rows give the Lucknow Pact demands in the left column, the statutory answer in '
+        'the right column, and a verdict for each: two granted, one granted and enlarged, one '
+        'split and one refused.',
+        note='This is the grammar the whole colonial chapter needs. A demand is made by named '
+             'people, the statute answers it, and the answer can be measured. The fourth row is '
+             'the one that changed Indian representation for ever: a joint demand in 1916 came '
+             'back in 1919 as communal seats in a statute, and every community thereafter could '
+             'count its seats and ask for the next instalment.')
+    return ('What was asked in 1916, and what was given in 1919',
+            svg,
+            'Two grants, one enlargement, one split and one refusal. Read the right-hand column '
+            'downward: the Act answered the arithmetic, not the argument.')
+
+
+FIGS.update({'ch01b-seats1919': ch01b_seats1919,
+             'ch01b-seats1935': ch01b_seats1935,
+             'ch01b-demand1916': ch01b_demand1916})
+
+
+# ---------------------------------------------------------------- chapter 02
+def ch02_ladder():
+    svg, _ = F.ladder([
+        (1946, 'The design', 'A Cabinet Mission paragraph allots 389 seats and invents the '
+                             'electoral college that will fill them', 'gold'),
+        (1946, 'The election', 'Provincial assemblies choose the members, one seat for every '
+                               'million people, by community', 'amber'),
+        (1946, 'The room', '207 members sit on 9 December; the League stays away, and the '
+                           'arithmetic begins to move', 'indigo'),
+        (1947, 'The drafting', 'Sovereignty arrives on 15 August; seven men are told to turn '
+                               'a resolution into clauses', 'green'),
+        (1949, 'The text', 'Three readings, 165 sitting days, and a document adopted on '
+                           '26 November', 'crimson'),
+    ], 'Five stages between a paragraph in a British plan and a written constitution',
+        'The figure runs from the Cabinet Mission design of 1946 to the adoption of the text in '
+        '1949, naming what each stage actually did rather than what it is usually called.',
+        note='Read the rungs as a chain of custody. The Mission writes the arithmetic, the '
+             'provincial assemblies write the membership, the membership writes the resolution, '
+             'the resolution becomes the draft, and the draft becomes the text. Every later '
+             'argument about the Assembly, whether it was representative, whether it was '
+             'hurried, whether it was free, is an argument about one of these five links.')
+    return ('Five stages, 1946 to 1949', svg,
+            'Design, election, room, drafting, text. The first two were decided by others; the '
+            'last three by the Assembly itself.')
+
+
+def ch02_seats():
+    svg, _ = F.seats([
+        ('Congress', 208, 'indigo'),
+        ('Muslim League', 73, 'green'),
+        ('Others and independents', 15, 'gold'),
+        ('Princely states, nominated', 93, 'amber'),
+    ], 'The Assembly of 1946, seat by seat: 389 planned, 296 elected, 93 nominated',
+        'The board draws all 389 seats in seating order: 208 Congress, 73 Muslim League, 15 '
+        'others and 93 nominees of the princely states, so that the size of the nominated block '
+        'can be seen rather than read.',
+        cols=44, footer='The 93 were never filled by election. They were the price of bringing '
+                        'the states in, and after Partition the board was redrawn at 299.')
+    return ('Who was entitled to sit, and who was sent', svg,
+            'Two thirds of the House was elected, indirectly and by community; one quarter was '
+            'nominated. The nominated block is the part textbooks forget.')
+
+
+def ch02_elect():
+    svg, _ = F.flow([
+        ('A voter on the 1935 roll, about one adult in six', 'gold'),
+        ('The provincial assembly, itself elected in 1946', 'amber'),
+        ('One seat per million, filled by the assembly members of that community', 'indigo'),
+        ('A seat in the Constituent Assembly', 'green'),
+    ], 'How a vote became a seat: the two filters of 1946',
+        'Four boxes run left to right from the restricted electorate of 1935 to a seat in the '
+        'Constituent Assembly, showing that the choice was made by provincial members and not by '
+        'the voters directly.',
+        note='This is the chain a question about indirect election is asking for. The voter did '
+             'not choose a constitution maker. The voter chose a provincial assembly, and the '
+             'provincial assembly chose the constitution maker, in a ratio of one seat per '
+             'million. Two filters, not one, and the second one was communal.')
+    return ('From the roll to the seat: two filters, not one', svg,
+            'The voter chose an assembly; the assembly chose the Constituent Assembly, by '
+            'community, at one seat per million.')
+
+
+def ch02_objectives():
+    svg, _ = F.stack([
+        ('Sovereignty', 'power from the people, not from the Crown or the Mission', 'indigo'),
+        ('Justice', 'social, economic and political, promised together', 'amber'),
+        ('Equality', 'of status, of opportunity, and before the law', 'green'),
+        ('Freedom', 'thought, expression, belief, faith, worship, vocation, association, action', 'gold'),
+        ('Safeguards', 'for minorities, backward classes and the tribal areas', 'crimson'),
+    ], 'The Objectives Resolution, clause by clause, 13 December 1946',
+        'Five stacked bands give the promises of the Objectives Resolution in order, from '
+        'sovereignty to safeguards, each with the words the Assembly actually used.',
+        note='Nehru moved this resolution on 13 December 1946 and the Assembly adopted it on 22 '
+             'January 1947. It is the ancestor of the Preamble, and the order of the bands is the '
+             'order of the argument: first who holds power, then what the power is for, and only '
+             'then who must be protected from it.')
+    return ('The promise before the machinery', svg,
+            'Sovereignty, justice, equality, freedom, safeguards. The Preamble of 1950 is this '
+            'list, polished and shortened.')
+
+
+def ch02_partition():
+    svg, _ = F.delta(
+        ('May 1946: the plan', [
+            ('389 seats in all', 'gold'),
+            ('296 elected from British India', 'indigo'),
+            ('93 nominated by the princely states', 'amber'),
+            ('Congress 208, League 73, others 15', 'green'),
+        ]),
+        ('January 1950: the House that signed', [
+            ('299 members after Partition', 'gold'),
+            ('229 from the provinces of the new Union', 'indigo'),
+            ('70 from the acceding states', 'amber'),
+            ('284 signed on 24 January 1950', 'crimson'),
+        ]),
+        ('Partition and the Act of 1947', '1947', 'crimson'),
+        'What Partition did to the arithmetic of the Assembly',
+        'Two panels stand either side of the year 1947: the plan of May 1946 with 389 seats on '
+        'the left, and the House of January 1950 with 299 members on the right.',
+        note='The left panel is what the Cabinet Mission designed; the right is what remained '
+             'when the Muslim League members left and the states acceded. The drop of ninety is '
+             'not a rounding error. It changed the House from one in which every community could '
+             'block, to one in which a single party could decide, and it is the fact behind the '
+             'charge that the Constitution was written by the winners of Partition.')
+    return ('The board was redrawn in 1947', svg,
+            '389 planned, 299 signed. The absent ninety are the reason the federal and minority '
+            'clauses read as they do.')
+
+
+def ch02_committees():
+    svg, _ = F.tree(('Constituent Assembly', 'indigo'), [
+        ('Union Constitution and Union Powers, Nehru', ['the frame and its list'], 'indigo'),
+        ('States, Nehru', [], 'amber'),
+        ('Provincial Constitution, Patel', [], 'amber'),
+        ('Fundamental Rights and Minorities, Patel', ['rights and safeguards'], 'green'),
+        ('Steering and Rules of Procedure, Rajendra Prasad', ['the order of business'], 'green'),
+        ('Drafting, Ambedkar', ['the text, clause by clause'], 'crimson'),
+    ], 'The eight committees that did the work before the House voted',
+        'A tree runs from the Assembly to its eight principal committees, each with its chairman '
+        'and the part of the Constitution it prepared.',
+        note='These eight are the ones a textbook calls major. The Assembly created a longer tail '
+             'of smaller committees, and the count of twenty two that circulates has no list '
+             'behind it. What matters for an answer is not the total but the division of labour: '
+             'Nehru took the structure, Patel took rights and the states, Prasad took procedure, '
+             'and Ambedkar took the text.')
+    return ('Eight committees, four chairmen, one text', svg,
+            'Nehru built the frame, Patel settled rights and accession, Prasad ran the House, '
+            'Ambedkar wrote the draft.')
+
+
+def ch02_draft():
+    svg, _ = F.flow([
+        ('B. N. Rau drafts; the seven member Committee is appointed, 29 August 1947', 'gold'),
+        ('The draft is published, February 1948', 'amber'),
+        ('The country comments, and the comments are printed for the House', 'green'),
+        ('The second reading begins, 15 November 1948', 'crimson'),
+    ], 'How the draft was made, and who was allowed to answer it',
+        'Five boxes trace the draft from the adviser to the published text and the public '
+        'comment that followed it, ending with the opening of the second reading.',
+        note='The order surprises candidates: the Committee was appointed in August 1947, before '
+             'the adviser had finished. Rau supplied a working draft, the Committee reworked it, '
+             'and the published draft of February 1948 was circulated for comment in a way that '
+             'no colonial bill had ever been. The comments came back into the House as printed '
+             'material, which is why the second reading took eleven months.')
+    return ('A draft, a committee, and a country asked to comment', svg,
+            'Rau wrote, the Committee reworked, the public replied, and the House sat for eleven '
+            'months on the reply.')
+
+
+def ch02_readings():
+    svg, _ = F.timeline([
+        ('4 Nov 1948', 'First reading: the House takes the draft as a whole and debates it '
+                       'without amending a clause', 'gold'),
+        ('15 Nov 1948', 'Second reading opens: clause by clause, amendment by amendment, '
+                        '114 sitting days', 'indigo'),
+        ('14 Nov 1949', 'Third reading opens; the text is adopted on 26 November 1949', 'green'),
+    ], 'Three readings, thirteen months, one text',
+        'A horizontal axis places the first, second and third readings of the draft between '
+        'November 1948 and November 1949, with the work each stage did.',
+        note='The three readings are the spine of every chronology question. The first is '
+             'general, the second is where every defeated amendment in chapter 3B was fought, and '
+             'the third allows only the correction of errors. The second reading lasted eleven '
+             'months because it was the only stage at which the text could still change.')
+    return ('The three readings', svg,
+            'General debate, clause by clause, and a final vote. The middle stage is where the '
+            'Constitution was actually decided.')
+
+
+def ch02_signing():
+    svg, _ = F.story([
+        ('26 November 1949', 'The Assembly adopts the Constitution, and the Preamble with it', 'indigo'),
+        ('24 January 1950', '284 of 299 members sign the English and the Hindi originals', 'amber'),
+        ('24 January 1950', 'The same sitting elects Rajendra Prasad the first President', 'green'),
+        ('26 January 1950', 'The Constitution comes into force, twenty years after Purna Swaraj', 'crimson'),
+    ], 'The last three months: adoption, signature, commencement',
+        'Four numbered panels run from adoption on 26 November 1949 to commencement on 26 '
+        'January 1950, separating the three acts that are often collapsed into one.',
+        note='Three different acts, three different dates, and a question that asks for one of '
+             'them will mark the others wrong. Adoption is 26 November 1949, signature is 24 '
+             'January 1950, and commencement is 26 January 1950, the anniversary of the Lahore '
+             'resolution of 1930.')
+    svg = svg.replace('<svg ', '<svg data-kind="plate" ', 1)
+    return ('Adopted, signed, commenced: three dates, not one', svg,
+            'The text was finished in November, signed in January, and began to govern two days '
+            'later. Only the middle date is the signature.')
+
+
+FIGS.update({'ch02-ladder': ch02_ladder, 'ch02-seats': ch02_seats,
+             'ch02-elect': ch02_elect, 'ch02-objectives': ch02_objectives,
+             'ch02-partition': ch02_partition, 'ch02-committees': ch02_committees,
+             'ch02-draft': ch02_draft, 'ch02-readings': ch02_readings,
+             'ch02-signing': ch02_signing})
+
+
+# ---------------------------------------------------------------- chapter 06
+def ch06_part2():
+    svg, _ = F.stack([
+        ('Article 5', 'domicile in India on 26 January 1950, plus birth, parentage or five years residence', 'indigo'),
+        ('Article 6', 'migration from Pakistan: automatic before 19 July 1948, registration after it', 'amber'),
+        ('Article 7', 'migration to Pakistan after 1 March 1947: citizenship lost, permit restores it', 'crimson'),
+        ('Article 8', 'persons of Indian origin abroad: registration at a mission', 'gold'),
+        ('Article 9', 'foreign citizenship acquired voluntarily: Indian citizenship ends', 'green'),
+        ('Article 10 and 11', 'continuance, acquisition and termination handed to Parliament', 'indigo'),
+    ], 'Part II in six bands: who was a citizen on 26 January 1950, and who decides afterwards',
+        'Six stacked bands run through Articles 5 to 11, giving each article the test it applied in '
+        '1950 and marking where the Constitution stops and Parliament begins.',
+        note='The order is the Constitution order and it tells a story. Article 5 settles the general '
+             'case, articles 6 to 8 settle the three cases that Partition created, article 9 forbids '
+             'dual citizenship, and articles 10 and 11 hand the future to Parliament. Read the last '
+             'band first if you are revising: everything since 1955 is a statute made under it.')
+    return ('Part II, article by article', svg,
+            'Four articles for 1950 and two for the future. The Constitution defines nobody; it only '
+            'says who was one at the start.')
+
+
+def ch06_modes():
+    svg, _ = F.flow([
+        ('Birth, section 3', 'indigo'),
+        ('Descent, section 4', 'amber'),
+        ('Registration, section 5', 'green'),
+        ('Naturalisation, section 6', 'gold'),
+        ('Incorporated territory, section 7', 'crimson'),
+    ], 'Five ways in: the Citizenship Act, sections 3 to 7',
+        'Five boxes name the five statutory routes to citizenship, in the order of the sections, '
+        'from birth to the incorporation of new territory.',
+        note='The sections run in the same order as the list, which is how the Act is remembered. '
+             'The first two are automatic and depend on where and to whom a person is born. The next '
+             'two are applied for. The last is not a route at all for an individual: it is the door '
+             'through which a whole territory walks in.')
+    return ('Five doors into citizenship', svg,
+            'Two automatic, two on application, one for territory. The order of the sections is the '
+            'order of the boxes.')
+
+
+def ch06_dates():
+    svg, _ = F.timeline([
+        ('26 Jan 1950', 'Part II comes into force and fixes citizenship at commencement only', 'indigo'),
+        ('1955', 'The Citizenship Act supplies the permanent law that Article 11 had promised', 'amber'),
+        ('1987 and 2003', 'Birth-based citizenship is narrowed twice, towards parentage', 'green'),
+        ('2015', 'The PIO scheme is merged into the OCI card', 'gold'),
+        ('2019 and 2024', 'The CAA is passed, and its rules are notified five years later', 'crimson'),
+    ], 'Five moments that changed Indian citizenship after the text was written',
+        'A vertical spine runs from 1950 to 2024, giving each amendment or statute and the single '
+        'change it made to the law of citizenship.',
+        note='The pattern is the point. The Constitution has not been amended on citizenship since '
+             '1950. Every change in this figure was made by statute under Article 11, which is why a '
+             'question that asks what the Constitution says about citizenship has a short answer and '
+             'a long footnote.')
+    return ('The statute did all the work', svg,
+            'Part II frozen, the Act amended five times. The dates to carry are 1955, 1987, 2003, '
+            '2015 and 2019.')
+
+
+def ch06_loss():
+    svg, _ = F.tree(('Losing Indian citizenship', 'crimson'), [
+        ('Renunciation, section 8', ['by declaration of an adult'], 'amber'),
+        ('Termination, section 9', ['automatic on taking another citizenship'], 'crimson'),
+        ('Deprivation, section 10', ['by order, for fraud, disloyalty or long absence'], 'indigo'),
+    ], 'Three ways out, and only one of them is voluntary',
+        'A tree divides the loss of citizenship into renunciation, termination and deprivation, '
+        'with the trigger for each written beside it.',
+        note='The three are tested by asking who decides. In renunciation the citizen decides. In '
+             'termination the foreign naturalisation decides, and the Indian state merely records it. '
+             'In deprivation the government decides, and the grounds are listed in the section. '
+             'Article 9 of the Constitution is the root of the second.')
+    return ('Renounce, terminate, be deprived', svg,
+            'One act of the citizen, one act of another state, one order of the Government of India.')
+
+
+def ch06_single():
+    svg, _ = F.delta(
+        ('India: one status', [
+            ('Citizen of India, and of nothing smaller', 'indigo'),
+            ('One set of fundamental rights everywhere', 'green'),
+            ('Residence rules only where Article 16(3) allows', 'amber'),
+        ]),
+        ('The United States: two statuses', [
+            ('Citizen of the United States', 'gold'),
+            ('Citizen of a state as well', 'crimson'),
+            ('State bills of rights can add to the federal one', 'indigo'),
+        ]),
+        ('The choice made in 1950', '1950', 'indigo'),
+        'Single citizenship, and what it rules out',
+        'Two panels compare the Indian single citizenship with the American double citizenship, '
+        'separated by the year 1950 when the choice was made.',
+        note='The choice was political before it was legal. A country that had just been divided on '
+             'the question of who belonged could not afford states that defined belonging for '
+             'themselves. One citizenship, one franchise and one set of rights was the answer, and '
+             'Article 16(3) is the narrow exception that lets a state prefer its own residents in '
+             'public employment.')
+    return ('One citizenship, not two', svg,
+            'India chose one status for the whole Union. The United States kept two, and the '
+            'difference shows in residence rules.')
+
+
+def ch06_oci():
+    svg, _ = F.matrix('what the status allows', 'who holds it', {
+        (1, 1): ('A citizen may', ['vote and hold constitutional office', 'buy agricultural land',
+                                    'take any public employment'], 'green'),
+        (-1, 1): ('An OCI may', ['live and work indefinitely', 'buy residential property',
+                                  'study, with state quotas closed'], 'indigo'),
+        (1, -1): ('A citizen may not', ['hold foreign citizenship at the same time',
+                                         'claim a second nationality'], 'amber'),
+        (-1, -1): ('An OCI may not', ['vote or contest an election', 'hold constitutional office',
+                                       'buy agricultural land'], 'crimson'),
+    }, 'The OCI card against citizenship: four squares, one line',
+        'A four square matrix sets what a citizen may and may not do against what an Overseas '
+        'Citizen of India may and may not do, so that the limit of the card is visible.',
+        note='The card is a long term visa with a misleading name, and the matrix is the fastest way '
+             'to see why. It carries the right to live and work, and it withholds every right that '
+             'belongs to membership: the vote, office, agricultural land and the state quotas. The '
+             'Supreme Court has repeatedly declined to read the card as citizenship.')
+    return ('What the OCI card is, and is not', svg,
+            'Residence without the vote, work without office, property without land. The card is a '
+            'visa with a long name.')
+
+
+def ch06_caa():
+    svg, _ = F.flow([
+        ('Six communities from Afghanistan, Bangladesh and Pakistan', 'amber'),
+        ('Entry on or before 31 December 2014', 'indigo'),
+        ('Exempted class under the Passport or Foreigners Act', 'gold'),
+        ('Residence for naturalisation cut from eleven years to five', 'green'),
+    ], 'The CAA 2019 in four boxes, and the box it does not fill',
+        'Four boxes set out the class the Citizenship Amendment Act 2019 covers, the cut off date, '
+        'the exempted status required and the concession it gives, which is a shorter residence '
+        'requirement and not a grant of citizenship.',
+        note='The Act amends the proviso to section 6 of the Citizenship Act. It does not naturalise '
+             'anybody, it shortens the wait for a defined class, and it leaves every application to '
+             'be made and decided under the rules notified on 11 March 2024. An answer that says the '
+             'Act gave citizenship to six communities has answered a different question.')
+    return ('What the CAA changes, and what it leaves alone', svg,
+            'A shorter wait for a named class, not a grant. The application and the certificate are '
+            'still the ordinary route.')
+
+
+def ch06_settlement():
+    svg, _ = F.story([
+        ('August 1947', 'Partition creates two states and leaves millions on the wrong side of a line', 'crimson'),
+        ('26 January 1950', 'Part II fixes who is a citizen on the day, and only on that day', 'indigo'),
+        ('Article 11', 'Parliament is given the whole future of the subject', 'amber'),
+        ('1955', 'The Citizenship Act replaces the temporary settlement with a permanent law', 'green'),
+    ], 'From a divided country to a statute: how the citizenship settlement was built',
+        'Four numbered panels run from Partition to the Citizenship Act of 1955, showing that the '
+        'Constitution settled only the day of commencement and left the future to Parliament.',
+        note='This is the sequence that explains the chapter. The Assembly could not agree on a '
+             'definition of citizenship and did not need to: it had to decide who was a citizen on '
+             'the day the Constitution began, and it handed the rest to Parliament. Every later '
+             'argument, from the CAA to the NRC, is an argument about what Parliament may do with '
+             'that power.')
+    svg = svg.replace('<svg ', '<svg data-kind="plate" ', 1)
+    return ('The settlement of 1950, in four steps', svg,
+            'A date, a power and a statute. The Constitution wrote the first, Parliament wrote the '
+            'other two.')
+
+
+FIGS.update({'ch06-part2': ch06_part2, 'ch06-modes': ch06_modes,
+             'ch06-dates': ch06_dates, 'ch06-loss': ch06_loss,
+             'ch06-single': ch06_single, 'ch06-oci': ch06_oci,
+             'ch06-caa': ch06_caa, 'ch06-settlement': ch06_settlement})
+
+
+# ---------------------------------------------------------------- chapter 07
+def ch07_articles():
+    svg, _ = F.stack([
+        ('Article 1', 'names the Union, its States and its territory', 'indigo'),
+        ('Article 2', 'admits new States, and establishes States that did not exist', 'amber'),
+        ('Article 3', 'alters boundaries, splits, merges and renames', 'green'),
+        ('Article 4', 'says that a law under 2 or 3 is not an amendment of the Constitution', 'crimson'),
+    ], 'Four articles, one power: how the map is changed',
+        'Four stacked bands give Articles 1 to 4 in order, from the description of the Union to the '
+        'clause that keeps a change of the map outside Article 368.',
+        note='The fourth band is the one that decides most questions. Because Article 4 says that a '
+             'law under Article 2 or 3 is not an amendment for the purposes of Article 368, a state '
+             'can be created, split or renamed by an ordinary statute passed by a simple majority. '
+             'Telangana, Uttarakhand, Jharkhand and Chhattisgarh were all made that way.')
+    return ('Articles 1 to 4, and the clause that does the work', svg,
+            'Describe, admit, adjust, and exempt from amendment. The last verb is why the map moves '
+            'by ordinary law.')
+
+
+def ch07_procedure():
+    svg, _ = F.flow([
+        ('The President recommends the bill', 'gold'),
+        ('The state legislature is asked for its views', 'amber'),
+        ('Parliament passes it by simple majority', 'indigo'),
+        ('The President assents, and the map changes', 'green'),
+    ], 'The Article 3 procedure, and the box that is only consultative',
+        'Four boxes run from the President recommendation to assent, and the second box carries the '
+        'point that the state legislature is consulted and cannot refuse.',
+        decision_at=1,
+        note='The second box is drawn as a decision because that is how it is examined, and the '
+             'answer is always the same: the reference is mandatory, the view is not binding, and '
+             'Parliament may reject it. The proviso also lets the President fix the period within '
+             'which the state must reply, so a state that refuses to reply cannot stop the bill.')
+    return ('Recommendation, consultation, statute, assent', svg,
+            'The state is heard and not obeyed. That single fact is the whole criticism of '
+            'Article 3, and the reason the power has never been struck down.')
+
+
+def ch07_territory():
+    svg, _ = F.tree(('The territory of India', 'indigo'), [
+        ('The States', ['28 of them, with their own legislatures'], 'green'),
+        ('The Union Territories', ['8 of them, administered by the President'], 'amber'),
+        ('Acquired territory', ['any territory that may be acquired'], 'crimson'),
+    ], 'Article 1(3): three kinds of territory, and one of them is open ended',
+        'A tree divides the territory of India into the States, the Union Territories and any '
+        'territory that may be acquired, which is the clause that allowed Goa, Sikkim and '
+        'Puducherry to come in.',
+        note='"Territory of India" is wider than "Union of India". The Union of India is the States, '
+             'and the territory of India adds the union territories and any territory acquired. The '
+             'distinction is asked directly, and it also explains why a union territory is not a '
+             'State in the federal sense and has no representation in the Council of States.')
+    return ('What the territory of India contains', svg,
+            'States, union territories, and whatever may be acquired. The third branch is the one '
+            'that grew the country.')
+
+
+def ch07_delta():
+    svg, _ = F.delta(
+        ('1950: four classes of unit', [
+            ('Part A: 9 provinces', 'indigo'),
+            ('Part B: 8 princely states', 'amber'),
+            ('Part C: 10 chief commissioners provinces', 'gold'),
+            ('Part D: Andaman and Nicobar', 'green'),
+        ]),
+        ('2026: two classes', [
+            ('28 States, all equal', 'green'),
+            ('8 Union Territories', 'amber'),
+            ('No Part A, B, C or D', 'indigo'),
+            ('One citizenship throughout', 'crimson'),
+        ]),
+        ('The States Reorganisation Act, 1956', '1956', 'crimson'),
+        'From four classes of unit to two, and the statute that did it',
+        'Two panels compare the four classes of unit created in 1950 with the two classes that '
+        'exist after the reorganisation of 1956 and its successors.',
+        note='The 1950 map was a hierarchy. Part A units were provinces, Part B were princely states '
+             'with rulers, Part C were chief commissioners provinces, and Part D was a single '
+             'island territory. The 1956 Act abolished the classes and made states of one kind, '
+             'which is the change that made the Union of States real.')
+    return ('One kind of state, at last', svg,
+            'Four classes in 1950, two in 2026. The reorganisation did not just move lines; it '
+            'abolished a hierarchy.')
+
+
+def ch07_map():
+    svg, _ = F.matrix('where the territory is', 'how the change is made', {
+        (1, 1): ('Inside India, by statute', ['new states, split states, renamed states',
+                                              'Article 3 and Article 4'], 'green'),
+        (-1, 1): ('Outside India, by statute', ['a boundary settlement, not a cession',
+                                                 'Maganbhai Patel, 1969'], 'gold'),
+        (1, -1): ('Inside India, by amendment', ['no example: Article 4 excludes it',
+                                                  'the route not used'], 'amber'),
+        (-1, -1): ('Outside India, by amendment', ['cession of Indian territory',
+                                                    'Berubari, 1960, and the Ninth Amendment'], 'crimson'),
+    }, 'Redrawing the map: four routes, two of them real',
+        'A matrix sets internal and external changes against statute and amendment, placing new '
+        'states, boundary settlements and cession in the squares where the case law puts them.',
+        note='The top left square is the ordinary business of Indian politics. The bottom right is '
+             'the Berubari square: giving Indian territory to a foreign country needs an amendment, '
+             'which is why the Ninth Amendment Act was passed in 1960. The top right square is '
+             'Maganbhai Patel: settling where a boundary runs is not the same as giving up land.')
+    return ('Four ways to change the map', svg,
+            'New states by statute, cession by amendment, and a boundary settlement by executive '
+            'action. Only three of the four squares are ever used.')
+
+
+def ch07_reorg():
+    svg, _ = F.timeline([
+        ('1948 and 1949', 'The Dhar Commission and the JVP Committee both refuse to make language '
+                          'the sole basis of a state', 'amber'),
+        ('1953', 'Andhra is created after Potti Sriramulu dies on hunger strike, and the principle '
+                 'is conceded', 'gold'),
+        ('1956', 'The Fazl Ali Commission report is enacted as the States Reorganisation Act', 'indigo'),
+        ('1960 to 1987', 'Bombay is split, Punjab is divided, Himachal, Sikkim and Goa come in', 'green'),
+        ('2000 to 2019', 'Three states in 2000, Telangana in 2014, and two union territories in 2019',
+         'crimson'),
+    ], 'Seventy years of redrawing the map',
+        'A spine of five dates runs from the commissions of 1948 and 1949 to the reorganisation of '
+        '2019, naming the decision and the instrument at each stage.',
+        note='The sequence has a shape. The commissions of 1948 and 1949 said no to language, '
+             'Andhra in 1953 said yes in practice, and the commission of 1953 said yes in principle '
+             'while insisting on national unity. Every reorganisation since has been an argument '
+             'about which of the two, language or viability, would decide the line.')
+    return ('From no to language, to language as one factor', svg,
+            'Andhra broke the principle in 1953; the Act of 1956 accepted it with conditions, and '
+            'the map has been negotiated ever since.')
+
+
+def ch07_story():
+    svg, _ = F.story([
+        ('1947', 'The country inherits provinces, princely states and a plan for neither', 'crimson'),
+        ('1950', 'The Constitution creates four classes of unit and one citizenship', 'indigo'),
+        ('1953', 'Andhra is created, and the linguistic principle becomes unstoppable', 'amber'),
+        ('1956', 'Fourteen states and six union territories replace the four classes', 'green'),
+        ('2019', 'Jammu and Kashmir becomes two union territories, and the count settles at 28 and 8',
+         'gold'),
+    ], 'How the map was made, in five moves',
+        'Five numbered panels run from the inheritance of 1947 to the reorganisation of 2019, giving '
+        'the decision that changed the map at each stage.',
+        note='The story is not a story of planning. Each step answered the previous crisis: the '
+             'classes of 1950 answered the princely states, Andhra answered the language movement, '
+             'the Act of 1956 answered Andhra, and the union territories of 2019 answered a '
+             'political settlement in the north. A constitution that can redraw itself by statute '
+             'is a constitution that has decided to absorb its crises rather than to resist them.')
+    svg = svg.replace('<svg ', '<svg data-kind="plate" ', 1)
+    return ('Five moves that made the present map', svg,
+            'Inheritance, classification, concession, consolidation, and one more redrawing. The '
+            'map is a record of crises answered.')
+
+
+FIGS.update({'ch07-articles': ch07_articles, 'ch07-procedure': ch07_procedure,
+             'ch07-territory': ch07_territory, 'ch07-delta': ch07_delta,
+             'ch07-map': ch07_map, 'ch07-reorg': ch07_reorg,
+             'ch07-story': ch07_story})
+
+
+# ---------------------------------------------------------------- chapter 08b
+def ch08b_matrix():
+    svg, _ = F.matrix('how the law treats the two groups', 'whether the difference is justified', {
+        (1, 1): ('Different treatment, justified', ['reservation for backward classes',
+                                                     'special provision for women'], 'green'),
+        (-1, 1): ('Same treatment, justified', ['one criminal law for all', 'one tax rate'], 'indigo'),
+        (1, -1): ('Different treatment, unjustified', ['discrimination: the Article 14 vice',
+                                                        'no differentia, or no nexus'], 'crimson'),
+        (-1, -1): ('Same treatment, unjustified', ['a neutral rule with a unequal effect',
+                                                    'the newest battleground'], 'gold'),
+    }, 'Article 14: classification is permitted, discrimination is not',
+        'A matrix sets different and same treatment against justified and unjustified difference, '
+        'placing reservation, neutral law and discrimination in their proper squares.',
+        note='The left column is the part candidates forget. Article 14 does not require that every '
+             'law treat everybody alike; it requires that a difference have an intelligible basis '
+             'and a rational connection with the object of the law. The bottom right square is the '
+             'newest one, where a rule that is neutral on its face is attacked for its unequal '
+             'effect.')
+    return ('Four squares under Article 14', svg,
+            'Different treatment is lawful when it is justified. The vice is not difference but '
+            'difference without a reason the court can test.')
+
+
+def ch08b_15():
+    svg, _ = F.stack([
+        ('15(1)', 'no discrimination by the State on religion, race, caste, sex or place of birth', 'indigo'),
+        ('15(2)', 'no disability in shops, restaurants, hotels and wells, tanks and roads', 'amber'),
+        ('15(3)', 'special provisions for women and children are permitted', 'green'),
+        ('15(4)', 'special provisions for backward classes, Scheduled Castes and Tribes', 'gold'),
+        ('15(5)', 'reservation in education, including private institutions, but not minority ones', 'crimson'),
+        ('15(6)', 'ten per cent for economically weaker sections, added in 2019', 'indigo'),
+    ], 'Article 15 in six bands: the prohibition and its five exceptions',
+        'Six stacked bands give Article 15 from the general prohibition to the five clauses that '
+        'permit the State to treat some groups differently.',
+        note='The structure is the lesson. Clause 1 forbids discrimination, clause 2 extends the '
+             'forbidding to private premises that are open to the public, and clauses 3 to 6 are '
+             'the Constitution telling the State where it may discriminate and for what purpose. '
+             'An answer that calls reservation an exception to equality has missed the point: '
+             'clauses 3 to 6 are part of the guarantee.')
+    return ('The prohibition and its permissions', svg,
+            'One prohibition, five permissions. Clause 3 for women and children, 4 for backward '
+            'classes, 5 for education, 6 for the economically weaker.')
+
+
+def ch08b_19():
+    svg, _ = F.tree(('Article 19(1): six freedoms', 'indigo'), [
+        ('Speech and expression', ['19(2): sovereignty, security, public order, decency, contempt'], 'indigo'),
+        ('Assembly and association', ['19(3) and 19(4): public order and sovereignty'], 'amber'),
+        ('Movement and residence', ['19(5): public interest and protection of tribal areas'], 'green'),
+        ('Profession and trade', ['19(6): professional qualification, and the State monopoly'], 'crimson'),
+    ], 'Six freedoms, four clauses of restriction',
+        'A tree sets the freedoms of Article 19(1) against the restriction clauses that qualify '
+        'them, so that each freedom is read with its own limit.',
+        note='The freedoms were seven until 1978, when the right to property was removed by the '
+             'Forty fourth Amendment. The restriction clauses are not exceptions read into the '
+             'right: they are part of it, and a law that falls outside the relevant clause cannot '
+             'restrict the freedom at all. That is the single most examined sentence in the '
+             'article.')
+    return ('The six freedoms and their own limits', svg,
+            'Every freedom carries the clause that limits it. A restriction must fit its own '
+            'clause, not just be reasonable.')
+
+
+def ch08b_22():
+    svg, _ = F.delta(
+        ('Ordinary arrest: 22(1) and (2)', [
+            ('Grounds of arrest to be communicated', 'indigo'),
+            ('Right to a lawyer of choice', 'green'),
+            ('Production before a magistrate in 24 hours', 'amber'),
+        ]),
+        ('Preventive detention: 22(4) to (7)', [
+            ('Detention without charge, on suspicion', 'crimson'),
+            ('Three months without an advisory board, two after 1978', 'gold'),
+            ('Grounds within five days, and a right to representation', 'amber'),
+        ]),
+        ('Article 22, the compromise of 1949', '1949', 'crimson'),
+        'Article 22: the rights of an arrested person, and the exception beside them',
+        'Two panels compare the safeguards for an ordinary arrest with the regime of preventive '
+        'detention, showing that the Constitution protects the first and permits the second.',
+        note='The article is the clearest survival of the colonial order in Part III. The Assembly '
+             'knew what preventive detention had been used for and wrote it into the text anyway, '
+             'with safeguards that have been described ever since as inadequate. The Forty fourth '
+             'Amendment shortened the period without an advisory board from three months to two, '
+             'and left the institution standing.')
+    return ('Two regimes in one article', svg,
+            'An arrest has rights. A suspicion has a procedure. The Constitution wrote both, and '
+            'the second is why Article 22 is examined as a compromise.')
+
+
+def ch08b_21():
+    svg, _ = F.timeline([
+        ('1950', 'A.K. Gopalan: liberty and procedure are separate compartments', 'crimson'),
+        ('1978', 'Maneka Gandhi: procedure must be fair, just and reasonable', 'amber'),
+        ('1979 to 1997', 'Speedy trial, legal aid, livelihood, environment and dignity are read in', 'indigo'),
+        ('2002', 'Article 21A: free education for children of six to fourteen', 'green'),
+        ('2017', 'Puttaswamy: privacy is a fundamental right under Article 21', 'gold'),
+    ], 'Article 21 from a narrow rule to the heart of Part III',
+        'A spine of five dates runs from the first interpretation of Article 21 in 1950 to the '
+        'privacy judgment of 2017, naming what each case added.',
+        note='The expansion is the most important story in Indian constitutional law. In 1950 the '
+             'article protected liberty against a procedure, whatever the procedure was. In 1978 '
+             'the procedure itself had to be fair, and from that point the article became the '
+             'source of rights the Assembly never wrote: privacy, livelihood, a clean environment, '
+             'speedy trial and legal aid.')
+    return ('How Article 21 grew', svg,
+            'From procedure to substance in twenty eight years, and then to privacy in 2017. The '
+            'text never changed.')
+
+
+def ch08b_14test():
+    svg, _ = F.flow([
+        ('A law treats one class differently from another', 'gold'),
+        ('Differentia: is the class distinct?', 'indigo'),
+        ('Nexus: does the difference serve the object?', 'amber'),
+        ('Then it is a classification, and Article 14 allows it', 'green'),
+    ], 'The two question test for a classification',
+        'Four boxes run from a law that treats a class differently to the conclusion that it is a '
+        'valid classification, with the two questions a court asks in between.',
+        decision_at=1,
+        note='The test is short and it is applied to every equality case. First, is there an '
+             'intelligible differentia between those included and those left out? Second, does the '
+             'differentia have a rational relation to the object the law seeks to achieve? If both '
+             'answers are yes, the law is a classification. If either is no, it is discrimination '
+             'and Article 14 strikes it down.')
+    return ('Two questions decide every equality case', svg,
+            'Differentia and nexus. Answer both and the classification stands; fail either and it '
+            'falls.')
+
+
+def ch08b_story():
+    svg, _ = F.story([
+        ('6 December 1948', 'The Assembly refuses to write due process into Article 21', 'crimson'),
+        ('1950', 'Gopalan reads the refusal literally: procedure is whatever the law says', 'amber'),
+        ('1978', 'Maneka Gandhi reads fairness into the procedure, and the text changes meaning', 'green'),
+        ('2017', 'Puttaswamy finds privacy in the same sentence, by a bench of nine', 'indigo'),
+    ], 'One sentence, four readings: the story of Article 21',
+        'Four numbered panels follow Article 21 from the refusal of due process in 1948 to the '
+        'privacy judgment of 2017, showing that the text stayed still while its meaning moved.',
+        note='The Assembly was asked to write "without due process of law" and refused, on the '
+             'argument that a court should not be able to sit in judgment on the substance of a '
+             'statute. Thirty years later the Court achieved a similar result by holding that the '
+             'procedure itself must be fair. The story is the best example in the course of a text '
+             'that means what the institution reading it says it means.')
+    svg = svg.replace('<svg ', '<svg data-kind="plate" ', 1)
+    return ('A refusal, a reading, and a reversal', svg,
+            'The words did not change. The institution that reads them did, and the meaning '
+            'followed.')
+
+
+FIGS.update({'ch08b-matrix': ch08b_matrix, 'ch08b-15': ch08b_15,
+             'ch08b-19': ch08b_19, 'ch08b-22': ch08b_22,
+             'ch08b-21': ch08b_21, 'ch08b-14test': ch08b_14test,
+             'ch08b-story': ch08b_story})
+
+
+# ---------------------------------------------------------------- chapter 08c
+def ch08c_2324():
+    svg, _ = F.stack([
+        ('23(1)', 'traffic in human beings, begar and every similar form of forced labour', 'crimson'),
+        ('23(2)', 'compulsory service for public purposes is permitted, and only for that', 'amber'),
+        ('24', 'no child below fourteen in a factory, a mine or hazardous work', 'indigo'),
+        ('The statutes', 'bonded labour abolished in 1976, child labour regulated in 1986', 'green'),
+    ], 'Articles 23 and 24: the two rights against exploitation',
+        'Four stacked bands give the prohibition of traffic and forced labour, the public purpose '
+        'exception, the bar on child labour and the statutes that enforce both.',
+        note='These are two of the four rights that reach private persons, which is why they matter '
+             'to a bonded labourer. The Supreme Court held in 1982 that payment of less than the '
+             'minimum wage is a form of begar, reading the article as a guarantee against economic '
+             'exploitation and not only against physical coercion.')
+    return ('Exploitation, and the exception that proves the rule', svg,
+            'Traffic and begar are forbidden outright, child labour below fourteen is forbidden, '
+            'and compulsory service survives only for a public purpose.')
+
+
+def ch08c_25():
+    svg, _ = F.tree(('Article 25: freedom of religion', 'indigo'), [
+        ('The freedom', ['conscience, profession, practice, propagation'], 'green'),
+        ('The limits', ['public order, morality, health, other rights'], 'crimson'),
+        ('25(2)(a)', ['the State may regulate secular activity'], 'amber'),
+        ('25(2)(b)', ['welfare and reform, temples open to all classes'], 'gold'),
+    ], 'Article 25: the freedom, and the limits written into it',
+        'A tree sets the elements of the religious freedom against the limits of public order, '
+        'morality and health, and against the two clauses that let the State regulate and reform.',
+        note='The structure is the lesson. The freedom is not absolute and it is not a licence to do '
+             'anything in the name of religion: the limits are in the article, and clause 2 gives '
+             'the State power over the secular part of a religious institution and over social '
+             'reform. That is how temple entry became constitutional without an amendment.')
+    return ('Freedom of religion, and where it stops', svg,
+            'Conscience, profession, practice and propagation, bounded by public order, morality '
+            'and health, and by the State power to reform.')
+
+
+def ch08c_26():
+    svg, _ = F.flow([
+        ('Establish institutions', 'indigo'),
+        ('Maintain them', 'amber'),
+        ('Manage their own affairs', 'green'),
+        ('Own and administer property', 'gold'),
+    ], 'Article 26: four rights of a religious denomination',
+        'Four boxes give the rights of a denomination under Article 26, from establishing and '
+        'maintaining institutions to managing its affairs and its property.',
+        note='The four rights belong to a denomination, which is a body with a common faith, a '
+             'common organisation and a distinctive name, and not to an individual. The difference '
+             'between Article 25 and Article 26 is asked directly: 25 is the person and 26 is the '
+             'community, and the property clause in 26 generates most of the litigation.')
+    return ('The denomination and its four rights', svg,
+            'Establish, maintain, manage, own. Article 25 protects the believer and Article 26 the '
+            'body of believers.')
+
+
+def ch08c_timeline():
+    svg, _ = F.timeline([
+        ('1954', 'Shirur Mutt invents the essential practices test', 'indigo'),
+        ('1986', 'Bijoe Emmanuel: an anthem and a conscience', 'green'),
+        ('1994', 'Ayodhya: the mosque and the doctrine', 'amber'),
+        ('2018', 'Sabarimala: the test is questioned and referred', 'crimson'),
+        ('2019', 'Ayodhya: the Court decides title and leaves faith alone', 'gold'),
+    ], 'The religious freedom cases, 1954 to 2019',
+        'A spine of five dates runs from the essential practices test of 1954 to the title suit of '
+        '2019, giving the holding of each case in one line.',
+        note='The sequence is a story about judicial method. In 1954 the Court began to decide what '
+             'was essential to a religion. In 2018 a bench questioned whether a court should decide '
+             'that question at all and referred it to a larger bench, where it still waits. The '
+             'doctrine has not been overruled and it is no longer applied with confidence.')
+    return ('Five cases, one doubtful doctrine', svg,
+            'A test applied for sixty years, questioned in 2018, still awaiting a larger bench.')
+
+
+def ch08c_30():
+    svg, _ = F.delta(
+        ('A majority institution', [
+            ('Regulated by the State', 'indigo'),
+            ('Admissions prescribed by law', 'amber'),
+            ('Aid may carry conditions', 'gold'),
+        ]),
+        ('A minority institution', [
+            ('Right to establish and administer', 'green'),
+            ('Its own admission policy, within the law', 'crimson'),
+            ('No discrimination in aid', 'indigo'),
+        ]),
+        ('Article 30, written in 1949', '1949', 'green'),
+        'Article 30: what a minority institution may insist on',
+        'Two panels set an ordinary institution against a minority institution, showing the rights '
+        'of establishment, administration and admission that Article 30 protects.',
+        note='The right belongs to religious and linguistic minorities, and it is a right to '
+             'establish and administer, not a licence to maladminister. The Court has held that '
+             'regulation for standards is permitted and regulation that destroys the minority '
+             'character is not. The exclusion of minority institutions from Article 15(5) follows '
+             'the same logic.')
+    return ('Two kinds of institution, two sets of rules', svg,
+            'A minority institution controls its admissions and administration. The State may '
+            'regulate for standards and may not take the character away.')
+
+
+def ch08c_matrix():
+    svg, _ = F.matrix('who makes the claim', 'what is claimed', {
+        (1, 1): ('The individual, religion', ['Article 25: conscience, practice, propagation',
+                                               'Article 27: no tax for a religion'], 'green'),
+        (-1, 1): ('The denomination, religion', ['Article 26: institutions, affairs, property',
+                                                  'Article 28: no forced worship in school'], 'indigo'),
+        (1, -1): ('The individual, culture', ['Article 29(1): conserve language and culture',
+                                               'Article 29(2): no exclusion from State institutions'], 'amber'),
+        (-1, -1): ('The group, culture and education', ['Article 30: establish and administer',
+                                                         'minority institutions, aided or unaided'], 'crimson'),
+    }, 'Religious and cultural rights: four claims, four articles',
+        'A matrix sets individual and group claims against religion and culture, placing Articles '
+        '25 to 30 in the square where each belongs.',
+        note='Candidates lose marks by using the wrong article for the claim. A person prevented '
+             'from practising his faith is an Article 25 case. A denomination whose property is '
+             'taken is an Article 26 case. A language community that wants a school is an Article '
+             '29 or 30 case depending on whether it is a minority.')
+    return ('Which article for which claim', svg,
+            'Individual or group, religion or culture. The four squares are Articles 25 to 30, and '
+            'the answer follows from the claim.')
+
+
+def ch08c_story():
+    svg, _ = F.story([
+        ('1949', 'The Assembly writes freedom of religion and permits reform', 'indigo'),
+        ('1954', 'The Court invents the essential practices test', 'amber'),
+        ('1986', 'A conscience is protected against a national ritual', 'green'),
+        ('2018', 'The test is questioned and sent to a larger bench', 'crimson'),
+    ], 'The story of the essential practices test',
+        'Four numbered panels follow the doctrine from its invention in 1954 to the reference of '
+        '2018, showing how a court became the arbiter of what counts as religion.',
+        note='The doctrine is the most criticised in Part III and the most useful to understand. '
+             'Once a court decides what is essential to a faith it must read the theology it is '
+             'protecting, and the reading becomes contestable. The alternative is to defer to the '
+             'community, which has its own problems. The reference of 2018 exists because both '
+             'answers are unsatisfying.')
+    svg = svg.replace('<svg ', '<svg data-kind="plate" ', 1)
+    return ('Four panels on a doubtful doctrine', svg,
+            'Written in 1949, invented in 1954, doubted in 2018. Still the law and no longer '
+            'certain.')
+
+
+FIGS.update({'ch08c-2324': ch08c_2324, 'ch08c-25': ch08c_25,
+             'ch08c-26': ch08c_26, 'ch08c-timeline': ch08c_timeline,
+             'ch08c-30': ch08c_30, 'ch08c-matrix': ch08c_matrix,
+             'ch08c-story': ch08c_story})
+
+
+# ---------------------------------------------------------------- chapter 08a
+def ch08a_12():
+    svg, _ = F.tree(('State, Article 12', 'indigo'), [
+        ('The Union', ['the Government and Parliament'], 'green'),
+        ('The States', ['the Government and the legislature'], 'amber'),
+        ('Local authorities', ['panchayats and municipalities'], 'gold'),
+        ('Other authorities', ['bodies created by statute and under control'], 'crimson'),
+    ], 'What counts as the State for the purpose of Part III',
+        'A tree sets out the four limbs of the definition of State in Article 12, from the Union '
+        'and the States to local authorities and the open ended fourth limb.',
+        note='The fourth limb is where the litigation lives. The courts have read it to include a '
+             'statutory corporation, a society that is functionally a department of government, and '
+             'a private body that performs a public function with State support. The test is '
+             'functional and not formal, which is why a cricket board was held not to be a State '
+             'while an electricity board was.')
+    return ('Four limbs, and the open one', svg,
+            'Union, States, local bodies, and any other authority. The fourth limb decides the '
+            'hard cases.')
+
+
+def ch08a_13():
+    svg, _ = F.stack([
+        ('13(1)', 'pre constitutional law is void to the extent of the inconsistency', 'indigo'),
+        ('13(2)', 'the State may not make a law that takes away a right', 'amber'),
+        ('13(3)', 'law includes ordinance, order, bye law, rule, regulation, custom and usage', 'green'),
+        ('13(4)', 'an amendment under Article 368 is not law for this purpose', 'crimson'),
+    ], 'Article 13 in four bands: what the word law covers, and what it does not',
+        'Four stacked bands give Article 13 from the voiding of inconsistent pre constitutional law '
+        'to the clause that keeps constitutional amendments outside its reach.',
+        note='Clause 4 was inserted by the Twenty fourth Amendment in 1971, after the Court had held '
+             'that a constitutional amendment was law within the meaning of Article 13. Once '
+             'amendments were outside Article 13, the question became whether they were outside all '
+             'review, and the answer was the basic structure doctrine of 1973.')
+    return ('What Article 13 covers', svg,
+            'Existing law, future law, the definition of law, and the amendment kept outside it.')
+
+
+def ch08a_writs():
+    svg, _ = F.flow([
+        ('Habeas corpus: produce the body', 'green'),
+        ('Mandamus: command a duty', 'indigo'),
+        ('Prohibition: stop a court', 'amber'),
+        ('Certiorari: quash an order', 'gold'),
+        ('Quo warranto: by what authority', 'crimson'),
+    ], 'Five writs, five different jobs',
+        'Five boxes give the five writs available under Articles 32 and 226, each with the single '
+        'job it does, from producing a detained person to questioning a claim to office.',
+        note='The order is a memory aid and not a hierarchy. Habeas corpus lies against detention, '
+             'mandamus against a public duty that has been refused, prohibition to stop proceedings '
+             'that are continuing, certiorari to quash an order already made, and quo warranto '
+             'against a person who claims a public office without authority. Prohibition is '
+             'preventive and certiorari is curative.')
+    return ('The five writs', svg,
+            'Produce, command, stop, quash, question. Each writ answers a different failure of '
+            'public authority.')
+
+
+def ch08a_32():
+    svg, _ = F.delta(
+        ('Article 32: the Supreme Court', [
+            ('Only a fundamental right', 'indigo'),
+            ('A right in itself, not a remedy', 'green'),
+            ('The Court may not refuse to hear', 'crimson'),
+        ]),
+        ('Article 226: the High Court', [
+            ('A fundamental right or any legal right', 'gold'),
+            ('A power of the court, not a right of the person', 'amber'),
+            ('Wider, and discretionary', 'green'),
+        ]),
+        ('The two remedies, side by side', '1950', 'indigo'),
+        'Article 32 and Article 226: two doors to a writ',
+        'Two panels compare the Supreme Court remedy under Article 32 with the High Court power '
+        'under Article 226, showing the narrower scope and stronger right of the first.',
+        note='Article 32 is itself a fundamental right, which is why it cannot be refused when a '
+             'fundamental right is violated, and Article 226 is not, which is why a High Court may '
+             'decline. The difference in scope is the one that matters in practice: a contract '
+             'dispute can go to a High Court under 226 and cannot go to the Supreme Court under 32.')
+    return ('Two writ jurisdictions', svg,
+            'A right to the Supreme Court for fundamental rights, a discretionary power in the High '
+            'Court for any legal right.')
+
+
+def ch08a_3334():
+    svg, _ = F.tree(('The State and the rest of Part III', 'crimson'), [
+        ('Article 33', ['Parliament may restrict the rights of the armed forces and police'], 'amber'),
+        ('Article 34', ['indemnity for acts done under martial law'], 'indigo'),
+        ('Article 35', ['only Parliament may legislate to give effect to the restrictions'], 'green'),
+    ], 'Three articles that hand powers to Parliament alone',
+        'A tree gives the three provisions that complete Part III, on the armed forces, martial law '
+        'and the exclusive legislative competence of Parliament.',
+        note='Article 35 is the one that is asked. Only Parliament, and not a state legislature, may '
+             'make a law to give effect to the restrictions in Part III, which is why a state cannot '
+             'invent its own restriction on a fundamental right. Article 33 is why a soldier does '
+             'not hold Article 19 in the same measure as a civilian, and Article 34 is the reason a '
+             'martial law administration can be indemnified.')
+    return ('The three closing articles', svg,
+            'Armed forces, martial law, and Parliament alone. Article 35 keeps the states out of '
+            'fundamental rights.')
+
+
+def ch08a_matrix():
+    svg, _ = F.matrix('what happens to the law', 'which doctrine applies', {
+        (1, 1): ('Only part of the law dies', ['severability: the valid part survives'], 'green'),
+        (-1, 1): ('The law is dormant', ['eclipse: it revives if the right is amended'], 'amber'),
+        (1, -1): ('The right is given up', ['waiver: not permitted, Basheshar Nath 1959'], 'crimson'),
+        (-1, -1): ('A judgment is limited in time', ['prospective overruling, Golaknath 1967'], 'indigo'),
+    }, 'Four answers to a law that conflicts with a right',
+        'A matrix sets what happens to an inconsistent law against the doctrine that governs it, '
+        'placing severability, eclipse, waiver and prospective overruling in their squares.',
+        note='These four doctrines decide what a court does after it finds a conflict, and they are '
+             'asked as separately as the rights themselves. A law that is void to the extent of the '
+             'inconsistency survives in part. A law that is eclipsed is not dead but suspended. A '
+             'right cannot be waived. And a judgment that changes the law may be made prospective '
+             'so that past transactions are not disturbed.')
+    return ('What a court does with an inconsistent law', svg,
+            'Cut it down, suspend it, refuse the waiver, or limit the judgment in time.')
+
+
+def ch08a_story():
+    svg, _ = F.story([
+        ('1951', 'Shankari Prasad: an amendment is not law, so land reform survives', 'indigo'),
+        ('1967', 'Golaknath: an amendment is law, and rights cannot be taken away', 'amber'),
+        ('1971', 'The Twenty fourth Amendment puts amendments outside Article 13', 'green'),
+        ('1973', 'Kesavananda: the amendment power is wide, and the basic structure is not', 'crimson'),
+    ], 'The four steps that produced the basic structure',
+        'Four numbered panels follow the conflict between Article 13 and Article 368 from 1951 to '
+        '1973, showing how each step produced the next.',
+        note='The sequence is the most important in Indian constitutional history. Each time the '
+             'Court asserted a limit, Parliament amended the Constitution to remove it, until in '
+             '1973 the Court accepted the power and invented the one limit that Parliament could '
+             'not remove. Article 13 is where the argument started, which is why this chapter comes '
+             'before the chapter on amendment.')
+    svg = svg.replace('<svg ', '<svg data-kind="plate" ', 1)
+    return ('Four steps to the basic structure', svg,
+            'A case, a reversal, an amendment, and a doctrine. Article 13 begins the story that '
+            'Article 368 ends.')
+
+
+FIGS.update({'ch08a-12': ch08a_12, 'ch08a-13': ch08a_13, 'ch08a-writs': ch08a_writs,
+             'ch08a-32': ch08a_32, 'ch08a-3334': ch08a_3334,
+             'ch08a-matrix': ch08a_matrix, 'ch08a-story': ch08a_story})
+
+
+# ---------------------------------------------------------------- chapter 09
+def ch09_map():
+    svg, _ = F.tree(('Part IV: sixteen articles', 'indigo'), [
+        ('Socialistic', ['38, 39, 39A, 41, 42, 43, 43A, 47'], 'crimson'),
+        ('Gandhian', ['40, 43, 43B, 46, 47, 48'], 'green'),
+        ('Liberal and intellectual', ['44, 45, 48, 48A, 49, 50, 51'], 'amber'),
+    ], 'Three families of directive, and the articles in each',
+        'A tree groups the directives of Part IV into their three conventional families, the '
+        'socialistic, the Gandhian and the liberal intellectual, with the articles in each.',
+        note='The classification is a teaching device rather than a text, but it is the one the '
+             'papers use. The socialistic group tells the State to redistribute and to secure a '
+             'living, the Gandhian group tells it to build from the village, and the liberal group '
+             'tells it to codify, to conserve and to keep the judiciary separate.')
+    return ('Three families of directive', svg,
+            'Redistribution, the village, and the liberal State. Every answer on Part IV can be '
+            'organised by these three.')
+
+
+def ch09_37():
+    svg, _ = F.flow([
+        ('A directive in Part IV', 'indigo'),
+        ('Not enforceable in a court, Article 37', 'crimson'),
+        ('Fundamental in governance, and a guide to interpretation', 'amber'),
+        ('A statute, a scheme or a judgment gives it effect', 'green'),
+    ], 'How a directive that cannot be enforced still binds the State',
+        'Four boxes trace a directive from the text of Part IV through the bar on enforcement to '
+        'its use in interpretation and its implementation by statute.',
+        note='Article 37 says two things that pull in opposite directions: the directives are not '
+             'enforceable by any court, and they are nevertheless fundamental in the governance of '
+             'the country. The courts have resolved the tension by using Part IV as an aid to '
+             'interpretation, as a source of the reasonableness of a restriction, and as a '
+             'legitimate basis for a policy that a later government may not abandon without '
+             'reason.')
+    return ('Not enforceable, still binding', svg,
+            'A court cannot order a directive. It can read the Constitution in its light, and '
+            'Parliament can legislate on it.')
+
+
+def ch09_matrix():
+    svg, _ = F.matrix('what the law does', 'which part of the Constitution decides', {
+        (1, 1): ('Gives effect to 39(b) or (c)', ['protected by Article 31C',
+                                                    'cannot fall on 14 or 19 alone'], 'green'),
+        (-1, 1): ('Gives effect to any other directive', ['the extension of 1976 was struck down',
+                                                           'Minerva Mills, 1980'], 'crimson'),
+        (1, -1): ('Restricts a fundamental right', ['tested under the right itself',
+                                                     'reasonableness and proportionality'], 'amber'),
+        (-1, -1): ('Destroys a fundamental right', ['void, and no directive can save it',
+                                                     'the balance is basic structure'], 'indigo'),
+    }, 'Directives against rights: four squares and one balance',
+        'A matrix sets laws that implement directives against laws that restrict rights, placing '
+        'the Article 31C protection, the Minerva Mills limit and the basic structure balance in '
+        'their squares.',
+        note='The fourth square is the one to remember. No directive can be used to destroy a '
+             'fundamental right, because the balance between Parts III and IV is itself part of the '
+             'basic structure. The third square is ordinary: a law that restricts a right is tested '
+             'under that right, and a directive in the background may help to show that the '
+             'restriction is reasonable.')
+    return ('The balance between Parts III and IV', svg,
+            'Article 31C protects two directives and no more. Every other directive has to live '
+            'with the rights.')
+
+
+def ch09_timeline():
+    svg, _ = F.timeline([
+        ('1971', 'The Twenty fifth Amendment inserts Article 31C for 39(b) and (c)', 'amber'),
+        ('1976', 'The Forty second Amendment adds 39A, 43A, 48A and the ten duties', 'crimson'),
+        ('1978', 'The Forty fourth Amendment inserts Article 38(2) on inequality', 'indigo'),
+        ('2002', 'The Eighty sixth Amendment adds Article 21A and the eleventh duty', 'green'),
+        ('2011', 'The Ninety seventh Amendment adds 43B on co operatives', 'gold'),
+    ], 'Five amendments that changed Part IV and Part IVA',
+        'A spine of five dates runs from the insertion of Article 31C in 1971 to the co operative '
+        'directive of 2011, naming what each amendment added.',
+        note='Part IV has been amended less often than Part III and more consequentially. The '
+             'amendment of 1976 is the largest, because it added three directives and the whole of '
+             'the fundamental duties. The amendment of 2002 is the only one that moved a directive '
+             'into the enforceable part, by turning the right to education into Article 21A.')
+    return ('Five amendments to the directive part', svg,
+            '1971, 1976, 1978, 2002, 2011. The biggest is 1976, and the most important is 2002.')
+
+
+def ch09_duties():
+    svg, _ = F.stack([
+        ('51A(a) to (c)', 'respect the Constitution and the national symbols, cherish the freedom '
+                          'struggle, uphold sovereignty', 'indigo'),
+        ('51A(d) and (e)', 'defend the country, and promote harmony and the dignity of women', 'amber'),
+        ('51A(f) to (h)', 'preserve the composite culture, protect the environment, develop '
+                          'scientific temper', 'green'),
+        ('51A(i) and (j)', 'safeguard public property and abjure violence, strive for excellence', 'gold'),
+        ('51A(k)', 'a parent or guardian provides education to a child between six and fourteen', 'crimson'),
+    ], 'Eleven duties in five bands',
+        'Five stacked bands group the eleven fundamental duties of Article 51A by subject, from '
+        'the Constitution and the flag to the duty of a parent added in 2002.',
+        note='The duties are not enforceable by a court and they are not a condition of citizenship. '
+             'Their use is in interpretation, in the reasonableness of a restriction, and in the '
+             'conduct of the State: a court may read a duty as a standard against which an act is '
+             'judged, which is what happened to the duty to protect the environment.')
+    return ('Eleven duties, five groups', svg,
+            'Ten duties in 1976 and an eleventh in 2002. None is enforceable, and all are cited.')
+
+
+def ch09_story():
+    svg, _ = F.story([
+        ('1949', 'The Assembly chooses to make the directives unenforceable', 'indigo'),
+        ('1971', 'Article 31C protects laws on 39(b) and (c) from Articles 14 and 19', 'amber'),
+        ('1976', 'The Forty second Amendment tries to give every directive precedence over rights', 'crimson'),
+        ('1980', 'Minerva Mills restores the balance and calls it basic structure', 'green'),
+    ], 'The story of the balance between rights and directives',
+        'Four numbered panels follow the conflict between Part III and Part IV from 1949 to 1980, '
+        'showing how a preference for the directives was tried and undone.',
+        note='The choice of 1949 was to promise without enforcing. The choice of 1971 was to shield '
+             'two promises from two rights. The choice of 1976 was to reverse the priority of the '
+             'whole Constitution, and the answer of 1980 was that the balance cannot be reversed at '
+             'all. Every later argument about a welfare statute runs through that answer.')
+    svg = svg.replace('<svg ', '<svg data-kind="plate" ', 1)
+    return ('Four panels on a balance', svg,
+            'Promise without enforcement, shield two, prefer all, restore the balance. The fourth '
+            'step is the doctrine.')
+
+
+FIGS.update({'ch09-map': ch09_map, 'ch09-37': ch09_37, 'ch09-matrix': ch09_matrix,
+             'ch09-timeline': ch09_timeline, 'ch09-duties': ch09_duties,
+             'ch09-story': ch09_story})
+
+
+# ---------------------------------------------------------------- chapter 10
+def ch10_routes():
+    svg, _ = F.stack([
+        ('Simple majority', 'outside Article 368: new states, names, councils, schedules five and six', 'green'),
+        ('Special majority', 'Article 368(2): a majority of the House and two thirds of those voting', 'indigo'),
+        ('Special majority and ratification', 'half the states, for the federal provisions', 'crimson'),
+    ], 'Three routes to a change, and what each one can reach',
+        'Three stacked bands set out the simple majority route, the special majority route and the '
+        'route that also needs half the states, with the subjects each can reach.',
+        note='The first route is not an amendment at all in the constitutional sense: a law under '
+             'Article 3 or Article 4 changes the map and the schedules without touching Article 368. '
+             'The third route is the one that protects the federal bargain, and it applies to the '
+             'election of the President, the powers of the Union, the Supreme Court and the High '
+             'Courts, the distribution of legislative power, the Seventh Schedule, the '
+             'representation of the states and Article 368 itself.')
+    return ('Three routes, three depths', svg,
+            'Ordinary law, special majority, and special majority with the states. The deeper the '
+            'change, the wider the consent.')
+
+
+def ch10_procedure():
+    svg, _ = F.flow([
+        ('A bill in either House', 'gold'),
+        ('Special majority in each House separately', 'indigo'),
+        ('Half the states, if the subject is federal', 'amber'),
+        ('The President assents, and must', 'green'),
+    ], 'The Article 368 procedure, step by step',
+        'Four boxes give the procedure for an amendment, from introduction in either House to the '
+        'assent that the Twenty fourth Amendment made obligatory.',
+        note='Two details are examined every year. There is no joint sitting for an amendment bill, '
+             'so the two Houses must agree separately, and a deadlock kills the bill. And the '
+             'President has no power to withhold assent since 1971: the Twenty fourth Amendment '
+             'replaced the earlier discretion with a duty.')
+    return ('How an amendment is made', svg,
+            'Either House, both Houses separately, the states when the subject is federal, and an '
+            'assent that cannot be refused.')
+
+
+def ch10_matrix():
+    svg, _ = F.matrix('what the change touches', 'which route it needs', {
+        (1, 1): ('The federal bargain', ['ratification by half the states',
+                                          'the Seventh Schedule, the courts, the states'], 'crimson'),
+        (-1, 1): ('Rights and directives', ['special majority only', 'no state ratification'], 'indigo'),
+        (1, -1): ('The map', ['simple majority under Article 3', 'Article 4 keeps it outside 368'], 'green'),
+        (-1, -1): ('Procedure inside the House', ['simple majority, by the rules', 'not an amendment'],
+                   'amber'),
+    }, 'Which change needs which majority',
+        'A matrix sets the subject of a change against the route it requires, placing federal '
+        'provisions, rights, the map and the rules of procedure in their squares.',
+        note='The bottom left square is the one candidates miss. Creating a state, renaming one or '
+             'altering a boundary is a change to the First Schedule and the Fourth Schedule, and '
+             'Article 4 says it is not an amendment, so a simple majority is enough. The top left '
+             'square is the one the Constitution protects most heavily, because it is the bargain '
+             'between the Union and the states.')
+    return ('Four subjects, three routes', svg,
+            'Federal provisions need the states. Rights need a special majority. The map needs a '
+            'simple one.')
+
+
+def ch10_timeline():
+    svg, _ = F.timeline([
+        ('1951', 'The First Amendment and the first land reform cases', 'amber'),
+        ('1971', 'The Twenty fourth Amendment puts amendments outside Article 13', 'indigo'),
+        ('1973', 'Kesavananda: the basic structure, by seven to six', 'crimson'),
+        ('1976', 'The Forty second Amendment tries to end judicial review of amendments', 'gold'),
+        ('1980', 'Minerva Mills restores the review and calls the limit basic', 'green'),
+        ('2015 and 2024', 'The NJAC is struck down, and the Preamble is held amendable', 'indigo'),
+    ], 'Six moments in the law of amendment',
+        'A spine of six dates runs from the First Amendment to the judgments of 2015 and 2024, '
+        'naming the change each one made to the amending power.',
+        note='The sequence is a contest between two propositions. Parliament says the Constitution '
+             'can be amended because it is a living instrument; the Court says the power to amend '
+             'is itself a provision of the Constitution and cannot be used to abolish it. The '
+             'second proposition has survived every attempt to repeal it, including the emergency.')
+    return ('Six moments that made Article 368', svg,
+            'A case, an amendment, a judgment, an overreach, a correction, and two later tests.')
+
+
+def ch10_basic():
+    svg, _ = F.tree(('The basic structure', 'crimson'), [
+        ('Democracy', ['free and fair elections, universal adult franchise'], 'green'),
+        ('The rule of law', ['judicial review, supremacy of the Constitution'], 'indigo'),
+        ('Federalism', ['the distribution of powers, the states as units'], 'amber'),
+        ('Secularism', ['equal respect, no state religion'], 'gold'),
+        ('The individual', ['dignity, the freedoms, and Article 32'], 'crimson'),
+    ], 'Five things the amending power cannot destroy',
+        'A tree gives the core of the basic structure doctrine in five branches, each with what it '
+        'protects, as the judgments have described it.',
+        note='The list is not closed and the Court has never closed it, which is both the doctrine '
+             'strength and its criticism. What the branches have in common is that they describe '
+             'the conditions under which the Constitution is a constitution at all, rather than a '
+             'particular policy that a majority might prefer.')
+    return ('What cannot be amended away', svg,
+            'Democracy, the rule of law, federalism, secularism and the individual. The list is '
+            'open and the core is not.')
+
+
+def ch10_story():
+    svg, _ = F.story([
+        ('1967', 'Golaknath: an amendment that takes a right away is void', 'amber'),
+        ('1971', 'Parliament replies with the Twenty fourth Amendment', 'indigo'),
+        ('1973', 'Kesavananda accepts the power and invents the limit', 'green'),
+        ('1975 and 1976', 'The emergency tests the limit, and the Forty second amends it away', 'crimson'),
+        ('1980', 'Minerva Mills restores it, and the doctrine becomes settled', 'gold'),
+    ], 'The five moves that produced the basic structure',
+        'Five numbered panels follow the contest between the Court and Parliament from 1967 to '
+        '1980, showing how each side answered the other.',
+        note='No other doctrine in Indian law has this history. It was made against a Parliament '
+             'that had just amended the Constitution to remove the basis of the judgment that '
+             'made it, it was tested during an emergency, and it survived both. The reason it is '
+             'examined so often is that it is the one question on which the answer is a story '
+             'rather than a section.')
+    svg = svg.replace('<svg ', '<svg data-kind="plate" ', 1)
+    return ('Five moves, one doctrine', svg,
+            'A judgment, a reply, a compromise, an emergency and a restoration. The doctrine is '
+            'the compromise.')
+
+
+FIGS.update({'ch10-routes': ch10_routes, 'ch10-procedure': ch10_procedure,
+             'ch10-matrix': ch10_matrix, 'ch10-timeline': ch10_timeline,
+             'ch10-basic': ch10_basic, 'ch10-story': ch10_story})
+
+
+def ch03_calendar():
+    svg, _ = F.timeline([
+        ('6 Dec 1948', 'Karimuddin moves "without due process of law" for "according to procedure '
+                       'established by law"', 'crimson'),
+        ('13 Dec 1948', 'Every form of the substitution is negatived; the narrow words stay',
+         'amber'),
+        ('26 Aug 1949', 'Kamath fails to delete "swear in the name of God"; Naziruddin Ahmad '
+                        'fails to add "and sincerely"', 'indigo'),
+        ('14 Sep 1949', '"Hindustani" is negatived with 14 ayes, "and Urdu" with 12, and the '
+                        'new Article 301B with 6', 'gold'),
+        ('15 to 16 Sep 1949', 'Kamath\'s bar on physical or mental ill treatment of a detenue is '
+                             'negatived', 'green'),
+        ('17 Oct 1949', '"In the name of God" is negatived, 41 ayes to 68 noes, and the Preamble '
+                        'is carried as drafted', 'crimson'),
+    ], 'Five sittings, one year',
+        'A vertical timeline from 6 December 1948 to 17 October 1949 shows the six sittings at '
+        'which amendments were moved and defeated: due process in December 1948, the oath in '
+        'August 1949, the language and the numerals in September 1949, detention safeguards in '
+        'September 1949, and the name of God in October 1949.',
+        note='The defeats are spread across eleven months, which is why they are easy to miss. '
+             'A reader who looks only at the Preamble debate sees one division; the year holds '
+             'six, on the three subjects the Assembly cared about most: the power of the courts, '
+             'the language of the Union, and the character of the document.')
+    return ('The year of the defeats', svg,
+            'Six sittings between December 1948 and October 1949 at which a substantial minority '
+            'moved an amendment and lost.')
+
+
+def ch03_movers():
+    svg, _ = F.tree(('Eleven amendments, six movers', 'indigo'), [
+        ('Kazi Syed Karimuddin', ['No. 512, due process, lost 13 Dec 1948'], 'crimson'),
+        ('Thakur Dass Bhargava', ['No. 525, the same words, lost with it'], 'amber'),
+        ('Hari Vishnu Kamath', ['No. 109, detenues, lost 16 Sep 1949'], 'indigo'),
+        ('Naziruddin Ahmad', ['"and sincerely", lost 26 Aug 1949'], 'gold'),
+        ('K. T. Shah', ['"Secular, Federal, Socialist", lost 15 Nov 1948'], 'green'),
+        ('Hasrat Mohani and others', ['A socialist republic, lost 17 Oct 1949'], 'crimson'),
+    ], 'Who moved what',
+        'A tree of six movers and the defeated amendment each is known for, from K. T. Shah in '
+        'November 1948 to the Preamble debate of October 1949, with the date each was lost.',
+        note='Due process is Karimuddin\'s, with Bhargava moving the same substitution; '
+             'Kamath\'s defeats are the oath, the detenue and the Preamble.')
+    return ('Six men, and what each of them lost', svg,
+            'A tree naming the mover of each defeated amendment, so that the attributions can be '
+            'checked one by one.')
+
+
+FIGS.update({'ch03-calendar': ch03_calendar, 'ch03-movers': ch03_movers})
+
+
+# ---------------------------------------------------------------- chapter 11
+def ch11_fusion():
+    svg, _ = F.actors(
+        ('THE EXECUTIVE', [('President', 'nominal head, acts on advice', 'indigo'),
+                           ('Council of Ministers', 'real executive, headed by the Prime Minister',
+                            'indigo')]),
+        ('THE LEGISLATURE', [('Lok Sabha', 'confidence, and the power to withdraw it', 'green'),
+                             ('Rajya Sabha', 'revises bills, cannot vote out the ministry',
+                              'green')]),
+        [('75(3) responsibility', 'crimson'),
+         ('75(5) six months', 'amber'),
+         ('85 dissolution', 'indigo', 'rtl')],
+        'The traffic between the two organs',
+        'Two columns, the Executive and the Legislature, joined by four arrows: collective '
+        'responsibility, the six month rule, dissolution, and the duty to inform the House.',
+        note='This traffic is what makes the system parliamentary. The executive is drawn from the '
+             'legislature, answers to it daily, and can end it; the legislature can end the '
+             'executive with a single vote. Article 78 adds the duty to inform the House, and a '
+             'presidential system has none of these arrows.')
+    return ('The fusion, drawn as traffic', svg,
+            'Four arrows between the executive and the legislature, which is the whole difference '
+            'between a parliamentary and a presidential constitution.')
+
+
+def ch11_why():
+    svg, _ = F.cascade([
+        ('1919 to 1949', 'Familiarity', 'Responsible government had run the provinces since 1919, '
+                                        'and the Assembly had lived inside it.', 'amber'),
+        ('1948', 'Responsibility first', 'Ambedkar: the American system gives stability with less '
+                                         'responsibility, the British the reverse, and the draft '
+                                         'chose responsibility.', 'crimson'),
+        ('1948', 'No permanent deadlock', 'An infant democracy, the framers thought, could not '
+                                          'carry a standing conflict between two elected organs.',
+         'indigo'),
+        ('1948', 'A plural society', 'A ministry drawn from the House can carry regions, castes '
+                                     'and interests into the government.', 'green'),
+    ], 'Four reasons, in the order the Assembly gave them',
+        'Four staged panels run left to right: familiarity with responsible government, a '
+        'preference for responsibility over stability, a wish to avoid deadlock, and the need to '
+        'represent a plural society.',
+        note='Only the second reason is a principle. The other three are circumstances, and the '
+             'chapter says so, because a question that asks why India chose the parliamentary '
+             'system is asking for the list, while a question that asks whether the choice was '
+             'argued is asking for the second.')
+    return ('Why the Assembly chose it', svg,
+            'Four reasons from the debate, three of them circumstances rather than theory.')
+
+
+def ch11_clauses():
+    svg, _ = F.stack([
+        ('Article 74(1)', 'aid and advise, binding on the President since 1976 and 1978', 'indigo'),
+        ('Article 74(2)', 'no court may inquire into the advice tendered', 'amber'),
+        ('Article 75(3)', 'the Council is collectively responsible to the Lok Sabha', 'crimson'),
+        ('Article 75(5)', 'a minister without a seat ceases to hold office in six months', 'gold'),
+        ('Article 78', 'the Prime Minister must communicate decisions and give information',
+         'green'),
+    ], 'Five clauses carry the whole system',
+        'Five widening bands, one per clause: Article 74(1) on binding advice, 74(2) on what '
+        'courts cannot inquire into, 75(3) on collective responsibility, 75(5) on the six month '
+        'rule, and 78 on the duty to inform the House.',
+        note='The clauses are short and the order matters. 74(1) hands power to the Council, '
+             '74(2) puts the advice beyond inquiry, 75(3) makes the Council answerable to one '
+             'House, and 75(5) keeps the executive tied to the legislature. Read together they are '
+             'a machine, not a list of powers.')
+    return ('Five clauses, one machine', svg,
+            'The five constitutional clauses that make the parliamentary executive work, from '
+            'binding advice to collective responsibility.')
+
+
+def ch11_cost():
+    svg, _ = F.matrix('responsibility to the House', 'stability of tenure', {
+        (1, 1): ('Parliamentary, working well', ['a majority, and a House that can remove it',
+                                                 'the House can still vote it out'], 'green'),
+        (-1, 1): ('Presidential', ['a fixed term the House cannot end',
+                                   'the United States, Brazil'], 'indigo'),
+        (1, -1): ('Parliamentary, at its worst', ['responsibility without a majority',
+                                                  'India 1979, 1990, 1996 to 1998'], 'crimson'),
+        (-1, -1): ('The quadrant nobody designs', ['neither responsibility nor stability',
+                                                  'a warning, not a model'], 'gold'),
+    }, 'The trade Ambedkar named',
+        'A two by two matrix of responsibility to the House against stability of tenure, placing '
+        'parliamentary government at its best and worst, presidential government, and the '
+        'quadrant with neither.',
+        note='Ambedkar put the choice in exactly these terms in the Assembly: the American system '
+             'gives more stability and less responsibility, the British the reverse, and the '
+             'draft preferred responsibility. The lower right quadrant is what that preference '
+             'costs when no party has a majority.')
+    return ('The trade, drawn', svg,
+            'Responsibility and stability plotted against each other, with the Indian experience '
+            'in two of the four quadrants.')
+
+
+def ch11_britain():
+    svg, _ = F.tree(('Westminster, and not a replica', 'indigo'), [
+        ('The head of state', ['an elected President, not a hereditary Crown'], 'indigo'),
+        ('Sovereignty', ['a written Constitution, rights and judicial review'], 'crimson'),
+        ('The Prime Minister', ['may sit in either House'], 'amber'),
+        ('Ministers', ['may be outside Parliament for six months'], 'gold'),
+        ('Legal responsibility', ['no countersignature of the head of state acts'], 'green'),
+        ('The shadow cabinet', ['no such institution in India'], 'indigo'),
+    ], 'Six differences that are examined',
+        'A tree of six differences between the Indian and British systems: the head of state, '
+        'sovereignty, the Prime Minister place in the Houses, ministers from outside, legal '
+        'responsibility, and the shadow cabinet.',
+        note='Three Prime Ministers have sat in the Rajya Sabha while in office: Indira Gandhi in '
+             '1966, Deve Gowda in 1996 and Manmohan Singh in 2004. In Britain the Prime Minister '
+             'must be in the Commons, which is why the Indian rule is a real difference and not a '
+             'footnote.')
+    return ('Not a replica', svg,
+            'Six points at which the Indian parliamentary system departs from the British one.')
+
+
+def ch11_story():
+    svg, _ = F.story([
+        ('The result', 'One party, or a coalition, commands a majority in the Lok Sabha',
+         'amber'),
+        ('The appointment', 'The President appoints its leader as Prime Minister', 'indigo'),
+        ('The council', 'Ministers are appointed on that advice and swear secrecy', 'gold'),
+        ('Confidence', 'The ministry lasts while it holds the confidence of the House', 'green'),
+        ('The end', 'A lost confidence vote, a resignation, or a dissolution', 'crimson'),
+    ], 'How a government is made, and how it ends',
+        'Five numbered panels follow a government from the election result to the appointment, '
+        'the swearing in of the council, the confidence that keeps it in office, and the vote or '
+        'dissolution that ends it.',
+        note='Why it happened: the Assembly wanted an executive that could be removed without a '
+             'constitutional crisis. What followed: a ministry that can fall in an afternoon, and '
+             'a head of state whose principal discretion is whom to call after an election. What '
+             'the system then asks of the Prime Minister is Article 78, the duty to tell the '
+             'House what the government is doing.')
+    svg = svg.replace('<svg ', '<svg data-kind="plate" ', 1)
+    return ('Five beats of a government', svg,
+            'The making and unmaking of a government in five beats, from the result to the '
+            'confidence vote.')
+
+
+def ch11_timeline():
+    svg, _ = F.timeline([
+        ('1979', 'Charan Singh is sworn in without a majority and never faces the House', 'crimson'),
+        ('1989 to 1991', 'Two governments, neither with a stable majority', 'amber'),
+        ('1996 to 1998', 'Three general elections in three years', 'indigo'),
+        ('1999', 'The Vajpayee ministry loses a confidence motion by one vote, 269 to 270',
+         'gold'),
+        ('2014', 'A single party majority returns for the first time since 1984', 'green'),
+        ('2024', 'A coalition again, absorbed without a constitutional crisis', 'crimson'),
+    ], 'Six tests of the model',
+        'A vertical timeline from 1979 to 2024 listing six moments at which the parliamentary '
+        'system was tested: a minority government, two unstable governments, three elections in '
+        'three years, a one vote defeat, the return of a majority, and a coalition in 2024.',
+        note='The same constitution produced all six outcomes. That is the answer to the charge '
+             'that the system is unstable: instability came from the party system, and the '
+             'constitutional machinery carried every case without a breakdown.')
+    return ('Six tests, one constitution', svg,
+            'Six occasions on which the parliamentary system was tested, and survived, between '
+            '1979 and 2024.')
+
+
+def ch11_onoe():
+    svg, _ = F.timeline([
+        ('2 Sep 2023', 'The Kovind committee is constituted', 'amber'),
+        ('14 Mar 2024', 'A report of 18,626 pages recommends synchronising the elections',
+         'indigo'),
+        ('17 Dec 2024', 'The 129th Amendment Bill is introduced, 269 to 198, and sent to a JPC',
+         'crimson'),
+        ('2025 and 2026', 'The committee tenure is extended more than once; no report is tabled',
+         'gold'),
+    ], 'One nation, one election, in four dates',
+        'A vertical timeline with four dates: the committee in September 2023, its report in March '
+        '2024, the amendment bill and its reference to a joint committee in December 2024, and the '
+        'extensions of 2025 and 2026.',
+        note='Whether the proposal is wise is a policy question. Whether it can be done by ordinary '
+             'amendment is a constitutional one, and the answer is that changing the terms of the '
+             'House and the assemblies touches Articles 83 and 172, which need a special majority '
+             'but not ratification, while a single electoral roll touches Article 325 and does '
+             'need half the states.')
+    return ('The proposal, in four dates', svg,
+            'Four dates that carry the simultaneous elections proposal from committee to a bill '
+            'still in committee.')
+
+
+FIGS.update({'ch11-fusion': ch11_fusion, 'ch11-why': ch11_why,
+             'ch11-clauses': ch11_clauses, 'ch11-cost': ch11_cost,
+             'ch11-britain': ch11_britain, 'ch11-story': ch11_story,
+             'ch11-timeline': ch11_timeline, 'ch11-onoe': ch11_onoe})
+
+
+# ---------------------------------------------------------------- chapter 12
+def ch12_college():
+    svg, _ = F.tree(('Who votes for the President', 'indigo'), [
+        ('Elected members of Parliament', ['543 Lok Sabha, 233 Rajya Sabha', 'nominated members do not vote'],
+         'crimson'),
+        ('Elected members of the assemblies', ['28 states, and the NCT of Delhi', 'members of councils do not vote'],
+         'amber'),
+        ('Elected members of Puducherry', ['added by the 70th Amendment, 1992', 'in force from 1 June 1995'],
+         'green'),
+    ], 'Article 54, and the three exclusions',
+        'A tree of the presidential electoral college: elected members of Parliament, elected '
+        'members of the state assemblies, and the elected members of Puducherry, with the '
+        'exclusions noted under each.',
+        note='The exclusions are what is examined. Nominated members of Parliament vote in the '
+             'impeachment but not in the election; members of state legislative councils never '
+             'vote; and a dissolved assembly has no electors, so its members cannot vote even if '
+             'the election is held before the new assembly is constituted.')
+    return ('The college, and who is left out', svg,
+            'Three groups of electors and the three groups that are excluded, which is the part '
+            'the questions test.')
+
+
+def ch12_value():
+    svg, _ = F.bars('One MLA, one value', 'votes per member', [
+        ('Uttar Pradesh (403 seats)', 208, 'indigo'),
+        ('Madhya Pradesh (230 seats)', 131, 'amber'),
+        ('Kerala (140 seats)', 152, 'green'),
+        ('Goa (40 seats)', 20, 'gold'),
+        ('Sikkim (32 seats)', 7, 'crimson'),
+    ], 'the 1971 census, frozen by the 84th Amendment until the first census after 2026',
+        'A bar chart of the value of one MLA vote in five states: 208 in Uttar Pradesh, 131 in '
+        'Madhya Pradesh, 152 in Kerala, 20 in Goa and 7 in Sikkim, all computed from the 1971 '
+        'census.',
+        note='The formula is population divided by the number of elected members, then divided by '
+             'a thousand and rounded down. That is why an MLA from a large state is worth more '
+             'than an MLA from a small one, and why every MP was worth 700 votes in 2022. The '
+             'freeze on the 1971 census is what keeps the values stable while the states grow at '
+             'different rates.')
+    return ('The value of a vote', svg,
+            'Five states, five values, one formula, and a census that has been frozen since 1971.')
+
+
+def ch12_veto():
+    svg, _ = F.flow([
+        ('A bill passes both Houses', 'indigo'),
+        ('Article 111', 'amber'),
+        ('Passed again', 'green'),
+        ('Assent is obligatory', 'crimson'),
+    ], 'Offered three exits, and one closes',
+        'A bill passed by both Houses reaches the President, who may assent, withhold assent or '
+        'return it; if Parliament passes it again, assent follows.',
+        decision_at=1,
+        note='At Article 111 the President may assent, withhold assent, or return an ordinary '
+             'bill once. A money bill cannot be returned and a constitutional amendment bill must '
+             'be assented to, so the only live veto is on ordinary legislation.')
+    return ('The veto, as a path', svg,
+            'A bill travels from Parliament through the President three possible ways, and a '
+            're-passed bill leaves the President with no choice but assent.')
+
+
+def ch12_mercy():
+    svg, _ = F.stack([
+        ('Pardon', 'the conviction and the sentence both go', 'crimson'),
+        ('Commutation', 'a lighter form of punishment replaces the one awarded', 'amber'),
+        ('Remission', 'the period is reduced, the character of the sentence stays', 'indigo'),
+        ('Respite', 'a lesser sentence because of a special fact, such as age or pregnancy',
+         'gold'),
+        ('Reprieve', 'a stay of execution, usually to allow the mercy petition itself', 'green'),
+    ], 'Five things Article 72 can do',
+        'Five widening bands defining pardon, commutation, remission, respite and reprieve, in '
+        'the order of how much each changes the sentence.',
+        note='The distinctions are examined as definitions and used in arguments. A pardon wipes '
+             'the conviction; a remission does not. The President exercises the power on the '
+             'advice of the Council of Ministers, and the courts review it only for arbitrariness, '
+             'not on the merits.')
+    return ('Mercy, in five words', svg,
+            'The five forms of the pardoning power, with the difference between them stated in '
+            'one line each.')
+
+
+def ch12_story():
+    svg, _ = F.story([
+        ('The power', 'Ambedkar defends the ordinance as a way to meet a sudden need', 'amber'),
+        ('The abuse', 'Bihar promulgates 256 ordinances between 1967 and 1981', 'crimson'),
+        ('The check', 'D.C. Wadhwa holds re-promulgation unconstitutional, 1986', 'indigo'),
+        ('The restatement', 'Krishna Kumar Singh calls re-promulgation a fraud, 2017', 'green'),
+        ('The rule today', 'an ordinance lapses unless laid and approved in six weeks', 'gold'),
+    ], 'How the ordinance power was brought under the law',
+        'Five numbered beats trace the ordinance from Ambedkar defence through the Bihar '
+        're-promulgations, Wadhwa in 1986, Krishna Kumar Singh in 2017, and the rule as it now '
+        'stands.',
+        note='Why it happened: the executive needed a way to legislate when Parliament was not in '
+             'session. What followed: a power used as a substitute for legislation, and a line of '
+             'cases that closed that use. What remains is a temporary power with a clock, six '
+             'weeks from the reassembly of the House.')
+    svg = svg.replace('<svg ', '<svg data-kind="plate" ', 1)
+    return ('The ordinance, in five beats', svg,
+            'The rise, the abuse and the correction of the ordinance power, from 1950 to 2017.')
+
+
+def ch12_vp():
+    svg, _ = F.tree(('Two colleges, one building', 'indigo'), [
+        ('President', ['elected MPs and elected MLAs', 'nominated members excluded'], 'crimson'),
+        ('Vice-President', ['all members of both Houses', 'no state legislatures at all'], 'green'),
+    ], 'Why the colleges differ',
+        'A tree comparing the two electoral colleges: the President is chosen by elected members '
+        'of Parliament and of the assemblies, the Vice-President by all members of both Houses '
+        'and no state legislator.',
+        note='Ambedkar gave the reason in the Assembly. The President exercises power over the '
+             'states, so the states must have a voice in choosing him. The Vice-President presides '
+             'over the Council of States and only rarely acts as President, so the states need no '
+             'voice in his election.')
+    return ('Two colleges, compared', svg,
+            'The presidential and vice-presidential electoral colleges side by side, which is a '
+            'favourite comparison question.')
+
+
+def ch12_timeline():
+    svg, _ = F.timeline([
+        ('1950', 'Rajendra Prasad takes office, and is the only President returned for a second '
+                 'term', 'amber'),
+        ('1969', 'Zakir Husain dies in office; the Chief Justice acts for five weeks', 'indigo'),
+        ('1986', 'Zail Singh keeps the Post Office Bill in his pocket', 'crimson'),
+        ('1997', 'Narayanan returns the advice on President rule in Uttar Pradesh once', 'gold'),
+        ('2025', 'A Vice-President resigns, and the office is filled in eight weeks', 'green'),
+    ], 'Five moments that explain the office',
+        'A vertical timeline of five moments: the first President in 1950, the death of Zakir '
+        'Husain in 1969 and the Chief Justice acting, the pocket veto of 1986, the return of '
+        'advice in 1997, and the vice-presidential vacancy and election of 2025.',
+        note='Each of these is a rule being tested rather than a ceremony. The 1969 case shows who '
+             'acts when both offices are empty, the 1986 case shows that silence is a power, and '
+             'the 1997 case shows that the one return permitted by the 44th Amendment can change '
+             'a decision.')
+    return ('Five moments, five rules', svg,
+            'Five occasions on which the constitutional text of the Union executive was tested in '
+            'practice.')
+
+
+FIGS.update({'ch12-college': ch12_college, 'ch12-value': ch12_value,
+             'ch12-veto': ch12_veto, 'ch12-mercy': ch12_mercy,
+             'ch12-story': ch12_story, 'ch12-vp': ch12_vp,
+             'ch12-timeline': ch12_timeline})
+
+
+# ---------------------------------------------------------------- chapter 13
+def ch13_architecture():
+    svg, _ = F.tree(('Article 79: Parliament', 'indigo'), [
+        ('The President', ['assent, summons, ordinances'], 'crimson'),
+        ('Council of States', ['245: 225 states, 8 UTs, 12 nominated'], 'amber'),
+        ('House of the People', ['543: 524 states, 19 UTs'], 'green'),
+    ], 'Three parts, one institution',
+        'A tree of the three parts of Parliament under Article 79: the President, the Council of '
+        'States with its 245 members, and the House of the People with its 543.',
+        note='The Hindi names Rajya Sabha and Lok Sabha were adopted in 1954. The President is not '
+             'a member of either House and does not sit in it, and yet is part of Parliament, '
+             'because no bill becomes law without the assent. That is the British pattern, and '
+             'not the American one, in which the President stands outside the Congress.')
+    return ('Three parts, one institution', svg,
+            'Parliament as the Constitution defines it: the President and the two Houses, with the '
+            'present strength of each.')
+
+
+def ch13_majority():
+    svg, _ = F.ladder([
+        ('Article 100', 'Simple', 'of the members present and voting', 'indigo'),
+        ('Article 67', 'Effective', 'of all the then members', 'amber'),
+        ('Article 368', 'Absolute', 'of the total membership', 'gold'),
+        ('Article 61', 'Special', 'two thirds, and for 368 two thirds plus half', 'crimson'),
+    ], 'Four majorities, and where each is used',
+        'Four rising rungs define the simple, effective, absolute and special majorities, each '
+        'with the article that uses it and what it counts.',
+        note='The distinctions are arithmetic. Effective counts the seats that are filled, '
+             'absolute counts every seat, and Article 368 needs both halves at once.')
+    return ('Four majorities', svg,
+            'The four majorities of parliamentary practice, from the ordinary vote to the special '
+            'majority of Article 368.')
+
+
+def ch13_route():
+    svg, _ = F.flow([
+        ('First reading', 'indigo'),
+        ('Second reading', 'amber'),
+        ('Third reading', 'indigo'),
+        ('Second House', 'green'),
+        ('Assent', 'crimson'),
+    ], 'An ordinary bill, in five stages',
+        'An ordinary bill moves through three readings in the originating House, then to the other '
+        'House, then to the President for assent, with a joint sitting available if the Houses '
+        'disagree.',
+        decision_at=3,
+        note='A disagreement at the fourth stage is the only point at which the Constitution offers '
+             'a way out: the President may summon a joint sitting under Article 108, which has '
+             'been used three times, for the Dowry Prohibition Bill in 1960, the Banking Service '
+             'Commission (Repeal) Bill in 1977 and the Prevention of Terrorism Bill in 2002.')
+    return ('A bill, in five stages', svg,
+            'The passage of an ordinary bill through the readings, the second House and assent, '
+            'with the joint sitting as the escape clause.')
+
+
+def ch13_money():
+    svg, _ = F.stack([
+        ('Lok Sabha only', 'a money bill may be introduced only in the House of the People', 'indigo'),
+        ('The Speaker certifies', 'and the Speaker decision on whether a bill is a money bill is '
+                                  'final', 'amber'),
+        ('Fourteen days', 'the Council of States must return it within fourteen days, with or '
+                          'without recommendations', 'crimson'),
+        ('No veto, no amendment', 'the Council cannot reject or amend it, and the House may accept '
+                                  'or reject its recommendations', 'gold'),
+        ('No joint sitting', 'there is no deadlock to resolve, so Article 108 does not apply',
+         'green'),
+    ], 'A money bill, in five rules',
+        'Five widening bands state the rules of a money bill: introduction only in the Lok Sabha, '
+        'the Speaker certificate, the fourteen day limit in the Rajya Sabha, the absence of a '
+        'veto, and the absence of a joint sitting.',
+        note='Article 110 defines a money bill by six subjects, of which taxation and borrowing are '
+             'the first two. A financial bill that is not a money bill is an ordinary bill in '
+             'procedure, and the difference between the two is examined every year.')
+    return ('The five rules of a money bill', svg,
+            'What makes a money bill different: one House, one certificate, fourteen days and no '
+            'veto.')
+
+
+def ch13_lapsing():
+    svg, _ = F.stack([
+        ('Pending in the Lok Sabha', 'lapses on dissolution', 'crimson'),
+        ('Passed below, held above', 'lapses', 'crimson'),
+        ('Pending in the Rajya Sabha only', 'survives, because that House is not dissolved',
+         'green'),
+        ('Passed by both Houses, awaiting assent', 'survives', 'green'),
+        ('Returned by the President for reconsideration', 'survives', 'green'),
+    ], 'What survives a dissolution',
+        'Five bands set out which bills lapse when the Lok Sabha is dissolved and which survive: '
+        'anything pending in the House lapses, anything only in the Council of States or already '
+        'passed by both Houses survives.',
+        note='The rule follows the House and not the bill. A bill waiting in the Rajya Sabha has '
+             'not been before the House that was dissolved, so the dissolution cannot kill it, and '
+             'a bill that has passed both Houses has left the legislature and is with the '
+             'President.')
+    return ('What a dissolution kills', svg,
+            'Five situations, three of which survive a dissolution of the Lok Sabha, which is a '
+            'standing prelims question.')
+
+
+def ch13_committees():
+    svg, _ = F.tree(('The financial committees', 'indigo'), [
+        ('Public Accounts', ['22 members: 15 Lok Sabha, 7 Rajya Sabha', 'set up in 1921, chairman '
+                                                                       'from the Opposition since 1967'],
+         'crimson'),
+        ('Estimates', ['30 members, all from the Lok Sabha', 'the largest committee, examines the '
+                                                              'budget estimates'], 'amber'),
+        ('Public Undertakings', ['22 members: 15 Lok Sabha, 7 Rajya Sabha',
+                                 'examines the CAG reports on public sector firms'], 'green'),
+    ], 'Three committees of the purse',
+        'A tree of the three financial committees with their membership and their work: the Public '
+        'Accounts Committee of 22, the Estimates Committee of 30, and the Committee on Public '
+        'Undertakings of 22.',
+        note='A minister cannot be a member of any of the three. The Public Accounts Committee '
+             'examines the audit reports of the Comptroller and Auditor General, the Estimates '
+             'Committee examines the estimates before the money is spent, and the Committee on '
+             'Public Undertakings examines the firms the government owns.')
+    return ('Three committees of the purse', svg,
+            'The three financial committees, their size, and the point in the spending cycle at '
+            'which each one works.')
+
+
+def ch13_sessions():
+    svg, _ = F.flow([
+        ('Adjournment', 'indigo'),
+        ('Prorogation', 'amber'),
+        ('Dissolution', 'crimson'),
+    ], 'Three ways a sitting ends',
+        'Three boxes distinguish adjournment, which ends a sitting, prorogation, which ends a '
+        'session, and dissolution, which ends the life of the House.',
+        note='Adjournment and adjournment sine die are the presiding officer business; prorogation '
+             'is the President business; dissolution applies only to the Lok Sabha and is '
+             'irrevocable. Pending notices, other than notices for introducing bills, lapse on '
+             'prorogation, which is a difference from Britain, where prorogation kills pending '
+             'bills as well.')
+    return ('Three ways a sitting ends', svg,
+            'Adjournment, prorogation and dissolution, separated by what each one ends.')
+
+
+def ch13_story():
+    svg, _ = F.story([
+        ('Introduced', 'the Waqf (Amendment) Bill is introduced on 8 August 2024', 'amber'),
+        ('Committed', 'a Joint Committee of 21 Lok Sabha and 10 Rajya Sabha members is set up',
+         'indigo'),
+        ('Reported', 'the report is presented on 31 January 2025 and laid on 13 February', 'gold'),
+        ('Voted', 'the Lok Sabha passes it 288 to 232, the Rajya Sabha 128 to 95', 'green'),
+        ('Assented', 'the President assents on 5 April 2025 and it becomes an Act', 'crimson'),
+    ], 'One bill, five stages, 2024 and 2025',
+        'Five numbered beats follow the Waqf (Amendment) Bill from its introduction in August 2024 '
+        'through the Joint Committee, its report, the two votes in April 2025, and the assent.',
+        note='Why it happened: a bill with a large opposition objection went to a committee rather '
+             'than straight to a vote, which is what committees are for. What followed: the '
+             'committee reported, the government accepted its own members amendments, the '
+             'opposition amendments were voted down, and each House voted separately. What the '
+             'episode shows is the whole route of an ordinary bill in one piece of legislation.')
+    svg = svg.replace('<svg ', '<svg data-kind="plate" ', 1)
+    return ('One bill, five stages', svg,
+            'The complete passage of a bill in five beats, using a law of 2025 as the example.')
+
+
+FIGS.update({'ch13-architecture': ch13_architecture, 'ch13-majority': ch13_majority,
+             'ch13-route': ch13_route, 'ch13-money': ch13_money,
+             'ch13-lapsing': ch13_lapsing, 'ch13-committees': ch13_committees,
+             'ch13-sessions': ch13_sessions, 'ch13-story': ch13_story})
+
+
+# ---------------------------------------------------------------- chapter 14
+def ch14_duality():
+    svg, _ = F.actors(
+        ('THE GOVERNOR', [('As head of the state', 'advises him under Article 163', 'indigo'),
+                          ('As the Union man', 'warrant, pleasure, and reports', 'amber')]),
+        ('THE TWO SIDES', [('State Council of Ministers', 'the real executive of the state',
+                            'green'),
+                           ('President and Union Council', 'appoints, may remove, receives the '
+                                                           'report', 'green')]),
+        [('Article 163: the advice', 'amber', 'rtl'),
+         ('Article 200: the reservation', 'crimson'),
+         ('Article 356: the report', 'gold'),
+         ('Article 155: the warrant', 'indigo', 'rtl')],
+        'One office, two sets of ties',
+        'Two columns, the Governor and the two sides he answers, joined by four arrows: advice '
+        'under Article 163, reservation under Article 200, the report under Article 356 and the '
+        'warrant of appointment under Article 155.',
+        note='This is the whole difficulty of the office in one picture. The Governor is the '
+             'constitutional head of a state, bound by the advice of its ministers in ordinary '
+             'matters, and he is also the President representative, appointed by warrant and '
+             'removable at pleasure. No other office in the Constitution has two masters.')
+    return ('Two sets of ties, one office', svg,
+            'The Governor between the state government and the Union, which is the source of every '
+            'controversy about the office.')
+
+
+def ch14_fouroptions():
+    svg, _ = F.flow([
+        ('A bill passes the House', 'indigo'),
+        ('Article 200', 'amber'),
+        ('Return with a message', 'green'),
+        ('Assent cannot be withheld', 'crimson'),
+    ], 'Article 200, and the proviso that closes it',
+        'A state bill reaches the Governor, who may assent, withhold assent, return it with a '
+        'message, or reserve it for the President; a bill passed again after a return cannot have '
+        'assent withheld.',
+        decision_at=1,
+        note='The first proviso says the Governor shall return the bill as soon as possible with a '
+             'message, and shall not withhold assent if the House passes it again. The second '
+             'proviso allows reservation where the bill derogates from the powers of the High '
+             'Court. The words as soon as possible are what the Supreme Court used in 2023 and '
+             '2025 to close the pocket veto.')
+    return ('Four options, one that closes', svg,
+            'The four courses open under Article 200, and the proviso that removes one of them on '
+            'a second passage.')
+
+
+def ch14_discretion():
+    svg, _ = F.stack([
+        ('Reserve a bill', 'for the consideration of the President, a discretion the Constitution '
+                           'names', 'indigo'),
+        ('Recommend President rule', 'a report under Article 356, which the Supreme Court has held '
+                                     'to be reviewable', 'amber'),
+        ('Administer a union territory', 'where the Governor holds additional charge', 'gold'),
+        ('Royalty for tribal councils', 'the amount payable in Assam, Meghalaya, Tripura and '
+                                        'Mizoram', 'green'),
+    ], 'Four discretions the text itself gives',
+        'Four bands list the constitutional discretions: reservation of a bill, a recommendation '
+        'for President rule, the administration of an adjoining union territory, and the royalty '
+        'payable to tribal district councils in four north eastern states.',
+        note='Article 163(2) says that if a question arises whether a matter falls within the '
+             'discretion, the decision of the Governor is final, and the validity of what he does '
+             'cannot be questioned on the ground that he ought or ought not to have acted in his '
+             'discretion. That finality is textual, and the courts have still reviewed the '
+             'decisions that follow from it.')
+    return ('The named discretions', svg,
+            'The four matters in which the Constitution itself lets the Governor act without '
+            'advice.')
+
+
+def ch14_pardon():
+    svg, _ = F.tree(('Article 161, against Article 72', 'indigo'), [
+        ('State law', ['the Governor may pardon', 'the President acts for a Union law'], 'green'),
+        ('Death sentence', ['the Governor may commute', 'only the President may pardon'],
+         'crimson'),
+        ('Court martial', ['the Governor has no power', 'the President may pardon'], 'amber'),
+    ], 'Three classes of case, two offices',
+        'A tree comparing the pardoning powers of the Governor and the President in three classes '
+        'of case: offences against state law, death sentences and court martial convictions.',
+        note='The comparison is examined as a table and is easy to remember as a subtraction: the '
+             'Governor has everything the President has, minus the death pardon and minus the '
+             'court martial. On a death sentence the two have concurrent power over suspension, '
+             'remission and commutation.')
+    return ('What the Governor cannot pardon', svg,
+            'Three classes of case, and the two in which the Governor has no power to pardon.')
+
+
+def ch14_tribal():
+    svg, _ = F.tree(('Article 164(1), first proviso', 'indigo'), [
+        ('Madhya Pradesh', ['a minister in charge of tribal welfare'], 'crimson'),
+        ('Chhattisgarh', ['the same provision, from 2000'], 'amber'),
+        ('Jharkhand', ['the same provision, from 2000'], 'gold'),
+        ('Odisha', ['the same provision'], 'green'),
+    ], 'Four states with a minister for tribal welfare',
+        'A tree of the four states in which the Governor must appoint a minister in charge of '
+        'tribal welfare under the first proviso to Article 164(1): Madhya Pradesh, Chhattisgarh, '
+        'Jharkhand and Odisha.',
+        note='Bihar was in the list until the 94th Amendment of 2006 removed it, which is exactly '
+             'the sort of detail a prelims question turns on. The provision exists because these '
+             'states have large Scheduled Tribe populations and the Constitution wanted the '
+             'portfolio to be a cabinet obligation rather than a choice.')
+    return ('A portfolio the Constitution requires', svg,
+            'The four states where a tribal welfare minister is a constitutional requirement.')
+
+
+def ch14_timeline():
+    svg, _ = F.timeline([
+        ('1956', 'The 7th Amendment allows one person to be Governor of two or more states',
+         'amber'),
+        ('1979', 'Hargovind Pant holds the office is not an employment under the Union', 'indigo'),
+        ('1981', 'Surya Narain holds that the pleasure of the President is not justiciable',
+         'crimson'),
+        ('2023', 'Punjab: the Governor cannot keep a bill pending indefinitely', 'gold'),
+        ('2025', 'Tamil Nadu: no absolute or pocket veto, and bills deemed assented', 'green'),
+    ], 'Five dates that built the office',
+        'A vertical timeline from the 7th Amendment of 1956 to the Tamil Nadu judgment of 2025, '
+        'with the two cases of 1979 and 1981 that fixed tenure and status.',
+        note='The first three dates settle who the Governor is: a shared office, an independent '
+             'constitutional post, and a tenure with no security. The last two settle what the '
+             'office can do to legislation, and they are the reason this chapter is examined in '
+             'the present tense.')
+    return ('Five dates, one office', svg,
+            'The making of the office, from the amendment of 1956 to the judgments of 2023 and '
+            '2025.')
+
+
+def ch14_story():
+    svg, _ = F.story([
+        ('The text', 'Article 200 offers four courses, and the proviso says as soon as possible',
+         'amber'),
+        ('The practice', 'Governors sit on bills for months and years, and the proviso is ignored',
+         'crimson'),
+        ('The first check', 'Punjab, 2023: a bill cannot be kept pending indefinitely', 'indigo'),
+        ('The second check', 'Tamil Nadu, 2025: reservation after re-passage is illegal', 'gold'),
+        ('The remedy', 'the Court uses Article 142 to deem the bills assented', 'green'),
+    ], 'How the pocket veto was closed',
+        'Five numbered beats trace Article 200 from its text through the practice of indefinite '
+        'delay, the Punjab judgment of 2023, the Tamil Nadu judgment of 2025 and the deemed assent '
+        'granted under Article 142.',
+        note='Why it happened: the text gave the Governor a proviso with a time limit in words and '
+             'no remedy for breach. What followed: two judgments that read the words as a duty and '
+             'supplied the remedy themselves. What remains open is the reference of May 2025, in '
+             'which the President asked the Supreme Court whether timelines can be imposed on '
+             'Governors and on the President.')
+    svg = svg.replace('<svg ', '<svg data-kind="plate" ', 1)
+    return ('Five beats, one proviso', svg,
+            'The closing of the pocket veto in five beats, from the text of Article 200 to a '
+            'deemed assent ordered by the Court.')
+
+
+FIGS.update({'ch14-duality': ch14_duality, 'ch14-fouroptions': ch14_fouroptions,
+             'ch14-discretion': ch14_discretion, 'ch14-pardon': ch14_pardon,
+             'ch14-tribal': ch14_tribal, 'ch14-timeline': ch14_timeline,
+             'ch14-story': ch14_story})
+
+
+# ---------------------------------------------------------------- chapter 15
+def ch15_twochambers():
+    svg, _ = F.tree(('State legislatures today', 'indigo'), [
+        ('Six with two Houses', ['Andhra Pradesh, Telangana, Uttar Pradesh', 'Bihar, Maharashtra, '
+                                                                             'Karnataka'],
+         'crimson'),
+        ('The rest with one', ['Madhya Pradesh has had no Council', 'although the 7th Amendment '
+                                                                     'of 1956 allowed one'],
+         'amber'),
+        ('No Council since 2019', ['Jammu and Kashmir, by the Reorganisation Act', 'and Tamil '
+                                                                                   'Nadu has never '
+                                                                                   'constituted one'],
+         'gold'),
+    ], 'Article 168, and the absence of uniformity',
+        'A tree of state legislatures: six states with a Legislative Council, the others with a '
+        'single House, and Jammu and Kashmir, whose Council was abolished in 2019.',
+        note='The Constitution does not prescribe one pattern. Article 169 lets a state create or '
+             'abolish a Council, and the decision is the Assembly resolution plus an Act of '
+             'Parliament, which is not an amendment of the Constitution. The shelf gives the '
+             'figure of six bicameral states and twenty two with one House.')
+    return ('Six with two Houses, the rest with one', svg,
+            'The distribution of the second chamber across the states, which is a question about '
+            'Article 169 rather than about the Constitution text.')
+
+
+def ch15_council():
+    svg, _ = F.bars('Who elects a Legislative Council', 'per cent of the House', [
+        ('Local bodies, one third', 33.3, 'indigo'),
+        ('Assembly members, one third', 33.3, 'amber'),
+        ('Graduates, one twelfth', 8.3, 'green'),
+        ('Teachers, one twelfth', 8.3, 'gold'),
+        ('Nominated by the Governor, one sixth', 16.7, 'crimson'),
+    ], 'five electorates, one House',
+        'A bar chart of the five electorates of a Legislative Council: a third by local bodies, a '
+        'third by Assembly members, a twelfth by graduates, a twelfth by teachers and a sixth '
+        'nominated by the Governor.',
+        note='Five sixths of the House is indirectly elected and one sixth is nominated, and each '
+             'of the five groups is a separate electorate voting by proportional representation '
+             'with the single transferable vote. The scheme is tentative: Parliament may modify '
+             'it, and has not.')
+    return ('Five electorates', svg,
+            'The composition of a Legislative Council, in the proportions the Constitution fixes.')
+
+
+def ch15_delay():
+    svg, _ = F.cascade([
+        ('1', 'First passage', 'The Assembly passes and sends it up', 'amber'),
+        ('2', 'First delay', 'The Council may hold it three months', 'indigo'),
+        ('3', 'Second delay', 'It is passed again, and held one month', 'green'),
+        ('4', 'The outcome', 'Deemed passed in the Assembly form', 'crimson'),
+    ], 'Four months, and then the Assembly wins',
+        'Five stages follow an ordinary bill from the Assembly to the Council and back: three '
+        'months of delay on the first passage, one month on the second, and then the bill is '
+        'deemed passed in the form the Assembly gave it.',
+        note='There is no joint sitting in a state, because there is no deadlock for one to '
+             'resolve. The Council is not even a revising chamber in the sense the Rajya Sabha is: '
+             'it is a dilatory chamber, and the four month ceiling is the whole of its power over '
+             'legislation.')
+    return ('The four month ceiling', svg,
+            'How an ordinary bill defeats a hostile Council in two passages, within four months.')
+
+
+def ch15_position():
+    svg, _ = F.stack([
+        ('Over an ordinary bill', 'it may delay, four months and no more, and the Assembly form '
+                                  'prevails', 'green'),
+        ('Over a money bill', 'fourteen days, without the power to amend or reject', 'amber'),
+        ('Over the ministry', 'nothing, because confidence is the Assembly alone', 'crimson'),
+        ('Over itself', 'its existence, which the Assembly may end by resolution', 'gold'),
+    ], 'The Council weighed against the Assembly',
+        'Four bands set out what the Legislative Council can do to an ordinary bill, a money '
+        'bill, the ministry and to its own existence.',
+        note='The fourth band is the one to remember. Article 169 makes the Council a body that '
+             'Parliament creates or abolishes on a resolution of the Assembly, so the House that '
+             'the Council is supposed to revise can also vote it out of existence.')
+    return ('What the Council can do, and to what', svg,
+            'The Council four powers against the Assembly, from delay to its own survival.')
+
+
+def ch15_story():
+    svg, _ = F.story([
+        ('1957', 'Andhra Pradesh creates a Council under the Act of 1956', 'amber'),
+        ('1985', 'The same state abolishes the Council it had created', 'indigo'),
+        ('2007', 'It revives the Council, after the Act of 2005', 'crimson'),
+        ('2019', 'Jammu and Kashmir loses its Council to the Reorganisation Act', 'gold'),
+    ], 'A chamber that comes and goes',
+        'Four beats follow the Legislative Council through Andhra Pradesh, which created one in '
+        '1957, abolished it in 1985 and revived it in 2007, and Jammu and Kashmir, whose Council '
+        'was abolished by the Reorganisation Act of 2019.',
+        note='Why it happened: the Assembly of 1956 wanted the option of a second chamber and '
+             'objected to the cost of one, so Article 169 gave every state both. What followed: a '
+             'chamber abolished and revived inside one state, and a provision for Madhya Pradesh, '
+             'made by the 7th Amendment, on which the presidential notification has never issued.')
+    svg = svg.replace('<svg ', '<svg data-kind="plate" ', 1)
+    return ('A chamber that comes and goes', svg,
+            'The political history of the Legislative Council in four beats, from 1957 to 2019.')
+
+
+def ch15_timeline():
+    svg, _ = F.timeline([
+        ('1956', 'The 7th Amendment permits one Governor for two states and a Council in Madhya '
+                 'Pradesh', 'amber'),
+        ('1985', 'Andhra Pradesh abolishes the Council it created in 1957', 'crimson'),
+        ('2010', 'Tamil Nadu resolves to revive its Council; the Act of 2010 is never enforced',
+         'indigo'),
+        ('2019', 'The Jammu and Kashmir Reorganisation Act abolishes the state Council', 'gold'),
+        ('2023', 'Madhya Pradesh has still had no Council, the notification never having issued',
+         'green'),
+    ], 'Article 169, used and unused',
+        'A vertical timeline of the use of Article 169: the amendment of 1956, the abolition in '
+        'Andhra Pradesh in 1985, the unenforced Tamil Nadu Act of 2010, the abolition in Jammu and '
+        'Kashmir in 2019, and the Madhya Pradesh provision that was never activated.',
+        note='The dates are the answer to a question that looks like trivia and is not: the '
+             'Constitution permits a second chamber in a state, the state has to ask twice, and '
+             'the record shows how rarely the asking has been carried through.')
+    return ('Article 169, in five dates', svg,
+            'The record of the provision for creating and abolishing Legislative Councils.')
+
+
+def ch15_mp():
+    svg, _ = F.seats([
+        ('Bharatiya Janata Party', 163, 'amber'),
+        ('Indian National Congress', 66, 'indigo'),
+        ('Bharat Adivasi Party', 1, 'green'),
+    ], 'The Madhya Pradesh Assembly, 2023',
+        'A seat by seat grid of the 230 member Madhya Pradesh Assembly after the election of '
+        'November 2023: 163 for the Bharatiya Janata Party, 66 for the Congress and 1 for the '
+        'Bharat Adivasi Party.',
+        note='The House is unicameral, so these 230 members are the whole legislature. Of the '
+             'seats, 35 are reserved for the Scheduled Castes and 47 for the Scheduled Tribes, and '
+             'that reservation now runs to 2030 under the 104th Amendment.',
+        footer='230 seats. A majority is 116. The same voters also choose the 11 members of the '
+               'Rajya Sabha allotted to the state.')
+    return ('The House, seat by seat', svg,
+            'The composition of the state Assembly as a grid, so that the majority can be counted '
+            'rather than read.')
+
+
+FIGS.update({'ch15-twochambers': ch15_twochambers, 'ch15-council': ch15_council,
+             'ch15-delay': ch15_delay, 'ch15-position': ch15_position,
+             'ch15-story': ch15_story, 'ch15-timeline': ch15_timeline,
+             'ch15-mp': ch15_mp})
+
+
+# ---------------------------------------------------------------- chapter 16
+def ch16_strength():
+    svg, _ = F.bars('The Court grows by statute', 'judges, including the Chief Justice', [
+        ('1950, the original eight', 8, 'indigo'),
+        ('1956', 11, 'amber'),
+        ('1960', 14, 'green'),
+        ('1977', 18, 'gold'),
+        ('1986', 26, 'crimson'),
+        ('2008', 31, 'indigo'),
+        ('2019, where it stands', 34, 'green'),
+    ], 'Parliament has raised the ceiling seven times and never lowered it',
+        'Seven bars show the strength of the Supreme Court as Parliament fixed it: eight in 1950, '
+        'eleven in 1956, fourteen in 1960, eighteen in 1977, twenty six in 1986, thirty one in 2008 '
+        'and thirty four in 2019.',
+        note='The number is a parliamentary decision and not a constitutional one, which is why the '
+             'Court has grown faster than the Constitution says anything about it. Every increase '
+             'has followed a rise in the Court arrears, and none has been reversed.')
+    return ('Seven increases, no decrease', svg,
+            'The authorised strength of the Supreme Court at each increase since 1950.')
+
+
+def ch16_consultation():
+    svg, _ = F.cascade([
+        ('1981', 'Exchange of views', 'consultation does not mean concurrence', 'amber'),
+        ('1993', 'Concurrence', 'the Chief Justice advice binds the President', 'indigo'),
+        ('1998', 'A plurality', 'a collegium of four, not one man', 'green'),
+        ('2015', 'The collegium survives', 'the Commission is struck down', 'crimson'),
+    ], 'Four readings of one word',
+        'Four stages in the meaning of consultation: the First Judges case of 1981 read it as '
+        'exchange of views, the Second Judges case of 1993 as concurrence, the Third Judges case of '
+        '1998 as the opinion of a collegium of four, and the Fourth Judges case of 2015 restored the '
+        'collegium by striking down the National Judicial Appointments Commission.',
+        note='Article 124 says the President appoints after consultation. Everything that follows, '
+             'including the word collegium and the entire quarrel between the judiciary and the '
+             'executive, is a judicial reading of four syllables that the Constitution does not use.')
+    return ('What consultation came to mean', svg,
+            'The four judicial readings of the word consultation in Article 124.')
+
+
+def ch16_jurisdiction():
+    svg, _ = F.tree(('The Supreme Court', 'indigo'), [
+        ('Where it is the only court', ['disputes between the Union and the states', 'and between '
+                                                                                     'states, under '
+                                                                                     'Article 131'],
+         'crimson'),
+        ('Where it hears appeals', ['constitutional, civil and criminal appeals', 'and special '
+                                                                                   'leave under '
+                                                                                   'Article 136'],
+         'amber'),
+        ('Where it answers', ['a reference by the President under Article 143', 'and review of its '
+                                                                                'own judgments '
+                                                                                'under Article 137'],
+         'green'),
+    ], 'Seven jurisdictions in three groups',
+        'A tree sorting the Supreme Court jurisdictions into the exclusive original jurisdiction '
+        'over federal disputes, the appellate jurisdiction including special leave, and the '
+        'advisory and review powers, with the writ jurisdiction held concurrently with the High '
+        'Courts.',
+        note='The grouping is the exam answer. Exclusive original jurisdiction is the only place '
+             'where no other court can act. Writ jurisdiction under Article 32 is original but not '
+             'exclusive, because Article 226 gives the High Courts the same power in wider terms.')
+    return ('Exclusive, appellate, advisory', svg,
+            'The jurisdictions of the Supreme Court sorted by who else may act.')
+
+
+def ch16_removal():
+    svg, _ = F.flow([
+        ('A motion of 100 or 50', 'amber'),
+        ('Admitted?', 'crimson'),
+        ('A committee reports', 'indigo'),
+        ('Special majority in both', 'green'),
+        ('Address to the President', 'gold'),
+    ], 'Impeachment, in five steps',
+        'A five step flow for the removal of a Supreme Court judge: a motion signed by 100 members '
+        'of the Lok Sabha or 50 of the Rajya Sabha, admission by the presiding officer, a three '
+        'member inquiry committee, a special majority in each House, and an address to the '
+        'President.', decision_at=1,
+        note='The barrier is the second step. There is no appeal against a refusal to admit the '
+             'motion, and no judge of the Supreme Court has been removed, in one attempt, that of '
+             'Justice V. Ramaswami, whose motion failed in the Lok Sabha in 1993.')
+    return ('The motion that has never succeeded', svg,
+            'The procedure for removing a Supreme Court judge, with the admission of the motion as '
+            'the gate.')
+
+
+def ch16_independence():
+    svg, _ = F.stack([
+        ('Appointment', 'by the President after consultation, which the Court reads as the '
+                        'collegium', 'indigo'),
+        ('Tenure', 'until sixty five, with no renewal and no further office', 'green'),
+        ('Salary', 'charged on the Consolidated Fund and not variable to disadvantage', 'amber'),
+        ('Removal', 'only by address of both Houses on proved misbehaviour or incapacity',
+         'crimson'),
+        ('Conduct', 'no practice after retirement in the courts of the Union or the states',
+         'gold'),
+    ], 'Five locks on the door',
+        'Five bands set out the safeguards of judicial independence: appointment through '
+        'consultation, tenure to sixty five, salary charged on the Consolidated Fund, removal only '
+        'by a parliamentary address, and a bar on practice after retirement.',
+        note='The fifth lock is the weakest in practice, because the bar applies to the Supreme '
+             'Court and the High Courts and not to tribunals and commissions, which is why retired '
+             'judges are found in both. The first is the most contested, because appointment is '
+             'where independence is either secured or lost.')
+    return ('Five locks, one of them loose', svg,
+            'The five constitutional safeguards of the independence of the judiciary.')
+
+
+def ch16_story():
+    svg, _ = F.story([
+        ('Aug 2014', 'Parliament passes the 99th Amendment and the Commission Act', 'amber'),
+        ('Oct 2014', 'The Acts receive assent and the Commission is constituted', 'indigo'),
+        ('Oct 2015', 'A five judge bench strikes both down by four to one', 'crimson'),
+        ('2015 to today', 'The collegium returns, and the memorandum stays unwritten', 'gold'),
+    ], 'The amendment that lasted a year',
+        'Four beats trace the National Judicial Appointments Commission: the 99th Amendment and '
+        'the Act of 2014, the constitution of the Commission, the judgment of October 2015 that '
+        'struck both down, and the return of the collegium with the memorandum of procedure still '
+        'unsettled.',
+        note='Why it happened: Parliament and every state legislature ratified an amendment that '
+             'would have given the executive three of six votes on judicial appointments. What '
+             'followed: the Court held that the Commission would compromise independence, the '
+             'amendment was voided, and the system it replaced came back with no statutory basis '
+             'at all. What remains is a collegium that no text mentions and a memorandum of '
+             'procedure that has been negotiated for a decade.')
+    svg = svg.replace('<svg ', '<svg data-kind="plate" ', 1)
+    return ('The amendment that lasted a year', svg,
+            'The National Judicial Appointments Commission from enactment to annulment.')
+
+
+def ch16_timeline():
+    svg, _ = F.timeline([
+        ('1950', 'The Court opens in Delhi with eight judges', 'amber'),
+        ('1973', 'A. N. Ray is appointed over three senior judges', 'crimson'),
+        ('1993', 'Consultation is read as concurrence', 'indigo'),
+        ('2015', 'The Commission is struck down and the collegium returns', 'gold'),
+        ('2025', 'Surya Kant becomes the fifty third Chief Justice on 24 November', 'green'),
+    ], 'Five dates that changed the Court',
+        'A timeline of the Supreme Court: the Court opens in 1950 with eight judges, the supersession '
+        'of 1973, the Second Judges case of 1993, the striking down of the Commission in 2015, and '
+        'the appointment of the fifty third Chief Justice in November 2025.',
+        note='The supersession of 1973 is the date the Court itself treats as its lowest point, and '
+             'the Second Judges case is its answer to it. Twenty two years separate the injury from '
+             'the remedy, which is the ordinary speed of constitutional correction.')
+    return ('Five dates', svg,
+            'The Supreme Court at five moments between 1950 and 2025.')
+
+
+def ch16_mp():
+    svg, _ = F.demand([
+        ('Bhopal', 'Compensation for the gas tragedy of 1984 to be raised',
+         'The Court enhanced it in 2010 and heard a curative petition after that', 'partly',
+         'amber'),
+        ('Examinations', 'A court monitored investigation into the recruitment scandal',
+         'The Court supervised the investigation from 2013', 'done', 'green'),
+        ('Assembly 2020', 'A floor test within a fixed time',
+         'The Court ordered the test and fixed the hour', 'done', 'indigo'),
+        ('Raj Bhavan 2026', 'A decision on a Governor serving past five years',
+         'A writ petition is pending in the High Court', 'pending', 'crimson'),
+    ], 'Madhya Pradesh in the Supreme Court',
+        'Four rows of matters from Madhya Pradesh that reached the Supreme Court or the High Court: '
+        'the Bhopal compensation, the recruitment scandal, the floor test of 2020, and the petition '
+        'on the Governor continuance, with the outcome of each.',
+        left_head='THE MATTER', right_head='WHAT THE COURT DID',
+        footer='read down: each row is one matter from the state and what came of it')
+    return ('Four matters from the state', svg,
+            'What Madhya Pradesh has asked of the higher judiciary, and what it received.')
+
+
+FIGS.update({'ch16-strength': ch16_strength, 'ch16-consultation': ch16_consultation,
+             'ch16-jurisdiction': ch16_jurisdiction, 'ch16-removal': ch16_removal,
+             'ch16-independence': ch16_independence, 'ch16-story': ch16_story,
+             'ch16-timeline': ch16_timeline, 'ch16-mp': ch16_mp})
+
+
+# ---------------------------------------------------------------- chapter 17
+def ch17_common():
+    svg, _ = F.tree(('Twenty five High Courts', 'indigo'), [
+        ('Three serve more than one state', ['Guwahati, for four states', 'Punjab and Haryana, '
+                                                                          'with Chandigarh',
+         'Jammu and Kashmir with Ladakh'], 'crimson'),
+        ('One union territory stands alone', ['Delhi has had its own court since 1966',
+                                              'the others do not'], 'amber'),
+        ('The rest follow the states', ['the territories of a High Court are the territories',
+                                        'of the states and territories it serves'], 'green'),
+    ], 'Article 214, read with Article 231',
+        'A tree of the twenty five High Courts: three with jurisdiction over more than one state, '
+        'Delhi as the only union territory with a separate court, and the remainder following the '
+        'state boundaries.',
+        note='The Seventh Amendment of 1956 made the common High Court possible, and Article 231 '
+             'gives Parliament the power to establish one for two or more states or for states and '
+             'a union territory. Parliament may also extend or exclude a court jurisdiction over '
+             'a union territory, which is why Lakshadweep is in Kerala and Puducherry in Madras.')
+    return ('Three common, one alone', svg,
+            'How the twenty five High Courts map onto twenty eight states and eight territories.')
+
+
+def ch17_writ():
+    svg, _ = F.stack([
+        ('Who may be approached', 'the High Court under Article 226, or the Supreme Court under '
+                                  'Article 32, at the choice of the litigant', 'indigo'),
+        ('What may be enforced', 'a fundamental right in either court, and any other legal right '
+                                 'in the High Court alone', 'green'),
+        ('Against whom', 'any person, authority or government, including one outside the state '
+                         'where the cause of action arises inside it', 'amber'),
+        ('How safe the power is', 'part of the basic structure since 1997, and so beyond amendment',
+         'crimson'),
+    ], 'Article 226 against Article 32',
+        'Four bands compare the writ powers: who may be approached, what may be enforced, against '
+        'whom the writ runs, and the holding of 1997 that keeps both powers beyond amendment.',
+        note='The common answer in an examination, that the Supreme Court is the higher court and '
+             'therefore the wider one, is the wrong answer. Article 32 is confined to fundamental '
+             'rights, and Article 226 covers any legal right. The remedy at the top is narrower '
+             'than the remedy below it.')
+    return ('The lower court has the wider writ', svg,
+            'The writ jurisdiction of a High Court and of the Supreme Court compared point by '
+            'point.')
+
+
+def ch17_delta():
+    svg, _ = F.delta(
+        ('Before 26 January 1950', [('jurisdiction as the Letters Patent gave it', 'gold'),
+                                    ('original civil business in the presidency towns', 'gold'),
+                                    ('no writs, and no revenue jurisdiction', 'gold'),
+                                    ('no power over tribunals', 'gold')]),
+        ('After the Constitution', [('Article 226 writs for rights and other purposes', 'green'),
+                                    ('revenue jurisdiction added by Article 225', 'green'),
+                                    ('superintendence under Article 227', 'green'),
+                                    ('control over the subordinate courts', 'green')]),
+        ('The Constitution', '1950', 'crimson'),
+        'What the Constitution added to a court that already existed',
+        'Two panels of jurisdiction, before and after 26 January 1950, with four additions made by '
+        'the Constitution: the writ power, revenue jurisdiction, superintendence over tribunals and '
+        'control over the subordinate courts.',
+        note='The High Court is not a creation of the Constitution. It is a colonial court that the '
+             'Constitution continued, and Article 225 froze its jurisdiction at the 1950 position '
+             'before adding to it. That is why the powers of the court differ from state to state '
+             'even now.')
+    return ('A colonial court, continued and enlarged', svg,
+            'The jurisdiction of the High Court before and after the commencement of the '
+            'Constitution.')
+
+
+def ch17_transfer():
+    svg, _ = F.flow([
+        ('The collegium of four', 'indigo'),
+        ('The Chief Justice advises', 'amber'),
+        ('The President orders', 'green'),
+        ('The judge may challenge', 'crimson'),
+    ], 'How a judge is transferred',
+        'A four step flow for the transfer of a High Court judge: the collegium of four considers '
+        'the proposal, the Chief Justice of India advises, the President orders the transfer, and '
+        'the transferred judge alone may challenge it.',
+        note='Everything here comes from case law and not from the text. Article 222 says only that '
+             'the President may transfer a judge after consulting the Chief Justice. The collegium, '
+             'the consultation with the two chief justices and the right of the judge to challenge '
+             'were added by the Court, in 1977, in 1994 and in 1998.')
+    return ('Transfer, and who may object', svg,
+            'The procedure for transferring a High Court judge, which the Constitution states in '
+            'one sentence.')
+
+
+def ch17_below():
+    svg, _ = F.cascade([
+        ('1', 'The High Court', 'appeals, writs and superintendence', 'indigo'),
+        ('2', 'District and Sessions', 'one officer, two capacities, civil and criminal', 'amber'),
+        ('3', 'Civil Judge and Chief Judicial Magistrate', 'unlimited civil value, crimes to seven '
+                                                          'years', 'green'),
+        ('4', 'Judicial Magistrates', 'the first court a litigant or an accused meets', 'crimson'),
+    ], 'Four tiers, and one officer with two names',
+        'Four tiers of courts below the High Court: the High Court, the district and sessions '
+        'court, the court of the civil judge and the chief judicial magistrate, and the courts of '
+        'the judicial magistrates.',
+        note='The district judge and the sessions judge are the same person, called by one name on '
+             'the civil side and the other on the criminal side. A death sentence passed by the '
+             'sessions judge must be confirmed by the High Court whether or not there is an appeal, '
+             'which is the only place in the hierarchy where confirmation is automatic.')
+    return ('Four tiers', svg,
+            'The subordinate judiciary below a High Court, tier by tier.')
+
+
+def ch17_statutes():
+    svg, _ = F.demand([
+        ('Family Court', 'Marriage and family disputes, with conciliation first',
+         'The Family Courts Act', '1984', 'green'),
+        ('Lok Adalat', 'Settles pending and pre litigation disputes by consent',
+         'The Legal Services Authorities Act', '1987', 'amber'),
+        ('Permanent Lok Adalat', 'A standing forum for public utility services',
+         'The amendment to the Act of 1987', '2002', 'indigo'),
+        ('Gram Nyayalaya', 'A court reachable from the village',
+         'The Gram Nyayalayas Act, on the 114th Law Commission report', '2008', 'gold'),
+        ('Commercial Court', 'High value commercial suits, on a fast track',
+         'The Commercial Courts Act, on the 253rd Law Commission report', '2015', 'crimson'),
+    ], 'Five courts Parliament invented',
+        'Five statutory courts listed against the reason for each: family courts, lok adalats, '
+        'permanent lok adalats, gram nyayalayas and commercial courts, with the Act that created '
+        'each and the Law Commission report behind two of them.',
+        left_head='THE COURT', right_head='THE INSTRUMENT', footer='read down: each row is one '
+                                                                   'court, the statute that made '
+                                                                   'it and the year it came')
+    return ('Five courts outside the Constitution', svg,
+            'The statutory courts that sit beside the constitutional hierarchy, and the Act behind '
+            'each.')
+
+
+def ch17_story():
+    svg, _ = F.story([
+        ('1936', 'Letters Patent establishes the Nagpur High Court', 'amber'),
+        ('1956', 'The court moves to Jabalpur with the new state', 'indigo'),
+        ('1968', 'The Indore and Gwalior benches are made permanent', 'crimson'),
+        ('2000', 'Chhattisgarh is carved out, and a new court takes half the districts', 'gold'),
+    ], 'A court that moved, and then divided',
+        'Four beats in the history of the Madhya Pradesh High Court: the Letters Patent of 1936, '
+        'the move to Jabalpur in 1956, the permanent benches of 1968, and the creation of a '
+        'separate High Court for Chhattisgarh in 2000.',
+        note='Why it happened: a province of the Central Provinces and Berar needed a court, and '
+             'after 1956 the state needed one that sat inside it. What followed: two benches to '
+             'serve Malwa and the Chambal, and then a partition of the court itself when '
+             'Chhattisgarh was made a state. What remains is one principal seat, two benches, and '
+             'a sanctioned strength that the state has never filled.')
+    svg = svg.replace('<svg ', '<svg data-kind="plate" ', 1)
+    return ('A court that moved, and then divided', svg,
+            'The Madhya Pradesh High Court from 1936 to the partition of 2000.')
+
+
+def ch17_timeline():
+    svg, _ = F.timeline([
+        ('1862', 'High Courts are set up at Calcutta, Bombay and Madras', 'amber'),
+        ('1866', 'A fourth is established at Allahabad', 'indigo'),
+        ('1956', 'The Seventh Amendment permits one court for two or more states', 'green'),
+        ('1997', 'The writ power is held to be part of the basic structure', 'crimson'),
+        ('2024', 'Three new criminal codes change the work of every sessions court', 'gold'),
+    ], 'Five dates for the court below',
+        'A timeline of the High Courts: the Letters Patent courts of 1862 and 1866, the common High '
+        'Court permitted in 1956, the basic structure holding on writs in 1997, and the new '
+        'criminal codes of 2024.',
+        note='The two dates that matter to a litigant are the last two. In 1997 the Court held that '
+             'the writ jurisdiction cannot be taken away even by an amendment, and in 2024 the '
+             'codes changed the procedure that every appeal below the High Court runs on.')
+    return ('Five dates', svg,
+            'The High Court at five moments between 1862 and 2024.')
+
+
+def ch17_mp():
+    svg, _ = F.bars('The court and its vacancies', 'judges', [
+        ('Sanctioned strength', 53, 'indigo'),
+        ('Working strength, September 2026', 33, 'amber'),
+        ('Vacant', 20, 'crimson'),
+    ], 'forty permanent and thirteen additional posts, twenty of them empty',
+        'Three bars for the Madhya Pradesh High Court in September 2026: fifty three sanctioned '
+        'posts, thirty three judges in office and twenty vacancies.',
+        note='The gap is the ordinary condition of the High Courts, and it is why the figures in '
+             'this chapter matter: a court that is a third empty takes longer to hear an appeal, '
+             'and the delay is what the litigant experiences as the law. The sanctioned strength '
+             'has stood at fifty three in recent years, and the gap is filled only when the '
+             'collegium and the government agree.')
+    return ('Fifty three posts, thirty three judges', svg,
+            'The sanctioned and working strength of the Madhya Pradesh High Court.')
+
+
+FIGS.update({'ch17-common': ch17_common, 'ch17-writ': ch17_writ, 'ch17-delta': ch17_delta,
+             'ch17-transfer': ch17_transfer, 'ch17-below': ch17_below,
+             'ch17-statutes': ch17_statutes, 'ch17-story': ch17_story,
+             'ch17-timeline': ch17_timeline, 'ch17-mp': ch17_mp})
+
+
+# ---------------------------------------------------------------- chapter 18
+def ch18_three():
+    svg, _ = F.tree(('Part XVIII, Articles 352 to 360', 'indigo'), [
+        ('Article 352', ['war, external aggression or armed rebellion', 'the whole country or a '
+                                                                        'part, and no time limit'],
+         'crimson'),
+        ('Article 356', ['the government of a state cannot be carried on', 'a state, and three '
+                                                                           'years at the most'],
+         'amber'),
+        ('Article 360', ['a threat to the financial stability or credit of India', 'never used in '
+                                                                                   'seventy five '
+                                                                                   'years'], 'green'),
+    ], 'Three proclamations, three different clocks',
+        'A tree of the three emergencies: Article 352 for war, external aggression or armed '
+        'rebellion, Article 356 for a failure of the constitutional machinery in a state, and '
+        'Article 360 for a threat to financial stability, which has never been used.',
+        note='Only the first is called an emergency by the Constitution. The second is a '
+             'proclamation about a state, and the third is a proclamation about money. The three '
+             'differ in their grounds, in the majority needed to approve them, in their maximum '
+             'duration, and in their effect on fundamental rights, which is the whole of the '
+             'examination on this chapter.')
+    return ('Three proclamations', svg,
+            'The three emergencies of Part XVIII, with the ground and the outer limit of each.')
+
+
+def ch18_clock():
+    svg, _ = F.flow([
+        ('Proclamation by the President', 'crimson'),
+        ('One month, special majority', 'amber'),
+        ('Six months at a time', 'green'),
+        ('No outer limit', 'indigo'),
+        ('Disapproval by the Lok Sabha', 'gold'),
+    ], 'The clock on Article 352',
+        'A five step flow for a national emergency: the proclamation, approval by both Houses '
+        'within one month by special majority, continuance for six months at a time, no outer '
+        'limit, and revocation if the Lok Sabha disapproves.',
+        note='The last step is the safeguard that the 44th Amendment added. One tenth of the '
+             'members of the Lok Sabha may give notice, the Speaker must convene a sitting within '
+             'fourteen days, and a resolution of disapproval passed by a simple majority obliges '
+             'the President to revoke the proclamation.')
+    return ('One month, then six months at a time', svg,
+            'The approval and continuance of a national emergency, and the way out of it.')
+
+
+def ch18_toggle():
+    svg, _ = F.delta(
+        ('In normal times', [('the states have their own executive', 'gold'),
+                             ('the State List belongs to the states', 'gold'),
+                             ('the states receive their share of revenue', 'gold'),
+                             ('the Assembly lives its five years', 'gold')]),
+        ('Under Article 352', [('the Union may direct a state on any matter', 'crimson'),
+                               ('Parliament may legislate on the State List', 'crimson'),
+                               ('the President may alter the sharing of revenue', 'crimson'),
+                               ('the House may be extended a year at a time', 'crimson')]),
+        ('Article 352', '', 'amber'),
+        'The switch that turns a federation into a union',
+        'Two panels compare the constitutional position in normal times and under a national '
+        'emergency: the executive, the legislative list, the sharing of revenue and the life of '
+        'the Assembly all change, and none of them is amended.',
+        note='Ambedkar said in the Assembly that other federations are placed in a tight mould and '
+             'cannot change their form, while this Constitution can be federal or unitary according '
+             'to the time and the circumstance. That sentence is the design of Part XVIII, and the '
+             'cost of the design is the whole of the criticism that follows in this chapter.')
+    return ('Federal in peace, unitary in emergency', svg,
+            'What changes in the working of the Constitution when Article 352 is proclaimed.')
+
+
+def ch18_fr():
+    svg, _ = F.stack([
+        ('Article 358', 'the six freedoms of Article 19 fall silent, but only for a war or an '
+                        'external aggression since 1978', 'crimson'),
+        ('What is protected', 'only a law related to the emergency, and executive action under '
+                              'that law', 'amber'),
+        ('Article 359', 'the enforcement of other rights may be suspended by presidential order, '
+                        'not the rights themselves', 'indigo'),
+        ('What cannot be touched', 'Articles 20 and 21, since the 44th Amendment', 'green'),
+        ('What survives', 'no remedy for what was done while the order was in force', 'gold'),
+    ], 'Two articles and one exception',
+        'Five bands set out the effect of an emergency on fundamental rights: Article 358 on the '
+        'freedoms of Article 19, the protection limited to emergency laws, Article 359 on the '
+        'enforcement of other rights, the bar on touching Articles 20 and 21, and the survival of '
+        'past acts.',
+        note='The difference between the two articles is the difference between the right and the '
+             'remedy. Article 358 suspends the rights themselves and needs no order. Article 359 '
+             'suspends only the right to move a court, and needs a presidential order that '
+             'specifies the rights. A right that cannot be enforced is, for the person detained, '
+             'the same as a right that does not exist, which is what the 44th Amendment was '
+             'repairing when it protected Articles 20 and 21.')
+    return ('The right and the remedy', svg,
+            'How Articles 358 and 359 work after the 44th Amendment.')
+
+
+def ch18_mp():
+    svg, _ = F.cascade([
+        ('6 Dec 1992', 'The mosque is demolished', 'the state government is held responsible',
+         'crimson'),
+        ('16 Dec 1992', 'President rule', 'the Assembly is suspended and the state is run from '
+                                          'Delhi', 'amber'),
+        ('Nov 1993', 'The election', 'the state votes while the proclamation is still in force',
+         'indigo'),
+        ('11 Mar 1994', 'Bommai', 'the Court upholds the dismissal on the ground of secularism',
+         'green'),
+    ], 'Madhya Pradesh, December 1992',
+        'Four stages of the 1992 President rule in Madhya Pradesh: the demolition on 6 December, '
+        'the proclamation on 16 December, the election of November 1993 and the judgment of 11 '
+        'March 1994 that upheld the dismissal.',
+        note='The state is one of the three on which the Bommai holding was made. The Court held '
+             'that secularism is a basic feature, that a state government which acts against it '
+             'may be dismissed, and that the proclamation is nevertheless subject to review on the '
+             'material before the President. Both halves of that holding are used in every later '
+             'case, by whichever side finds them convenient.')
+    return ('The state that made the case', svg,
+            'The 1992 proclamation in Madhya Pradesh and the judgment that upheld it.')
+
+
+def ch18_story():
+    svg, _ = F.story([
+        ('25 Jun 1975', 'An internal disturbance is proclaimed, without the Cabinet', 'crimson'),
+        ('1975 to 1977', 'The press is censored and the election is postponed', 'amber'),
+        ('Mar 1977', 'The election is held and the government is defeated', 'indigo'),
+        ('1978', 'The 44th Amendment repairs the clauses that allowed it', 'green'),
+    ], 'How the emergency of 1975 was closed',
+        'Four beats from the proclamation of 25 June 1975 through the censorship and the postponed '
+        'election to the defeat of 1977 and the 44th Amendment of 1978.',
+        note='Why it happened: the Constitution of 1950 allowed a proclamation on the vague ground '
+             'of internal disturbance, on the advice of the Prime Minister alone, approved by a '
+             'simple majority, with no limit and no route to disapproval. What followed: an '
+             'election that removed the government, and an amendment that substituted armed '
+             'rebellion for internal disturbance, required the Cabinet in writing, raised the '
+             'majority, fixed a six month cycle and gave the Lok Sabha a way to disapprove. What '
+             'remains is a chapter that was rewritten by the experience of nineteen months.')
+    svg = svg.replace('<svg ', '<svg data-kind="plate" ', 1)
+    return ('Nineteen months, and the repair', svg,
+            'The emergency of 1975 and the amendment that followed it.')
+
+
+def ch18_timeline():
+    svg, _ = F.timeline([
+        ('1962', 'A national emergency is proclaimed during the China war', 'amber'),
+        ('1971', 'A second is proclaimed during the war with Pakistan', 'indigo'),
+        ('1975', 'A third is proclaimed on internal disturbance', 'crimson'),
+        ('1978', 'The 44th Amendment rewrites the chapter', 'green'),
+        ('2018', 'President rule begins in Jammu and Kashmir, and lasts to 2019', 'gold'),
+    ], 'Five dates, and only three emergencies',
+        'A timeline of the emergency provisions: the proclamations of 1962, 1971 and 1975, the '
+        '44th Amendment of 1978, and the President rule in Jammu and Kashmir from 2018 to 2019.',
+        note='A national emergency has been proclaimed three times and a financial emergency never. '
+             'The chapter that was written to be used has been used least, and the provision that '
+             'was meant to remain a dead letter, Article 356, has been used more than a hundred '
+             'times.')
+    return ('Three emergencies, and one article used too often', svg,
+            'The national emergencies, the amendment and the longest recent use of Article 356.')
+
+
+FIGS.update({'ch18-three': ch18_three, 'ch18-clock': ch18_clock, 'ch18-toggle': ch18_toggle,
+             'ch18-fr': ch18_fr, 'ch18-mp': ch18_mp, 'ch18-story': ch18_story,
+             'ch18-timeline': ch18_timeline})

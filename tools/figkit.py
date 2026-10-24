@@ -30,9 +30,9 @@ RULE = '#d9d0bd'
 PAPER = '#fbf7ef'
 FONT = "'DejaVu Sans',Verdana,sans-serif"
 C = {'amber': '#c2410c', 'indigo': '#3b3b98', 'green': '#14684f',
-     'crimson': '#a51d2d', 'gold': '#8a6d1f'}
+     'crimson': '#a51d2d', 'gold': '#8a6d1f', 'slate': '#4a5568'}
 TINT = {'amber': '#fdf0e6', 'indigo': '#ececf7', 'green': '#e6f2ec',
-        'crimson': '#fbeaec', 'gold': '#f7f0dc'}
+        'crimson': '#fbeaec', 'gold': '#f7f0dc', 'slate': '#eceef1'}
 
 W = 980.0
 
@@ -131,7 +131,11 @@ def frame(h, body, title, aria, w=W, note=''):
         # the band sits below the drawing; the canvas grows to hold it
         body = body + '\n' + band
         h = h + extra - 12
+    # The layout's own name labels the drawing, so a checker can count distinct
+    # figure kinds without guessing from the geometry.
+    kind = sys._getframe(1).f_code.co_name
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w:.0f} {h:.0f}" '
+            f'data-layout="{kind}" '
             f'role="img" aria-label="{esc(aria)}">{DEFS}'
             f'<rect x="0" y="0" width="{w:.0f}" height="{h:.0f}" fill="{PAPER}"/>'
             + (text(28, 40, title, 17, INK, bold=True) if title else '')
@@ -149,8 +153,8 @@ def ladder(rungs, title='', aria='', note=''):
     n = len(rungs)
     body = []
     if n <= 4:                                   # staircase
-        bw, bh, run, rise, top = 200, 92, 232, 62, 92
-        h = top + rise * (n - 1) + bh + 62
+        bw, bh, run, rise, top = 200, 104, 232, 62, 92
+        h = top + rise * (n - 1) + bh + 96
         for i, (year, name, hold, tone) in enumerate(rungs):
             tone = tone or ('indigo' if i % 2 == 0 else 'amber')
             x, y = 58 + i * run, top + (n - 1 - i) * rise
@@ -159,13 +163,9 @@ def ladder(rungs, title='', aria='', note=''):
             body.append(text(x + 14, y + 45, name, 13, INK, True))
             pp, _ = para(x + 14, y + 66, hold, 11.2, bw - 26, MUTE)
             body.append(pp)
-            if i:
-                px, py = x - 26, y + bh
-                body.append(path(f'M {px - run + bw - 4} {py} L {px} {py} L {px} {y + bh + 26}',
-                                 RULE, 1.2, dash='4 4'))
-        body.append(line(58, h - 34, 58 + run * (n - 1) + bw, h - 34, RULE, 1.5, arrow=True))
-        body.append(text(58, h - 14, 'earlier · narrower', 11, MUTE))
-        body.append(text(58 + run * (n - 1) + bw, h - 14, 'later · wider',
+        body.append(line(58, h - 62, 58 + run * (n - 1) + bw, h - 62, RULE, 1.5, arrow=True))
+        body.append(text(58, h - 42, 'earlier · narrower', 11, MUTE))
+        body.append(text(58 + run * (n - 1) + bw, h - 42, 'later · wider',
                          11, MUTE, anchor='end'))
         return frame(h, '\n'.join(body), title, aria, note=note), h
 
@@ -306,7 +306,7 @@ def matrix(xlab, ylab, quads, title='', aria='', note=''):
     square it belongs to.
     """
     cx, cy, w, ht = 96, 66, 780, 300
-    h = cy + ht + 86
+    h = cy + ht + 96
     body = [rect(cx, cy, w, ht, 'white', RULE, 6, sw=1.2)]
     for (qx, qy), (head, items, tone) in quads.items():
         tone = tone or 'indigo'
@@ -320,36 +320,48 @@ def matrix(xlab, ylab, quads, title='', aria='', note=''):
              line(cx, cy + ht / 2, cx + w, cy + ht / 2, RULE, 1.6),
              line(cx, cy + ht + 40, cx + w + 24, cy + ht + 40, MUTE, 1.5, arrow=True),
              line(cx - 40, cy + ht, cx - 40, cy - 16, MUTE, 1.5, arrow=True),
-             text(cx + w + 24, cy + ht + 62, xlab, 12, MUTE, True, 'end'),
+             text(cx + w, cy + ht + 28, xlab, 12, MUTE, True, 'end'),
              text(cx - 52, cy + ht + 18, ylab, 12, MUTE, True)]
     return frame(h, '\n'.join(body), title, aria, note=note), h
 
 
 # ---------------------------------------------------------------- a stack
 def stack(layers, title='', aria='', note=''):
-    """layers = [(clause, effect, tone)] drawn as a widening stack."""
-    h = 96 + 56 * len(layers) + 16
-    body = []
+    """layers = [(clause, effect, tone)] drawn as a widening stack.
+
+    Each band is as tall as its wrapped effect needs, and no band is wider than
+    the frame, because a band that outruns the canvas loses its own text.
+    """
+    n = len(layers)
+    step = min(62, max(18, int((W - 120 - 300) / max(n - 1, 1))))
+    widths = [min(W - 190, 300 + i * step) for i in range(n)]
+    wrapped = [wrap(effect, 11.2, w - 28) for (_c, effect, _t), w in zip(layers, widths)]
+    heights = [34 + 15.5 * len(w) for w in wrapped]
+    h = 88 + sum(heights) + 24 * (n - 1) + 52
+    body, y = [], 88
     for i, (clause, effect, tone) in enumerate(layers):
         tone = tone or 'green'
-        y = 88 + i * 56
-        bw = 260 + i * 62
-        body.append(rect(44, y, bw, 44, TINT[tone], C[tone], 6, sw=1.2))
-        body.append(text(58, y + 19, clause, 12.5, C[tone], True))
-        body.append(text(58, y + 35, effect, 11.2, MUTE))
+        bw, bh = widths[i], heights[i]
+        body.append(rect(44, y, bw, bh, TINT[tone], C[tone], 6, sw=1.2))
+        body.append(text(58, y + 20, clause, 12.5, C[tone], True))
+        for j, line_txt in enumerate(wrapped[i]):
+            body.append(text(58, y + 37 + j * 15.5, line_txt, 11.2, MUTE))
         if i:
-            body.append(line(44 + bw / 2, y - 12, 44 + bw / 2, y, RULE, 1.2, arrow=True))
+            body.append(line(44 + min(bw, widths[i - 1]) / 2, y - 20,
+                             44 + min(bw, widths[i - 1]) / 2, y, RULE, 1.2, arrow=True))
+        y += bh + 24
     return frame(h, '\n'.join(body), title, aria, note=note), h
 
 
 def bars(title, unit, series, caption='', aria='', note=''):
     """series = [(label, value, tone)] drawn as a bar chart with a real axis."""
     top, row = 92, 46
-    h = top + row * len(series) + 62
+    h = top + row * len(series) + 92
     mx = max(v for _l, v, _t in series) or 1
-    left, right = 250, W - 120
-    body = [line(left, top - 18, left, h - 44, MUTE, 1.4),
-            line(left, h - 44, right + 26, h - 44, MUTE, 1.4, arrow=True)]
+    left, right = 320, W - 120
+    axis = top + row * len(series) + 6
+    body = [line(left, top - 18, left, axis, MUTE, 1.4),
+            line(left, axis, right + 26, axis, MUTE, 1.4, arrow=True)]
     for i, (label, val, tone) in enumerate(series):
         tone = tone or 'indigo'
         y = top + i * row
@@ -357,9 +369,9 @@ def bars(title, unit, series, caption='', aria='', note=''):
         body.append(text(left - 14, y + 20, label, 12, INK, False, 'end'))
         body.append(rect(left + 2, y + 4, max(bw, 2), 24, C[tone], C[tone], 4, sw=0))
         body.append(text(left + bw + 12, y + 21, f'{val:,}', 11.6, C[tone], True))
-    body.append(text(right + 26, h - 22, unit, 11, MUTE, False, 'end'))
+    body.append(text(right + 26, axis + 22, unit, 11, MUTE, False, 'end'))
     if caption:
-        body.append(text(left, h - 8, caption, 10.8, MUTE))
+        body.append(text(44, axis + 22, caption, 11.0, MUTE))
     return frame(h, '\n'.join(body), title, aria, note=note), h
 
 
@@ -469,6 +481,140 @@ def render(kind, *a, **kw):
     return LAYOUTS[kind](*a, **kw)
 
 
+# ---------------------------------------------------------------- the bench
+def bench(bench_line, question, parties, holding, dissent='', title='', aria='',
+          note=''):
+    """A courtroom seen from the bar: who sat, what was asked, how it was answered.
+
+    bench_line  the court and its composition, e.g. 'Five judges, Chief Justice Chandrachud'
+    question    the question the case had to answer, in one sentence
+    parties     [(who, what they argued, tone)] exactly two, petitioner and respondent
+    holding     the answer the majority gave
+    dissent     the minority view, or '' where the bench was unanimous
+
+    The shape is deliberate. The bench sits above, the question hangs between the
+    parties, and the arrows run from the arguments up to the question and from the
+    question up to the court, because that is the direction in which a case moves.
+    """
+    party_tone = ['amber', 'crimson']
+    top, bw = 78.0, 660.0
+    bx = (W - bw) / 2
+    q_w = 520.0
+    qx = (W - q_w) / 2
+    y_q = top + 96
+    q_lines = wrap(question, 11.6, q_w - 44)
+    q_h = 26 + len(q_lines) * 16
+    p_w = 410.0
+    p_lines = [wrap(what, 11.4, p_w - 32) for _w, what, _t in parties[:2]]
+    p_h = 40 + 17 * max(len(l) for l in p_lines) if p_lines else 60.0
+    y_p = y_q + q_h + 46
+    y_h = y_p + p_h + 40
+    hold_lines = wrap(holding, 11.4, W - 150)
+    h_h = 30 + len(hold_lines) * 17
+    y_d = y_h + h_h + 16
+    dis_lines = wrap(dissent, 11.4, W - 150) if dissent else []
+    d_h = 30 + len(dis_lines) * 17 if dissent else 0
+    h = y_d + d_h + (34 if dissent else 0)
+
+    body = [rect(bx, top, bw, 52, TINT['indigo'], C['indigo'], 8, sw=1.3),
+            text(bx + 18, top + 22, 'THE BENCH', 11, C['indigo'], True),
+            text(bx + 18, top + 40, bench_line, 12.2, INK)]
+    # the case rises: question to bench, arguments to question
+    body.append(line(W / 2, y_q - 10, W / 2, top + 56, MUTE, 1.5, arrow=True))
+    body.append(rect(qx, y_q, q_w, q_h, TINT['gold'], C['gold'], 7, sw=1.2))
+    body.append(text(qx + 16, y_q + 18, 'THE QUESTION AT THE BAR', 11, C['gold'], True))
+    for i, ln in enumerate(q_lines):
+        body.append(text(qx + 16, y_q + 36 + i * 16, ln, 11.6, INK))
+    for i, (who, what, tone) in enumerate(parties[:2]):
+        tone = tone or party_tone[i]
+        x = 46 if i == 0 else W - 46 - p_w
+        body.append(rect(x, y_p, p_w, p_h, TINT[tone], C[tone], 8, sw=1.2))
+        body.append(text(x + 16, y_p + 22, who, 12, C[tone], True))
+        body.append(para(x + 16, y_p + 44, what, 11.4, p_w - 32, INK)[0])
+        sx = x + p_w / 2
+        ex = qx + 70 if i == 0 else qx + q_w - 70
+        body.append(path(f'M {sx} {y_p - 4} C {sx} {y_p - 26}, {ex} {y_q + q_h + 26}, {ex} '
+                         f'{y_q + q_h + 4}', MUTE, 1.4, arrow=True))
+    body.append(rect(46, y_h, W - 92, h_h, TINT['green'], C['green'], 8, sw=1.3))
+    body.append(text(62, y_h + 20, 'WHAT THE COURT HELD', 11, C['green'], True))
+    for i, ln in enumerate(hold_lines):
+        body.append(text(62, y_h + 40 + i * 17, ln, 11.4, INK))
+    if dissent:
+        body.append(rect(46, y_d, W - 92, d_h, TINT['crimson'], C['crimson'], 8, sw=1.1))
+        body.append(text(62, y_d + 20, 'THE DISSENT', 11, C['crimson'], True))
+        for i, ln in enumerate(dis_lines):
+            body.append(text(62, y_d + 40 + i * 17, ln, 11.4, INK))
+    return frame(h, '\n'.join(body), title, aria, note=note), h
+
+
+# ---------------------------------------------------------------- the event card
+def event(when, where, what, why, after, tone='amber', title='', aria='', note=''):
+    """One dated fact, drawn as an image: when, where, what, why, and what followed.
+
+    This is the layout for an event that a reader has to remember as an event
+    rather than as a clause: a demolition, a dismissal, an assassination, a
+    swearing in. The spine down the left is a real arrow, so the card reads as a
+    moment in a sequence rather than as a box of text.
+    """
+    tone = tone or 'amber'
+    dx = 56.0
+    spine = 300.0
+    tx = spine + 34
+    col_w = W - tx - 46
+    rows = [('WHAT HAPPENED', what, tone), ('WHY IT HAPPENED', why, 'indigo'),
+            ('WHAT FOLLOWED', after, 'green')]
+    wrapped = [(lab, wrap(txt, 11.6, col_w), t) for lab, txt, t in rows]
+    heights = [34 + 17 * len(ls) for _l, ls, _t in wrapped]
+    y0 = 108.0
+    h = y0 + sum(heights) + 24 * 2 + 74
+    body = [rect(dx - 12, 84, 230, 56, TINT[tone], 'none', 6, sw=0),
+            text(dx, 104, str(when), 25, C[tone], True),
+            text(dx, 128, where, 12, MUTE)]
+    body.append(line(spine, 96, spine, h - 46, RULE, 1.6, arrow=True))
+    body.append(f'<circle cx="{spine}" cy="96" r="6" fill="{C[tone]}"/>')
+    y = y0
+    for (lab, lines, t), bh in zip(wrapped, heights):
+        body.append(f'<circle cx="{spine}" cy="{y + 18}" r="4.5" fill="{C[t]}"/>')
+        body.append(text(tx, y + 16, lab, 11, C[t], True))
+        for i, ln in enumerate(lines):
+            body.append(text(tx, y + 36 + i * 17, ln, 11.6, INK))
+        y += bh + 24
+    return frame(h, '\n'.join(body), title, aria, note=note), h
+
+
+# ---------------------------------------------------------------- the stat panel
+def stat(items, title='', aria='', note='', footer=''):
+    """An infographic of three or four numbers, each with the sentence it proves.
+
+    items = [(value, unit, what it means, tone)]. A number on its own is trivia;
+    the caption underneath is why the figure exists. The axis under the row is
+    the structural mark that keeps this a figure rather than a panel.
+    """
+    n = max(1, len(items))
+    gap = 20.0
+    cw = (W - 92 - gap * (n - 1)) / n
+    top = 92.0
+    ch = 132.0
+    h = top + ch + 96
+    body = []
+    for i, (value, unit, meaning, tone) in enumerate(items):
+        tone = tone or 'indigo'
+        x = 46 + i * (cw + gap)
+        body.append(rect(x, top, cw, ch, TINT[tone], C[tone], 9, sw=1.3))
+        body.append(text(x + 16, top + 52, str(value), 34, C[tone], True))
+        ux = x + 16 + tw(str(value), 34, True) + 8
+        if unit:
+            body.append(text(ux, top + 50, unit, 11.6, MUTE, True))
+        lines = wrap(meaning, 11.4, cw - 32)
+        for j, ln in enumerate(lines[:3]):
+            body.append(text(x + 16, top + 78 + j * 16, ln, 11.4, INK))
+    y_axis = top + ch + 26
+    body.append(line(46, y_axis, W - 46, y_axis, MUTE, 1.4, arrow=True))
+    if footer:
+        body.append(text(46, y_axis + 20, footer, 11, MUTE))
+    return frame(h, '\n'.join(body), title, aria, note=note), h
+
+
 # ---------------------------------------------------------------- demo
 DEMO = {
     'ladder': ([(1950, 'A.K. Gopalan', 'Art 19 and 21 are separate cells', 'crimson'),
@@ -510,6 +656,26 @@ DEMO = {
               ('Roads', 12500, 'indigo'), ('Health', 9800, 'crimson')],
              'budget estimates, not revised', 'Four bars share one baseline, so the '
              'comparison between them is the point of the figure.'),
+    'bench': ('Five judges, Chief Justice Chandrachud',
+              'Whether a Governor may keep a bill on his desk for ever',
+              [('The State of Punjab', 'the bill was passed twice and is still on the file', 'amber'),
+               ('The Governor', 'the Constitution prescribes no time limit', 'crimson')],
+              'He must return the bill as soon as possible, and there is no pocket veto',
+              'One judge dissented on the reach of Article 142',
+              'A case at the bar',
+              'A bench above, two parties arguing into a question, and the holding below.'),
+    'event': ('16 Dec 1992', 'Bhopal',
+              'President rule is imposed and the Assembly is suspended',
+              'the state government was held responsible for the demolition at Ayodhya',
+              'an election in November 1993, and a judgment in March 1994',
+              'crimson', 'A dated fact, as an image',
+              'A date, a place, and three labelled rows for what happened, why and what followed.'),
+    'stat': ([('34', 'judges', 'the sanctioned strength since 2019', 'indigo'),
+              ('53', 'posts', 'sanctioned in the state High Court', 'amber'),
+              ('33', 'sitting', 'in September 2026, twenty short', 'crimson')],
+             'The judiciary by the numbers',
+             'Three numbers, each with the sentence it proves, on one axis.',
+             '', 'read across: the gap is the story'),
     'stack': ([('15(4)', 'backward classes, SC/ST', 'green'),
                ('15(5)', 'SEBCs in aided institutions', 'amber'),
                ('15(6)', 'EWS, 103rd Amendment', 'indigo')],
@@ -530,5 +696,148 @@ def main(argv):
     print('\nopen the .svg files; rasterise with resvg-py to inspect')
 
 
-if __name__ == '__main__':
+# the entry point sits at the foot of the file, after every layout is registered
+def _cli():
     main(sys.argv)
+
+
+# ---------------------------------------------------------------- a cascade
+def cascade(stages, title='', aria='', note=''):
+    """A cause-and-consequence chain, left to right.
+
+    stages = [(date, heading, what happened, tone)] with three to five stages.
+    Each stage is a card, and every arrow between two cards carries the reason
+    the next stage followed, so the reader can see the mechanism rather than a
+    row of dates.
+    """
+    n = len(stages)
+    pad, top = 26.0, 96.0
+    gap = 18.0
+    cw = (W - 2 * pad - gap * (n - 1)) / n
+    # The card grows to fit its text instead of clipping it. A stage that needs
+    # more than ten lines is not a stage, it is a paragraph, and the writer has
+    # to split the event rather than shrink the type.
+    wrapped = []
+    for date, head, what, _tone in stages:
+        lines = wrap(what, 11.2, cw - 24)
+        if len(lines) > 10:
+            raise ValueError(f'cascade stage {date!r} needs {len(lines)} lines; '
+                             'shorten it or split the event')
+        wrapped.append((wrap(head, 12.6, cw - 24)[:2], lines))
+    ch = 96 + max(len(l) for _h, l in wrapped) * 15.5 + 12
+    body = []
+    for i, (date, head, what, tone) in enumerate(stages):
+        tone = tone or ('amber' if i == 0 else 'indigo')
+        x = pad + i * (cw + gap)
+        body.append(rect(x, top, cw, ch, TINT[tone], C[tone], 8, sw=1.3))
+        body.append(text(x + 12, top + 24, date, 12.4, C[tone], True))
+        hlines, wlines = wrapped[i]
+        for j, ln in enumerate(hlines):
+            body.append(text(x + 12, top + 46 + j * 16, ln, 12.6, INK, True))
+        for j, ln in enumerate(wlines):
+            body.append(text(x + 12, top + 96 + j * 15.5, ln, 11.2, MUTE))
+        if i < n - 1:
+            ax = x + cw + 3
+            body.append(line(ax, top + ch / 2, ax + gap - 6, top + ch / 2,
+                             C['crimson'], 1.8, arrow=True))
+    svg = frame(top + ch + 44, '\n'.join(body), title, aria, note=note)
+    # A plate carries prose inside the drawing by design; mark it so the figure
+    # contract can hold it to a plate ceiling instead of the figure ceiling.
+    return svg.replace('<svg ', '<svg data-kind="plate" ', 1), top + ch + 44
+
+
+# ---------------------------------------------------------------- a house of seats
+def seats(groups, title, aria, note='', cols=40, cell=12, gap=9, footer=''):
+    """A legislature drawn seat by seat, coloured by category.
+
+    groups = [(label, count, tone)] in seating order. The reader can count the
+    blocks, which is the point: a table of 145 numbers tells you nothing about
+    who could outvote whom, and a grid tells you at a glance.
+    """
+    n = sum(g[1] for g in groups)
+    rows = max(1, math.ceil(n / cols))
+    left, top = 54.0, 96.0
+    cw = cell + gap
+    body, idx = [], 0
+    for label, count, tone in groups:
+        for _ in range(count):
+            r, c = divmod(idx, cols)
+            x, y = left + c * cw, top + r * cw
+            body.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell}" height="{cell}" '
+                        f'rx="2.5" fill="{C[tone]}" stroke="{PAPER}" stroke-width="0.7"/>')
+            idx += 1
+    grid_h = rows * cw
+    y_axis = top + grid_h + 16
+    body.append(line(left, y_axis, left + cols * cw - 10, y_axis, MUTE, 1.4, arrow=True))
+    body.append(text(left + cols * cw - 12, y_axis + 16, f'{n} seats, in seating order',
+                     11, MUTE, anchor='end'))
+    # the legend: two columns of chips, since six categories is normal
+    y = y_axis + 34
+    per_col = math.ceil(len(groups) / 2)
+    for i, (label, count, tone) in enumerate(groups):
+        col, row = divmod(i, per_col)
+        x = left + col * 460
+        yy = y + row * 22
+        body.append(f'<rect x="{x:.1f}" y="{yy - 9:.1f}" width="12" height="12" rx="2.5" '
+                    f'fill="{C[tone]}"/>')
+        body.append(text(x + 20, yy + 1, f'{label}', 11.4, INK))
+        body.append(text(x + 20 + tw(label, 11.4) + 8, yy + 1, str(count), 11.4, C[tone], True))
+    y += per_col * 22 + 8
+    if footer:
+        pp, lines = para(left, y, footer, 11.6, W - 110, INK)
+        body.append(pp)
+        y += 18 * lines
+    svg = frame(y + 18, '\n'.join(body), title, aria, note=note)
+    return svg.replace('<svg ', '<svg data-kind="plate" ', 1), y + 18
+
+
+# ---------------------------------------------------------------- asked vs granted
+def demand(rows, title, aria, note='', left_head='WHAT WAS ASKED', right_head='WHAT THE ACT GAVE',
+           footer='read down: each row is one demand and one answer'):
+    """One row per demand: who asked, what they asked, what the statute did.
+
+    This is the shape of every colonial Act, and of half the Constitution's
+    amendments: a group asks for something, and the enacted text answers it
+    fully, partly or not at all. The verdict chip is the row's whole point.
+    """
+    lx, lw = 46.0, 372.0
+    ax = lx + lw + 14
+    rx, rw = ax + 30, 320.0
+    cx = rx + rw + 12
+    cw = W - cx - 42
+    top = 96.0
+    body = [text(lx, top - 16, left_head, 11, MUTE, True),
+            text(rx, top - 16, right_head, 11, MUTE, True),
+            text(cx, top - 16, 'VERDICT', 11, MUTE, True)]
+    y = top
+    for who, asked, gave, verdict, tone in rows:
+        pa, la = para(lx + 6, y + 30, asked, 11.3, lw - 22, INK)
+        pg, lg = para(rx + 6, y + 16, gave, 11.3, rw - 22, MUTE)
+        n = max(la + 1, lg)
+        bh = 14 + n * 15.4 + 8
+        body.append(rect(lx - 6, y - 6, lw, bh, TINT['gold'], RULE, 6, sw=1.0))
+        body.append(rect(rx - 6, y - 6, rw, bh, TINT['indigo'], RULE, 6, sw=1.0))
+        body.append(text(lx + 2, y + 12, who, 11.0, C[tone], True))
+        body.append(pa)
+        body.append(pg)
+        body.append(line(ax + 2, y + bh / 2 - 6, rx - 12, y + bh / 2 - 6, C['crimson'], 1.6,
+                         arrow=True))
+        vlines = wrap(verdict, 11.2, cw - 18)[:2]
+        ch = 16 + len(vlines) * 14
+        cy = y + max(0, (bh - ch) / 2)
+        body.append(rect(cx - 4, cy, cw, ch, TINT[tone], C[tone], 5, sw=1.1))
+        for j, ln in enumerate(vlines):
+            body.append(text(cx + 7, cy + 15 + j * 14, ln, 11.2, C[tone], True))
+        y += bh + 18
+    body.append(line(lx - 6, y + 2, lx + 150, y + 2, MUTE, 1.3, arrow=True))
+    body.append(text(lx + 160, y + 6, footer, 11, MUTE))
+    svg = frame(y + 46, '\n'.join(body), title, aria, note=note)
+    return svg.replace('<svg ', '<svg data-kind="plate" ', 1), y + 46
+
+
+LAYOUTS.update({'seats': seats, 'demand': demand, 'bench': bench,
+                'event': event, 'stat': stat})
+
+
+if __name__ == '__main__':
+    _cli()

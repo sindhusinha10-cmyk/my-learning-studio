@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rights II: Equality and Freedom</title>
+<style>
+:root{
+  --ink:#14161b; --soft:#3f4551; --mute:#6d7480; --rule:#e0dbd0;
+  --paper:#fffdf9; --panel:#fbf8f1; --saffron:#b3491a; --indigo:#33397f;
+  --green:#14604a; --crimson:#9c1c2b; --gold:#7d6218;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{font-size:19px}
+body{margin:0;background:#efece4;color:var(--ink);font-family:var(--serif);
+     line-height:1.62;-webkit-font-smoothing:antialiased}
+.page{max-width:47rem;margin:0 auto;background:var(--paper);
+      padding:4.5rem 3.4rem 6rem;box-shadow:0 1px 24px rgba(0,0,0,.08)}
+a{color:var(--indigo);text-decoration:none;border-bottom:1px solid rgba(51,57,127,.3)}
+a:hover{border-bottom-color:var(--indigo)}
+
+/* ---------- running head and plates ---------- */
+.runhead{font-family:var(--sans);font-size:.66rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--mute);display:flex;justify-content:space-between;
+  border-bottom:1px solid var(--rule);padding-bottom:.5rem;margin-bottom:3rem}
+.chapopen{margin:0 0 3rem;border-bottom:3px double var(--rule);padding-bottom:2rem}
+.chapno{font-family:var(--sans);font-size:.72rem;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--saffron)}
+.chapopen h1{font-size:2.5rem;line-height:1.13;margin:.7rem 0 1rem;font-weight:600;
+  letter-spacing:-.01em}
+.dek{font-size:1.12rem;color:var(--soft);font-style:italic;margin:0 0 1.4rem;max-width:38rem}
+.settles{font-family:var(--sans);font-size:.86rem;line-height:1.55;color:var(--soft);
+  background:var(--panel);border-left:3px solid var(--gold);padding:.9rem 1.1rem}
+.settles b{color:var(--ink)}
+
+/* ---------- text ---------- */
+h2{font-size:1.36rem;margin:3.2rem 0 .9rem;font-weight:600;line-height:1.28;
+   letter-spacing:-.005em}
+h2 .n{font-family:var(--sans);font-size:.78rem;color:var(--saffron);
+  letter-spacing:.1em;display:block;margin-bottom:.35rem}
+h3{font-size:1.04rem;margin:2rem 0 .5rem;font-weight:600;font-family:var(--sans)}
+p{margin:0 0 1.05rem}
+p.lead{font-size:1.06rem;color:var(--soft)}
+p.lead::first-letter{float:left;font-size:3.1rem;line-height:.86;padding:.18rem .5rem 0 0;
+  color:var(--saffron);font-weight:600}
+em{font-style:italic}
+/* Hindi gloss line on a card: a sentence of terms, not a sentence of prose */
+p.hi{font-family:var(--sans);font-size:.82rem;color:var(--soft);
+  border-left:3px solid rgba(125,98,24,.45);padding:.1rem 0 .1rem .7rem;margin:.7rem 0 0}
+p.hi b{color:var(--ink);font-weight:600}
+.hi{font-family:var(--sans);font-size:.92em;color:var(--soft);
+    background:rgba(125,98,24,.10);padding:0 .18em;border-radius:2px}
+strong{font-weight:600}
+blockquote{margin:1.6rem 0;padding:.2rem 0 .2rem 1.3rem;border-left:3px solid var(--rule);
+  font-style:italic;color:var(--soft)}
+ul,ol{margin:0 0 1.1rem;padding-left:1.4rem}
+li{margin:.3rem 0}
+
+/* ---------- figures: one idea, one figure, one place ---------- */
+figure.fig{margin:2.3rem 0;padding:0;break-inside:avoid;page-break-inside:avoid}
+figure.fig svg{width:100%;height:auto;display:block;background:#fff;
+  border:1px solid var(--rule);border-radius:3px;padding:.6rem}
+figure.fig.scene img{width:100%;height:auto;display:block;border-radius:3px;
+  border:1px solid var(--rule)}
+figcaption{font-family:var(--sans);font-size:.78rem;line-height:1.5;color:var(--soft);
+  margin-top:.7rem;padding-left:.2rem;border-left:2px solid var(--saffron);
+  padding-left:.8rem}
+figcaption b{color:var(--ink);font-weight:600}
+figcaption .fignum{display:block;font-size:.66rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--mute);margin-bottom:.2rem}
+figcaption .what{display:block;margin-top:.35rem;color:var(--mute);font-size:.96em}
+
+/* ---------- boxes ---------- */
+.box{font-family:var(--sans);font-size:.87rem;line-height:1.55;margin:1.9rem 0;
+  padding:1.1rem 1.2rem;background:var(--panel);border:1px solid var(--rule);
+  border-top:3px solid var(--indigo);break-inside:avoid}
+.box .tag{display:block;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--indigo);margin-bottom:.45rem}
+.box.trap{border-top-color:var(--crimson)}.box.trap .tag{color:var(--crimson)}
+.box.mp{border-top-color:var(--green)}.box.mp .tag{color:var(--green)}
+.box.arg{border-top-color:var(--gold)}.box.arg .tag{color:var(--gold)}
+.box.def{border-top-color:var(--saffron)}.box.def .tag{color:var(--saffron)}
+.box.card{border-top-color:var(--indigo);background:var(--panel)}
+.box.card .tag{color:var(--indigo)}
+.box.card p{margin:.45rem 0}
+.box.card b{font-family:var(--sans);font-size:.72rem;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--mute)}
+
+.box p:last-child{margin-bottom:0}
+.box ul{margin-bottom:0}
+
+/* ---------- demands, cues, micro-stories ---------- */
+ol.demands{margin:1rem 0 1.2rem;padding-left:1.5rem}
+ol.demands li{margin:.35rem 0}
+.cue{display:block;font-family:var(--sans);font-size:.76rem;color:var(--mute);
+  border-left:2px dotted var(--rule-strong);padding:.25rem 0 .25rem .7rem;margin:.9rem 0}
+.cue::before{content:"▸ ";color:var(--saffron)}
+.box.story{border-top-color:var(--gold)}
+.box.story .tag{color:var(--gold)}
+
+/* ---------- tables ---------- */
+table{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:.8rem;
+  margin:1.8rem 0;break-inside:avoid}
+caption{caption-side:top;text-align:left;font-family:var(--sans);font-size:.72rem;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding-bottom:.5rem}
+th,td{text-align:left;vertical-align:top;padding:.5rem .6rem;border-bottom:1px solid var(--rule)}
+th{font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);
+   border-bottom:1.5px solid var(--soft)}
+tbody tr:nth-child(even){background:rgba(0,0,0,.017)}
+
+/* ---------- the input-processing-output frame ---------- */
+.stage{display:block;font-family:var(--sans);font-size:.64rem;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--mute);border-top:1px solid var(--rule);
+  padding-top:.55rem;margin:2.2rem 0 .9rem}
+.calc{font-family:var(--sans);font-size:.86em;color:var(--soft);
+  background:rgba(51,57,127,.07);padding:.05em .3em;border-radius:2px;
+  white-space:normal}
+table.pillar{font-size:.78rem}
+table.pillar th:nth-child(2){width:24%}
+table.pillar th:nth-child(3){width:14%}
+table.pillar td.ok,table.pillar td.ch{font-size:.68rem;letter-spacing:.06em;
+  text-transform:uppercase;font-weight:600;white-space:nowrap}
+table.pillar td.ok{color:var(--green)}
+table.pillar td.ch{color:var(--crimson)}
+/* comparison grid: six pillars x many Acts, horizontally scrollable */
+.gridwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;
+  border:1px solid var(--rule-strong,#d9d0bd);border-radius:10px}
+.gridwrap table.pillar{margin:0;min-width:920px;font-size:.73rem;border:0}
+.gridwrap table.pillar th{font-size:.62rem;padding:.45rem .5rem}
+.gridwrap table.pillar td{padding:.5rem .5rem;line-height:1.45}
+.gridwrap{position:relative;cursor:grab;scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
+.gridwrap.dragging{cursor:grabbing;user-select:none}
+.gridwrap::-webkit-scrollbar{height:10px}
+.gridwrap::-webkit-scrollbar-thumb{background:var(--rule);border-radius:10px}
+.gridwrap table.pillar th:first-child,.gridwrap table.pillar td:first-child{
+  position:sticky;left:0;z-index:2;background:var(--panel);box-shadow:1px 0 0 var(--rule)}
+.panhint{font-family:var(--sans);font-size:.7rem;line-height:1.5;color:var(--mute);
+  margin:-.6rem 0 1.8rem}
+.panhint::before{content:"\2194 ";font-weight:700}
+/* ---------- the exam hall ---------- */
+ol.drill{counter-reset:q;list-style:none;padding:0;margin:1.2rem 0}
+ol.drill>li{position:relative;padding:.75rem 0 .75rem 2.4rem;border-bottom:1px solid var(--rule);
+  font-size:.92rem;line-height:1.6}
+ol.drill>li::before{counter-increment:q;content:counter(q);position:absolute;left:0;top:.8rem;
+  font-family:var(--sans);font-size:.66rem;font-weight:700;color:var(--saffron);
+  background:var(--panel);border:1px solid var(--rule);border-radius:99px;
+  width:1.6rem;height:1.6rem;display:flex;align-items:center;justify-content:center}
+p.statusline{font-family:var(--sans);font-size:.78rem;line-height:1.55;color:var(--soft);background:var(--panel);border-left:3px solid var(--green);padding:.55rem .8rem;margin:-.2rem 0 1.6rem}
+ol.drill .mk{display:block;font-family:var(--sans);font-size:.72rem;color:var(--mute);
+  margin-top:.3rem}
+
+.gridwrap table.pillar td:first-child{min-width:120px}
+
+
+/* ---------- answer canvas ---------- */
+.answer{margin:2rem 0;border:1px solid var(--rule);background:#fff}
+.answer .q{font-family:var(--sans);font-size:.84rem;padding:.9rem 1.1rem;
+  border-bottom:1px solid var(--rule);background:var(--panel);color:var(--soft)}
+.answer .q b{color:var(--ink)}
+.answer .body{padding:1.1rem 1.2rem;font-size:.97rem}
+.answer .body p{line-height:1.7}
+.marks{font-family:var(--sans);font-size:.72rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--saffron)}
+
+/* ---------- contents page ---------- */
+.title-page{text-align:center;padding:5rem 3rem 4rem;max-width:42rem;margin:0 auto;
+  background:var(--paper);box-shadow:0 1px 24px rgba(0,0,0,.08)}
+.title-page .kicker{font-family:var(--sans);font-size:.7rem;letter-spacing:.3em;
+  text-transform:uppercase;color:var(--saffron)}
+.title-page h1{font-size:2.7rem;margin:1.2rem 0 .4rem;font-weight:600;line-height:1.15}
+.title-page .sub{font-style:italic;color:var(--soft);font-size:1.1rem;margin-bottom:2.4rem}
+.bookpage{display:grid;grid-template-columns:216px minmax(0,1fr);gap:30px;align-items:start}
+.booktoc{position:sticky;top:18px;align-self:start;max-height:82vh;overflow:auto;
+  font-size:.78rem;line-height:1.5;border-right:1px solid var(--rule);padding-right:14px}
+.booktoc h2{font-family:var(--sans);font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--mute);margin:0 0 .6rem}
+.booktoc .grp{margin:.9rem 0 .3rem;font-family:var(--sans);font-size:.58rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--mute);border-top:1px solid var(--rule);padding-top:.5rem}
+.booktoc a{display:block;color:var(--ink-soft);text-decoration:none;padding:.22rem 0}
+.booktoc a:hover{color:var(--ink);text-decoration:underline}
+.booktoc a b{font-family:var(--sans);font-size:.62rem;color:var(--mute);margin-right:.4rem}
+.bookbody{min-width:0}
+@media (max-width:920px){.bookpage{grid-template-columns:1fr}.booktoc{position:static;max-height:none;
+  border-right:0;padding-right:0;border-bottom:1px solid var(--rule);padding-bottom:12px}}
+.toc{text-align:left;margin-top:2.4rem;border-top:1px solid var(--rule);padding-top:1.6rem}
+.toc h2{font-family:var(--sans);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--mute);margin:0 0 1rem}
+.toc ol{list-style:none;padding:0;margin:0}
+.toc li{display:flex;gap:.8rem;align-items:baseline;padding:.55rem 0;
+  border-bottom:1px dotted var(--rule);font-size:.95rem}
+.toc li .num{font-family:var(--sans);font-size:.72rem;color:var(--mute);min-width:1.4rem}
+.toc li .t{flex:1}
+.toc li .state{font-family:var(--sans);font-size:.64rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--mute)}
+.toc li.ready .state{color:var(--green)}
+.toc li.pending .t{color:var(--mute)}
+.foot{font-family:var(--sans);font-size:.76rem;color:var(--mute);margin-top:3rem;
+  border-top:1px solid var(--rule);padding-top:1rem}
+
+/* ---------- screen-only furniture ---------- */
+.booknav{position:fixed;left:0;right:0;bottom:0;background:rgba(20,22,27,.94);
+  font-family:var(--sans);font-size:.76rem;padding:.55rem 1rem;display:flex;
+  gap:1.2rem;justify-content:center;color:#cfc9bd;z-index:9}
+.booknav a{color:#f0ece2;border:0}
+.booknav .sep{color:#6d7480}
+@media (max-width:720px){
+  html{font-size:17px}
+  .page{padding:2.4rem 1.2rem 5rem}
+  .chapopen h1{font-size:1.9rem}
+  .booknav{gap:.7rem;font-size:.68rem}
+}
+/* ---------- print: the actual book ---------- */
+@page{size:A4;margin:20mm 18mm 18mm}
+@media print{
+  html{font-size:11.2pt}
+  body{background:#fff}
+  .page{box-shadow:none;max-width:none;padding:0;margin:0;background:#fff}
+  .booknav{display:none}
+  a{color:var(--ink);border:0}
+  h2{break-after:avoid;page-break-after:avoid}
+  figure.fig,table,.box,.answer{break-inside:avoid;page-break-inside:avoid}
+  .chapopen{break-after:page;page-break-after:avoid}
+  .runhead{position:running(head);border:0}
+}
+</style>
+</head>
+<body>
+<div class="page"><div class="bookpage"><nav class="booktoc"><h2>On this page</h2><div class="grp">Part 1 · Equality</div><a href="#s7b-0"><b>7B.0</b>The shape of the guarantee</a><div class="grp">Part 1 · Equality</div><a href="#s7b-1"><b>7B.1</b>Article 14</a><div class="grp">Part 1 · Equality</div><a href="#s7b-2"><b>7B.2</b>Article 15</a><div class="grp">Part 1 · Equality</div><a href="#s7b-3"><b>7B.3</b>Article 16 and reservation</a><div class="grp">Part 1 · Equality</div><a href="#s7b-4"><b>7B.4</b>Articles 17 and 18</a><div class="grp">Part 2 · Freedom</div><a href="#s7b-5"><b>7B.5</b>Article 19</a><div class="grp">Part 2 · Freedom</div><a href="#s7b-6"><b>7B.6</b>Article 20</a><div class="grp">Part 2 · Freedom</div><a href="#s7b-7"><b>7B.7</b>Article 21</a><div class="grp">Part 2 · Freedom</div><a href="#s7b-8"><b>7B.8</b>Article 22</a><div class="grp">Part 3 · The examination</div><a href="#s7b-9"><b>7B.9</b>The exam lens</a><div class="grp">Part 4 · Madhya Pradesh and the present</div><a href="#s7b-10"><b>7B.10</b>Madhya Pradesh</a><div class="grp">Part 4 · Madhya Pradesh and the present</div><a href="#s7b-11"><b>7B.11</b>Current affairs</a><div class="grp">Part 4 · Madhya Pradesh and the present</div><a href="#s7b-12"><b>7B.12</b>The card</a></nav><div class="bookbody"><div class="runhead"><span>The Constitution and How It Was Made</span><span>Chapter 0</span></div><div class="chapopen" data-chapter="7B">
+<span class="chapno">Chapter 7B</span>
+<h1>Equality and Freedom,<br>Articles 14 to 22</h1>
+<p class="dek">Nine articles carry the two promises that the Preamble makes first. Equality is not the
+abolition of difference and liberty is not the absence of law, and the whole of this chapter is the
+working out of those two sentences. It is the most examined chapter in the course.</p>
+<div class="settles"><b>What this chapter settles.</b> The two question test under Article 14; the
+prohibition and the five permissions in Article 15; the reservation law from Indra Sawhney to the
+judgment of 2024; the six freedoms and their own restriction clauses; the three protections of
+Article 20; the growth of Article 21 from Gopalan to Puttaswamy; and the two regimes of Article 22,
+which are the Constitution's most uncomfortable compromise.</div>
+</div>
+
+<h2 id="s7b-0" data-num="7B.0" data-nav="The shape of the guarantee" data-group="Part 1 · Equality"><span class="n">7B.0</span>What these nine articles are doing</h2>
+
+<p>Part III is a set of claims that a person may make against the State, and its first two clusters
+are equality and freedom. The order is deliberate. Equality comes first because a right that only
+some people hold is not a right, and freedom comes second because it is the equality of citizens
+that makes freedom worth having. Articles 14 to 18 are the equality cluster, 19 to 22 the freedom
+cluster, and the two are joined at several points which the courts have made into a single
+doctrine.</p>
+
+<p>Three limits apply to everything in the chapter and are dealt with in 08a. The rights run against
+the <b>State</b> as defined in Article 12, with the important exception of Articles 15(2), 17, 23 and
+24, which reach private persons. They are enforced through Articles 32 and 226. And they are
+available to citizens and to foreigners in different measures: Article 14, 20, 21, 22, 23, 24, 25,
+26, 27 and 28 protect every person, while Articles 15, 16, 19, 29 and 30 protect citizens alone.
+That distribution is a favourite prelims question, and it follows a logic: the rights that belong to
+human beings are for everybody, and the rights that belong to membership are for members.</p>
+
+<h2 id="s7b-1" data-num="7B.1" data-nav="Article 14" data-group="Part 1 · Equality"><span class="n">7B.1</span>Article 14: equality before law and the equal protection of laws</h2>
+
+<p>Article 14 has two limbs and they come from two different legal traditions. <b>Equality before
+law</b> is the British formulation: no one is above the law, and the same courts apply it to
+everyone. <b>Equal protection of the laws</b> is the American formulation: the law must treat like
+cases alike, which is a promise about the content of legislation and not only about its
+administration. The first limb is negative and the second is positive, and a good answer says so in
+one sentence.</p>
+
+<p>What the article does not require is that every law apply to everybody. It permits
+<b>classification</b>, and the test for a lawful classification has been stable since the 1950s.
+There must be an <b>intelligible differentia</b>, which means that the group singled out is distinct
+from the rest on a basis that a reasonable person can see. And the differentia must have a
+<b>rational nexus</b> with the object that the law is trying to achieve. If both conditions are met,
+the law is a classification and Article 14 is satisfied. If either fails, the law is discrimination
+and it falls.</p>
+
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 322" data-layout="flow" role="img" aria-label="Four boxes run from a law that treats a class differently to the conclusion that it is a valid classification, with the two questions a court asks in between."><defs><marker id="ar-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="322" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The two question test for a classification</text><rect x="60.0" y="88.0" width="195.5" height="62.0" rx="8" fill="#f7f0dc" stroke="#8a6d1f" stroke-width="1.2"/>
+<text x="72.0" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">A law treats one class</text>
+<text x="72.0" y="130.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">differently from another</text>
+<line x1="255.5" y1="119.0" x2="277.5" y2="119.0" stroke="#6b6558" stroke-width="1.5" marker-end="url(#ar-1)"/>
+<polygon points="379.25,84 423.25,118 379.25,152 335.25,118" fill="#fbeaec" stroke="#a51d2d" stroke-width="1.3"/>
+<text x="379.2" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#23211d" text-anchor="middle" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Differentia:</text>
+<text x="379.2" y="128.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#23211d" text-anchor="middle" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">is the</text>
+<text x="379.2" y="143.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#23211d" text-anchor="middle" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">class</text>
+<text x="379.2" y="158.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#23211d" text-anchor="middle" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">distinct?</text>
+<line x1="477.0" y1="119.0" x2="499.0" y2="119.0" stroke="#6b6558" stroke-width="1.5" marker-end="url(#ar-1)"/>
+<rect x="503.0" y="88.0" width="195.5" height="62.0" rx="8" fill="#fdf0e6" stroke="#c2410c" stroke-width="1.2"/>
+<text x="515.0" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Nexus: does the</text>
+<text x="515.0" y="130.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">difference serve the</text>
+<text x="515.0" y="146.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">object?</text>
+<line x1="698.5" y1="119.0" x2="720.5" y2="119.0" stroke="#6b6558" stroke-width="1.5" marker-end="url(#ar-1)"/>
+<rect x="724.5" y="88.0" width="195.5" height="62.0" rx="8" fill="#e6f2ec" stroke="#14684f" stroke-width="1.2"/>
+<text x="736.5" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Then it is a</text>
+<text x="736.5" y="130.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">classification, and</text>
+<text x="736.5" y="146.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Article 14 allows it</text>
+<rect x="28" y="184" width="924" height="102" rx="7" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1"/>
+<rect x="28" y="184" width="4" height="102" fill="#8a6d1f"/>
+<text x="46.0" y="204.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT THIS SHOWS</text>
+<text x="46.0" y="226.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The test is short and it is applied to every equality case. First, is there an intelligible differentia between those</text>
+<text x="46.0" y="244.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">included and those left out? Second, does the differentia have a rational relation to the object the law seeks to</text>
+<text x="46.0" y="262.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">achieve? If both answers are yes, the law is a classification. If either is no, it is discrimination and Article 14</text>
+<text x="46.0" y="280.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">strikes it down.</text></svg><figcaption><span class="fignum">Figure 1.1</span><b>Two questions decide every equality case</b>. Differentia and nexus. Answer both and the classification stands; fail either and it falls.</figcaption></figure>
+
+<p>Two later developments matter for the paper. The first is that Article 14 now forbids
+<b>arbitrariness</b> as well as unequal treatment. In <i>E. P. Royappa</i> (1974) and then in
+<i>Maneka Gandhi</i> (1978) the Court held that a State action which is arbitrary is unequal by
+definition, and that Article 14 strikes at arbitrariness in all its forms. The second is that
+Article 14 protects foreigners as well as citizens, which is why a foreigner may challenge a
+deportation order on the ground of arbitrariness even though he has no right under Article 19.</p>
+
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 556" data-layout="matrix" role="img" aria-label="A matrix sets different and same treatment against justified and unjustified difference, placing reservation, neutral law and discrimination in their proper squares."><defs><marker id="ar-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="556" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Article 14: classification is permitted, discrimination is not</text><rect x="96.0" y="66.0" width="780.0" height="300.0" rx="6" fill="white" stroke="#d9d0bd" stroke-width="1.2"/>
+<rect x="488.0" y="68.0" width="386.0" height="146.0" rx="0" fill="#e6f2ec" stroke="none" stroke-width="0"/>
+<text x="508.0" y="100.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13" fill="#14684f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Different treatment, justified</text>
+<text x="508.0" y="124.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">- reservation for backward classes</text>
+<text x="508.0" y="143.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">- special provision for women</text>
+<rect x="98.0" y="68.0" width="386.0" height="146.0" rx="0" fill="#ececf7" stroke="none" stroke-width="0"/>
+<text x="118.0" y="100.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13" fill="#3b3b98" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Same treatment, justified</text>
+<text x="118.0" y="124.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">- one criminal law for all</text>
+<text x="118.0" y="143.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">- one tax rate</text>
+<rect x="488.0" y="218.0" width="386.0" height="146.0" rx="0" fill="#fbeaec" stroke="none" stroke-width="0"/>
+<text x="508.0" y="250.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13" fill="#a51d2d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Different treatment, unjustified</text>
+<text x="508.0" y="274.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">- discrimination: the Article 14 vice</text>
+<text x="508.0" y="293.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">- no differentia, or no nexus</text>
+<rect x="98.0" y="218.0" width="386.0" height="146.0" rx="0" fill="#f7f0dc" stroke="none" stroke-width="0"/>
+<text x="118.0" y="250.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Same treatment, unjustified</text>
+<text x="118.0" y="274.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">- a neutral rule with a unequal effect</text>
+<text x="118.0" y="293.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">- the newest battleground</text>
+<line x1="486.0" y1="66.0" x2="486.0" y2="366.0" stroke="#d9d0bd" stroke-width="1.6"/>
+<line x1="96.0" y1="216.0" x2="876.0" y2="216.0" stroke="#d9d0bd" stroke-width="1.6"/>
+<line x1="96.0" y1="406.0" x2="900.0" y2="406.0" stroke="#6b6558" stroke-width="1.5" marker-end="url(#ar-2)"/>
+<line x1="56.0" y1="366.0" x2="56.0" y2="50.0" stroke="#6b6558" stroke-width="1.5" marker-end="url(#ar-2)"/>
+<text x="876.0" y="394.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#6b6558" text-anchor="end" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">how the law treats the two groups</text>
+<text x="44.0" y="384.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#6b6558" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">whether the difference is justified</text>
+<rect x="28" y="436" width="924" height="84" rx="7" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1"/>
+<rect x="28" y="436" width="4" height="84" fill="#8a6d1f"/>
+<text x="46.0" y="456.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT THIS SHOWS</text>
+<text x="46.0" y="478.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The left column is the part candidates forget. Article 14 does not require that every law treat everybody alike; it</text>
+<text x="46.0" y="496.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">requires that a difference have an intelligible basis and a rational connection with the object of the law. The bottom</text>
+<text x="46.0" y="514.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">right square is the newest one, where a rule that is neutral on its face is attacked for its unequal effect.</text></svg><figcaption><span class="fignum">Figure 1.2</span><b>Four squares under Article 14</b>. Different treatment is lawful when it is justified. The vice is not difference but difference without a reason the court can test.</figcaption></figure>
+
+<p>Read the matrix from the bottom right. The newest equality litigation is not about a law that
+openly classifies; it is about a law that is neutral on its face and works unequally in fact. The
+Court has been cautious about reading a general equality of outcome into Article 14, and the
+principle it has settled on is that a neutral rule is not unconstitutional merely because it affects
+groups differently, unless the difference is itself the product of an unjustifiable criterion.</p>
+
+<h2 id="s7b-2" data-num="7B.2" data-nav="Article 15" data-group="Part 1 · Equality"><span class="n">7B.2</span>Article 15: the prohibition, and the five permissions</h2>
+
+<p>Article 15(1) forbids the State to discriminate against any citizen on grounds only of religion,
+race, caste, sex or place of birth. The word <b>only</b> does the work: a law that uses one of those
+grounds along with others may survive, because the forbidden ground must be the sole reason for the
+differential treatment. Article 15(2) extends the prohibition to access to shops, restaurants,
+hotels, places of public entertainment, and to the use of wells, tanks, bathing ghats, roads and
+places of public resort maintained wholly or partly out of State funds.</p>
+
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 716" data-layout="stack" role="img" aria-label="Six stacked bands give Article 15 from the general prohibition to the five clauses that permit the State to treat some groups differently."><defs><marker id="ar-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="716" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Article 15 in six bands: the prohibition and its five exceptions</text><rect x="44.0" y="88.0" width="300.0" height="80.5" rx="6" fill="#ececf7" stroke="#3b3b98" stroke-width="1.2"/>
+<text x="58.0" y="108.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#3b3b98" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">15(1)</text>
+<text x="58.0" y="125.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">no discrimination by the State on</text>
+<text x="58.0" y="140.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">religion, race, caste, sex or place of</text>
+<text x="58.0" y="156.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">birth</text>
+<rect x="44.0" y="192.5" width="362.0" height="65.0" rx="6" fill="#fdf0e6" stroke="#c2410c" stroke-width="1.2"/>
+<text x="58.0" y="212.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#c2410c" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">15(2)</text>
+<text x="58.0" y="229.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">no disability in shops, restaurants, hotels and</text>
+<text x="58.0" y="245.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">wells, tanks and roads</text>
+<line x1="194.0" y1="172.5" x2="194.0" y2="192.5" stroke="#d9d0bd" stroke-width="1.2" marker-end="url(#ar-3)"/>
+<rect x="44.0" y="281.5" width="424.0" height="49.5" rx="6" fill="#e6f2ec" stroke="#14684f" stroke-width="1.2"/>
+<text x="58.0" y="301.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#14684f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">15(3)</text>
+<text x="58.0" y="318.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">special provisions for women and children are permitted</text>
+<line x1="225.0" y1="261.5" x2="225.0" y2="281.5" stroke="#d9d0bd" stroke-width="1.2" marker-end="url(#ar-3)"/>
+<rect x="44.0" y="355.0" width="486.0" height="49.5" rx="6" fill="#f7f0dc" stroke="#8a6d1f" stroke-width="1.2"/>
+<text x="58.0" y="375.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">15(4)</text>
+<text x="58.0" y="392.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">special provisions for backward classes, Scheduled Castes and Tribes</text>
+<line x1="256.0" y1="335.0" x2="256.0" y2="355.0" stroke="#d9d0bd" stroke-width="1.2" marker-end="url(#ar-3)"/>
+<rect x="44.0" y="428.5" width="548.0" height="49.5" rx="6" fill="#fbeaec" stroke="#a51d2d" stroke-width="1.2"/>
+<text x="58.0" y="448.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#a51d2d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">15(5)</text>
+<text x="58.0" y="465.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">reservation in education, including private institutions, but not minority ones</text>
+<line x1="287.0" y1="408.5" x2="287.0" y2="428.5" stroke="#d9d0bd" stroke-width="1.2" marker-end="url(#ar-3)"/>
+<rect x="44.0" y="502.0" width="610.0" height="49.5" rx="6" fill="#ececf7" stroke="#3b3b98" stroke-width="1.2"/>
+<text x="58.0" y="522.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#3b3b98" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">15(6)</text>
+<text x="58.0" y="539.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">ten per cent for economically weaker sections, added in 2019</text>
+<line x1="318.0" y1="482.0" x2="318.0" y2="502.0" stroke="#d9d0bd" stroke-width="1.2" marker-end="url(#ar-3)"/>
+<rect x="28" y="578" width="924" height="102" rx="7" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1"/>
+<rect x="28" y="578" width="4" height="102" fill="#8a6d1f"/>
+<text x="46.0" y="597.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT THIS SHOWS</text>
+<text x="46.0" y="619.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The structure is the lesson. Clause 1 forbids discrimination, clause 2 extends the forbidding to private premises that</text>
+<text x="46.0" y="637.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">are open to the public, and clauses 3 to 6 are the Constitution telling the State where it may discriminate and for</text>
+<text x="46.0" y="655.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">what purpose. An answer that calls reservation an exception to equality has missed the point: clauses 3 to 6 are part</text>
+<text x="46.0" y="673.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">of the guarantee.</text></svg><figcaption><span class="fignum">Figure 1.3</span><b>The prohibition and its permissions</b>. One prohibition, five permissions. Clause 3 for women and children, 4 for backward classes, 5 for education, 6 for the economically weaker.</figcaption></figure>
+
+<p>The five permissions are the part that is examined. Clause <b>15(3)</b> allows special provision
+for women and children, and it is the constitutional basis for laws on maternity, on sexual offences,
+and for the reservation of seats for women in local bodies and now in legislatures. Clause
+<b>15(4)</b>, inserted by the First Amendment in 1951 after the Court had struck down communal
+reservations in <i>State of Madras v Champakam Dorairajan</i>, allows special provision for
+backward classes, Scheduled Castes and Scheduled Tribes. Clause <b>15(5)</b>, inserted by the Ninety
+third Amendment in 2005, extends reservation to educational institutions including private ones,
+while excluding minority institutions, a limit the Court enforced in <i>P. A. Inamdar</i> (2005).
+Clause <b>15(6)</b>, inserted by the One hundred and third Amendment in 2019, allows ten per cent
+for economically weaker sections, and it was upheld in <i>Janhit Abhiyan v Union of India</i> (2022)
+by three judges to two.<sup>‡</sup></p>
+
+<p>The clause that changes the argument is 15(4). Once the Constitution itself permits special
+provision for backward classes, reservation stops being an exception to equality and becomes a
+consequence of it. That is the sentence to put at the top of a mains answer on reservation, and it is
+also the reason the Court's reservation cases are argued under 15(4) and 16(4) rather than under the
+general equality clause.</p>
+
+<h2 id="s7b-3" data-num="7B.3" data-nav="Article 16 and reservation" data-group="Part 1 · Equality"><span class="n">7B.3</span>Article 16: public employment, and the reservation law in six cases</h2>
+
+<p>Article 16 guarantees equality of opportunity in matters of public employment, and it repeats the
+forbidden grounds. Its structure is the same as Article 15: a general rule, and then the clauses
+that permit the State to do something particular. Clause <b>16(3)</b> allows residence to be
+prescribed as a qualification for some posts. Clause <b>16(4)</b> allows reservation in appointments
+for any backward class that is not adequately represented. Clause <b>16(4A)</b>, inserted by the
+Seventy seventh Amendment in 1995, allows reservation in promotion for Scheduled Castes and Tribes.
+Clause <b>16(4B)</b>, inserted by the Eighty first Amendment in 2000, allows unfilled reserved
+vacancies to be carried forward beyond the fifty per cent limit of a year. Clause <b>16(6)</b>, from
+the One hundred and third Amendment, mirrors the EWS provision of Article 15.</p>
+
+<p>The doctrine comes from a short list of cases, and the list is worth knowing in order.
+<b><i>Indra Sawhney</i></b> (1992), the Mandal case, held that reservation under 16(4) must not
+exceed fifty per cent of the posts in a year, that the <b>creamy layer</b> must be excluded from the
+beneficiary group, and that reservation in promotions was not permitted under 16(4) as it stood.
+Parliament answered the third holding with the Seventy seventh Amendment and the second with
+nothing at all: the creamy layer applies to other backward classes and not to Scheduled Castes and
+Tribes.</p>
+
+<p><b><i>M. Nagaraj</i></b> (2006) upheld 16(4A) but required the State to show quantifiable data on
+backwardness and on the adequacy of representation before making promotions. <b><i>Jarnail
+Singh</i></b> (2018) removed that requirement for Scheduled Castes and Tribes, holding that the
+data requirement had been contrary to <i>Indra Sawhney</i>. And in <b><i>Davinder Singh v Union of
+India</i></b> (2024) a bench of seven held, six to one, that states may sub classify Scheduled
+Castes and Tribes within the reservation, so that the benefits reach the least advanced among
+them.<sup>‡</sup> The last judgment is the one to cite for a current question, because it settles an
+argument that had been running since <i>E. V. Chinnaiah</i> (2005) had said the opposite.</p>
+
+<p>Two traps sit in this section. The first is that Article 16 is about public employment and
+nothing else; reservation in education is under 15(4) and 15(5), and reservation in local bodies is
+under Article 243D. The second is that the fifty per cent ceiling is a judicial rule under 16(4) and
+not a text in the Constitution, which is why Parliament can change it and why the EWS provision was
+argued as an exception to the rule rather than as an amendment of it.</p>
+
+<h2 id="s7b-4" data-num="7B.4" data-nav="Articles 17 and 18" data-group="Part 1 · Equality"><span class="n">7B.4</span>Articles 17 and 18: the two absolute prohibitions</h2>
+
+<p>Article 17 abolishes untouchability and forbids its practice in any form, and it is the only
+fundamental right that has no exception, no restriction clause and no qualifying phrase. It is also
+one of the four rights that operate against private persons, because untouchability is practised by
+neighbours and shopkeepers and not only by the State. The Protection of Civil Rights Act 1955 and the
+Scheduled Castes and Scheduled Tribes (Prevention of Atrocities) Act 1989 are its enforcing
+statutes.</p>
+
+<p>Article 18 abolishes titles, with two exceptions: military and academic distinctions may be
+conferred, and a citizen may accept a present or title from a foreign state with the consent of the
+President. The article does not forbid a decoration such as the Padma awards, because those are not
+titles in the constitutional sense, a point the Supreme Court settled in 1996 while holding that
+they must not be used as suffixes to a name.</p>
+
+<h2 id="s7b-5" data-num="7B.5" data-nav="Article 19" data-group="Part 2 · Freedom"><span class="n">7B.5</span>Article 19: six freedoms, each with its own clause</h2>
+
+<p>Article 19 is the citizen's charter, and it is the only article in Part III that is confined to
+citizens. It protects six freedoms: speech and expression, assembly peaceably and without arms,
+association, movement throughout the territory, residence and settlement anywhere in the territory,
+and the practice of any profession, occupation, trade or business. A seventh, the right to acquire,
+hold and dispose of property, was removed by the Forty fourth Amendment in 1978 and became a
+constitutional right under Article 300A.</p>
+
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 510" data-layout="tree" role="img" aria-label="A tree sets the freedoms of Article 19(1) against the restriction clauses that qualify them, so that each freedom is read with its own limit."><defs><marker id="ar-4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="510" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Six freedoms, four clauses of restriction</text><rect x="44.0" y="82.0" width="206.0" height="62.0" rx="8" fill="#ececf7" stroke="#3b3b98" stroke-width="1.4"/>
+<text x="58.0" y="107.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Article 19(1): six</text>
+<text x="58.0" y="124.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">freedoms</text>
+<line x1="250.0" y1="109.0" x2="284.0" y2="109.0" stroke="#3b3b98" stroke-width="1.5"/>
+<line x1="284.0" y1="109.0" x2="284.0" y2="328.0" stroke="#3b3b98" stroke-width="1.5"/>
+<line x1="284.0" y1="110.0" x2="310.0" y2="110.0" stroke="#3b3b98" stroke-width="1.4" marker-end="url(#ar-4)"/>
+<rect x="310.0" y="88.0" width="288.0" height="50.0" rx="7" fill="#ececf7" stroke="#3b3b98" stroke-width="1.1"/>
+<text x="324.0" y="112.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Speech and expression</text>
+<line x1="600.0" y1="112.0" x2="632.0" y2="132.0" stroke="#d9d0bd" stroke-width="1.1" marker-end="url(#ar-4)"/>
+<circle cx="636" cy="132" r="3" fill="#3b3b98"/>
+<text x="648.0" y="136.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">19(2): sovereignty, security, public order, decency, contempt</text>
+<line x1="284.0" y1="182.0" x2="310.0" y2="182.0" stroke="#c2410c" stroke-width="1.4" marker-end="url(#ar-4)"/>
+<rect x="310.0" y="160.0" width="288.0" height="50.0" rx="7" fill="#fdf0e6" stroke="#c2410c" stroke-width="1.1"/>
+<text x="324.0" y="184.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Assembly and association</text>
+<line x1="600.0" y1="184.0" x2="632.0" y2="204.0" stroke="#d9d0bd" stroke-width="1.1" marker-end="url(#ar-4)"/>
+<circle cx="636" cy="204" r="3" fill="#c2410c"/>
+<text x="648.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">19(3) and 19(4): public order and sovereignty</text>
+<line x1="284.0" y1="254.0" x2="310.0" y2="254.0" stroke="#14684f" stroke-width="1.4" marker-end="url(#ar-4)"/>
+<rect x="310.0" y="232.0" width="288.0" height="50.0" rx="7" fill="#e6f2ec" stroke="#14684f" stroke-width="1.1"/>
+<text x="324.0" y="256.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Movement and residence</text>
+<line x1="600.0" y1="256.0" x2="632.0" y2="276.0" stroke="#d9d0bd" stroke-width="1.1" marker-end="url(#ar-4)"/>
+<circle cx="636" cy="276" r="3" fill="#14684f"/>
+<text x="648.0" y="280.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">19(5): public interest and protection of tribal areas</text>
+<line x1="284.0" y1="326.0" x2="310.0" y2="326.0" stroke="#a51d2d" stroke-width="1.4" marker-end="url(#ar-4)"/>
+<rect x="310.0" y="304.0" width="288.0" height="50.0" rx="7" fill="#fbeaec" stroke="#a51d2d" stroke-width="1.1"/>
+<text x="324.0" y="328.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Profession and trade</text>
+<line x1="600.0" y1="328.0" x2="632.0" y2="348.0" stroke="#d9d0bd" stroke-width="1.1" marker-end="url(#ar-4)"/>
+<circle cx="636" cy="348" r="3" fill="#a51d2d"/>
+<text x="648.0" y="352.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">19(6): professional qualification, and the State monopoly</text>
+<rect x="28" y="390" width="924" height="84" rx="7" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1"/>
+<rect x="28" y="390" width="4" height="84" fill="#8a6d1f"/>
+<text x="46.0" y="410.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT THIS SHOWS</text>
+<text x="46.0" y="432.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The freedoms were seven until 1978, when the right to property was removed by the Forty fourth Amendment. The</text>
+<text x="46.0" y="450.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">restriction clauses are not exceptions read into the right: they are part of it, and a law that falls outside the</text>
+<text x="46.0" y="468.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">relevant clause cannot restrict the freedom at all. That is the single most examined sentence in the article.</text></svg><figcaption><span class="fignum">Figure 1.4</span><b>The six freedoms and their own limits</b>. Every freedom carries the clause that limits it. A restriction must fit its own clause, not just be reasonable.</figcaption></figure>
+
+<p>Each freedom carries its own restriction clause, and the clause is not interchangeable. Speech is
+restricted by 19(2), on the grounds of sovereignty and integrity, security of the State, friendly
+relations with foreign states, public order, decency or morality, contempt of court, defamation and
+incitement to an offence. Assembly and association by 19(3) and 19(4), on public order and the
+sovereignty and integrity of India. Movement and residence by 19(5), on the interests of the general
+public and the protection of the interests of any Scheduled Tribe. Profession and trade by 19(6), on
+professional or technical qualification and, since the First Amendment, on the State carrying on a
+trade or business to the exclusion of others.</p>
+
+<p>The test for a restriction has three parts and the third is the modern one. The restriction must
+be <b>by law</b>, which means a statute or a rule and not an executive instruction. It must be
+<b>reasonable</b>, which the Court judges by the nature of the right, the purpose of the restriction
+and its effect. And it must be <b>proportionate</b>, which since <i>Modern Dental College</i> (2016)
+means that the measure must be necessary, must be the least restrictive means available, and must
+have a balance between the harm and the object. Proportionality is the doctrine that decides modern
+Article 19 cases.</p>
+
+<p>Three cases make the article concrete. <i>Shreya Singhal</i> (2015) struck down section 66A of
+the Information Technology Act for vagueness, holding that speech can be restricted only on the
+grounds listed in 19(2) and that the internet is entitled to the same protection as print.
+<i>Anuradha Bhasin</i> (2020) held that access to the internet is part of 19(1)(a), that a shutdown
+must be ordered under a law and must be proportionate, and that orders must be published.
+<i>Subramanian Swamy</i> (2016) upheld the criminal law of defamation, holding that reputation is
+part of 21 and that the restriction is reasonable. The three together show the method: identify the
+freedom, identify the clause, then apply proportionality.</p>
+
+<h2 id="s7b-6" data-num="7B.6" data-nav="Article 20" data-group="Part 2 · Freedom"><span class="n">7B.6</span>Article 20: three protections for a person accused</h2>
+
+<p>Article 20 is short and it is the strongest text in Part III, because none of its three
+protections can be suspended, not even during an emergency under Article 359. The first forbids
+conviction under a law that did not exist at the time of the act, and forbids a penalty greater than
+the one the law prescribed. The second forbids double jeopardy, which means a second prosecution for
+the same offence, and it protects only against a court and not against departmental proceedings. The
+third forbids compelling a person accused of an offence to be a witness against himself, and it is
+the source of the rule that confessions to the police are inadmissible.</p>
+
+<p>The word <b>accused</b> matters in all three. The protections begin when a person is accused of
+an offence, which is why a witness in a departmental inquiry may be compelled to answer, and why the
+right against self incrimination does not extend to a person who is not accused. The distinction
+between Article 20(3) and Article 21 in this area is a favourite of the paper.</p>
+
+<h2 id="s7b-7" data-num="7B.7" data-nav="Article 21" data-group="Part 2 · Freedom"><span class="n">7B.7</span>Article 21: the sentence that grew</h2>
+
+<p>Article 21 says that no person shall be deprived of life or personal liberty except according to
+procedure established by law. It was written to avoid the American phrase that the Assembly had
+refused in 1948, and it meant very little for the first twenty eight years. <i>A. K. Gopalan</i>
+(1950) read it as a guarantee of procedure alone: if a law prescribed a procedure, and the procedure
+was followed, the article was satisfied, whatever the law said. <i>Maneka Gandhi</i> (1978) changed
+that. The Court held that the procedure must be right, just and fair, and that Articles 14, 19 and 21
+must be read together as a single guarantee.</p>
+
+<figure class="fig"><svg data-kind="plate" data-story="1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 380" data-layout="story" role="img" aria-label="Four numbered panels follow Article 21 from the refusal of due process in 1948 to the privacy judgment of 2017, showing that the text stayed still while its meaning moved."><defs><marker id="ar-5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="380" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">One sentence, four readings: the story of Article 21</text><g style="--step:0">
+<text x="28.0" y="62.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6b6558" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">STEP BY STEP</text>
+</g>
+<g style="--step:1">
+<rect x="60.0" y="88.0" width="201.5" height="112.0" rx="9" fill="#fbeaec" stroke="#a51d2d" stroke-width="1.3"/>
+<circle cx="82.0" cy="110.0" r="11" fill="#a51d2d"/>
+<text x="82.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="white" text-anchor="middle" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1</text>
+<text x="106.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">6 December 1948</text>
+<text x="78.0" y="144.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The Assembly refuses to</text>
+<text x="78.0" y="159.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">write due process into</text>
+<text x="78.0" y="174.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Article 21</text>
+</g>
+<line x1="263.5" y1="144.0" x2="275.5" y2="144.0" stroke="#6b6558" stroke-width="1.3" marker-end="url(#ar-5)"/>
+<g style="--step:2">
+<rect x="279.5" y="88.0" width="201.5" height="112.0" rx="9" fill="#fdf0e6" stroke="#c2410c" stroke-width="1.3"/>
+<circle cx="301.5" cy="110.0" r="11" fill="#c2410c"/>
+<text x="301.5" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="white" text-anchor="middle" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">2</text>
+<text x="325.5" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1950</text>
+<text x="297.5" y="144.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Gopalan reads the refusal</text>
+<text x="297.5" y="159.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">literally: procedure is</text>
+<text x="297.5" y="174.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">whatever the law says</text>
+</g>
+<line x1="483.0" y1="144.0" x2="495.0" y2="144.0" stroke="#6b6558" stroke-width="1.3" marker-end="url(#ar-5)"/>
+<g style="--step:3">
+<rect x="499.0" y="88.0" width="201.5" height="112.0" rx="9" fill="#e6f2ec" stroke="#14684f" stroke-width="1.3"/>
+<circle cx="521.0" cy="110.0" r="11" fill="#14684f"/>
+<text x="521.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="white" text-anchor="middle" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">3</text>
+<text x="545.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1978</text>
+<text x="517.0" y="144.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Maneka Gandhi reads</text>
+<text x="517.0" y="159.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">fairness into the</text>
+<text x="517.0" y="174.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">procedure, and the text</text>
+<text x="517.0" y="190.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">changes meaning</text>
+</g>
+<line x1="702.5" y1="144.0" x2="714.5" y2="144.0" stroke="#6b6558" stroke-width="1.3" marker-end="url(#ar-5)"/>
+<g style="--step:4">
+<rect x="718.5" y="88.0" width="201.5" height="112.0" rx="9" fill="#ececf7" stroke="#3b3b98" stroke-width="1.3"/>
+<circle cx="740.5" cy="110.0" r="11" fill="#3b3b98"/>
+<text x="740.5" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="white" text-anchor="middle" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">4</text>
+<text x="764.5" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">2017</text>
+<text x="736.5" y="144.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Puttaswamy finds privacy</text>
+<text x="736.5" y="159.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">in the same sentence, by a</text>
+<text x="736.5" y="174.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">bench of nine</text>
+</g>
+<rect x="28" y="242" width="924" height="102" rx="7" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1"/>
+<rect x="28" y="242" width="4" height="102" fill="#8a6d1f"/>
+<text x="46.0" y="262.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT THIS SHOWS</text>
+<text x="46.0" y="284.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The Assembly was asked to write "without due process of law" and refused, on the argument that a court should not be</text>
+<text x="46.0" y="302.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">able to sit in judgment on the substance of a statute. Thirty years later the Court achieved a similar result by</text>
+<text x="46.0" y="320.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">holding that the procedure itself must be fair. The story is the best example in the course of a text that means what</text>
+<text x="46.0" y="338.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">the institution reading it says it means.</text></svg><figcaption><span class="fignum">Figure 1.5</span><b>A refusal, a reading, and a reversal</b>. The words did not change. The institution that reads them did, and the meaning followed.</figcaption></figure>
+
+<p>Once the procedure had to be fair, the article became a source of rights that are not named in it.
+The list is long and the following are the ones to know: the right to a speedy trial
+(<i>Hussainara Khatoon</i>, 1979), the right to free legal aid (<i>Khatri</i>, 1981), the right to
+livelihood (<i>Olga Tellis</i>, 1985), the right to a clean environment (<i>Subhash Kumar</i>, 1991),
+the right to education for children (<i>Unni Krishnan</i>, 1993, later Article 21A), the right to
+sleep (<i>Ramlila Maidan</i>, 2012), and the right to privacy (<i>Puttaswamy</i>, 2017, by a bench
+of nine and without dissent).</p>
+
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 494" data-layout="timeline" role="img" aria-label="A spine of five dates runs from the first interpretation of Article 21 in 1950 to the privacy judgment of 2017, naming what each case added."><defs><marker id="ar-6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="494" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Article 21 from a narrow rule to the heart of Part III</text><line x1="172.0" y1="68.0" x2="172.0" y2="330.0" stroke="#d9d0bd" stroke-width="1.6" marker-end="url(#ar-6)"/>
+<text x="58.0" y="92.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#a51d2d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1950</text>
+<circle cx="172" cy="86" r="7" fill="#a51d2d" stroke="#fbf7ef" stroke-width="2"/>
+<text x="198.0" y="92.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">A.K. Gopalan: liberty and procedure are separate compartments</text>
+<text x="58.0" y="150.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#c2410c" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1978</text>
+<circle cx="172" cy="144" r="7" fill="#c2410c" stroke="#fbf7ef" stroke-width="2"/>
+<text x="198.0" y="150.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Maneka Gandhi: procedure must be fair, just and reasonable</text>
+<text x="58.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#3b3b98" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1979 to 1997</text>
+<circle cx="172" cy="202" r="7" fill="#3b3b98" stroke="#fbf7ef" stroke-width="2"/>
+<text x="198.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Speedy trial, legal aid, livelihood, environment and dignity are read</text>
+<text x="198.0" y="225.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">in</text>
+<text x="58.0" y="266.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#14684f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">2002</text>
+<circle cx="172" cy="260" r="7" fill="#14684f" stroke="#fbf7ef" stroke-width="2"/>
+<text x="198.0" y="266.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Article 21A: free education for children of six to fourteen</text>
+<text x="58.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">2017</text>
+<circle cx="172" cy="318" r="7" fill="#8a6d1f" stroke="#fbf7ef" stroke-width="2"/>
+<text x="198.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Puttaswamy: privacy is a fundamental right under Article 21</text>
+<rect x="28" y="356" width="924" height="102" rx="7" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1"/>
+<rect x="28" y="356" width="4" height="102" fill="#8a6d1f"/>
+<text x="46.0" y="376.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT THIS SHOWS</text>
+<text x="46.0" y="398.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The expansion is the most important story in Indian constitutional law. In 1950 the article protected liberty against</text>
+<text x="46.0" y="416.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">a procedure, whatever the procedure was. In 1978 the procedure itself had to be fair, and from that point the article</text>
+<text x="46.0" y="434.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">became the source of rights the Assembly never wrote: privacy, livelihood, a clean environment, speedy trial and legal</text>
+<text x="46.0" y="452.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">aid.</text></svg><figcaption><span class="fignum">Figure 1.6</span><b>How Article 21 grew</b>. From procedure to substance in twenty eight years, and then to privacy in 2017. The text never changed.</figcaption></figure>
+
+<p>Two structural points about this growth are worth an answer. The first is that the expansion was
+made possible by the word <b>life</b>, which the Court read as life with dignity rather than mere
+existence. The second is that the expansion happened through the interpretation of a text that was
+not amended, which is the strongest evidence in the whole course for the proposition that a
+constitution is what its courts say it is, and the reason the due process debate of 1948 is still
+worth knowing.</p>
+
+<p>The one amendment in the story is Article <b>21A</b>, inserted by the Eighty sixth Amendment in
+2002, which makes free and compulsory education a fundamental right for children between six and
+fourteen. It is the only right added to Part III since 1950, and it was implemented by the Right of
+Children to Free and Compulsory Education Act 2009.</p>
+
+<h2 id="s7b-8" data-num="7B.8" data-nav="Article 22" data-group="Part 2 · Freedom"><span class="n">7B.8</span>Article 22: a right and an exception in the same article</h2>
+
+<p>Article 22 begins with the rights of a person who is arrested. He must be informed of the grounds
+of the arrest, must be allowed to consult and be defended by a lawyer of his choice, and must be
+produced before a magistrate within twenty four hours, excluding the time of the journey. He may not
+be detained beyond that period without the authority of the magistrate. These are the ordinary
+protections, and they apply to every arrest for an offence.</p>
+
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 402" data-layout="delta" role="img" aria-label="Two panels compare the safeguards for an ordinary arrest with the regime of preventive detention, showing that the Constitution protects the first and permits the second."><defs><marker id="ar-7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="402" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Article 22: the rights of an arrested person, and the exception beside them</text><rect x="40.0" y="74.0" width="360.0" height="180.0" rx="8" fill="white" stroke="#8a6d1f" stroke-width="1.3"/>
+<text x="56.0" y="98.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Ordinary arrest: 22(1) and (2)</text>
+<circle cx="62" cy="120" r="4" fill="#3b3b98"/>
+<text x="76.0" y="124.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Grounds of arrest to be communicated</text>
+<circle cx="62" cy="160" r="4" fill="#14684f"/>
+<text x="76.0" y="164.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Right to a lawyer of choice</text>
+<circle cx="62" cy="200" r="4" fill="#c2410c"/>
+<text x="76.0" y="204.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Production before a magistrate in 24 hours</text>
+<rect x="580.0" y="74.0" width="360.0" height="180.0" rx="8" fill="white" stroke="#14684f" stroke-width="1.3"/>
+<text x="596.0" y="98.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#14684f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Preventive detention: 22(4) to (7)</text>
+<circle cx="602.0" cy="120" r="4" fill="#a51d2d"/>
+<text x="616.0" y="124.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Detention without charge, on suspicion</text>
+<circle cx="602.0" cy="160" r="4" fill="#8a6d1f"/>
+<text x="616.0" y="164.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Three months without an advisory board, two after 1978</text>
+<circle cx="602.0" cy="200" r="4" fill="#c2410c"/>
+<text x="616.0" y="204.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Grounds within five days, and a right to representation</text>
+<text x="490.0" y="111.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#a51d2d" text-anchor="middle" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1949</text>
+<text x="490.0" y="93.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#a51d2d" text-anchor="middle" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Article 22, the</text>
+<text x="490.0" y="108.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#a51d2d" text-anchor="middle" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">compromise of 1949</text>
+<line x1="406.0" y1="141.0" x2="574.0" y2="141.0" stroke="#6b6558" stroke-width="1.6" marker-end="url(#ar-7)"/>
+<rect x="28" y="264" width="924" height="102" rx="7" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1"/>
+<rect x="28" y="264" width="4" height="102" fill="#8a6d1f"/>
+<text x="46.0" y="284.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT THIS SHOWS</text>
+<text x="46.0" y="306.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The article is the clearest survival of the colonial order in Part III. The Assembly knew what preventive detention</text>
+<text x="46.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">had been used for and wrote it into the text anyway, with safeguards that have been described ever since as</text>
+<text x="46.0" y="342.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">inadequate. The Forty fourth Amendment shortened the period without an advisory board from three months to two, and</text>
+<text x="46.0" y="360.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">left the institution standing.</text></svg><figcaption><span class="fignum">Figure 1.7</span><b>Two regimes in one article</b>. An arrest has rights. A suspicion has a procedure. The Constitution wrote both, and the second is why Article 22 is examined as a compromise.</figcaption></figure>
+
+<p>Then the article does something extraordinary. Clauses 4 to 7 permit <b>preventive detention</b>,
+which is detention without charge and without trial, on the suspicion that a person may act in a way
+that endangers the State. A person may be detained for three months without an advisory board, a
+period the Forty fourth Amendment reduced to two, and longer if a board of persons qualified to be
+High Court judges reports that there is sufficient cause. He must be told the grounds within five
+days, must have the earliest opportunity to make a representation, and may be denied the facts if
+the public interest so requires.</p>
+
+<p>Two facts about this compromise should go into any answer. The first is that the Assembly knew
+what preventive detention had been used for: the debates of 1949 contain members describing their own
+detention without trial, and the clause survived because the leadership wanted the power in the
+text. The second is that the article speaks of preventive detention in <b>peacetime</b>; during an
+emergency the power is governed by the emergency provisions and by the statute, and Article 22
+remains the only place in Part III where the Constitution authorises detention without trial in
+ordinary times.</p>
+
+<h2 id="s7b-9" data-num="7B.9" data-nav="The exam lens" data-group="Part 3 · The examination"><span class="n">7B.9</span>The exam lens: five tests and five traps</h2>
+
+<p>The tests are these. Article 14 has the two question test of differentia and nexus, with
+arbitrariness as the modern addition. Article 15 has the word <b>only</b>, which means the forbidden
+ground must be the sole ground. Article 19 has the three part test of law, reasonableness and
+proportionality, and the restriction must fit the clause of the particular freedom. Article 21 has
+the fairness test of <i>Maneka</i>, and Article 22 has the twenty four hour rule and the advisory
+board.</p>
+
+<p>The traps are these. Article 14 protects foreigners; Article 19 does not. Article 20 cannot be
+suspended; most other rights can, under Article 359. Article 17 has no exception, which is why a
+question that asks for the right with no restriction clause has one answer. Article 21A is the only
+right added since 1950, and it came by amendment, not by interpretation. And preventive detention is
+in the Constitution, not merely in the statutes, so an answer that calls it unconstitutional is
+answering the wrong question.</p>
+
+<p>One sentence closes most answers. Articles 14 to 22 are a test of the State's reasons: equality
+asks whether the difference has a basis, freedom asks whether the restriction has a law and a
+proportion, and Article 21 asks whether the procedure is fair. Every case in the chapter is one of
+those three questions in a different dress.</p>
+
+<h2 id="s7b-10" data-num="7B.10" data-nav="Madhya Pradesh" data-group="Part 4 · Madhya Pradesh and the present"><span class="n">7B.10</span>Madhya Pradesh: equality and freedom on the ground</h2>
+
+<div class="box mp"><span class="tag">Madhya Pradesh</span>
+<p><b>MP 1 · Reservation in the state.</b> Madhya Pradesh implements Articles 15(4), 15(5), 16(4) and
+16(4A) through state law: Scheduled Castes, Scheduled Tribes and Other Backward Classes have
+reserved seats in education and posts in state service, and the state added the ten per cent
+economically weaker section quota after the One hundred and third Amendment. The state's scheduled
+area districts are governed separately under the Fifth Schedule, which is a territorial provision
+and not a reservation.</p>
+
+<p><b>MP 2 · Women in the assembly.</b> After the One hundred and sixth Amendment of 2023, one third
+of the seats in the Lok Sabha and in every state assembly are to be reserved for women, to take
+effect after a census and a delimitation. For an assembly of 230 seats the reservation will cover
+roughly 76 seats, and the state is one of the places where the effect will be largest because its
+assembly is among the bigger ones.</p>
+
+<p><b>MP 3 · Untouchability and the atrocity law.</b> Article 17 is enforced in the state through the
+Protection of Civil Rights Act and the Scheduled Castes and Scheduled Tribes (Prevention of
+Atrocities) Act, and the state's crime statistics are the practical measure of whether the
+constitutional abolition has worked. A question on Article 17 that stays at the level of the text
+misses the point that the article is the only one of its kind with no exception.</p>
+
+<p><b>MP 4 · The freedom cases that began here.</b> The state's courts and its administrative orders
+have produced litigation on Article 19 and 21 that reaches the Supreme Court, from licensing of
+shops and transport to land acquisition. The pattern to notice is that the state is usually the
+respondent, which is what a fundamental right means: it is a claim against the government that the
+candidate is studying.</p>
+
+<p class="hi"><b>हिंदी में</b> · समता का अधिकार · विधि के समक्ष समता · वर्गीकरण · युक्तियुक्त
+विभेद · स्वतंत्रता का अधिकार · जीवन और दैनिक स्वतंत्रता · निवारक निरोध</p>
+</div>
+
+<h2 id="s7b-11" data-num="7B.11" data-nav="Current affairs" data-group="Part 4 · Madhya Pradesh and the present"><span class="n">7B.11</span>Current affairs: two windows</h2>
+
+<p><b>Window one, 2020 to 2024.</b> Three items dominate. <i>Anuradha Bhasin</i> (2020) put internet
+shutdowns under Article 19 and required proportionality, which changed the law on orders that had
+been treated as executive housekeeping. <i>Janhit Abhiyan</i> (2022) upheld the EWS quota and, in
+doing so, accepted that equality permits a benefit that is not based on a forbidden ground.
+<i>Supriyo</i> (2023) declined to read a right to marry into Article 21 and left the question of
+same sex marriage to Parliament, which is the clearest recent example of the Court refusing an
+expansion it had the doctrinal tools to make.</p>
+
+<p><b>Window two, 2024 to today.</b> The judgment to know is <i>Davinder Singh v Union of India</i>,
+delivered on <b>1 August 2024</b>, in which a bench of seven held by six to one that states may sub
+classify Scheduled Castes and Scheduled Tribes for the purpose of reservation. The judgment changes
+the administration of reservation in every state, including Madhya Pradesh, because it permits a
+state to decide that one group within a Scheduled Caste is more backward than another and to give it
+a share of the quota.<sup>‡</sup> The second item is the implementation of the women's reservation,
+which remains tied to the census and the delimitation that the amendment itself requires.</p>
+
+<p>The question to watch is not whether equality will expand but in which direction. The Court has
+been willing to expand Article 21 and unwilling to expand Article 14 into a guarantee of outcome,
+and the sub classification judgment is consistent with that: it perfects an existing scheme rather
+than creating a new right.</p>
+
+<h2 id="s7b-12" data-num="7B.12" data-nav="The card" data-group="Part 4 · Madhya Pradesh and the present"><span class="n">7B.12</span>The card</h2>
+
+<div class="box card" data-card="s7b-12"><span class="tag">The card · Equality and freedom</span>
+<p><b>Article 14.</b> Equality before law and equal protection of laws. Classification is allowed
+if there is an intelligible differentia with a rational nexus to the object. Arbitrariness is now
+forbidden as well.</p>
+<p><b>Article 15.</b> No discrimination on religion, race, caste, sex or place of birth, and the word
+is <i>only</i>. 15(3) women and children, 15(4) backward classes, 15(5) education, 15(6) EWS.</p>
+<p><b>Article 16.</b> Public employment. 16(4) reservation, 16(4A) promotion, 16(4B) carry forward,
+16(6) EWS. Indra Sawhney 1992: fifty per cent and the creamy layer.</p>
+<p><b>Articles 17 and 18.</b> Untouchability abolished with no exception, and titles abolished with
+military and academic distinctions excepted.</p>
+<p><b>Article 19.</b> Six freedoms for citizens, each with its own restriction clause. Law,
+reasonableness, proportionality. Property was removed in 1978.</p>
+<p><b>Articles 20 and 22.</b> Three protections for an accused, and the rights on arrest. Preventive
+detention is in the text, for two months without an advisory board, and it is the compromise of
+1949.</p>
+<p><b>Article 21.</b> Life and personal liberty. Gopalan 1950, Maneka 1978, the expansion to
+privacy in 2017, and Article 21A added in 2002.</p>
+<p class="hi"><b>हिंदी में</b> · युक्तियुक्त वर्गीकरण · आरक्षण · क्रीमी लेयर · छुआछूत ·
+अभिव्यक्ति की स्वतंत्रता · विधि की सम्यक् प्रक्रिया · निजता का अधिकार</p>
+</div>
+</div></div></div>
+<nav class="booknav"><a href="08a-architecture-of-rights.html">← Ch. 7A</a><span class="sep">·</span><a href="index.html">Contents</a><span class="sep">·</span><a href="10-amendment-basic-structure.html">Ch. 9 →</a></nav>
+</body>
+</html>

@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Emergency Provisions</title>
+<style>
+:root{
+  --ink:#14161b; --soft:#3f4551; --mute:#6d7480; --rule:#e0dbd0;
+  --paper:#fffdf9; --panel:#fbf8f1; --saffron:#b3491a; --indigo:#33397f;
+  --green:#14604a; --crimson:#9c1c2b; --gold:#7d6218;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{font-size:19px}
+body{margin:0;background:#efece4;color:var(--ink);font-family:var(--serif);
+     line-height:1.62;-webkit-font-smoothing:antialiased}
+.page{max-width:47rem;margin:0 auto;background:var(--paper);
+      padding:4.5rem 3.4rem 6rem;box-shadow:0 1px 24px rgba(0,0,0,.08)}
+a{color:var(--indigo);text-decoration:none;border-bottom:1px solid rgba(51,57,127,.3)}
+a:hover{border-bottom-color:var(--indigo)}
+
+/* ---------- running head and plates ---------- */
+.runhead{font-family:var(--sans);font-size:.66rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--mute);display:flex;justify-content:space-between;
+  border-bottom:1px solid var(--rule);padding-bottom:.5rem;margin-bottom:3rem}
+.chapopen{margin:0 0 3rem;border-bottom:3px double var(--rule);padding-bottom:2rem}
+.chapno{font-family:var(--sans);font-size:.72rem;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--saffron)}
+.chapopen h1{font-size:2.5rem;line-height:1.13;margin:.7rem 0 1rem;font-weight:600;
+  letter-spacing:-.01em}
+.dek{font-size:1.12rem;color:var(--soft);font-style:italic;margin:0 0 1.4rem;max-width:38rem}
+.settles{font-family:var(--sans);font-size:.86rem;line-height:1.55;color:var(--soft);
+  background:var(--panel);border-left:3px solid var(--gold);padding:.9rem 1.1rem}
+.settles b{color:var(--ink)}
+
+/* ---------- text ---------- */
+h2{font-size:1.36rem;margin:3.2rem 0 .9rem;font-weight:600;line-height:1.28;
+   letter-spacing:-.005em}
+h2 .n{font-family:var(--sans);font-size:.78rem;color:var(--saffron);
+  letter-spacing:.1em;display:block;margin-bottom:.35rem}
+h3{font-size:1.04rem;margin:2rem 0 .5rem;font-weight:600;font-family:var(--sans)}
+p{margin:0 0 1.05rem}
+p.lead{font-size:1.06rem;color:var(--soft)}
+p.lead::first-letter{float:left;font-size:3.1rem;line-height:.86;padding:.18rem .5rem 0 0;
+  color:var(--saffron);font-weight:600}
+em{font-style:italic}
+/* Hindi gloss line on a card: a sentence of terms, not a sentence of prose */
+p.hi{font-family:var(--sans);font-size:.82rem;color:var(--soft);
+  border-left:3px solid rgba(125,98,24,.45);padding:.1rem 0 .1rem .7rem;margin:.7rem 0 0}
+p.hi b{color:var(--ink);font-weight:600}
+.hi{font-family:var(--sans);font-size:.92em;color:var(--soft);
+    background:rgba(125,98,24,.10);padding:0 .18em;border-radius:2px}
+strong{font-weight:600}
+blockquote{margin:1.6rem 0;padding:.2rem 0 .2rem 1.3rem;border-left:3px solid var(--rule);
+  font-style:italic;color:var(--soft)}
+ul,ol{margin:0 0 1.1rem;padding-left:1.4rem}
+li{margin:.3rem 0}
+
+/* ---------- figures: one idea, one figure, one place ---------- */
+figure.fig{margin:2.3rem 0;padding:0;break-inside:avoid;page-break-inside:avoid}
+figure.fig svg{width:100%;height:auto;display:block;background:#fff;
+  border:1px solid var(--rule);border-radius:3px;padding:.6rem}
+figure.fig.scene img{width:100%;height:auto;display:block;border-radius:3px;
+  border:1px solid var(--rule)}
+figcaption{font-family:var(--sans);font-size:.78rem;line-height:1.5;color:var(--soft);
+  margin-top:.7rem;padding-left:.2rem;border-left:2px solid var(--saffron);
+  padding-left:.8rem}
+figcaption b{color:var(--ink);font-weight:600}
+figcaption .fignum{display:block;font-size:.66rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--mute);margin-bottom:.2rem}
+figcaption .what{display:block;margin-top:.35rem;color:var(--mute);font-size:.96em}
+
+/* ---------- boxes ---------- */
+.box{font-family:var(--sans);font-size:.87rem;line-height:1.55;margin:1.9rem 0;
+  padding:1.1rem 1.2rem;background:var(--panel);border:1px solid var(--rule);
+  border-top:3px solid var(--indigo);break-inside:avoid}
+.box .tag{display:block;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--indigo);margin-bottom:.45rem}
+.box.trap{border-top-color:var(--crimson)}.box.trap .tag{color:var(--crimson)}
+.box.mp{border-top-color:var(--green)}.box.mp .tag{color:var(--green)}
+.box.arg{border-top-color:var(--gold)}.box.arg .tag{color:var(--gold)}
+.box.def{border-top-color:var(--saffron)}.box.def .tag{color:var(--saffron)}
+.box.card{border-top-color:var(--indigo);background:var(--panel)}
+.box.card .tag{color:var(--indigo)}
+.box.card p{margin:.45rem 0}
+.box.card b{font-family:var(--sans);font-size:.72rem;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--mute)}
+
+.box p:last-child{margin-bottom:0}
+.box ul{margin-bottom:0}
+
+/* ---------- demands, cues, micro-stories ---------- */
+ol.demands{margin:1rem 0 1.2rem;padding-left:1.5rem}
+ol.demands li{margin:.35rem 0}
+.cue{display:block;font-family:var(--sans);font-size:.76rem;color:var(--mute);
+  border-left:2px dotted var(--rule-strong);padding:.25rem 0 .25rem .7rem;margin:.9rem 0}
+.cue::before{content:"▸ ";color:var(--saffron)}
+.box.story{border-top-color:var(--gold)}
+.box.story .tag{color:var(--gold)}
+
+/* ---------- tables ---------- */
+table{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:.8rem;
+  margin:1.8rem 0;break-inside:avoid}
+caption{caption-side:top;text-align:left;font-family:var(--sans);font-size:.72rem;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding-bottom:.5rem}
+th,td{text-align:left;vertical-align:top;padding:.5rem .6rem;border-bottom:1px solid var(--rule)}
+th{font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);
+   border-bottom:1.5px solid var(--soft)}
+tbody tr:nth-child(even){background:rgba(0,0,0,.017)}
+
+/* ---------- the input-processing-output frame ---------- */
+.stage{display:block;font-family:var(--sans);font-size:.64rem;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--mute);border-top:1px solid var(--rule);
+  padding-top:.55rem;margin:2.2rem 0 .9rem}
+.calc{font-family:var(--sans);font-size:.86em;color:var(--soft);
+  background:rgba(51,57,127,.07);padding:.05em .3em;border-radius:2px;
+  white-space:normal}
+table.pillar{font-size:.78rem}
+table.pillar th:nth-child(2){width:24%}
+table.pillar th:nth-child(3){width:14%}
+table.pillar td.ok,table.pillar td.ch{font-size:.68rem;letter-spacing:.06em;
+  text-transform:uppercase;font-weight:600;white-space:nowrap}
+table.pillar td.ok{color:var(--green)}
+table.pillar td.ch{color:var(--crimson)}
+/* comparison grid: six pillars x many Acts, horizontally scrollable */
+.gridwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;
+  border:1px solid var(--rule-strong,#d9d0bd);border-radius:10px}
+.gridwrap table.pillar{margin:0;min-width:920px;font-size:.73rem;border:0}
+.gridwrap table.pillar th{font-size:.62rem;padding:.45rem .5rem}
+.gridwrap table.pillar td{padding:.5rem .5rem;line-height:1.45}
+.gridwrap{position:relative;cursor:grab;scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
+.gridwrap.dragging{cursor:grabbing;user-select:none}
+.gridwrap::-webkit-scrollbar{height:10px}
+.gridwrap::-webkit-scrollbar-thumb{background:var(--rule);border-radius:10px}
+.gridwrap table.pillar th:first-child,.gridwrap table.pillar td:first-child{
+  position:sticky;left:0;z-index:2;background:var(--panel);box-shadow:1px 0 0 var(--rule)}
+.panhint{font-family:var(--sans);font-size:.7rem;line-height:1.5;color:var(--mute);
+  margin:-.6rem 0 1.8rem}
+.panhint::before{content:"\2194 ";font-weight:700}
+/* ---------- the exam hall ---------- */
+ol.drill{counter-reset:q;list-style:none;padding:0;margin:1.2rem 0}
+ol.drill>li{position:relative;padding:.75rem 0 .75rem 2.4rem;border-bottom:1px solid var(--rule);
+  font-size:.92rem;line-height:1.6}
+ol.drill>li::before{counter-increment:q;content:counter(q);position:absolute;left:0;top:.8rem;
+  font-family:var(--sans);font-size:.66rem;font-weight:700;color:var(--saffron);
+  background:var(--panel);border:1px solid var(--rule);border-radius:99px;
+  width:1.6rem;height:1.6rem;display:flex;align-items:center;justify-content:center}
+p.statusline{font-family:var(--sans);font-size:.78rem;line-height:1.55;color:var(--soft);background:var(--panel);border-left:3px solid var(--green);padding:.55rem .8rem;margin:-.2rem 0 1.6rem}
+ol.drill .mk{display:block;font-family:var(--sans);font-size:.72rem;color:var(--mute);
+  margin-top:.3rem}
+
+.gridwrap table.pillar td:first-child{min-width:120px}
+
+
+/* ---------- answer canvas ---------- */
+.answer{margin:2rem 0;border:1px solid var(--rule);background:#fff}
+.answer .q{font-family:var(--sans);font-size:.84rem;padding:.9rem 1.1rem;
+  border-bottom:1px solid var(--rule);background:var(--panel);color:var(--soft)}
+.answer .q b{color:var(--ink)}
+.answer .body{padding:1.1rem 1.2rem;font-size:.97rem}
+.answer .body p{line-height:1.7}
+.marks{font-family:var(--sans);font-size:.72rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--saffron)}
+
+/* ---------- contents page ---------- */
+.title-page{text-align:center;padding:5rem 3rem 4rem;max-width:42rem;margin:0 auto;
+  background:var(--paper);box-shadow:0 1px 24px rgba(0,0,0,.08)}
+.title-page .kicker{font-family:var(--sans);font-size:.7rem;letter-spacing:.3em;
+  text-transform:uppercase;color:var(--saffron)}
+.title-page h1{font-size:2.7rem;margin:1.2rem 0 .4rem;font-weight:600;line-height:1.15}
+.title-page .sub{font-style:italic;color:var(--soft);font-size:1.1rem;margin-bottom:2.4rem}
+.bookpage{display:grid;grid-template-columns:216px minmax(0,1fr);gap:30px;align-items:start}
+.booktoc{position:sticky;top:18px;align-self:start;max-height:82vh;overflow:auto;
+  font-size:.78rem;line-height:1.5;border-right:1px solid var(--rule);padding-right:14px}
+.booktoc h2{font-family:var(--sans);font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--mute);margin:0 0 .6rem}
+.booktoc .grp{margin:.9rem 0 .3rem;font-family:var(--sans);font-size:.58rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--mute);border-top:1px solid var(--rule);padding-top:.5rem}
+.booktoc a{display:block;color:var(--ink-soft);text-decoration:none;padding:.22rem 0}
+.booktoc a:hover{color:var(--ink);text-decoration:underline}
+.booktoc a b{font-family:var(--sans);font-size:.62rem;color:var(--mute);margin-right:.4rem}
+.bookbody{min-width:0}
+@media (max-width:920px){.bookpage{grid-template-columns:1fr}.booktoc{position:static;max-height:none;
+  border-right:0;padding-right:0;border-bottom:1px solid var(--rule);padding-bottom:12px}}
+.toc{text-align:left;margin-top:2.4rem;border-top:1px solid var(--rule);padding-top:1.6rem}
+.toc h2{font-family:var(--sans);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--mute);margin:0 0 1rem}
+.toc ol{list-style:none;padding:0;margin:0}
+.toc li{display:flex;gap:.8rem;align-items:baseline;padding:.55rem 0;
+  border-bottom:1px dotted var(--rule);font-size:.95rem}
+.toc li .num{font-family:var(--sans);font-size:.72rem;color:var(--mute);min-width:1.4rem}
+.toc li .t{flex:1}
+.toc li .state{font-family:var(--sans);font-size:.64rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--mute)}
+.toc li.ready .state{color:var(--green)}
+.toc li.pending .t{color:var(--mute)}
+.foot{font-family:var(--sans);font-size:.76rem;color:var(--mute);margin-top:3rem;
+  border-top:1px solid var(--rule);padding-top:1rem}
+
+/* ---------- screen-only furniture ---------- */
+.booknav{position:fixed;left:0;right:0;bottom:0;background:rgba(20,22,27,.94);
+  font-family:var(--sans);font-size:.76rem;padding:.55rem 1rem;display:flex;
+  gap:1.2rem;justify-content:center;color:#cfc9bd;z-index:9}
+.booknav a{color:#f0ece2;border:0}
+.booknav .sep{color:#6d7480}
+@media (max-width:720px){
+  html{font-size:17px}
+  .page{padding:2.4rem 1.2rem 5rem}
+  .chapopen h1{font-size:1.9rem}
+  .booknav{gap:.7rem;font-size:.68rem}
+}
+/* ---------- print: the actual book ---------- */
+@page{size:A4;margin:20mm 18mm 18mm}
+@media print{
+  html{font-size:11.2pt}
+  body{background:#fff}
+  .page{box-shadow:none;max-width:none;padding:0;margin:0;background:#fff}
+  .booknav{display:none}
+  a{color:var(--ink);border:0}
+  h2{break-after:avoid;page-break-after:avoid}
+  figure.fig,table,.box,.answer{break-inside:avoid;page-break-inside:avoid}
+  .chapopen{break-after:page;page-break-after:avoid}
+  .runhead{position:running(head);border:0}
+}
+</style>
+</head>
+<body>
+<div class="page"><div class="bookpage"><nav class="booktoc"><h2>On this page</h2><div class="grp">Part 1 · The three</div><a href="#s17-0"><b>17.0</b>The design</a><div class="grp">Part 1 · The three</div><a href="#s17-1"><b>17.1</b>Three proclamations</a><div class="grp">Part 2 · The national emergency</div><a href="#s17-2"><b>17.2</b>Article 352</a><div class="grp">Part 2 · The national emergency</div><a href="#s17-3"><b>17.3</b>The clock</a><div class="grp">Part 2 · The national emergency</div><a href="#s17-4"><b>17.4</b>What changes</a><div class="grp">Part 2 · The national emergency</div><a href="#s17-5"><b>17.5</b>Rights</a><div class="grp">Part 3 · President's rule</div><a href="#s17-6"><b>17.6</b>Article 356</a><div class="grp">Part 3 · President's rule</div><a href="#s17-7"><b>17.7</b>Bommai</a><div class="grp">Part 3 · President's rule</div><a href="#s17-8"><b>17.8</b>Article 360</a><div class="grp">Part 4 · The record</div><a href="#s17-9"><b>17.9</b>The record</a><div class="grp">Part 4 · The record</div><a href="#s17-10"><b>17.10</b>Nineteen months</a><div class="grp">Part 5 · Madhya Pradesh and the present</div><a href="#s17-11"><b>17.11</b>Madhya Pradesh</a><div class="grp">Part 5 · Madhya Pradesh and the present</div><a href="#s17-12"><b>17.12</b>Current affairs</a><div class="grp">Part 5 · Madhya Pradesh and the present</div><a href="#s17-13"><b>17.13</b>The card</a></nav><div class="bookbody"><div class="runhead"><span>The Constitution and How It Was Made</span><span>Chapter 17</span></div><div class="chapopen" data-chapter="17">
+<span class="chapno">Chapter 17</span>
+<h1>Emergency Provisions,<br>and the Chapter That Was Rewritten by Its Own Use</h1>
+<p class="dek">Part XVIII gives the Union three proclamations and the power to turn a federation into a
+union without amending a comma of the Constitution. It was debated in 1949 as the door to a
+totalitarian state, used in 1962, in 1971 and in 1975, and rewritten in 1978 by the government that
+had suffered it. This chapter is about the three proclamations, the clocks that now run on them, and
+the one that was used more than a hundred times.</p>
+<div class="settles"><b>What this chapter settles.</b> Ambedkar's design and the Assembly's objection;
+the grounds of Article 352 after 1978 and the Cabinet's written recommendation; the one month, the six
+month cycle and the disapproval route; what changes in the executive, the lists, the revenue and the
+life of the House; the difference between a right suspended under Article 358 and a remedy suspended
+under Article 359, with the exception for Articles 20 and 21; Article 356 and Article 365, the two
+month approval and the three year ceiling; the six propositions of Bommai; Article 360, never used;
+and Madhya Pradesh in December 1992.</div>
+</div>
+
+<h2 id="s17-0" data-num="17.0" data-nav="The design" data-group="Part 1 · The three"><span class="n">17.0</span>A chapter written for the worst case, and the fear it produced</h2>
+
+<p>Part XVIII, Articles 352 to 360, is the part of the Constitution that allows the Union to take over.
+It exists because the framers had watched a federation fail to hold together under stress, and because
+they believed that a country of that size could not afford a division of authority in the middle of a
+war. The Hindi term for a national emergency is
+<span class="hi">राष्ट्रीय आपातकाल</span> and for President's rule
+<span class="hi">राष्ट्रपति शासन</span>.</p>
+
+<p>Ambedkar's justification is the sentence every answer quotes. Other federations, he said, are placed
+in a tight mould of federalism and cannot change their form whatever the circumstance, while this
+Constitution can be both unitary and federal according to the requirements of time and circumstance.
+In normal times it works as a federation, and in an emergency it is designed to work as though it were
+a unitary state. The sentence is an accurate description of the text and, for that reason, the clearest
+statement of the objection to it.</p>
+
+<p>The objection was made in the Assembly in the strongest terms available. H. V. Kamath said the
+chapter was the foundation of a totalitarian state, K. T. Shah called it a chapter of reaction and
+retrogression, and T. T. Krishnamachari feared a constitutional dictatorship. H. N. Kunzru said the
+financial provisions were a threat to the financial autonomy of the states. Ambedkar's reply was that
+the powers were meant to remain a dead letter and that the President would take proper precautions
+before using them. The record of the next seventy five years is the record of how far that hope was
+met.</p>
+
+<h2 id="s17-1" data-num="17.1" data-nav="Three proclamations" data-group="Part 1 · The three"><span class="n">17.1</span>Three proclamations, and only one of them called an emergency</h2>
+
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 516" data-layout="tree" role="img" aria-label="A tree of the three emergencies: Article 352 for war, external aggression or armed rebellion, Article 356 for a failure of the constitutional machinery in a state, and Article 360 for a threat to financial stability, which has never been used."><defs><marker id="ar-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="516" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Three proclamations, three different clocks</text><rect x="44.0" y="82.0" width="206.0" height="62.0" rx="8" fill="#ececf7" stroke="#3b3b98" stroke-width="1.4"/>
+<text x="58.0" y="107.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Part XVIII, Articles</text>
+<text x="58.0" y="124.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">352 to 360</text>
+<line x1="250.0" y1="109.0" x2="284.0" y2="109.0" stroke="#3b3b98" stroke-width="1.5"/>
+<line x1="284.0" y1="109.0" x2="284.0" y2="334.0" stroke="#3b3b98" stroke-width="1.5"/>
+<line x1="284.0" y1="110.0" x2="310.0" y2="110.0" stroke="#a51d2d" stroke-width="1.4" marker-end="url(#ar-1)"/>
+<rect x="310.0" y="88.0" width="288.0" height="50.0" rx="7" fill="#fbeaec" stroke="#a51d2d" stroke-width="1.1"/>
+<text x="324.0" y="112.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Article 352</text>
+<line x1="600.0" y1="112.0" x2="632.0" y2="132.0" stroke="#d9d0bd" stroke-width="1.1" marker-end="url(#ar-1)"/>
+<circle cx="636" cy="132" r="3" fill="#a51d2d"/>
+<text x="648.0" y="136.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">war, external aggression or armed rebellion</text>
+<line x1="600.0" y1="112.0" x2="632.0" y2="158.0" stroke="#d9d0bd" stroke-width="1.1" marker-end="url(#ar-1)"/>
+<circle cx="636" cy="158" r="3" fill="#a51d2d"/>
+<text x="648.0" y="162.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">the whole country or a part, and no time limit</text>
+<line x1="284.0" y1="208.0" x2="310.0" y2="208.0" stroke="#c2410c" stroke-width="1.4" marker-end="url(#ar-1)"/>
+<rect x="310.0" y="186.0" width="288.0" height="50.0" rx="7" fill="#fdf0e6" stroke="#c2410c" stroke-width="1.1"/>
+<text x="324.0" y="210.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Article 356</text>
+<line x1="600.0" y1="210.0" x2="632.0" y2="230.0" stroke="#d9d0bd" stroke-width="1.1" marker-end="url(#ar-1)"/>
+<circle cx="636" cy="230" r="3" fill="#c2410c"/>
+<text x="648.0" y="234.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">the government of a state cannot be carried on</text>
+<line x1="600.0" y1="210.0" x2="632.0" y2="256.0" stroke="#d9d0bd" stroke-width="1.1" marker-end="url(#ar-1)"/>
+<circle cx="636" cy="256" r="3" fill="#c2410c"/>
+<text x="648.0" y="260.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">a state, and three years at the most</text>
+<line x1="284.0" y1="306.0" x2="310.0" y2="306.0" stroke="#14684f" stroke-width="1.4" marker-end="url(#ar-1)"/>
+<rect x="310.0" y="284.0" width="288.0" height="50.0" rx="7" fill="#e6f2ec" stroke="#14684f" stroke-width="1.1"/>
+<text x="324.0" y="308.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Article 360</text>
+<line x1="600.0" y1="308.0" x2="632.0" y2="328.0" stroke="#d9d0bd" stroke-width="1.1" marker-end="url(#ar-1)"/>
+<circle cx="636" cy="328" r="3" fill="#14684f"/>
+<text x="648.0" y="332.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">a threat to the financial stability or credit of India</text>
+<line x1="600.0" y1="308.0" x2="632.0" y2="354.0" stroke="#d9d0bd" stroke-width="1.1" marker-end="url(#ar-1)"/>
+<circle cx="636" cy="354" r="3" fill="#14684f"/>
+<text x="648.0" y="358.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">never used in seventy five years</text>
+<rect x="28" y="396" width="924" height="84" rx="7" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1"/>
+<rect x="28" y="396" width="4" height="84" fill="#8a6d1f"/>
+<text x="46.0" y="416.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT THIS SHOWS</text>
+<text x="46.0" y="438.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Only the first is called an emergency by the Constitution. The second is a proclamation about a state, and the third</text>
+<text x="46.0" y="456.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">is a proclamation about money. The three differ in their grounds, in the majority needed to approve them, in their</text>
+<text x="46.0" y="474.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">maximum duration, and in their effect on fundamental rights, which is the whole of the examination on this chapter.</text></svg><figcaption><span class="fignum">Figure 1.1</span><b>Three proclamations</b>. The three emergencies of Part XVIII, with the ground and the outer limit of each.</figcaption></figure>
+
+<p>Article <b>352</b> allows a proclamation of emergency where the security of India or of any part of
+it is threatened by war, external aggression or armed rebellion. It may be issued before the event, on
+an apprehension of imminent danger, and since 1975 a President may issue several proclamations on
+different grounds even while one is in operation. When the ground is war or external aggression it is
+called an external emergency, and when it is armed rebellion an internal emergency. A proclamation may
+cover the whole country or a part of it, a power the 42nd Amendment added.</p>
+
+<p>Article <b>356</b> allows a proclamation where the government of a state cannot be carried on in
+accordance with the provisions of the Constitution, a situation the Constitution does not call an
+emergency at all, though everyone else does. Article <b>360</b> allows a proclamation where the
+financial stability or credit of India or a part of it is threatened, and it has never been used.</p>
+
+<h2 id="s17-2" data-num="17.2" data-nav="Article 352" data-group="Part 2 · The national emergency"><span class="n">17.2</span>The grounds, the Cabinet, and the word that was removed</h2>
+
+<p>The original text allowed a proclamation on <b>internal disturbance</b>, which was vague enough to
+cover a political movement, and it was on that ground that the emergency of 1975 was proclaimed. The
+<b>44th Amendment</b> of 1978 substituted <b>armed rebellion</b>, which is a fact capable of being
+shown, and it is no longer possible to proclaim a national emergency on internal disturbance. The same
+amendment required that the President act only on a <b>written recommendation of the Cabinet</b>. In
+1975 the Prime Minister had advised the President without consulting the Cabinet, which learned of the
+proclamation after it had been made, and the amendment exists to make that impossible.</p>
+
+<p>Judicial review of the proclamation has had its own history. The 38th Amendment of 1975 made the
+President's satisfaction final and not questionable in any court, and the 44th Amendment deleted that
+clause. In <i>Minerva Mills</i> (1980) the Supreme Court held that a proclamation may be challenged on
+the ground of mala fides, or that it rests on wholly extraneous and irrelevant facts, or that it is
+absurd or perverse. The bar was removed and a standard was put in its place.</p>
+
+<h2 id="s17-3" data-num="17.3" data-nav="The clock" data-group="Part 2 · The national emergency"><span class="n">17.3</span>One month, six months at a time, and a way out</h2>
+
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 304" data-layout="flow" role="img" aria-label="A five step flow for a national emergency: the proclamation, approval by both Houses within one month by special majority, continuance for six months at a time, no outer limit, and revocation if the Lok Sabha disapproves."><defs><marker id="ar-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="304" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The clock on Article 352</text><rect x="60.0" y="88.0" width="151.2" height="62.0" rx="8" fill="#fbeaec" stroke="#a51d2d" stroke-width="1.2"/>
+<text x="72.0" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Proclamation by</text>
+<text x="72.0" y="130.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">the President</text>
+<line x1="211.2" y1="119.0" x2="233.2" y2="119.0" stroke="#6b6558" stroke-width="1.5" marker-end="url(#ar-2)"/>
+<rect x="237.2" y="88.0" width="151.2" height="62.0" rx="8" fill="#fdf0e6" stroke="#c2410c" stroke-width="1.2"/>
+<text x="249.2" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">One month, special</text>
+<text x="249.2" y="130.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">majority</text>
+<line x1="388.4" y1="119.0" x2="410.4" y2="119.0" stroke="#6b6558" stroke-width="1.5" marker-end="url(#ar-2)"/>
+<rect x="414.4" y="88.0" width="151.2" height="62.0" rx="8" fill="#e6f2ec" stroke="#14684f" stroke-width="1.2"/>
+<text x="426.4" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Six months at a</text>
+<text x="426.4" y="130.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">time</text>
+<line x1="565.6" y1="119.0" x2="587.6" y2="119.0" stroke="#6b6558" stroke-width="1.5" marker-end="url(#ar-2)"/>
+<rect x="591.6" y="88.0" width="151.2" height="62.0" rx="8" fill="#ececf7" stroke="#3b3b98" stroke-width="1.2"/>
+<text x="603.6" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">No outer limit</text>
+<line x1="742.8" y1="119.0" x2="764.8" y2="119.0" stroke="#6b6558" stroke-width="1.5" marker-end="url(#ar-2)"/>
+<rect x="768.8" y="88.0" width="151.2" height="62.0" rx="8" fill="#f7f0dc" stroke="#8a6d1f" stroke-width="1.2"/>
+<text x="780.8" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Disapproval by the</text>
+<text x="780.8" y="130.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Lok Sabha</text>
+<rect x="28" y="184" width="924" height="84" rx="7" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1"/>
+<rect x="28" y="184" width="4" height="84" fill="#8a6d1f"/>
+<text x="46.0" y="204.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT THIS SHOWS</text>
+<text x="46.0" y="226.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The last step is the safeguard that the 44th Amendment added. One tenth of the members of the Lok Sabha may give</text>
+<text x="46.0" y="244.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">notice, the Speaker must convene a sitting within fourteen days, and a resolution of disapproval passed by a simple</text>
+<text x="46.0" y="262.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">majority obliges the President to revoke the proclamation.</text></svg><figcaption><span class="fignum">Figure 1.2</span><b>One month, then six months at a time</b>. The approval and continuance of a national emergency, and the way out of it.</figcaption></figure>
+
+<p>The proclamation must be approved by both Houses within <b>one month</b>, and the resolution must be
+passed by a <b>special majority</b>, which is a majority of the total membership of the House and a
+majority of not less than two thirds of the members present and voting. Before 1978 the period was two
+months, the majority was simple, and once approved the emergency could continue as long as the
+executive wished. After 1978 it continues for <b>six months</b> at a time and must be approved again
+every six months, for as long as Parliament agrees, so there is no outer limit but there is a
+parliamentary gate every half year.</p>
+
+<p>Where the Lok Sabha is dissolved at the moment of the proclamation, or is dissolved during the
+month without approving it, the proclamation survives until thirty days from the first sitting of the
+new House, provided the Rajya Sabha has approved it in the meantime. The same rule applies to a
+dissolution during the six month period where the continuation has not been approved.</p>
+
+<p>Revocation has two routes. The President may revoke at any time by a subsequent proclamation, which
+needs no parliamentary approval. And the <b>Lok Sabha</b> may pass a resolution of disapproval, which
+obliges the President to revoke. The disapproval resolution is deliberately easier than the approval:
+it needs only the Lok Sabha and only a simple majority. The 44th Amendment added that if one tenth of
+the members of the Lok Sabha give notice to the Speaker, or to the President when the House is not in
+session, a special sitting must be held within <b>fourteen days</b> to consider it.</p>
+
+<h2 id="s17-4" data-num="17.4" data-nav="What changes" data-group="Part 2 · The national emergency"><span class="n">17.4</span>What actually changes, and what does not</h2>
+
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 424" data-layout="delta" role="img" aria-label="Two panels compare the constitutional position in normal times and under a national emergency: the executive, the legislative list, the sharing of revenue and the life of the Assembly all change, and none of them is amended."><defs><marker id="ar-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="424" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The switch that turns a federation into a union</text><rect x="40.0" y="74.0" width="360.0" height="220.0" rx="8" fill="white" stroke="#8a6d1f" stroke-width="1.3"/>
+<text x="56.0" y="98.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">In normal times</text>
+<circle cx="62" cy="120" r="4" fill="#8a6d1f"/>
+<text x="76.0" y="124.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">the states have their own executive</text>
+<circle cx="62" cy="160" r="4" fill="#8a6d1f"/>
+<text x="76.0" y="164.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">the State List belongs to the states</text>
+<circle cx="62" cy="200" r="4" fill="#8a6d1f"/>
+<text x="76.0" y="204.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">the states receive their share of revenue</text>
+<circle cx="62" cy="240" r="4" fill="#8a6d1f"/>
+<text x="76.0" y="244.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">the Assembly lives its five years</text>
+<rect x="580.0" y="74.0" width="360.0" height="220.0" rx="8" fill="white" stroke="#14684f" stroke-width="1.3"/>
+<text x="596.0" y="98.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#14684f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Under Article 352</text>
+<circle cx="602.0" cy="120" r="4" fill="#a51d2d"/>
+<text x="616.0" y="124.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">the Union may direct a state on any matter</text>
+<circle cx="602.0" cy="160" r="4" fill="#a51d2d"/>
+<text x="616.0" y="164.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Parliament may legislate on the State List</text>
+<circle cx="602.0" cy="200" r="4" fill="#a51d2d"/>
+<text x="616.0" y="204.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">the President may alter the sharing of revenue</text>
+<circle cx="602.0" cy="240" r="4" fill="#a51d2d"/>
+<text x="616.0" y="244.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">the House may be extended a year at a time</text>
+<text x="490.0" y="131.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#c2410c" text-anchor="middle" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif"></text>
+<text x="490.0" y="113.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#c2410c" text-anchor="middle" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Article 352</text>
+<line x1="406.0" y1="161.0" x2="574.0" y2="161.0" stroke="#6b6558" stroke-width="1.6" marker-end="url(#ar-3)"/>
+<rect x="28" y="304" width="924" height="84" rx="7" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1"/>
+<rect x="28" y="304" width="4" height="84" fill="#8a6d1f"/>
+<text x="46.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT THIS SHOWS</text>
+<text x="46.0" y="346.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Ambedkar said in the Assembly that other federations are placed in a tight mould and cannot change their form, while</text>
+<text x="46.0" y="364.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">this Constitution can be federal or unitary according to the time and the circumstance. That sentence is the design of</text>
+<text x="46.0" y="382.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Part XVIII, and the cost of the design is the whole of the criticism that follows in this chapter.</text></svg><figcaption><span class="fignum">Figure 1.3</span><b>Federal in peace, unitary in emergency</b>. What changes in the working of the Constitution when Article 352 is proclaimed.</figcaption></figure>
+
+<p>In the <b>executive</b>, the Union may give directions to a state on any matter, where in normal
+times it may do so only on specified matters, and the state governments are thereby brought under the
+control of the Union without being suspended. In the <b>legislature</b>, Parliament may make laws on
+any subject in the State List, the state legislature is not suspended but its power becomes subject to
+Parliament's, and a law so made lapses <b>six months</b> after the emergency ends. The President may
+also issue ordinances on state subjects when Parliament is not in session. The 42nd Amendment extended
+these two consequences to states where the emergency is not in operation, which means a proclamation in
+one part of the country can alter the position in all of it.</p>
+
+<p>In <b>finance</b>, the President may modify the constitutional distribution of revenues between the
+Union and the states, reducing or cancelling transfers, and the modification continues to the end of
+the financial year in which the emergency ceases. Every such order must be laid before both Houses. In
+the <b>life of the House</b>, Parliament may extend the term of the Lok Sabha, and of a state Assembly,
+by one year at a time for as long as the emergency lasts, but never beyond six months after it ends.
+The Fifth Lok Sabha, elected in 1971, was extended twice by one year each time, which is the only
+occasion on which that power has been used.</p>
+
+<p>What does not change is as important. The state governments are not dismissed, the state
+legislatures are not dissolved, the High Courts are untouched, and the Constitution is not amended. The
+emergency is a switch inside the existing text, not a replacement of it, and that is exactly what
+Ambedkar meant by a Constitution that can be unitary when it needs to be.</p>
+
+<h2 id="s17-5" data-num="17.5" data-nav="Rights" data-group="Part 2 · The national emergency"><span class="n">17.5</span>The right and the remedy: Articles 358 and 359</h2>
+
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 658" data-layout="stack" role="img" aria-label="Five bands set out the effect of an emergency on fundamental rights: Article 358 on the freedoms of Article 19, the protection limited to emergency laws, Article 359 on the enforcement of other rights, the bar on touching Articles 20 and 21, and the survival of past acts."><defs><marker id="ar-4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="658" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Two articles and one exception</text><rect x="44.0" y="88.0" width="300.0" height="80.5" rx="6" fill="#fbeaec" stroke="#a51d2d" stroke-width="1.2"/>
+<text x="58.0" y="108.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#a51d2d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Article 358</text>
+<text x="58.0" y="125.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">the six freedoms of Article 19 fall</text>
+<text x="58.0" y="140.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">silent, but only for a war or an external</text>
+<text x="58.0" y="156.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">aggression since 1978</text>
+<rect x="44.0" y="192.5" width="362.0" height="65.0" rx="6" fill="#fdf0e6" stroke="#c2410c" stroke-width="1.2"/>
+<text x="58.0" y="212.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#c2410c" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">What is protected</text>
+<text x="58.0" y="229.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">only a law related to the emergency, and executive</text>
+<text x="58.0" y="245.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">action under that law</text>
+<line x1="194.0" y1="172.5" x2="194.0" y2="192.5" stroke="#d9d0bd" stroke-width="1.2" marker-end="url(#ar-4)"/>
+<rect x="44.0" y="281.5" width="424.0" height="65.0" rx="6" fill="#ececf7" stroke="#3b3b98" stroke-width="1.2"/>
+<text x="58.0" y="301.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#3b3b98" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Article 359</text>
+<text x="58.0" y="318.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">the enforcement of other rights may be suspended by</text>
+<text x="58.0" y="334.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">presidential order, not the rights themselves</text>
+<line x1="225.0" y1="261.5" x2="225.0" y2="281.5" stroke="#d9d0bd" stroke-width="1.2" marker-end="url(#ar-4)"/>
+<rect x="44.0" y="370.5" width="486.0" height="49.5" rx="6" fill="#e6f2ec" stroke="#14684f" stroke-width="1.2"/>
+<text x="58.0" y="390.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#14684f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">What cannot be touched</text>
+<text x="58.0" y="407.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Articles 20 and 21, since the 44th Amendment</text>
+<line x1="256.0" y1="350.5" x2="256.0" y2="370.5" stroke="#d9d0bd" stroke-width="1.2" marker-end="url(#ar-4)"/>
+<rect x="44.0" y="444.0" width="548.0" height="49.5" rx="6" fill="#f7f0dc" stroke="#8a6d1f" stroke-width="1.2"/>
+<text x="58.0" y="464.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">What survives</text>
+<text x="58.0" y="481.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">no remedy for what was done while the order was in force</text>
+<line x1="287.0" y1="424.0" x2="287.0" y2="444.0" stroke="#d9d0bd" stroke-width="1.2" marker-end="url(#ar-4)"/>
+<rect x="28" y="520" width="924" height="102" rx="7" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1"/>
+<rect x="28" y="520" width="4" height="102" fill="#8a6d1f"/>
+<text x="46.0" y="539.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT THIS SHOWS</text>
+<text x="46.0" y="561.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The difference between the two articles is the difference between the right and the remedy. Article 358 suspends the</text>
+<text x="46.0" y="579.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">rights themselves and needs no order. Article 359 suspends only the right to move a court, and needs a presidential</text>
+<text x="46.0" y="597.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">order that specifies the rights. A right that cannot be enforced is, for the person detained, the same as a right that</text>
+<text x="46.0" y="615.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">does not exist, which is what the 44th Amendment was repairing when it protected Articles 20 and 21.</text></svg><figcaption><span class="fignum">Figure 1.4</span><b>The right and the remedy</b>. How Articles 358 and 359 work after the 44th Amendment.</figcaption></figure>
+
+<p><b>Article 358</b> suspends the six freedoms of Article 19 automatically, without any order, once a
+proclamation on the ground of war or external aggression is in force. The state may then make any law
+or take any action which those freedoms would otherwise forbid, and no challenge lies on that ground.
+When the emergency ends, Article 19 revives and a law inconsistent with it ceases to the extent of the
+inconsistency, but no remedy lies for what was done while the emergency was in force. The 44th
+Amendment confined the article in two ways: it operates only for a war or external aggression and not
+for armed rebellion, and it protects only a law related to the emergency and action taken under that
+law, not every law passed during the period.</p>
+
+<p><b>Article 359</b> is a different instrument. It does not suspend a right. It allows the President,
+by order, to suspend the <b>right to move any court</b> for the enforcement of such fundamental rights
+as the order specifies, for the period of the emergency or a shorter period, for the whole country or
+part of it. The rights remain in the text and the remedy disappears, which for a detained person is
+the same thing. The order must be laid before each House. The 44th Amendment made the crucial change:
+the right to move a court for the enforcement of <b>Articles 20 and 21</b> can never be suspended, so
+the protection against conviction under a retrospective law and the protection of life and personal
+liberty survive every proclamation. In <i>ADM Jabalpur</i> (1976) a majority had held otherwise, and
+the 44th Amendment and the later overruling of that case are the Constitution's correction of it.</p>
+
+<h2 id="s17-6" data-num="17.6" data-nav="Article 356" data-group="Part 3 · President's rule"><span class="n">17.6</span>Article 356, Article 365, and the three year ceiling</h2>
+
+<p>Article 355 imposes a duty on the Union to protect every state against external aggression and
+internal disturbance and to ensure that the government of every state is carried on in accordance with
+the Constitution. Article 356 is the power by which that duty is discharged when the government of a
+state cannot be carried on. The President may act on a report from the Governor <b>or otherwise</b>,
+which means a Governor's report is not a precondition. Article 365 adds a second route: where a state
+fails to comply with a direction from the Union, the President may hold that the constitutional
+machinery has failed.</p>
+
+<p>The approval period is <b>two months</b> and the majority is <b>simple</b>, not special, in either
+House. Once approved, President's rule continues for six months and may be extended for a maximum of
+<b>three years</b>, with approval every six months. Beyond <b>one year</b>, the 44th Amendment requires
+two conditions: a national emergency must be in operation in the whole of India or in the whole or part
+of the state, and the Election Commission must certify that the Assembly election cannot be held
+because of difficulties. The proclamation may be revoked by the President at any time, and there is no
+parliamentary route to disapproval, which is one of the asymmetries between this article and Article
+352.</p>
+
+<div class="gridwrap"><table class="grid">
+<caption>Article 352 against Article 356</caption>
+<thead><tr><th>Point</th><th>National emergency</th><th>President's rule</th></tr></thead>
+<tbody>
+<tr><td>Ground</td><td>War, external aggression, armed rebellion</td><td>Constitutional machinery has failed, or a direction is disobeyed</td></tr>
+<tr><td>Extent</td><td>Whole country or a part</td><td>One state</td></tr>
+<tr><td>Approval</td><td>One month, special majority</td><td>Two months, simple majority</td></tr>
+<tr><td>Duration</td><td>Six months at a time, no outer limit</td><td>Six months at a time, three years at most</td></tr>
+<tr><td>State government</td><td>Continues, under direction</td><td>Dismissed</td></tr>
+<tr><td>State legislature</td><td>Continues, subject to Parliament</td><td>Suspended or dissolved</td></tr>
+<tr><td>Fundamental rights</td><td>Affected under Articles 358 and 359</td><td>Not affected</td></tr>
+<tr><td>High Court</td><td>Untouched</td><td>Untouched, and cannot be suspended</td></tr>
+<tr><td>Revocation by the House</td><td>Lok Sabha may disapprove</td><td>No such route</td></tr>
+</tbody></table></div>
+<p class="panhint">Drag the table sideways to see every column.</p>
+
+<p>The consequences are that the President may take over the functions of the state government, declare
+that the powers of the state legislature shall be exercised by Parliament, and take other necessary
+steps including suspending provisions relating to any body or authority in the state. In practice the
+Council of Ministers is dismissed, the Governor carries on the administration with the Chief Secretary
+or with advisers, and Parliament passes the state's bills and budget. Parliament may delegate the
+power to legislate for the state to the President, and laws so made are called President's Acts and
+continue in force beyond the proclamation until the state legislature repeals or alters them. The one
+thing the President cannot do is assume the powers of the High Court or suspend the provisions relating
+to it.</p>
+
+<h2 id="s17-7" data-num="17.7" data-nav="Bommai" data-group="Part 3 · President's rule"><span class="n">17.7</span>Bommai, and the six propositions that now bind the Centre</h2>
+
+<p>Article 356 has been used more than a hundred and twenty five times since 1950, first in Punjab in
+1951, and its history includes the dismissal of nine state governments in 1977 and nine more in 1980,
+in both cases shortly after a change of government at the Centre. In 1992 it was imposed in three
+states ruled by the Bharatiya Janata Party, including Madhya Pradesh, on the ground that they were not
+implementing a ban on a religious organisation, and the validity of those proclamations came before the
+Supreme Court in <i>S. R. Bommai</i> (1994).<sup>‡</sup></p>
+
+<p>The Court upheld those three proclamations, holding that <b>secularism is a basic feature</b> of the
+Constitution and that a state government which acts against it may be dismissed. It did not uphold the
+proclamations in Nagaland in 1988, Karnataka in 1989 and Meghalaya in 1991. In doing so it laid down
+six propositions that govern the article now. The proclamation is subject to judicial review. The
+President's satisfaction must rest on relevant material, and the action can be struck down if it is
+based on extraneous grounds, mala fides or perversity. The burden lies on the Centre to show that
+relevant material existed. The Court will not judge the correctness or adequacy of the material, only
+its relevance. If the proclamation is held invalid, the Court may restore the dismissed government and
+revive the Assembly. And the Assembly must not be dissolved until Parliament has approved the
+proclamation; until then it may only be suspended, and if approval fails it revives.</p>
+
+<p>The last proposition is the practical one. It means the sequence has to be: proclamation, suspension
+of the Assembly, parliamentary approval, and only then dissolution. A government that dissolves first
+has already acted beyond the article. The Sarkaria Commission had recommended that Article 356 be used
+sparingly, as a last resort, and that the Bommai guidelines be written into the Constitution, and
+neither recommendation has been carried out.</p>
+
+<h2 id="s17-8" data-num="17.8" data-nav="Article 360" data-group="Part 3 · President's rule"><span class="n">17.8</span>The financial emergency that has never been declared</h2>
+
+<p>Article 360 allows a proclamation where the financial stability or credit of India or of any part of
+its territory is threatened. It must be approved by both Houses within two months by a simple majority,
+and once approved it continues <b>indefinitely</b> until revoked, with no maximum and no requirement of
+repeated approval. Its effects are that the Union may direct a state to observe canons of financial
+propriety, may require the reduction of salaries and allowances of state officials, and may require all
+money bills and financial bills passed by a state legislature to be reserved for the President. The
+President may also direct the reduction of salaries and allowances of Union officials and of the judges
+of the Supreme Court and the High Courts, which is the only provision in the Constitution that allows
+a judge's salary to be reduced, and it is the reason Article 360 is taught with the safeguards of
+judicial independence rather than with the other emergencies.</p>
+
+<p>It has never been used, although the crisis of 1991 came close enough that the question was
+discussed. Ambedkar said the article followed the pattern of the American National Recovery Act of
+1933, which had given the American President comparable powers in the Depression. The examination
+point is the contrast: the emergency with the widest effect on the states has the weakest parliamentary
+control, because it needs only a simple majority once and never again.</p>
+
+<h2 id="s17-9" data-num="17.9" data-nav="The record" data-group="Part 4 · The record"><span class="n">17.9</span>Three emergencies, one amendment, and a hundred and twenty five proclamations</h2>
+
+<p>A national emergency has been proclaimed three times: in <b>1962</b> during the China war, in
+<b>1971</b> during the war with Pakistan, and in <b>1975</b> on the ground of internal disturbance. The
+first two are the use the chapter was written for. The third is the use the chapter was rewritten
+because of. A financial emergency has never been proclaimed. Article 356 has been used more than a
+hundred and twenty five times, and the record of its use is the reason the article is the most
+criticised in the Constitution.</p>
+
+<p>The 44th Amendment of 1978 is the single most important change to Part XVIII, and its elements are
+worth listing together because they are examined as a set: armed rebellion replaced internal
+disturbance; the Cabinet's written recommendation became necessary; the approval period fell from two
+months to one; the majority became special; continuance became a six month cycle; the Lok Sabha got a
+route to disapproval; Articles 20 and 21 were protected from Article 359; the immunity of the
+proclamation from judicial review was removed; and the two conditions for extending President's rule
+beyond a year were added. No other amendment in the Constitution has taken that much power back from
+the Union in one Act.</p>
+
+<h2 id="s17-10" data-num="17.10" data-nav="Nineteen months" data-group="Part 4 · The record"><span class="n">17.10</span>Nineteen months, and the repair</h2>
+
+<figure class="fig"><svg data-kind="plate" data-story="1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 398" data-layout="story" role="img" aria-label="Four beats from the proclamation of 25 June 1975 through the censorship and the postponed election to the defeat of 1977 and the 44th Amendment of 1978."><defs><marker id="ar-5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="398" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">How the emergency of 1975 was closed</text><g style="--step:0">
+<text x="28.0" y="62.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6b6558" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">STEP BY STEP</text>
+</g>
+<g style="--step:1">
+<rect x="60.0" y="88.0" width="201.5" height="112.0" rx="9" fill="#fbeaec" stroke="#a51d2d" stroke-width="1.3"/>
+<circle cx="82.0" cy="110.0" r="11" fill="#a51d2d"/>
+<text x="82.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="white" text-anchor="middle" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1</text>
+<text x="106.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">25 Jun 1975</text>
+<text x="78.0" y="144.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">An internal disturbance is</text>
+<text x="78.0" y="159.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">proclaimed, without the</text>
+<text x="78.0" y="174.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Cabinet</text>
+</g>
+<line x1="263.5" y1="144.0" x2="275.5" y2="144.0" stroke="#6b6558" stroke-width="1.3" marker-end="url(#ar-5)"/>
+<g style="--step:2">
+<rect x="279.5" y="88.0" width="201.5" height="112.0" rx="9" fill="#fdf0e6" stroke="#c2410c" stroke-width="1.3"/>
+<circle cx="301.5" cy="110.0" r="11" fill="#c2410c"/>
+<text x="301.5" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="white" text-anchor="middle" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">2</text>
+<text x="325.5" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1975 to 1977</text>
+<text x="297.5" y="144.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The press is censored and</text>
+<text x="297.5" y="159.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">the election is postponed</text>
+</g>
+<line x1="483.0" y1="144.0" x2="495.0" y2="144.0" stroke="#6b6558" stroke-width="1.3" marker-end="url(#ar-5)"/>
+<g style="--step:3">
+<rect x="499.0" y="88.0" width="201.5" height="112.0" rx="9" fill="#ececf7" stroke="#3b3b98" stroke-width="1.3"/>
+<circle cx="521.0" cy="110.0" r="11" fill="#3b3b98"/>
+<text x="521.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="white" text-anchor="middle" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">3</text>
+<text x="545.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Mar 1977</text>
+<text x="517.0" y="144.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The election is held and</text>
+<text x="517.0" y="159.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">the government is defeated</text>
+</g>
+<line x1="702.5" y1="144.0" x2="714.5" y2="144.0" stroke="#6b6558" stroke-width="1.3" marker-end="url(#ar-5)"/>
+<g style="--step:4">
+<rect x="718.5" y="88.0" width="201.5" height="112.0" rx="9" fill="#e6f2ec" stroke="#14684f" stroke-width="1.3"/>
+<circle cx="740.5" cy="110.0" r="11" fill="#14684f"/>
+<text x="740.5" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="white" text-anchor="middle" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">4</text>
+<text x="764.5" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1978</text>
+<text x="736.5" y="144.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The 44th Amendment repairs</text>
+<text x="736.5" y="159.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">the clauses that allowed</text>
+<text x="736.5" y="174.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">it</text>
+</g>
+<rect x="28" y="242" width="924" height="120" rx="7" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1"/>
+<rect x="28" y="242" width="4" height="120" fill="#8a6d1f"/>
+<text x="46.0" y="262.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT THIS SHOWS</text>
+<text x="46.0" y="284.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Why it happened: the Constitution of 1950 allowed a proclamation on the vague ground of internal disturbance, on the</text>
+<text x="46.0" y="302.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">advice of the Prime Minister alone, approved by a simple majority, with no limit and no route to disapproval. What</text>
+<text x="46.0" y="320.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">followed: an election that removed the government, and an amendment that substituted armed rebellion for internal</text>
+<text x="46.0" y="338.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">disturbance, required the Cabinet in writing, raised the majority, fixed a six month cycle and gave the Lok Sabha a</text>
+<text x="46.0" y="356.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">way to disapprove. What remains is a chapter that was rewritten by the experience of nineteen months.</text></svg><figcaption><span class="fignum">Figure 1.5</span><b>Nineteen months, and the repair</b>. The emergency of 1975 and the amendment that followed it.</figcaption></figure>
+
+<p>The emergency of 1975 is the event that the chapter has to be understood through, because every
+safeguard in it now exists as an answer to something that happened then. The proclamation of 25 June
+1975 was made on the advice of the Prime Minister without a Cabinet decision. The press was censored,
+opposition leaders were detained, the election was postponed, and the Lok Sabha's term was extended.
+The election of March 1977 removed the government that had proclaimed it, and the government that
+followed wrote the 44th Amendment. The sequence is the clearest example in Indian constitutional
+history of a provision being corrected by the experience of using it.</p>
+
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 476" data-layout="timeline" role="img" aria-label="A timeline of the emergency provisions: the proclamations of 1962, 1971 and 1975, the 44th Amendment of 1978, and the President rule in Jammu and Kashmir from 2018 to 2019."><defs><marker id="ar-6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="476" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Five dates, and only three emergencies</text><line x1="172.0" y1="68.0" x2="172.0" y2="330.0" stroke="#d9d0bd" stroke-width="1.6" marker-end="url(#ar-6)"/>
+<text x="58.0" y="92.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#c2410c" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1962</text>
+<circle cx="172" cy="86" r="7" fill="#c2410c" stroke="#fbf7ef" stroke-width="2"/>
+<text x="198.0" y="92.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">A national emergency is proclaimed during the China war</text>
+<text x="58.0" y="150.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#3b3b98" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1971</text>
+<circle cx="172" cy="144" r="7" fill="#3b3b98" stroke="#fbf7ef" stroke-width="2"/>
+<text x="198.0" y="150.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">A second is proclaimed during the war with Pakistan</text>
+<text x="58.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#a51d2d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1975</text>
+<circle cx="172" cy="202" r="7" fill="#a51d2d" stroke="#fbf7ef" stroke-width="2"/>
+<text x="198.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">A third is proclaimed on internal disturbance</text>
+<text x="58.0" y="266.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#14684f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1978</text>
+<circle cx="172" cy="260" r="7" fill="#14684f" stroke="#fbf7ef" stroke-width="2"/>
+<text x="198.0" y="266.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The 44th Amendment rewrites the chapter</text>
+<text x="58.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">2018</text>
+<circle cx="172" cy="318" r="7" fill="#8a6d1f" stroke="#fbf7ef" stroke-width="2"/>
+<text x="198.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">President rule begins in Jammu and Kashmir, and lasts to 2019</text>
+<rect x="28" y="356" width="924" height="84" rx="7" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1"/>
+<rect x="28" y="356" width="4" height="84" fill="#8a6d1f"/>
+<text x="46.0" y="376.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT THIS SHOWS</text>
+<text x="46.0" y="398.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">A national emergency has been proclaimed three times and a financial emergency never. The chapter that was written to</text>
+<text x="46.0" y="416.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">be used has been used least, and the provision that was meant to remain a dead letter, Article 356, has been used more</text>
+<text x="46.0" y="434.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">than a hundred times.</text></svg><figcaption><span class="fignum">Figure 1.6</span><b>Three emergencies, and one article used too often</b>. The national emergencies, the amendment and the longest recent use of Article 356.</figcaption></figure>
+
+<h2 id="s17-11" data-num="17.11" data-nav="Madhya Pradesh" data-group="Part 5 · Madhya Pradesh and the present"><span class="n">17.11</span>Madhya Pradesh, December 1992</h2>
+
+<figure class="fig"><svg data-kind="plate" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 406" data-layout="cascade" role="img" aria-label="Four stages of the 1992 President rule in Madhya Pradesh: the demolition on 6 December, the proclamation on 16 December, the election of November 1993 and the judgment of 11 March 1994 that upheld the dismissal."><defs><marker id="ar-7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="406" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Madhya Pradesh, December 1992</text><rect x="26.0" y="96.0" width="218.5" height="154.5" rx="8" fill="#fbeaec" stroke="#a51d2d" stroke-width="1.3"/>
+<text x="38.0" y="120.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#a51d2d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">6 Dec 1992</text>
+<text x="38.0" y="142.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The mosque is demolished</text>
+<text x="38.0" y="192.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">the state government is held</text>
+<text x="38.0" y="207.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">responsible</text>
+<line x1="247.5" y1="173.2" x2="259.5" y2="173.2" stroke="#a51d2d" stroke-width="1.8" marker-end="url(#ar-7)"/>
+<rect x="262.5" y="96.0" width="218.5" height="154.5" rx="8" fill="#fdf0e6" stroke="#c2410c" stroke-width="1.3"/>
+<text x="274.5" y="120.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#c2410c" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">16 Dec 1992</text>
+<text x="274.5" y="142.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">President rule</text>
+<text x="274.5" y="192.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">the Assembly is suspended and</text>
+<text x="274.5" y="207.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">the state is run from Delhi</text>
+<line x1="484.0" y1="173.2" x2="496.0" y2="173.2" stroke="#a51d2d" stroke-width="1.8" marker-end="url(#ar-7)"/>
+<rect x="499.0" y="96.0" width="218.5" height="154.5" rx="8" fill="#ececf7" stroke="#3b3b98" stroke-width="1.3"/>
+<text x="511.0" y="120.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#3b3b98" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Nov 1993</text>
+<text x="511.0" y="142.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The election</text>
+<text x="511.0" y="192.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">the state votes while the</text>
+<text x="511.0" y="207.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">proclamation is still in force</text>
+<line x1="720.5" y1="173.2" x2="732.5" y2="173.2" stroke="#a51d2d" stroke-width="1.8" marker-end="url(#ar-7)"/>
+<rect x="735.5" y="96.0" width="218.5" height="154.5" rx="8" fill="#e6f2ec" stroke="#14684f" stroke-width="1.3"/>
+<text x="747.5" y="120.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#14684f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">11 Mar 1994</text>
+<text x="747.5" y="142.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Bommai</text>
+<text x="747.5" y="192.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">the Court upholds the</text>
+<text x="747.5" y="207.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">dismissal on the ground of</text>
+<text x="747.5" y="223.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">secularism</text>
+<rect x="28" y="268" width="924" height="102" rx="7" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1"/>
+<rect x="28" y="268" width="4" height="102" fill="#8a6d1f"/>
+<text x="46.0" y="288.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT THIS SHOWS</text>
+<text x="46.0" y="310.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The state is one of the three on which the Bommai holding was made. The Court held that secularism is a basic feature,</text>
+<text x="46.0" y="328.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">that a state government which acts against it may be dismissed, and that the proclamation is nevertheless subject to</text>
+<text x="46.0" y="346.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">review on the material before the President. Both halves of that holding are used in every later case, by whichever</text>
+<text x="46.0" y="364.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">side finds them convenient.</text></svg><figcaption><span class="fignum">Figure 1.7</span><b>The state that made the case</b>. The 1992 proclamation in Madhya Pradesh and the judgment that upheld it.</figcaption></figure>
+
+<div class="box mp"><span class="tag">Madhya Pradesh</span>
+<p><b>MP 1 · The proclamation.</b> The state government was dismissed and President's rule imposed on
+<b>16 December 1992</b>, ten days after the demolition at Ayodhya, along with the governments of
+Himachal Pradesh and Rajasthan. The Assembly was suspended and then dissolved, and the state was
+administered through the Governor until the election of November 1993.<sup>‡</sup></p>
+<p><b>MP 2 · The judgment.</b> In <i>S. R. Bommai</i> the Supreme Court upheld the three proclamations
+on the ground that secularism is a basic feature of the Constitution, and it laid down the six
+propositions set out in 17.7. The state is therefore one of the cases on which the modern law of
+Article 356 rests.<sup>‡</sup></p>
+<p><b>MP 3 · The rule after Bommai.</b> Every later proclamation has had to satisfy the Court's
+requirements: relevant material, the Assembly suspended and not dissolved before approval, and a
+reviewable record. The proclamations of the years after 1994 have been fewer and shorter, and the ones
+that were challenged were usually set aside on the material.</p>
+<p><b>MP 4 · The crisis of 2020, and the article not used.</b> When the state government lost its
+majority in March 2020, the Union did not proclaim President's rule. The Governor ordered a floor test,
+the Supreme Court fixed its timetable, and the government changed by resignation and swearing in. The
+episode is the standing illustration of the alternative to Article 356, and it is the reason the
+article is now described as a last resort in fact and not only in doctrine.<sup>‡</sup></p>
+<p><b>MP 5 · The pandemic.</b> The national lockdown of 2020 and the second wave of 2021 were handled
+under the Disaster Management Act of 2005 and the Epidemic Diseases Act of 1897, not under Article 360,
+and the state's finances were supported by transfers from the Union rather than by a proclamation. The
+distinction is examined: a financial crisis is not a financial emergency, and no government has
+proposed one.<sup>‡</sup></p>
+<p><b>MP 6 · The state's own emergency history.</b> The state was under President's rule in 1977 as
+part of the general dismissal after the Janata government came to power, and in 1980 as part of the
+reverse operation after the Congress returned. Both were the kind of use that Bommai later made
+reviewable, and neither had to be defended in court at the time.<sup>‡</sup></p>
+<p><b>MP 7 · What the state can and cannot lose.</b> Under Article 356 the High Court at Jabalpur
+continues to function and its powers cannot be suspended, which matters to a citizen whose writ
+petition is pending when a proclamation is made. Under Article 352 the High Court is equally
+untouched, and only the executive and legislative functions of the state pass to the Union.</p>
+<p><b>MP 8 · What the exam asks.</b> The MPPSC papers ask the grounds of the three emergencies, the
+majority and period for approval, the effect of Articles 358 and 359, the Bommai propositions and the
+state's own 1992 experience. All are answered in this chapter with the state's dates attached.</p>
+</div>
+
+<h2 id="s17-12" data-num="17.12" data-nav="Current affairs" data-group="Part 5 · Madhya Pradesh and the present"><span class="n">17.12</span>Current affairs: two windows</h2>
+
+<p><b>Window one, 2020 to 2024.</b> The period produced no national emergency and no financial
+emergency, and it is the first period of that length since 1977 in which the question of Article 356
+was not seriously raised for a state. The pandemic was met by statute and by administrative orders
+under the Disaster Management Act, 2005, and the Supreme Court's own orders on it were passed in writ
+petitions, not under Part XVIII. The one proclamation of the period was already in force when it began:
+Jammu and Kashmir was under President's rule from <b>20 June 2018</b>, and the arrangement ended on
+<b>31 October 2019</b> when the state was reorganised into two union territories. Since then the
+longest and the most recent use of Article 356 has been that one, and its end came by reorganisation
+rather than by revocation.<sup>‡</sup></p>
+
+<p><b>Window two, 2024 to today.</b> There has been no proclamation under any of the three articles.
+The live questions are adjacent rather than direct: the Article 143 reference of 2025 on timelines for
+assent concerns the Governor and not the emergency power, and the judgments of 2023 and 2025 on the
+Governor's discretion belong to the state executive rather than to Part XVIII. What has changed is the
+practice: the political management of a state in crisis now runs through floor tests, disqualification
+petitions and court supervised timetables, all of which were used in this state in 2020, and Article
+356 has become the option that a government avoids because the Court will ask for the material. A
+reader preparing in 2026 should therefore know the article precisely and expect to see it used rarely,
+which is exactly what Ambedkar said it was for.<sup>‡</sup></p>
+
+<h2 id="s17-13" data-num="17.13" data-nav="The card" data-group="Part 5 · Madhya Pradesh and the present"><span class="n">17.13</span>The card, and what this chapter admits</h2>
+
+<div class="box card" data-card="s17-13"><span class="tag">The card · The emergency provisions</span>
+<p><b>The three.</b> Article 352 for war, external aggression or armed rebellion; Article 356 for a
+failure of constitutional machinery; Article 360 for a threat to financial stability, never used.</p>
+<p><b>The clocks.</b> 352: one month, special majority, six months at a time, no outer limit. 356: two
+months, simple majority, three years at most. 360: two months, simple majority, no limit.</p>
+<p><b>The rights.</b> 358 suspends Article 19 by itself, only for war or external aggression since
+1978. 359 suspends enforcement by order, never of Articles 20 and 21.</p>
+<p><b>The record.</b> Three national emergencies, 1962, 1971 and 1975; no financial emergency; more
+than a hundred and twenty five proclamations under Article 356.</p>
+<p><b>The repair.</b> The 44th Amendment of 1978 changed nine things at once, and Bommai in 1994 made
+the proclamation reviewable in six propositions.</p>
+<p class="hi">संक्षेप में: अनुच्छेद 352, 356 और 360 संघ को पूरा देश चलाने की शक्ति देते हैं, पर 1978 के बाद हर शक्ति के साथ एक घड़ी और एक न्यायिक जाँच जुड़ी है।</p>
+</div>
+
+<p><b>What this chapter admits.</b> The description of Part XVIII follows Articles 352 to 360 and the
+shelf's chapter 17, including its comparison table and the Assembly criticism. The three proclamations
+of 1962, 1971 and 1975 and the count of Article 356 are the shelf's figures. The Kashmir proclamation
+of 2018 and its end in 2019, the Madhya Pradesh dates of 1992 and 1993, the use of the article in 1977
+and 1980, and the events of 2020 are marked, because they come from outside the shelf. The chapter does
+not summarise the facts of the 1975 emergency beyond the acts that are matters of record, and it does
+not attempt a judgment of the personalities involved. Where the record is contested, the chapter says
+what the constitutional change was and leaves the motive to the reader.</p>
+</div></div></div>
+<nav class="booknav"><a href="11-system-of-government.html">← Ch. 10</a><span class="sep">·</span><a href="index.html">Contents</a><span class="sep">·</span><a href="17-high-courts.html">Ch. 16 →</a></nav>
+</body>
+</html>

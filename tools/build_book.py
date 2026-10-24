@@ -26,6 +26,8 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import inline_svg      # noqa: E402
+import reader          # noqa: E402
+import reader          # noqa: E402
 import figures_all     # noqa: E402
 import figcheck        # noqa: E402  (unchanged, reused for the SVG checks)
 
@@ -34,18 +36,69 @@ SRC = os.path.join(ROOT, 'src')
 
 # slug, number, title, state, blurb
 BOOK = [
-    ('01-historical-background', '1', 'The Historical Background, 1773–1947',
+    ('01a-historical-background', '1A', 'Company Rule, 1773–1858',
      'written',
-     'Fifteen instruments and the graft of 1950: how a trading company became a '
-     'government, and how its machinery was kept while its purpose was replaced.'),
+     'Eight instruments, from a bankrupt trading company to the end of its charter: '
+     'the map, the pillar grid, the votes, and the arithmetic of every concession.'),
+    ('01b-crown-rule', '1B', 'Crown Rule and the Republic, 1858–1950',
+     'written',
+     'Nine instruments, one assembly, and the machinery a republic decided to keep: '
+     'dyarchy, the federation that never formed, the transfer of power, and the graft.'),
     ('02-making-of-constitution', '2', 'Making of the Constitution, 1946–50',
-     'written', 'The Assembly, its committees, and the eleven sessions.'),
-    ('03-preamble', '3', 'The Preamble', 'planned',
-     'Source of authority, nature of the state, and the four words of 1976.'),
-    ('06-citizenship', '4', 'Citizenship', 'planned',
-     'Part II, the Act of 1955, and the amendments to 2024.'),
-    ('07-union-and-territories', '5', 'The Union and its Territory', 'planned',
-     'Articles 1–4 and every reorganisation since 1953.'),
+     'written', 'The demand, the design, the election, the room, the draft, three readings, and '
+                'the three dates that end it.'),
+    ('03-preamble', '3', 'The Preamble', 'written',
+     'Source of authority, nature of the state, the four promises, the one amendment, and 2024.'),
+    ('03a-the-assembly', '3A', 'The Assembly: Who Was in the Room', 'written',
+     'The mandate, the franchise, the committees, the sittings and the divisions.'),
+    ('03b-the-charges', '3B', 'Six Charges, and What Survives Them', 'written',
+     'Not elected, one party, lawyers, hurried, the League absent, no revolution.'),
+    ('03c-the-legacy', '3C', 'The Legacy, the Exam and the Present', 'written',
+     'Later amendments, the model answer, Madhya Pradesh and current affairs.'),
+    ('04-mains-answer', '4', 'Mains Answer Lab', 'written',
+     'Question decode, word budgets, a 249-word model answer, a Hindi version and the quote bank.'),
+    ('05-preamble', '5', 'The Preamble (Archive)', 'written',
+     'What it does, where every phrase came from, the doctrine, the one amendment, and 2024.'),
+    ('06-citizenship', '6', 'Citizenship', 'written',
+     'Part II, the five ways in, the three ways out, the OCI card and the CAA.'),
+    ('07-union-and-territories', '7', 'The Union and its Territory', 'written',
+     'Articles 1 to 4, cession and boundary, and every reorganisation since 1953.'),
+    ('08a-architecture-of-rights', '8A', 'Rights I: The Architecture', 'written',
+     'Articles 12, 13, 32, 226, 33 to 35, and the basic structure that grew out of Article 13.'),
+    ('08b-equality-and-freedom', '8B', 'Rights II: Equality and Freedom', 'written',
+     'Articles 14 to 22: the classification test, reservation, the six freedoms, and the growth '
+     'of Article 21.'),
+    ('08c-exploitation-religion-minorities', '8C',
+     'Rights III: Exploitation, Religion, Minorities', 'written',
+     'Articles 23 to 30: forced labour, the freedom of religion, the essential practices test and '
+     'the minority school.'),
+    ('09-dpsp', '9', 'Directive Principles and Fundamental Duties', 'written',
+     'Part IV, the balance with the rights, and the eleven duties of Article 51A.'),
+    ('10-amendment-basic-structure', '10', 'Amendment and Basic Structure', 'written',
+     'Article 368, the three routes, and the doctrine from Kesavananda to 2024.'),
+    ('11-system-of-government', '11', 'The System of Government', 'written',
+     'Why India chose the parliamentary model, the five clauses that carry it, what it costs, and '
+     'the six tests it survived.'),
+    ('12-union-executive', '12', 'The Union Executive', 'written',
+     'The President, the Vice-President, the Council of Ministers and the Attorney General, with '
+     'the arithmetic of the electoral college.'),
+    ('13-union-legislature', '13', 'Parliament', 'written',
+     'The two Houses, the four majorities, the passage of a bill, and the committees of the purse.'),
+    ('14-state-executive', '14', 'The State Executive', 'written',
+     'The Governor, the Chief Minister and the state Council of Ministers, with the two judgments '
+     'that closed the pocket veto.'),
+    ('15-state-legislature', '15', 'The State Legislature', 'written',
+     'The Assembly, the Council where there is one, and the four month machine that settles every '
+     'disagreement.'),
+    ('16-supreme-court', '16', 'The Supreme Court', 'written',
+     'One court for the whole country, the collegium that no article mentions, and the jurisdictions '
+     'sorted by who else may act.'),
+    ('17-high-courts', '17', 'The High Courts', 'written',
+     'A colonial court that the Constitution continued and enlarged, with the writ that is wider '
+     'below than above.'),
+    ('18-emergency', '18', 'Emergency Provisions', 'written',
+     'Three proclamations, the clocks that now run on them, and the chapter that was rewritten by '
+     'its own use.'),
     ('28-elite-document', '28', '“An Elite Document”?', 'planned',
      'The six charges against the Assembly, and what survives them.'),
 ]
@@ -92,6 +145,10 @@ p.lead{font-size:1.06rem;color:var(--soft)}
 p.lead::first-letter{float:left;font-size:3.1rem;line-height:.86;padding:.18rem .5rem 0 0;
   color:var(--saffron);font-weight:600}
 em{font-style:italic}
+/* Hindi gloss line on a card: a sentence of terms, not a sentence of prose */
+p.hi{font-family:var(--sans);font-size:.82rem;color:var(--soft);
+  border-left:3px solid rgba(125,98,24,.45);padding:.1rem 0 .1rem .7rem;margin:.7rem 0 0}
+p.hi b{color:var(--ink);font-weight:600}
 .hi{font-family:var(--sans);font-size:.92em;color:var(--soft);
     background:rgba(125,98,24,.10);padding:0 .18em;border-radius:2px}
 strong{font-weight:600}
@@ -124,6 +181,12 @@ figcaption .what{display:block;margin-top:.35rem;color:var(--mute);font-size:.96
 .box.mp{border-top-color:var(--green)}.box.mp .tag{color:var(--green)}
 .box.arg{border-top-color:var(--gold)}.box.arg .tag{color:var(--gold)}
 .box.def{border-top-color:var(--saffron)}.box.def .tag{color:var(--saffron)}
+.box.card{border-top-color:var(--indigo);background:var(--panel)}
+.box.card .tag{color:var(--indigo)}
+.box.card p{margin:.45rem 0}
+.box.card b{font-family:var(--sans);font-size:.72rem;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--mute)}
+
 .box p:last-child{margin-bottom:0}
 .box ul{margin-bottom:0}
 
@@ -166,6 +229,27 @@ table.pillar td.ch{color:var(--crimson)}
 .gridwrap table.pillar{margin:0;min-width:920px;font-size:.73rem;border:0}
 .gridwrap table.pillar th{font-size:.62rem;padding:.45rem .5rem}
 .gridwrap table.pillar td{padding:.5rem .5rem;line-height:1.45}
+.gridwrap{position:relative;cursor:grab;scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
+.gridwrap.dragging{cursor:grabbing;user-select:none}
+.gridwrap::-webkit-scrollbar{height:10px}
+.gridwrap::-webkit-scrollbar-thumb{background:var(--rule);border-radius:10px}
+.gridwrap table.pillar th:first-child,.gridwrap table.pillar td:first-child{
+  position:sticky;left:0;z-index:2;background:var(--panel);box-shadow:1px 0 0 var(--rule)}
+.panhint{font-family:var(--sans);font-size:.7rem;line-height:1.5;color:var(--mute);
+  margin:-.6rem 0 1.8rem}
+.panhint::before{content:"\2194 ";font-weight:700}
+/* ---------- the exam hall ---------- */
+ol.drill{counter-reset:q;list-style:none;padding:0;margin:1.2rem 0}
+ol.drill>li{position:relative;padding:.75rem 0 .75rem 2.4rem;border-bottom:1px solid var(--rule);
+  font-size:.92rem;line-height:1.6}
+ol.drill>li::before{counter-increment:q;content:counter(q);position:absolute;left:0;top:.8rem;
+  font-family:var(--sans);font-size:.66rem;font-weight:700;color:var(--saffron);
+  background:var(--panel);border:1px solid var(--rule);border-radius:99px;
+  width:1.6rem;height:1.6rem;display:flex;align-items:center;justify-content:center}
+p.statusline{font-family:var(--sans);font-size:.78rem;line-height:1.55;color:var(--soft);background:var(--panel);border-left:3px solid var(--green);padding:.55rem .8rem;margin:-.2rem 0 1.6rem}
+ol.drill .mk{display:block;font-family:var(--sans);font-size:.72rem;color:var(--mute);
+  margin-top:.3rem}
+
 .gridwrap table.pillar td:first-child{min-width:120px}
 
 
@@ -312,15 +396,19 @@ republic’s amendments — with the reasoning kept, not the bullet points.</p>
 <h2>Contents</h2>
 <ol>{''.join(rows)}</ol>
 </div>
-<p class="foot">Chapter 1 is complete: fifteen instruments in causal order, the
-transmission to Articles 372 and 395, a 70-row fact register, eleven diagrams and
-ten plates, and the Madhya Pradesh section. Written from the source text
-(Laxmikanth, <i>Indian Polity</i>, 8th edn, pp. 25–35), with every fact outside it
-marked and named. Each later chapter follows the same pattern: the instrument, the
-failure it answered, the figure that makes the mechanism visible, the examination
-traps, and the state section.</p>
+<p class="foot">Chapter 1 is complete, in two halves: <b>1A, Company rule 1773 to 1858</b>,
+and <b>1B, Crown rule 1858 to 1950</b>. Each half opens with a map, runs every instrument
+through the same six categories, closes each Act with a card, and ends with a revision set.
+Between them they carry fifteen instruments, sixteen diagrams and eleven plates, six category
+ledgers, forty prelims items with a keyed answer table, twelve mains questions, two written
+skeletons, and fifteen verdict sentences for the night before the paper. Written from the
+source text (Laxmikanth, <i>Indian Polity</i>, 8th edn, pages 25 to 35) and from the shelf in
+<code>polity/resource/</code>, with every fact outside it marked. Each later chapter follows
+the same pattern: the map, the instrument, the failure it answered, the card, the figure that
+makes the mechanism visible, the state section, and the examination material.
+</p>
 </div>
-{nav(nxt=('01-historical-background.html', 'Chapter 1'))}'''
+{nav(nxt=('01a-historical-background.html', 'Chapter 1A'))}'''
     return page('The Constitution and How It Was Made', body)
 
 
@@ -328,7 +416,7 @@ def build(check=False):
     if not os.path.isdir(SRC):
         sys.exit(f'missing {SRC}')
     os.makedirs(ROOT, exist_ok=True)
-    written, problems = [], []
+    written, problems, collected = [], [], []
     for name in sorted(os.listdir(SRC)):
         if not name.endswith('.html'):
             continue
@@ -364,12 +452,16 @@ def build(check=False):
                 if 'WHAT THIS SHOWS' in svg and 'text nodes' in bad:
                     continue
                 problems.append(f'{slug}: figure {k}: {bad}')
+        collected.append((slug, BOOK[idx[0]][1] if idx else '',
+                          BOOK[idx[0]][2] if idx else slug, body))
         if not check:
             open(os.path.join(ROOT, slug + '.html'), 'w', encoding='utf-8').write(html_out)
         else:
             written.append((slug, len(html_out)))
     if not check:
         open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8').write(index_page())
+        open(os.path.join(ROOT, 'read.html'), 'w', encoding='utf-8').write(
+            reader.reader_page(collected, CSS))
     for slug, s in written:
         print(f'{slug}: {s}')
     if problems:

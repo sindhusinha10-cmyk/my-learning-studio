@@ -45,13 +45,31 @@ CHAPTERS = [
     ('00', 'index', 'Overview & study map', 'M1',
      'The whole course on one page: how to read it, what to study in what order, and the numbers worth memorising.',
      ['study map'], 6),
-    ('01', 'historical-background', 'Historical Background, 1773–1947', 'M1',
+    ('01', 'historical-background', 'Historical Background, 1773–1858', 'M1',
      'Fifteen acts, from a bankrupt trading company to the transfer of power. Every concession became a tool.',
      ['company rule', 'crown rule', 'evolution'], 48),
+    ('01b', 'crown-rule', 'Crown Rule and the Republic, 1858–1950', 'M1',
+     'Nine instruments from the Company’s abolition to the Constitution: dyarchy, the federation that never formed, the transfer of power, and the machinery a republic kept.',
+     ['crown rule', 'dyarchy', 'transfer of power'], 40),
     ('02', 'making-of-constitution', 'Making of the Constitution, 1946–50', 'M1',
      'The Constituent Assembly: how it was designed, what it did, and the eleven sessions that wrote the text.',
      ['constituent assembly', 'drafting committee'], 40),
     ('03', 'preamble', 'The Preamble', 'M2',
+     'The Constitution’s identity card: source of authority, nature of the state, objectives, and the date.',
+     ['42nd amendment', 'basic structure'], 30),
+    ('03a', 'the-assembly', 'The Assembly · Who Was in the Room', 'M1',
+     'The mandate, the franchise, the committees, the sittings and the divisions: the evidence file for the six charges.',
+     ['constituent assembly', 'franchise', 'committees'], 30),
+    ('03b', 'the-charges', '“An Elite Document”? · The Six Charges', 'M1',
+     'Not elected, one party, lawyers, hurried, the League absent, no social revolution: six charges at their strongest, and the verdict.',
+     ['debate', 'Austin', 'defeated amendments'], 34),
+    ('03c', 'the-legacy', 'The Legacy, the Exam and the Present', 'M1',
+     'What later generations did with the text, a model Mains answer, ten prelims items, Madhya Pradesh, and the two current affairs windows.',
+     ['Mains', 'current affairs', 'Madhya Pradesh'], 28),
+    ('04', 'mains-answer', 'Mains Answer Lab', 'M1',
+     'Question decode, word budgets, a 249-word model answer, a Hindi version and the quote bank.',
+     ['15 marks', 'answer writing'], 22),
+    ('05', 'preamble', 'The Preamble (Archive)', 'M2',
      'The Constitution’s identity card: source of authority, nature of the state, objectives, and the date.',
      ['42nd amendment', 'basic structure'], 30),
     ('06', 'citizenship', 'Citizenship', 'M2',
@@ -64,7 +82,7 @@ CHAPTERS = [
      'Articles 12, 13 and 32: who can be sued, what counts as a law, which court enforces it, and how a right may lawfully be cut.',
      ['Article 12', 'Article 13', 'writs'], 44),
     ('08b', 'equality-and-freedom', 'Rights II · Equality & Freedom', 'M2',
-     'Articles 14–22: intelligible differentia, the eight freedoms, and the article that grew — Article 21 from Gopalan to Puttaswamy.',
+     'Articles 14 to 22: intelligible differentia, the six freedoms of Article 19, and Article 21 from Gopalan to Puttaswamy.',
      ['Articles 14–22', 'Article 21'], 52),
     ('08c', 'exploitation-religion-minorities', 'Rights III · Exploitation, Religion, Minorities', 'M2',
      'Articles 23–30: forced labour, the freedom of religion, the essential-practices test, and the minority institution.',
@@ -79,13 +97,13 @@ CHAPTERS = [
      'Parliamentary, presidential and semi-presidential: why India chose the British model, and what it costs.',
      ['parliamentary', 'presidential'], 28),
     ('12', 'union-executive', 'Union Executive', 'M3',
-     'President, Vice-President, Prime Minister and the Council of Ministers — powers, elections and the real locus of authority.',
+     'President, Vice-President, Prime Minister and the Council of Ministers, their powers, elections and the real locus of authority.',
      ['President', 'Article 74'], 44),
     ('13', 'union-legislature', 'Union Legislature', 'M3',
      'Lok Sabha and Rajya Sabha: composition, officers, procedures, committees and the money chain.',
      ['Parliament', 'budget', 'committees'], 52),
     ('14', 'state-executive', 'State Executive', 'M3',
-     'Governor, Chief Minister and the state council of ministers — and the office that answers to two masters.',
+     'Governor, Chief Minister and the state council of ministers, and the office that answers to two masters.',
      ['Governor', 'Article 356'], 34),
     ('15', 'state-legislature', 'State Legislature', 'M3',
      'Vidhan Sabha and Vidhan Parishad: composition, the council question, and state law-making.',
@@ -232,7 +250,7 @@ def topbar(slug):
   <a class="brand" href="index.html"><b>Polity</b><span>Notes</span></a>
   {crumb(slug)}
   <div class="spacer"></div>
-  <nav class="toplinks"><a href="book/index.html">Book</a><a href="figures.html">Figures</a><a href="scenes.html">Scenes</a>{links}</nav>
+  <nav class="toplinks"><a href="book/read.html"><b>Read</b></a><a href="book/index.html">Book</a><a href="figures.html">Figures</a><a href="scenes.html">Scenes</a>{links}</nav>
   <button class="iconbtn" data-theme-toggle aria-label="Toggle theme">◐</button>
   <button class="iconbtn" data-print aria-label="Print">Print</button>
 </header>"""
@@ -335,8 +353,31 @@ def build(check=False):
             continue
         # Chapter 01 has one source of truth: the book chapter. The site page is
         # the same text in the site's shell, so the two can never drift apart.
-        BOOK_SRC = os.path.join(ROOT, 'book', 'src', '01-historical-background.html')
-        if slug == 'historical-background' and os.path.exists(BOOK_SRC):
+        BOOK_SRC = {'historical-background': '01a-historical-background.html',
+                    'making-of-constitution': '02-making-of-constitution.html',
+                    'citizenship': '06-citizenship.html',
+                    'union-and-territories': '07-union-and-territories.html',
+                    'equality-and-freedom': '08b-equality-and-freedom.html',
+                    'exploitation-religion-minorities': '08c-exploitation-religion-minorities.html',
+                    'architecture-of-rights': '08a-architecture-of-rights.html',
+                    'dpsp': '09-dpsp.html',
+                    'amendment-basic-structure': '10-amendment-basic-structure.html',
+                    'system-of-government': '11-system-of-government.html',
+                    'union-executive': '12-union-executive.html',
+                    'union-legislature': '13-union-legislature.html',
+                    'state-executive': '14-state-executive.html',
+                    'state-legislature': '15-state-legislature.html',
+                    'supreme-court': '16-supreme-court.html',
+                    'high-courts': '17-high-courts.html',
+                    'emergency': '18-emergency.html',
+                    'crown-rule': '01b-crown-rule.html',
+                    'the-assembly': '03a-the-assembly.html',
+                    'the-charges': '03b-the-charges.html',
+                    'the-legacy': '03c-the-legacy.html',
+                    'preamble': '05-preamble.html'}.get(slug, '')
+        if BOOK_SRC:
+            BOOK_SRC = os.path.join(ROOT, 'book', 'src', BOOK_SRC)
+        if BOOK_SRC and os.path.exists(BOOK_SRC):
             body = open(BOOK_SRC, encoding='utf-8').read()
         else:
             body = open(os.path.join(SRC, name), encoding='utf-8').read()
@@ -465,7 +506,14 @@ def write_gallery():
            'order, each linked back to the paragraph it belongs to. If a diagram is doing its '
            'job you should be able to redraw it from memory a day later.</p></div>']
     seen = None
+    nfig = 0
     for slug, title, num, blk in GALLERY:
+        # every figure carries the same internal marker ids; make them unique on
+        # this page, or two figures on one page share a marker and one renders wrong
+        nfig += 1
+        for mid in set(re.findall(r'id="(ar-\d+)"', blk)):
+            blk = blk.replace(f'id="{mid}"', f'id="{mid}-{nfig}"')
+            blk = blk.replace(f'url(#{mid})', f'url(#{mid}-{nfig})')
         if slug != seen:
             seen = slug
             out.append(f'<h2 id="{slug}"><span class="num">{num}</span>'

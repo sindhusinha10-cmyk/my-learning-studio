@@ -46,6 +46,10 @@ p.lead{font-size:1.06rem;color:var(--soft)}
 p.lead::first-letter{float:left;font-size:3.1rem;line-height:.86;padding:.18rem .5rem 0 0;
   color:var(--saffron);font-weight:600}
 em{font-style:italic}
+/* Hindi gloss line on a card: a sentence of terms, not a sentence of prose */
+p.hi{font-family:var(--sans);font-size:.82rem;color:var(--soft);
+  border-left:3px solid rgba(125,98,24,.45);padding:.1rem 0 .1rem .7rem;margin:.7rem 0 0}
+p.hi b{color:var(--ink);font-weight:600}
 .hi{font-family:var(--sans);font-size:.92em;color:var(--soft);
     background:rgba(125,98,24,.10);padding:0 .18em;border-radius:2px}
 strong{font-weight:600}
@@ -78,6 +82,12 @@ figcaption .what{display:block;margin-top:.35rem;color:var(--mute);font-size:.96
 .box.mp{border-top-color:var(--green)}.box.mp .tag{color:var(--green)}
 .box.arg{border-top-color:var(--gold)}.box.arg .tag{color:var(--gold)}
 .box.def{border-top-color:var(--saffron)}.box.def .tag{color:var(--saffron)}
+.box.card{border-top-color:var(--indigo);background:var(--panel)}
+.box.card .tag{color:var(--indigo)}
+.box.card p{margin:.45rem 0}
+.box.card b{font-family:var(--sans);font-size:.72rem;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--mute)}
+
 .box p:last-child{margin-bottom:0}
 .box ul{margin-bottom:0}
 
@@ -120,6 +130,27 @@ table.pillar td.ch{color:var(--crimson)}
 .gridwrap table.pillar{margin:0;min-width:920px;font-size:.73rem;border:0}
 .gridwrap table.pillar th{font-size:.62rem;padding:.45rem .5rem}
 .gridwrap table.pillar td{padding:.5rem .5rem;line-height:1.45}
+.gridwrap{position:relative;cursor:grab;scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
+.gridwrap.dragging{cursor:grabbing;user-select:none}
+.gridwrap::-webkit-scrollbar{height:10px}
+.gridwrap::-webkit-scrollbar-thumb{background:var(--rule);border-radius:10px}
+.gridwrap table.pillar th:first-child,.gridwrap table.pillar td:first-child{
+  position:sticky;left:0;z-index:2;background:var(--panel);box-shadow:1px 0 0 var(--rule)}
+.panhint{font-family:var(--sans);font-size:.7rem;line-height:1.5;color:var(--mute);
+  margin:-.6rem 0 1.8rem}
+.panhint::before{content:"\2194 ";font-weight:700}
+/* ---------- the exam hall ---------- */
+ol.drill{counter-reset:q;list-style:none;padding:0;margin:1.2rem 0}
+ol.drill>li{position:relative;padding:.75rem 0 .75rem 2.4rem;border-bottom:1px solid var(--rule);
+  font-size:.92rem;line-height:1.6}
+ol.drill>li::before{counter-increment:q;content:counter(q);position:absolute;left:0;top:.8rem;
+  font-family:var(--sans);font-size:.66rem;font-weight:700;color:var(--saffron);
+  background:var(--panel);border:1px solid var(--rule);border-radius:99px;
+  width:1.6rem;height:1.6rem;display:flex;align-items:center;justify-content:center}
+p.statusline{font-family:var(--sans);font-size:.78rem;line-height:1.55;color:var(--soft);background:var(--panel);border-left:3px solid var(--green);padding:.55rem .8rem;margin:-.2rem 0 1.6rem}
+ol.drill .mk{display:block;font-family:var(--sans);font-size:.72rem;color:var(--mute);
+  margin-top:.3rem}
+
 .gridwrap table.pillar td:first-child{min-width:120px}
 
 
@@ -203,17 +234,21 @@ table.pillar td.ch{color:var(--crimson)}
 republic’s amendments — with the reasoning kept, not the bullet points.</p>
 <div class="toc">
 <h2>Contents</h2>
-<ol><li class="ready"><span class="num">1</span><span class="t"><a href="01-historical-background.html">The Historical Background, 1773–1947</a><br><span class="dek2">Fifteen instruments and the graft of 1950: how a trading company became a government, and how its machinery was kept while its purpose was replaced.</span></span><span class="state">available</span></li><li class="pending"><span class="num">2</span><span class="t">Making of the Constitution, 1946–50<br><span class="dek2">The Assembly, its committees, and the eleven sessions.</span></span><span class="state">in preparation</span></li><li class="pending"><span class="num">3</span><span class="t">“An Elite Document”?<br><span class="dek2">The six charges against the Assembly, and what survives them.</span></span><span class="state">in preparation</span></li><li class="pending"><span class="num">4</span><span class="t">The Preamble<br><span class="dek2">Source of authority, nature of the state, and the four words of 1976.</span></span><span class="state">in preparation</span></li><li class="pending"><span class="num">5</span><span class="t">Citizenship<br><span class="dek2">Part II, the Act of 1955, and the amendments to 2024.</span></span><span class="state">in preparation</span></li><li class="pending"><span class="num">6</span><span class="t">The Union and its Territory<br><span class="dek2">Articles 1–4 and every reorganisation since 1953.</span></span><span class="state">in preparation</span></li></ol>
+<ol><li class="ready"><span class="num">1A</span><span class="t"><a href="01a-historical-background.html">Company Rule, 1773–1858</a><br><span class="dek2">Eight instruments, from a bankrupt trading company to the end of its charter: the map, the pillar grid, the votes, and the arithmetic of every concession.</span></span><span class="state">available</span></li><li class="ready"><span class="num">1B</span><span class="t"><a href="01b-crown-rule.html">Crown Rule and the Republic, 1858–1950</a><br><span class="dek2">Nine instruments, one assembly, and the machinery a republic decided to keep: dyarchy, the federation that never formed, the transfer of power, and the graft.</span></span><span class="state">available</span></li><li class="ready"><span class="num">2</span><span class="t"><a href="02-making-of-constitution.html">Making of the Constitution, 1946–50</a><br><span class="dek2">The demand, the design, the election, the room, the draft, three readings, and the three dates that end it.</span></span><span class="state">available</span></li><li class="ready"><span class="num">3A</span><span class="t"><a href="03a-the-assembly.html">The Assembly: Who Was in the Room</a><br><span class="dek2">The mandate, the franchise, the committees, the sittings and the divisions.</span></span><span class="state">available</span></li><li class="ready"><span class="num">3B</span><span class="t"><a href="03b-the-charges.html">Six Charges, and What Survives Them</a><br><span class="dek2">Not elected, one party, lawyers, hurried, the League absent, no revolution.</span></span><span class="state">available</span></li><li class="ready"><span class="num">3C</span><span class="t"><a href="03c-the-legacy.html">The Legacy, the Exam and the Present</a><br><span class="dek2">Later amendments, the model answer, Madhya Pradesh and current affairs.</span></span><span class="state">available</span></li><li class="ready"><span class="num">4</span><span class="t"><a href="05-preamble.html">The Preamble</a><br><span class="dek2">What it does, where every phrase came from, the doctrine, the one amendment, and 2024.</span></span><span class="state">available</span></li><li class="ready"><span class="num">5</span><span class="t"><a href="06-citizenship.html">Citizenship</a><br><span class="dek2">Part II, the five ways in, the three ways out, the OCI card and the CAA.</span></span><span class="state">available</span></li><li class="ready"><span class="num">6</span><span class="t"><a href="07-union-and-territories.html">The Union and its Territory</a><br><span class="dek2">Articles 1 to 4, cession and boundary, and every reorganisation since 1953.</span></span><span class="state">available</span></li><li class="ready"><span class="num">7A</span><span class="t"><a href="08a-architecture-of-rights.html">Rights I: The Architecture</a><br><span class="dek2">Articles 12, 13, 32, 226, 33 to 35, and the basic structure that grew out of Article 13.</span></span><span class="state">available</span></li><li class="ready"><span class="num">7B</span><span class="t"><a href="08b-equality-and-freedom.html">Rights II: Equality and Freedom</a><br><span class="dek2">Articles 14 to 22: the classification test, reservation, the six freedoms, and the growth of Article 21.</span></span><span class="state">available</span></li><li class="ready"><span class="num">9</span><span class="t"><a href="10-amendment-basic-structure.html">Amendment and Basic Structure</a><br><span class="dek2">Article 368, the three routes, and the doctrine from Kesavananda to 2024.</span></span><span class="state">available</span></li><li class="ready"><span class="num">8</span><span class="t"><a href="09-dpsp.html">Directive Principles and Fundamental Duties</a><br><span class="dek2">Part IV, the balance with the rights, and the eleven duties of Article 51A.</span></span><span class="state">available</span></li><li class="ready"><span class="num">7C</span><span class="t"><a href="08c-exploitation-religion-minorities.html">Rights III: Exploitation, Religion, Minorities</a><br><span class="dek2">Articles 23 to 30: forced labour, the freedom of religion, the essential practices test and the minority school.</span></span><span class="state">available</span></li><li class="ready"><span class="num">10</span><span class="t"><a href="11-system-of-government.html">The System of Government</a><br><span class="dek2">Why India chose the parliamentary model, the five clauses that carry it, what it costs, and the six tests it survived.</span></span><span class="state">available</span></li><li class="ready"><span class="num">17</span><span class="t"><a href="18-emergency.html">Emergency Provisions</a><br><span class="dek2">Three proclamations, the clocks that now run on them, and the chapter that was rewritten by its own use.</span></span><span class="state">available</span></li><li class="ready"><span class="num">16</span><span class="t"><a href="17-high-courts.html">The High Courts</a><br><span class="dek2">A colonial court that the Constitution continued and enlarged, with the writ that is wider below than above.</span></span><span class="state">available</span></li><li class="ready"><span class="num">15</span><span class="t"><a href="16-supreme-court.html">The Supreme Court</a><br><span class="dek2">One court for the whole country, the collegium that no article mentions, and the jurisdictions sorted by who else may act.</span></span><span class="state">available</span></li><li class="ready"><span class="num">14</span><span class="t"><a href="15-state-legislature.html">The State Legislature</a><br><span class="dek2">The Assembly, the Council where there is one, and the four month machine that settles every disagreement.</span></span><span class="state">available</span></li><li class="ready"><span class="num">13</span><span class="t"><a href="14-state-executive.html">The State Executive</a><br><span class="dek2">The Governor, the Chief Minister and the state Council of Ministers, with the two judgments that closed the pocket veto.</span></span><span class="state">available</span></li><li class="ready"><span class="num">12</span><span class="t"><a href="13-union-legislature.html">Parliament</a><br><span class="dek2">The two Houses, the four majorities, the passage of a bill, and the committees of the purse.</span></span><span class="state">available</span></li><li class="ready"><span class="num">11</span><span class="t"><a href="12-union-executive.html">The Union Executive</a><br><span class="dek2">The President, the Vice-President, the Council of Ministers and the Attorney General, with the arithmetic of the electoral college.</span></span><span class="state">available</span></li></ol>
 </div>
-<p class="foot">Chapter 1 is complete: fifteen instruments in causal order, the
-transmission to Articles 372 and 395, a 70-row fact register, eleven diagrams and
-ten plates, and the Madhya Pradesh section. Written from the source text
-(Laxmikanth, <i>Indian Polity</i>, 8th edn, pp. 25–35), with every fact outside it
-marked and named. Each later chapter follows the same pattern: the instrument, the
-failure it answered, the figure that makes the mechanism visible, the examination
-traps, and the state section.</p>
+<p class="foot">Chapter 1 is complete, in two halves: <b>1A, Company rule 1773 to 1858</b>,
+and <b>1B, Crown rule 1858 to 1950</b>. Each half opens with a map, runs every instrument
+through the same six categories, closes each Act with a card, and ends with a revision set.
+Between them they carry fifteen instruments, sixteen diagrams and eleven plates, six category
+ledgers, forty prelims items with a keyed answer table, twelve mains questions, two written
+skeletons, and fifteen verdict sentences for the night before the paper. Written from the
+source text (Laxmikanth, <i>Indian Polity</i>, 8th edn, pages 25 to 35) and from the shelf in
+<code>polity/resource/</code>, with every fact outside it marked. Each later chapter follows
+the same pattern: the map, the instrument, the failure it answered, the card, the figure that
+makes the mechanism visible, the state section, and the examination material.
+</p>
 </div>
-<nav class="booknav"><a href="index.html">Contents</a><span class="sep">·</span><a href="01-historical-background.html">Chapter 1 →</a></nav>
+<nav class="booknav"><a href="index.html">Contents</a><span class="sep">·</span><a href="01a-historical-background.html">Chapter 1A →</a></nav>
 
 </body>
 </html>

@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Six Charges, and What Survives Them</title>
+<style>
+:root{
+  --ink:#14161b; --soft:#3f4551; --mute:#6d7480; --rule:#e0dbd0;
+  --paper:#fffdf9; --panel:#fbf8f1; --saffron:#b3491a; --indigo:#33397f;
+  --green:#14604a; --crimson:#9c1c2b; --gold:#7d6218;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{font-size:19px}
+body{margin:0;background:#efece4;color:var(--ink);font-family:var(--serif);
+     line-height:1.62;-webkit-font-smoothing:antialiased}
+.page{max-width:47rem;margin:0 auto;background:var(--paper);
+      padding:4.5rem 3.4rem 6rem;box-shadow:0 1px 24px rgba(0,0,0,.08)}
+a{color:var(--indigo);text-decoration:none;border-bottom:1px solid rgba(51,57,127,.3)}
+a:hover{border-bottom-color:var(--indigo)}
+
+/* ---------- running head and plates ---------- */
+.runhead{font-family:var(--sans);font-size:.66rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--mute);display:flex;justify-content:space-between;
+  border-bottom:1px solid var(--rule);padding-bottom:.5rem;margin-bottom:3rem}
+.chapopen{margin:0 0 3rem;border-bottom:3px double var(--rule);padding-bottom:2rem}
+.chapno{font-family:var(--sans);font-size:.72rem;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--saffron)}
+.chapopen h1{font-size:2.5rem;line-height:1.13;margin:.7rem 0 1rem;font-weight:600;
+  letter-spacing:-.01em}
+.dek{font-size:1.12rem;color:var(--soft);font-style:italic;margin:0 0 1.4rem;max-width:38rem}
+.settles{font-family:var(--sans);font-size:.86rem;line-height:1.55;color:var(--soft);
+  background:var(--panel);border-left:3px solid var(--gold);padding:.9rem 1.1rem}
+.settles b{color:var(--ink)}
+
+/* ---------- text ---------- */
+h2{font-size:1.36rem;margin:3.2rem 0 .9rem;font-weight:600;line-height:1.28;
+   letter-spacing:-.005em}
+h2 .n{font-family:var(--sans);font-size:.78rem;color:var(--saffron);
+  letter-spacing:.1em;display:block;margin-bottom:.35rem}
+h3{font-size:1.04rem;margin:2rem 0 .5rem;font-weight:600;font-family:var(--sans)}
+p{margin:0 0 1.05rem}
+p.lead{font-size:1.06rem;color:var(--soft)}
+p.lead::first-letter{float:left;font-size:3.1rem;line-height:.86;padding:.18rem .5rem 0 0;
+  color:var(--saffron);font-weight:600}
+em{font-style:italic}
+/* Hindi gloss line on a card: a sentence of terms, not a sentence of prose */
+p.hi{font-family:var(--sans);font-size:.82rem;color:var(--soft);
+  border-left:3px solid rgba(125,98,24,.45);padding:.1rem 0 .1rem .7rem;margin:.7rem 0 0}
+p.hi b{color:var(--ink);font-weight:600}
+.hi{font-family:var(--sans);font-size:.92em;color:var(--soft);
+    background:rgba(125,98,24,.10);padding:0 .18em;border-radius:2px}
+strong{font-weight:600}
+blockquote{margin:1.6rem 0;padding:.2rem 0 .2rem 1.3rem;border-left:3px solid var(--rule);
+  font-style:italic;color:var(--soft)}
+ul,ol{margin:0 0 1.1rem;padding-left:1.4rem}
+li{margin:.3rem 0}
+
+/* ---------- figures: one idea, one figure, one place ---------- */
+figure.fig{margin:2.3rem 0;padding:0;break-inside:avoid;page-break-inside:avoid}
+figure.fig svg{width:100%;height:auto;display:block;background:#fff;
+  border:1px solid var(--rule);border-radius:3px;padding:.6rem}
+figure.fig.scene img{width:100%;height:auto;display:block;border-radius:3px;
+  border:1px solid var(--rule)}
+figcaption{font-family:var(--sans);font-size:.78rem;line-height:1.5;color:var(--soft);
+  margin-top:.7rem;padding-left:.2rem;border-left:2px solid var(--saffron);
+  padding-left:.8rem}
+figcaption b{color:var(--ink);font-weight:600}
+figcaption .fignum{display:block;font-size:.66rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--mute);margin-bottom:.2rem}
+figcaption .what{display:block;margin-top:.35rem;color:var(--mute);font-size:.96em}
+
+/* ---------- boxes ---------- */
+.box{font-family:var(--sans);font-size:.87rem;line-height:1.55;margin:1.9rem 0;
+  padding:1.1rem 1.2rem;background:var(--panel);border:1px solid var(--rule);
+  border-top:3px solid var(--indigo);break-inside:avoid}
+.box .tag{display:block;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--indigo);margin-bottom:.45rem}
+.box.trap{border-top-color:var(--crimson)}.box.trap .tag{color:var(--crimson)}
+.box.mp{border-top-color:var(--green)}.box.mp .tag{color:var(--green)}
+.box.arg{border-top-color:var(--gold)}.box.arg .tag{color:var(--gold)}
+.box.def{border-top-color:var(--saffron)}.box.def .tag{color:var(--saffron)}
+.box.card{border-top-color:var(--indigo);background:var(--panel)}
+.box.card .tag{color:var(--indigo)}
+.box.card p{margin:.45rem 0}
+.box.card b{font-family:var(--sans);font-size:.72rem;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--mute)}
+
+.box p:last-child{margin-bottom:0}
+.box ul{margin-bottom:0}
+
+/* ---------- demands, cues, micro-stories ---------- */
+ol.demands{margin:1rem 0 1.2rem;padding-left:1.5rem}
+ol.demands li{margin:.35rem 0}
+.cue{display:block;font-family:var(--sans);font-size:.76rem;color:var(--mute);
+  border-left:2px dotted var(--rule-strong);padding:.25rem 0 .25rem .7rem;margin:.9rem 0}
+.cue::before{content:"▸ ";color:var(--saffron)}
+.box.story{border-top-color:var(--gold)}
+.box.story .tag{color:var(--gold)}
+
+/* ---------- tables ---------- */
+table{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:.8rem;
+  margin:1.8rem 0;break-inside:avoid}
+caption{caption-side:top;text-align:left;font-family:var(--sans);font-size:.72rem;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding-bottom:.5rem}
+th,td{text-align:left;vertical-align:top;padding:.5rem .6rem;border-bottom:1px solid var(--rule)}
+th{font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);
+   border-bottom:1.5px solid var(--soft)}
+tbody tr:nth-child(even){background:rgba(0,0,0,.017)}
+
+/* ---------- the input-processing-output frame ---------- */
+.stage{display:block;font-family:var(--sans);font-size:.64rem;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--mute);border-top:1px solid var(--rule);
+  padding-top:.55rem;margin:2.2rem 0 .9rem}
+.calc{font-family:var(--sans);font-size:.86em;color:var(--soft);
+  background:rgba(51,57,127,.07);padding:.05em .3em;border-radius:2px;
+  white-space:normal}
+table.pillar{font-size:.78rem}
+table.pillar th:nth-child(2){width:24%}
+table.pillar th:nth-child(3){width:14%}
+table.pillar td.ok,table.pillar td.ch{font-size:.68rem;letter-spacing:.06em;
+  text-transform:uppercase;font-weight:600;white-space:nowrap}
+table.pillar td.ok{color:var(--green)}
+table.pillar td.ch{color:var(--crimson)}
+/* comparison grid: six pillars x many Acts, horizontally scrollable */
+.gridwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;
+  border:1px solid var(--rule-strong,#d9d0bd);border-radius:10px}
+.gridwrap table.pillar{margin:0;min-width:920px;font-size:.73rem;border:0}
+.gridwrap table.pillar th{font-size:.62rem;padding:.45rem .5rem}
+.gridwrap table.pillar td{padding:.5rem .5rem;line-height:1.45}
+.gridwrap{position:relative;cursor:grab;scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
+.gridwrap.dragging{cursor:grabbing;user-select:none}
+.gridwrap::-webkit-scrollbar{height:10px}
+.gridwrap::-webkit-scrollbar-thumb{background:var(--rule);border-radius:10px}
+.gridwrap table.pillar th:first-child,.gridwrap table.pillar td:first-child{
+  position:sticky;left:0;z-index:2;background:var(--panel);box-shadow:1px 0 0 var(--rule)}
+.panhint{font-family:var(--sans);font-size:.7rem;line-height:1.5;color:var(--mute);
+  margin:-.6rem 0 1.8rem}
+.panhint::before{content:"\2194 ";font-weight:700}
+/* ---------- the exam hall ---------- */
+ol.drill{counter-reset:q;list-style:none;padding:0;margin:1.2rem 0}
+ol.drill>li{position:relative;padding:.75rem 0 .75rem 2.4rem;border-bottom:1px solid var(--rule);
+  font-size:.92rem;line-height:1.6}
+ol.drill>li::before{counter-increment:q;content:counter(q);position:absolute;left:0;top:.8rem;
+  font-family:var(--sans);font-size:.66rem;font-weight:700;color:var(--saffron);
+  background:var(--panel);border:1px solid var(--rule);border-radius:99px;
+  width:1.6rem;height:1.6rem;display:flex;align-items:center;justify-content:center}
+p.statusline{font-family:var(--sans);font-size:.78rem;line-height:1.55;color:var(--soft);background:var(--panel);border-left:3px solid var(--green);padding:.55rem .8rem;margin:-.2rem 0 1.6rem}
+ol.drill .mk{display:block;font-family:var(--sans);font-size:.72rem;color:var(--mute);
+  margin-top:.3rem}
+
+.gridwrap table.pillar td:first-child{min-width:120px}
+
+
+/* ---------- answer canvas ---------- */
+.answer{margin:2rem 0;border:1px solid var(--rule);background:#fff}
+.answer .q{font-family:var(--sans);font-size:.84rem;padding:.9rem 1.1rem;
+  border-bottom:1px solid var(--rule);background:var(--panel);color:var(--soft)}
+.answer .q b{color:var(--ink)}
+.answer .body{padding:1.1rem 1.2rem;font-size:.97rem}
+.answer .body p{line-height:1.7}
+.marks{font-family:var(--sans);font-size:.72rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--saffron)}
+
+/* ---------- contents page ---------- */
+.title-page{text-align:center;padding:5rem 3rem 4rem;max-width:42rem;margin:0 auto;
+  background:var(--paper);box-shadow:0 1px 24px rgba(0,0,0,.08)}
+.title-page .kicker{font-family:var(--sans);font-size:.7rem;letter-spacing:.3em;
+  text-transform:uppercase;color:var(--saffron)}
+.title-page h1{font-size:2.7rem;margin:1.2rem 0 .4rem;font-weight:600;line-height:1.15}
+.title-page .sub{font-style:italic;color:var(--soft);font-size:1.1rem;margin-bottom:2.4rem}
+.bookpage{display:grid;grid-template-columns:216px minmax(0,1fr);gap:30px;align-items:start}
+.booktoc{position:sticky;top:18px;align-self:start;max-height:82vh;overflow:auto;
+  font-size:.78rem;line-height:1.5;border-right:1px solid var(--rule);padding-right:14px}
+.booktoc h2{font-family:var(--sans);font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--mute);margin:0 0 .6rem}
+.booktoc .grp{margin:.9rem 0 .3rem;font-family:var(--sans);font-size:.58rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--mute);border-top:1px solid var(--rule);padding-top:.5rem}
+.booktoc a{display:block;color:var(--ink-soft);text-decoration:none;padding:.22rem 0}
+.booktoc a:hover{color:var(--ink);text-decoration:underline}
+.booktoc a b{font-family:var(--sans);font-size:.62rem;color:var(--mute);margin-right:.4rem}
+.bookbody{min-width:0}
+@media (max-width:920px){.bookpage{grid-template-columns:1fr}.booktoc{position:static;max-height:none;
+  border-right:0;padding-right:0;border-bottom:1px solid var(--rule);padding-bottom:12px}}
+.toc{text-align:left;margin-top:2.4rem;border-top:1px solid var(--rule);padding-top:1.6rem}
+.toc h2{font-family:var(--sans);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--mute);margin:0 0 1rem}
+.toc ol{list-style:none;padding:0;margin:0}
+.toc li{display:flex;gap:.8rem;align-items:baseline;padding:.55rem 0;
+  border-bottom:1px dotted var(--rule);font-size:.95rem}
+.toc li .num{font-family:var(--sans);font-size:.72rem;color:var(--mute);min-width:1.4rem}
+.toc li .t{flex:1}
+.toc li .state{font-family:var(--sans);font-size:.64rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--mute)}
+.toc li.ready .state{color:var(--green)}
+.toc li.pending .t{color:var(--mute)}
+.foot{font-family:var(--sans);font-size:.76rem;color:var(--mute);margin-top:3rem;
+  border-top:1px solid var(--rule);padding-top:1rem}
+
+/* ---------- screen-only furniture ---------- */
+.booknav{position:fixed;left:0;right:0;bottom:0;background:rgba(20,22,27,.94);
+  font-family:var(--sans);font-size:.76rem;padding:.55rem 1rem;display:flex;
+  gap:1.2rem;justify-content:center;color:#cfc9bd;z-index:9}
+.booknav a{color:#f0ece2;border:0}
+.booknav .sep{color:#6d7480}
+@media (max-width:720px){
+  html{font-size:17px}
+  .page{padding:2.4rem 1.2rem 5rem}
+  .chapopen h1{font-size:1.9rem}
+  .booknav{gap:.7rem;font-size:.68rem}
+}
+/* ---------- print: the actual book ---------- */
+@page{size:A4;margin:20mm 18mm 18mm}
+@media print{
+  html{font-size:11.2pt}
+  body{background:#fff}
+  .page{box-shadow:none;max-width:none;padding:0;margin:0;background:#fff}
+  .booknav{display:none}
+  a{color:var(--ink);border:0}
+  h2{break-after:avoid;page-break-after:avoid}
+  figure.fig,table,.box,.answer{break-inside:avoid;page-break-inside:avoid}
+  .chapopen{break-after:page;page-break-after:avoid}
+  .runhead{position:running(head);border:0}
+}
+</style>
+</head>
+<body>
+<div class="page"><div class="bookpage"><nav class="booktoc"><h2>On this page</h2><div class="grp">Part B · The charges</div><a href="#s3b-0"><b>3B.0</b>The six charges</a><div class="grp">Part B · The charges</div><a href="#s3b-1"><b>3B.1</b>Charge 1: not elected</a><div class="grp">Part B · The charges</div><a href="#s3b-2"><b>3B.2</b>Charge 2: one party</a><div class="grp">Part B · The charges</div><a href="#s3b-3"><b>3B.3</b>Charge 3: a lawyers&#x27; document</a><div class="grp">Part B · The charges</div><a href="#s3b-4"><b>3B.4</b>Charge 4: fast and borrowed</a><div class="grp">Part B · The charges</div><a href="#s3b-5"><b>3B.5</b>Charge 5: the League absent</a><div class="grp">Part B · The charges</div><a href="#s3b-6"><b>3B.6</b>Charge 6: no social revolution</a><div class="grp">Part B · The charges</div><a href="#s3b-7"><b>3B.7</b>The defeated amendments</a><div class="grp">Part B · The charges</div><a href="#s3b-8"><b>3B.8</b>The social revolution, tested</a><div class="grp">Part B · The charges</div><a href="#s3b-9"><b>3B.9</b>What the Assembly got wrong</a><div class="grp">Part B · The charges</div><a href="#s3b-10"><b>3B.10</b>The verdict</a></nav><div class="bookbody"><div class="runhead"><span>The Constitution and How It Was Made</span><span>Chapter 3</span></div><div class="chapopen" data-chapter="3">
+<span class="chapno">Chapter 3B</span>
+<h1>Six Charges,<br>and What Survives Them</h1>
+<p class="dek">Not elected, one party, lawyers, too fast, the League absent, no social revolution.
+Each charge is stated at its strongest, tested against the record in 3A, and given a verdict that
+can be quoted.</p>
+<div class="settles"><b>What this part settles.</b> Which of the six charges survive and which do
+not; the evidence each one needs; the ten defeated amendments; the social clauses tested one by
+one; and the honest list of what the Assembly got wrong. The verdict is a sentence: elite in
+authorship, the opposite in purpose.</div>
+</div>
+
+<h2 id="s3b-0" data-num="3B.0" data-nav="The six charges" data-group="Part B · The charges"><span class="n">3B.0</span>The six charges, stated at their strongest</h2>
+
+<p>A charge is only worth answering when it is put properly. This half of the chapter therefore
+begins by putting each charge in its strongest form, not in the form that is easy to knock down,
+and then tests it against the record in 3A. The six are old. They were made against the Assembly
+while it sat, by the League's press, by the socialists, by the Hindu Mahasabha and by British
+critics, and they have been made ever since.</p>
+
+<figure class="fig"><svg data-kind="plate" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 486" data-layout="ch03_charges" role="img" aria-label="A six row board lists each charge against the Constituent Assembly with the record that would settle it and the verdict this chapter defends: two true, three half true, one false of the text."><defs><marker id="ar-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="486" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Six charges, the evidence each one needs, and the verdict</text><text x="62.0" y="76.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#6b6558" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">THE CHARGE</text>
+<text x="420.0" y="76.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#6b6558" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">THE EVIDENCE IT NEEDS</text>
+<text x="700.0" y="76.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#6b6558" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">VERDICT</text>
+<line x1="58.0" y1="114.0" x2="940.0" y2="114.0" stroke="#d9d0bd" stroke-width="1.0"/>
+<text x="62.0" y="104.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1 · Not elected</text>
+<text x="420.0" y="104.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">franchise, method, turnout</text>
+<text x="700.0" y="104.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#a51d2d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">TRUE</text>
+<line x1="58.0" y1="158.0" x2="940.0" y2="158.0" stroke="#d9d0bd" stroke-width="1.0"/>
+<text x="62.0" y="148.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">2 · One party, no debate</text>
+<text x="420.0" y="148.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">defeated amendments</text>
+<text x="700.0" y="148.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">HALF</text>
+<line x1="58.0" y1="202.0" x2="940.0" y2="202.0" stroke="#d9d0bd" stroke-width="1.0"/>
+<text x="62.0" y="192.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">3 · A lawyers' document</text>
+<text x="420.0" y="192.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">the social articles</text>
+<text x="700.0" y="192.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#14684f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">FALSE</text>
+<line x1="58.0" y1="246.0" x2="940.0" y2="246.0" stroke="#d9d0bd" stroke-width="1.0"/>
+<text x="62.0" y="236.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">4 · Fast, and copied</text>
+<text x="420.0" y="236.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">sittings, and what was borrowed</text>
+<text x="700.0" y="236.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">HALF</text>
+<line x1="58.0" y1="290.0" x2="940.0" y2="290.0" stroke="#d9d0bd" stroke-width="1.0"/>
+<text x="62.0" y="280.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">5 · The League absent</text>
+<text x="420.0" y="280.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">the electoral clauses</text>
+<text x="700.0" y="280.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#c2410c" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">TRUE, AND IT CUTS BOTH WAYS</text>
+<line x1="58.0" y1="334.0" x2="940.0" y2="334.0" stroke="#d9d0bd" stroke-width="1.0"/>
+<text x="62.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">6 · No social revolution</text>
+<text x="420.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Articles 17, 23, 24, 39</text>
+<text x="700.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">HALF</text>
+<line x1="58.0" y1="348.0" x2="210.0" y2="348.0" stroke="#6b6558" stroke-width="1.4" marker-end="url(#ar-1)"/>
+<text x="220.0" y="352.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">a verdict is a sentence, not an adjective</text>
+<rect x="28" y="366" width="924" height="84" rx="7" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1"/>
+<rect x="28" y="366" width="4" height="84" fill="#8a6d1f"/>
+<text x="46.0" y="386.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT THIS SHOWS</text>
+<text x="46.0" y="408.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The board is the whole of 3B on one page. Read the third column down: the charge that survives completely is the</text>
+<text x="46.0" y="426.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">first, the charge that fails completely is the third, and the rest are half true in the way that makes an answer</text>
+<text x="46.0" y="444.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">interesting rather than in the way that makes it safe.</text></svg><figcaption><span class="fignum">Figure 1.1</span><b>Six charges on one board</b>. Not elected is true; lawyers is false of the content; the other four are half true, and the halves that are true are the ones the chapter concedes first.</figcaption></figure>
+
+<p>Read the matrix as a table of work. Each row names a charge, the kind of evidence that would
+settle it, and the verdict the rest of this half defends. Two of the six survive almost intact.
+One is true of form and false of content. One is answered by a number. One is answered by a
+consequence nobody intended. One is half true and the half that is false is the half that
+matters.</p>
+
+<h2 id="s3b-1" data-num="3B.1" data-nav="Charge 1: not elected" data-group="Part B · The charges"><span class="n">3B.1</span>Charge one: it was not elected by the people</h2>
+
+<p><b>The charge.</b> Not one member of the Assembly was chosen by the people of India. An
+electorate of about one sixth of adults chose provincial assemblies, and those assemblies chose
+the Constituent Assembly. A body twice removed from the people wrote "We, the People of India",
+and the phrase is either an aspiration or a fiction.</p>
+
+<p><b>What supports it.</b> Three facts, all in 3A. The franchise was about <b>30 million</b>
+in 1937 and about <b>41 million</b> by 1946, against an adult population several times larger.
+The election of July 1946 was <b>indirect</b>, by provincial legislators, on the single
+transferable vote. The 93 seats of the princely states were <b>nominated by rulers</b>, some of
+whom had never held an election of any kind.</p>
+
+<p><b>What answers it.</b> Three answers, of unequal weight, and a good answer gives them in this
+order.</p>
+
+<p><i>First, the comparison.</i> No constitution written in 1946 was written by a directly
+elected body. The American convention of 1787 was chosen by state legislatures. The French
+constituent assemblies of 1945 and 1946 were chosen by a franchise that had just enfranchised
+women for the first time. The standard the charge applies did not exist anywhere in the world at
+the time, and applying it to India alone is not a test, it is a preference.</p>
+
+<p><i>Second, the mandate was the widest available under the plan that was on offer.</i> The
+alternative to the Cabinet Mission's scheme was not a Constituent Assembly elected on adult
+suffrage, because there was no adult electoral roll in India in 1946 and no agreement to create
+one. The choice was between a body with a restricted mandate and no body at all.</p>
+
+<p><i>Third, and this is the answer that carries the weight, the Assembly legislated the
+franchise it did not have.</i> <b>Article 326</b> makes the elections to the House of the People
+and to the legislative assemblies of the states "on the basis of adult suffrage". That is a
+provision written by a body that had no adult mandate, conferring one on the country, and it was
+used for the first time in the general election of 1951 and 1952, when the electorate rose from
+about 41 million to about <b>173 million</b>.<sup>‡</sup> A body that legislates its own
+supersession has answered the charge against it in the only way that can be answered: by making
+the next body representative.</p>
+
+<p><b>Verdict.</b> True as to authorship, and it is the strongest of the six. It is not answered
+by saying the Assembly was representative, because it was not. It is answered by saying that the
+first thing the document did was to make representation universal, and that the Assembly then
+dissolved itself into a provisional parliament and submitted to the franchise it had created.</p>
+
+<h2 id="s3b-2" data-num="3B.2" data-nav="Charge 2: one party" data-group="Part B · The charges"><span class="n">3B.2</span>Charge two: one party, therefore no real debate</h2>
+
+<p><b>The charge.</b> The Congress held about seventy per cent of the elected seats. The League
+was absent. The opposition numbered fifteen. What the Debates record is not argument between
+parties but a party arguing with itself, and a party that knows it cannot lose does not listen.</p>
+
+<p><b>What supports it.</b> 208 of 296. The fifteen others. The League's empty benches. The fact
+that every committee of consequence was chaired by a Congressman and every report was adopted by
+a Congress majority.</p>
+
+<p><b>What answers it, and this is where the record in 3A pays for itself.</b> The Assembly
+defeated its own majority's members repeatedly, and it did so on the largest questions, not on
+the small ones.</p>
+
+<p>On <b>due process</b>, the substitution was moved by <b>Kazi Syed Karimuddin</b> on 6 December
+1948, who asked that the words "except according to procedure established by law" be deleted and
+"without due process of law" inserted in their place. That would have given the courts power to
+test the substance of a law and not merely its procedure. <b>Thakur Dass Bhargava</b> wanted the
+same substitution and yet opposed Karimuddin's form of it, because Karimuddin's amendment had
+dropped the word "personal" before "liberty"; his own amendment, No. 525, and No. 528, standing in
+the names of Upendranath Barman, Damodar Swarup Seth and S. V. Krishnamurthy Rao, asked for the
+substitution in the original words. Every form of it was <b>negatived</b> on <b>13 December
+1948</b>, and the House kept the narrower words, "according to procedure established by law". That
+was a decision against the civil liberties position, taken by a Congress majority against Congress
+members who were themselves the Assembly's most active civil libertarians. The point came back a
+year later: on 15 September 1949 members quoted Ambedkar's own earlier statement accepting one of
+Karimuddin's amendments, and Kamath moved that no detained person be subjected to physical or
+mental ill treatment, which was negatived the next day (CAD VII, 6 and 13 December 1948; CAD IX, 15
+and 16 September 1949).</p>
+
+<p>On <b>language</b>, the Hindi belt moved to make Hindi the national language, to rename it
+Hindustani, to add Urdu, and to write Devanagari numerals into the clause. On 14 September 1949
+the first two were <b>negatived</b> by 14 ayes and 12 ayes against the rest of the House, and a
+third division that day, on a clause about how English was to be replaced, drew 6 ayes; the
+Devanagari numerals themselves were not carried, their movers withdrew on the compromise, and the
+compromise that carried, the Munshi and Ayyangar formula, declared Hindi the <b>official</b>
+language and not the national one, kept the international form of numerals, and let English
+continue for fifteen years (CAD IX, 14 September 1949, 9.140.415 and 9.140.420).</p>
+
+<p>On <b>God</b>, Kamath moved to prefix the Preamble with "In the name of God". Rajendra Prasad
+advised him to withdraw, Ambedkar asked him to withdraw, and he refused and demanded a division.
+The House divided and the amendment was <b>negatived, 41 ayes to 68 noes</b>. The Preamble stands
+without the words, and the debate is the clearest single proof that this was a House in which a
+member could force a vote and lose it.</p>
+
+<p><b>Verdict.</b> True that the House was one party's, false that it was one mind's. The correct
+formulation, and the one a paper wants, is that the Assembly had <b>no parliamentary opposition
+and a great deal of parliamentary dissent</b>. The dissent came from the backbenches of the
+majority, and the record of defeated amendments is the evidence.</p>
+
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 434" data-layout="bars" role="img" aria-label="Three bars for the 296 elected seats: the Congress held 208, the Muslim League 73 and independents and small parties 15, so the majority party held seventy per cent of the elected half and the League held a quarter."><defs><marker id="ar-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="434" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The elected half, July and August 1946</text><line x1="320.0" y1="74.0" x2="320.0" y2="236.0" stroke="#6b6558" stroke-width="1.4"/>
+<line x1="320.0" y1="236.0" x2="886.0" y2="236.0" stroke="#6b6558" stroke-width="1.4" marker-end="url(#ar-2)"/>
+<text x="306.0" y="112.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" text-anchor="end" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Congress</text>
+<rect x="322.0" y="96.0" width="540.0" height="24.0" rx="4" fill="#14684f" stroke="#14684f" stroke-width="0"/>
+<text x="872.0" y="113.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#14684f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">208</text>
+<text x="306.0" y="158.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" text-anchor="end" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Muslim League</text>
+<rect x="322.0" y="142.0" width="189.5" height="24.0" rx="4" fill="#a51d2d" stroke="#a51d2d" stroke-width="0"/>
+<text x="521.5" y="159.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#a51d2d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">73</text>
+<text x="306.0" y="204.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" text-anchor="end" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Independents and small parties</text>
+<rect x="322.0" y="188.0" width="38.9" height="24.0" rx="4" fill="#8a6d1f" stroke="#8a6d1f" stroke-width="0"/>
+<text x="370.9" y="205.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">15</text>
+<text x="886.0" y="258.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#6b6558" text-anchor="end" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">seats of 296</text>
+<text x="44.0" y="258.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">the League won 73 and then boycotted the Assembly</text>
+<rect x="28" y="296" width="924" height="102" rx="7" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1"/>
+<rect x="28" y="296" width="4" height="102" fill="#8a6d1f"/>
+<text x="46.0" y="316.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT THIS SHOWS</text>
+<text x="46.0" y="338.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">This is the arithmetic behind two of the six charges. Charge two says one party meant no debate, and charge five says</text>
+<text x="46.0" y="356.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">the largest minority was outside the room. Both are true of these numbers. What the numbers cannot show is that the</text>
+<text x="46.0" y="374.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Congress majority defeated its own members on due process, on language and on God, which is why 3B keeps the table of</text>
+<text x="46.0" y="392.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">defeated amendments.</text></svg><figcaption><span class="fignum">Figure 1.2</span><b>Seventy per cent of the elected half, and a quarter of it absent</b>. Congress 208, League 73, others 15. The majority could not lose a vote, and it lost arguments anyway.</figcaption></figure>
+
+<h2 id="s3b-3" data-num="3B.3" data-nav="Charge 3: a lawyers' document" data-group="Part B · The charges"><span class="n">3B.3</span>Charge three: a lawyers' document</h2>
+
+<p><b>The charge.</b> The text reads like a pleading. It is long, procedural, full of remedies
+and saving clauses, and it protects property and process better than it protects the poor. The
+Drafting Committee had seven members and six of them were lawyers.</p>
+
+<p><b>What supports it.</b> The composition of the Drafting Committee, the length of the text,
+the elaborate procedural guarantees in Articles 20, 21 and 22, and the fact that the right to
+property was made a fundamental right in 1950 and had to be dismantled over thirty years.</p>
+
+<p><b>What answers it.</b> Read the articles a pleader would not have drafted. <b>Article 17</b>
+abolishes untouchability and makes its practice an offence. <b>Article 15(2)</b> opens shops,
+public restaurants, hotels and places of public entertainment, and wells, tanks and roads, to
+every citizen. <b>Article 23</b> prohibits traffic in human beings and forced labour.
+<b>Article 24</b> prohibits the employment of children under fourteen in factories and mines.
+<b>Article 38</b> instructs the State to secure a social order in which justice, social,
+economic and political, informs all the institutions of national life. <b>Article 39</b>
+instructs it to direct its policy so that the ownership and control of material resources are
+distributed to subserve the common good. <b>Article 46</b> instructs it to promote the
+educational and economic interests of the Scheduled Castes, the Scheduled Tribes and the weaker
+sections.</p>
+
+<p>Not one of those provisions protects a client. Each imposes a duty on the State and creates a
+claim for a class that could not have paid a fee. A lawyers' document drafted for lawyers would
+have stopped at Article 14's equality before the law, which is the provision a practising
+advocate can use every day. The Assembly went on to write six articles of which no practising
+advocate had any professional need whatever.</p>
+
+<p><b>Verdict.</b> True of form, false of content. The form is a lawyer's because a constitution
+is an instrument that courts must apply, and the content is not a lawyer's because it puts the
+burden on the State. Note also what the charge concedes: a document that binds the State through
+courts must be drafted by people who understand courts.</p>
+
+<h2 id="s3b-4" data-num="3B.4" data-nav="Charge 4: fast and borrowed" data-group="Part B · The charges"><span class="n">3B.4</span>Charge four: written too fast, and copied</h2>
+
+<p><b>The charge.</b> A constitution for a sixth of mankind, written in under three years, and
+most of its machinery lifted from the Government of India Act 1935. Ambedkar himself said, in
+the speech of 25 November 1949, that "the world has ransacked all the constitutions of the
+world".</p>
+
+<p><b>What supports it.</b> The calendar: 9 December 1946 to 26 November 1949. The ancestry: the
+three lists, the office of Governor, the federal structure, the emergency provisions and the
+public services of the 1950 text are recognisably those of 1935.</p>
+
+<p><b>What answers it.</b> Two numbers and one distinction.</p>
+
+<p>The <b>numbers</b> are 165 and 114. The Assembly sat 165 days and spent 114 of them on the
+Draft, clause by clause, after a draft had been published in February 1948 and commented on by
+the public, the provinces, the courts and the bar. Judged by working days rather than by the
+calendar, this was not a rushed drafting; it was an intense one.</p>
+
+<p>The <b>distinction</b> is between machinery and principle. The Assembly took the 1935 Act's
+<b>machinery</b>, because the machinery was the working government of the country and a
+constitution that abolished it would have had to invent an administration in the middle of a
+partition. It refused the 1935 Act's <b>principle</b>, which was government by a Governor
+answerable to London, with a legislature that could talk and not decide. Three lists without
+responsible government is a different constitution from three lists with it, and the difference
+is the whole of Part III and Part V of the 1950 text.</p>
+
+<p><b>Verdict.</b> Fast in calendar, deliberate in session; borrowed in machinery, original in
+purpose. Ambedkar's own defence, that the borrowing was deliberate and selective, is the one to
+quote, and it is stronger than it sounds, because a constitution that borrowed nothing would
+have been a constitution nobody could operate.</p>
+
+<h2 id="s3b-5" data-num="3B.5" data-nav="Charge 5: the League absent" data-group="Part B · The charges"><span class="n">3B.5</span>Charge five: the largest minority was not in the room</h2>
+
+<p><b>The charge.</b> The Muslim League won 73 of the 78 Muslim seats and then left. The
+Constitution was therefore written by the majority for the minorities, and its secularism is the
+secularism of the side that had won the argument about Pakistan.</p>
+
+<p><b>What supports it.</b> The boycott from the first sitting. The departure of the League's
+members. The absence of a single League signature on the text, which is the fact that makes the
+charge difficult to answer and impossible to dismiss.</p>
+
+<p><b>What answers it, in part.</b> The absence changed the document in a direction the charge
+does not predict. With the League present, the settlement would have had to keep
+<b>separate electorates</b>, because separate electorates were the League's position and its
+condition. Without the League, the Assembly wrote <b>Article 325</b>, one general electoral roll
+for every person, and replaced separate electorates with reserved seats for the Scheduled Castes
+and Tribes inside a joint electorate. The Constitution is less communal in its machinery than it
+would have been with the League in the room.</p>
+
+<p>The substantive protections that remain are in <b>Articles 25 to 30</b>: freedom of conscience
+and the free profession, practice and propagation of religion; the right of every religious
+denomination to manage its own affairs; the prohibition on compelling attendance at religious
+instruction and on taxing for the promotion of any religion; and the right of minorities to
+conserve their language, script and culture and to establish and administer educational
+institutions of their choice. <b>Article 350A</b> adds a duty on the States to provide primary
+education in the mother tongue of linguistic minorities.</p>
+
+<p><b>Verdict.</b> True as a fact and false as an inference about the text. The right formulation
+is that the absence made the Constitution <b>less communal and less legitimate at the same
+time</b>, and that a document can be better for a reason that is not creditable.</p>
+
+<h2 id="s3b-6" data-num="3B.6" data-nav="Charge 6: no social revolution" data-group="Part B · The charges"><span class="n">3B.6</span>Charge six: it produced no social revolution</h2>
+
+<p><b>The charge.</b> A body of notables left land, caste and capital where it found them. The
+Directive Principles are unenforceable, the right to property was fundamental until 1978, and the
+phrase "social revolution", which is used to defend the Assembly, was invented by sympathetic
+scholars after the fact, most influentially by Granville Austin.</p>
+
+<p><b>What supports it.</b> The absence of any land reform provision in the enforceable part. The
+property right in Articles 19(1)(f) and 31, which had to be fought for three decades and was
+finally removed by the 44th Amendment in 1978. The unenforceability of Part IV, stated in
+<b>Article 37</b> itself.</p>
+
+<p><b>What answers it.</b> Three lines of answer, of increasing strength.</p>
+
+<p><i>The text sets a direction.</i> Article 37 says the principles are "nevertheless fundamental
+in the governance of the country" and that the State shall apply them in making laws. That is not
+a nullity; it is an instruction, and courts have used it as one.</p>
+
+<p><i>The unenforceable parts were enforced later, through the Constitution.</i> Zamindari
+abolition was carried out under Article 31 and the First Amendment of 1951, which inserted
+Articles 31A and 31B and the Ninth Schedule precisely because the courts had held that the
+property right blocked it. Land reform in India was a constitutional project before it was a
+legislative one.</p>
+
+<p><i>The words the Assembly refused came back through the amending power.</i> The words
+"socialist" and "secular" were moved by K. T. Shah in November 1948 and refused. They were
+inserted into the Preamble by the <b>42nd Amendment in 1976</b>, and when their insertion was
+challenged the Supreme Court declined to remove them in November 2024. A constitution whose
+Preamble can acquire a word by amendment is a constitution in which the Assembly's refusals are
+not final.</p>
+
+<p><b>Verdict.</b> True that the revolution was slow, false that the document was neutral. This
+is the charge on which the chapter's central distinction does its work: the Assembly was
+unrepresentative in <b>authorship</b> and the text is not conservative in <b>purpose</b>. A body
+of landlords abolished untouchability, opened the wells, banned forced labour and instructed
+future governments to redistribute material resources. It did not do so out of virtue. It did so
+because the movement that put it there had promised those things, and the Assembly was the
+instrument through which the promise was made legal.</p>
+
+<h2 id="s3b-7" data-num="3B.7" data-nav="The defeated amendments" data-group="Part B · The charges"><span class="n">3B.7</span>The defeated amendments, which no textbook on the shelf records</h2>
+
+<p>Here is the table the previous audit found missing: <b>not one of the twenty four books on the
+shelf describes an amendment that was moved and lost.</b> The record supplies eleven, and they are
+the proof that the Assembly argued.</p>
+
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 534" data-layout="timeline" role="img" aria-label="A vertical timeline from 6 December 1948 to 17 October 1949 shows the six sittings at which amendments were moved and defeated: due process in December 1948, the oath in August 1949, the language and the numerals in September 1949, detention safeguards in September 1949, and the name of God in October 1949."><defs><marker id="ar-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="534" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Five sittings, one year</text><line x1="172.0" y1="68.0" x2="172.0" y2="388.0" stroke="#d9d0bd" stroke-width="1.6" marker-end="url(#ar-3)"/>
+<text x="58.0" y="92.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#a51d2d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">6 Dec 1948</text>
+<circle cx="172" cy="86" r="7" fill="#a51d2d" stroke="#fbf7ef" stroke-width="2"/>
+<text x="198.0" y="92.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Karimuddin moves "without due process of law" for "according to</text>
+<text x="198.0" y="109.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">procedure established by law"</text>
+<text x="58.0" y="150.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#c2410c" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">13 Dec 1948</text>
+<circle cx="172" cy="144" r="7" fill="#c2410c" stroke="#fbf7ef" stroke-width="2"/>
+<text x="198.0" y="150.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Every form of the substitution is negatived; the narrow words stay</text>
+<text x="58.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#3b3b98" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">26 Aug 1949</text>
+<circle cx="172" cy="202" r="7" fill="#3b3b98" stroke="#fbf7ef" stroke-width="2"/>
+<text x="198.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Kamath fails to delete "swear in the name of God"; Naziruddin Ahmad</text>
+<text x="198.0" y="225.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">fails to add "and sincerely"</text>
+<text x="58.0" y="266.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">14 Sep 1949</text>
+<circle cx="172" cy="260" r="7" fill="#8a6d1f" stroke="#fbf7ef" stroke-width="2"/>
+<text x="198.0" y="266.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">"Hindustani" is negatived with 14 ayes, "and Urdu" with 12, and the new</text>
+<text x="198.0" y="283.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Article 301B with 6</text>
+<text x="58.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#14684f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">15 to 16 Sep 1949</text>
+<circle cx="172" cy="318" r="7" fill="#14684f" stroke="#fbf7ef" stroke-width="2"/>
+<text x="198.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Kamath's bar on physical or mental ill treatment of a detenue is</text>
+<text x="198.0" y="341.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">negatived</text>
+<text x="58.0" y="382.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#a51d2d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">17 Oct 1949</text>
+<circle cx="172" cy="376" r="7" fill="#a51d2d" stroke="#fbf7ef" stroke-width="2"/>
+<text x="198.0" y="382.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">"In the name of God" is negatived, 41 ayes to 68 noes, and the Preamble</text>
+<text x="198.0" y="399.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">is carried as drafted</text>
+<rect x="28" y="414" width="924" height="84" rx="7" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1"/>
+<rect x="28" y="414" width="4" height="84" fill="#8a6d1f"/>
+<text x="46.0" y="434.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT THIS SHOWS</text>
+<text x="46.0" y="456.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The defeats are spread across eleven months, which is why they are easy to miss. A reader who looks only at the</text>
+<text x="46.0" y="474.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Preamble debate sees one division; the year holds six, on the three subjects the Assembly cared about most: the power</text>
+<text x="46.0" y="492.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">of the courts, the language of the Union, and the character of the document.</text></svg><figcaption><span class="fignum">Figure 1.3</span><b>The year of the defeats</b>. Six sittings between December 1948 and October 1949 at which a substantial minority moved an amendment and lost.</figcaption></figure>
+
+<div class="gridwrap"><table class="grid">
+<caption>Eleven amendments that were moved and defeated</caption>
+<thead><tr><th>Date</th><th>Provision</th><th>Mover</th><th>What was sought</th><th>Fate</th></tr></thead>
+<tbody>
+<tr><td>15 Nov 1948</td><td>Draft Article 1</td><td>K. T. Shah</td>
+<td>Insert "Secular, Federal, Socialist" before "Union of States"</td>
+<td>Negatived. Ambedkar replied that the Directive Principles were already socialistic and the
+words were superfluous</td></tr>
+<tr><td>6 and 13 Dec 1948</td><td>Draft Article 15, now 21</td><td>Kazi Syed Karimuddin;
+Thakur Dass Bhargava</td>
+<td>"Without due process of law" in place of "except according to procedure established by
+law"</td><td>Both forms negatived on 13 December; the narrower words stayed</td></tr>
+<tr><td>26 Aug 1949</td><td>Third Schedule, oath</td><td>H. V. Kamath</td>
+<td>Delete "swear in the name of God"</td><td>Negatived; the debate also records Mahavir Tyagi on
+the order of the two forms (CAD IX, 26 August 1949)</td></tr>
+<tr><td>26 Aug 1949</td><td>Third Schedule, oath</td><td>Naziruddin Ahmad</td>
+<td>Insert "and sincerely" after "solemnly"</td><td>Negatived in the same sitting (CAD IX)</td></tr>
+<tr><td>14 Sep 1949</td><td>Draft Article 301A</td><td>Hindi belt members</td>
+<td>"Hindustani" for "Hindi"</td><td>Negatived, 14 ayes against the rest</td></tr>
+<tr><td>14 Sep 1949</td><td>Draft Article 301A</td><td>Hindi belt members</td>
+<td>"and Urdu" after Devanagari</td><td>Negatived, 12 ayes</td></tr>
+<tr><td>14 Sep 1949</td><td>Draft Article 301A</td><td>Hindi belt members</td>
+<td>Devanagari numerals for official use</td><td>Not carried: withdrawn on the compromise, and the
+international form adopted</td></tr>
+<tr><td>14 Sep 1949</td><td>Draft Article 301B</td><td>A member of the Hindi belt</td>
+<td>A clause for the President to lay down the method of substituting Hindi for English</td>
+<td>Negatived, 6 ayes (the third division of the day)</td></tr>
+<tr><td>15 Sep 1949</td><td>New Article 15A, now 22</td><td>H. V. Kamath</td>
+<td>A bar on physical or mental ill treatment of a detainee</td><td>Negatived on 16 September as
+amendment No. 109, clause (2a) (CAD IX)</td></tr>
+<tr><td>17 Oct 1949</td><td>Preamble</td><td>H. V. Kamath</td>
+<td>Prefix "In the name of God"</td><td>Negatived, <b>41 ayes to 68 noes</b></td></tr>
+<tr><td>17 Oct 1949</td><td>Preamble</td><td>Hasrat Mohani; Brajeshwar Prasad</td>
+<td>"Union of Indian Socialistic Republics"; a secular commonwealth with a socialist order</td>
+<td>Both negatived in the same debate</td></tr>
+</tbody></table></div>
+<p class="panhint">Drag the table sideways to see every column.</p>
+
+<p>Two things about this table deserve emphasis, and both are examinable.</p>
+
+<p><b>First, the majority was not of one mind.</b> Every mover in the list except two was a
+Congress member, and the amendments were moved against positions the leadership had taken. The
+Assembly defeated its own side, on due process, on language and on God, in the same month as it
+adopted the rest of the text.</p>
+
+<p><b>Second, the defeated amendments are a map of the roads not taken.</b> Due process instead
+of procedure established by law would have made the Supreme Court the arbiter of legislation from
+1950. Hindustani instead of Hindi would have changed the language settlement. God in the Preamble
+would have changed the character of the document. A constitution is defined as much by what it
+refused as by what it contains, and the refusals are in the Debates, not in the textbooks.</p>
+
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 480" data-layout="bars" role="img" aria-label="Four bars give the number of votes cast in favour of each defeated amendment: 41 for the phrase in the name of God, 14 for Hindustani, 12 for and Urdu and 6 for the proposed Article 301B, with the rest of the House against each one."><defs><marker id="ar-4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="480" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The minority on each defeat</text><line x1="320.0" y1="74.0" x2="320.0" y2="282.0" stroke="#6b6558" stroke-width="1.4"/>
+<line x1="320.0" y1="282.0" x2="886.0" y2="282.0" stroke="#6b6558" stroke-width="1.4" marker-end="url(#ar-4)"/>
+<text x="306.0" y="112.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" text-anchor="end" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">"In the name of God", 17 Oct 1949</text>
+<rect x="322.0" y="96.0" width="540.0" height="24.0" rx="4" fill="#a51d2d" stroke="#a51d2d" stroke-width="0"/>
+<text x="872.0" y="113.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#a51d2d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">41</text>
+<text x="306.0" y="158.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" text-anchor="end" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">"Hindustani", 14 Sep 1949</text>
+<rect x="322.0" y="142.0" width="184.4" height="24.0" rx="4" fill="#c2410c" stroke="#c2410c" stroke-width="0"/>
+<text x="516.4" y="159.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#c2410c" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">14</text>
+<text x="306.0" y="204.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" text-anchor="end" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">"and Urdu", 14 Sep 1949</text>
+<rect x="322.0" y="188.0" width="158.0" height="24.0" rx="4" fill="#8a6d1f" stroke="#8a6d1f" stroke-width="0"/>
+<text x="490.0" y="205.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">12</text>
+<text x="306.0" y="250.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" text-anchor="end" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">New Article 301B, 14 Sep 1949</text>
+<rect x="322.0" y="234.0" width="79.0" height="24.0" rx="4" fill="#3b3b98" stroke="#3b3b98" stroke-width="0"/>
+<text x="411.0" y="251.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#3b3b98" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">6</text>
+<text x="886.0" y="304.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#6b6558" text-anchor="end" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">votes in favour</text>
+<text x="44.0" y="304.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">every other member voted against; each amendment was negatived</text>
+<rect x="28" y="342" width="924" height="102" rx="7" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1"/>
+<rect x="28" y="342" width="4" height="102" fill="#8a6d1f"/>
+<text x="46.0" y="362.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT THIS SHOWS</text>
+<text x="46.0" y="384.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The bars measure the size of a minority, and that is the point. These are not unanimous refusals; they are divisions</text>
+<text x="46.0" y="402.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">in which a substantial group of members took a position and lost. The God amendment was defeated 68 to 41, which is</text>
+<text x="46.0" y="420.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">the only one of the four with a full division recorded. Eleven amendments were moved and defeated in this Assembly,</text>
+<text x="46.0" y="438.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">and not one of the twenty four books on the shelf mentions any of them.</text></svg><figcaption><span class="fignum">Figure 1.4</span><b>How large the losing side was</b>. Forty one members voted for God in the Preamble and 68 against. The Assembly was not of one mind, and the divisions are in the Debates.</figcaption></figure>
+
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 636" data-layout="tree" role="img" aria-label="A tree of six movers and the defeated amendment each is known for, from K. T. Shah in November 1948 to the Preamble debate of October 1949, with the date each was lost."><defs><marker id="ar-5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="636" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Who moved what</text><rect x="44.0" y="82.0" width="206.0" height="62.0" rx="8" fill="#ececf7" stroke="#3b3b98" stroke-width="1.4"/>
+<text x="58.0" y="107.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Eleven amendments, six</text>
+<text x="58.0" y="124.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">movers</text>
+<line x1="250.0" y1="109.0" x2="284.0" y2="109.0" stroke="#3b3b98" stroke-width="1.5"/>
+<line x1="284.0" y1="109.0" x2="284.0" y2="472.0" stroke="#3b3b98" stroke-width="1.5"/>
+<line x1="284.0" y1="110.0" x2="310.0" y2="110.0" stroke="#a51d2d" stroke-width="1.4" marker-end="url(#ar-5)"/>
+<rect x="310.0" y="88.0" width="288.0" height="50.0" rx="7" fill="#fbeaec" stroke="#a51d2d" stroke-width="1.1"/>
+<text x="324.0" y="112.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Kazi Syed Karimuddin</text>
+<line x1="600.0" y1="112.0" x2="632.0" y2="132.0" stroke="#d9d0bd" stroke-width="1.1" marker-end="url(#ar-5)"/>
+<circle cx="636" cy="132" r="3" fill="#a51d2d"/>
+<text x="648.0" y="136.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">No. 512, due process, lost 13 Dec 1948</text>
+<line x1="284.0" y1="182.0" x2="310.0" y2="182.0" stroke="#c2410c" stroke-width="1.4" marker-end="url(#ar-5)"/>
+<rect x="310.0" y="160.0" width="288.0" height="50.0" rx="7" fill="#fdf0e6" stroke="#c2410c" stroke-width="1.1"/>
+<text x="324.0" y="184.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Thakur Dass Bhargava</text>
+<line x1="600.0" y1="184.0" x2="632.0" y2="204.0" stroke="#d9d0bd" stroke-width="1.1" marker-end="url(#ar-5)"/>
+<circle cx="636" cy="204" r="3" fill="#c2410c"/>
+<text x="648.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">No. 525, the same words, lost with it</text>
+<line x1="284.0" y1="254.0" x2="310.0" y2="254.0" stroke="#3b3b98" stroke-width="1.4" marker-end="url(#ar-5)"/>
+<rect x="310.0" y="232.0" width="288.0" height="50.0" rx="7" fill="#ececf7" stroke="#3b3b98" stroke-width="1.1"/>
+<text x="324.0" y="256.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Hari Vishnu Kamath</text>
+<line x1="600.0" y1="256.0" x2="632.0" y2="276.0" stroke="#d9d0bd" stroke-width="1.1" marker-end="url(#ar-5)"/>
+<circle cx="636" cy="276" r="3" fill="#3b3b98"/>
+<text x="648.0" y="280.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">No. 109, detenues, lost 16 Sep 1949</text>
+<line x1="284.0" y1="326.0" x2="310.0" y2="326.0" stroke="#8a6d1f" stroke-width="1.4" marker-end="url(#ar-5)"/>
+<rect x="310.0" y="304.0" width="288.0" height="50.0" rx="7" fill="#f7f0dc" stroke="#8a6d1f" stroke-width="1.1"/>
+<text x="324.0" y="328.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Naziruddin Ahmad</text>
+<line x1="600.0" y1="328.0" x2="632.0" y2="348.0" stroke="#d9d0bd" stroke-width="1.1" marker-end="url(#ar-5)"/>
+<circle cx="636" cy="348" r="3" fill="#8a6d1f"/>
+<text x="648.0" y="352.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">"and sincerely", lost 26 Aug 1949</text>
+<line x1="284.0" y1="398.0" x2="310.0" y2="398.0" stroke="#14684f" stroke-width="1.4" marker-end="url(#ar-5)"/>
+<rect x="310.0" y="376.0" width="288.0" height="50.0" rx="7" fill="#e6f2ec" stroke="#14684f" stroke-width="1.1"/>
+<text x="324.0" y="400.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">K. T. Shah</text>
+<line x1="600.0" y1="400.0" x2="632.0" y2="420.0" stroke="#d9d0bd" stroke-width="1.1" marker-end="url(#ar-5)"/>
+<circle cx="636" cy="420" r="3" fill="#14684f"/>
+<text x="648.0" y="424.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">"Secular, Federal, Socialist", lost 15 Nov 1948</text>
+<line x1="284.0" y1="470.0" x2="310.0" y2="470.0" stroke="#a51d2d" stroke-width="1.4" marker-end="url(#ar-5)"/>
+<rect x="310.0" y="448.0" width="288.0" height="50.0" rx="7" fill="#fbeaec" stroke="#a51d2d" stroke-width="1.1"/>
+<text x="324.0" y="472.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Hasrat Mohani and others</text>
+<line x1="600.0" y1="472.0" x2="632.0" y2="492.0" stroke="#d9d0bd" stroke-width="1.1" marker-end="url(#ar-5)"/>
+<circle cx="636" cy="492" r="3" fill="#a51d2d"/>
+<text x="648.0" y="496.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">A socialist republic, lost 17 Oct 1949</text>
+<rect x="28" y="534" width="924" height="66" rx="7" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1"/>
+<rect x="28" y="534" width="4" height="66" fill="#8a6d1f"/>
+<text x="46.0" y="554.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT THIS SHOWS</text>
+<text x="46.0" y="576.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Due process is Karimuddin's, with Bhargava moving the same substitution; Kamath's defeats are the oath, the detenue</text>
+<text x="46.0" y="594.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">and the Preamble.</text></svg><figcaption><span class="fignum">Figure 1.5</span><b>Six men, and what each of them lost</b>. A tree naming the mover of each defeated amendment, so that the attributions can be checked one by one.</figcaption></figure>
+
+<h2 id="s3b-8" data-num="3B.8" data-nav="The social revolution, tested" data-group="Part B · The charges"><span class="n">3B.8</span>The social revolution, tested clause by clause</h2>
+
+<p>"Social revolution" is Austin's phrase, and a phrase is not evidence. The test is whether the
+text does anything a purely elite document would not do. Take the four clauses in order, and note
+in each case who pays for them.</p>
+
+<figure class="fig"><svg data-kind="plate" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 435" data-layout="cascade" role="img" aria-label="Four staged cards run left to right: Article 17 abolishes untouchability, Article 15(2) opens public places, Articles 23 and 24 prohibit forced and child labour, and Articles 38, 39 and 46 impose a duty on the State to redistribute."><defs><marker id="ar-6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="435" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The social clauses, in the order the Assembly wrote them</text><rect x="26.0" y="96.0" width="218.5" height="201.0" rx="8" fill="#fbeaec" stroke="#a51d2d" stroke-width="1.3"/>
+<text x="38.0" y="120.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#a51d2d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Article 17</text>
+<text x="38.0" y="142.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Untouchability abolished</text>
+<text x="38.0" y="192.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Practice in any form is an</text>
+<text x="38.0" y="207.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">offence. The clause puts the</text>
+<text x="38.0" y="223.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">State on the side of the</text>
+<text x="38.0" y="238.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">person excluded, against the</text>
+<text x="38.0" y="254.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">social order that excluded</text>
+<text x="38.0" y="269.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">him.</text>
+<line x1="247.5" y1="196.5" x2="259.5" y2="196.5" stroke="#a51d2d" stroke-width="1.8" marker-end="url(#ar-6)"/>
+<rect x="262.5" y="96.0" width="218.5" height="201.0" rx="8" fill="#fdf0e6" stroke="#c2410c" stroke-width="1.3"/>
+<text x="274.5" y="120.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#c2410c" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Article 15(2)</text>
+<text x="274.5" y="142.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The well, the tank, the</text>
+<text x="274.5" y="158.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">shop</text>
+<text x="274.5" y="192.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">No citizen may be denied</text>
+<text x="274.5" y="207.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">shops, restaurants, hotels,</text>
+<text x="274.5" y="223.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">wells, tanks, roads or public</text>
+<text x="274.5" y="238.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">resorts. The three places</text>
+<text x="274.5" y="254.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">where exclusion was enforced</text>
+<text x="274.5" y="269.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">are named.</text>
+<line x1="484.0" y1="196.5" x2="496.0" y2="196.5" stroke="#a51d2d" stroke-width="1.8" marker-end="url(#ar-6)"/>
+<rect x="499.0" y="96.0" width="218.5" height="201.0" rx="8" fill="#ececf7" stroke="#3b3b98" stroke-width="1.3"/>
+<text x="511.0" y="120.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#3b3b98" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Articles 23 and 24</text>
+<text x="511.0" y="142.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Labour, and the child</text>
+<text x="511.0" y="192.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Forced labour is prohibited</text>
+<text x="511.0" y="207.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">and no child under fourteen</text>
+<text x="511.0" y="223.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">may work in a factory, a mine</text>
+<text x="511.0" y="238.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">or hazardous employment. These</text>
+<text x="511.0" y="254.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">clauses reach the household.</text>
+<line x1="720.5" y1="196.5" x2="732.5" y2="196.5" stroke="#a51d2d" stroke-width="1.8" marker-end="url(#ar-6)"/>
+<rect x="735.5" y="96.0" width="218.5" height="201.0" rx="8" fill="#e6f2ec" stroke="#14684f" stroke-width="1.3"/>
+<text x="747.5" y="120.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#14684f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Articles 38, 39, 46</text>
+<text x="747.5" y="142.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The duty to redistribute</text>
+<text x="747.5" y="192.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The State shall distribute</text>
+<text x="747.5" y="207.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">material resources to subserve</text>
+<text x="747.5" y="223.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">the common good, prevent</text>
+<text x="747.5" y="238.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">concentration of wealth, and</text>
+<text x="747.5" y="254.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">promote the interests of the</text>
+<text x="747.5" y="269.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Scheduled Castes and Tribes.</text>
+<rect x="28" y="315" width="924" height="84" rx="7" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1"/>
+<rect x="28" y="315" width="4" height="84" fill="#8a6d1f"/>
+<text x="46.0" y="335.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT THIS SHOWS</text>
+<text x="46.0" y="357.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Each card is a clause that costs the majority something. None of them protects a client, and none of them could have</text>
+<text x="46.0" y="375.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">been drafted in the interest of the men who voted for it. That is the answer to charge three, and it is why the</text>
+<text x="46.0" y="393.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">chapter says the Assembly was elite in authorship and the opposite in purpose.</text></svg><figcaption><span class="fignum">Figure 1.6</span><b>Four clauses a lawyers' document would not have written</b>. Untouchability, the well and the tank, the child in the factory, and the duty to redistribute: four places where the text turns against the class that wrote it.</figcaption></figure>
+
+<p><b>Article 17.</b> Untouchability is abolished and its practice in any form is an offence
+punishable by law. This clause takes a social practice that was enforced by caste opinion, makes
+it a crime, and puts the State on the side of the person who was excluded. Nothing in it protects
+a landlord, a lawyer or a merchant. It costs the majority's own social order.</p>
+
+<p><b>Article 15(2).</b> No citizen may be denied access to shops, public restaurants, hotels and
+places of public entertainment, or the use of wells, tanks, bathing ghats, roads and places of
+public resort maintained out of State funds or dedicated to the public. This is the most concrete
+sentence in Part III. It names the well, the tank and the road, which are the three places where
+exclusion was actually enforced in an Indian village, and it opens them.</p>
+
+<p><b>Articles 23 and 24.</b> Traffic in human beings, begar and other similar forms of forced
+labour are prohibited. No child under fourteen may work in a factory or mine or in any other
+hazardous employment. These two clauses reach the household and the workshop, which is where the
+Constitution's authors themselves employed servants and where their own class employed children.
+A constitution written for its drafters would have stopped before Article 24.</p>
+
+<p><b>Articles 38, 39 and 46.</b> The State shall strive to secure a social order in which justice,
+social, economic and political, informs all institutions of national life. It shall direct its
+policy so that the ownership and control of material resources are distributed to subserve the
+common good, and so that the operation of the economic system does not result in the concentration
+of wealth. It shall promote the educational and economic interests of the Scheduled Castes, the
+Scheduled Tribes and the weaker sections, and protect them from injustice and exploitation. These
+are instructions to redistribute, addressed to future governments by men who owned
+property.</p>
+
+<p><b>The other side of the test.</b> Two clauses cut the other way, and the chapter does not hide
+them. Article 19(1)(f) made the right to acquire, hold and dispose of property a fundamental right,
+and Article 31 protected it against deprivation except by authority of law. Those two clauses
+delayed land reform by years and required the First Amendment and the Ninth Schedule to work
+around them, and they were not removed until 1978. The Assembly therefore wrote both the duty to
+redistribute and the right that resisted it, in the same document, in the same session.</p>
+
+<p><b>What that combination means.</b> It means the Assembly was not of one class interest, and it
+means the text is a compromise rather than a programme. A body of landlords would not have written
+Article 39(b). A body of revolutionaries would not have written Article 19(1)(f). The Assembly
+was a body of politicians who had to hold a coalition together, and the text is what a coalition
+produces when it is serious. That is a weaker claim than "social revolution" and a far more
+defensible one.</p>
+
+<h2 id="s3b-9" data-num="3B.9" data-nav="What the Assembly got wrong" data-group="Part B · The charges"><span class="n">3B.9</span>What the Assembly got wrong</h2>
+
+<p>An answer that defends the Assembly on all six charges is not an answer; it is a brief. The
+honest list of failures is short, and each item is testable.</p>
+
+<p><b>The emergency provisions.</b> Articles 352 to 360 were written for a country that had just
+seen partition, and they were used in 1962, 1971 and 1975. The 1975 use suspended the enforceable
+rights, including the right to life and liberty, and the safeguards the Assembly wrote proved
+inadequate. The 44th Amendment of 1978 was the repair, and it took twenty eight years.</p>
+
+<p><b>Article 356.</b> The power to assume the government of a state was used repeatedly against
+governments of other parties, and no two published counts agree on the total, before the judgment
+in <i>S. R. Bommai</i> in 1994 imposed a discipline on it. The Assembly wrote the words "if he is
+satisfied", and the satisfaction was the problem.</p>
+
+<p><b>The right to privacy.</b> Not named, and the omission was read as a denial until
+<i>K. S. Puttaswamy</i> in 2017 found it in Article 21. A text that does not name a right can
+still contain it, but it took sixty seven years to say so.</p>
+
+<p><b>Land and capital.</b> The Assembly left the redistribution of land to the States and to
+future amendments, and it made property a fundamental right on the way out. Whatever charge six
+says, this is the part of the record that supports it, and a good answer concedes it before
+answering.</p>
+
+<h2 id="s3b-10" data-num="3B.10" data-nav="The verdict" data-group="Part B · The charges"><span class="n">3B.10</span>The verdict, and a card to carry it</h2>
+
+<p>The Assembly was chosen by about one adult in six, twice removed, on a communal roll, in a
+country that was coming apart. It wrote a document that abolished untouchability, opened public
+places, banned forced labour and child labour, refused separate electorates, created a universal
+franchise it did not itself enjoy, and put on the State a duty to redistribute material
+resources. And it argued while it did so, defeating its own majority on the largest questions and
+recording the defeats.</p>
+
+<p>The charge is therefore <b>true in authorship and false in purpose</b>. That is not a
+compromise between the two positions; it is the only reading that fits both the composition of
+the House and the content of the text. A candidate who writes "the Assembly was unrepresentative,
+but it produced a representative document, and here is the evidence in Article 326, Article 17
+and the defeated amendments" has answered the question and shown the evidence for both halves of
+the sentence.</p>
+
+<p><b>Two quotations, used properly.</b> Austin wrote that the Assembly "was the Congress and the
+Congress was India", which is the sentence a critic quotes. He also wrote that the Constitution was
+"first and foremost a social document", which is the sentence the same critic forgets. Quote the
+pair together and the quotation stops being a weapon and becomes evidence: one historian described a
+one-party body and a social document, because the body was one party's and the document was not one
+class's.</p>
+
+<p>Ambedkar's closing speech of 25 November 1949 supplies the sharper line. "On the 26th of
+January 1950, we are going to enter into a life of contradictions. In politics we will have
+equality and in social and economic life we will have inequality." That is the Chairman of the
+Drafting Committee conceding the charge in advance: the Constitution could deliver political
+equality at once and social equality only slowly. It is the most honest sentence in the debate, and
+the one to end an answer with.</p>
+
+<div class="box card" data-card="s3b-10"><span class="tag">The card · The six charges</span>
+<p><b>Charge 1, not elected.</b> True. One adult in six, indirect, communal roll. Answered by
+Article 326 and the 1952 election, in which 173 million were registered and about 106
+million voted.</p>
+<p><b>Charge 2, one party.</b> True of party, false of mind. Due process defeated, language
+amendments defeated 14 and 12 to the rest, God defeated by 41 ayes to 68 noes.</p>
+<p><b>Charge 3, lawyers.</b> True of form. Articles 17, 15(2), 23, 24, 38, 39 and 46 are not a
+pleader's clauses.</p>
+<p><b>Charge 4, fast and borrowed.</b> 165 days sat, 114 on the Draft, draft published February
+1948. Machinery borrowed, principle refused.</p>
+<p><b>Charge 5, League absent.</b> True, and it made the text less communal: Article 325, one
+roll, reserved seats instead of separate electorates.</p>
+<p><b>Charge 6, no social revolution.</b> Slow, not neutral. Land reform came through the First
+Amendment and the Ninth Schedule; "socialist" and "secular" came in 1976.</p>
+<p><b>For the paper.</b> The sentence to memorise: elite in authorship, the opposite in purpose,
+and the evidence is Article 326 against the franchise of 1946.</p>
+<p class="hi"><b>हिंदी में</b> · अभिजन · प्रतिनिधित्व · एक दल का प्रभुत्व · विधि का शासन · सामाजिक क्रांति · संविधान सभा की रचना</p>
+</div>
+</div></div></div>
+<nav class="booknav"><a href="03a-the-assembly.html">← Ch. 3A</a><span class="sep">·</span><a href="index.html">Contents</a><span class="sep">·</span><a href="03c-the-legacy.html">Ch. 3C →</a></nav>
+</body>
+</html>
