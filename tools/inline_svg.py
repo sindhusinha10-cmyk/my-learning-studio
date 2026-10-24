@@ -58,7 +58,9 @@ CLASSES = {
 VAR = re.compile(r'var\(--([a-z-]+)\)')
 TAG = re.compile(r'<(text|rect|line|path|circle|polygon|polyline|g|tspan)\b([^>]*)>')
 CLASS_ATTR = re.compile(r'\s*class="([^"]*)"')
-STYLE_ATTR = re.compile(r'\s*style="([^"]*)"')
+# The lookbehind matters: without it this also matches the style="italic"
+# inside font-style="italic", and leaves a broken "font-" behind.
+STYLE_ATTR = re.compile(r'(?<![-\w])\s*style="([^"]*)"')
 PAINT_ATTR = re.compile(r'\b(fill|stroke)="(var\(--[a-z-]+\))"')
 
 
@@ -108,7 +110,9 @@ def fix_tag(m):
 
     props = {k: PALETTE.get(v, v) for k, v in class_style(classes).items()}
     # defaults for text tags that had no class
-    if tag in ('text', 'tspan'):
+    # Only where the drawing has not chosen a face itself: a plate title set in
+    # the serif must not be overridden by a house default injected as a style.
+    if tag in ('text', 'tspan') and 'font-family' not in attrs:
         props.setdefault('font-family', SANS)
     props.update({k: resolve_vars(v) for k, v in inline.items()})   # author wins
 

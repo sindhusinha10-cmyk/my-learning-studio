@@ -9,26 +9,28 @@
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
 
-  --paper: #faf9f6;
-  --panel: #ffffff;
-  --ink: #1b1f24;
-  --ink-soft: #3c454f;
-  --ink-mute: #5e6b76;
-  --rule: #e2ded5;
-  --rule-strong: #cdc7ba;
+  --paper: #fbf8f1;
+  --panel: #fdfcf8;
+  --ink: #23211e;
+  --ink-soft: #3f3b34;
+  --ink-mute: #6f675c;
+  --rule: #e3ddd0;
+  --rule-strong: #d2c9b8;
 
-  /* One restrained set: navy for structure, teal for what followed, clay for
-     what went wrong, ochre for money and notes. The figures use the same six. */
-  --saffron: #a04b2a;
-  --saffron-soft: #f6ece6;
-  --indigo: #1f3b57;
-  --indigo-soft: #e9eef3;
-  --green: #18615a;
-  --green-soft: #e6efed;
-  --crimson: #7d2e37;
-  --crimson-soft: #f4e8e9;
-  --gold: #7a6122;
-  --gold-soft: #f4efdf;
+  /* Matte, taken from ledgers rather than screenshots: slate blue carries
+     structure, burnt sienna what failed, bottle green what followed, oxblood
+     what was struck out, old gold money, taupe the second voice. The figures
+     use the same six values, so a page of drawings reads as one book. */
+  --saffron: #96603f;
+  --saffron-soft: #f3e9e1;
+  --indigo: #33475b;
+  --indigo-soft: #eceef1;
+  --green: #3e5a4c;
+  --green-soft: #e9eee9;
+  --crimson: #74383c;
+  --crimson-soft: #f1e5e5;
+  --gold: #8b7434;
+  --gold-soft: #f2eddd;
 
   --shadow-sm: 0 1px 2px rgba(22, 24, 29, .06);
   --shadow-md: 0 6px 24px -12px rgba(22, 24, 29, .28);
@@ -740,7 +742,7 @@ figure.fig.scene .fignum { float: right; margin: 0 0 6px 10px; }
    it is a heading: 16px, ink, with the stage letter in a filled chevron and the
    stage's job set in small caps beside it. The old version was 10px of grey
    letterspacing, which is why nobody could see where a stage began. */
-.stage{display:flex;align-items:center;gap:.7rem;margin:2.1rem 0 1rem;
+.stage{display:flex;align-items:center;gap:.7rem;margin:3.1rem 0 1.15rem;
   padding:0 0 .6rem;border-bottom:1.5px solid var(--rule-strong);
   font-family:var(--sans);font-size:1.06rem;font-weight:650;line-height:1.3;
   color:var(--ink);text-transform:none;letter-spacing:0}
@@ -751,12 +753,12 @@ figure.fig.scene .fignum { float: right; margin: 0 0 6px 10px; }
   text-transform:uppercase}
 .stage .st-title{font-size:1.06rem;font-weight:600}
 .stage-a .st-badge{background:var(--saffron)} .stage-a .st-kind{color:var(--saffron)}
-.stage-b .st-badge{background:var(--indigo)}  .stage-b .st-kind{color:var(--indigo)}
-.stage-c .st-badge{background:var(--green)}   .stage-c .st-kind{color:var(--green)}
+.stage-b{margin-top:3.6rem} .stage-b .st-badge{background:var(--indigo)}  .stage-b .st-kind{color:var(--indigo)}
+.stage-c{margin-top:3.6rem} .stage-c .st-badge{background:var(--green)}   .stage-c .st-kind{color:var(--green)}
 
 /* The defects of Stage A and the results of Stage C, as categories and items
    rather than one long paragraph. Every Act in the chapter uses this list. */
-ul.defects,ul.results{list-style:none;margin:.4rem 0 1.3rem;padding:0;
+ul.defects,ul.results{list-style:none;margin:.4rem 0 1.9rem;padding:0;
   display:grid;gap:.5rem;counter-reset:d}
 ul.defects>li,ul.results>li{position:relative;margin:0;padding:.65rem .9rem .7rem 2.9rem;
   background:var(--panel);border:1px solid var(--rule);border-left:3px solid var(--saffron);
@@ -781,7 +783,7 @@ ul.defects .d-cat,ul.results .d-cat{font-weight:650;color:var(--ink)}
 .calc{font-family:var(--sans);font-size:.9em;color:var(--ink-soft);
   background:var(--indigo-soft);padding:.04em .3em;border-radius:2px}
 
-table.pillar{font-size:.84rem;width:100%;border-collapse:collapse;margin:1.4rem 0}
+table.pillar{font-size:.84rem;width:100%;border-collapse:collapse;margin:1.4rem 0 2.2rem}
 table.pillar th,table.pillar td{text-align:left;vertical-align:top;padding:.5rem .55rem;
   border-bottom:1px solid var(--rule)}
 table.pillar th{font-family:var(--sans);font-size:.68rem;letter-spacing:.08em;

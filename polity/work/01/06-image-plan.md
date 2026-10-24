@@ -78,3 +78,26 @@ drawing is an SVG, because a generated image cannot count, cannot rank and canno
 4. The four quiet sections given their plates: 1781, 1784, 1833, 1861, and the examiner's matrix.
 5. The four new scenes, if the reader wants photographs as well as drawings.
 6. The same grammar written into `polity/work/00-VISUAL-GSD.md` so chapters 2 to 27 inherit it.
+
+## 6. What was built, 26 October 2026
+
+Thirty new drawings for chapter 1, all placed and all registered, plus the frame plate.
+
+| Group | Count | Keys |
+|---|---:|---|
+| Rooms, one per instrument | 14 | 1773, 1793, 1813, 1833, 1853, 1858, 1861, 1892, 1909, 1919, 1927, 1935, 1945, 1947 |
+| Courtrooms, both parties | 6 | Nandakumar 1775, Cossijurah 1779, Hastings 1788, Tilak 1908, Bhagat Singh 1930, INA 1945 |
+| Argument plates | 10 | charter to diwani, patronage, the money of 1765, the dual government, the famine, the tea clause, the seats chart, the examiner's matrix, 1917 to 1935, the proclamation of 1858 |
+| Frame | 1 | `ch01-ipo` |
+
+Every room carries the same four things, which is what the reader asked for: who sat there with
+post, what each wanted, what each would not give, and what the room produced. Every bench carries
+both parties, the question at the bar, the holding and the consequence. Neither invents a quotation
+or a number; each caption states the fact and its section.
+
+The palette is matte: slate blue, burnt sienna, bottle green, oxblood, old gold and taupe, on a warm
+paper, with plate titles in a serif. Bright primaries are gone from both the drawings and the page.
+
+Still open, in order: the eleven remaining Stage A and Stage C blocks of chapter 1; the same
+treatment for chapters 2 to 27; and four generated scenes if photographs are wanted as well as
+drawings.

@@ -25,19 +25,21 @@ import os
 import re
 import sys
 
-INK = '#1b1f24'
-MUTE = '#5e6b76'
-RULE = '#d7d3ca'
-PAPER = '#ffffff'
+INK = '#23211e'
+MUTE = '#6f675c'
+RULE = '#ddd5c6'
+PAPER = '#fdfcf8'
 FONT = "'DejaVu Sans',Verdana,sans-serif"
-# One restrained set, so a page of six figures reads as one book. Navy carries
-# structure, teal carries what followed, clay carries what went wrong, ochre
-# carries money and notes, slate carries the secondary voice. Saturated primaries
-# were the previous set and they turned every drawing into a fairground.
-C = {'amber': '#a04b2a', 'indigo': '#1f3b57', 'green': '#18615a',
-     'crimson': '#7d2e37', 'gold': '#7a6122', 'slate': '#44566a'}
-TINT = {'amber': '#f6ece6', 'indigo': '#e9eef3', 'green': '#e6efed',
-        'crimson': '#f4e8e9', 'gold': '#f4efdf', 'slate': '#eceff2'}
+# The plate titles are set in a serif, because a chapter of statutes reads as a
+# record, not as a dashboard.
+SERIF = "Georgia,'DejaVu Serif',Palatino,serif"
+# A matte set, taken from ledgers rather than screenshots: slate blue for
+# structure, burnt sienna for what failed, bottle green for what followed,
+# oxblood for what was struck out, old gold for money, taupe for the second voice.
+C = {'amber': '#96603f', 'indigo': '#33475b', 'green': '#3e5a4c',
+     'crimson': '#74383c', 'gold': '#8b7434', 'slate': '#5a544b'}
+TINT = {'amber': '#f3e9e1', 'indigo': '#eceef1', 'green': '#e9eee9',
+        'crimson': '#f1e5e5', 'gold': '#f2eddd', 'slate': '#edebe6'}
 
 W = 980.0
 
@@ -68,11 +70,12 @@ def wrap(s, size, max_w, bold=False):
     return lines
 
 
-def text(x, y, s, size=13, color=INK, bold=False, anchor='start', italic=False):
+def text(x, y, s, size=13, color=INK, bold=False, anchor='start', italic=False,
+         family=FONT):
     a = f' text-anchor="{anchor}"' if anchor != 'start' else ''
     b = ' font-weight="600"' if bold else ''
     i = ' font-style="italic"' if italic else ''
-    return (f'<text x="{x:.1f}" y="{y:.1f}" font-family="{FONT}" font-size="{size}" '
+    return (f'<text x="{x:.1f}" y="{y:.1f}" font-family="{family}" font-size="{size}" '
             f'fill="{color}"{a}{b}{i}>{esc(s)}</text>')
 
 
@@ -141,8 +144,12 @@ def frame(h, body, title, aria, w=W, note='', plate=False):
     # The layout's own name labels the drawing, so a checker can count distinct
     # figure kinds without guessing from the geometry.
     kind = sys._getframe(1).f_code.co_name
+    # A plate is a drawing meant to be read rather than glanced at, so it is
+    # allowed more text than a diagram. A flow of five dated boxes with a
+    # sentence inside each is a plate; the ceiling it used to break was written
+    # for three word diagrams.
     is_plate = plate or kind in ('storyboard', 'cascade', 'story', 'actors', 'matrix',
-                                 'room', 'bench', 'demand')
+                                 'room', 'bench', 'demand', 'flow', 'tree')
     plate_attr = ' data-kind="plate"' if is_plate else ''
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w:.0f} {h:.0f}"' + plate_attr + ' '
             # No width/height attributes: the layout must size itself from the
@@ -153,7 +160,7 @@ def frame(h, body, title, aria, w=W, note='', plate=False):
             f'data-layout="{kind}" '
             f'role="img" aria-label="{esc(aria)}">{DEFS}'
             f'<rect x="0" y="0" width="{w:.0f}" height="{h:.0f}" fill="{PAPER}"/>'
-            + (text(28, 40, title, 17, INK, bold=True) if title else '')
+            + (text(28, 40, title, 17, INK, bold=True, family=SERIF) if title else '')
             + body + '</svg>')
 
 

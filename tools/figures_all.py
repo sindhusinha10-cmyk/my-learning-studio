@@ -5993,9 +5993,9 @@ FIGS['ch01-holdpower'] = ch01_holdpower
 def ch01_ipo():
     """The Input, Processing, Output frame, drawn as a process and worked once.
 
-    The chapter says fifteen times that each Act is read the same way. A reader told
-    that in prose has to hold the shape in his head; this drawing holds it for him,
-    and puts the six pillars where the processing actually happens.
+    Old money, not PowerPoint: cream chevrons with a hairline, ink lettering, a
+    serif title, and enough air between the three stages that the eye can see
+    where one ends.
     """
     inv = [('A', 'INPUT', 'what had failed', 'amber',
             [('A named failure, never a mood',
@@ -6029,76 +6029,72 @@ def ch01_ipo():
               'of the next instrument.')])]
 
     left = 28.0
-    gap = 16.0
+    gap = 30.0
     colw = (980 - 2 * 28 - 2 * gap) / 3
-    notch = 17.0
     body = []
-    y = 74.0
-    ch_h = 54.0
+    y = 84.0
+    ch_h = 58.0
     for i, (letter, kind, sub, tone, _items) in enumerate(inv):
         x = left + i * (colw + gap)
-        d = (f'M{x + 2:.1f} {y:.1f} L{x + colw - notch:.1f} {y:.1f} '
-             f'L{x + colw - 2:.1f} {y + ch_h / 2:.1f} L{x + colw - notch:.1f} {y + ch_h:.1f} '
-             f'L{x + 2:.1f} {y + ch_h:.1f} L{x + notch:.1f} {y + ch_h / 2:.1f} Z')
-        body.append(F.path(d, F.C[tone], 0, None, False, F.C[tone]))
-        body.append(F.text(x + notch + 12, y + 23, f'{letter} · {kind}', 14, F.PAPER, True))
-        body.append(F.text(x + notch + 12, y + 41, sub, 11.8, F.TINT[tone]))
+        body.append(F.rect(x, y, colw, ch_h, F.TINT[tone], F.C[tone], 3, None, 1.1))
+        body.append(F.rect(x, y, colw, 3.2, F.C[tone], F.C[tone], 1))
+        body.append(F.text(x + 18, y + 25, f'{letter}', 19, F.C[tone], True, family=F.SERIF))
+        body.append(F.text(x + 42, y + 24, kind, 11.6, F.INK, True))
+        body.append(F.text(x + 18, y + 44, sub, 11.4, F.MUTE, italic=True))
+        if i < 2:
+            body.append(F.text(x + colw + gap / 2, y + ch_h / 2 + 6, '\u2192', 15, F.MUTE, True, 'middle'))
 
-    yb = y + ch_h + 16
+    yb = y + ch_h + 26
     for i in range(3):
         cx = left + i * (colw + gap) + colw / 2
-        body.append(F.line(cx, y + ch_h + 2, cx, yb - 3, F.MUTE, 1.2, None, True))
+        body.append(F.line(cx, y + ch_h + 4, cx, yb - 8, F.RULE, 1.1, None, True))
 
     bottom = yb
     for i, (letter, kind, sub, tone, items) in enumerate(inv):
         x = left + i * (colw + gap)
         yy = yb
         for head, txt in items:
-            ppt, nlines = F.para(x + 13, yy + 34, txt, 11.4, colw - 26, F.INK)
-            h = 30 + 15.4 * max(nlines, 1)
-            body.append(F.rect(x, yy, colw, h, F.TINT[tone], F.RULE, 7, None, 1.0))
-            body.append(F.rect(x, yy, 3.4, h, F.C[tone], F.C[tone], 2))
-            body.append(F.text(x + 13, yy + 17, head, 11.6, F.C[tone], True))
+            ppt, nlines = F.para(x + 14, yy + 34, txt, 11.4, colw - 28, F.INK)
+            h = 30 + 15.2 * max(nlines, 1)
+            body.append(F.rect(x, yy, colw, h, F.PAPER, F.RULE, 3, None, 0.9))
+            body.append(F.rect(x, yy, 2.6, h, F.C[tone], F.C[tone], 1))
+            body.append(F.text(x + 14, yy + 19, head, 11.2, F.C[tone], True))
             body.append(ppt)
-            yy += h + 9
+            yy += h + 12
         bottom = max(bottom, yy)
 
-    # the six pillars, three to a row, because six across is unreadable
-    yp = bottom + 4
-    body.append(F.text(left, yp + 12,
-                       'THE SIX PILLARS, AND THE ONLY SIX THINGS AN ACT HERE CAN CHANGE',
+    yp = bottom + 22
+    body.append(F.text(left, yp, 'THE SIX PILLARS, AND THE ONLY SIX THINGS AN ACT HERE CAN CHANGE',
                        11.0, F.MUTE, True))
     chips = ['1 · Monopoly of trade', '2 · Control of the Company in London',
              '3 · Administration in India', '4 · Central legislature',
              '5 · Provincial legislature', '6 · Revenue, judiciary, other']
-    cw = (980 - 2 * 28 - 2 * 8) / 3
+    cw = (980 - 2 * 28 - 2 * 10) / 3
     for i, name in enumerate(chips):
-        cx = left + (i % 3) * (cw + 8)
-        cy = yp + 26 + (i // 3) * 32
-        body.append(F.rect(cx, cy, cw, 26, F.PAPER, F.C['slate'], 6, None, 0.9))
+        cx = left + (i % 3) * (cw + 10)
+        cy = yp + 14 + (i // 3) * 32
+        body.append(F.rect(cx, cy, cw, 26, F.PAPER, F.RULE, 2, None, 0.9))
         body.append(F.text(cx + 11, cy + 17.5, name, 11.2, F.INK))
 
-    # one worked example, so the frame is not an abstraction
-    ye = yp + 26 + 2 * 32 + 8
+    ye = yp + 14 + 2 * 32 + 22
     eg = ('A: three presidencies, one treasury, private trade, no audit, and no head of British '
           'India.     B: a Governor-General with four councillors, Bombay and Madras '
           'subordinated, a Supreme Court at Calcutta, the Directors reporting to the '
           'government.     C: a council that could outvote its own Governor-General, and a court '
           'that would hang a man the government was trying.')
     boxw = 980 - 2 * 28
-    eppt, elines = F.para(left + 14, ye + 36, eg, 11.4, boxw - 28, F.INK)
-    eh = 24 + 15.6 * max(elines, 1) + 10
-    band = F.rect(left, ye, boxw, eh, F.TINT['gold'], F.RULE, 7, None, 1.0)
-    body.append(band)
-    body.append(F.text(left + 14, ye + 19, 'WORKED ONCE · THE REGULATING ACT, 1773', 11.0,
+    eppt, elines = F.para(left + 16, ye + 40, eg, 11.4, boxw - 32, F.INK)
+    eh = 28 + 15.6 * max(elines, 1) + 12
+    body.append(F.rect(left, ye, boxw, eh, F.TINT['gold'], F.RULE, 3, None, 0.9))
+    body.append(F.text(left + 16, ye + 21, 'WORKED ONCE · THE REGULATING ACT, 1773', 11.0,
                        F.C['gold'], True))
     body.append(eppt)
 
-    svg = F.frame(ye + eh + 40, '\n'.join(body),
+    svg = F.frame(ye + eh + 44, '\n'.join(body),
                   'One frame, fifteen times: input, processing, output',
-                  'Three chevrons, input, processing and output, each with three labelled boxes, '
-                  'the six pillars in two rows, and the Regulating Act of 1773 worked through the '
-                  'frame as an example.',
+                  'Three cream panels, input, processing and output, each with three labelled '
+                  'boxes, the six pillars in two rows, and the Regulating Act of 1773 worked '
+                  'through the frame as an example.',
                   note='The frame is the reason the chapter is read in order. Stage A names the '
                        'failure, Stage B shows which of the six pillars moved and which did not, '
                        'and Stage C states the power that resulted, including the one it broke.',
@@ -6109,3 +6105,941 @@ def ch01_ipo():
 
 
 FIGS['ch01-ipo'] = ch01_ipo
+
+
+# ------------------------------------------------ chapter 01, the rooms, I
+def ch01_room1773():
+    svg, _ = F.room(
+        'Westminster, March 1772 to June 1773. The Commons has the Company’s accounts in front of '
+        'it, and a charter that says the Company is a trading corporation.',
+        [('Lord North · Prime Minister and Chancellor',
+          'The loan repaid, and the Company’s government under the Crown.',
+          'He would not break the charter; he would bend it.', 'indigo'),
+         ('Edmund Burke · Rockingham Whig, select committee',
+          'The Company’s rights examined as a question of law, not confiscated.',
+          'He would not vote for a bill that ignored the charter.', 'green'),
+         ('Robert Clive · returned Governor of Bengal',
+          'His fortune and his record defended before the House.',
+          'He would not accept that his wealth was public money.', 'amber'),
+         ('Lord Mansfield · Lord Chief Justice',
+          'Charter property protected against a vote of the Commons.',
+          'He would not let Parliament take property without law.', 'slate'),
+         ('The Court of Directors · twenty four, elected by proprietors',
+          'Patronage kept, and the dividend paid.',
+          'They would not surrender the appointment of governors.', 'crimson')],
+        ('What the room produced', [
+            'A loan of one and a half million pounds, at four per cent, and an Act that governs the '
+            'Company without dissolving it.',
+            'A Governor-General of Bengal and a council of four, named in the statute, holding '
+            'office for five years, removable by the Crown.',
+            'A Supreme Court at Fort William, one Chief Justice and three judges, appointed by the '
+            'Crown, with jurisdiction over British subjects.'],
+         'green'),
+        'Westminster, 1772 to 1773: the room that wrote the Regulating Act',
+        'Five parties at the Regulating Act, Lord North, Burke, Clive, Mansfield and the Court of '
+        'Directors, each with what they wanted and what they would not give, and the three things '
+        'the Act produced.',
+        note='Every later Act is written in a room like this one, and the shape of the room explains '
+             'the shape of the Act: the charter survives because Mansfield and the proprietors '
+             'insist, and government is installed because North and the Commons insist.')
+    return ('Who wrote the Regulating Act, and what each of them would not give', svg,
+            'Five parties in 1772 and 1773, and the three instruments the Act produced: a loan, a '
+            'Governor-General in council, and a Supreme Court.')
+
+
+def ch01_room1793():
+    svg, _ = F.room(
+        'London, 1793. The first renewal of the charter to fall after a Board of Control exists, and '
+        'the first to be argued while a Governor-General is settling the land revenue of Bengal.',
+        [('Henry Dundas · the Board’s first effective president',
+          'Control that runs without a new statute every year.',
+          'He would not let the Directors name the governors.', 'indigo'),
+         ('Lord Cornwallis · Governor-General, in Bengal',
+          'A revenue settlement fixed in perpetuity, and a service that cannot trade.',
+          'He would not leave the collectors free to revise it.', 'green'),
+         ('John Shore · the man who would succeed him',
+          'The settlement completed, and the Company’s accounts made public.',
+          'He would not hurry the settlement for a statute.', 'slate'),
+         ('The Court of Directors · twenty four',
+          'The monopoly renewed, and patronage left alone.',
+          'They would not give up the China trade.', 'amber')],
+        ('What the room produced', [
+            'Twenty years more of exclusive trade, the monopoly renewed rather than reformed.',
+            'The Board of Control’s expenses charged on the revenues of India, so control was paid '
+            'for by the governed.',
+            'The Governor-General given power to override his own council in an emergency, which is '
+            'the opposite of the device of 1773.'],
+         'green'),
+        'London, 1793: renewal bought with Indian revenue',
+        'Four parties at the Charter Act of 1793, Dundas, Cornwallis, Shore and the Directors, with '
+        'the three provisions the Act produced.',
+        note='The lesson of 1793 is in the arithmetic: the cost of being controlled is charged to '
+             'the territory being controlled. Every later demand for financial devolution begins '
+             'from this entry in the books.')
+    return ('1793: the renewal that made the governed pay for their own control', svg,
+            'Four parties at the 1793 renewal, and the three provisions: twenty more years of '
+            'monopoly, Board expenses on Indian revenue, and an override for the Governor-General.')
+
+
+def ch01_room1813():
+    svg, _ = F.room(
+        'London, 1812 to 1813. Manchester has cloth it cannot sell, the evangelicals have a '
+        'congregation they cannot reach, and the charter is open for renewal again.',
+        [('Lord Liverpool · Prime Minister',
+          'Trade opened where British manufactures need a market.',
+          'He would not touch the China monopoly.', 'indigo'),
+         ('Lord Buckinghamshire · President, Board of Control',
+          'The Company’s territories declared subject to the Crown in terms.',
+          'He would not say who would govern them afterwards.', 'slate'),
+         ('William Wilberforce · evangelical, on the Company’s charter',
+          'Bishops, missionaries and a clause allowing both.',
+          'He would not accept a charter without a religious clause.', 'green'),
+         ('The merchants of Manchester and Glasgow',
+          'The Indian market opened to private British shipping.',
+          'They would not accept a licence from the Company.', 'amber'),
+         ('The Court of Directors',
+          'The monopoly, at least in tea and in China.',
+          'They would not lose the China trade.', 'crimson')],
+        ('What the room produced', [
+            'The monopoly ended in India and kept in tea and in the China trade, which is the whole '
+            'compromise in one sentence.',
+            'One lakh rupees a year set apart for education, a clause that becomes the argument for '
+            'every later grant.',
+            'Sovereignty over the Company’s territories asserted in the statute, and a licence '
+            'system for missionaries.'],
+         'green'),
+        'London, 1813: the loom, the mission and the clause on sovereignty',
+        'Five parties at the Charter Act of 1813, Liverpool, Buckinghamshire, Wilberforce, the '
+        'Manchester merchants and the Directors, and the three provisions that resulted.',
+        note='1813 is the first Act in which the Company is told what its territory is for. Trade, '
+             'education and religion are all written into a charter that had been about trade alone.')
+    return ('1813: the charter opened, and told what its territory was for', svg,
+            'Five parties at the 1813 renewal, and three results: the India monopoly ended, one '
+            'lakh for education, and Crown sovereignty asserted in terms.')
+
+
+def ch01_room1833():
+    svg, _ = F.room(
+        'London, 1833. The charter is renewed for twenty years, the Company’s trade is gone, and the '
+        'question is what remains of the Company besides its offices.',
+        [('Earl Grey · Prime Minister',
+          'One government for one India, and the Company out of trade.',
+          'He would not abolish the Company; he would empty it.', 'indigo'),
+         ('Charles Grant · President, Board of Control',
+          'A single Governor-General of India, and a law member to codify.',
+          'He would not leave the presidencies making their own law.', 'slate'),
+         ('Thomas Babington Macaulay · first Law Member',
+          'A commission to codify Indian law into one body.',
+          'He would not defend the existing courts.', 'green'),
+         ('Lord William Bentinck · Governor-General',
+          'The reforms he had begun given a legal base, including the abolition of sati.',
+          'He would not wait for the code to reform.', 'amber'),
+         ('Raja Ram Mohan Roy · in London on the Company’s charter',
+          'Indians admitted to office and to the jury.',
+          'He would not accept a statute that barred them by colour.', 'crimson')],
+        ('What the room produced', [
+            'One Governor-General of India, all law-making centralised, and the presidencies reduced '
+            'to administrations.',
+            'A fourth, law member, without a vote except on legislation, and the first Law '
+            'Commission.',
+            'A direction to abolish slavery in India, and a clause that no person is disabled from '
+            'office by religion, place of birth, descent or colour.'],
+         'green'),
+        'London, 1833: one law, one Governor-General, and a colour bar with a clause against it',
+        'Five parties at the Charter Act of 1833, Grey, Grant, Macaulay, Bentinck and Ram Mohan Roy, '
+        'with the centralisation, the law member and the equality clause the Act produced.',
+        note='Section 87 is the surviving sentence of this room. It is the reason a later generation '
+             'could argue that the covenant of 1858 was a broken promise rather than a new gift.')
+    return ('1833: centralisation by statute, and an equality clause nobody enforced', svg,
+            'Five parties at the 1833 renewal, and three results: one Governor-General of India, a '
+            'law member and commission, and the clause opening office to Indians.')
+
+
+def ch01_room1853():
+    svg, _ = F.room(
+        'London, 1853. The last renewal before the Company falls, argued by a coalition that does '
+        'not intend to fight for the charter.',
+        [('Sir Charles Wood · President, Board of Control',
+          'An examination, so that appointment stops being patronage.',
+          'He would not name the first examiners in the statute.', 'indigo'),
+         ('Lord Dalhousie · Governor-General',
+          'A legislative council that can actually legislate for the new provinces.',
+          'He would not add members without a legal power to.', 'slate'),
+         ('Thomas Babington Macaulay · committee on the service, 1854',
+          'Open competition, on merit, for the covenanted service.',
+          'He would not accept nomination alongside it.', 'green'),
+         ('The Court of Directors',
+          'Patronage retained for one more generation.',
+          'They would not nominate the examiners.', 'amber')],
+        ('What the room produced', [
+            'A legislative council of twelve, six of them new, separated from the executive council, '
+            'which is the beginning of a distinct legislature.',
+            'The principle of open competition accepted, and a committee appointed to design the '
+            'examination; the first examination is held in 1855.',
+            'A charter renewed with no term fixed, because the Company had become an '
+            'administration and nobody wished to argue about its life.'],
+         'green'),
+        'London, 1853: the renewal nobody defended, and the examination that ended patronage',
+        'Four parties at the 1853 renewal, Wood, Dalhousie, Macaulay and the Directors, and the '
+        'three results: a legislative council, open competition, and a charter with no term.',
+        note='1853 is the quiet hinge. The Company loses the argument about appointment, and the '
+             'service that governs India for the next ninety years is created by a committee, not by '
+             'a statute.')
+    return ('1853: the last renewal, and the end of appointment by patronage', svg,
+            'Four parties at the 1853 renewal, and three results: a separate legislative council, '
+            'open competition, and a charter renewed without a term.')
+
+
+def ch01_room1858():
+    svg, _ = F.room(
+        'Westminster, February to August 1858. The revolt is being suppressed, the Company has lost '
+        'its army, and a bill to transfer India to the Crown is on the table.',
+        [('Lord Derby · Prime Minister, Conservative',
+          'The transfer, without a party fight over the spoils.',
+          'He would not let the Crown govern without a council.', 'indigo'),
+         ('Lord Stanley · first Secretary of State for India',
+          'A department in London with a council that knows India.',
+          'He would not have the council elected.', 'green'),
+         ('Benjamin Disraeli · Chancellor of the Exchequer',
+          'The bill carried, and the Queen’s prerogative kept.',
+          'He would not concede election to the council.', 'gold'),
+         ('Lord Palmerston · leader of the opposition',
+          'The transfer, on terms that leave Parliament supreme.',
+          'He would not accept a secret department.', 'slate'),
+         ('Lord Canning · Governor-General, soon Viceroy',
+          'The amnesty kept, and the Crown’s word given plainly.',
+          'He would not let the army dictate the peace.', 'amber')],
+        ('What the room produced', [
+            'The Company abolished, its territories vested in the Crown, and a Secretary of State in '
+            'Council, fifteen members, answerable to Parliament.',
+            'A Viceroy as the Crown’s representative, the first being Canning, and an Act with no '
+            'Indian in any office it created.',
+            'A proclamation, read on 1 November 1858, promising religious neutrality, no further '
+            'annexation, and equal treatment in office, none of which the statute guaranteed.'],
+         'green'),
+        'Westminster, 1858: the transfer, and the promise that had no clause',
+        'Five parties at the Government of India Act 1858, Derby, Stanley, Disraeli, Palmerston and '
+        'Canning, and the three results: abolition, a Secretary of State in Council, and a '
+        'proclamation without a clause.',
+        note='The gap between the proclamation and the statute is the origin of the Congress, thirty '
+             'one years later: a promise that was made in a speech, and never given the form of law.')
+    return ('1858: who wrote the transfer, and why the promise had no clause', svg,
+            'Five parties in 1858, and three results: abolition of the Company, a Secretary of State '
+            'in Council, and a proclamation whose promises were not written into the statute.')
+
+
+for _key, _fn in (('ch01-room1773', ch01_room1773), ('ch01-room1793', ch01_room1793),
+                  ('ch01-room1813', ch01_room1813), ('ch01-room1833', ch01_room1833),
+                  ('ch01-room1853', ch01_room1853), ('ch01-room1858', ch01_room1858)):
+    FIGS[_key] = _fn
+
+
+# ------------------------------------------------ chapter 01, the rooms, II
+def ch01_room1861():
+    svg, _ = F.room(
+        'Calcutta, 1861. The Crown governs India, the provinces have grown, and a statute has to '
+        'decide who may sit in the same room as the Governor-General.',
+        [('Lord Canning · Viceroy',
+          'A council organised by department, so that government is not a committee of five.',
+          'He would not give the council a vote on the budget.', 'indigo'),
+         ('Sir Charles Wood · Secretary of State',
+          'Legislative councils enlarged, on a power that Parliament keeps.',
+          'He would not concede election, or even the word.', 'slate'),
+         ('Sir Dinkar Rao · statesman of Gwalior, nominated',
+          'Indians in the room as members, not as witnesses.',
+          'He would not accept a seat without influence.', 'green'),
+         ('The Maharaja of Patiala · nominated',
+          'A voice for the states in a body that legislates for British India.',
+          'He would not accept taxation without consent.', 'amber'),
+         ('The Raja of Benares · nominated',
+          'The same.',
+          'The same.', 'crimson')],
+        ('What the room produced', [
+            'Legislative councils of six to twelve additional members, at least half of them '
+            'non-official, and the first Indians nominated to sit in them from 1862.',
+            'The portfolio system, under which a member of council takes charge of a department, '
+            'which is a cabinet in everything but name.',
+            'A council that may legislate, and that may not discuss the budget, ask a question or '
+            'vote a rupee.'],
+         'green'),
+        'Calcutta, 1861: the portfolio, and the first Indians in the room',
+        'Five parties at the Indian Councils Act 1861, Canning, Wood and the first nominated '
+        'Indians, and the three results: enlarged councils, the portfolio system, and the refusal '
+        'of financial power.',
+        note='The 1861 Act is the hinge between Crown rule and representation. It invents the room '
+             'and then withholds the vote, and every later Act is an argument about that vote.')
+    return ('1861: the room is built, and the vote is withheld', svg,
+            'Five parties at the Indian Councils Act of 1861, and three results: councils of six to '
+            'twelve, the portfolio system, and no power over the budget.')
+
+
+def ch01_room1892():
+    svg, _ = F.room(
+        'London, 1892. The Congress has asked for the elected principle for seven years, and a '
+        'Conservative government has to answer without conceding the word.',
+        [('Lord Lansdowne · Viceroy',
+          'Councils enlarged, on nomination that follows a recommendation.',
+          'He would not accept direct election.', 'indigo'),
+         ('Viscount Cross · Secretary of State',
+          'The budget discussed, since it is discussed in the newspapers anyway.',
+          'He would not allow a vote on it.', 'slate'),
+         ('Dadabhai Naoroji · Congress, elected to the Commons in this year',
+          'The elective principle admitted in India as it is in England.',
+          'He would not accept nomination dressed as election.', 'green'),
+         ('Pherozeshah Mehta · Bombay, on the council',
+          'The right to ask questions and to see the accounts.',
+          'He would not trade the claim for a seat.', 'amber')],
+        ('What the room produced', [
+            'Councils enlarged, with members recommended by district boards, municipalities and '
+            'chambers of commerce, which is indirect election under another name.',
+            'The budget open to discussion, and questions allowed with notice, neither of them '
+            'carrying a vote.',
+            'A principle established in practice and denied in the text: the word election does not '
+            'appear in the Act.'],
+         'green'),
+        'London, 1892: election in practice, absent from the text',
+        'Four parties at the Indian Councils Act 1892, Lansdowne, Cross, Naoroji and Mehta, and the '
+        'three results: enlarged councils, a discussable budget, and the word election withheld.',
+        note='Read the 1892 Act beside the Congress demand of 1885 and the gap is exact: the '
+             'machinery of representation is conceded, the principle of it is not.')
+    return ('1892: representation in practice, never in the text', svg,
+            'Four parties at the 1892 Act, and three results: recommended members, a budget open to '
+            'discussion, and questions permitted without any power to refuse.')
+
+
+def ch01_room1909():
+    svg, _ = F.room(
+        'London, 1909, after a deputation from Simla in 1906. The question is no longer whether '
+        'Indians sit in the councils, but who elects them, and as what.',
+        [('John Morley · Secretary of State, Liberal',
+          'Reform enough to answer the Moderates, and no concession of parity.',
+          'He would not accept election by separate communities.', 'indigo'),
+         ('Lord Minto · Viceroy',
+          'Separate electorates conceded, as the price of the deputation’s support.',
+          'He would not concede a majority in any council.', 'amber'),
+         ('Gopal Krishna Gokhale · Moderate, in London',
+          'Elected members, an Indian on the Viceroy’s council, and the budget voted.',
+          'He would not accept communalism as the basis of the franchise.', 'green'),
+         ('Aga Khan · leader of the Simla deputation',
+          'Separate electorates, and representation beyond numbers.',
+          'He would not accept joint electorates.', 'crimson'),
+         ('Bal Gangadhar Tilak · Extremist, from Mandalay',
+          'Nothing in this Act; the demand is self-government.',
+          'He would not accept reform as a substitute for it.', 'slate')],
+        ('What the room produced', [
+            'The central council enlarged from sixteen to sixty, with twenty eight official and '
+            'thirty two non-official members.',
+            'Separate electorates for Muslims, in the statute for the first time, with '
+            'representation by community rather than by number.',
+            'The first Indian in the Viceroy’s executive council, Satyendra Prasad Sinha, appointed '
+            'in 1909, and one Indian among the members of the Council of India.'],
+         'green'),
+        'London, 1909: the room where the electorate was divided',
+        'Five parties at the Indian Councils Act 1909, Morley, Minto, Gokhale, the Aga Khan and '
+        'Tilak, and the three results: an enlarged council, separate electorates, and an Indian on '
+        'the Viceroy’s executive council.',
+        note='Every later arithmetic of seats and every later argument about a common electorate '
+             'begins in this room. The Act that enlarged the council is remembered for how it '
+             'divided the electorate.')
+    return ('1909: the Act that divided the electorate', svg,
+            'Five parties in 1909, and the three results: sixty members at the centre, separate '
+            'electorates, and the first Indian law member of the Viceroy’s executive council.')
+
+
+def ch01_room1919():
+    svg, _ = F.room(
+        'London, 1919, the year after Montagu’s declaration of August 1917. The question is how '
+        'much responsibility can be handed over without handing over the government.',
+        [('Edwin Montagu · Secretary of State',
+          'Responsible government in the provinces, and a promise for the centre.',
+          'He would not fix a date for dominion status.', 'indigo'),
+         ('Lord Chelmsford · Viceroy',
+          'Control retained through the governors, and the veto intact.',
+          'He would not let a minister’s salary depend on the legislature.', 'slate'),
+         ('V. S. Srinivasa Sastri · Moderate, before the Joint Committee',
+          'Dyarchy made real: ministers with money and with the power to appoint.',
+          'He would not accept transferred subjects without a purse.', 'green'),
+         ('Surendranath Banerjea · Moderate, Bengal',
+          'Reform accepted, and the Congress reunited on it.',
+          'He would not accept a council that cannot vote the budget.', 'amber'),
+         ('The Government of India, in council',
+          'The safeguards written down, because a promise is not a power.',
+          'It would not surrender the reserved half.', 'crimson')],
+        ('What the room produced', [
+            'Dyarchy in the provinces: transferred subjects with ministers, reserved subjects with '
+            'the governor, and the governor’s final word over both.',
+            'A bicameral centre of 145 and 60, of which 41 were elected, and a franchise of about '
+            'three per cent of the population.',
+            'The communal electorate extended to Sikhs, Indian Christians, Anglo-Indians and '
+            'Europeans, and a review promised after ten years.'],
+         'green'),
+        'London, 1919: responsibility handed over by halves',
+        'Five parties at the Government of India Act 1919, Montagu, Chelmsford, Sastri, Banerjea and '
+        'the Government of India, and the three results: dyarchy, a bicameral centre and an extended '
+        'communal franchise.',
+        note='1919 is the first Act that concedes the principle of responsibility and the last that '
+             'believes it can be divided by subject. The division is what fails in 1937.')
+    return ('1919: the first Act to concede responsibility, and the last to halve it', svg,
+            'Five parties in 1919, and three results: dyarchy in the provinces, a bicameral centre, '
+            'and a franchise of three per cent.')
+
+
+def ch01_room1927():
+    svg, _ = F.room(
+        'London, November 1927. A commission is appointed under the Act of 1919 to report on how '
+        'the Act has worked, and not one of its members is Indian.',
+        [('Sir John Simon · chairman, former Attorney General and later Home Secretary',
+          'A report on the working of the Act, and a federation as its recommendation.',
+          'He would not recommend dominion status.', 'indigo'),
+         ('Clement Attlee · Labour, future Prime Minister',
+          'Evidence taken in India, and the boycott answered by argument.',
+          'He would not accept the Congress refusal as final.', 'green'),
+         ('Edward Cadogan · Conservative',
+          'Safeguards kept, and the princes brought into a federation.',
+          'He would not extend the franchise quickly.', 'slate'),
+         ('George Lane-Fox · Conservative, former minister',
+          'The report written before the review of 1929 is due.',
+          'He would not reopen the communal award.', 'amber'),
+         ('Stephen Walsh and Vernon Hartshorn · Labour',
+          'A shorter timetable than the Conservatives will accept.',
+          'They would not sign a report that postponed the principle.', 'gold'),
+         ('Donald Howard · Liberal',
+          'Provincial autonomy at least.',
+          'He would not trade autonomy for federation.', 'crimson')],
+        ('What the room produced', [
+            'A report of 1930 that recommended the abolition of dyarchy and the grant of autonomy to '
+            'the provinces, which the Act of 1935 then carried.',
+            'A recommendation to abolish the Council of India in London, and to keep the '
+            'reserved powers at the centre.',
+            'A boycott in every city it visited in February 1928, and the slogan that made the '
+            'absence of an Indian member its own argument.'],
+         'green'),
+        'London, 1927: seven members, and not one of them Indian',
+        'The seven members of the Simon Commission, each with what they wanted and what they would '
+        'not concede, and the three things the commission produced.',
+        note='The commission is remembered for who was not in the room. That absence is the reason '
+             'the report of 1930 found no Indian opinion it could rely on, which is why the Round '
+             'Table Conference had to be invented.')
+    return ('1927: the commission with no Indian in it', svg,
+            'The seven members of the Simon Commission, and its three results: provincial autonomy '
+            'recommended, the Council of India to be abolished, and a boycott in every city.')
+
+
+def ch01_room1935():
+    svg, _ = F.room(
+        'London, 1933 to 1934. A Joint Select Committee sits on the White Paper, the princes are '
+        'uncommitted, and the bill has to be drafted so that it cannot fail.',
+        [('Lord Lothian · chairman of the Joint Select Committee',
+          'A federation with the princes, even if the princes never join.',
+          'He would not make accession conditional.', 'indigo'),
+         ('Sir Samuel Hoare · Secretary of State',
+          'The bill carried with the safeguards intact.',
+          'He would not accept responsibility at the centre.', 'slate'),
+         ('Winston Churchill · Conservative backbencher',
+          'The bill stopped: he called it a colossal surrender.',
+          'He would not accept provincial autonomy at all.', 'crimson'),
+         ('Lord Willingdon · Viceroy',
+          'Autonomy in the provinces, and the governors’ powers written down.',
+          'He would not let the governors be instructed by ministers.', 'amber'),
+         ('The princes, in their chambers',
+          'Their treaties honoured, and accession made voluntary.',
+          'They would not commit to a federal centre.', 'gold')],
+        ('What the room produced', [
+            'Eleven provinces with autonomy, each with a governor, a premier and a ministry '
+            'responsible to a provincial legislature.',
+            'A federation at the centre, with 375 and 260 seats, which never came into being because '
+            'the princes did not accede.',
+            'Safeguards: the governor’s special responsibilities, the Viceroy’s powers, and a '
+            'governor’s right to act in his discretion, which is the machinery the Republic later '
+            'inherited and repurposed.'],
+         'green'),
+        'London, 1934: the room that drafted 321 sections and ten schedules',
+        'Five parties at the Joint Select Committee of 1933 and 1934, Lothian, Hoare, Churchill, '
+        'Willingdon and the princes, and the three results: provincial autonomy, a federation that '
+        'never formed, and safeguards.',
+        note='The bill is the longest statute in this chapter and the only one whose federal half '
+             'never took effect. What survives from it is the provincial half, and the machinery '
+             'the Constitution of 1950 took over.')
+    return ('1934: the room behind the longest statute in the chapter', svg,
+            'Five parties at the Joint Select Committee, and three results: eleven autonomous '
+            'provinces, a federation that never assembled, and the safeguards of the governors.')
+
+
+def ch01_room1945():
+    svg, _ = F.room(
+        'Simla, June 1945. The war in Europe is over, a Labour government is in London, and the '
+        'Viceroy has called a conference to agree an executive council before any constitution is '
+        'written.',
+        [('Lord Wavell · Viceroy',
+          'An executive council with Indian political leaders in it, of whatever party.',
+          'He would not let any party nominate the others’ members.', 'indigo'),
+         ('Maulana Abul Kalam Azad · Congress president',
+          'A council formed on parity among communities, with Congress nominating its own.',
+          'He would not accept a communal veto on nominations.', 'green'),
+         ('Muhammad Ali Jinnah · Muslim League',
+          'The League alone to nominate every Muslim member.',
+          'He would not accept any Muslim named by the Congress.', 'amber'),
+         ('Liaquat Ali Khan · League, in the room',
+          'The same demand, as the test of the League’s claim to speak for Muslims.',
+          'The same.', 'crimson')],
+        ('What the room produced', [
+            'Nothing. The conference failed on the League’s claim to be the sole representative of '
+            'Muslims, and no council was formed.',
+            'A demonstration of what the votes would be, and the announcement of elections in the '
+            'winter, which the League then fought as a plebiscite on Pakistan.',
+            'A precedent that the constitution would be written after the electorate had been '
+            'counted, not before.'],
+         'crimson'),
+        'Simla, 1945: the conference that failed on one question of nomination',
+        'Four parties at the Simla Conference of 1945, Wavell, Azad, Jinnah and Liaquat Ali Khan, '
+        'and the three things the failure produced.',
+        note='One procedural question, who names a member, decides the next two years. It is worth '
+             'knowing precisely because it is not a question about the constitution at all.')
+    return ('1945: a conference that failed on the right to nominate', svg,
+            'Four parties at Simla in June 1945, and three results: no council, elections announced, '
+            'and the electorate counted before the constitution was written.')
+
+
+def ch01_room1947():
+    svg, _ = F.room(
+        'Delhi, June 1947. A new Viceroy has a mandate to leave, a Cabinet Mission plan has already '
+        'failed, and the only question left is whether one state or two will inherit the machinery.',
+        [('Lord Mountbatten · Viceroy, from March 1947',
+          'A transfer on time, with the services and the boundaries intact.',
+          'He would not stay past June 1948.', 'indigo'),
+         ('Jawaharlal Nehru · Congress',
+          'A transfer of power to a strong centre, or failing that, partition of Punjab and Bengal.',
+          'He would not accept a weak centre with a communal veto.', 'green'),
+         ('Muhammad Ali Jinnah · Muslim League',
+          'Pakistan, and if it must be truncated, a Pakistan with the whole of Bengal and Punjab.',
+          'He would not accept a partition of those two provinces.', 'amber'),
+         ('Sardar Vallabhbhai Patel · Congress',
+          'A settlement that leaves a governable state, and the states brought in.',
+          'He would not wait for the League to agree.', 'slate'),
+         ('V. P. Menon · Reforms Commissioner',
+          'A plan the services can execute in ten weeks.',
+          'He would not draft one the governors would resist.', 'gold')],
+        ('What the room produced', [
+            'The plan of 3 June 1947: partition of the two provinces, a referendum in the North West '
+            'Frontier Province and in Sylhet, and two dominions.',
+            'The Indian Independence Act of 18 July, which gave the Constituent Assembly of each '
+            'dominion full power to repeal any Act of Parliament, including itself.',
+            'A transfer on 15 August 1947, and a Constitution written by an Assembly that had '
+            'already been sitting for eight months.'],
+         'green'),
+        'Delhi, 1947: the room that decided the transfer',
+        'Five parties in June 1947, Mountbatten, Nehru, Jinnah, Patel and V. P. Menon, with the plan '
+        'of 3 June, the Act of 18 July and the transfer of 15 August.',
+        note='The Act of 1947 is the strangest statute in the chapter: it legislates its own '
+             'irrelevance, by giving the Assemblies power to repeal every provision it makes.')
+    return ('1947: the room that legislated its own end', svg,
+            'Five parties in June 1947, and three results: the 3 June plan, the Act of 18 July, and '
+            'a transfer on 15 August.')
+
+
+for _key, _fn in (('ch01-room1861', ch01_room1861), ('ch01-room1892', ch01_room1892),
+                  ('ch01-room1909', ch01_room1909), ('ch01-room1919', ch01_room1919),
+                  ('ch01-room1927', ch01_room1927), ('ch01-room1935', ch01_room1935),
+                  ('ch01-room1945', ch01_room1945), ('ch01-room1947', ch01_room1947)):
+    FIGS[_key] = _fn
+
+
+# ------------------------------------------------ chapter 01, the courtrooms
+def ch01_bench_nandakumar():
+    svg, _ = F.bench(
+        'The Supreme Court at Fort William, Calcutta, 1775. Chief Justice Elijah Impey presiding.',
+        'Whether the new Supreme Court could try a zamindar for a crime committed before the '
+        'court existed.',
+        [('Raja Nandakumar · the accused, on a charge of forgery',
+          'That the court had no jurisdiction over a native inhabitant, and that the charge was '
+          'brought by the Governor-General’s friends to destroy him.', 'amber'),
+         ('The Crown, through the Supreme Court',
+          'That the charter of 1774 gave the court jurisdiction over all British subjects and the '
+          'inhabitants of Calcutta, and that a forgery was a crime whatever the calendar said.',
+          'crimson')],
+        'The court found him guilty and sentenced him to death; he was hanged in 1775, and the '
+        'council’s plea for mercy was refused. The case proved two things at once: that the court '
+        'would exercise jurisdiction over Indians, and that it would do so in a trial the '
+        'government could neither control nor review.',
+        dissent='The 1781 Act was the dissent, written by Parliament two years later: the court’s '
+                'jurisdiction was cut back, and the governor-general in council was given the '
+                'appeal that the court had denied it.',
+        title='Rex v. Nandakumar, 1775: the case that produced the Amending Act',
+        aria='A courtroom plate: the bench, the question of jurisdiction, the two parties, the '
+             'conviction, and the Act that answered it.',
+        note='Nothing in the statute of 1773 said the Supreme Court could try an Indian. Nobody in '
+             '1775 had decided whether it could. The trial is where a charter sentence becomes a '
+             'constitutional claim.')
+    return ('The Nandakumar trial, 1775: where the charter met the governor', svg,
+            'The first great collision of the two courts of British India, and the reason the '
+            'Amending Act of 1781 exists.')
+
+
+def ch01_bench_cossijurah():
+    svg, _ = F.bench(
+        'The Supreme Court at Calcutta, 1779 to 1780, against the Governor-General in council.',
+        'Whether the King’s court could send its sheriff into a district to arrest a zamindar who '
+        'owed revenue to the Company.',
+        [('The Supreme Court · the sheriff, on a writ against the zamindar of Cossijurah',
+          'That the charter gave it jurisdiction over all persons in Bengal, and that a writ of the '
+          'King’s court could not be stopped by a council.', 'amber'),
+         ('The Governor-General in council · Warren Hastings',
+          'That revenue collection was the Company’s government, that the court’s writ would '
+          'paralyse it, and that troops had been sent to protect the zamindar.', 'crimson')],
+        'Neither court won. The sheriff was arrested, the writ was ignored, and the judges were then '
+        'sued by the council. What the case established was that two authorities claiming supremacy '
+        'in one province could not be left to argue: Parliament, not the courts, would have to '
+        'decide which one was sovereign.',
+        dissent='The decision that followed was the Amending Act 1781, which exempted the zamindars '
+                'and the Company’s servants from the court’s jurisdiction and gave the '
+                'Governor-General in council an appeal.',
+        title='The Cossijurah case, 1779: a writ, a troop of sepoys and the 1781 Act',
+        aria='A courtroom plate showing the Supreme Court against the Governor-General in council, '
+             'the question of jurisdiction over a zamindar, and the Act that resolved it.',
+        note='The case is the clearest example in the chapter of a constitutional question being '
+             'settled by force and then by statute, in that order.')
+    return ('Cossijurah, 1779: the writ that a council answered with troops', svg,
+            'The second collision, and the immediate cause of the Amending Act of 1781.')
+
+
+def ch01_bench_hastings():
+    svg, _ = F.bench(
+        'Westminster Hall, 1788 to 1795. The House of Commons at the bar of the House of Lords, '
+        'managers led by Edmund Burke.',
+        'Whether a Governor-General could be tried by Parliament for the government of a country '
+        'that Parliament had not governed.',
+        [('The Commons · Burke, Fox and Sheridan as managers',
+          'That Hastings had governed by extortion and by war, that the Company’s servants were '
+          'answerable to Parliament, and that the crimes were against the people of India.',
+          'amber'),
+         ('Warren Hastings · the accused, defended by counsel',
+          'That he had saved British India, that his acts were acts of state, and that a court '
+          'could not try policy.', 'crimson')],
+        'Acquitted on every charge in 1795, after seven years and a trial that cost Hastings his '
+        'fortune. The verdict was political rather than legal: the Lords would not convict a '
+        'governor for the policy of the government that had employed him.',
+        dissent='The argument Burke made did not depend on the verdict, and it survived it: that '
+                'power exercised over another people is answerable to a legislature at home. That '
+                'proposition is written into the Act of 1858 and into every Secretary of State '
+                'after it.',
+        title='The impeachment of Warren Hastings, 1788 to 1795',
+        aria='A courtroom plate for the impeachment, the Commons against Hastings, the question of '
+             'answerability for the government of India, the acquittal, and the argument that '
+             'outlived it.',
+        note='The trial is the reason the chapter treats 1784 and 1788 together: the Board of '
+             'Control takes the policy, the impeachment asks who answers for it.')
+    return ('Hastings, 1788 to 1795: the trial that asked who answers for India', svg,
+            'The impeachment, the question, the acquittal, and the doctrine that outlived the '
+            'verdict.')
+
+
+def ch01_bench_tilak():
+    svg, _ = F.bench(
+        'The Bombay High Court, 1908. A jury of seven, Justice Davar presiding.',
+        'Whether an article arguing for swaraj could amount to sedition when it did not call for '
+        'violence.',
+        [('The Crown · the prosecution',
+          'That the article excited disaffection against the government, that disaffection is the '
+          'offence, and that the intention is to be read from the words themselves.', 'crimson'),
+         ('Bal Gangadhar Tilak · the accused, conducting his own defence in part',
+          'That criticism of a government is not sedition, that the people of India have a right to '
+          'ask for self-rule, and that the law is being used to silence the demand.', 'amber')],
+        'Convicted and sentenced to six years of transportation, served at Mandalay. The court held '
+        'that an appeal to disaffection was enough, whether or not any reader acted on it, and the '
+        'judgment became the test the Government used against the press for the next twenty years.',
+        dissent='The consequence was legislative. The trial turned a speech into a martyrdom, and the '
+                'agitation of 1905 to 1908 into the demand for a council the government could not '
+                'control, which is the Act of 1909.',
+        title='The Tilak trial, 1908: sedition, intention and the press',
+        aria='A courtroom plate for the 1908 sedition trial of Bal Gangadhar Tilak, the Crown '
+             'against the accused, the holding, and the Act that followed.',
+        note='Two years later the same reasoning was used to deport him. The case is the clearest '
+             'proof in this chapter that a statute about speech is a statute about government.')
+    return ('Tilak, 1908: the trial that read intention out of an article', svg,
+            'The sedition trial, the question of intention, the conviction, and the politics that '
+            'followed.')
+
+
+def ch01_bench_bhagatsingh():
+    svg, _ = F.bench(
+        'The Lahore Conspiracy Case, 1930. A special tribunal of three judges, constituted by '
+        'ordinance, without a jury.',
+        'Whether a trial by a tribunal created for the case could lawfully impose the death '
+        'sentence.',
+        [('The Crown · the tribunal and the prosecution',
+          'That the ordinance was valid, that the conspiracy was proved by the confession and the '
+          'evidence of the approver, and that the sentence was the one the law provided.', 'crimson'),
+         ('Bhagat Singh, Rajguru and Sukhdev · the accused',
+          'That the tribunal was not a court, that they had used the trial to speak, and that they '
+          'would not appeal for mercy.', 'amber')],
+        'Convicted; hanged at Lahore on 23 March 1931. The judgment settled nothing about the '
+        'conspiracy and everything about the ordinance: a government that could create a tribunal '
+        'for one case could try any case it wished that way.',
+        dissent='The defence was political and its result was not in the courtroom. The executions '
+                'turned three prisoners into the argument for the Assembly that met in December '
+                '1946, and the tribunal itself into the argument against ordinances.',
+        title='The Lahore Conspiracy Case, 1930: a tribunal made for the case',
+        aria='A courtroom plate for the Lahore Conspiracy Case, the Crown against Bhagat Singh, '
+             'Rajguru and Sukhdev, the special tribunal, the death sentence and its consequence.',
+        note='Compare the case with the Nandakumar trial: both are courts created by a document, '
+             'and in both the question is whether the document authorises the court.')
+    return ('Bhagat Singh, 1930: the tribunal that was the point of the case', svg,
+            'The Lahore Conspiracy Case, its question, its sentence and the politics it produced.')
+
+
+def ch01_bench_ina():
+    svg, _ = F.bench(
+        'The Red Fort, Delhi, 1945 to 1946. A court martial of five officers, with counsel appearing '
+        'for the defence.',
+        'Whether officers of the Indian National Army could be tried for treason when the '
+        'government they had fought had not been recognised as a state.',
+        [('The Crown · the court martial',
+          'That the accused had committed treason against the King, whatever the political '
+          'purpose, and that the army’s discipline required the trial.', 'crimson'),
+         ('Prem Kumar Sahgal, Shah Nawaz Khan and Gurbaksh Singh Dhillon · the accused, defended '
+          'by Bhulabhai Desai and a team of lawyers',
+          'That the INA was an army of a declared government, that its soldiers were not traitors, '
+          'and that the trial was a political act dressed as a court martial.', 'amber')],
+        'Convicted, and the sentences then remitted by the Commander-in-Chief. The trials could not '
+        'be won: the evidence produced a public that treated the accused as patriots, and the '
+        'government had to commute the sentences it had asked for.',
+        dissent='The consequence was constitutional rather than military. The trials showed that no '
+                'Indian army could be used to hold India, which is the assumption on which the '
+                'transfer of 1947 was planned.',
+        title='The INA trials, 1945: treason, and a government that had to commute',
+        aria='A courtroom plate for the Red Fort courts martial of 1945, the Crown against three '
+             'INA officers, the conviction, the remission and the constitutional consequence.',
+        note='The last courtroom in the chapter is also the first that is a test of legitimacy '
+             'rather than of law.')
+    return ('The INA trials, 1945: a court martial that lost the argument outside the court', svg,
+            'The Red Fort trials, the question of treason, the convictions, the remissions and what '
+            'they showed about the army.')
+
+
+for _key, _fn in (('ch01-bench-nandakumar', ch01_bench_nandakumar),
+                  ('ch01-bench-cossijurah', ch01_bench_cossijurah),
+                  ('ch01-bench-hastings', ch01_bench_hastings),
+                  ('ch01-bench-tilak', ch01_bench_tilak),
+                  ('ch01-bench-bhagatsingh', ch01_bench_bhagatsingh),
+                  ('ch01-bench-ina', ch01_bench_ina)):
+    FIGS[_key] = _fn
+
+
+# ------------------------------------------------ chapter 01, charts and chains
+def ch01_patronage():
+    svg, _ = F.tree(
+        ('The Court of Directors, 24 elected by the proprietors', 'indigo'),
+        [('Who names the governors', ['Bengal, Bombay and Madras, by letter', 'No examination, no term, no rule'], 'amber'),
+         ('Who names the writers', ['Every junior post in India', 'Sold, gifted, inherited, or promised'], 'gold'),
+         ('Who names the judges', ['The Crown, after 1774, in Calcutta only', 'Chartered court, chartered patronage'], 'green'),
+         ('Who names the bishops', ['The Crown, after 1813', 'A licence, not an office in the Company'], 'slate')],
+        'Patronage before 1853: every office in India was an appointment in London',
+        'A tree from the Court of Directors to the four kinds of appointment it controlled: '
+        'governors, writers, judges and bishops.',
+        note='The examination of 1855 is the first thing in this chapter that takes an appointment '
+             'out of a room and puts it in a syllabus. That is why the service, not the legislature, '
+             'is the first institution to be nationalised.')
+    return ('Patronage, 1600 to 1853: who appointed whom, and why it mattered', svg,
+            'The chain of appointment from the Court of Directors to every office in India, and the '
+            'four kinds of post it controlled.')
+
+
+def ch01_seats_chart():
+    svg, _ = F.bars('Members of the central legislature, 1861 to 1935', 'members',
+                    [('1861 · additional members', 12, 'slate'),
+                     ('1909 · central council', 60, 'amber'),
+                     ('1919 · Assembly and Council of State', 205, 'indigo'),
+                     ('1935 · Federal Assembly and Council of State', 635, 'green')],
+                    'A council of twelve legislates for 250 million people in 1861; a council of '
+                    '635 never assembles at all.',
+                    'A bar chart of the size of the central legislature under four Acts, from twelve '
+                    'additional members in 1861 to 635 seats in 1935.',
+                    note='The numbers are the argument of the chapter in one picture: the room grows '
+                         'by a factor of fifty and the power in it does not grow at all until 1919, '
+                         'and then only by halves.')
+    return ('The room grows fifty times, the power does not', svg,
+            'Four bars: twelve additional members in 1861, sixty in 1909, 205 in 1919, and 635 seats '
+            'in 1935 that never met.')
+
+
+def ch01_famine1770():
+    svg, _ = F.story(
+        [('The revenue is fixed', 'The Company holds the diwani from 1765 and collects the land '
+          'revenue of Bengal as a settled demand, whatever the harvest does.', 'indigo'),
+         ('The harvest fails', 'The famine of 1769 and 1770 kills perhaps a third of the province '
+          'and empties the districts that owe the revenue.', 'amber'),
+         ('The demand is collected', 'Collection continues through the famine, because the demand '
+          'was fixed before it and the Company has borrowed against it.', 'crimson'),
+         ('The treasury fails', 'Revenue falls, the dividend is unpaid, and the Company asks '
+          'Parliament for a loan in 1772.', 'gold'),
+         ('Parliament legislates', 'The Regulating Act of 1773 is the answer to an empty treasury, '
+          'not to a famine.', 'green')],
+        '1770: how a famine became a statute',
+        'Five steps connecting the Bengal famine of 1769 and 1770 to the Regulating Act of 1773: the '
+        'fixed demand, the failed harvest, the collection, the empty treasury and the loan.',
+        note='The sequence is the chapter’s method in miniature. A human catastrophe enters the '
+             'statute book as an entry in the accounts, and the Act that follows is written to '
+             'protect the creditor.')
+    return ('1770: the famine, the demand, and the Act that followed', svg,
+            'Five steps from a fixed revenue demand to the Regulating Act, and the place where the '
+            'famine enters the statute book.')
+
+
+def ch01_tea1773():
+    svg, _ = F.flow(
+        [('Tea rots in the Company’s warehouses, and the dividend is promised on it', 'amber'),
+         ('The Act of 1773 remits the duty and lets the Company sell in America through its own agents', 'gold'),
+         ('The tea lands at Boston cheaper than the smuggled Dutch leaf', 'indigo'),
+         ('The colonists read the price as a admission of the tax, and dump the cargo', 'crimson'),
+         ('Parliament answers with the Coercive Acts, and the two questions become one war', 'slate')],
+        'One clause of 1773, and a war in America',
+        'A five box flow from the tea in the Company’s warehouses to the Boston tea party and the '
+        'Coercive Acts.',
+        note='The clause is not an aside. It is the proof that a charter Act written for India was '
+             'also a revenue Act for America, and that the Company’s balance sheet was by then a '
+             'question of imperial policy.')
+    return ('The tea clause of 1773: how a charter Act reached Boston', svg,
+            'Five boxes from the unsold tea in London to the Coercive Acts, showing the imperial '
+            'reach of a clause written for Bengal.')
+
+
+def ch01_proclamation1858():
+    svg, _ = F.storyboard(
+        [('crown', 'PROMISE 1 · RELIGION',
+          'No interference, and no favour',
+          ['The Crown disclaims the right to impose its religion, and promises that none of its '
+           'subjects shall be favoured or molested for his faith.'], 'indigo'),
+         ('scroll', 'PROMISE 2 · THE TREATIES',
+          'No further annexation',
+          ['The treaties of the princes are to be honoured, and the doctrine of lapse is quietly '
+           'abandoned without being named.'], 'gold'),
+         ('scale', 'PROMISE 3 · OFFICE',
+          'Office open to merit',
+          ['Indians are to be admitted to office freely and impartially, subject only to fitness, '
+           'and to the parity that the Act of 1833 had already written.'], 'green'),
+         ('prison', 'WHAT THE STATUTE SAID',
+          'Nothing about any of the three',
+          ['The Act of 1858 creates the Secretary of State, the Viceroy and the Council. It creates '
+           'no right, no court and no remedy for the three promises in the proclamation.'], 'crimson')],
+        'The Queen’s Proclamation of 1858: three promises, and no clause',
+        'A four panel storyboard of the proclamation of 1 November 1858: religious neutrality, the '
+        'honour of treaties, and the opening of office, followed by what the statute actually said.',
+        note='The gap is the whole politics of the next thirty years. A promise made in a '
+             'proclamation can be withdrawn in a despatch, and only a statute cannot.')
+    return ('1858: three promises made in a proclamation, none of them in the statute', svg,
+            'The proclamation of 1 November 1858, its three promises, and the silence of the Act on '
+            'all three.')
+
+
+def ch01_diwanigraft():
+    svg, _ = F.flow(
+        [('The farman of 1765 gives the Company the diwani of Bengal, Bihar and Orissa', 'gold'),
+         ('The Company collects the revenue and the Nawab keeps the nizamat, the police and the courts', 'indigo'),
+         ('The treasury empties: the famine, the war and the dividend', 'amber'),
+         ('Clive’s dual government is abolished in 1772, and the Company takes the administration too', 'crimson'),
+         ('The Regulating Act of 1773 writes the arrangement into English law', 'green')],
+        '1765 to 1773: the diwani, the dual government and the Act',
+        'A five box flow from the grant of the diwani in 1765 through the dual government to its '
+        'abolition in 1772 and the Regulating Act of 1773.',
+        note='The Company held the revenue and not the responsibility. That division is what makes '
+             'the famine a constitutional event, because nobody in the arrangement was answerable '
+             'for the districts.')
+    return ('1765 to 1773: revenue without responsibility, and the Act that followed', svg,
+            'Five boxes from the diwani to the Regulating Act, showing the dual government and its '
+            'abolition.')
+
+
+def ch01_examtrap():
+    svg, _ = F.matrix(
+        'the question asks about', 'the answer turns on',
+        {(1, 1): ('A year and an Act', ['Which statute first used the word federation',
+                                        'Which Act created a province out of a presidency',
+                                        'Answer from the instrument, never from the year'], 'indigo'),
+         (-1, 1): ('A promise and a clause', ['The proclamation of 1858 promised office in terms',
+                                              'The statute promised nothing',
+                                              'Answer: quote the section, not the speech'], 'amber'),
+         (1, -1): ('A number and an office', ['Sixty members sat in the council of 1909',
+                                              'Twenty eight of them were official',
+                                              'Answer: the composition, not the total'], 'green'),
+         (-1, -1): ('An omission and a choice', ['What the Act of 1935 did not do',
+                                                'It did not bring the federation into being',
+                                                'Answer: name the omission as a fact'], 'crimson')},
+        'The examiner’s four disguises, and how to answer each',
+        'A two by two matrix of the four ways a question about these Acts is disguised: year against '
+        'Act, promise against clause, number against office, omission against intention.',
+        note='Every one of the four is answerable from the pillar table of the Act concerned. That is '
+             'the reason the chapter insists on the table before the story.')
+    return ('Four ways the examiner hides an Act, and the answer to each', svg,
+            'A matrix of four disguises, each with the move that defeats it.')
+
+
+def ch01_charter1600():
+    svg, _ = F.timeline(
+        [('1600', 'The charter: a monopoly of eastern trade, granted by Elizabeth and renewed by '
+                  'every sovereign after her', 'gold'),
+         ('1613', 'Surat: the first factory, held on a farman from the Mughal court', 'indigo'),
+         ('1717', 'The farman of Farrukhsiyar exempts the Company’s trade in Bengal from duty, the '
+                  'dastak that becomes the grievance of 1765', 'green'),
+         ('1757', 'Plassey: a trading company becomes the power behind a Nawab', 'amber'),
+         ('1765', 'The diwani: revenue without administration, and the beginning of the statute '
+                  'book', 'crimson')],
+        '1600 to 1765: from a charter to a revenue',
+        'A five step timeline from the charter of 1600 to the grant of the diwani in 1765, with the '
+        'farman of 1717 as the step that makes the later quarrel constitutional.',
+        note='The chapter opens here because the diwani is the fact that every later Act is arguing '
+             'about. Without 1765 there is no question for 1773 to answer.')
+    return ('1600 to 1765: how a trading charter acquired a revenue', svg,
+            'Five dated steps from the charter to the diwani, with the duty free farman of 1717 in '
+            'the middle of the sequence.')
+
+
+def ch01_money1765():
+    svg, _ = F.bars('The settlement of 1765, in rupees', 'rupees a year',
+                    [('Diwani revenue of Bengal, Bihar and Orissa', 28700000, 'indigo'),
+                     ('Retained for the nizamat, the Company’s own charge', 5300000, 'slate'),
+                     ('Paid to the emperor at Allahabad', 2600000, 'gold'),
+                     ('Indemnity from Awadh, one payment', 5000000, 'amber')],
+                    'The Company collected about two crore eighty seven lakh, and the emperor who '
+                    'granted it received twenty six lakh.',
+                    'A bar chart of the four amounts in the settlement of 1765: the diwani revenue, '
+                    'the sum retained for the nizamat, the tribute to the emperor and the indemnity '
+                    'from Awadh.',
+                    note='The proportions are the constitution of 1765. A grantor who receives eight '
+                         'per cent of what he grants has transferred the substance and kept the '
+                         'ceremony, which is why the Act of 1773 has a treasury to regulate.')
+    return ('1765: the arithmetic of the diwani', svg,
+            'Four bars: two crore eighty seven lakh collected, fifty three lakh retained, twenty six '
+            'lakh to the emperor, fifty lakh from Awadh.')
+
+
+def ch01_montagu():
+    svg, _ = F.story(
+        [('20 August 1917', 'Montagu’s declaration in the Commons: the policy is the increasing '
+          'association of Indians in every branch of the administration, and the gradual '
+          'development of self-governing institutions.', 'indigo'),
+         ('1918', 'The Montagu Chelmsford Report recommends dyarchy, because a promise of '
+          'responsible government cannot be kept in one step without a majority.', 'gold'),
+         ('1919', 'The Act: dyarchy in the provinces, a bicameral centre, three per cent of the '
+          'population enfranchised, and a review after ten years.', 'amber'),
+         ('1929', 'The review arrives early, as the Simon Commission, and its report of 1930 '
+          'recommends the abolition of dyarchy.', 'crimson'),
+         ('1935', 'Provincial autonomy, a federation at the centre, and the safeguards that make '
+          'the autonomy conditional.', 'green')],
+        '1917 to 1935: one declaration and its three consequences',
+        'Five steps from Montagu’s declaration of August 1917 through the report of 1918, the Act of '
+        '1919, the Simon review and the Act of 1935.',
+        note='The chain matters for the mains answer: the promise of 1917 is the reason the Acts of '
+             '1919 and 1935 cannot be described as gifts. Each one is a payment on a debt admitted '
+             'in the Commons.')
+    return ('1917 to 1935: the declaration, the report, the Act, and the Act after it', svg,
+            'Five steps from the declaration of August 1917 to the Act of 1935, showing each '
+            'instrument as an answer to the one before.')
+
+
+for _key, _fn in (('ch01-patronage', ch01_patronage), ('ch01-seats-chart', ch01_seats_chart),
+                  ('ch01-famine1770', ch01_famine1770), ('ch01-tea1773', ch01_tea1773),
+                  ('ch01-proclamation1858', ch01_proclamation1858),
+                  ('ch01-diwanigraft', ch01_diwanigraft), ('ch01-examtrap', ch01_examtrap),
+                  ('ch01-charter1600', ch01_charter1600), ('ch01-money1765', ch01_money1765),
+                  ('ch01-montagu', ch01_montagu)):
+    FIGS[_key] = _fn

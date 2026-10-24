@@ -106,6 +106,156 @@
      "ch01-ipo",
      "process",
      "the frame every Act follows, worked once"
+    ],
+    [
+     "ch01-charter1600",
+     "timeline",
+     "1600 to 1765, from a charter to a revenue"
+    ],
+    [
+     "ch01-patronage",
+     "tree",
+     "who appointed whom, and the four kinds of post"
+    ],
+    [
+     "ch01-money1765",
+     "bars",
+     "the arithmetic of the diwani, four amounts"
+    ],
+    [
+     "ch01-diwanigraft",
+     "flow",
+     "1765 to 1773, revenue without responsibility"
+    ],
+    [
+     "ch01-famine1770",
+     "story",
+     "how a famine became a statute"
+    ],
+    [
+     "ch01-tea1773",
+     "flow",
+     "the tea clause and Boston"
+    ],
+    [
+     "ch01-seats-chart",
+     "bars",
+     "the central legislature, 12 to 635 members"
+    ],
+    [
+     "ch01-examtrap",
+     "matrix",
+     "four disguises, and the answer to each"
+    ],
+    [
+     "ch01-montagu",
+     "story",
+     "1917 to 1935, one declaration and its consequences"
+    ],
+    [
+     "ch01-proclamation1858",
+     "storyboard",
+     "three promises and no clause"
+    ],
+    [
+     "ch01-room1773",
+     "room",
+     "who wrote the Regulating Act"
+    ],
+    [
+     "ch01-room1793",
+     "room",
+     "renewal bought with Indian revenue"
+    ],
+    [
+     "ch01-room1813",
+     "room",
+     "the loom, the mission and the sovereignty clause"
+    ],
+    [
+     "ch01-room1833",
+     "room",
+     "one law, one Governor-General, an equality clause"
+    ],
+    [
+     "ch01-room1853",
+     "room",
+     "the renewal nobody defended"
+    ],
+    [
+     "ch01-room1858",
+     "room",
+     "the transfer, and the promise without a clause"
+    ],
+    [
+     "ch01-room1861",
+     "room",
+     "the portfolio, and the first Indians in the room"
+    ],
+    [
+     "ch01-room1892",
+     "room",
+     "election in practice, absent from the text"
+    ],
+    [
+     "ch01-room1909",
+     "room",
+     "the Act that divided the electorate"
+    ],
+    [
+     "ch01-room1919",
+     "room",
+     "responsibility handed over by halves"
+    ],
+    [
+     "ch01-room1927",
+     "room",
+     "the commission with no Indian in it"
+    ],
+    [
+     "ch01-room1935",
+     "room",
+     "the room behind 321 sections"
+    ],
+    [
+     "ch01-room1945",
+     "room",
+     "Simla, and the right to nominate"
+    ],
+    [
+     "ch01-room1947",
+     "room",
+     "the room that legislated its own end"
+    ],
+    [
+     "ch01-bench-nandakumar",
+     "bench",
+     "Rex v. Nandakumar, 1775"
+    ],
+    [
+     "ch01-bench-cossijurah",
+     "bench",
+     "the writ answered with troops, 1779"
+    ],
+    [
+     "ch01-bench-hastings",
+     "bench",
+     "the impeachment, 1788 to 1795"
+    ],
+    [
+     "ch01-bench-tilak",
+     "bench",
+     "sedition and intention, 1908"
+    ],
+    [
+     "ch01-bench-bhagatsingh",
+     "bench",
+     "a tribunal made for the case, 1930"
+    ],
+    [
+     "ch01-bench-ina",
+     "bench",
+     "the Red Fort trials, 1945"
     ]
    ]
   },
@@ -794,6 +944,156 @@
      "ch01-ipo",
      "process",
      "the frame every Act follows, worked once"
+    ],
+    [
+     "ch01-charter1600",
+     "timeline",
+     "1600 to 1765, from a charter to a revenue"
+    ],
+    [
+     "ch01-patronage",
+     "tree",
+     "who appointed whom, and the four kinds of post"
+    ],
+    [
+     "ch01-money1765",
+     "bars",
+     "the arithmetic of the diwani, four amounts"
+    ],
+    [
+     "ch01-diwanigraft",
+     "flow",
+     "1765 to 1773, revenue without responsibility"
+    ],
+    [
+     "ch01-famine1770",
+     "story",
+     "how a famine became a statute"
+    ],
+    [
+     "ch01-tea1773",
+     "flow",
+     "the tea clause and Boston"
+    ],
+    [
+     "ch01-seats-chart",
+     "bars",
+     "the central legislature, 12 to 635 members"
+    ],
+    [
+     "ch01-examtrap",
+     "matrix",
+     "four disguises, and the answer to each"
+    ],
+    [
+     "ch01-montagu",
+     "story",
+     "1917 to 1935, one declaration and its consequences"
+    ],
+    [
+     "ch01-proclamation1858",
+     "storyboard",
+     "three promises and no clause"
+    ],
+    [
+     "ch01-room1773",
+     "room",
+     "who wrote the Regulating Act"
+    ],
+    [
+     "ch01-room1793",
+     "room",
+     "renewal bought with Indian revenue"
+    ],
+    [
+     "ch01-room1813",
+     "room",
+     "the loom, the mission and the sovereignty clause"
+    ],
+    [
+     "ch01-room1833",
+     "room",
+     "one law, one Governor-General, an equality clause"
+    ],
+    [
+     "ch01-room1853",
+     "room",
+     "the renewal nobody defended"
+    ],
+    [
+     "ch01-room1858",
+     "room",
+     "the transfer, and the promise without a clause"
+    ],
+    [
+     "ch01-room1861",
+     "room",
+     "the portfolio, and the first Indians in the room"
+    ],
+    [
+     "ch01-room1892",
+     "room",
+     "election in practice, absent from the text"
+    ],
+    [
+     "ch01-room1909",
+     "room",
+     "the Act that divided the electorate"
+    ],
+    [
+     "ch01-room1919",
+     "room",
+     "responsibility handed over by halves"
+    ],
+    [
+     "ch01-room1927",
+     "room",
+     "the commission with no Indian in it"
+    ],
+    [
+     "ch01-room1935",
+     "room",
+     "the room behind 321 sections"
+    ],
+    [
+     "ch01-room1945",
+     "room",
+     "Simla, and the right to nominate"
+    ],
+    [
+     "ch01-room1947",
+     "room",
+     "the room that legislated its own end"
+    ],
+    [
+     "ch01-bench-nandakumar",
+     "bench",
+     "Rex v. Nandakumar, 1775"
+    ],
+    [
+     "ch01-bench-cossijurah",
+     "bench",
+     "the writ answered with troops, 1779"
+    ],
+    [
+     "ch01-bench-hastings",
+     "bench",
+     "the impeachment, 1788 to 1795"
+    ],
+    [
+     "ch01-bench-tilak",
+     "bench",
+     "sedition and intention, 1908"
+    ],
+    [
+     "ch01-bench-bhagatsingh",
+     "bench",
+     "a tribunal made for the case, 1930"
+    ],
+    [
+     "ch01-bench-ina",
+     "bench",
+     "the Red Fort trials, 1945"
     ]
    ]
   }
