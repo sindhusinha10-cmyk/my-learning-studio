@@ -48,11 +48,11 @@ Nine sections of this chapter carry 1,000 words or more and no visual at all. In
 
 | Section | Words | Drawing it needs | Key it would be built as | Status |
 |---|---:|---|---|---|
-| 1.3 Amending Act 1781 | 964 | the Court and the Governor-General before and after the Act | `ch01-1781`, `delta` | planned |
-| 1.4 Pitt's India Act 1784 | 1,691 | the double government split into Board and Directors, with the patronage line drawn | `ch01-1784`, `actors` | planned |
-| 1.8 Charter Act 1833 | 1,256 | the Act as five firsts, each with the clause that makes it first | `ch01-1833`, `storyboard` | planned |
-| 1.11 Councils Act 1861 | 933 | the portfolio system: how an executive council becomes a cabinet in everything but name | `ch01-1861`, `actors` | planned |
-| 1.21 The examination | 1,773 | the four ways the examiner disguises an Act | `ch01-examtrap`, `matrix` | planned |
+| 1.3 Amending Act 1781 | 964 | the Court and the Governor-General before and after the Act | — | merged into the 1773 and 1781 rooms and the two courtroom plates |
+| 1.4 Pitt's India Act 1784 | 1,691 | the double government split into Board and Directors, with the patronage line drawn | `ch01-room1784` | built (earlier turn) |
+| 1.8 Charter Act 1833 | 1,256 | the Act as five firsts, each with the clause that makes it first | `ch01-room1833` | built |
+| 1.11 Councils Act 1861 | 933 | the portfolio system: how an executive council becomes a cabinet in everything but name | `ch01-room1861` | built |
+| 1.21 The examination | 1,773 | the four ways the examiner disguises an Act | `ch01-examtrap` | built |
 | 1.9b the map, second half | 584 | already carried by 1.31 | — | covered |
 | 1.24 to 1.29 (CA, lexicon, recall, exam hall, memory hall) | 7,409 | these are practice pages; a drawing in each would be decoration | — | no drawing by rule |
 

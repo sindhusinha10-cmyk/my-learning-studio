@@ -493,12 +493,18 @@ def story(steps, title='', aria='', note=''):
     two rows if there are more than four. The <g class="s" style="--step:n">
     wrapper is what notes.js animates; with no JS every step is simply visible.
     """
-    per_row = 4 if len(steps) > 4 else len(steps)
-    rows = (len(steps) + per_row - 1) // per_row
+    n = len(steps)
+    per_row = n if n <= 4 else (3 if n <= 6 else 4)
+    rows = (n + per_row - 1) // per_row
     bw, gap = (W - 120 - (per_row - 1) * 18) / per_row, 18
-    bh, row_gap = 112, 40
+    # The panel is measured, not fixed: a fixed 112px box clipped every beat whose
+    # sentence ran past four lines, and the label could collide with the detail.
+    lab = [len(wrap(l, 12.4, bw - 58, True)) for l, _d, _t in steps]
+    det = [len(wrap(d, 11.4, bw - 34)) for _l, d, _t in steps]
+    bh = max(112, max(56 + lab[i] * 15 + det[i] * 15.6 + 14 for i in range(n)))
+    row_gap = 40
     h = 96 + rows * (bh + row_gap) + 20
-    body = [f'<g class="s" style="--step:0">', text(28, 62, 'STEP BY STEP', 11.5, MUTE, True), '</g>']
+    body = [f'<g class="s" style="--step:0">', text(28, 62, 'STEP BY STEP', 11, MUTE, True), '</g>']
     for i, (label, detail, tone) in enumerate(steps):
         tone = tone or ('indigo' if i % 2 == 0 else 'amber')
         r, c = divmod(i, per_row)
@@ -510,10 +516,10 @@ def story(steps, title='', aria='', note=''):
         body.append(text(x + 22, y + 27, str(i + 1), 11.5, 'white', True, 'middle'))
         pp, _ = para(x + 46, y + 27, label, 12.4, bw - 58, INK, bold=True)
         body.append(pp)
-        pd, _ = para(x + 18, y + 56, detail, 11.4, bw - 34, MUTE)
+        pd, _ = para(x + 18, y + 34 + lab[i] * 15, detail, 11.4, bw - 34, MUTE)
         body.append(pd)
         body.append('</g>')
-        if c < per_row - 1 and i < len(steps) - 1:
+        if c < per_row - 1 and i < n - 1:
             body.append(line(x + bw + 2, y + bh / 2, x + bw + gap - 4, y + bh / 2,
                              MUTE, 1.3, arrow=True))
     svg = frame(h, '\n'.join(body), title, aria, note=note)
