@@ -72,6 +72,9 @@ BOOK = [
      'Rights III: Exploitation, Religion, Minorities', 'written',
      'Articles 23 to 30: forced labour, the freedom of religion, the essential practices test and '
      'the minority school.'),
+    ('11-system-of-government', '10', 'The System of Government', 'written',
+     'Why India chose the parliamentary model, the five clauses that carry it, what it costs, and '
+     'the six tests it survived.'),
 ]
 
 CSS = r"""

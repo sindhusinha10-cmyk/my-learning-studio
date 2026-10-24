@@ -353,6 +353,7 @@ def build(check=False):
                     'architecture-of-rights': '08a-architecture-of-rights.html',
                     'dpsp': '09-dpsp.html',
                     'amendment-basic-structure': '10-amendment-basic-structure.html',
+                    'system-of-government': '11-system-of-government.html',
                     'crown-rule': '01b-crown-rule.html',
                     'the-assembly': '03a-the-assembly.html',
                     'the-charges': '03b-the-charges.html',

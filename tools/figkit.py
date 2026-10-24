@@ -310,7 +310,7 @@ def matrix(xlab, ylab, quads, title='', aria='', note=''):
     square it belongs to.
     """
     cx, cy, w, ht = 96, 66, 780, 300
-    h = cy + ht + 86
+    h = cy + ht + 96
     body = [rect(cx, cy, w, ht, 'white', RULE, 6, sw=1.2)]
     for (qx, qy), (head, items, tone) in quads.items():
         tone = tone or 'indigo'
@@ -324,7 +324,7 @@ def matrix(xlab, ylab, quads, title='', aria='', note=''):
              line(cx, cy + ht / 2, cx + w, cy + ht / 2, RULE, 1.6),
              line(cx, cy + ht + 40, cx + w + 24, cy + ht + 40, MUTE, 1.5, arrow=True),
              line(cx - 40, cy + ht, cx - 40, cy - 16, MUTE, 1.5, arrow=True),
-             text(cx + w + 24, cy + ht + 62, xlab, 12, MUTE, True, 'end'),
+             text(cx + w, cy + ht + 28, xlab, 12, MUTE, True, 'end'),
              text(cx - 52, cy + ht + 18, ylab, 12, MUTE, True)]
     return frame(h, '\n'.join(body), title, aria, note=note), h
 

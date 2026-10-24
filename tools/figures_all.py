@@ -2678,3 +2678,188 @@ def ch03_movers():
 
 
 FIGS.update({'ch03-calendar': ch03_calendar, 'ch03-movers': ch03_movers})
+
+
+# ---------------------------------------------------------------- chapter 11
+def ch11_fusion():
+    svg, _ = F.actors(
+        ('THE EXECUTIVE', [('President', 'nominal head, acts on advice', 'indigo'),
+                           ('Council of Ministers', 'real executive, headed by the Prime Minister',
+                            'indigo')]),
+        ('THE LEGISLATURE', [('Lok Sabha', 'confidence, and the power to withdraw it', 'green'),
+                             ('Rajya Sabha', 'revises bills, cannot vote out the ministry',
+                              'green')]),
+        [('75(3) responsibility', 'crimson'),
+         ('75(5) six months', 'amber'),
+         ('85 dissolution', 'indigo', 'rtl')],
+        'The traffic between the two organs',
+        'Two columns, the Executive and the Legislature, joined by four arrows: collective '
+        'responsibility, the six month rule, dissolution, and the duty to inform the House.',
+        note='This traffic is what makes the system parliamentary. The executive is drawn from the '
+             'legislature, answers to it daily, and can end it; the legislature can end the '
+             'executive with a single vote. Article 78 adds the duty to inform the House, and a '
+             'presidential system has none of these arrows.')
+    return ('The fusion, drawn as traffic', svg,
+            'Four arrows between the executive and the legislature, which is the whole difference '
+            'between a parliamentary and a presidential constitution.')
+
+
+def ch11_why():
+    svg, _ = F.cascade([
+        ('1919 to 1949', 'Familiarity', 'Responsible government had run the provinces since 1919, '
+                                        'and the Assembly had lived inside it.', 'amber'),
+        ('1948', 'Responsibility first', 'Ambedkar: the American system gives stability with less '
+                                         'responsibility, the British the reverse, and the draft '
+                                         'chose responsibility.', 'crimson'),
+        ('1948', 'No permanent deadlock', 'An infant democracy, the framers thought, could not '
+                                          'carry a standing conflict between two elected organs.',
+         'indigo'),
+        ('1948', 'A plural society', 'A ministry drawn from the House can carry regions, castes '
+                                     'and interests into the government.', 'green'),
+    ], 'Four reasons, in the order the Assembly gave them',
+        'Four staged panels run left to right: familiarity with responsible government, a '
+        'preference for responsibility over stability, a wish to avoid deadlock, and the need to '
+        'represent a plural society.',
+        note='Only the second reason is a principle. The other three are circumstances, and the '
+             'chapter says so, because a question that asks why India chose the parliamentary '
+             'system is asking for the list, while a question that asks whether the choice was '
+             'argued is asking for the second.')
+    return ('Why the Assembly chose it', svg,
+            'Four reasons from the debate, three of them circumstances rather than theory.')
+
+
+def ch11_clauses():
+    svg, _ = F.stack([
+        ('Article 74(1)', 'aid and advise, binding on the President since 1976 and 1978', 'indigo'),
+        ('Article 74(2)', 'no court may inquire into the advice tendered', 'amber'),
+        ('Article 75(3)', 'the Council is collectively responsible to the Lok Sabha', 'crimson'),
+        ('Article 75(5)', 'a minister without a seat ceases to hold office in six months', 'gold'),
+        ('Article 78', 'the Prime Minister must communicate decisions and give information',
+         'green'),
+    ], 'Five clauses carry the whole system',
+        'Five widening bands, one per clause: Article 74(1) on binding advice, 74(2) on what '
+        'courts cannot inquire into, 75(3) on collective responsibility, 75(5) on the six month '
+        'rule, and 78 on the duty to inform the House.',
+        note='The clauses are short and the order matters. 74(1) hands power to the Council, '
+             '74(2) puts the advice beyond inquiry, 75(3) makes the Council answerable to one '
+             'House, and 75(5) keeps the executive tied to the legislature. Read together they are '
+             'a machine, not a list of powers.')
+    return ('Five clauses, one machine', svg,
+            'The five constitutional clauses that make the parliamentary executive work, from '
+            'binding advice to collective responsibility.')
+
+
+def ch11_cost():
+    svg, _ = F.matrix('responsibility to the House', 'stability of tenure', {
+        (1, 1): ('Parliamentary, working well', ['a majority, and a House that can remove it',
+                                                 'the House can still vote it out'], 'green'),
+        (-1, 1): ('Presidential', ['a fixed term the House cannot end',
+                                   'the United States, Brazil'], 'indigo'),
+        (1, -1): ('Parliamentary, at its worst', ['responsibility without a majority',
+                                                  'India 1979, 1990, 1996 to 1998'], 'crimson'),
+        (-1, -1): ('The quadrant nobody designs', ['neither responsibility nor stability',
+                                                  'a warning, not a model'], 'gold'),
+    }, 'The trade Ambedkar named',
+        'A two by two matrix of responsibility to the House against stability of tenure, placing '
+        'parliamentary government at its best and worst, presidential government, and the '
+        'quadrant with neither.',
+        note='Ambedkar put the choice in exactly these terms in the Assembly: the American system '
+             'gives more stability and less responsibility, the British the reverse, and the '
+             'draft preferred responsibility. The lower right quadrant is what that preference '
+             'costs when no party has a majority.')
+    return ('The trade, drawn', svg,
+            'Responsibility and stability plotted against each other, with the Indian experience '
+            'in two of the four quadrants.')
+
+
+def ch11_britain():
+    svg, _ = F.tree(('Westminster, and not a replica', 'indigo'), [
+        ('The head of state', ['an elected President, not a hereditary Crown'], 'indigo'),
+        ('Sovereignty', ['a written Constitution, rights and judicial review'], 'crimson'),
+        ('The Prime Minister', ['may sit in either House'], 'amber'),
+        ('Ministers', ['may be outside Parliament for six months'], 'gold'),
+        ('Legal responsibility', ['no countersignature of the head of state acts'], 'green'),
+        ('The shadow cabinet', ['no such institution in India'], 'indigo'),
+    ], 'Six differences that are examined',
+        'A tree of six differences between the Indian and British systems: the head of state, '
+        'sovereignty, the Prime Minister place in the Houses, ministers from outside, legal '
+        'responsibility, and the shadow cabinet.',
+        note='Three Prime Ministers have sat in the Rajya Sabha while in office: Indira Gandhi in '
+             '1966, Deve Gowda in 1996 and Manmohan Singh in 2004. In Britain the Prime Minister '
+             'must be in the Commons, which is why the Indian rule is a real difference and not a '
+             'footnote.')
+    return ('Not a replica', svg,
+            'Six points at which the Indian parliamentary system departs from the British one.')
+
+
+def ch11_story():
+    svg, _ = F.story([
+        ('The result', 'One party, or a coalition, commands a majority in the Lok Sabha',
+         'amber'),
+        ('The appointment', 'The President appoints its leader as Prime Minister', 'indigo'),
+        ('The council', 'Ministers are appointed on that advice and swear secrecy', 'gold'),
+        ('Confidence', 'The ministry lasts while it holds the confidence of the House', 'green'),
+        ('The end', 'A lost confidence vote, a resignation, or a dissolution', 'crimson'),
+    ], 'How a government is made, and how it ends',
+        'Five numbered panels follow a government from the election result to the appointment, '
+        'the swearing in of the council, the confidence that keeps it in office, and the vote or '
+        'dissolution that ends it.',
+        note='Why it happened: the Assembly wanted an executive that could be removed without a '
+             'constitutional crisis. What followed: a ministry that can fall in an afternoon, and '
+             'a head of state whose principal discretion is whom to call after an election. What '
+             'the system then asks of the Prime Minister is Article 78, the duty to tell the '
+             'House what the government is doing.')
+    svg = svg.replace('<svg ', '<svg data-kind="plate" ', 1)
+    return ('Five beats of a government', svg,
+            'The making and unmaking of a government in five beats, from the result to the '
+            'confidence vote.')
+
+
+def ch11_timeline():
+    svg, _ = F.timeline([
+        ('1979', 'Charan Singh is sworn in without a majority and never faces the House', 'crimson'),
+        ('1989 to 1991', 'Two governments, neither with a stable majority', 'amber'),
+        ('1996 to 1998', 'Three general elections in three years', 'indigo'),
+        ('1999', 'The Vajpayee ministry loses a confidence motion by one vote, 269 to 270',
+         'gold'),
+        ('2014', 'A single party majority returns for the first time since 1984', 'green'),
+        ('2024', 'A coalition again, absorbed without a constitutional crisis', 'crimson'),
+    ], 'Six tests of the model',
+        'A vertical timeline from 1979 to 2024 listing six moments at which the parliamentary '
+        'system was tested: a minority government, two unstable governments, three elections in '
+        'three years, a one vote defeat, the return of a majority, and a coalition in 2024.',
+        note='The same constitution produced all six outcomes. That is the answer to the charge '
+             'that the system is unstable: instability came from the party system, and the '
+             'constitutional machinery carried every case without a breakdown.')
+    return ('Six tests, one constitution', svg,
+            'Six occasions on which the parliamentary system was tested, and survived, between '
+            '1979 and 2024.')
+
+
+def ch11_onoe():
+    svg, _ = F.timeline([
+        ('2 Sep 2023', 'The Kovind committee is constituted', 'amber'),
+        ('14 Mar 2024', 'A report of 18,626 pages recommends synchronising the elections',
+         'indigo'),
+        ('17 Dec 2024', 'The 129th Amendment Bill is introduced, 269 to 198, and sent to a JPC',
+         'crimson'),
+        ('2025 and 2026', 'The committee tenure is extended more than once; no report is tabled',
+         'gold'),
+    ], 'One nation, one election, in four dates',
+        'A vertical timeline with four dates: the committee in September 2023, its report in March '
+        '2024, the amendment bill and its reference to a joint committee in December 2024, and the '
+        'extensions of 2025 and 2026.',
+        note='Whether the proposal is wise is a policy question. Whether it can be done by ordinary '
+             'amendment is a constitutional one, and the answer is that changing the terms of the '
+             'House and the assemblies touches Articles 83 and 172, which need a special majority '
+             'but not ratification, while a single electoral roll touches Article 325 and does '
+             'need half the states.')
+    return ('The proposal, in four dates', svg,
+            'Four dates that carry the simultaneous elections proposal from committee to a bill '
+            'still in committee.')
+
+
+FIGS.update({'ch11-fusion': ch11_fusion, 'ch11-why': ch11_why,
+             'ch11-clauses': ch11_clauses, 'ch11-cost': ch11_cost,
+             'ch11-britain': ch11_britain, 'ch11-story': ch11_story,
+             'ch11-timeline': ch11_timeline, 'ch11-onoe': ch11_onoe})
