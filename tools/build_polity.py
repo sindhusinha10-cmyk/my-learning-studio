@@ -357,6 +357,7 @@ def build(check=False):
                     'union-executive': '12-union-executive.html',
                     'union-legislature': '13-union-legislature.html',
                     'state-executive': '14-state-executive.html',
+                    'state-legislature': '15-state-legislature.html',
                     'crown-rule': '01b-crown-rule.html',
                     'the-assembly': '03a-the-assembly.html',
                     'the-charges': '03b-the-charges.html',

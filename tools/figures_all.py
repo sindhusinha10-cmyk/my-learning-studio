@@ -3328,3 +3328,147 @@ FIGS.update({'ch14-duality': ch14_duality, 'ch14-fouroptions': ch14_fouroptions,
              'ch14-discretion': ch14_discretion, 'ch14-pardon': ch14_pardon,
              'ch14-tribal': ch14_tribal, 'ch14-timeline': ch14_timeline,
              'ch14-story': ch14_story})
+
+
+# ---------------------------------------------------------------- chapter 15
+def ch15_twochambers():
+    svg, _ = F.tree(('State legislatures today', 'indigo'), [
+        ('Six with two Houses', ['Andhra Pradesh, Telangana, Uttar Pradesh', 'Bihar, Maharashtra, '
+                                                                             'Karnataka'],
+         'crimson'),
+        ('The rest with one', ['Madhya Pradesh has had no Council', 'although the 7th Amendment '
+                                                                     'of 1956 allowed one'],
+         'amber'),
+        ('No Council since 2019', ['Jammu and Kashmir, by the Reorganisation Act', 'and Tamil '
+                                                                                   'Nadu has never '
+                                                                                   'constituted one'],
+         'gold'),
+    ], 'Article 168, and the absence of uniformity',
+        'A tree of state legislatures: six states with a Legislative Council, the others with a '
+        'single House, and Jammu and Kashmir, whose Council was abolished in 2019.',
+        note='The Constitution does not prescribe one pattern. Article 169 lets a state create or '
+             'abolish a Council, and the decision is the Assembly resolution plus an Act of '
+             'Parliament, which is not an amendment of the Constitution. The shelf gives the '
+             'figure of six bicameral states and twenty two with one House.')
+    return ('Six with two Houses, the rest with one', svg,
+            'The distribution of the second chamber across the states, which is a question about '
+            'Article 169 rather than about the Constitution text.')
+
+
+def ch15_council():
+    svg, _ = F.bars('Who elects a Legislative Council', 'per cent of the House', [
+        ('Local bodies, one third', 33.3, 'indigo'),
+        ('Assembly members, one third', 33.3, 'amber'),
+        ('Graduates, one twelfth', 8.3, 'green'),
+        ('Teachers, one twelfth', 8.3, 'gold'),
+        ('Nominated by the Governor, one sixth', 16.7, 'crimson'),
+    ], 'five electorates, one House',
+        'A bar chart of the five electorates of a Legislative Council: a third by local bodies, a '
+        'third by Assembly members, a twelfth by graduates, a twelfth by teachers and a sixth '
+        'nominated by the Governor.',
+        note='Five sixths of the House is indirectly elected and one sixth is nominated, and each '
+             'of the five groups is a separate electorate voting by proportional representation '
+             'with the single transferable vote. The scheme is tentative: Parliament may modify '
+             'it, and has not.')
+    return ('Five electorates', svg,
+            'The composition of a Legislative Council, in the proportions the Constitution fixes.')
+
+
+def ch15_delay():
+    svg, _ = F.cascade([
+        ('1', 'First passage', 'The Assembly passes and sends it up', 'amber'),
+        ('2', 'First delay', 'The Council may hold it three months', 'indigo'),
+        ('3', 'Second delay', 'It is passed again, and held one month', 'green'),
+        ('4', 'The outcome', 'Deemed passed in the Assembly form', 'crimson'),
+    ], 'Four months, and then the Assembly wins',
+        'Five stages follow an ordinary bill from the Assembly to the Council and back: three '
+        'months of delay on the first passage, one month on the second, and then the bill is '
+        'deemed passed in the form the Assembly gave it.',
+        note='There is no joint sitting in a state, because there is no deadlock for one to '
+             'resolve. The Council is not even a revising chamber in the sense the Rajya Sabha is: '
+             'it is a dilatory chamber, and the four month ceiling is the whole of its power over '
+             'legislation.')
+    return ('The four month ceiling', svg,
+            'How an ordinary bill defeats a hostile Council in two passages, within four months.')
+
+
+def ch15_position():
+    svg, _ = F.stack([
+        ('Over an ordinary bill', 'it may delay, four months and no more, and the Assembly form '
+                                  'prevails', 'green'),
+        ('Over a money bill', 'fourteen days, without the power to amend or reject', 'amber'),
+        ('Over the ministry', 'nothing, because confidence is the Assembly alone', 'crimson'),
+        ('Over itself', 'its existence, which the Assembly may end by resolution', 'gold'),
+    ], 'The Council weighed against the Assembly',
+        'Four bands set out what the Legislative Council can do to an ordinary bill, a money '
+        'bill, the ministry and to its own existence.',
+        note='The fourth band is the one to remember. Article 169 makes the Council a body that '
+             'Parliament creates or abolishes on a resolution of the Assembly, so the House that '
+             'the Council is supposed to revise can also vote it out of existence.')
+    return ('What the Council can do, and to what', svg,
+            'The Council four powers against the Assembly, from delay to its own survival.')
+
+
+def ch15_story():
+    svg, _ = F.story([
+        ('1957', 'Andhra Pradesh creates a Council under the Act of 1956', 'amber'),
+        ('1985', 'The same state abolishes the Council it had created', 'indigo'),
+        ('2007', 'It revives the Council, after the Act of 2005', 'crimson'),
+        ('2019', 'Jammu and Kashmir loses its Council to the Reorganisation Act', 'gold'),
+    ], 'A chamber that comes and goes',
+        'Four beats follow the Legislative Council through Andhra Pradesh, which created one in '
+        '1957, abolished it in 1985 and revived it in 2007, and Jammu and Kashmir, whose Council '
+        'was abolished by the Reorganisation Act of 2019.',
+        note='Why it happened: the Assembly of 1956 wanted the option of a second chamber and '
+             'objected to the cost of one, so Article 169 gave every state both. What followed: a '
+             'chamber abolished and revived inside one state, and a provision for Madhya Pradesh, '
+             'made by the 7th Amendment, on which the presidential notification has never issued.')
+    svg = svg.replace('<svg ', '<svg data-kind="plate" ', 1)
+    return ('A chamber that comes and goes', svg,
+            'The political history of the Legislative Council in four beats, from 1957 to 2019.')
+
+
+def ch15_timeline():
+    svg, _ = F.timeline([
+        ('1956', 'The 7th Amendment permits one Governor for two states and a Council in Madhya '
+                 'Pradesh', 'amber'),
+        ('1985', 'Andhra Pradesh abolishes the Council it created in 1957', 'crimson'),
+        ('2010', 'Tamil Nadu resolves to revive its Council; the Act of 2010 is never enforced',
+         'indigo'),
+        ('2019', 'The Jammu and Kashmir Reorganisation Act abolishes the state Council', 'gold'),
+        ('2023', 'Madhya Pradesh has still had no Council, the notification never having issued',
+         'green'),
+    ], 'Article 169, used and unused',
+        'A vertical timeline of the use of Article 169: the amendment of 1956, the abolition in '
+        'Andhra Pradesh in 1985, the unenforced Tamil Nadu Act of 2010, the abolition in Jammu and '
+        'Kashmir in 2019, and the Madhya Pradesh provision that was never activated.',
+        note='The dates are the answer to a question that looks like trivia and is not: the '
+             'Constitution permits a second chamber in a state, the state has to ask twice, and '
+             'the record shows how rarely the asking has been carried through.')
+    return ('Article 169, in five dates', svg,
+            'The record of the provision for creating and abolishing Legislative Councils.')
+
+
+def ch15_mp():
+    svg, _ = F.seats([
+        ('Bharatiya Janata Party', 163, 'amber'),
+        ('Indian National Congress', 66, 'indigo'),
+        ('Bharat Adivasi Party', 1, 'green'),
+    ], 'The Madhya Pradesh Assembly, 2023',
+        'A seat by seat grid of the 230 member Madhya Pradesh Assembly after the election of '
+        'November 2023: 163 for the Bharatiya Janata Party, 66 for the Congress and 1 for the '
+        'Bharat Adivasi Party.',
+        note='The House is unicameral, so these 230 members are the whole legislature. Of the '
+             'seats, 35 are reserved for the Scheduled Castes and 47 for the Scheduled Tribes, and '
+             'that reservation now runs to 2030 under the 104th Amendment.',
+        footer='230 seats. A majority is 116. The same voters also choose the 11 members of the '
+               'Rajya Sabha allotted to the state.')
+    return ('The House, seat by seat', svg,
+            'The composition of the state Assembly as a grid, so that the majority can be counted '
+            'rather than read.')
+
+
+FIGS.update({'ch15-twochambers': ch15_twochambers, 'ch15-council': ch15_council,
+             'ch15-delay': ch15_delay, 'ch15-position': ch15_position,
+             'ch15-story': ch15_story, 'ch15-timeline': ch15_timeline,
+             'ch15-mp': ch15_mp})
