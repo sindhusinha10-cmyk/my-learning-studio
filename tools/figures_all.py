@@ -4383,3 +4383,291 @@ FIGS.update({'ch12-kehar': ch12_kehar, 'ch12-wadhwa': ch12_wadhwa,
              'ch14-punjab': ch14_punjab, 'ch16-coelho': ch16_coelho,
              'ch17-chandrakumar': ch17_chandrakumar, 'ch18-minerva': ch18_minerva,
              'ch18-adm': ch18_adm, 'ch18-bommai': ch18_bommai})
+
+
+# ---------------------------------------------------- the audit response figures
+def _ba(key, before, after, act):
+    def build():
+        svg, _ = F.switch(before, after, act,
+                          {'ch01-ba1773': 'What 1773 changed, and what it left exactly as it was',
+                           'ch01-ba1858': '1858 changed the sovereign and not one office in India',
+                           'ch01-ba1919': '1919 gave the provinces a fork and the centre two chambers',
+                           'ch01-ba1947': '1947 emptied the throne and left the machine standing'}[key],
+                          {'ch01-ba1773': 'A panel of five facts before the Regulating Act and five after it, '
+                                          'with the Act as the hinge between them: the Company is given a '
+                                          'council, a court and an audit, and given no line between the court '
+                                          'and the council, which is the collision the next Act answers.',
+                           'ch01-ba1858': 'Before the Act of 1858 the Company and the Crown each held half of '
+                                          'Indian government; after it the Crown held the whole of it, and every '
+                                          'office inside India stayed where it was, which is the point the '
+                                          'popular account misses.',
+                           'ch01-ba1919': 'Before 1919 one nominated council debated and decided nothing; after it '
+                                          'the provinces ran a split administration and the centre had two '
+                                          'chambers, direct elections and three Indian members of a council of '
+                                          'six, while responsibility was still withheld.',
+                           'ch01-ba1947': 'Before 1947 the Crown could still refuse an Indian bill and the '
+                                          'princely states stood outside any Indian legislature; after it two '
+                                          'dominions were sovereign, paramountcy had lapsed, and the Assembly '
+                                          'could repeal the very Act that made it.'}[key],
+                          note={'ch01-ba1773': 'The two panels are the same empire on either side of one statute. '
+                                               'Six things changed and five did not, and the five that did not are '
+                                               'the reason 1781 and 1786 exist.',
+                                'ch01-ba1858': 'Read the right panel twice. A new sovereign, a new department in '
+                                               'London, a new title for the Governor-General, and not one Indian '
+                                               'office created: the Act answered the question of who was sovereign '
+                                               'and left the question of who was governed untouched.',
+                                'ch01-ba1919': 'The left panel is the 1909 settlement; the right is the 1919 one. '
+                                               'Every line on the right is an addition to the machinery and none of '
+                                               'them is responsibility at the centre, which is why the Act had to '
+                                               'promise a commission in ten years.',
+                                'ch01-ba1947': 'The hinge is a short statute of nineteen sections. The point of the '
+                                               'panel is that a legal revolution can be small: the Crown leaves, the '
+                                               'machine stays, and the Assembly inherits the right to rewrite it.'}[key])
+        return {'ch01-ba1773': '1773 before and after',
+                'ch01-ba1858': '1858 before and after',
+                'ch01-ba1919': '1919 before and after',
+                'ch01-ba1947': '1947 before and after'}[key], svg, before[0] + ' against ' + after[0]
+    return build
+
+
+ch01_ba1773 = _ba('ch01-ba1773',
+                  ('BEFORE · 1772: a company that governed without a statute', [
+                      'The Diwani of Bengal, Bihar and Orissa, held since 1765: revenue and civil justice '
+                      'in the hands of a trading corporation.',
+                      'A Governor and a council named by the twenty four Directors in London, with no '
+                      'fixed size and no fixed power.',
+                      'No Act of Parliament governed the government of Bengal. Parliament had renewed a '
+                      'charter and asked for a payment.',
+                      'No Supreme Court at Calcutta. Suits ran through the Company’s own courts and '
+                      'through the Nawab’s.',
+                      'Servants traded on their own account, so the men who collected the revenue also '
+                      'sold the goods it was collected in.']),
+                  ('AFTER · 1773: a government written into a statute', [
+                      'A Governor-General of Bengal with a council of four, and decisions by majority, '
+                      'so one office now carried one signature.',
+                      'A Supreme Court at Fort William by charter of 1774, with the King’s judges and the '
+                      'law of England.',
+                      'The Directors to lay their revenue and their civil and military affairs in India '
+                      'before the Treasury.',
+                      'Servants barred from private trade, so the collector could no longer be the '
+                      'merchant as well.',
+                      'Still no Indian in any office, and still no line drawn between the Court and the '
+                      'Council: the collision that produced 1781.']),
+                  ('THE REGULATING ACT · 1773', 'indigo'))
+
+
+ch01_ba1858 = _ba('ch01-ba1858',
+                  ('BEFORE · 1857: two masters in London, one army in India', [
+                      'The Court of Directors, twenty four men chosen by the proprietors, held patronage '
+                      'and commerce.',
+                      'The Board of Control, six commissioners named by the Crown, held war, revenue and '
+                      'diplomacy.',
+                      'Double government since 1784: either body could disown a decision and neither '
+                      'could be held to one.',
+                      'The Governor-General governed in the Company’s name, with the Company’s army, and '
+                      'reported to both.',
+                      'No Indian sat in any council, and no department in India answered to Parliament '
+                      'directly.']),
+                  ('AFTER · 1858: one master, and an unchanged machine', [
+                      'The Company abolished, and its territories vested in the Crown by statute.',
+                      'A Secretary of State for India in the cabinet, with a Council of India of fifteen '
+                      'members.',
+                      'The Board of Control and the Court of Directors both abolished, and double '
+                      'government with them.',
+                      'The Governor-General became Viceroy, the personal representative of the Crown.',
+                      'Not one office in India changed hands, and not one Indian entered a council, on the '
+                      'day the sovereign changed.']),
+                  ('THE GOVERNMENT OF INDIA ACT · 1858', 'crimson'))
+
+
+ch01_ba1919 = _ba('ch01-ba1919',
+                  ('BEFORE · 1918: a chamber that could talk', [
+                      'One legislative council at the centre, with an official majority that decided '
+                      'everything.',
+                      'Members could ask a question and debate the budget, and could refuse nothing.',
+                      'The provinces lived on a central budget, and no province could frame its own.',
+                      'One Indian in the Viceroy’s executive council since 1909, the Law Member, and no '
+                      'portfolio held by an elected man.',
+                      'Separate electorates for Muslims, and for nobody else, since 1909.']),
+                  ('AFTER · 1919: two chambers and a fork', [
+                      'Dyarchy in the provinces: transferred subjects to ministers responsible to the '
+                      'council, reserved subjects to the governor.',
+                      'A bicameral centre, a Council of State and a Legislative Assembly, with direct '
+                      'elections for the first time.',
+                      'Provincial budgets separated from the central one, and provincial legislatures '
+                      'empowered to enact them.',
+                      'Three of the six members of the Viceroy’s executive council, other than the '
+                      'Commander-in-Chief, to be Indian.',
+                      'A public service commission, a statutory commission after ten years, and separate '
+                      'electorates extended to Sikhs, Christians, Anglo-Indians and Europeans.']),
+                  ('THE GOVERNMENT OF INDIA ACT · 1919', 'green'))
+
+
+ch01_ba1947 = _ba('ch01-ba1947',
+                  ('BEFORE · 1946: a Crown that could still refuse', [
+                      'Sovereignty in the Crown, and a Secretary of State answerable to the House of '
+                      'Commons for India.',
+                      'A Governor-General appointed from London, with a veto and a power to certify a '
+                      'budget the legislature had cut.',
+                      'Eleven provinces under the Act of 1935, and a federation of princes and provinces '
+                      'that never came into being.',
+                      'The princely states under paramountcy, and outside the writ of any Indian '
+                      'legislature.',
+                      'An Assembly that could draft a constitution for a country whose boundaries were '
+                      'still undecided.']),
+                  ('AFTER · 1947: two dominions and an empty throne', [
+                      'Two independent dominions from 15 August 1947, each with a legislature of its own.',
+                      'The Secretary of State and the India Office abolished, and the Crown’s supervision '
+                      'ended with them.',
+                      'Paramountcy lapsed, so every princely state was free to accede, to refuse, or to '
+                      'stand alone.',
+                      'The Governor-General a constitutional head, acting on the advice of the cabinet.',
+                      'The Assembly sovereign: it may make any law for the dominion, and may repeal any '
+                      'British statute, the Act of 1947 included.']),
+                  ('THE INDIAN INDEPENDENCE ACT · 1947', 'gold'))
+
+
+def ch01_chain():
+    svg, _ = F.chain([
+        ('Regulating Act 1773',
+         'A Governor-General, a council of four, and a Supreme Court at his elbow.',
+         'No boundary between the Court and the Council.',
+         'Cossijurah, 1779: the Court’s bailiffs arrested by the Council’s sepoys.'),
+        ('Amending Act 1781',
+         'The Court put out of revenue and out of official acts.',
+         'The Governor-General could still be outvoted by his council.',
+         'Cornwallis refused the post in 1786 without a power to override.'),
+        ('Pitt’s India Act 1784',
+         'Commerce to the Directors, politics to a Board of Control.',
+         'Two masters in London, and no one to hold to a decision.',
+         'Seventy four years of double government, ended by the Revolt of 1857.'),
+        ('Charter Act 1833',
+         'One government, one legislature, and no law-making in Bombay or Madras.',
+         'Every law made by the council that also governed.',
+         'The business outgrew it; 1853 separated law-making from governing.'),
+        ('Government of India Act 1919',
+         'Dyarchy in the provinces, three Indians in a council of six.',
+         'Ministers held schools without the money that paid for them.',
+         'Dyarchy collapsed, governors certified, and a commission was promised.'),
+        ('Government of India Act 1935',
+         'Provincial autonomy, three lists, and a Federal Court.',
+         'The princes would not sign, so no federation formed.',
+         'A Centre without a federal chamber, and a war that settled it.'),
+    ], 'Every Act closed one hole and opened the next',
+        'Six instruments in a chain, each with what it settled, the loophole it left, and the '
+        'crisis that loophole produced, answered by the instrument below it.',
+        note='This is the causal law of the chapter drawn as a machine. The defect is not a '
+             'failure of drafting; it is the price of the bargain the Act had to make to be '
+             'passed at all, so each Act is a solution to the last crisis that is already '
+             'creating the next one.')
+    return ('The defect each Act built in, and the crisis it caused', svg,
+            'Six Acts, each with what it settled, the hole it left, and the trouble that hole '
+            'produced, arrowed to the Act that answered it.')
+
+
+def ch01_room1906():
+    svg, _ = F.room(
+        'The Viceregal Lodge, Simla, 1 October 1906. Thirty five Muslim notables, led by the Aga '
+        'Khan, put their address to Lord Minto. The address had been drafted by Syed Hussain '
+        'Bilgrami and sent ahead a month earlier.',
+        [('The Aga Khan III, leading thirty five delegates',
+          'Separate electorates, so that Muslim seats would be filled by Muslim voters only.',
+          'The claim of the Congress to speak for all Indians.', 'amber'),
+         ('The deputation’s address',
+          'Weightage: seats in excess of the community’s share of the population, on the ground of '
+          'political importance and service to the empire.',
+          'A purely numerical franchise, which they said would leave them a permanent minority.',
+          'indigo'),
+         ('Lord Minto, Viceroy',
+          'A community in the councils that would act as a counterweight to the Congress, and would '
+          'ask for nothing he could not grant.',
+          'Responsible government, which he had no intention of conceding.', 'crimson'),
+         ('The Congress, which was not in the room',
+          'Elected councils, and Indian control of the executive.',
+          'Any division of the electorate by religion.', 'green')],
+        ('WHAT CAME OUT: THE INDIAN COUNCILS ACT 1909', [
+            'The councils enlarged, the central one from sixteen to sixty, and the official majority '
+            'kept at the centre.',
+            'Separate electorates written into law for Muslims, and extended later to Sikhs, Indian '
+            'Christians, Anglo-Indians and Europeans.',
+            'One Indian in the Viceroy’s executive council, Satyendra Prasad Sinha, appointed the Law '
+            'Member.',
+            'Supplementary questions and resolutions on the budget, and still no power to refuse a '
+            'bill.'],
+         'green'),
+        'A room, four positions, and the statute that came out of it',
+        'Four parties in the room at Simla in 1906, each with what it wanted and what it would not '
+        'give, and below them the four things the Act of 1909 actually did.',
+        note='A meeting is examinable when you can say who asked for what and who could afford to '
+             'say yes. Minto could grant a separate electorate at no cost to his own power, because '
+             'a separate electorate divides the demand it represents; he could not grant '
+             'responsibility, because that is a cost. Every colonial reform after 1861 can be read '
+             'this way.')
+    return ('The Simla deputation: who asked for what, and what it cost the Viceroy', svg,
+            'Four parties at Simla in 1906 with their positions, and the four features of the '
+            '1909 Act that came out of the room.')
+
+
+def ch01_mp1857():
+    rows = [
+        ('Neemuch', '3 June 1857', 'The Malwa contingent rose, the first station in central India to do so',
+         'The example carried to Indore, Sagar and the Narmada valley', 'crimson'),
+        ('Indore', 'July 1857', 'Saadat Khan led the rising in the city',
+         'Holkar’s state stayed loyal, and the British resumed the station', 'amber'),
+        ('Amjhera, Dhar', '1857', 'Bakhtawar Singh raised the jagir against the Company',
+         'The jagir was confiscated and the estate broken up', 'amber'),
+        ('Sagar', '1857', 'Sheikh Ramzan led the town',
+         'The fort was retaken, and the leaders tried and hanged', 'gold'),
+        ('Jabalpur', 'September 1857', 'Shankar Shah and Raghunath Shah, Gond claimants, raised the Mahakoshal country',
+         'Both were executed by being blown from guns', 'crimson'),
+        ('Ramgarh, Dindori', '1857 to 1858', 'Rani Avantibai Lodhi raised some four thousand men and won at Kheri near Mandla',
+         'She withdrew to Devharigarh and died on 20 March 1858 rather than surrender', 'green'),
+        ('Bhopal', '1857', 'Sikandar Begum, regent, put down her own mutinous contingent',
+         'She escorted the British survivors to Hoshangabad, and the state was rewarded', 'indigo'),
+        ('Shivpuri', '18 April 1859', 'Tantya Tope was taken after betrayal by a Scindia jagirdar',
+         'He was hanged at Shivpuri, the last of the great leaders in the field', 'slate'),
+    ]
+    left, top = 46.0, 96.0
+    c1, c2 = 150.0, 300.0
+    body = [F.text(left, top - 10, 'THE PLACE', 11, F.MUTE, True),
+            F.text(left + c1 + 14, top - 10, 'WHO, AND WHEN', 11, F.MUTE, True),
+            F.text(left + c1 + c2 + 28, top - 10, 'WHAT FOLLOWED', 11, F.MUTE, True)]
+    y = top
+    for place, when, who, after, tone in rows:
+        lw = F.wrap(who, 11.3, c2 - 24)
+        la = F.wrap(after, 11.3, F.W - (left + c1 + c2 + 28) - 60)
+        rh = 20 + max(len(lw), len(la)) * 15.4 + 12
+        body.append(F.rect(left - 4, y, c1, rh, F.TINT[tone], F.C[tone], 6, sw=1.2))
+        body.append(F.text(left + 8, y + 21, place, 12.0, F.C[tone], True))
+        body.append(F.text(left + 8, y + 38, when, 11.2, F.MUTE))
+        body.append(F.rect(left + c1 + 6, y, c2, rh, 'white', F.RULE, 6, sw=1.0))
+        for j, ln in enumerate(lw):
+            body.append(F.text(left + c1 + 16, y + 21 + j * 15.4, ln, 11.3, F.INK))
+        for j, ln in enumerate(la):
+            body.append(F.text(left + c1 + c2 + 30, y + 21 + j * 15.4, ln, 11.3, F.MUTE))
+        body.append(F.line(left + c1 + 2, y + rh / 2, left + c1 + c2 + 18, y + rh / 2,
+                           F.RULE, 1.2, arrow=True))
+        y += rh + 8
+    svg = F.frame(y + 40, '\n'.join(body),
+                  '1857 in the region that became Madhya Pradesh',
+                  'Eight places in central India in 1857 and 1858, each with who rose or who held, '
+                  'and what followed for the place: the risings at Neemuch, Indore, Amjhera, Sagar '
+                  'and Jabalpur, the regency of Rani Avantibai at Ramgarh, the loyalty of Bhopal, '
+                  'and the execution of Tantya Tope at Shivpuri.',
+                  note='Two things are examinable here. The revolt in this region was not one '
+                       'movement but a set of local risings, each with its own grievance and its '
+                       'own leader, and the Crown’s first task in the province it assembled in 1861 '
+                       'was pacification. Bhopal is the counter example: a regent who read the '
+                       'balance of power correctly kept her state, which is why the city that is '
+                       'now the capital of Madhya Pradesh was never part of the province whose '
+                       'name the state carries.')
+    svg = svg.replace('<svg ', '<svg data-kind="plate" ', 1)
+    return ('1857 in the region, place by place', svg,
+            'Eight places in central India with the person who rose or held, and what followed, '
+            'from Neemuch in June 1857 to the hanging at Shivpuri in April 1859.')
+
+
+FIGS.update({'ch01-ba1773': ch01_ba1773, 'ch01-ba1858': ch01_ba1858,
+             'ch01-ba1919': ch01_ba1919, 'ch01-ba1947': ch01_ba1947,
+             'ch01-chain': ch01_chain, 'ch01-room1906': ch01_room1906,
+             'ch01-mp1857': ch01_mp1857})

@@ -85,6 +85,9 @@ kind by choosing what question the reader must be able to answer.
 | 15 | Event card | what happened on this date, why, and what followed | `event` (new) | 16 December 1992 in Bhopal |
 | 16 | Number panel | three or four numbers, each with the sentence it proves | `stat` (new) | fifty three posts, thirty three judges |
 | 17 | Seat funnel | who could vote, and how did the electorate widen? | to build | the franchise, 1909 to 2024 |
+| 18 | Before and after | what existed on either side of this one instrument? | `switch` (new) | 1773 before and after |
+| 19 | Defect chain | what did this instrument settle, what hole did it leave, and what did the hole cause? | `chain` (new) | six Acts, six crises |
+| 20 | Meeting room | who was in the room, what did each want, and what would each not give? | `room` (new) | Simla, 1 October 1906 |
 
 The courtroom is the most important of the three new ones, because this course is examined on
 cases and until now a case has always been handled as a paragraph or as a rung on a ladder. The
@@ -98,6 +101,39 @@ when, where, what, why and what followed.
 The number panel exists because a figure with a single number in it is not a chart. Three numbers
 with the sentence each proves is an argument, and it is the cheapest way to make a Madhya Pradesh
 block visual without inventing data.
+
+## 2B · The audit response, 25 October 2026
+
+An external audit of chapter 1 (`polity/prompts/01 audit reponse from different ai.md`) scored the
+chapter at 100 on its own rubric and then made one accusation that the figures had already earned:
+the chapter had the right information arranged as a textbook, with statistics where a room should
+be. Its visual plan named seven categories, three of which this course did not have a layout for.
+Those three are now built and used.
+
+1. **Before and after panels**, layout `switch`. One statute, the world on either side of it, and
+   the statute itself as the hinge between the panels. Four are in chapter 1 (1773, 1858, 1919,
+   1947), and they are stacked rather than split, because a side by side split leaves each half too
+   narrow for the five facts that make the change worth seeing.
+2. **Defect chains**, layout `chain`. Every instrument settles something, leaves a hole, and the
+   hole causes the next crisis. This is the causal law of the chapter drawn as a machine, and it is
+   the one picture that answers the mains question about whether the British gave India self
+   government.
+3. **Meeting rooms**, layout `room`. Who sat there, what each wanted, what each would not give, and
+   what came out. Simla in 1906 is the first; the Lucknow Pact of 1916, the Round Table of 1931 and
+   the Poona Pact of 1932 are the obvious next three, and the register should carry them.
+
+The audit's factual claims were checked against Laxmikanth and the record before anything was
+adopted, and two of them needed care. The Assembly of 1919 is 145 seats of which 41 were nominated
+and 104 elected, not the reverse: the chapter's existing practice question (a) is correct and the
+primary record agrees. The audit's account of that Assembly as "104 elected" is right, and its
+one line summary of the 1909 council as enlarged from sixteen to sixty is exactly the source's
+figure. The audit's use of the number 565 for the princely states is a convention, not a count
+anyone made; the chapter continues to say "some five hundred and sixty" and marks it.
+
+What the audit did not do, and what this course will not do on its evidence, is replace argument
+with scene setting. A room panel that says who was present and what each wanted is evidence; a
+plate that says what it felt like to be there is not, and the standing rule against invented scenes
+still holds.
 
 ## 2A · The rule now in force
 

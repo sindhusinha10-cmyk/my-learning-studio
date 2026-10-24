@@ -841,3 +841,151 @@ LAYOUTS.update({'seats': seats, 'demand': demand, 'bench': bench,
 
 if __name__ == '__main__':
     _cli()
+
+
+# ---------------------------------------------------------------- before and after
+def switch(before, after, act, title='', aria='', note=''):
+    """One statute, and the world on either side of it.
+
+    before, after = (heading, [line, ...]) and act = (name, tone). The panels
+    stack, because a side by side split leaves each half too narrow to hold the
+    five or six facts that make the change worth seeing. The act sits between
+    them as the hinge, so the reader meets the date at the moment of change.
+    """
+    pad, lw = 40.0, W - 92
+    tone_b, tone_a = 'gold', 'green'
+    wrapped = [wrap(s, 11.5, lw - 62) for s in before[1]]
+    wrapped_a = [wrap(s, 11.5, lw - 62) for s in after[1]]
+    hb = 34 + sum(len(w) for w in wrapped) * 15.6 + 14 * len(wrapped) + 10
+    ha = 34 + sum(len(w) for w in wrapped_a) * 15.6 + 14 * len(wrapped_a) + 10
+    y0 = 84.0
+    hinge = 58.0
+    h = y0 + hb + hinge + ha + 30
+    body = []
+    for (head, _items), hh, yy, tone in ((before, hb, y0, tone_b),
+                                         (after, ha, y0 + hb + hinge, tone_a)):
+        lines = wrapped if tone == tone_b else wrapped_a
+        body.append(rect(pad, yy, lw, hh, TINT[tone], C[tone], 8, sw=1.3))
+        body.append(text(pad + 18, yy + 22, head, 11.4, C[tone], True))
+        ly = yy + 40
+        for wl in lines:
+            body.append(f'<rect x="{pad + 20:.1f}" y="{ly - 8:.1f}" width="6" height="6" '
+                        f'fill="{C[tone]}"/>')
+            for j, ln in enumerate(wl):
+                body.append(text(pad + 36, ly + j * 15.6, ln, 11.5, INK))
+            ly += len(wl) * 15.6 + 14
+    # the hinge: the statute, and the arrow that carries the reader through it
+    hy = y0 + hb + 8
+    body.append(line(W / 2, hy, W / 2, hy + hinge - 16, C[act[1]], 2.0, arrow=True))
+    body.append(text(W / 2 + 14, hy + 24, act[0], 13.0, C[act[1]], True))
+    svg = frame(h, '\n'.join(body), title, aria, note=note)
+    return svg.replace('<svg ', '<svg data-kind="plate" ', 1), h
+
+
+# ---------------------------------------------------------------- the defect chain
+def chain(rows, title='', aria='', note=''):
+    """What each instrument built, the defect it built in, and the crisis the defect caused.
+
+    rows = [(act, built, defect, crisis)] rendered as a spine: the act on the
+    left, what it settled in the middle, the hole it left, and the trouble the
+    hole produced, with a downward arrow to the next act because the next act
+    is always an answer to that trouble.
+    """
+    pad = 40.0
+    c1, c2, c3 = 196.0, 316.0, 288.0
+    x1 = pad + c1 + 16
+    x2 = x1 + c2 + 16
+    top = 104.0
+    body = [text(pad, top - 18, 'THE INSTRUMENT', 11, MUTE, True),
+            text(x1, top - 18, 'WHAT IT SETTLED', 11, MUTE, True),
+            text(x2, top - 18, 'THE HOLE IT LEFT, AND THE TROUBLE IT CAUSED', 11, MUTE, True)]
+    y = top
+    for i, (act, built, defect, crisis) in enumerate(rows):
+        lb = wrap(built, 11.4, c1 - 20)
+        lact = wrap(act, 11.8, c1 - 20, bold=True)
+        ld = wrap(defect, 11.4, c2 - 24)
+        lc = wrap(crisis, 11.4, c3 - 24)
+        rh = 18 + max(len(lb) + len(lact) * 0.96, len(ld), len(lc)) * 15.6 + 16
+        body.append(rect(pad, y, c1, rh, TINT['indigo'], C['indigo'], 6, sw=1.2))
+        for j, ln in enumerate(lact):
+            body.append(text(pad + 12, y + 22 + j * 15.0, ln, 11.8, C['indigo'], True))
+        for j, ln in enumerate(lb):
+            body.append(text(pad + 12, y + 24 + len(lact) * 15.0 + j * 15.6, ln, 11.4, INK))
+        body.append(rect(x1, y, c2, rh, TINT['green'], C['green'], 6, sw=1.1))
+        for j, ln in enumerate(ld):
+            body.append(text(x1 + 12, y + 24 + j * 15.6, ln, 11.4, INK))
+        body.append(rect(x2, y, c3, rh, TINT['crimson'], C['crimson'], 6, sw=1.1))
+        for j, ln in enumerate(lc):
+            body.append(text(x2 + 12, y + 24 + j * 15.6, ln, 11.4, INK))
+        body.append(line(pad + c1 + 3, y + rh / 2, x1 - 4, y + rh / 2, MUTE, 1.4, arrow=True))
+        body.append(line(x1 + c2 + 3, y + rh / 2, x2 - 4, y + rh / 2, MUTE, 1.4, arrow=True))
+        y += rh
+        if i < len(rows) - 1:
+            body.append(line(pad + c1 / 2, y + 3, pad + c1 / 2, y + 21, C['crimson'], 1.8,
+                             arrow=True))
+            y += 28
+    svg = frame(y + 46, '\n'.join(body), title, aria, note=note)
+    return svg.replace('<svg ', '<svg data-kind="plate" ', 1), y + 46
+
+
+# the chain is a plate by construction: three columns of prose per row
+
+
+# ---------------------------------------------------------------- the room
+def room(head, seats, result, title='', aria='', note=''):
+    """Who was in the room, what each of them wanted, and what came out of it.
+
+    head   the place, the date and the question, one sentence
+    seats  [(who, what they wanted, what they would not give, tone)]
+    result (heading, [line, ...], tone) what the room produced
+    """
+    pad = 40.0
+    who_w, want_w = 250.0, 400.0
+    xa = pad + 4
+    xb = xa + who_w + 12
+    xc = xb + want_w + 12
+    got_w = W - pad - 40 - xc
+    lines = wrap(head, 11.8, W - 120)
+    top = 78.0
+    qh = 22 + len(lines) * 17
+    body = [rect(pad, top, W - 92, qh, TINT['gold'], C['gold'], 7, sw=1.2),
+            text(pad + 14, top + 17, 'THE ROOM', 11, C['gold'], True)]
+    for j, ln in enumerate(lines):
+        body.append(text(pad + 14, top + 34 + j * 17, ln, 11.8, INK))
+    y = top + qh + 26
+    body.append(text(xa, y - 8, 'WHO SAT THERE', 11, MUTE, True))
+    body.append(text(xb, y - 8, 'WHAT EACH WANTED', 11, MUTE, True))
+    body.append(text(xc, y - 8, 'WHAT EACH WOULD NOT GIVE', 11, MUTE, True))
+    for who, want, refuses, tone in seats:
+        lw_ = wrap(want, 11.3, want_w - 22)
+        lr = wrap(refuses, 11.3, got_w - 22)
+        lw_who = wrap(who, 11.6, who_w - 20)
+        rh = 20 + max(len(lw_), len(lr), len(lw_who)) * 15.4 + 10
+        body.append(rect(xa, y, who_w, rh, TINT[tone], C[tone], 6, sw=1.2))
+        for j, ln in enumerate(lw_who):
+            body.append(text(xa + 10, y + 22 + j * 15.4, ln, 11.6, C[tone], True))
+        body.append(rect(xb, y, want_w, rh, 'white', RULE, 6, sw=1.0))
+        for j, ln in enumerate(lw_):
+            body.append(text(xb + 11, y + 22 + j * 15.4, ln, 11.3, INK))
+        body.append(rect(xc, y, got_w, rh, TINT['slate'], RULE, 6, sw=1.0))
+        for j, ln in enumerate(lr):
+            body.append(text(xc + 11, y + 22 + j * 15.4, ln, 11.3, MUTE))
+        body.append(line(xa + who_w + 2, y + rh / 2, xb - 4, y + rh / 2, MUTE, 1.3, arrow=True))
+        body.append(line(xb + want_w + 2, y + rh / 2, xc - 4, y + rh / 2, MUTE, 1.3, arrow=True))
+        y += rh + 10
+    body.append(line(W / 2, y + 4, W / 2, y + 26, C['green'], 1.8, arrow=True))
+    y += 34
+    lres = [wrap(s, 11.4, W - 150) for s in result[1]]
+    rh = 34 + sum(len(w) for w in lres) * 15.6 + 14 * len(lres)
+    body.append(rect(pad, y, W - 92, rh, TINT[result[2]], C[result[2]], 8, sw=1.3))
+    body.append(text(pad + 14, y + 21, result[0], 11, C[result[2]], True))
+    ly = y + 40
+    for wl in lres:
+        for j, ln in enumerate(wl):
+            body.append(text(pad + 14, ly + j * 15.6, ln, 11.4, INK))
+        ly += len(wl) * 15.6 + 14
+    svg = frame(y + rh + 44, '\n'.join(body), title, aria, note=note)
+    return svg.replace('<svg ', '<svg data-kind="plate" ', 1), y + rh + 44
+
+
+LAYOUTS.update({'switch': switch, 'chain': chain, 'room': room})
