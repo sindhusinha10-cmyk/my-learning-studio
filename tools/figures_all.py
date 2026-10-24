@@ -2863,3 +2863,147 @@ FIGS.update({'ch11-fusion': ch11_fusion, 'ch11-why': ch11_why,
              'ch11-clauses': ch11_clauses, 'ch11-cost': ch11_cost,
              'ch11-britain': ch11_britain, 'ch11-story': ch11_story,
              'ch11-timeline': ch11_timeline, 'ch11-onoe': ch11_onoe})
+
+
+# ---------------------------------------------------------------- chapter 12
+def ch12_college():
+    svg, _ = F.tree(('Who votes for the President', 'indigo'), [
+        ('Elected members of Parliament', ['543 Lok Sabha, 233 Rajya Sabha', 'nominated members do not vote'],
+         'crimson'),
+        ('Elected members of the assemblies', ['28 states, and the NCT of Delhi', 'members of councils do not vote'],
+         'amber'),
+        ('Elected members of Puducherry', ['added by the 70th Amendment, 1992', 'in force from 1 June 1995'],
+         'green'),
+    ], 'Article 54, and the three exclusions',
+        'A tree of the presidential electoral college: elected members of Parliament, elected '
+        'members of the state assemblies, and the elected members of Puducherry, with the '
+        'exclusions noted under each.',
+        note='The exclusions are what is examined. Nominated members of Parliament vote in the '
+             'impeachment but not in the election; members of state legislative councils never '
+             'vote; and a dissolved assembly has no electors, so its members cannot vote even if '
+             'the election is held before the new assembly is constituted.')
+    return ('The college, and who is left out', svg,
+            'Three groups of electors and the three groups that are excluded, which is the part '
+            'the questions test.')
+
+
+def ch12_value():
+    svg, _ = F.bars('One MLA, one value', 'votes per member', [
+        ('Uttar Pradesh (403 seats)', 208, 'indigo'),
+        ('Madhya Pradesh (230 seats)', 131, 'amber'),
+        ('Kerala (140 seats)', 152, 'green'),
+        ('Goa (40 seats)', 20, 'gold'),
+        ('Sikkim (32 seats)', 7, 'crimson'),
+    ], 'the 1971 census, frozen by the 84th Amendment until the first census after 2026',
+        'A bar chart of the value of one MLA vote in five states: 208 in Uttar Pradesh, 131 in '
+        'Madhya Pradesh, 152 in Kerala, 20 in Goa and 7 in Sikkim, all computed from the 1971 '
+        'census.',
+        note='The formula is population divided by the number of elected members, then divided by '
+             'a thousand and rounded down. That is why an MLA from a large state is worth more '
+             'than an MLA from a small one, and why every MP was worth 700 votes in 2022. The '
+             'freeze on the 1971 census is what keeps the values stable while the states grow at '
+             'different rates.')
+    return ('The value of a vote', svg,
+            'Five states, five values, one formula, and a census that has been frozen since 1971.')
+
+
+def ch12_veto():
+    svg, _ = F.flow([
+        ('A bill passes both Houses', 'indigo'),
+        ('Article 111', 'amber'),
+        ('Passed again', 'green'),
+        ('Assent is obligatory', 'crimson'),
+    ], 'Offered three exits, and one closes',
+        'A bill passed by both Houses reaches the President, who may assent, withhold assent or '
+        'return it; if Parliament passes it again, assent follows.',
+        decision_at=1,
+        note='At Article 111 the President may assent, withhold assent, or return an ordinary '
+             'bill once. A money bill cannot be returned and a constitutional amendment bill must '
+             'be assented to, so the only live veto is on ordinary legislation.')
+    return ('The veto, as a path', svg,
+            'A bill travels from Parliament through the President three possible ways, and a '
+            're-passed bill leaves the President with no choice but assent.')
+
+
+def ch12_mercy():
+    svg, _ = F.stack([
+        ('Pardon', 'the conviction and the sentence both go', 'crimson'),
+        ('Commutation', 'a lighter form of punishment replaces the one awarded', 'amber'),
+        ('Remission', 'the period is reduced, the character of the sentence stays', 'indigo'),
+        ('Respite', 'a lesser sentence because of a special fact, such as age or pregnancy',
+         'gold'),
+        ('Reprieve', 'a stay of execution, usually to allow the mercy petition itself', 'green'),
+    ], 'Five things Article 72 can do',
+        'Five widening bands defining pardon, commutation, remission, respite and reprieve, in '
+        'the order of how much each changes the sentence.',
+        note='The distinctions are examined as definitions and used in arguments. A pardon wipes '
+             'the conviction; a remission does not. The President exercises the power on the '
+             'advice of the Council of Ministers, and the courts review it only for arbitrariness, '
+             'not on the merits.')
+    return ('Mercy, in five words', svg,
+            'The five forms of the pardoning power, with the difference between them stated in '
+            'one line each.')
+
+
+def ch12_story():
+    svg, _ = F.story([
+        ('The power', 'Ambedkar defends the ordinance as a way to meet a sudden need', 'amber'),
+        ('The abuse', 'Bihar promulgates 256 ordinances between 1967 and 1981', 'crimson'),
+        ('The check', 'D.C. Wadhwa holds re-promulgation unconstitutional, 1986', 'indigo'),
+        ('The restatement', 'Krishna Kumar Singh calls re-promulgation a fraud, 2017', 'green'),
+        ('The rule today', 'an ordinance lapses unless laid and approved in six weeks', 'gold'),
+    ], 'How the ordinance power was brought under the law',
+        'Five numbered beats trace the ordinance from Ambedkar defence through the Bihar '
+        're-promulgations, Wadhwa in 1986, Krishna Kumar Singh in 2017, and the rule as it now '
+        'stands.',
+        note='Why it happened: the executive needed a way to legislate when Parliament was not in '
+             'session. What followed: a power used as a substitute for legislation, and a line of '
+             'cases that closed that use. What remains is a temporary power with a clock, six '
+             'weeks from the reassembly of the House.')
+    svg = svg.replace('<svg ', '<svg data-kind="plate" ', 1)
+    return ('The ordinance, in five beats', svg,
+            'The rise, the abuse and the correction of the ordinance power, from 1950 to 2017.')
+
+
+def ch12_vp():
+    svg, _ = F.tree(('Two colleges, one building', 'indigo'), [
+        ('President', ['elected MPs and elected MLAs', 'nominated members excluded'], 'crimson'),
+        ('Vice-President', ['all members of both Houses', 'no state legislatures at all'], 'green'),
+    ], 'Why the colleges differ',
+        'A tree comparing the two electoral colleges: the President is chosen by elected members '
+        'of Parliament and of the assemblies, the Vice-President by all members of both Houses '
+        'and no state legislator.',
+        note='Ambedkar gave the reason in the Assembly. The President exercises power over the '
+             'states, so the states must have a voice in choosing him. The Vice-President presides '
+             'over the Council of States and only rarely acts as President, so the states need no '
+             'voice in his election.')
+    return ('Two colleges, compared', svg,
+            'The presidential and vice-presidential electoral colleges side by side, which is a '
+            'favourite comparison question.')
+
+
+def ch12_timeline():
+    svg, _ = F.timeline([
+        ('1950', 'Rajendra Prasad takes office, and is the only President returned for a second '
+                 'term', 'amber'),
+        ('1969', 'Zakir Husain dies in office; the Chief Justice acts for five weeks', 'indigo'),
+        ('1986', 'Zail Singh keeps the Post Office Bill in his pocket', 'crimson'),
+        ('1997', 'Narayanan returns the advice on President rule in Uttar Pradesh once', 'gold'),
+        ('2025', 'A Vice-President resigns, and the office is filled in eight weeks', 'green'),
+    ], 'Five moments that explain the office',
+        'A vertical timeline of five moments: the first President in 1950, the death of Zakir '
+        'Husain in 1969 and the Chief Justice acting, the pocket veto of 1986, the return of '
+        'advice in 1997, and the vice-presidential vacancy and election of 2025.',
+        note='Each of these is a rule being tested rather than a ceremony. The 1969 case shows who '
+             'acts when both offices are empty, the 1986 case shows that silence is a power, and '
+             'the 1997 case shows that the one return permitted by the 44th Amendment can change '
+             'a decision.')
+    return ('Five moments, five rules', svg,
+            'Five occasions on which the constitutional text of the Union executive was tested in '
+            'practice.')
+
+
+FIGS.update({'ch12-college': ch12_college, 'ch12-value': ch12_value,
+             'ch12-veto': ch12_veto, 'ch12-mercy': ch12_mercy,
+             'ch12-story': ch12_story, 'ch12-vp': ch12_vp,
+             'ch12-timeline': ch12_timeline})

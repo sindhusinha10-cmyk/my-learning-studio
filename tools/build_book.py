@@ -75,6 +75,9 @@ BOOK = [
     ('11-system-of-government', '10', 'The System of Government', 'written',
      'Why India chose the parliamentary model, the five clauses that carry it, what it costs, and '
      'the six tests it survived.'),
+    ('12-union-executive', '11', 'The Union Executive', 'written',
+     'The President, the Vice-President, the Council of Ministers and the Attorney General, with '
+     'the arithmetic of the electoral college.'),
 ]
 
 CSS = r"""

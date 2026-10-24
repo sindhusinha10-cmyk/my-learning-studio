@@ -349,11 +349,12 @@ def stack(layers, title='', aria='', note=''):
 def bars(title, unit, series, caption='', aria='', note=''):
     """series = [(label, value, tone)] drawn as a bar chart with a real axis."""
     top, row = 92, 46
-    h = top + row * len(series) + 62
+    h = top + row * len(series) + 92
     mx = max(v for _l, v, _t in series) or 1
-    left, right = 250, W - 120
-    body = [line(left, top - 18, left, h - 44, MUTE, 1.4),
-            line(left, h - 44, right + 26, h - 44, MUTE, 1.4, arrow=True)]
+    left, right = 320, W - 120
+    axis = top + row * len(series) + 6
+    body = [line(left, top - 18, left, axis, MUTE, 1.4),
+            line(left, axis, right + 26, axis, MUTE, 1.4, arrow=True)]
     for i, (label, val, tone) in enumerate(series):
         tone = tone or 'indigo'
         y = top + i * row
@@ -361,9 +362,9 @@ def bars(title, unit, series, caption='', aria='', note=''):
         body.append(text(left - 14, y + 20, label, 12, INK, False, 'end'))
         body.append(rect(left + 2, y + 4, max(bw, 2), 24, C[tone], C[tone], 4, sw=0))
         body.append(text(left + bw + 12, y + 21, f'{val:,}', 11.6, C[tone], True))
-    body.append(text(right + 26, h - 22, unit, 11, MUTE, False, 'end'))
+    body.append(text(right + 26, axis + 22, unit, 11, MUTE, False, 'end'))
     if caption:
-        body.append(text(left, h - 8, caption, 11.0, MUTE))
+        body.append(text(44, axis + 22, caption, 11.0, MUTE))
     return frame(h, '\n'.join(body), title, aria, note=note), h
 
 
