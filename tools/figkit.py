@@ -510,11 +510,11 @@ def bench(bench_line, question, parties, holding, dissent='', title='', aria='',
     y_p = y_q + q_h + 46
     y_h = y_p + p_h + 40
     hold_lines = wrap(holding, 11.4, W - 150)
-    h_h = 30 + len(hold_lines) * 17
+    h_h = 30 + len(hold_lines) * 18.5
     y_d = y_h + h_h + 16
     dis_lines = wrap(dissent, 11.4, W - 150) if dissent else []
-    d_h = 30 + len(dis_lines) * 17 if dissent else 0
-    h = y_d + d_h + (34 if dissent else 0)
+    d_h = 34 + len(dis_lines) * 17 if dissent else 0
+    h = y_d + d_h + (28 if dissent else 22)
 
     body = [rect(bx, top, bw, 52, TINT['indigo'], C['indigo'], 8, sw=1.3),
             text(bx + 18, top + 22, 'THE BENCH', 11, C['indigo'], True),

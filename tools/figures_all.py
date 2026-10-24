@@ -3996,3 +3996,237 @@ def ch18_timeline():
 FIGS.update({'ch18-three': ch18_three, 'ch18-clock': ch18_clock, 'ch18-toggle': ch18_toggle,
              'ch18-fr': ch18_fr, 'ch18-mp': ch18_mp, 'ch18-story': ch18_story,
              'ch18-timeline': ch18_timeline})
+
+
+# ---------------------------------------------------------------- courtrooms 12 to 18
+# One figure per case that a chapter argues from. The bench sits above, the two
+# parties argue up into the question, and the holding sits below.
+def ch12_kehar():
+    svg, _ = F.bench(
+        'Five judges, 1988', 'May a mercy petition be heard and refused without reasons?',
+        [('Kehar Singh', 'the petitioner for mercy has a right to be heard, and the '
+                         'President must give reasons', 'amber'),
+         ('Union of India', 'the power is constitutional and political, and the courts '
+                            'cannot supervise its exercise', 'crimson')],
+        'No oral hearing is required, the President may take a different view of the '
+        'evidence, the power is exercised on the advice of the Council of Ministers, and '
+        'review lies only where the order is irrelevant, irrational, mala fide or '
+        'discriminatory.',
+        '', 'The mercy power, and the little the Court will do to it',
+        'Six judges, a petitioner for mercy and the Union, with the question whether '
+        'reasons must be given and the holding that the power is barely reviewable.',
+        note='This is the case that decided how little a court can say about a pardon. It '
+             'sits in the chapter because the same five propositions govern the Governor '
+             'under Article 161, and because prelims asks the review grounds almost verbatim.')
+    return ('The pardon the Court would not review', svg,
+            'Kehar Singh, 1988: the question at the bar and the holding on review of mercy.')
+
+
+def ch12_wadhwa():
+    svg, _ = F.bench(
+        'Five judges, 1986', 'May an ordinance be re-promulgated for ever?',
+        [('D. C. Wadhwa and others', 'the same ordinance has been issued again and again '
+                                     'without going to the legislature', 'amber'),
+         ('State of Bihar', 'the Governor may withdraw and reissue an ordinance whenever '
+                            'the legislature is not in session', 'crimson')],
+        'Re-promulgation is a fraud on the Constitution. An ordinance must be laid before '
+        'the legislature, and a practice of keeping it alive by renewal defeats Article 213.',
+        '', 'Two hundred and fifty six ordinances, and the practice that ended',
+        'The petitioners against the State of Bihar, the question whether an ordinance may '
+        'be renewed indefinitely, and the holding that renewal is a fraud on the '
+        'Constitution.',
+        note='The figures come from the record: 256 ordinances between 1967 and 1981, some '
+             'kept alive for up to fourteen years without ever being placed before the '
+             'legislature. The case is why an ordinance is now a temporary measure in fact '
+             'and not only in form.')
+    return ('The ordinance that would not die', svg,
+            'D. C. Wadhwa, 1986: re-promulgation as a fraud on the Constitution.')
+
+
+def ch12_shamsher():
+    svg, _ = F.bench(
+        'Five judges, 1974', 'Whose satisfaction does the Constitution mean?',
+        [('Shamsher Singh and another', 'the Governor dismissed us on his own view, '
+                                        'without the advice of the ministers', 'amber'),
+         ('State of Punjab', 'the Governor acted on the advice tendered to him, and the '
+                             'satisfaction is the Council of Ministers', 'crimson')],
+        'Wherever the Constitution requires the satisfaction of the President or the '
+        'Governor, it is the satisfaction of the Council of Ministers. The head of state '
+        'acts on aid and advice except in the narrow fields where the text gives him a '
+        'discretion.',
+        '', 'Whose satisfaction is it?',
+        'Two dismissed judicial officers against the State of Punjab, the question whose '
+        'satisfaction the Constitution requires, and the holding that it is the Council of '
+        'Ministers.',
+        note='The point looks technical and is the foundation of the parliamentary system. '
+             'Every reference in this course to a Governor acting on advice, and every place '
+             'where he does not, is measured against this case.')
+    return ('The satisfaction is the ministers', svg,
+            'Shamsher Singh, 1974: the satisfaction of the head of state is the advice of '
+            'the ministers.')
+
+
+def ch13_kihoto():
+    svg, _ = F.bench(
+        'Five judges, 1992', 'Is the Speaker the last word on defection?',
+        [('Kihoto Hollohan', 'a Speaker who decides who has defected is a judge in his own '
+                             'cause, and the bar on courts is void', 'amber'),
+         ('Zachillhu and others', 'the Tenth Schedule is a constitutional mechanism and '
+                                  'the Speaker decides it finally', 'crimson')],
+        'The Speaker and the Chairman decide questions of defection, but the decision is '
+        'subject to judicial review on the grounds of perversity, mala fides, violation of '
+        'natural justice and want of jurisdiction. Para 7, which barred the courts, was '
+        'struck down.',
+        'One judge held that the whole of the Tenth Schedule needed ratification under '
+        'Article 368 and was therefore invalid.',
+        'The Speaker decides, but not for ever',
+        'A member against the Speaker decision, the question whether the Tenth Schedule '
+        'excludes the courts, and the holding that it does not.',
+        note='The chapter on Parliament and the chapter on the state legislature both rest '
+             'on this case, because the same schedule governs both. It is also the reason a '
+             'disqualification petition is now followed by a writ petition within days.')
+    return ('The decision that is reviewable', svg,
+            'Kihoto Hollohan, 1992: the Speaker decides defection, and the courts review '
+            'the decision.')
+
+
+def ch14_punjab():
+    svg, _ = F.bench(
+        'Three judges, 10 November 2023', 'May a Governor keep a bill on his desk for ever?',
+        [('State of Punjab', 'the bill was passed twice and no decision has been taken '
+                             'for months', 'amber'),
+         ('Principal Secretary to the Governor', 'Article 200 prescribes no time limit, '
+                                                 'and the Governor is the judge of his own '
+                                                 'duty', 'crimson')],
+        'The Governor must act as soon as possible. On withholding assent he must return '
+        'the bill with a message, and he cannot keep it pending indefinitely, because that '
+        'would be a veto on the legislature. A Speaker may reconvene a House adjourned '
+        'sine die where the session has not been prorogued.',
+        '', 'The pocket veto closed, in one paragraph',
+        'The State of Punjab against the Governor, the question whether a bill may be held '
+        'indefinitely, and the holding that it may not.',
+        note='The judgment was delivered on 10 November 2023 and made available on 23 '
+             'November. Two years later the Tamil Nadu case pushed the same reasoning '
+             'further and deemed ten bills assented to, which is the figure in chapter 14.')
+    return ('The desk is not a veto', svg,
+            'State of Punjab, 2023: a Governor must decide, and a bill may not be held '
+            'indefinitely.')
+
+
+def ch16_coelho():
+    svg, _ = F.bench(
+        'Nine judges, 2007', 'Can a law be put beyond the Constitution?',
+        [('I. R. Coelho', 'a law placed in the Ninth Schedule takes away fundamental '
+                          'rights and cannot be challenged at all', 'amber'),
+         ('State of Tamil Nadu', 'the Ninth Schedule is a constitutional protection and '
+                                 'courts cannot reopen it', 'crimson')],
+        'There is no blanket immunity. Laws placed in the Ninth Schedule after 24 April '
+        '1973 are open to challenge where they violate Articles 14, 15, 19 or 21, or the '
+        'basic structure. Judicial review is itself a basic feature.',
+        '', 'The schedule is not a shelter',
+        'A petitioner against the State of Tamil Nadu, the question whether the Ninth '
+        'Schedule bars review, and the holding that it does not for laws after 1973.',
+        note='The date in the holding is the date of the Kesavananda judgment, which is why '
+             'the Waman Rao case of 1980 matters: it fixed the line between laws placed '
+             'before the basic structure doctrine and laws placed after it.')
+    return ('No shelter in the Ninth Schedule', svg,
+            'I. R. Coelho, 2007: laws after 24 April 1973 remain open to challenge.')
+
+
+def ch17_chandrakumar():
+    svg, _ = F.bench(
+        'Seven judges, 1997', 'Can a tribunal replace the High Court?',
+        [('L. Chandra Kumar', 'a tribunal created by statute cannot take away the writ '
+                              'jurisdiction of the High Court', 'amber'),
+         ('Union of India', 'Parliament may exclude the courts from the tribunal route '
+                            'for the speed of the remedy', 'crimson')],
+        'The power of judicial review under Articles 226, 227 and 32 is part of the basic '
+        'structure. Tribunals are subject to the supervisory jurisdiction of the High '
+        'Court, and an appeal from a tribunal lies to a division bench of the High Court '
+        'and not directly to the Supreme Court.',
+        '', 'The tribunal is below the High Court',
+        'A petitioner against the Union, the question whether a tribunal may exclude the '
+        'High Court, and the holding that the writ power cannot be ousted.',
+        note='Every tribunal in the course, from the Administrative Tribunals Act of 1985 '
+             'to the Tribunals Reforms Act, sits under this holding. It is the reason a '
+             'tribunal order is challenged by a writ petition rather than by an appeal.')
+    return ('The writ survives the tribunal', svg,
+            'L. Chandra Kumar, 1997: the High Court writ power is part of the basic '
+            'structure.')
+
+
+def ch18_minerva():
+    svg, _ = F.bench(
+        'Five judges, 1980', 'What may Parliament not amend, and what may a court review?',
+        [('Minerva Mills', 'the 42nd Amendment lets Parliament amend away judicial review '
+                           'and the balance of the Constitution', 'amber'),
+         ('Union of India', 'the amending power is wide, and the emergency provisions '
+                            'protect the proclamation', 'crimson')],
+        'Sections 4 and 55 of the 42nd Amendment are void: judicial review is a basic '
+        'feature, and so is the balance between fundamental rights and directive '
+        'principles. A proclamation of emergency may be challenged on the ground of mala '
+        'fides or of wholly extraneous and irrelevant facts.',
+        'One judge dissented on the extent to which the amending power may be limited.',
+        'Judicial review is not a gift of Parliament',
+        'A company against the Union, the question what the amending power may not touch, '
+        'and the holding that judicial review is a basic feature.',
+        note='The case does two things at once, which is why it appears in the chapter on '
+             'the amendment and again in the chapter on the emergency. It restored review '
+             'of the proclamation and it fixed the harmony of rights and directives as part '
+             'of the structure.')
+    return ('Two sections struck down', svg,
+            'Minerva Mills, 1980: judicial review and the balance of the Constitution.')
+
+
+def ch18_adm():
+    svg, _ = F.bench(
+        'Five judges, 1976', 'Does a detenu have a remedy while an emergency is in force?',
+        [('ADM Jabalpur', 'the detention is lawful under the emergency law, and no court '
+                          'may interfere', 'crimson'),
+         ('Shivkant Shukla', 'Article 21 is not suspended, and habeas corpus is the '
+                             'remedy for a detention without law', 'amber')],
+        'The majority held that during a proclamation of emergency a detenu has no right '
+        'to move a court for the enforcement of the right to personal liberty, because the '
+        'enforcement of that right stood suspended.',
+        'Justice Khanna dissented: the right to life and liberty is not the gift of the '
+        'Constitution and survives even when the remedy is suspended.',
+        'The case that the Amendment answered',
+        'The State against a detenu, the question whether habeas corpus survives an '
+        'emergency, and the majority holding with the single dissent.',
+        note='The 44th Amendment made the answer impossible to repeat by barring any '
+             'suspension of the enforcement of Articles 20 and 21. In 2017 the Supreme '
+             'Court in Puttaswamy declared this judgment to have been wrongly decided, and '
+             'the chapter treats both the case and its correction as part of the record.')
+    return ('The dissent that became the law', svg,
+            'ADM Jabalpur, 1976: the majority, the single dissent, and the amendment that '
+            'followed.')
+
+
+def ch18_bommai():
+    svg, _ = F.bench(
+        'Nine judges, 1994', 'May a proclamation under Article 356 be reviewed?',
+        [('S. R. Bommai', 'the state government was dismissed on material that is '
+                          'political, and the Court must look at it', 'amber'),
+         ('Union of India', 'the satisfaction of the President is not justiciable, and '
+                            'the Assembly may be dissolved at once', 'crimson')],
+        'The proclamation is subject to judicial review. The satisfaction must rest on '
+        'relevant material, the burden lies on the Union, and the Assembly may not be '
+        'dissolved until Parliament has approved the proclamation. Secularism is a basic '
+        'feature, and a government that acts against it may be dismissed.',
+        '', 'The six propositions that now bind the Union',
+        'A dismissed Chief Minister against the Union, the question whether a proclamation '
+        'is reviewable, and the holding that it is, on relevant material.',
+        note='The same judgment upheld the proclamations in Madhya Pradesh, Himachal '
+             'Pradesh and Rajasthan and set aside those in Nagaland, Karnataka and '
+             'Meghalaya, which is why it must be read as a rule and not as a verdict on one '
+             'government.')
+    return ('The proclamation on the scales', svg,
+            'S. R. Bommai, 1994: review of Article 356, relevant material, and the '
+            'Assembly that may not be dissolved early.')
+
+
+FIGS.update({'ch12-kehar': ch12_kehar, 'ch12-wadhwa': ch12_wadhwa,
+             'ch12-shamsher': ch12_shamsher, 'ch13-kihoto': ch13_kihoto,
+             'ch14-punjab': ch14_punjab, 'ch16-coelho': ch16_coelho,
+             'ch17-chandrakumar': ch17_chandrakumar, 'ch18-minerva': ch18_minerva,
+             'ch18-adm': ch18_adm, 'ch18-bommai': ch18_bommai})
