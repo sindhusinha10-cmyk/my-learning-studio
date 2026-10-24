@@ -445,3 +445,13 @@ held what, not only what happened. The party that was absent is named as absent.
 Two further rules follow from the same objection. A chart carries the information that explains it, not
 only the shape of it. And a fact is stated once, in the place where it is argued, and referred to
 elsewhere by article or section number rather than restated.
+
+### The visual plan of chapter 1, closed, 26 October 2026
+
+`polity/work/01/05-visuals.md` asked for twelve drawings and seven pictures. All seven pictures
+exist and are placed. The twelve drawings were not all built: the part timelines (01-D1c, 01-D2c,
+01-D3c, 01-D4c), the story of the chapter argument (01-S1), the Simon matrix (01-D2b), the two level
+proposal (01-D2) and the before and after of power (01-D4b) were missing, and are now built as
+ch01-story-survival, ch01-tl-part1 to part4, ch01-tl-1935, ch01-tl-1947, ch01-simon and
+ch01-holdpower. The rule that follows is the plain one: a figure named in a blueprint and not built
+is a debt, and the register carries it as one until the drawing exists.

@@ -56,6 +56,51 @@
      "ch01-answerdiagram",
      "sketch",
      "the answer diagram a candidate draws: 1935 gave, 1950 kept and replaced"
+    ],
+    [
+     "ch01-story-survival",
+     "storyboard",
+     "the chapter argument: what 1935 gave the Republic"
+    ],
+    [
+     "ch01-tl-part1",
+     "cascade",
+     "part 1 in order: 1773 to 1793"
+    ],
+    [
+     "ch01-tl-part2",
+     "cascade",
+     "part 2 in order: 1813 to 1853"
+    ],
+    [
+     "ch01-tl-part3",
+     "cascade",
+     "part 3 in order: 1858 to 1919"
+    ],
+    [
+     "ch01-tl-part4",
+     "cascade",
+     "part 4 in order: 1935, 1947, 1950"
+    ],
+    [
+     "ch01-tl-1935",
+     "timeline",
+     "1773 to 1935 as one transfer of power"
+    ],
+    [
+     "ch01-tl-1947",
+     "timeline",
+     "1773 to 1947, and the year after"
+    ],
+    [
+     "ch01-simon",
+     "matrix",
+     "what the Simon Report found, by province and centre"
+    ],
+    [
+     "ch01-holdpower",
+     "actors",
+     "who held power at the start and at the end"
     ]
    ]
   },
@@ -694,6 +739,51 @@
      "ch01-answerdiagram",
      "sketch",
      "the answer diagram a candidate draws: 1935 gave, 1950 kept and replaced"
+    ],
+    [
+     "ch01-story-survival",
+     "storyboard",
+     "the chapter argument: what 1935 gave the Republic"
+    ],
+    [
+     "ch01-tl-part1",
+     "cascade",
+     "part 1 in order: 1773 to 1793"
+    ],
+    [
+     "ch01-tl-part2",
+     "cascade",
+     "part 2 in order: 1813 to 1853"
+    ],
+    [
+     "ch01-tl-part3",
+     "cascade",
+     "part 3 in order: 1858 to 1919"
+    ],
+    [
+     "ch01-tl-part4",
+     "cascade",
+     "part 4 in order: 1935, 1947, 1950"
+    ],
+    [
+     "ch01-tl-1935",
+     "timeline",
+     "1773 to 1935 as one transfer of power"
+    ],
+    [
+     "ch01-tl-1947",
+     "timeline",
+     "1773 to 1947, and the year after"
+    ],
+    [
+     "ch01-simon",
+     "matrix",
+     "what the Simon Report found, by province and centre"
+    ],
+    [
+     "ch01-holdpower",
+     "actors",
+     "who held power at the start and at the end"
     ]
    ]
   }

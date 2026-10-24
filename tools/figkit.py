@@ -141,7 +141,8 @@ def frame(h, body, title, aria, w=W, note='', plate=False):
     # The layout's own name labels the drawing, so a checker can count distinct
     # figure kinds without guessing from the geometry.
     kind = sys._getframe(1).f_code.co_name
-    is_plate = plate or kind in ('storyboard',)
+    is_plate = plate or kind in ('storyboard', 'cascade', 'story', 'actors', 'matrix',
+                                 'room', 'bench', 'demand')
     plate_attr = ' data-kind="plate"' if is_plate else ''
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w:.0f} {h:.0f}"' + plate_attr + ' '
             # No width/height attributes: the layout must size itself from the
@@ -475,7 +476,7 @@ def delta(before, after, act, title='', aria='', note=''):
     # sixteen wrapped lines is a plate and not a figure, by the same rule as every
     # other layout that carries prose inside the drawing
     svg = frame(h, '\n'.join(body), title, aria, note=note)
-    return svg.replace('<svg ', '<svg data-kind="plate" ', 1), h
+    return svg, h
 
 
 def story(steps, title='', aria='', note=''):
@@ -1062,7 +1063,7 @@ def cascade(stages, title='', aria='', note=''):
     svg = frame(top + ch + 62, '\n'.join(body), title, aria, note=note)
     # A plate carries prose inside the drawing by design; mark it so the figure
     # contract can hold it to a plate ceiling instead of the figure ceiling.
-    return svg.replace('<svg ', '<svg data-kind="plate" ', 1), top + ch + 62
+    return svg, top + ch + 62
 
 
 # ---------------------------------------------------------------- a house of seats
@@ -1107,7 +1108,7 @@ def seats(groups, title, aria, note='', cols=40, cell=12, gap=9, footer=''):
         body.append(pp)
         y += 18 * lines
     svg = frame(y + 18, '\n'.join(body), title, aria, note=note)
-    return svg.replace('<svg ', '<svg data-kind="plate" ', 1), y + 18
+    return svg, y + 18
 
 
 # ---------------------------------------------------------------- asked vs granted
@@ -1151,7 +1152,7 @@ def demand(rows, title, aria, note='', left_head='WHAT WAS ASKED', right_head='W
     body.append(line(lx - 6, y + 2, lx + 150, y + 2, MUTE, 1.3, arrow=True))
     body.append(text(lx + 160, y + 6, footer, 11, MUTE))
     svg = frame(y + 46, '\n'.join(body), title, aria, note=note)
-    return svg.replace('<svg ', '<svg data-kind="plate" ', 1), y + 46
+    return svg, y + 46
 
 
 LAYOUTS.update({'seats': seats, 'demand': demand, 'bench': bench,
@@ -1198,7 +1199,7 @@ def switch(before, after, act, title='', aria='', note=''):
     body.append(line(W / 2, hy, W / 2, hy + hinge - 16, C[act[1]], 2.0, arrow=True))
     body.append(text(W / 2 + 14, hy + 24, act[0], 13.0, C[act[1]], True))
     svg = frame(h, '\n'.join(body), title, aria, note=note)
-    return svg.replace('<svg ', '<svg data-kind="plate" ', 1), h
+    return svg, h
 
 
 # ---------------------------------------------------------------- the defect chain
@@ -1244,7 +1245,7 @@ def chain(rows, title='', aria='', note=''):
                              arrow=True))
             y += 28
     svg = frame(y + 46, '\n'.join(body), title, aria, note=note)
-    return svg.replace('<svg ', '<svg data-kind="plate" ', 1), y + 46
+    return svg, y + 46
 
 
 # the chain is a plate by construction: three columns of prose per row
@@ -1304,7 +1305,7 @@ def room(head, seats, result, title='', aria='', note=''):
             body.append(text(pad + 14, ly + j * 15.6, ln, 11.4, INK))
         ly += len(wl) * 15.6 + 14
     svg = frame(y + rh + 44, '\n'.join(body), title, aria, note=note)
-    return svg.replace('<svg ', '<svg data-kind="plate" ', 1), y + rh + 44
+    return svg, y + rh + 44
 
 
 LAYOUTS.update({'switch': switch, 'chain': chain, 'room': room})

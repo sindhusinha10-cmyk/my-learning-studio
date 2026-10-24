@@ -204,7 +204,7 @@ def ch01_transfer():
              'list. The sequence also explains 1947: by then the Crown held everything, so '
              'independence could be done with a single transfer rather than twenty, and the '
              'only question left was who would inherit the whole machine.')
-    svg = svg.replace('<svg ', '<svg data-kind="plate" ', 1)
+    svg = _plate(svg)
     return ('The transfer of power, one function at a time', svg,
             '1765 to 1919 in six moves, each with the function that moved and the part of the '
             'machinery that stayed where it was.')
@@ -234,7 +234,7 @@ def ch01_services():
              '323 with the 1926 commission in view.')
     # A plate, not a figure: each rung carries the date, the change and the clause that
     # proves it, and the band below draws the conclusion from all five.
-    svg = svg.replace('<svg ', '<svg data-kind="plate" ', 1)
+    svg = _plate(svg)
     return ('The civil service, 1773 to 1950: patronage, promise, examination, statute', svg,
             'Every rung moves the power of appointment further from the executive. '
             'Article 311 is the last rung: a civil servant can be dismissed only after inquiry.')
@@ -398,6 +398,15 @@ def scene_html(sid, number='', prefix='assets/'):
             f'<span class="what">{fact}</span></figcaption></figure>')
 
 
+def _plate(svg):
+    """Stamp a drawing as a plate, once. The layouts stamp themselves, so this
+    has to be idempotent or the root element gets the attribute twice and the
+    SVG stops being well formed."""
+    if 'data-kind="plate"' in svg:
+        return svg
+    return svg.replace('<svg ', '<svg data-kind="plate" ', 1)
+
+
 def esc(t):
     return (t.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;'))
 
@@ -482,7 +491,7 @@ def ch01_rungmap():
                        'the something. That is the answer to the question whether the British '
                        'gave India self government: they gave nothing that had not first been '
                        'demanded, and usually a generation after it was demanded.')
-    svg = svg.replace('<svg ', '<svg data-kind="plate" ', 1)
+    svg = _plate(svg)
     return ('Eight rungs, each with its test and its price', svg,
             'A ladder of eight rungs, the test that defines each, and the crisis that bought '
             'the step up.')
@@ -576,7 +585,7 @@ def ch01_acts():
                        'voted without changing what the voter could decide, which is why the '
                        'Morley and Minto council is remembered as an electorate rather than a '
                        'reform.')
-    svg = svg.replace('<svg ', '<svg data-kind="plate" ', 1)
+    svg = _plate(svg)
     return ('Fifteen instruments, and the six climbs', svg,
             'Every Act from 1773 to 1947, what it decided, and where the ladder changed.')
 
@@ -1170,7 +1179,7 @@ def ch03_charges():
                        'completely is the third, and the rest are half true in the way that '
                        'makes an answer interesting rather than in the way that makes it safe.')
     return ('Six charges on one board',
-            svg.replace('<svg ', '<svg data-kind="plate" ', 1),
+            _plate(svg),
             'Not elected is true; lawyers is false of the content; the other four are half true, '
             'and the halves that are true are the ones the chapter concedes first.')
 
@@ -1318,7 +1327,7 @@ def ch04_text():
                        'reading a court gives it. The prose of the Preamble is deliberately one '
                        'sentence: the people resolve, and then secure, and then enact.')
     return ('Eleven lines, five jobs',
-            svg.replace('<svg ', '<svg data-kind="plate" ', 1),
+            _plate(svg),
             'One sentence, five functions. The republic is the means; the four promises are the '
             'end.')
 
@@ -1381,7 +1390,7 @@ def ch04_six():
                        '"integrity" constrains the purpose of redrawing boundaries and does not '
                        'freeze them.')
     return ('Six words, six boundaries',
-            svg.replace('<svg ', '<svg data-kind="plate" ', 1),
+            _plate(svg),
             'Each word carries a meaning and a limit. The limits are what the courts have '
             'actually decided.')
 
@@ -1756,7 +1765,7 @@ def ch02_signing():
              'them will mark the others wrong. Adoption is 26 November 1949, signature is 24 '
              'January 1950, and commencement is 26 January 1950, the anniversary of the Lahore '
              'resolution of 1930.')
-    svg = svg.replace('<svg ', '<svg data-kind="plate" ', 1)
+    svg = _plate(svg)
     return ('Adopted, signed, commenced: three dates, not one', svg,
             'The text was finished in November, signed in January, and began to govern two days '
             'later. Only the middle date is the signature.')
@@ -1925,7 +1934,7 @@ def ch06_settlement():
              'the day the Constitution began, and it handed the rest to Parliament. Every later '
              'argument, from the CAA to the NRC, is an argument about what Parliament may do with '
              'that power.')
-    svg = svg.replace('<svg ', '<svg data-kind="plate" ', 1)
+    svg = _plate(svg)
     return ('The settlement of 1950, in four steps', svg,
             'A date, a power and a statute. The Constitution wrote the first, Parliament wrote the '
             'other two.')
@@ -2080,7 +2089,7 @@ def ch07_story():
              'the Act of 1956 answered Andhra, and the union territories of 2019 answered a '
              'political settlement in the north. A constitution that can redraw itself by statute '
              'is a constitution that has decided to absorb its crises rather than to resist them.')
-    svg = svg.replace('<svg ', '<svg data-kind="plate" ', 1)
+    svg = _plate(svg)
     return ('Five moves that made the present map', svg,
             'Inheritance, classification, concession, consolidation, and one more redrawing. The '
             'map is a record of crises answered.')
@@ -2235,7 +2244,7 @@ def ch08b_story():
              'statute. Thirty years later the Court achieved a similar result by holding that the '
              'procedure itself must be fair. The story is the best example in the course of a text '
              'that means what the institution reading it says it means.')
-    svg = svg.replace('<svg ', '<svg data-kind="plate" ', 1)
+    svg = _plate(svg)
     return ('A refusal, a reading, and a reversal', svg,
             'The words did not change. The institution that reads them did, and the meaning '
             'followed.')
@@ -2382,7 +2391,7 @@ def ch08c_story():
              'protecting, and the reading becomes contestable. The alternative is to defer to the '
              'community, which has its own problems. The reference of 2018 exists because both '
              'answers are unsatisfying.')
-    svg = svg.replace('<svg ', '<svg data-kind="plate" ', 1)
+    svg = _plate(svg)
     return ('Four panels on a doubtful doctrine', svg,
             'Written in 1949, invented in 1954, doubted in 2018. Still the law and no longer '
             'certain.')
@@ -2526,7 +2535,7 @@ def ch08a_story():
              '1973 the Court accepted the power and invented the one limit that Parliament could '
              'not remove. Article 13 is where the argument started, which is why this chapter comes '
              'before the chapter on amendment.')
-    svg = svg.replace('<svg ', '<svg data-kind="plate" ', 1)
+    svg = _plate(svg)
     return ('Four steps to the basic structure', svg,
             'A case, a reversal, an amendment, and a doctrine. Article 13 begins the story that '
             'Article 368 ends.')
@@ -2650,7 +2659,7 @@ def ch09_story():
              'two promises from two rights. The choice of 1976 was to reverse the priority of the '
              'whole Constitution, and the answer of 1980 was that the balance cannot be reversed at '
              'all. Every later argument about a welfare statute runs through that answer.')
-    svg = svg.replace('<svg ', '<svg data-kind="plate" ', 1)
+    svg = _plate(svg)
     return ('Four panels on a balance', svg,
             'Promise without enforcement, shield two, prefer all, restore the balance. The fourth '
             'step is the doctrine.')
@@ -2773,7 +2782,7 @@ def ch10_story():
              'made it, it was tested during an emergency, and it survived both. The reason it is '
              'examined so often is that it is the one question on which the answer is a story '
              'rather than a section.')
-    svg = svg.replace('<svg ', '<svg data-kind="plate" ', 1)
+    svg = _plate(svg)
     return ('Five moves, one doctrine', svg,
             'A judgment, a reply, a compromise, an emergency and a restoration. The doctrine is '
             'the compromise.')
@@ -2962,7 +2971,7 @@ def ch11_story():
              'a head of state whose principal discretion is whom to call after an election. What '
              'the system then asks of the Prime Minister is Article 78, the duty to tell the '
              'House what the government is doing.')
-    svg = svg.replace('<svg ', '<svg data-kind="plate" ', 1)
+    svg = _plate(svg)
     return ('Five beats of a government', svg,
             'The making and unmaking of a government in five beats, from the result to the '
             'confidence vote.')
@@ -3113,7 +3122,7 @@ def ch12_story():
              'session. What followed: a power used as a substitute for legislation, and a line of '
              'cases that closed that use. What remains is a temporary power with a clock, six '
              'weeks from the reassembly of the House.')
-    svg = svg.replace('<svg ', '<svg data-kind="plate" ', 1)
+    svg = _plate(svg)
     return ('The ordinance, in five beats', svg,
             'The rise, the abuse and the correction of the ordinance power, from 1950 to 2017.')
 
@@ -3316,7 +3325,7 @@ def ch13_story():
              'committee reported, the government accepted its own members amendments, the '
              'opposition amendments were voted down, and each House voted separately. What the '
              'episode shows is the whole route of an ordinary bill in one piece of legislation.')
-    svg = svg.replace('<svg ', '<svg data-kind="plate" ', 1)
+    svg = _plate(svg)
     return ('One bill, five stages', svg,
             'The complete passage of a bill in five beats, using a law of 2025 as the example.')
 
@@ -3471,7 +3480,7 @@ def ch14_story():
              'supplied the remedy themselves. What remains open is the reference of May 2025, in '
              'which the President asked the Supreme Court whether timelines can be imposed on '
              'Governors and on the President.')
-    svg = svg.replace('<svg ', '<svg data-kind="plate" ', 1)
+    svg = _plate(svg)
     return ('Five beats, one proviso', svg,
             'The closing of the pocket veto in five beats, from the text of Article 200 to a '
             'deemed assent ordered by the Court.')
@@ -3576,7 +3585,7 @@ def ch15_story():
              'objected to the cost of one, so Article 169 gave every state both. What followed: a '
              'chamber abolished and revived inside one state, and a provision for Madhya Pradesh, '
              'made by the 7th Amendment, on which the presidential notification has never issued.')
-    svg = svg.replace('<svg ', '<svg data-kind="plate" ', 1)
+    svg = _plate(svg)
     return ('A chamber that comes and goes', svg,
             'The political history of the Legislative Council in four beats, from 1957 to 2019.')
 
@@ -3751,7 +3760,7 @@ def ch16_story():
              'amendment was voided, and the system it replaced came back with no statutory basis '
              'at all. What remains is a collegium that no text mentions and a memorandum of '
              'procedure that has been negotiated for a decade.')
-    svg = svg.replace('<svg ', '<svg data-kind="plate" ', 1)
+    svg = _plate(svg)
     return ('The amendment that lasted a year', svg,
             'The National Judicial Appointments Commission from enactment to annulment.')
 
@@ -3946,7 +3955,7 @@ def ch17_story():
              'serve Malwa and the Chambal, and then a partition of the court itself when '
              'Chhattisgarh was made a state. What remains is one principal seat, two benches, and '
              'a sanctioned strength that the state has never filled.')
-    svg = svg.replace('<svg ', '<svg data-kind="plate" ', 1)
+    svg = _plate(svg)
     return ('A court that moved, and then divided', svg,
             'The Madhya Pradesh High Court from 1936 to the partition of 2000.')
 
@@ -4123,7 +4132,7 @@ def ch18_story():
              'rebellion for internal disturbance, required the Cabinet in writing, raised the '
              'majority, fixed a six month cycle and gave the Lok Sabha a way to disapprove. What '
              'remains is a chapter that was rewritten by the experience of nineteen months.')
-    svg = svg.replace('<svg ', '<svg data-kind="plate" ', 1)
+    svg = _plate(svg)
     return ('Nineteen months, and the repair', svg,
             'The emergency of 1975 and the amendment that followed it.')
 
@@ -4661,7 +4670,7 @@ def ch01_mp1857():
                        'balance of power correctly kept her state, which is why the city that is '
                        'now the capital of Madhya Pradesh was never part of the province whose '
                        'name the state carries.')
-    svg = svg.replace('<svg ', '<svg data-kind="plate" ', 1)
+    svg = _plate(svg)
     return ('1857 in the region, place by place', svg,
             'Eight places in central India with the person who rose or held, and what followed, '
             'from Neemuch in June 1857 to the hanging at Shivpuri in April 1859.')
@@ -5749,3 +5758,212 @@ def ch01_arrival():
 
 
 FIGS['ch01-arrival'] = ch01_arrival
+
+
+# ---------------------------------------------------------------- blueprint set
+def ch01_story_survival():
+    """01-S1, the chapter argument: which 1935 instruments survived into 1950."""
+    svg, _ = F.storyboard([
+        ('document', 'STEP 1 \u00b7 THE LISTS',
+         'Three lists become the Seventh Schedule',
+         ['The federal, provincial and concurrent lists of 1935, with 59, 54 and 36 entries, are '
+          'carried into the Seventh Schedule of 1950 with the same subjects in the same order.'], 'indigo'),
+        ('crown', 'STEP 2 \u00b7 THE GOVERNOR',
+         'The Governor of 1935 becomes the Governor of Articles 155 to 163',
+         ['The office survives with its special responsibilities, and Article 163 turns the '
+          'discretion of 1935 into a duty to act on advice, except where the text says otherwise.'], 'amber'),
+        ('scale', 'STEP 3 \u00b7 THE COURT',
+         'The Federal Court of 1937 becomes the Supreme Court',
+         ['Articles 124 to 147 carry the court over, and the advisory jurisdiction of 1935 '
+          'becomes Article 143.'], 'green'),
+        ('briefcase', 'STEP 4 \u00b7 THE COMMISSIONS',
+         'The public service commissions become Articles 315 to 323',
+         ['The Auditor General of 1935 becomes the Comptroller and Auditor General under '
+          'Article 148.'], 'gold'),
+        ('fort', 'STEP 5 \u00b7 THE EMERGENCY',
+         'The emergency provisions of 1935 become Part XVIII',
+         ['Three proclamations, Articles 352 to 360, on the machinery the 1935 Act had already '
+          'built for a wartime governor.'], 'crimson'),
+        ('prison', 'STEP 6 \u00b7 WHAT WAS STRUCK OUT',
+         'Dyarchy, the communal electorate and the Viceroy\u2019s veto do not survive',
+         ['Article 325 abolishes the communal electorate, Article 111 replaces the veto, and the '
+          'Preamble replaces the Act\u2019s silence on where sovereignty sits.'], 'slate'),
+    ], 'The chapter in six steps: what 1935 gave the Republic, and what it did not',
+        'A six step storyboard of the chapter argument: the three lists becoming the Seventh Schedule, '
+        'the Governor, the Federal Court, the public service commissions, the emergency provisions, and '
+        'the three things struck out.',
+        note='Read the six steps as one sentence: the Republic kept the machinery it had been governed by, '
+             'and replaced the purpose it had been governed for.')
+    return ('The chapter argument in six steps', svg,
+            'Six steps from the 1935 Act to the 1950 Constitution: what was carried over article by '
+            'article, and what was struck out.')
+
+
+FIGS['ch01-story-survival'] = ch01_story_survival
+
+
+def _part_strip(stages, title, aria, note):
+    svg, _ = F.cascade(stages, title, aria, note=note)
+    return (title, svg, aria)
+
+
+def ch01_tl_part1():
+    return _part_strip([
+        ('1773', 'Regulating Act', 'A Governor General and a council of four, a Supreme Court at Calcutta, '
+         'and a Court of Directors that must report to the Treasury.', 'amber'),
+        ('1781', 'Amending Act', 'The Court is given a boundary: revenue matters outside it, and the '
+         'Governor General in Council above it in official acts.', 'indigo'),
+        ('1784', 'Pitt\u2019s India Act', 'A Board of Control of six in London, and the double government '
+         'that runs until 1858.', 'green'),
+        ('1786', 'Act of 1786', 'The Governor General may override his own council, which turns the '
+         'council into advice.', 'gold'),
+        ('1793', 'Charter Act', 'The override is written into statute, and the monopoly is renewed for '
+         'twenty years.', 'crimson'),
+    ], 'Part 1 in order: five instruments, 1773 to 1793',
+        'A five stage cascade of the instruments of part one, from the Regulating Act of 1773 to the '
+        'Charter Act of 1793, with the change each one made.',
+        'Each stage answers the failure of the one above it. That is the whole of part one.')
+
+
+def ch01_tl_part2():
+    return _part_strip([
+        ('1813', 'Charter Act', 'The monopoly ends except in tea and the China trade, and one lakh rupees '
+         'a year is set aside for education.', 'amber'),
+        ('1833', 'Charter Act', 'One Governor General of India, all legislative power in him, a Law '
+         'Member, and Indians admitted to office by statute.', 'indigo'),
+        ('1853', 'Charter Act', 'The legislative function is separated from the executive, and the civil '
+         'service is opened to competition.', 'green'),
+    ], 'Part 2 in order: three instruments, 1813 to 1853',
+        'A three stage cascade of the Charter Acts of 1813, 1833 and 1853 and the change each one made.',
+        'Twenty years of charter renewal, and each renewal takes one more function out of the Company\u2019s '
+        'hands and puts it under law.')
+
+
+def ch01_tl_part3():
+    return _part_strip([
+        ('1858', 'Government of India Act', 'The Company is abolished, the Crown takes the territories, and '
+         'a Secretary of State in Council answers to Parliament.', 'amber'),
+        ('1861', 'Indian Councils Act', 'Indians are nominated to the legislatures, and the portfolio system '
+         'gives each member of council a department.', 'indigo'),
+        ('1892', 'Indian Councils Act', 'The budget can be discussed and questions asked, and the word '
+         'election is used without the thing.', 'gold'),
+        ('1909', 'Morley Minto', 'Separate electorates for Muslims, and a principle that outlives the '
+         'reform that introduced it.', 'crimson'),
+        ('1919', 'Government of India Act', 'Dyarchy in the provinces, a central legislature with elected '
+         'members, and a promise of responsible government.', 'green'),
+    ], 'Part 3 in order: five instruments, 1858 to 1919',
+        'A five stage cascade of the Crown rule instruments from 1858 to 1919, with the change each made.',
+        'The direction of travel is one way: each Act adds a seat, a question, an electorate or a minister, '
+        'and none of them gives the executive away.')
+
+
+def ch01_tl_part4():
+    return _part_strip([
+        ('1935', 'Government of India Act', 'Provincial autonomy, three lists, a Federal Court, and a '
+         'federation that never forms because the princes do not accede.', 'amber'),
+        ('1947', 'Indian Independence Act', 'Two dominions, two constituent assemblies, and the 1935 Act '
+         'kept as the working constitution until the new texts are written.', 'indigo'),
+        ('1950', 'The Constitution', 'Sovereignty moves to the people, the machinery stays, and the '
+         'purpose is rewritten.', 'green'),
+    ], 'Part 4 in order: 1935, 1947 and 1950',
+        'A three stage cascade from the Act of 1935 through the transfer of power in 1947 to the '
+        'Constitution of 1950.',
+        'The last part is the shortest and the largest: two statutes and one document.')
+
+
+FIGS['ch01-tl-part1'] = ch01_tl_part1
+FIGS['ch01-tl-part2'] = ch01_tl_part2
+FIGS['ch01-tl-part3'] = ch01_tl_part3
+FIGS['ch01-tl-part4'] = ch01_tl_part4
+
+
+def ch01_tl_1935():
+    svg, _ = F.timeline([
+        ('1773', 'Regulating Act: a Governor General and a council', 'amber'),
+        ('1833', 'One Governor General of India, all law in him', 'amber'),
+        ('1858', 'Crown rule, a Secretary of State, no Indians', 'indigo'),
+        ('1861', 'Nomination, and the portfolio system', 'indigo'),
+        ('1892', 'Discussion of the budget, and questions', 'gold'),
+        ('1909', 'Separate electorates as a principle', 'crimson'),
+        ('1919', 'Dyarchy, and a promise of responsibility', 'green'),
+        ('1935', 'Provincial autonomy, three lists, a Federal Court', 'green'),
+    ], '1773 to 1935 as one transfer of power',
+        'Eight dated steps from the Regulating Act of 1773 to the Government of India Act of 1935, each '
+        'with the one thing it transferred.',
+        note='Read down the years and the pattern is a single direction: power moves from a company to a '
+             'Crown, and from a Crown to legislatures, but never all the way in one step.')
+    return ('1773 to 1935 as one transfer of power', svg,
+            'The instruments from 1773 to 1935 on one axis, each with the power it transferred.')
+
+
+def ch01_tl_1947():
+    svg, _ = F.timeline([
+        ('1773', 'A council of four and a Supreme Court', 'amber'),
+        ('1858', 'The Crown takes the territories', 'amber'),
+        ('1909', 'Separate electorates', 'crimson'),
+        ('1919', 'Dyarchy, and the promise', 'indigo'),
+        ('1935', 'Provincial autonomy and three lists', 'indigo'),
+        ('1946', 'The Cabinet Mission and an assembly', 'gold'),
+        ('1947', 'Two dominions, and a working constitution borrowed', 'green'),
+        ('1950', 'The Republic, with the machinery kept', 'green'),
+    ], '1773 to 1947 as one transfer of power, and the year after it',
+        'Eight dated steps from 1773 to 1950, each with the one thing it transferred, ending with the '
+        'Republic that kept the machinery.',
+        note='The last two steps are the point of the chapter: 1947 transferred sovereignty, and 1950 '
+             'transferred the purpose.')
+    return ('1773 to 1947 as one transfer of power, and the year after', svg,
+            'The instruments from 1773 to 1947 and the Constitution of 1950 on one axis.')
+
+
+FIGS['ch01-tl-1935'] = ch01_tl_1935
+FIGS['ch01-tl-1947'] = ch01_tl_1947
+
+
+def ch01_simon():
+    svg, _ = F.matrix('province or centre', 'a question or a minister', {
+        (-1, 1): ('The province: a minister without power',
+                  ['Dyarchy split the subjects, and the Governor kept the reserved half', 'A minister could '
+                   'be overruled on his own department', 'The report recommended abolition'], 'amber'),
+        (1, 1): ('The province: autonomy recommended',
+                 ['The province to answer to its own legislature', 'Law and order, education and health '
+                  'with the ministry', 'The model later used in 1935'], 'green'),
+        (-1, -1): ('The centre: no responsibility at all',
+                   ['Defence and external affairs reserved to the Governor General', 'The legislature could '
+                    'ask and not decide', 'The report left this untouched'], 'crimson'),
+        (1, -1): ('The centre: a federation proposed',
+                  ['British India and the princely states to federate', 'Accession voluntary, so waiting '
+                   'was free', 'The federation that never formed'], 'indigo'),
+    }, 'What the Simon Report found, sorted by where it was found',
+        'A two by two matrix of the Simon Report: dyarchy and autonomy in the province, and reservation '
+        'and federation at the centre.',
+        note='The matrix is the answer to a question that is asked almost every year: the Commission '
+             'recommended responsibility where it had been given partially, and refused it where it had '
+             'never been given at all.')
+    return ('What the Simon Report found, sorted by where it was found', svg,
+            'A matrix of the Simon Report across the province and the centre: dyarchy to be abolished, '
+            'autonomy to be granted, the centre reserved, and a federation proposed.')
+
+
+FIGS['ch01-simon'] = ch01_simon
+
+
+def ch01_holdpower():
+    svg, _ = F.actors(
+        ('Before the transfer', [('The Company', 'Sovereignty, until 1858', 'amber'),
+                                 ('The Crown', 'Sovereignty from 1858, and the army', 'indigo'),
+                                 ('The Governor General', 'All law, until 1853', 'gold')]),
+        ('After the transfer', [('The Crown', 'Sovereignty until 1947', 'indigo'),
+                                ('The legislature', 'A seat, a question, a budget, a minister', 'green'),
+                                ('The Constituent Assembly', 'Sovereignty from 1947, and the text', 'crimson')]),
+        [('1858, sovereignty', 'indigo'), ('1892, discussion', 'gold'),
+         ('1919, dyarchy', 'green'), ('1947, transfer', 'crimson')],
+        'Who held power at the start, and who held it at the end',
+        'Two institutional columns, the Company, the Crown, the Governor General and the legislature, '
+        'with six dated transfers of power crossing between them.',
+        note='No single arrow carries sovereignty. Each one carries a function, and the functions are what '
+             'the Constitution of 1950 then had to allocate.')
+    return ('Who held power at the start, and who held it at the end', svg,
+            'Two columns of institutions with six dated transfers of power between them.')
+
+
+FIGS['ch01-holdpower'] = ch01_holdpower
