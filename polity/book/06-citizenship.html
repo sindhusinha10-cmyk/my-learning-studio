@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Citizenship</title>
+<style>
+:root{
+  --ink:#14161b; --soft:#3f4551; --mute:#6d7480; --rule:#e0dbd0;
+  --paper:#fffdf9; --panel:#fbf8f1; --saffron:#b3491a; --indigo:#33397f;
+  --green:#14604a; --crimson:#9c1c2b; --gold:#7d6218;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{font-size:19px}
+body{margin:0;background:#efece4;color:var(--ink);font-family:var(--serif);
+     line-height:1.62;-webkit-font-smoothing:antialiased}
+.page{max-width:47rem;margin:0 auto;background:var(--paper);
+      padding:4.5rem 3.4rem 6rem;box-shadow:0 1px 24px rgba(0,0,0,.08)}
+a{color:var(--indigo);text-decoration:none;border-bottom:1px solid rgba(51,57,127,.3)}
+a:hover{border-bottom-color:var(--indigo)}
+
+/* ---------- running head and plates ---------- */
+.runhead{font-family:var(--sans);font-size:.66rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--mute);display:flex;justify-content:space-between;
+  border-bottom:1px solid var(--rule);padding-bottom:.5rem;margin-bottom:3rem}
+.chapopen{margin:0 0 3rem;border-bottom:3px double var(--rule);padding-bottom:2rem}
+.chapno{font-family:var(--sans);font-size:.72rem;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--saffron)}
+.chapopen h1{font-size:2.5rem;line-height:1.13;margin:.7rem 0 1rem;font-weight:600;
+  letter-spacing:-.01em}
+.dek{font-size:1.12rem;color:var(--soft);font-style:italic;margin:0 0 1.4rem;max-width:38rem}
+.settles{font-family:var(--sans);font-size:.86rem;line-height:1.55;color:var(--soft);
+  background:var(--panel);border-left:3px solid var(--gold);padding:.9rem 1.1rem}
+.settles b{color:var(--ink)}
+
+/* ---------- text ---------- */
+h2{font-size:1.36rem;margin:3.2rem 0 .9rem;font-weight:600;line-height:1.28;
+   letter-spacing:-.005em}
+h2 .n{font-family:var(--sans);font-size:.78rem;color:var(--saffron);
+  letter-spacing:.1em;display:block;margin-bottom:.35rem}
+h3{font-size:1.04rem;margin:2rem 0 .5rem;font-weight:600;font-family:var(--sans)}
+p{margin:0 0 1.05rem}
+p.lead{font-size:1.06rem;color:var(--soft)}
+p.lead::first-letter{float:left;font-size:3.1rem;line-height:.86;padding:.18rem .5rem 0 0;
+  color:var(--saffron);font-weight:600}
+em{font-style:italic}
+/* Hindi gloss line on a card: a sentence of terms, not a sentence of prose */
+p.hi{font-family:var(--sans);font-size:.82rem;color:var(--soft);
+  border-left:3px solid rgba(125,98,24,.45);padding:.1rem 0 .1rem .7rem;margin:.7rem 0 0}
+p.hi b{color:var(--ink);font-weight:600}
+.hi{font-family:var(--sans);font-size:.92em;color:var(--soft);
+    background:rgba(125,98,24,.10);padding:0 .18em;border-radius:2px}
+strong{font-weight:600}
+blockquote{margin:1.6rem 0;padding:.2rem 0 .2rem 1.3rem;border-left:3px solid var(--rule);
+  font-style:italic;color:var(--soft)}
+ul,ol{margin:0 0 1.1rem;padding-left:1.4rem}
+li{margin:.3rem 0}
+
+/* ---------- figures: one idea, one figure, one place ---------- */
+figure.fig{margin:2.3rem 0;padding:0;break-inside:avoid;page-break-inside:avoid}
+figure.fig svg{width:100%;height:auto;display:block;background:#fff;
+  border:1px solid var(--rule);border-radius:3px;padding:.6rem}
+figure.fig.scene img{width:100%;height:auto;display:block;border-radius:3px;
+  border:1px solid var(--rule)}
+figcaption{font-family:var(--sans);font-size:.78rem;line-height:1.5;color:var(--soft);
+  margin-top:.7rem;padding-left:.2rem;border-left:2px solid var(--saffron);
+  padding-left:.8rem}
+figcaption b{color:var(--ink);font-weight:600}
+figcaption .fignum{display:block;font-size:.66rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--mute);margin-bottom:.2rem}
+figcaption .what{display:block;margin-top:.35rem;color:var(--mute);font-size:.96em}
+
+/* ---------- boxes ---------- */
+.box{font-family:var(--sans);font-size:.87rem;line-height:1.55;margin:1.9rem 0;
+  padding:1.1rem 1.2rem;background:var(--panel);border:1px solid var(--rule);
+  border-top:3px solid var(--indigo);break-inside:avoid}
+.box .tag{display:block;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--indigo);margin-bottom:.45rem}
+.box.trap{border-top-color:var(--crimson)}.box.trap .tag{color:var(--crimson)}
+.box.mp{border-top-color:var(--green)}.box.mp .tag{color:var(--green)}
+.box.arg{border-top-color:var(--gold)}.box.arg .tag{color:var(--gold)}
+.box.def{border-top-color:var(--saffron)}.box.def .tag{color:var(--saffron)}
+.box.card{border-top-color:var(--indigo);background:var(--panel)}
+.box.card .tag{color:var(--indigo)}
+.box.card p{margin:.45rem 0}
+.box.card b{font-family:var(--sans);font-size:.72rem;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--mute)}
+
+.box p:last-child{margin-bottom:0}
+.box ul{margin-bottom:0}
+
+/* ---------- demands, cues, micro-stories ---------- */
+ol.demands{margin:1rem 0 1.2rem;padding-left:1.5rem}
+ol.demands li{margin:.35rem 0}
+.cue{display:block;font-family:var(--sans);font-size:.76rem;color:var(--mute);
+  border-left:2px dotted var(--rule-strong);padding:.25rem 0 .25rem .7rem;margin:.9rem 0}
+.cue::before{content:"▸ ";color:var(--saffron)}
+.box.story{border-top-color:var(--gold)}
+.box.story .tag{color:var(--gold)}
+
+/* ---------- tables ---------- */
+table{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:.8rem;
+  margin:1.8rem 0;break-inside:avoid}
+caption{caption-side:top;text-align:left;font-family:var(--sans);font-size:.72rem;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding-bottom:.5rem}
+th,td{text-align:left;vertical-align:top;padding:.5rem .6rem;border-bottom:1px solid var(--rule)}
+th{font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);
+   border-bottom:1.5px solid var(--soft)}
+tbody tr:nth-child(even){background:rgba(0,0,0,.017)}
+
+/* ---------- the input-processing-output frame ---------- */
+.stage{display:block;font-family:var(--sans);font-size:.64rem;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--mute);border-top:1px solid var(--rule);
+  padding-top:.55rem;margin:2.2rem 0 .9rem}
+.calc{font-family:var(--sans);font-size:.86em;color:var(--soft);
+  background:rgba(51,57,127,.07);padding:.05em .3em;border-radius:2px;
+  white-space:normal}
+table.pillar{font-size:.78rem}
+table.pillar th:nth-child(2){width:24%}
+table.pillar th:nth-child(3){width:14%}
+table.pillar td.ok,table.pillar td.ch{font-size:.68rem;letter-spacing:.06em;
+  text-transform:uppercase;font-weight:600;white-space:nowrap}
+table.pillar td.ok{color:var(--green)}
+table.pillar td.ch{color:var(--crimson)}
+/* comparison grid: six pillars x many Acts, horizontally scrollable */
+.gridwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;
+  border:1px solid var(--rule-strong,#d9d0bd);border-radius:10px}
+.gridwrap table.pillar{margin:0;min-width:920px;font-size:.73rem;border:0}
+.gridwrap table.pillar th{font-size:.62rem;padding:.45rem .5rem}
+.gridwrap table.pillar td{padding:.5rem .5rem;line-height:1.45}
+.gridwrap{position:relative;cursor:grab;scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
+.gridwrap.dragging{cursor:grabbing;user-select:none}
+.gridwrap::-webkit-scrollbar{height:10px}
+.gridwrap::-webkit-scrollbar-thumb{background:var(--rule);border-radius:10px}
+.gridwrap table.pillar th:first-child,.gridwrap table.pillar td:first-child{
+  position:sticky;left:0;z-index:2;background:var(--panel);box-shadow:1px 0 0 var(--rule)}
+.panhint{font-family:var(--sans);font-size:.7rem;line-height:1.5;color:var(--mute);
+  margin:-.6rem 0 1.8rem}
+.panhint::before{content:"\2194 ";font-weight:700}
+/* ---------- the exam hall ---------- */
+ol.drill{counter-reset:q;list-style:none;padding:0;margin:1.2rem 0}
+ol.drill>li{position:relative;padding:.75rem 0 .75rem 2.4rem;border-bottom:1px solid var(--rule);
+  font-size:.92rem;line-height:1.6}
+ol.drill>li::before{counter-increment:q;content:counter(q);position:absolute;left:0;top:.8rem;
+  font-family:var(--sans);font-size:.66rem;font-weight:700;color:var(--saffron);
+  background:var(--panel);border:1px solid var(--rule);border-radius:99px;
+  width:1.6rem;height:1.6rem;display:flex;align-items:center;justify-content:center}
+p.statusline{font-family:var(--sans);font-size:.78rem;line-height:1.55;color:var(--soft);background:var(--panel);border-left:3px solid var(--green);padding:.55rem .8rem;margin:-.2rem 0 1.6rem}
+ol.drill .mk{display:block;font-family:var(--sans);font-size:.72rem;color:var(--mute);
+  margin-top:.3rem}
+
+.gridwrap table.pillar td:first-child{min-width:120px}
+
+
+/* ---------- answer canvas ---------- */
+.answer{margin:2rem 0;border:1px solid var(--rule);background:#fff}
+.answer .q{font-family:var(--sans);font-size:.84rem;padding:.9rem 1.1rem;
+  border-bottom:1px solid var(--rule);background:var(--panel);color:var(--soft)}
+.answer .q b{color:var(--ink)}
+.answer .body{padding:1.1rem 1.2rem;font-size:.97rem}
+.answer .body p{line-height:1.7}
+.marks{font-family:var(--sans);font-size:.72rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--saffron)}
+
+/* ---------- contents page ---------- */
+.title-page{text-align:center;padding:5rem 3rem 4rem;max-width:42rem;margin:0 auto;
+  background:var(--paper);box-shadow:0 1px 24px rgba(0,0,0,.08)}
+.title-page .kicker{font-family:var(--sans);font-size:.7rem;letter-spacing:.3em;
+  text-transform:uppercase;color:var(--saffron)}
+.title-page h1{font-size:2.7rem;margin:1.2rem 0 .4rem;font-weight:600;line-height:1.15}
+.title-page .sub{font-style:italic;color:var(--soft);font-size:1.1rem;margin-bottom:2.4rem}
+.bookpage{display:grid;grid-template-columns:216px minmax(0,1fr);gap:30px;align-items:start}
+.booktoc{position:sticky;top:18px;align-self:start;max-height:82vh;overflow:auto;
+  font-size:.78rem;line-height:1.5;border-right:1px solid var(--rule);padding-right:14px}
+.booktoc h2{font-family:var(--sans);font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--mute);margin:0 0 .6rem}
+.booktoc .grp{margin:.9rem 0 .3rem;font-family:var(--sans);font-size:.58rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--mute);border-top:1px solid var(--rule);padding-top:.5rem}
+.booktoc a{display:block;color:var(--ink-soft);text-decoration:none;padding:.22rem 0}
+.booktoc a:hover{color:var(--ink);text-decoration:underline}
+.booktoc a b{font-family:var(--sans);font-size:.62rem;color:var(--mute);margin-right:.4rem}
+.bookbody{min-width:0}
+@media (max-width:920px){.bookpage{grid-template-columns:1fr}.booktoc{position:static;max-height:none;
+  border-right:0;padding-right:0;border-bottom:1px solid var(--rule);padding-bottom:12px}}
+.toc{text-align:left;margin-top:2.4rem;border-top:1px solid var(--rule);padding-top:1.6rem}
+.toc h2{font-family:var(--sans);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--mute);margin:0 0 1rem}
+.toc ol{list-style:none;padding:0;margin:0}
+.toc li{display:flex;gap:.8rem;align-items:baseline;padding:.55rem 0;
+  border-bottom:1px dotted var(--rule);font-size:.95rem}
+.toc li .num{font-family:var(--sans);font-size:.72rem;color:var(--mute);min-width:1.4rem}
+.toc li .t{flex:1}
+.toc li .state{font-family:var(--sans);font-size:.64rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--mute)}
+.toc li.ready .state{color:var(--green)}
+.toc li.pending .t{color:var(--mute)}
+.foot{font-family:var(--sans);font-size:.76rem;color:var(--mute);margin-top:3rem;
+  border-top:1px solid var(--rule);padding-top:1rem}
+
+/* ---------- screen-only furniture ---------- */
+.booknav{position:fixed;left:0;right:0;bottom:0;background:rgba(20,22,27,.94);
+  font-family:var(--sans);font-size:.76rem;padding:.55rem 1rem;display:flex;
+  gap:1.2rem;justify-content:center;color:#cfc9bd;z-index:9}
+.booknav a{color:#f0ece2;border:0}
+.booknav .sep{color:#6d7480}
+@media (max-width:720px){
+  html{font-size:17px}
+  .page{padding:2.4rem 1.2rem 5rem}
+  .chapopen h1{font-size:1.9rem}
+  .booknav{gap:.7rem;font-size:.68rem}
+}
+/* ---------- print: the actual book ---------- */
+@page{size:A4;margin:20mm 18mm 18mm}
+@media print{
+  html{font-size:11.2pt}
+  body{background:#fff}
+  .page{box-shadow:none;max-width:none;padding:0;margin:0;background:#fff}
+  .booknav{display:none}
+  a{color:var(--ink);border:0}
+  h2{break-after:avoid;page-break-after:avoid}
+  figure.fig,table,.box,.answer{break-inside:avoid;page-break-inside:avoid}
+  .chapopen{break-after:page;page-break-after:avoid}
+  .runhead{position:running(head);border:0}
+}
+</style>
+</head>
+<body>
+<div class="page"><div class="bookpage"><nav class="booktoc"><h2>On this page</h2><div class="grp">Part 1 · The settlement</div><a href="#s5-0"><b>5.0</b>The question the text refuses</a><div class="grp">Part 1 · The settlement</div><a href="#s5-1"><b>5.1</b>Part II, article by article</a><div class="grp">Part 1 · The settlement</div><a href="#s5-2"><b>5.2</b>Why one citizenship</a><div class="grp">Part 2 · The statute</div><a href="#s5-3"><b>5.3</b>Five ways in</a><div class="grp">Part 2 · The statute</div><a href="#s5-4"><b>5.4</b>Three ways out</a><div class="grp">Part 2 · The statute</div><a href="#s5-5"><b>5.5</b>The OCI card</a><div class="grp">Part 3 · The present</div><a href="#s5-6"><b>5.6</b>The CAA 2019</a><div class="grp">Part 3 · The present</div><a href="#s5-7"><b>5.7</b>Assam and the NRC</a><div class="grp">Part 3 · The present</div><a href="#s5-8"><b>5.8</b>The cases</a><div class="grp">Part 4 · The examination</div><a href="#s5-9"><b>5.9</b>The exam lens</a><div class="grp">Part 5 · Madhya Pradesh and the present</div><a href="#s5-10"><b>5.10</b>Madhya Pradesh</a><div class="grp">Part 5 · Madhya Pradesh and the present</div><a href="#s5-11"><b>5.11</b>Current affairs</a><div class="grp">Part 5 · Madhya Pradesh and the present</div><a href="#s5-12"><b>5.12</b>The card</a></nav><div class="bookbody"><div class="runhead"><span>The Constitution and How It Was Made</span><span>Chapter 5</span></div><div class="chapopen" data-chapter="5">
+<span class="chapno">Chapter 5</span>
+<h1>One Country,<br>One Citizenship</h1>
+<p class="dek">India has one citizenship and no state citizenship. That single choice explains why the
+Constitution has almost nothing to say about who a citizen is, why Part II is a settlement of one
+date rather than a definition, and why every argument since 1950 has been an argument about a
+statute.</p>
+<div class="settles"><b>What this chapter settles.</b> The seven articles of Part II and the tests
+they applied on 26 January 1950; why single citizenship was chosen and what it rules out; the five
+ways in and the three ways out; what an OCI card is and is not; what the CAA 2019 does and does not
+do; the Assam cut off and the NRC; and the five dates that carry a prelims question.</div>
+</div>
+
+<h2 id="s5-0" data-num="5.0" data-nav="The question the text refuses" data-group="Part 1 · The settlement"><span class="n">5.0</span>The question the Constitution refuses to answer</h2>
+
+<p>Open Part II and look for a definition. There is none. Nowhere does the Constitution of India say
+what a citizen is. It says who <b>was</b> a citizen on <b>26 January 1950</b>, in seven articles,
+and it says in the last of them that Parliament may make law on how citizenship is acquired and
+how it ends. Everything since, the Act of 1955, the amendments of 1986, 2003 and 2019, the OCI card,
+the CAA, is statute made under that permission.</p>
+
+<p>The omission is not an oversight. A constituent assembly writing in 1948 and 1949 had in front
+of it a country in the middle of an exchange of populations. To define citizenship in the text would
+have been to fix, in a document meant to last, the answer to a question that was moving every month.
+The Assembly did the narrower thing that a good draftsman does: it settled the only question that
+had to be settled on the day the Constitution began, which was who was inside, and it handed the
+future to the body that could change its mind.</p>
+
+<figure class="fig"><svg data-kind="plate" data-story="1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 380" data-layout="story" role="img" aria-label="Four numbered panels run from Partition to the Citizenship Act of 1955, showing that the Constitution settled only the day of commencement and left the future to Parliament."><defs><marker id="ar-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="380" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">From a divided country to a statute: how the citizenship settlement was built</text><g style="--step:0">
+<text x="28.0" y="62.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6b6558" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">STEP BY STEP</text>
+</g>
+<g style="--step:1">
+<rect x="60.0" y="88.0" width="201.5" height="112.0" rx="9" fill="#fbeaec" stroke="#a51d2d" stroke-width="1.3"/>
+<circle cx="82.0" cy="110.0" r="11" fill="#a51d2d"/>
+<text x="82.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="white" text-anchor="middle" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1</text>
+<text x="106.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">August 1947</text>
+<text x="78.0" y="144.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Partition creates two</text>
+<text x="78.0" y="159.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">states and leaves millions</text>
+<text x="78.0" y="174.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">on the wrong side of a</text>
+<text x="78.0" y="190.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">line</text>
+</g>
+<line x1="263.5" y1="144.0" x2="275.5" y2="144.0" stroke="#6b6558" stroke-width="1.3" marker-end="url(#ar-1)"/>
+<g style="--step:2">
+<rect x="279.5" y="88.0" width="201.5" height="112.0" rx="9" fill="#ececf7" stroke="#3b3b98" stroke-width="1.3"/>
+<circle cx="301.5" cy="110.0" r="11" fill="#3b3b98"/>
+<text x="301.5" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="white" text-anchor="middle" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">2</text>
+<text x="325.5" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">26 January 1950</text>
+<text x="297.5" y="144.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Part II fixes who is a</text>
+<text x="297.5" y="159.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">citizen on the day, and</text>
+<text x="297.5" y="174.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">only on that day</text>
+</g>
+<line x1="483.0" y1="144.0" x2="495.0" y2="144.0" stroke="#6b6558" stroke-width="1.3" marker-end="url(#ar-1)"/>
+<g style="--step:3">
+<rect x="499.0" y="88.0" width="201.5" height="112.0" rx="9" fill="#fdf0e6" stroke="#c2410c" stroke-width="1.3"/>
+<circle cx="521.0" cy="110.0" r="11" fill="#c2410c"/>
+<text x="521.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="white" text-anchor="middle" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">3</text>
+<text x="545.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Article 11</text>
+<text x="517.0" y="144.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Parliament is given the</text>
+<text x="517.0" y="159.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">whole future of the</text>
+<text x="517.0" y="174.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">subject</text>
+</g>
+<line x1="702.5" y1="144.0" x2="714.5" y2="144.0" stroke="#6b6558" stroke-width="1.3" marker-end="url(#ar-1)"/>
+<g style="--step:4">
+<rect x="718.5" y="88.0" width="201.5" height="112.0" rx="9" fill="#e6f2ec" stroke="#14684f" stroke-width="1.3"/>
+<circle cx="740.5" cy="110.0" r="11" fill="#14684f"/>
+<text x="740.5" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="white" text-anchor="middle" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">4</text>
+<text x="764.5" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1955</text>
+<text x="736.5" y="144.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The Citizenship Act</text>
+<text x="736.5" y="159.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">replaces the temporary</text>
+<text x="736.5" y="174.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">settlement with a</text>
+<text x="736.5" y="190.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">permanent law</text>
+</g>
+<rect x="28" y="242" width="924" height="102" rx="7" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1"/>
+<rect x="28" y="242" width="4" height="102" fill="#8a6d1f"/>
+<text x="46.0" y="262.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT THIS SHOWS</text>
+<text x="46.0" y="284.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">This is the sequence that explains the chapter. The Assembly could not agree on a definition of citizenship and did</text>
+<text x="46.0" y="302.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">not need to: it had to decide who was a citizen on the day the Constitution began, and it handed the rest to</text>
+<text x="46.0" y="320.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Parliament. Every later argument, from the CAA to the NRC, is an argument about what Parliament may do with that</text>
+<text x="46.0" y="338.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">power.</text></svg><figcaption><span class="fignum">Figure 1.1</span><b>The settlement of 1950, in four steps</b>. A date, a power and a statute. The Constitution wrote the first, Parliament wrote the other two.</figcaption></figure>
+
+<p>That decision has a consequence worth stating at the start, because it organises everything that
+follows. Questions about citizenship are questions about <b>statute</b>, not about constitutional
+text, and the constitutional challenge to any citizenship law has to be made on some other ground
+than a clause in Part II. The CAA petitions are argued on Article 14, not on Article 11, because
+Article 11 gave Parliament the power the petitioners are attacking the exercise of.</p>
+
+<h2 id="s5-1" data-num="5.1" data-nav="Part II, article by article" data-group="Part 1 · The settlement"><span class="n">5.1</span>Part II: the settlement of a single date</h2>
+
+<p><b>Article 5</b> is the general rule, and it has two limbs that are joined by the word
+<i>and</i>. A person had to be domiciled in India on 26 January 1950 <b>and</b> satisfy one of three
+conditions: birth in India, or either parent born in India, or ordinary residence in India for five
+years before commencement. Domicile is the operative idea, and it is not the same as residence. It
+carries the notion of a home to which a person intends to return, which is why the article speaks of
+domicile first and details afterwards.</p>
+
+<p><b>Article 6</b> deals with the people who came from Pakistan, and its cut off is <b>19 July
+1948</b>. A person who migrated before that date was a citizen automatically, provided that he or
+either of his parents or grandparents was born in undivided India. A person who came on or after
+that date had to register himself with an officer appointed by the Government of India, having
+resided in India for at least six months. The date is not arbitrary: it is the date on which the
+permit system for migration was introduced.</p>
+
+<p><b>Article 7</b> is the mirror. A person who migrated to Pakistan after <b>1 March 1947</b> was
+not a citizen, unless he returned to India under a permit for resettlement or permanent return. The
+two dates in articles 6 and 7 do different work, and a question that mixes them is testing whether
+you know which direction the migration was in.</p>
+
+<p><b>Article 8</b> covers persons of Indian origin living outside India, who could become citizens
+by registering with the diplomatic or consular representative of India in the country where they
+resided. <b>Article 9</b> states the rule that carries the whole idea of single citizenship: a person
+who voluntarily acquired the citizenship of a foreign state ceased to be a citizen of India.
+<b>Article 10</b> makes continuance subject to any law made by Parliament, and <b>Article 11</b>
+gives Parliament the power to regulate acquisition, termination and everything incidental to
+them.</p>
+
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 542" data-layout="stack" role="img" aria-label="Six stacked bands run through Articles 5 to 11, giving each article the test it applied in 1950 and marking where the Constitution stops and Parliament begins."><defs><marker id="ar-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="542" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Part II in six bands: who was a citizen on 26 January 1950, and who decides afterwards</text><rect x="44.0" y="88.0" width="260.0" height="44.0" rx="6" fill="#ececf7" stroke="#3b3b98" stroke-width="1.2"/>
+<text x="58.0" y="107.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#3b3b98" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Article 5</text>
+<text x="58.0" y="123.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">domicile in India on 26 January 1950, plus birth, parentage or five years residence</text>
+<rect x="44.0" y="144.0" width="322.0" height="44.0" rx="6" fill="#fdf0e6" stroke="#c2410c" stroke-width="1.2"/>
+<text x="58.0" y="163.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#c2410c" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Article 6</text>
+<text x="58.0" y="179.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">migration from Pakistan: automatic before 19 July 1948, registration after it</text>
+<line x1="205.0" y1="132.0" x2="205.0" y2="144.0" stroke="#d9d0bd" stroke-width="1.2" marker-end="url(#ar-2)"/>
+<rect x="44.0" y="200.0" width="384.0" height="44.0" rx="6" fill="#fbeaec" stroke="#a51d2d" stroke-width="1.2"/>
+<text x="58.0" y="219.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#a51d2d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Article 7</text>
+<text x="58.0" y="235.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">migration to Pakistan after 1 March 1947: citizenship lost, permit restores it</text>
+<line x1="236.0" y1="188.0" x2="236.0" y2="200.0" stroke="#d9d0bd" stroke-width="1.2" marker-end="url(#ar-2)"/>
+<rect x="44.0" y="256.0" width="446.0" height="44.0" rx="6" fill="#f7f0dc" stroke="#8a6d1f" stroke-width="1.2"/>
+<text x="58.0" y="275.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Article 8</text>
+<text x="58.0" y="291.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">persons of Indian origin abroad: registration at a mission</text>
+<line x1="267.0" y1="244.0" x2="267.0" y2="256.0" stroke="#d9d0bd" stroke-width="1.2" marker-end="url(#ar-2)"/>
+<rect x="44.0" y="312.0" width="508.0" height="44.0" rx="6" fill="#e6f2ec" stroke="#14684f" stroke-width="1.2"/>
+<text x="58.0" y="331.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#14684f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Article 9</text>
+<text x="58.0" y="347.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">foreign citizenship acquired voluntarily: Indian citizenship ends</text>
+<line x1="298.0" y1="300.0" x2="298.0" y2="312.0" stroke="#d9d0bd" stroke-width="1.2" marker-end="url(#ar-2)"/>
+<rect x="44.0" y="368.0" width="570.0" height="44.0" rx="6" fill="#ececf7" stroke="#3b3b98" stroke-width="1.2"/>
+<text x="58.0" y="387.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#3b3b98" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Article 10 and 11</text>
+<text x="58.0" y="403.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">continuance, acquisition and termination handed to Parliament</text>
+<line x1="329.0" y1="356.0" x2="329.0" y2="368.0" stroke="#d9d0bd" stroke-width="1.2" marker-end="url(#ar-2)"/>
+<rect x="28" y="422" width="924" height="84" rx="7" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1"/>
+<rect x="28" y="422" width="4" height="84" fill="#8a6d1f"/>
+<text x="46.0" y="442.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT THIS SHOWS</text>
+<text x="46.0" y="464.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The order is the Constitution order and it tells a story. Article 5 settles the general case, articles 6 to 8 settle</text>
+<text x="46.0" y="482.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">the three cases that Partition created, article 9 forbids dual citizenship, and articles 10 and 11 hand the future to</text>
+<text x="46.0" y="500.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Parliament. Read the last band first if you are revising: everything since 1955 is a statute made under it.</text></svg><figcaption><span class="fignum">Figure 1.2</span><b>Part II, article by article</b>. Four articles for 1950 and two for the future. The Constitution defines nobody; it only says who was one at the start.</figcaption></figure>
+
+<p>Two things about this scheme are examinable and are usually missed. The first is that articles 6,
+7 and 8 are all about Partition, which means that the only citizenship the Constitution itself
+creates is the citizenship of people whose lives had been cut in two by a line drawn in 1947. The
+second is that Article 11 is the largest grant of power in the Part, and it is the reason the
+Constitution has never needed to be amended on this subject.</p>
+
+<h2 id="s5-2" data-num="5.2" data-nav="Why one citizenship" data-group="Part 1 · The settlement"><span class="n">5.2</span>One citizenship, and what it rules out</h2>
+
+<p>The American model offers two citizenships: a person is a citizen of the United States and of a
+state, and the state can define rights that the federal constitution does not. India rejected the
+model, and the reason is Partition. A country that had just been divided on the question of who
+belonged could not give its own states the power to answer that question again. One citizenship,
+one franchise, one set of fundamental rights was the answer.</p>
+
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 402" data-layout="delta" role="img" aria-label="Two panels compare the Indian single citizenship with the American double citizenship, separated by the year 1950 when the choice was made."><defs><marker id="ar-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="402" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Single citizenship, and what it rules out</text><rect x="40.0" y="74.0" width="360.0" height="180.0" rx="8" fill="white" stroke="#8a6d1f" stroke-width="1.3"/>
+<text x="56.0" y="98.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">India: one status</text>
+<circle cx="62" cy="120" r="4" fill="#3b3b98"/>
+<text x="76.0" y="124.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Citizen of India, and of nothing smaller</text>
+<circle cx="62" cy="160" r="4" fill="#14684f"/>
+<text x="76.0" y="164.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">One set of fundamental rights everywhere</text>
+<circle cx="62" cy="200" r="4" fill="#c2410c"/>
+<text x="76.0" y="204.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Residence rules only where Article 16(3) allows</text>
+<rect x="580.0" y="74.0" width="360.0" height="180.0" rx="8" fill="white" stroke="#14684f" stroke-width="1.3"/>
+<text x="596.0" y="98.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#14684f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The United States: two statuses</text>
+<circle cx="602.0" cy="120" r="4" fill="#8a6d1f"/>
+<text x="616.0" y="124.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Citizen of the United States</text>
+<circle cx="602.0" cy="160" r="4" fill="#a51d2d"/>
+<text x="616.0" y="164.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Citizen of a state as well</text>
+<circle cx="602.0" cy="200" r="4" fill="#3b3b98"/>
+<text x="616.0" y="204.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">State bills of rights can add to the federal one</text>
+<text x="490.0" y="111.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#3b3b98" text-anchor="middle" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1950</text>
+<text x="490.0" y="93.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#3b3b98" text-anchor="middle" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The choice made in 1950</text>
+<line x1="406.0" y1="141.0" x2="574.0" y2="141.0" stroke="#6b6558" stroke-width="1.6" marker-end="url(#ar-3)"/>
+<rect x="28" y="264" width="924" height="102" rx="7" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1"/>
+<rect x="28" y="264" width="4" height="102" fill="#8a6d1f"/>
+<text x="46.0" y="284.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT THIS SHOWS</text>
+<text x="46.0" y="306.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The choice was political before it was legal. A country that had just been divided on the question of who belonged</text>
+<text x="46.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">could not afford states that defined belonging for themselves. One citizenship, one franchise and one set of rights</text>
+<text x="46.0" y="342.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">was the answer, and Article 16(3) is the narrow exception that lets a state prefer its own residents in public</text>
+<text x="46.0" y="360.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">employment.</text></svg><figcaption><span class="fignum">Figure 1.3</span><b>One citizenship, not two</b>. India chose one status for the whole Union. The United States kept two, and the difference shows in residence rules.</figcaption></figure>
+
+<p>The practical effect is that a person from Bihar living in Bhopal carries every fundamental right
+that a person born in Bhopal carries, including the right to move anywhere in India under Article
+19(1)(d) and to reside anywhere under 19(1)(e). No state may create a second class of citizen. The
+exception is narrow and it is in the text: <b>Article 16(3)</b> allows Parliament to prescribe
+residence in a state as a qualification for public employment in that state, and Article 15(4) and
+16(4) allow preferences for backward classes without reference to residence at all.</p>
+
+<p>The distinction between a fundamental right and a state benefit is where most confusion lives. A
+state domicile certificate is not a second citizenship. It is a document that proves residence for
+the purpose of state quotas in education and employment. An OCI card is not a second citizenship
+either. It is a long term visa. The Constitution knows one status, and the statutes create two
+documents that look like statuses and are not.</p>
+
+<h2 id="s5-3" data-num="5.3" data-nav="Five ways in" data-group="Part 2 · The statute"><span class="n">5.3</span>Five ways in: the Act of 1955</h2>
+
+<p>The Citizenship Act was passed in <b>1955</b>, five years after Article 11 had asked for it, and
+it has been amended repeatedly. Its first five operative sections are the five doors into
+citizenship, and they are worth learning in the order of the sections because the order is the
+logic.</p>
+
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 304" data-layout="flow" role="img" aria-label="Five boxes name the five statutory routes to citizenship, in the order of the sections, from birth to the incorporation of new territory."><defs><marker id="ar-4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="304" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Five ways in: the Citizenship Act, sections 3 to 7</text><rect x="60.0" y="88.0" width="151.2" height="62.0" rx="8" fill="#ececf7" stroke="#3b3b98" stroke-width="1.2"/>
+<text x="72.0" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Birth, section 3</text>
+<line x1="211.2" y1="119.0" x2="233.2" y2="119.0" stroke="#6b6558" stroke-width="1.5" marker-end="url(#ar-4)"/>
+<rect x="237.2" y="88.0" width="151.2" height="62.0" rx="8" fill="#fdf0e6" stroke="#c2410c" stroke-width="1.2"/>
+<text x="249.2" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Descent, section 4</text>
+<line x1="388.4" y1="119.0" x2="410.4" y2="119.0" stroke="#6b6558" stroke-width="1.5" marker-end="url(#ar-4)"/>
+<rect x="414.4" y="88.0" width="151.2" height="62.0" rx="8" fill="#e6f2ec" stroke="#14684f" stroke-width="1.2"/>
+<text x="426.4" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Registration,</text>
+<text x="426.4" y="130.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">section 5</text>
+<line x1="565.6" y1="119.0" x2="587.6" y2="119.0" stroke="#6b6558" stroke-width="1.5" marker-end="url(#ar-4)"/>
+<rect x="591.6" y="88.0" width="151.2" height="62.0" rx="8" fill="#f7f0dc" stroke="#8a6d1f" stroke-width="1.2"/>
+<text x="603.6" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Naturalisation,</text>
+<text x="603.6" y="130.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">section 6</text>
+<line x1="742.8" y1="119.0" x2="764.8" y2="119.0" stroke="#6b6558" stroke-width="1.5" marker-end="url(#ar-4)"/>
+<rect x="768.8" y="88.0" width="151.2" height="62.0" rx="8" fill="#fbeaec" stroke="#a51d2d" stroke-width="1.2"/>
+<text x="780.8" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Incorporated</text>
+<text x="780.8" y="130.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">territory, section</text>
+<text x="780.8" y="146.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">7</text>
+<rect x="28" y="184" width="924" height="84" rx="7" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1"/>
+<rect x="28" y="184" width="4" height="84" fill="#8a6d1f"/>
+<text x="46.0" y="204.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT THIS SHOWS</text>
+<text x="46.0" y="226.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The sections run in the same order as the list, which is how the Act is remembered. The first two are automatic and</text>
+<text x="46.0" y="244.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">depend on where and to whom a person is born. The next two are applied for. The last is not a route at all for an</text>
+<text x="46.0" y="262.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">individual: it is the door through which a whole territory walks in.</text></svg><figcaption><span class="fignum">Figure 1.4</span><b>Five doors into citizenship</b>. Two automatic, two on application, one for territory. The order of the sections is the order of the boxes.</figcaption></figure>
+
+<p><b>Section 3, birth.</b> Every person born in India on or after 26 January 1950 was a citizen at
+birth, and that simple rule has been narrowed twice. For births after <b>1 July 1987</b>, one parent
+had to be a citizen. For births after <b>3 December 2004</b>, both parents had to be citizens, or
+one a citizen and the other not an illegal migrant. The movement is from the place of birth towards
+the parentage of the person born.</p>
+
+<p><b>Section 4, descent.</b> A person born outside India is a citizen if a parent was a citizen at
+the time of birth. Since 2003 the birth must be registered at an Indian consulate within one year,
+which turns an automatic rule into an administrative one.</p>
+
+<p><b>Section 5, registration.</b> The Central Government may register a person of Indian origin who
+has resided in India for seven years, a person married to a citizen and resident for seven years, a
+minor child of a citizen, and a person of full age whose parents were registered as citizens. The
+applicant takes an oath of allegiance.</p>
+
+<p><b>Section 6, naturalisation.</b> The applicant must have resided in India for the twelve months
+immediately before the application and for eleven of the fourteen years before that, must be of good
+character, must have adequate knowledge of a language in the Eighth Schedule, and must intend to
+reside in India. This is the section the CAA amended, and it is the reason the section number
+appears in every article about that Act.</p>
+
+<p><b>Section 7, incorporated territory.</b> When territory becomes part of India, the Central
+Government may specify by notification who becomes a citizen. Goa in 1961, Puducherry in 1962 and
+Sikkim in 1975 came in this way.</p>
+
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 476" data-layout="timeline" role="img" aria-label="A vertical spine runs from 1950 to 2024, giving each amendment or statute and the single change it made to the law of citizenship."><defs><marker id="ar-5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="476" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Five moments that changed Indian citizenship after the text was written</text><line x1="172.0" y1="68.0" x2="172.0" y2="330.0" stroke="#d9d0bd" stroke-width="1.6" marker-end="url(#ar-5)"/>
+<text x="58.0" y="92.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#3b3b98" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">26 Jan 1950</text>
+<circle cx="172" cy="86" r="7" fill="#3b3b98" stroke="#fbf7ef" stroke-width="2"/>
+<text x="198.0" y="92.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Part II comes into force and fixes citizenship at commencement only</text>
+<text x="58.0" y="150.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#c2410c" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1955</text>
+<circle cx="172" cy="144" r="7" fill="#c2410c" stroke="#fbf7ef" stroke-width="2"/>
+<text x="198.0" y="150.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The Citizenship Act supplies the permanent law that Article 11 had</text>
+<text x="198.0" y="167.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">promised</text>
+<text x="58.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#14684f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1987 and 2003</text>
+<circle cx="172" cy="202" r="7" fill="#14684f" stroke="#fbf7ef" stroke-width="2"/>
+<text x="198.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Birth-based citizenship is narrowed twice, towards parentage</text>
+<text x="58.0" y="266.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">2015</text>
+<circle cx="172" cy="260" r="7" fill="#8a6d1f" stroke="#fbf7ef" stroke-width="2"/>
+<text x="198.0" y="266.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The PIO scheme is merged into the OCI card</text>
+<text x="58.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#a51d2d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">2019 and 2024</text>
+<circle cx="172" cy="318" r="7" fill="#a51d2d" stroke="#fbf7ef" stroke-width="2"/>
+<text x="198.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The CAA is passed, and its rules are notified five years later</text>
+<rect x="28" y="356" width="924" height="84" rx="7" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1"/>
+<rect x="28" y="356" width="4" height="84" fill="#8a6d1f"/>
+<text x="46.0" y="376.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT THIS SHOWS</text>
+<text x="46.0" y="398.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The pattern is the point. The Constitution has not been amended on citizenship since 1950. Every change in this figure</text>
+<text x="46.0" y="416.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">was made by statute under Article 11, which is why a question that asks what the Constitution says about citizenship</text>
+<text x="46.0" y="434.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">has a short answer and a long footnote.</text></svg><figcaption><span class="fignum">Figure 1.5</span><b>The statute did all the work</b>. Part II frozen, the Act amended five times. The dates to carry are 1955, 1987, 2003, 2015 and 2019.</figcaption></figure>
+
+<p>The figure above is the whole history in five lines, and it makes a point that a page of prose
+would take longer to make. The Constitution has not been amended on citizenship since 1950. Every
+change has been made by statute under Article 11, which is why a question about birth based
+citizenship is a question about the Act of 1955 and its amendments.</p>
+
+<h2 id="s5-4" data-num="5.4" data-nav="Three ways out" data-group="Part 2 · The statute"><span class="n">5.4</span>Three ways out, and one of them is automatic</h2>
+
+<p>Citizenship can be lost in three ways, and the test that separates them is who decides.
+<b>Renunciation</b> under section 8 is the citizen's own act: a declaration by a person of full age,
+which also ends the citizenship of his minor children, who may resume within one year of attaining
+majority. <b>Termination</b> under section 9 is not a decision of the Indian state at all: it
+follows automatically from the voluntary acquisition of another country's citizenship, and it is
+Article 9 in statutory form. <b>Deprivation</b> under section 10 is the government's order, and the
+grounds are listed: fraud, false representation, disloyalty to the Constitution, trade with an enemy
+during a war, imprisonment for two years within five years of naturalisation, or continuous
+residence abroad for seven years without registration.</p>
+
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 438" data-layout="tree" role="img" aria-label="A tree divides the loss of citizenship into renunciation, termination and deprivation, with the trigger for each written beside it."><defs><marker id="ar-6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="438" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Three ways out, and only one of them is voluntary</text><rect x="44.0" y="82.0" width="206.0" height="62.0" rx="8" fill="#ececf7" stroke="#3b3b98" stroke-width="1.4"/>
+<text x="58.0" y="107.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Losing Indian</text>
+<text x="58.0" y="124.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">citizenship</text>
+<line x1="250.0" y1="109.0" x2="284.0" y2="109.0" stroke="#3b3b98" stroke-width="1.5"/>
+<line x1="284.0" y1="109.0" x2="284.0" y2="256.0" stroke="#3b3b98" stroke-width="1.5"/>
+<line x1="284.0" y1="110.0" x2="310.0" y2="110.0" stroke="#c2410c" stroke-width="1.4" marker-end="url(#ar-6)"/>
+<rect x="310.0" y="88.0" width="288.0" height="50.0" rx="7" fill="#fdf0e6" stroke="#c2410c" stroke-width="1.1"/>
+<text x="324.0" y="112.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Renunciation, section 8</text>
+<line x1="600.0" y1="112.0" x2="632.0" y2="132.0" stroke="#d9d0bd" stroke-width="1.1" marker-end="url(#ar-6)"/>
+<circle cx="636" cy="132" r="3" fill="#c2410c"/>
+<text x="648.0" y="136.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">by declaration of an adult</text>
+<line x1="284.0" y1="182.0" x2="310.0" y2="182.0" stroke="#a51d2d" stroke-width="1.4" marker-end="url(#ar-6)"/>
+<rect x="310.0" y="160.0" width="288.0" height="50.0" rx="7" fill="#fbeaec" stroke="#a51d2d" stroke-width="1.1"/>
+<text x="324.0" y="184.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Termination, section 9</text>
+<line x1="600.0" y1="184.0" x2="632.0" y2="204.0" stroke="#d9d0bd" stroke-width="1.1" marker-end="url(#ar-6)"/>
+<circle cx="636" cy="204" r="3" fill="#a51d2d"/>
+<text x="648.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">automatic on taking another citizenship</text>
+<line x1="284.0" y1="254.0" x2="310.0" y2="254.0" stroke="#3b3b98" stroke-width="1.4" marker-end="url(#ar-6)"/>
+<rect x="310.0" y="232.0" width="288.0" height="50.0" rx="7" fill="#ececf7" stroke="#3b3b98" stroke-width="1.1"/>
+<text x="324.0" y="256.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Deprivation, section 10</text>
+<line x1="600.0" y1="256.0" x2="632.0" y2="276.0" stroke="#d9d0bd" stroke-width="1.1" marker-end="url(#ar-6)"/>
+<circle cx="636" cy="276" r="3" fill="#3b3b98"/>
+<text x="648.0" y="280.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">by order, for fraud, disloyalty or long absence</text>
+<rect x="28" y="318" width="924" height="84" rx="7" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1"/>
+<rect x="28" y="318" width="4" height="84" fill="#8a6d1f"/>
+<text x="46.0" y="338.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT THIS SHOWS</text>
+<text x="46.0" y="360.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The three are tested by asking who decides. In renunciation the citizen decides. In termination the foreign</text>
+<text x="46.0" y="378.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">naturalisation decides, and the Indian state merely records it. In deprivation the government decides, and the grounds</text>
+<text x="46.0" y="396.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">are listed in the section. Article 9 of the Constitution is the root of the second.</text></svg><figcaption><span class="fignum">Figure 1.6</span><b>Renounce, terminate, be deprived</b>. One act of the citizen, one act of another state, one order of the Government of India.</figcaption></figure>
+
+<p>The important sentence for an answer is the middle one. India does not permit dual citizenship,
+and the bar is not a policy of the Ministry of Home Affairs: it is Article 9 of the Constitution,
+and it is the same choice as single citizenship seen from the other side. A person who becomes
+American ceases to be Indian on the day the American citizenship is acquired, and no application is
+required to make it so.</p>
+
+<h2 id="s5-5" data-num="5.5" data-nav="The OCI card" data-group="Part 2 · The statute"><span class="n">5.5</span>The OCI card is not a citizenship</h2>
+
+<p>The Overseas Citizen of India card was created in <b>2005</b>, and the older Person of Indian
+Origin scheme was merged into it in <b>2015</b>. Its name has cost more marks than any other phrase
+in this chapter. The card is a long term visa that allows a foreign citizen of Indian origin to
+live and work in India indefinitely, to study, and to own residential and commercial property. It
+confers no vote, no constitutional office, no membership of a legislature, no agricultural land, and
+no access to the state quotas that a citizen enjoys.</p>
+
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 546" data-layout="matrix" role="img" aria-label="A four square matrix sets what a citizen may and may not do against what an Overseas Citizen of India may and may not do, so that the limit of the card is visible."><defs><marker id="ar-7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="546" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The OCI card against citizenship: four squares, one line</text><rect x="96.0" y="66.0" width="780.0" height="300.0" rx="6" fill="white" stroke="#d9d0bd" stroke-width="1.2"/>
+<rect x="488.0" y="68.0" width="386.0" height="146.0" rx="0" fill="#e6f2ec" stroke="none" stroke-width="0"/>
+<text x="508.0" y="100.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13" fill="#14684f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">A citizen may</text>
+<text x="508.0" y="124.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">- vote and hold constitutional office</text>
+<text x="508.0" y="143.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">- buy agricultural land</text>
+<text x="508.0" y="162.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">- take any public employment</text>
+<rect x="98.0" y="68.0" width="386.0" height="146.0" rx="0" fill="#ececf7" stroke="none" stroke-width="0"/>
+<text x="118.0" y="100.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13" fill="#3b3b98" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">An OCI may</text>
+<text x="118.0" y="124.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">- live and work indefinitely</text>
+<text x="118.0" y="143.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">- buy residential property</text>
+<text x="118.0" y="162.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">- study, with state quotas closed</text>
+<rect x="488.0" y="218.0" width="386.0" height="146.0" rx="0" fill="#fdf0e6" stroke="none" stroke-width="0"/>
+<text x="508.0" y="250.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13" fill="#c2410c" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">A citizen may not</text>
+<text x="508.0" y="274.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">- hold foreign citizenship at the same time</text>
+<text x="508.0" y="293.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">- claim a second nationality</text>
+<rect x="98.0" y="218.0" width="386.0" height="146.0" rx="0" fill="#fbeaec" stroke="none" stroke-width="0"/>
+<text x="118.0" y="250.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13" fill="#a51d2d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">An OCI may not</text>
+<text x="118.0" y="274.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">- vote or contest an election</text>
+<text x="118.0" y="293.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">- hold constitutional office</text>
+<text x="118.0" y="312.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">- buy agricultural land</text>
+<line x1="486.0" y1="66.0" x2="486.0" y2="366.0" stroke="#d9d0bd" stroke-width="1.6"/>
+<line x1="96.0" y1="216.0" x2="876.0" y2="216.0" stroke="#d9d0bd" stroke-width="1.6"/>
+<line x1="96.0" y1="406.0" x2="900.0" y2="406.0" stroke="#6b6558" stroke-width="1.5" marker-end="url(#ar-7)"/>
+<line x1="56.0" y1="366.0" x2="56.0" y2="50.0" stroke="#6b6558" stroke-width="1.5" marker-end="url(#ar-7)"/>
+<text x="900.0" y="428.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#6b6558" text-anchor="end" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">what the status allows</text>
+<text x="44.0" y="384.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#6b6558" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">who holds it</text>
+<rect x="28" y="426" width="924" height="84" rx="7" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1"/>
+<rect x="28" y="426" width="4" height="84" fill="#8a6d1f"/>
+<text x="46.0" y="446.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT THIS SHOWS</text>
+<text x="46.0" y="468.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The card is a long term visa with a misleading name, and the matrix is the fastest way to see why. It carries the</text>
+<text x="46.0" y="486.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">right to live and work, and it withholds every right that belongs to membership: the vote, office, agricultural land</text>
+<text x="46.0" y="504.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">and the state quotas. The Supreme Court has repeatedly declined to read the card as citizenship.</text></svg><figcaption><span class="fignum">Figure 1.7</span><b>What the OCI card is, and is not</b>. Residence without the vote, work without office, property without land. The card is a visa with a long name.</figcaption></figure>
+
+<p>Two conditions are worth memorising. A person who has at any time held a Pakistani or Bangladeshi
+passport is not eligible for the card, and a cardholder who takes Indian citizenship must surrender
+the card. The Supreme Court has declined to treat the card as citizenship in several matters, and
+the reason is textual: Article 9 forbids the status the card appears to offer, so the card cannot be
+that status.</p>
+
+<h2 id="s5-6" data-num="5.6" data-nav="The CAA 2019" data-group="Part 3 · The present"><span class="n">5.6</span>The Citizenship Amendment Act 2019, stated exactly</h2>
+
+<p>The Act received assent on <b>12 December 2019</b> and its rules were notified on <b>11 March
+2024</b>. It amends one proviso to section 6 of the Citizenship Act, and that single amendment is
+the whole of its legal content. For a defined class of persons it reduces the residence requirement
+for naturalisation from eleven years to five.</p>
+
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 304" data-layout="flow" role="img" aria-label="Four boxes set out the class the Citizenship Amendment Act 2019 covers, the cut off date, the exempted status required and the concession it gives, which is a shorter residence requirement and not a grant of citizenship."><defs><marker id="ar-8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="304" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The CAA 2019 in four boxes, and the box it does not fill</text><rect x="60.0" y="88.0" width="195.5" height="62.0" rx="8" fill="#fdf0e6" stroke="#c2410c" stroke-width="1.2"/>
+<text x="72.0" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Six communities from</text>
+<text x="72.0" y="130.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Afghanistan, Bangladesh</text>
+<text x="72.0" y="146.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">and Pakistan</text>
+<line x1="255.5" y1="119.0" x2="277.5" y2="119.0" stroke="#6b6558" stroke-width="1.5" marker-end="url(#ar-8)"/>
+<rect x="281.5" y="88.0" width="195.5" height="62.0" rx="8" fill="#ececf7" stroke="#3b3b98" stroke-width="1.2"/>
+<text x="293.5" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Entry on or before 31</text>
+<text x="293.5" y="130.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">December 2014</text>
+<line x1="477.0" y1="119.0" x2="499.0" y2="119.0" stroke="#6b6558" stroke-width="1.5" marker-end="url(#ar-8)"/>
+<rect x="503.0" y="88.0" width="195.5" height="62.0" rx="8" fill="#f7f0dc" stroke="#8a6d1f" stroke-width="1.2"/>
+<text x="515.0" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Exempted class under the</text>
+<text x="515.0" y="130.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Passport or Foreigners</text>
+<text x="515.0" y="146.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Act</text>
+<line x1="698.5" y1="119.0" x2="720.5" y2="119.0" stroke="#6b6558" stroke-width="1.5" marker-end="url(#ar-8)"/>
+<rect x="724.5" y="88.0" width="195.5" height="62.0" rx="8" fill="#e6f2ec" stroke="#14684f" stroke-width="1.2"/>
+<text x="736.5" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Residence for</text>
+<text x="736.5" y="130.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">naturalisation cut from</text>
+<text x="736.5" y="146.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">eleven years to five</text>
+<rect x="28" y="184" width="924" height="84" rx="7" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1"/>
+<rect x="28" y="184" width="4" height="84" fill="#8a6d1f"/>
+<text x="46.0" y="204.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT THIS SHOWS</text>
+<text x="46.0" y="226.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The Act amends the proviso to section 6 of the Citizenship Act. It does not naturalise anybody, it shortens the wait</text>
+<text x="46.0" y="244.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">for a defined class, and it leaves every application to be made and decided under the rules notified on 11 March 2024.</text>
+<text x="46.0" y="262.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">An answer that says the Act gave citizenship to six communities has answered a different question.</text></svg><figcaption><span class="fignum">Figure 1.8</span><b>What the CAA changes, and what it leaves alone</b>. A shorter wait for a named class, not a grant. The application and the certificate are still the ordinary route.</figcaption></figure>
+
+<p>The class is defined by four conditions, all of which must be met: the person belongs to one of
+six communities, Hindu, Sikh, Buddhist, Jain, Parsi or Christian; he or she came from Afghanistan,
+Bangladesh or Pakistan; entry into India was on or before <b>31 December 2014</b>; and he or she was
+exempted from the Passport Act 1920 or the Foreigners Act 1946 by the Central Government, or
+belonged to a class so exempted. The Act excludes the tribal areas of Assam, Meghalaya, Mizoram and
+Tripura, and the states protected by the Inner Line Permit.</p>
+
+<p>Three statements have to be kept apart, and most answers lose marks by merging them. What the Act
+<b>says</b> is a shorter wait for a named class. What its <b>effect</b> is, is that the class is
+defined by religion and that Muslims from the same three countries are outside it, which is the
+ground on which the Act is challenged under Article 14. What it <b>does not do</b> is grant
+citizenship to anyone, amend Article 5 or Article 11, or mention the National Register of Citizens.
+An answer that says the Act gave citizenship to persecuted minorities has answered a question the
+Act does not address.</p>
+
+<p>The constitutional challenge is pending. The petitions, led by the Indian Union Muslim League,
+were filed in 2019 and the Supreme Court has not pronounced on the merits; the notification of the
+rules in 2024 moved the question from the desk to the court.<sup>‡</sup> The argument that matters
+for this chapter is not the outcome but the ground: the petitioners cannot say that Parliament
+lacked power, because Article 11 gave it the power, so they say that the exercise of the power
+classifies by religion and fails the test of reasonable classification under Article 14.</p>
+
+<h2 id="s5-7" data-num="5.7" data-nav="Assam and the NRC" data-group="Part 3 · The present"><span class="n">5.7</span>Assam, the Accord, and the register</h2>
+
+<p>Assam is the one state where the citizenship question is a question of fact about millions of
+people, and its law is older than the Act of 1955 in spirit. The <b>Assam Accord of 1985</b> fixed
+three dates. Persons who came to Assam before <b>1 January 1966</b> were citizens. Persons who came
+between 1 January 1966 and <b>24 March 1971</b> would be citizens after ten years of residence, with
+their names struck from the electoral rolls in the meantime. Persons who came on or after 24 March
+1971 were to be detected and deported.</p>
+
+<p>The register that came out of that settlement was updated under the supervision of the Supreme
+Court. The final list was published on <b>31 August 2019</b>: about 3.11 crore persons were included
+and <b>19,06,657</b> were excluded.<sup>‡</sup> The two cases behind the process are worth naming.
+In <i>Sarbananda Sonowal</i> (2005) the Court struck down the Illegal Migrants (Determination by
+Tribunals) Act as unconstitutional, holding that it made detection practically impossible. In
+<i>Assam Sanmilita Mahasangha</i> (2014) the Court refused to reopen the 1971 cut off, which is why
+the register of 2019 works to that date and not to 1951.</p>
+
+<p>Keep the two instruments apart. The NRC is a register of persons, and it does not by itself
+decide citizenship. The CAA is an amendment to the naturalisation route, and it applies to the whole
+country except the protected areas. A person excluded from the register is not thereby a foreigner
+in law, and a person covered by the CAA is not thereby a citizen. Both need a decision by an
+authority, which is why the two debates, which are often spoken of as one, are legally separate.</p>
+
+<h2 id="s5-8" data-num="5.8" data-nav="The cases" data-group="Part 3 · The present"><span class="n">5.8</span>Four cases that settle the argument</h2>
+
+<p><b>Izhar Ahmad Khan v Union of India</b> (1962) held that Parliament's power under Article 11 is
+wide enough to provide for the determination of citizenship and for rules of evidence on it,
+including a rule that places the burden of proof on the person asserting citizenship. The case is
+the answer to the objection that the Act of 1955 goes beyond the Constitution.</p>
+
+<p><b>Kulathil Mammu v State of Kerala</b> (1966) turned on the word <i>migrated</i> in Article 7.
+The Court held that migration means leaving India with the intention of settling elsewhere, and that
+a person who had gone to Pakistan and returned had to be judged on that intention and not on the
+duration of the stay. The case is the reason the article is read purposefully rather than
+literally.</p>
+
+<p><b>Sarbananda Sonowal</b> (2005) is the strongest judicial statement on illegal migration. The
+Court held that the presence of a large number of illegal migrants from Bangladesh was an act of
+aggression on the state and that the tribunal Act had to go. Its second judgment in 2015 sustained
+the process that produced the register.</p>
+
+<p><b>Assam Sanmilita Mahasangha</b> (2014) declined to disturb the 1971 cut off, and it is the case
+to cite when a question asks why Assam's register does not look for the 1951 census. The answer is
+that the state's citizenship facts were settled by a political agreement of 1985 which the Court
+declined to rewrite.</p>
+
+<h2 id="s5-9" data-num="5.9" data-nav="The exam lens" data-group="Part 4 · The examination"><span class="n">5.9</span>The exam lens: five dates and one distinction</h2>
+
+<p>Prelims sets this chapter as a date question, and the dates are these. <b>19 July 1948</b> is the
+line for migration from Pakistan, under Article 6. <b>1 March 1947</b> is the line for migration to
+Pakistan, under Article 7. <b>1 July 1987</b> and <b>3 December 2004</b> are the two points at which
+birth based citizenship was narrowed. <b>31 December 2014</b> is the CAA cut off. <b>24 March
+1971</b> is the Assam Accord line. Six dates, and every one of them has appeared in a paper in some
+form.</p>
+
+<p>The distinction that carries the mains answer is the one between the Constitution and the
+statute. The Constitution gives one citizenship, forbids a second, and hands the future to
+Parliament. Parliament has used that power to move the law from place of birth towards parentage,
+and in 2019 to add a religious criterion to one route. Whether that movement is a defensible answer
+to illegal migration or a retreat from the citizenship of 1950 is a question of policy; the legal
+point is that the Constitution has not changed, and the whole contest is being fought on Article 14
+because it cannot be fought on Article 11.</p>
+
+<p>One sentence is worth memorising, because it closes most answers on the subject. India began with
+territory and has moved towards parentage, and the only text that could have stopped the move, Part
+II, was written to allow it.</p>
+
+<h2 id="s5-10" data-num="5.10" data-nav="Madhya Pradesh" data-group="Part 5 · Madhya Pradesh and the present"><span class="n">5.10</span>Madhya Pradesh: domicile without a border</h2>
+
+<div class="box mp"><span class="tag">Madhya Pradesh</span>
+<p><b>MP 1 · No border, no register.</b> Madhya Pradesh shares no international boundary, and the
+citizenship questions that dominate Assam do not arise here as questions of fact. There is no
+register of citizens in the state and no detection process. A question that asks which states have a
+border and which do not is easier than it looks: the seven states with a land border with Bangladesh
+or Pakistan carry the administrative load, and Madhya Pradesh is not one of them.</p>
+
+<p><b>MP 2 · Domicile is not citizenship.</b> The state government requires a domicile certificate
+for residence based concessions in state services and in professional admissions. The certificate
+proves that a person has resided in the state, and it creates no status under Part II. A candidate
+from outside the state who works in Bhopal holds every fundamental right of a citizen and does not
+hold a domicile certificate, and the two facts are consistent because they are about different
+things.</p>
+
+<p><b>MP 3 · The Fifth Schedule, not the Inner Line.</b> Madhya Pradesh has scheduled areas under the
+Fifth Schedule, and it has no Inner Line Permit and no Sixth Schedule district. The CAA's exclusions
+for tribal areas therefore do not apply here, and the state's tribal administration runs through
+Article 244 and the Fifth Schedule. A question that offers Madhya Pradesh as an example of a Sixth
+Schedule state is offering a wrong option.</p>
+
+<p><b>MP 4 · Where the state appears in the record.</b> The state's citizens are enumerated in the
+census, its electors are registered under Article 326, and its domicile certificates are issued by
+the tehsil. None of these is a citizenship function. The citizenship function in the state belongs
+to the Foreigners Division of the Ministry of Home Affairs and to the district administration when a
+question of foreign nationality arises in a court or a tribunal.</p>
+
+<p class="hi"><b>हिंदी में</b> · नागरिकता · एकल नागरिकता · अर्जन और समाप्ति · विदेशी नागरिकता का
+स्वेच्छा से अर्जन · अधिवास प्रमाण पत्र · राष्ट्रीय नागरिक पंजी</p>
+</div>
+
+<h2 id="s5-11" data-num="5.11" data-nav="Current affairs" data-group="Part 5 · Madhya Pradesh and the present"><span class="n">5.11</span>Current affairs: two windows</h2>
+
+<p><b>Window one, 2020 to 2024.</b> The Citizenship Amendment Act was passed in December 2019, and
+the four years that followed were the years of its rules. The Act could not operate without them,
+and the rules were notified on <b>11 March 2024</b>, days before the general election was announced.
+In the same window the OCI scheme was tightened, with a rule requiring cards to be reissued on
+change of passport or personal particulars, and the question of who is an illegal migrant moved from
+the editorial page to the court room.</p>
+
+<p><b>Window two, 2024 to today.</b> With the rules in force, applications under the amended section
+6 began to be received and decided, and the first certificates were reported within weeks of the
+notification.<sup>‡</sup> The constitutional challenge remains pending, and the state's
+administrative machinery, the district collector and the empowered committees, is where the statute
+now meets a person. For Madhya Pradesh the practical consequence is small and the constitutional one
+is large: a state with no border is administering a law about the border.</p>
+
+<p>The item to watch is the judgment. If the Supreme Court upholds the Act, the argument moves to
+whether a religious criterion can ever be a reasonable classification. If it strikes the Act down,
+the argument moves to whether Parliament can be told that a power granted without limits has limits.
+Either way the chapter's central sentence survives: the Constitution wrote one date, and Parliament
+has written everything since.</p>
+
+<h2 id="s5-12" data-num="5.12" data-nav="The card" data-group="Part 5 · Madhya Pradesh and the present"><span class="n">5.12</span>The card</h2>
+
+<div class="box card" data-card="s5-12"><span class="tag">The card · Citizenship</span>
+<p><b>The omission.</b> The Constitution does not define a citizen. Part II fixes who was a citizen
+on 26 January 1950 and gives Parliament the future in Article 11. Every later rule is statute.</p>
+<p><b>The articles.</b> 5, domicile plus birth or parentage or five years. 6, migration from Pakistan
+before 19 July 1948 automatic, after it by registration. 7, migration to Pakistan after 1 March 1947
+loses it. 8, persons of Indian origin abroad by registration. 9, foreign citizenship acquired
+voluntarily ends it. 10 and 11, continuance and power.</p>
+<p><b>The statute.</b> Five ways in: birth, descent, registration, naturalisation, incorporated
+territory. Three ways out: renunciation, termination, deprivation. Naturalisation needs twelve
+months plus eleven of fourteen years.</p>
+<p><b>The dates.</b> 1 July 1987 one parent a citizen; 3 December 2004 both parents, or one and the
+other not an illegal migrant; 31 December 2014 the CAA cut off; 24 March 1971 the Assam line.</p>
+<p><b>The two false statuses.</b> An OCI card is a long term visa, not citizenship. A domicile
+certificate is proof of residence, not citizenship. Neither gives the vote.</p>
+<p><b>For the paper.</b> One citizenship, no dual citizenship, Part II a settlement of one date, and
+every change since 1955 made under Article 11. Say that and the rest follows.</p>
+<p class="hi"><b>हिंदी में</b> · भाग दो · नागरिकता अधिनियम 1955 · प्रवासन तिथियाँ · विदेशी नागरिकता ·
+अनिवासी भारतीय नागरिक कार्ड · नागरिकता संशोधन अधिनियम</p>
+</div>
+</div></div></div>
+<nav class="booknav"><a href="05-preamble.html">← Ch. 4</a><span class="sep">·</span><a href="index.html">Contents</a><span class="sep">·</span><a href="07-union-and-territories.html">Ch. 6 →</a></nav>
+</body>
+</html>

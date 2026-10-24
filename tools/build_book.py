@@ -55,10 +55,10 @@ BOOK = [
      'Later amendments, the model answer, Madhya Pradesh and current affairs.'),
     ('05-preamble', '4', 'The Preamble', 'written',
      'What it does, where every phrase came from, the doctrine, the one amendment, and 2024.'),
-    ('06-citizenship', '5', 'Citizenship', 'planned',
-     'Part II, the Act of 1955, and the amendments to 2024.'),
-    ('07-union-and-territories', '6', 'The Union and its Territory', 'planned',
-     'Articles 1–4 and every reorganisation since 1953.'),
+    ('06-citizenship', '5', 'Citizenship', 'written',
+     'Part II, the five ways in, the three ways out, the OCI card and the CAA.'),
+    ('07-union-and-territories', '6', 'The Union and its Territory', 'written',
+     'Articles 1 to 4, cession and boundary, and every reorganisation since 1953.'),
 ]
 
 CSS = r"""

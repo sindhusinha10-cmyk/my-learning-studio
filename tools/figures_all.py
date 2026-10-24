@@ -217,26 +217,23 @@ def ch01_services():
 
 def ch01_money():
     svg, _ = F.ladder(
-        [(1861, 'A voice, no purse', 'members may be nominated to the council; the budget is '
-          'the executive\u2019s, and the official majority decides it', 'crimson'),
-         (1892, 'Discussion, not decision', 'the councils may discuss the budget and ask '
-          'questions, with no vote at the end of either', 'gold'),
-         (1909, 'Resolutions, still no vote', 'supplementary questions and budget resolutions '
-          'become possible; the official majority at the Centre is retained', 'amber'),
-         (1919, 'Provincial budgets separated', 'the province enacts its own budget and votes '
-          'demands; finance stays reserved, and the Governor can certify', 'indigo'),
-         (1935, 'The province owns its purse', 'provincial autonomy: the ministry answers to '
-          'the legislature for the whole provincial budget, subject to safeguards', 'green'),
-         (1950, 'The article of the purse', 'Articles 112\u2013117: no tax, no expenditure '
-          'without a vote of the House; the Rajya Sabha cannot amend a Money Bill', 'green')],
+        [(1861, 'A voice, no purse', 'nominated members; the budget is the executive\u2019s, and '
+          'the official majority decides', 'crimson'),
+         (1892, 'Discussion, no decision', 'the councils discuss the budget and ask questions, '
+          'with no vote at the end', 'gold'),
+         (1909, 'Resolutions, still no vote', 'budget resolutions become possible; the official '
+          'majority at the Centre remains', 'amber'),
+         (1919, 'Provincial budgets separated', 'the province votes its demands; finance is '
+          'reserved, and the Governor may certify', 'indigo'),
+         (1935, 'The province owns its purse', 'provincial autonomy: the ministry answers for the '
+          'whole budget, subject to safeguards', 'green'),
+         (1950, 'The article of the purse', 'Articles 112 to 117: no expenditure without a vote; '
+          'a Money Bill starts in the House', 'green')],
         'The power of the purse, 1861 to 1950',
         'Six rungs from a council that could only speak to a House that must vote before a '
-        'rupee is spent; each rung is a demand of the Congress conceded one Act late.',
-        note='The classical test of a legislature is not how many members it has but whether '
-             'the executive can spend without it. By that test 1861 and 1892 gave the councils '
-             'nothing, 1909 gave them a platform, 1919 gave the provinces a budget, and 1935 '
-             'gave them the purse. The 1950 text completes the move in Articles 112 to 117, '
-             'which is why a Money Bill can be introduced only in the Lok Sabha.')
+        'rupee is spent.',
+        note='A council that can talk is not a legislature: each rung is the point at which '
+             'talking became voting on money.')
     return ('The power of the purse: six rungs, 1861 to 1950', svg,
             'A council that can talk is not a legislature. The rungs mark the point at which '
             'talking became voting.')
@@ -272,29 +269,23 @@ def ch01_emergency():
 
 def ch01_mp():
     svg, _ = F.timeline(
-        [(1861, 'Central Provinces created, with Nagpur as its capital', 'green'),
-         (1903, 'Berar leased from the Nizam and united with the Central Provinces', 'amber'),
-         (1923, 'Flag Satyagraha at Jabalpur; the movement spreads to Nagpur', 'indigo'),
-         (1930, 'Jungle Satyagraha in Betul and Seoni against forest law', 'indigo'),
-         (1931, 'Charan Paduka firing, Chhatarpur, the province\u2019s own Jallianwala', 'crimson'),
-         (1936, 'Nagpur High Court established by Letters Patent', 'gold'),
-         (1937, 'Congress ministry takes office under provincial autonomy', 'green'),
+        [(1861, 'Central Provinces created, capital Nagpur', 'green'),
+         (1903, 'Berar leased from the Nizam and united with it', 'amber'),
+         (1923, 'Flag Satyagraha at Jabalpur', 'indigo'),
+         (1930, 'Jungle Satyagraha in Betul and Seoni', 'indigo'),
+         (1931, 'Charan Paduka firing, Chhatarpur', 'crimson'),
+         (1936, 'Nagpur High Court by Letters Patent', 'gold'),
+         (1937, 'Congress ministry under provincial autonomy', 'green'),
          (1950, 'The province is renamed Madhya Pradesh', 'gold'),
-         (1956, 'States Reorganisation: Bhopal the capital, Jabalpur the High Court', 'crimson')],
+         (1956, 'Bhopal the capital, Jabalpur the High Court', 'crimson')],
         'Madhya Pradesh before it was Madhya Pradesh, 1861 to 1956',
         'Nine dated beats from the creation of the Central Provinces in 1861 to the state of '
-        '1956, showing that the state\u2019s ancestry is both a British province and a group '
-        'of princely states.',
-        note='Two histories meet in this state. The Central Provinces were a British province '
-             'of the 1935 scheme, with a Governor, a ministry from 1937 and a High Court from '
-             '1936; Madhya Bharat, Vindhya Pradesh and Bhopal were princely India, which '
-             'joined by Instrument of Accession after paramountcy lapsed in 1947. The States '
-             'Reorganisation Act 1956 merged them under Article 3 and put the capital at '
-             'Bhopal. That is why the state\u2019s formation day is a constitutional event and '
-             'not merely an administrative one.')
+        '1956, showing that the ancestry is both a province and a group of princely states.',
+        note='Two histories meet here: a British province of the 1935 scheme, and princely '
+             'units that acceded in 1947 to 1949 and were merged by the Act of 1956.')
     return ('Madhya Pradesh: a British province and a group of princely states, 1861 to 1956', svg,
             'The state has two ancestries, and both are constitutional: a province of 1935 and '
-            'units that acceded in 1947\u201349.')
+            'units that acceded in 1947 to 1949.')
 
 
 FIGS = {
@@ -1623,3 +1614,326 @@ FIGS.update({'ch02-ladder': ch02_ladder, 'ch02-seats': ch02_seats,
              'ch02-partition': ch02_partition, 'ch02-committees': ch02_committees,
              'ch02-draft': ch02_draft, 'ch02-readings': ch02_readings,
              'ch02-signing': ch02_signing})
+
+
+# ---------------------------------------------------------------- chapter 06
+def ch06_part2():
+    svg, _ = F.stack([
+        ('Article 5', 'domicile in India on 26 January 1950, plus birth, parentage or five years residence', 'indigo'),
+        ('Article 6', 'migration from Pakistan: automatic before 19 July 1948, registration after it', 'amber'),
+        ('Article 7', 'migration to Pakistan after 1 March 1947: citizenship lost, permit restores it', 'crimson'),
+        ('Article 8', 'persons of Indian origin abroad: registration at a mission', 'gold'),
+        ('Article 9', 'foreign citizenship acquired voluntarily: Indian citizenship ends', 'green'),
+        ('Article 10 and 11', 'continuance, acquisition and termination handed to Parliament', 'indigo'),
+    ], 'Part II in six bands: who was a citizen on 26 January 1950, and who decides afterwards',
+        'Six stacked bands run through Articles 5 to 11, giving each article the test it applied in '
+        '1950 and marking where the Constitution stops and Parliament begins.',
+        note='The order is the Constitution order and it tells a story. Article 5 settles the general '
+             'case, articles 6 to 8 settle the three cases that Partition created, article 9 forbids '
+             'dual citizenship, and articles 10 and 11 hand the future to Parliament. Read the last '
+             'band first if you are revising: everything since 1955 is a statute made under it.')
+    return ('Part II, article by article', svg,
+            'Four articles for 1950 and two for the future. The Constitution defines nobody; it only '
+            'says who was one at the start.')
+
+
+def ch06_modes():
+    svg, _ = F.flow([
+        ('Birth, section 3', 'indigo'),
+        ('Descent, section 4', 'amber'),
+        ('Registration, section 5', 'green'),
+        ('Naturalisation, section 6', 'gold'),
+        ('Incorporated territory, section 7', 'crimson'),
+    ], 'Five ways in: the Citizenship Act, sections 3 to 7',
+        'Five boxes name the five statutory routes to citizenship, in the order of the sections, '
+        'from birth to the incorporation of new territory.',
+        note='The sections run in the same order as the list, which is how the Act is remembered. '
+             'The first two are automatic and depend on where and to whom a person is born. The next '
+             'two are applied for. The last is not a route at all for an individual: it is the door '
+             'through which a whole territory walks in.')
+    return ('Five doors into citizenship', svg,
+            'Two automatic, two on application, one for territory. The order of the sections is the '
+            'order of the boxes.')
+
+
+def ch06_dates():
+    svg, _ = F.timeline([
+        ('26 Jan 1950', 'Part II comes into force and fixes citizenship at commencement only', 'indigo'),
+        ('1955', 'The Citizenship Act supplies the permanent law that Article 11 had promised', 'amber'),
+        ('1987 and 2003', 'Birth-based citizenship is narrowed twice, towards parentage', 'green'),
+        ('2015', 'The PIO scheme is merged into the OCI card', 'gold'),
+        ('2019 and 2024', 'The CAA is passed, and its rules are notified five years later', 'crimson'),
+    ], 'Five moments that changed Indian citizenship after the text was written',
+        'A vertical spine runs from 1950 to 2024, giving each amendment or statute and the single '
+        'change it made to the law of citizenship.',
+        note='The pattern is the point. The Constitution has not been amended on citizenship since '
+             '1950. Every change in this figure was made by statute under Article 11, which is why a '
+             'question that asks what the Constitution says about citizenship has a short answer and '
+             'a long footnote.')
+    return ('The statute did all the work', svg,
+            'Part II frozen, the Act amended five times. The dates to carry are 1955, 1987, 2003, '
+            '2015 and 2019.')
+
+
+def ch06_loss():
+    svg, _ = F.tree(('Losing Indian citizenship', 'crimson'), [
+        ('Renunciation, section 8', ['by declaration of an adult'], 'amber'),
+        ('Termination, section 9', ['automatic on taking another citizenship'], 'crimson'),
+        ('Deprivation, section 10', ['by order, for fraud, disloyalty or long absence'], 'indigo'),
+    ], 'Three ways out, and only one of them is voluntary',
+        'A tree divides the loss of citizenship into renunciation, termination and deprivation, '
+        'with the trigger for each written beside it.',
+        note='The three are tested by asking who decides. In renunciation the citizen decides. In '
+             'termination the foreign naturalisation decides, and the Indian state merely records it. '
+             'In deprivation the government decides, and the grounds are listed in the section. '
+             'Article 9 of the Constitution is the root of the second.')
+    return ('Renounce, terminate, be deprived', svg,
+            'One act of the citizen, one act of another state, one order of the Government of India.')
+
+
+def ch06_single():
+    svg, _ = F.delta(
+        ('India: one status', [
+            ('Citizen of India, and of nothing smaller', 'indigo'),
+            ('One set of fundamental rights everywhere', 'green'),
+            ('Residence rules only where Article 16(3) allows', 'amber'),
+        ]),
+        ('The United States: two statuses', [
+            ('Citizen of the United States', 'gold'),
+            ('Citizen of a state as well', 'crimson'),
+            ('State bills of rights can add to the federal one', 'indigo'),
+        ]),
+        ('The choice made in 1950', '1950', 'indigo'),
+        'Single citizenship, and what it rules out',
+        'Two panels compare the Indian single citizenship with the American double citizenship, '
+        'separated by the year 1950 when the choice was made.',
+        note='The choice was political before it was legal. A country that had just been divided on '
+             'the question of who belonged could not afford states that defined belonging for '
+             'themselves. One citizenship, one franchise and one set of rights was the answer, and '
+             'Article 16(3) is the narrow exception that lets a state prefer its own residents in '
+             'public employment.')
+    return ('One citizenship, not two', svg,
+            'India chose one status for the whole Union. The United States kept two, and the '
+            'difference shows in residence rules.')
+
+
+def ch06_oci():
+    svg, _ = F.matrix('what the status allows', 'who holds it', {
+        (1, 1): ('A citizen may', ['vote and hold constitutional office', 'buy agricultural land',
+                                    'take any public employment'], 'green'),
+        (-1, 1): ('An OCI may', ['live and work indefinitely', 'buy residential property',
+                                  'study, with state quotas closed'], 'indigo'),
+        (1, -1): ('A citizen may not', ['hold foreign citizenship at the same time',
+                                         'claim a second nationality'], 'amber'),
+        (-1, -1): ('An OCI may not', ['vote or contest an election', 'hold constitutional office',
+                                       'buy agricultural land'], 'crimson'),
+    }, 'The OCI card against citizenship: four squares, one line',
+        'A four square matrix sets what a citizen may and may not do against what an Overseas '
+        'Citizen of India may and may not do, so that the limit of the card is visible.',
+        note='The card is a long term visa with a misleading name, and the matrix is the fastest way '
+             'to see why. It carries the right to live and work, and it withholds every right that '
+             'belongs to membership: the vote, office, agricultural land and the state quotas. The '
+             'Supreme Court has repeatedly declined to read the card as citizenship.')
+    return ('What the OCI card is, and is not', svg,
+            'Residence without the vote, work without office, property without land. The card is a '
+            'visa with a long name.')
+
+
+def ch06_caa():
+    svg, _ = F.flow([
+        ('Six communities from Afghanistan, Bangladesh and Pakistan', 'amber'),
+        ('Entry on or before 31 December 2014', 'indigo'),
+        ('Exempted class under the Passport or Foreigners Act', 'gold'),
+        ('Residence for naturalisation cut from eleven years to five', 'green'),
+    ], 'The CAA 2019 in four boxes, and the box it does not fill',
+        'Four boxes set out the class the Citizenship Amendment Act 2019 covers, the cut off date, '
+        'the exempted status required and the concession it gives, which is a shorter residence '
+        'requirement and not a grant of citizenship.',
+        note='The Act amends the proviso to section 6 of the Citizenship Act. It does not naturalise '
+             'anybody, it shortens the wait for a defined class, and it leaves every application to '
+             'be made and decided under the rules notified on 11 March 2024. An answer that says the '
+             'Act gave citizenship to six communities has answered a different question.')
+    return ('What the CAA changes, and what it leaves alone', svg,
+            'A shorter wait for a named class, not a grant. The application and the certificate are '
+            'still the ordinary route.')
+
+
+def ch06_settlement():
+    svg, _ = F.story([
+        ('August 1947', 'Partition creates two states and leaves millions on the wrong side of a line', 'crimson'),
+        ('26 January 1950', 'Part II fixes who is a citizen on the day, and only on that day', 'indigo'),
+        ('Article 11', 'Parliament is given the whole future of the subject', 'amber'),
+        ('1955', 'The Citizenship Act replaces the temporary settlement with a permanent law', 'green'),
+    ], 'From a divided country to a statute: how the citizenship settlement was built',
+        'Four numbered panels run from Partition to the Citizenship Act of 1955, showing that the '
+        'Constitution settled only the day of commencement and left the future to Parliament.',
+        note='This is the sequence that explains the chapter. The Assembly could not agree on a '
+             'definition of citizenship and did not need to: it had to decide who was a citizen on '
+             'the day the Constitution began, and it handed the rest to Parliament. Every later '
+             'argument, from the CAA to the NRC, is an argument about what Parliament may do with '
+             'that power.')
+    svg = svg.replace('<svg ', '<svg data-kind="plate" ', 1)
+    return ('The settlement of 1950, in four steps', svg,
+            'A date, a power and a statute. The Constitution wrote the first, Parliament wrote the '
+            'other two.')
+
+
+FIGS.update({'ch06-part2': ch06_part2, 'ch06-modes': ch06_modes,
+             'ch06-dates': ch06_dates, 'ch06-loss': ch06_loss,
+             'ch06-single': ch06_single, 'ch06-oci': ch06_oci,
+             'ch06-caa': ch06_caa, 'ch06-settlement': ch06_settlement})
+
+
+# ---------------------------------------------------------------- chapter 07
+def ch07_articles():
+    svg, _ = F.stack([
+        ('Article 1', 'names the Union, its States and its territory', 'indigo'),
+        ('Article 2', 'admits new States, and establishes States that did not exist', 'amber'),
+        ('Article 3', 'alters boundaries, splits, merges and renames', 'green'),
+        ('Article 4', 'says that a law under 2 or 3 is not an amendment of the Constitution', 'crimson'),
+    ], 'Four articles, one power: how the map is changed',
+        'Four stacked bands give Articles 1 to 4 in order, from the description of the Union to the '
+        'clause that keeps a change of the map outside Article 368.',
+        note='The fourth band is the one that decides most questions. Because Article 4 says that a '
+             'law under Article 2 or 3 is not an amendment for the purposes of Article 368, a state '
+             'can be created, split or renamed by an ordinary statute passed by a simple majority. '
+             'Telangana, Uttarakhand, Jharkhand and Chhattisgarh were all made that way.')
+    return ('Articles 1 to 4, and the clause that does the work', svg,
+            'Describe, admit, adjust, and exempt from amendment. The last verb is why the map moves '
+            'by ordinary law.')
+
+
+def ch07_procedure():
+    svg, _ = F.flow([
+        ('The President recommends the bill', 'gold'),
+        ('The state legislature is asked for its views', 'amber'),
+        ('Parliament passes it by simple majority', 'indigo'),
+        ('The President assents, and the map changes', 'green'),
+    ], 'The Article 3 procedure, and the box that is only consultative',
+        'Four boxes run from the President recommendation to assent, and the second box carries the '
+        'point that the state legislature is consulted and cannot refuse.',
+        decision_at=1,
+        note='The second box is drawn as a decision because that is how it is examined, and the '
+             'answer is always the same: the reference is mandatory, the view is not binding, and '
+             'Parliament may reject it. The proviso also lets the President fix the period within '
+             'which the state must reply, so a state that refuses to reply cannot stop the bill.')
+    return ('Recommendation, consultation, statute, assent', svg,
+            'The state is heard and not obeyed. That single fact is the whole criticism of '
+            'Article 3, and the reason the power has never been struck down.')
+
+
+def ch07_territory():
+    svg, _ = F.tree(('The territory of India', 'indigo'), [
+        ('The States', ['28 of them, with their own legislatures'], 'green'),
+        ('The Union Territories', ['8 of them, administered by the President'], 'amber'),
+        ('Acquired territory', ['any territory that may be acquired'], 'crimson'),
+    ], 'Article 1(3): three kinds of territory, and one of them is open ended',
+        'A tree divides the territory of India into the States, the Union Territories and any '
+        'territory that may be acquired, which is the clause that allowed Goa, Sikkim and '
+        'Puducherry to come in.',
+        note='"Territory of India" is wider than "Union of India". The Union of India is the States, '
+             'and the territory of India adds the union territories and any territory acquired. The '
+             'distinction is asked directly, and it also explains why a union territory is not a '
+             'State in the federal sense and has no representation in the Council of States.')
+    return ('What the territory of India contains', svg,
+            'States, union territories, and whatever may be acquired. The third branch is the one '
+            'that grew the country.')
+
+
+def ch07_delta():
+    svg, _ = F.delta(
+        ('1950: four classes of unit', [
+            ('Part A: 9 provinces', 'indigo'),
+            ('Part B: 8 princely states', 'amber'),
+            ('Part C: 10 chief commissioners provinces', 'gold'),
+            ('Part D: Andaman and Nicobar', 'green'),
+        ]),
+        ('2026: two classes', [
+            ('28 States, all equal', 'green'),
+            ('8 Union Territories', 'amber'),
+            ('No Part A, B, C or D', 'indigo'),
+            ('One citizenship throughout', 'crimson'),
+        ]),
+        ('The States Reorganisation Act, 1956', '1956', 'crimson'),
+        'From four classes of unit to two, and the statute that did it',
+        'Two panels compare the four classes of unit created in 1950 with the two classes that '
+        'exist after the reorganisation of 1956 and its successors.',
+        note='The 1950 map was a hierarchy. Part A units were provinces, Part B were princely states '
+             'with rulers, Part C were chief commissioners provinces, and Part D was a single '
+             'island territory. The 1956 Act abolished the classes and made states of one kind, '
+             'which is the change that made the Union of States real.')
+    return ('One kind of state, at last', svg,
+            'Four classes in 1950, two in 2026. The reorganisation did not just move lines; it '
+            'abolished a hierarchy.')
+
+
+def ch07_map():
+    svg, _ = F.matrix('where the territory is', 'how the change is made', {
+        (1, 1): ('Inside India, by statute', ['new states, split states, renamed states',
+                                              'Article 3 and Article 4'], 'green'),
+        (-1, 1): ('Outside India, by statute', ['a boundary settlement, not a cession',
+                                                 'Maganbhai Patel, 1969'], 'gold'),
+        (1, -1): ('Inside India, by amendment', ['no example: Article 4 excludes it',
+                                                  'the route not used'], 'amber'),
+        (-1, -1): ('Outside India, by amendment', ['cession of Indian territory',
+                                                    'Berubari, 1960, and the Ninth Amendment'], 'crimson'),
+    }, 'Redrawing the map: four routes, two of them real',
+        'A matrix sets internal and external changes against statute and amendment, placing new '
+        'states, boundary settlements and cession in the squares where the case law puts them.',
+        note='The top left square is the ordinary business of Indian politics. The bottom right is '
+             'the Berubari square: giving Indian territory to a foreign country needs an amendment, '
+             'which is why the Ninth Amendment Act was passed in 1960. The top right square is '
+             'Maganbhai Patel: settling where a boundary runs is not the same as giving up land.')
+    return ('Four ways to change the map', svg,
+            'New states by statute, cession by amendment, and a boundary settlement by executive '
+            'action. Only three of the four squares are ever used.')
+
+
+def ch07_reorg():
+    svg, _ = F.timeline([
+        ('1948 and 1949', 'The Dhar Commission and the JVP Committee both refuse to make language '
+                          'the sole basis of a state', 'amber'),
+        ('1953', 'Andhra is created after Potti Sriramulu dies on hunger strike, and the principle '
+                 'is conceded', 'gold'),
+        ('1956', 'The Fazl Ali Commission report is enacted as the States Reorganisation Act', 'indigo'),
+        ('1960 to 1987', 'Bombay is split, Punjab is divided, Himachal, Sikkim and Goa come in', 'green'),
+        ('2000 to 2019', 'Three states in 2000, Telangana in 2014, and two union territories in 2019',
+         'crimson'),
+    ], 'Seventy years of redrawing the map',
+        'A spine of five dates runs from the commissions of 1948 and 1949 to the reorganisation of '
+        '2019, naming the decision and the instrument at each stage.',
+        note='The sequence has a shape. The commissions of 1948 and 1949 said no to language, '
+             'Andhra in 1953 said yes in practice, and the commission of 1953 said yes in principle '
+             'while insisting on national unity. Every reorganisation since has been an argument '
+             'about which of the two, language or viability, would decide the line.')
+    return ('From no to language, to language as one factor', svg,
+            'Andhra broke the principle in 1953; the Act of 1956 accepted it with conditions, and '
+            'the map has been negotiated ever since.')
+
+
+def ch07_story():
+    svg, _ = F.story([
+        ('1947', 'The country inherits provinces, princely states and a plan for neither', 'crimson'),
+        ('1950', 'The Constitution creates four classes of unit and one citizenship', 'indigo'),
+        ('1953', 'Andhra is created, and the linguistic principle becomes unstoppable', 'amber'),
+        ('1956', 'Fourteen states and six union territories replace the four classes', 'green'),
+        ('2019', 'Jammu and Kashmir becomes two union territories, and the count settles at 28 and 8',
+         'gold'),
+    ], 'How the map was made, in five moves',
+        'Five numbered panels run from the inheritance of 1947 to the reorganisation of 2019, giving '
+        'the decision that changed the map at each stage.',
+        note='The story is not a story of planning. Each step answered the previous crisis: the '
+             'classes of 1950 answered the princely states, Andhra answered the language movement, '
+             'the Act of 1956 answered Andhra, and the union territories of 2019 answered a '
+             'political settlement in the north. A constitution that can redraw itself by statute '
+             'is a constitution that has decided to absorb its crises rather than to resist them.')
+    svg = svg.replace('<svg ', '<svg data-kind="plate" ', 1)
+    return ('Five moves that made the present map', svg,
+            'Inheritance, classification, concession, consolidation, and one more redrawing. The '
+            'map is a record of crises answered.')
+
+
+FIGS.update({'ch07-articles': ch07_articles, 'ch07-procedure': ch07_procedure,
+             'ch07-territory': ch07_territory, 'ch07-delta': ch07_delta,
+             'ch07-map': ch07_map, 'ch07-reorg': ch07_reorg,
+             'ch07-story': ch07_story})

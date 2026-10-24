@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Union and its Territory</title>
+<style>
+:root{
+  --ink:#14161b; --soft:#3f4551; --mute:#6d7480; --rule:#e0dbd0;
+  --paper:#fffdf9; --panel:#fbf8f1; --saffron:#b3491a; --indigo:#33397f;
+  --green:#14604a; --crimson:#9c1c2b; --gold:#7d6218;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{font-size:19px}
+body{margin:0;background:#efece4;color:var(--ink);font-family:var(--serif);
+     line-height:1.62;-webkit-font-smoothing:antialiased}
+.page{max-width:47rem;margin:0 auto;background:var(--paper);
+      padding:4.5rem 3.4rem 6rem;box-shadow:0 1px 24px rgba(0,0,0,.08)}
+a{color:var(--indigo);text-decoration:none;border-bottom:1px solid rgba(51,57,127,.3)}
+a:hover{border-bottom-color:var(--indigo)}
+
+/* ---------- running head and plates ---------- */
+.runhead{font-family:var(--sans);font-size:.66rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--mute);display:flex;justify-content:space-between;
+  border-bottom:1px solid var(--rule);padding-bottom:.5rem;margin-bottom:3rem}
+.chapopen{margin:0 0 3rem;border-bottom:3px double var(--rule);padding-bottom:2rem}
+.chapno{font-family:var(--sans);font-size:.72rem;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--saffron)}
+.chapopen h1{font-size:2.5rem;line-height:1.13;margin:.7rem 0 1rem;font-weight:600;
+  letter-spacing:-.01em}
+.dek{font-size:1.12rem;color:var(--soft);font-style:italic;margin:0 0 1.4rem;max-width:38rem}
+.settles{font-family:var(--sans);font-size:.86rem;line-height:1.55;color:var(--soft);
+  background:var(--panel);border-left:3px solid var(--gold);padding:.9rem 1.1rem}
+.settles b{color:var(--ink)}
+
+/* ---------- text ---------- */
+h2{font-size:1.36rem;margin:3.2rem 0 .9rem;font-weight:600;line-height:1.28;
+   letter-spacing:-.005em}
+h2 .n{font-family:var(--sans);font-size:.78rem;color:var(--saffron);
+  letter-spacing:.1em;display:block;margin-bottom:.35rem}
+h3{font-size:1.04rem;margin:2rem 0 .5rem;font-weight:600;font-family:var(--sans)}
+p{margin:0 0 1.05rem}
+p.lead{font-size:1.06rem;color:var(--soft)}
+p.lead::first-letter{float:left;font-size:3.1rem;line-height:.86;padding:.18rem .5rem 0 0;
+  color:var(--saffron);font-weight:600}
+em{font-style:italic}
+/* Hindi gloss line on a card: a sentence of terms, not a sentence of prose */
+p.hi{font-family:var(--sans);font-size:.82rem;color:var(--soft);
+  border-left:3px solid rgba(125,98,24,.45);padding:.1rem 0 .1rem .7rem;margin:.7rem 0 0}
+p.hi b{color:var(--ink);font-weight:600}
+.hi{font-family:var(--sans);font-size:.92em;color:var(--soft);
+    background:rgba(125,98,24,.10);padding:0 .18em;border-radius:2px}
+strong{font-weight:600}
+blockquote{margin:1.6rem 0;padding:.2rem 0 .2rem 1.3rem;border-left:3px solid var(--rule);
+  font-style:italic;color:var(--soft)}
+ul,ol{margin:0 0 1.1rem;padding-left:1.4rem}
+li{margin:.3rem 0}
+
+/* ---------- figures: one idea, one figure, one place ---------- */
+figure.fig{margin:2.3rem 0;padding:0;break-inside:avoid;page-break-inside:avoid}
+figure.fig svg{width:100%;height:auto;display:block;background:#fff;
+  border:1px solid var(--rule);border-radius:3px;padding:.6rem}
+figure.fig.scene img{width:100%;height:auto;display:block;border-radius:3px;
+  border:1px solid var(--rule)}
+figcaption{font-family:var(--sans);font-size:.78rem;line-height:1.5;color:var(--soft);
+  margin-top:.7rem;padding-left:.2rem;border-left:2px solid var(--saffron);
+  padding-left:.8rem}
+figcaption b{color:var(--ink);font-weight:600}
+figcaption .fignum{display:block;font-size:.66rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--mute);margin-bottom:.2rem}
+figcaption .what{display:block;margin-top:.35rem;color:var(--mute);font-size:.96em}
+
+/* ---------- boxes ---------- */
+.box{font-family:var(--sans);font-size:.87rem;line-height:1.55;margin:1.9rem 0;
+  padding:1.1rem 1.2rem;background:var(--panel);border:1px solid var(--rule);
+  border-top:3px solid var(--indigo);break-inside:avoid}
+.box .tag{display:block;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--indigo);margin-bottom:.45rem}
+.box.trap{border-top-color:var(--crimson)}.box.trap .tag{color:var(--crimson)}
+.box.mp{border-top-color:var(--green)}.box.mp .tag{color:var(--green)}
+.box.arg{border-top-color:var(--gold)}.box.arg .tag{color:var(--gold)}
+.box.def{border-top-color:var(--saffron)}.box.def .tag{color:var(--saffron)}
+.box.card{border-top-color:var(--indigo);background:var(--panel)}
+.box.card .tag{color:var(--indigo)}
+.box.card p{margin:.45rem 0}
+.box.card b{font-family:var(--sans);font-size:.72rem;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--mute)}
+
+.box p:last-child{margin-bottom:0}
+.box ul{margin-bottom:0}
+
+/* ---------- demands, cues, micro-stories ---------- */
+ol.demands{margin:1rem 0 1.2rem;padding-left:1.5rem}
+ol.demands li{margin:.35rem 0}
+.cue{display:block;font-family:var(--sans);font-size:.76rem;color:var(--mute);
+  border-left:2px dotted var(--rule-strong);padding:.25rem 0 .25rem .7rem;margin:.9rem 0}
+.cue::before{content:"▸ ";color:var(--saffron)}
+.box.story{border-top-color:var(--gold)}
+.box.story .tag{color:var(--gold)}
+
+/* ---------- tables ---------- */
+table{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:.8rem;
+  margin:1.8rem 0;break-inside:avoid}
+caption{caption-side:top;text-align:left;font-family:var(--sans);font-size:.72rem;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding-bottom:.5rem}
+th,td{text-align:left;vertical-align:top;padding:.5rem .6rem;border-bottom:1px solid var(--rule)}
+th{font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);
+   border-bottom:1.5px solid var(--soft)}
+tbody tr:nth-child(even){background:rgba(0,0,0,.017)}
+
+/* ---------- the input-processing-output frame ---------- */
+.stage{display:block;font-family:var(--sans);font-size:.64rem;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--mute);border-top:1px solid var(--rule);
+  padding-top:.55rem;margin:2.2rem 0 .9rem}
+.calc{font-family:var(--sans);font-size:.86em;color:var(--soft);
+  background:rgba(51,57,127,.07);padding:.05em .3em;border-radius:2px;
+  white-space:normal}
+table.pillar{font-size:.78rem}
+table.pillar th:nth-child(2){width:24%}
+table.pillar th:nth-child(3){width:14%}
+table.pillar td.ok,table.pillar td.ch{font-size:.68rem;letter-spacing:.06em;
+  text-transform:uppercase;font-weight:600;white-space:nowrap}
+table.pillar td.ok{color:var(--green)}
+table.pillar td.ch{color:var(--crimson)}
+/* comparison grid: six pillars x many Acts, horizontally scrollable */
+.gridwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;
+  border:1px solid var(--rule-strong,#d9d0bd);border-radius:10px}
+.gridwrap table.pillar{margin:0;min-width:920px;font-size:.73rem;border:0}
+.gridwrap table.pillar th{font-size:.62rem;padding:.45rem .5rem}
+.gridwrap table.pillar td{padding:.5rem .5rem;line-height:1.45}
+.gridwrap{position:relative;cursor:grab;scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
+.gridwrap.dragging{cursor:grabbing;user-select:none}
+.gridwrap::-webkit-scrollbar{height:10px}
+.gridwrap::-webkit-scrollbar-thumb{background:var(--rule);border-radius:10px}
+.gridwrap table.pillar th:first-child,.gridwrap table.pillar td:first-child{
+  position:sticky;left:0;z-index:2;background:var(--panel);box-shadow:1px 0 0 var(--rule)}
+.panhint{font-family:var(--sans);font-size:.7rem;line-height:1.5;color:var(--mute);
+  margin:-.6rem 0 1.8rem}
+.panhint::before{content:"\2194 ";font-weight:700}
+/* ---------- the exam hall ---------- */
+ol.drill{counter-reset:q;list-style:none;padding:0;margin:1.2rem 0}
+ol.drill>li{position:relative;padding:.75rem 0 .75rem 2.4rem;border-bottom:1px solid var(--rule);
+  font-size:.92rem;line-height:1.6}
+ol.drill>li::before{counter-increment:q;content:counter(q);position:absolute;left:0;top:.8rem;
+  font-family:var(--sans);font-size:.66rem;font-weight:700;color:var(--saffron);
+  background:var(--panel);border:1px solid var(--rule);border-radius:99px;
+  width:1.6rem;height:1.6rem;display:flex;align-items:center;justify-content:center}
+p.statusline{font-family:var(--sans);font-size:.78rem;line-height:1.55;color:var(--soft);background:var(--panel);border-left:3px solid var(--green);padding:.55rem .8rem;margin:-.2rem 0 1.6rem}
+ol.drill .mk{display:block;font-family:var(--sans);font-size:.72rem;color:var(--mute);
+  margin-top:.3rem}
+
+.gridwrap table.pillar td:first-child{min-width:120px}
+
+
+/* ---------- answer canvas ---------- */
+.answer{margin:2rem 0;border:1px solid var(--rule);background:#fff}
+.answer .q{font-family:var(--sans);font-size:.84rem;padding:.9rem 1.1rem;
+  border-bottom:1px solid var(--rule);background:var(--panel);color:var(--soft)}
+.answer .q b{color:var(--ink)}
+.answer .body{padding:1.1rem 1.2rem;font-size:.97rem}
+.answer .body p{line-height:1.7}
+.marks{font-family:var(--sans);font-size:.72rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--saffron)}
+
+/* ---------- contents page ---------- */
+.title-page{text-align:center;padding:5rem 3rem 4rem;max-width:42rem;margin:0 auto;
+  background:var(--paper);box-shadow:0 1px 24px rgba(0,0,0,.08)}
+.title-page .kicker{font-family:var(--sans);font-size:.7rem;letter-spacing:.3em;
+  text-transform:uppercase;color:var(--saffron)}
+.title-page h1{font-size:2.7rem;margin:1.2rem 0 .4rem;font-weight:600;line-height:1.15}
+.title-page .sub{font-style:italic;color:var(--soft);font-size:1.1rem;margin-bottom:2.4rem}
+.bookpage{display:grid;grid-template-columns:216px minmax(0,1fr);gap:30px;align-items:start}
+.booktoc{position:sticky;top:18px;align-self:start;max-height:82vh;overflow:auto;
+  font-size:.78rem;line-height:1.5;border-right:1px solid var(--rule);padding-right:14px}
+.booktoc h2{font-family:var(--sans);font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--mute);margin:0 0 .6rem}
+.booktoc .grp{margin:.9rem 0 .3rem;font-family:var(--sans);font-size:.58rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--mute);border-top:1px solid var(--rule);padding-top:.5rem}
+.booktoc a{display:block;color:var(--ink-soft);text-decoration:none;padding:.22rem 0}
+.booktoc a:hover{color:var(--ink);text-decoration:underline}
+.booktoc a b{font-family:var(--sans);font-size:.62rem;color:var(--mute);margin-right:.4rem}
+.bookbody{min-width:0}
+@media (max-width:920px){.bookpage{grid-template-columns:1fr}.booktoc{position:static;max-height:none;
+  border-right:0;padding-right:0;border-bottom:1px solid var(--rule);padding-bottom:12px}}
+.toc{text-align:left;margin-top:2.4rem;border-top:1px solid var(--rule);padding-top:1.6rem}
+.toc h2{font-family:var(--sans);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--mute);margin:0 0 1rem}
+.toc ol{list-style:none;padding:0;margin:0}
+.toc li{display:flex;gap:.8rem;align-items:baseline;padding:.55rem 0;
+  border-bottom:1px dotted var(--rule);font-size:.95rem}
+.toc li .num{font-family:var(--sans);font-size:.72rem;color:var(--mute);min-width:1.4rem}
+.toc li .t{flex:1}
+.toc li .state{font-family:var(--sans);font-size:.64rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--mute)}
+.toc li.ready .state{color:var(--green)}
+.toc li.pending .t{color:var(--mute)}
+.foot{font-family:var(--sans);font-size:.76rem;color:var(--mute);margin-top:3rem;
+  border-top:1px solid var(--rule);padding-top:1rem}
+
+/* ---------- screen-only furniture ---------- */
+.booknav{position:fixed;left:0;right:0;bottom:0;background:rgba(20,22,27,.94);
+  font-family:var(--sans);font-size:.76rem;padding:.55rem 1rem;display:flex;
+  gap:1.2rem;justify-content:center;color:#cfc9bd;z-index:9}
+.booknav a{color:#f0ece2;border:0}
+.booknav .sep{color:#6d7480}
+@media (max-width:720px){
+  html{font-size:17px}
+  .page{padding:2.4rem 1.2rem 5rem}
+  .chapopen h1{font-size:1.9rem}
+  .booknav{gap:.7rem;font-size:.68rem}
+}
+/* ---------- print: the actual book ---------- */
+@page{size:A4;margin:20mm 18mm 18mm}
+@media print{
+  html{font-size:11.2pt}
+  body{background:#fff}
+  .page{box-shadow:none;max-width:none;padding:0;margin:0;background:#fff}
+  .booknav{display:none}
+  a{color:var(--ink);border:0}
+  h2{break-after:avoid;page-break-after:avoid}
+  figure.fig,table,.box,.answer{break-inside:avoid;page-break-inside:avoid}
+  .chapopen{break-after:page;page-break-after:avoid}
+  .runhead{position:running(head);border:0}
+}
+</style>
+</head>
+<body>
+<div class="page"><div class="bookpage"><nav class="booktoc"><h2>On this page</h2><div class="grp">Part 1 · The text</div><a href="#s6-0"><b>6.0</b>Union of States</a><div class="grp">Part 1 · The text</div><a href="#s6-1"><b>6.1</b>Territory of India</a><div class="grp">Part 1 · The text</div><a href="#s6-2"><b>6.2</b>Articles 2 and 3</a><div class="grp">Part 2 · The doctrine</div><a href="#s6-3"><b>6.3</b>Cession, boundary, statute</a><div class="grp">Part 2 · The doctrine</div><a href="#s6-4"><b>6.4</b>The map, 1950 to 2019</a><div class="grp">Part 2 · The doctrine</div><a href="#s6-5"><b>6.5</b>The 2023 judgment</a><div class="grp">Part 3 · The examination</div><a href="#s6-6"><b>6.6</b>The exam lens</a><div class="grp">Part 4 · Madhya Pradesh and the present</div><a href="#s6-7"><b>6.7</b>Madhya Pradesh</a><div class="grp">Part 4 · Madhya Pradesh and the present</div><a href="#s6-8"><b>6.8</b>Current affairs</a><div class="grp">Part 4 · Madhya Pradesh and the present</div><a href="#s6-9"><b>6.9</b>The card</a></nav><div class="bookbody"><div class="runhead"><span>The Constitution and How It Was Made</span><span>Chapter 6</span></div><div class="chapopen" data-chapter="6">
+<span class="chapno">Chapter 6</span>
+<h1>A Union That Can<br>Redraw Itself</h1>
+<p class="dek">India is not a federation of states and it is not a unitary state. It is a Union of
+States, and the difference is written into Article 3, which lets Parliament carve a state in two by
+ordinary law. This chapter is about that power, the case law around it, and the seventy years of
+redrawing that it produced.</p>
+<div class="settles"><b>What this chapter settles.</b> Why the word Union was chosen and what it
+rules out; the three kinds of territory in Article 1(3); the difference between Article 2 and
+Article 3; the four provisos to Article 3 and the value of a state's opinion; why Article 4 keeps
+the whole business outside Article 368; the cession doctrine from Berubari to the judgment of 2023;
+and the map as it stands today, with Madhya Pradesh's own losses in it.</div>
+</div>
+
+<h2 id="s6-0" data-num="6.0" data-nav="Union of States" data-group="Part 1 · The text"><span class="n">6.0</span>Union of States, and why the word was chosen</h2>
+
+<p>Article 1 opens with a sentence that has been examined more than any other description of the
+Indian state. India, that is Bharat, shall be a <b>Union of States</b>. Not a federation, not a
+confederation, and not, in the American sense, a union formed by states that existed first. Ambedkar
+gave the Assembly two reasons for the phrase, and both are arguments about power rather than about
+grammar.</p>
+
+<p>The first is that the Indian Union was not the result of an agreement among the states. The
+American union was, or was presented as having been, and a union made by agreement carries an
+implied right to withdraw from it. A union that was made by the Constitution cannot be unmade by the
+units that the Constitution created, and no state may claim a right of secession. The second reason
+is that the states had no independent existence before the Constitution gave them one. They were
+created by the same instrument that created the Union, and their boundaries are therefore a matter
+for that instrument's own procedure, which is Article 3.</p>
+
+<p>Two consequences follow immediately, and they are the answers to two standard questions. The
+Union is <b>indestructible</b> and its units are not, which is exactly the reverse of the older
+federal formula. And the territory of the Union can be rearranged without the consent of the units,
+which is why India has created twenty nine states since 1950 without a single constitutional
+amendment to do it.</p>
+
+<h2 id="s6-1" data-num="6.1" data-nav="Territory of India" data-group="Part 1 · The text"><span class="n">6.1</span>Article 1(3): three kinds of territory</h2>
+
+<p>The same article tells you what the territory consists of, and the list is broader than most
+candidates remember. The territory of India comprises the <b>States</b>, the <b>Union Territories</b>,
+and <b>any territory that may be acquired</b>. The third limb is open ended by design. It is the
+clause under which Goa, Puducherry and Sikkim entered, and it does not require an amendment because
+the acquisition of territory is an act of the state, not a change in the Constitution.</p>
+
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 438" data-layout="tree" role="img" aria-label="A tree divides the territory of India into the States, the Union Territories and any territory that may be acquired, which is the clause that allowed Goa, Sikkim and Puducherry to come in."><defs><marker id="ar-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="438" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Article 1(3): three kinds of territory, and one of them is open ended</text><rect x="44.0" y="82.0" width="206.0" height="62.0" rx="8" fill="#ececf7" stroke="#3b3b98" stroke-width="1.4"/>
+<text x="58.0" y="107.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The territory of India</text>
+<line x1="250.0" y1="109.0" x2="284.0" y2="109.0" stroke="#3b3b98" stroke-width="1.5"/>
+<line x1="284.0" y1="109.0" x2="284.0" y2="256.0" stroke="#3b3b98" stroke-width="1.5"/>
+<line x1="284.0" y1="110.0" x2="310.0" y2="110.0" stroke="#14684f" stroke-width="1.4" marker-end="url(#ar-1)"/>
+<rect x="310.0" y="88.0" width="288.0" height="50.0" rx="7" fill="#e6f2ec" stroke="#14684f" stroke-width="1.1"/>
+<text x="324.0" y="112.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The States</text>
+<line x1="600.0" y1="112.0" x2="632.0" y2="132.0" stroke="#d9d0bd" stroke-width="1.1" marker-end="url(#ar-1)"/>
+<circle cx="636" cy="132" r="3" fill="#14684f"/>
+<text x="648.0" y="136.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">28 of them, with their own legislatures</text>
+<line x1="284.0" y1="182.0" x2="310.0" y2="182.0" stroke="#c2410c" stroke-width="1.4" marker-end="url(#ar-1)"/>
+<rect x="310.0" y="160.0" width="288.0" height="50.0" rx="7" fill="#fdf0e6" stroke="#c2410c" stroke-width="1.1"/>
+<text x="324.0" y="184.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The Union Territories</text>
+<line x1="600.0" y1="184.0" x2="632.0" y2="204.0" stroke="#d9d0bd" stroke-width="1.1" marker-end="url(#ar-1)"/>
+<circle cx="636" cy="204" r="3" fill="#c2410c"/>
+<text x="648.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">8 of them, administered by the President</text>
+<line x1="284.0" y1="254.0" x2="310.0" y2="254.0" stroke="#a51d2d" stroke-width="1.4" marker-end="url(#ar-1)"/>
+<rect x="310.0" y="232.0" width="288.0" height="50.0" rx="7" fill="#fbeaec" stroke="#a51d2d" stroke-width="1.1"/>
+<text x="324.0" y="256.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Acquired territory</text>
+<line x1="600.0" y1="256.0" x2="632.0" y2="276.0" stroke="#d9d0bd" stroke-width="1.1" marker-end="url(#ar-1)"/>
+<circle cx="636" cy="276" r="3" fill="#a51d2d"/>
+<text x="648.0" y="280.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">any territory that may be acquired</text>
+<rect x="28" y="318" width="924" height="84" rx="7" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1"/>
+<rect x="28" y="318" width="4" height="84" fill="#8a6d1f"/>
+<text x="46.0" y="338.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT THIS SHOWS</text>
+<text x="46.0" y="360.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">"Territory of India" is wider than "Union of India". The Union of India is the States, and the territory of India adds</text>
+<text x="46.0" y="378.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">the union territories and any territory acquired. The distinction is asked directly, and it also explains why a union</text>
+<text x="46.0" y="396.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">territory is not a State in the federal sense and has no representation in the Council of States.</text></svg><figcaption><span class="fignum">Figure 1.1</span><b>What the territory of India contains</b>. States, union territories, and whatever may be acquired. The third branch is the one that grew the country.</figcaption></figure>
+
+<p>A distinction that is asked directly: <b>Union of India</b> is narrower than <b>territory of
+India</b>. The Union of India is the states, and only the states, which is why a dispute between the
+Union and a state is a dispute between the Union and a member of the federation. The territory of
+India adds the union territories and any acquired territory, which are governed by the Union and are
+not members of the federation at all.</p>
+
+<h2 id="s6-2" data-num="6.2" data-nav="Articles 2 and 3" data-group="Part 1 · The text"><span class="n">6.2</span>Article 2, Article 3, and the clause that follows them</h2>
+
+<p><b>Article 2</b> allows Parliament to admit into the Union, or establish, new states. The two
+verbs cover two different events. Admission is for a state that already exists outside India, which
+is the route Sikkim took in 1975. Establishment is for a state that did not exist before, whether
+carved out of Indian territory or formed from a territory that has been acquired. <b>Article 3</b>
+then deals with states that are already inside: it allows Parliament to form a new state, to increase
+or diminish the area of a state, to alter its boundaries, and to change its name.</p>
+
+<p>The procedure in Article 3 is where the marks are. A bill for any of those purposes may be
+introduced in either House <b>only on the recommendation of the President</b>. Where the bill affects
+the area, boundary or name of a state, the President must refer it to the legislature of that state
+for its views, within a period that the President may specify. The views are <b>not binding</b>, and
+Parliament may pass the bill in the teeth of them.</p>
+
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 304" data-layout="flow" role="img" aria-label="Four boxes run from the President recommendation to assent, and the second box carries the point that the state legislature is consulted and cannot refuse."><defs><marker id="ar-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="304" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The Article 3 procedure, and the box that is only consultative</text><rect x="60.0" y="88.0" width="195.5" height="62.0" rx="8" fill="#f7f0dc" stroke="#8a6d1f" stroke-width="1.2"/>
+<text x="72.0" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The President recommends</text>
+<text x="72.0" y="130.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">the bill</text>
+<line x1="255.5" y1="119.0" x2="277.5" y2="119.0" stroke="#6b6558" stroke-width="1.5" marker-end="url(#ar-2)"/>
+<polygon points="379.25,84 423.25,118 379.25,152 335.25,118" fill="#fbeaec" stroke="#a51d2d" stroke-width="1.3"/>
+<text x="379.2" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#23211d" text-anchor="middle" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The state</text>
+<text x="379.2" y="128.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#23211d" text-anchor="middle" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">legislature</text>
+<text x="379.2" y="143.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#23211d" text-anchor="middle" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">is asked</text>
+<text x="379.2" y="158.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#23211d" text-anchor="middle" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">for its</text>
+<text x="379.2" y="173.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#23211d" text-anchor="middle" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">views</text>
+<line x1="477.0" y1="119.0" x2="499.0" y2="119.0" stroke="#6b6558" stroke-width="1.5" marker-end="url(#ar-2)"/>
+<rect x="503.0" y="88.0" width="195.5" height="62.0" rx="8" fill="#ececf7" stroke="#3b3b98" stroke-width="1.2"/>
+<text x="515.0" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Parliament passes it by</text>
+<text x="515.0" y="130.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">simple majority</text>
+<line x1="698.5" y1="119.0" x2="720.5" y2="119.0" stroke="#6b6558" stroke-width="1.5" marker-end="url(#ar-2)"/>
+<rect x="724.5" y="88.0" width="195.5" height="62.0" rx="8" fill="#e6f2ec" stroke="#14684f" stroke-width="1.2"/>
+<text x="736.5" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The President assents,</text>
+<text x="736.5" y="130.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">and the map changes</text>
+<rect x="28" y="184" width="924" height="84" rx="7" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1"/>
+<rect x="28" y="184" width="4" height="84" fill="#8a6d1f"/>
+<text x="46.0" y="204.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT THIS SHOWS</text>
+<text x="46.0" y="226.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The second box is drawn as a decision because that is how it is examined, and the answer is always the same: the</text>
+<text x="46.0" y="244.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">reference is mandatory, the view is not binding, and Parliament may reject it. The proviso also lets the President fix</text>
+<text x="46.0" y="262.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">the period within which the state must reply, so a state that refuses to reply cannot stop the bill.</text></svg><figcaption><span class="fignum">Figure 1.2</span><b>Recommendation, consultation, statute, assent</b>. The state is heard and not obeyed. That single fact is the whole criticism of Article 3, and the reason the power has never been struck down.</figcaption></figure>
+
+<p>That last point is the whole criticism of the article and the reason it has survived. A provision
+that required consent would have made the Union a treaty; a provision that required nothing would
+have made the states administrative districts. Article 3 requires a hearing and not an agreement,
+and the hearing is real in practice even when it is empty in law, because a government that ignores
+a state legislature pays for it politically.</p>
+
+<p><b>Article 4</b> supplies the sting. A law made under Article 2 or Article 3 is <b>not</b> an
+amendment of the Constitution for the purposes of Article 368, and it may amend the First Schedule
+and the Fourth Schedule without any amendment at all. A bill under Article 3 is therefore an
+ordinary bill: simple majority, no special majority, no ratification by the states. Every state
+created since 1950 has been created this way.</p>
+
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 430" data-layout="stack" role="img" aria-label="Four stacked bands give Articles 1 to 4 in order, from the description of the Union to the clause that keeps a change of the map outside Article 368."><defs><marker id="ar-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="430" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Four articles, one power: how the map is changed</text><rect x="44.0" y="88.0" width="260.0" height="44.0" rx="6" fill="#ececf7" stroke="#3b3b98" stroke-width="1.2"/>
+<text x="58.0" y="107.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#3b3b98" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Article 1</text>
+<text x="58.0" y="123.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">names the Union, its States and its territory</text>
+<rect x="44.0" y="144.0" width="322.0" height="44.0" rx="6" fill="#fdf0e6" stroke="#c2410c" stroke-width="1.2"/>
+<text x="58.0" y="163.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#c2410c" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Article 2</text>
+<text x="58.0" y="179.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">admits new States, and establishes States that did not exist</text>
+<line x1="205.0" y1="132.0" x2="205.0" y2="144.0" stroke="#d9d0bd" stroke-width="1.2" marker-end="url(#ar-3)"/>
+<rect x="44.0" y="200.0" width="384.0" height="44.0" rx="6" fill="#e6f2ec" stroke="#14684f" stroke-width="1.2"/>
+<text x="58.0" y="219.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#14684f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Article 3</text>
+<text x="58.0" y="235.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">alters boundaries, splits, merges and renames</text>
+<line x1="236.0" y1="188.0" x2="236.0" y2="200.0" stroke="#d9d0bd" stroke-width="1.2" marker-end="url(#ar-3)"/>
+<rect x="44.0" y="256.0" width="446.0" height="44.0" rx="6" fill="#fbeaec" stroke="#a51d2d" stroke-width="1.2"/>
+<text x="58.0" y="275.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#a51d2d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Article 4</text>
+<text x="58.0" y="291.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">says that a law under 2 or 3 is not an amendment of the Constitution</text>
+<line x1="267.0" y1="244.0" x2="267.0" y2="256.0" stroke="#d9d0bd" stroke-width="1.2" marker-end="url(#ar-3)"/>
+<rect x="28" y="310" width="924" height="84" rx="7" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1"/>
+<rect x="28" y="310" width="4" height="84" fill="#8a6d1f"/>
+<text x="46.0" y="330.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT THIS SHOWS</text>
+<text x="46.0" y="352.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The fourth band is the one that decides most questions. Because Article 4 says that a law under Article 2 or 3 is not</text>
+<text x="46.0" y="370.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">an amendment for the purposes of Article 368, a state can be created, split or renamed by an ordinary statute passed</text>
+<text x="46.0" y="388.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">by a simple majority. Telangana, Uttarakhand, Jharkhand and Chhattisgarh were all made that way.</text></svg><figcaption><span class="fignum">Figure 1.3</span><b>Articles 1 to 4, and the clause that does the work</b>. Describe, admit, adjust, and exempt from amendment. The last verb is why the map moves by ordinary law.</figcaption></figure>
+
+<p>Put the four articles together and the design is clear. Article 1 describes, Article 2 admits,
+Article 3 adjusts, and Article 4 removes the change from the amendment procedure. The Constitution
+has made its own map a matter of ordinary legislation, which is the most consequential choice in
+Part I and the one that a mains answer should lead with.</p>
+
+<h2 id="s6-3" data-num="6.3" data-nav="Cession, boundary, statute" data-group="Part 2 · The doctrine"><span class="n">6.3</span>Where Article 3 stops: cession and the boundary</h2>
+
+<p>If Article 3 covers every change of the map, a government could hand a district to a foreign
+country by simple majority. The Supreme Court answered that question in <b>In re Berubari Union</b>
+(1960), on the agreement with Pakistan over the Berubari enclave. The Court held that Article 3 is
+about the internal adjustment of Indian territory and does not authorise the <b>cession</b> of Indian
+territory to a foreign state. A cession requires a constitutional amendment, and the Ninth Amendment
+Act was passed in 1960 to do exactly that.</p>
+
+<p><b>Maganbhai Ishwarbhai Patel v Union of India</b> (1969) drew the line on the other side. A
+dispute about where a boundary runs, settled with a foreign state, is not a cession: it declares
+what the boundary always was rather than giving up what was India's. The settlement could therefore
+be made by the executive, and the case is the authority for the proposition that boundary
+interpretation and territory transfer are different acts with different procedures.</p>
+
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 546" data-layout="matrix" role="img" aria-label="A matrix sets internal and external changes against statute and amendment, placing new states, boundary settlements and cession in the squares where the case law puts them."><defs><marker id="ar-4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="546" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Redrawing the map: four routes, two of them real</text><rect x="96.0" y="66.0" width="780.0" height="300.0" rx="6" fill="white" stroke="#d9d0bd" stroke-width="1.2"/>
+<rect x="488.0" y="68.0" width="386.0" height="146.0" rx="0" fill="#e6f2ec" stroke="none" stroke-width="0"/>
+<text x="508.0" y="100.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13" fill="#14684f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Inside India, by statute</text>
+<text x="508.0" y="124.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">- new states, split states, renamed states</text>
+<text x="508.0" y="143.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">- Article 3 and Article 4</text>
+<rect x="98.0" y="68.0" width="386.0" height="146.0" rx="0" fill="#f7f0dc" stroke="none" stroke-width="0"/>
+<text x="118.0" y="100.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Outside India, by statute</text>
+<text x="118.0" y="124.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">- a boundary settlement, not a cession</text>
+<text x="118.0" y="143.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">- Maganbhai Patel, 1969</text>
+<rect x="488.0" y="218.0" width="386.0" height="146.0" rx="0" fill="#fdf0e6" stroke="none" stroke-width="0"/>
+<text x="508.0" y="250.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13" fill="#c2410c" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Inside India, by amendment</text>
+<text x="508.0" y="274.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">- no example: Article 4 excludes it</text>
+<text x="508.0" y="293.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">- the route not used</text>
+<rect x="98.0" y="218.0" width="386.0" height="146.0" rx="0" fill="#fbeaec" stroke="none" stroke-width="0"/>
+<text x="118.0" y="250.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13" fill="#a51d2d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Outside India, by amendment</text>
+<text x="118.0" y="274.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">- cession of Indian territory</text>
+<text x="118.0" y="293.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">- Berubari, 1960, and the Ninth Amendment</text>
+<line x1="486.0" y1="66.0" x2="486.0" y2="366.0" stroke="#d9d0bd" stroke-width="1.6"/>
+<line x1="96.0" y1="216.0" x2="876.0" y2="216.0" stroke="#d9d0bd" stroke-width="1.6"/>
+<line x1="96.0" y1="406.0" x2="900.0" y2="406.0" stroke="#6b6558" stroke-width="1.5" marker-end="url(#ar-4)"/>
+<line x1="56.0" y1="366.0" x2="56.0" y2="50.0" stroke="#6b6558" stroke-width="1.5" marker-end="url(#ar-4)"/>
+<text x="900.0" y="428.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#6b6558" text-anchor="end" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">where the territory is</text>
+<text x="44.0" y="384.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#6b6558" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">how the change is made</text>
+<rect x="28" y="426" width="924" height="84" rx="7" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1"/>
+<rect x="28" y="426" width="4" height="84" fill="#8a6d1f"/>
+<text x="46.0" y="446.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT THIS SHOWS</text>
+<text x="46.0" y="468.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The top left square is the ordinary business of Indian politics. The bottom right is the Berubari square: giving</text>
+<text x="46.0" y="486.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Indian territory to a foreign country needs an amendment, which is why the Ninth Amendment Act was passed in 1960. The</text>
+<text x="46.0" y="504.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">top right square is Maganbhai Patel: settling where a boundary runs is not the same as giving up land.</text></svg><figcaption><span class="fignum">Figure 1.4</span><b>Four ways to change the map</b>. New states by statute, cession by amendment, and a boundary settlement by executive action. Only three of the four squares are ever used.</figcaption></figure>
+
+<p>The distinction is easier to hold if you ask what is being changed. In a boundary settlement, the
+line moves and the sovereignty does not; in a cession, sovereignty moves. Everything else in this
+part of the law follows from that sentence, including the result in the case of 2023, where the
+reorganisation of Jammu and Kashmir was treated as an internal adjustment and not as a cession at
+all.</p>
+
+<h2 id="s6-4" data-num="6.4" data-nav="The map, 1950 to 2019" data-group="Part 2 · The doctrine"><span class="n">6.4</span>Seventy years of redrawing</h2>
+
+<p>The Constitution of 1950 inherited three kinds of unit and invented a fourth. Part A were the
+provinces, Part B the princely states, Part C the chief commissioners' provinces, and Part D the
+Andaman and Nicobar Islands. The hierarchy was deliberate: the units were not equal, and the
+differences tracked their origin rather than their size. The first serious demand was that the
+hierarchy be abolished and the units redrawn on language, and the argument ran for six years.</p>
+
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 424" data-layout="delta" role="img" aria-label="Two panels compare the four classes of unit created in 1950 with the two classes that exist after the reorganisation of 1956 and its successors."><defs><marker id="ar-5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="424" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">From four classes of unit to two, and the statute that did it</text><rect x="40.0" y="74.0" width="360.0" height="220.0" rx="8" fill="white" stroke="#8a6d1f" stroke-width="1.3"/>
+<text x="56.0" y="98.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1950: four classes of unit</text>
+<circle cx="62" cy="120" r="4" fill="#3b3b98"/>
+<text x="76.0" y="124.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Part A: 9 provinces</text>
+<circle cx="62" cy="160" r="4" fill="#c2410c"/>
+<text x="76.0" y="164.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Part B: 8 princely states</text>
+<circle cx="62" cy="200" r="4" fill="#8a6d1f"/>
+<text x="76.0" y="204.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Part C: 10 chief commissioners provinces</text>
+<circle cx="62" cy="240" r="4" fill="#14684f"/>
+<text x="76.0" y="244.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Part D: Andaman and Nicobar</text>
+<rect x="580.0" y="74.0" width="360.0" height="220.0" rx="8" fill="white" stroke="#14684f" stroke-width="1.3"/>
+<text x="596.0" y="98.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#14684f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">2026: two classes</text>
+<circle cx="602.0" cy="120" r="4" fill="#14684f"/>
+<text x="616.0" y="124.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">28 States, all equal</text>
+<circle cx="602.0" cy="160" r="4" fill="#c2410c"/>
+<text x="616.0" y="164.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">8 Union Territories</text>
+<circle cx="602.0" cy="200" r="4" fill="#3b3b98"/>
+<text x="616.0" y="204.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">No Part A, B, C or D</text>
+<circle cx="602.0" cy="240" r="4" fill="#a51d2d"/>
+<text x="616.0" y="244.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">One citizenship throughout</text>
+<text x="490.0" y="131.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#a51d2d" text-anchor="middle" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1956</text>
+<text x="490.0" y="113.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#a51d2d" text-anchor="middle" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The States</text>
+<text x="490.0" y="128.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#a51d2d" text-anchor="middle" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Reorganisation Act, 1956</text>
+<line x1="406.0" y1="161.0" x2="574.0" y2="161.0" stroke="#6b6558" stroke-width="1.6" marker-end="url(#ar-5)"/>
+<rect x="28" y="304" width="924" height="84" rx="7" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1"/>
+<rect x="28" y="304" width="4" height="84" fill="#8a6d1f"/>
+<text x="46.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT THIS SHOWS</text>
+<text x="46.0" y="346.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The 1950 map was a hierarchy. Part A units were provinces, Part B were princely states with rulers, Part C were chief</text>
+<text x="46.0" y="364.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">commissioners provinces, and Part D was a single island territory. The 1956 Act abolished the classes and made states</text>
+<text x="46.0" y="382.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">of one kind, which is the change that made the Union of States real.</text></svg><figcaption><span class="fignum">Figure 1.5</span><b>One kind of state, at last</b>. Four classes in 1950, two in 2026. The reorganisation did not just move lines; it abolished a hierarchy.</figcaption></figure>
+
+<p>The <b>Dhar Commission</b> of 1948 rejected language as the sole basis for a state. The <b>JVP
+Committee</b> of 1949, which is Nehru, Patel and Pattabhi Sitaramayya, rejected it as well, while
+conceding that a genuine case could be considered. Then came the event that settled the argument in
+practice. Potti Sriramulu began a hunger strike for a Telugu speaking state, died on 15 December
+1952, and the government conceded. <b>Andhra</b> was created on 1 October 1953, and the first
+linguistic state existed.</p>
+
+<p>The <b>Fazl Ali Commission</b>, appointed in 1953, was asked to make the principle safe. Its
+report accepted language as one factor and insisted that national unity, administrative and
+financial viability, and the welfare of the people came first. The <b>States Reorganisation Act
+1956</b> enacted the result: fourteen states and six union territories, the four classes abolished,
+and a map whose outlines are still recognisable today.</p>
+
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 476" data-layout="timeline" role="img" aria-label="A spine of five dates runs from the commissions of 1948 and 1949 to the reorganisation of 2019, naming the decision and the instrument at each stage."><defs><marker id="ar-6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="476" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Seventy years of redrawing the map</text><line x1="172.0" y1="68.0" x2="172.0" y2="330.0" stroke="#d9d0bd" stroke-width="1.6" marker-end="url(#ar-6)"/>
+<text x="58.0" y="92.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#c2410c" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1948 and 1949</text>
+<circle cx="172" cy="86" r="7" fill="#c2410c" stroke="#fbf7ef" stroke-width="2"/>
+<text x="198.0" y="92.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The Dhar Commission and the JVP Committee both refuse to make language</text>
+<text x="198.0" y="109.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">the sole basis of a state</text>
+<text x="58.0" y="150.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1953</text>
+<circle cx="172" cy="144" r="7" fill="#8a6d1f" stroke="#fbf7ef" stroke-width="2"/>
+<text x="198.0" y="150.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Andhra is created after Potti Sriramulu dies on hunger strike, and the</text>
+<text x="198.0" y="167.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">principle is conceded</text>
+<text x="58.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#3b3b98" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1956</text>
+<circle cx="172" cy="202" r="7" fill="#3b3b98" stroke="#fbf7ef" stroke-width="2"/>
+<text x="198.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The Fazl Ali Commission report is enacted as the States Reorganisation</text>
+<text x="198.0" y="225.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Act</text>
+<text x="58.0" y="266.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#14684f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1960 to 1987</text>
+<circle cx="172" cy="260" r="7" fill="#14684f" stroke="#fbf7ef" stroke-width="2"/>
+<text x="198.0" y="266.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Bombay is split, Punjab is divided, Himachal, Sikkim and Goa come in</text>
+<text x="58.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#a51d2d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">2000 to 2019</text>
+<circle cx="172" cy="318" r="7" fill="#a51d2d" stroke="#fbf7ef" stroke-width="2"/>
+<text x="198.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Three states in 2000, Telangana in 2014, and two union territories in</text>
+<text x="198.0" y="341.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">2019</text>
+<rect x="28" y="356" width="924" height="84" rx="7" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1"/>
+<rect x="28" y="356" width="4" height="84" fill="#8a6d1f"/>
+<text x="46.0" y="376.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT THIS SHOWS</text>
+<text x="46.0" y="398.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The sequence has a shape. The commissions of 1948 and 1949 said no to language, Andhra in 1953 said yes in practice,</text>
+<text x="46.0" y="416.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">and the commission of 1953 said yes in principle while insisting on national unity. Every reorganisation since has</text>
+<text x="46.0" y="434.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">been an argument about which of the two, language or viability, would decide the line.</text></svg><figcaption><span class="fignum">Figure 1.6</span><b>From no to language, to language as one factor</b>. Andhra broke the principle in 1953; the Act of 1956 accepted it with conditions, and the map has been negotiated ever since.</figcaption></figure>
+
+<p>What followed was a long tail of particular settlements rather than a second general
+reorganisation. Bombay was divided into Maharashtra and Gujarat in 1960. Punjab was divided in 1966,
+with Haryana and Chandigarh. Himachal Pradesh became a state in 1971, and the north east followed in
+1972 with Manipur, Tripura and Meghalaya. Sikkim was an associate state in 1972 and a full state in
+1975 by the Thirty sixth Amendment. Goa, Mizoram and Arunachal Pradesh became states in 1987. The
+year 2000 produced three states at once, Chhattisgarh, Uttarakhand and Jharkhand, and 2014 produced
+Telangana. In 2019 Jammu and Kashmir was reorganised into two union territories, and in 2020 Dadra
+and Nagar Haveli was merged with Daman and Diu.</p>
+
+<figure class="fig"><svg data-kind="plate" data-story="1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 532" data-layout="story" role="img" aria-label="Five numbered panels run from the inheritance of 1947 to the reorganisation of 2019, giving the decision that changed the map at each stage."><defs><marker id="ar-7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="532" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">How the map was made, in five moves</text><g style="--step:0">
+<text x="28.0" y="62.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6b6558" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">STEP BY STEP</text>
+</g>
+<g style="--step:1">
+<rect x="60.0" y="88.0" width="201.5" height="112.0" rx="9" fill="#fbeaec" stroke="#a51d2d" stroke-width="1.3"/>
+<circle cx="82.0" cy="110.0" r="11" fill="#a51d2d"/>
+<text x="82.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="white" text-anchor="middle" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1</text>
+<text x="106.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1947</text>
+<text x="78.0" y="144.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The country inherits</text>
+<text x="78.0" y="159.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">provinces, princely states</text>
+<text x="78.0" y="174.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">and a plan for neither</text>
+</g>
+<line x1="263.5" y1="144.0" x2="275.5" y2="144.0" stroke="#6b6558" stroke-width="1.3" marker-end="url(#ar-7)"/>
+<g style="--step:2">
+<rect x="279.5" y="88.0" width="201.5" height="112.0" rx="9" fill="#ececf7" stroke="#3b3b98" stroke-width="1.3"/>
+<circle cx="301.5" cy="110.0" r="11" fill="#3b3b98"/>
+<text x="301.5" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="white" text-anchor="middle" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">2</text>
+<text x="325.5" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1950</text>
+<text x="297.5" y="144.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The Constitution creates</text>
+<text x="297.5" y="159.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">four classes of unit and</text>
+<text x="297.5" y="174.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">one citizenship</text>
+</g>
+<line x1="483.0" y1="144.0" x2="495.0" y2="144.0" stroke="#6b6558" stroke-width="1.3" marker-end="url(#ar-7)"/>
+<g style="--step:3">
+<rect x="499.0" y="88.0" width="201.5" height="112.0" rx="9" fill="#fdf0e6" stroke="#c2410c" stroke-width="1.3"/>
+<circle cx="521.0" cy="110.0" r="11" fill="#c2410c"/>
+<text x="521.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="white" text-anchor="middle" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">3</text>
+<text x="545.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1953</text>
+<text x="517.0" y="144.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Andhra is created, and the</text>
+<text x="517.0" y="159.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">linguistic principle</text>
+<text x="517.0" y="174.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">becomes unstoppable</text>
+</g>
+<line x1="702.5" y1="144.0" x2="714.5" y2="144.0" stroke="#6b6558" stroke-width="1.3" marker-end="url(#ar-7)"/>
+<g style="--step:4">
+<rect x="718.5" y="88.0" width="201.5" height="112.0" rx="9" fill="#e6f2ec" stroke="#14684f" stroke-width="1.3"/>
+<circle cx="740.5" cy="110.0" r="11" fill="#14684f"/>
+<text x="740.5" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="white" text-anchor="middle" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">4</text>
+<text x="764.5" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1956</text>
+<text x="736.5" y="144.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Fourteen states and six</text>
+<text x="736.5" y="159.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">union territories replace</text>
+<text x="736.5" y="174.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">the four classes</text>
+</g>
+<g style="--step:5">
+<rect x="60.0" y="240.0" width="201.5" height="112.0" rx="9" fill="#f7f0dc" stroke="#8a6d1f" stroke-width="1.3"/>
+<circle cx="82.0" cy="262.0" r="11" fill="#8a6d1f"/>
+<text x="82.0" y="267.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="white" text-anchor="middle" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">5</text>
+<text x="106.0" y="267.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">2019</text>
+<text x="78.0" y="296.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Jammu and Kashmir becomes</text>
+<text x="78.0" y="311.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">two union territories, and</text>
+<text x="78.0" y="326.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">the count settles at 28</text>
+<text x="78.0" y="342.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">and 8</text>
+</g>
+<rect x="28" y="394" width="924" height="102" rx="7" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1"/>
+<rect x="28" y="394" width="4" height="102" fill="#8a6d1f"/>
+<text x="46.0" y="414.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT THIS SHOWS</text>
+<text x="46.0" y="436.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The story is not a story of planning. Each step answered the previous crisis: the classes of 1950 answered the</text>
+<text x="46.0" y="454.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">princely states, Andhra answered the language movement, the Act of 1956 answered Andhra, and the union territories of</text>
+<text x="46.0" y="472.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">2019 answered a political settlement in the north. A constitution that can redraw itself by statute is a constitution</text>
+<text x="46.0" y="490.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">that has decided to absorb its crises rather than to resist them.</text></svg><figcaption><span class="fignum">Figure 1.7</span><b>Five moves that made the present map</b>. Inheritance, classification, concession, consolidation, and one more redrawing. The map is a record of crises answered.</figcaption></figure>
+
+<p>The count today is <b>28 states and 8 union territories</b>, and the number has been stable since
+2020. The lesson of the sequence is not that language won. Language won in 1953 and was then
+disciplined in 1956, and every later state has been justified by administration, development or
+security rather than by language alone. Chhattisgarh, Uttarakhand, Jharkhand and Telangana were all
+argued on the ground that a region had been neglected, which is a different argument from the one
+that created Andhra.</p>
+
+<h2 id="s6-5" data-num="6.5" data-nav="The 2023 judgment" data-group="Part 2 · The doctrine"><span class="n">6.5</span>The judgment of 2023, and what it settled</h2>
+
+<p>The reorganisation of Jammu and Kashmir in 2019 was challenged on several grounds, and one of them
+was Article 3. The argument was that a state cannot be converted into a union territory without its
+consent and without an amendment. The Supreme Court, in <i>In re Article 370</i>, delivered on
+<b>11 December 2023</b>, upheld the reorganisation and held that the proviso to Article 3 does not
+require consent. The state legislature's views are views. The Court also held that Article 370 was a
+temporary provision, and it directed that elections be held and that statehood be restored.</p>
+
+<p>Read together with Berubari, the judgment completes the doctrine. Article 3 is wide enough to
+downgrade a state to a union territory, because a union territory is still part of the territory of
+India and the change is internal. What Article 3 cannot do is give Indian territory away. The line
+is not between more and less autonomy; it is between inside and outside.</p>
+
+<h2 id="s6-6" data-num="6.6" data-nav="The exam lens" data-group="Part 3 · The examination"><span class="n">6.6</span>The exam lens: five traps and one sentence</h2>
+
+<p>The traps in this chapter are stable and they are all about consent. The first: India is not a
+federation of states, it is a Union of States, and the states have no right of secession. The
+second: a state's consent is not needed to divide it, only its views, and the views may be rejected.
+The third: creating a state does not need a constitutional amendment, because Article 4 says so. The
+fourth: the President's recommendation is needed to introduce the bill, and that is a real
+condition, not a formality. The fifth: ceding territory to a foreign country needs an amendment,
+while settling where a boundary runs does not.</p>
+
+<p>The mains answer needs one more layer, and it is the argument about whether Article 3 is
+compatible with federalism. The honest answer is that it is compatible with the Indian version of
+federalism and not with the classical one. A federation in which the units can be abolished by the
+federal legislature is not a federation of sovereign units; it is a union with a very large measure
+of devolution. The counter argument is that Article 3 has never been used without a political
+process, that no state has been abolished against the wishes of its people, and that a rigid
+procedure would have frozen a map drawn in 1950 for a country that was still being assembled.</p>
+
+<p>One sentence is worth carrying into the paper. Article 3 is the Constitution's frankest admission
+that the Indian Union is indestructible but its internal map is not.</p>
+
+<h2 id="s6-7" data-num="6.7" data-nav="Madhya Pradesh" data-group="Part 4 · Madhya Pradesh and the present"><span class="n">6.7</span>Madhya Pradesh: a state made by Article 3, and reduced by it</h2>
+
+<div class="box mp"><span class="tag">Madhya Pradesh</span>
+<p><b>MP 1 · The state was made in 1956.</b> Madhya Pradesh as it exists was constituted by the
+States Reorganisation Act 1956 with effect from <b>1 November 1956</b>, from the merger of Madhya
+Bharat, Vindhya Pradesh, Bhopal and the Mahakoshal region of the former Central Provinces and Berar,
+with the Sironj sub division transferred from Rajasthan. The state is therefore a child of the Act
+that this chapter is about, and its creation needed no amendment.</p>
+
+<p><b>MP 2 · The state was reduced in 2000.</b> The Madhya Pradesh Reorganisation Act 2000 created
+Chhattisgarh with effect from <b>1 November 2000</b>, taking sixteen districts and a large part of
+the state's mineral wealth. The bill was passed by simple majority under Article 3, on the
+recommendation of the President, after the views of the Madhya Pradesh legislature were sought. The
+state's area and its assembly seats fell with it.</p>
+
+<p><b>MP 3 · The state's opinion was heard and not obeyed.</b> The Madhya Pradesh legislature
+opposed the creation of Chhattisgarh, and the opposition did not stop the bill, which is the clearest
+local illustration of the national rule. A candidate writing on Article 3 can use the state's own
+history as the example, and the example is stronger than a textbook illustration because the dates
+are local.</p>
+
+<p><b>MP 4 · What did not change.</b> The state's boundaries with its neighbours have been stable
+since 2000, and its name has not been altered since 1956. The capital remained Bhopal, the seat of
+the state that had been a chief commissioner's province in 1950, which is a small irony of the
+reorganisation: the capital of the new state was a city that had never belonged to the province it
+was named after.</p>
+
+<p class="hi"><b>हिंदी में</b> · राज्यों का संघ · राज्य पुनर्गठन अधिनियम · क्षेत्र का समर्पण ·
+सीमा विवाद · अनुच्छेद 3 · केन्द्र शासित प्रदेश</p>
+</div>
+
+<h2 id="s6-8" data-num="6.8" data-nav="Current affairs" data-group="Part 4 · Madhya Pradesh and the present"><span class="n">6.8</span>Current affairs: two windows</h2>
+
+<p><b>Window one, 2020 to 2024.</b> The reorganisation of 2019 settled into administration, and the
+two union territories of Jammu and Kashmir and Ladakh found their feet. The judgment of <b>11
+December 2023</b> upheld the reorganisation and directed elections, and the union territory of
+Ladakh renewed its demand for a Sixth Schedule and for statehood, on the ground that a union
+territory without a legislature gives its people no forum of their own. The merger of Dadra and Nagar
+Haveli with Daman and Diu in 2020 reduced the number of union territories to eight without any
+change in the number of states.</p>
+
+<p><b>Window two, 2024 to today.</b> The assembly election in Jammu and Kashmir was held in
+September and October 2024 and a government was formed, which put the question of statehood back on
+the table: the judgment had said that statehood would be restored, and the restoration has not yet
+happened.<sup>‡</sup> For Madhya Pradesh the live item is different and older. The state's boundary
+with Chhattisgarh is settled, but the division of assets and liabilities that the Act of 2000
+required has been a recurring subject in the state's budget debates, which is what a reorganisation
+looks like twenty five years after the map stops moving.</p>
+
+<p>The question to watch is not another new state. It is whether a union territory can be kept
+without a legislature indefinitely, now that the Court has said that statehood was promised. The
+answer will be given in the same article that this chapter has been about, and it will be given by
+Parliament.</p>
+
+<h2 id="s6-9" data-num="6.9" data-nav="The card" data-group="Part 4 · Madhya Pradesh and the present"><span class="n">6.9</span>The card</h2>
+
+<div class="box card" data-card="s6-9"><span class="tag">The card · The Union and its territory</span>
+<p><b>The phrase.</b> Union of States, chosen because the Union was not made by agreement and the
+states have no independent existence. No secession.</p>
+<p><b>The articles.</b> 1 describes the Union and the territory, which is states, union territories
+and acquired territory. 2 admits and establishes. 3 forms, splits, merges, alters boundaries and
+renames. 4 keeps laws under 2 and 3 outside Article 368.</p>
+<p><b>The procedure.</b> President's recommendation, reference to the state legislature for views
+within a period, views not binding, simple majority in Parliament.</p>
+<p><b>The doctrine.</b> Berubari 1960: cession needs an amendment. Maganbhai Patel 1969: a boundary
+settlement does not. In re Article 370, 2023: Article 3 does not require consent, and a state may be
+made a union territory.</p>
+<p><b>The map.</b> 28 states and 8 union territories. 1956 for the general reorganisation, 1960
+Bombay, 1966 Punjab, 1971 Himachal, 1972 the north east, 1975 Sikkim, 1987 Goa and the north east,
+2000 three states, 2014 Telangana, 2019 Jammu and Kashmir, 2020 the merger of two territories.</p>
+<p><b>For the paper.</b> Indestructible Union, flexible map. Consent is never required and the
+hearing is always required. Cession needs an amendment; a boundary does not.</p>
+<p class="hi"><b>हिंदी में</b> · अनुच्छेद 1 · अनुच्छेद 3 · अनुच्छेद 4 · राज्य पुनर्गठन आयोग ·
+भाषायी राज्य · क्षेत्र समर्पण · संसद का साधारण बहुमत</p>
+</div>
+</div></div></div>
+<nav class="booknav"><a href="06-citizenship.html">← Ch. 5</a><span class="sep">·</span><a href="index.html">Contents</a></nav>
+</body>
+</html>

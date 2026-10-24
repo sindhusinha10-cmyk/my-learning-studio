@@ -346,6 +346,8 @@ def build(check=False):
         # the same text in the site's shell, so the two can never drift apart.
         BOOK_SRC = {'historical-background': '01a-historical-background.html',
                     'making-of-constitution': '02-making-of-constitution.html',
+                    'citizenship': '06-citizenship.html',
+                    'union-and-territories': '07-union-and-territories.html',
                     'crown-rule': '01b-crown-rule.html',
                     'the-assembly': '03a-the-assembly.html',
                     'the-charges': '03b-the-charges.html',
