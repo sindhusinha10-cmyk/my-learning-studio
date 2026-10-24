@@ -204,6 +204,9 @@ came back wrong in a way that had already been printed in chapter 3B.
 | `05-preamble.html` | 4.7 | Hindi text: both signed originals on 24 January 1950, legal authority only from 1987; 58th Amendment assent 9 December 1987 |
 | `05-preamble.html` | 4.9 | Constitution Day described as the anniversary celebrations, not the anniversary year |
 | all three war chapters | wherever the division is reported | "68 to 41" rewritten as "41 ayes to 68 noes" |
+| `03b-the-charges.html` | 3B.7 | Table caption and count changed from ten to eleven amendments; the due process row now names Karimuddin and Bhargava |
+| `03b-the-charges.html` | figures | Two figures added (the year of the defeats, and the six movers); the bars figure corrected: the six ayes belong to the proposed Article 301B, not to Devanagari numerals |
+| `05-preamble.html` | 4.11 | The open questions replaced by what is checked: 10.154.579 for the motion, the Press Information Bureau factsheet for the signing and the figure of 284 |
 
 ---
 
