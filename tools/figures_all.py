@@ -411,13 +411,32 @@ def esc(t):
     return (t.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;'))
 
 
+# Which numbered item of a chapter's visual plan each drawing answers. The plan
+# table in polity/work/NN/05-visuals.md is the promise; this map is the receipt.
+# A key may answer more than one item when one drawing carries both claims.
+PLAN = {
+    'ch01-story-survival': ['01-S1'],
+    'ch01-machine': ['01-D1'],
+    'ch01-tl-part1': ['01-D1b', '01-D1c'],
+    'ch01-tl-part2': ['01-D2c'],
+    'ch01-tl-part3': ['01-D3c'],
+    'ch01-tl-part4': ['01-D4c'],
+    'ch01-tl-1935': ['01-D3'],
+    'ch01-tl-1947': ['01-D4'],
+    'ch01-simon': ['01-D2', '01-D2b'],
+    'ch01-holdpower': ['01-D4b'],
+}
+
+
 def figure_html(name, number=''):
     fn = FIGS.get(name)
     if not fn:
         return f'<!-- missing figure {name} -->'
     title, svg, caption = fn()
     num = f'<span class="fignum">{number}</span>' if number else ''
-    return ('<figure class="fig">' + svg +
+    plan = ' '.join(PLAN.get(name, []))
+    attr = f' data-plan="{plan}"' if plan else ''
+    return (f'<figure class="fig"{attr}>' + svg +
             f'<figcaption>{num}<b>{title}</b>. {caption}</figcaption></figure>')
 
 

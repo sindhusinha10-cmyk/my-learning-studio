@@ -7,6 +7,8 @@ course intends to draw. This script answers three questions, in this order:
   1. planned, not built   a key in the register that figures_all.py cannot draw
   2. built, not used      a key that is registered but never placed in a page
   3. thin chapters        a written chapter with fewer figures than its contract
+  4. plan items unplaced  a row of a chapter's 05-visuals.md that no drawing in
+                          a built page answers, through data-plan on the figure
 
 The second check is the one that matters most. A figure that is built and then
 not used is invisible work, and it happened four times in the last audit.
@@ -57,6 +59,33 @@ def figure_counts():
     return counts
 
 
+def plan_rows():
+    """Every numbered item of every chapter's visual plan, with its kind."""
+    out = {}
+    for p in glob.glob(os.path.join(POL, 'work', '*', '05-visuals.md')):
+        ch = os.path.basename(os.path.dirname(p))
+        rows = []
+        for line in open(p, encoding='utf-8', errors='ignore'):
+            m = re.match(r'\|\s*(\d\w{0,2}-[SDMI]\w*)\s*\|\s*([^|]+?)\s*\|', line)
+            if m:
+                rows.append((m.group(1), m.group(2)))
+        if rows:
+            out[ch] = rows
+    return out
+
+
+def answered():
+    """Plan ids answered by a built page, and the chapters that use the map."""
+    seen, annotated = set(), set()
+    for p in glob.glob(os.path.join(POL, '*.html')):
+        s = open(p, encoding='utf-8', errors='ignore').read()
+        for attr in re.findall(r'data-plan="([^"]+)"', s):
+            annotated.add(os.path.basename(p)[:2])
+            seen.update(attr.split())
+        seen.update(m.lower() for m in re.findall(r'id="(\d\d-[a-z]\d+)"', s))
+    return seen, annotated
+
+
 def main(argv):
     reg = load_register()
     built, used = built_keys(), used_keys()
@@ -91,8 +120,27 @@ def main(argv):
         print(f'\nBUILT, NOT USED ({len(unused)})')
         for num, key, kind in unused:
             print(f'  ch{num:<4}{key:<22}{kind}')
-    bad = len(missing) + len(unused)
-    print(f'\n{len(missing)} unbuilt, {len(unused)} unplaced')
+    # 4. the visual plans. A chapter that annotates its drawings is checked row by
+    # row; a chapter from before the map existed is reported as unannotated, which
+    # is a fact about the archive, not a fault of the build.
+    said, notes, archive = answered(), [], []
+    for ch, rows in sorted(plan_rows().items()):
+        if ch not in said[1]:
+            archive.append((ch, len(rows)))
+            continue
+        for pid, kind in rows:
+            if pid.lower() not in said[0] and pid not in said[0]:
+                notes.append((ch, pid, kind))
+    if notes:
+        print(f'\nPLAN ITEMS WITHOUT A DRAWING ({len(notes)})')
+        for ch, pid, kind in notes:
+            print(f'  ch{ch:<4}{str(pid):<12}{kind}')
+    if archive:
+        print(f'\nPLANS NOT YET ANNOTATED ({len(archive)}): '
+              + ', '.join(f'{ch} ({n} rows)' for ch, n in archive))
+
+    bad = len(missing) + len(unused) + len(notes)
+    print(f'\n{len(missing)} unbuilt, {len(unused)} unplaced, {len(notes)} plan rows open')
     if '--strict' in argv and bad:
         return 1
     return 0
