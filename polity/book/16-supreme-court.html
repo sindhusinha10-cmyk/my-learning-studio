@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Supreme Court</title>
+<style>
+:root{
+  --ink:#14161b; --soft:#3f4551; --mute:#6d7480; --rule:#e0dbd0;
+  --paper:#fffdf9; --panel:#fbf8f1; --saffron:#b3491a; --indigo:#33397f;
+  --green:#14604a; --crimson:#9c1c2b; --gold:#7d6218;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{font-size:19px}
+body{margin:0;background:#efece4;color:var(--ink);font-family:var(--serif);
+     line-height:1.62;-webkit-font-smoothing:antialiased}
+.page{max-width:47rem;margin:0 auto;background:var(--paper);
+      padding:4.5rem 3.4rem 6rem;box-shadow:0 1px 24px rgba(0,0,0,.08)}
+a{color:var(--indigo);text-decoration:none;border-bottom:1px solid rgba(51,57,127,.3)}
+a:hover{border-bottom-color:var(--indigo)}
+
+/* ---------- running head and plates ---------- */
+.runhead{font-family:var(--sans);font-size:.66rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--mute);display:flex;justify-content:space-between;
+  border-bottom:1px solid var(--rule);padding-bottom:.5rem;margin-bottom:3rem}
+.chapopen{margin:0 0 3rem;border-bottom:3px double var(--rule);padding-bottom:2rem}
+.chapno{font-family:var(--sans);font-size:.72rem;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--saffron)}
+.chapopen h1{font-size:2.5rem;line-height:1.13;margin:.7rem 0 1rem;font-weight:600;
+  letter-spacing:-.01em}
+.dek{font-size:1.12rem;color:var(--soft);font-style:italic;margin:0 0 1.4rem;max-width:38rem}
+.settles{font-family:var(--sans);font-size:.86rem;line-height:1.55;color:var(--soft);
+  background:var(--panel);border-left:3px solid var(--gold);padding:.9rem 1.1rem}
+.settles b{color:var(--ink)}
+
+/* ---------- text ---------- */
+h2{font-size:1.36rem;margin:3.2rem 0 .9rem;font-weight:600;line-height:1.28;
+   letter-spacing:-.005em}
+h2 .n{font-family:var(--sans);font-size:.78rem;color:var(--saffron);
+  letter-spacing:.1em;display:block;margin-bottom:.35rem}
+h3{font-size:1.04rem;margin:2rem 0 .5rem;font-weight:600;font-family:var(--sans)}
+p{margin:0 0 1.05rem}
+p.lead{font-size:1.06rem;color:var(--soft)}
+p.lead::first-letter{float:left;font-size:3.1rem;line-height:.86;padding:.18rem .5rem 0 0;
+  color:var(--saffron);font-weight:600}
+em{font-style:italic}
+/* Hindi gloss line on a card: a sentence of terms, not a sentence of prose */
+p.hi{font-family:var(--sans);font-size:.82rem;color:var(--soft);
+  border-left:3px solid rgba(125,98,24,.45);padding:.1rem 0 .1rem .7rem;margin:.7rem 0 0}
+p.hi b{color:var(--ink);font-weight:600}
+.hi{font-family:var(--sans);font-size:.92em;color:var(--soft);
+    background:rgba(125,98,24,.10);padding:0 .18em;border-radius:2px}
+strong{font-weight:600}
+blockquote{margin:1.6rem 0;padding:.2rem 0 .2rem 1.3rem;border-left:3px solid var(--rule);
+  font-style:italic;color:var(--soft)}
+ul,ol{margin:0 0 1.1rem;padding-left:1.4rem}
+li{margin:.3rem 0}
+
+/* ---------- figures: one idea, one figure, one place ---------- */
+figure.fig{margin:2.3rem 0;padding:0;break-inside:avoid;page-break-inside:avoid}
+figure.fig svg{width:100%;height:auto;display:block;background:#fff;
+  border:1px solid var(--rule);border-radius:3px;padding:.6rem}
+figure.fig.scene img{width:100%;height:auto;display:block;border-radius:3px;
+  border:1px solid var(--rule)}
+figcaption{font-family:var(--sans);font-size:.78rem;line-height:1.5;color:var(--soft);
+  margin-top:.7rem;padding-left:.2rem;border-left:2px solid var(--saffron);
+  padding-left:.8rem}
+figcaption b{color:var(--ink);font-weight:600}
+figcaption .fignum{display:block;font-size:.66rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--mute);margin-bottom:.2rem}
+figcaption .what{display:block;margin-top:.35rem;color:var(--mute);font-size:.96em}
+
+/* ---------- boxes ---------- */
+.box{font-family:var(--sans);font-size:.87rem;line-height:1.55;margin:1.9rem 0;
+  padding:1.1rem 1.2rem;background:var(--panel);border:1px solid var(--rule);
+  border-top:3px solid var(--indigo);break-inside:avoid}
+.box .tag{display:block;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--indigo);margin-bottom:.45rem}
+.box.trap{border-top-color:var(--crimson)}.box.trap .tag{color:var(--crimson)}
+.box.mp{border-top-color:var(--green)}.box.mp .tag{color:var(--green)}
+.box.arg{border-top-color:var(--gold)}.box.arg .tag{color:var(--gold)}
+.box.def{border-top-color:var(--saffron)}.box.def .tag{color:var(--saffron)}
+.box.card{border-top-color:var(--indigo);background:var(--panel)}
+.box.card .tag{color:var(--indigo)}
+.box.card p{margin:.45rem 0}
+.box.card b{font-family:var(--sans);font-size:.72rem;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--mute)}
+
+.box p:last-child{margin-bottom:0}
+.box ul{margin-bottom:0}
+
+/* ---------- demands, cues, micro-stories ---------- */
+ol.demands{margin:1rem 0 1.2rem;padding-left:1.5rem}
+ol.demands li{margin:.35rem 0}
+.cue{display:block;font-family:var(--sans);font-size:.76rem;color:var(--mute);
+  border-left:2px dotted var(--rule-strong);padding:.25rem 0 .25rem .7rem;margin:.9rem 0}
+.cue::before{content:"▸ ";color:var(--saffron)}
+.box.story{border-top-color:var(--gold)}
+.box.story .tag{color:var(--gold)}
+
+/* ---------- tables ---------- */
+table{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:.8rem;
+  margin:1.8rem 0;break-inside:avoid}
+caption{caption-side:top;text-align:left;font-family:var(--sans);font-size:.72rem;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding-bottom:.5rem}
+th,td{text-align:left;vertical-align:top;padding:.5rem .6rem;border-bottom:1px solid var(--rule)}
+th{font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);
+   border-bottom:1.5px solid var(--soft)}
+tbody tr:nth-child(even){background:rgba(0,0,0,.017)}
+
+/* ---------- the input-processing-output frame ---------- */
+.stage{display:block;font-family:var(--sans);font-size:.64rem;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--mute);border-top:1px solid var(--rule);
+  padding-top:.55rem;margin:2.2rem 0 .9rem}
+.calc{font-family:var(--sans);font-size:.86em;color:var(--soft);
+  background:rgba(51,57,127,.07);padding:.05em .3em;border-radius:2px;
+  white-space:normal}
+table.pillar{font-size:.78rem}
+table.pillar th:nth-child(2){width:24%}
+table.pillar th:nth-child(3){width:14%}
+table.pillar td.ok,table.pillar td.ch{font-size:.68rem;letter-spacing:.06em;
+  text-transform:uppercase;font-weight:600;white-space:nowrap}
+table.pillar td.ok{color:var(--green)}
+table.pillar td.ch{color:var(--crimson)}
+/* comparison grid: six pillars x many Acts, horizontally scrollable */
+.gridwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;
+  border:1px solid var(--rule-strong,#d9d0bd);border-radius:10px}
+.gridwrap table.pillar{margin:0;min-width:920px;font-size:.73rem;border:0}
+.gridwrap table.pillar th{font-size:.62rem;padding:.45rem .5rem}
+.gridwrap table.pillar td{padding:.5rem .5rem;line-height:1.45}
+.gridwrap{position:relative;cursor:grab;scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
+.gridwrap.dragging{cursor:grabbing;user-select:none}
+.gridwrap::-webkit-scrollbar{height:10px}
+.gridwrap::-webkit-scrollbar-thumb{background:var(--rule);border-radius:10px}
+.gridwrap table.pillar th:first-child,.gridwrap table.pillar td:first-child{
+  position:sticky;left:0;z-index:2;background:var(--panel);box-shadow:1px 0 0 var(--rule)}
+.panhint{font-family:var(--sans);font-size:.7rem;line-height:1.5;color:var(--mute);
+  margin:-.6rem 0 1.8rem}
+.panhint::before{content:"\2194 ";font-weight:700}
+/* ---------- the exam hall ---------- */
+ol.drill{counter-reset:q;list-style:none;padding:0;margin:1.2rem 0}
+ol.drill>li{position:relative;padding:.75rem 0 .75rem 2.4rem;border-bottom:1px solid var(--rule);
+  font-size:.92rem;line-height:1.6}
+ol.drill>li::before{counter-increment:q;content:counter(q);position:absolute;left:0;top:.8rem;
+  font-family:var(--sans);font-size:.66rem;font-weight:700;color:var(--saffron);
+  background:var(--panel);border:1px solid var(--rule);border-radius:99px;
+  width:1.6rem;height:1.6rem;display:flex;align-items:center;justify-content:center}
+p.statusline{font-family:var(--sans);font-size:.78rem;line-height:1.55;color:var(--soft);background:var(--panel);border-left:3px solid var(--green);padding:.55rem .8rem;margin:-.2rem 0 1.6rem}
+ol.drill .mk{display:block;font-family:var(--sans);font-size:.72rem;color:var(--mute);
+  margin-top:.3rem}
+
+.gridwrap table.pillar td:first-child{min-width:120px}
+
+
+/* ---------- answer canvas ---------- */
+.answer{margin:2rem 0;border:1px solid var(--rule);background:#fff}
+.answer .q{font-family:var(--sans);font-size:.84rem;padding:.9rem 1.1rem;
+  border-bottom:1px solid var(--rule);background:var(--panel);color:var(--soft)}
+.answer .q b{color:var(--ink)}
+.answer .body{padding:1.1rem 1.2rem;font-size:.97rem}
+.answer .body p{line-height:1.7}
+.marks{font-family:var(--sans);font-size:.72rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--saffron)}
+
+/* ---------- contents page ---------- */
+.title-page{text-align:center;padding:5rem 3rem 4rem;max-width:42rem;margin:0 auto;
+  background:var(--paper);box-shadow:0 1px 24px rgba(0,0,0,.08)}
+.title-page .kicker{font-family:var(--sans);font-size:.7rem;letter-spacing:.3em;
+  text-transform:uppercase;color:var(--saffron)}
+.title-page h1{font-size:2.7rem;margin:1.2rem 0 .4rem;font-weight:600;line-height:1.15}
+.title-page .sub{font-style:italic;color:var(--soft);font-size:1.1rem;margin-bottom:2.4rem}
+.bookpage{display:grid;grid-template-columns:216px minmax(0,1fr);gap:30px;align-items:start}
+.booktoc{position:sticky;top:18px;align-self:start;max-height:82vh;overflow:auto;
+  font-size:.78rem;line-height:1.5;border-right:1px solid var(--rule);padding-right:14px}
+.booktoc h2{font-family:var(--sans);font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--mute);margin:0 0 .6rem}
+.booktoc .grp{margin:.9rem 0 .3rem;font-family:var(--sans);font-size:.58rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--mute);border-top:1px solid var(--rule);padding-top:.5rem}
+.booktoc a{display:block;color:var(--ink-soft);text-decoration:none;padding:.22rem 0}
+.booktoc a:hover{color:var(--ink);text-decoration:underline}
+.booktoc a b{font-family:var(--sans);font-size:.62rem;color:var(--mute);margin-right:.4rem}
+.bookbody{min-width:0}
+@media (max-width:920px){.bookpage{grid-template-columns:1fr}.booktoc{position:static;max-height:none;
+  border-right:0;padding-right:0;border-bottom:1px solid var(--rule);padding-bottom:12px}}
+.toc{text-align:left;margin-top:2.4rem;border-top:1px solid var(--rule);padding-top:1.6rem}
+.toc h2{font-family:var(--sans);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--mute);margin:0 0 1rem}
+.toc ol{list-style:none;padding:0;margin:0}
+.toc li{display:flex;gap:.8rem;align-items:baseline;padding:.55rem 0;
+  border-bottom:1px dotted var(--rule);font-size:.95rem}
+.toc li .num{font-family:var(--sans);font-size:.72rem;color:var(--mute);min-width:1.4rem}
+.toc li .t{flex:1}
+.toc li .state{font-family:var(--sans);font-size:.64rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--mute)}
+.toc li.ready .state{color:var(--green)}
+.toc li.pending .t{color:var(--mute)}
+.foot{font-family:var(--sans);font-size:.76rem;color:var(--mute);margin-top:3rem;
+  border-top:1px solid var(--rule);padding-top:1rem}
+
+/* ---------- screen-only furniture ---------- */
+.booknav{position:fixed;left:0;right:0;bottom:0;background:rgba(20,22,27,.94);
+  font-family:var(--sans);font-size:.76rem;padding:.55rem 1rem;display:flex;
+  gap:1.2rem;justify-content:center;color:#cfc9bd;z-index:9}
+.booknav a{color:#f0ece2;border:0}
+.booknav .sep{color:#6d7480}
+@media (max-width:720px){
+  html{font-size:17px}
+  .page{padding:2.4rem 1.2rem 5rem}
+  .chapopen h1{font-size:1.9rem}
+  .booknav{gap:.7rem;font-size:.68rem}
+}
+/* ---------- print: the actual book ---------- */
+@page{size:A4;margin:20mm 18mm 18mm}
+@media print{
+  html{font-size:11.2pt}
+  body{background:#fff}
+  .page{box-shadow:none;max-width:none;padding:0;margin:0;background:#fff}
+  .booknav{display:none}
+  a{color:var(--ink);border:0}
+  h2{break-after:avoid;page-break-after:avoid}
+  figure.fig,table,.box,.answer{break-inside:avoid;page-break-inside:avoid}
+  .chapopen{break-after:page;page-break-after:avoid}
+  .runhead{position:running(head);border:0}
+}
+</style>
+</head>
+<body>
+<div class="page"><div class="bookpage"><nav class="booktoc"><h2>On this page</h2><div class="grp">Part 1 · The office</div><a href="#s15-0"><b>15.0</b>The Court&#x27;s place</a><div class="grp">Part 1 · The office</div><a href="#s15-1"><b>15.1</b>Thirty four</a><div class="grp">Part 1 · The office</div><a href="#s15-2"><b>15.2</b>Consultation</a><div class="grp">Part 2 · The judge</div><a href="#s15-3"><b>15.3</b>Qualification, removal</a><div class="grp">Part 2 · The judge</div><a href="#s15-4"><b>15.4</b>Acting, ad hoc, retired</a><div class="grp">Part 2 · The judge</div><a href="#s15-5"><b>15.5</b>Seat and record</a><div class="grp">Part 3 · The powers</div><a href="#s15-6"><b>15.6</b>Jurisdiction</a><div class="grp">Part 3 · The powers</div><a href="#s15-7"><b>15.7</b>Review, activism, PIL</a><div class="grp">Part 3 · The powers</div><a href="#s15-8"><b>15.8</b>Independence</a><div class="grp">Part 4 · The record</div><a href="#s15-9"><b>15.9</b>The year of the Commission</a><div class="grp">Part 5 · Madhya Pradesh and the present</div><a href="#s15-10"><b>15.10</b>Madhya Pradesh</a><div class="grp">Part 5 · Madhya Pradesh and the present</div><a href="#s15-11"><b>15.11</b>Current affairs</a><div class="grp">Part 5 · Madhya Pradesh and the present</div><a href="#s15-12"><b>15.12</b>The card</a></nav><div class="bookbody"><div class="runhead"><span>The Constitution and How It Was Made</span><span>Chapter 15</span></div><div class="chapopen" data-chapter="15">
+<span class="chapno">Chapter 15</span>
+<h1>The Supreme Court,<br>and the Word the Constitution Does Not Use</h1>
+<p class="dek">Articles 124 to 147 create one court for the whole country, give it the last word on
+the Constitution, and say nothing about how its judges are chosen beyond the word consultation. This
+chapter follows the office, the four cases that turned consultation into a collegium, the seven
+jurisdictions, the three ideas that are always confused with one another, and the state that keeps
+arriving at the Court's door from Bhopal.</p>
+<div class="settles"><b>What this chapter settles.</b> The composition of the Court and the seven
+statutes that raised it; the First, Second, Third and Fourth Judges cases and the Commission that
+lasted a year; the removal procedure and the reason it has never been completed; the difference
+between an acting, an ad hoc and a retired judge; the jurisdictions sorted by who else may act; the
+narrowness of Article 32 against the width of Article 226; judicial review, activism and public
+interest litigation as three separate things; the five safeguards of independence; and the state's own
+record before the Court.</div>
+</div>
+
+<h2 id="s15-0" data-num="15.0" data-nav="The Court's place" data-group="Part 1 · The office"><span class="n">15.0</span>One court, one Constitution, and a remark that is quoted every year</h2>
+
+<p>India has a single judicial system and not a dual one. There is one hierarchy of courts, applying
+one body of law, with the Supreme Court at the top, and a High Court for each state or group of states
+below it. The American arrangement, in which a federal court system and a state court system run in
+parallel, was considered and rejected. The reasons were practical: a country that had just been
+united needed one law of procedure and one final authority, and the framers were unwilling to leave
+the interpretation of a new Constitution to fifty courts. Alladi Krishnaswamy Ayyar, a member of the
+Drafting Committee, said in the Assembly that the Supreme Court of India has more powers than any other
+Supreme Court in any part of the world, and the remark is quoted in every textbook because it is
+accurate as a description of the paper powers.<sup>‡</sup></p>
+
+<p>The Court is a federal court, a final court of appeal, the guardian of the fundamental rights and
+the final interpreter of the Constitution, and it has advisory and supervisory powers as well. No other
+court in the world combines those five functions in one body. The Hindi terms are
+<span class="hi">उच्चतम न्यायालय</span> for the Court and
+<span class="hi">न्यायिक पुनरावलोकन</span> for judicial review.</p>
+
+<h2 id="s15-1" data-num="15.1" data-nav="Thirty four" data-group="Part 1 · The office"><span class="n">15.1</span>Thirty four judges, seven statutes and no constitutional number</h2>
+
+<p>The Constitution does not fix the strength of the Court. Article 124 says there shall be a Chief
+Justice of India and such number of other judges as Parliament may by law prescribe, and Parliament has
+prescribed seven times. The Court began in 1950 with <b>eight</b> judges, one Chief Justice and seven
+others. The number of other judges was raised to ten in 1956, thirteen in 1960, seventeen in 1977,
+twenty five in 1986, thirty in 2008 and thirty three in <b>2019</b>, which gives the present Court of
+<b>thirty four</b>: the Chief Justice and thirty three judges.</p>
+
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 600" data-layout="bars" role="img" aria-label="Seven bars show the strength of the Supreme Court as Parliament fixed it: eight in 1950, eleven in 1956, fourteen in 1960, eighteen in 1977, twenty six in 1986, thirty one in 2008 and thirty four in 2019."><defs><marker id="ar-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="600" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The Court grows by statute</text><line x1="320.0" y1="74.0" x2="320.0" y2="420.0" stroke="#6b6558" stroke-width="1.4"/>
+<line x1="320.0" y1="420.0" x2="886.0" y2="420.0" stroke="#6b6558" stroke-width="1.4" marker-end="url(#ar-1)"/>
+<text x="306.0" y="112.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" text-anchor="end" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1950, the original eight</text>
+<rect x="322.0" y="96.0" width="127.1" height="24.0" rx="4" fill="#3b3b98" stroke="#3b3b98" stroke-width="0"/>
+<text x="459.1" y="113.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#3b3b98" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">8</text>
+<text x="306.0" y="158.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" text-anchor="end" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1956</text>
+<rect x="322.0" y="142.0" width="174.7" height="24.0" rx="4" fill="#c2410c" stroke="#c2410c" stroke-width="0"/>
+<text x="506.7" y="159.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#c2410c" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">11</text>
+<text x="306.0" y="204.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" text-anchor="end" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1960</text>
+<rect x="322.0" y="188.0" width="222.4" height="24.0" rx="4" fill="#14684f" stroke="#14684f" stroke-width="0"/>
+<text x="554.4" y="205.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#14684f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">14</text>
+<text x="306.0" y="250.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" text-anchor="end" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1977</text>
+<rect x="322.0" y="234.0" width="285.9" height="24.0" rx="4" fill="#8a6d1f" stroke="#8a6d1f" stroke-width="0"/>
+<text x="617.9" y="251.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">18</text>
+<text x="306.0" y="296.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" text-anchor="end" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1986</text>
+<rect x="322.0" y="280.0" width="412.9" height="24.0" rx="4" fill="#a51d2d" stroke="#a51d2d" stroke-width="0"/>
+<text x="744.9" y="297.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#a51d2d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">26</text>
+<text x="306.0" y="342.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" text-anchor="end" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">2008</text>
+<rect x="322.0" y="326.0" width="492.4" height="24.0" rx="4" fill="#3b3b98" stroke="#3b3b98" stroke-width="0"/>
+<text x="824.4" y="343.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#3b3b98" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">31</text>
+<text x="306.0" y="388.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" text-anchor="end" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">2019, where it stands</text>
+<rect x="322.0" y="372.0" width="540.0" height="24.0" rx="4" fill="#14684f" stroke="#14684f" stroke-width="0"/>
+<text x="872.0" y="389.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#14684f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">34</text>
+<text x="886.0" y="442.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#6b6558" text-anchor="end" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">judges, including the Chief Justice</text>
+<text x="44.0" y="442.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Parliament has raised the ceiling seven times and never lowered it</text>
+<rect x="28" y="480" width="924" height="84" rx="7" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1"/>
+<rect x="28" y="480" width="4" height="84" fill="#8a6d1f"/>
+<text x="46.0" y="500.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT THIS SHOWS</text>
+<text x="46.0" y="522.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The number is a parliamentary decision and not a constitutional one, which is why the Court has grown faster than the</text>
+<text x="46.0" y="540.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Constitution says anything about it. Every increase has followed a rise in the Court arrears, and none has been</text>
+<text x="46.0" y="558.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">reversed.</text></svg><figcaption><span class="fignum">Figure 1.1</span><b>Seven increases, no decrease</b>. The authorised strength of the Supreme Court at each increase since 1950.</figcaption></figure>
+
+<p>Two conclusions follow from the fact that the number is a statute. The first is that the size of
+the Court is a political decision, taken in response to arrears, and can be changed again without an
+amendment. The second is that the Court's capacity is not a matter of its own choice: a Chief Justice
+who wants more benches has to ask Parliament for more judges, and the request has usually been granted
+late.</p>
+
+<h2 id="s15-2" data-num="15.2" data-nav="Consultation" data-group="Part 1 · The office"><span class="n">15.2</span>Consultation: four cases and one word</h2>
+
+<p>Judges of the Supreme Court are appointed by the President. The Chief Justice is appointed after
+consultation with such judges of the Supreme Court and the High Courts as the President deems
+necessary, and the other judges after consultation with the Chief Justice and such other judges as the
+President deems necessary. Consultation with the Chief Justice is obligatory in the case of every
+appointment other than his own. That is the whole of the constitutional text, and everything that
+follows is a reading of it.</p>
+
+<p>For thirty years the government treated consultation as a formality. From 1950 to 1973 the
+seniormost judge succeeded to the office of Chief Justice as a matter of convention, and the convention
+was broken in <b>1973</b>, when A. N. Ray was appointed over three judges senior to him, and broken
+again in 1977, when M. U. Beg was appointed over the seniormost judge. Both appointments are treated in
+the Court's own history as the moment at which the executive discovered that the office could be used.
+The Court's answer came in stages.</p>
+
+<figure class="fig"><svg data-kind="plate" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 373" data-layout="cascade" role="img" aria-label="Four stages in the meaning of consultation: the First Judges case of 1981 read it as exchange of views, the Second Judges case of 1993 as concurrence, the Third Judges case of 1998 as the opinion of a collegium of four, and the Fourth Judges case of 2015 restored the collegium by striking down the National Judicial Appointments Commission."><defs><marker id="ar-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="373" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Four readings of one word</text><rect x="26.0" y="96.0" width="218.5" height="139.0" rx="8" fill="#fdf0e6" stroke="#c2410c" stroke-width="1.3"/>
+<text x="38.0" y="120.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#c2410c" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1981</text>
+<text x="38.0" y="142.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Exchange of views</text>
+<text x="38.0" y="192.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">consultation does not mean</text>
+<text x="38.0" y="207.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">concurrence</text>
+<line x1="247.5" y1="165.5" x2="259.5" y2="165.5" stroke="#a51d2d" stroke-width="1.8" marker-end="url(#ar-2)"/>
+<rect x="262.5" y="96.0" width="218.5" height="139.0" rx="8" fill="#ececf7" stroke="#3b3b98" stroke-width="1.3"/>
+<text x="274.5" y="120.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#3b3b98" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1993</text>
+<text x="274.5" y="142.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Concurrence</text>
+<text x="274.5" y="192.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">the Chief Justice advice binds</text>
+<text x="274.5" y="207.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">the President</text>
+<line x1="484.0" y1="165.5" x2="496.0" y2="165.5" stroke="#a51d2d" stroke-width="1.8" marker-end="url(#ar-2)"/>
+<rect x="499.0" y="96.0" width="218.5" height="139.0" rx="8" fill="#e6f2ec" stroke="#14684f" stroke-width="1.3"/>
+<text x="511.0" y="120.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#14684f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1998</text>
+<text x="511.0" y="142.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">A plurality</text>
+<text x="511.0" y="192.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">a collegium of four, not one</text>
+<text x="511.0" y="207.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">man</text>
+<line x1="720.5" y1="165.5" x2="732.5" y2="165.5" stroke="#a51d2d" stroke-width="1.8" marker-end="url(#ar-2)"/>
+<rect x="735.5" y="96.0" width="218.5" height="139.0" rx="8" fill="#fbeaec" stroke="#a51d2d" stroke-width="1.3"/>
+<text x="747.5" y="120.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#a51d2d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">2015</text>
+<text x="747.5" y="142.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The collegium survives</text>
+<text x="747.5" y="192.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">the Commission is struck down</text>
+<rect x="28" y="253" width="924" height="84" rx="7" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1"/>
+<rect x="28" y="253" width="4" height="84" fill="#8a6d1f"/>
+<text x="46.0" y="273.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT THIS SHOWS</text>
+<text x="46.0" y="295.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Article 124 says the President appoints after consultation. Everything that follows, including the word collegium and</text>
+<text x="46.0" y="313.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">the entire quarrel between the judiciary and the executive, is a judicial reading of four syllables that the</text>
+<text x="46.0" y="331.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Constitution does not use.</text></svg><figcaption><span class="fignum">Figure 1.2</span><b>What consultation came to mean</b>. The four judicial readings of the word consultation in Article 124.</figcaption></figure>
+
+<p>In the <b>First Judges case</b> of 1981 the Court held that consultation does not mean concurrence
+and implies only an exchange of views, which left the last word with the executive. In the
+<b>Second Judges case</b> of 1993 a nine judge bench reversed that reading and held that the advice of
+the Chief Justice is binding on the President, subject to the Chief Justice consulting his two
+seniormost colleagues. In the <b>Third Judges case</b> of 1998, a reference by the President under
+Article 143, the Court held that the Chief Justice must consult a collegium of the four seniormost
+judges, that the opinion of the Chief Justice alone is not consultation at all, and that a
+recommendation made without the collegium is not binding on the government.</p>
+
+<p>The <b>99th Amendment</b> of 2014 and the National Judicial Appointments Commission Act of 2014
+replaced the collegium with a six member Commission: the Chief Justice, the two seniormost judges of
+the Supreme Court, the Union Minister of Law, and two eminent persons chosen by a committee of the
+Chief Justice, the Prime Minister and the Leader of the Opposition, one of them to be from a Scheduled
+Caste, a Scheduled Tribe, a minority or a woman. The amendment was ratified by the states and received
+assent in December 2014. In <b>October 2015</b>, in the <b>Fourth Judges case</b>, a five judge bench
+held by four to one that both the amendment and the Act were unconstitutional, on the ground that
+executive participation of that kind would compromise the independence of the judiciary, and the
+collegium returned.<sup>‡</sup></p>
+
+<p>The collegium is therefore a judicial creation with no article of its own. Its working rules are
+supposed to be in a memorandum of procedure that the Court and the government have negotiated since
+2015 without agreeing, which is why every vacancy now produces the same exchange: the collegium
+recommends, the government sits on the file, the Court records its displeasure in an order, and the
+appointment is made or the file is returned. The chapter states the mechanism and the deadlock; it does
+not pretend that either side has won.</p>
+
+<h2 id="s15-3" data-num="15.3" data-nav="Qualification, removal" data-group="Part 2 · The judge"><span class="n">15.3</span>Who can be a judge, what a judge is paid, and how a judge is removed</h2>
+
+<p>The qualifications are three alternatives behind one citizenship requirement. A person must be a
+citizen of India and must have been a judge of a High Court for <b>five</b> years, or an advocate of a
+High Court for <b>ten</b> years, or a distinguished jurist in the opinion of the President. No minimum
+age is prescribed, and there is no requirement that a judge of the Supreme Court should have been a
+judge at all, which is how a distinguished jurist and, in principle, a senior advocate can come
+straight to the Court.</p>
+
+<p>The oath is administered by the President or by a person appointed for the purpose, and it includes
+the promise to perform the duties of the office without fear or favour, affection or ill will. The
+salary in 2018 was raised from one lakh to <b>2.80 lakh</b> rupees a month for the Chief Justice and
+from ninety thousand to <b>2.50 lakh</b> for a judge, and the pension for a retiring judge is half of
+the last drawn salary. The salary cannot be varied to a judge's disadvantage after appointment except
+during a financial emergency.<sup>‡</sup></p>
+
+<p>The tenure is not fixed in years but in age. A judge holds office until <b>sixty five</b>, may
+resign by writing to the President, and may be removed for <b>proved misbehaviour or incapacity</b>.
+Removal requires an address of each House of Parliament passed in the same session by a special
+majority, that is a majority of the total membership of the House and a majority of not less than two
+thirds of members present and voting, and the President then passes the order. The Judges Enquiry Act
+of 1968 supplies the procedure that the Constitution does not.</p>
+
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 286" data-layout="flow" role="img" aria-label="A five step flow for the removal of a Supreme Court judge: a motion signed by 100 members of the Lok Sabha or 50 of the Rajya Sabha, admission by the presiding officer, a three member inquiry committee, a special majority in each House, and an address to the President."><defs><marker id="ar-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="286" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Impeachment, in five steps</text><rect x="60.0" y="88.0" width="151.2" height="62.0" rx="8" fill="#fdf0e6" stroke="#c2410c" stroke-width="1.2"/>
+<text x="72.0" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">A motion of 100 or</text>
+<text x="72.0" y="130.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">50</text>
+<line x1="211.2" y1="119.0" x2="233.2" y2="119.0" stroke="#6b6558" stroke-width="1.5" marker-end="url(#ar-3)"/>
+<polygon points="312.79999999999995,84 356.79999999999995,118 312.79999999999995,152 268.79999999999995,118" fill="#fbeaec" stroke="#a51d2d" stroke-width="1.3"/>
+<text x="312.8" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#23211d" text-anchor="middle" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Admitted?</text>
+<line x1="388.4" y1="119.0" x2="410.4" y2="119.0" stroke="#6b6558" stroke-width="1.5" marker-end="url(#ar-3)"/>
+<rect x="414.4" y="88.0" width="151.2" height="62.0" rx="8" fill="#ececf7" stroke="#3b3b98" stroke-width="1.2"/>
+<text x="426.4" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">A committee</text>
+<text x="426.4" y="130.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">reports</text>
+<line x1="565.6" y1="119.0" x2="587.6" y2="119.0" stroke="#6b6558" stroke-width="1.5" marker-end="url(#ar-3)"/>
+<rect x="591.6" y="88.0" width="151.2" height="62.0" rx="8" fill="#e6f2ec" stroke="#14684f" stroke-width="1.2"/>
+<text x="603.6" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Special majority</text>
+<text x="603.6" y="130.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">in both</text>
+<line x1="742.8" y1="119.0" x2="764.8" y2="119.0" stroke="#6b6558" stroke-width="1.5" marker-end="url(#ar-3)"/>
+<rect x="768.8" y="88.0" width="151.2" height="62.0" rx="8" fill="#f7f0dc" stroke="#8a6d1f" stroke-width="1.2"/>
+<text x="780.8" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Address to the</text>
+<text x="780.8" y="130.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">President</text>
+<rect x="28" y="184" width="924" height="66" rx="7" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1"/>
+<rect x="28" y="184" width="4" height="66" fill="#8a6d1f"/>
+<text x="46.0" y="204.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT THIS SHOWS</text>
+<text x="46.0" y="226.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The barrier is the second step. There is no appeal against a refusal to admit the motion, and no judge of the Supreme</text>
+<text x="46.0" y="244.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Court has been removed, in one attempt, that of Justice V. Ramaswami, whose motion failed in the Lok Sabha in 1993.</text></svg><figcaption><span class="fignum">Figure 1.3</span><b>The motion that has never succeeded</b>. The procedure for removing a Supreme Court judge, with the admission of the motion as the gate.</figcaption></figure>
+
+<p>The procedure has one feature that decides every case: the motion must be admitted by the Speaker
+or the Chairman, and a refusal cannot be appealed. A motion needs one hundred members in the Lok Sabha
+or fifty in the Rajya Sabha. If admitted, a committee of three, a Supreme Court judge or the Chief
+Justice, a Chief Justice of a High Court and a distinguished jurist, inquires into the charges. If it
+finds the judge guilty, the House takes up the motion, and if both Houses pass it the address goes to
+the President. No judge of the Supreme Court has ever been removed. The single attempt, against Justice
+V. Ramaswami between 1991 and 1993, ended with the motion defeated in the Lok Sabha after the enquiry
+committee had found him guilty.<sup>‡</sup></p>
+
+<h2 id="s15-4" data-num="15.4" data-nav="Acting, ad hoc, retired" data-group="Part 2 · The judge"><span class="n">15.4</span>Three temporary judges, three different articles</h2>
+
+<p>An <b>acting Chief Justice</b> is a sitting judge of the Supreme Court appointed by the President to
+act when the office of Chief Justice is vacant, or the Chief Justice is temporarily absent, or he is
+unable to perform his duties. An <b>ad hoc judge</b> is a judge of a High Court appointed by the Chief
+Justice, with the consent of the President and after consulting the Chief Justice of that High Court,
+when there is a lack of quorum; while sitting he has all the powers of a Supreme Court judge, and the
+appointment is temporary. A <b>retired judge</b> may be requested by the Chief Justice, with the consent
+of the President and of the judge himself, to sit again for a temporary period; he then has the powers
+of a judge but is not deemed to be one, which matters for pension, for precedence and for the bar on
+practice.</p>
+
+<p>The three are examined as a set because the differences are only three: who appoints, whose consent
+is needed, and whether the person becomes a judge of the Court for the period. The answer is: the
+President for the acting Chief Justice, the Chief Justice with the President's consent for the other
+two, and only the acting Chief Justice is a judge of the Court already.</p>
+
+<h2 id="s15-5" data-num="15.5" data-nav="Seat and record" data-group="Part 2 · The judge"><span class="n">15.5</span>Delhi, a court of record, and the contempt power</h2>
+
+<p>Delhi is the seat of the Court, and the Chief Justice may appoint another place with the approval
+of the President, a power that is permissive and has never been exercised and cannot be compelled by
+any court. The Court makes its own rules of practice with the approval of the President. Constitutional
+cases and references under Article 143 are heard by a bench of at least <b>five</b> judges, and every
+other case by a single judge or a division bench. Judgments are delivered in open court, by majority,
+and a dissenting judge may write separately, which is how the nine judge bench in the Second Judges
+case produced a majority view, a concurring view and a dissent at the same time.</p>
+
+<p>The Court is a <b>court of record</b>. Its proceedings are kept for perpetual memory and cannot be
+questioned when produced before another court, and it has the power to punish for contempt of itself.
+In 1991 the Court held that this power extends to contempt of High Courts, subordinate courts and
+tribunals throughout the country. The Contempt of Courts Act of 1971 defines civil contempt as wilful
+disobedience of an order and criminal contempt as an act that scandalises a court, prejudices a
+proceeding or obstructs the administration of justice, provides for simple imprisonment up to six
+months or a fine up to two thousand rupees, and bars proceedings begun more than a year after the
+contempt. Innocent publication, a fair and accurate report of proceedings and fair criticism of
+judicial acts are not contempt.</p>
+
+<h2 id="s15-6" data-num="15.6" data-nav="Jurisdiction" data-group="Part 3 · The powers"><span class="n">15.6</span>The jurisdictions, sorted by who else may act</h2>
+
+<p><b>Original jurisdiction</b> under Article 131 is the only jurisdiction that is both original and
+exclusive. It covers a dispute between the Union and one or more states, between the Union and some
+states on one side and other states on the other, and between two or more states, provided the dispute
+involves a question of law or fact on which the existence or extent of a legal right depends. Political
+questions are outside it, a private citizen cannot sue the Union or a state under it, and it does not
+extend to disputes arising from pre constitutional treaties, to inter state river water disputes, to
+matters referred to the Finance Commission, or to the adjustment of certain expenses and pensions. The
+first such suit was filed by West Bengal against the Union in 1961, and it failed: the Coal Bearing
+Areas (Acquisition and Development) Act of 1957 was upheld.</p>
+
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 516" data-layout="tree" role="img" aria-label="A tree sorting the Supreme Court jurisdictions into the exclusive original jurisdiction over federal disputes, the appellate jurisdiction including special leave, and the advisory and review powers, with the writ jurisdiction held concurrently with the High Courts."><defs><marker id="ar-4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="516" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Seven jurisdictions in three groups</text><rect x="44.0" y="82.0" width="206.0" height="62.0" rx="8" fill="#ececf7" stroke="#3b3b98" stroke-width="1.4"/>
+<text x="58.0" y="107.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The Supreme Court</text>
+<line x1="250.0" y1="109.0" x2="284.0" y2="109.0" stroke="#3b3b98" stroke-width="1.5"/>
+<line x1="284.0" y1="109.0" x2="284.0" y2="334.0" stroke="#3b3b98" stroke-width="1.5"/>
+<line x1="284.0" y1="110.0" x2="310.0" y2="110.0" stroke="#a51d2d" stroke-width="1.4" marker-end="url(#ar-4)"/>
+<rect x="310.0" y="88.0" width="288.0" height="50.0" rx="7" fill="#fbeaec" stroke="#a51d2d" stroke-width="1.1"/>
+<text x="324.0" y="112.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Where it is the only court</text>
+<line x1="600.0" y1="112.0" x2="632.0" y2="132.0" stroke="#d9d0bd" stroke-width="1.1" marker-end="url(#ar-4)"/>
+<circle cx="636" cy="132" r="3" fill="#a51d2d"/>
+<text x="648.0" y="136.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">disputes between the Union and the states</text>
+<line x1="600.0" y1="112.0" x2="632.0" y2="158.0" stroke="#d9d0bd" stroke-width="1.1" marker-end="url(#ar-4)"/>
+<circle cx="636" cy="158" r="3" fill="#a51d2d"/>
+<text x="648.0" y="162.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">and between states, under Article 131</text>
+<line x1="284.0" y1="208.0" x2="310.0" y2="208.0" stroke="#c2410c" stroke-width="1.4" marker-end="url(#ar-4)"/>
+<rect x="310.0" y="186.0" width="288.0" height="50.0" rx="7" fill="#fdf0e6" stroke="#c2410c" stroke-width="1.1"/>
+<text x="324.0" y="210.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Where it hears appeals</text>
+<line x1="600.0" y1="210.0" x2="632.0" y2="230.0" stroke="#d9d0bd" stroke-width="1.1" marker-end="url(#ar-4)"/>
+<circle cx="636" cy="230" r="3" fill="#c2410c"/>
+<text x="648.0" y="234.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">constitutional, civil and criminal appeals</text>
+<line x1="600.0" y1="210.0" x2="632.0" y2="256.0" stroke="#d9d0bd" stroke-width="1.1" marker-end="url(#ar-4)"/>
+<circle cx="636" cy="256" r="3" fill="#c2410c"/>
+<text x="648.0" y="260.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">and special leave under Article 136</text>
+<line x1="284.0" y1="306.0" x2="310.0" y2="306.0" stroke="#14684f" stroke-width="1.4" marker-end="url(#ar-4)"/>
+<rect x="310.0" y="284.0" width="288.0" height="50.0" rx="7" fill="#e6f2ec" stroke="#14684f" stroke-width="1.1"/>
+<text x="324.0" y="308.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Where it answers</text>
+<line x1="600.0" y1="308.0" x2="632.0" y2="328.0" stroke="#d9d0bd" stroke-width="1.1" marker-end="url(#ar-4)"/>
+<circle cx="636" cy="328" r="3" fill="#14684f"/>
+<text x="648.0" y="332.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">a reference by the President under Article 143</text>
+<line x1="600.0" y1="308.0" x2="632.0" y2="354.0" stroke="#d9d0bd" stroke-width="1.1" marker-end="url(#ar-4)"/>
+<circle cx="636" cy="354" r="3" fill="#14684f"/>
+<text x="648.0" y="358.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">and review of its own judgments under Article 137</text>
+<rect x="28" y="396" width="924" height="84" rx="7" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1"/>
+<rect x="28" y="396" width="4" height="84" fill="#8a6d1f"/>
+<text x="46.0" y="416.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT THIS SHOWS</text>
+<text x="46.0" y="438.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The grouping is the exam answer. Exclusive original jurisdiction is the only place where no other court can act. Writ</text>
+<text x="46.0" y="456.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">jurisdiction under Article 32 is original but not exclusive, because Article 226 gives the High Courts the same power</text>
+<text x="46.0" y="474.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">in wider terms.</text></svg><figcaption><span class="fignum">Figure 1.4</span><b>Exclusive, appellate, advisory</b>. The jurisdictions of the Supreme Court sorted by who else may act.</figcaption></figure>
+
+<p><b>Writ jurisdiction</b> under Article 32 is original but <b>not exclusive</b>, and it is
+<b>narrower</b> than the writ jurisdiction of a High Court. The Supreme Court may issue the five writs,
+habeas corpus, mandamus, prohibition, quo warranto and certiorari, only for the enforcement of
+fundamental rights. A High Court under Article 226 may issue them for fundamental rights and for any
+other legal right as well. The common assumption that the higher court has the wider writ power is
+wrong, and it is wrong because Article 32 is itself a fundamental right while Article 226 is a power,
+and the remedy was not intended to be limited to the Court at the top.</p>
+
+<p><b>Appellate jurisdiction</b> has four heads. In <b>constitutional</b> matters an appeal lies from
+a High Court judgment if the High Court certifies that the case involves a substantial question of law
+requiring the interpretation of the Constitution. In <b>civil</b> matters the certificate is that the
+case involves a substantial question of law of general importance that needs to be decided by the
+Supreme Court, and the old monetary threshold of twenty thousand rupees was removed by the 30th
+Amendment in 1972. In <b>criminal</b> matters an appeal lies as of right where a High Court has
+reversed an acquittal and sentenced to death, or has withdrawn a case and sentenced to death, and by
+certificate in other cases; a 1970 statute extended the right to sentences of life imprisonment or ten
+years, and there is no appeal where a High Court has reversed a conviction into an acquittal.
+<b>Special leave</b> under Article 136 is different in kind from all three: it is a discretionary
+power to be exercised sparingly, it lies against any judgment of any court or tribunal except a court
+martial, it may be final or interlocutory, and it covers any subject matter.</p>
+
+<p><b>Advisory jurisdiction</b> under Article 143 allows the President to refer a question of law or
+fact of public importance that has arisen or is likely to arise, and the Court may answer or decline;
+or a dispute arising from a pre constitutional treaty, and there the Court must answer. The opinion is
+advisory in both cases and not binding on the President. The shelf counts fifteen references up to
+2012, beginning with the Delhi Laws Act in 1951 and ending with the 2G reference in 2012; the reference
+of May 2025 on timelines for assent is the latest, and it is marked.<sup>‡</sup> <b>Review</b> under
+Article 137 lies to the same bench that decided the case and must be filed within thirty days, and a
+<b>curative petition</b>, which has no article of its own, was invented by the Court in 2002 to hear a
+last plea where review has failed and a grave miscarriage of justice is shown.</p>
+
+<p>The Court also decides disputes about the election of the President and the Vice-President, inquires
+into the conduct of members of the Public Service Commissions on a reference from the President and
+advises removal, withdraws cases from High Courts and transfers them between High Courts, binds all
+courts under Article 141, and supervises all courts and tribunals in the country. Its jurisdiction over
+Union List matters may be enlarged by Parliament, and over other matters by agreement between the Union
+and the states. Article 144 adds the duty that all authorities, civil and judicial, shall act in aid of
+the Court.</p>
+
+<h2 id="s15-7" data-num="15.7" data-nav="Review, activism, PIL" data-group="Part 3 · The powers"><span class="n">15.7</span>Three things that are not one thing</h2>
+
+<p><b>Judicial review</b> is the power to examine the constitutionality of a legislative enactment or
+an executive order and to declare it void if it violates the Constitution. It is a power of the Court
+over other organs, and it is distributed across the text: Article 13 makes a law inconsistent with
+fundamental rights void, Articles 32 and 226 give the remedy, Articles 131 to 136 give the appellate
+route, Article 143 gives the advisory route, and Articles 246, 251 and 254 settle the federal
+boundaries. The Ninth Schedule, which was meant to be immune from review, was held in
+<i>I. R. Coelho</i> (2007) to be open to challenge on the ground that a law placed in it destroys the
+basic structure.</p>
+
+<p><b>Judicial activism</b> is not a power but a disposition: the readiness of a court to intervene in
+matters that another court would leave to the executive or the legislature. Its activators are the
+failure of the other branches, the poverty of the litigant, the technicality of the ordinary procedure,
+and the Court's own conviction that a right without a remedy is a formality. Its apprehensions are
+equally real: activism becomes legislation, the Court lacks the machinery to administer what it orders,
+and there is no appeal against a bench that has decided to act. The Court's own answer is that it acts
+where the other branches have failed and withdraws when they act.</p>
+
+<p><b>Public interest litigation</b> is the procedural device by which activism reaches the courtroom.
+It relaxes the rule of <i>locus standi</i>, so that a public spirited citizen or an organisation may
+move the Court for a person or group unable to move it, on the principle of sufficient interest. It is
+cooperative rather than adversarial: the petitioner, the state and the Court are supposed to work
+towards compliance rather than victory. It began in the late 1970s, with cases on undertrial prisoners
+and bonded labour, and it produced the epistolary jurisdiction, in which a letter to a judge can become
+a writ petition. Its abuses are as well known as its successes, and the Court has laid down guidelines
+for admitting a PIL: the petitioner must show sufficient interest and must not be a busybody, the
+grievance must be public rather than private, and the Court may impose costs for a frivolous one.</p>
+
+<div class="gridwrap"><table class="grid">
+<caption>The three, separated</caption>
+<thead><tr><th>Point</th><th>Judicial review</th><th>Judicial activism</th><th>Public interest litigation</th></tr></thead>
+<tbody>
+<tr><td>What it is</td><td>A power to declare a law or order void</td><td>A disposition to intervene</td><td>A procedural device</td></tr>
+<tr><td>Source</td><td>Articles 13, 32, 131 to 136, 226</td><td>No article; a practice</td><td>Articles 32 and 226, read with relaxed locus standi</td></tr>
+<tr><td>Who begins it</td><td>A party affected by the law</td><td>The Court itself, often on a letter</td><td>A public spirited person or organisation</td></tr>
+<tr><td>Risk</td><td>Conflict with the legislature</td><td>Administration by order</td><td>Frivolous and publicity seeking petitions</td></tr>
+</tbody></table></div>
+<p class="panhint">Drag the table sideways to see every column.</p>
+
+<h2 id="s15-8" data-num="15.8" data-nav="Independence" data-group="Part 3 · The powers"><span class="n">15.8</span>The five locks, and the one that does not hold</h2>
+
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 624" data-layout="stack" role="img" aria-label="Five bands set out the safeguards of judicial independence: appointment through consultation, tenure to sixty five, salary charged on the Consolidated Fund, removal only by a parliamentary address, and a bar on practice after retirement."><defs><marker id="ar-5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="624" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Five locks on the door</text><rect x="44.0" y="88.0" width="300.0" height="65.0" rx="6" fill="#ececf7" stroke="#3b3b98" stroke-width="1.2"/>
+<text x="58.0" y="108.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#3b3b98" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Appointment</text>
+<text x="58.0" y="125.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">by the President after consultation, which</text>
+<text x="58.0" y="140.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">the Court reads as the collegium</text>
+<rect x="44.0" y="177.0" width="362.0" height="65.0" rx="6" fill="#e6f2ec" stroke="#14684f" stroke-width="1.2"/>
+<text x="58.0" y="197.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#14684f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Tenure</text>
+<text x="58.0" y="214.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">until sixty five, with no renewal and no further</text>
+<text x="58.0" y="229.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">office</text>
+<line x1="194.0" y1="157.0" x2="194.0" y2="177.0" stroke="#d9d0bd" stroke-width="1.2" marker-end="url(#ar-5)"/>
+<rect x="44.0" y="266.0" width="424.0" height="65.0" rx="6" fill="#fdf0e6" stroke="#c2410c" stroke-width="1.2"/>
+<text x="58.0" y="286.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#c2410c" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Salary</text>
+<text x="58.0" y="303.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">charged on the Consolidated Fund and not variable to</text>
+<text x="58.0" y="318.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">disadvantage</text>
+<line x1="225.0" y1="246.0" x2="225.0" y2="266.0" stroke="#d9d0bd" stroke-width="1.2" marker-end="url(#ar-5)"/>
+<rect x="44.0" y="355.0" width="486.0" height="49.5" rx="6" fill="#fbeaec" stroke="#a51d2d" stroke-width="1.2"/>
+<text x="58.0" y="375.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#a51d2d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Removal</text>
+<text x="58.0" y="392.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">only by address of both Houses on proved misbehaviour or incapacity</text>
+<line x1="256.0" y1="335.0" x2="256.0" y2="355.0" stroke="#d9d0bd" stroke-width="1.2" marker-end="url(#ar-5)"/>
+<rect x="44.0" y="428.5" width="548.0" height="49.5" rx="6" fill="#f7f0dc" stroke="#8a6d1f" stroke-width="1.2"/>
+<text x="58.0" y="448.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Conduct</text>
+<text x="58.0" y="465.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">no practice after retirement in the courts of the Union or the states</text>
+<line x1="287.0" y1="408.5" x2="287.0" y2="428.5" stroke="#d9d0bd" stroke-width="1.2" marker-end="url(#ar-5)"/>
+<rect x="28" y="504" width="924" height="84" rx="7" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1"/>
+<rect x="28" y="504" width="4" height="84" fill="#8a6d1f"/>
+<text x="46.0" y="524.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT THIS SHOWS</text>
+<text x="46.0" y="546.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The fifth lock is the weakest in practice, because the bar applies to the Supreme Court and the High Courts and not to</text>
+<text x="46.0" y="564.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">tribunals and commissions, which is why retired judges are found in both. The first is the most contested, because</text>
+<text x="46.0" y="582.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">appointment is where independence is either secured or lost.</text></svg><figcaption><span class="fignum">Figure 1.5</span><b>Five locks, one of them loose</b>. The five constitutional safeguards of the independence of the judiciary.</figcaption></figure>
+
+<p>Independence is secured by five devices and compromised by one gap. Appointment through
+consultation protects the judge from the executive that would otherwise appoint him. Tenure to sixty
+five, with no renewal and no prospect of further office, protects him from the hope of promotion.
+Salary charged on the Consolidated Fund and not variable to his disadvantage protects him from the
+purse. Removal only by an address of both Houses on proved misbehaviour or incapacity protects him from
+a vindictive majority, since the majority required is larger than the one that makes a government. The
+bar on practice after retirement protects him from the temptation to decide in favour of a future
+client. The gap is that the bar applies to the Supreme Court and the High Courts and not to tribunals
+and commissions, which is why retired judges sit in both, and the further gap is that appointment,
+which is the lock that matters most, is now controlled by the judges themselves, which is either the
+guarantee of independence or the absence of accountability depending on who is speaking.</p>
+
+<h2 id="s15-9" data-num="15.9" data-nav="The year of the Commission" data-group="Part 4 · The record"><span class="n">15.9</span>The amendment that lasted a year</h2>
+
+<figure class="fig"><svg data-kind="plate" data-story="1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 380" data-layout="story" role="img" aria-label="Four beats trace the National Judicial Appointments Commission: the 99th Amendment and the Act of 2014, the constitution of the Commission, the judgment of October 2015 that struck both down, and the return of the collegium with the memorandum of procedure still unsettled."><defs><marker id="ar-6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="380" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The amendment that lasted a year</text><g style="--step:0">
+<text x="28.0" y="62.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6b6558" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">STEP BY STEP</text>
+</g>
+<g style="--step:1">
+<rect x="60.0" y="88.0" width="201.5" height="112.0" rx="9" fill="#fdf0e6" stroke="#c2410c" stroke-width="1.3"/>
+<circle cx="82.0" cy="110.0" r="11" fill="#c2410c"/>
+<text x="82.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="white" text-anchor="middle" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1</text>
+<text x="106.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Aug 2014</text>
+<text x="78.0" y="144.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Parliament passes the 99th</text>
+<text x="78.0" y="159.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Amendment and the</text>
+<text x="78.0" y="174.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Commission Act</text>
+</g>
+<line x1="263.5" y1="144.0" x2="275.5" y2="144.0" stroke="#6b6558" stroke-width="1.3" marker-end="url(#ar-6)"/>
+<g style="--step:2">
+<rect x="279.5" y="88.0" width="201.5" height="112.0" rx="9" fill="#ececf7" stroke="#3b3b98" stroke-width="1.3"/>
+<circle cx="301.5" cy="110.0" r="11" fill="#3b3b98"/>
+<text x="301.5" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="white" text-anchor="middle" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">2</text>
+<text x="325.5" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Oct 2014</text>
+<text x="297.5" y="144.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The Acts receive assent</text>
+<text x="297.5" y="159.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">and the Commission is</text>
+<text x="297.5" y="174.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">constituted</text>
+</g>
+<line x1="483.0" y1="144.0" x2="495.0" y2="144.0" stroke="#6b6558" stroke-width="1.3" marker-end="url(#ar-6)"/>
+<g style="--step:3">
+<rect x="499.0" y="88.0" width="201.5" height="112.0" rx="9" fill="#fbeaec" stroke="#a51d2d" stroke-width="1.3"/>
+<circle cx="521.0" cy="110.0" r="11" fill="#a51d2d"/>
+<text x="521.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="white" text-anchor="middle" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">3</text>
+<text x="545.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Oct 2015</text>
+<text x="517.0" y="144.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">A five judge bench strikes</text>
+<text x="517.0" y="159.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">both down by four to one</text>
+</g>
+<line x1="702.5" y1="144.0" x2="714.5" y2="144.0" stroke="#6b6558" stroke-width="1.3" marker-end="url(#ar-6)"/>
+<g style="--step:4">
+<rect x="718.5" y="88.0" width="201.5" height="112.0" rx="9" fill="#f7f0dc" stroke="#8a6d1f" stroke-width="1.3"/>
+<circle cx="740.5" cy="110.0" r="11" fill="#8a6d1f"/>
+<text x="740.5" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="white" text-anchor="middle" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">4</text>
+<text x="764.5" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">2015 to today</text>
+<text x="736.5" y="144.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The collegium returns, and</text>
+<text x="736.5" y="159.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">the memorandum stays</text>
+<text x="736.5" y="174.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">unwritten</text>
+</g>
+<rect x="28" y="242" width="924" height="102" rx="7" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1"/>
+<rect x="28" y="242" width="4" height="102" fill="#8a6d1f"/>
+<text x="46.0" y="262.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT THIS SHOWS</text>
+<text x="46.0" y="284.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Why it happened: Parliament and every state legislature ratified an amendment that would have given the executive</text>
+<text x="46.0" y="302.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">three of six votes on judicial appointments. What followed: the Court held that the Commission would compromise</text>
+<text x="46.0" y="320.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">independence, the amendment was voided, and the system it replaced came back with no statutory basis at all. What</text>
+<text x="46.0" y="338.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">remains is a collegium that no text mentions and a memorandum of procedure that has been negotiated for a decade.</text></svg><figcaption><span class="fignum">Figure 1.6</span><b>The amendment that lasted a year</b>. The National Judicial Appointments Commission from enactment to annulment.</figcaption></figure>
+
+<p>The Commission of 2014 is the only occasion on which an amendment ratified by the states and passed
+by both Houses was struck down in its entirety. The reasoning matters more than the result: the Court
+held that judicial primacy in appointments is part of the basic structure, that the presence of the Law
+Minister and of two persons chosen through a political committee would give the executive a decisive
+voice, and that the independence of the judiciary is not a privilege of the judges but a right of the
+litigant. The consequence is the arrangement described in 15.2, a collegium without a statute and a
+memorandum of procedure without an agreement.</p>
+
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 476" data-layout="timeline" role="img" aria-label="A timeline of the Supreme Court: the Court opens in 1950 with eight judges, the supersession of 1973, the Second Judges case of 1993, the striking down of the Commission in 2015, and the appointment of the fifty third Chief Justice in November 2025."><defs><marker id="ar-7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="476" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Five dates that changed the Court</text><line x1="172.0" y1="68.0" x2="172.0" y2="330.0" stroke="#d9d0bd" stroke-width="1.6" marker-end="url(#ar-7)"/>
+<text x="58.0" y="92.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#c2410c" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1950</text>
+<circle cx="172" cy="86" r="7" fill="#c2410c" stroke="#fbf7ef" stroke-width="2"/>
+<text x="198.0" y="92.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The Court opens in Delhi with eight judges</text>
+<text x="58.0" y="150.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#a51d2d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1973</text>
+<circle cx="172" cy="144" r="7" fill="#a51d2d" stroke="#fbf7ef" stroke-width="2"/>
+<text x="198.0" y="150.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">A. N. Ray is appointed over three senior judges</text>
+<text x="58.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#3b3b98" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">1993</text>
+<circle cx="172" cy="202" r="7" fill="#3b3b98" stroke="#fbf7ef" stroke-width="2"/>
+<text x="198.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Consultation is read as concurrence</text>
+<text x="58.0" y="266.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">2015</text>
+<circle cx="172" cy="260" r="7" fill="#8a6d1f" stroke="#fbf7ef" stroke-width="2"/>
+<text x="198.0" y="266.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The Commission is struck down and the collegium returns</text>
+<text x="58.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#14684f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">2025</text>
+<circle cx="172" cy="318" r="7" fill="#14684f" stroke="#fbf7ef" stroke-width="2"/>
+<text x="198.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Surya Kant becomes the fifty third Chief Justice on 24 November</text>
+<rect x="28" y="356" width="924" height="84" rx="7" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1"/>
+<rect x="28" y="356" width="4" height="84" fill="#8a6d1f"/>
+<text x="46.0" y="376.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8a6d1f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT THIS SHOWS</text>
+<text x="46.0" y="398.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The supersession of 1973 is the date the Court itself treats as its lowest point, and the Second Judges case is its</text>
+<text x="46.0" y="416.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">answer to it. Twenty two years separate the injury from the remedy, which is the ordinary speed of constitutional</text>
+<text x="46.0" y="434.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">correction.</text></svg><figcaption><span class="fignum">Figure 1.7</span><b>Five dates</b>. The Supreme Court at five moments between 1950 and 2025.</figcaption></figure>
+
+<h2 id="s15-10" data-num="15.10" data-nav="Madhya Pradesh" data-group="Part 5 · Madhya Pradesh and the present"><span class="n">15.10</span>Madhya Pradesh in the Supreme Court</h2>
+
+<div class="box mp"><span class="tag">Madhya Pradesh</span>
+<p><b>MP 1 · The route.</b> A case from Madhya Pradesh reaches the Supreme Court from the High Court of
+Madhya Pradesh at <b>Jabalpur</b>, which has benches at Indore and Gwalior, and the route is usually
+special leave under Article 136 rather than appeal as of right.</p>
+<p><b>MP 2 · Bhopal, 1984 and after.</b> The gas tragedy litigation ran for a quarter of a century in
+the Court, which fixed compensation in 1989, enhanced it in <b>2010</b> to ten lakh rupees for the
+dead and three lakh for the permanently disabled, and then heard a curative petition against its own
+order. The case is the standard Indian example of a curative petition and of the Court's power over its
+own judgments.<sup>‡</sup></p>
+<p><b>MP 3 · The recruitment scandal.</b> From <b>2013</b> the Court monitored the investigation into
+the state's recruitment examinations, and the monitoring produced a special investigation team, a
+series of status reports and a trial that is still running. The chapter states the supervision because
+it is the clearest case of judicial activism in the state's recent history.<sup>‡</sup></p>
+<p><b>MP 4 · March 2020.</b> When the government lost its majority in the Assembly, the Court ordered a
+floor test and fixed the hour at which it was to be held, which is the situational discretion of the
+Governor and the Speaker meeting a timetable set by the Court. The order came on <b>19 March 2020</b>
+and the test was held the next day.<sup>‡</sup></p>
+<p><b>MP 5 · Raj Bhavan, 2026.</b> A writ petition in the High Court on the continuance of the
+Governor beyond five years is the state's current constitutional case, and it is in the High Court and
+not in the Supreme Court, which is why the chapter discusses it in 15.12 rather than here.<sup>‡</sup></p>
+<p><b>MP 6 · The High Court's own writ power.</b> A litigant in Bhopal who alleges a violation of a
+fundamental right may go to the High Court under Article 226 or to the Supreme Court under Article 32,
+and the High Court's power is wider, because it covers legal rights that are not fundamental. The
+practical result is that the state's constitutional litigation begins at Jabalpur and reaches Delhi
+only where the question is one of general importance.</p>
+<p><b>MP 7 · The Court's seat.</b> Delhi is the seat of the Supreme Court and no sitting of the Court
+has ever been held in Bhopal, which is why the state's lawyers maintain a Delhi practice and why the
+question of regional benches is raised after every long cause list.</p>
+<p><b>MP 8 · What the exam asks.</b> The MPPSC papers ask the number of judges, the qualification of a
+judge, the removal procedure, the difference between Article 32 and Article 226, and the meaning of
+judicial review. All five are answered in this chapter with the state's own examples attached.</p>
+</div>
+
+<figure class="fig"><svg data-kind="plate" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 441" data-layout="demand" role="img" aria-label="Four rows of matters from Madhya Pradesh that reached the Supreme Court or the High Court: the Bhopal compensation, the recruitment scandal, the floor test of 2020, and the petition on the Governor continuance, with the outcome of each."><defs><marker id="ar-8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/></marker></defs><rect x="0" y="0" width="980" height="441" fill="#fbf7ef"/><text x="28.0" y="40.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#23211d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Madhya Pradesh in the Supreme Court</text><text x="46.0" y="80.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#6b6558" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">THE MATTER</text>
+<text x="462.0" y="80.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#6b6558" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">WHAT THE COURT DID</text>
+<text x="794.0" y="80.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#6b6558" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">VERDICT</text>
+<rect x="40.0" y="90.0" width="372.0" height="52.8" rx="6" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1.0"/>
+<rect x="456.0" y="90.0" width="320.0" height="52.8" rx="6" fill="#ececf7" stroke="#d9d0bd" stroke-width="1.0"/>
+<text x="48.0" y="108.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#c2410c" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Bhopal</text>
+<text x="52.0" y="126.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.3" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Compensation for the gas tragedy of 1984 to be raised</text>
+<text x="468.0" y="112.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.3" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The Court enhanced it in 2010 and heard a</text>
+<text x="468.0" y="127.3" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.3" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">curative petition after that</text>
+<line x1="434.0" y1="116.4" x2="450.0" y2="116.4" stroke="#a51d2d" stroke-width="1.6" marker-end="url(#ar-8)"/>
+<rect x="790.0" y="107.4" width="144.0" height="30.0" rx="5" fill="#fdf0e6" stroke="#c2410c" stroke-width="1.1"/>
+<text x="801.0" y="122.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#c2410c" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">partly</text>
+<rect x="40.0" y="160.8" width="372.0" height="68.2" rx="6" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1.0"/>
+<rect x="456.0" y="160.8" width="320.0" height="68.2" rx="6" fill="#ececf7" stroke="#d9d0bd" stroke-width="1.0"/>
+<text x="48.0" y="178.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#14684f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Examinations</text>
+<text x="52.0" y="196.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.3" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">A court monitored investigation into the recruitment</text>
+<text x="52.0" y="212.1" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.3" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">scandal</text>
+<text x="468.0" y="182.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.3" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The Court supervised the investigation from</text>
+<text x="468.0" y="198.1" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.3" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">2013</text>
+<line x1="434.0" y1="194.9" x2="450.0" y2="194.9" stroke="#a51d2d" stroke-width="1.6" marker-end="url(#ar-8)"/>
+<rect x="790.0" y="185.9" width="144.0" height="30.0" rx="5" fill="#e6f2ec" stroke="#14684f" stroke-width="1.1"/>
+<text x="801.0" y="200.9" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#14684f" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">done</text>
+<rect x="40.0" y="247.0" width="372.0" height="52.8" rx="6" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1.0"/>
+<rect x="456.0" y="247.0" width="320.0" height="52.8" rx="6" fill="#ececf7" stroke="#d9d0bd" stroke-width="1.0"/>
+<text x="48.0" y="265.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#3b3b98" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Assembly 2020</text>
+<text x="52.0" y="283.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.3" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">A floor test within a fixed time</text>
+<text x="468.0" y="269.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.3" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">The Court ordered the test and fixed the hour</text>
+<line x1="434.0" y1="273.4" x2="450.0" y2="273.4" stroke="#a51d2d" stroke-width="1.6" marker-end="url(#ar-8)"/>
+<rect x="790.0" y="264.4" width="144.0" height="30.0" rx="5" fill="#ececf7" stroke="#3b3b98" stroke-width="1.1"/>
+<text x="801.0" y="279.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#3b3b98" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">done</text>
+<rect x="40.0" y="317.8" width="372.0" height="52.8" rx="6" fill="#f7f0dc" stroke="#d9d0bd" stroke-width="1.0"/>
+<rect x="456.0" y="317.8" width="320.0" height="52.8" rx="6" fill="#ececf7" stroke="#d9d0bd" stroke-width="1.0"/>
+<text x="48.0" y="335.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#a51d2d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Raj Bhavan 2026</text>
+<text x="52.0" y="353.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.3" fill="#23211d" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">A decision on a Governor serving past five years</text>
+<text x="468.0" y="339.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.3" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">A writ petition is pending in the High Court</text>
+<line x1="434.0" y1="344.2" x2="450.0" y2="344.2" stroke="#a51d2d" stroke-width="1.6" marker-end="url(#ar-8)"/>
+<rect x="790.0" y="335.2" width="144.0" height="30.0" rx="5" fill="#fbeaec" stroke="#a51d2d" stroke-width="1.1"/>
+<text x="801.0" y="350.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#a51d2d" font-weight="600" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">pending</text>
+<line x1="40.0" y1="396.6" x2="196.0" y2="396.6" stroke="#6b6558" stroke-width="1.3" marker-end="url(#ar-8)"/>
+<text x="206.0" y="400.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#6b6558" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">read down: each row is one matter from the state and what came of it</text></svg><figcaption><span class="fignum">Figure 1.8</span><b>Four matters from the state</b>. What Madhya Pradesh has asked of the higher judiciary, and what it received.</figcaption></figure>
+
+<h2 id="s15-11" data-num="15.11" data-nav="Current affairs" data-group="Part 5 · Madhya Pradesh and the present"><span class="n">15.11</span>Current affairs: two windows</h2>
+
+<p><b>Window one, 2020 to 2024.</b> Three appointments and one judgment. The Court sat through the
+pandemic by video and decided the Article 370 references in December 2023, upholding the abrogation and
+directing elections in Jammu and Kashmir, and it decided the sub classification of Scheduled Castes in
+August 2024, holding by six to one that states may sub classify within the Scheduled Castes for the
+purpose of reservation. Sanjiv Khanna became the fifty first Chief Justice in November 2024, and the
+Court's strength of thirty four, fixed in 2019, remained unchanged through the period.<sup>‡</sup></p>
+
+<p><b>Window two, 2024 to today.</b> B. R. Gavai became the fifty second Chief Justice in May 2025 and
+retired in November, and <b>Surya Kant</b> took office as the <b>fifty third</b> Chief Justice on
+<b>24 November 2025</b>, with a term to <b>9 February 2027</b>.<sup>‡</sup> The Court decided the Tamil
+Nadu case on the Governor's assent in April 2025 and heard the reference arising from it under Article
+143. In <b>September 2026</b> a seven judge bench reserved judgment on the state's power to levy a
+surcharge or cess on turnover, a reference pending for twenty seven years, and on <b>23 September
+2026</b> a division bench delivered a split verdict on the challenge to the Chief Election Commissioner
+and Other Election Commissioners Act of 2023, both judges asking the Chief Justice to consider a
+<b>permanent five judge bench</b> for pure constitutional questions.<sup>‡</sup> On <b>1 September
+2026</b> the Court used Article 142 to quash the criminal cases arising from the NEET protests and
+directed a compensation policy, which is the activism of 15.7 in its current form. The seven judge
+bench on the privileges of legislators began hearings on <b>6 October 2026</b>.<sup>‡</sup></p>
+
+<h2 id="s15-12" data-num="15.12" data-nav="The card" data-group="Part 5 · Madhya Pradesh and the present"><span class="n">15.12</span>The card, and what this chapter admits</h2>
+
+<div class="box card" data-card="s15-12"><span class="tag">The card · The Supreme Court</span>
+<p><b>The composition.</b> Thirty four judges since 2019, up from eight in 1950, the number fixed by
+Parliament seven times.</p>
+<p><b>The appointment.</b> President appoints after consultation; the word became concurrence in 1993
+and a collegium of four in 1998; the Commission of 2014 was struck down in 2015.</p>
+<p><b>The qualifications.</b> Citizen, plus five years as a High Court judge, or ten years as an
+advocate, or a distinguished jurist. Retirement at sixty five. Removal only by address on proved
+misbehaviour or incapacity, never yet completed.</p>
+<p><b>The jurisdictions.</b> Exclusive original under Article 131, concurrent writ under Article 32,
+appellate under Articles 132 to 134, special leave under Article 136, advisory under Article 143,
+review under Article 137, and the curative petition with no article at all.</p>
+<p><b>The three ideas.</b> Review is a power, activism is a disposition, PIL is a procedure.</p>
+<p><b>The independence.</b> Five locks, and appointment is the one that is contested.</p>
+<p class="hi">संक्षेप में: अनुच्छेद 124 से 147 तक एक ही न्यायालय है, पर उसके न्यायाधीशों की नियुक्ति की प्रक्रिया संविधान में नहीं, न्यायालय के निर्णयों में है।</p>
+</div>
+
+<p><b>What this chapter admits.</b> The description of the office follows Articles 124 to 147 and the
+shelf's chapter 26, including its account of the four judges cases and the fifteen references to 2012.
+The current strength, the salary figures and the dates of the Chief Justices are marked where they come
+from outside the shelf. The chapter gives the reference of May 2025 and the matters of 2026 as they were
+reported in October 2026, and a reader who uses it after the Article 143 reference is answered must read
+the answer before 15.2. The Madhya Pradesh block states the Bhopal, recruitment and floor test matters
+without attributing motives and without the figures that would turn a summary into a judgment of its
+own. No part of the chapter is a reconstruction.</p>
+</div></div></div>
+<nav class="booknav"><a href="11-system-of-government.html">← Ch. 10</a><span class="sep">·</span><a href="index.html">Contents</a><span class="sep">·</span><a href="15-state-legislature.html">Ch. 14 →</a></nav>
+</body>
+</html>

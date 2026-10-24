@@ -358,6 +358,7 @@ def build(check=False):
                     'union-legislature': '13-union-legislature.html',
                     'state-executive': '14-state-executive.html',
                     'state-legislature': '15-state-legislature.html',
+                    'supreme-court': '16-supreme-court.html',
                     'crown-rule': '01b-crown-rule.html',
                     'the-assembly': '03a-the-assembly.html',
                     'the-charges': '03b-the-charges.html',

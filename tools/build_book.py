@@ -75,6 +75,9 @@ BOOK = [
     ('11-system-of-government', '10', 'The System of Government', 'written',
      'Why India chose the parliamentary model, the five clauses that carry it, what it costs, and '
      'the six tests it survived.'),
+    ('16-supreme-court', '15', 'The Supreme Court', 'written',
+     'One court for the whole country, the collegium that no article mentions, and the jurisdictions '
+     'sorted by who else may act.'),
     ('15-state-legislature', '14', 'The State Legislature', 'written',
      'The Assembly, the Council where there is one, and the four month machine that settles every '
      'disagreement.'),

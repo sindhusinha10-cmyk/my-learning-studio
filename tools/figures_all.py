@@ -3472,3 +3472,177 @@ FIGS.update({'ch15-twochambers': ch15_twochambers, 'ch15-council': ch15_council,
              'ch15-delay': ch15_delay, 'ch15-position': ch15_position,
              'ch15-story': ch15_story, 'ch15-timeline': ch15_timeline,
              'ch15-mp': ch15_mp})
+
+
+# ---------------------------------------------------------------- chapter 16
+def ch16_strength():
+    svg, _ = F.bars('The Court grows by statute', 'judges, including the Chief Justice', [
+        ('1950, the original eight', 8, 'indigo'),
+        ('1956', 11, 'amber'),
+        ('1960', 14, 'green'),
+        ('1977', 18, 'gold'),
+        ('1986', 26, 'crimson'),
+        ('2008', 31, 'indigo'),
+        ('2019, where it stands', 34, 'green'),
+    ], 'Parliament has raised the ceiling seven times and never lowered it',
+        'Seven bars show the strength of the Supreme Court as Parliament fixed it: eight in 1950, '
+        'eleven in 1956, fourteen in 1960, eighteen in 1977, twenty six in 1986, thirty one in 2008 '
+        'and thirty four in 2019.',
+        note='The number is a parliamentary decision and not a constitutional one, which is why the '
+             'Court has grown faster than the Constitution says anything about it. Every increase '
+             'has followed a rise in the Court arrears, and none has been reversed.')
+    return ('Seven increases, no decrease', svg,
+            'The authorised strength of the Supreme Court at each increase since 1950.')
+
+
+def ch16_consultation():
+    svg, _ = F.cascade([
+        ('1981', 'Exchange of views', 'consultation does not mean concurrence', 'amber'),
+        ('1993', 'Concurrence', 'the Chief Justice advice binds the President', 'indigo'),
+        ('1998', 'A plurality', 'a collegium of four, not one man', 'green'),
+        ('2015', 'The collegium survives', 'the Commission is struck down', 'crimson'),
+    ], 'Four readings of one word',
+        'Four stages in the meaning of consultation: the First Judges case of 1981 read it as '
+        'exchange of views, the Second Judges case of 1993 as concurrence, the Third Judges case of '
+        '1998 as the opinion of a collegium of four, and the Fourth Judges case of 2015 restored the '
+        'collegium by striking down the National Judicial Appointments Commission.',
+        note='Article 124 says the President appoints after consultation. Everything that follows, '
+             'including the word collegium and the entire quarrel between the judiciary and the '
+             'executive, is a judicial reading of four syllables that the Constitution does not use.')
+    return ('What consultation came to mean', svg,
+            'The four judicial readings of the word consultation in Article 124.')
+
+
+def ch16_jurisdiction():
+    svg, _ = F.tree(('The Supreme Court', 'indigo'), [
+        ('Where it is the only court', ['disputes between the Union and the states', 'and between '
+                                                                                     'states, under '
+                                                                                     'Article 131'],
+         'crimson'),
+        ('Where it hears appeals', ['constitutional, civil and criminal appeals', 'and special '
+                                                                                   'leave under '
+                                                                                   'Article 136'],
+         'amber'),
+        ('Where it answers', ['a reference by the President under Article 143', 'and review of its '
+                                                                                'own judgments '
+                                                                                'under Article 137'],
+         'green'),
+    ], 'Seven jurisdictions in three groups',
+        'A tree sorting the Supreme Court jurisdictions into the exclusive original jurisdiction '
+        'over federal disputes, the appellate jurisdiction including special leave, and the '
+        'advisory and review powers, with the writ jurisdiction held concurrently with the High '
+        'Courts.',
+        note='The grouping is the exam answer. Exclusive original jurisdiction is the only place '
+             'where no other court can act. Writ jurisdiction under Article 32 is original but not '
+             'exclusive, because Article 226 gives the High Courts the same power in wider terms.')
+    return ('Exclusive, appellate, advisory', svg,
+            'The jurisdictions of the Supreme Court sorted by who else may act.')
+
+
+def ch16_removal():
+    svg, _ = F.flow([
+        ('A motion of 100 or 50', 'amber'),
+        ('Admitted?', 'crimson'),
+        ('A committee reports', 'indigo'),
+        ('Special majority in both', 'green'),
+        ('Address to the President', 'gold'),
+    ], 'Impeachment, in five steps',
+        'A five step flow for the removal of a Supreme Court judge: a motion signed by 100 members '
+        'of the Lok Sabha or 50 of the Rajya Sabha, admission by the presiding officer, a three '
+        'member inquiry committee, a special majority in each House, and an address to the '
+        'President.', decision_at=1,
+        note='The barrier is the second step. There is no appeal against a refusal to admit the '
+             'motion, and no judge of the Supreme Court has been removed, in one attempt, that of '
+             'Justice V. Ramaswami, whose motion failed in the Lok Sabha in 1993.')
+    return ('The motion that has never succeeded', svg,
+            'The procedure for removing a Supreme Court judge, with the admission of the motion as '
+            'the gate.')
+
+
+def ch16_independence():
+    svg, _ = F.stack([
+        ('Appointment', 'by the President after consultation, which the Court reads as the '
+                        'collegium', 'indigo'),
+        ('Tenure', 'until sixty five, with no renewal and no further office', 'green'),
+        ('Salary', 'charged on the Consolidated Fund and not variable to disadvantage', 'amber'),
+        ('Removal', 'only by address of both Houses on proved misbehaviour or incapacity',
+         'crimson'),
+        ('Conduct', 'no practice after retirement in the courts of the Union or the states',
+         'gold'),
+    ], 'Five locks on the door',
+        'Five bands set out the safeguards of judicial independence: appointment through '
+        'consultation, tenure to sixty five, salary charged on the Consolidated Fund, removal only '
+        'by a parliamentary address, and a bar on practice after retirement.',
+        note='The fifth lock is the weakest in practice, because the bar applies to the Supreme '
+             'Court and the High Courts and not to tribunals and commissions, which is why retired '
+             'judges are found in both. The first is the most contested, because appointment is '
+             'where independence is either secured or lost.')
+    return ('Five locks, one of them loose', svg,
+            'The five constitutional safeguards of the independence of the judiciary.')
+
+
+def ch16_story():
+    svg, _ = F.story([
+        ('Aug 2014', 'Parliament passes the 99th Amendment and the Commission Act', 'amber'),
+        ('Oct 2014', 'The Acts receive assent and the Commission is constituted', 'indigo'),
+        ('Oct 2015', 'A five judge bench strikes both down by four to one', 'crimson'),
+        ('2015 to today', 'The collegium returns, and the memorandum stays unwritten', 'gold'),
+    ], 'The amendment that lasted a year',
+        'Four beats trace the National Judicial Appointments Commission: the 99th Amendment and '
+        'the Act of 2014, the constitution of the Commission, the judgment of October 2015 that '
+        'struck both down, and the return of the collegium with the memorandum of procedure still '
+        'unsettled.',
+        note='Why it happened: Parliament and every state legislature ratified an amendment that '
+             'would have given the executive three of six votes on judicial appointments. What '
+             'followed: the Court held that the Commission would compromise independence, the '
+             'amendment was voided, and the system it replaced came back with no statutory basis '
+             'at all. What remains is a collegium that no text mentions and a memorandum of '
+             'procedure that has been negotiated for a decade.')
+    svg = svg.replace('<svg ', '<svg data-kind="plate" ', 1)
+    return ('The amendment that lasted a year', svg,
+            'The National Judicial Appointments Commission from enactment to annulment.')
+
+
+def ch16_timeline():
+    svg, _ = F.timeline([
+        ('1950', 'The Court opens in Delhi with eight judges', 'amber'),
+        ('1973', 'A. N. Ray is appointed over three senior judges', 'crimson'),
+        ('1993', 'Consultation is read as concurrence', 'indigo'),
+        ('2015', 'The Commission is struck down and the collegium returns', 'gold'),
+        ('2025', 'Surya Kant becomes the fifty third Chief Justice on 24 November', 'green'),
+    ], 'Five dates that changed the Court',
+        'A timeline of the Supreme Court: the Court opens in 1950 with eight judges, the supersession '
+        'of 1973, the Second Judges case of 1993, the striking down of the Commission in 2015, and '
+        'the appointment of the fifty third Chief Justice in November 2025.',
+        note='The supersession of 1973 is the date the Court itself treats as its lowest point, and '
+             'the Second Judges case is its answer to it. Twenty two years separate the injury from '
+             'the remedy, which is the ordinary speed of constitutional correction.')
+    return ('Five dates', svg,
+            'The Supreme Court at five moments between 1950 and 2025.')
+
+
+def ch16_mp():
+    svg, _ = F.demand([
+        ('Bhopal', 'Compensation for the gas tragedy of 1984 to be raised',
+         'The Court enhanced it in 2010 and heard a curative petition after that', 'partly',
+         'amber'),
+        ('Examinations', 'A court monitored investigation into the recruitment scandal',
+         'The Court supervised the investigation from 2013', 'done', 'green'),
+        ('Assembly 2020', 'A floor test within a fixed time',
+         'The Court ordered the test and fixed the hour', 'done', 'indigo'),
+        ('Raj Bhavan 2026', 'A decision on a Governor serving past five years',
+         'A writ petition is pending in the High Court', 'pending', 'crimson'),
+    ], 'Madhya Pradesh in the Supreme Court',
+        'Four rows of matters from Madhya Pradesh that reached the Supreme Court or the High Court: '
+        'the Bhopal compensation, the recruitment scandal, the floor test of 2020, and the petition '
+        'on the Governor continuance, with the outcome of each.',
+        left_head='THE MATTER', right_head='WHAT THE COURT DID',
+        footer='read down: each row is one matter from the state and what came of it')
+    return ('Four matters from the state', svg,
+            'What Madhya Pradesh has asked of the higher judiciary, and what it received.')
+
+
+FIGS.update({'ch16-strength': ch16_strength, 'ch16-consultation': ch16_consultation,
+             'ch16-jurisdiction': ch16_jurisdiction, 'ch16-removal': ch16_removal,
+             'ch16-independence': ch16_independence, 'ch16-story': ch16_story,
+             'ch16-timeline': ch16_timeline, 'ch16-mp': ch16_mp})

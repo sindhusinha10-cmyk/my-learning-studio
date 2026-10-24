@@ -637,7 +637,8 @@ def seats(groups, title, aria, note='', cols=40, cell=12, gap=9, footer=''):
 
 
 # ---------------------------------------------------------------- asked vs granted
-def demand(rows, title, aria, note='', left_head='WHAT WAS ASKED', right_head='WHAT THE ACT GAVE'):
+def demand(rows, title, aria, note='', left_head='WHAT WAS ASKED', right_head='WHAT THE ACT GAVE',
+           footer='read down: each row is one demand and one answer'):
     """One row per demand: who asked, what they asked, what the statute did.
 
     This is the shape of every colonial Act, and of half the Constitution's
@@ -674,8 +675,7 @@ def demand(rows, title, aria, note='', left_head='WHAT WAS ASKED', right_head='W
             body.append(text(cx + 7, cy + 15 + j * 14, ln, 11.2, C[tone], True))
         y += bh + 18
     body.append(line(lx - 6, y + 2, lx + 150, y + 2, MUTE, 1.3, arrow=True))
-    body.append(text(lx + 160, y + 6, 'read down: each row is one demand and one answer',
-                     11, MUTE))
+    body.append(text(lx + 160, y + 6, footer, 11, MUTE))
     svg = frame(y + 46, '\n'.join(body), title, aria, note=note)
     return svg.replace('<svg ', '<svg data-kind="plate" ', 1), y + 46
 
