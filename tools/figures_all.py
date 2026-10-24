@@ -170,22 +170,44 @@ def ch01_lists():
 
 
 def ch01_transfer():
-    svg, _ = F.story(
-        [('A trading company', 'a charter, a monopoly and a warehouse', 'amber'),
-         ('Diwan of Bengal', 'revenue and civil justice, 1765', 'indigo'),
-         ('Parliament regulates', 'the Regulating Act, 1773', 'green'),
-         ('Crown takes policy', "Pitt's Act and the Board of Control, 1784", 'gold'),
-         ('Crown takes the government', 'the Company abolished, 1858', 'crimson'),
-         ('Indians enter', 'councils, portfolios and elections, 1861–1919', 'indigo')],
-        'How power actually moved, 1765 to 1919',
-        'Six numbered steps from a trading company to Indian participation, each taking one '
-        'function from the Company and giving it either to the Crown or, later, to Indians.',
+    """Six transfers of function, each with what it moved and what it left alone."""
+    svg, _ = F.ladder(
+        [(1765, 'The Diwani of Bengal',
+          'Revenue and civil justice pass to the Company, so a trading body now collects the '
+          'taxes and tries the suits that its own trade creates. What it left alone: the '
+          'Nawab keeps a title without a treasury.', 'amber'),
+         (1773, 'Parliament takes a hand',
+          'The Regulating Act creates a Governor-General and a council, and makes the Court of '
+          'Directors report to the ministry. What it left alone: the Company keeps both trade '
+          'and government.', 'indigo'),
+         (1784, "Pitt divides the Company",
+          'The Board of Control takes war, revenue and diplomacy, and the Directors keep '
+          'patronage. What it left alone: the men who governed India were still chosen by the '
+          'body that traded with it.', 'green'),
+         (1813, 'The monopoly goes',
+          'Trade is opened to all British subjects, a lakh is set aside for education, and the '
+          'charter is renewed with a clause on missionaries. What it left alone: no Indian '
+          'enters any office by right.', 'gold'),
+         (1858, 'The Crown takes the government',
+          'The Company is abolished, a Secretary of State answers to Parliament, and the '
+          'Governor-General becomes a Viceroy. What it left alone: every office remained '
+          'official and every council nominated.', 'crimson'),
+         (1861, 'Indians enter the councils',
+          'Nomination brings Indians into law-making, which runs through 1892, 1909 and 1919 '
+          'until ministers hold portfolios. What it left alone: the executive answered to the '
+          'Viceroy, not to the chamber that debated it.', 'indigo')],
+        'How power actually moved, one function at a time',
+        'Six transfers from 1765 to 1919, each naming the function that changed hands and the '
+        'part of the machinery the Act deliberately left where it was.',
         note='No single Act transferred power. Each crisis moved one function and left the rest '
              'where it was, which is why the period has to be read as a sequence and not as a '
              'list. The sequence also explains 1947: by then the Crown held everything, so '
-             'independence could be done with a single transfer rather than twenty.')
+             'independence could be done with a single transfer rather than twenty, and the '
+             'only question left was who would inherit the whole machine.')
+    svg = svg.replace('<svg ', '<svg data-kind="plate" ', 1)
     return ('The transfer of power, one function at a time', svg,
-            '1765 to 1919 in six moves. Read it as a staircase, not as a list of statutes.')
+            '1765 to 1919 in six moves, each with the function that moved and the part of the '
+            'machinery that stayed where it was.')
 
 
 def ch01_services():
@@ -210,6 +232,9 @@ def ch01_services():
              'and removable only through a judicial finding is a service that can survive a '
              'change of government, which is precisely why the Assembly wrote Articles 315 to '
              '323 with the 1926 commission in view.')
+    # A plate, not a figure: each rung carries the date, the change and the clause that
+    # proves it, and the band below draws the conclusion from all five.
+    svg = svg.replace('<svg ', '<svg data-kind="plate" ', 1)
     return ('The civil service, 1773 to 1950: patronage, promise, examination, statute', svg,
             'Every rung moves the power of appointment further from the executive. '
             'Article 311 is the last rung: a civil servant can be dismissed only after inquiry.')
@@ -389,43 +414,171 @@ def figure_html(name, number=''):
 
 # ------------------------------------------------- chapter 01, the categories
 def ch01_rungmap():
-    """The staircase: which crisis lifted the country to which rung."""
-    steps = [
-        ('L0', '1765', 'Company rule'),
-        ('L1', '1858', 'Crown rule'),
-        ('L2', '1861', 'Presence'),
-        ('L3', '1892', 'Voice'),
-        ('L4', '1919', 'Dyarchy'),
-        ('L5', '1937', 'Autonomy'),
-        ('L6', '1947', 'Dominion'),
-        ('L7', '1950', 'Republic'),
+    """Eight rungs: the test that defines each, the dates it held, and its price."""
+    rungs = [
+        ('L0', 'Company rule', '1765 to 1858',
+         'Sovereignty sits in a chartered corporation. No Indian holds any office by right, '
+         'and the Company both trades and governs.', 'the Diwani of Bengal, 1765', 'amber'),
+        ('L1', 'Crown rule, no Indians', '1858 to 1861',
+         'Sovereignty passes to the Crown. Every office and every seat is official, and the '
+         'Secretary of State answers to Parliament.', 'the Revolt of 1857', 'indigo'),
+        ('L2', 'Presence', '1861 to 1892',
+         'Indians enter the legislature by nomination, with the right to sit, speak and hold '
+         'no power to refuse anything.', 'the policy of association', 'green'),
+        ('L3', 'Voice', '1892 to 1919',
+         'The budget can be discussed, questions can be asked, and electorates exist, while '
+         'the executive still answers to nobody in India.', 'the demand for discussion', 'gold'),
+        ('L4', 'Partial responsibility', '1919 to 1937',
+         'Elected ministers hold the transferred subjects in the provinces. The centre is '
+         'untouched, and the governor may override.', 'the demand for responsibility, and a war',
+         'crimson'),
+        ('L5', 'Provincial autonomy', '1937 to 1947',
+         'The province is responsible to its own legislature. The centre is reserved, and the '
+         'federation of 1935 never forms.', 'a report nobody in India would testify to',
+         'indigo'),
+        ('L6', 'Dominion', '1947 to 1950',
+         'Responsibility arrives at the centre, sovereignty still sits with the Crown, and the '
+         'constitution is still not written by Indians.', 'a war, a fleet and a mission',
+         'green'),
+        ('L7', 'Republic', '1950 onward',
+         'Sovereignty sits with the people, and the constitution is made by an elected Indian '
+         'assembly that could have written anything.', 'an assembly', 'crimson'),
     ]
-    risers = {0: '1857', 4: 'the war', 5: 'Simon', 6: 'the war'}
-    x0, y0, sw, sh = 54, 96, (F.W - 108) / 8.0, 38
-    body = []
-    for i, (code, year, name) in enumerate(steps):
-        x = x0 + i * sw
-        y = y0 + 300 - i * 34
-        tone = 'green' if i >= 6 else ('indigo' if i >= 4 else 'amber')
-        body.append(F.rect(x + 2, y, sw - 4, sh, F.TINT[tone], F.C[tone], 5, sw=1.2))
-        body.append(F.text(x + 9, y + 16, f'{code} · {year}', 11.4, F.C[tone], True))
-        body.append(F.text(x + 9, y + 31, name, 11.0, F.INK))
-        if i in risers:
-            body.append(F.line(x + sw / 2, y - 2, x + sw / 2, y - 30,
-                               F.MUTE, 1.4, arrow=True))
-            body.append(F.text(x + sw / 2 + 5, y - 14, risers[i], 11.0, F.MUTE))
-    body.append(F.line(x0, y0 + 358, F.W - 54, y0 + 358, F.MUTE, 1.5, arrow=True))
-    body.append(F.text(F.W - 56, y0 + 376, 'time, 1765 to 1950', 11.2, F.MUTE,
-                       True, 'end'))
-    svg = F.frame(y0 + 392, '\n'.join(body),
+    left, top = 46.0, 92.0
+    bandh = 30.0
+    name_w, test_x, test_w = 158.0, 292.0, 396.0
+    body = [F.text(left, top - 4, 'THE RUNG', 11, F.MUTE, True),
+            F.text(test_x, top - 4, 'THE TEST THAT DEFINES IT', 11, F.MUTE, True),
+            F.text(706, top - 4, 'THE DATES IT HELD', 11, F.MUTE, True)]
+    y = top + 10
+    for i, (code, name, dates, test, price, tone) in enumerate(rungs):
+        nlines = F.wrap(name, 11.6, name_w, bold=True)[:2]
+        tlines = F.wrap(test, 11.3, test_w)[:3]
+        rowh = 20 + max(len(nlines) * 14, len(tlines) * 14.6) + 14
+        body.append(F.rect(left, y, F.W - 92, rowh - 6, F.TINT[tone], F.C[tone], 6, sw=1.2))
+        body.append(F.text(left + 10, y + 20, code, 14, F.C[tone], True))
+        for j, ln in enumerate(nlines):
+            body.append(F.text(left + 46, y + 20 + j * 14, ln, 11.6, F.INK, True))
+        for j, ln in enumerate(tlines):
+            body.append(F.text(test_x, y + 20 + j * 14.6, ln, 11.3, F.INK))
+        body.append(F.text(706, y + 20, dates, 11.4, F.C[tone], True))
+        y += rowh
+        if price and i < len(rungs) - 1:
+            body.append(F.line(left + 6, y + 2, left + 6, y + bandh - 8, F.C['gold'], 1.6,
+                               arrow=True))
+            body.append(F.text(left + 16, y + bandh / 2 + 2,
+                               f'climbed here, on this alone: {price}', 11.2, F.C['gold'],
+                               True))
+            body.append(F.line(left + 6, y + bandh - 6, F.W - 52, y + bandh - 6, F.RULE, 1.0,
+                               dash='3 4'))
+            y += bandh
+    svg = F.frame(y + 34 - 26 + 26, '\n'.join(body),
                   'Each rung was climbed after a crisis, never before one',
-                  'A staircase of eight rungs from Company rule in 1765 to the republic in '
-                  '1950, with the crisis named on the risers that lifted the country from '
-                  'one rung to the next.')
-    return ('The ladder, and what stood under each rung', svg,
-            'No Act moved the country two rungs at once, and no rung was climbed without a '
-            'crisis underneath it. Read the risers rather than the steps: they are the '
-            'causes, and they are what a mains answer is asking for.')
+                  'Eight rungs from Company rule in 1765 to the republic in 1950, each with the '
+                  'test that defines it, the years it held, and in the band between rows the '
+                  'crisis that carried the country up to it. No instrument climbed two rungs.',
+                  note='Read the gold bands rather than the rows. Every advance in this chapter '
+                       'was conceded after something had already happened, and the band names '
+                       'the something. That is the answer to the question whether the British '
+                       'gave India self government: they gave nothing that had not first been '
+                       'demanded, and usually a generation after it was demanded.')
+    svg = svg.replace('<svg ', '<svg data-kind="plate" ', 1)
+    return ('Eight rungs, each with its test and its price', svg,
+            'A ladder of eight rungs, the test that defines each, and the crisis that bought '
+            'the step up.')
+
+
+def ch01_acts():
+    """The fifteen instruments, what each decided, and where the ladder changed."""
+    acts = [
+        ('1773', 'Regulating Act', 'amber',
+         'Created the Governor-General and gave him four colleagues, any three of whom could '
+         'outvote him.'),
+        ('1781', 'Amending Act, the Act of Settlement', 'amber',
+         'Told the Supreme Court that revenue and the official acts of the government were not '
+         'its business.'),
+        ('1784', 'Pitt India Act', 'amber',
+         'Split the Company in two, commerce to the Directors and politics to a Board chosen by '
+         'the Crown.'),
+        ('1786', 'Act of 1786', 'amber',
+         'Let one Governor-General override his own council, at the price of his having asked for '
+         'it.'),
+        ('1793', 'Charter Act', 'amber',
+         'Made that override permanent in the office and sent five hundred thousand pounds a year '
+         'to London.'),
+        ('1813', 'Charter Act', 'amber',
+         'Sold the Indian monopoly for a clause on missionaries and a lakh of rupees for '
+         'education.'),
+        ('1833', 'Charter Act', 'amber',
+         'Gave India one government, one legislature and one law-maker, and said no office was '
+         'closed by birth or religion.'),
+        ('1853', 'Charter Act', 'amber',
+         'Separated law-making from governing and opened the service to an examination held in '
+         'London.'),
+        ('1858', 'Government of India Act', 'indigo',
+         'Abolished the Company, put a Secretary of State in its place, and left the '
+         'administration in India untouched.'),
+        ('1861', 'Indian Councils Act', 'green',
+         'Brought Indians into the legislature by nomination, restored law-making to the '
+         'presidencies, and armed the Viceroy with an ordinance.'),
+        ('1892', 'Indian Councils Act', 'gold',
+         'Let the councils talk about the budget and ask questions, and let them decide nothing.'),
+        ('1909', 'Indian Councils Act, Morley and Minto', 'gold',
+         'Made the Muslim electorate a separate constituency and put one Indian inside the '
+         'executive.'),
+        ('1919', 'Government of India Act', 'crimson',
+         'Gave the provinces dyarchy with finance reserved, gave the centre two chambers and no '
+         'responsibility, and promised a commission in ten years.'),
+        ('1935', 'Government of India Act', 'indigo',
+         'Gave the provinces autonomy, wrote a federation the princes declined, and drafted the '
+         'machinery the Republic would use.'),
+        ('1947', 'Indian Independence Act', 'green',
+         'Ended the sovereignty of the Crown, made two dominions, and left the Assembly free to '
+         'write what it liked.'),
+    ]
+    rung = {'1773': 'L0', '1781': 'L0', '1784': 'L0', '1786': 'L0', '1793': 'L0',
+            '1813': 'L0', '1833': 'L0', '1853': 'L0', '1858': 'L1', '1861': 'L2',
+            '1892': 'L3', '1909': 'L3', '1919': 'L4', '1935': 'L5', '1947': 'L6'}
+    climbs = {'1858': 'the Revolt of 1857',
+              '1861': 'the policy of association',
+              '1892': 'the demand for discussion',
+              '1919': 'a war and the demand for responsibility',
+              '1935': 'a report nobody in India would testify to',
+              '1947': 'a war, a fleet and a mission'}
+    left, top = 46.0, 92.0
+    body = [F.text(left, top - 6, 'THE YEAR', 11, F.MUTE, True),
+            F.text(left + 78, top - 6, 'THE INSTRUMENT AND WHAT IT DECIDED', 11, F.MUTE, True)]
+    y = top + 6
+    for year, name, tone, what in acts:
+        if year in climbs:
+            body.append(F.line(left, y + 4, left, y + 20, F.C['gold'], 1.6, arrow=True))
+            body.append(F.text(left + 10, y + 18,
+                               f'climbed to {rung[year]} with this Act, and on this alone: '
+                               f'{climbs[year]}', 11.2, F.C['gold'], True))
+            y += 26
+        lines = F.wrap(f'{name}. {what}', 11.2, F.W - 190)
+        rh = 20 + len(lines) * 15.2
+        body.append(F.rect(left - 4, y, F.W - 84, rh, F.TINT[tone], 'none', 4, sw=0))
+        body.append(F.text(left, y + 16, year, 12.4, F.C[tone], True))
+        for j, ln in enumerate(lines):
+            body.append(F.text(left + 78, y + 16 + j * 15.2, ln, 11.2,
+                               F.INK if j == 0 else F.MUTE))
+        y += rh + 3
+    svg = F.frame(y + 30, '\n'.join(body),
+                  'Fifteen instruments, and the six points at which the rung changed',
+                  'All fifteen instruments from the Regulating Act of 1773 to the Independence '
+                  'Act of 1947, each with the one thing it decided, the rung of the ladder it '
+                  'left the country on, and a marker at each of the six points where an Act '
+                  'carried the country up a rung.',
+                  note='The colour of a row is the rung the instrument created, so the eight '
+                       'amber rows left the country exactly where it was. Six Acts moved it up '
+                       'one rung and no Act moved it up two. 1909 is the odd row: it changed who '
+                       'voted without changing what the voter could decide, which is why the '
+                       'Morley and Minto council is remembered as an electorate rather than a '
+                       'reform.')
+    svg = svg.replace('<svg ', '<svg data-kind="plate" ', 1)
+    return ('Fifteen instruments, and the six climbs', svg,
+            'Every Act from 1773 to 1947, what it decided, and where the ladder changed.')
 
 
 def ch01_pillarheat():
@@ -514,7 +667,7 @@ def ch01_legisize():
 
 
 # the figures defined above, registered after their definitions
-FIGS.update({'ch01-rungmap': ch01_rungmap,
+FIGS.update({'ch01-rungmap': ch01_rungmap, 'ch01-acts': ch01_acts,
              'ch01-pillarheat': ch01_pillarheat,
              'ch01-legisize': ch01_legisize})
 

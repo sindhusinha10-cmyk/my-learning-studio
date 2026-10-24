@@ -11,3 +11,4 @@ Pages that were superseded by a rewrite, kept so that nothing is lost by acciden
 | `src-08-fundamental-rights.html` | the 08a, 08b and 08c split | 24 October 2026 |
 
 Nothing here is built or served. Delete the folder once the replacements have been read.
+| `03-preamble.html` | 05-preamble.html, the live Preamble chapter | 24 October 2026 |
