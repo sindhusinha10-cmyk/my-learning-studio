@@ -262,7 +262,7 @@ ROWS = [
 ("S. Movements", "the Communist Party of India, 1925", r"Communist", 2, "s1-12B"),
 ("S. Movements", "the Hindustan Socialist Republican Association and Bhagat Singh", r"Bhagat Singh|HSRA", 2, "s1-12B"),
 ("S. Movements", "Kakori, 1925", r"Kakori", 3, "s1-12B"),
-("S. Movements", "the Indian Association, 1876", r"Indian Association", 2, "s1-12B"),
+("S. Movements", "the Indian Association, 1876", r"(?<!Women's )Indian Association|Indian Association, 1876", 2, "s1-22"),
 ("S. Movements", "the Servants of India Society, 1905", r"Servants of India", 2, "s1-12B"),
 ("S. Movements", "the Justice Party, 1917", r"Justice Party", 3, "s1-12B"),
 ("S. Movements", "the Self Respect Movement", r"Self Respect|Periyar", 3, "s1-12B"),

@@ -10,7 +10,15 @@ considered rather than to be read:
   HEDGE     "and one that", "which is", "in the sense that" stacked twice or more
   NOBODY    no named person, no digit, no place: an actorless paragraph
   DEBRIS    three or more citation markers inside one paragraph
-  CELLPROSE a table cell holding twenty five words or more of sentences
+  CELLPROSE a table cell that hides a chain of clauses: two or more semicolons,
+            two or more sentence stops, or more than ninety words
+
+The CELLPROSE rule was length alone until 26 October 2026, and length is the wrong
+measure twice over. A cell of thirty words that lists four subjects is what a table
+is for, and the editor's own worst cell is nine words long: "Nobody's, in law.
+Everybody's, in practice." What makes a cell prose is a clause chain, so that is
+what is now counted. CLARITY_LEGACY=1 restores the length rule, so the two counts
+can be compared and no score moves without the reason being visible.
 
 The score is a count of flags, weighted, and the output is a CSV ranked by it.
 Usage: python3 polity/audit/prototypes/clarity_scan.py <tree root>
@@ -52,15 +60,25 @@ def flags_for(t):
         f.append("HEDGE")
     if not NOBODY.search(t.replace("India", "")) and words > 25:
         f.append("NOBODY")
-    if t.count("\u2021") + t.count("\u2020") >= 3:
-        f.append("DEBRIS")
-    if t.count("\u2021") + t.count("\u2020") >= 3:
+    if t.count("\u2021") + t.count("\u2020") >= 3 and "DEBRIS" not in f:
         f.append("DEBRIS")
     return f, words, round(words / sents, 1)
 
 
+def cell_is_prose(t, words):
+    """A cell is prose when it holds a chain of clauses, not when it is long."""
+    if os.environ.get("CLARITY_LEGACY"):
+        return words >= 25
+    if t.count(";") >= 2:
+        return True
+    stops = len(re.findall(r"[.!?](?=\s)", t))
+    if stops >= 2:
+        return True
+    return words > 90
+
+
 WEIGHT = {"LONG": 2, "ABSTRACT": 2, "METAPHOR": 1, "HEDGE": 2, "NOBODY": 2, "DEBRIS": 1,
-          "CELLPROSE": 2}
+          "CELLPROSE": 2, "SENT45": 2}
 
 
 def main():
@@ -82,8 +100,12 @@ def main():
             if len(t.split()) < (3 if tag in ("h2", "h3", "h4") else 12):
                 continue
             f_, words, avg = flags_for(t)
-            if tag == "td" and words >= 25:
+            if tag == "td" and cell_is_prose(t, words):
                 f_.append("CELLPROSE")
+            if tag != "td" and tag != "figcaption":
+                longest = max((len(x.split()) for x in re.split(r"(?<=[.!?])\s+", t)), default=0)
+                if longest > 45:
+                    f_.append("SENT45")
             score = sum(WEIGHT[x] for x in f_)
             if score:
                 before = html[:m.start()]

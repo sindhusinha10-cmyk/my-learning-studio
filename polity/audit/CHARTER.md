@@ -79,6 +79,24 @@ A verdict is never issued above a closed gate. Where an invariant has been breac
 the scorecard is filed with the breach listed first and the verdict withheld until the
 breach is excised and the file rescanned.
 
+### 4.1 The publication gate
+
+The rubric scores what is on the page. It cannot score what a candidate can carry into
+a hall, so one requirement sits outside the hundred marks and gates publication rather
+than the verdict: **every section ends with a BY HAND block, 43 of them, as specified in
+`polity/prompts/ch01-writing-standard.md`.** A chapter may reach Conditional Pass with
+zero of them and may not be signed with zero of them.
+
+### 4.2 The clarity metric is dated
+
+Clarity is measured by `polity/audit/prototypes/clarity_scan.py`, version 2 of
+26 October 2026. Version 2 counts a table cell as prose when it holds a chain of clauses
+(two semicolons, two sentence stops, or more than ninety words) rather than when it is
+long, appends DEBRIS once, and flags any prose sentence over forty five words. Version 1
+counted cell length. `CLARITY_LEGACY=1` reproduces version 1. Any comparison across
+heads must use one version for all of them, and every published count states its
+version.
+
 ---
 
 ## 5. Form of the scorecard
