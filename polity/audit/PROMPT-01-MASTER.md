@@ -707,6 +707,7 @@ list below.
     and no overflow.
 12. The three chair references agree, figure 55's caption names Linlithgow, and
     no stray figure sits in a caption.
+13. The eleven women and the twelve MP rows each appear with a date.
 14. The index badges carry a reading time computed from the word count, at 200
     words a minute, rounded to five minutes.
 15. No board carries prose inside a rectangle: the four boards named in part
@@ -716,16 +717,15 @@ list below.
     reads without horizontal scroll at 380px.
 17. A second independent read of the shelf is recorded, with its disagreements
     against the first read listed.
-18. The eleven women and the twelve MP rows each appear with a date.
-19. No scene runs past three panels, every panel is numbered in its sequence, and
+18. No scene runs past three panels, every panel is numbered in its sequence, and
     every character card carries the seven fields of the scene system.
-20. No generated image carries lettering or a named person, and every drawn plate
+19. No generated image carries lettering or a named person, and every drawn plate
     carries the labels that make it readable without the caption.
-21. Every fact that appears on a plate also appears in a sentence in its station.
+20. Every fact that appears on a plate also appears in a sentence in its station.
 
 ### Part 18 · What to report back
 
-One page, no prose beyond it: the stage commits; the twenty one acceptance
+One page, no prose beyond it: the stage commits; the twenty five acceptance
 results with the command output pasted; the reconciliation counts; the plate list
 with particulars per plate; the event count by register; the images registered by
 kind; the volumes read, against the shelf count; and any question you batched.
@@ -852,14 +852,14 @@ before 1757, the land settlement of 1793, and the movements and figures between
 
 Four are new, and they are additions to the acceptance list in part 17:
 
-18. Every station names its six pillar cells, so that the pillar matrix in part 7
+22. Every station names its six pillar cells, so that the pillar matrix in part 7
     can be built from the stations and not written separately.
-19. The nine thin figures of the pedagogical review each carry a role clause and
+23. The nine thin figures of the pedagogical review each carry a role clause and
     a dated act: Gokhale, Dadabhai Naoroji, Curzon, Dalhousie, Ripon, Linlithgow,
     Tilak, Bose and Jinnah.
-20. The two masters of 1784, the dyarchy fork and the graft rail appear as plates,
+24. The two masters of 1784, the dyarchy fork and the graft rail appear as plates,
     because those three are the highest gain pictures in the chapter.
-21. Every plate and every sketch carries a line saying what question it answers,
+25. Every plate and every sketch carries a line saying what question it answers,
     and the six pen sketches of part 12 sit together as one drill with the marks
     each one earns.
 
