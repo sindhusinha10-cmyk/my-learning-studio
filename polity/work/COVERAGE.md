@@ -121,7 +121,9 @@ Two smaller omissions follow from the same source. The **Second Schedule** is ne
 - **The figures.** The prose count strips the text inside a diagram. A fact carried only by a figure is counted as absent from the prose and present in the article total.
 - **The register.** This audit says nothing about style. The register pass is closed at a mean of 0.0 per thousand on 33 pages and is not affected by any finding here.
 
-## 7. Options
+## 7. Options, and the decision
+
+The four packs below were put to the reader on 25 October. The answer was that every row is to be closed, so the plan at `work/PLAN.md` takes A as the method for the eight pages, C as the method for the written chapters, and B as the minimum for any row that A does not reach. The packs are kept as the record of what was offered and of what each would have cost.
 
 **A. The tail brought to the standard of chapters 06 to 19.** Eight pages rewritten at 4,000 to 5,000 words each, with eight to ten figures, a Madhya Pradesh section and two current affairs windows, one for 2020 to 2024 and one for 2024 to today. About 36,000 words and seventy figures. This closes findings 2, 3 and 6 together, and absorbs option B.
 
