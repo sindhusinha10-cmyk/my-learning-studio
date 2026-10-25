@@ -17,6 +17,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import inline_svg  # noqa: E402  (local module, next to this file)
+import nodash  # noqa: E402  (punctuation guard; see tools/nodash.py)
 import plates
 import figures_all  # noqa: E402
 
@@ -302,6 +303,18 @@ def hub_grid(slug):
     return '\n      '.join(out)
 
 
+# The attribution line. It names the three works the notes are checked against and
+# nothing else: no coaching brand, no handout, no aggregator. Chapter 01 states the
+# page range it was read against; every other chapter states the works.
+FOOTER_CH01 = ('Sources: M. Laxmikanth, Indian Polity, 8th edition, chapter 1, pages 25 to 35; '
+               'the Government of India Act 1935 as printed; Constituent Assembly Debates, '
+               'volume VII. Every figure is hand authored SVG and prints at A4.')
+FOOTER_GENERAL = ('Sources: M. Laxmikanth, Indian Polity, 8th edition; the Constitution of India '
+                  'as printed; D.D. Basu, Introduction to the Constitution of India. Every figure '
+                  'is hand authored SVG and prints at A4.')
+FOOTER_INDEX = ('Polity Notes · complete GS-II course · static HTML, no dependencies, A4 print '
+                'stylesheet.')
+
 PAGE = """<!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
@@ -432,16 +445,20 @@ def build(check=False):
             pn = prevnext(slug)
 
         desc = html.escape(chapter[4])[:180]
-        footer = ('Source: StudyIQ handout for this topic, expanded with standard Polity references '
-                  'and original diagrams. Every figure is hand-authored SVG and prints at A4.'
-                  if slug != 'index' else
-                  'Polity Notes · complete GS-II course · static HTML, no dependencies, A4 print stylesheet.')
+        footer = FOOTER_CH01 if slug in ('historical-background', 'crown-rule') else \
+            (FOOTER_GENERAL if slug != 'index' else FOOTER_INDEX)
 
         page = PAGE.format(
             title=html.escape(chapter[2]), desc=desc, topbar=topbar(slug),
             sidebar=sb, body=body, prevnext=pn, footer=footer)
 
         out_path = os.path.join(ROOT, name)
+        hits = nodash.enforce(page, name, soft=True)
+        if hits:
+            # the page is refused, not repaired: a mechanical swap would change
+            # the sentence's meaning, so the source has to be fixed by hand
+            problems.extend(hits)
+            continue
         if check:
             if not os.path.exists(out_path):
                 problems.append(f'{name}: would create')
@@ -520,6 +537,7 @@ def scenes_page():
                        topbar=topbar('scenes'), sidebar=sb, body=body, prevnext='',
                        footer='Generated illustrations in one house style. No date, name or '
                               'number appears inside a picture; the caption carries it.')
+    nodash.enforce(page, 'scenes.html')
     open(os.path.join(ROOT, 'scenes.html'), 'w', encoding='utf-8').write(page)
     print(f'  built: scenes.html')
 
@@ -553,6 +571,7 @@ def write_gallery():
                        topbar=topbar('figures'), sidebar=sb, body=body, prevnext='',
                        footer='Hand-authored SVG. Each figure is self-contained: no stylesheet '
                               'needed, so it prints, exports and embeds correctly.')
+    nodash.enforce(page, 'figures.html')
     open(os.path.join(ROOT, 'figures.html'), 'w', encoding='utf-8').write(page)
     print(f'  built: figures.html  ({len(GALLERY)} figures)')
 

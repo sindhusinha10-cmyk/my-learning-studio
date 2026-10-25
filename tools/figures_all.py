@@ -696,7 +696,7 @@ FACTS = {
     '01-I10': 'The Simla deputation of 1906 asks the Viceroy for separate representation; the '
               'Act of 1909 concedes it, and representation by community enters Indian statute '
               'for the first time.',
-    '08b-I1': 'The Constituent Assembly, 1946\u201349: 389 members at the start, '
+    '08b-I1': 'The Constituent Assembly, 1946 to 1949: 389 members at the start, '
               'one vote each, and the text drafted in eleven sessions.',
     '08b-I2': 'Article 15(4) and the queue: preferential treatment needs a '
               'reasonable classification, not a preference for one group as such.',
@@ -6042,7 +6042,8 @@ def ch01_answerdiagram():
                          'diagram first, and it disciplines the answer: machinery kept, purpose '
                          'changed.',
                     plate=True),
-            h)
+            'The Act on the left and the Constitution on the right, with the machinery kept, the '
+            'purpose replaced, and what was struck out and added listed beneath.')
 
 
 FIGS['ch01-answerdiagram'] = ch01_answerdiagram
@@ -6862,7 +6863,7 @@ def ch01_room1935():
     svg, _ = F.room(
         'London, 1933 to 1934. A Joint Select Committee sits on the White Paper, the princes are '
         'uncommitted, and the bill has to be drafted so that it cannot fail.',
-        [('Lord Lothian · chairman of the Joint Select Committee',
+        [('Lord Linlithgow · chairman of the Joint Select Committee',
           'A federation with the princes, even if the princes never join.',
           'He would not make accession conditional.', 'indigo'),
          ('Sir Samuel Hoare · Secretary of State',
@@ -6887,7 +6888,7 @@ def ch01_room1935():
             'inherited and repurposed.'],
          'green'),
         'London, 1934: the room that drafted 321 sections and ten schedules',
-        'Five parties at the Joint Select Committee of 1933 and 1934, Lothian, Hoare, Churchill, '
+        'Five parties at the Joint Select Committee of 1933 and 1934, Linlithgow, Hoare, Churchill, '
         'Willingdon and the princes, and the three results: provincial autonomy, a federation that '
         'never formed, and safeguards.',
         note='The bill is the longest statute in this chapter and the only one whose federal half '
