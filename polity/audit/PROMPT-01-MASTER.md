@@ -587,7 +587,7 @@ one instruction: draw all six from memory in six minutes, then check.
 **Rules, in order.**
 
 **A scene may be a sequence, and usually is.** The scene system is specified in
-`polity/prompts/08-scene-and-character-spec.md` and works to five plate kinds: the
+`polity/prompts/ch01-scene-system.md` and works to five plate kinds: the
 character card, the room, the action, the consequence panel and the place. A
 station may run two or three of them in order, numbered on the plate, to a maximum
 of three. Drawn plates carry text and are supposed to; photographs and generated
@@ -841,7 +841,7 @@ not start it in this branch.
 ### Part 21 · The second reviewer, and what its findings change
 
 There are two reviewers, and they do different jobs. I audit facts, structure and
-the gate. The pedagogical reviewer, at `polity/prompts/07-pedagogy-reviewer.md`,
+the gate. The pedagogical reviewer, at `polity/prompts/ch01-pedagogy-reviewer.md`,
 reads the chapter the way a candidate reads it and answers four questions: does
 the story hold, where does a picture save a page, what can a candidate draw in
 forty five seconds, and what is unclear enough to ask.
