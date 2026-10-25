@@ -146,3 +146,23 @@ The reader answered both questions in the same turn: the images are used as plat
 figures, with the name and the post in the caption; and the boxes are added only where nothing of the
 kind exists, and then once at the end of the chapter. Both answers are implemented or, in the second
 case, found to be already met. Chapter 01 is closed.
+
+## 6. Page 24 closed on 25 October 2026
+
+The page was rewritten against Laxmikanth chapters 56 to 71, printed pages 653 to 745. It now runs to
+7,569 words of prose in sixteen sections, from the classification of a body by the instrument that
+creates it to the two windows of current affairs, with ten plates, a comparison of the Planning
+Commission and the NITI Aayog, the appointment and jurisdiction plates for the Human Rights
+Commission, the Lokpal and the Central Bureau of Investigation, the three levels of disaster
+management, the report to Act pipeline of the Law Commission, and the freeze on seats from 1971 to
+2026. The register stands at 0.0 and the build and the diagram check are clean.
+
+Seven rows of this register were closed by the page: the State Human Rights Commissions, the
+Commission for Protection of Child Rights, the Commission for Minorities, the National Investigation
+Agency, the National Disaster Management Authority, the Bar Council of India and the Law Commission.
+Two items of the plan were not carried in full. The current affairs window after 2024 carries two
+items that beyond the supplied pages and are flagged with the double dagger. The figures of the
+National Human Rights Commission and the National Commission for Protection of Child Rights are
+stated as the Act of 2019 and the Act of 2005 give them, and the tenure of a member of the
+Information Commission is described as what the Central Government prescribes, because the Act of 2019
+removed the fixed term.

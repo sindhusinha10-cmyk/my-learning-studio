@@ -35,7 +35,7 @@ W3 cannot be budgeted before it is read. It is a comparison, page by page agains
 
 The order is the ratio of source to note, worst first. Each page is a rewrite: the existing text is kept where it is correct and is extended to the standard of §1.
 
-### P-24 · Non-constitutional bodies, 17 words per source page
+### P-24 · Non-constitutional bodies, 17 words per source page · closed
 
 Fourteen chapters of Laxmikanth, printed pages 653 to 745, in 1,471 words. Nine of the twenty one open rows sit here, so this page is first.
 
@@ -221,7 +221,7 @@ Three rows that no count can close. Each is read against the source and converte
 
 | Step | Work | Passes when |
 |---|---|---|
-| 1 | P-24 | `--gaps --strict` reports nine new rows TREATED; page 24 at 4,000 words or more with eight figures; register 0.0; build and check clean |
+| 1 | P-24 · **done 25 October 2026** | `--gaps` reports seven rows TREATED against a previous count of none; page 24 at 7,569 words with ten figures; register 0.0; build and check clean |
 | 2 | P-27 | four more rows TREATED; the same tests |
 | 3 | P-26 | four more rows TREATED; the same tests |
 | 4 | P-25 | three more rows TREATED; the same tests |

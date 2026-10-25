@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the book — one long, printable chapter per file.
+"""Build the book ,  one long, printable chapter per file.
 
 The notes site (build_polity.py) is for revision: dense, sidebar-navigated, one
 topic per page. A book is a different object, and this is a different build:
@@ -14,7 +14,7 @@ running text, with figure tokens:
     <!--FIG:ch01-machine 1.2-->    a figkit diagram, numbered
     <!--SCENE:01-i1-->             a generated illustration, captioned
 
-Figures are placed where the argument needs them — never collected into a
+Figures are placed where the argument needs them ,  never collected into a
 plate. `python3 tools/build_book.py` builds; `--check` verifies.
 """
 import argparse
@@ -36,15 +36,15 @@ SRC = os.path.join(ROOT, 'src')
 
 # slug, number, title, state, blurb
 BOOK = [
-    ('01a-historical-background', '1A', 'Company Rule, 1773–1858',
+    ('01a-historical-background', '1A', 'Company Rule, 1773-1858',
      'written',
      'Eight instruments, from a bankrupt trading company to the end of its charter: '
      'the map, the pillar grid, the votes, and the arithmetic of every concession.'),
-    ('01b-crown-rule', '1B', 'Crown Rule and the Republic, 1858–1950',
+    ('01b-crown-rule', '1B', 'Crown Rule and the Republic, 1858-1950',
      'written',
      'Nine instruments, one assembly, and the machinery a republic decided to keep: '
      'dyarchy, the federation that never formed, the transfer of power, and the graft.'),
-    ('02-making-of-constitution', '2', 'Making of the Constitution, 1946–50',
+    ('02-making-of-constitution', '2', 'Making of the Constitution, 1946-50',
      'written', 'The demand, the design, the election, the room, the draft, three readings, and '
                 'the three dates that end it.'),
     ('03-preamble', '3', 'The Preamble', 'written',
@@ -393,7 +393,7 @@ def index_page():
 <span class="kicker">Indian Polity · for the Civil Services</span>
 <h1>The Constitution<br>and How It Was Made</h1>
 <p class="sub">A reading book, chapter by chapter, from the Company’s charter to the
-republic’s amendments — with the reasoning kept, not the bullet points.</p>
+republic’s amendments ,  with the reasoning kept, not the bullet points.</p>
 <div class="toc">
 <h2>Contents</h2>
 <ol>{''.join(rows)}</ol>

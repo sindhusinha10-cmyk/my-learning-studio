@@ -11,11 +11,11 @@ def ch(key, slug, title, question, scope, genesis, topics, articles, judgments,
                   mp=mp))
 
 
-ch('01', 'historical-background', 'Historical Background, 1773–1947',
+ch('01', 'historical-background', 'Historical Background, 1773-1947',
    'Which colonial instruments actually survived into the 1950 Constitution, and through which article?',
-   'The Regulating Act 1773 to the Indian Independence Act 1947; Company rule (1773–1858) and Crown rule (1858–1947); the constitutional lineage of the 1950 text',
+   'The Regulating Act 1773 to the Indian Independence Act 1947; Company rule (1773-1858) and Crown rule (1858-1947); the constitutional lineage of the 1950 text',
    [('1765', 'Battle of Buxar (1764) results in Treaty of Allahabad; Shah Alam II grants Diwani rights of Bengal, Bihar, and Orissa to EIC. Robert Clive establishes "Dual Government" (Diwani with Company, Nizamat with Nawab).',
-     'Treaty of Allahabad / Dual Government (1765–1772)', 'Separated power from responsibility: Company amassed wealth while Bengal starved in the 1770 Famine; corrupt private trade led EIC to near bankruptcy, compelling request for a £1,000,000 state bailout.'),
+     'Treaty of Allahabad / Dual Government (1765-1772)', 'Separated power from responsibility: Company amassed wealth while Bengal starved in the 1770 Famine; corrupt private trade led EIC to near bankruptcy, compelling request for a £1,000,000 state bailout.'),
     ('1773', 'The East India Company is bankrupt and its servants trade on their own account; Parliament has paid for a war it did not control.',
      'Regulating Act 1773', 'Governor of Bengal becomes Governor-General with a 4-member council; Calcutta Supreme Court created (1774); first parliamentary control. Broke executive-judicial balance because jurisdiction was undefined.'),
     ('1781', 'Clashes between Supreme Court (Elijah Impey) and Supreme Council (Warren Hastings) paralyze governance (Patna and Cossijurah cases); revenue collection blocked by writs.',
@@ -70,7 +70,7 @@ ch('01', 'historical-background', 'Historical Background, 1773–1947',
     'Any 2024-26 statute tracing its drafting lineage to a colonial Act'],
    ['MP was carved out of the Central Provinces and Berar, the princely states of the Malwa and Bundelkhand agencies, and Bhopal: give the exact sequence and dates (1948-1956) and what the States Reorganisation Act 1956 did to it.'])
 
-ch('02', 'making-of-constitution', 'Making of the Constitution, 1946–50',
+ch('02', 'making-of-constitution', 'Making of the Constitution, 1946-50',
    "What did Partition cost the Constituent Assembly, and why does that explain the Preamble's explicit secularism?",
    'The Cabinet Mission, the Assembly composition and committees, the Objectives Resolution, the drafting process, adoption and commencement',
    [('1946-03', 'The British must transfer power but cannot agree with the Congress or the League on how.',

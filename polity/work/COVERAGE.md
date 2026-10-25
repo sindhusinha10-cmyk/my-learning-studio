@@ -136,3 +136,11 @@ The four packs below were put to the reader on 25 October. The answer was that e
 ## 8. Where this leads
 
 The measurement is closed here. The work that follows is in two files: `work/GAPS.md`, one row for each thing the sources give and the notes do not, with the page that owns it; and `work/PLAN.md`, the order of the eight rewrites, the insertions into the written chapters and the depth audit, with the test that closes each row.
+
+## 9. Progress after the first rewrite, 25 October 2026
+
+The audit was re-run after P-24 was rewritten. Five of the twenty one subjects moved from `absent` or
+`passing mention` to `TREATED` on the page they belong to, and two more were closed on a page other
+than the one the register had assigned: the Bar Council of India, written in page 24 and homed by the
+register in page 25, and the Law Commission of India. The open count stands at fourteen of the
+twenty one, and the eight rewrites of `PLAN.md` are the work that closes them.
