@@ -72,20 +72,31 @@ def check(section):
     return sid, words, labels, numbers, got_words, got_marks, bad
 
 
+def check_page(path=PAGE):
+    """Return (rows, problems) for every BY HAND block on one page.
+
+    check_polity.py calls this, so a round cannot report green with a block whose
+    card has five bullets or whose marks add to nine.
+    """
+    s = open(path, encoding='utf-8').read()
+    rows, problems = [], []
+    for sec in re.findall(r'<section class="byhand".*?</section>', s, re.S):
+        sid, words, labels, numbers, got_words, got_marks, bad = check(sec)
+        rows.append((sid, words, labels, numbers, got_words, got_marks, bad))
+        problems.extend(f'BY HAND {sid}: {p}' for p in bad)
+    return rows, problems
+
+
 def main():
-    s = open(PAGE, encoding='utf-8').read()
-    sections = re.findall(r'<section class="byhand".*?</section>', s, re.S)
-    print(f'{len(sections)} BY HAND blocks on the page\n')
+    rows, problems = check_page()
+    print(f'{len(rows)} BY HAND blocks on the page\n')
     print(f'{"station":10} {"card":>5} {"label":>6} {"nums":>5} {"words":>6} {"marks":>6}  verdict')
-    bad = 0
-    for sec in sections:
-        sid, words, labels, numbers, got_words, got_marks, problems = check(sec)
+    for sid, words, labels, numbers, got_words, got_marks, bad in rows:
         print(f'{sid:10} {words:5} {labels:6} {numbers:5} {str(got_words):>6} '
-              f'{str(got_marks):>6}  {"ok" if not problems else "; ".join(problems)}')
-        bad += bool(problems)
+              f'{str(got_marks):>6}  {"ok" if not bad else "; ".join(bad)}')
     print()
-    print('all three rules hold' if not bad else f'{bad} block(s) fail')
-    return 1 if bad else 0
+    print('all three rules hold' if not problems else f'{len(problems)} rule(s) broken')
+    return 1 if problems else 0
 
 
 if __name__ == '__main__':

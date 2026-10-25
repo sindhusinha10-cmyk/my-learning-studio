@@ -1898,8 +1898,10 @@ def ch01b_seats1919():
         'sit beside one hundred and four elected ones, so the government could not be outvoted.',
         note='This is the table of 1919 turned into the room it describes. The 41 seats at the '
              'left are the government; the 104 after them are the country, and they are divided '
-             'by community rather than by party. Count the green: 30 Muslim out of 104 elected, '
-             'which is where the Lucknow Pact\'s one third went.',
+             'by community rather than by party. Count the green: 30 Muslim of the 104 elected '
+             'seats, which is 28.8 per cent of them. The Pact\'s one third was of the Indian '
+             'elected seats, where 41 of 125 is 32.8 per cent, and neither base is exactly a '
+             'third.',
         footer='41 nominated (26 official) against 104 elected: an enlargement of the chamber '
                'that could not change a majority.')
     return ('A chamber that grew without changing hands',

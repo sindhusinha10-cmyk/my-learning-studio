@@ -1213,6 +1213,7 @@ figure.fig.sceneplate{margin:2rem 0 2.4rem}
 @media (max-width:720px){.sceneplate .factstrip{grid-template-columns:1fr}}
 @media print{.sceneplate{break-inside:avoid}}
 
+/* byhand:start */
 /* ---- BY HAND: the margin sketch, the note card, and the order of the answer ----
    One block closes every station. It is the part a candidate carries into the
    hall, so it is set apart from the prose and reads the same in print: a panel
@@ -1259,3 +1260,4 @@ figure.fig.sceneplate{margin:2rem 0 2.4rem}
   .byhand .bh-card,.byhand table.bh-order{break-inside:avoid}
   .byhand h3,.byhand .bh-q,.byhand .bh-say{break-after:avoid}
 }
+/* byhand:end */
