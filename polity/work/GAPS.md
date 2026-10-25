@@ -91,4 +91,40 @@ The master directive of this date listed six structural pillars and seven region
 | Betul Jungle Satyagraha against the Forest Rights Act | event present, statute absent | Added the Act of 2006 and the grievance of 1930 | §1.23 |
 | Charan Paduka against the merger and the Act of 1956 | present | no change | §1.23 |
 
-Two items of the directive are not implemented, and neither is a fact: the request for a Prelims Trap box and a Mains Analytical Angle box after every Act, which conflicts with the register rule against examination vocabulary, and the 33 images, which are not in this repository.
+### What was already present when the directive arrived
+
+The directive reads in places as a specification of work still to be done. Six of its items were
+already in the chapter and were left alone: the 1919 transfer of the Secretary of State's salary, the
+ladder of self-government in eight rungs, the five parties of the room of 1773, the storm centres of
+1857 including the execution of Shankar Shah and Raghunath Shah at Jabalpur, the Flag Satyagraha of
+1923, and Charan Paduka in 1931.
+
+### The seven parties plate
+
+The plate supplied as `polity/figures/01-parliament-actors-1773.svg` was not usable as it stood. It
+carried a figure of 10 million dead in the famine of 1770 and a claim that Warren Hastings forced the
+Amending Act of 1786, both unsupported by any source in `resource/`, and it set its text inside a
+`<style>` block, which the house rules forbid in a figure. It was replaced by a figkit plate drawn from
+the record of the two committees of 1772, with eight cards, the last of them recording who was not in
+the room. The old file is left in `polity/figures/` and is not linked from any page.
+
+### Two items not implemented
+
+**The Prelims Trap and Mains Analytical Angle boxes after every Act.** The instruction conflicts with
+the register rule against examination vocabulary, which `work/REGISTER.md` records and which the reader
+required on 25 October. The equivalent content is in the chapter already, in the `For the paper` line
+that closes each Act. If the reader wants the box restored, it is a change of rule and not of facts,
+and it should be decided before it is applied to twenty two pages.
+
+**The 33 images.** They are in the repository, at `image repo/01 chapter/`. They are not linked from
+any page, for three reasons: the chapter already carries 29 figures, many of which show the same
+events; a generated image cannot carry a verified name and post, and the directive asks for names and
+posts marked on the image; and the house rule is that no name, date or number appears inside a picture
+unless a caption can verify it. The decision to adopt them belongs to the reader, and the question is
+put below.
+
+### The question
+
+Whether the thirty three images are to be used, and if so on which rule: as plates beside the drawn
+figures, one per event, with the name and the post in the caption rather than painted on the picture;
+or not at all, in which case the folder can be marked as a source of reference and left as it is.
