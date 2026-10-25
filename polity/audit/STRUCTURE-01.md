@@ -159,3 +159,75 @@ Round Tables and the ministries of 1937.
    change is a row in the map and not an edit in the file.
 4. **No touching the audit folder.** `polity/audit/` is the auditor's, including
    this file.
+
+---
+
+## 8. Rulings of 26 October, after the implementor's measurement
+
+The implementor reported that stage 0 could not start: the chapter has 41 sections
+and no seam at 1757 that can be opened without moving prose, and it asked for one
+of three options. Three rulings follow, and the first also corrects a contradiction
+that was in this file.
+
+**8.1 The seam is 1757, and the surgery is authorised.** Option (b). The editor
+decided the three parts, and a split that quietly moves the boundary to 1772 in
+order to keep a mechanical rule would be the tail wagging the dog. Part 1 ends on
+Plassey, and the material that belongs to the diwani crosses into part 2:
+
+- the paragraph opening "Before the statutes there is the transaction that made
+  them necessary";
+- the treaty of Allahabad, 1765;
+- the figure that carries it;
+- the settlement of 1765 in rupees.
+
+That is about 950 words and four figures, and it is a cut, not a rewrite: every
+sentence that changes is named in `polity/work/01/21-merge-receipts.md` with the
+reason "cut at 1757".
+
+**8.2 The contradiction this exposed, now corrected.** Part 6.0 of the brief said
+that part 1 ends "with the Company holding a province's revenue", while the part
+table said part 1 closes on Plassey. Both cannot be true, because the revenue
+arrives in 1765. The ruling: the victory closes part 1, the revenue opens part 2,
+and the brief has been corrected to say so. An implementor who noticed this and
+said nothing would have produced a part 1 that argued with its own last page.
+
+**8.3 The order is two commits, not one.** The neutrality rule is kept and the
+surgery is isolated.
+
+| Commit | Content | Proof |
+|---|---|---|
+| 0.a | the mechanical move at the 1773 seam, all 41 sections whole, no prose touched | `diff` of the concatenation against the two old files shows only the cuts and the moved blocks |
+| 0.b | the cut at 1757: the four items above cross into part 2, each with its receipt | one receipt per item, four receipts, and the reconciliation at zero dropped |
+
+Splitting it this way means the reviewer can verify the mechanical move as a
+mechanical move, and then read the surgery as an editorial decision with a paper
+trail, instead of having both tangled in one diff.
+
+**8.4 The slugs are these three**, and they come from this file and not from the
+implementor's proposal:
+
+```
+polity/01a-trading-company.html      1600 to 1757
+polity/01b-company-rule.html         1757 to 1857
+polity/01c-crown-and-transfer.html   1857 to 1947
+```
+
+Two reasons the proposed `01a-charter-age`, `01b-company-statutes`,
+`01c-crown-rule` are not taken. The old file for the second half of the chapter is
+already named `01b-crown-rule.html`, so a new `01c-crown-rule` would put the same
+words in two filenames and confuse every redirect. And a filename should say the
+range, not the institution: the reader who sees `01c-crown-and-transfer` knows
+where it begins and where it ends.
+
+**8.5 What the implementor has already fixed, verified by the auditor.** Read from
+`2b5ca21`: the Hoare caption is corrected, the badges now read 133 and 280 minutes,
+and the three orphaned images are deleted. Those were findings F9 and part of the
+image schedule, and they are closed.
+
+**8.6 What has not moved, measured against its own new text.** The same probe that
+produced `MISSED-FACTS-01.md` was run against the chapter at `2b5ca21`, which is
+1A at 24,942 words and 1B at 56,543. All thirty priority one absences are still
+absent, including Champaran, Kheda, Bardoli, Moplah, Eka, Chauri Chaura, Khilafat,
+the four graft articles, the four Madhya Pradesh rows and eight of the named
+women. The 2,124 words added to 1B are not the movements, and the movements are
+where the chapter's marks are.

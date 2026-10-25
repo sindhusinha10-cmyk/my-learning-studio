@@ -198,9 +198,11 @@ the Company is.
 
 Three consequences, and they are requirements:
 
-1. **Plassey is the hinge of part 1, not the epigraph of part 2.** Part 1 must end
-   with the Company holding a province's revenue and no legal right to it, which
-   is the sentence part 2 opens on.
+1. **Plassey closes part 1.** Part 1 ends on the victory of June 1757, which hands
+   the Company a province's revenue and no legal right to it. Part 2 opens on that
+   gap: the diwani of 1765, the drain, and the first statute that tried to govern
+   a merchant holding a revenue. The consequence belongs to part 2, the victory to
+   part 1, and no sentence may be left straddling the two.
 2. **Part 2 is the statute run**, 1773 to 1853, and it is where the pillar deltas
    do most of their work.
 3. **The graft stays in part 3** as its last two sections, so the chapter ends at
