@@ -359,3 +359,33 @@ harmonised spelling Bhognadih, both in section 1.23.
 Not changed, because they need your decision: the division of the chapter (4.1), the house words
 (4.2), the position of the map (4.3), and the five missing names in section 1.5, which I can insert
 in one pass on your word.
+
+---
+
+## 6. Added on request: the London plate, 25 October 2026
+
+The section "London: twenty-four men and the people who elected them" now carries a plate of its own,
+drawn in the chapter's matte palette as figure 5 of part 1A. It is a drawn figure, not a generated
+picture, because the content is an arithmetic and a direction of authority, and neither can be
+photographed.
+
+**What the plate shows, and why each part is drawn as it is.**
+
+| Element | How it is drawn | The reason |
+|---|---|---|
+| Three tiers | Parliament at the top, the Court of Directors in the middle, the Court of Proprietors below, and India to the side | The tiers are the constitution of the corporation; the side panel shows that India is the object of the machine and not a tier of it |
+| Twenty four directors | Twelve figures behind the table with the long wig of a director, and twelve chair backs in front of it, with a bracket marked 24 | The number can be counted rather than read. A caption that says twenty four proves nothing |
+| The proprietors | Sixteen figures in tricorn hats, two shades of gold, alternating | A crowd is a crowd; the alternation of tone keeps it from reading as a row of identical dots |
+| Parliament | Five figures with bands at the throat, behind a bench, with a scroll marked the charter | The bands are the mark of the House. Five is a stand-in for the House, and the caption says so |
+| The four directions | Four labelled arrows: the charter granted, the directors elected, the directors reversed, the offices appointed | The chapter's whole argument is that each later statute cuts one arrow. Four arrows make that testable |
+| The override | A dashed arrow downward from the proprietors to the directors, with a boxed note | 1784 is the year the arrow is cut, so the arrow is drawn dashed from the start |
+
+**The one thing the plate does not do.** It does not draw the property qualification as a number. The
+figure in the source is a holding of stock above a threshold, and the threshold changed; a number in the
+drawing would be a false precision. The line under the crowd states the rule instead: one vote to a
+holder of stock above the qualification, in proportion to stock.
+
+**Where it sits.** Directly after the three bullet points that name the Proprietors, the Directors and
+Parliament, and before the paragraph on patronage. The section now reads: the three bodies in words, the
+same three bodies in one picture, then the consequence. The plate is 980 by 904 pixels of viewBox, at
+11 pixels minimum type, and it passes the chapter checker with no warning.

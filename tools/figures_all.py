@@ -464,6 +464,151 @@ def ch01_actors1773():
             'with sovereignty. Every card names one of the seven parties to that exchange.')
 
 
+
+def ch01_london():
+    """The London end of the Company, drawn as a building with people in it.
+
+    The figures are silhouettes, not portraits: the point is the office and not
+    the man. A tricorn marks a proprietor, a long wig marks a director, and the
+    twelve directors behind the table and the twelve chair backs in front of it
+    let the number twenty four be counted rather than read in a caption.
+    """
+    T, R = F.TINT, F.C
+    PAPER, INK, MUTE = F.PAPER, F.INK, F.MUTE
+
+    def person(x, base, h, tone, kind='plain', op=1.0):
+        c = R[tone]
+        r = h * 0.105
+        hy = base - h + r
+        out = [f'<path d="M{x - h*0.115:.1f} {base - h*0.74:.1f} '
+               f'Q{x:.1f} {base - h*0.86:.1f} {x + h*0.115:.1f} {base - h*0.74:.1f} '
+               f'L{x + h*0.155:.1f} {base:.1f} L{x - h*0.155:.1f} {base:.1f} Z" '
+               f'fill="{c}" opacity="{op}"/>',
+               f'<circle cx="{x:.1f}" cy="{hy:.1f}" r="{r:.1f}" fill="{PAPER}" '
+               f'stroke="{c}" stroke-width="1.4" opacity="{op}"/>']
+        if kind == 'hat':
+            out.append(f'<path d="M{x - r*1.9:.1f} {hy - r*0.7:.1f} L{x:.1f} {hy - r*2.5:.1f} '
+                       f'L{x + r*1.9:.1f} {hy - r*0.7:.1f} Z" fill="{c}" opacity="{op}"/>')
+            out.append(f'<line x1="{x - r*2.1:.1f}" y1="{hy - r*0.7:.1f}" x2="{x + r*2.1:.1f}" '
+                       f'y2="{hy - r*0.7:.1f}" stroke="{c}" stroke-width="1.5" opacity="{op}"/>')
+        elif kind == 'wig':
+            out.append(f'<path d="M{x - r*1.5:.1f} {hy + r*0.4:.1f} '
+                       f'Q{x - r*1.7:.1f} {hy - r*1.6:.1f} {x:.1f} {hy - r*1.5:.1f} '
+                       f'Q{x + r*1.7:.1f} {hy - r*1.6:.1f} {x + r*1.5:.1f} {hy + r*0.4:.1f}" '
+                       f'fill="none" stroke="{c}" stroke-width="2" opacity="{op}"/>')
+        elif kind == 'band':
+            out.append(f'<line x1="{x - r*0.5:.1f}" y1="{base - h*0.68:.1f}" '
+                       f'x2="{x - r*0.7:.1f}" y2="{base - h*0.46:.1f}" stroke="{PAPER}" stroke-width="2"/>')
+            out.append(f'<line x1="{x + r*0.5:.1f}" y1="{base - h*0.68:.1f}" '
+                       f'x2="{x + r*0.7:.1f}" y2="{base - h*0.46:.1f}" stroke="{PAPER}" stroke-width="2"/>')
+        elif kind == 'back':
+            out = [f'<rect x="{x - h*0.15:.1f}" y="{base - h*0.50:.1f}" width="{h*0.30:.1f}" '
+                   f'height="{h*0.50:.1f}" rx="{h*0.05:.1f}" fill="{c}" opacity="{op*0.5}"/>',
+                   f'<circle cx="{x:.1f}" cy="{base - h*0.64:.1f}" r="{r*0.92:.1f}" '
+                   f'fill="{c}" opacity="{op*0.75}"/>']
+        return out
+
+    b = []
+    # ---------------------------------------------------------------- panels
+    b.append(F.rect(270, 66, 480, 124, T['crimson'], R['crimson'], 8))
+    b.append(F.rect(270, 280, 480, 220, T['indigo'], R['indigo'], 8))
+    b.append(F.rect(270, 594, 480, 172, T['gold'], R['gold'], 8))
+    b.append(F.rect(780, 280, 172, 220, T['green'], R['green'], 8))
+
+    # -------------------------------------------------------- A · Parliament
+    b.append(F.text(288, 90, 'PARLIAMENT, AT WESTMINSTER', 11.5, R['crimson'], True))
+    b.append(f'<rect x="288" y="152" width="230" height="8" rx="2" fill="{R["slate"]}" opacity="0.45"/>')
+    for i, x in enumerate((306, 342, 378, 414, 450)):
+        b += person(x, 152, 40, 'crimson', 'band')
+    b.append(f'<rect x="552" y="112" width="30" height="34" rx="2" fill="{PAPER}" stroke="{R["crimson"]}" stroke-width="1.4"/>')
+    b.append(f'<line x1="558" y1="121" x2="576" y2="121" stroke="{R["crimson"]}" stroke-width="1.2"/>')
+    b.append(f'<line x1="558" y1="129" x2="576" y2="129" stroke="{R["crimson"]}" stroke-width="1.2"/>')
+    b.append(f'<line x1="558" y1="137" x2="570" y2="137" stroke="{R["crimson"]}" stroke-width="1.2"/>')
+    b.append(F.text(590, 120, 'the charter', 11, R['crimson'], True))
+    b.append(F.text(590, 136, 'renewable, and on', 11, MUTE))
+    b.append(F.text(590, 150, 'terms it could set', 11, MUTE))
+    b.append(F.text(288, 178, 'It licensed; it did not direct. That is the whole of its power until 1773.', 11, INK))
+
+    # --------------------------------------------------- B · Court of Directors
+    b.append(F.text(288, 304, 'COURT OF DIRECTORS', 11.5, R['indigo'], True))
+    b.append(F.text(288, 320, 'twenty four men, elected by the proprietors', 11.2, MUTE))
+    b.append(f'<rect x="316" y="382" width="400" height="9" rx="3" fill="{R["slate"]}" opacity="0.5"/>')
+    b.append(f'<line x1="336" y1="391" x2="336" y2="414" stroke="{R["slate"]}" stroke-width="3" opacity="0.45"/>')
+    b.append(f'<line x1="696" y1="391" x2="696" y2="414" stroke="{R["slate"]}" stroke-width="3" opacity="0.45"/>')
+    for i in range(12):
+        b += person(320 + i * 33, 382, 50, 'indigo', 'wig')
+    for i in range(12):
+        b += person(320 + i * 33, 432, 40, 'indigo', 'back', op=0.85)
+    b.append(F.text(316, 470, 'They appoint the governors and decide war, alliance and peace.', 11.2, INK))
+    b.append(F.text(316, 486, 'They hold the patronage of every writership and cadetship.', 11.2, INK))
+    # the bracket that makes the number countable
+    b.append(f'<path d="M300 340 q-10 0 -10 12 l0 50 q0 12 -10 12 q10 0 10 12 l0 50 q0 12 10 12" '
+             f'fill="none" stroke="{R["indigo"]}" stroke-width="1.6"/>')
+    b.append(F.text(276, 414, '24', 15, R['indigo'], True, anchor='end'))
+
+    # -------------------------------------------------- C · Court of Proprietors
+    b.append(F.text(288, 618, 'COURT OF PROPRIETORS', 11.5, R['gold'], True))
+    b.append(F.text(288, 635, 'the general body of stockholders, who elected the directors', 11.2, MUTE))
+    for i in range(16):
+        b += person(300 + i * 27, 700, 50 if i % 2 == 0 else 45,
+                    'gold' if i % 2 == 0 else 'amber', 'hat')
+    b.append(F.text(300, 730, 'One vote to a holder of stock above the property qualification, in proportion', 11.2, INK))
+    b.append(F.text(300, 746, 'to stock. An office worth money bought a vote, and a vote protected the office.', 11.2, INK))
+
+    # ------------------------------------------------------------ D · India
+    b.append(F.text(798, 304, 'INDIA', 11.5, R['green'], True))
+    b.append(F.text(798, 320, 'no office filled', 11, MUTE))
+    b.append(F.text(798, 334, 'from India', 11, MUTE))
+    for i, (nm, sub) in enumerate((('Bengal', 'Governor and council'),
+                                   ('Bombay', 'answers to London'),
+                                   ('Madras', 'answers to London'))):
+        y = 358 + i * 44
+        b.append(F.rect(796, y - 18, 140, 36, PAPER, R['green'], 5, sw=1))
+        b.append(F.text(806, y - 2, nm, 12, INK, True))
+        b.append(F.text(806, y + 12, sub, 11, MUTE))
+    b.append(F.text(798, 486, 'No Indian holds any office.', 11, MUTE))
+
+    # ------------------------------------------------------ the four connectors
+    def drop(x, y1, y2, tone, dash=None):
+        return [F.line(x, y1, x, y2, R[tone], 1.7, dash=dash, arrow=True)]
+
+    def label(y, text, tone, dash=None, x=30, w=200):
+        out = [F.rect(x, y, w, 40, PAPER, R[tone], 5, sw=1, dash=dash)]
+        for i, ln in enumerate(F.wrap(text, 11, w - 16)[:2]):
+            out.append(F.text(x + 8, y + 16 + i * 13, ln, 11, R[tone], True))
+        return out
+
+    b += drop(246, 190, 276, 'crimson', dash='5 4')          # charter
+    b += label(213, 'grants the charter, and may refuse to renew it', 'crimson', dash='5 4')
+    b += drop(742, 594, 506, 'indigo')                        # election, upward
+    b.append(F.rect(632, 522, 108, 56, PAPER, R['indigo'], 5, sw=1))
+    for i, ln in enumerate(('elects, one vote', 'to a holder of', 'stock')):
+        b.append(F.text(640, 540 + i * 14, ln, 11, R['indigo'], True))
+    b += drop(258, 500, 590, 'crimson', dash='5 4')            # override, downward
+    b += label(544, 'may reverse any decision of the directors', 'crimson', dash='5 4')
+    b.append(F.line(752, 390, 776, 390, R['green'], 1.7, arrow=True))
+
+    b.append(F.rect(30, 618, 200, 74, T['crimson'], R['crimson'], 6, sw=1))
+    b.append(F.text(40, 640, 'The clause Pitt removed', 11, R['crimson'], True))
+    b.append(F.text(40, 654, 'in 1784', 11, R['crimson'], True))
+    b.append(F.text(40, 672, 'The proprietors could', 11, MUTE))
+    b.append(F.text(40, 684, 'reverse the directors,', 11, MUTE))
+
+    svg = F.frame(806, '\n'.join(b),
+                  'London, 1772: the Company as a small parliament',
+                  'Three tiers of the East India Company in London. The proprietors elect the twenty '
+                  'four directors and may reverse them; Parliament grants the charter; the directors '
+                  'appoint every office in India.',
+                  note='Read the arrows as directions of authority. The proprietors elect the directors '
+                       'and may reverse them; Parliament grants the charter, and a charter can be '
+                       'refused; the directors appoint and instruct India. Every statute in this chapter '
+                       'is an attempt to cut one of these arrows.')
+    return ('London, 1772: the proprietors, the twenty four directors, Parliament and India',
+            svg,
+            'The proprietors elect the twenty four directors, who appoint every office in India; '
+            'Parliament holds the charter; and the clause that Pitt\u2019s Act of 1784 removed is the '
+            'power of the proprietors to reverse the directors.')
+
 FIGS = {
     'ch01-machine': ch01_machine,
     'ch01-1773': ch01_1773,
@@ -478,6 +623,7 @@ FIGS = {
     'ch01-mp': ch01_mp,
     'ch01-tribal': ch01_tribal,
     'ch01-actors1773': ch01_actors1773,
+    'ch01-london': ch01_london,
 }
 
 
