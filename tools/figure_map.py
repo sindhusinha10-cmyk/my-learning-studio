@@ -62,12 +62,16 @@ def main(argv):
             continue
         nfid, part = got.pop(0)
         rows.append([fid, half, nfid, part, cap[:110]])
+    # A figure drawn after the split has no old id and is not a lost figure. What the
+    # map must refuse is a *shrink*: fewer new figures than old ones means something
+    # was dropped without a map, which is the silent loss the brief forbids.
+    born = sum(len(v) for v in index.values())
     print(f'{len(olds)} old figures, {len(news)} new figures, {len(rows)} mapped, '
-          f'{len(missing)} unmatched')
+          f'{len(missing)} unmatched, {born} drawn since the split')
     for fid, cap in missing[:8]:
         print(f'  UNMATCHED {fid}: {cap[:80]}')
-    if len(olds) != len(news):
-        print(f'REFUSED: the count changed, {len(olds)} to {len(news)}')
+    if len(news) < len(olds):
+        print(f'REFUSED: the count fell, {len(olds)} to {len(news)}')
         return 1
     if missing:
         return 1

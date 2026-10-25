@@ -7406,3 +7406,22 @@ for _key, _fn in (('ch01-patronage', ch01_patronage), ('ch01-seats-chart', ch01_
                   ('ch01-charter1600', ch01_charter1600), ('ch01-money1765', ch01_money1765),
                   ('ch01-montagu', ch01_montagu)):
     FIGS[_key] = _fn
+
+# ------------------------------------------- part 3, the three movement sheets
+# The plates are drawn by tools/sheets_ch01.py with the measured plate grammar, because a
+# register of nine particulars is exactly the kind of drawing that a hand-typed SVG gets
+# wrong: a label that does not fit is not ugly, it runs across its neighbour.
+import sheets_ch01 as _sheets  # noqa: E402
+
+
+def _sheet(fn):
+    def built():
+        svg, (title, caption) = fn()
+        return title, _plate(svg), caption
+    return built
+
+
+for _key, _fn in (('ch01-sheet-champaran', _sheets.champaran),
+                  ('ch01-sheet-kheda', _sheets.kheda),
+                  ('ch01-sheet-bardoli', _sheets.bardoli)):
+    FIGS[_key] = _sheet(_fn)
