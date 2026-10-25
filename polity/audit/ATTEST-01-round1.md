@@ -91,6 +91,21 @@ technique.
 
 ---
 
+## 2.4 Merged into this branch
+
+The editor directed this branch to take the work over. Merged as `9d2ec50`, with
+no conflict: the thirteen changed files came across, and the audit folder was
+untouched because it exists only on this branch. Verified after the merge:
+
+- `tools/check_polity.py`: 35 pages, 572 diagrams, all clean.
+- Chapter pages dash free: 1A zero codepoints, 1B zero codepoints.
+- `polity/figures.html` still 13, `polity/scenes.html` still 4, as noted at 2.3.
+- Word counts unchanged from the source branch: 25,277 and 54,382.
+
+From this point the branch `arena/edcf8c4f-mp` is authoritative for Chapter 01.
+The open items in sections 2.1 and 2.2 are the work of the next round, and the
+instruction for that round is `PROMPT-01-revision-v2.md` in this folder.
+
 ## 3. Verdict on this round
 
 **Not accepted.** It is a good wording and typography pass and it clears two of
