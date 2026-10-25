@@ -108,11 +108,11 @@ def main():
     out.append(f'<rect width="{W}" height="{H}" fill="{PAPER}"/>')
 
     # ---------------------------------------------------------------- header
-    text(M, 60, "2.2  Where the Company's money came from, and what it cost", 21, INK, True, family=SERIF)
+    text(M, 60, "2.1  Where the Company's money came from, and what it cost", 21, INK, True, family=SERIF)
     text(M, 84, "Four streams of income, one purse, one duty that was left behind. The facts are the "
                 "panels; the sentences are the rail.", 11, MUTE)
     text(W - M, 60, "PLATE 12 OF 20", 9.5, OCHRE, True, "end")
-    text(W - M, 78, "page 1 of 2  ·  section 2.2", 9.5, MUTE, False, "end")
+    text(W - M, 78, "page 1 of 2  ·  section 2.1", 9.5, MUTE, False, "end")
     out.append(f'<line x1="{M}" y1="100" x2="{W - M}" y2="100" stroke="{INK}" stroke-width="1.6"/>')
 
     # ---------------------------------------------------------------- A. four streams
@@ -305,9 +305,9 @@ def main():
     out.append(f'<line x1="{kx + 18}" y1="{ky + 120}" x2="{kx + kw - 18}" y2="{ky + 120}" stroke="{RULE}"/>')
     text(kx + 18, ky + 142, "Read the page in this order: the four streams, the fork, the price, the terms, "
                              "the answer.", 9.5, MUTE)
-    text(kx + 18, ky + 158, "Every fact in the old block of section 2.2 is on this page. Nothing was dropped "
+    text(kx + 18, ky + 158, "Every fact in the old block of section 2.1 is on this page. Nothing was dropped "
                              "and no sentence was shortened to fit.", 9.5, MUTE)
-    text(kx + kw - 18, ky + 142, "Drawn by this course from the figures stated in section 2.2;", 9, MUTE,
+    text(kx + kw - 18, ky + 142, "Drawn by this course from the figures stated in section 2.1;", 9, MUTE,
          False, "end")
     text(kx + kw - 18, ky + 158, "no generated image, no generated lettering.", 9, MUTE, False, "end")
 

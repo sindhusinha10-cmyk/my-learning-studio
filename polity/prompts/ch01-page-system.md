@@ -102,9 +102,14 @@ constructible.
 A generated image is a reconstruction, never evidence. Three rules, and they bind every
 plate on the page:
 
-1. **No text in the image.** The generator cannot spell Kheda, and a misspelt name on a
-   printed page is a factual defect. Text is always SVG text laid over the image, so it
-   stays editable, searchable and exact.
+1. **No text from the image model, all text from SVG.** The generator cannot spell
+   Kheda, and a misspelt name on a printed page is a factual defect. On 26 October 2026
+   the editor ruled that text and numbers may be drawn over a generated image, so the
+   rule is now exact: the model draws the picture and nothing else, and every letter,
+   number, arrow and bracket is SVG laid on top. That keeps the labels editable,
+   searchable, spell-checked and translatable, and it lets a generated image act as the
+   underlay of a data panel. What remains forbidden is a generated image whose own pixels
+   contain words.
 2. **Only for the scene panels**: a person, a room, a crowd, an object. Never for a
    number, a statute, a sequence or a comparison, which are drawn.
 3. **Three to six words of label** on top, plus name, office, date and clause. The image
