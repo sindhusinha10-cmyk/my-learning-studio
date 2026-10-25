@@ -58,7 +58,9 @@ CLASSES = {
 VAR = re.compile(r'var\(--([a-z-]+)\)')
 TAG = re.compile(r'<(text|rect|line|path|circle|polygon|polyline|g|tspan)\b([^>]*)>')
 CLASS_ATTR = re.compile(r'\s*class="([^"]*)"')
-STYLE_ATTR = re.compile(r'\s*style="([^"]*)"')
+# The lookbehind matters: without it this also matches the style="italic"
+# inside font-style="italic", and leaves a broken "font-" behind.
+STYLE_ATTR = re.compile(r'(?<![-\w])\s*style="([^"]*)"')
 PAINT_ATTR = re.compile(r'\b(fill|stroke)="(var\(--[a-z-]+\))"')
 
 
@@ -108,7 +110,9 @@ def fix_tag(m):
 
     props = {k: PALETTE.get(v, v) for k, v in class_style(classes).items()}
     # defaults for text tags that had no class
-    if tag in ('text', 'tspan'):
+    # Only where the drawing has not chosen a face itself: a plate title set in
+    # the serif must not be overridden by a house default injected as a style.
+    if tag in ('text', 'tspan') and 'font-family' not in attrs:
         props.setdefault('font-family', SANS)
     props.update({k: resolve_vars(v) for k, v in inline.items()})   # author wins
 
@@ -161,12 +165,34 @@ def unique_ids(svg, n):
     return svg
 
 
+SIZING = 'display:block;width:100%;height:auto'
+
+
+def sized(svg):
+    """Make the drawing take the width of whatever contains it.
+
+    Rules and colours are only half of self-containment. An <svg> with a
+    viewBox and no width, opened without the site stylesheet, falls back to the
+    browser's default replaced size of 300 by 150 pixels: the drawing is there,
+    the words inside it are unreadable, and the page looks as though no figures
+    were generated. The layout rule belongs on the element, not in the sheet.
+    """
+    head, sep, rest = svg.partition('>')
+    if f'width:100%' in head.replace(' ', ''):
+        return svg
+    if 'style="' in head:
+        head = head.replace('style="', f'style="{SIZING};', 1)
+    else:
+        head = head + f' style="{SIZING}"'
+    return head + sep + rest
+
+
 def inline_all(html):
     counter = {'n': 0}
 
     def one(m):
         counter['n'] += 1
-        return unique_ids(inline_svg(m.group(0)), counter['n'])
+        return unique_ids(sized(inline_svg(m.group(0))), counter['n'])
     return SVG_BLOCK.sub(one, html)
 
 

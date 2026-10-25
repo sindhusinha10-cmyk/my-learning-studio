@@ -66,8 +66,8 @@ One chapter cannot hold Articles 12–35. Three chapters, 29 in total:
 
 | # | Chapter | Now | Lax | Target | The hole | Figures to build |
 |---|---|---:|---|---:|---|---|
-| 19 | Centre–State Relations | 798 / 3 | 207–236 | 3,000 | Article 249 is asserted with an unfalsifiable "used rarely". Needs the four legislative devices (249, 250, 252, 253) **compared on one grid** — who triggers, for how long, over what — and the honest statement of which have actually been used. | **Four-device grid**; **fiscal flow map** (taxes → divisible pool → Finance Commission → States) |
-| 20 | Inter-State Relations | 844 / 2 | 237–244, 746 | 2,400 | Article 262 and the water disputes are named; the *Vansadhara* / *Mahanadi* facts are absent. Needs the Inter-State Council's actual meeting count, and the Zonal Councils' constitutional status (statutory, not constitutional). | **Water-dispute tribunal timeline**; **council map** (ISCS / Zonal / NEC / IB) with constitutional vs statutory badges |
+| 19 | Centre–State Relations | **13,812 / 16 — done** | 207–236 | 3,000 | **Written 25 October 2026** from the shelf's chapter 15 and checked against the record for the 16th Finance Commission, the 56th GST Council and the two cases. All five doors are on one grid with their key, effect and duration; the fiscal chapter runs from the thirteen and eighteen tax entries to the 7.35 per cent that begins in April 2026. Remaining: nothing structural. | **Built:** `ch19-three`, `ch19-lists`, `ch19-repugnancy`, `ch19-instruments`, `ch19-command`, `ch19-money`, `ch19-devolution`, `ch19-criteria`, `ch19-gst`, `ch19-bench-wb`, `ch19-bench-mohit`, `ch19-story`, `ch19-timeline`, `ch19-chain`, `ch19-mp`, `ch19-ca` |
+| 20 | Inter-State Relations | 1,539 / 2 — **next** | 237–244, 746 | 2,400 | Article 262 and the water disputes are named; the *Vansadhara* / *Mahanadi* facts are absent. Needs the Inter-State Council's actual meeting count, and the Zonal Councils' constitutional status (statutory, not constitutional). | **Water-dispute tribunal timeline**; **council map** (ISCS / Zonal / NEC / IB) with constitutional vs statutory badges |
 | 21 | Local Government | 1,072 / 2 | 534–572, 750 | 3,000 | The 73rd/74th Amendments are described as a package. The chapter must show the **11th and 12th Schedule devolutions** and the two-thirds gap: what the Constitution *mandates*, what the States *actually* devolved, and why the gap exists (no fiscal counterpart to Article 243-I). | **Three-tier pyramid** with the 29 subjects; **devolution bar chart** (functions vs funds vs functionaries) |
 | 22 | UTs & Scheduled Areas | 985 / 2 | 573–584, 777–789 | 2,400 | PESA and the Fifth/Sixth Schedule distinction is the point and it is under-explained: Fifth = Scheduled Areas *within* States (administration by the State, Governor reports), Sixth = autonomous districts *in four States* (their own councils, their own law-making). | **Fifth vs Sixth Schedule** side-by-side; **UT classification** by legislature type |
 
@@ -98,3 +98,19 @@ One chapter cannot hold Articles 12–35. Three chapters, 29 in total:
 - No sentence that begins "It is important to note".
 - Every figure must contain an arrow, a node, or an axis. A boxed list is not a figure.
 - Laxmikanth's sentence is the default wording for anything he covers; where we depart from him, the departure is a fact newer than 2021 or a judgment he omits.
+
+---
+
+## Queued: one site wide repair, after chapter 27
+
+**Chapter numbers.** The page for Centre–State Relations calls itself Chapter 18 and numbers its
+sections 18.0 to 18.19, while this work order, the site index and every blueprint call it 19. The
+cause is the split of Part I into 1A and 1B, Part III into 3A to 3C and the rights chapter into 7A,
+7B and 7C: the rendered numbers were never reissued after those splits, so from chapter 09 onwards
+the page number is one behind the plan number, on every page of the course.
+
+It is queued rather than fixed now because the repair is mechanical but wide: every `chapno`, every
+`data-chapter`, every section id and label, every "see chapter 17" in twenty chapters of prose, the
+index, the read page and `build_polity.py`'s own tables. It is one commit done with the builders, and
+it is done after chapter 27 so that the chapter writing is not interrupted by a diff that touches
+every file in the book.

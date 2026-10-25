@@ -3055,3 +3055,1034 @@ This blueprint transforms the chapter from a **reference document** into an **ex
 Every visual has a **purpose**: not to decorate, but to **prove a constitutional proposition** that the student can use in an exam hall.
 
 The next step would be to take this blueprint and begin building each section with full HTML, SVG code, and integrated content from Laxmikanth, Vision, Bipin Chandra, and the Bookstawa transcripts. Would you like me to begin with any specific section, for example the first three Acts (1773, 1781, 1784) as a fully built prototype with all visuals coded?
+
+# COMPREHENSIVE GAP ANALYSIS, STRATEGY MAP, LIVING LEGACY, AND CROSS-CHAPTER AUDIT PROMPT
+
+---
+
+## PART A: CRITICAL GAPS IN THE CURRENT BLUEPRINT
+
+After deep reflection, here are the dimensions the current blueprint does not yet cover but absolutely must:
+
+### Gap 1: Freedom Fighter Strategy Differentiation
+The current blueprint mentions movements (Swadeshi, Non-Cooperation, Civil Disobedience, Quit India) but treats them as a single "national movement" blob. It does not show that **different leaders adopted fundamentally different constitutional strategies**, and that each strategy produced a different type of pressure on the imperial system. A UPSC Mains candidate must be able to compare Tilak's approach with Gokhale's, Ambedkar's with Gandhi's, and Bose's with Nehru's.
+
+### Gap 2: The "Lessons" Dimension
+No current section asks: "What did each Act TEACH us about governance?" The 15 Acts are not just historical facts; they are 15 experiments in institutional design, each producing a specific failure that carries a timeless lesson. These lessons are directly testable in Mains GS-II and GS-IV (Ethics/Governance).
+
+### Gap 3: Living Legal Lineage
+The current blueprint maps 1935 provisions to 1950 Articles (the "graft") but does not trace the FULL lineage of how specific colonial-era laws and institutional designs are STILL operating in 2025 India. A student should know that when the President issues an Ordinance under Article 123, the legal DNA traces directly to Section 48 of the 1861 Act. When the Governor imposes President's Rule under Article 356, the ghost of Section 93 of the 1935 Act is alive. When the Supreme Court hears a federal dispute under Article 131, the Federal Court of 1937 is its direct ancestor.
+
+### Gap 4: Post-2020 Current Affairs Connections
+The current blueprint mentions BNS/BNSS/BSA and One Nation One Election in passing but does not systematically connect post-2020 developments to specific colonial Acts. This is critical for UPSC Prelims 2025 to 2027 and Mains GS-II.
+
+### Gap 5: MP-Specific Deep Lineage
+The current blueprint covers MP's freedom struggle events but does not trace how the colonial Acts specifically shaped MP's current administrative, judicial, and political reality. For MPPSC, this is the difference between a generic answer and a state-specific answer.
+
+### Gap 6: The Courtroom Visual Type
+The current visual taxonomy (crisis room, meeting room, mechanism, broken gear, feed-forward arrow) is designed for legislative history. It does not include a format for **constitutional case law**, which becomes essential from Chapter 03 onwards (Fundamental Rights, DPSP, Federalism, Emergency). A courtroom visual showing both sides' arguments, the judgment, and its UPSC relevance is needed.
+
+### Gap 7: Expanded Visual Representation Modes
+The current taxonomy relies heavily on flowcharts, timelines, and comparison tables. It does not include: debate floor visuals (for Constituent Assembly), newspaper front page recreations, character cards, protest posters, document scanners, or balance sheet infographics. Each of these serves a different pedagogical function.
+
+---
+
+## PART B: FREEDOM FIGHTER STRATEGY MAP
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                    THE STRATEGY SPECTRUM (1885 to 1947)                     │
+│                                                                             │
+│  Each leader adopted a DISTINCT constitutional strategy. The British         │
+│  responded differently to each. The Acts we study are the British            │
+│  RESPONSE to the COMBINATION of these strategies.                           │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+STRATEGY 1: "THE PETITIONERS" (Moderates, 1885 to 1905)
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ KEY FIGURES: Dadabhai Naoroji, Gopal Krishna Gokhale, W.C. Bonnerjee,      │
+│ Pherozeshah Mehta, Surendranath Banerjee                                    │
+│                                                                             │
+│ METHOD: Constitutional agitation within the system                          │
+│ ● Annual Congress resolutions demanding council expansion                   │
+│ ● Legislative debates inside the Imperial Council (after 1892)              │
+│ ● Economic critique: Naoroji's "Drain Theory" (1867) proving that          │
+│   British rule was draining India's wealth through Home Charges             │
+│ ● Petitions to Parliament in London                                         │
+│ ● Simultaneous ICS examination demand                                       │
+│                                                                             │
+│ CONSTITUTIONAL IMPACT: Directly produced the 1892 Act (budget discussion,   │
+│ indirect election). The British could ignore petitions but could not        │
+│ ignore the economic data Naoroji presented to Parliament.                   │
+│                                                                             │
+│ BRITISH RESPONSE: Minimal concession. "Voice without power" (1892).         │
+│ The British calculated that petitions cost nothing to partially grant.      │
+│                                                                             │
+│ LESSON: Constitutional agitation works only when backed by economic         │
+│ evidence and sustained over decades. The Moderates' 7-year campaign         │
+│ (1885 to 1892) is the longest sustained pressure in the entire story.       │
+│                                                                             │
+│ UPSC RELEVANCE: Prelims asks about Naoroji's Drain Theory, Gokhale's        │
+│ Imperial Legislative Council speeches. Mains GS-I asks about the            │
+│ Moderate-Extremist split.                                                   │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+STRATEGY 2: "THE AGITATORS" (Extremists, 1905 to 1918)
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ KEY FIGURES: Bal Gangadhar Tilak, Lala Lajpat Rai, Bipin Chandra Pal      │
+│ (Lal-Bal-Pal), Aurobindo Ghosh                                             │
+│                                                                             │
+│ METHOD: Mass mobilization OUTSIDE the system                                │
+│ ● Swadeshi and Boycott (1905 to 1908): Burning British textiles,          │
+│   promoting indigenous goods                                                │
+│ ● National Education Movement: Boycotting government schools                │
+│ ● Passive Resistance: Aurobindo's doctrine of organized non-cooperation     │
+│ ● Public festivals as political mobilization (Ganapati and Shivaji          │
+│   festivals in Maharashtra)                                                 │
+│ ● Newspapers as weapons: Tilak's Kesari and Mahratta                       │
+│ ● Slogan: "Swaraj is my birthright and I shall have it" (1906)             │
+│                                                                             │
+│ CONSTITUTIONAL IMPACT: The Swadeshi movement made the British realize       │
+│ that the 1892 "voice" concession was insufficient. Combined with the        │
+│ Simla Deputation (1906), it produced the 1909 Act with its expanded        │
+│ councils and separate electorates. The British strategy was to DIVIDE       │
+│ the nationalist movement by conceding to Muslims what they denied           │
+│ to Hindus.                                                                  │
+│                                                                             │
+│ BRITISH RESPONSE: Divide and rule. Concede separate electorates to          │
+│ Muslims (1909) while repressing Extremists (Tilak imprisoned 1908 to       │
+│ 1914 in Mandalay).                                                          │
+│                                                                             │
+│ LESSON: Mass agitation forces faster concessions than petitions, but        │
+│ the British will exploit divisions to minimize the concession. The          │
+│ 1909 separate electorates were the price of Swadeshi's success.             │
+│                                                                             │
+│ UPSC RELEVANCE: Prelims asks about Surat Split (1907), Tilak's trials,     │
+│ Swadeshi movement features. Mains GS-I asks about the rise of               │
+│ militant nationalism.                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+STRATEGY 3: "THE CONSTITUTIONALIST" (Ambedkar, 1920 to 1950)
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ KEY FIGURE: Dr. B.R. Ambedkar                                              │
+│                                                                             │
+│ METHOD: Legal-constitutional struggle from WITHIN and OUTSIDE               │
+│ ● Academic critique: Columbia University PhD on "The Problem of the         │
+│   Rupee" (1923) and London School of Economics thesis on provincial         │
+│   finance (1921)                                                            │
+│ ● Legislative intervention: Nominated to Bombay Legislative Council         │
+│   (1926), used the platform to demand labor rights and Dalit                │
+│   representation                                                            │
+│ ● Round Table Conferences (1930 to 1932): Demanded separate                │
+│   electorates for Depressed Classes, secured Communal Award (1932)          │
+│ ● Poona Pact negotiation (1932): Converted 71 separate seats into          │
+│   148 reserved seats in joint electorates                                   │
+│ ● Constituent Assembly (1946 to 1949): Chairman of Drafting                │
+│   Committee, architect of the 1950 Constitution                             │
+│ ● Legal instruments: Used the courts, the legislature, and the             │
+│   Constituent Assembly simultaneously                                       │
+│                                                                             │
+│ CONSTITUTIONAL IMPACT: The single most important individual in the          │
+│ entire constitutional story. The Poona Pact device (reserved seats          │
+│ in joint electorates) survives as Articles 330 and 332. The                 │
+│ Fundamental Rights chapter (Part III) bears his imprint. The                │
+│ abolition of untouchability (Article 17) is his direct achievement.         │
+│ The entire administrative machinery (1935 graft) was preserved              │
+│ because he argued for stability during the transition.                      │
+│                                                                             │
+│ BRITISH RESPONSE: Initially used Ambedkar as a counterweight to             │
+│ Gandhi (Communal Award 1932). Later had to negotiate with him as           │
+│ the most legally sophisticated voice in the Constituent Assembly.           │
+│                                                                             │
+│ LESSON: Constitutional change requires mastery of the law itself.           │
+│ Ambedkar did not burn British goods; he out-argued British lawyers          │
+│ in their own language. The most durable constitutional changes              │
+│ (reserved seats, fundamental rights, abolition of untouchability)           │
+│ came from legal-constitutional strategy, not mass agitation alone.          │
+│                                                                             │
+│ UPSC RELEVANCE: Prelims asks about Poona Pact terms, Communal Award,       │
+│ Ambedkar's role in Drafting Committee. Mains GS-II asks about the          │
+│ constitutional safeguards for SC/ST. GS-I asks about social reform          │
+│ movements. GS-IV asks about Ambedkar's ethical framework.                   │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+STRATEGY 4: "THE MASS LEADER" (Gandhi, 1915 to 1947)
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ KEY FIGURE: Mahatma Gandhi                                                  │
+│                                                                             │
+│ METHOD: Non-violent mass civil disobedience + negotiation                   │
+│ ● Champaran (1917): First satyagraha, against indigo planters              │
+│ ● Kheda (1918): Revenue remission during famine                            │
+│ ● Ahmedabad Mill Strike (1918): Labor rights                               │
+│ ● Rowlatt Satyagraha (1919): Against peacetime detention                   │
+│ ● Non-Cooperation Movement (1920 to 1922): Boycott of courts,             │
+│   schools, councils, foreign cloth. WITHDRAWN after Chauri Chaura.         │
+│ ● Civil Disobedience (1930 to 1934): Dandi Salt March, defiance of        │
+│   salt tax, forest laws, revenue laws                                      │
+│ ● Individual Satyagraha (1940 to 1941): Limited symbolic defiance         │
+│ ● Quit India (1942): "Do or Die," immediate British withdrawal            │
+│ ● Constructive Programme: Khadi, Harijan uplift, Hindu-Muslim              │
+│   unity, village industries (parallel institution-building)                 │
+│ ● Negotiation: Gandhi-Irwin Pact (1931), Round Table (1931)               │
+│                                                                             │
+│ CONSTITUTIONAL IMPACT: Every major Act after 1919 was a response            │
+│ to a Gandhi-led movement. The 1919 Act preceded Non-Cooperation.            │
+│ The 1935 Act followed Civil Disobedience and the Round Tables.              │
+│ The 1947 Act followed Quit India and the post-war mutinies.                 │
+│ Gandhi's genius was in making the COST of repression higher than            │
+│ the cost of concession.                                                    │
+│                                                                             │
+│ BRITISH RESPONSE: Oscillated between repression (arrests,                   │
+│ Jallianwala Bagh, press censorship) and concession (Gandhi-Irwin            │
+│ Pact, Round Table invitations, 1935 provincial autonomy). The               │
+│ pattern: repress, realize repression is counterproductive, concede          │
+│ the minimum, wait for the movement to subside, repeat.                      │
+│                                                                             │
+│ LESSON: Mass non-violent resistance works by making the status quo          │
+│ more expensive for the ruler than reform. But it requires the               │
+│ leader to know when to WITHDRAW (Chauri Chaura 1922) to preserve           │
+│ moral authority. The combination of agitation AND negotiation               │
+│ (Gandhi-Irwin Pact) is what produced actual constitutional change.          │
+│                                                                             │
+│ UPSC RELEVANCE: Every phase is Prelims fodder. Mains GS-I asks about       │
+│ Gandhi's mass movements and their impact. GS-II asks about the              │
+│ constitutional evolution. GS-IV asks about non-violence as ethical          │
+│ strategy.                                                                   │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+STRATEGY 5: "THE COMMUNAL NEGOTIATOR" (Jinnah and Muslim League, 1906 to 1947)
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ KEY FIGURES: Muhammad Ali Jinnah, Aga Khan, Liaquat Ali Khan               │
+│                                                                             │
+│ METHOD: Communal representation demand + alliance politics                  │
+│ ● Simla Deputation (1906): Demanded separate electorates                    │
+│ ● Lucknow Pact (1916): Allied with Congress for provincial autonomy        │
+│   in exchange for accepting separate electorates                            │
+│ ● 14 Points (1929): Jinnah's response to Nehru Report, demanding           │
+│   provincial autonomy, 1/3 Muslim representation at centre,                │
+│   religious freedom guarantees                                              │
+│ ● Two-Nation Theory (1940 Lahore Resolution): Muslims are a                │
+│   separate nation requiring a separate state                                │
+│ ● Direct Action Day (1946): Mass communal mobilization                     │
+│                                                                             │
+│ CONSTITUTIONAL IMPACT: The 1909 separate electorates, the 1919             │
+│ communal expansion, and ultimately the 1947 Partition all trace             │
+│ to this strategy. The 1950 Constitution's abolition of communal             │
+│ electorates (Article 325) is a DIRECT REJECTION of this strategy.          │
+│                                                                             │
+│ BRITISH RESPONSE: Actively encouraged as a counterweight to                 │
+│ Congress. The British calculation: if Hindus and Muslims fight              │
+│ each other, neither can fight us effectively.                               │
+│                                                                             │
+│ LESSON: Constitutional design that institutionalizes identity-based         │
+│ representation (separate electorates) creates permanent political           │
+│ fractures. The 1909 Act's "solution" became the 1947 catastrophe.          │
+│ The 1950 Constitution learned this lesson and chose joint                   │
+│ electorates with reserved seats (Ambedkar's Poona Pact model)               │
+│ instead of separate electorates (Jinnah's model).                           │
+│                                                                             │
+│ UPSC RELEVANCE: Prelims asks about 14 Points, Lahore Resolution,           │
+│ Direct Action Day. Mains GS-I asks about the causes of Partition.          │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+STRATEGY 6: "THE ARMED REVOLUTIONARY" (1907 to 1946)
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ KEY FIGURES: Bhagat Singh, Chandrashekhar Azad, Ram Prasad Bismil,        │
+│ Sachindra Nath Sanyal, Subhas Chandra Bose, INA officers                   │
+│                                                                             │
+│ METHOD: Armed resistance + propaganda of the deed                           │
+│ ● Kakori Train Robbery (1925): HRA funding through state treasury          │
+│ ● Assembly Bomb (1929): Bhagat Singh and Batukeshwar Dutt threw            │
+│   smoke bombs in the Central Legislative Assembly to protest the            │
+│   Public Safety Bill and Trade Disputes Bill. Deliberately did              │
+│   not kill anyone. Used the trial as a propaganda platform.                 │
+│ ● Chittagong Armoury Raid (1930): Surya Sen's armed uprising               │
+│ ● INA and Subhas Bose (1943 to 1945): Military campaign from              │
+│   Southeast Asia, "Delhi Chalo"                                            │
+│ ● RIN Mutiny (1946): Naval ratings in Bombay mutinied, directly            │
+│   convincing the British that the armed forces could no longer              │
+│   be relied upon                                                            │
+│                                                                             │
+│ CONSTITUTIONAL IMPACT: The Assembly Bomb (1929) was thrown INTO             │
+│ the legislature created by the 1919 Act, symbolizing the rejection          │
+│ of constitutional methods. The INA trials (1945 to 1946) and the          │
+│ RIN Mutiny (1946) convinced the British that the instrument of              │
+│ coercion (the military) had become unreliable, making the 1947              │
+│ transfer inevitable.                                                        │
+│                                                                             │
+│ BRITISH RESPONSE: Extreme repression (Bhagat Singh executed 1931,          │
+│ Azad killed in encounter 1931). But the INA trials backfired:              │
+│ public sympathy for the INA officers made repression politically            │
+│ costly.                                                                     │
+│                                                                             │
+│ LESSON: Armed resistance alone cannot produce constitutional                │
+│ change, but it can destroy the ruler's confidence in their own              │
+│ coercive apparatus. The British left India not because Gandhi's             │
+│ non-violence convinced them morally, but because the RIN Mutiny             │
+│ and INA trials convinced them that the army and navy could no               │
+│ longer be trusted to suppress the population.                               │
+│                                                                             │
+│ UPSC RELEVANCE: Prelims asks about Kakori, Assembly Bomb, INA,             │
+│ RIN Mutiny. Mains GS-I asks about the role of revolutionary                │
+│ movements in the freedom struggle.                                          │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+STRATEGY 7: "THE SUBALTERN REBEL" (Tribal and Peasant, 1784 to 1947)
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ KEY FIGURES: Tilka Manjhi, Sidhu-Kanhu (Santhal), Birsa Munda,            │
+│ Alluri Sitarama Raju, Ganjan Korku (MP), Bheema Nayak (MP)                │
+│                                                                             │
+│ METHOD: Armed local resistance against revenue and forest exploitation      │
+│ ● Tilka Manjhi (1784): Paharia resistance against British revenue          │
+│   extraction in Bhagalpur                                                   │
+│ ● Santhal Hool (1855): 60,000 Santhals against zamindars and              │
+│   mahajans. Triggered Santhal Parganas Tenancy Act 1855.                   │
+│ ● Birsa Munda Ulgulan (1899 to 1900): Against beth-begari and             │
+│   destruction of Khuntkatti system. Triggered Chota Nagpur                  │
+│   Tenancy Act 1908.                                                        │
+│ ● Rampa Rebellion (1922 to 1924): Alluri Sitarama Raju against            │
+│   forest laws in Andhra                                                    │
+│ ● Jungle Satyagraha (1930, MP): Ganjan Korku defied Forest Act            │
+│   grazing fees at Betul                                                    │
+│                                                                             │
+│ CONSTITUTIONAL IMPACT: The Santhal Parganas Tenancy Act 1855               │
+│ created "non-regulation tracts" with special protective                     │
+│ administration. These tracts are the DIRECT ANCESTORS of the               │
+│ Fifth Schedule (Scheduled Areas) and Sixth Schedule (Tribal                 │
+│ Areas) of the 1950 Constitution. The Chota Nagpur Tenancy Act              │
+│ 1908 protecting tribal land alienability is still in force in              │
+│ Jharkhand. PESA Act 1996 extends this logic to all Fifth                   │
+│ Schedule areas including MP's tribal districts.                             │
+│                                                                             │
+│ BRITISH RESPONSE: Military suppression followed by protective              │
+│ legislation. The British learned that tribal areas required                 │
+│ different governance than the plains.                                       │
+│                                                                             │
+│ LESSON: Constitutional protection for marginalized communities              │
+│ was not a gift from enlightened rulers. It was extracted through            │
+│ armed resistance by communities who had no access to the                    │
+│ legislative councils or the courts. The Fifth Schedule exists               │
+│ because the Santhals fought and died in 1855.                              │
+│                                                                             │
+│ UPSC RELEVANCE: Prelims asks about Fifth/Sixth Schedule, PESA              │
+│ Act, Forest Rights Act. Mains GS-II asks about tribal welfare              │
+│ and constitutional safeguards. GS-I asks about tribal movements.           │
+│ MPPSC specifically asks about Santhal, Munda, and MP tribal                │
+│ movements.                                                                  │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+STRATEGY 8: "THE SOCIALIST" (1934 to 1947)
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ KEY FIGURES: Jayaprakash Narayan, Ram Manohar Lohia, Acharya              │
+│ Narendra Dev, Minoo Masani                                                 │
+│                                                                             │
+│ METHOD: Class-based mobilization within the Congress framework              │
+│ ● Congress Socialist Party (1934): Formed within Congress to push          │
+│   for economic equality alongside political freedom                         │
+│ ● Karachi Resolution influence (1931): The economic rights                  │
+│   provisions (living wage, state ownership of key industries)               │
+│   were pushed by socialist members                                          │
+│ ● Quit India underground (1942 to 1944): JP Narayan escaped                │
+│   Hazaribagh jail and organized underground resistance                      │
+│                                                                             │
+│ CONSTITUTIONAL IMPACT: The Directive Principles of State Policy             │
+│ (Part IV of the 1950 Constitution) bear the socialist imprint:             │
+│ Article 39 (equal pay, distribution of material resources),                │
+│ Article 41 (right to work), Article 43 (living wage). The                  │
+│ 42nd Amendment (1976) added "Socialist" to the Preamble,                   │
+│ formalizing what the socialists had demanded since 1934.                    │
+│                                                                             │
+│ LESSON: Constitutional economics (Part IV DPSP) was not a                   │
+│ British inheritance. It was an indigenous socialist demand that             │
+│ the Constituent Assembly incorporated as non-justiciable                    │
+│ principles.                                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+STRATEGY 9: "THE WOMEN LEADERS" (1917 to 1947)
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ KEY FIGURES: Annie Besant, Sarojini Naidu, Kasturba Gandhi,               │
+│ Aruna Asaf Ali, Subhadra Kumari Chauhan (MP), Sucheta Kripalani           │
+│                                                                             │
+│ METHOD: Parallel mobilization + leadership in mass movements               │
+│ ● Home Rule League (1916): Annie Besant co-founded with Tilak              │
+│ ● Dharasana Salt Satyagraha (1930): Sarojini Naidu led after              │
+│   Gandhi's arrest                                                           │
+│ ● Quit India (1942): Aruna Asaf Ali hoisted the flag at Gowalia           │
+│   Tank after all leaders were arrested                                      │
+│ ● MP-specific: Subhadra Kumari Chauhan led the Jabalpur Flag               │
+│   Satyagraha (1923) and was imprisoned multiple times                      │
+│                                                                             │
+│ CONSTITUTIONAL IMPACT: Women's participation in the freedom                 │
+│ struggle directly influenced the 1950 Constitution's gender                 │
+│ equality provisions: Article 14 (equality before law), Article 15          │
+│ (non-discrimination on grounds of sex), Article 15(3) (special             │
+│ provisions for women and children), Article 39 (equal pay).                │
+│ The 73rd and 74th Amendments (1992) reserving 1/3 seats for               │
+│ women in local bodies trace their philosophical lineage to the              │
+│ women's participation in the freedom struggle.                              │
+│                                                                             │
+│ UPSC RELEVANCE: Prelims asks about Besant's Home Rule, Naidu's             │
+│ Dharasana leadership. Mains GS-I asks about women's role in                │
+│ the freedom struggle. GS-II asks about women's constitutional               │
+│ rights.                                                                     │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+STRATEGY SYNTHESIS VISUAL:
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                                                                             │
+│  HOW STRATEGIES COMBINED TO PRODUCE EACH ACT:                              │
+│                                                                             │
+│  1892 Act = Moderate petitions (7 years)                                    │
+│  1909 Act = Extremist agitation (Swadeshi) + Communal demand (Simla)       │
+│  1919 Act = WWI contribution + Lucknow Pact (Moderate-Extremist-ML)        │
+│             + Home Rule (Besant-Tilak) + Rowlatt backlash (Gandhi)         │
+│  1935 Act = Civil Disobedience (Gandhi) + RTCs (Ambedkar + Princes)        │
+│             + Poona Pact (Ambedkar-Gandhi) + Socialist pressure            │
+│  1947 Act = Quit India (Gandhi) + INA/RIN Mutiny (Bose/Armed)             │
+│             + Cabinet Mission negotiations + Communal violence             │
+│                                                                             │
+│  KEY INSIGHT: No single strategy produced any Act. Every Act was            │
+│  the result of MULTIPLE strategies creating COMPOUND pressure.              │
+│  The British conceded only when the cost of ALL strategies combined         │
+│  exceeded the cost of reform.                                               │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+---
+
+## PART C: 15 LESSONS FROM 15 ACTS
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  ACT    │ LESSON FOR GOVERNANCE (Still Relevant in 2025)                   │
+├─────────┼───────────────────────────────────────────────────────────────────┤
+│ 1773    │ POWER WITHOUT CHECKS PARALYZES. A leader who can be              │
+│         │ outvoted 3 to 1 by subordinates cannot govern. Modern            │
+│         │ parallel: Coalition governments where the PM lacks a             │
+│         │ stable majority.                                                 │
+├─────────┼───────────────────────────────────────────────────────────────────┤
+│ 1781    │ JURISDICTION MUST BE DEFINED. When two institutions              │
+│         │ (court and executive) claim the same territory, armed            │
+│         │ conflict follows. Modern parallel: Supreme Court vs              │
+│         │ High Court jurisdiction disputes, tribunal vs court              │
+│         │ conflicts.                                                       │
+├─────────┼───────────────────────────────────────────────────────────────────┤
+│ 1784    │ DUAL ACCOUNTABILITY IS NO ACCOUNTABILITY. When two              │
+│         │ masters (Directors and Board) both claim authority,              │
+│         │ neither is responsible. Modern parallel: Overlapping             │
+│         │ jurisdiction of multiple regulators (SEBI, RBI, IRDAI,          │
+│         │ CCI) on the same financial entity.                               │
+├─────────┼───────────────────────────────────────────────────────────────────┤
+│ 1786    │ EMERGENCY OVERRIDE NEEDS SUNSET CLAUSES. Cornwallis              │
+│         │ got temporary override; 1793 made it permanent.                  │
+│         │ Modern parallel: Emergency provisions (Articles 352,             │
+│         │ 356) that were meant for rare use becoming routine.              │
+├─────────┼───────────────────────────────────────────────────────────────────┤
+│ 1793    │ FISCAL DRAIN DESTROYS LEGITIMACY. The Home Charges               │
+│         │ sent Indian revenue to London, impoverishing the                 │
+│         │ governed. Modern parallel: Debates about fiscal                  │
+│         │ federalism, GST compensation to states, Finance                  │
+│         │ Commission devolution percentages.                               │
+├─────────┼───────────────────────────────────────────────────────────────────┤
+│ 1813    │ FREE TRADE WITHOUT PROTECTION DEINDUSTRIALIZES.                  │
+│         │ Opening Indian markets to Manchester destroyed                   │
+│         │ handloom weavers. Modern parallel: Debates about                 │
+│         │ FDI in retail, import duties on Chinese goods, Make              │
+│         │ in India vs free trade agreements.                               │
+├─────────┼───────────────────────────────────────────────────────────────────┤
+│ 1833    │ CENTRALIZATION WITHOUT LOCAL INPUT CREATES                       │
+│         │ BOTTLENECKS. Concentrating all law-making in Calcutta            │
+│         │ ignored Bombay and Madras needs. Modern parallel:                │
+│         │ Delhi-centric policy-making ignoring state-specific              │
+│         │ realities (e.g., farm laws ignoring Punjab vs MP                 │
+│         │ differences).                                                    │
+├─────────┼───────────────────────────────────────────────────────────────────┤
+│ 1853    │ MERITOCRACY REQUIRES OPEN COMPETITION. Abolishing                │
+│         │ patronage and introducing exams created a professional           │
+│         │ civil service. Modern parallel: UPSC reforms debate,             │
+│         │ lateral entry controversy, Article 311 dismissal                 │
+│         │ protections.                                                     │
+├─────────┼───────────────────────────────────────────────────────────────────┤
+│ 1858    │ CHANGING THE NAMEPLATE IS NOT REFORM. Replacing                  │
+│         │ Company with Crown changed nothing on the ground.                │
+│         │ Modern parallel: Renaming schemes, reorganizing                  │
+│         │ ministries without changing processes.                           │
+├─────────┼───────────────────────────────────────────────────────────────────┤
+│ 1861    │ PRESENCE WITHOUT VOICE IS DECORATIVE. Nominating                 │
+│         │ Indians who cannot speak on finance is tokenism.                 │
+│         │ Modern parallel: Token representation in committees              │
+│         │ without decision-making power.                                   │
+├─────────┼───────────────────────────────────────────────────────────────────┤
+│ 1892    │ VOICE WITHOUT VOTE IS FRUSTRATING. Allowing budget               │
+│         │ discussion without voting power breeds radicalism.               │
+│         │ Modern parallel: Consultation processes that ignore              │
+│         │ stakeholder feedback, leading to protests (e.g., farm            │
+│         │ laws).                                                           │
+├─────────┼───────────────────────────────────────────────────────────────────┤
+│ 1909    │ IDENTITY-BASED REPRESENTATION FRACTURES UNITY.                   │
+│         │ Separate electorates sowed partition seeds. Modern               │
+│         │ parallel: Caste-based vs development-based political             │
+│         │ mobilization debates.                                            │
+├─────────┼───────────────────────────────────────────────────────────────────┤
+│ 1919    │ RESPONSIBILITY WITHOUT RESOURCES IS ILLUSORY.                    │
+│         │ Dyarchy gave ministers education but not finance.                │
+│         │ Modern parallel: Devolution of subjects to local                 │
+│         │ bodies (73rd/74th Amendment) without adequate fund               │
+│         │ transfers. Panchayats have responsibilities but no               │
+│         │ independent revenue.                                             │
+├─────────┼───────────────────────────────────────────────────────────────────┤
+│ 1935    │ FEDERALISM REQUIRES WILLING PARTNERS. The All-India              │
+│         │ Federation failed because princes refused to join.               │
+│         │ Modern parallel: Cooperative federalism debates,                 │
+│         │ GST Council disputes, states refusing to implement               │
+│         │ central schemes (e.g., NEET, farm laws).                         │
+├─────────┼───────────────────────────────────────────────────────────────────┤
+│ 1947    │ SOVEREIGNTY TRANSFER REQUIRES INSTITUTIONAL                      │
+│         │ CONTINUITY. The Constituent Assembly kept the 1935               │
+│         │ machinery because a newly partitioned nation could not           │
+│         │ afford administrative collapse. Modern parallel:                 │
+│         │ Transition governments, constitutional continuity                │
+│         │ during political crises.                                         │
+└─────────┴───────────────────────────────────────────────────────────────────┘
+```
+
+---
+
+## PART D: LIVING LEGACY (How Colonial Acts Are Used in 2025 India)
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ COLONIAL PROVISION              │ LIVING IN 2025 AS                        │
+├─────────────────────────────────┼───────────────────────────────────────────┤
+│ 1773: GG + Council structure    │ President + Council of Ministers          │
+│                                 │ (Article 74, 75). The GG's council of    │
+│                                 │ 4 evolved into the Union Cabinet.        │
+├─────────────────────────────────┼───────────────────────────────────────────┤
+│ 1781: Personal law mandate      │ Article 25, 26 (Freedom of Religion).    │
+│ (Hindu law for Hindus,          │ Hindu Marriage Act 1955, Muslim           │
+│ Muslim law for Muslims)         │ Personal Law (Shariat) Application        │
+│                                 │ Act 1937 (still in force). The           │
+│                                 │ Uniform Civil Code debate (Article        │
+│                                 │ 44) is about replacing this 1781         │
+│                                 │ legacy.                                  │
+├─────────────────────────────────┼───────────────────────────────────────────┤
+│ 1784: Double Government         │ Federal structure (Part XI,               │
+│ (London + Calcutta)             │ Articles 245 to 263). The                │
+│                                 │ Centre-State division echoes the         │
+│                                 │ London-Calcutta split, though now        │
+│                                 │ both are Indian and democratic.          │
+├─────────────────────────────────┼───────────────────────────────────────────┤
+│ 1786: GG override power         │ INVERTED in 1950: Article 74(1)          │
+│                                 │ makes the President act on aid and       │
+│                                 │ advice of the Council of Ministers.      │
+│                                 │ The override moved FROM the head         │
+│                                 │ TO the cabinet.                          │
+├─────────────────────────────────┼───────────────────────────────────────────┤
+│ 1793: Home Charges (Indian      │ Finance Commission (Article 280).        │
+│ revenue funding London)         │ The FISCAL DIRECTION reversed:           │
+│                                 │ now the Centre devolves funds TO         │
+│                                 │ states (41% of divisible pool per        │
+│                                 │ 15th FC). But the mechanism of           │
+│                                 │ centralized fiscal control persists.     │
+├─────────────────────────────────┼───────────────────────────────────────────┤
+│ 1813: One lakh for education    │ Article 45 (early childhood care),       │
+│ (Section 43)                    │ RTE Act 2009 (Article 21A). The          │
+│                                 │ state's obligation to fund               │
+│                                 │ education traces to this clause.         │
+├─────────────────────────────────┼───────────────────────────────────────────┤
+│ 1833: Section 87 (no            │ Articles 14, 15, 16 (Equality            │
+│ discrimination by birth,        │ Code). Section 87 was a dead             │
+│ religion, descent, color)       │ letter in 1833; the 1950                 │
+│                                 │ Constitution made it justiciable         │
+│                                 │ and enforceable.                         │
+├─────────────────────────────────┼───────────────────────────────────────────┤
+│ 1833: Law Commission            │ 22nd Law Commission of India             │
+│ (Macaulay's First Law           │ (constituted 2020, extended to           │
+│ Commission)                     │ 2025). The institutional lineage         │
+│                                 │ is unbroken from 1834 to 2025.          │
+├─────────────────────────────────┼───────────────────────────────────────────┤
+│ 1833: Indian Penal Code         │ REPLACED by Bharatiya Nyaya              │
+│ (drafted by Macaulay,           │ Sanhita 2023 (effective 1 July           │
+│ enacted 1860)                   │ 2024). After 164 years, the              │
+│                                 │ Macaulay code is finally gone.           │
+│                                 │ But the STRUCTURE (chapters,             │
+│                                 │ definitions, general exceptions)         │
+│                                 │ is largely preserved in BNS.             │
+├─────────────────────────────────┼───────────────────────────────────────────┤
+│ 1853: Open competitive          │ UPSC (Articles 315 to 323).              │
+│ examination for ICS             │ The Civil Services Examination           │
+│                                 │ held annually is the direct              │
+│                                 │ descendant of the 1855 London            │
+│                                 │ examination. Article 311                 │
+│                                 │ (dismissal only after inquiry)           │
+│                                 │ protects the independence that           │
+│                                 │ the 1853 reform intended.                │
+├─────────────────────────────────┼───────────────────────────────────────────┤
+│ 1861: Ordinance power           │ Articles 123 (President) and             │
+│ (Section 48, 6 months)          │ 213 (Governor). The exact same           │
+│                                 │ 6-month validity, the same               │
+│                                 │ "satisfaction" trigger, the same         │
+│                                 │ legislative force. The most              │
+│                                 │ direct colonial survival in the          │
+│                                 │ Constitution.                            │
+├─────────────────────────────────┼───────────────────────────────────────────┤
+│ 1861: Portfolio System          │ Article 77 (conduct of business          │
+│ (Canning's cabinet)             │ of Government of India). Each            │
+│                                 │ minister handles a specific              │
+│                                 │ department, exactly as Canning           │
+│                                 │ designed in 1859.                        │
+├─────────────────────────────────┼───────────────────────────────────────────┤
+│ 1892: Budget discussion         │ Article 112 (Annual Financial            │
+│                                 │ Statement). The budget process           │
+│                                 │ (presentation, discussion,               │
+│                                 │ voting, appropriation) evolved           │
+│                                 │ from the 1892 discussion right.          │
+├─────────────────────────────────┼───────────────────────────────────────────┤
+│ 1909: Separate electorates      │ ABOLISHED by Article 325 (no             │
+│                                 │ person ineligible on grounds of          │
+│                                 │ religion, race, caste, sex). But         │
+│                                 │ the Poona Pact's RESERVED SEATS          │
+│                                 │ model survives as Articles 330           │
+│                                 │ (Lok Sabha) and 332 (State               │
+│                                 │ Assemblies).                             │
+├─────────────────────────────────┼───────────────────────────────────────────┤
+│ 1919: Public Service            │ UPSC and SPSCs (Articles 315 to          │
+│ Commission mandate              │ 323). The Central Public Service         │
+│                                 │ Commission established 1 October         │
+│                                 │ 1926 under the Lee Commission            │
+│                                 │ report is the direct ancestor of         │
+│                                 │ today's UPSC.                            │
+├─────────────────────────────────┼───────────────────────────────────────────┤
+│ 1935: Three Legislative Lists   │ Seventh Schedule (Articles 245 to        │
+│ (59+54+36)                      │ 254). The Union List (97), State         │
+│                                 │ List (66), Concurrent List (47)          │
+│                                 │ are expanded versions of the             │
+│                                 │ 1935 lists. The most significant         │
+│                                 │ structural inheritance.                  │
+├─────────────────────────────────┼───────────────────────────────────────────┤
+│ 1935: Section 93 (Governor's    │ Article 356 (President's Rule).          │
+│ emergency takeover)             │ The mechanism is identical:              │
+│                                 │ breakdown of constitutional                │
+│                                 │ machinery triggers central               │
+│                                 │ takeover. The 1950 Constitution          │
+│                                 │ added parliamentary approval             │
+│                                 │ and judicial review (S.R. Bommai         │
+│                                 │ case 1994) as safeguards.                │
+├─────────────────────────────────┼───────────────────────────────────────────┤
+│ 1935: Section 102 (War          │ Article 352 (National Emergency).        │
+│ emergency)                      │ The trigger (war, external               │
+│                                 │ aggression, armed rebellion)             │
+│                                 │ and the effect (suspension of            │
+│                                 │ federal distribution) are                │
+│                                 │ preserved.                               │
+├─────────────────────────────────┼───────────────────────────────────────────┤
+│ 1935: Federal Court             │ Supreme Court of India (Articles         │
+│ (est. 1 Oct 1937)              │ 124 to 147). The Federal Court's         │
+│                                 │ jurisdiction over Centre-State           │
+│                                 │ disputes (Article 131) and its           │
+│                                 │ appellate role are preserved.            │
+├─────────────────────────────────┼───────────────────────────────────────────┤
+│ 1935: Reserve Bank of India     │ RBI Act 1934 (still in force).          │
+│ (est. 1 Apr 1935)              │ The RBI continues to regulate            │
+│                                 │ currency and credit under the            │
+│                                 │ same colonial-era statute,               │
+│                                 │ amended multiple times.                  │
+├─────────────────────────────────┼───────────────────────────────────────────┤
+│ 1947: Independence Act          │ Article 395 of the 1950                  │
+│                                 │ Constitution REPEALED the                │
+│                                 │ Independence Act and the GOI             │
+│                                 │ Act 1935. But the partition              │
+│                                 │ boundaries, the princely state           │
+│                                 │ accession framework, and the             │
+│                                 │ Dominion transition period               │
+│                                 │ (1947 to 1950) shaped the                │
+│                                 │ Constitution's federal                   │
+│                                 │ structure permanently.                   │
+└─────────────────────────────────┴───────────────────────────────────────────┘
+```
+
+---
+
+## PART E: POST-2020 CURRENT AFFAIRS CONNECTIONS
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ POST-2020 EVENT                    │ COLONIAL ACT CONNECTION               │
+├────────────────────────────────────┼───────────────────────────────────────┤
+│ Bharatiya Nyaya Sanhita 2023       │ Directly replaces the Indian Penal   │
+│ (effective 1 July 2024)           │ Code 1860, which was drafted by       │
+│                                    │ Macaulay's First Law Commission      │
+│                                    │ (1833 Act, Pillar 4). After 164     │
+│                                    │ years, the colonial criminal code    │
+│                                    │ is decolonized. But the BNS          │
+│                                    │ retains the chapter structure,       │
+│                                    │ general exceptions, and many         │
+│                                    │ definitions from Macaulay's draft.   │
+│                                    │ PRELIMS: Know the replacement        │
+│                                    │ date and the new section numbers.    │
+├────────────────────────────────────┼───────────────────────────────────────┤
+│ Bharatiya Nagarik Suraksha         │ Replaces CrPC 1898 (itself a         │
+│ Sanhita 2023 (effective            │ product of the 1833 Law              │
+│ 1 July 2024)                      │ Commission). The colonial            │
+│                                    │ procedure code is replaced.          │
+│                                    │ New provisions for digital           │
+│                                    │ evidence, zero FIR, and              │
+│                                    │ timeline-bound investigation.        │
+├────────────────────────────────────┼───────────────────────────────────────┤
+│ Bharatiya Sakshya Adhiniyam        │ Replaces Indian Evidence Act         │
+│ 2023 (effective 1 July 2024)      │ 1872 (drafted by Sir James           │
+│                                    │ Fitzjames Stephen, a later           │
+│                                    │ Law Member in the Macaulay           │
+│                                    │ tradition). Electronic and           │
+│                                    │ digital records now admissible       │
+│                                    │ as primary evidence.                 │
+├────────────────────────────────────┼───────────────────────────────────────┤
+│ Constitution (129th Amendment)     │ Directly alters the legislative      │
+│ Bill 2024 (One Nation One         │ cycles established by the 1935        │
+│ Election)                         │ Act's provincial autonomy. The       │
+│                                    │ 1935 Act created independent         │
+│                                    │ provincial legislatures with         │
+│                                    │ their own 5-year terms. ONOE        │
+│                                    │ proposes synchronizing all           │
+│                                    │ terms, fundamentally changing        │
+│                                    │ the federal rhythm that 1935         │
+│                                    │ established. Articles 83, 85,       │
+│                                    │ 172, 174 to be amended.             │
+│                                    │ Referred to 31-member JPC.          │
+├────────────────────────────────────┼───────────────────────────────────────┤
+│ Abrogation of Article 370          │ Echoes the 1935 All-India            │
+│ (August 2019, upheld by SC         │ Federation failure. The 1935         │
+│ December 2023)                    │ Act's federation collapsed            │
+│                                    │ because princely states              │
+│                                    │ refused to join on equal             │
+│                                    │ terms. Article 370 was a             │
+│                                    │ similar asymmetric accession         │
+│                                    │ arrangement for J&K. Its            │
+│                                    │ abrogation completes the             │
+│                                    │ integration that 1947 began.         │
+├────────────────────────────────────┼───────────────────────────────────────┤
+│ CAA 2019 (notified 2024)          │ Connects to the 1909 communal        │
+│                                    │ electorate legacy and the            │
+│                                    │ 1947 Partition citizenship           │
+│                                    │ question. The CAA's                  │
+│                                    │ religion-based eligibility           │
+│                                    │ criteria echo the communal           │
+│                                    │ representation logic of 1909,        │
+│                                    │ though in a completely               │
+│                                    │ different context. Mains             │
+│                                    │ GS-II asks about citizenship         │
+│                                    │ and constitutional values.           │
+├────────────────────────────────────┼───────────────────────────────────────┤
+│ NCT of Delhi (Amendment)           │ Directly echoes the 1919             │
+│ Act 2023                          │ Dyarchy debate. The elected          │
+│                                    │ Delhi government (like 1919          │
+│                                    │ ministers) holds transferred         │
+│                                    │ subjects, but the Lieutenant         │
+│                                    │ Governor (like 1919 Governor)        │
+│                                    │ retains reserved powers. The         │
+│                                    │ 2023 Act clarifies that the          │
+│                                    │ LG's opinion prevails in             │
+│                                    │ certain matters, exactly the         │
+│                                    │ kind of "responsibility              │
+│                                    │ without power" that killed           │
+│                                    │ Dyarchy in 1919.                     │
+├────────────────────────────────────┼───────────────────────────────────────┤
+│ Governor controversies             │ Directly echoes Section 93 of        │
+│ (Tamil Nadu, Kerala, Punjab,       │ the 1935 Act. Governors              │
+│ West Bengal, 2020 to 2024)        │ withholding assent to state          │
+│                                    │ bills, demanding reconsideration,    │
+│                                    │ and sitting on bills                 │
+│                                    │ indefinitely. The 1935               │
+│                                    │ Governor's discretionary             │
+│                                    │ powers were meant to be              │
+│                                    │ exceptional; in 2024, they           │
+│                                    │ have become routine political        │
+│                                    │ weapons. The Supreme Court's         │
+│                                    │ Nabam Rebia (2016) and S.R.         │
+│                                    │ Bommai (1994) judgments              │
+│                                    │ attempt to constrain what            │
+│                                    │ the 1935 Act left                    │
+│                                    │ unconstrained.                       │
+├────────────────────────────────────┼───────────────────────────────────────┤
+│ Telecommunications Act 2023        │ Replaces Indian Telegraph Act        │
+│                                    │ 1885 and Wireless Telegraphy         │
+│                                    │ Act 1933. Colonial-era               │
+│                                    │ communication regulation             │
+│                                    │ replaced by a digital-age            │
+│                                    │ framework.                           │
+├────────────────────────────────────┼───────────────────────────────────────┤
+│ Jan Vishwas Act 2023              │ Decriminalizes 183 provisions         │
+│                                    │ across 42 laws, many of              │
+│                                    │ which are colonial-era               │
+│                                    │ statutes. Part of the                │
+│                                    │ broader decolonization of            │
+│                                    │ the Indian legal system.             │
+├────────────────────────────────────┼───────────────────────────────────────┤
+│ Digital Personal Data              │ New regulatory framework, but        │
+│ Protection Act 2023               │ the model of centralized             │
+│                                    │ regulatory authority traces          │
+│                                    │ to the 1833 centralization           │
+│                                    │ of legislative power.                │
+├────────────────────────────────────┼───────────────────────────────────────┤
+│ Women's Reservation Act            │ Connects to the long struggle        │
+│ (106th Amendment, 2023)           │ for representation that began        │
+│                                    │ with the 1861 nomination of          │
+│                                    │ Indian non-officials. The            │
+│                                    │ 1/3 reservation for women            │
+│                                    │ in Lok Sabha and State               │
+│                                    │ Assemblies is the latest             │
+│                                    │ rung on the ladder that              │
+│                                    │ started at L2 (1861).                │
+└────────────────────────────────────┴───────────────────────────────────────┘
+```
+
+---
+
+## PART F: MADHYA PRADESH DEEP LINEAGE (Colonial Acts to Current MP Reality)
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ COLONIAL ACT/EVENT         │ MP-SPECIFIC IMPACT (Then and Now)            │
+├────────────────────────────┼───────────────────────────────────────────────┤
+│ 1765 Diwani Grant          │ The revenue extraction model that              │
+│                            │ impoverished Bengal was later applied          │
+│                            │ to the Saugor and Nerbudda Territories        │
+│                            │ (annexed 1818 after Third Anglo-Maratha       │
+│                            │ War). The malguzari settlement in CP          │
+│                            │ mirrored the zamindari system of Bengal,      │
+│                            │ creating similar agrarian distress in         │
+│                            │ the Narmada valley.                           │
+├────────────────────────────┼───────────────────────────────────────────────┤
+│ 1813 Charter Act           │ Missionary activity in the Satpura and        │
+│ (missionaries permitted)   │ Vindhya regions. Christian missions           │
+│                            │ established schools in Hoshangabad,           │
+│                            │ Betul, and Chhindwara, creating the          │
+│                            │ educational infrastructure that               │
+│                            │ later fed into the freedom movement.          │
+├────────────────────────────┼───────────────────────────────────────────────┤
+│ 1857 Revolt                │ MP was a MAJOR theatre of 1857:               │
+│                            │ ● Jabalpur: Raja Shankar Shah and            │
+│                            │   Kunwar Raghunath Shah executed              │
+│                            │ ● Mandla: Rani Avantibai Lodhi               │
+│                            │ ● Shivpuri: Tatya Tope's guerilla            │
+│                            │ ● Nimar: Bheema Nayak and Tantia Bhil        │
+│                            │ ● Sagar, Damoh, Rewa: Local uprisings        │
+│                            │ CURRENT IMPACT: MP's political identity       │
+│                            │ as a "freedom struggle state." The            │
+│                            │ Shaheed Smarak in Jabalpur and the            │
+│                            │ Rani Avantibai statue in Mandla are           │
+│                            │ direct commemorations. MPPSC asks             │
+│                            │ about these martyrs specifically.             │
+├────────────────────────────┼───────────────────────────────────────────────┤
+│ 1861 Indian Councils Act   │ Central Provinces created on 2 November       │
+│ (same year CP formed)      │ 1861 by merging Saugor-Nerbudda              │
+│                            │ Territories with Nagpur Province.             │
+│                            │ Capital at Nagpur. This is the                │
+│                            │ ADMINISTRATIVE ORIGIN of modern MP.           │
+│                            │ CURRENT IMPACT: The boundaries of the         │
+│                            │ 1861 CP still roughly correspond to           │
+│                            │ eastern MP (Jabalpur, Sagar,                  │
+│                            │ Chhindwara, Betul divisions).                 │
+├────────────────────────────┼───────────────────────────────────────────────┤
+│ 1903 Berar Lease           │ Lord Curzon leased Berar from the             │
+│                            │ Nizam of Hyderabad for 25 lakh rupees         │
+│                            │ annually, forming CP and Berar.              │
+│                            │ CURRENT IMPACT: The Berar region              │
+│                            │ (Amravati, Akola) went to Maharashtra         │
+│                            │ in 1956, but the administrative               │
+│                            │ integration model (lease, then merger)        │
+│                            │ was replicated for the princely               │
+│                            │ states of MP (Bhopal, Indore,                 │
+│                            │ Gwalior, Rewa) between 1947 and 1956.        │
+├────────────────────────────┼───────────────────────────────────────────────┤
+│ 1919 GOI Act (Dyarchy)     │ CP and Berar got Dyarchy in 1921.            │
+│                            │ Transferred subjects (education,              │
+│                            │ health, agriculture) went to Indian           │
+│                            │ ministers. The first Indian ministers         │
+│                            │ in CP included leaders who later              │
+│                            │ became the state's founding                   │
+│                            │ politicians.                                  │
+│                            │ CURRENT IMPACT: The Dyarchy                   │
+│                            │ experience trained MP's first                 │
+│                            │ generation of democratic                      │
+│                            │ administrators. Pandit Ravi Shankar           │
+│                            │ Shukla's political career began in            │
+│                            │ the Dyarchy legislature.                      │
+├────────────────────────────┼───────────────────────────────────────────────┤
+│ 1923 Flag Satyagraha       │ Jabalpur became the FIRST city in             │
+│ (Jabalpur)                 │ India to hoist the national tricolor          │
+│                            │ on a municipal building (Victoria             │
+│                            │ Town Hall, 8 March 1923). The                │
+│                            │ municipal commissioner's refusal              │
+│                            │ triggered an All-India campaign.              │
+│                            │ CURRENT IMPACT: Jabalpur's identity           │
+│                            │ as the "city of the flag." The               │
+│                            │ Town Hall still stands. MPPSC                │
+│                            │ asks about this event.                        │
+├────────────────────────────┼───────────────────────────────────────────────┤
+│ 1930 Jungle Satyagraha     │ Ganjan Korku led defiance of the             │
+│ (Betul, Seoni)             │ Indian Forest Act 1927 in the                 │
+│                            │ Satpura forests. Tribal communities           │
+│                            │ refused to pay grazing fees and               │
+│                            │ timber restrictions.                          │
+│                            │ CURRENT IMPACT: The Forest Rights             │
+│                            │ Act 2006 (FRA) is the modern                  │
+│                            │ answer to the grievances that                 │
+│                            │ triggered the Jungle Satyagraha.              │
+│                            │ MP has the largest tribal population          │
+│                            │ in India (21.1% per 2011 Census),            │
+│                            │ and FRA implementation in                     │
+│                            │ Mandla, Dindori, Jhabua, and                  │
+│                            │ Alirajpur is a major governance               │
+│                            │ issue. The colonial forest laws               │
+│                            │ that the satyagrahis defied are               │
+│                            │ the same laws that FRA overrides.             │
+├────────────────────────────┼───────────────────────────────────────────────┤
+│ 1931 Charan Paduka         │ "The Jallianwala Bagh of MP."                │
+│ Massacre (Chhatarpur)      │ Peaceful gathering on the banks of            │
+│                            │ the Urmil River fired upon by                 │
+│                            │ Colonel Fisher's forces. Dozens               │
+│                            │ killed.                                       │
+│                            │ CURRENT IMPACT: The Charan Paduka             │
+│                            │ memorial in Chhatarpur is a state             │
+│                            │ heritage site. MPPSC asks about               │
+│                            │ this event as MP's most significant           │
+│                            │ colonial-era massacre.                        │
+├────────────────────────────┼───────────────────────────────────────────────┤
+│ 1935 GOI Act (Provincial   │ CP and Berar got full Provincial             │
+│ Autonomy)                  │ Autonomy in 1937. First Congress              │
+│                            │ ministry under Dr. N.B. Khare                 │
+│                            │ (July 1937), succeeded by Pandit              │
+│                            │ Ravi Shankar Shukla (1938).                   │
+│                            │ CURRENT IMPACT: Shukla became the             │
+│                            │ first Chief Minister of MP in 1950.           │
+│                            │ The political lineage from the 1937           │
+│                            │ ministry to the current MP                    │
+│                            │ government is unbroken. The 1935              │
+│                            │ Act's provincial autonomy is the              │
+│                            │ constitutional ancestor of MP's               │
+│                            │ current state government under                │
+│                            │ Part VI of the Constitution.                  │
+├────────────────────────────┼───────────────────────────────────────────────┤
+│ 1936 Nagpur High Court     │ Established by Letters Patent of              │
+│                            │ King George V (2 January 1936).               │
+│                            │ CURRENT IMPACT: After the 1956                │
+│                            │ States Reorganisation, the High               │
+│                            │ Court shifted to Jabalpur. The                │
+│                            │ Madhya Pradesh High Court at                  │
+│                            │ Jabalpur is the direct institutional          │
+│                            │ descendant of the 1936 Nagpur High            │
+│                            │ Court, which itself descended from            │
+│                            │ the 1861 Indian High Courts Act.             │
+│                            │ A bench was later established at              │
+│                            │ Indore and Gwalior.                           │
+├────────────────────────────┼───────────────────────────────────────────────┤
+│ 1947 Independence Act      │ The princely states of Central                │
+│                            │ India (Bhopal, Indore, Gwalior,               │
+│                            │ Rewa, and 25 smaller states)                  │
+│                            │ acceded to India between 1947 and             │
+│                            │ 1949. They were merged into the               │
+│                            │ new state of Madhya Pradesh in                │
+│                            │ 1950, with Bhopal as capital                  │
+│                            │ from 1956.                                    │
+│                            │ CURRENT IMPACT: The 1935                      │
+│                            │ federation's failure (princes                 │
+│                            │ refusing to join) was resolved                │
+│                            │ in 1947 to 1956 through                       │
+│                            │ negotiation, not coercion. The                │
+│                            │ current MP is a product of this               │
+│                            │ integration.                                  │
+├────────────────────────────┼───────────────────────────────────────────────┤
+│ 1956 States                │ The States Reorganisation Act                 │
+│ Reorganisation Act         │ merged MP, Vindhya Pradesh,                   │
+│                            │ Bhopal, and Madhya Bharat into                │
+│                            │ a single MP with Bhopal as                    │
+│                            │ capital.                                      │
+│                            │ CURRENT IMPACT: The 2000                      │
+│                            │ bifurcation (Chhattisgarh carved              │
+│                            │ out of eastern MP) echoes the                 │
+│                            │ colonial-era reorganizations.                 │
+│                            │ The current MP boundaries are a               │
+│                            │ post-colonial creation, but the               │
+│                            │ administrative DNA is colonial.               │
+├────────────────────────────┼───────────────────────────────────────────────┤
+│ Santhal Parganas           │ The non-regulation tract model                │
+│ Tenancy Act 1855           │ (Fifth Schedule ancestor) applies             │
+│ (from Santhal Hool)        │ to MP's tribal districts: Jhabua,             │
+│                            │ Alirajpur, Mandla, Dindori,                   │
+│                            │ Shahdol, Anuppur. PESA Act 1996              │
+│                            │ extends self-governance to these              │
+│                            │ areas. The tribal land protection             │
+│                            │ laws in MP (MP Land Revenue Code              │
+│                            │ Section 170 to 172, restricting              │
+│                            │ tribal land transfer to                       │
+│                            │ non-tribals) trace their legal                │
+│                            │ philosophy to the Santhal Parganas            │
+│                            │ and Chota Nagpur Tenancy Acts.               │
+├────────────────────────────┼───────────────────────────────────────────────┤
+│ 1860 James Wilson's        │ The income tax introduced in 1860             │
+│ First Budget (1860)        │ to fund post-1857 military                    │
+│                            │ operations was deeply resented in             │
+│                            │ CP and Berar. The agrarian economy            │
+│                            │ of the Narmada valley was                     │
+│                            │ particularly affected.                        │
+│                            │ CURRENT IMPACT: The Income Tax                │
+│                            │ Act 1961 (replacing the 1922 Act,             │
+│                            │ which replaced Wilson's 1860 law)             │
+│                            │ is still the basis of direct                  │
+│                            │ taxation. The new Income Tax Bill             │
+│                            │ 2025 proposes to replace the 1961             │
+│                            │ Act, completing the decolonization            │
+│                            │ of India's tax code.                          │
+└────────────────────────────┴───────────────────────────────────────────────┘
+```
+
+---
+
+## PART G: EXPANDED VISUAL TAXONOMY (Including Courtroom Concept)
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ VISUAL TYPE          │ PURPOSE                    │ WHEN TO USE            │
+├──────────────────────┼────────────────────────────┼────────────────────────┤
+│ 1. Crisis Room       │ Show what went wrong       │ Opening of each Act    │
+│    (split screen)    │ before the Act             │ section                │
+├──────────────────────┼────────────────────────────┼────────────────────────┤
+│ 2. Meeting Room      │ Show who decided and       │ Key negotiations       │
+│    (round table)     │ what they argued           │ (Simla, Lucknow,       │
+│                      │                            │ Poona, RTC)            │
+├──────────────────────┼────────────────────────────┼────────────────────────┤
+│ 3. Mechanism Table   │ Show what changed          │ Every Act (6-Pillar    │
+│    (6-column grid)   │ pillar by pillar           │ before/after)          │
+├──────────────────────┼────────────────────────────┼────────────────────────┤
+│ 4. Broken Gear       │ Show what failed and       │ End of each Act        │
+│    (cracked cog)     │ why the next Act was       │ section                │
+│                      │ needed                     │                        │
+├──────────────────────┼────────────────────────────┼────────────────────────┤
+│ 5. Feed-Forward      │ Connect one Act's          │ Between Act sections   │
+│    Arrow             │ failure to the next        │                        │
+│                      │ Act's crisis               │                        │
+├──────────────────────┼────────────────────────────┼────────────────────────┤
+│ 6. Courtroom         │ Show a constitutional      │ From Chapter 03        │
+│    (NEW)             │ case: both sides'          │ onwards (Fundamental   │
+│                      │ arguments, the judgment,   │ Rights, Federalism,    │
+│                      │ the constitutional         │ Emergency). Also for   │
+│                      │ provision interpreted,     │ historical cases like  │
+│                      │ UPSC relevance, and        │ Nandakumar (1775),     │
+│                      │ current status             │ Cossijurah (1779),     │
+│                      │                            │ Patna Case (1777)      │
+├──────────────────────┼────────────────────────────┼────────────────────────┤
+│ 7. Debate Floor      │ Show Constituent           │ Chapter 02 (Making     │
+│    (NEW)             │ Assembly debates:          │ of the Constitution)   │
+│                      │ speaker, motion,           │ and Chapter 03         │
+│                      │ for/against arguments,     │ (Preamble, Rights)     │
+│                      │ final vote                 │                        │
+├──────────────────────┼────────────────────────────┼────────────────────────┤
+│ 8. Character Card    │ Profile of a key           │ Throughout, for        │
+│    (NEW)             │ personality: portrait,     │ Hastings, Cornwallis,  │
+│                      │ role, key action,          │ Macaulay, Ambedkar,    │
+│                      │ constitutional legacy,     │ Gandhi, Tilak, etc.    │
+│                      │ exam relevance             │                        │
+├──────────────────────┼────────────────────────────┼────────────────────────┤
+│ 9. Newspaper Front   │ Recreate a historical      │ Key events: Buxar      │
+│    Page (NEW)        │ newspaper headline to

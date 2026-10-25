@@ -17,6 +17,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import inline_svg  # noqa: E402  (local module, next to this file)
+import plates
 import figures_all  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -374,7 +375,8 @@ def build(check=False):
                     'the-assembly': '03a-the-assembly.html',
                     'the-charges': '03b-the-charges.html',
                     'the-legacy': '03c-the-legacy.html',
-                    'preamble': '05-preamble.html'}.get(slug, '')
+                    'preamble': '05-preamble.html',
+                    'centre-state-relations': '19-centre-state-relations.html'}.get(slug, '')
         if BOOK_SRC:
             BOOK_SRC = os.path.join(ROOT, 'book', 'src', BOOK_SRC)
         if BOOK_SRC and os.path.exists(BOOK_SRC):
@@ -382,21 +384,30 @@ def build(check=False):
         else:
             body = open(os.path.join(SRC, name), encoding='utf-8').read()
 
-        # tokens -> generated figures, before the rest of the pipeline
-        body = re.sub(r'<!--FIG:([\w-]+)(?:#([\w.]+))?-->',
-                      lambda m: figures_all.figure_html(m.group(1), m.group(2) or ''),
-                      body)
-        plates = {'n': 0}
+        # tokens -> figures. The numbering is done once, at the end of the page,
+        # by inline_svg.number_figures, so drawings and photographs share one
+        # sequence (Fig 1 to Fig N) instead of two competing ones.
+        def _marker(m):
+            kind, name = m.group(1), m.group(2)
+            if kind == 'SCENE':
+                return figures_all.scene_html(name, '')
+            if kind == 'PLATE':
+                return plates.plate_html(name, '')
+            return figures_all.figure_html(name, '')
 
-        def _scene(m):
-            plates['n'] += 1
-            return figures_all.scene_html(m.group(1), f'Plate {plates["n"]}')
-        body = re.sub(r'<!--SCENE:([\w-]+)-->', _scene, body)
+        body = re.sub(r'<!--(FIG|SCENE|PLATE):([\w][\w -]*?)(?:#[\w.]+)?-->', _marker, body)
 
         # A marker the substitution did not recognise stays behind as an HTML
         # comment: an invisible hole where a figure should be. Say so loudly.
-        for stray in re.findall(r'<!--(?:FIG|SCENE|STORY)[^>]*-->', body):
+        for stray in re.findall(r'<!--(?:FIG|SCENE|PLATE|STORY)[^>]*-->', body):
             print(f'  UNEXPANDED {stray}  in {name}')
+
+        # a wide table on a narrow screen should scroll, not shear the page
+        if '<div class="tablewrap">' not in body:
+            body, n_wrapped = re.subn(
+                r'(<table\b[^>]*>)(.*?)(</table>)',
+                r'<div class="tablewrap">\1\2\3</div>',
+                body, flags=re.S)
 
         # every figure carries its own appearance, an id, and a visible label
         body = inline_svg.inline_all(body)

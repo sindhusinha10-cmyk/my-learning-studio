@@ -9,24 +9,28 @@
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
 
-  --paper: #fbfaf7;
-  --panel: #ffffff;
-  --ink: #16181d;
-  --ink-soft: #3d434e;
-  --ink-mute: #6b7280;
-  --rule: #e3ded2;
-  --rule-strong: #cfc7b4;
+  --paper: #fbf8f1;
+  --panel: #fdfcf8;
+  --ink: #23211e;
+  --ink-soft: #3f3b34;
+  --ink-mute: #6f675c;
+  --rule: #e3ddd0;
+  --rule-strong: #d2c9b8;
 
-  --saffron: #c2410c;
-  --saffron-soft: #fdf1e3;
-  --indigo: #3b3b98;
-  --indigo-soft: #ecebfa;
-  --green: #14684f;
-  --green-soft: #e7f4ef;
-  --crimson: #a51d2d;
-  --crimson-soft: #fbeaec;
-  --gold: #8a6d1f;
-  --gold-soft: #f8f1dc;
+  /* Matte, taken from ledgers rather than screenshots: slate blue carries
+     structure, burnt sienna what failed, bottle green what followed, oxblood
+     what was struck out, old gold money, taupe the second voice. The figures
+     use the same six values, so a page of drawings reads as one book. */
+  --saffron: #96603f;
+  --saffron-soft: #f3e9e1;
+  --indigo: #33475b;
+  --indigo-soft: #eceef1;
+  --green: #3e5a4c;
+  --green-soft: #e9eee9;
+  --crimson: #74383c;
+  --crimson-soft: #f1e5e5;
+  --gold: #8b7434;
+  --gold-soft: #f2eddd;
 
   --shadow-sm: 0 1px 2px rgba(22, 24, 29, .06);
   --shadow-md: 0 6px 24px -12px rgba(22, 24, 29, .28);
@@ -43,11 +47,16 @@ html[data-theme="dark"] {
   --rule: #2c313a;
   --rule-strong: #3d444f;
 
-  --saffron-soft: #2a1d12;
-  --indigo-soft: #1d1e33;
-  --green-soft: #11241f;
-  --crimson-soft: #2b1418;
-  --gold-soft: #2a2414;
+  --saffron-soft: #2a1e15;
+  --indigo-soft: #17222c;
+  --green-soft: #12241f;
+  --crimson-soft: #241417;
+  --gold-soft: #241f14;
+  --saffron: #c9793f;
+  --indigo: #6f93b5;
+  --green: #4f9c8f;
+  --crimson: #b8787f;
+  --gold: #b59a4e;
   --shadow-md: 0 6px 24px -12px rgba(0, 0, 0, .7);
 }
 
@@ -729,6 +738,7 @@ figure.fig.scene .fignum { float: right; margin: 0 0 6px 10px; }
   background:var(--gold-soft);border-left:3px solid var(--gold);padding:.85rem 1rem;margin:1.1rem 0}
 .settles b{color:var(--ink)}
 
+/* Stage Heading: supports both data-stage attribute and class-based sub-elements (.st-badge, .st-kind, .st-title) */
 .stage {
   display: flex;
   align-items: center;
@@ -747,17 +757,17 @@ figure.fig.scene .fignum { float: right; margin: 0 0 6px 10px; }
   margin: 2.4rem 0 1.2rem;
   box-shadow: var(--shadow-sm);
 }
-.stage[data-stage="A"] {
+.stage[data-stage="A"], .stage.stage-a {
   border-left-color: var(--saffron);
   background: color-mix(in srgb, var(--saffron-soft) 40%, var(--panel));
   color: #9a3412;
 }
-.stage[data-stage="B"] {
+.stage[data-stage="B"], .stage.stage-b {
   border-left-color: var(--indigo);
   background: color-mix(in srgb, var(--indigo-soft) 40%, var(--panel));
   color: var(--indigo);
 }
-.stage[data-stage="C"] {
+.stage[data-stage="C"], .stage.stage-c {
   border-left-color: var(--crimson);
   background: color-mix(in srgb, var(--crimson-soft) 40%, var(--panel));
   color: var(--crimson);
@@ -770,6 +780,114 @@ figure.fig.scene .fignum { float: right; margin: 0 0 6px 10px; }
   border-radius: 50%;
   background: currentColor;
   flex-shrink: 0;
+}
+.stage .st-badge {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 4px;
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.stage .st-kind {
+  flex: 0 0 auto;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.stage .st-title {
+  font-size: 1.06rem;
+  font-weight: 600;
+}
+.stage-a .st-badge { background: var(--saffron); }
+.stage-a .st-kind { color: var(--saffron); }
+.stage-b .st-badge { background: var(--indigo); }
+.stage-b .st-kind { color: var(--indigo); }
+.stage-c .st-badge { background: var(--crimson); }
+.stage-c .st-kind { color: var(--crimson); }
+
+/* The defects of Stage A and the results of Stage C */
+ul.defects, ul.results {
+  list-style: none;
+  margin: 0.4rem 0 1.9rem;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+  counter-reset: d;
+}
+ul.defects > li, ul.results > li {
+  position: relative;
+  margin: 0;
+  padding: 0.65rem 0.9rem 0.7rem 2.9rem;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--saffron);
+  border-radius: 7px;
+  font-size: 0.97rem;
+  line-height: 1.55;
+}
+ul.results > li {
+  border-left-color: var(--green);
+}
+ul.defects > li::before, ul.results > li::before {
+  counter-increment: d;
+  content: counter(d);
+  position: absolute;
+  left: 0.75rem;
+  top: 0.62rem;
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 50%;
+  background: var(--saffron-soft);
+  color: var(--saffron);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+ul.results > li::before {
+  background: var(--green-soft);
+  color: var(--green);
+}
+ul.defects .d-lab, ul.results .d-lab {
+  display: block;
+  font-family: var(--sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--saffron);
+  margin-bottom: 0.18rem;
+}
+ul.results .d-lab {
+  color: var(--green);
+}
+ul.defects .d-cat, ul.results .d-cat {
+  font-weight: 650;
+  color: var(--ink);
+}
+.stage-eg {
+  display: block;
+  font-family: var(--sans);
+  font-size: 0.83rem;
+  line-height: 1.5;
+  color: var(--ink-mute);
+  margin: 0.2rem 0 1rem;
+  padding: 0.55rem 0.8rem;
+  background: var(--indigo-soft);
+  border-radius: 6px;
+}
+.stage-eg em, .stage-eg b {
+  color: var(--ink-soft);
 }
 
 /* Base Box */
@@ -852,7 +970,7 @@ figure.fig.scene .fignum { float: right; margin: 0 0 6px 10px; }
   border: 1px solid rgba(59, 59, 152, 0.2);
 }
 
-table.pillar{font-size:.84rem;width:100%;border-collapse:collapse;margin:1.4rem 0}
+table.pillar{font-size:.84rem;width:100%;border-collapse:collapse;margin:1.4rem 0 2.2rem}
 table.pillar th,table.pillar td{text-align:left;vertical-align:top;padding:.5rem .55rem;
   border-bottom:1px solid var(--rule)}
 table.pillar th{font-family:var(--sans);font-size:.68rem;letter-spacing:.08em;
@@ -954,3 +1072,131 @@ p.statusline{font-family:var(--sans);font-size:.78rem;line-height:1.55;color:var
 p.hi{font-family:var(--sans);font-size:.82rem;color:var(--soft);
   border-left:3px solid rgba(125,98,24,.45);padding:.1rem 0 .1rem .7rem;margin:.7rem 0 0}
 p.hi b{color:var(--ink);font-weight:600}
+
+/* ===================== 11. where one statute ends and the next begins =====
+   A reader who cannot see a statute's edge cannot hold the sequence. Each Act
+   opens with a band that states its number in the series, the years it ran, the
+   one fact that makes it worth remembering, and the statute that replaced it.
+   The band is HTML rather than an SVG so that it reflows on a phone, prints as
+   text, and can be selected and copied. */
+
+h2 {
+  margin-top: 76px;
+  padding-top: 30px;
+  border-top: 1px solid var(--rule-strong);
+  border-bottom: 2px solid var(--rule);
+}
+h2:first-of-type { border-top: none; padding-top: 0; margin-top: 34px; }
+
+.actband {
+  display: grid;
+  grid-template-columns: 116px minmax(0, 1fr);
+  gap: 0 20px;
+  margin: 0 0 24px;
+  padding: 15px 18px;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-left: 6px solid var(--saffron);
+  border-radius: 8px;
+}
+.actband .ab-side { border-right: 1px solid var(--rule); padding-right: 14px; }
+.actband .ab-no {
+  display: block;
+  font-family: var(--font-mono); font-size: 10.5px; font-weight: 700;
+  letter-spacing: .13em; text-transform: uppercase; color: var(--saffron);
+}
+.actband .ab-years {
+  display: block; margin-top: 5px;
+  font-family: var(--font-mono); font-size: 12px; color: var(--ink-mute);
+}
+.actband .ab-body { min-width: 0; }
+.actband .ab-fact { margin: 0; font-size: 14.5px; line-height: 1.55; }
+.actband .ab-fact b { color: var(--saffron); letter-spacing: .02em; }
+.actband .ab-hand {
+  margin: 8px 0 0; font-size: 12.5px; color: var(--ink-mute);
+}
+.actband .ab-hand b { color: var(--ink-soft); font-weight: 650; }
+
+/* the act's own analysis starts under its band, so give it a hairline lead */
+.actband + p { margin-top: 0; }
+
+@media (max-width: 620px) {
+  .actband { grid-template-columns: 1fr; }
+  .actband .ab-side { border-right: none; border-bottom: 1px solid var(--rule); padding: 0 0 8px; }
+  .actband .ab-body { padding-top: 10px; }
+}
+@media print {
+  h2 { margin-top: 18pt; padding-top: 10pt; }
+  h2:first-of-type { margin-top: 0; padding-top: 0; }
+  .actband { break-inside: avoid; border-left-width: 4px; margin-bottom: 12pt; }
+}
+
+/* ------------------- tables that survive a narrow screen ----------------- */
+.tablewrap {
+  margin: 22px 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 10px;
+}
+.tablewrap table { margin: 0; min-width: 560px; }
+.tablewrap thead th { position: sticky; top: 0; background: var(--panel); z-index: 1; }
+.tablewrap::-webkit-scrollbar { height: 8px; }
+.tablewrap::-webkit-scrollbar-thumb { background: var(--rule-strong); border-radius: 8px; }
+@media print { .tablewrap { overflow: visible; } .tablewrap table { min-width: 0; } }
+
+/* --------------------------- how far the ladder has been climbed ---------- */
+/* After every Act: the whole fifteen step line, with the steps taken so far
+   filled and the rung reached named. The reader should never have to go back
+   to a chart at the front of the chapter to know where the story has got to. */
+.progress {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px;
+  margin: -10px 0 30px; padding: 8px 14px;
+  background: color-mix(in srgb, var(--panel) 60%, var(--paper));
+  border: 1px dashed var(--rule-strong); border-radius: 8px;
+  font-size: 11px; color: var(--ink-mute);
+}
+.progress .p-lab {
+  font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--ink-mute);
+}
+.progress .p-bar { display: flex; gap: 3px; }
+.progress .p-bar i { width: 12px; height: 6px; border-radius: 2px; background: var(--rule); }
+.progress .p-bar i.on { background: var(--saffron); }
+.progress .p-rung {
+  font-family: var(--font-mono); font-size: 10.5px; font-weight: 700;
+  letter-spacing: .04em; color: var(--saffron);
+}
+@media print { .progress { break-inside: avoid; } }
+
+/* ---- scene plates: a picture, the people marked on it, and three facts ---- */
+figure.fig.sceneplate{margin:2rem 0 2.4rem}
+.sceneplate .plate-img{position:relative;border:1px solid var(--rule-strong);
+  border-radius:6px;overflow:hidden;background:var(--panel);line-height:0}
+.sceneplate .plate-img img{display:block;width:100%;height:auto}
+.sceneplate .pin{position:absolute;transform:translate(-50%,-50%);
+  width:1.6rem;height:1.6rem;border-radius:50%;background:var(--panel);
+  border:1.5px solid var(--crimson);color:var(--crimson);font-family:var(--font-mono);
+  font-size:.72rem;font-weight:700;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 1px 3px rgba(0,0,0,.22);line-height:1}
+.sceneplate figcaption{font-size:.88rem;line-height:1.55;color:var(--ink-soft);
+  margin-top:.7rem;padding-top:.6rem;border-top:1px solid var(--rule)}
+.sceneplate figcaption b{display:block;font-family:var(--font-serif);font-size:1rem;
+  font-weight:600;color:var(--ink);margin-bottom:.35rem}
+.sceneplate .pinlegend{list-style:none;margin:.55rem 0 0;padding:0;counter-reset:pin;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:.28rem .9rem;
+  font-family:var(--font-sans);font-size:.8rem;line-height:1.45}
+.sceneplate .pinlegend li{counter-increment:pin;position:relative;padding-left:1.7rem;margin:0}
+.sceneplate .pinlegend li::before{content:counter(pin);position:absolute;left:0;top:.05rem;
+  width:1.15rem;height:1.15rem;border-radius:50%;border:1px solid var(--crimson);
+  color:var(--crimson);font-family:var(--font-mono);font-size:.62rem;
+  display:flex;align-items:center;justify-content:center}
+.sceneplate .factstrip{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin-top:1rem}
+.sceneplate .fc{background:var(--panel);border:1px solid var(--rule);border-top:2px solid var(--gold);
+  border-radius:5px;padding:.6rem .75rem}
+.sceneplate .fc:nth-child(2){border-top-color:var(--saffron)}
+.sceneplate .fc:nth-child(3){border-top-color:var(--green)}
+.sceneplate .fh{display:block;font-family:var(--font-sans);font-size:.64rem;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--ink-mute);margin-bottom:.3rem;font-weight:700}
+.sceneplate .fc p{margin:0;font-size:.9rem;line-height:1.5}
+@media (max-width:720px){.sceneplate .factstrip{grid-template-columns:1fr}}
+@media print{.sceneplate{break-inside:avoid}}

@@ -85,11 +85,24 @@ kind by choosing what question the reader must be able to answer.
 | 15 | Event card | what happened on this date, why, and what followed | `event` (new) | 16 December 1992 in Bhopal |
 | 16 | Number panel | three or four numbers, each with the sentence it proves | `stat` (new) | fifty three posts, thirty three judges |
 | 17 | Seat funnel | who could vote, and how did the electorate widen? | to build | the franchise, 1909 to 2024 |
+| 18 | Before and after | what existed on either side of this one instrument? | `switch` (new) | 1773 before and after |
+| 19 | Defect chain | what did this instrument settle, what hole did it leave, and what did the hole cause? | `chain` (new) | six Acts, six crises |
+| 20 | Meeting room | who was in the room, what did each want, and what would each not give? | `room` | Simla, 1 October 1906 |
+| 22 | Dossier | the same storyboard with its cast: who was in it, the office each held, and what each wanted | `storyboard` with `cast` | the revolt of 1857 |
+| 23 | Answer sketch | the diagram a candidate draws in the margin of a mains answer, drawn rough on purpose | `rough_box`, `rough_arrow` | 1935 gave, 1950 kept |
+| 21 | Storyboard | why it happened, what was done, on what terms, and what followed, each beat carrying its own glyph | `storyboard` (new) | the Treaty of Allahabad, 1765 |
 
 The courtroom is the most important of the three new ones, because this course is examined on
 cases and until now a case has always been handled as a paragraph or as a rung on a ladder. The
 bench above, the question at the bar, the two parties arguing upward into it, and the holding
 below is the shape of the thing itself.
+
+The storyboard is the answer to the question the reader asked of the Treaty of Allahabad in
+October 2026: what happened, why did it happen, on what terms, and what did it change. Four or five
+panels read downwards, each opened by a line glyph that names the kind of fact in it (a battle, a
+document, a payment, a ledger), and a strip of five numbers at the foot for the figures worth
+carrying away. It is the layout for any event that has to be understood as a transaction rather than
+as a date, and chapter 1 carries the first one.
 
 The event card is the answer to a standing instruction: any event, however small, gets its own
 visual. A dated fact drawn as a card can sit beside a paragraph of four lines and still carry
@@ -98,6 +111,68 @@ when, where, what, why and what followed.
 The number panel exists because a figure with a single number in it is not a chart. Three numbers
 with the sentence each proves is an argument, and it is the cheapest way to make a Madhya Pradesh
 block visual without inventing data.
+
+## 2B · The audit response, 25 October 2026
+
+An external audit of chapter 1 (`polity/prompts/01 audit reponse from different ai.md`) scored the
+chapter at 100 on its own rubric and then made one accusation that the figures had already earned:
+the chapter had the right information arranged as a textbook, with statistics where a room should
+be. Its visual plan named seven categories, three of which this course did not have a layout for.
+Those three are now built and used.
+
+1. **Before and after panels**, layout `switch`. One statute, the world on either side of it, and
+   the statute itself as the hinge between the panels. Four are in chapter 1 (1773, 1858, 1919,
+   1947), and they are stacked rather than split, because a side by side split leaves each half too
+   narrow for the five facts that make the change worth seeing.
+2. **Defect chains**, layout `chain`. Every instrument settles something, leaves a hole, and the
+   hole causes the next crisis. This is the causal law of the chapter drawn as a machine, and it is
+   the one picture that answers the mains question about whether the British gave India self
+   government.
+3. **Meeting rooms**, layout `room`. Who sat there, what each wanted, what each would not give, and
+   what came out. Simla in 1906 is the first; the Lucknow Pact of 1916, the Round Table of 1931 and
+   the Poona Pact of 1932 are the obvious next three, and the register should carry them.
+
+The audit's factual claims were checked against Laxmikanth and the record before anything was
+adopted, and two of them needed care. The Assembly of 1919 is 145 seats of which 41 were nominated
+and 104 elected, not the reverse: the chapter's existing practice question (a) is correct and the
+primary record agrees. The audit's account of that Assembly as "104 elected" is right, and its
+one line summary of the 1909 council as enlarged from sixteen to sixty is exactly the source's
+figure. The audit's use of the number 565 for the princely states is a convention, not a count
+anyone made; the chapter continues to say "some five hundred and sixty" and marks it.
+
+What the audit did not do, and what this course will not do on its evidence, is replace argument
+with scene setting. A room panel that says who was present and what each wanted is evidence; a
+plate that says what it felt like to be there is not, and the standing rule against invented scenes
+still holds.
+
+### What chapter 19 forced, 25 October 2026
+
+Chapter 19 is the first chapter written after the layout repairs of the audit response, and it
+broke five of the layouts that the earlier chapters had been using inside their margins. Each
+break was repaired in `figkit.py` rather than in the figure, so every later chapter inherits it.
+
+1. `actors` placed its link arrows on a fixed 26 pixel pitch whatever the row height was, so on a
+   figure with three rows a side the arrows floated between rows. It now measures from `row`.
+2. `flow` ended 9 pixels above the bottom edge and `cascade` 16 pixels short, both clipping the
+   note band. Both now clear it.
+3. `timeline` sized its canvas without reference to how many lines its last caption takes, so a
+   three line caption was cut. The height is now derived from the wrapped last label.
+4. `delta` drew a long action label straight across the gap between its panels and did not wrap
+   its items. Items wrap inside the panel now, the action caption is anchored below the arrow and
+   wrapped to the gap, and the layout stamps `data-kind="plate"` so the text ceiling does not
+   reject a plate that is supposed to be dense.
+5. `bench` let the dissent band sit on the note band; the frame now carries 22 pixels of clearance.
+
+Two figures were rebuilt rather than repaired. `ch19-repugnancy` began as a `flow` and became a
+`tree`, because repugnancy has three outcomes and not a single path, and the assent branch is the
+one students lose marks on. `ch19-chain` is a `cascade` because the chapter's central argument is
+that a higher share does not close a fiscal gap: each link must be seen to cause the next.
+
+**Figures built that were not planned.** The plan named eight. The chapter needed sixteen, and the
+eight that were not planned are the ones carrying the argument: the three ledgers, the repugnancy
+tree, the command chain into Article 365, the sixteen Commission weights, the two courtrooms, the
+cascade and the current affairs rail. The register and `tools/plancheck.py` agree; 61 figures remain
+unbuilt across chapters 20 to 27.
 
 ## 2A · The rule now in force
 
@@ -122,6 +197,26 @@ suggestion of a cap:
 The ten courtrooms already placed under this rule are listed in the register under the retrofit, and
 they are the template: bench, question, two parties, holding, dissent, and a note saying why the case
 belongs to that chapter.
+
+### The chapter 1 additions of 25 October 2026
+
+The new audit material for chapter 1 was checked before anything was built, and the check is in
+`polity/work/01/17-audit-check-2026-10-25.md`. Two figures came out of it, both of them shapes the
+course did not have in chapter 1:
+
+| Key | Kind | The question |
+|---|---|---|
+| `ch01b-strategy` | demand (plate) | which method did each section of the national movement use, and what did the Raj give back? |
+| `ch01b-lineage` | cascade (plate) | how did one power, the ordinance, travel from 1861 to Articles 123 and 213? |
+
+The strategy figure is a `demand` because the movement's methods are a set of asks with verdicts, and
+the verdict is the argument. The lineage figure is a `cascade` because a lineage is a sequence with
+a reason at each join, and the reason here is the clock: six months in 1861, six weeks in 1950.
+
+Two proposed visual modes were refused, and the refusal is the same one the audit met in October:
+a reconstructed newspaper front page and a protest poster are invented documents, and the standing
+rule forbids inventing scenes, objects and numbers. What the chapter gained instead is the lineage
+drawing, which is the mode that was genuinely missing.
 
 ## 3 · The contract every figure obeys
 
@@ -153,16 +248,26 @@ has not been built or has been built and not used.
 
 ### Chapter 19 · Centre and state relations
 
+Built 25 October 2026: sixteen figures, all placed, all rendered and looked at.
+
 | Key | Kind | The question |
 |---|---|---|
+| `ch19-three` | stack | what does each of the three ledgers actually decide? |
 | `ch19-lists` | bars | how are the three lists weighted, and which one has grown? |
+| `ch19-repugnancy` | tree | Article 254, the assent, and the two ways a state law still dies |
 | `ch19-instruments` | demand | five ways Parliament reaches into a state, and what each one needs |
+| `ch19-command` | flow | from an administrative direction to Article 365 |
 | `ch19-money` | actors | which way does money move, and who decides the share? |
 | `ch19-devolution` | bars | how the states' share of the divisible pool rose from 32 to 41 per cent |
+| `ch19-criteria` | delta (plate) | what the 15th Commission weighed, and what the 16th weighs instead |
 | `ch19-gst` | flow | how the GST Council decides, and where the veto sits |
-| `ch19-story` | plate | from the Sarkaria Commission to the 15th Finance Commission |
+| `ch19-bench-wb` | bench | *West Bengal v. Union of India*, 1962: is India federal at all? |
+| `ch19-bench-mohit` | bench | *Mohit Minerals*, 2022: is the Council's advice binding? |
+| `ch19-story` | story | four commissions and the same complaint |
 | `ch19-timeline` | timeline | five dates in the quarrel over the federal balance |
-| `ch19-mp` | stat | what devolution means for one state's budget |
+| `ch19-chain` | cascade (plate) | why the fiscal gap survives a 41 per cent share |
+| `ch19-mp` | stat | what 7.35 per cent means for one state's budget |
+| `ch19-ca` | timeline | the last four years in five beats |
 
 ### Chapter 20 · Inter state relations
 
@@ -328,3 +433,25 @@ Take the figures of a chapter, in order, and tell its story. For chapter 19 that
 three lists, then the five instruments, then the money moving, then the share rising; for chapter
 26 it means seeing who could vote in 1952, then the House of 543, then the process, then the
 promises and the statute. That is the whole standard, and everything in this plan serves it.
+
+### The dossier rule, 26 October 2026
+
+The reader's objection was specific: a treaty or a movement was covered as a cause and an effect, with
+nobody in it. From this date every treaty, rising, statute or settlement that the chapter treats as an
+event carries a **dossier**, which is a storyboard with a cast. The cast gives, for each principal, the
+name, the office held and the thing that person wanted, because a Public Service examination asks who
+held what, not only what happened. The party that was absent is named as absent.
+
+Two further rules follow from the same objection. A chart carries the information that explains it, not
+only the shape of it. And a fact is stated once, in the place where it is argued, and referred to
+elsewhere by article or section number rather than restated.
+
+### The visual plan of chapter 1, closed, 26 October 2026
+
+`polity/work/01/05-visuals.md` asked for twelve drawings and seven pictures. All seven pictures
+exist and are placed. The twelve drawings were not all built: the part timelines (01-D1c, 01-D2c,
+01-D3c, 01-D4c), the story of the chapter argument (01-S1), the Simon matrix (01-D2b), the two level
+proposal (01-D2) and the before and after of power (01-D4b) were missing, and are now built as
+ch01-story-survival, ch01-tl-part1 to part4, ch01-tl-1935, ch01-tl-1947, ch01-simon and
+ch01-holdpower. The rule that follows is the plain one: a figure named in a blueprint and not built
+is a debt, and the register carries it as one until the drawing exists.

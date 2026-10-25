@@ -2,39 +2,339 @@
  "note": "Every figure this course plans to draw. plancheck.py compares this with figures_all.FIGS and with the chapter sources.",
  "chapters": [
   {
+   "slug": "01-historical-background",
+   "num": "1",
+   "title": "Historical Background, 1773 to 1950",
+   "notes": "Built and placed. The storyboard is the layout for an event read as a transaction; the rooms are the layout for a negotiation.",
+   "figures": [
+    [
+     "ch01-arrival",
+     "storyboard",
+     "how the Company arrived, 1600 to 1765"
+    ],
+    [
+     "ch01-allahabad",
+     "storyboard",
+     "the Treaty of Allahabad, 1765: why, what, terms, what followed"
+    ],
+    [
+     "ch01-room1784",
+     "room",
+     "the two India bills and the Board of Control, 1783 to 1784"
+    ],
+    [
+     "ch01-room1931",
+     "room",
+     "the Gandhi Irwin pact and the conference that failed"
+    ],
+    [
+     "ch01-room1932",
+     "room",
+     "the Poona Pact: 71 seats become 148"
+    ],
+    [
+     "ch01-room1942",
+     "room",
+     "the Cripps mission and the post dated cheque"
+    ],
+    [
+     "ch01-room1946",
+     "room",
+     "the Cabinet Mission and the 389 seats"
+    ],
+    [
+     "ch01-1857-dossier",
+     "storyboard",
+     "the revolt of 1857: its six leaders, why it lost, what the Crown did"
+    ],
+    [
+     "ch01-jallianwala",
+     "storyboard",
+     "Jallianwala Bagh: the statute, the firing, the inquiry, the movement"
+    ],
+    [
+     "ch01-answerdiagram",
+     "sketch",
+     "the answer diagram a candidate draws: 1935 gave, 1950 kept and replaced"
+    ],
+    [
+     "ch01-story-survival",
+     "storyboard",
+     "the chapter argument: what 1935 gave the Republic"
+    ],
+    [
+     "ch01-tl-part1",
+     "cascade",
+     "part 1 in order: 1773 to 1793"
+    ],
+    [
+     "ch01-tl-part2",
+     "cascade",
+     "part 2 in order: 1813 to 1853"
+    ],
+    [
+     "ch01-tl-part3",
+     "cascade",
+     "part 3 in order: 1858 to 1919"
+    ],
+    [
+     "ch01-tl-part4",
+     "cascade",
+     "part 4 in order: 1935, 1947, 1950"
+    ],
+    [
+     "ch01-tl-1935",
+     "timeline",
+     "1773 to 1935 as one transfer of power"
+    ],
+    [
+     "ch01-tl-1947",
+     "timeline",
+     "1773 to 1947, and the year after"
+    ],
+    [
+     "ch01-simon",
+     "matrix",
+     "what the Simon Report found, by province and centre"
+    ],
+    [
+     "ch01-holdpower",
+     "actors",
+     "who held power at the start and at the end"
+    ],
+    [
+     "ch01-ipo",
+     "process",
+     "the frame every Act follows, worked once"
+    ],
+    [
+     "ch01-charter1600",
+     "timeline",
+     "1600 to 1765, from a charter to a revenue"
+    ],
+    [
+     "ch01-patronage",
+     "tree",
+     "who appointed whom, and the four kinds of post"
+    ],
+    [
+     "ch01-money1765",
+     "bars",
+     "the arithmetic of the diwani, four amounts"
+    ],
+    [
+     "ch01-diwanigraft",
+     "flow",
+     "1765 to 1773, revenue without responsibility"
+    ],
+    [
+     "ch01-famine1770",
+     "story",
+     "how a famine became a statute"
+    ],
+    [
+     "ch01-tea1773",
+     "flow",
+     "the tea clause and Boston"
+    ],
+    [
+     "ch01-seats-chart",
+     "bars",
+     "the central legislature, 12 to 635 members"
+    ],
+    [
+     "ch01-examtrap",
+     "matrix",
+     "four disguises, and the answer to each"
+    ],
+    [
+     "ch01-montagu",
+     "story",
+     "1917 to 1935, one declaration and its consequences"
+    ],
+    [
+     "ch01-proclamation1858",
+     "storyboard",
+     "three promises and no clause"
+    ],
+    [
+     "ch01-room1773",
+     "room",
+     "who wrote the Regulating Act"
+    ],
+    [
+     "ch01-room1793",
+     "room",
+     "renewal bought with Indian revenue"
+    ],
+    [
+     "ch01-room1813",
+     "room",
+     "the loom, the mission and the sovereignty clause"
+    ],
+    [
+     "ch01-room1833",
+     "room",
+     "one law, one Governor-General, an equality clause"
+    ],
+    [
+     "ch01-room1853",
+     "room",
+     "the renewal nobody defended"
+    ],
+    [
+     "ch01-room1858",
+     "room",
+     "the transfer, and the promise without a clause"
+    ],
+    [
+     "ch01-room1861",
+     "room",
+     "the portfolio, and the first Indians in the room"
+    ],
+    [
+     "ch01-room1892",
+     "room",
+     "election in practice, absent from the text"
+    ],
+    [
+     "ch01-room1909",
+     "room",
+     "the Act that divided the electorate"
+    ],
+    [
+     "ch01-room1919",
+     "room",
+     "responsibility handed over by halves"
+    ],
+    [
+     "ch01-room1927",
+     "room",
+     "the commission with no Indian in it"
+    ],
+    [
+     "ch01-room1935",
+     "room",
+     "the room behind 321 sections"
+    ],
+    [
+     "ch01-room1945",
+     "room",
+     "Simla, and the right to nominate"
+    ],
+    [
+     "ch01-room1947",
+     "room",
+     "the room that legislated its own end"
+    ],
+    [
+     "ch01-bench-nandakumar",
+     "bench",
+     "Rex v. Nandakumar, 1775"
+    ],
+    [
+     "ch01-bench-cossijurah",
+     "bench",
+     "the writ answered with troops, 1779"
+    ],
+    [
+     "ch01-bench-hastings",
+     "bench",
+     "the impeachment, 1788 to 1795"
+    ],
+    [
+     "ch01-bench-tilak",
+     "bench",
+     "sedition and intention, 1908"
+    ],
+    [
+     "ch01-bench-bhagatsingh",
+     "bench",
+     "a tribunal made for the case, 1930"
+    ],
+    [
+     "ch01-bench-ina",
+     "bench",
+     "the Red Fort trials, 1945"
+    ]
+   ]
+  },
+  {
+   "slug": "02-making-of-constitution",
+   "num": "2",
+   "title": "Making of the Constitution",
+   "figures": [
+    [
+     "ch02-room1947",
+     "room",
+     "the 3 June 1947 plan: four parties and one date"
+    ]
+   ]
+  },
+  {
    "slug": "19-centre-state-relations",
    "num": "19",
    "title": "Centre and State Relations",
    "figures": [
     [
+     "ch19-three",
+     "stack",
+     "three ledgers divided and a judiciary that is not"
+    ],
+    [
      "ch19-lists",
      "bars",
-     "how the three lists are weighted"
+     "the three lists by entries, and the tax entries separately"
+    ],
+    [
+     "ch19-repugnancy",
+     "tree",
+     "Article 254, and the assent exception"
     ],
     [
      "ch19-instruments",
      "demand",
-     "five ways Parliament reaches into a state"
+     "five doors into the state field"
+    ],
+    [
+     "ch19-command",
+     "flow",
+     "from an administrative direction to Article 356"
     ],
     [
      "ch19-money",
      "actors",
-     "which way money moves"
+     "which way money moves between the Union and a state"
     ],
     [
      "ch19-devolution",
      "bars",
-     "the share of the divisible pool, 32 to 41 per cent"
+     "the vertical share, 32 to 41 per cent"
+    ],
+    [
+     "ch19-criteria",
+     "delta",
+     "the 15th and 16th Commissions' weights compared"
     ],
     [
      "ch19-gst",
      "flow",
-     "how the GST Council decides"
+     "council, legislature, notification, taxpayer"
+    ],
+    [
+     "ch19-bench-wb",
+     "bench",
+     "West Bengal v Union of India, 1962"
+    ],
+    [
+     "ch19-bench-mohit",
+     "bench",
+     "Mohit Minerals, 2022"
     ],
     [
      "ch19-story",
      "story",
-     "Sarkaria to the fifteenth Finance Commission"
+     "four commissions and the same complaint"
     ],
     [
      "ch19-timeline",
@@ -42,9 +342,24 @@
      "five dates in the federal quarrel"
     ],
     [
+     "ch19-chain",
+     "plate",
+     "why the fiscal gap survives 41 per cent"
+    ],
+    [
      "ch19-mp",
      "stat",
-     "what devolution means for one state"
+     "Madhya Pradesh's share, 7.85 to 7.35"
+    ],
+    [
+     "ch19-ca",
+     "timeline",
+     "the last four years in five beats"
+    ],
+    [
+     "ch19-room2016",
+     "room",
+     "the GST Council in 2016: three quarters, a cess, a recommendation"
     ]
    ]
   },
@@ -507,6 +822,278 @@
      "ch26-franchise",
      "funnel",
      "the franchise widening, 1909 to 1952"
+    ]
+   ]
+  },
+  {
+   "slug": "01-audit-response",
+   "num": "01 audit response",
+   "title": "What the audit of chapter 1 asked for, and what was drawn",
+   "figures": [
+    [
+     "ch01-arrival",
+     "storyboard",
+     "how the Company arrived, 1600 to 1765"
+    ],
+    [
+     "ch01-ba1773",
+     "switch",
+     "the empire on either side of the Regulating Act"
+    ],
+    [
+     "ch01-ba1858",
+     "switch",
+     "the sovereign changes, the machine does not"
+    ],
+    [
+     "ch01-ba1919",
+     "switch",
+     "one nominated council against two chambers and a fork"
+    ],
+    [
+     "ch01-ba1947",
+     "switch",
+     "the throne empties and the machine stands"
+    ],
+    [
+     "ch01-chain",
+     "chain",
+     "each Act's defect and the crisis it caused"
+    ],
+    [
+     "ch01-room1906",
+     "room",
+     "Simla, 1906: who asked for what, and what it cost the Viceroy"
+    ],
+    [
+     "ch01-mp1857",
+     "plate",
+     "1857 in the region that became Madhya Pradesh, place by place"
+    ],
+    [
+     "ch01b-strategy",
+     "demand",
+     "six strategies, and what each one produced"
+    ],
+    [
+     "ch01b-lineage",
+     "cascade",
+     "the ordinance from 1861 to today"
+    ],
+    [
+     "ch01-1857-dossier",
+     "storyboard",
+     "the revolt of 1857: its six leaders, why it lost, what the Crown did"
+    ],
+    [
+     "ch01-jallianwala",
+     "storyboard",
+     "Jallianwala Bagh: the statute, the firing, the inquiry, the movement"
+    ],
+    [
+     "ch01-answerdiagram",
+     "sketch",
+     "the answer diagram a candidate draws: 1935 gave, 1950 kept and replaced"
+    ],
+    [
+     "ch01-story-survival",
+     "storyboard",
+     "the chapter argument: what 1935 gave the Republic"
+    ],
+    [
+     "ch01-tl-part1",
+     "cascade",
+     "part 1 in order: 1773 to 1793"
+    ],
+    [
+     "ch01-tl-part2",
+     "cascade",
+     "part 2 in order: 1813 to 1853"
+    ],
+    [
+     "ch01-tl-part3",
+     "cascade",
+     "part 3 in order: 1858 to 1919"
+    ],
+    [
+     "ch01-tl-part4",
+     "cascade",
+     "part 4 in order: 1935, 1947, 1950"
+    ],
+    [
+     "ch01-tl-1935",
+     "timeline",
+     "1773 to 1935 as one transfer of power"
+    ],
+    [
+     "ch01-tl-1947",
+     "timeline",
+     "1773 to 1947, and the year after"
+    ],
+    [
+     "ch01-simon",
+     "matrix",
+     "what the Simon Report found, by province and centre"
+    ],
+    [
+     "ch01-holdpower",
+     "actors",
+     "who held power at the start and at the end"
+    ],
+    [
+     "ch01-ipo",
+     "process",
+     "the frame every Act follows, worked once"
+    ],
+    [
+     "ch01-charter1600",
+     "timeline",
+     "1600 to 1765, from a charter to a revenue"
+    ],
+    [
+     "ch01-patronage",
+     "tree",
+     "who appointed whom, and the four kinds of post"
+    ],
+    [
+     "ch01-money1765",
+     "bars",
+     "the arithmetic of the diwani, four amounts"
+    ],
+    [
+     "ch01-diwanigraft",
+     "flow",
+     "1765 to 1773, revenue without responsibility"
+    ],
+    [
+     "ch01-famine1770",
+     "story",
+     "how a famine became a statute"
+    ],
+    [
+     "ch01-tea1773",
+     "flow",
+     "the tea clause and Boston"
+    ],
+    [
+     "ch01-seats-chart",
+     "bars",
+     "the central legislature, 12 to 635 members"
+    ],
+    [
+     "ch01-examtrap",
+     "matrix",
+     "four disguises, and the answer to each"
+    ],
+    [
+     "ch01-montagu",
+     "story",
+     "1917 to 1935, one declaration and its consequences"
+    ],
+    [
+     "ch01-proclamation1858",
+     "storyboard",
+     "three promises and no clause"
+    ],
+    [
+     "ch01-room1773",
+     "room",
+     "who wrote the Regulating Act"
+    ],
+    [
+     "ch01-room1793",
+     "room",
+     "renewal bought with Indian revenue"
+    ],
+    [
+     "ch01-room1813",
+     "room",
+     "the loom, the mission and the sovereignty clause"
+    ],
+    [
+     "ch01-room1833",
+     "room",
+     "one law, one Governor-General, an equality clause"
+    ],
+    [
+     "ch01-room1853",
+     "room",
+     "the renewal nobody defended"
+    ],
+    [
+     "ch01-room1858",
+     "room",
+     "the transfer, and the promise without a clause"
+    ],
+    [
+     "ch01-room1861",
+     "room",
+     "the portfolio, and the first Indians in the room"
+    ],
+    [
+     "ch01-room1892",
+     "room",
+     "election in practice, absent from the text"
+    ],
+    [
+     "ch01-room1909",
+     "room",
+     "the Act that divided the electorate"
+    ],
+    [
+     "ch01-room1919",
+     "room",
+     "responsibility handed over by halves"
+    ],
+    [
+     "ch01-room1927",
+     "room",
+     "the commission with no Indian in it"
+    ],
+    [
+     "ch01-room1935",
+     "room",
+     "the room behind 321 sections"
+    ],
+    [
+     "ch01-room1945",
+     "room",
+     "Simla, and the right to nominate"
+    ],
+    [
+     "ch01-room1947",
+     "room",
+     "the room that legislated its own end"
+    ],
+    [
+     "ch01-bench-nandakumar",
+     "bench",
+     "Rex v. Nandakumar, 1775"
+    ],
+    [
+     "ch01-bench-cossijurah",
+     "bench",
+     "the writ answered with troops, 1779"
+    ],
+    [
+     "ch01-bench-hastings",
+     "bench",
+     "the impeachment, 1788 to 1795"
+    ],
+    [
+     "ch01-bench-tilak",
+     "bench",
+     "sedition and intention, 1908"
+    ],
+    [
+     "ch01-bench-bhagatsingh",
+     "bench",
+     "a tribunal made for the case, 1930"
+    ],
+    [
+     "ch01-bench-ina",
+     "bench",
+     "the Red Fort trials, 1945"
     ]
    ]
   }

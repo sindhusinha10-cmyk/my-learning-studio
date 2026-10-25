@@ -337,19 +337,21 @@ def nav(prev=None, nxt=None):
 
 
 def resolve(body):
+    """Fill the figure tokens. The book numbers drawings and pictures together,
+    on one sequence, because to a reader they are both figures."""
     figs = {'n': 0}
 
-    def fig(m):
+    def marker(m):
+        kind, name = m.group(1), m.group(2)
+        if kind == 'SCENE' and not figures_all.scene_html(name, '', prefix='../assets/'):
+            return ''
         figs['n'] += 1
-        return figures_all.figure_html(m.group(1), f'Figure 1.{figs["n"]}')
-    body = re.sub(r'<!--FIG:([\w-]+)(?:\s+[\w.]+)?-->', fig, body)
-    plates = {'n': 0}
+        label = f'Fig {figs["n"]}'
+        if kind == 'SCENE':
+            return figures_all.scene_html(name, label, prefix='../assets/')
+        return figures_all.figure_html(name, label)
 
-    def scene(m):
-        plates['n'] += 1
-        return figures_all.scene_html(m.group(1), f'Plate {plates["n"]}',
-                                      prefix='../assets/')
-    return re.sub(r'<!--SCENE:([\w-]+)-->', scene, body)
+    return re.sub(r'<!--(FIG|SCENE):([\w-]+)(?:#[\w.]+)?-->', marker, body)
 
 
 def chapter_toc(body):

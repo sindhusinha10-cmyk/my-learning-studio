@@ -1,2 +1,5 @@
 __pycache__/
 *.pyc
+
+# rendered figure previews and single page review copies are built, not authored
+polity/work/preview/
