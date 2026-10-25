@@ -26,6 +26,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import inline_svg      # noqa: E402
+import nodash          # noqa: E402  (punctuation guard)
 import reader          # noqa: E402
 import reader          # noqa: E402
 import figures_all     # noqa: E402
@@ -456,14 +457,19 @@ def build(check=False):
                 problems.append(f'{slug}: figure {k}: {bad}')
         collected.append((slug, BOOK[idx[0]][1] if idx else '',
                           BOOK[idx[0]][2] if idx else slug, body))
-        if not check:
+        hits = nodash.enforce(html_out, slug + '.html', soft=True)
+        if hits:
+            # refused, not repaired: the source sentence has to be rewritten
+            problems.extend(hits)
+        if not check and not hits:
             open(os.path.join(ROOT, slug + '.html'), 'w', encoding='utf-8').write(html_out)
-        else:
+        elif check:
             written.append((slug, len(html_out)))
     if not check:
         open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8').write(index_page())
-        open(os.path.join(ROOT, 'read.html'), 'w', encoding='utf-8').write(
-            reader.reader_page(collected, CSS))
+        read_page = reader.reader_page(collected, CSS)
+        nodash.enforce(read_page, 'book/read.html')
+        open(os.path.join(ROOT, 'read.html'), 'w', encoding='utf-8').write(read_page)
     for slug, s in written:
         print(f'{slug}: {s}')
     if problems:
