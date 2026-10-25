@@ -192,6 +192,37 @@ figcaption .what{display:block;margin-top:.35rem;color:var(--mute);font-size:.96
 .box.card b{font-family:var(--sans);font-size:.72rem;letter-spacing:.04em;
   text-transform:uppercase;color:var(--mute)}
 
+/* ---------- BY HAND: the margin sketch, the note card, the marks ---------- */
+.byhand{margin:2.4rem 0 2rem;padding:1.1rem 1.25rem 1.25rem;border:1px solid var(--rule);
+  border-left:3px solid var(--indigo);background:var(--panel);break-inside:auto}
+.byhand h3{margin:0 0 .55rem;font-size:1.02rem;font-weight:600;line-height:1.35}
+.byhand .bh-tag{display:inline-block;margin-right:.5rem;padding:.1rem .42rem;
+  font-family:var(--sans);font-size:.62rem;font-weight:700;letter-spacing:.14em;
+  color:var(--paper);background:var(--indigo);border-radius:3px}
+.byhand .bh-q{margin:0 0 .45rem;font-size:.95rem}
+.byhand .bh-q b{font-family:var(--sans);font-size:.8rem;letter-spacing:.06em;color:var(--indigo)}
+.byhand .bh-say{margin:0 0 1rem;font-size:.82rem;color:var(--mute)}
+.byhand figure{margin:.4rem 0 1.3rem}
+.byhand figure svg{max-width:34rem}
+.byhand .bh-card{margin:0 0 1.1rem;padding:.85rem 1rem .9rem;border:1px dashed var(--rule);
+  background:var(--paper)}
+.byhand .bh-cap{margin:0 0 .55rem;font-family:var(--sans);font-size:.66rem;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.byhand .bh-list{margin:0;padding:0;list-style:none;counter-reset:bh;display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));gap:.3rem 1.5rem;font-size:.88rem}
+.byhand .bh-list li{counter-increment:bh;position:relative;padding-left:1.4rem;
+  margin:0;border:0}
+.byhand .bh-list li::before{content:counter(bh);position:absolute;left:0;top:.02rem;
+  font-family:var(--sans);font-size:.72rem;font-weight:700;color:var(--indigo)}
+.byhand table.bh-order{margin:0;font-size:.85rem}
+.byhand table.bh-order td:first-child{white-space:nowrap;font-weight:600}
+.byhand table.bh-order td.n{text-align:right;font-family:var(--sans);white-space:nowrap}
+.byhand table.bh-order tr.bh-tot td{border-top:1.5px solid var(--soft);font-weight:700}
+@media(max-width:720px){.byhand .bh-list{grid-template-columns:1fr}}
+@media print{.byhand{break-inside:auto}
+  .byhand .bh-card,.byhand table.bh-order{break-inside:avoid}
+  .byhand h3,.byhand .bh-q,.byhand .bh-say{break-after:avoid}}
+
 .box p:last-child{margin-bottom:0}
 .box ul{margin-bottom:0}
 

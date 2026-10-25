@@ -1212,3 +1212,50 @@ figure.fig.sceneplate{margin:2rem 0 2.4rem}
 .sceneplate .fc p{margin:0;font-size:.9rem;line-height:1.5}
 @media (max-width:720px){.sceneplate .factstrip{grid-template-columns:1fr}}
 @media print{.sceneplate{break-inside:avoid}}
+
+/* ---- BY HAND: the margin sketch, the note card, and the order of the answer ----
+   One block closes every station. It is the part a candidate carries into the
+   hall, so it is set apart from the prose and reads the same in print: a panel
+   with an indigo edge, the sketch at full measure, the card on a dashed box, and
+   the marks in their own column. */
+.byhand{margin:2.4rem 0 2rem;padding:1.1rem 1.25rem 1.25rem;
+  border:1px solid var(--rule-strong);border-left:3px solid var(--indigo);
+  border-radius:6px;background:var(--panel)}
+.byhand h3{margin:0 0 .55rem;font-size:1.02rem;font-weight:600;line-height:1.35;
+  color:var(--ink)}
+.byhand .bh-tag{display:inline-block;margin-right:.5rem;padding:.1rem .42rem;
+  font-family:var(--font-mono);font-size:.66rem;font-weight:700;letter-spacing:.14em;
+  color:var(--panel);background:var(--indigo);border-radius:3px;vertical-align:.08em}
+.byhand .bh-q{margin:0 0 .45rem;font-size:.96rem;line-height:1.5;color:var(--ink)}
+.byhand .bh-q b{font-family:var(--font-mono);font-size:.82rem;letter-spacing:.06em;
+  color:var(--indigo)}
+.byhand .bh-say{margin:0 0 1rem;font-size:.85rem;line-height:1.5;color:var(--ink-mute)}
+.byhand figure.fig{margin:.4rem 0 1.3rem}
+.byhand figure.fig svg{max-width:38rem}
+.byhand .bh-card{margin:0 0 1.1rem;padding:.85rem 1rem .9rem;
+  border:1px dashed var(--rule-strong);border-radius:5px;background:var(--paper)}
+.byhand .bh-cap{margin:0 0 .55rem;font-family:var(--font-mono);font-size:.68rem;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--ink-mute)}
+.byhand .bh-list{margin:0;padding:0;list-style:none;counter-reset:bh;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.32rem 1.6rem;
+  font-size:.9rem;line-height:1.45;color:var(--ink-soft)}
+.byhand .bh-list li{counter-increment:bh;position:relative;padding-left:1.45rem;margin:0}
+.byhand .bh-list li::before{content:counter(bh);position:absolute;left:0;top:.02rem;
+  font-family:var(--font-mono);font-size:.74rem;font-weight:700;color:var(--indigo)}
+.byhand table.bh-order{margin:0;font-size:.88rem}
+.byhand table.bh-order th{font-family:var(--font-mono);font-size:.66rem;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--ink-mute);font-weight:700}
+.byhand table.bh-order td{vertical-align:top;line-height:1.45}
+.byhand table.bh-order td:first-child{white-space:nowrap;font-weight:600;
+  color:var(--ink)}
+.byhand table.bh-order td.n{text-align:right;font-family:var(--font-mono);
+  font-size:.8rem;white-space:nowrap;color:var(--ink-soft)}
+.byhand table.bh-order tr.bh-tot td{border-top:1.5px solid var(--rule-strong);
+  font-weight:700;color:var(--ink)}
+.byhand table.bh-order tr.bh-tot td.n{color:var(--indigo)}
+@media (max-width:720px){.byhand .bh-list{grid-template-columns:1fr}}
+@media print{
+  .byhand{break-inside:auto}
+  .byhand .bh-card,.byhand table.bh-order{break-inside:avoid}
+  .byhand h3,.byhand .bh-q,.byhand .bh-say{break-after:avoid}
+}

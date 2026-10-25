@@ -7428,3 +7428,11 @@ for _key, _fn in (('ch01-sheet-champaran', _sheets.champaran),
                   ('ch01-sheet-chauri', _sheets.chauri),
                   ('ch01-sheet-moplah', _sheets.moplah)):
     FIGS[_key] = _sheet(_fn)
+
+
+# The BY HAND margin sketches. Each one is a drawing the candidate reproduces in
+# the answer book in forty five seconds, so it is held to the note rule and not to
+# the plate grammar: eight words of label, two numbers, no ruler.
+from byhand_sketches import SKETCHES as _BYHAND  # noqa: E402
+
+FIGS.update(_BYHAND)
