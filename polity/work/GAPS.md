@@ -69,3 +69,62 @@ Recorded so that they are not counted as gaps on a later reading.
 | Part VII, Article 238 | repealed by the 7th Amendment in 1956. The repeal is stated; there is no subject left. |
 | Articles 369 to 392, temporary and transitional provisions | spent by 1950 and by the reorganisation of 1956. Article 370 and Article 371 are treated; the remainder has no operative content. |
 | The two hundred and more article numbers in Parts V and VI that state procedure | the doctrine each carries is written in prose. Where a number is examined, the number is given. This is a citation question, not a gap, except where §2 records it. |
+
+## 5. Chapter 01, closed on 25 October 2026
+
+The master directive of this date listed six structural pillars and seven regional events for chapter 01. The audit below records what was already present and what was added. Sources marked with the double dagger are additions outside the supplied PDFs, recorded with their instrument.
+
+| Item in the directive | State before | Action | Where it now stands |
+|---|---|---|---|
+| Section 87 of 1833 against Article 16(2) | Section 87 present, Article 16 absent from the chapter | Added a paragraph on the two texts, the grounds each names, and Article 32 as the remedy the 1833 clause lacked | §1.8, `01a` |
+| The 1919 transfer of the Secretary of State's salary to British funds | present in the demands ledger and the 1919 table | no change | §1.14, §1.18C |
+| Section 93 of 1935 against Article 356 | one sentence in the CAD passage | Added a five point comparison: who acts, the ground, the check, the duration, what may be done; and the Bommai propositions | §1.19 |
+| The ladder of self-government | eight rungs, L0 to L7, present | no change | §1.9B, §1.31 |
+| James Wilson and the reform of 1860 | absent: no income tax, no paper currency, no audit reform | Added §1.10B: the deficit, the first budget of February 1860, Act XXXII of 1860, the licence tax, the paper currency, the reform of audit, and Articles 112, 265, 266 and 148 as successors ‡ | new §1.10B |
+| The Supreme Court of 1774 against the Federal Court of 1937 | both present, the advisory jurisdiction of 1937 given | no change | §1.2, §1.17, §1.19A |
+| Tilka Manjhi, 1784 | absent | Added with the killing of Cleveland and the execution at Bhagalpur ‡ | new §1.12D |
+| Santhal hul, 1855, and Act XXXVII | one clause, no statute | Added the rising, the Eden inquiry, Act XXXVII of 1855, the non-regulation district, and the Schedule of 1874 in which it appears ‡ | §1.12D |
+| Birsa Munda, 1899 to 1900, and the tenancy Act of 1908 | absent | Added the Ulgulan, the dates, the khuntkatti tenure, and the Act of 1908 ‡ | §1.12D |
+| Genesis of the Fifth and Sixth Schedules | absent: Article 244 and both Schedules were not named anywhere in the book | Added the 1935 excluded areas, the two sub-committees of 1947, the five features of the Fifth Schedule, the Sixth Schedule, Article 244A, PESA 1996 and the Forest Rights Act 2006 | §1.12D, with a new figure |
+| The 1857 martyrs of Jabalpur | present, with the 1857 storm centres | no change | §1.23 |
+| Jabalpur Flag Satyagraha against Article 19(1)(a) and Naveen Jindal | event present, article and case absent | Added both | §1.23 |
+| Betul Jungle Satyagraha against the Forest Rights Act | event present, statute absent | Added the Act of 2006 and the grievance of 1930 | §1.23 |
+| Charan Paduka against the merger and the Act of 1956 | present | no change | §1.23 |
+
+### What was already present when the directive arrived
+
+The directive reads in places as a specification of work still to be done. Six of its items were
+already in the chapter and were left alone: the 1919 transfer of the Secretary of State's salary, the
+ladder of self-government in eight rungs, the five parties of the room of 1773, the storm centres of
+1857 including the execution of Shankar Shah and Raghunath Shah at Jabalpur, the Flag Satyagraha of
+1923, and Charan Paduka in 1931.
+
+### The seven parties plate
+
+The plate supplied as `polity/figures/01-parliament-actors-1773.svg` was not usable as it stood. It
+carried a figure of 10 million dead in the famine of 1770 and a claim that Warren Hastings forced the
+Amending Act of 1786, both unsupported by any source in `resource/`, and it set its text inside a
+`<style>` block, which the house rules forbid in a figure. It was replaced by a figkit plate drawn from
+the record of the two committees of 1772, with eight cards, the last of them recording who was not in
+the room. The old file is left in `polity/figures/` and is not linked from any page.
+
+### Two items not implemented
+
+**The Prelims Trap and Mains Analytical Angle boxes after every Act.** The instruction conflicts with
+the register rule against examination vocabulary, which `work/REGISTER.md` records and which the reader
+required on 25 October. The equivalent content is in the chapter already, in the `For the paper` line
+that closes each Act. If the reader wants the box restored, it is a change of rule and not of facts,
+and it should be decided before it is applied to twenty two pages.
+
+**The 33 images.** They are in the repository, at `image repo/01 chapter/`. They are not linked from
+any page, for three reasons: the chapter already carries 29 figures, many of which show the same
+events; a generated image cannot carry a verified name and post, and the directive asks for names and
+posts marked on the image; and the house rule is that no name, date or number appears inside a picture
+unless a caption can verify it. The decision to adopt them belongs to the reader, and the question is
+put below.
+
+### The question
+
+Whether the thirty three images are to be used, and if so on which rule: as plates beside the drawn
+figures, one per event, with the name and the post in the caption rather than painted on the picture;
+or not at all, in which case the folder can be marked as a source of reference and left as it is.

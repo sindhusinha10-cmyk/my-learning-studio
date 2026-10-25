@@ -313,6 +313,157 @@ def ch01_mp():
             'units that acceded in 1947 to 1949.')
 
 
+
+def ch01_tribal():
+    svg, _ = F.ladder(
+        [(1855, 'A district outside the law', 'Act XXXVII removes the Santhal '
+          'Parganas from the general regulations and places them under a deputy '
+          'commissioner', 'crimson'),
+         (1874, 'A schedule of such districts', 'The Scheduled Districts Act '
+          'collects them, and a district can be taken out of the ordinary law by '
+          'notification', 'amber'),
+         (1935, 'Excluded and partially excluded', 'Sections 91 and 92: no Act '
+          'applies unless the Governor directs, and he may make regulations that '
+          'amend an Act', 'gold'),
+         (1947, 'Two sub-committees', 'Thakkar for the provinces, Bordoloi for '
+          'Assam; they report jointly on 25 August 1947', 'indigo'),
+         (1950, 'Article 244, two Schedules', 'The special area is kept and the '
+          'discretion is removed: a regulation now needs the assent of the '
+          'President', 'green'),
+         (1996, 'PESA: the gram sabha', 'Part IX is extended to scheduled areas, '
+          'and the village assembly becomes the nucleus of governance there', 'green'),
+         (2006, 'Forest rights recognised', 'The Act of 2006 carries the '
+          'reasoning of the tenancy statutes to land held under forest law', 'crimson')],
+        'From a rising to a Schedule, 1855 to 2006',
+        'Seven statutes from the non-regulation district of 1855 to the Forest '
+        'Rights Act of 2006, showing that the Constitution kept the special area '
+        'and removed the discretion.',
+        note='The instruments move from removing a district out of the ordinary '
+             'law to admitting the village assembly into it: the direction of the '
+             'line is the argument.')
+    return ('From a rising to a Schedule: the statutes of 1855, 1874, 1935 and 1950',
+            svg,
+            'The same line runs from a non-regulation district to the Fifth '
+            'Schedule: the special area survives 1950, the Governor\u2019s '
+            'discretion does not.')
+
+
+
+def ch01_actors1773():
+    """The seven parties to the bargain of 1773, in one plate.
+
+    Every claim here is either in the chapter's own text or in the record of the
+    two committees of 1772. The plate answers one question: who wanted what, and
+    which of the answers is still in the Constitution.
+    """
+    cards = [
+        ('Lord North', 'Prime Minister, First Lord of the Treasury',
+         'Moved the Regulating Bill on 18 May 1773, and carried it with the loan.',
+         'The office of Governor-General, and the first statute by which Parliament '
+         'governed the Company.', 'indigo'),
+        ('General John Burgoyne', 'Chair, Select Committee of 1772',
+         'His committee heard the evidence on private trade and presents, and he '
+         'attacked Clive in the Commons in May 1773.',
+         'The finding that a corporation cannot audit itself.', 'crimson'),
+        ('The Secret Committee', 'Committee of Secrecy of the Commons, 1772',
+         'Examined the Company\u2019s books in secret, and the debt it reported became '
+         'the condition of the loan.',
+         'The requirement that the accounts be laid before the Treasury.', 'gold'),
+        ('George III', 'The Crown',
+         'The ministry acted with his support, and the loan was granted only on '
+         'condition that Parliament regulate.',
+         'The principle that territorial revenue answers to the Crown, which '
+         'becomes 1858.', 'slate'),
+        ('Robert Clive', 'Governor of Bengal, 1765',
+         'Obtained the diwani, and defended a fortune of 234,000 pounds in the '
+         'Commons in May 1773.',
+         'Nothing: the Act forbade the private trade that had produced the fortune.',
+         'amber'),
+        ('Warren Hastings', 'Governor of Bengal, first Governor-General',
+         'Governed from 1772 with a council of four that could outvote him, and '
+         'was outvoted.',
+         'The deadlock, answered by the Amending Act of 1781.', 'crimson'),
+        ('The Court of Directors', 'Twenty four men, elected by the Proprietors',
+         'Held the patronage of every appointment to India, and lost part of it.',
+         'The Act of 1773: correspondence on revenue and war laid before the Treasury.',
+         'green'),
+        ('Not in the room', 'The revenue payer of Bengal, Bihar and Orissa',
+         'No Indian was consulted in 1772 or 1773, and no Indian sat in any council '
+         'until 1861.',
+         'The silence is the finding: the first Indian member was nominated in 1861, '
+         'eighty eight years later.', 'slate'),
+    ]
+    x0, gap, cols = 40, 14, 4
+    cw = (F.W - 2 * x0 - gap * (cols - 1)) / cols
+    body = []
+    y = 74
+    banner_h = 40
+    body.append(F.rect(x0, y, F.W - 2 * x0, banner_h, F.TINT['indigo'], F.C['indigo'], 7))
+    body.append(F.text(x0 + 14, y + 17, 'The bargain', 11, F.C['indigo'], True))
+    body.append(F.text(x0 + 14, y + 32,
+                       'The Company asks Parliament for a loan in 1772. Parliament grants 1.4 '
+                       'million pounds in 1773 on one condition: that it regulate.',
+                       11.8, F.INK))
+    banner_y = y
+    y += banner_h + 20
+    rows = [cards[:4], cards[4:8]]
+    for r, row in enumerate(rows):
+        # a card is as tall as the tallest in its row
+        heights = []
+        for _ in row:
+            pass
+        cy = y
+        for i, (name, office, act, legacy, tone) in enumerate(row):
+            x = x0 + i * (cw + gap)
+            act_lines = F.wrap(act, 11.2, cw - 24)
+            leg_lines = F.wrap(legacy, 11.0, cw - 24)
+            ch = 30 + 20 + len(act_lines) * 15 + 12 + 18 + len(leg_lines) * 14 + 16
+            heights.append(ch)
+        ch = max(heights)
+        for i, (name, office, act, legacy, tone) in enumerate(row):
+            x = x0 + i * (cw + gap)
+            body.append(F.rect(x, cy, cw, ch, 'white', F.C[tone], 7, sw=1.2))
+            body.append(F.rect(x, cy, cw, 5, F.C[tone], F.C[tone], 2, sw=0))
+            body.append(F.text(x + 12, cy + 26, name, 12.6, F.C[tone], True))
+            op, _ = F.para(x + 12, cy + 44, office, 11.0, cw - 24, F.MUTE)
+            body.append(op)
+            off_h = 14 * len(F.wrap(office, 11.0, cw - 24))
+            act_h = 15 * len(F.wrap(act, 11.0, cw - 24))
+            pp, n1 = F.para(x + 12, cy + 46 + off_h, act, 11.0, cw - 24, F.INK, leading=1.32)
+            body.append(pp)
+            ly = cy + 46 + off_h + act_h + 8
+            body.append(F.rect(x + 8, ly - 12, cw - 16,
+                               16 + 14 * len(F.wrap(legacy, 11.0, cw - 24)),
+                               F.TINT[tone], F.TINT[tone], 5, sw=0))
+            lp, _ = F.para(x + 12, ly + 2, legacy, 11.0, cw - 24, F.MUTE, leading=1.3)
+            body.append(lp)
+        if r == 0:
+            first_row_y = cy
+        y = cy + ch + 16
+    # the spine: the loan produced the committees, and the committees produced the Act
+    sx = 20
+    body.append(F.line(sx, banner_y + banner_h / 2, sx, y - 26, F.RULE, 1.4))
+    body.append(F.line(sx, banner_y + banner_h / 2, x0 - 6, banner_y + banner_h / 2,
+                       F.RULE, 1.4, arrow=True))
+    body.append(F.line(sx, first_row_y + 40, x0 - 6, first_row_y + 40, F.RULE, 1.4, arrow=True))
+    body.append(F.line(sx, first_row_y + ch + 36, x0 - 6, first_row_y + ch + 36, F.RULE, 1.4,
+                       arrow=True))
+    svg = F.frame(y + 8, '\n'.join(body),
+                  'The bargain of 1773: seven parties in the room, and who was not',
+                  'Eight cards, one for each party to the Regulating Act: Lord North, General '
+                  'Burgoyne, the Secret Committee, George III, Robert Clive, Warren Hastings and '
+                  'the Court of Directors, and the revenue payer who was not consulted, each '
+                  'with its office, its part in 1772 and 1773, and the provision that survives in '
+                  'the Constitution.',
+                  note='The statute was the price of the loan: the money is in the first line, and '
+                       'the whole of the rest of it is government.',
+                  plate=True)
+    return ('The bargain of 1773: the loan, the two committees, and what each party obtained',
+            svg,
+            'A corporation that cannot audit itself asks Parliament for money, and pays for it '
+            'with sovereignty. Every card names one of the seven parties to that exchange.')
+
+
 FIGS = {
     'ch01-machine': ch01_machine,
     'ch01-1773': ch01_1773,
@@ -325,6 +476,8 @@ FIGS = {
     'ch01-money': ch01_money,
     'ch01-emergency': ch01_emergency,
     'ch01-mp': ch01_mp,
+    'ch01-tribal': ch01_tribal,
+    'ch01-actors1773': ch01_actors1773,
 }
 
 
