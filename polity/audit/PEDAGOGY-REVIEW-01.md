@@ -1,7 +1,7 @@
 # Pedagogical review, Chapter 01
 
 Second reviewer's report, 26 October 2026, against `8d2f6ac`. Written under the
-four areas of `polity/prompts/07-pedagogy-reviewer.md`. Plain language, no score,
+four areas of `polity/prompts/ch01-pedagogy-reviewer.md`. Plain language, no score,
 no gate. The forensic verdict lives in `FINAL-AUDIT-01.md`; this file answers a
 different question: can a candidate learn from this chapter as it stands?
 
