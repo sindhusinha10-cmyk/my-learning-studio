@@ -7423,5 +7423,8 @@ def _sheet(fn):
 
 for _key, _fn in (('ch01-sheet-champaran', _sheets.champaran),
                   ('ch01-sheet-kheda', _sheets.kheda),
-                  ('ch01-sheet-bardoli', _sheets.bardoli)):
+                  ('ch01-sheet-bardoli', _sheets.bardoli),
+                  ('ch01-sheet-khilafat', _sheets.khilafat),
+                  ('ch01-sheet-chauri', _sheets.chauri),
+                  ('ch01-sheet-moplah', _sheets.moplah)):
     FIGS[_key] = _sheet(_fn)
