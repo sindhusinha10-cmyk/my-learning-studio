@@ -46,7 +46,7 @@ Open, and this brief closes it:
 5. 106 of 139 captions carry no clause saying what kind of picture they are;
 6. nine duplicate clusters of figures, unmerged;
 7. no sketch card, no pen drill;
-8. four text defects, listed in part 13.
+8. three live defects, listed in part 20.2.
 
 ### Part 1 · The editor's decisions, which override everything else
 
@@ -592,7 +592,7 @@ register, the battle summary, the two pillar views, the master grid, the pen
 drill, the lexicon, the recall, the exam hall. Gate: the counts match the plan.
 
 **Stage 6, the images and the repairs.** The image register, the caption clauses,
-the duplicate merges, the four text defects, the final scan. Gate: the acceptance
+the duplicate merges, the three live defects in part 20.2, the final scan. Gate: the acceptance
 list below.
 
 ### Part 17 · Acceptance, which the auditor repeats on every push
@@ -614,6 +614,15 @@ list below.
     and no overflow.
 12. The three chair references agree, figure 55's caption names Linlithgow, and
     no stray figure sits in a caption.
+14. The index badges carry a reading time computed from the word count, at 200
+    words a minute, rounded to five minutes.
+15. No board carries prose inside a rectangle: the four boards named in part
+    20.2 are converted to platekit plates or demoted to tables, with the prose
+    they carried moved, not summarised.
+16. The page weight of each chapter file stays under 4 MB and the widest plate
+    reads without horizontal scroll at 380px.
+17. A second independent read of the shelf is recorded, with its disagreements
+    against the first read listed.
 13. The eleven women and the twelve MP rows each appear with a date.
 
 ### Part 18 · What to report back
@@ -634,6 +643,94 @@ kind; the volumes read, against the shelf count; and any question you batched.
    module between E and F?
 
 ## Paste to here
+
+### Part 20 · What this brief does not cover, stated so nothing is assumed
+
+Part 19 is the last question I expect you to raise, and part 20 is the last thing I owe you. This part is the last thing
+I owe you: the places where the brief stops, so that you do not read silence as
+approval.
+
+**20.1 Three boundaries to respect, not to cross.**
+
+1. **The material before 1773 is a survey and not a station.** The charter of
+   1600, the charters of 1661, 1668, 1712 and 1753, and the diwani of 1765 are
+   told in the opening section, with plate P1 on the grant and P2 on the Company
+   machine of 1772. They do not each get a nine field dossier, because a dossier
+   is a device for an instrument that changed the constitution, and these changed
+   a balance of trade. Where one of them did change the constitution, the diwani
+   of 1765 is the case, it is told inside the 1773 station as the cause, and its
+   facts live in the 1773 dossier.
+2. **The Constituent Assembly belongs to chapter 02.** Chapter 01 ends with the
+   Indian Independence Act of 1947, the graft plate P13 and the six threads. The
+   Assembly, the Objectives Resolution, the committees, the three readings and 26
+   November 1949 are chapter 02's station. Chapter 01 speaks of them only where a
+   clause of 1950 is being traced back, and it never retells the Assembly's
+   story. Duplication is a defect in both chapters and it is the likeliest one to
+   appear once the event pages start to grow.
+3. **The chapter is not a history of India.** A movement, a session or an
+   association enters only when it moved a clause or met a refusal. Everything
+   else, however famous, goes to the exclusion register with a reason.
+
+**20.2 The three live defects, with the repair stated.**
+
+| Defect | Where | The repair |
+|---|---|---|
+| The Joint Select Committee is said to sit "under the chairmanship of Sir Samuel Hoare" | part 1B, figure 55 caption, and it now contradicts the corrected body text | Linlithgow chaired; Hoare moved the appointing motion as Secretary of State. One sentence |
+| The index badges read 48 minutes and 40 minutes for pages of 25,558 and 54,419 words | `polity/index.html`, the two cards | recompute at 200 words a minute and round to five: 130 minutes and 270 minutes, and label the second figure as a full reading |
+| Four "before and after" boards and the INA bench carry prose inside a rectangle | part 1B, by the pile sort's own finding | convert each to a platekit plate, or demote to a table, and move the prose to the section it belongs to |
+
+There is no fourth defect. An earlier count said four and that count was wrong.
+
+**20.3 The apparatus needs a specification, not a mention.** Stage 5 asks for a
+lexicon, an exam hall and recall, and this brief so far has named them without
+saying what they are. They are these, and they are not optional.
+
+- **Lexicon**: 40 to 60 terms, each with the Devanagari form in `<span class="hi">`,
+  the statute or article where it first appears, and one sentence. Terms such as
+  diwani, firman, nizamat, sanad, escheat, subah, pargana, zamindari, ryotwari,
+  inam, jagir, dyarchy, reserved and transferred, instrument of accession,
+  paramountcy, lapse.
+- **Exam hall**: three blocks. Nine previous year items, each with the year, the
+  paper and the answer in one line. Seven statement based items in the "which of
+  the statements is correct" form, with the correct option and the reason. Two
+  mains questions with a skeleton: the demand of the question, four points, one
+  diagram to draw in the margin, one closing sentence.
+- **Recall**: twelve `<details>` items, question in the summary, answer in the
+  body, each answer one sentence and one number, placed at the ends of the
+  stations rather than collected at the back, so the reader meets them where the
+  forgetting happens.
+
+**20.4 The chapter has two readers, and one of them is an MPPSC candidate.** Add
+one table near the head of module F: the MP events already in the register,
+against the MPPSC Paper 1 or Paper 2 unit that examines them, and against the
+UPSC theme each one illustrates. Twelve rows, no new facts, so nothing is
+duplicated.
+
+**20.5 The shelf is read twice.** The editor's instruction is that a second AI
+cross-checks the same shelf. You do the first read and the manifest. When the
+manifest is published, an independent second read is commissioned against the
+same 38 entries, and its disagreements are listed in
+`polity/work/01/27-shelf-read.md` under a heading "second read". A disagreement
+is not a fault; an unlisted disagreement is.
+
+**20.6 Print, mobile, and weight.** The plates are dense and they will be heavy.
+Each chapter file stays under 4 MB. Every plate is legible at 380px without
+horizontal scrolling, which in practice means no plate below a 11px label and no
+text column that needs zooming. The print stylesheet hides the navigation block
+and keeps each plate on one page, as the existing stylesheet already attempts.
+
+**20.7 When the chapter is finished, these six checks are run from a clean
+checkout, not from your working tree**: the three tool checks; a link check on
+every internal anchor; an image check for a missing file, a missing `alt`, a
+missing caption clause; a count of stations against fifteen; a count of event
+pages against the register; and a grep for the twenty excluded coaching names.
+
+**20.8 And the honest limit.** When all of this is delivered, chapter 01 will
+carry the acts, the movements, the sessions, the battles, the province, the
+plates, the sketches and the tests. What it will not carry is the rest of the
+book: 27 further pages, chapter 02 among them, and the boundary in 20.1 means
+chapter 02's station is now the one that must be brought up to this standard. Do
+not start it in this branch.
 
 ---
 
