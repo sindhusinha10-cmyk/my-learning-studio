@@ -28,8 +28,11 @@ import os
 import re
 import sys
 
-FILES = ["polity/01a-trading-company.html", "polity/01b-company-rule.html",
-         "polity/01c-crown-and-transfer.html"]
+CHAPTER1 = ["polity/01a-trading-company.html", "polity/01b-company-rule.html",
+            "polity/01c-crown-and-transfer.html"]
+# Extra arguments are file paths relative to the root, so the scan can be pointed at any
+# chapter: python3 clarity_scan.py . polity/02-making-of-constitution.html polity/03a-the-assembly.html
+FILES = sys.argv[2:] or CHAPTER1
 
 ABSTRACT = r"\b(logic|grammar|architecture|machinery|vocabulary|register|paradox|tension|" \
            r"structural|structure of|the terms of|the language of|the question of|" \
@@ -116,7 +119,7 @@ def main():
                     "flags": " ".join(f_), "score": score, "text": t,
                 })
     rows.sort(key=lambda r: (-r["score"], -r["words"]))
-    out = "polity/work/01/31-clarity-scan.csv"
+    out = os.environ.get("CLARITY_OUT", "polity/work/01/31-clarity-scan.csv")
     with open(out, "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()))
         w.writeheader()
