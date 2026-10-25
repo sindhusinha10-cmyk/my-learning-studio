@@ -9,8 +9,8 @@ carry it.
     (year, what happened, what it changed, visual, part)
 
 `visual` is one of:
-    IMAGE      a scene — a battle, a crowd, a room. Generated, never carrying a fact.
-    DIAGRAM    a relation — order, layers, a fork, a trade-off. SVG, from figkit.
+    IMAGE      a scene, a battle, a crowd, a room. Generated, never carrying a fact.
+    DIAGRAM    a relation: order, layers, a fork, a trade-off. SVG, from figkit.
     TIMELINE   a sequence of instruments on one axis. SVG.
     MAP        a place. SVG, hand-drawn from data.
 
@@ -25,11 +25,11 @@ CURATED = {
          'The Company wins Bengal and stops being only a trading body',
          'IMAGE', 1),
         (1764, 'Battle of Buxar; the diwani of 1765',
-         'Revenue and civil justice of Bengal, Bihar and Orissa pass to the Company — '
+         'Revenue and civil justice of Bengal, Bihar and Orissa pass to the Company, and '
          'it becomes diwan, and therefore a government',
          'IMAGE', 1),
         (1772, 'The Company asks Parliament for a loan',
-         'A private corporation that cannot pay its debts but rules a province — the '
+         'A private corporation that cannot pay its debts but rules a province: the '
          'fact that made the Regulating Act necessary',
          'DIAGRAM', 1),
         (1773, 'Regulating Act 1773',
@@ -41,7 +41,7 @@ CURATED = {
          'DIAGRAM', 1),
         (1784, "Pitt's India Act",
          'A Board of Control in London; the Company keeps patronage, the Crown keeps '
-         'policy — "double government"',
+         'policy, "double government"',
          'DIAGRAM', 2),
         (1813, 'Charter Act 1813',
          'Monopoly ends except in tea and China trade; Rs 1 lakh a year for education',
@@ -61,18 +61,18 @@ CURATED = {
          'Crown rule: Secretary of State, Viceroy, and the end of double government',
          'DIAGRAM', 3),
         (1861, 'Indian Councils Act 1861',
-         'Portfolio system; Indians nominated to the legislative council — the first '
+         'Portfolio system; Indians nominated to the legislative council, the first '
          'Indian in a law-making body',
          'DIAGRAM', 3),
         (1892, 'Indian Councils Act 1892',
          'Indirect election in name; the right to discuss the budget',
          'DIAGRAM', 3),
         (1905, 'Partition of Bengal and the Swadeshi movement',
-         'A local administrative decision becomes a national movement — the first mass '
+         'A local administrative decision becomes a national movement: the first mass '
          'agitation, and the reason for separate electorates four years later',
          'IMAGE', 3),
         (1909, 'Indian Councils Act 1909 (Morley-Minto)',
-         'Separate electorates for Muslims — a communal answer to a nationalist problem',
+         'Separate electorates for Muslims, a communal answer to a nationalist problem',
          'DIAGRAM', 4),
         (1919, 'Government of India Act 1919',
          'Dyarchy in the provinces; bicameral centre; the first direct election',
@@ -85,14 +85,14 @@ CURATED = {
          'No Indian member; boycott; the first Indian draft constitution answers it',
          'DIAGRAM', 4),
         (1932, 'Communal Award and the Poona Pact',
-         'Separate electorates for Depressed Classes replaced by reserved seats — '
+         'Separate electorates for Depressed Classes replaced by reserved seats: '
          'the origin of the reserved-constituency device',
          'IMAGE', 4),
         (1935, 'Government of India Act 1935',
          'Provincial autonomy; three lists; a federation that never came into being',
          'DIAGRAM', 4),
         (1947, 'Indian Independence Act 1947',
-         'Dominion status, partition, and the lapse of paramountcy — the slate the '
+         'Dominion status, partition, and the lapse of paramountcy, the slate the '
          'Constituent Assembly inherited',
          'DIAGRAM', 4),
     ],
@@ -107,7 +107,7 @@ CURATED = {
          'DIAGRAM', 2),
         (1952, '*Anwar Ali Sarkar*',
          'Classification must rest on an intelligible differentia with a rational '
-         'nexus — the two-gate test is named',
+         'nexus, and the two-gate test is named',
          'DIAGRAM', 1),
         (1974, '*E.P. Royappa*',
          'Arbitrariness becomes a ground of its own, independent of classification',
@@ -132,7 +132,7 @@ CURATED = {
          'State restriction',
          'DIAGRAM', 3),
         (2019, '103rd Amendment and Article 15(6)',
-         'Ten per cent for economically weaker sections — a class defined by means, '
+         'Ten per cent for economically weaker sections: a class defined by means, '
          'not by caste',
          'DIAGRAM', 2),
         (2021, '*Maratha* reservation and the 105th Amendment',
@@ -143,7 +143,7 @@ CURATED = {
          'EWS reservation upheld; the 50 per cent ceiling is held not to be inflexible',
          'DIAGRAM', 2),
         (2024, '*Davinder Singh*',
-         'Sub-classification within the Scheduled Castes is permitted — the benefit '
+         'Sub-classification within the Scheduled Castes is permitted, but the benefit '
          'must reach the sub-group that never got it',
          'DIAGRAM', 2),
         (2025, '*Tanvi Behl*',
@@ -167,7 +167,7 @@ SCENES = {
         ('01-I3', 'Jallianwala Bagh, 1919',
          'A walled open ground in Amritsar seen from above, a dense crowd seated and '
          'standing, narrow entry lanes, one figure at the wall, dust, harsh afternoon '
-         'light, restrained — no bodies, no blood, no text', 4),
+         'light, restrained, no bodies, no blood, no text', 4),
         ('01-I4', 'Round Table, 1931',
          'A long table in a London room, three rows of Indian delegates in achkan and '
          'turban beside British ministers in dark suits, tall windows, papers and '
@@ -313,7 +313,7 @@ SCENES = {
         ('08b-I2', 'The queue',
          'A plain government office verandah in a small Indian town: a queue of men and '
          'women of different ages and dress waiting at a counter, a clerk at a ledger, '
-         'a ceiling fan, muted light — ordinary, not pitiful, no text', 3),
+         'a ceiling fan, muted light, ordinary, not pitiful, no text', 3),
         ('08b-I3', 'The courtroom',
          'The interior of the Supreme Court of India: a high bench of five judges in '
          'robes seen from the well of the court, advocates in black gowns at two '

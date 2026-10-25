@@ -1,0 +1,1369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 01 · the coverage plan</title>
+<style>
+  :root{
+    --ink:#23211e; --mute:#6f675c; --rule:#d8cfbe; --paper:#fdfcf8; --band:#f4efe3;
+    --indigo:#33475b; --green:#3e5a4c; --crimson:#74383c; --amber:#96603f; --gold:#8b7434;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#efece4;color:var(--ink);
+       font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+       font-size:15px;line-height:1.5}
+  .sheet{max-width:1180px;margin:0 auto;background:var(--paper);
+         box-shadow:0 2px 18px rgba(35,33,30,.13);padding:34px 40px 60px}
+  h1{font-family:Georgia,"DejaVu Serif",serif;font-size:30px;margin:0 0 4px;letter-spacing:-.2px}
+  h2{font-family:Georgia,"DejaVu Serif",serif;font-size:21px;margin:44px 0 6px;
+     padding-bottom:7px;border-bottom:2px solid var(--ink)}
+  h3{font-family:Georgia,"DejaVu Serif",serif;font-size:16px;margin:26px 0 6px}
+  h4{font-size:12px;letter-spacing:.9px;text-transform:uppercase;color:var(--mute);margin:18px 0 6px}
+  p{margin:8px 0}
+  .lede{color:var(--mute);font-size:15px;max-width:78ch}
+  .small{font-size:12.5px;color:var(--mute)}
+  .tag{display:inline-block;font-size:10.5px;letter-spacing:.8px;text-transform:uppercase;
+       padding:2px 7px;border:1px solid var(--rule);border-radius:2px;color:var(--mute);background:#fff}
+  .tag.a{color:var(--amber);border-color:#dccbb8}
+  .tag.b{color:var(--indigo);border-color:#c3ccd6}
+  .tag.c{color:var(--green);border-color:#bccdc2}
+  .tag.d{color:var(--crimson);border-color:#dcc0c2}
+  table{border-collapse:collapse;width:100%;margin:10px 0 6px;font-size:12.6px}
+  th,td{border:1px solid var(--rule);padding:6px 8px;vertical-align:top;text-align:left}
+  th{background:var(--band);font-size:10.6px;letter-spacing:.7px;text-transform:uppercase;color:var(--mute);font-weight:600}
+  tbody tr:nth-child(even){background:#faf8f2}
+  .num{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .card{border:1px solid var(--rule);background:#fff;padding:0;margin:14px 0}
+  .card > .head{background:var(--band);border-bottom:1px solid var(--rule);padding:9px 14px;
+                display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+  .card > .head b{font-family:Georgia,serif;font-size:15.5px}
+  .card > .body{padding:14px}
+  .grid2{display:grid;grid-template-columns:1.65fr 1fr;gap:16px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  @media(max-width:900px){.grid2,.grid3,.grid4{grid-template-columns:1fr}}
+  .rail{border-left:3px solid var(--rule);padding-left:12px}
+  .imgcell{width:132px}
+  .imgcell img{width:100%;display:block;border:1px solid var(--rule);filter:saturate(.92)}
+  .imgcell figcaption{font-size:10.4px;color:var(--mute);margin-top:4px;line-height:1.35}
+  .beat{border:1px solid var(--rule);background:#fff;padding:8px 10px}
+  .beat b{display:block;font-size:10.5px;letter-spacing:.8px;text-transform:uppercase;color:var(--mute)}
+  .beat.trig{border-top:3px solid var(--crimson)}
+  .beat.mech{border-top:3px solid var(--indigo)}
+  .beat.out{border-top:3px solid var(--green)}
+  .beat.trap{border-top:3px solid var(--gold)}
+  .kpi{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:16px 0 0}
+  .kpi div{border:1px solid var(--rule);background:#fff;padding:10px 12px}
+  .kpi b{display:block;font-family:Georgia,serif;font-size:22px;line-height:1.1}
+  .kpi span{font-size:11px;color:var(--mute);letter-spacing:.4px;text-transform:uppercase}
+  ul{margin:6px 0 6px 18px;padding:0}
+  li{margin:3px 0}
+  ol{margin:6px 0 6px 20px;padding:0}
+  .outline{font-size:13px}
+  .outline > li{margin:5px 0}
+  .outline ul li{margin:2px 0;color:#454139}
+  .note{border-left:3px solid var(--amber);background:#f8f3e9;padding:9px 12px;margin:12px 0;font-size:13px}
+  .ok{border-left:3px solid var(--green);background:#eef3ee;padding:9px 12px;margin:12px 0;font-size:13px}
+  .warn{border-left:3px solid var(--crimson);background:#f7ecec;padding:9px 12px;margin:12px 0;font-size:13px}
+  svg{display:block;width:100%;height:auto;border:1px solid var(--rule);background:#fff;margin:10px 0}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--mute);margin:8px 0 0}
+  .legend i{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:1px;vertical-align:-1px}
+  code{background:#f1ece0;padding:1px 4px;font-size:12px;border-radius:2px}
+  .foot{margin-top:40px;border-top:1px solid var(--rule);padding-top:10px;font-size:11.5px;color:var(--mute)}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<h1>Chapter 01 · the coverage plan</h1>
+<p class="lede">One page per act, one standing panel for Madhya Pradesh, one summary space for every battle and
+every shock, and a fixed shape for the tables and pictures that carry them. This is the contract the implementor
+builds to, and the auditor scores against. Dates, names and numbers below are the ones the plan commits to; the
+implementor verifies each against the source before it is printed.</p>
+
+<div class="kpi">
+  <div><b>15</b><span>statutes, 1773 to 1947</span></div>
+  <div><b>2</b><span>charter stations, 1600 and 1717</span></div>
+  <div><b>9</b><span>battles and shocks</span></div>
+  <div><b>12</b><span>MP events, dated</span></div>
+  <div><b>24</b><span>plates plus 24 sketches</span></div>
+</div>
+
+<h2>1 · The spine of the chapter</h2>
+<p>Nineteen stations in one line, each station a page. Six bridges carry the argument between them. A reader who
+can draw the spine from memory has the chapter.</p>
+
+<svg viewBox="0 0 1080 300" role="img" aria-label="Timeline of nineteen stations from the charter of 1600 to the Constitution of 1950, with six bridges between them">
+  <rect width="1080" height="300" fill="#fff"/>
+  <line x1="40" y1="150" x2="1040" y2="150" stroke="#c9bfab" stroke-width="2"/>
+  <!-- stations -->
+  <g font-family="DejaVu Sans,Verdana,sans-serif" font-size="10.6" fill="#23211e">
+    <!-- top row stations -->
+    <g>
+      <line x1="70" y1="150" x2="70" y2="118" stroke="#23211e"/><circle cx="70" cy="150" r="4" fill="#96603f"/>
+      <text x="70" y="110" text-anchor="middle" font-weight="600">1600</text>
+      <text x="70" y="98" text-anchor="middle" fill="#6f675c">charter</text>
+      <line x1="120" y1="150" x2="120" y2="118" stroke="#23211e"/><circle cx="120" cy="150" r="4" fill="#96603f"/>
+      <text x="120" y="110" text-anchor="middle" font-weight="600">1717</text>
+      <text x="120" y="98" text-anchor="middle" fill="#6f675c">farman</text>
+      <line x1="175" y1="150" x2="175" y2="118" stroke="#23211e"/><circle cx="175" cy="150" r="4" fill="#74383c"/>
+      <text x="175" y="110" text-anchor="middle" font-weight="600">1773</text>
+      <text x="175" y="98" text-anchor="middle" fill="#6f675c">Regulating</text>
+      <line x1="235" y1="150" x2="235" y2="118" stroke="#23211e"/><circle cx="235" cy="150" r="4" fill="#74383c"/>
+      <text x="235" y="110" text-anchor="middle" font-weight="600">1781</text>
+      <text x="235" y="98" text-anchor="middle" fill="#6f675c">Settlement</text>
+      <line x1="295" y1="150" x2="295" y2="118" stroke="#23211e"/><circle cx="295" cy="150" r="4" fill="#74383c"/>
+      <text x="295" y="110" text-anchor="middle" font-weight="600">1784</text>
+      <text x="295" y="98" text-anchor="middle" fill="#6f675c">Pitt</text>
+      <line x1="355" y1="150" x2="355" y2="118" stroke="#23211e"/><circle cx="355" cy="150" r="4" fill="#74383c"/>
+      <text x="355" y="110" text-anchor="middle" font-weight="600">1786</text>
+      <text x="355" y="98" text-anchor="middle" fill="#6f675c">Cornwallis</text>
+      <line x1="415" y1="150" x2="415" y2="118" stroke="#23211e"/><circle cx="415" cy="150" r="4" fill="#74383c"/>
+      <text x="415" y="110" text-anchor="middle" font-weight="600">1793</text>
+      <text x="415" y="98" text-anchor="middle" fill="#6f675c">charter</text>
+      <line x1="475" y1="150" x2="475" y2="118" stroke="#23211e"/><circle cx="475" cy="150" r="4" fill="#74383c"/>
+      <text x="475" y="110" text-anchor="middle" font-weight="600">1813</text>
+      <text x="475" y="98" text-anchor="middle" fill="#6f675c">charter</text>
+    </g>
+    <!-- bottom row stations -->
+    <g>
+      <line x1="535" y1="150" x2="535" y2="182" stroke="#23211e"/><circle cx="535" cy="150" r="4" fill="#74383c"/>
+      <text x="535" y="196" text-anchor="middle" font-weight="600">1833</text>
+      <text x="535" y="210" text-anchor="middle" fill="#6f675c">one law-maker</text>
+      <line x1="595" y1="150" x2="595" y2="182" stroke="#23211e"/><circle cx="595" cy="150" r="4" fill="#74383c"/>
+      <text x="595" y="196" text-anchor="middle" font-weight="600">1853</text>
+      <text x="595" y="210" text-anchor="middle" fill="#6f675c">competition</text>
+      <line x1="655" y1="150" x2="655" y2="182" stroke="#23211e"/><circle cx="655" cy="150" r="4" fill="#33475b"/>
+      <text x="655" y="196" text-anchor="middle" font-weight="600">1858</text>
+      <text x="655" y="210" text-anchor="middle" fill="#6f675c">Crown</text>
+      <line x1="715" y1="150" x2="715" y2="182" stroke="#23211e"/><circle cx="715" cy="150" r="4" fill="#33475b"/>
+      <text x="715" y="196" text-anchor="middle" font-weight="600">1861</text>
+      <text x="715" y="210" text-anchor="middle" fill="#6f675c">councils</text>
+      <line x1="775" y1="150" x2="775" y2="182" stroke="#23211e"/><circle cx="775" cy="150" r="4" fill="#33475b"/>
+      <text x="775" y="196" text-anchor="middle" font-weight="600">1892</text>
+      <text x="775" y="210" text-anchor="middle" fill="#6f675c">indirect</text>
+      <line x1="835" y1="150" x2="835" y2="182" stroke="#23211e"/><circle cx="835" cy="150" r="4" fill="#33475b"/>
+      <text x="835" y="196" text-anchor="middle" font-weight="600">1909</text>
+      <text x="835" y="210" text-anchor="middle" fill="#6f675c">electorates</text>
+      <line x1="895" y1="150" x2="895" y2="182" stroke="#23211e"/><circle cx="895" cy="150" r="4" fill="#33475b"/>
+      <text x="895" y="196" text-anchor="middle" font-weight="600">1919</text>
+      <text x="895" y="210" text-anchor="middle" fill="#6f675c">dyarchy</text>
+      <line x1="955" y1="150" x2="955" y2="182" stroke="#23211e"/><circle cx="955" cy="150" r="4" fill="#33475b"/>
+      <text x="955" y="196" text-anchor="middle" font-weight="600">1935</text>
+      <text x="955" y="210" text-anchor="middle" fill="#6f675c">the lists</text>
+      <line x1="1015" y1="150" x2="1015" y2="182" stroke="#23211e"/><circle cx="1015" cy="150" r="4" fill="#3e5a4c"/>
+      <text x="1015" y="196" text-anchor="middle" font-weight="600">1947</text>
+      <text x="1015" y="210" text-anchor="middle" fill="#6f675c">two dominions</text>
+    </g>
+    <!-- the bridges -->
+    <g fill="#6f675c" font-size="9.6">
+      <text x="147" y="140" text-anchor="middle">1765</text>
+      <text x="147" y="167" text-anchor="middle">diwani</text>
+      <text x="265" y="140" text-anchor="middle">1779</text>
+      <text x="265" y="167" text-anchor="middle">Cossijurah</text>
+      <text x="385" y="140" text-anchor="middle">1783</text>
+      <text x="385" y="167" text-anchor="middle">Fox bill</text>
+      <text x="505" y="140" text-anchor="middle">1830</text>
+      <text x="505" y="167" text-anchor="middle">Reform Act</text>
+      <text x="625" y="140" text-anchor="middle">1857</text>
+      <text x="625" y="167" text-anchor="middle">the revolt</text>
+      <text x="985" y="140" text-anchor="middle">1950</text>
+      <text x="985" y="167" text-anchor="middle">the Republic</text>
+    </g>
+    <text x="40" y="252" fill="#6f675c" font-size="10.5">Each station is one page of four bands: the four questions, the dossier table, the picture, and the MP slot.</text>
+    <text x="40" y="270" fill="#6f675c" font-size="10.5">Six bridges carry the argument, and each bridge owns one plate.</text>
+  </g>
+</svg>
+
+<div class="legend">
+  <span><i style="background:#96603f"></i>charter age, 1600 to 1765</span>
+  <span><i style="background:#74383c"></i>Company statutes, 1773 to 1853</span>
+  <span><i style="background:#33475b"></i>Crown statutes, 1858 to 1935</span>
+  <span><i style="background:#3e5a4c"></i>transfer and Republic, 1947 to 1950</span>
+</div>
+
+<h2>2 · What every station carries</h2>
+<p>Every act, battle, movement and MP event is built to one shape, so a reader learns the pattern once and can
+then find any particular in the same place on the page. Four bands, top to bottom.</p>
+
+<div class="grid4">
+  <div class="beat trig"><b>Band 1 · the four questions</b>
+    <p style="font-size:12.5px;margin:6px 0 0"><b>Trigger</b> the crisis.<br><b>Mechanism</b> the clause.<br>
+    <b>Outcome</b> what changed.<br><b>Exam trap</b> what is tested.</p></div>
+  <div class="beat mech"><b>Band 2 · the dossier table</b>
+    <p style="font-size:12.5px;margin:6px 0 0">Nine fields fixed by the plan: year and act, sitting and date,
+    battle or movement, key character with role, what happened, immediate impact, 1950 consequence, MP slot,
+    exam line.</p></div>
+  <div class="beat out"><b>Band 3 · the picture</b>
+    <p style="font-size:12.5px;margin:6px 0 0">One scene inside the table, one plate beside it. The scene shows
+    the room, the plate shows the machine.</p></div>
+  <div class="beat trap"><b>Band 4 · the drill</b>
+    <p style="font-size:12.5px;margin:6px 0 0">Two recall lines and one sketch, drawable in forty five seconds,
+    with the marks it earns.</p></div>
+</div>
+
+<h2>3 · One act recreated properly: the Regulating Act of 1773</h2>
+<p>This is the shape for all fifteen statutes. The plate below is the one the editor asked for: six pillars, and in
+each pillar the value that stood in 1772 struck through, the value the Act put in its place, whether the pillar was
+added to, tightened, relaxed, left alone or closed, and the year in which that pillar moves next.</p>
+
+<h3>3.1 The chain that produced the Act</h3>
+<svg viewBox="0 0 1000 168" role="img" aria-label="Causal chain from the charter of 1600 to the Supreme Court of 1774: charter, farman, Plassey, Buxar, diwani, famine, loan, the Act, the court">
+  <rect width="1000" height="168" fill="#fff"/>
+  <defs><marker id="ca" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6f675c"/></marker></defs>
+  <g font-family="DejaVu Sans,Verdana,sans-serif" font-size="10">
+    <g fill="#f3e9e1" stroke="#c2a289">
+      <rect x="12" y="30" width="96" height="46"/><rect x="120" y="30" width="96" height="46"/>
+      <rect x="228" y="30" width="96" height="46"/><rect x="336" y="30" width="96" height="46"/>
+      <rect x="444" y="30" width="96" height="46"/><rect x="552" y="30" width="96" height="46"/>
+      <rect x="660" y="30" width="96" height="46"/>
+    </g>
+    <g fill="#eceef1" stroke="#8d9aa6"><rect x="768" y="30" width="96" height="46"/><rect x="876" y="30" width="112" height="46"/></g>
+    <g fill="#23211e" text-anchor="middle">
+      <text x="60" y="50">1600</text><text x="60" y="65" fill="#6f675c">charter</text>
+      <text x="168" y="50">1717</text><text x="168" y="65" fill="#6f675c">farman</text>
+      <text x="276" y="50">1757</text><text x="276" y="65" fill="#6f675c">Plassey</text>
+      <text x="384" y="50">1764</text><text x="384" y="65" fill="#6f675c">Buxar</text>
+      <text x="492" y="50">1765</text><text x="492" y="65" fill="#6f675c">diwani</text>
+      <text x="600" y="50">1770</text><text x="600" y="65" fill="#6f675c">famine</text>
+      <text x="708" y="50">1772</text><text x="708" y="65" fill="#6f675c">the loan</text>
+      <text x="816" y="50">1773</text><text x="816" y="65" fill="#6f675c">the Act</text>
+      <text x="932" y="50">1774</text><text x="932" y="65" fill="#6f675c">the court</text>
+    </g>
+    <g stroke="#6f675c" stroke-width="1.2" marker-end="url(#ca)">
+      <line x1="110" y1="53" x2="118" y2="53"/><line x1="218" y1="53" x2="226" y2="53"/>
+      <line x1="326" y1="53" x2="334" y2="53"/><line x1="434" y1="53" x2="442" y2="53"/>
+      <line x1="542" y1="53" x2="550" y2="53"/><line x1="650" y1="53" x2="658" y2="53"/>
+      <line x1="758" y1="53" x2="766" y2="53"/><line x1="866" y1="53" x2="874" y2="53"/>
+    </g>
+    <text x="12" y="106" fill="#6f675c">Each arrow is a cause. The famine is the hinge: a revenue demand fixed before the harvest, and a treasury that had borrowed against it.</text>
+    <text x="12" y="124" fill="#6f675c">The Act answers the creditor, not the dead. That is why the five numbers below matter more than the speeches.</text>
+    <g font-size="9.6" fill="#6f675c">
+      <text x="12" y="150">Under the arrow of the Act: 1.4 million pounds lent at 4 per cent, dividend capped at 6 per cent, council of four, thirteen clauses on trade,</text>
+      <text x="12" y="163">one Supreme Court of four judges, and one clause about tea that reaches Boston in December 1773.</text>
+    </g>
+  </g>
+</svg>
+
+<h3>3.2 The six pillars, and the number that moved</h3>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 1046" font-family="DejaVu Sans,Verdana,sans-serif" role="img" aria-label="The Regulating Act 1773 pillar by pillar: the value in 1772 struck through, the proposal made in the bill or the debate, the value the Act accepted, the status of the pillar, the proposal that was refused, and the year the pillar moves next">
+<rect width="980" height="1046" fill="#fdfcf8"/>
+<text x="24" y="34" font-family="Georgia,DejaVu Serif,Palatino,serif" font-size="16" fill="#23211e" font-weight="600">The Regulating Act, 1773 · what stood, what was proposed, what was accepted</text>
+<text x="24" y="55" font-family="DejaVu Sans,Verdana,sans-serif" font-size="9.8" fill="#6f675c">Each row: the value in 1772 struck through, the proposal in the bill, and the value the Act accepted.</text>
+<text x="24" y="69" font-family="DejaVu Sans,Verdana,sans-serif" font-size="9.8" fill="#6f675c">The line beneath each row is the proposal that was refused, which shows what the Act would not do.</text>
+<text x="24" y="84" font-family="DejaVu Sans,Verdana,sans-serif" font-size="9.8" fill="#6f675c">Royal assent 10 June 1773. The Supreme Court opens on 26 March 1774.</text>
+<rect x="620" y="44" width="9" height="9" fill="#3e5a4c"/>
+<text x="633" y="52" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.3" fill="#6f675c" font-weight="600">ADDED</text>
+<rect x="792" y="44" width="9" height="9" fill="#33475b"/>
+<text x="805" y="52" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.3" fill="#6f675c" font-weight="600">TIGHTENED</text>
+<rect x="620" y="59" width="9" height="9" fill="#8b7434"/>
+<text x="633" y="67" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.3" fill="#6f675c" font-weight="600">IN FAVOUR OF INDIA</text>
+<rect x="792" y="59" width="9" height="9" fill="#8a8272"/>
+<text x="805" y="67" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.3" fill="#6f675c" font-weight="600">UNTOUCHED</text>
+<rect x="620" y="74" width="9" height="9" fill="#74383c"/>
+<text x="633" y="82" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.3" fill="#6f675c" font-weight="600">CLOSED OR REFUSED</text>
+<line x1="24" y1="100" x2="956" y2="100" stroke="#d8cfbe" stroke-width="1"/>
+<text x="24" y="115" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.1" fill="#6f675c" font-weight="600" letter-spacing="0.6">THE PILLAR</text>
+<text x="176" y="115" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.1" fill="#6f675c" font-weight="600" letter-spacing="0.6">1772 · WHAT STOOD</text>
+<text x="410" y="115" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.1" fill="#6f675c" font-weight="600" letter-spacing="0.6">PROPOSED IN THE BILL OR ON THE FLOOR</text>
+<text x="672" y="115" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.1" fill="#6f675c" font-weight="600" letter-spacing="0.6">1773 · WHAT THE ACT ACCEPTED</text>
+<text x="864" y="115" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.1" fill="#6f675c" font-weight="600" letter-spacing="0.6">MOVES NEXT</text>
+<line x1="24" y1="122" x2="956" y2="122" stroke="#d8cfbe" stroke-width="1"/>
+<line x1="24" y1="258" x2="956" y2="258" stroke="#d8cfbe" stroke-width="0.8"/>
+<text x="24" y="149" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.5" fill="#96603f" font-weight="600" letter-spacing="0.6">P1</text>
+<text x="24" y="163" font-family="DejaVu Sans,Verdana,sans-serif" font-size="10.6" fill="#23211e" font-weight="600">Trade and commerce</text>
+<text x="24" y="176.4" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.5" fill="#6f675c">the monopoly</text>
+<text x="176" y="148" font-family="DejaVu Sans,Verdana,sans-serif" font-size="9" fill="#4a463e">Monopoly of eastern trade by charter.</text>
+<text x="176" y="159.6" font-family="DejaVu Sans,Verdana,sans-serif" font-size="9" fill="#4a463e">Private trade by Company servants</text>
+<text x="176" y="171.2" font-family="DejaVu Sans,Verdana,sans-serif" font-size="9" fill="#4a463e">tolerated, and the source of fortunes.</text>
+<rect x="176" y="198" width="130.8" height="14.4" rx="2" fill="#f1e5e5" stroke="#74383c" stroke-width="0.9"/><text x="183.5" y="208.6" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.6" fill="#74383c" font-weight="600">private trade: allowed</text><line x1="182" y1="205.4" x2="299.79" y2="205.4" stroke="#74383c" stroke-width="1.4"/>
+<text x="410" y="148" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.9" fill="#3d3a33" font-style="italic">The servants asked that private trade continue. A</text>
+<text x="410" y="159.6" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.9" fill="#3d3a33" font-style="italic">minority in the House asked for the monopoly</text>
+<text x="410" y="171.2" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.9" fill="#3d3a33" font-style="italic">itself to be abolished.</text>
+<text x="672" y="148" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.5" fill="#23211e">Servants barred from private trade,</text>
+<text x="672" y="159.6" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.5" fill="#23211e">from gifts, and from agency. The</text>
+<text x="672" y="171.2" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.5" fill="#23211e">monopoly and the China trade kept.</text>
+<rect x="672" y="198" width="125.5" height="14.4" rx="2" fill="#eceef1" stroke="#33475b" stroke-width="0.9"/><text x="679.5" y="208.6" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.6" fill="#33475b" font-weight="600">private trade: banned</text>
+<text x="864" y="148" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.3" fill="#6f675c">1813 tea and China</text>
+<text x="864" y="159" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.3" fill="#6f675c">only</text>
+<text x="864" y="170" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.3" fill="#6f675c">1833 trade ends</text>
+<line x1="176" y1="220" x2="956" y2="220" stroke="#e6dfd0" stroke-width="0.8"/>
+<text x="176" y="233" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.8" fill="#74383c">Refused: ending the monopoly. That waits for 1813 and 1833.</text>
+<text x="176" y="248" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.4" fill="#33475b" font-weight="600" letter-spacing="0.5">STATUS · TIGHTENED</text>
+<text x="410" y="248" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.2" fill="#6f675c">MP slot: none. This Act did nothing to the Central Provinces, so the slot is left out, not left blank.</text>
+<rect x="24" y="258" width="932" height="128" fill="#faf8f2"/>
+<line x1="24" y1="386" x2="956" y2="386" stroke="#d8cfbe" stroke-width="0.8"/>
+<text x="24" y="277" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.5" fill="#96603f" font-weight="600" letter-spacing="0.6">P2</text>
+<text x="24" y="291" font-family="DejaVu Sans,Verdana,sans-serif" font-size="10.6" fill="#23211e" font-weight="600">Home government</text>
+<text x="24" y="304.4" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.5" fill="#6f675c">who in London directs</text>
+<text x="176" y="276" font-family="DejaVu Sans,Verdana,sans-serif" font-size="9" fill="#4a463e">Parliament licensed the charter and could</text>
+<text x="176" y="287.6" font-family="DejaVu Sans,Verdana,sans-serif" font-size="9" fill="#4a463e">refuse renewal. It did not direct the</text>
+<text x="176" y="299.2" font-family="DejaVu Sans,Verdana,sans-serif" font-size="9" fill="#4a463e">Company.</text>
+<rect x="176" y="326" width="157.1" height="14.4" rx="2" fill="#f1e5e5" stroke="#74383c" stroke-width="0.9"/><text x="183.5" y="336.6" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.6" fill="#74383c" font-weight="600">reports to Parliament: none</text><line x1="182" y1="333.4" x2="326.106" y2="333.4" stroke="#74383c" stroke-width="1.4"/>
+<text x="410" y="276" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.9" fill="#3d3a33" font-style="italic">North proposed that the Crown appoint the</text>
+<text x="410" y="287.6" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.9" fill="#3d3a33" font-style="italic">Governor-General, and that the Company surrender</text>
+<text x="410" y="299.2" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.9" fill="#3d3a33" font-style="italic">its correspondence.</text>
+<text x="672" y="276" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.5" fill="#23211e">Directors report revenue, civil and</text>
+<text x="672" y="287.6" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.5" fill="#23211e">military affairs to the Treasury and</text>
+<text x="672" y="299.2" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.5" fill="#23211e">to the Secretary of State, annually.</text>
+<rect x="672" y="326" width="93.9" height="14.4" rx="2" fill="#e9eee9" stroke="#3e5a4c" stroke-width="0.9"/><text x="679.5" y="336.6" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.6" fill="#3e5a4c" font-weight="600">reports: annual</text>
+<text x="864" y="276" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.3" fill="#6f675c">1784 Board of</text>
+<text x="864" y="287" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.3" fill="#6f675c">Control</text>
+<text x="864" y="298" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.3" fill="#6f675c">1858 Secretary of</text>
+<text x="864" y="309" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.3" fill="#6f675c">State</text>
+<line x1="176" y1="348" x2="956" y2="348" stroke="#e6dfd0" stroke-width="0.8"/>
+<text x="176" y="361" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.8" fill="#74383c">Refused: a Crown veto on treaties and on war, which comes in 1784 and 1858.</text>
+<text x="176" y="376" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.4" fill="#3e5a4c" font-weight="600" letter-spacing="0.5">STATUS · ADDED</text>
+<text x="410" y="376" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.2" fill="#6f675c"></text>
+<line x1="24" y1="514" x2="956" y2="514" stroke="#d8cfbe" stroke-width="0.8"/>
+<text x="24" y="405" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.5" fill="#96603f" font-weight="600" letter-spacing="0.6">P3</text>
+<text x="24" y="419" font-family="DejaVu Sans,Verdana,sans-serif" font-size="10.6" fill="#23211e" font-weight="600">Executive council</text>
+<text x="24" y="432.4" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.5" fill="#6f675c">the arithmetic of the room</text>
+<text x="176" y="404" font-family="DejaVu Sans,Verdana,sans-serif" font-size="9" fill="#4a463e">A Governor at Fort William, and three</text>
+<text x="176" y="415.6" font-family="DejaVu Sans,Verdana,sans-serif" font-size="9" fill="#4a463e">presidencies answering to London rather</text>
+<text x="176" y="427.2" font-family="DejaVu Sans,Verdana,sans-serif" font-size="9" fill="#4a463e">than to each other.</text>
+<rect x="176" y="454" width="99.2" height="14.4" rx="2" fill="#f1e5e5" stroke="#74383c" stroke-width="0.9"/><text x="183.5" y="464.6" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.6" fill="#74383c" font-weight="600">council seats: 0</text><line x1="182" y1="461.4" x2="268.211" y2="461.4" stroke="#74383c" stroke-width="1.4"/>
+<text x="410" y="404" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.9" fill="#3d3a33" font-style="italic">Hastings asked for sole authority. The House</text>
+<text x="410" y="415.6" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.9" fill="#3d3a33" font-style="italic">proposed a council to bound him, with the members</text>
+<text x="410" y="427.2" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.9" fill="#3d3a33" font-style="italic">named in the Act.</text>
+<text x="672" y="404" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.5" fill="#23211e">Governor-General with four</text>
+<text x="672" y="415.6" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.5" fill="#23211e">councillors, deciding by majority. He</text>
+<text x="672" y="427.2" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.5" fill="#23211e">holds a casting vote in a tie, not a</text>
+<text x="672" y="438.8" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.5" fill="#23211e">veto.</text>
+<rect x="672" y="454" width="120.3" height="14.4" rx="2" fill="#e9eee9" stroke="#3e5a4c" stroke-width="0.9"/><text x="679.5" y="464.6" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.6" fill="#3e5a4c" font-weight="600">council seats: 4 + 1</text>
+<text x="864" y="404" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.3" fill="#6f675c">1786 the override</text>
+<text x="864" y="415" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.3" fill="#6f675c">1833 the Law Member</text>
+<line x1="176" y1="476" x2="956" y2="476" stroke="#e6dfd0" stroke-width="0.8"/>
+<text x="176" y="489" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.8" fill="#74383c">Refused: the sole authority Hastings asked for, and any veto over the majority.</text>
+<text x="176" y="504" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.4" fill="#3e5a4c" font-weight="600" letter-spacing="0.5">STATUS · ADDED</text>
+<text x="410" y="504" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.2" fill="#6f675c"></text>
+<rect x="24" y="514" width="932" height="128" fill="#faf8f2"/>
+<line x1="24" y1="642" x2="956" y2="642" stroke="#d8cfbe" stroke-width="0.8"/>
+<text x="24" y="533" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.5" fill="#96603f" font-weight="600" letter-spacing="0.6">P4</text>
+<text x="24" y="547" font-family="DejaVu Sans,Verdana,sans-serif" font-size="10.6" fill="#23211e" font-weight="600">Legislature and</text>
+<text x="24" y="559.4" font-family="DejaVu Sans,Verdana,sans-serif" font-size="10.6" fill="#23211e" font-weight="600">franchise</text>
+<text x="24" y="572.8" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.5" fill="#6f675c">the room and the vote</text>
+<text x="176" y="532" font-family="DejaVu Sans,Verdana,sans-serif" font-size="9" fill="#4a463e">Three presidencies legislate for</text>
+<text x="176" y="543.6" font-family="DejaVu Sans,Verdana,sans-serif" font-size="9" fill="#4a463e">themselves. No Indian sits in any chamber.</text>
+<text x="176" y="555.2" font-family="DejaVu Sans,Verdana,sans-serif" font-size="9" fill="#4a463e">There is no electorate.</text>
+<rect x="176" y="582" width="99.2" height="14.4" rx="2" fill="#f4f1e9" stroke="#8a8272" stroke-width="0.9"/><text x="183.5" y="592.6" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.6" fill="#8a8272" font-weight="600">electorate: none</text>
+<text x="410" y="532" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.9" fill="#3d3a33" font-style="italic">A proposal to let Parliament legislate for India</text>
+<text x="410" y="543.6" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.9" fill="#3d3a33" font-style="italic">directly, without the Company, was put and</text>
+<text x="410" y="555.2" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.9" fill="#3d3a33" font-style="italic">dropped.</text>
+<text x="672" y="532" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.5" fill="#23211e">Bombay and Madras subordinated to</text>
+<text x="672" y="543.6" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.5" fill="#23211e">Bengal in war and treaty. The room and</text>
+<text x="672" y="555.2" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.5" fill="#23211e">the vote are untouched.</text>
+<rect x="672" y="582" width="99.2" height="14.4" rx="2" fill="#f4f1e9" stroke="#8a8272" stroke-width="0.9"/><text x="679.5" y="592.6" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.6" fill="#8a8272" font-weight="600">electorate: none</text>
+<text x="864" y="532" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.3" fill="#6f675c">1853 legislative</text>
+<text x="864" y="543" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.3" fill="#6f675c">council</text>
+<text x="864" y="554" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.3" fill="#6f675c">1861 nominated</text>
+<text x="864" y="565" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.3" fill="#6f675c">Indians</text>
+<line x1="176" y1="604" x2="956" y2="604" stroke="#e6dfd0" stroke-width="0.8"/>
+<text x="176" y="617" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.8" fill="#74383c">Refused: direct legislation by Parliament, which waits for 1833 and 1858.</text>
+<text x="176" y="632" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.4" fill="#8a8272" font-weight="600" letter-spacing="0.5">STATUS · UNTOUCHED</text>
+<text x="410" y="632" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.2" fill="#6f675c"></text>
+<line x1="24" y1="770" x2="956" y2="770" stroke="#d8cfbe" stroke-width="0.8"/>
+<text x="24" y="661" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.5" fill="#96603f" font-weight="600" letter-spacing="0.6">P5</text>
+<text x="24" y="675" font-family="DejaVu Sans,Verdana,sans-serif" font-size="10.6" fill="#23211e" font-weight="600">Revenue and audit</text>
+<text x="24" y="688.4" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.5" fill="#6f675c">the purse and who counts it</text>
+<text x="176" y="660" font-family="DejaVu Sans,Verdana,sans-serif" font-size="9" fill="#4a463e">Diwani revenue collected with no outside</text>
+<text x="176" y="671.6" font-family="DejaVu Sans,Verdana,sans-serif" font-size="9" fill="#4a463e">audit, against a dividend already paid out</text>
+<text x="176" y="683.2" font-family="DejaVu Sans,Verdana,sans-serif" font-size="9" fill="#4a463e">of it.</text>
+<rect x="176" y="710" width="109.7" height="14.4" rx="2" fill="#f1e5e5" stroke="#74383c" stroke-width="0.9"/><text x="183.5" y="720.6" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.6" fill="#74383c" font-weight="600">dividend cap: none</text><line x1="182" y1="717.4" x2="278.738" y2="717.4" stroke="#74383c" stroke-width="1.4"/>
+<text x="410" y="660" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.9" fill="#3d3a33" font-style="italic">The House proposed a loan on terms, a cap on the</text>
+<text x="410" y="671.6" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.9" fill="#3d3a33" font-style="italic">dividend, and a fixed annual payment to the</text>
+<text x="410" y="683.2" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.9" fill="#3d3a33" font-style="italic">Treasury.</text>
+<text x="672" y="660" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.5" fill="#23211e">Loan of 1.4 million pounds at 4 per</text>
+<text x="672" y="671.6" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.5" fill="#23211e">cent, dividend capped at 6 per cent,</text>
+<text x="672" y="683.2" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.5" fill="#23211e">and 400,000 pounds a year to the</text>
+<text x="672" y="694.8" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.5" fill="#23211e">Treasury.</text>
+<rect x="672" y="710" width="99.2" height="14.4" rx="2" fill="#eceef1" stroke="#33475b" stroke-width="0.9"/><text x="679.5" y="720.6" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.6" fill="#33475b" font-weight="600">dividend cap: 6%</text>
+<text x="864" y="660" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.3" fill="#6f675c">1793 Home Charges</text>
+<text x="864" y="671" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.3" fill="#6f675c">1858 audit</text>
+<line x1="176" y1="732" x2="956" y2="732" stroke="#e6dfd0" stroke-width="0.8"/>
+<text x="176" y="745" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.8" fill="#74383c">Refused: a parliamentary audit of the accounts, which arrives only in 1858.</text>
+<text x="176" y="760" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.4" fill="#33475b" font-weight="600" letter-spacing="0.5">STATUS · TIGHTENED</text>
+<text x="410" y="760" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.2" fill="#6f675c"></text>
+<rect x="24" y="770" width="932" height="128" fill="#faf8f2"/>
+<line x1="24" y1="898" x2="956" y2="898" stroke="#d8cfbe" stroke-width="0.8"/>
+<text x="24" y="789" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.5" fill="#96603f" font-weight="600" letter-spacing="0.6">P6</text>
+<text x="24" y="803" font-family="DejaVu Sans,Verdana,sans-serif" font-size="10.6" fill="#23211e" font-weight="600">Judicature</text>
+<text x="24" y="816.4" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.5" fill="#6f675c">the courts and the codes</text>
+<text x="176" y="788" font-family="DejaVu Sans,Verdana,sans-serif" font-size="9" fill="#4a463e">The Company's own courts only. No King's</text>
+<text x="176" y="799.6" font-family="DejaVu Sans,Verdana,sans-serif" font-size="9" fill="#4a463e">court sits in Bengal, and no lawyer drafts</text>
+<text x="176" y="811.2" font-family="DejaVu Sans,Verdana,sans-serif" font-size="9" fill="#4a463e">a code.</text>
+<rect x="176" y="838" width="93.9" height="14.4" rx="2" fill="#f1e5e5" stroke="#74383c" stroke-width="0.9"/><text x="183.5" y="848.6" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.6" fill="#74383c" font-weight="600">royal judges: 0</text><line x1="182" y1="845.4" x2="262.948" y2="845.4" stroke="#74383c" stroke-width="1.4"/>
+<text x="410" y="788" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.9" fill="#3d3a33" font-style="italic">A Supreme Court for Calcutta was proposed, with a</text>
+<text x="410" y="799.6" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.9" fill="#3d3a33" font-style="italic">jurisdiction over every inhabitant of the</text>
+<text x="410" y="811.2" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.9" fill="#3d3a33" font-style="italic">province.</text>
+<text x="672" y="788" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.5" fill="#23211e">One Chief Justice and three judges</text>
+<text x="672" y="799.6" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.5" fill="#23211e">from 1774, appeals to the Privy</text>
+<text x="672" y="811.2" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.5" fill="#23211e">Council above 1,000 pagodas.</text>
+<rect x="672" y="838" width="93.9" height="14.4" rx="2" fill="#e9eee9" stroke="#3e5a4c" stroke-width="0.9"/><text x="679.5" y="848.6" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.6" fill="#3e5a4c" font-weight="600">royal judges: 4</text>
+<text x="864" y="788" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.3" fill="#6f675c">1781 revenue exempt</text>
+<text x="864" y="799" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.3" fill="#6f675c">1861 High Courts</text>
+<text x="864" y="810" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.3" fill="#6f675c">1937 Federal Court</text>
+<line x1="176" y1="860" x2="956" y2="860" stroke="#e6dfd0" stroke-width="0.8"/>
+<text x="176" y="873" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.8" fill="#74383c">Refused: jurisdiction over revenue and over the zamindars, the question 1779 settles the other way.</text>
+<text x="176" y="888" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.4" fill="#3e5a4c" font-weight="600" letter-spacing="0.5">STATUS · ADDED</text>
+<text x="410" y="888" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.2" fill="#6f675c"></text>
+<rect x="24" y="904" width="932" height="44" fill="#f1e5e5" stroke="#74383c"/>
+<text x="36" y="921" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.6" fill="#74383c" font-weight="600" letter-spacing="0.7">TAKEN AWAY OUTRIGHT</text>
+<text x="36" y="936" font-family="DejaVu Sans,Verdana,sans-serif" font-size="9.2" fill="#23211e">The right of Bombay and Madras to make war or treaty on their own. That is the whole of the removal. The Company kept the diwani, the trade and the patronage.</text>
+<rect x="24" y="956" width="932" height="44" fill="#e9eee9" stroke="#3e5a4c"/>
+<text x="36" y="973" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.6" fill="#3e5a4c" font-weight="600" letter-spacing="0.7">ADDED, AND NOBODY IN THE DEBATE ASKED FOR IT</text>
+<text x="36" y="988" font-family="DejaVu Sans,Verdana,sans-serif" font-size="9.2" fill="#23211e">The tea clause: the Company may ship its tea to America free of the British duty, the clause that reaches Boston in December and returns as the Coercive Acts.</text>
+<line x1="24" y1="1024" x2="956" y2="1024" stroke="#d8cfbe" stroke-width="1"/>
+<text x="24" y="1038" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#6f675c">Sources: 13 Geo. III c. 63 as printed; the letters patent of 26 March 1774; M. Laxmikanth, Indian Polity, 8th edition, chapter 1. Every proposal line to be checked against the parliamentary record before it is printed.</text>
+</svg>
+<p class="small">Read one row across. A struck value in red is what the Act took away. A solid value is what it put
+in its place. The last column is the whole point of the plate: it tells the reader where the same pillar is touched
+again, so the fifteen boards become one argument instead of fifteen.</p>
+
+<h3>3.3 The dossier, in the nine fields</h3>
+<p>The plate carries the delta. The dossier carries the particulars that do not fit in a cell: the sitting, the
+named actor with his office, the clause, and the trap.</p>
+<div class="card">
+  <div class="head"><b>Station 3 · 1773 · The Regulating Act</b><span class="tag b">Company statute</span></div>
+  <div class="body">
+    <div class="grid2">
+      <div>
+        <table>
+          <tbody>
+            <tr><th style="width:27%">Year and Act</th><td>1773 · The Regulating Act, 13 Geo. III c. 63</td></tr>
+            <tr><th>Sitting</th><td>British Parliament, session of 1772 to 1773. Royal assent 10 June 1773. The Commons examined the Company's books in two sessions, 1772 and 1773.</td></tr>
+            <tr><th>Battle or movement</th><td>Buxar, 22 October 1764, and the famine of 1769 and 1770. The Company asked Parliament for a loan of 1.4 million pounds in 1772.</td></tr>
+            <tr><th>Key character, role</th><td><b>Lord North</b>, Prime Minister and First Lord of the Treasury, who moved the bill. <b>Warren Hastings</b>, Governor of Bengal from 1772, who became the first Governor-General. <b>Elijah Impey</b>, first Chief Justice of the Supreme Court at Calcutta, 1774.</td></tr>
+            <tr><th>What happened</th><td>Bengal was raised above Bombay and Madras. A Governor-General ruled with a council of four, by majority. The Crown named the four. A Supreme Court of one chief justice and three judges sat at Calcutta. The Court of Directors was made to report its revenue, civil and military affairs to the Treasury and to the Secretary of State.</td></tr>
+            <tr><th>Immediate impact</th><td>The Governor-General could be outvoted in his own council, and the council and the court each claimed to be sovereign. Both failures arrived within four years.</td></tr>
+            <tr><th>1950 consequence</th><td>The executive in council, Articles 74 and 79: a head of state who acts with a council, and a council that decides by majority.</td></tr>
+            <tr><th>MP slot</th><td>No British statute touched Nagpur or Jabalpur yet. The link is the Maratha province that will become the Central Provinces in 1861.</td></tr>
+            <tr><th>Exam line</th><td>1773 created a Governor-General, not a Governor-General of India, and it gave the Crown no power of appointment. Both come later, in 1833 and 1858.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="rail">
+        <figure class="imgcell" style="width:100%;margin:0">
+          <img src="../assets/img/01-p26-north-1773.webp" alt="Lord North moving the Regulating Bill in the House of Commons, 1773">
+          <figcaption><b>Fig 3</b> Lord North moves the Regulating Bill, 18 May 1773. Reconstruction: an illustration, not a photograph; details indicative.</figcaption>
+        </figure>
+        <div class="note" style="margin-top:12px"><b>The plate beside it</b><br>
+          Council arithmetic, 1773: five seats, the casting vote, the majority clause, and the court alongside,
+          in one authority chart. Twelve particulars minimum.</div>
+        <div class="ok"><b>The sketch in the margin</b><br>
+          One box labelled Governor-General in council, one box labelled Supreme Court, two arrows meeting head on,
+          a star marked no appeal clause. Forty five seconds.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<h3>3.4 What the chapter will carry beside this table</h3>
+<div class="grid3">
+  <div class="beat mech"><b>The plate P3</b><p style="font-size:12.5px;margin:6px 0 0">The six pillar delta above, drawn
+  with <code>platekit</code>: twenty eight particulars, no empty patch, every label measured.</p></div>
+  <div class="beat out"><b>The scene</b><p style="font-size:12.5px;margin:6px 0 0">Lord North moving the bill, 18 May 1773,
+  captioned as a reconstruction. One scene for this act, not three.</p></div>
+  <div class="beat trap"><b>The sketch S9</b><p style="font-size:12.5px;margin:6px 0 0">Cause, battle, act, article in
+  four boxes and three arrows. Forty five seconds, five marks.</p></div>
+</div>
+
+<h3>3.5 The status words, which do not change across the chapter</h3>
+<table>
+  <thead><tr><th style="width:14%">Status</th><th style="width:40%">What it means on the plate</th><th>Example from 1773</th></tr></thead>
+  <tbody>
+    <tr><td><b>ADDED</b></td><td>the pillar had no value, or did not exist, and now has one</td><td>royal judges 0 to 4</td></tr>
+    <tr><td><b>TIGHTENED</b></td><td>the value moved against the Company or against the executive</td><td>private trade allowed to banned</td></tr>
+    <tr><td><b>IN FAVOUR OF INDIA</b></td><td>the value moved towards the Indian side, which is a category the later acts need</td><td>1919, the first Indian ministers</td></tr>
+    <tr><td><b>UNTOUCHED</b></td><td>the act left the pillar exactly as it found it, and the omission is the finding</td><td>the electorate in 1773</td></tr>
+    <tr><td><b>CLOSED</b></td><td>the pillar ceased to exist as an instrument, which is what happens to the monopoly in 1833</td><td>trade ends, 1833</td></tr>
+  </tbody>
+</table>
+
+<h3>3.6 The same six pillars across the whole chapter</h3>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 528" font-family="DejaVu Sans,Verdana,sans-serif" role="img" aria-label="Six strips, one per pillar, marking every statute from 1773 to 1950 that moves that pillar">
+<rect width="980" height="528" fill="#fdfcf8"/>
+<text x="20" y="30" font-family="Georgia,DejaVu Serif,Palatino,serif" font-size="14" fill="#23211e" font-weight="600">The six pillars as six lines · every act that moves each one, 1773 to 1950</text>
+<text x="250" y="46" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.2" fill="#6f675c" text-anchor="middle">1773</text>
+<text x="355.254" y="46" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.2" fill="#6f675c" text-anchor="middle">1800</text>
+<text x="550.169" y="46" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.2" fill="#6f675c" text-anchor="middle">1850</text>
+<text x="745.085" y="46" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.2" fill="#6f675c" text-anchor="middle">1900</text>
+<text x="940" y="46" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.2" fill="#6f675c" text-anchor="middle">1950</text>
+<text x="20" y="74" font-family="DejaVu Sans,Verdana,sans-serif" font-size="10.2" fill="#23211e" font-weight="600">P1 · Trade and commerce</text>
+<text x="20" y="86" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.4" fill="#6f675c">the monopoly and the open door</text>
+<text x="20" y="96" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#33475b">Article 19(1)(g), and Article 301</text>
+<line x1="242" y1="76" x2="946" y2="76" stroke="#c6bca7" stroke-width="1.2"/>
+<circle cx="250.0" cy="76" r="3.7" fill="#33475b"/>
+<text x="250" y="70" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.6" fill="#33475b" font-weight="600" text-anchor="middle">73</text>
+<text x="246" y="90" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.9" fill="#6f675c">1773 · private trade</text>
+<line x1="250" y1="79" x2="250" y2="84" stroke="#cfc5b1" stroke-width="0.8"/>
+<circle cx="405.9" cy="76" r="3.7" fill="#8b7434"/>
+<text x="405.932" y="70" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.6" fill="#8b7434" font-weight="600" text-anchor="middle">13</text>
+<text x="401.932" y="90" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.9" fill="#6f675c">1813 · tea only</text>
+<line x1="405.932" y1="79" x2="405.932" y2="84" stroke="#cfc5b1" stroke-width="0.8"/>
+<circle cx="483.9" cy="76" r="3.7" fill="#74383c"/>
+<text x="483.898" y="70" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.6" fill="#74383c" font-weight="600" text-anchor="middle">33</text>
+<text x="479.898" y="90" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.9" fill="#6f675c">1833 · trade ends</text>
+<line x1="483.898" y1="79" x2="483.898" y2="84" stroke="#cfc5b1" stroke-width="0.8"/>
+<circle cx="581.4" cy="76" r="3.7" fill="#74383c"/>
+<text x="581.356" y="70" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.6" fill="#74383c" font-weight="600" text-anchor="middle">58</text>
+<text x="577.356" y="90" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.9" fill="#6f675c">1858 · Company gone</text>
+<line x1="581.356" y1="79" x2="581.356" y2="84" stroke="#cfc5b1" stroke-width="0.8"/>
+<line x1="20" y1="128" x2="960" y2="128" stroke="#eee8db" stroke-width="0.8"/>
+<text x="20" y="148" font-family="DejaVu Sans,Verdana,sans-serif" font-size="10.2" fill="#23211e" font-weight="600">P2 · Home government</text>
+<text x="20" y="160" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.4" fill="#6f675c">who in London directs</text>
+<text x="20" y="170" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#33475b">Article 53, and the executive in Article 77</text>
+<line x1="242" y1="150" x2="946" y2="150" stroke="#c6bca7" stroke-width="1.2"/>
+<circle cx="250.0" cy="150" r="3.7" fill="#3e5a4c"/>
+<text x="250" y="144" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.6" fill="#3e5a4c" font-weight="600" text-anchor="middle">73</text>
+<text x="246" y="164" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.9" fill="#6f675c">1773 · reports</text>
+<line x1="250" y1="153" x2="250" y2="158" stroke="#cfc5b1" stroke-width="0.8"/>
+<circle cx="292.9" cy="150" r="3.7" fill="#3e5a4c"/>
+<text x="292.881" y="144" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.6" fill="#3e5a4c" font-weight="600" text-anchor="middle">84</text>
+<text x="288.881" y="176" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.9" fill="#6f675c">1784 · Board</text>
+<line x1="292.881" y1="165" x2="292.881" y2="170" stroke="#cfc5b1" stroke-width="0.8"/>
+<circle cx="483.9" cy="150" r="3.7" fill="#33475b"/>
+<text x="483.898" y="144" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.6" fill="#33475b" font-weight="600" text-anchor="middle">33</text>
+<text x="479.898" y="164" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.9" fill="#6f675c">1833 · patronage cut</text>
+<line x1="483.898" y1="153" x2="483.898" y2="158" stroke="#cfc5b1" stroke-width="0.8"/>
+<circle cx="561.9" cy="150" r="3.7" fill="#33475b"/>
+<text x="561.864" y="144" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.6" fill="#33475b" font-weight="600" text-anchor="middle">53</text>
+<text x="557.864" y="176" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.9" fill="#6f675c">1853 · open door</text>
+<line x1="561.864" y1="165" x2="561.864" y2="170" stroke="#cfc5b1" stroke-width="0.8"/>
+<circle cx="581.4" cy="150" r="3.7" fill="#3e5a4c"/>
+<text x="581.356" y="144" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.6" fill="#3e5a4c" font-weight="600" text-anchor="middle">58</text>
+<text x="577.356" y="164" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.9" fill="#6f675c">1858 · Secretary of State</text>
+<line x1="581.356" y1="153" x2="581.356" y2="158" stroke="#cfc5b1" stroke-width="0.8"/>
+<circle cx="819.2" cy="150" r="3.7" fill="#8b7434"/>
+<text x="819.153" y="144" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.6" fill="#8b7434" font-weight="600" text-anchor="middle">19</text>
+<text x="815.153" y="164" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.9" fill="#6f675c">1919 · control narrows</text>
+<line x1="819.153" y1="153" x2="819.153" y2="158" stroke="#cfc5b1" stroke-width="0.8"/>
+<circle cx="881.5" cy="150" r="3.7" fill="#33475b"/>
+<text x="881.525" y="144" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.6" fill="#33475b" font-weight="600" text-anchor="middle">35</text>
+<text x="885.525" y="176" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.9" fill="#6f675c" text-anchor="end">1935 · to the Viceroy</text>
+<line x1="881.525" y1="165" x2="881.525" y2="170" stroke="#cfc5b1" stroke-width="0.8"/>
+<circle cx="928.3" cy="150" r="3.7" fill="#74383c"/>
+<text x="928.305" y="144" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.6" fill="#74383c" font-weight="600" text-anchor="middle">47</text>
+<text x="932.305" y="188" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.9" fill="#6f675c" text-anchor="end">1947 · office ends</text>
+<line x1="928.305" y1="177" x2="928.305" y2="182" stroke="#cfc5b1" stroke-width="0.8"/>
+<line x1="20" y1="202" x2="960" y2="202" stroke="#eee8db" stroke-width="0.8"/>
+<text x="20" y="222" font-family="DejaVu Sans,Verdana,sans-serif" font-size="10.2" fill="#23211e" font-weight="600">P3 · Executive council</text>
+<text x="20" y="234" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.4" fill="#6f675c">the arithmetic of the room</text>
+<text x="20" y="244" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#33475b">Articles 74, 75 and 78</text>
+<line x1="242" y1="224" x2="946" y2="224" stroke="#c6bca7" stroke-width="1.2"/>
+<circle cx="250.0" cy="224" r="3.7" fill="#3e5a4c"/>
+<text x="250" y="218" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.6" fill="#3e5a4c" font-weight="600" text-anchor="middle">73</text>
+<text x="246" y="238" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.9" fill="#6f675c">1773 · council of 4</text>
+<line x1="250" y1="227" x2="250" y2="232" stroke="#cfc5b1" stroke-width="0.8"/>
+<circle cx="300.7" cy="224" r="3.7" fill="#33475b"/>
+<text x="300.678" y="218" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.6" fill="#33475b" font-weight="600" text-anchor="middle">86</text>
+<text x="296.678" y="250" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.9" fill="#6f675c">1786 · override</text>
+<line x1="300.678" y1="239" x2="300.678" y2="244" stroke="#cfc5b1" stroke-width="0.8"/>
+<circle cx="328.0" cy="224" r="3.7" fill="#33475b"/>
+<text x="327.966" y="218" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.6" fill="#33475b" font-weight="600" text-anchor="middle">93</text>
+<text x="323.966" y="262" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.9" fill="#6f675c">1793 · GG + 3</text>
+<line x1="327.966" y1="251" x2="327.966" y2="256" stroke="#cfc5b1" stroke-width="0.8"/>
+<circle cx="483.9" cy="224" r="3.7" fill="#3e5a4c"/>
+<text x="483.898" y="218" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.6" fill="#3e5a4c" font-weight="600" text-anchor="middle">33</text>
+<text x="479.898" y="238" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.9" fill="#6f675c">1833 · Law Member</text>
+<line x1="483.898" y1="227" x2="483.898" y2="232" stroke="#cfc5b1" stroke-width="0.8"/>
+<circle cx="561.9" cy="224" r="3.7" fill="#33475b"/>
+<text x="561.864" y="218" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.6" fill="#33475b" font-weight="600" text-anchor="middle">53</text>
+<text x="557.864" y="250" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.9" fill="#6f675c">1853 · legislature split</text>
+<line x1="561.864" y1="239" x2="561.864" y2="244" stroke="#cfc5b1" stroke-width="0.8"/>
+<circle cx="581.4" cy="224" r="3.7" fill="#33475b"/>
+<text x="581.356" y="218" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.6" fill="#33475b" font-weight="600" text-anchor="middle">58</text>
+<text x="577.356" y="238" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.9" fill="#6f675c">1858 · Viceroy + 5</text>
+<line x1="581.356" y1="227" x2="581.356" y2="232" stroke="#cfc5b1" stroke-width="0.8"/>
+<circle cx="780.2" cy="224" r="3.7" fill="#8b7434"/>
+<text x="780.169" y="218" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.6" fill="#8b7434" font-weight="600" text-anchor="middle">09</text>
+<text x="776.169" y="238" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.9" fill="#6f675c">1909 · first Indian</text>
+<line x1="780.169" y1="227" x2="780.169" y2="232" stroke="#cfc5b1" stroke-width="0.8"/>
+<circle cx="819.2" cy="224" r="3.7" fill="#8b7434"/>
+<text x="819.153" y="218" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.6" fill="#8b7434" font-weight="600" text-anchor="middle">19</text>
+<text x="815.153" y="250" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.9" fill="#6f675c">1919 · 3 Indians</text>
+<line x1="819.153" y1="239" x2="819.153" y2="244" stroke="#cfc5b1" stroke-width="0.8"/>
+<circle cx="881.5" cy="224" r="3.7" fill="#33475b"/>
+<text x="881.525" y="218" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.6" fill="#33475b" font-weight="600" text-anchor="middle">35</text>
+<text x="885.525" y="262" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.9" fill="#6f675c" text-anchor="end">1935 · council of 3</text>
+<line x1="881.525" y1="251" x2="881.525" y2="256" stroke="#cfc5b1" stroke-width="0.8"/>
+<line x1="20" y1="276" x2="960" y2="276" stroke="#eee8db" stroke-width="0.8"/>
+<text x="20" y="296" font-family="DejaVu Sans,Verdana,sans-serif" font-size="10.2" fill="#23211e" font-weight="600">P4 · Legislature and franchise</text>
+<text x="20" y="308" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.4" fill="#6f675c">the room and the vote</text>
+<text x="20" y="318" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#33475b">Articles 79, 168 and 326</text>
+<line x1="242" y1="298" x2="946" y2="298" stroke="#c6bca7" stroke-width="1.2"/>
+<circle cx="250.0" cy="298" r="3.7" fill="#b4ab99"/>
+<text x="250" y="292" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.6" fill="#b4ab99" font-weight="600" text-anchor="middle">73</text>
+<text x="246" y="312" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.9" fill="#6f675c">1773 · none</text>
+<line x1="250" y1="301" x2="250" y2="306" stroke="#cfc5b1" stroke-width="0.8"/>
+<circle cx="561.9" cy="298" r="3.7" fill="#3e5a4c"/>
+<text x="561.864" y="292" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.6" fill="#3e5a4c" font-weight="600" text-anchor="middle">53</text>
+<text x="557.864" y="312" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.9" fill="#6f675c">1853 · legislative council</text>
+<line x1="561.864" y1="301" x2="561.864" y2="306" stroke="#cfc5b1" stroke-width="0.8"/>
+<circle cx="593.1" cy="298" r="3.7" fill="#3e5a4c"/>
+<text x="593.051" y="292" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.6" fill="#3e5a4c" font-weight="600" text-anchor="middle">61</text>
+<text x="589.051" y="324" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.9" fill="#6f675c">1861 · nominated Indians</text>
+<line x1="593.051" y1="313" x2="593.051" y2="318" stroke="#cfc5b1" stroke-width="0.8"/>
+<circle cx="713.9" cy="298" r="3.7" fill="#3e5a4c"/>
+<text x="713.898" y="292" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.6" fill="#3e5a4c" font-weight="600" text-anchor="middle">92</text>
+<text x="709.898" y="312" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.9" fill="#6f675c">1892 · indirect election</text>
+<line x1="713.898" y1="301" x2="713.898" y2="306" stroke="#cfc5b1" stroke-width="0.8"/>
+<circle cx="780.2" cy="298" r="3.7" fill="#3e5a4c"/>
+<text x="780.169" y="292" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.6" fill="#3e5a4c" font-weight="600" text-anchor="middle">09</text>
+<text x="776.169" y="324" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.9" fill="#6f675c">1909 · separate electorates</text>
+<line x1="780.169" y1="313" x2="780.169" y2="318" stroke="#cfc5b1" stroke-width="0.8"/>
+<circle cx="819.2" cy="298" r="3.7" fill="#3e5a4c"/>
+<text x="819.153" y="292" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.6" fill="#3e5a4c" font-weight="600" text-anchor="middle">19</text>
+<text x="815.153" y="336" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.9" fill="#6f675c">1919 · two houses</text>
+<line x1="819.153" y1="325" x2="819.153" y2="330" stroke="#cfc5b1" stroke-width="0.8"/>
+<circle cx="881.5" cy="298" r="3.7" fill="#3e5a4c"/>
+<text x="881.525" y="292" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.6" fill="#3e5a4c" font-weight="600" text-anchor="middle">35</text>
+<circle cx="940.0" cy="298" r="3.7" fill="#3e5a4c"/>
+<text x="940" y="292" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.6" fill="#3e5a4c" font-weight="600" text-anchor="middle">50</text>
+<text x="944" y="312" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.9" fill="#6f675c" text-anchor="end">1950 · adult franchise</text>
+<line x1="940" y1="301" x2="940" y2="306" stroke="#cfc5b1" stroke-width="0.8"/>
+<line x1="20" y1="350" x2="960" y2="350" stroke="#eee8db" stroke-width="0.8"/>
+<text x="20" y="370" font-family="DejaVu Sans,Verdana,sans-serif" font-size="10.2" fill="#23211e" font-weight="600">P5 · Revenue and audit</text>
+<text x="20" y="382" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.4" fill="#6f675c">the purse and who counts it</text>
+<text x="20" y="392" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#33475b">Articles 148, 266 and 280</text>
+<line x1="242" y1="372" x2="946" y2="372" stroke="#c6bca7" stroke-width="1.2"/>
+<circle cx="250.0" cy="372" r="3.7" fill="#33475b"/>
+<text x="250" y="366" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.6" fill="#33475b" font-weight="600" text-anchor="middle">73</text>
+<text x="246" y="386" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.9" fill="#6f675c">1773 · dividend 6%</text>
+<line x1="250" y1="375" x2="250" y2="380" stroke="#cfc5b1" stroke-width="0.8"/>
+<circle cx="281.2" cy="372" r="3.7" fill="#33475b"/>
+<text x="281.186" y="366" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.6" fill="#33475b" font-weight="600" text-anchor="middle">81</text>
+<text x="277.186" y="398" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.9" fill="#6f675c">1781 · revenue exempt</text>
+<line x1="281.186" y1="387" x2="281.186" y2="392" stroke="#cfc5b1" stroke-width="0.8"/>
+<circle cx="292.9" cy="372" r="3.7" fill="#3e5a4c"/>
+<text x="292.881" y="357" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.6" fill="#3e5a4c" font-weight="600" text-anchor="middle">84</text>
+<text x="288.881" y="410" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.9" fill="#6f675c">1784 · Board sees books</text>
+<line x1="292.881" y1="399" x2="292.881" y2="404" stroke="#cfc5b1" stroke-width="0.8"/>
+<circle cx="328.0" cy="372" r="3.7" fill="#33475b"/>
+<text x="327.966" y="366" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.6" fill="#33475b" font-weight="600" text-anchor="middle">93</text>
+<circle cx="581.4" cy="372" r="3.7" fill="#3e5a4c"/>
+<text x="581.356" y="366" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.6" fill="#3e5a4c" font-weight="600" text-anchor="middle">58</text>
+<text x="577.356" y="386" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.9" fill="#6f675c">1858 · audit under Secretary</text>
+<line x1="581.356" y1="375" x2="581.356" y2="380" stroke="#cfc5b1" stroke-width="0.8"/>
+<circle cx="593.1" cy="372" r="3.7" fill="#33475b"/>
+<text x="593.051" y="357" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.6" fill="#33475b" font-weight="600" text-anchor="middle">61</text>
+<text x="589.051" y="398" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.9" fill="#6f675c">1861 · first budget</text>
+<line x1="593.051" y1="387" x2="593.051" y2="392" stroke="#cfc5b1" stroke-width="0.8"/>
+<circle cx="819.2" cy="372" r="3.7" fill="#8b7434"/>
+<text x="819.153" y="366" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.6" fill="#8b7434" font-weight="600" text-anchor="middle">19</text>
+<text x="815.153" y="386" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.9" fill="#6f675c">1919 · provincial budgets</text>
+<line x1="819.153" y1="375" x2="819.153" y2="380" stroke="#cfc5b1" stroke-width="0.8"/>
+<circle cx="881.5" cy="372" r="3.7" fill="#3e5a4c"/>
+<text x="881.525" y="366" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.6" fill="#3e5a4c" font-weight="600" text-anchor="middle">35</text>
+<text x="885.525" y="398" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.9" fill="#6f675c" text-anchor="end">1935 · federal finance</text>
+<line x1="881.525" y1="387" x2="881.525" y2="392" stroke="#cfc5b1" stroke-width="0.8"/>
+<circle cx="940.0" cy="372" r="3.7" fill="#3e5a4c"/>
+<text x="940" y="366" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.6" fill="#3e5a4c" font-weight="600" text-anchor="middle">50</text>
+<text x="944" y="398" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.9" fill="#6f675c" text-anchor="end">1950 · CAG</text>
+<line x1="940" y1="387" x2="940" y2="392" stroke="#cfc5b1" stroke-width="0.8"/>
+<line x1="20" y1="424" x2="960" y2="424" stroke="#eee8db" stroke-width="0.8"/>
+<text x="20" y="444" font-family="DejaVu Sans,Verdana,sans-serif" font-size="10.2" fill="#23211e" font-weight="600">P6 · Judicature</text>
+<text x="20" y="456" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.4" fill="#6f675c">the courts and the codes</text>
+<text x="20" y="466" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#33475b">Articles 124, 214 and 372</text>
+<line x1="242" y1="446" x2="946" y2="446" stroke="#c6bca7" stroke-width="1.2"/>
+<circle cx="250.0" cy="446" r="3.7" fill="#3e5a4c"/>
+<text x="250" y="440" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.6" fill="#3e5a4c" font-weight="600" text-anchor="middle">73</text>
+<text x="246" y="460" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.9" fill="#6f675c">1773 · Supreme Court</text>
+<line x1="250" y1="449" x2="250" y2="454" stroke="#cfc5b1" stroke-width="0.8"/>
+<circle cx="281.2" cy="446" r="3.7" fill="#33475b"/>
+<text x="281.186" y="440" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.6" fill="#33475b" font-weight="600" text-anchor="middle">81</text>
+<text x="277.186" y="472" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.9" fill="#6f675c">1781 · revenue exempt</text>
+<line x1="281.186" y1="461" x2="281.186" y2="466" stroke="#cfc5b1" stroke-width="0.8"/>
+<circle cx="328.0" cy="446" r="3.7" fill="#3e5a4c"/>
+<text x="327.966" y="440" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.6" fill="#3e5a4c" font-weight="600" text-anchor="middle">93</text>
+<text x="323.966" y="484" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.9" fill="#6f675c">1793 · Cornwallis code</text>
+<line x1="327.966" y1="473" x2="327.966" y2="478" stroke="#cfc5b1" stroke-width="0.8"/>
+<circle cx="483.9" cy="446" r="3.7" fill="#3e5a4c"/>
+<text x="483.898" y="440" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.6" fill="#3e5a4c" font-weight="600" text-anchor="middle">33</text>
+<text x="479.898" y="460" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.9" fill="#6f675c">1833 · Law Commission</text>
+<line x1="483.898" y1="449" x2="483.898" y2="454" stroke="#cfc5b1" stroke-width="0.8"/>
+<circle cx="593.1" cy="446" r="3.7" fill="#3e5a4c"/>
+<text x="593.051" y="440" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.6" fill="#3e5a4c" font-weight="600" text-anchor="middle">61</text>
+<text x="589.051" y="460" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.9" fill="#6f675c">1861 · High Courts</text>
+<line x1="593.051" y1="449" x2="593.051" y2="454" stroke="#cfc5b1" stroke-width="0.8"/>
+<circle cx="881.5" cy="446" r="3.7" fill="#3e5a4c"/>
+<text x="881.525" y="440" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.6" fill="#3e5a4c" font-weight="600" text-anchor="middle">35</text>
+<text x="885.525" y="460" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.9" fill="#6f675c" text-anchor="end">1935 · Federal Court</text>
+<line x1="881.525" y1="449" x2="881.525" y2="454" stroke="#cfc5b1" stroke-width="0.8"/>
+<circle cx="936.1" cy="446" r="3.7" fill="#8b7434"/>
+<text x="936.102" y="440" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.6" fill="#8b7434" font-weight="600" text-anchor="middle">49</text>
+<text x="940.102" y="472" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.9" fill="#6f675c" text-anchor="end">1949 · Privy Council ends</text>
+<line x1="936.102" y1="461" x2="936.102" y2="466" stroke="#cfc5b1" stroke-width="0.8"/>
+<circle cx="940.0" cy="446" r="3.7" fill="#3e5a4c"/>
+<text x="940" y="431" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.6" fill="#3e5a4c" font-weight="600" text-anchor="middle">50</text>
+<text x="944" y="484" font-family="DejaVu Sans,Verdana,sans-serif" font-size="7.9" fill="#6f675c" text-anchor="end">1950 · Article 124</text>
+<line x1="940" y1="473" x2="940" y2="478" stroke="#cfc5b1" stroke-width="0.8"/>
+<line x1="20" y1="498" x2="960" y2="498" stroke="#eee8db" stroke-width="0.8"/>
+<line x1="20" y1="506" x2="960" y2="506" stroke="#d8cfbe" stroke-width="1"/>
+<text x="20" y="520" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#6f675c">A dot is a statute that moves the pillar, with its year above. Labels sit in two lanes, so a crowded decade still reads. Grey dots are acts that leave the pillar untouched.</text>
+</svg>
+<p class="small">One strip per pillar. Every statute that moves that pillar is a dot. A reader can now see, for
+instance, that the judicature is touched in 1773, 1781, 1793, 1833, 1861, 1935 and 1949, and that the legislature is
+not touched at all until 1853.</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 642" font-family="DejaVu Sans,Verdana,sans-serif" role="img" aria-label="Fifteen statutes by six pillars: each cell gives the status and the number that moved">
+<rect width="980" height="642" fill="#fdfcf8"/>
+<text x="20" y="30" font-family="Georgia,DejaVu Serif,Palatino,serif" font-size="14" fill="#23211e" font-weight="600">Fifteen statutes by six pillars · what each act did to each pillar, and the number in the cell</text>
+<text x="20" y="46" font-family="DejaVu Sans,Verdana,sans-serif" font-size="9.6" fill="#6f675c">Read a column downwards to see one pillar change over two centuries. Read a row across to see one act whole. Every cell is a status and a value.</text>
+<rect x="20" y="60" width="9" height="9" fill="#3e5a4c"/>
+<text x="33" y="68" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.2" fill="#6f675c" font-weight="600">ADDED</text>
+<rect x="84.092" y="60" width="9" height="9" fill="#33475b"/>
+<text x="97.092" y="68" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.2" fill="#6f675c" font-weight="600">TIGHTENED</text>
+<rect x="168.2576" y="60" width="9" height="9" fill="#8b7434"/>
+<text x="181.258" y="68" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.2" fill="#6f675c" font-weight="600">IN FAVOUR OF INDIA</text>
+<rect x="297.5888" y="60" width="9" height="9" fill="#b4ab99"/>
+<text x="310.589" y="68" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.2" fill="#6f675c" font-weight="600">UNTOUCHED</text>
+<rect x="381.7544" y="60" width="9" height="9" fill="#74383c"/>
+<text x="394.754" y="68" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.2" fill="#6f675c" font-weight="600">CLOSED</text>
+<text x="164" y="90" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.4" fill="#33475b" font-weight="600">P1</text>
+<text x="164" y="102" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.4" fill="#23211e" font-weight="600">Trade and commerce</text>
+<text x="292" y="90" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.4" fill="#33475b" font-weight="600">P2</text>
+<text x="292" y="102" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.4" fill="#23211e" font-weight="600">Home government</text>
+<text x="420" y="90" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.4" fill="#33475b" font-weight="600">P3</text>
+<text x="420" y="102" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.4" fill="#23211e" font-weight="600">Executive council</text>
+<text x="548" y="90" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.4" fill="#33475b" font-weight="600">P4</text>
+<text x="548" y="102" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.4" fill="#23211e" font-weight="600">Legislature and</text>
+<text x="548" y="112" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.4" fill="#23211e" font-weight="600">franchise</text>
+<text x="676" y="90" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.4" fill="#33475b" font-weight="600">P5</text>
+<text x="676" y="102" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.4" fill="#23211e" font-weight="600">Revenue and audit</text>
+<text x="804" y="90" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.4" fill="#33475b" font-weight="600">P6</text>
+<text x="804" y="102" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.4" fill="#23211e" font-weight="600">Judicature</text>
+<text x="24" y="148" font-family="DejaVu Sans,Verdana,sans-serif" font-size="10.4" fill="#23211e" font-weight="600">1773</text>
+<rect x="158" y="133" width="118" height="22" rx="2" fill="#eceef1" stroke="#33475b" stroke-width="0.8"/>
+<text x="164" y="147" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#33475b">private trade banned</text>
+<rect x="286" y="133" width="118" height="22" rx="2" fill="#e9eee9" stroke="#3e5a4c" stroke-width="0.8"/>
+<text x="292" y="147" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#3e5a4c">reports to Parliament</text>
+<rect x="414" y="133" width="118" height="22" rx="2" fill="#e9eee9" stroke="#3e5a4c" stroke-width="0.8"/>
+<text x="420" y="147" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#3e5a4c">4 + 1</text>
+<rect x="542" y="133" width="118" height="22" rx="2" fill="#f6f3ec" stroke="#b4ab99" stroke-width="0.8"/>
+<text x="548" y="147" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#b4ab99">none</text>
+<rect x="670" y="133" width="118" height="22" rx="2" fill="#eceef1" stroke="#33475b" stroke-width="0.8"/>
+<text x="676" y="147" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#33475b">dividend 6%</text>
+<rect x="798" y="133" width="118" height="22" rx="2" fill="#e9eee9" stroke="#3e5a4c" stroke-width="0.8"/>
+<text x="804" y="147" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#3e5a4c">royal judges 4</text>
+<line x1="20" y1="160" x2="960" y2="160" stroke="#eee8db" stroke-width="0.8"/>
+<rect x="20" y="160" width="940" height="30" fill="#faf8f2"/>
+<text x="24" y="178" font-family="DejaVu Sans,Verdana,sans-serif" font-size="10.4" fill="#23211e" font-weight="600">1781</text>
+<rect x="158" y="163" width="118" height="22" rx="2" fill="#f6f3ec" stroke="#b4ab99" stroke-width="0.8"/>
+<text x="164" y="177" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#b4ab99">none</text>
+<rect x="286" y="163" width="118" height="22" rx="2" fill="#f6f3ec" stroke="#b4ab99" stroke-width="0.8"/>
+<text x="292" y="177" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#b4ab99">none</text>
+<rect x="414" y="163" width="118" height="22" rx="2" fill="#f6f3ec" stroke="#b4ab99" stroke-width="0.8"/>
+<text x="420" y="177" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#b4ab99">4 + 1</text>
+<rect x="542" y="163" width="118" height="22" rx="2" fill="#f6f3ec" stroke="#b4ab99" stroke-width="0.8"/>
+<text x="548" y="177" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#b4ab99">none</text>
+<rect x="670" y="163" width="118" height="22" rx="2" fill="#eceef1" stroke="#33475b" stroke-width="0.8"/>
+<text x="676" y="177" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#33475b">revenue exempt</text>
+<rect x="798" y="163" width="118" height="22" rx="2" fill="#eceef1" stroke="#33475b" stroke-width="0.8"/>
+<text x="804" y="177" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#33475b">revenue exempt</text>
+<line x1="20" y1="190" x2="960" y2="190" stroke="#eee8db" stroke-width="0.8"/>
+<text x="24" y="208" font-family="DejaVu Sans,Verdana,sans-serif" font-size="10.4" fill="#23211e" font-weight="600">1784</text>
+<rect x="158" y="193" width="118" height="22" rx="2" fill="#eceef1" stroke="#33475b" stroke-width="0.8"/>
+<text x="164" y="207" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#33475b">Board sees trade</text>
+<rect x="286" y="193" width="118" height="22" rx="2" fill="#e9eee9" stroke="#3e5a4c" stroke-width="0.8"/>
+<text x="292" y="207" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#3e5a4c">Board of Control</text>
+<rect x="414" y="193" width="118" height="22" rx="2" fill="#f6f3ec" stroke="#b4ab99" stroke-width="0.8"/>
+<text x="420" y="207" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#b4ab99">4 + 1</text>
+<rect x="542" y="193" width="118" height="22" rx="2" fill="#f6f3ec" stroke="#b4ab99" stroke-width="0.8"/>
+<text x="548" y="207" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#b4ab99">none</text>
+<rect x="670" y="193" width="118" height="22" rx="2" fill="#e9eee9" stroke="#3e5a4c" stroke-width="0.8"/>
+<text x="676" y="207" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#3e5a4c">Board sees books</text>
+<rect x="798" y="193" width="118" height="22" rx="2" fill="#f6f3ec" stroke="#b4ab99" stroke-width="0.8"/>
+<text x="804" y="207" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#b4ab99">no change</text>
+<line x1="20" y1="220" x2="960" y2="220" stroke="#eee8db" stroke-width="0.8"/>
+<rect x="20" y="220" width="940" height="30" fill="#faf8f2"/>
+<text x="24" y="238" font-family="DejaVu Sans,Verdana,sans-serif" font-size="10.4" fill="#23211e" font-weight="600">1786</text>
+<rect x="158" y="223" width="118" height="22" rx="2" fill="#f6f3ec" stroke="#b4ab99" stroke-width="0.8"/>
+<text x="164" y="237" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#b4ab99">none</text>
+<rect x="286" y="223" width="118" height="22" rx="2" fill="#f6f3ec" stroke="#b4ab99" stroke-width="0.8"/>
+<text x="292" y="237" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#b4ab99">none</text>
+<rect x="414" y="223" width="118" height="22" rx="2" fill="#eceef1" stroke="#33475b" stroke-width="0.8"/>
+<text x="420" y="237" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#33475b">override</text>
+<rect x="542" y="223" width="118" height="22" rx="2" fill="#f6f3ec" stroke="#b4ab99" stroke-width="0.8"/>
+<text x="548" y="237" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#b4ab99">none</text>
+<rect x="670" y="223" width="118" height="22" rx="2" fill="#f6f3ec" stroke="#b4ab99" stroke-width="0.8"/>
+<text x="676" y="237" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#b4ab99">no change</text>
+<rect x="798" y="223" width="118" height="22" rx="2" fill="#f6f3ec" stroke="#b4ab99" stroke-width="0.8"/>
+<text x="804" y="237" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#b4ab99">no change</text>
+<line x1="20" y1="250" x2="960" y2="250" stroke="#eee8db" stroke-width="0.8"/>
+<text x="24" y="268" font-family="DejaVu Sans,Verdana,sans-serif" font-size="10.4" fill="#23211e" font-weight="600">1793</text>
+<rect x="158" y="253" width="118" height="22" rx="2" fill="#e9eee9" stroke="#3e5a4c" stroke-width="0.8"/>
+<text x="164" y="267" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#3e5a4c">renewed 20 years</text>
+<rect x="286" y="253" width="118" height="22" rx="2" fill="#f6f3ec" stroke="#b4ab99" stroke-width="0.8"/>
+<text x="292" y="267" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#b4ab99">no change</text>
+<rect x="414" y="253" width="118" height="22" rx="2" fill="#eceef1" stroke="#33475b" stroke-width="0.8"/>
+<text x="420" y="267" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#33475b">GG + 3</text>
+<rect x="542" y="253" width="118" height="22" rx="2" fill="#f6f3ec" stroke="#b4ab99" stroke-width="0.8"/>
+<text x="548" y="267" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#b4ab99">none</text>
+<rect x="670" y="253" width="118" height="22" rx="2" fill="#eceef1" stroke="#33475b" stroke-width="0.8"/>
+<text x="676" y="267" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#33475b">Home Charges</text>
+<rect x="798" y="253" width="118" height="22" rx="2" fill="#e9eee9" stroke="#3e5a4c" stroke-width="0.8"/>
+<text x="804" y="267" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#3e5a4c">code of 1793</text>
+<line x1="20" y1="280" x2="960" y2="280" stroke="#eee8db" stroke-width="0.8"/>
+<rect x="20" y="280" width="940" height="30" fill="#faf8f2"/>
+<text x="24" y="298" font-family="DejaVu Sans,Verdana,sans-serif" font-size="10.4" fill="#23211e" font-weight="600">1813</text>
+<rect x="158" y="283" width="118" height="22" rx="2" fill="#f2eddd" stroke="#8b7434" stroke-width="0.8"/>
+<text x="164" y="297" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#8b7434">tea and China only</text>
+<rect x="286" y="283" width="118" height="22" rx="2" fill="#f6f3ec" stroke="#b4ab99" stroke-width="0.8"/>
+<text x="292" y="297" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#b4ab99">no change</text>
+<rect x="414" y="283" width="118" height="22" rx="2" fill="#f6f3ec" stroke="#b4ab99" stroke-width="0.8"/>
+<text x="420" y="297" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#b4ab99">GG + 3</text>
+<rect x="542" y="283" width="118" height="22" rx="2" fill="#f6f3ec" stroke="#b4ab99" stroke-width="0.8"/>
+<text x="548" y="297" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#b4ab99">none</text>
+<rect x="670" y="283" width="118" height="22" rx="2" fill="#f6f3ec" stroke="#b4ab99" stroke-width="0.8"/>
+<text x="676" y="297" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#b4ab99">no change</text>
+<rect x="798" y="283" width="118" height="22" rx="2" fill="#f6f3ec" stroke="#b4ab99" stroke-width="0.8"/>
+<text x="804" y="297" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#b4ab99">no change</text>
+<line x1="20" y1="310" x2="960" y2="310" stroke="#eee8db" stroke-width="0.8"/>
+<text x="24" y="328" font-family="DejaVu Sans,Verdana,sans-serif" font-size="10.4" fill="#23211e" font-weight="600">1833</text>
+<rect x="158" y="313" width="118" height="22" rx="2" fill="#f1e5e5" stroke="#74383c" stroke-width="0.8"/>
+<text x="164" y="327" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#74383c">trade ends</text>
+<rect x="286" y="313" width="118" height="22" rx="2" fill="#eceef1" stroke="#33475b" stroke-width="0.8"/>
+<text x="292" y="327" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#33475b">patronage cut</text>
+<rect x="414" y="313" width="118" height="22" rx="2" fill="#e9eee9" stroke="#3e5a4c" stroke-width="0.8"/>
+<text x="420" y="327" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#3e5a4c">Law Member</text>
+<rect x="542" y="313" width="118" height="22" rx="2" fill="#f6f3ec" stroke="#b4ab99" stroke-width="0.8"/>
+<text x="548" y="327" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#b4ab99">none</text>
+<rect x="670" y="313" width="118" height="22" rx="2" fill="#eceef1" stroke="#33475b" stroke-width="0.8"/>
+<text x="676" y="327" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#33475b">one law-maker</text>
+<rect x="798" y="313" width="118" height="22" rx="2" fill="#e9eee9" stroke="#3e5a4c" stroke-width="0.8"/>
+<text x="804" y="327" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#3e5a4c">Law Commission</text>
+<line x1="20" y1="340" x2="960" y2="340" stroke="#eee8db" stroke-width="0.8"/>
+<rect x="20" y="340" width="940" height="30" fill="#faf8f2"/>
+<text x="24" y="358" font-family="DejaVu Sans,Verdana,sans-serif" font-size="10.4" fill="#23211e" font-weight="600">1853</text>
+<rect x="158" y="343" width="118" height="22" rx="2" fill="#f1e5e5" stroke="#74383c" stroke-width="0.8"/>
+<text x="164" y="357" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#74383c">Company winds down</text>
+<rect x="286" y="343" width="118" height="22" rx="2" fill="#eceef1" stroke="#33475b" stroke-width="0.8"/>
+<text x="292" y="357" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#33475b">open competition</text>
+<rect x="414" y="343" width="118" height="22" rx="2" fill="#eceef1" stroke="#33475b" stroke-width="0.8"/>
+<text x="420" y="357" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#33475b">legislature split</text>
+<rect x="542" y="343" width="118" height="22" rx="2" fill="#e9eee9" stroke="#3e5a4c" stroke-width="0.8"/>
+<text x="548" y="357" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#3e5a4c">12 legislative</text>
+<rect x="670" y="343" width="118" height="22" rx="2" fill="#f6f3ec" stroke="#b4ab99" stroke-width="0.8"/>
+<text x="676" y="357" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#b4ab99">no change</text>
+<rect x="798" y="343" width="118" height="22" rx="2" fill="#f6f3ec" stroke="#b4ab99" stroke-width="0.8"/>
+<text x="804" y="357" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#b4ab99">no change</text>
+<line x1="20" y1="370" x2="960" y2="370" stroke="#eee8db" stroke-width="0.8"/>
+<text x="24" y="388" font-family="DejaVu Sans,Verdana,sans-serif" font-size="10.4" fill="#23211e" font-weight="600">1858</text>
+<rect x="158" y="373" width="118" height="22" rx="2" fill="#f1e5e5" stroke="#74383c" stroke-width="0.8"/>
+<text x="164" y="387" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#74383c">Company dissolved</text>
+<rect x="286" y="373" width="118" height="22" rx="2" fill="#e9eee9" stroke="#3e5a4c" stroke-width="0.8"/>
+<text x="292" y="387" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#3e5a4c">Secretary of State</text>
+<rect x="414" y="373" width="118" height="22" rx="2" fill="#eceef1" stroke="#33475b" stroke-width="0.8"/>
+<text x="420" y="387" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#33475b">Viceroy + 5</text>
+<rect x="542" y="373" width="118" height="22" rx="2" fill="#f6f3ec" stroke="#b4ab99" stroke-width="0.8"/>
+<text x="548" y="387" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#b4ab99">nominated only</text>
+<rect x="670" y="373" width="118" height="22" rx="2" fill="#e9eee9" stroke="#3e5a4c" stroke-width="0.8"/>
+<text x="676" y="387" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#3e5a4c">audit under Secretary</text>
+<rect x="798" y="373" width="118" height="22" rx="2" fill="#f6f3ec" stroke="#b4ab99" stroke-width="0.8"/>
+<text x="804" y="387" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#b4ab99">no change</text>
+<line x1="20" y1="400" x2="960" y2="400" stroke="#eee8db" stroke-width="0.8"/>
+<rect x="20" y="400" width="940" height="30" fill="#faf8f2"/>
+<text x="24" y="418" font-family="DejaVu Sans,Verdana,sans-serif" font-size="10.4" fill="#23211e" font-weight="600">1861</text>
+<rect x="158" y="403" width="118" height="22" rx="2" fill="#f1e5e5" stroke="#74383c" stroke-width="0.8"/>
+<text x="164" y="417" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#74383c">closed</text>
+<rect x="286" y="403" width="118" height="22" rx="2" fill="#f6f3ec" stroke="#b4ab99" stroke-width="0.8"/>
+<text x="292" y="417" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#b4ab99">no change</text>
+<rect x="414" y="403" width="118" height="22" rx="2" fill="#f6f3ec" stroke="#b4ab99" stroke-width="0.8"/>
+<text x="420" y="417" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#b4ab99">Viceroy + 5</text>
+<rect x="542" y="403" width="118" height="22" rx="2" fill="#e9eee9" stroke="#3e5a4c" stroke-width="0.8"/>
+<text x="548" y="417" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#3e5a4c">nominated Indians</text>
+<rect x="670" y="403" width="118" height="22" rx="2" fill="#eceef1" stroke="#33475b" stroke-width="0.8"/>
+<text x="676" y="417" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#33475b">first budget</text>
+<rect x="798" y="403" width="118" height="22" rx="2" fill="#e9eee9" stroke="#3e5a4c" stroke-width="0.8"/>
+<text x="804" y="417" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#3e5a4c">High Courts</text>
+<line x1="20" y1="430" x2="960" y2="430" stroke="#eee8db" stroke-width="0.8"/>
+<text x="24" y="448" font-family="DejaVu Sans,Verdana,sans-serif" font-size="10.4" fill="#23211e" font-weight="600">1892</text>
+<rect x="158" y="433" width="118" height="22" rx="2" fill="#f1e5e5" stroke="#74383c" stroke-width="0.8"/>
+<text x="164" y="447" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#74383c">closed</text>
+<rect x="286" y="433" width="118" height="22" rx="2" fill="#f6f3ec" stroke="#b4ab99" stroke-width="0.8"/>
+<text x="292" y="447" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#b4ab99">no change</text>
+<rect x="414" y="433" width="118" height="22" rx="2" fill="#f6f3ec" stroke="#b4ab99" stroke-width="0.8"/>
+<text x="420" y="447" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#b4ab99">no change</text>
+<rect x="542" y="433" width="118" height="22" rx="2" fill="#e9eee9" stroke="#3e5a4c" stroke-width="0.8"/>
+<text x="548" y="447" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#3e5a4c">indirect election</text>
+<rect x="670" y="433" width="118" height="22" rx="2" fill="#eceef1" stroke="#33475b" stroke-width="0.8"/>
+<text x="676" y="447" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#33475b">discuss, not vote</text>
+<rect x="798" y="433" width="118" height="22" rx="2" fill="#f6f3ec" stroke="#b4ab99" stroke-width="0.8"/>
+<text x="804" y="447" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#b4ab99">no change</text>
+<line x1="20" y1="460" x2="960" y2="460" stroke="#eee8db" stroke-width="0.8"/>
+<rect x="20" y="460" width="940" height="30" fill="#faf8f2"/>
+<text x="24" y="478" font-family="DejaVu Sans,Verdana,sans-serif" font-size="10.4" fill="#23211e" font-weight="600">1909</text>
+<rect x="158" y="463" width="118" height="22" rx="2" fill="#f1e5e5" stroke="#74383c" stroke-width="0.8"/>
+<text x="164" y="477" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#74383c">closed</text>
+<rect x="286" y="463" width="118" height="22" rx="2" fill="#f6f3ec" stroke="#b4ab99" stroke-width="0.8"/>
+<text x="292" y="477" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#b4ab99">no change</text>
+<rect x="414" y="463" width="118" height="22" rx="2" fill="#f2eddd" stroke="#8b7434" stroke-width="0.8"/>
+<text x="420" y="477" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#8b7434">first Indian</text>
+<rect x="542" y="463" width="118" height="22" rx="2" fill="#e9eee9" stroke="#3e5a4c" stroke-width="0.8"/>
+<text x="548" y="477" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#3e5a4c">separate electorates</text>
+<rect x="670" y="463" width="118" height="22" rx="2" fill="#eceef1" stroke="#33475b" stroke-width="0.8"/>
+<text x="676" y="477" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#33475b">resolutions</text>
+<rect x="798" y="463" width="118" height="22" rx="2" fill="#f6f3ec" stroke="#b4ab99" stroke-width="0.8"/>
+<text x="804" y="477" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#b4ab99">no change</text>
+<line x1="20" y1="490" x2="960" y2="490" stroke="#eee8db" stroke-width="0.8"/>
+<text x="24" y="508" font-family="DejaVu Sans,Verdana,sans-serif" font-size="10.4" fill="#23211e" font-weight="600">1919</text>
+<rect x="158" y="493" width="118" height="22" rx="2" fill="#f1e5e5" stroke="#74383c" stroke-width="0.8"/>
+<text x="164" y="507" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#74383c">closed</text>
+<rect x="286" y="493" width="118" height="22" rx="2" fill="#f2eddd" stroke="#8b7434" stroke-width="0.8"/>
+<text x="292" y="507" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#8b7434">control narrows</text>
+<rect x="414" y="493" width="118" height="22" rx="2" fill="#f2eddd" stroke="#8b7434" stroke-width="0.8"/>
+<text x="420" y="507" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#8b7434">3 Indians</text>
+<rect x="542" y="493" width="118" height="22" rx="2" fill="#e9eee9" stroke="#3e5a4c" stroke-width="0.8"/>
+<text x="548" y="507" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#3e5a4c">two houses</text>
+<rect x="670" y="493" width="118" height="22" rx="2" fill="#f2eddd" stroke="#8b7434" stroke-width="0.8"/>
+<text x="676" y="507" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#8b7434">provincial budgets</text>
+<rect x="798" y="493" width="118" height="22" rx="2" fill="#f6f3ec" stroke="#b4ab99" stroke-width="0.8"/>
+<text x="804" y="507" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#b4ab99">no change</text>
+<line x1="20" y1="520" x2="960" y2="520" stroke="#eee8db" stroke-width="0.8"/>
+<rect x="20" y="520" width="940" height="30" fill="#faf8f2"/>
+<text x="24" y="538" font-family="DejaVu Sans,Verdana,sans-serif" font-size="10.4" fill="#23211e" font-weight="600">1935</text>
+<rect x="158" y="523" width="118" height="22" rx="2" fill="#f1e5e5" stroke="#74383c" stroke-width="0.8"/>
+<text x="164" y="537" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#74383c">closed</text>
+<rect x="286" y="523" width="118" height="22" rx="2" fill="#eceef1" stroke="#33475b" stroke-width="0.8"/>
+<text x="292" y="537" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#33475b">to the Viceroy</text>
+<rect x="414" y="523" width="118" height="22" rx="2" fill="#eceef1" stroke="#33475b" stroke-width="0.8"/>
+<text x="420" y="537" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#33475b">council of 3</text>
+<rect x="542" y="523" width="118" height="22" rx="2" fill="#e9eee9" stroke="#3e5a4c" stroke-width="0.8"/>
+<text x="548" y="537" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#3e5a4c">autonomy and lists</text>
+<rect x="670" y="523" width="118" height="22" rx="2" fill="#e9eee9" stroke="#3e5a4c" stroke-width="0.8"/>
+<text x="676" y="537" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#3e5a4c">federal finance</text>
+<rect x="798" y="523" width="118" height="22" rx="2" fill="#e9eee9" stroke="#3e5a4c" stroke-width="0.8"/>
+<text x="804" y="537" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#3e5a4c">Federal Court</text>
+<line x1="20" y1="550" x2="960" y2="550" stroke="#eee8db" stroke-width="0.8"/>
+<text x="24" y="568" font-family="DejaVu Sans,Verdana,sans-serif" font-size="10.4" fill="#23211e" font-weight="600">1947</text>
+<rect x="158" y="553" width="118" height="22" rx="2" fill="#f1e5e5" stroke="#74383c" stroke-width="0.8"/>
+<text x="164" y="567" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#74383c">closed</text>
+<rect x="286" y="553" width="118" height="22" rx="2" fill="#f1e5e5" stroke="#74383c" stroke-width="0.8"/>
+<text x="292" y="567" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#74383c">office ends</text>
+<rect x="414" y="553" width="118" height="22" rx="2" fill="#f6f3ec" stroke="#b4ab99" stroke-width="0.8"/>
+<text x="420" y="567" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#b4ab99">no change</text>
+<rect x="542" y="553" width="118" height="22" rx="2" fill="#f6f3ec" stroke="#b4ab99" stroke-width="0.8"/>
+<text x="548" y="567" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#b4ab99">sovereign Assembly</text>
+<rect x="670" y="553" width="118" height="22" rx="2" fill="#f6f3ec" stroke="#b4ab99" stroke-width="0.8"/>
+<text x="676" y="567" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#b4ab99">no change</text>
+<rect x="798" y="553" width="118" height="22" rx="2" fill="#f2eddd" stroke="#8b7434" stroke-width="0.8"/>
+<text x="804" y="567" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#8b7434">Privy Council ends</text>
+<line x1="20" y1="580" x2="960" y2="580" stroke="#eee8db" stroke-width="0.8"/>
+<line x1="20" y1="616" x2="960" y2="616" stroke="#d8cfbe" stroke-width="1"/>
+<text x="20" y="630" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#6f675c">Every cell to be verified against the statute as printed before it is drawn into the chapter. The status vocabulary is fixed, so the same six words are used for all fifteen acts.</text>
+</svg>
+<p class="small">The same information as a matrix, so a column is one pillar over two centuries and a row is one act
+whole. Every cell carries the status and the number. This is the master grid the revision section will reuse.</p>
+
+<h2>4 · The fifteen dossiers, at a glance</h2>
+<p>This is the index the implementor fills, one row per statute, before any station is written. If a cell cannot
+be filled from a source, the row is not ready and the station is not written.</p>
+
+<table>
+  <thead><tr>
+    <th style="width:6%">Year</th><th style="width:15%">Act</th><th style="width:17%">Sitting and date</th>
+    <th style="width:16%">Battle or movement</th><th style="width:19%">Key character, role</th>
+    <th style="width:16%">What changed, in one clause</th><th>1950 article</th>
+  </tr></thead>
+  <tbody>
+    <tr><td class="num">1773</td><td>Regulating Act</td><td>Parliament, assent 10 June 1773</td><td>Buxar 1764, famine 1770, loan 1772</td><td>North, PM · Hastings, first Governor-General · Impey, first Chief Justice</td><td>Governor-General with a council of four, Supreme Court at Calcutta</td><td>74, 79</td></tr>
+    <tr><td class="num">1781</td><td>Amending Act, the Act of Settlement</td><td>Parliament, 1781</td><td>Cossijurah 1779, Nandakumar 1775</td><td>Hastings · Impey · Nandakumar, the zamindar hanged</td><td>Revenue and official acts exempted from the Court</td><td>the immunity that Article 300 and Article 361 later answer</td></tr>
+    <tr><td class="num">1784</td><td>Pitt's India Act</td><td>Parliament, assent August 1784</td><td>Fox's India Bill defeated, December 1783</td><td>Pitt, PM · Dundas, the Board's first effective president · Fox, the defeated author</td><td>A Board of Control over the Directors: double government</td><td>the Secretary of State's line, 1858 to 1947</td></tr>
+    <tr><td class="num">1786</td><td>Act of 1786</td><td>Parliament, 1786</td><td>Cornwallis refused the post without powers</td><td>Cornwallis, Governor-General · Dundas</td><td>The Governor-General may override his council</td><td>in form, the override that Article 356 later replaces</td></tr>
+    <tr><td class="num">1793</td><td>Charter Act</td><td>Parliament, renewal session</td><td>The twenty year cycle opens; war with Mysore</td><td>Cornwallis · Dundas · the Directors</td><td>Monopoly renewed for twenty years, Home Charges on Indian revenue</td><td>Article 266, the Consolidated Fund, in ancestry</td></tr>
+    <tr><td class="num">1813</td><td>Charter Act</td><td>Parliament, renewal session</td><td>Napoleon's Continental System · Vellore 1806</td><td>Lord Minto, Governor-General · the missionary petition</td><td>Monopoly ends except tea and China; one lakh for education</td><td>Article 28 and Article 30, the religion clauses</td></tr>
+    <tr><td class="num">1833</td><td>Charter Act, Saint Helena Act</td><td>Parliament, 1833; the Reform Act of 1832 before it</td><td>The law had fragmented into four jurisdictions</td><td>Macaulay, first Law Member · Bentinck, Governor-General</td><td>One Governor-General of India, all lawmaking in him, a Law Member</td><td>Article 246, and the uniformity of Article 44</td></tr>
+    <tr><td class="num">1853</td><td>Charter Act</td><td>Parliament, the last renewal</td><td>The civil service and the open door</td><td>Macaulay, the committee on the service · Dalhousie, Governor-General</td><td>Legislation separated from the executive; competition opened</td><td>Articles 315 to 323</td></tr>
+    <tr><td class="num">1858</td><td>Government of India Act</td><td>Parliament, assent 2 August 1858</td><td>The revolt of 1857</td><td>Palmerston, then Derby · Canning, first Viceroy · Queen Victoria, the Proclamation</td><td>The Company is dissolved; a Secretary of State with a council of fifteen</td><td>Articles 148, 300A, 311</td></tr>
+    <tr><td class="num">1861</td><td>Indian Councils Act</td><td>Parliament, 1861</td><td>The revolt's aftermath; the portfolio system</td><td>Canning, Viceroy · the Law Member, now in the cabinet</td><td>Non-official Indians nominated; legislative power back to the presidencies</td><td>Article 123, the ordinance</td></tr>
+    <tr><td class="num">1892</td><td>Indian Councils Act</td><td>Parliament, 1892</td><td>Congress founded 1885; the 1889 British committee</td><td>W. C. Bonnerjee, first Congress president · Lord Cross, Secretary of State</td><td>Indirect election in practice; the budget may be discussed, not voted</td><td>Article 105, privileges</td></tr>
+    <tr><td class="num">1909</td><td>Indian Councils Act, Morley-Minto</td><td>Parliament, assent 1909</td><td>Partition of Bengal 1905, the Swadeshi boycott, the Simla deputation 1906</td><td>Minto, Viceroy · Morley, Secretary of State · Aga Khan, the deputation · S. P. Sinha, the first Indian in the executive council</td><td>Separate electorates for Muslims; sixty seats at the centre</td><td>Article 325, the answer: one general roll</td></tr>
+    <tr><td class="num">1919</td><td>Government of India Act, Montagu-Chelmsford</td><td>Parliament, assent 23 December 1919</td><td>The war, the Lucknow Pact 1916, Home Rule, Rowlatt and Jallianwala 1919</td><td>Montagu, Secretary of State · Chelmsford, Viceroy · Besant and Tilak, Home Rule</td><td>Dyarchy in the provinces; a bicameral centre; a statutory commission</td><td>Article 356 and the finance articles</td></tr>
+    <tr><td class="num">1935</td><td>Government of India Act</td><td>Parliament, assent 2 August 1935, after the Joint Select Committee of 1933 and 1934</td><td>The three Round Tables 1930 to 1932, the Communal Award and the Poona Pact 1932</td><td>Linlithgow, chairman of the Joint Select Committee · Hoare, Secretary of State · Ambedkar and Gandhi, the Pact</td><td>Provincial autonomy, three lists, a Federal Court, a public service commission</td><td>the Seventh Schedule, Articles 155 and 163, Articles 214 to 231</td></tr>
+    <tr><td class="num">1947</td><td>Indian Independence Act</td><td>Parliament, assent 18 July 1947</td><td>Quit India 1942, the INA trials 1945, the RIN mutiny 1946, the Cabinet Mission</td><td>Mountbatten, Viceroy · Attlee, PM · Nehru, Patel, Jinnah</td><td>Two dominions; the Assembly becomes sovereign; paramountcy lapses</td><td>Article 395, the repeal</td></tr>
+  </tbody>
+</table>
+
+<h2>5 · Battles and shocks, in one summary space</h2>
+<p>The editor asked for a place where a battle and its impact sit together. Every battle gets this card, and the
+cards are collected in one summary section, so a reader revising can read nine cards and hold the military spine
+of the chapter.</p>
+
+<div class="grid2">
+  <div>
+    <table>
+      <thead><tr><th style="width:7%">Year</th><th style="width:20%">Battle or shock</th><th style="width:27%">Who fought, who led</th><th style="width:20%">Result and cost</th><th>What it forced</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1757</td><td>Plassey, 23 June</td><td>Clive against Siraj ud Daula; Mir Jafar had already changed sides</td><td>A battle decided before it was fought</td><td>The treasury of Bengal, and the beginning of territorial power</td></tr>
+        <tr><td class="num">1764</td><td>Buxar, 22 October</td><td>Major Hector Munro against Mir Qasim, Shuja ud Daula and Shah Alam II</td><td>Decisive; the emperor in the Company's camp</td><td>The diwani of 1765, and therefore the statute book from 1773</td></tr>
+        <tr><td class="num">1770</td><td>The Bengal famine</td><td>Not a battle: a revenue demand fixed before the harvest</td><td>Perhaps a third of the province</td><td>The loan of 1772 and the Regulating Act of 1773</td></tr>
+        <tr><td class="num">1806</td><td>Vellore mutiny</td><td>Sepoys of the Madras army against dress and turban orders</td><td>Suppressed; the dress order withdrawn</td><td>The missionary question, settled by the charter of 1813</td></tr>
+        <tr><td class="num">1857</td><td>The revolt, May 1857 onward</td><td>Meerut, Delhi, Kanpur, Lucknow, Jhansi, Gwalior; in the Central Provinces, Shankar Shah and Raghunath Shah, Bhima Nayak, Tatya Tope</td><td>Suppressed by 1859; the Company did not survive it</td><td>The Act of 1858, the Crown, and the end of the double government</td></tr>
+        <tr><td class="num">1919</td><td>Jallianwala Bagh, 13 April</td><td>General Dyer against a meeting inside a walled ground</td><td>Hundreds killed; the Hunter inquiry</td><td>The collapse of faith in dyarchy, and the Non-Cooperation movement</td></tr>
+        <tr><td class="num">1922</td><td>Chauri Chaura, 4 February</td><td>A crowd against a police station</td><td>Twenty two policemen killed</td><td>Gandhi withdraws Non-Cooperation; the Swarajists enter the councils</td></tr>
+        <tr><td class="num">1945</td><td>The INA trials, Red Fort</td><td>Shah Nawaz Khan, Prem Kumar Sahgal, Gurbaksh Singh Dhillon, defended by Bhulabhai Desai</td><td>Convicted, then released; the army's loyalty questioned in public</td><td>The 1946 mutinies, and the speed of the transfer</td></tr>
+        <tr><td class="num">1946</td><td>RIN mutiny, February</td><td>Ratings of HMIS Talwar, Bombay</td><td>78 ships, 20 shore establishments</td><td>Attlee's decision that the forces could not be relied on</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="rail">
+    <h4>The impact formula</h4>
+    <p style="font-size:12.8px">Every battle card answers the same five questions in the same order, so the reader can
+    compare any two battles without rereading them:</p>
+    <ol style="font-size:12.8px">
+      <li>Who fought, and who had already changed sides</li>
+      <li>What the winner obtained on paper, not only on the field</li>
+      <li>What it cost the district that paid for it</li>
+      <li>Which statute followed, and how many years later</li>
+      <li>Which article of 1950 carries the consequence</li>
+    </ol>
+    <div class="warn"><b>Rule</b><br>A battle never appears twice. One card, one scene, one plate. The 1857 card
+    carries the MP leaders in its own row rather than sending the reader to another page.</div>
+  </div>
+</div>
+
+<h2>6 · The space for Madhya Pradesh</h2>
+<p>Two things, not one. A standing slot inside every station, one line, so the state is present throughout; and a
+full section of its own, with a dated table and a map. The slot is what stops MP from being a chapter bolted on at
+the end, which is what it is today.</p>
+
+<div class="grid2">
+  <div>
+    <h3>The standing slot, as it appears in a station</h3>
+    <table>
+      <tbody>
+        <tr><th style="width:22%">Act</th><td>1919 · Government of India Act</td></tr>
+        <tr><th>MP slot</th><td><b>Central Provinces and Berar.</b> Dyarchy begins in the province in 1920. The
+        legislative council is enlarged and partly elected; the transferred departments, education and health among
+        them, go to ministers. S. B. Tambe takes office. The province is where the design is tested first, because it
+        is a governor's province and not a presidency.</td></tr>
+      </tbody>
+    </table>
+    <p class="small">One line per station, never more. The full treatment is in the MP section, and the slot points
+    to the row number there.</p>
+
+    <h3>The MP section: twelve dated rows</h3>
+    <table>
+      <thead><tr><th style="width:9%">Date</th><th style="width:18%">Place</th><th style="width:24%">Person, role</th><th style="width:27%">Grievance and demand</th><th>Outcome</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1842</td><td>Chanderi and Narwar</td><td>Jawahar Singh Bundela, Madhukar Shah, local chiefs</td><td>Revenue extortion in the Sagar and Narmada territories</td><td>Suppressed; the territories pass to direct administration</td></tr>
+        <tr><td class="num">1857</td><td>Jabalpur, Garha-Mandla</td><td>Shankar Shah and Raghunath Shah, Gond rulers; executed 18 September 1857 at Malgodam Chowk</td><td>Restoration of the dynasty and expulsion of the Company</td><td>Execution by cannon; the memory becomes the region's founding martyrdom</td></tr>
+        <tr><td class="num">1857</td><td>Nimar</td><td>Bhima Nayak, Bhil leader; Tatya Bhil</td><td>Land and forest grievance under the new revenue settlements</td><td>Suppressed; Bhima Nayak transported</td></tr>
+        <tr><td class="num">1861</td><td>Nagpur</td><td>The Governor-General in council</td><td>Administrative consolidation after 1857</td><td>The Central Provinces created, with Nagpur as capital</td></tr>
+        <tr><td class="num">1903</td><td>Nagpur</td><td>Lord Curzon, Viceroy</td><td>The Berar lease from the Nizam</td><td>Central Provinces and Berar, one administration</td></tr>
+        <tr><td class="num">1920</td><td>Nagpur</td><td>S. B. Tambe, minister under dyarchy</td><td>Indian responsibility for transferred subjects</td><td>The first dyarchy ministry in the province</td></tr>
+        <tr><td class="num">1923</td><td>Jabalpur</td><td>Sunderlal and Nathuram Modi, satyagrahis</td><td>The right to hoist the national flag over a municipal hall</td><td>Flag satyagraha, arrests, the movement spreading to Nagpur</td></tr>
+        <tr><td class="num">1930</td><td>Betul and Seoni</td><td>Banjari Dhal, Korku; Durga Shankar Mehta; the women of Turia</td><td>The forest grazing law and the forest revenue</td><td>Jungle satyagraha; firing at Turia</td></tr>
+        <tr><td class="num">1931</td><td>Singhpur, Chhatarpur</td><td>The Political Agent Fisher; the crowd at Charan Paduka</td><td>A public meeting on Makar Sankranti</td><td>Firing on 14 January 1931; the region's Jallianwala</td></tr>
+        <tr><td class="num">1937</td><td>Nagpur</td><td>N. B. Khare, then Ravi Shankar Shukla, premiers</td><td>Office under provincial autonomy</td><td>The first Congress ministry; resignation in 1939</td></tr>
+        <tr><td class="num">1939</td><td>Jabalpur (Tripuri)</td><td>Subhash Chandra Bose and Pattabhi Sitaramayya, rival candidates</td><td>Control of the Congress and the immediate ultimatum</td><td>Bose wins, then resigns; the Forward Bloc follows</td></tr>
+        <tr><td class="num">1942</td><td>Mandleshwar, Ghoda Dongri, Indore</td><td>Local satyagrahis; Ganjan Singh Korku</td><td>Quit India</td><td>Jailbreak, rail sabotage, firing in Sarafa Bazar</td></tr>
+        <tr><td class="num">1948 to 1956</td><td>Bhopal, Jabalpur</td><td>The States Reorganisation Commission</td><td>One state for the Hindi speaking centre</td><td>Part A, B and C states merged; the state of 1 November 1956, Bhopal capital, Jabalpur High Court</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="rail">
+    <h4>The MP map, 1861 to 1956</h4>
+    <svg viewBox="0 0 380 300" role="img" aria-label="Diagram of the two ancestries of Madhya Pradesh: the British Central Provinces and the princely states, joining on 1 November 1956">
+      <rect width="380" height="300" fill="#fff"/>
+      <g font-family="DejaVu Sans,Verdana,sans-serif" font-size="10.4">
+        <rect x="14" y="20" width="150" height="86" fill="#eceef1" stroke="#8d9aa6"/>
+        <text x="24" y="38" font-weight="600" fill="#33475b">BRITISH PROVINCE</text>
+        <text x="24" y="54">Central Provinces, 1861</text>
+        <text x="24" y="68">CP and Berar, 1903</text>
+        <text x="24" y="82">Nagpur capital to 1956</text>
+        <text x="24" y="96" fill="#6f675c">15 districts, governor's province</text>
+
+        <rect x="216" y="20" width="150" height="86" fill="#f3e9e1" stroke="#c2a289"/>
+        <text x="226" y="38" font-weight="600" fill="#96603f">PRINCELY STATES</text>
+        <text x="226" y="54">Gwalior, Indore, Bhopal</text>
+        <text x="226" y="68">Rewa, Orchha, Panna</text>
+        <text x="226" y="82">Malwa, Bundelkhand, Baghelkhand</text>
+        <text x="226" y="96" fill="#6f675c">accession, 1947 to 1948</text>
+
+        <path d="M89 106 L89 140 L190 140" fill="none" stroke="#6f675c" stroke-width="1.4"/>
+        <path d="M291 106 L291 140 L190 140" fill="none" stroke="#6f675c" stroke-width="1.4"/>
+        <path d="M190 140 L190 158" stroke="#6f675c" stroke-width="1.4" marker-end="url(#a1)"/>
+        <defs><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6f675c"/></marker></defs>
+
+        <rect x="70" y="160" width="240" height="52" fill="#e9eee9" stroke="#8aa294"/>
+        <text x="190" y="180" text-anchor="middle" font-weight="600" fill="#3e5a4c">MADHYA PRADESH, 1 NOVEMBER 1956</text>
+        <text x="190" y="196" text-anchor="middle">capital Bhopal, High Court at Jabalpur</text>
+        <text x="190" y="208" text-anchor="middle" fill="#6f675c">Part A, B and C states merged</text>
+
+        <text x="14" y="240" fill="#6f675c">Three dates make the state: 1861 the province,</text>
+        <text x="14" y="254" fill="#6f675c">1948 the accession, 1956 the merger.</text>
+        <text x="14" y="274" fill="#6f675c">Chhattisgarh leaves in 2000, and the High Court</text>
+        <text x="14" y="288" fill="#6f675c">follows the capital only in part.</text>
+      </g>
+    </svg>
+    <div class="note"><b>Why a slot and a section</b><br>
+      The slot keeps the state in every act. The section gives it the twelve rows the MPPSC paper asks for. Neither
+      works alone: a section alone reads as an appendix, and a slot alone has no detail.</div>
+  </div>
+</div>
+
+<h2>7 · The representations, and where each one is used</h2>
+<p>Five shapes, used for five different jobs. The rule is that a shape is chosen by the question, never by taste.</p>
+
+<table>
+  <thead><tr><th style="width:15%">Shape</th><th style="width:22%">Used for</th><th style="width:33%">Example from this chapter</th><th>Carries</th></tr></thead>
+  <tbody>
+    <tr><td><b>Stepper</b></td><td>a process with fixed stages</td><td>The route of a bill: petition, select committee, three readings, royal assent</td><td>stage names, dates, who acted at each</td></tr>
+    <tr><td><b>Authority chart</b></td><td>who appoints, who directs, who removes</td><td>1784: Crown, Board, Directors, Governor-General</td><td>named arrows, and the clause behind each</td></tr>
+    <tr><td><b>Seat matrix</b></td><td>a chamber filling over time</td><td>1861 to 1935: 12, 16, 60, 145, 205 seats, elected share shaded</td><td>each square is a seat, so the proportion is visible</td></tr>
+    <tr><td><b>Comparison rail</b></td><td>two things on the same criteria</td><td>1935 Act against the 1950 Constitution: kept, replaced, struck out, added</td><td>the same rows on both sides, article numbers</td></tr>
+    <tr><td><b>Ladder</b></td><td>power gained in steps</td><td>1861 talk, 1892 ask, 1919 vote, 1935 control, 1950 money</td><td>one verb and one year per rung</td></tr>
+    <tr><td><b>Causal flow</b></td><td>a crisis becoming a clause</td><td>famine 1770, loan 1772, Act 1773, court 1774, collision 1779, Act 1781</td><td>every arrow dated, every box a fact</td></tr>
+  </tbody>
+</table>
+
+<h3>The seat matrix, drawn</h3>
+<svg viewBox="0 0 900 216" role="img" aria-label="Seat matrix showing the chamber growing from twelve nominated members in 1861 to a partly elected chamber of two hundred and five in 1919">
+  <rect width="900" height="216" fill="#fff"/>
+  <g font-family="DejaVu Sans,Verdana,sans-serif" font-size="10.6">
+    <g transform="translate(30,40)">
+      <text y="-14" font-weight="600">1861 · 12 added members</text>
+      <g fill="#c9bfab" stroke="#a89e8a">
+        <rect x="0" y="0" width="14" height="14"/><rect x="18" y="0" width="14" height="14"/><rect x="36" y="0" width="14" height="14"/>
+        <rect x="54" y="0" width="14" height="14"/><rect x="72" y="0" width="14" height="14"/><rect x="90" y="0" width="14" height="14"/>
+        <rect x="108" y="0" width="14" height="14"/><rect x="126" y="0" width="14" height="14"/><rect x="144" y="0" width="14" height="14"/>
+        <rect x="162" y="0" width="14" height="14"/><rect x="180" y="0" width="14" height="14"/><rect x="198" y="0" width="14" height="14"/>
+      </g>
+      <text y="34" fill="#6f675c">none elected, at least half non official</text>
+    </g>
+    <g transform="translate(250,40)">
+      <text y="-14" font-weight="600">1892 · 16 added</text>
+      <g fill="#c9bfab" stroke="#a89e8a">
+        <rect x="0" y="0" width="14" height="14"/><rect x="18" y="0" width="14" height="14"/><rect x="36" y="0" width="14" height="14"/>
+        <rect x="54" y="0" width="14" height="14"/><rect x="72" y="0" width="14" height="14"/><rect x="90" y="0" width="14" height="14"/>
+        <rect x="108" y="0" width="14" height="14"/><rect x="126" y="0" width="14" height="14"/><rect x="144" y="0" width="14" height="14"/>
+        <rect x="162" y="0" width="14" height="14"/>
+      </g>
+      <g fill="#96603f" stroke="#7c4f33">
+        <rect x="180" y="0" width="14" height="14"/><rect x="198" y="0" width="14" height="14"/><rect x="216" y="0" width="14" height="14"/>
+        <rect x="234" y="0" width="14" height="14"/><rect x="252" y="0" width="14" height="14"/><rect x="270" y="0" width="14" height="14"/>
+      </g>
+      <text y="34" fill="#6f675c">recommended, not elected</text>
+    </g>
+    <g transform="translate(560,40)">
+      <text y="-14" font-weight="600">1909 · 60 at the centre</text>
+      <g fill="#c9bfab" stroke="#a89e8a">
+        <rect x="0" y="0" width="14" height="14"/><rect x="18" y="0" width="14" height="14"/><rect x="36" y="0" width="14" height="14"/>
+        <rect x="54" y="0" width="14" height="14"/><rect x="72" y="0" width="14" height="14"/><rect x="90" y="0" width="14" height="14"/>
+        <rect x="108" y="0" width="14" height="14"/><rect x="126" y="0" width="14" height="14"/>
+      </g>
+      <g fill="#96603f" stroke="#7c4f33">
+        <rect x="144" y="0" width="14" height="14"/><rect x="162" y="0" width="14" height="14"/><rect x="180" y="0" width="14" height="14"/>
+        <rect x="198" y="0" width="14" height="14"/><rect x="216" y="0" width="14" height="14"/><rect x="234" y="0" width="14" height="14"/>
+        <rect x="252" y="0" width="14" height="14"/><rect x="270" y="0" width="14" height="14"/>
+      </g>
+      <g fill="#3e5a4c" stroke="#2f463c">
+        <rect x="288" y="0" width="14" height="14"/><rect x="306" y="0" width="14" height="14"/><rect x="324" y="0" width="14" height="14"/>
+        <rect x="342" y="0" width="14" height="14"/>
+      </g>
+      <text y="34" fill="#6f675c">28 official, 32 non official</text>
+    </g>
+    <g transform="translate(30,130)">
+      <text y="-14" font-weight="600">1919 · 145 in the two houses, over 200 in the provinces</text>
+      <g fill="#96603f" stroke="#7c4f33">
+        <rect x="0" y="0" width="10" height="10"/><rect x="13" y="0" width="10" height="10"/><rect x="26" y="0" width="10" height="10"/>
+        <rect x="39" y="0" width="10" height="10"/><rect x="52" y="0" width="10" height="10"/><rect x="65" y="0" width="10" height="10"/>
+        <rect x="78" y="0" width="10" height="10"/><rect x="91" y="0" width="10" height="10"/><rect x="104" y="0" width="10" height="10"/>
+        <rect x="117" y="0" width="10" height="10"/><rect x="130" y="0" width="10" height="10"/><rect x="143" y="0" width="10" height="10"/>
+        <rect x="156" y="0" width="10" height="10"/><rect x="169" y="0" width="10" height="10"/><rect x="182" y="0" width="10" height="10"/>
+        <rect x="195" y="0" width="10" height="10"/><rect x="208" y="0" width="10" height="10"/><rect x="221" y="0" width="10" height="10"/>
+        <rect x="234" y="0" width="10" height="10"/><rect x="247" y="0" width="10" height="10"/><rect x="260" y="0" width="10" height="10"/>
+        <rect x="273" y="0" width="10" height="10"/><rect x="286" y="0" width="10" height="10"/><rect x="299" y="0" width="10" height="10"/>
+      </g>
+      <g fill="#c9bfab" stroke="#a89e8a">
+        <rect x="312" y="0" width="10" height="10"/><rect x="325" y="0" width="10" height="10"/><rect x="338" y="0" width="10" height="10"/>
+        <rect x="351" y="0" width="10" height="10"/><rect x="364" y="0" width="10" height="10"/><rect x="377" y="0" width="10" height="10"/>
+        <rect x="390" y="0" width="10" height="10"/><rect x="403" y="0" width="10" height="10"/><rect x="416" y="0" width="10" height="10"/>
+        <rect x="429" y="0" width="10" height="10"/><rect x="442" y="0" width="10" height="10"/><rect x="455" y="0" width="10" height="10"/>
+        <rect x="468" y="0" width="10" height="10"/><rect x="481" y="0" width="10" height="10"/><rect x="494" y="0" width="10" height="10"/>
+        <rect x="507" y="0" width="10" height="10"/><rect x="520" y="0" width="10" height="10"/><rect x="533" y="0" width="10" height="10"/>
+        <rect x="546" y="0" width="10" height="10"/><rect x="559" y="0" width="10" height="10"/><rect x="572" y="0" width="10" height="10"/>
+        <rect x="585" y="0" width="10" height="10"/><rect x="598" y="0" width="10" height="10"/><rect x="611" y="0" width="10" height="10"/>
+        <rect x="624" y="0" width="10" height="10"/><rect x="637" y="0" width="10" height="10"/><rect x="650" y="0" width="10" height="10"/>
+        <rect x="663" y="0" width="10" height="10"/><rect x="676" y="0" width="10" height="10"/><rect x="689" y="0" width="10" height="10"/>
+        <rect x="702" y="0" width="10" height="10"/><rect x="715" y="0" width="10" height="10"/><rect x="728" y="0" width="10" height="10"/>
+        <rect x="741" y="0" width="10" height="10"/><rect x="754" y="0" width="10" height="10"/><rect x="767" y="0" width="10" height="10"/>
+        <rect x="780" y="0" width="10" height="10"/><rect x="793" y="0" width="10" height="10"/><rect x="806" y="0" width="10" height="10"/>
+      </g>
+      <text y="30" fill="#6f675c">each square is one seat: shaded is elected, pale is nominated or official</text>
+    </g>
+  </g>
+</svg>
+
+<h2>8 · The chapter in categories and subcategories</h2>
+<p>The heading tree, so the implementor never invents a level and the reader always knows where he is. H1 the
+chapter, H2 the module, H3 the act or movement, H4 the clause.</p>
+
+<ol class="outline">
+  <li><b>H1 · Chapter 01, the historical background, 1600 to 1950</b>
+    <ul>
+      <li><b>H2 · A. The charter age, 1600 to 1765</b>
+        <ul>
+          <li>H3 1600 the charter: the seas, the term, the corporation</li>
+          <li>H3 1717 the farman: the duty free trade and the grievance it becomes</li>
+          <li>H3 1757 and 1764: Plassey, Buxar, and the emperor in the camp</li>
+          <li>H3 1765 the diwani: revenue without responsibility</li>
+        </ul>
+      </li>
+      <li><b>H2 · B. The Company statutes, 1773 to 1853</b>
+        <ul>
+          <li>H3 each act: 1773, 1781, 1784, 1786, 1793, 1813, 1833, 1853
+            <ul>
+              <li>H4 the clause, the numbers, the collision it caused, the trap</li>
+            </ul>
+          </li>
+          <li>H3 the six threads across the eighty years: trade, home government, the council, the legislature, revenue, law</li>
+        </ul>
+      </li>
+      <li><b>H2 · C. Battles and shocks, in one summary place</b>
+        <ul><li>H3 nine cards, each with the five impact questions</li></ul>
+      </li>
+      <li><b>H2 · D. Crown rule, 1858 to 1935</b>
+        <ul>
+          <li>H3 1858 the transfer</li>
+          <li>H3 1861, 1892, 1909: the room fills before the vote arrives</li>
+          <li>H3 1919 dyarchy, and why it failed</li>
+          <li>H3 1919 to 1922: Rowlatt, Jallianwala, Khilafat, Non-Cooperation</li>
+          <li>H3 1927 to 1935: Simon, the Round Tables, the Award, the Pact, the lists</li>
+        </ul>
+      </li>
+      <li><b>H2 · E. The transfer and the graft, 1937 to 1950</b>
+        <ul>
+          <li>H3 1937 ministries, 1939 resignations</li>
+          <li>H3 1940 to 1946: the Offer, Cripps, Quit India, the trials, the mutiny, the Mission</li>
+          <li>H3 1947 the Act, the nine months</li>
+          <li>H3 1950 what was kept, what was refused, article by article</li>
+        </ul>
+      </li>
+      <li><b>H2 · F. Madhya Pradesh, the state's own line</b>
+        <ul>
+          <li>H3 1842 to 1857: the risings and the martyrs</li>
+          <li>H3 1861 to 1937: province, lease, dyarchy, ministry</li>
+          <li>H3 1923 to 1942: the region's own satyagrahas</li>
+          <li>H3 1948 to 1956: accession, merger, capital, court</li>
+        </ul>
+      </li>
+      <li><b>H2 · G. Learning apparatus</b>
+        <ul>
+          <li>H3 the master grid, fifteen statutes by five columns</li>
+          <li>H3 the lexicon, with Devanagari</li>
+          <li>H3 the recall drill and the twelve numbers to carry</li>
+          <li>H3 the exam hall: prelims items with keys, mains skeletons</li>
+          <li>H3 the pen drill: six sketches in six minutes</li>
+          <li>H3 current affairs: the codes of 2023 and 2024, and the living edge of 1935</li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+</ol>
+
+<h2>9 · Pictures: twenty four plates, twenty four sketches</h2>
+<p>One plate per mechanism, one sketch per answer. The plate replaces the prose beside it; the sketch is what the
+candidate draws in the margin before the first sentence.</p>
+
+<div class="grid2">
+  <div>
+    <h4>The plates</h4>
+    <table>
+      <thead><tr><th style="width:10%">No</th><th>Plate</th><th style="width:22%">Section</th></tr></thead>
+      <tbody>
+        <tr><td>P1</td><td>The grant on a world map</td><td>1.1</td></tr>
+        <tr><td>P2</td><td>The Company machine, 1772</td><td>1.1 to 1.5</td></tr>
+        <tr><td>P3</td><td>Council arithmetic, 1773 to 1786</td><td>1773</td></tr>
+        <tr><td>P4</td><td>Court against council, 1773 to 1781</td><td>1781</td></tr>
+        <tr><td>P5</td><td>Double government, 1784</td><td>1784</td></tr>
+        <tr><td>P6</td><td>The renewal cycle, 1793 to 1853</td><td>charters</td></tr>
+        <tr><td>P7</td><td>The civil service ladder, 1773 to 1950</td><td>1853</td></tr>
+        <tr><td>P8</td><td>The chamber filling, 1861 to 1919</td><td>1909</td></tr>
+        <tr><td>P9</td><td>Dyarchy, the fork</td><td>1919</td></tr>
+        <tr><td>P10</td><td>Rowlatt to Non-Cooperation</td><td>1919 to 1922</td></tr>
+        <tr><td>P11</td><td>71 into 148</td><td>1932</td></tr>
+        <tr><td>P12</td><td>The three lists</td><td>1935</td></tr>
+        <tr><td>P13</td><td>The graft</td><td>1935 to 1950</td></tr>
+        <tr><td>P14</td><td>Nine months, 1947</td><td>1947</td></tr>
+        <tr><td>P15</td><td>Emergency conversion</td><td>1935 to 1950</td></tr>
+        <tr><td>P16</td><td>Two ancestries of MP</td><td>MP</td></tr>
+        <tr><td>P17</td><td>The master grid</td><td>revision</td></tr>
+        <tr><td>P18</td><td>The demands answered, 1885 to 1947</td><td>ledger B</td></tr>
+        <tr><td>P19</td><td>The battles and their statutes</td><td>summary</td></tr>
+        <tr><td>P20</td><td>The six threads, one matrix</td><td>revision</td></tr>
+        <tr><td>P21</td><td>Who held power, 1765 and 1950</td><td>closing</td></tr>
+        <tr><td>P22</td><td>Revenue: diwani to Article 266</td><td>fiscal</td></tr>
+        <tr><td>P23</td><td>Law: 1774 to Article 124</td><td>judicature</td></tr>
+        <tr><td>P24</td><td>The MP freedom trail</td><td>MP</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="rail">
+    <h4>The sketches</h4>
+    <table>
+      <thead><tr><th style="width:10%">No</th><th>Sketch, forty five seconds</th><th style="width:22%">Marks</th></tr></thead>
+      <tbody>
+        <tr><td>S1</td><td>Two masters, 1784</td><td>5 and 11</td></tr>
+        <tr><td>S2</td><td>The 1773 collision</td><td>5</td></tr>
+        <tr><td>S3</td><td>The ladder, talk to money</td><td>11</td></tr>
+        <tr><td>S4</td><td>The graft, kept and replaced</td><td>11 and 15</td></tr>
+        <tr><td>S5</td><td>Emergency conversion</td><td>11</td></tr>
+        <tr><td>S6</td><td>MP, two arrows into one box</td><td>MPPSC 5</td></tr>
+        <tr><td>S7</td><td>Dyarchy fork, money and responsibility</td><td>11</td></tr>
+        <tr><td>S8</td><td>The three lists as three columns</td><td>5</td></tr>
+        <tr><td>S9</td><td>Cause, battle, act, article</td><td>5 and 11</td></tr>
+        <tr><td>S10</td><td>The demand ledger as a seesaw</td><td>11</td></tr>
+      </tbody>
+    </table>
+    <div class="ok"><b>Twenty four and ten is the plan, not a wish.</b><br>
+      Ten sketches is the examined subset of the twenty four plates. The rest are for reading, not for the hall.</div>
+  </div>
+</div>
+
+<h2>10 · Images: what goes where</h2>
+<p>Fifty one pictures are already in the chapter and each will be registered with its kind. The plan adds no new
+generated scene unless a station has no picture, and it converts six subjects from scene to drawing, because a map
+answers the question and a painting does not.</p>
+
+<table>
+  <thead><tr><th style="width:22%">Subject</th><th style="width:14%">Kind</th><th style="width:34%">Why this kind</th><th>Caption clause</th></tr></thead>
+  <tbody>
+    <tr><td>The charter seas, 1600</td><td>drawn map</td><td>The grant is two lines on a sea, and a map shows both</td><td>Drawn by this course from public domain geodata.</td></tr>
+    <tr><td>The three presidencies, 1772</td><td>drawn map</td><td>Distance is the argument, and distance needs a scale</td><td>Drawn by this course from public domain geodata.</td></tr>
+    <tr><td>The spread of 1857</td><td>drawn map</td><td>Nine places, one line of causation</td><td>Drawn by this course from public domain geodata.</td></tr>
+    <tr><td>Central Provinces, 1861, 1903, 1956</td><td>drawn map</td><td>Three boundaries that move</td><td>Drawn by this course from public domain geodata.</td></tr>
+    <tr><td>The trial of Nandakumar, 1775</td><td>generated scene</td><td>A room, a bench, a defendant: atmosphere</td><td>Reconstruction: an illustration, not a photograph; details indicative.</td></tr>
+    <tr><td>Dandi, April 1930</td><td>generated scene</td><td>A march, a handful of salt</td><td>Reconstruction: an illustration, not a photograph; details indicative.</td></tr>
+    <tr><td>The Assembly, 9 December 1946</td><td>generated scene</td><td>A hall, and who was absent from it</td><td>Reconstruction: an illustration, not a photograph; details indicative.</td></tr>
+    <tr><td>Charan Paduka, 14 January 1931</td><td>generated scene</td><td>The MP martyrdom that needs a face</td><td>Reconstruction: an illustration, not a photograph; details indicative.</td></tr>
+  </tbody>
+</table>
+
+<h2>11 · How a station is written, in order</h2>
+<ol>
+  <li>Fill the nine dossier fields from the source. If a field cannot be filled, stop and ask.</li>
+  <li>Write the four bands: trigger, mechanism, outcome, trap. Forty to ninety words each.</li>
+  <li>Draw the plate, with <code>platekit</code>, twelve particulars minimum, and delete the prose it replaces.</li>
+  <li>Choose the picture, register it, and write its clause.</li>
+  <li>Write the MP slot, one line, pointing at its row in the MP section.</li>
+  <li>Add the recall line and the sketch, with the marks it earns.</li>
+  <li>Run the four checks: no dash, no collision, no empty patch, no fact without a source.</li>
+</ol>
+
+<div class="ok"><b>What this plan is for</b><br>
+The implementor builds to this shape on the working branch, station by station, and the auditor checks each
+station against the same shape. Nothing here is a preference: a missing cell, a plate under twelve particulars, or
+a picture without a clause is a fail, and the station returns.</div>
+
+<div class="foot">
+Prepared as the coverage plan for Chapter 01, on the branch <code>arena/edcf8c4f-mp</code>.
+Sources for every date and name: the statutes as printed, the Constituent Assembly Debates,
+M. Laxmikanth, <i>Indian Polity</i>, 8th edition, and D.D. Basu.
+</div>
+
+</div>
+</body>
+</html>
