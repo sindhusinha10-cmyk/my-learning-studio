@@ -23,7 +23,7 @@ that fails an acceptance test in part 16.
 
 ### Part 0 · The state of the work, measured
 
-| Measure | Part 1A | Part 1B | Total |
+| Measure | Old 1A | Old 1B | Total |
 |---|---|---|---|
 | Words | 25,558 | 54,419 | 79,977 |
 | Figures | 47 | 92 | 139 |
@@ -31,6 +31,10 @@ that fails an acceptance test in part 16.
 | Images | 17 | 34 | 51 |
 | Tables | 15 | 41 | 56 |
 | Dash codepoints on the seven served surfaces | 0 | 0 | 0 |
+
+The measurement is taken on the old two part cut. The editor's decision of
+26 October 2026 recuts the chapter into three parts at 1757 and 1857, so the
+figures above are a baseline and not a plan. See part 6.0.
 
 Closed and not to be reopened: the dash guard in both builders and the pre-commit
 hook, the canonical sources line on all 32 pages, the renderer bug that printed a
@@ -46,7 +50,7 @@ Open, and this brief closes it:
 5. 106 of 139 captions carry no clause saying what kind of picture they are;
 6. nine duplicate clusters of figures, unmerged;
 7. no sketch card, no pen drill;
-8. four text defects, listed in part 13.
+8. three live defects, listed in part 20.2.
 
 ### Part 1 · The editor's decisions, which override everything else
 
@@ -97,14 +101,22 @@ auditor re-runs the tests on every push and reports only what fails.
    citation line, image prompt or diagram label. The file names on the shelf
    carry commercial imprints; those names belong in a repository manifest and
    nowhere in the book.
-3. **Canonical sources only**: the statutes as printed, the Constituent Assembly
+3. **Internet verification is permitted, citation is not.** The statutes as
+   printed, the Gazette, the Hansard record and the archive pages may be checked
+   online, and the URL and the date of retrieval go in the register row. No
+   coaching site, blog, video or aggregator may be cited, and no fact is printed
+   on the strength of one source of that kind. Where two books disagree, the
+   conflict goes to the editor with both readings, not into the text.
+4. **Canonical sources only**: the statutes as printed, the Constituent Assembly
    Debates, the Constitution of India, and the standard references named in part
    4. A fact you cannot trace is not printed. Where a number is contested, state
    it once and name the basis in the same sentence, and never write a sentence
    about how hard it is to count.
-4. **No silent loss.** Part 5 governs.
-5. **No renumbering of a section** without a mapping table from old number to
+5. **No silent loss.** Part 5 governs.
+6. **No renumbering of a section** without a mapping table from old number to
    new, because the recall keys and the cross references depend on the numbers.
+   The split into three parts is the largest renumbering the chapter will ever
+   take, and it is done once, under `polity/audit/STRUCTURE-01.md`.
 
 ### Part 4 · The shelf: read every volume, and prove it
 
@@ -127,10 +139,12 @@ miscellaneous volumes. Read them to find out what a fact is. Then trace the fact
 to Tier 1 or to the statute. Anything that exists only here is marked with the
 double dagger and named to the auditor in the report; it is not printed as fact.
 
-**Tier 3, technique.** The handwritten complete Polity volume, which is the model
-for the sketch card, and the two `.docx` note sets, and the vision and mains
-folders. A sketch is a technique and not a fact, so this volume may be named as
-the model for the sketches. No other Tier 3 material enters the book.
+**Tier 3, technique.** The handwritten complete Polity volume, which the editor
+has assigned to the mains answer section and not to the sketch cards, and the two
+`.docx` note sets, and the vision and mains folders. Its role is the shape of a
+written answer: how many points, in what order, with what diagram in the margin.
+The sketches come from the forty five second drill in part 12 and from nowhere
+else. No other Tier 3 material enters the book.
 
 **The shelf manifest.** Publish `polity/work/01/27-shelf-read.md`, one row per
 volume: file name, pages or sections used, what it supplied, what it could not
@@ -172,6 +186,32 @@ One station per instrument, from the charter of 1600 through the fifteen
 statutes to the 1947 Act and the 1950 Constitution. Seven elements, in this
 order.
 
+**6.0 The three parts, decided 26 October 2026.** The chapter is one story in
+three movements, not two halves. The cut falls at the two events that change what
+the Company is.
+
+| Part | Range | The question it answers | Opens on | Closes on |
+|---|---|---|---|---|
+| 1 | 1600 to 1757 | how a trading licence became a territorial power | the charter of 1600 | Plassey, June 1757 |
+| 2 | 1757 to 1857 | how a power became a government, and what broke it | the diwani and the drain | the revolt, and the transfer it forced |
+| 3 | 1857 to 1947 | how a government became a constitution | the Queen's Proclamation | the transfer of power, with the graft as its closing bridge to 1950 |
+
+Three consequences, and they are requirements:
+
+1. **Plassey closes part 1.** Part 1 ends on the victory of June 1757, which hands
+   the Company a province's revenue and no legal right to it. Part 2 opens on that
+   gap: the diwani of 1765, the drain, and the first statute that tried to govern
+   a merchant holding a revenue. The consequence belongs to part 2, the victory to
+   part 1, and no sentence may be left straddling the two.
+2. **Part 2 is the statute run**, 1773 to 1853, and it is where the pillar deltas
+   do most of their work.
+3. **The graft stays in part 3** as its last two sections, so the chapter ends at
+   Articles 372 and 395 and hands the Assembly to chapter 02.
+
+The word, figure and plate budget is set per part in part 6.6, and the migration
+rules for the three files are in `polity/audit/STRUCTURE-01.md`. No prose is
+rewritten during the split.
+
 **6.1 The four questions**, forty to ninety words each. **Trigger** the crisis.
 **Mechanism** the clause. **Outcome** what changed at once. **Exam trap** written
 as a wrong statement followed by the correction, because that is how it is
@@ -197,15 +237,28 @@ examined.
 beside the table. The scene shows the room, the plate shows the machine. Never
 two scenes for one event.
 
-**6.5 The event subsections**, for the movements that produced this act, written
-to the event page shape in part 8, 300 to 600 words each.
+**6.5 The movement sheets**, for the movements that produced this act, in the form
+of part 8.2: a table first, one plate, and prose only where the table cannot carry
+the fact. Not a prose page.
 
 **6.6 The drill.** Two recall lines and one sketch with the marks it earns.
 
 **6.7 The MP line**, absent where nothing happened.
 
 Length: 550 to 900 words of prose per station, plus the tables and plates, except
-where part 9 says otherwise.
+where part 9 says otherwise. There is no ceiling on the chapter, only a ban on
+repetition: a fact is told once, at its station, and referred to afterwards by a
+cross reference and a number, never retold. A paragraph that repeats a table is
+deleted and the table kept.
+
+**6.6 The budget, per part.** These are floors, not ceilings, and they exist so
+that no part is starved.
+
+| Part | Stations | Movement sheets | Plates | Images | Draft words |
+|---|---|---|---|---|---|
+| 1 | 1600 as a survey, then 2 stations | 6 | 6 | 6 | 9,000 |
+| 2 | 8 stations | 14 | 10 | 12 | 24,000 |
+| 3 | 6 stations, plus the graft | 30 | 12 | 20 | 40,000 |
 
 **The fifteen stations**, with the plate, the trap and the MP line each owns.
 Every date is verified against the source before printing; where an assent date
@@ -322,7 +375,27 @@ Seven fields. This is where the editor's demand for detail is met.
 | What survives | the article, the institution, the memory, or nothing | an article number or the word nothing |
 
 Each event page carries one image or one plate or one map, and one exam line.
-300 to 600 words: 600 where a statute followed, 300 for a local action.
+
+**8.2 The form is a sheet, not an essay.** The editor's correction of 26 October
+2026 is that a full prose page per movement is too much, and that the detail
+should be carried in a shape a candidate can revise from. So an event is published
+as a sheet:
+
+| Element | Rule |
+|---|---|
+| the seven field table | the spine. Every field filled, no field empty, no field a paragraph |
+| the dated beats | three to six, each one line, in the table and not in prose |
+| one plate or one map or one image | whatever shows the thing that words cannot: the route, the room, the spread of the risings |
+| the prose | capped at 250 words, and only for what a table cannot carry: the grievance in the words of the record, the reason the method worked, the argument that still divides historians |
+| the exam line | one sentence, and one previous year item where the paper has asked it |
+
+Two exceptions, and only two. The 1858 station runs to 1,500 words because it is
+the hinge of the book. And a movement that produced a statute may run to 400
+words of prose where the causal chain from the street to the clause cannot be
+tabulated.
+
+A sheet with a full table and no prose beats a page of prose with no table. If a
+choice has to be made, the table wins.
 
 **Three registers, and every event belongs to exactly one.**
 
@@ -362,7 +435,9 @@ Each event page carries one image or one plate or one map, and one exam line.
   Durgabai Deshmukh. A name that cannot be sourced is left out and the omission
   is recorded in the exclusion register.
 
-Roughly eighty event pages, twenty of them at 600 words.
+Roughly eighty sheets in part 8.2 form: about sixty as tables with a plate and
+under 250 words of prose, twenty with the longer prose allowance because a
+statute followed them.
 
 ### Part 9 · 1858, which is the huge station
 
@@ -475,6 +550,9 @@ plate, and its grammar is fixed by the 1773 prototype.
 | P22 | Revenue, diwani to Article 266 | fiscal | axis |
 | P23 | Law, 1774 to Article 124 | judicature | case ladder |
 | P24 | The MP freedom trail | MP | map |
+| P25 | The graft wall, with icons | the graft, part 3 | icon panel plate |
+| P26 | Privilege and immunity, 1919 to 1950 | the graft | comparison rail |
+| P27 | The purse, 1860 to 2026 | the graft | axis with bars |
 
 **The ten sketches**, each drawable in forty five seconds with a pen and no
 ruler, each with the marks it earns: S1 two masters 1784; S2 the 1773 collision;
@@ -562,14 +640,20 @@ the number, give the date. No second person outside an instruction box.
 
 ### Part 15 · The heading tree, so no level is invented
 
-**H1** the chapter. **H2** the module: A the charter age, B the Company statutes,
-C battles and shocks, D Crown rule, E the transfer and the graft, F Madhya
-Pradesh, G the learning apparatus. **H3** the act, movement, session or
-association. **H4** the clause, the number, the collision, the trap.
+**H1** the chapter. **H2** the part: Part 1, Part 2, Part 3, then the apparatus.
+**H3** the module inside a part: A the charter age, B the Company statutes, C
+battles and shocks, D Crown rule, E the transfer and the graft, F Madhya Pradesh,
+G the learning apparatus. **H4** the act, movement, session or association.
+**H5** the clause, the number, the collision, the trap.
 
-The MP register is F, and it is a module of the chapter, not an appendix. The
-movement register sits inside D and E in date order, or as its own H2 if it
-grows past a thousand words.
+Five levels is one more than the chapter uses today, and it is the price of three
+parts. The alternative, flattening the parts into the modules, is rejected
+because the parts are the story and the modules are the filing system.
+
+The MP register is F in part 3, and it is a module, not an appendix. The movement
+register sits inside the modules in date order, or as its own H3 where it grows
+past a thousand words. The plates P25 to P27 are new and belong to the graft and
+the two comparison rails.
 
 ### Part 16 · Order of work, with six stage gates
 
@@ -592,7 +676,7 @@ register, the battle summary, the two pillar views, the master grid, the pen
 drill, the lexicon, the recall, the exam hall. Gate: the counts match the plan.
 
 **Stage 6, the images and the repairs.** The image register, the caption clauses,
-the duplicate merges, the four text defects, the final scan. Gate: the acceptance
+the duplicate merges, the three live defects in part 20.2, the final scan. Gate: the acceptance
 list below.
 
 ### Part 17 · Acceptance, which the auditor repeats on every push
@@ -614,6 +698,15 @@ list below.
     and no overflow.
 12. The three chair references agree, figure 55's caption names Linlithgow, and
     no stray figure sits in a caption.
+14. The index badges carry a reading time computed from the word count, at 200
+    words a minute, rounded to five minutes.
+15. No board carries prose inside a rectangle: the four boards named in part
+    20.2 are converted to platekit plates or demoted to tables, with the prose
+    they carried moved, not summarised.
+16. The page weight of each chapter file stays under 4 MB and the widest plate
+    reads without horizontal scroll at 380px.
+17. A second independent read of the shelf is recorded, with its disagreements
+    against the first read listed.
 13. The eleven women and the twelve MP rows each appear with a date.
 
 ### Part 18 · What to report back
@@ -623,17 +716,143 @@ results with the command output pasted; the reconciliation counts; the plate lis
 with particulars per plate; the event count by register; the images registered by
 kind; the volumes read, against the shelf count; and any question you batched.
 
-### Part 19 · Questions to batch at the end of stage 1
+### Part 19 · The editor's answers of 26 October 2026, which close the questions
 
-1. Is the 1773 proposal column drawn from the bill's text or from the recorded
-   debate, where the two differ?
-2. May the 1858 station run to 1,500 words, as part 9 assumes?
-3. The two Laxmikanth printings and the two Basu printings differ in places.
-   Where they do, the 8th edition Laxmikanth and the later Basu govern. Confirm.
-4. Does the movement register sit inside modules D and E, or stand as its own
-   module between E and F?
+The four questions of the earlier draft are answered, and two of them were
+answered by changing the design rather than by choosing between two options.
 
-## Paste to here
+| Question | The answer | What changes |
+|---|---|---|
+| Which printing governs where the Laxmikanth and Basu printings disagree | the 8th edition Laxmikanth, and the later Basu; the others are read only to catch a difference | no change, part 4 already says this |
+| How long the 1858 station may run | there is no word limit; the rule is no exaggeration and no repetition | 1,500 words as part 9 assumes, and the ban on retelling a fact stated in part 6.6 |
+| Whether the 1793 land settlement is in scope | yes | the revenue pillar runs to 1858, and the settlement gets a plate |
+| Whether the movement can carry a full prose page each | no. Detail yes, prose pages no | part 8.2, the movement sheet |
+| Which articles carry the graft | all four, and they want pictures, icons and a diagram rather than a paragraph | plates P25, P26 and P27 |
+| What the handwritten volume is for | the mains answer section, not the sketch cards | part 4 Tier 3, and part 12 sketches drawn from the drill alone |
+| May the implementor search the internet and ask the editor about books that disagree | yes, with the retrieval date in the register row, and the disagreement sent to the editor rather than settled in the text | part 3, item 3 |
+
+Two standing permissions follow, and they are narrow. The internet is for
+verification and for an archive photograph, never for a fact on its own. And a
+conflict between two books is a question for the editor, who answers it in one
+line and whose answer goes into `polity/work/01/18-DECISIONS.md`.
+
+### Part 20 · What this brief does not cover, stated so nothing is assumed
+
+Part 19 is the last question I expect you to raise, and part 20 is the last thing I owe you. This part is the last thing
+I owe you: the places where the brief stops, so that you do not read silence as
+approval.
+
+**20.1 Three boundaries to respect, not to cross.**
+
+1. **The material before 1773 is a survey and not a station.** The charter of
+   1600, the charters of 1661, 1668, 1712 and 1753, and the diwani of 1765 are
+   told in the opening section, with plate P1 on the grant and P2 on the Company
+   machine of 1772. They do not each get a nine field dossier, because a dossier
+   is a device for an instrument that changed the constitution, and these changed
+   a balance of trade. Where one of them did change the constitution, the diwani
+   of 1765 is the case, it is told inside the 1773 station as the cause, and its
+   facts live in the 1773 dossier.
+2. **The Constituent Assembly belongs to chapter 02.** Chapter 01 ends with the
+   Indian Independence Act of 1947, the graft plate P13 and the six threads. The
+   Assembly, the Objectives Resolution, the committees, the three readings and 26
+   November 1949 are chapter 02's station. Chapter 01 speaks of them only where a
+   clause of 1950 is being traced back, and it never retells the Assembly's
+   story. Duplication is a defect in both chapters and it is the likeliest one to
+   appear once the event pages start to grow.
+3. **The chapter is not a history of India.** A movement, a session or an
+   association enters only when it moved a clause or met a refusal. Everything
+   else, however famous, goes to the exclusion register with a reason.
+
+**20.2 The three live defects, with the repair stated.**
+
+| Defect | Where | The repair |
+|---|---|---|
+| The Joint Select Committee is said to sit "under the chairmanship of Sir Samuel Hoare" | part 1B, figure 55 caption, and it now contradicts the corrected body text | Linlithgow chaired; Hoare moved the appointing motion as Secretary of State. One sentence |
+| The index badges read 48 minutes and 40 minutes for pages of 25,558 and 54,419 words | `polity/index.html`, the two cards | recompute at 200 words a minute and round to five: 130 minutes and 270 minutes, and label the second figure as a full reading |
+| Four "before and after" boards and the INA bench carry prose inside a rectangle | part 1B, by the pile sort's own finding | convert each to a platekit plate, or demote to a table, and move the prose to the section it belongs to |
+
+There is no fourth defect. An earlier count said four and that count was wrong.
+
+**20.3 The apparatus needs a specification, not a mention.** Stage 5 asks for a
+lexicon, an exam hall and recall, and this brief so far has named them without
+saying what they are. They are these, and they are not optional.
+
+- **Lexicon**: 40 to 60 terms, each with the Devanagari form in `<span class="hi">`,
+  the statute or article where it first appears, and one sentence. Terms such as
+  diwani, firman, nizamat, sanad, escheat, subah, pargana, zamindari, ryotwari,
+  inam, jagir, dyarchy, reserved and transferred, instrument of accession,
+  paramountcy, lapse.
+- **Exam hall**: three blocks. Nine previous year items, each with the year, the
+  paper and the answer in one line. Seven statement based items in the "which of
+  the statements is correct" form, with the correct option and the reason. Two
+  mains questions with a skeleton: the demand of the question, four points, one
+  diagram to draw in the margin, one closing sentence.
+- **Recall**: twelve `<details>` items, question in the summary, answer in the
+  body, each answer one sentence and one number, placed at the ends of the
+  stations rather than collected at the back, so the reader meets them where the
+  forgetting happens.
+
+**20.4 The chapter has two readers, and one of them is an MPPSC candidate.** Add
+one table near the head of module F: the MP events already in the register,
+against the MPPSC Paper 1 or Paper 2 unit that examines them, and against the
+UPSC theme each one illustrates. Twelve rows, no new facts, so nothing is
+duplicated.
+
+**20.5 The shelf is read twice.** The editor's instruction is that a second AI
+cross-checks the same shelf. You do the first read and the manifest. When the
+manifest is published, an independent second read is commissioned against the
+same 38 entries, and its disagreements are listed in
+`polity/work/01/27-shelf-read.md` under a heading "second read". A disagreement
+is not a fault; an unlisted disagreement is.
+
+**20.6 Print, mobile, and weight.** The plates are dense and they will be heavy.
+Each chapter file stays under 4 MB. Every plate is legible at 380px without
+horizontal scrolling, which in practice means no plate below a 11px label and no
+text column that needs zooming. The print stylesheet hides the navigation block
+and keeps each plate on one page, as the existing stylesheet already attempts.
+
+**20.7 When the chapter is finished, these six checks are run from a clean
+checkout, not from your working tree**: the three tool checks; a link check on
+every internal anchor; an image check for a missing file, a missing `alt`, a
+missing caption clause; a count of stations against fifteen; a count of event
+pages against the register; and a grep for the twenty excluded coaching names.
+
+**20.8 And the honest limit.** When all of this is delivered, chapter 01 will
+carry the acts, the movements, the sessions, the battles, the province, the
+plates, the sketches and the tests. What it will not carry is the rest of the
+book: 27 further pages, chapter 02 among them, and the boundary in 20.1 means
+chapter 02's station is now the one that must be brought up to this standard. Do
+not start it in this branch.
+
+### Part 21 · The second reviewer, and what its findings change
+
+There are two reviewers, and they do different jobs. I audit facts, structure and
+the gate. The pedagogical reviewer, at `polity/prompts/07-pedagogy-reviewer.md`,
+reads the chapter the way a candidate reads it and answers four questions: does
+the story hold, where does a picture save a page, what can a candidate draw in
+forty five seconds, and what is unclear enough to ask.
+
+Three of its findings are already work and need no new instruction. The charters
+before 1757, the land settlement of 1793, and the movements and figures between
+1919 and 1947 are in parts 6, 8 and 9 of this brief.
+
+Four are new, and they are additions to the acceptance list in part 17:
+
+18. Every station names its six pillar cells, so that the pillar matrix in part 7
+    can be built from the stations and not written separately.
+19. The nine thin figures of the pedagogical review each carry a role clause and
+    a dated act: Gokhale, Dadabhai Naoroji, Curzon, Dalhousie, Ripon, Linlithgow,
+    Tilak, Bose and Jinnah.
+20. The two masters of 1784, the dyarchy fork and the graft rail appear as plates,
+    because those three are the highest gain pictures in the chapter.
+21. Every plate and every sketch carries a line saying what question it answers,
+    and the six pen sketches of part 12 sit together as one drill with the marks
+    each one earns.
+
+Its report on the chapter as it stands is `polity/audit/PEDAGOGY-REVIEW-01.md`.
+Read it with this brief, not instead of it: where the two disagree, this brief
+governs, and a disagreement is reported to the editor rather than resolved by
+the implementor.
 
 ---
 
@@ -644,9 +863,10 @@ kind; the volumes read, against the shelf count; and any question you batched.
 2. **How long the 1858 station may be**: 1,500 words, because you called it the
    huge one, and because the revolt, the transfer, the Proclamation, the army,
    the finance and the province cannot be told in less.
-3. **Whether a revision volume may be named**: only the handwritten volume, and
-   only as the model for the sketch card, because a sketch is a technique and not
-   a fact. Everything else on the shelf is read and never named.
+3. **Whether a revision volume may be named**: you have settled it. The
+   handwritten volume belongs to the mains answer section and to nothing else,
+   and the sketch cards are drawn from the forty five second drill in part 12.
+   Everything else on the shelf is read and never named.
 
 Two things are worth watching as the stages arrive. The event register is where
 this chapter either becomes the one you asked for or stays a statute list, and it

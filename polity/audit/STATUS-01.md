@@ -1,5 +1,9 @@
 # Chapter 01 completion status
 
+**Superseded by `polity/audit/FINAL-AUDIT-01.md`**, the signed scorecard of
+26 October 2026: 68 of 100, Reject, thirteen findings, twelve conditions for
+re-audit. This dashboard remains as the working history.
+
 Auditor's dashboard, 25 October 2026, on `arena/edcf8c4f-mp` at `b67c9cc`.
 Every line below was measured on the tree, not taken from a commit message.
 
