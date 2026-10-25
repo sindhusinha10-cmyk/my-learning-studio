@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 01 · the coverage plan</title>
+<style>
+  :root{
+    --ink:#23211e; --mute:#6f675c; --rule:#d8cfbe; --paper:#fdfcf8; --band:#f4efe3;
+    --indigo:#33475b; --green:#3e5a4c; --crimson:#74383c; --amber:#96603f; --gold:#8b7434;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#efece4;color:var(--ink);
+       font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+       font-size:15px;line-height:1.5}
+  .sheet{max-width:1180px;margin:0 auto;background:var(--paper);
+         box-shadow:0 2px 18px rgba(35,33,30,.13);padding:34px 40px 60px}
+  h1{font-family:Georgia,"DejaVu Serif",serif;font-size:30px;margin:0 0 4px;letter-spacing:-.2px}
+  h2{font-family:Georgia,"DejaVu Serif",serif;font-size:21px;margin:44px 0 6px;
+     padding-bottom:7px;border-bottom:2px solid var(--ink)}
+  h3{font-family:Georgia,"DejaVu Serif",serif;font-size:16px;margin:26px 0 6px}
+  h4{font-size:12px;letter-spacing:.9px;text-transform:uppercase;color:var(--mute);margin:18px 0 6px}
+  p{margin:8px 0}
+  .lede{color:var(--mute);font-size:15px;max-width:78ch}
+  .small{font-size:12.5px;color:var(--mute)}
+  .tag{display:inline-block;font-size:10.5px;letter-spacing:.8px;text-transform:uppercase;
+       padding:2px 7px;border:1px solid var(--rule);border-radius:2px;color:var(--mute);background:#fff}
+  .tag.a{color:var(--amber);border-color:#dccbb8}
+  .tag.b{color:var(--indigo);border-color:#c3ccd6}
+  .tag.c{color:var(--green);border-color:#bccdc2}
+  .tag.d{color:var(--crimson);border-color:#dcc0c2}
+  table{border-collapse:collapse;width:100%;margin:10px 0 6px;font-size:12.6px}
+  th,td{border:1px solid var(--rule);padding:6px 8px;vertical-align:top;text-align:left}
+  th{background:var(--band);font-size:10.6px;letter-spacing:.7px;text-transform:uppercase;color:var(--mute);font-weight:600}
+  tbody tr:nth-child(even){background:#faf8f2}
+  .num{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .card{border:1px solid var(--rule);background:#fff;padding:0;margin:14px 0}
+  .card > .head{background:var(--band);border-bottom:1px solid var(--rule);padding:9px 14px;
+                display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+  .card > .head b{font-family:Georgia,serif;font-size:15.5px}
+  .card > .body{padding:14px}
+  .grid2{display:grid;grid-template-columns:1.65fr 1fr;gap:16px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  @media(max-width:900px){.grid2,.grid3,.grid4{grid-template-columns:1fr}}
+  .rail{border-left:3px solid var(--rule);padding-left:12px}
+  .imgcell{width:132px}
+  .imgcell img{width:100%;display:block;border:1px solid var(--rule);filter:saturate(.92)}
+  .imgcell figcaption{font-size:10.4px;color:var(--mute);margin-top:4px;line-height:1.35}
+  .beat{border:1px solid var(--rule);background:#fff;padding:8px 10px}
+  .beat b{display:block;font-size:10.5px;letter-spacing:.8px;text-transform:uppercase;color:var(--mute)}
+  .beat.trig{border-top:3px solid var(--crimson)}
+  .beat.mech{border-top:3px solid var(--indigo)}
+  .beat.out{border-top:3px solid var(--green)}
+  .beat.trap{border-top:3px solid var(--gold)}
+  .kpi{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:16px 0 0}
+  .kpi div{border:1px solid var(--rule);background:#fff;padding:10px 12px}
+  .kpi b{display:block;font-family:Georgia,serif;font-size:22px;line-height:1.1}
+  .kpi span{font-size:11px;color:var(--mute);letter-spacing:.4px;text-transform:uppercase}
+  ul{margin:6px 0 6px 18px;padding:0}
+  li{margin:3px 0}
+  ol{margin:6px 0 6px 20px;padding:0}
+  .outline{font-size:13px}
+  .outline > li{margin:5px 0}
+  .outline ul li{margin:2px 0;color:#454139}
+  .note{border-left:3px solid var(--amber);background:#f8f3e9;padding:9px 12px;margin:12px 0;font-size:13px}
+  .ok{border-left:3px solid var(--green);background:#eef3ee;padding:9px 12px;margin:12px 0;font-size:13px}
+  .warn{border-left:3px solid var(--crimson);background:#f7ecec;padding:9px 12px;margin:12px 0;font-size:13px}
+  svg{display:block;width:100%;height:auto;border:1px solid var(--rule);background:#fff;margin:10px 0}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--mute);margin:8px 0 0}
+  .legend i{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:1px;vertical-align:-1px}
+  code{background:#f1ece0;padding:1px 4px;font-size:12px;border-radius:2px}
+  .foot{margin-top:40px;border-top:1px solid var(--rule);padding-top:10px;font-size:11.5px;color:var(--mute)}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<h1>Chapter 01 · the coverage plan</h1>
+<p class="lede">One page per act, one standing panel for Madhya Pradesh, one summary space for every battle and
+every shock, and a fixed shape for the tables and pictures that carry them. This is the contract the implementor
+builds to, and the auditor scores against. Dates, names and numbers below are the ones the plan commits to; the
+implementor verifies each against the source before it is printed.</p>
+
+<div class="kpi">
+  <div><b>15</b><span>statutes, 1773 to 1947</span></div>
+  <div><b>2</b><span>charter stations, 1600 and 1717</span></div>
+  <div><b>9</b><span>battles and shocks</span></div>
+  <div><b>12</b><span>MP events, dated</span></div>
+  <div><b>24</b><span>plates plus 24 sketches</span></div>
+</div>
+
+<h2>1 · The spine of the chapter</h2>
+<p>Nineteen stations in one line, each station a page. Six bridges carry the argument between them. A reader who
+can draw the spine from memory has the chapter.</p>
+
+<svg viewBox="0 0 1080 300" role="img" aria-label="Timeline of nineteen stations from the charter of 1600 to the Constitution of 1950, with six bridges between them">
+  <rect width="1080" height="300" fill="#fff"/>
+  <line x1="40" y1="150" x2="1040" y2="150" stroke="#c9bfab" stroke-width="2"/>
+  <!-- stations -->
+  <g font-family="DejaVu Sans,Verdana,sans-serif" font-size="10.6" fill="#23211e">
+    <!-- top row stations -->
+    <g>
+      <line x1="70" y1="150" x2="70" y2="118" stroke="#23211e"/><circle cx="70" cy="150" r="4" fill="#96603f"/>
+      <text x="70" y="110" text-anchor="middle" font-weight="600">1600</text>
+      <text x="70" y="98" text-anchor="middle" fill="#6f675c">charter</text>
+      <line x1="120" y1="150" x2="120" y2="118" stroke="#23211e"/><circle cx="120" cy="150" r="4" fill="#96603f"/>
+      <text x="120" y="110" text-anchor="middle" font-weight="600">1717</text>
+      <text x="120" y="98" text-anchor="middle" fill="#6f675c">farman</text>
+      <line x1="175" y1="150" x2="175" y2="118" stroke="#23211e"/><circle cx="175" cy="150" r="4" fill="#74383c"/>
+      <text x="175" y="110" text-anchor="middle" font-weight="600">1773</text>
+      <text x="175" y="98" text-anchor="middle" fill="#6f675c">Regulating</text>
+      <line x1="235" y1="150" x2="235" y2="118" stroke="#23211e"/><circle cx="235" cy="150" r="4" fill="#74383c"/>
+      <text x="235" y="110" text-anchor="middle" font-weight="600">1781</text>
+      <text x="235" y="98" text-anchor="middle" fill="#6f675c">Settlement</text>
+      <line x1="295" y1="150" x2="295" y2="118" stroke="#23211e"/><circle cx="295" cy="150" r="4" fill="#74383c"/>
+      <text x="295" y="110" text-anchor="middle" font-weight="600">1784</text>
+      <text x="295" y="98" text-anchor="middle" fill="#6f675c">Pitt</text>
+      <line x1="355" y1="150" x2="355" y2="118" stroke="#23211e"/><circle cx="355" cy="150" r="4" fill="#74383c"/>
+      <text x="355" y="110" text-anchor="middle" font-weight="600">1786</text>
+      <text x="355" y="98" text-anchor="middle" fill="#6f675c">Cornwallis</text>
+      <line x1="415" y1="150" x2="415" y2="118" stroke="#23211e"/><circle cx="415" cy="150" r="4" fill="#74383c"/>
+      <text x="415" y="110" text-anchor="middle" font-weight="600">1793</text>
+      <text x="415" y="98" text-anchor="middle" fill="#6f675c">charter</text>
+      <line x1="475" y1="150" x2="475" y2="118" stroke="#23211e"/><circle cx="475" cy="150" r="4" fill="#74383c"/>
+      <text x="475" y="110" text-anchor="middle" font-weight="600">1813</text>
+      <text x="475" y="98" text-anchor="middle" fill="#6f675c">charter</text>
+    </g>
+    <!-- bottom row stations -->
+    <g>
+      <line x1="535" y1="150" x2="535" y2="182" stroke="#23211e"/><circle cx="535" cy="150" r="4" fill="#74383c"/>
+      <text x="535" y="196" text-anchor="middle" font-weight="600">1833</text>
+      <text x="535" y="210" text-anchor="middle" fill="#6f675c">one law-maker</text>
+      <line x1="595" y1="150" x2="595" y2="182" stroke="#23211e"/><circle cx="595" cy="150" r="4" fill="#74383c"/>
+      <text x="595" y="196" text-anchor="middle" font-weight="600">1853</text>
+      <text x="595" y="210" text-anchor="middle" fill="#6f675c">competition</text>
+      <line x1="655" y1="150" x2="655" y2="182" stroke="#23211e"/><circle cx="655" cy="150" r="4" fill="#33475b"/>
+      <text x="655" y="196" text-anchor="middle" font-weight="600">1858</text>
+      <text x="655" y="210" text-anchor="middle" fill="#6f675c">Crown</text>
+      <line x1="715" y1="150" x2="715" y2="182" stroke="#23211e"/><circle cx="715" cy="150" r="4" fill="#33475b"/>
+      <text x="715" y="196" text-anchor="middle" font-weight="600">1861</text>
+      <text x="715" y="210" text-anchor="middle" fill="#6f675c">councils</text>
+      <line x1="775" y1="150" x2="775" y2="182" stroke="#23211e"/><circle cx="775" cy="150" r="4" fill="#33475b"/>
+      <text x="775" y="196" text-anchor="middle" font-weight="600">1892</text>
+      <text x="775" y="210" text-anchor="middle" fill="#6f675c">indirect</text>
+      <line x1="835" y1="150" x2="835" y2="182" stroke="#23211e"/><circle cx="835" cy="150" r="4" fill="#33475b"/>
+      <text x="835" y="196" text-anchor="middle" font-weight="600">1909</text>
+      <text x="835" y="210" text-anchor="middle" fill="#6f675c">electorates</text>
+      <line x1="895" y1="150" x2="895" y2="182" stroke="#23211e"/><circle cx="895" cy="150" r="4" fill="#33475b"/>
+      <text x="895" y="196" text-anchor="middle" font-weight="600">1919</text>
+      <text x="895" y="210" text-anchor="middle" fill="#6f675c">dyarchy</text>
+      <line x1="955" y1="150" x2="955" y2="182" stroke="#23211e"/><circle cx="955" cy="150" r="4" fill="#33475b"/>
+      <text x="955" y="196" text-anchor="middle" font-weight="600">1935</text>
+      <text x="955" y="210" text-anchor="middle" fill="#6f675c">the lists</text>
+      <line x1="1015" y1="150" x2="1015" y2="182" stroke="#23211e"/><circle cx="1015" cy="150" r="4" fill="#3e5a4c"/>
+      <text x="1015" y="196" text-anchor="middle" font-weight="600">1947</text>
+      <text x="1015" y="210" text-anchor="middle" fill="#6f675c">two dominions</text>
+    </g>
+    <!-- the bridges -->
+    <g fill="#6f675c" font-size="9.6">
+      <text x="147" y="140" text-anchor="middle">1765</text>
+      <text x="147" y="167" text-anchor="middle">diwani</text>
+      <text x="265" y="140" text-anchor="middle">1779</text>
+      <text x="265" y="167" text-anchor="middle">Cossijurah</text>
+      <text x="385" y="140" text-anchor="middle">1783</text>
+      <text x="385" y="167" text-anchor="middle">Fox bill</text>
+      <text x="505" y="140" text-anchor="middle">1830</text>
+      <text x="505" y="167" text-anchor="middle">Reform Act</text>
+      <text x="625" y="140" text-anchor="middle">1857</text>
+      <text x="625" y="167" text-anchor="middle">the revolt</text>
+      <text x="985" y="140" text-anchor="middle">1950</text>
+      <text x="985" y="167" text-anchor="middle">the Republic</text>
+    </g>
+    <text x="40" y="252" fill="#6f675c" font-size="10.5">Each station is one page of four bands: the four questions, the dossier table, the picture, and the MP slot.</text>
+    <text x="40" y="270" fill="#6f675c" font-size="10.5">Six bridges carry the argument, and each bridge owns one plate.</text>
+  </g>
+</svg>
+
+<div class="legend">
+  <span><i style="background:#96603f"></i>charter age, 1600 to 1765</span>
+  <span><i style="background:#74383c"></i>Company statutes, 1773 to 1853</span>
+  <span><i style="background:#33475b"></i>Crown statutes, 1858 to 1935</span>
+  <span><i style="background:#3e5a4c"></i>transfer and Republic, 1947 to 1950</span>
+</div>
+
+<h2>2 · What every station carries</h2>
+<p>Every act, battle, movement and MP event is built to one shape, so a reader learns the pattern once and can
+then find any particular in the same place on the page. Four bands, top to bottom.</p>
+
+<div class="grid4">
+  <div class="beat trig"><b>Band 1 · the four questions</b>
+    <p style="font-size:12.5px;margin:6px 0 0"><b>Trigger</b> the crisis.<br><b>Mechanism</b> the clause.<br>
+    <b>Outcome</b> what changed.<br><b>Exam trap</b> what is tested.</p></div>
+  <div class="beat mech"><b>Band 2 · the dossier table</b>
+    <p style="font-size:12.5px;margin:6px 0 0">Nine fields fixed by the plan: year and act, sitting and date,
+    battle or movement, key character with role, what happened, immediate impact, 1950 consequence, MP slot,
+    exam line.</p></div>
+  <div class="beat out"><b>Band 3 · the picture</b>
+    <p style="font-size:12.5px;margin:6px 0 0">One scene inside the table, one plate beside it. The scene shows
+    the room, the plate shows the machine.</p></div>
+  <div class="beat trap"><b>Band 4 · the drill</b>
+    <p style="font-size:12.5px;margin:6px 0 0">Two recall lines and one sketch, drawable in forty five seconds,
+    with the marks it earns.</p></div>
+</div>
+
+<h2>3 · One act, fully worked: the Regulating Act of 1773</h2>
+<p>This is the exact table shape for all fifteen statutes. The picture sits inside the table, in its own cell, so
+the reader never has to look away from the argument to find the scene.</p>
+
+<div class="card">
+  <div class="head"><b>Station 3 · 1773 · The Regulating Act</b><span class="tag b">Company statute</span></div>
+  <div class="body">
+    <div class="grid2">
+      <div>
+        <table>
+          <tbody>
+            <tr><th style="width:27%">Year and Act</th><td>1773 · The Regulating Act, 13 Geo. III c. 63</td></tr>
+            <tr><th>Sitting</th><td>British Parliament, session of 1772 to 1773. Royal assent 10 June 1773. The Commons examined the Company's books in two sessions, 1772 and 1773.</td></tr>
+            <tr><th>Battle or movement</th><td>Buxar, 22 October 1764, and the famine of 1769 and 1770. The Company asked Parliament for a loan of 1.4 million pounds in 1772.</td></tr>
+            <tr><th>Key character, role</th><td><b>Lord North</b>, Prime Minister and First Lord of the Treasury, who moved the bill. <b>Warren Hastings</b>, Governor of Bengal from 1772, who became the first Governor-General. <b>Elijah Impey</b>, first Chief Justice of the Supreme Court at Calcutta, 1774.</td></tr>
+            <tr><th>What happened</th><td>Bengal was raised above Bombay and Madras. A Governor-General ruled with a council of four, by majority. The Crown named the four. A Supreme Court of one chief justice and three judges sat at Calcutta. The Court of Directors was made to report its revenue, civil and military affairs to the Treasury and to the Secretary of State.</td></tr>
+            <tr><th>Immediate impact</th><td>The Governor-General could be outvoted in his own council, and the council and the court each claimed to be sovereign. Both failures arrived within four years.</td></tr>
+            <tr><th>1950 consequence</th><td>The executive in council, Articles 74 and 79: a head of state who acts with a council, and a council that decides by majority.</td></tr>
+            <tr><th>MP slot</th><td>No British statute touched Nagpur or Jabalpur yet. The link is the Maratha province that will become the Central Provinces in 1861.</td></tr>
+            <tr><th>Exam line</th><td>1773 created a Governor-General, not a Governor-General of India, and it gave the Crown no power of appointment. Both come later, in 1833 and 1858.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="rail">
+        <figure class="imgcell" style="width:100%;margin:0">
+          <img src="../assets/img/01-p26-north-1773.webp" alt="Lord North moving the Regulating Bill in the House of Commons, 1773">
+          <figcaption><b>Fig 3</b> Lord North moves the Regulating Bill, 18 May 1773. Reconstruction: an illustration, not a photograph; details indicative.</figcaption>
+        </figure>
+        <div class="note" style="margin-top:12px"><b>The plate beside it</b><br>
+          Council arithmetic, 1773: five seats, the casting vote, the majority clause, and the court alongside,
+          in one authority chart. Twelve particulars minimum.</div>
+        <div class="ok"><b>The sketch in the margin</b><br>
+          One box labelled Governor-General in council, one box labelled Supreme Court, two arrows meeting head on,
+          a star marked no appeal clause. Forty five seconds.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<h2>4 · The fifteen dossiers, at a glance</h2>
+<p>This is the index the implementor fills, one row per statute, before any station is written. If a cell cannot
+be filled from a source, the row is not ready and the station is not written.</p>
+
+<table>
+  <thead><tr>
+    <th style="width:6%">Year</th><th style="width:15%">Act</th><th style="width:17%">Sitting and date</th>
+    <th style="width:16%">Battle or movement</th><th style="width:19%">Key character, role</th>
+    <th style="width:16%">What changed, in one clause</th><th>1950 article</th>
+  </tr></thead>
+  <tbody>
+    <tr><td class="num">1773</td><td>Regulating Act</td><td>Parliament, assent 10 June 1773</td><td>Buxar 1764, famine 1770, loan 1772</td><td>North, PM · Hastings, first Governor-General · Impey, first Chief Justice</td><td>Governor-General with a council of four, Supreme Court at Calcutta</td><td>74, 79</td></tr>
+    <tr><td class="num">1781</td><td>Amending Act, the Act of Settlement</td><td>Parliament, 1781</td><td>Cossijurah 1779, Nandakumar 1775</td><td>Hastings · Impey · Nandakumar, the zamindar hanged</td><td>Revenue and official acts exempted from the Court</td><td>the immunity that Article 300 and Article 361 later answer</td></tr>
+    <tr><td class="num">1784</td><td>Pitt's India Act</td><td>Parliament, assent August 1784</td><td>Fox's India Bill defeated, December 1783</td><td>Pitt, PM · Dundas, the Board's first effective president · Fox, the defeated author</td><td>A Board of Control over the Directors: double government</td><td>the Secretary of State's line, 1858 to 1947</td></tr>
+    <tr><td class="num">1786</td><td>Act of 1786</td><td>Parliament, 1786</td><td>Cornwallis refused the post without powers</td><td>Cornwallis, Governor-General · Dundas</td><td>The Governor-General may override his council</td><td>in form, the override that Article 356 later replaces</td></tr>
+    <tr><td class="num">1793</td><td>Charter Act</td><td>Parliament, renewal session</td><td>The twenty year cycle opens; war with Mysore</td><td>Cornwallis · Dundas · the Directors</td><td>Monopoly renewed for twenty years, Home Charges on Indian revenue</td><td>Article 266, the Consolidated Fund, in ancestry</td></tr>
+    <tr><td class="num">1813</td><td>Charter Act</td><td>Parliament, renewal session</td><td>Napoleon's Continental System · Vellore 1806</td><td>Lord Minto, Governor-General · the missionary petition</td><td>Monopoly ends except tea and China; one lakh for education</td><td>Article 28 and Article 30, the religion clauses</td></tr>
+    <tr><td class="num">1833</td><td>Charter Act, Saint Helena Act</td><td>Parliament, 1833; the Reform Act of 1832 before it</td><td>The law had fragmented into four jurisdictions</td><td>Macaulay, first Law Member · Bentinck, Governor-General</td><td>One Governor-General of India, all lawmaking in him, a Law Member</td><td>Article 246, and the uniformity of Article 44</td></tr>
+    <tr><td class="num">1853</td><td>Charter Act</td><td>Parliament, the last renewal</td><td>The civil service and the open door</td><td>Macaulay, the committee on the service · Dalhousie, Governor-General</td><td>Legislation separated from the executive; competition opened</td><td>Articles 315 to 323</td></tr>
+    <tr><td class="num">1858</td><td>Government of India Act</td><td>Parliament, assent 2 August 1858</td><td>The revolt of 1857</td><td>Palmerston, then Derby · Canning, first Viceroy · Queen Victoria, the Proclamation</td><td>The Company is dissolved; a Secretary of State with a council of fifteen</td><td>Articles 148, 300A, 311</td></tr>
+    <tr><td class="num">1861</td><td>Indian Councils Act</td><td>Parliament, 1861</td><td>The revolt's aftermath; the portfolio system</td><td>Canning, Viceroy · the Law Member, now in the cabinet</td><td>Non-official Indians nominated; legislative power back to the presidencies</td><td>Article 123, the ordinance</td></tr>
+    <tr><td class="num">1892</td><td>Indian Councils Act</td><td>Parliament, 1892</td><td>Congress founded 1885; the 1889 British committee</td><td>W. C. Bonnerjee, first Congress president · Lord Cross, Secretary of State</td><td>Indirect election in practice; the budget may be discussed, not voted</td><td>Article 105, privileges</td></tr>
+    <tr><td class="num">1909</td><td>Indian Councils Act, Morley-Minto</td><td>Parliament, assent 1909</td><td>Partition of Bengal 1905, the Swadeshi boycott, the Simla deputation 1906</td><td>Minto, Viceroy · Morley, Secretary of State · Aga Khan, the deputation · S. P. Sinha, the first Indian in the executive council</td><td>Separate electorates for Muslims; sixty seats at the centre</td><td>Article 325, the answer: one general roll</td></tr>
+    <tr><td class="num">1919</td><td>Government of India Act, Montagu-Chelmsford</td><td>Parliament, assent 23 December 1919</td><td>The war, the Lucknow Pact 1916, Home Rule, Rowlatt and Jallianwala 1919</td><td>Montagu, Secretary of State · Chelmsford, Viceroy · Besant and Tilak, Home Rule</td><td>Dyarchy in the provinces; a bicameral centre; a statutory commission</td><td>Article 356 and the finance articles</td></tr>
+    <tr><td class="num">1935</td><td>Government of India Act</td><td>Parliament, assent 2 August 1935, after the Joint Select Committee of 1933 and 1934</td><td>The three Round Tables 1930 to 1932, the Communal Award and the Poona Pact 1932</td><td>Linlithgow, chairman of the Joint Select Committee · Hoare, Secretary of State · Ambedkar and Gandhi, the Pact</td><td>Provincial autonomy, three lists, a Federal Court, a public service commission</td><td>the Seventh Schedule, Articles 155 and 163, Articles 214 to 231</td></tr>
+    <tr><td class="num">1947</td><td>Indian Independence Act</td><td>Parliament, assent 18 July 1947</td><td>Quit India 1942, the INA trials 1945, the RIN mutiny 1946, the Cabinet Mission</td><td>Mountbatten, Viceroy · Attlee, PM · Nehru, Patel, Jinnah</td><td>Two dominions; the Assembly becomes sovereign; paramountcy lapses</td><td>Article 395, the repeal</td></tr>
+  </tbody>
+</table>
+
+<h2>5 · Battles and shocks, in one summary space</h2>
+<p>The editor asked for a place where a battle and its impact sit together. Every battle gets this card, and the
+cards are collected in one summary section, so a reader revising can read nine cards and hold the military spine
+of the chapter.</p>
+
+<div class="grid2">
+  <div>
+    <table>
+      <thead><tr><th style="width:7%">Year</th><th style="width:20%">Battle or shock</th><th style="width:27%">Who fought, who led</th><th style="width:20%">Result and cost</th><th>What it forced</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1757</td><td>Plassey, 23 June</td><td>Clive against Siraj ud Daula; Mir Jafar had already changed sides</td><td>A battle decided before it was fought</td><td>The treasury of Bengal, and the beginning of territorial power</td></tr>
+        <tr><td class="num">1764</td><td>Buxar, 22 October</td><td>Major Hector Munro against Mir Qasim, Shuja ud Daula and Shah Alam II</td><td>Decisive; the emperor in the Company's camp</td><td>The diwani of 1765, and therefore the statute book from 1773</td></tr>
+        <tr><td class="num">1770</td><td>The Bengal famine</td><td>Not a battle: a revenue demand fixed before the harvest</td><td>Perhaps a third of the province</td><td>The loan of 1772 and the Regulating Act of 1773</td></tr>
+        <tr><td class="num">1806</td><td>Vellore mutiny</td><td>Sepoys of the Madras army against dress and turban orders</td><td>Suppressed; the dress order withdrawn</td><td>The missionary question, settled by the charter of 1813</td></tr>
+        <tr><td class="num">1857</td><td>The revolt, May 1857 onward</td><td>Meerut, Delhi, Kanpur, Lucknow, Jhansi, Gwalior; in the Central Provinces, Shankar Shah and Raghunath Shah, Bhima Nayak, Tatya Tope</td><td>Suppressed by 1859; the Company did not survive it</td><td>The Act of 1858, the Crown, and the end of the double government</td></tr>
+        <tr><td class="num">1919</td><td>Jallianwala Bagh, 13 April</td><td>General Dyer against a meeting inside a walled ground</td><td>Hundreds killed; the Hunter inquiry</td><td>The collapse of faith in dyarchy, and the Non-Cooperation movement</td></tr>
+        <tr><td class="num">1922</td><td>Chauri Chaura, 4 February</td><td>A crowd against a police station</td><td>Twenty two policemen killed</td><td>Gandhi withdraws Non-Cooperation; the Swarajists enter the councils</td></tr>
+        <tr><td class="num">1945</td><td>The INA trials, Red Fort</td><td>Shah Nawaz Khan, Prem Kumar Sahgal, Gurbaksh Singh Dhillon, defended by Bhulabhai Desai</td><td>Convicted, then released; the army's loyalty questioned in public</td><td>The 1946 mutinies, and the speed of the transfer</td></tr>
+        <tr><td class="num">1946</td><td>RIN mutiny, February</td><td>Ratings of HMIS Talwar, Bombay</td><td>78 ships, 20 shore establishments</td><td>Attlee's decision that the forces could not be relied on</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="rail">
+    <h4>The impact formula</h4>
+    <p style="font-size:12.8px">Every battle card answers the same five questions in the same order, so the reader can
+    compare any two battles without rereading them:</p>
+    <ol style="font-size:12.8px">
+      <li>Who fought, and who had already changed sides</li>
+      <li>What the winner obtained on paper, not only on the field</li>
+      <li>What it cost the district that paid for it</li>
+      <li>Which statute followed, and how many years later</li>
+      <li>Which article of 1950 carries the consequence</li>
+    </ol>
+    <div class="warn"><b>Rule</b><br>A battle never appears twice. One card, one scene, one plate. The 1857 card
+    carries the MP leaders in its own row rather than sending the reader to another page.</div>
+  </div>
+</div>
+
+<h2>6 · The space for Madhya Pradesh</h2>
+<p>Two things, not one. A standing slot inside every station, one line, so the state is present throughout; and a
+full section of its own, with a dated table and a map. The slot is what stops MP from being a chapter bolted on at
+the end, which is what it is today.</p>
+
+<div class="grid2">
+  <div>
+    <h3>The standing slot, as it appears in a station</h3>
+    <table>
+      <tbody>
+        <tr><th style="width:22%">Act</th><td>1919 · Government of India Act</td></tr>
+        <tr><th>MP slot</th><td><b>Central Provinces and Berar.</b> Dyarchy begins in the province in 1920. The
+        legislative council is enlarged and partly elected; the transferred departments, education and health among
+        them, go to ministers. S. B. Tambe takes office. The province is where the design is tested first, because it
+        is a governor's province and not a presidency.</td></tr>
+      </tbody>
+    </table>
+    <p class="small">One line per station, never more. The full treatment is in the MP section, and the slot points
+    to the row number there.</p>
+
+    <h3>The MP section: twelve dated rows</h3>
+    <table>
+      <thead><tr><th style="width:9%">Date</th><th style="width:18%">Place</th><th style="width:24%">Person, role</th><th style="width:27%">Grievance and demand</th><th>Outcome</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1842</td><td>Chanderi and Narwar</td><td>Jawahar Singh Bundela, Madhukar Shah, local chiefs</td><td>Revenue extortion in the Sagar and Narmada territories</td><td>Suppressed; the territories pass to direct administration</td></tr>
+        <tr><td class="num">1857</td><td>Jabalpur, Garha-Mandla</td><td>Shankar Shah and Raghunath Shah, Gond rulers; executed 18 September 1857 at Malgodam Chowk</td><td>Restoration of the dynasty and expulsion of the Company</td><td>Execution by cannon; the memory becomes the region's founding martyrdom</td></tr>
+        <tr><td class="num">1857</td><td>Nimar</td><td>Bhima Nayak, Bhil leader; Tatya Bhil</td><td>Land and forest grievance under the new revenue settlements</td><td>Suppressed; Bhima Nayak transported</td></tr>
+        <tr><td class="num">1861</td><td>Nagpur</td><td>The Governor-General in council</td><td>Administrative consolidation after 1857</td><td>The Central Provinces created, with Nagpur as capital</td></tr>
+        <tr><td class="num">1903</td><td>Nagpur</td><td>Lord Curzon, Viceroy</td><td>The Berar lease from the Nizam</td><td>Central Provinces and Berar, one administration</td></tr>
+        <tr><td class="num">1920</td><td>Nagpur</td><td>S. B. Tambe, minister under dyarchy</td><td>Indian responsibility for transferred subjects</td><td>The first dyarchy ministry in the province</td></tr>
+        <tr><td class="num">1923</td><td>Jabalpur</td><td>Sunderlal and Nathuram Modi, satyagrahis</td><td>The right to hoist the national flag over a municipal hall</td><td>Flag satyagraha, arrests, the movement spreading to Nagpur</td></tr>
+        <tr><td class="num">1930</td><td>Betul and Seoni</td><td>Banjari Dhal, Korku; Durga Shankar Mehta; the women of Turia</td><td>The forest grazing law and the forest revenue</td><td>Jungle satyagraha; firing at Turia</td></tr>
+        <tr><td class="num">1931</td><td>Singhpur, Chhatarpur</td><td>The Political Agent Fisher; the crowd at Charan Paduka</td><td>A public meeting on Makar Sankranti</td><td>Firing on 14 January 1931; the region's Jallianwala</td></tr>
+        <tr><td class="num">1937</td><td>Nagpur</td><td>N. B. Khare, then Ravi Shankar Shukla, premiers</td><td>Office under provincial autonomy</td><td>The first Congress ministry; resignation in 1939</td></tr>
+        <tr><td class="num">1939</td><td>Jabalpur (Tripuri)</td><td>Subhash Chandra Bose and Pattabhi Sitaramayya, rival candidates</td><td>Control of the Congress and the immediate ultimatum</td><td>Bose wins, then resigns; the Forward Bloc follows</td></tr>
+        <tr><td class="num">1942</td><td>Mandleshwar, Ghoda Dongri, Indore</td><td>Local satyagrahis; Ganjan Singh Korku</td><td>Quit India</td><td>Jailbreak, rail sabotage, firing in Sarafa Bazar</td></tr>
+        <tr><td class="num">1948 to 1956</td><td>Bhopal, Jabalpur</td><td>The States Reorganisation Commission</td><td>One state for the Hindi speaking centre</td><td>Part A, B and C states merged; the state of 1 November 1956, Bhopal capital, Jabalpur High Court</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="rail">
+    <h4>The MP map, 1861 to 1956</h4>
+    <svg viewBox="0 0 380 300" role="img" aria-label="Diagram of the two ancestries of Madhya Pradesh: the British Central Provinces and the princely states, joining on 1 November 1956">
+      <rect width="380" height="300" fill="#fff"/>
+      <g font-family="DejaVu Sans,Verdana,sans-serif" font-size="10.4">
+        <rect x="14" y="20" width="150" height="86" fill="#eceef1" stroke="#8d9aa6"/>
+        <text x="24" y="38" font-weight="600" fill="#33475b">BRITISH PROVINCE</text>
+        <text x="24" y="54">Central Provinces, 1861</text>
+        <text x="24" y="68">CP and Berar, 1903</text>
+        <text x="24" y="82">Nagpur capital to 1956</text>
+        <text x="24" y="96" fill="#6f675c">15 districts, governor's province</text>
+
+        <rect x="216" y="20" width="150" height="86" fill="#f3e9e1" stroke="#c2a289"/>
+        <text x="226" y="38" font-weight="600" fill="#96603f">PRINCELY STATES</text>
+        <text x="226" y="54">Gwalior, Indore, Bhopal</text>
+        <text x="226" y="68">Rewa, Orchha, Panna</text>
+        <text x="226" y="82">Malwa, Bundelkhand, Baghelkhand</text>
+        <text x="226" y="96" fill="#6f675c">accession, 1947 to 1948</text>
+
+        <path d="M89 106 L89 140 L190 140" fill="none" stroke="#6f675c" stroke-width="1.4"/>
+        <path d="M291 106 L291 140 L190 140" fill="none" stroke="#6f675c" stroke-width="1.4"/>
+        <path d="M190 140 L190 158" stroke="#6f675c" stroke-width="1.4" marker-end="url(#a1)"/>
+        <defs><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6f675c"/></marker></defs>
+
+        <rect x="70" y="160" width="240" height="52" fill="#e9eee9" stroke="#8aa294"/>
+        <text x="190" y="180" text-anchor="middle" font-weight="600" fill="#3e5a4c">MADHYA PRADESH, 1 NOVEMBER 1956</text>
+        <text x="190" y="196" text-anchor="middle">capital Bhopal, High Court at Jabalpur</text>
+        <text x="190" y="208" text-anchor="middle" fill="#6f675c">Part A, B and C states merged</text>
+
+        <text x="14" y="240" fill="#6f675c">Three dates make the state: 1861 the province,</text>
+        <text x="14" y="254" fill="#6f675c">1948 the accession, 1956 the merger.</text>
+        <text x="14" y="274" fill="#6f675c">Chhattisgarh leaves in 2000, and the High Court</text>
+        <text x="14" y="288" fill="#6f675c">follows the capital only in part.</text>
+      </g>
+    </svg>
+    <div class="note"><b>Why a slot and a section</b><br>
+      The slot keeps the state in every act. The section gives it the twelve rows the MPPSC paper asks for. Neither
+      works alone: a section alone reads as an appendix, and a slot alone has no detail.</div>
+  </div>
+</div>
+
+<h2>7 · The representations, and where each one is used</h2>
+<p>Five shapes, used for five different jobs. The rule is that a shape is chosen by the question, never by taste.</p>
+
+<table>
+  <thead><tr><th style="width:15%">Shape</th><th style="width:22%">Used for</th><th style="width:33%">Example from this chapter</th><th>Carries</th></tr></thead>
+  <tbody>
+    <tr><td><b>Stepper</b></td><td>a process with fixed stages</td><td>The route of a bill: petition, select committee, three readings, royal assent</td><td>stage names, dates, who acted at each</td></tr>
+    <tr><td><b>Authority chart</b></td><td>who appoints, who directs, who removes</td><td>1784: Crown, Board, Directors, Governor-General</td><td>named arrows, and the clause behind each</td></tr>
+    <tr><td><b>Seat matrix</b></td><td>a chamber filling over time</td><td>1861 to 1935: 12, 16, 60, 145, 205 seats, elected share shaded</td><td>each square is a seat, so the proportion is visible</td></tr>
+    <tr><td><b>Comparison rail</b></td><td>two things on the same criteria</td><td>1935 Act against the 1950 Constitution: kept, replaced, struck out, added</td><td>the same rows on both sides, article numbers</td></tr>
+    <tr><td><b>Ladder</b></td><td>power gained in steps</td><td>1861 talk, 1892 ask, 1919 vote, 1935 control, 1950 money</td><td>one verb and one year per rung</td></tr>
+    <tr><td><b>Causal flow</b></td><td>a crisis becoming a clause</td><td>famine 1770, loan 1772, Act 1773, court 1774, collision 1779, Act 1781</td><td>every arrow dated, every box a fact</td></tr>
+  </tbody>
+</table>
+
+<h3>The seat matrix, drawn</h3>
+<svg viewBox="0 0 900 216" role="img" aria-label="Seat matrix showing the chamber growing from twelve nominated members in 1861 to a partly elected chamber of two hundred and five in 1919">
+  <rect width="900" height="216" fill="#fff"/>
+  <g font-family="DejaVu Sans,Verdana,sans-serif" font-size="10.6">
+    <g transform="translate(30,40)">
+      <text y="-14" font-weight="600">1861 · 12 added members</text>
+      <g fill="#c9bfab" stroke="#a89e8a">
+        <rect x="0" y="0" width="14" height="14"/><rect x="18" y="0" width="14" height="14"/><rect x="36" y="0" width="14" height="14"/>
+        <rect x="54" y="0" width="14" height="14"/><rect x="72" y="0" width="14" height="14"/><rect x="90" y="0" width="14" height="14"/>
+        <rect x="108" y="0" width="14" height="14"/><rect x="126" y="0" width="14" height="14"/><rect x="144" y="0" width="14" height="14"/>
+        <rect x="162" y="0" width="14" height="14"/><rect x="180" y="0" width="14" height="14"/><rect x="198" y="0" width="14" height="14"/>
+      </g>
+      <text y="34" fill="#6f675c">none elected, at least half non official</text>
+    </g>
+    <g transform="translate(250,40)">
+      <text y="-14" font-weight="600">1892 · 16 added</text>
+      <g fill="#c9bfab" stroke="#a89e8a">
+        <rect x="0" y="0" width="14" height="14"/><rect x="18" y="0" width="14" height="14"/><rect x="36" y="0" width="14" height="14"/>
+        <rect x="54" y="0" width="14" height="14"/><rect x="72" y="0" width="14" height="14"/><rect x="90" y="0" width="14" height="14"/>
+        <rect x="108" y="0" width="14" height="14"/><rect x="126" y="0" width="14" height="14"/><rect x="144" y="0" width="14" height="14"/>
+        <rect x="162" y="0" width="14" height="14"/>
+      </g>
+      <g fill="#96603f" stroke="#7c4f33">
+        <rect x="180" y="0" width="14" height="14"/><rect x="198" y="0" width="14" height="14"/><rect x="216" y="0" width="14" height="14"/>
+        <rect x="234" y="0" width="14" height="14"/><rect x="252" y="0" width="14" height="14"/><rect x="270" y="0" width="14" height="14"/>
+      </g>
+      <text y="34" fill="#6f675c">recommended, not elected</text>
+    </g>
+    <g transform="translate(560,40)">
+      <text y="-14" font-weight="600">1909 · 60 at the centre</text>
+      <g fill="#c9bfab" stroke="#a89e8a">
+        <rect x="0" y="0" width="14" height="14"/><rect x="18" y="0" width="14" height="14"/><rect x="36" y="0" width="14" height="14"/>
+        <rect x="54" y="0" width="14" height="14"/><rect x="72" y="0" width="14" height="14"/><rect x="90" y="0" width="14" height="14"/>
+        <rect x="108" y="0" width="14" height="14"/><rect x="126" y="0" width="14" height="14"/>
+      </g>
+      <g fill="#96603f" stroke="#7c4f33">
+        <rect x="144" y="0" width="14" height="14"/><rect x="162" y="0" width="14" height="14"/><rect x="180" y="0" width="14" height="14"/>
+        <rect x="198" y="0" width="14" height="14"/><rect x="216" y="0" width="14" height="14"/><rect x="234" y="0" width="14" height="14"/>
+        <rect x="252" y="0" width="14" height="14"/><rect x="270" y="0" width="14" height="14"/>
+      </g>
+      <g fill="#3e5a4c" stroke="#2f463c">
+        <rect x="288" y="0" width="14" height="14"/><rect x="306" y="0" width="14" height="14"/><rect x="324" y="0" width="14" height="14"/>
+        <rect x="342" y="0" width="14" height="14"/>
+      </g>
+      <text y="34" fill="#6f675c">28 official, 32 non official</text>
+    </g>
+    <g transform="translate(30,130)">
+      <text y="-14" font-weight="600">1919 · 145 in the two houses, over 200 in the provinces</text>
+      <g fill="#96603f" stroke="#7c4f33">
+        <rect x="0" y="0" width="10" height="10"/><rect x="13" y="0" width="10" height="10"/><rect x="26" y="0" width="10" height="10"/>
+        <rect x="39" y="0" width="10" height="10"/><rect x="52" y="0" width="10" height="10"/><rect x="65" y="0" width="10" height="10"/>
+        <rect x="78" y="0" width="10" height="10"/><rect x="91" y="0" width="10" height="10"/><rect x="104" y="0" width="10" height="10"/>
+        <rect x="117" y="0" width="10" height="10"/><rect x="130" y="0" width="10" height="10"/><rect x="143" y="0" width="10" height="10"/>
+        <rect x="156" y="0" width="10" height="10"/><rect x="169" y="0" width="10" height="10"/><rect x="182" y="0" width="10" height="10"/>
+        <rect x="195" y="0" width="10" height="10"/><rect x="208" y="0" width="10" height="10"/><rect x="221" y="0" width="10" height="10"/>
+        <rect x="234" y="0" width="10" height="10"/><rect x="247" y="0" width="10" height="10"/><rect x="260" y="0" width="10" height="10"/>
+        <rect x="273" y="0" width="10" height="10"/><rect x="286" y="0" width="10" height="10"/><rect x="299" y="0" width="10" height="10"/>
+      </g>
+      <g fill="#c9bfab" stroke="#a89e8a">
+        <rect x="312" y="0" width="10" height="10"/><rect x="325" y="0" width="10" height="10"/><rect x="338" y="0" width="10" height="10"/>
+        <rect x="351" y="0" width="10" height="10"/><rect x="364" y="0" width="10" height="10"/><rect x="377" y="0" width="10" height="10"/>
+        <rect x="390" y="0" width="10" height="10"/><rect x="403" y="0" width="10" height="10"/><rect x="416" y="0" width="10" height="10"/>
+        <rect x="429" y="0" width="10" height="10"/><rect x="442" y="0" width="10" height="10"/><rect x="455" y="0" width="10" height="10"/>
+        <rect x="468" y="0" width="10" height="10"/><rect x="481" y="0" width="10" height="10"/><rect x="494" y="0" width="10" height="10"/>
+        <rect x="507" y="0" width="10" height="10"/><rect x="520" y="0" width="10" height="10"/><rect x="533" y="0" width="10" height="10"/>
+        <rect x="546" y="0" width="10" height="10"/><rect x="559" y="0" width="10" height="10"/><rect x="572" y="0" width="10" height="10"/>
+        <rect x="585" y="0" width="10" height="10"/><rect x="598" y="0" width="10" height="10"/><rect x="611" y="0" width="10" height="10"/>
+        <rect x="624" y="0" width="10" height="10"/><rect x="637" y="0" width="10" height="10"/><rect x="650" y="0" width="10" height="10"/>
+        <rect x="663" y="0" width="10" height="10"/><rect x="676" y="0" width="10" height="10"/><rect x="689" y="0" width="10" height="10"/>
+        <rect x="702" y="0" width="10" height="10"/><rect x="715" y="0" width="10" height="10"/><rect x="728" y="0" width="10" height="10"/>
+        <rect x="741" y="0" width="10" height="10"/><rect x="754" y="0" width="10" height="10"/><rect x="767" y="0" width="10" height="10"/>
+        <rect x="780" y="0" width="10" height="10"/><rect x="793" y="0" width="10" height="10"/><rect x="806" y="0" width="10" height="10"/>
+      </g>
+      <text y="30" fill="#6f675c">each square is one seat: shaded is elected, pale is nominated or official</text>
+    </g>
+  </g>
+</svg>
+
+<h2>8 · The chapter in categories and subcategories</h2>
+<p>The heading tree, so the implementor never invents a level and the reader always knows where he is. H1 the
+chapter, H2 the module, H3 the act or movement, H4 the clause.</p>
+
+<ol class="outline">
+  <li><b>H1 · Chapter 01, the historical background, 1600 to 1950</b>
+    <ul>
+      <li><b>H2 · A. The charter age, 1600 to 1765</b>
+        <ul>
+          <li>H3 1600 the charter: the seas, the term, the corporation</li>
+          <li>H3 1717 the farman: the duty free trade and the grievance it becomes</li>
+          <li>H3 1757 and 1764: Plassey, Buxar, and the emperor in the camp</li>
+          <li>H3 1765 the diwani: revenue without responsibility</li>
+        </ul>
+      </li>
+      <li><b>H2 · B. The Company statutes, 1773 to 1853</b>
+        <ul>
+          <li>H3 each act: 1773, 1781, 1784, 1786, 1793, 1813, 1833, 1853
+            <ul>
+              <li>H4 the clause, the numbers, the collision it caused, the trap</li>
+            </ul>
+          </li>
+          <li>H3 the six threads across the eighty years: trade, home government, the council, the legislature, revenue, law</li>
+        </ul>
+      </li>
+      <li><b>H2 · C. Battles and shocks, in one summary place</b>
+        <ul><li>H3 nine cards, each with the five impact questions</li></ul>
+      </li>
+      <li><b>H2 · D. Crown rule, 1858 to 1935</b>
+        <ul>
+          <li>H3 1858 the transfer</li>
+          <li>H3 1861, 1892, 1909: the room fills before the vote arrives</li>
+          <li>H3 1919 dyarchy, and why it failed</li>
+          <li>H3 1919 to 1922: Rowlatt, Jallianwala, Khilafat, Non-Cooperation</li>
+          <li>H3 1927 to 1935: Simon, the Round Tables, the Award, the Pact, the lists</li>
+        </ul>
+      </li>
+      <li><b>H2 · E. The transfer and the graft, 1937 to 1950</b>
+        <ul>
+          <li>H3 1937 ministries, 1939 resignations</li>
+          <li>H3 1940 to 1946: the Offer, Cripps, Quit India, the trials, the mutiny, the Mission</li>
+          <li>H3 1947 the Act, the nine months</li>
+          <li>H3 1950 what was kept, what was refused, article by article</li>
+        </ul>
+      </li>
+      <li><b>H2 · F. Madhya Pradesh, the state's own line</b>
+        <ul>
+          <li>H3 1842 to 1857: the risings and the martyrs</li>
+          <li>H3 1861 to 1937: province, lease, dyarchy, ministry</li>
+          <li>H3 1923 to 1942: the region's own satyagrahas</li>
+          <li>H3 1948 to 1956: accession, merger, capital, court</li>
+        </ul>
+      </li>
+      <li><b>H2 · G. Learning apparatus</b>
+        <ul>
+          <li>H3 the master grid, fifteen statutes by five columns</li>
+          <li>H3 the lexicon, with Devanagari</li>
+          <li>H3 the recall drill and the twelve numbers to carry</li>
+          <li>H3 the exam hall: prelims items with keys, mains skeletons</li>
+          <li>H3 the pen drill: six sketches in six minutes</li>
+          <li>H3 current affairs: the codes of 2023 and 2024, and the living edge of 1935</li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+</ol>
+
+<h2>9 · Pictures: twenty four plates, twenty four sketches</h2>
+<p>One plate per mechanism, one sketch per answer. The plate replaces the prose beside it; the sketch is what the
+candidate draws in the margin before the first sentence.</p>
+
+<div class="grid2">
+  <div>
+    <h4>The plates</h4>
+    <table>
+      <thead><tr><th style="width:10%">No</th><th>Plate</th><th style="width:22%">Section</th></tr></thead>
+      <tbody>
+        <tr><td>P1</td><td>The grant on a world map</td><td>1.1</td></tr>
+        <tr><td>P2</td><td>The Company machine, 1772</td><td>1.1 to 1.5</td></tr>
+        <tr><td>P3</td><td>Council arithmetic, 1773 to 1786</td><td>1773</td></tr>
+        <tr><td>P4</td><td>Court against council, 1773 to 1781</td><td>1781</td></tr>
+        <tr><td>P5</td><td>Double government, 1784</td><td>1784</td></tr>
+        <tr><td>P6</td><td>The renewal cycle, 1793 to 1853</td><td>charters</td></tr>
+        <tr><td>P7</td><td>The civil service ladder, 1773 to 1950</td><td>1853</td></tr>
+        <tr><td>P8</td><td>The chamber filling, 1861 to 1919</td><td>1909</td></tr>
+        <tr><td>P9</td><td>Dyarchy, the fork</td><td>1919</td></tr>
+        <tr><td>P10</td><td>Rowlatt to Non-Cooperation</td><td>1919 to 1922</td></tr>
+        <tr><td>P11</td><td>71 into 148</td><td>1932</td></tr>
+        <tr><td>P12</td><td>The three lists</td><td>1935</td></tr>
+        <tr><td>P13</td><td>The graft</td><td>1935 to 1950</td></tr>
+        <tr><td>P14</td><td>Nine months, 1947</td><td>1947</td></tr>
+        <tr><td>P15</td><td>Emergency conversion</td><td>1935 to 1950</td></tr>
+        <tr><td>P16</td><td>Two ancestries of MP</td><td>MP</td></tr>
+        <tr><td>P17</td><td>The master grid</td><td>revision</td></tr>
+        <tr><td>P18</td><td>The demands answered, 1885 to 1947</td><td>ledger B</td></tr>
+        <tr><td>P19</td><td>The battles and their statutes</td><td>summary</td></tr>
+        <tr><td>P20</td><td>The six threads, one matrix</td><td>revision</td></tr>
+        <tr><td>P21</td><td>Who held power, 1765 and 1950</td><td>closing</td></tr>
+        <tr><td>P22</td><td>Revenue: diwani to Article 266</td><td>fiscal</td></tr>
+        <tr><td>P23</td><td>Law: 1774 to Article 124</td><td>judicature</td></tr>
+        <tr><td>P24</td><td>The MP freedom trail</td><td>MP</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="rail">
+    <h4>The sketches</h4>
+    <table>
+      <thead><tr><th style="width:10%">No</th><th>Sketch, forty five seconds</th><th style="width:22%">Marks</th></tr></thead>
+      <tbody>
+        <tr><td>S1</td><td>Two masters, 1784</td><td>5 and 11</td></tr>
+        <tr><td>S2</td><td>The 1773 collision</td><td>5</td></tr>
+        <tr><td>S3</td><td>The ladder, talk to money</td><td>11</td></tr>
+        <tr><td>S4</td><td>The graft, kept and replaced</td><td>11 and 15</td></tr>
+        <tr><td>S5</td><td>Emergency conversion</td><td>11</td></tr>
+        <tr><td>S6</td><td>MP, two arrows into one box</td><td>MPPSC 5</td></tr>
+        <tr><td>S7</td><td>Dyarchy fork, money and responsibility</td><td>11</td></tr>
+        <tr><td>S8</td><td>The three lists as three columns</td><td>5</td></tr>
+        <tr><td>S9</td><td>Cause, battle, act, article</td><td>5 and 11</td></tr>
+        <tr><td>S10</td><td>The demand ledger as a seesaw</td><td>11</td></tr>
+      </tbody>
+    </table>
+    <div class="ok"><b>Twenty four and ten is the plan, not a wish.</b><br>
+      Ten sketches is the examined subset of the twenty four plates. The rest are for reading, not for the hall.</div>
+  </div>
+</div>
+
+<h2>10 · Images: what goes where</h2>
+<p>Fifty one pictures are already in the chapter and each will be registered with its kind. The plan adds no new
+generated scene unless a station has no picture, and it converts six subjects from scene to drawing, because a map
+answers the question and a painting does not.</p>
+
+<table>
+  <thead><tr><th style="width:22%">Subject</th><th style="width:14%">Kind</th><th style="width:34%">Why this kind</th><th>Caption clause</th></tr></thead>
+  <tbody>
+    <tr><td>The charter seas, 1600</td><td>drawn map</td><td>The grant is two lines on a sea, and a map shows both</td><td>Drawn by this course from public domain geodata.</td></tr>
+    <tr><td>The three presidencies, 1772</td><td>drawn map</td><td>Distance is the argument, and distance needs a scale</td><td>Drawn by this course from public domain geodata.</td></tr>
+    <tr><td>The spread of 1857</td><td>drawn map</td><td>Nine places, one line of causation</td><td>Drawn by this course from public domain geodata.</td></tr>
+    <tr><td>Central Provinces, 1861, 1903, 1956</td><td>drawn map</td><td>Three boundaries that move</td><td>Drawn by this course from public domain geodata.</td></tr>
+    <tr><td>The trial of Nandakumar, 1775</td><td>generated scene</td><td>A room, a bench, a defendant: atmosphere</td><td>Reconstruction: an illustration, not a photograph; details indicative.</td></tr>
+    <tr><td>Dandi, April 1930</td><td>generated scene</td><td>A march, a handful of salt</td><td>Reconstruction: an illustration, not a photograph; details indicative.</td></tr>
+    <tr><td>The Assembly, 9 December 1946</td><td>generated scene</td><td>A hall, and who was absent from it</td><td>Reconstruction: an illustration, not a photograph; details indicative.</td></tr>
+    <tr><td>Charan Paduka, 14 January 1931</td><td>generated scene</td><td>The MP martyrdom that needs a face</td><td>Reconstruction: an illustration, not a photograph; details indicative.</td></tr>
+  </tbody>
+</table>
+
+<h2>11 · How a station is written, in order</h2>
+<ol>
+  <li>Fill the nine dossier fields from the source. If a field cannot be filled, stop and ask.</li>
+  <li>Write the four bands: trigger, mechanism, outcome, trap. Forty to ninety words each.</li>
+  <li>Draw the plate, with <code>platekit</code>, twelve particulars minimum, and delete the prose it replaces.</li>
+  <li>Choose the picture, register it, and write its clause.</li>
+  <li>Write the MP slot, one line, pointing at its row in the MP section.</li>
+  <li>Add the recall line and the sketch, with the marks it earns.</li>
+  <li>Run the four checks: no dash, no collision, no empty patch, no fact without a source.</li>
+</ol>
+
+<div class="ok"><b>What this plan is for</b><br>
+The implementor builds to this shape on the working branch, station by station, and the auditor checks each
+station against the same shape. Nothing here is a preference: a missing cell, a plate under twelve particulars, or
+a picture without a clause is a fail, and the station returns.</div>
+
+<div class="foot">
+Prepared as the coverage plan for Chapter 01, on the branch <code>arena/edcf8c4f-mp</code>.
+Sources for every date and name: the statutes as printed, the Constituent Assembly Debates,
+M. Laxmikanth, <i>Indian Polity</i>, 8th edition, and D.D. Basu.
+</div>
+
+</div>
+</body>
+</html>
