@@ -22,7 +22,7 @@ from collections import defaultdict
 HERE = os.path.dirname(os.path.abspath(__file__))
 SHELF = os.path.join(HERE, '..', 'polity', 'resource')
 SRC = [os.path.join(HERE, '..', 'polity', 'book', 'src', f) for f in
-       ('01a-historical-background.html', '01b-crown-rule.html')]
+       ('01a-trading-company.html', '01b-company-rule.html', '01c-crown-and-transfer.html')]
 OUT = os.path.join(HERE, '..', 'polity', 'work', '01', '14-book-audit.md')
 CACHE = '/tmp/shelf'
 POL = os.path.join(HERE, '..', 'polity')

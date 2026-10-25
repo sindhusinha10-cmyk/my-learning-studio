@@ -30,8 +30,9 @@ import figures_all as FA      # noqa: E402
 import plates                 # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(HERE, '..'))
-SOURCES = [('1A', os.path.join(ROOT, 'polity', 'book', 'src', '01a-historical-background.html')),
-           ('1B', os.path.join(ROOT, 'polity', 'book', 'src', '01b-crown-rule.html'))]
+SOURCES = [('1', os.path.join(ROOT, 'polity', 'book', 'src', '01a-trading-company.html')),
+           ('2', os.path.join(ROOT, 'polity', 'book', 'src', '01b-company-rule.html')),
+           ('3', os.path.join(ROOT, 'polity', 'book', 'src', '01c-crown-and-transfer.html'))]
 OUT = os.path.join(ROOT, 'polity', 'work', '01', '19-figure-piles.md')
 
 # The nine duplicate clusters named in the revision brief. Each is matched on its own

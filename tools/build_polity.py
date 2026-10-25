@@ -47,12 +47,15 @@ CHAPTERS = [
     ('00', 'index', 'Overview & study map', 'M1',
      'The whole course on one page: how to read it, what to study in what order, and the numbers worth memorising.',
      ['study map'], 6),
-    ('01', 'historical-background', 'Historical Background, 1773-1858', 'M1',
-     'Fifteen acts, from a bankrupt trading company to the transfer of power. Every concession became a tool.',
-     ['company rule', 'crown rule', 'evolution'], 48),
-    ('01b', 'crown-rule', 'Crown Rule and the Republic, 1858-1950', 'M1',
-     'Nine instruments from the Company’s abolition to the Constitution: dyarchy, the federation that never formed, the transfer of power, and the machinery a republic kept.',
-     ['crown rule', 'dyarchy', 'transfer of power'], 40),
+    ('01a', 'trading-company', 'Part 1 · A Licence Becomes a Power, 1600-1757', 'M1',
+     'The charter of 1600, the factory system, the farman of 1717, the French war in the Carnatic, and Plassey.',
+     ['charter', 'factory', 'Plassey'], 20),
+    ('01b', 'company-rule', 'Part 2 · A Power Becomes a Government, 1757-1857', 'M1',
+     'The diwani and the drain, the famine of 1770, and every Act from 1773 to 1853 with the failure it answered.',
+     ['diwani', 'company rule', 'charter acts'], 75),
+    ('01c', 'crown-and-transfer', 'Part 3 · A Government Becomes a Constitution, 1857-1947', 'M1',
+     'Nine instruments from the Crown’s takeover to the Constitution: dyarchy, the federation that never formed, the transfer of power, and the machinery a republic kept.',
+     ['crown rule', 'dyarchy', 'transfer of power'], 190),
     ('02', 'making-of-constitution', 'Making of the Constitution, 1946-50', 'M1',
      'The Constituent Assembly: how it was designed, what it did, and the eleven sessions that wrote the text.',
      ['constituent assembly', 'drafting committee'], 40),
@@ -295,7 +298,8 @@ def hub_grid(slug):
             taghtml = ''.join(f'<span>{html.escape(t)}</span>' for t in tags)
             out.append(
                 f'<a class="topic" href="{num}-{cslug}.html" data-filterable>'
-                f'<div class="n">{num} · {mins} min</div>'
+                f'<div class="n">{num} · '
+                + (mins if isinstance(mins, str) else f'{mins} min') + '</div>'
                 f'<h3>{html.escape(title)}</h3>'
                 f'<p>{html.escape(dek)}</p>'
                 f'<div class="tags">{taghtml}</div></a>')
@@ -367,7 +371,9 @@ def build(check=False):
             continue
         # Chapter 01 has one source of truth: the book chapter. The site page is
         # the same text in the site's shell, so the two can never drift apart.
-        BOOK_SRC = {'historical-background': '01a-historical-background.html',
+        BOOK_SRC = {'trading-company': '01a-trading-company.html',
+                    'company-rule': '01b-company-rule.html',
+                    'crown-and-transfer': '01c-crown-and-transfer.html',
                     'making-of-constitution': '02-making-of-constitution.html',
                     'citizenship': '06-citizenship.html',
                     'union-and-territories': '07-union-and-territories.html',
@@ -384,7 +390,6 @@ def build(check=False):
                     'supreme-court': '16-supreme-court.html',
                     'high-courts': '17-high-courts.html',
                     'emergency': '18-emergency.html',
-                    'crown-rule': '01b-crown-rule.html',
                     'the-assembly': '03a-the-assembly.html',
                     'the-charges': '03b-the-charges.html',
                     'the-legacy': '03c-the-legacy.html',
@@ -445,7 +450,8 @@ def build(check=False):
             pn = prevnext(slug)
 
         desc = html.escape(chapter[4])[:180]
-        footer = FOOTER_CH01 if slug in ('historical-background', 'crown-rule') else \
+        footer = FOOTER_CH01 if slug in ('trading-company', 'company-rule',
+                                'crown-and-transfer') else \
             (FOOTER_GENERAL if slug != 'index' else FOOTER_INDEX)
 
         page = PAGE.format(
@@ -475,6 +481,18 @@ def build(check=False):
         write_gallery()
         scenes_page()
     return written, problems
+
+
+# The reading time badges are measured, not asserted: the counts come from the built
+# pages, at the two rates stated in tools/reading_time.py. A page whose badge was written by
+# hand is a page that lies about what it costs to read.
+import reading_time  # noqa: E402
+
+for _i, _ch in enumerate(CHAPTERS):
+    if _ch[1] in ('trading-company', 'company-rule', 'crown-and-transfer'):
+        _badge = reading_time.badge(_ch[1])
+        if _badge:
+            CHAPTERS[_i] = _ch[:6] + (_badge,)
 
 
 CHAPTERS_TITLE = {'01': 'Historical Background', '08b': 'Rights II · Equality and Freedom'}

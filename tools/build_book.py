@@ -37,11 +37,15 @@ SRC = os.path.join(ROOT, 'src')
 
 # slug, number, title, state, blurb
 BOOK = [
-    ('01a-historical-background', '1A', 'Company Rule, 1773-1858',
+    ('01a-trading-company', '1.1', 'Part 1: A Licence Becomes a Power, 1600-1757',
      'written',
-     'Eight instruments, from a bankrupt trading company to the end of its charter: '
-     'the map, the pillar grid, the votes, and the arithmetic of every concession.'),
-    ('01b-crown-rule', '1B', 'Crown Rule and the Republic, 1858-1950',
+     'The charter, the factories, the farman read two ways, the Carnatic, and Plassey: '
+     'how a licence became a power.'),
+    ('01b-company-rule', '1.2', 'Part 2: A Power Becomes a Government, 1757-1857',
+     'written',
+     'The diwani and the drain, the famine of 1770, and eight instruments from a bankrupt '
+     'company to the end of its charter: the map, the votes, and the arithmetic.'),
+    ('01c-crown-and-transfer', '1.3', 'Part 3: A Government Becomes a Constitution, 1857-1947',
      'written',
      'Nine instruments, one assembly, and the machinery a republic decided to keep: '
      'dyarchy, the federation that never formed, the transfer of power, and the graft.'),

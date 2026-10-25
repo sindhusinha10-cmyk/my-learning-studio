@@ -639,7 +639,7 @@ FACTS = {
     '01-P08-SIMLA-DEPUTATION': 'A delegation of thirty five Muslim notables led by Sir Aga Khan waits on Lord Minto, Viceroy, at Simla on 1 October 1906, and asks for separate electorates. The demand is written into the Indian Councils Act of 1909. Reconstruction.',
     '01-P09-SIMON-COMMISSION': 'Sir John Simon, chairman of the Statutory Commission, arrives at a railway station in 1928 to a crowd carrying black flags. Every member of the commission was British, and no party cooperated with it. Reconstruction.',
     '01-P10-ALLAHABAD-1765': 'Shah Alam II, the Mughal emperor, seated in his camp at Allahabad, grants the diwani of Bengal, Bihar and Orissa to the East India Company by a farman of 12 August 1765. Robert Clive, Governor of Bengal, receives it, and the nizamat is retained by the Nawab for a payment. Reconstruction.',
-    '01-P11-HOARE-COMMITTEE': 'A Joint Select Committee of both Houses sits under the chairmanship of Sir Samuel Hoare, Secretary of State for India, to consider the White Paper of 1933. Its report precedes the Government of India Act of 1935. Reconstruction.',
+    '01-P11-HOARE-COMMITTEE': 'A Joint Select Committee of both Houses sits under the chairmanship of the Marquess of Linlithgow, with Sir Samuel Hoare, Secretary of State for India, to consider the White Paper of 1933. Its report precedes the Government of India Act of 1935. Reconstruction.',
     '01-P12-INDIAN-MEMBERS': 'The Indian Councils Act of 1861 permitted the Governor-General to nominate Indians to his legislative council. The first were nominated in 1862, the beginning of a presence with no power to refuse anything. Reconstruction.',
     '01-P13-NANDAKUMAR': 'Sir Elijah Impey, first Chief Justice of the Supreme Court at Calcutta, presides over the trial of Maharaja Nandakumar for forgery in 1775. The trial is the event that produced the Amending Act of 1781. Reconstruction.',
     '01-P14-KARACHI-1931': 'The Congress session at Karachi in March 1931 ratifies the Gandhi-Irwin Pact and adopts a resolution on fundamental rights, with Sardar Vallabhbhai Patel, the Congress president, and Jawaharlal Nehru on the platform. Reconstruction.',
@@ -660,7 +660,7 @@ FACTS = {
     '01-P29-BHAGNADIH': 'Sidhu and Kanhu Murmu, with their brothers Chand and Bhairav, declare the Santhal hul at Bhognadih (also written Bhagnadih) in the Rajmahal hills on 30 June 1855. The rising produced Act XXXVII of 1855 and the Santhal Parganas. Reconstruction.',
     '01-P30-1935-BILL': 'Sir Samuel Hoare, Secretary of State for India, presents the Government of India Bill in the Commons in 1935. It became the Act that gave the provinces autonomy, three lists and a Federal Court, and the Constitution of 1950 took its machinery. Reconstruction.',
     '01-P31-JALLIANWALA': 'A crowd enclosed in the Jallianwala Bagh at Amritsar on 13 April 1919 is fired on by troops under Brigadier General R. E. H. Dyer. The massacre emptied the reforms of 1919 of their credit. Reconstruction.',
-    '01-P32-REVENUE-AND-FAMINE': 'A revenue officer collects in the Bengal countryside while the famine of 1769 and 1770 kills perhaps a third of the province. The Company held the diwani and had no duty to relieve, which is the case for the Regulating Act of 1773. Reconstruction.',
+    '01-P32-REVENUE-AND-FAMINE': 'A revenue officer collects in the Bengal countryside while the famine of 1769 and 1770 kills about a third of the province. The Company held the diwani and had no duty to relieve, which is the case for the Regulating Act of 1773. Reconstruction.',
     '01-P33-BETUL': 'Villagers of the Satpura forests resist the forest law in the jungle satyagraha of 1930, at Ghodadongri in Betul under the Korku leader Ganjan Singh Korku, and at Turia in Seoni. The demand was for fuel, fodder and produce from land the village had always used. Reconstruction.',
 
     '01-I1': 'After Buxar the Company takes the diwani of Bengal, Bihar and Orissa '
@@ -707,6 +707,31 @@ FACTS = {
 }
 
 
+
+# The three caption clauses, verbatim, from the completion brief. A picture that does not
+# say what kind of picture it is invites the reader to trust it as a photograph. Every
+# image figure carries one of these, and the build refuses a figure that carries none.
+SCENE_KIND = {}    # scene id to 'drawn', 'photograph' or 'generated'
+
+CLAUSE = {
+    'drawn': 'Drawn by this course from public domain geodata.',
+    'photograph': 'Photograph: {archive}, {licence}.',
+    'generated': 'Reconstruction: an illustration, not a photograph; details indicative.',
+}
+
+
+def clause(kind='generated', **kw):
+    return CLAUSE[kind].format(**kw) if kw else CLAUSE[kind]
+
+
+def _img_attrs(path, prefix):
+    """src, alt placeholder, width, height and lazy loading for one image file."""
+    import imgdim
+    dim = imgdim.size(os.path.join(HERE, '..', 'polity', 'assets', 'img', path))
+    dims = f' width="{dim[0]}" height="{dim[1]}"' if dim else ''
+    return f'src="{prefix}img/{path}"{dims} loading="lazy"'
+
+
 def scene_html(sid, number='', prefix='assets/'):
     """<figure> for a generated illustration, captioned with the fact it shows.
 
@@ -725,10 +750,14 @@ def scene_html(sid, number='', prefix='assets/'):
     title = scenes.get(sid.upper(), ('', sid, ''))[1]
     fact = FACTS.get(sid.upper(), '')
     num = f'<span class="fignum">{number}</span>' if number else ''
+    # the kind of picture, in the clause the brief fixes word for word; a generated scene is
+    # atmosphere and says so, so that no reader takes it for a photograph of the event
+    kind = SCENE_KIND.get(sid.upper(), 'generated')
     return ('<figure class="fig scene">'
-            f'<img src="{prefix}img/{hits[0]}" alt="{esc(title)}" loading="lazy">'
+            f'<img {_img_attrs(hits[0], prefix)} alt="{esc(title)}">'
             f'<figcaption>{num}<b>{esc(title)}</b>'
-            f'<span class="what">{fact}</span></figcaption></figure>')
+            f'<span class="what">{fact}</span>'
+            f'<span class="kind">{clause(kind)}</span></figcaption></figure>')
 
 
 def _plate(svg):
@@ -7200,7 +7229,7 @@ def ch01_famine1770():
     svg, _ = F.story(
         [('The revenue is fixed', 'The Company holds the diwani from 1765 and collects the land '
           'revenue of Bengal as a settled demand, whatever the harvest does.', 'indigo'),
-         ('The harvest fails', 'The famine of 1769 and 1770 kills perhaps a third of the province '
+         ('The harvest fails', 'The famine of 1769 and 1770 kills about a third of the province '
           'and empties the districts that owe the revenue.', 'amber'),
          ('The demand is collected', 'Collection continues through the famine, because the demand '
           'was fixed before it and the Company has borrowed against it.', 'crimson'),
@@ -7377,3 +7406,25 @@ for _key, _fn in (('ch01-patronage', ch01_patronage), ('ch01-seats-chart', ch01_
                   ('ch01-charter1600', ch01_charter1600), ('ch01-money1765', ch01_money1765),
                   ('ch01-montagu', ch01_montagu)):
     FIGS[_key] = _fn
+
+# ------------------------------------------- part 3, the three movement sheets
+# The plates are drawn by tools/sheets_ch01.py with the measured plate grammar, because a
+# register of nine particulars is exactly the kind of drawing that a hand-typed SVG gets
+# wrong: a label that does not fit is not ugly, it runs across its neighbour.
+import sheets_ch01 as _sheets  # noqa: E402
+
+
+def _sheet(fn):
+    def built():
+        svg, (title, caption) = fn()
+        return title, _plate(svg), caption
+    return built
+
+
+for _key, _fn in (('ch01-sheet-champaran', _sheets.champaran),
+                  ('ch01-sheet-kheda', _sheets.kheda),
+                  ('ch01-sheet-bardoli', _sheets.bardoli),
+                  ('ch01-sheet-khilafat', _sheets.khilafat),
+                  ('ch01-sheet-chauri', _sheets.chauri),
+                  ('ch01-sheet-moplah', _sheets.moplah)):
+    FIGS[_key] = _sheet(_fn)

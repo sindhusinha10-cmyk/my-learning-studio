@@ -305,6 +305,18 @@ tbody td { padding: 10px 13px; border-bottom: 1px solid var(--rule); vertical-al
 tbody tr:last-child td { border-bottom: none; }
 tbody tr:hover td { background: color-mix(in srgb, var(--rule) 35%, transparent); }
 td.num, th.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* a sheet: the field name down the first column, one field to a row */
+table.sheet th[scope="row"] {
+  text-align: left; vertical-align: top; width: 116px; white-space: normal;
+  font-size: 12px; letter-spacing: .02em; color: var(--ink-mute); font-weight: 700;
+  padding: 10px 13px; border-bottom: 1px solid var(--rule);
+  background: color-mix(in srgb, var(--rule) 30%, transparent);
+}
+table.sheet tbody tr:last-child th { border-bottom: none; }
+table.sheet { font-size: 13.5px; }
+table.sheet td { line-height: 1.55; }
+@media (max-width: 620px) { table.sheet th[scope="row"] { width: 84px; } }
+
 table.compact { font-size: 13px; }
 table.compact td, table.compact th { padding: 7px 11px; }
 
