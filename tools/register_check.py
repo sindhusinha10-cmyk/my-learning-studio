@@ -76,7 +76,9 @@ def prose_of(path):
     """
     h = open(path, encoding='utf-8', errors='ignore').read()
     h = re.sub(r'<div class="prevnext".*?</div>', ' ', h, flags=re.S)
+    h = re.sub(r'<blockquote\b.*?</blockquote>', ' QUOTED ', h, flags=re.S)
     h = re.sub(r'\u201c[^\u201d]{0,400}\u201d', ' QUOTED ', h)
+    h = re.sub(r'"[^"\n]{0,300}"', ' QUOTED ', h)
     # The question bank is questions by design, so it is not scored as prose.
     h = re.sub(r'<details\b.*?</details>', ' ', h, flags=re.S)
     h = SVG.sub(' ', h)
