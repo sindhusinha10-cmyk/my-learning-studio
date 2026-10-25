@@ -1,0 +1,15 @@
+REPL = [
+('Four of them reach private persons: Article 23 against forced labour, Article 24 against child labour, Article 17 against untouchability, and Article 15(2) against ex',
+ 'Four of them reach private persons: Article 23 against forced labour, Article 24 against child labour, Article 17 against untouchability, and clause (2) of Article 15 against ex'),
+('<b>Conscience</b> is the inner freedom, which is why an atheist is protected.',
+ '<b>Conscience</b> is the inner freedom, and an atheist is therefore protected.'),
+('Two distinctions are worth memorising.', 'Two distinctions are to be held.'),
+('The word is <b>particular</b>, which is why a fee for the administration of temple',
+ 'The word is <b>particular</b>, so that a fee for the administration of temple'),
+('<span class="n">7C.8</span>The exam lens: the article by article map',
+ '<span class="n">7C.8</span>Examination relevance: the article by article map'),
+('Three traps are worth naming. Article 25 protects persons and not only citizens, which is why a foreigner may claim it.',
+ 'Three errors are to be named. Article 25 protects persons and not only citizens, so that a foreigner may claim it.'),
+('<b>MP 1 · The case that made the law of conversion.</b> The Madhya Pradesh Freedom of Religion Act 1968 required a person converting another to give notice to the district magistrate',
+ '<b>MP 1 · The case that made the law of conversion.</b> The Madhya Pradesh Freedom of Religion Act, 1968 required a person converting another to give notice to the district magistrate'),
+]

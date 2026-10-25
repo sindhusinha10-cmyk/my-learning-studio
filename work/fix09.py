@@ -1,0 +1,18 @@
+REPL = [
+('The reason given in the debates was not that the second set mattered less but that the country could not afford to be sued for its poverty.',
+ 'The reason given in the debates was that the country could not afford to be sued for its poverty, and not that the second set of promises mattered less.'),
+('and it is the way the papers teach the part, so it is worth learning because it organises an answer.',
+ 'and it is the way the papers teach the part; it is useful because it organises an answer.'),
+('The balance is not a compromise between the two parts but a rule about which part decides:',
+ 'The balance is a rule about which part decides, and not a compromise between the two parts:'),
+('A bench of nine held, eight to one, that not every privately owned property is a material resource of the community, and that the phrase requires a co',
+ 'A bench of nine held, by eight to one, that not every privately owned property is a material resource of the community, and that the phrase requires a co'),
+('<b><i>Randhir Singh</i></b> (1982) read equal pay for equal work into Articles 14 and 16 with Article 39(d) as the guide, and the principle now appears in the Equal Remuneration Act.',
+ '<b><i>Randhir Singh</i></b> (1982) construed equal pay for equal work into Articles 14 and 16, with Article 39(d) as the guide, and the principle now appears in the Equal Remuneration Act.'),
+('The sequence has a shape that is worth an answer.', 'The sequence has a shape which an answer may use.'),
+('The amendments of 1971 and 1976 tried to give the directives priority over the rights; the judgment of 1980 refused; and every amendment since has added a promise without touching the balance.',
+ 'The amendments of 1971 and 1976 sought to give the directives priority over the rights, the judgment of 1980 refused that priority, and every later amendment has added a promise without altering the balance.'),
+('<span class="n">8.7</span>The exam lens: article numbers and three traps',
+ '<span class="n">8.7</span>Examination relevance: article numbers and three errors'),
+('Three traps are worth naming.', 'Three errors are to be named.'),
+]

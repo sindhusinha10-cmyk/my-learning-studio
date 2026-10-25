@@ -1,0 +1,16 @@
+REPL = [
+('Parliament may change any part of it, but may not destroy its basic structure.',
+ 'Parliament may change any part of it without destroying its basic structure.'),
+('The matrix is the quickest way to see why the third route exists.',
+ 'The matrix shows most directly why the third route exists.'),
+('<span class="n">9.4</span>The basic structure, and what it has actually done', '<span class="n">9.4</span>The basic structure, and what it has done'),
+('What the doctrine has actually struck down is a short list and it is the examinable part.',
+ 'The provisions which the doctrine has struck down form a short list, and that list is the examinable part.'),
+('The criticism of the doctrine is worth knowing, because a mains answer is expected to mention it.',
+ 'The criticism of the doctrine should be known, because an answer is expected to mention it.'),
+('<span class="n">9.7</span>The exam lens: three lists and one doctrine', '<span class="n">9.7</span>Examination relevance: three lists and one doctrine'),
+('are the three things to memorise, and the trap is that a change to the Seventh Schedule needs ratification while a change to a fundamental right does n',
+ 'are the three things to be held in memory, the error being that a change to the Seventh Schedule requires ratification while a change to a fundamental right does n'),
+('The structure that scores is three steps:', 'The structure which is expected has three steps:'),
+('give the two or three features the Court has actually enforced', 'give the two or three features which the Court has in fact enforced'),
+]

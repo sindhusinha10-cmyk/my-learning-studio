@@ -1,0 +1,15 @@
+REPL = [
+('The first is that Article 14 now forbids <b>arbitrariness</b> as well as unequal treatment.',
+ 'The first is that Article 14 now forbids <b>arbitrariness</b> and unequal treatment alike.'),
+('Read the matrix from the bottom right.', 'The matrix is to be read from the bottom right.'),
+('Two traps sit in this section.', 'Two errors arise in this section.'),
+('The protections begin when a person is accused of an offence, which is why a witness in a departmental inquiry may be compelled to answer',
+ 'The protections begin when a person is accused of an offence, so that a witness in a departmental inquiry may be compelled to answer'),
+('Two structural points about this growth are worth an answer.', 'Two structural points about this growth may be stated.'),
+('<span class="n">7B.9</span>The exam lens: five tests and five traps', '<span class="n">7B.9</span>Examination relevance: five tests and five errors'),
+('The traps are these.', 'The errors are these.'),
+('Article 17 has no exception, which is why a question that asks for the right with no restriction clause has one answer.',
+ 'Article 17 admits of no exception, so that a question asking for the right which carries no restriction has one answer.'),
+('The question to watch is not whether equality will expand but in which direction.',
+ 'The open question is the direction in which equality will expand.'),
+]

@@ -49,6 +49,14 @@ def main(page, pairs_file):
         sys.exit(1)
     for old, new in ok:
         src = pattern(old).sub(lambda m: new, src, count=1)
+    # A later pair may have consumed the text an earlier pair was to replace,
+    # so each replacement is verified before the file is written.
+    lost = [new[:60] for _, new in ok if pattern(new).search(src) is None]
+    if lost:
+        print('applied out of order, did not land:')
+        for item in lost:
+            print('   ', item)
+        sys.exit(1)
     open(page, 'w', encoding='utf-8').write(src)
     print(f'applied {len(ok)} replacement(s) to {page}')
 
