@@ -471,6 +471,7 @@ def scenes_page():
     """
     sys.path.insert(0, HERE)
     import events_curated as E
+    from figures_all import FACTS
     imgdir = os.path.join(ROOT, 'assets', 'img')
     have = {}
     if os.path.isdir(imgdir):
@@ -480,7 +481,7 @@ def scenes_page():
     out = ['<div class="hero"><div class="eyebrow">Illustrated</div>',
            '<h1>The scenes</h1>',
            '<p class="dek">Every event in the course that has to be <em>seen</em> rather '
-           'than tabulated — a battle, a crowd, a committee room. The picture carries the '
+           'than tabulated: a battle, a crowd, a committee room. The picture carries the '
            'scene; the caption carries the fact, because a drawing must never become an '
            'unverifiable claim.</p></div>',
            '<p class="gallery-note">One scene per event, drawn in a single style. '
@@ -496,7 +497,10 @@ def scenes_page():
             # the curated row whose title matches this scene's title
             row = next((v for k, v in cur.items() if v[1].lower()[:14] in title.lower()
                         or title.lower()[:10] in v[1].lower()), None)
-            fact = (f'<b>{row[0]}</b> — {html.escape(row[2])}') if row else ''
+            if row:
+                fact = f'<b>{html.escape(str(row[0]))}</b>: {html.escape(row[2])}'
+            else:
+                fact = FACTS.get(sid, '')
             out.append(
                 f'<figure class="fig scene" id="{sid.lower()}">'
                 f'<img src="assets/img/{want}" alt="{html.escape(title)}" loading="lazy">'
