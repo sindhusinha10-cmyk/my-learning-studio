@@ -335,6 +335,103 @@ def ch01_bh_1909():
             'community.')
 
 
+
+# ------------------------------------------------------- 1765, the four streams
+def ch01_bh_1765():
+    p = Pen(seed=107)
+    b = []
+    names = ('land', 'customs', 'salt', 'presents')
+    for i, name in enumerate(names):
+        y = 30 + i * 42
+        b.append(p.box(30, y, 130, 34, name, 13))
+        b.append(p.arrow([(160, y + 17), (248, 100)], INK, 1.2))
+    b.append(p.box(250, 78, 160, 44, 'revenue', 13))
+    b.append(p.arrow([(410, 100), (498, 100)], INK, 1.4))
+    b.append(p.box(500, 82, 110, 36, 'London', 13))
+    b.append(p.at(330, 150, '1765', 12, PENCIL, 'middle'))
+    b.append(p.at(330, 176, 'famine 1770', 12, PENCIL, 'middle'))
+    return ('Margin sketch, 1765: four streams and one pipe',
+            svg(W, 200, 'Four sources of revenue, land, customs, salt and presents, '
+                'running into one box marked revenue, which sends a single arrow '
+                'to London.', b),
+            'Four streams enter one pipe, and the pipe leaves the province. The '
+            'drawing is the answer to why the Company wanted the diwani and not '
+            'the government that came with it.')
+
+
+# --------------------------------------------------- 1773, the chain and its fork
+def ch01_bh_1773():
+    p = Pen(seed=109)
+    b = []
+    b.append(p.box(30, 60, 140, 44, 'bills', 13))
+    b.append(p.arrow([(170, 82), (238, 82)], INK, 1.4))
+    b.append(p.box(240, 60, 150, 44, 'Parliament', 13))
+    b.append(p.arrow([(390, 82), (438, 82)], INK, 1.4))
+    b.append(p.box(440, 60, 150, 44, 'Act 1773', 13))
+    b.append(p.stroke([(515, 104), (515, 126)], INK, 1.3))
+    b.append(p.stroke([(340, 126), (545, 126)], INK, 1.3))
+    b.append(p.arrow([(340, 126), (340, 152)], INK, 1.3))
+    b.append(p.arrow([(545, 126), (545, 152)], INK, 1.3))
+    b.append(p.box(250, 152, 180, 40, 'council of four', 12))
+    b.append(p.box(470, 152, 140, 40, 'court 1774', 12))
+    return ('Margin sketch, 1773: the chain and the fork',
+            svg(W, 212, 'The Company bills run to Parliament, Parliament passes '
+                'the Act of 1773, and the Act forks into a council of four and '
+                'a court at Calcutta in 1774.', b),
+            'The Act is one chain and one fork. The chain is the Company asking '
+            'Parliament for money; the fork is what the money bought, a council '
+            'that could outvote the Governor-General and a court whose '
+            'jurisdiction nobody had settled.')
+
+
+# ------------------------------------------------------ 1932, the seat without the wall
+def ch01_bh_pact():
+    p = Pen(seed=113)
+    b = []
+    b.append(p.box(30, 70, 180, 50, 'separate electorate', 12))
+    b.append(p.arrow([(210, 95), (288, 95)], INK, 1.4))
+    b.append(p.box(290, 70, 120, 50, 'fast', 13))
+    b.append(p.arrow([(410, 95), (478, 95)], INK, 1.4))
+    b.append(p.box(480, 70, 140, 50, 'reserved seats', 12))
+    b.append(p.at(120, 146, '71', 13, PENCIL, 'middle'))
+    b.append(p.at(550, 146, '148', 13, PENCIL, 'middle'))
+    return ('Margin sketch, 1932: the seat kept, the wall removed',
+            svg(W, 190, 'A separate electorate of seventy one seats, then the '
+                'fast, then reserved seats of one hundred and forty eight '
+                'inside a joint electorate, with the separate line struck out '
+                'underneath.', b),
+            'The Award gave seventy one seats behind a wall; the Pact gave one '
+            'hundred and forty eight seats in the open electorate. The seats '
+            'went up and the wall came down, which is why both men could call '
+            'it a victory.')
+
+
+# ------------------------------------------------------------- 1948 and 1956, one state
+def ch01_bh_mp():
+    p = Pen(seed=127)
+    b = []
+    b.append(p.box(30, 34, 140, 40, 'Gwalior', 13))
+    b.append(p.box(30, 104, 140, 40, 'Indore', 13))
+    b.append(p.arrow([(170, 54), (248, 88)], INK, 1.2))
+    b.append(p.arrow([(170, 124), (248, 106)], INK, 1.2))
+    b.append(p.box(250, 74, 150, 44, 'Madhya Bharat', 12))
+    b.append(p.arrow([(400, 96), (468, 96)], INK, 1.4))
+    b.append(p.box(470, 74, 140, 44, 'one state', 12))
+    b.append(p.box(30, 176, 140, 40, 'Rewa', 13))
+    b.append(p.stroke([(170, 196), (420, 196)], INK, 1.2))
+    b.append(p.arrow([(420, 196), (505, 120)], INK, 1.2))
+    b.append(p.at(325, 140, '1948', 12, PENCIL, 'middle'))
+    b.append(p.at(540, 140, '1956', 12, PENCIL, 'middle'))
+    return ('Margin sketch, 1948 and 1956: two roads into one state',
+            svg(W, 226, 'Gwalior and Indore run into Madhya Bharat in 1948, '
+                'Rewa, in Vindhya Pradesh, joins from below, and both reach one '
+                'state in 1956.', b),
+            'The state is assembled twice: the princely units combine in 1948 '
+            'and the whole is reorganised in 1956. Rewa sits in Vindhya '
+            'Pradesh, which is the unit the drawing leaves to the card. Two '
+            'roads, two dates, one box.')
+
+
 SKETCHES = {
     'ch01-bh-1919': ch01_bh_1919,
     'ch01-bh-1935': ch01_bh_1935,
@@ -349,6 +446,10 @@ SKETCHES = {
     'ch01-bh-1853': ch01_bh_1853,
     'ch01-bh-1858': ch01_bh_1858,
     'ch01-bh-1909': ch01_bh_1909,
+    'ch01-bh-1765': ch01_bh_1765,
+    'ch01-bh-1773': ch01_bh_1773,
+    'ch01-bh-pact': ch01_bh_pact,
+    'ch01-bh-mp': ch01_bh_mp,
 }
 
 
