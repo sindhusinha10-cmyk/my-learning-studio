@@ -313,6 +313,41 @@ def ch01_mp():
             'units that acceded in 1947 to 1949.')
 
 
+
+def ch01_tribal():
+    svg, _ = F.ladder(
+        [(1855, 'A district outside the law', 'Act XXXVII removes the Santhal '
+          'Parganas from the general regulations and places them under a deputy '
+          'commissioner', 'crimson'),
+         (1874, 'A schedule of such districts', 'The Scheduled Districts Act '
+          'collects them, and a district can be taken out of the ordinary law by '
+          'notification', 'amber'),
+         (1935, 'Excluded and partially excluded', 'Sections 91 and 92: no Act '
+          'applies unless the Governor directs, and he may make regulations that '
+          'amend an Act', 'gold'),
+         (1947, 'Two sub-committees', 'Thakkar for the provinces, Bordoloi for '
+          'Assam; they report jointly on 25 August 1947', 'indigo'),
+         (1950, 'Article 244, two Schedules', 'The special area is kept and the '
+          'discretion is removed: a regulation now needs the assent of the '
+          'President', 'green'),
+         (1996, 'PESA: the gram sabha', 'Part IX is extended to scheduled areas, '
+          'and the village assembly becomes the nucleus of governance there', 'green'),
+         (2006, 'Forest rights recognised', 'The Act of 2006 carries the '
+          'reasoning of the tenancy statutes to land held under forest law', 'crimson')],
+        'From a rising to a Schedule, 1855 to 2006',
+        'Seven statutes from the non-regulation district of 1855 to the Forest '
+        'Rights Act of 2006, showing that the Constitution kept the special area '
+        'and removed the discretion.',
+        note='The instruments move from removing a district out of the ordinary '
+             'law to admitting the village assembly into it: the direction of the '
+             'line is the argument.')
+    return ('From a rising to a Schedule: the statutes of 1855, 1874, 1935 and 1950',
+            svg,
+            'The same line runs from a non-regulation district to the Fifth '
+            'Schedule: the special area survives 1950, the Governor\u2019s '
+            'discretion does not.')
+
+
 FIGS = {
     'ch01-machine': ch01_machine,
     'ch01-1773': ch01_1773,
@@ -325,6 +360,7 @@ FIGS = {
     'ch01-money': ch01_money,
     'ch01-emergency': ch01_emergency,
     'ch01-mp': ch01_mp,
+    'ch01-tribal': ch01_tribal,
 }
 
 

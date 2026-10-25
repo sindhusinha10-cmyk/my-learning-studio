@@ -69,3 +69,26 @@ Recorded so that they are not counted as gaps on a later reading.
 | Part VII, Article 238 | repealed by the 7th Amendment in 1956. The repeal is stated; there is no subject left. |
 | Articles 369 to 392, temporary and transitional provisions | spent by 1950 and by the reorganisation of 1956. Article 370 and Article 371 are treated; the remainder has no operative content. |
 | The two hundred and more article numbers in Parts V and VI that state procedure | the doctrine each carries is written in prose. Where a number is examined, the number is given. This is a citation question, not a gap, except where §2 records it. |
+
+## 5. Chapter 01, closed on 25 October 2026
+
+The master directive of this date listed six structural pillars and seven regional events for chapter 01. The audit below records what was already present and what was added. Sources marked with the double dagger are additions outside the supplied PDFs, recorded with their instrument.
+
+| Item in the directive | State before | Action | Where it now stands |
+|---|---|---|---|
+| Section 87 of 1833 against Article 16(2) | Section 87 present, Article 16 absent from the chapter | Added a paragraph on the two texts, the grounds each names, and Article 32 as the remedy the 1833 clause lacked | §1.8, `01a` |
+| The 1919 transfer of the Secretary of State's salary to British funds | present in the demands ledger and the 1919 table | no change | §1.14, §1.18C |
+| Section 93 of 1935 against Article 356 | one sentence in the CAD passage | Added a five point comparison: who acts, the ground, the check, the duration, what may be done; and the Bommai propositions | §1.19 |
+| The ladder of self-government | eight rungs, L0 to L7, present | no change | §1.9B, §1.31 |
+| James Wilson and the reform of 1860 | absent: no income tax, no paper currency, no audit reform | Added §1.10B: the deficit, the first budget of February 1860, Act XXXII of 1860, the licence tax, the paper currency, the reform of audit, and Articles 112, 265, 266 and 148 as successors ‡ | new §1.10B |
+| The Supreme Court of 1774 against the Federal Court of 1937 | both present, the advisory jurisdiction of 1937 given | no change | §1.2, §1.17, §1.19A |
+| Tilka Manjhi, 1784 | absent | Added with the killing of Cleveland and the execution at Bhagalpur ‡ | new §1.12D |
+| Santhal hul, 1855, and Act XXXVII | one clause, no statute | Added the rising, the Eden inquiry, Act XXXVII of 1855, the non-regulation district, and the Schedule of 1874 in which it appears ‡ | §1.12D |
+| Birsa Munda, 1899 to 1900, and the tenancy Act of 1908 | absent | Added the Ulgulan, the dates, the khuntkatti tenure, and the Act of 1908 ‡ | §1.12D |
+| Genesis of the Fifth and Sixth Schedules | absent: Article 244 and both Schedules were not named anywhere in the book | Added the 1935 excluded areas, the two sub-committees of 1947, the five features of the Fifth Schedule, the Sixth Schedule, Article 244A, PESA 1996 and the Forest Rights Act 2006 | §1.12D, with a new figure |
+| The 1857 martyrs of Jabalpur | present, with the 1857 storm centres | no change | §1.23 |
+| Jabalpur Flag Satyagraha against Article 19(1)(a) and Naveen Jindal | event present, article and case absent | Added both | §1.23 |
+| Betul Jungle Satyagraha against the Forest Rights Act | event present, statute absent | Added the Act of 2006 and the grievance of 1930 | §1.23 |
+| Charan Paduka against the merger and the Act of 1956 | present | no change | §1.23 |
+
+Two items of the directive are not implemented, and neither is a fact: the request for a Prelims Trap box and a Mains Analytical Angle box after every Act, which conflicts with the register rule against examination vocabulary, and the 33 images, which are not in this repository.
