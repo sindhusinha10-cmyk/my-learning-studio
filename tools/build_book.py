@@ -113,11 +113,20 @@ BOOK = [
 # The BY HAND rules live in the notes stylesheet and are imported here, so the
 # panel, the dashed card and the marks column are defined once and cannot drift
 # into two designs. assets/notes.css is the source; this is a reader for it.
-def _byhand_css():
+def _shared_css(name):
+    """Read one marked block out of assets/notes.css, so the sheet has one home."""
     path = os.path.join(HERE, "..", "polity", "assets", "notes.css")
     sheet = open(path, encoding="utf-8").read()
-    m = re.search(r"/\* byhand:start \*/(.*?)/\* byhand:end \*/", sheet, re.S)
+    m = re.search(r"/\* " + name + r":start \*/(.*?)/\* " + name + r":end \*/", sheet, re.S)
     return m.group(1).strip() if m else ""
+
+
+def _byhand_css():
+    return _shared_css("byhand")
+
+
+def _rail_css():
+    return _shared_css("rail")
 
 
 CSS = r"""
@@ -210,6 +219,7 @@ figcaption .what{display:block;margin-top:.35rem;color:var(--mute);font-size:.96
 """
 
 CSS = CSS + "\n/* imported: the BY HAND block from assets/notes.css */\n" + _byhand_css()
+CSS = CSS + "\n/* imported: the rail block from assets/notes.css */\n" + _rail_css()
 
 
 

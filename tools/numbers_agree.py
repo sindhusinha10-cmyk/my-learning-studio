@@ -181,6 +181,8 @@ KNOWN = {
     ('p3-s21', 'seats'): 'the council of 60 and its 28 officials',
     ('p3-s24', 'members'): 'the committee of 39 and the 27 in its working group',
     ('p3-s28', 'members'): 'the Assembly of 389 and its 296, beside the 41 nominated of 1919',
+    ('p3-s18', 'articles'): 'a table of what India took from each constitution, several '
+                            'article numbers to a line, so one label holds many',
 }
 
 
