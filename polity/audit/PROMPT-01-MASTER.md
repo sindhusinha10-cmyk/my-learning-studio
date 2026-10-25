@@ -732,6 +732,36 @@ book: 27 further pages, chapter 02 among them, and the boundary in 20.1 means
 chapter 02's station is now the one that must be brought up to this standard. Do
 not start it in this branch.
 
+### Part 21 · The second reviewer, and what its findings change
+
+There are two reviewers, and they do different jobs. I audit facts, structure and
+the gate. The pedagogical reviewer, at `polity/prompts/07-pedagogy-reviewer.md`,
+reads the chapter the way a candidate reads it and answers four questions: does
+the story hold, where does a picture save a page, what can a candidate draw in
+forty five seconds, and what is unclear enough to ask.
+
+Three of its findings are already work and need no new instruction. The charters
+before 1757, the land settlement of 1793, and the movements and figures between
+1919 and 1947 are in parts 6, 8 and 9 of this brief.
+
+Four are new, and they are additions to the acceptance list in part 17:
+
+18. Every station names its six pillar cells, so that the pillar matrix in part 7
+    can be built from the stations and not written separately.
+19. The nine thin figures of the pedagogical review each carry a role clause and
+    a dated act: Gokhale, Dadabhai Naoroji, Curzon, Dalhousie, Ripon, Linlithgow,
+    Tilak, Bose and Jinnah.
+20. The two masters of 1784, the dyarchy fork and the graft rail appear as plates,
+    because those three are the highest gain pictures in the chapter.
+21. Every plate and every sketch carries a line saying what question it answers,
+    and the six pen sketches of part 12 sit together as one drill with the marks
+    each one earns.
+
+Its report on the chapter as it stands is `polity/audit/PEDAGOGY-REVIEW-01.md`.
+Read it with this brief, not instead of it: where the two disagree, this brief
+governs, and a disagreement is reported to the editor rather than resolved by
+the implementor.
+
 ---
 
 ## For the editor, the three answers I would give the implementor
