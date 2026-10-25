@@ -67,8 +67,16 @@ def overridden_site_pages():
 
 
 def prose_of(path):
-    """The readable text of a page: no SVG labels, no markup, no attributes."""
+    """The readable text of a page: no SVG labels, no markup, no attributes.
+
+    Three things are removed before scoring, because they are not the author's
+    own prose: the question bank, which is questions by design; the prev/next
+    navigation, which prints the next chapter's title; and text inside quotation
+    marks, which is a quotation and is reproduced as it stands.
+    """
     h = open(path, encoding='utf-8', errors='ignore').read()
+    h = re.sub(r'<div class="prevnext".*?</div>', ' ', h, flags=re.S)
+    h = re.sub(r'\u201c[^\u201d]{0,400}\u201d', ' QUOTED ', h)
     # The question bank is questions by design, so it is not scored as prose.
     h = re.sub(r'<details\b.*?</details>', ' ', h, flags=re.S)
     h = SVG.sub(' ', h)
