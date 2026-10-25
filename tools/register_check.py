@@ -32,7 +32,8 @@ MARKERS = [
     ('second person', 3.0, r'\b(?:you|your|yours|yourself|we|our|ours|us|let us)\b'),
     ('instruction to reader', 3.0,
      r'\b(?:remember that|note that|notice (?:that|how|what)|look at|think about|ask yourself|'
-     r'start with|hold on to|keep in mind|picture this|read (?:the|this))\b'),
+     r'start with|hold on to|keep in mind|picture this|'
+     r'read (?:the|this) (?:page|chapter|table|figure|paragraph|list|section|rule|column|diagram))\b'),
     ('coaching vocabulary', 3.0,
      r'\b(?:exam lens|trap|traps|trick|earns? (?:a )?marks?|cost marks?|memorise|memorize|'
      r'revise|revision|in \d+ seconds|self-test|test yourself|mnemonic)\b'),

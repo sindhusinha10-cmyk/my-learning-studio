@@ -12,7 +12,7 @@ import sys
 import os
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tools'))
-from register_check import MARKERS  # noqa: E402
+from register_check import MARKERS, REPRODUCED  # noqa: E402
 
 BLOCK = re.compile(r'<(h[1-5]|p|li|figcaption|summary|td|th)\b[^>]*>(.*?)</\1>', re.S)
 QUOTE = [re.compile(r'<blockquote\b.*?</blockquote>', re.S),
@@ -35,11 +35,16 @@ def hits(t):
     return out
 
 
+def blank(pattern, text):
+    return pattern.sub(lambda m: ' ' * (m.end() - m.start()), text)
+
+
 def main(path):
     src = open(path, encoding='utf-8').read()
-    src_nosvg = re.sub(r'<svg\b.*?</svg>', lambda m: ' ' * (m.end() - m.start()), src, flags=re.S)
-    src_nosvg = re.sub(r'<blockquote\b.*?</blockquote>',
-                       lambda m: ' ' * (m.end() - m.start()), src_nosvg, flags=re.S)
+    src_nosvg = blank(re.compile(r'<svg\b.*?</svg>', re.S), src)
+    src_nosvg = blank(re.compile(r'<blockquote\b.*?</blockquote>', re.S), src_nosvg)
+    for pat in REPRODUCED:
+        src_nosvg = blank(pat, src_nosvg)
     for i, m in enumerate(BLOCK.finditer(src_nosvg)):
         if m.group(1) == 'summary':
             continue
