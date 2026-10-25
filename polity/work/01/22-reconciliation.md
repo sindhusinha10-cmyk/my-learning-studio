@@ -47,3 +47,10 @@ yet, so there is no pending receipt.
 
     python3 tools/fact_register.py            # regenerate the register
     python3 tools/fact_register.py --check    # every row must be found on its page
+
+## After stage 3, the ledgers
+
+The ledgers add rows; they do not remove any. The register still reads 1,136 and the dropped
+count is still zero. What the ledgers did change is the record of where a fact lives:
+81 ledger rows and 38 event pages now carry an `evidence` cell naming a volume and a page,
+or the double dagger where no volume on the shelf carries the fact. See `29-flagged.md`.
