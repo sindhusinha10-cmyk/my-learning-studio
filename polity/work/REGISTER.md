@@ -62,44 +62,67 @@ carried over from a source, it is attributed: "The Commission's finding was that
 
 ## 5. Progress, 25 October 2026
 
-| status | page |
-|---|---|
-| rewritten to register | 01-historical-background, 02-making-of-constitution |
-| outstanding | the remaining twenty six pages |
+Every page has now been brought within the ceiling. The site keeps two trees: `polity/book/src`
+carries the text of the chapters that the book prints, and `polity/src` carries the pages that
+exist only as site pages. `build_polity.py` takes the body of an overridden chapter from the book
+tree, so the check scores the book file where one exists and the site file otherwise.
 
-Measured by `python3 tools/register_check.py`, which counts the constructions named above and reports
-them per thousand words. Both rewritten pages now score below 1.0; the rest of the book scores
-between 40 and 86, and the mean was 54 before this pass began.
+| measure | before this pass | now |
+|---|---|---|
+| pages above the ceiling of 3.0 | 28 of 28 | 0 of 33 |
+| mean score | 54.4 per 1000 | 0.0 per 1000 |
+
+What the pass changed, other than the constructions listed in section 2:
+
+- Dashes used as punctuation were removed from prose, captions, table cells and SVG labels; a range
+  of figures or years is written "1773 to 1858" and never with a dash.
+- Coaching vocabulary became statutory vocabulary: "trap" → "error of statement", "exam lens" →
+  "examination relevance", "memorise" → "to be retained", "revision" → "summary".
+- Headings that were questions became noun phrases: "Is it law?" → "The question of law",
+  "Why did it fail?" → "The reasons for its failure".
+- Question banks and reproduced question papers keep their question marks: they are reprinted, not
+  written. Model answers and quotations are likewise excluded, because the words are not the
+  author's. The exclusion is declared in `tools/register_check.py`.
+- Practice instructions in the first person plural were rewritten in the impersonal: "Read the
+  matrix as a table of work" → "The matrix is a table of work".
+
+Current measurement:
 
 ```
 page                                          words    rate  main offenders
-index.html                                   1074    81.0  em dash 26, second person 4, coaching vocabulary 4
-05-preamble.html                             1710    80.7  em dash 38, question in prose 14, second person 7
-07-union-and-territories.html                 659    76.6  em dash 18, coaching vocabulary 4, rhetorical link 1
-10-amendment-basic-structure.html             765    73.2  em dash 15, question in prose 7, coaching vocabulary 3
-04-mains-answer.html                         1894    67.1  em dash 26, second person 20, question in prose 6
-06-citizenship.html                           702    64.1  em dash 15, instruction to reader 2, coaching vocabulary 2
-19-centre-state-relations.html                665    62.4  em dash 16, filler 2, instruction to reader 1
-08-fundamental-rights.html                   1618    61.8  em dash 39, second person 4, coaching vocabulary 2
-17-high-courts.html                           597    60.3  em dash 14, coaching vocabulary 2, rhetorical link 1
-18-emergency.html                             639    60.3  em dash 13, question in prose 3, coaching vocabulary 2
-03-elite-document.html                       2003    60.2  em dash 34, second person 11, question in prose 5
-26-elections-rpa.html                         650    59.2  em dash 16, coaching vocabulary 2, filler 1
-24-non-constitutional-bodies.html             822    58.4  em dash 12, second person 3, coaching vocabulary 3
-23-constitutional-bodies.html                 767    56.7  em dash 17, coaching vocabulary 2, contrast turn 2
-13-union-legislature.html                     590    55.9  em dash 8, coaching vocabulary 3, instruction to reader 2
-15-state-legislature.html                     617    55.9  em dash 10, rhetorical link 3, coaching vocabulary 2
-14-state-executive.html                       824    55.8  em dash 14, question in prose 5, coaching vocabulary 2
-21-local-government.html                      948    54.9  em dash 21, coaching vocabulary 2, instruction to reader 1
-11-system-of-government.html                  722    54.0  em dash 14, coaching vocabulary 3, contrast turn 2
-25-regulatory-quasi-judicial.html             721    51.3  em dash 14, coaching vocabulary 3
-09-dpsp.html                                  955    51.3  em dash 19, coaching vocabulary 2, instruction to reader 1
-27-administration-governance.html             529    46.3  em dash 9, coaching vocabulary 2, filler 1
-22-uts-scheduled-tribal-areas.html            893    45.9  em dash 15, contrast turn 5, coaching vocabulary 2
-12-union-executive.html                       984    45.2  em dash 19, coaching vocabulary 2, filler 1
-16-supreme-court.html                         758    42.2  em dash 13, coaching vocabulary 2
-20-inter-state-relations.html                 713    41.4  em dash 11, coaching vocabulary 2, contrast turn 1
-  02-making-of-constitution.html               2423     0.6  question in prose 1
-  01-historical-background.html                5995     0.0
-28 pages, mean 54.4 per 1000, 26 above the ceiling of 3.0
+  book/01a-historical-background.html         15935     0.0  
+  book/01b-crown-rule.html                    30299     0.0  
+  book/02-making-of-constitution.html          5825     0.0  
+  book/03a-the-assembly.html                   2544     0.0  
+  book/03b-the-charges.html                    4474     0.0  
+  book/03c-the-legacy.html                     2993     0.0  
+  book/05-preamble.html                        5088     0.0  
+  book/06-citizenship.html                     3846     0.0  
+  book/07-union-and-territories.html           2914     0.0  
+  book/08a-architecture-of-rights.html         2988     0.0  
+  book/08b-equality-and-freedom.html           3997     0.0  
+  book/08c-exploitation-religion-minorities.html   3238     0.0  
+  book/09-dpsp.html                            3200     0.0  
+  book/10-amendment-basic-structure.html       2831     0.0  
+  book/11-system-of-government.html            3538     0.0  
+  book/12-union-executive.html                 4712     0.0  
+  book/13-union-legislature.html               4132     0.0  
+  book/14-state-executive.html                 3421     0.0  
+  book/15-state-legislature.html               4938     0.0  
+  book/16-supreme-court.html                   4684     0.0  
+  book/17-high-courts.html                     4267     0.0  
+  book/18-emergency.html                       4265     0.0  
+  book/19-centre-state-relations.html         10431     0.0  
+  04-mains-answer.html                         1890     0.0  
+  20-inter-state-relations.html                 879     0.0  
+  21-local-government.html                     1137     0.0  
+  22-uts-scheduled-tribal-areas.html           1131     0.0  
+  23-constitutional-bodies.html                 889     0.0  
+  24-non-constitutional-bodies.html            1022     0.0  
+  25-regulatory-quasi-judicial.html             910     0.0  
+  26-elections-rpa.html                         831     0.0  
+  27-administration-governance.html             684     0.0  
+  index.html                                     39     0.0  
+
+33 pages, mean 0.0 per 1000, 0 above the ceiling of 3.0
 ```
