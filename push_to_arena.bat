@@ -6,6 +6,7 @@ echo [1/3] Staging updated AGENTS.md, prompts, scenes, and SVGs...
 echo ====================================================
 git add AGENTS.md
 git add polity/scenes.html
+git add polity/prompts/00-MASTER-AI-AGENT-PROMPT-PACK.md
 git add polity/prompts/01-MASTER-OPERATIONAL-IMAGE-PROMPT.md
 git add polity/prompts/01-MASTER-STORYBOARD-AND-VISUAL-PLAN.md
 git add polity/prompts/01-MASTER-ARTISTIC-PROMPTS-ALL-SCENES.md
