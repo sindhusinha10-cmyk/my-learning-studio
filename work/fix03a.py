@@ -1,0 +1,15 @@
+REPL = [
+('the disagreement is shown to you rather than hidden', 'the disagreement is shown rather than concealed'),
+("the Cabinet Mission's arithmetic of May 1946", "the Cabinet Mission's allocation of seats in May 1946"),
+('Follow the figure from left to right and the arithmetic of the charge becomes visible.',
+ 'The figure is to be followed from left to right, and the effect of the charge then becomes visible.'),
+('and it is worth putting plainly.', 'and it may be stated plainly.'),
+("the provincial legislator did not vote for the Assembly as a citizen but as a member of his community's electoral college. The Assembly was therefore not only indirectly chosen but <b>communally chosen</b>",
+ "the provincial legislator voted for the Assembly as a member of his community's electoral college, and not as a citizen. The Assembly was therefore <b>communally chosen</b> as well as indirectly chosen"),
+('What the picture cannot show is the thing the charge is really about: the <b>professions</b> of the members.',
+ 'What the picture cannot show is the matter with which the charge is concerned: the <b>professions</b> of the members.'),
+('<span class="n">3A.6</span>How a clause was actually made', '<span class="n">3A.6</span>How a clause was made'),
+('Notice what the distribution of chairmanships does to the elite charge.',
+ 'The distribution of chairmanships bears on the charge of an elite document.'),
+('so it is worth having in the hand.', 'so it should be at hand.'),
+]

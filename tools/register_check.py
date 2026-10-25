@@ -31,8 +31,8 @@ MARKERS = [
     ('em dash', 2.0, r'[\u2014\u2013]'),
     ('second person', 3.0, r'\b(?:you|your|yours|yourself|we|our|ours|us|let us)\b'),
     ('instruction to reader', 3.0,
-     r'\b(?:remember|note that|notice|consider|look at|think about|ask yourself|start with|'
-     r'hold on to|keep in mind|imagine|picture this|read (?:the|this))\b'),
+     r'\b(?:remember that|note that|notice (?:that|how|what)|look at|think about|ask yourself|'
+     r'start with|hold on to|keep in mind|picture this|read (?:the|this))\b'),
     ('coaching vocabulary', 3.0,
      r'\b(?:exam lens|trap|traps|trick|earns? (?:a )?marks?|cost marks?|memorise|memorize|'
      r'revise|revision|in \d+ seconds|self-test|test yourself|mnemonic)\b'),
@@ -49,6 +49,23 @@ MARKERS = [
 ]
 
 TAG = re.compile(r'<[^>]+>')
+
+# Question papers and model answers are reproduced and not written: an
+# examination question keeps its question mark. These are masked before scoring.
+REPRODUCED = [
+    re.compile(r'<ol class="drill".*?</ol>', re.S),
+    re.compile(r'<div class="q">.*?</div>', re.S),
+    re.compile(r'<table\b(?:(?!</table>).)*?Question(?:(?!</table>).)*?</table>', re.S),
+    re.compile(r'<p\b(?:(?!</p>).)*?Answer:(?:(?!</p>).)*?</p>', re.S),
+]
+
+
+def mask_reproduced(html):
+    for pat in REPRODUCED:
+        html = pat.sub(' QUOTED ', html)
+    return html
+
+
 SVG = re.compile(r'<svg\b.*?</svg>', re.S)
 
 
@@ -77,8 +94,10 @@ def prose_of(path):
     h = open(path, encoding='utf-8', errors='ignore').read()
     h = re.sub(r'<div class="prevnext".*?</div>', ' ', h, flags=re.S)
     h = re.sub(r'<blockquote\b.*?</blockquote>', ' QUOTED ', h, flags=re.S)
+    h = mask_reproduced(h)
+    h = re.sub(r'<blockquote\b.*?</blockquote>', ' QUOTED ', h, flags=re.S)
     h = re.sub(r'\u201c[^\u201d]{0,400}\u201d', ' QUOTED ', h)
-    h = re.sub(r'"[^"\n]{0,300}"', ' QUOTED ', h)
+    h = re.sub(r'"[^"]{0,400}"', ' QUOTED ', h)
     # The question bank is questions by design, so it is not scored as prose.
     h = re.sub(r'<details\b.*?</details>', ' ', h, flags=re.S)
     h = SVG.sub(' ', h)

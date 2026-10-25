@@ -1,0 +1,15 @@
+REPL = [
+('a question that mixes them is testing whether you know which direction the migration was in.',
+ 'a question which combines them tests whether the direction of the migration is known.'),
+('The exam lens: five dates and one distinction', 'Examination relevance: five dates and one distinction'),
+('which is why the article speaks of domicile first and details after', 'and the article therefore speaks of domicile first and of detail afterwards'),
+('which is why a question about birth based citizenship is a question', 'so that a question about citizenship by birth is a question'),
+('which is why the register of 2019 works to that date and not to 195', 'so that the register of 2019 works to that date and not to 195'),
+('Both need a decision by an authority, which is why the two debates, which are often spoken of as one, are',
+ 'Both require a decision by an authority, so that the two debates, often spoken of as one, are'),
+('The case is the reason the article is read purposefully rather than literally.',
+ 'The case accounts for the purposeful construction of the article.'),
+('The argument that matters for this chapter is not the outcome but the ground:',
+ 'The argument that matters is the ground rather than the outcome:'),
+('Two conditions are worth memorising', 'Two conditions are to be retained'),
+]

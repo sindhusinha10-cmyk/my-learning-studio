@@ -1,0 +1,16 @@
+REPL = [
+('The exam lens: the questions that come from the machine', 'Examination relevance: the questions that come from the machine'),
+('Three traps are worth naming.', 'Three errors are to be named.'),
+('which is why a law void under Article 13(1) can become effective again', 'so that a law void under Article 13(1) can become effective again'),
+('Parliament alone supplies the detail, which is why the restriction on the freedom of speech in Article 19(2) i',
+ 'Parliament alone supplies the detail, so that the restriction on the freedom of speech in Article 19(2) i'),
+('is a suspension of the remedy, which is why Articles 20 and 21 were made unsuspendable in 1978.',
+ 'is a suspension of the remedy, and Articles 20 and 21 were accordingly made unsuspendable in 1978.'),
+('means that a pre constitutional law is not dead but dormant:', 'means that a pre constitutional law is dormant and not dead:'),
+('A constitutional amendment is not law under Article 13, but it is not immune from review either, which is the point of',
+ 'A constitutional amendment is not law under Article 13, and it is not immune from review either; that is the point of'),
+("Article 12 does not define the State for the purposes of the rest of the Constitution, which is why the same body can be an authority under Part III and not be an authority elsewhere.",
+ "Article 12 does not define the State for the purposes of the rest of the Constitution, so that the same body may be an authority under Part III and not an authority elsewhere."),
+("The judgment is the reason the chapter on amendment exists and the reason Article 13 is not a dead letter.",
+ "The judgment is the foundation of the later law on amendment, and it prevents Article 13 from becoming a provision without effect."),
+]
