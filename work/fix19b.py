@@ -1,0 +1,16 @@
+REPL = [
+('<th>The question it answers</th>', '<th>The question to which it answers</th>'),
+('<td>What is this law really about, whatever its long title says?</td>',
+ '<td>The true subject of the law, whatever its long title states</td>'),
+('<td>Is the legislature doing indirectly what it has no power to do directly?</td>',
+ '<td>Whether the legislature does indirectly what it cannot do directly</td>'),
+('<td>Has Parliament already legislated so fully that no room is left?</td>',
+ '<td>Whether Parliament has legislated so fully that no room remains</td>'),
+('<td>Can both provisions be read together, with one yielding where they overlap?</td>',
+ '<td>Whether both provisions may be read together, one yielding where they overlap</td>'),
+('<td>Which power is exercised by Parliament without any state request or emergency?</td>',
+ '<td>The power exercised by Parliament without a state request or an emergency</td>'),
+("<b>6. Why has the states' share of public expenditure risen while their fiscal autonomy has\nfallen?</b>",
+ "<b>6. The states' share of public expenditure has risen while their fiscal autonomy has\nfallen.</b>"),
+('Four distinctions inside that table are worth a line each.', 'Four distinctions within that table require a line each.'),
+]

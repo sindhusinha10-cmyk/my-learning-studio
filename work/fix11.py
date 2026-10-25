@@ -1,0 +1,16 @@
+REPL = [
+('Read the figure as a set of permissions.', 'The figure is to be read as a set of permissions.'),
+('The exam lens: four questions and their traps', 'Examination relevance: four questions and their errors'),
+('<th>The trap</th>', '<th>The error</th>'),
+('the argument has not gone away, which is why the current affairs section of this chapter is about a prop',
+ 'the argument has not gone away, so that the current affairs section of this chapter concerns a prop'),
+('Rajya Sabha, which is why a state-level realignment can matter to the confidence of a',
+ 'Rajya Sabha, so that a state-level realignment can matter to the confidence of a'),
+('is not who holds power but <b>who can remove whom</b>', 'is <b>who can remove whom</b>, and not who holds power'),
+('The mains version is not a definition but a judgment.', 'The written version is a judgment and not a definition.'),
+('and it is why a question that asks for the difference between the two is really asking about arrows.',
+ 'and a question asking for the difference between the two asks, in substance, about the direction of the arrows.'),
+('Two labels are used loosely and should be used precisely.', 'Two labels are used loosely and are to be used exactly.'),
+('<span class="n">10.6</span>Six tests, and the question of who really governs',
+ '<span class="n">10.6</span>Six tests, and the question of where power lies'),
+]
