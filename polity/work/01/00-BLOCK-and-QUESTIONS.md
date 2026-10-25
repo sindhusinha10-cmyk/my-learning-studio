@@ -121,6 +121,9 @@ Build state after these changes: `build_polity.py` 33 pages, `build_book.py` boo
 
 ## 6. The six answers needed
 
+**Answered 25 October 2026. The decisions are recorded in `18-DECISIONS.md`, and the
+recommendations below stand only as the record of what was asked.**
+
 Recommendations are the implementor's; the decisions are the author's.
 
 1. **Date range.** One range on the chapter, and the parts inherit it.
