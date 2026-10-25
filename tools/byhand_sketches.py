@@ -195,6 +195,146 @@ def ch01_bh_spine():
             'learned as a chain and not as a list.')
 
 
+# ------------------------------------------------------------------ round two
+def ch01_bh_1793():
+    p = Pen(seed=101)
+    b = []
+    b.append(p.box(60, 30, 200, 50, 'Directors'))
+    b.append(p.box(380, 30, 200, 50, 'Board'))
+    b.append(p.at(500, 104, '1784', 12, PENCIL))
+    b.append(p.box(200, 150, 200, 50, 'Governor-General', 12))
+    b.append(p.arrow([(160, 80), (270, 150)]))
+    b.append(p.arrow([(480, 80), (370, 150)]))
+    b.append(p.arrow([(404, 175), (456, 175)], RED, 1.5))
+    b.append(p.at(466, 180, 'veto', 13, RED))
+    b.append(p.at(300, 228, '1793', 12, PENCIL, 'middle'))
+    return ('Margin sketch, 1793: two masters and one servant with a veto',
+            svg(W, 250, 'The Court of Directors and the Board of Control above, '
+                'both pointing down at one Governor-General, with the veto drawn '
+                'beside him in red because 1793 made it permanent.',
+                b),
+            'Dual control made permanent, and the emergency power of 1786 written '
+            'into the office. Two masters above and one servant below is the '
+            'whole settlement of 1793, and the red word is the part that 1786 '
+            'had lent to one man only.')
+
+
+def ch01_bh_categories():
+    p = Pen(seed=103)
+    b = []
+    b.append(p.arrow([(200, 44), (200, 230)], INK, 1.8))
+    names = (('sovereignty', 54), ('trade', 84), ('administration', 114),
+             ('legislature', 144), ('province', 174), ('courts', 204))
+    for name, y in names:
+        b.append(p.stroke([(170, y), (230, y)], INK, 1.4))
+        b.append(p.at(246, y + 5, name, 13, INK))
+    b.append(p.at(200, 34, '1773', 12, PENCIL, 'middle'))
+    b.append(p.at(200, 258, '1858', 12, PENCIL, 'middle'))
+    return ('Margin sketch, six categories on one line, 1773 to 1858',
+            svg(W, 272, 'One vertical line from 1773 to 1858 with six marks on '
+                'it, one for each category the chapter follows: sovereignty, '
+                'trade, administration, the legislature, the province and the '
+                'courts.',
+                b),
+            'The six categories in the order the chapter walks them, and the '
+            'reason the summary table is read downwards and not across. Each '
+            'mark is one category and one verdict, and the line is the span in '
+            'which all six moved.')
+
+
+def ch01_bh_1833():
+    p = Pen(seed=107)
+    b = []
+    b.append(p.at(20, 22, '1833', 12, PENCIL))
+    b.append(p.box(20, 34, 160, 46, 'Bombay'))
+    b.append(p.box(240, 34, 160, 46, 'Madras'))
+    b.append(p.box(460, 34, 160, 46, 'Bengal'))
+    b.append(p.arrow([(110, 80), (270, 140)]))
+    b.append(p.arrow([(320, 80), (320, 140)]))
+    b.append(p.arrow([(530, 80), (370, 140)]))
+    b.append(p.box(200, 140, 240, 50, 'one law-maker', 13))
+    b.append(p.at(320, 216, 'Acts', 13, PENCIL, 'middle'))
+    b.append(p.at(600, 216, '1860', 12, PENCIL, 'end'))
+    return ('Margin sketch, 1833: three presidencies into one law-maker',
+            svg(W, 232, 'Three boxes named Bombay, Madras and Bengal run down '
+                'into a single box named one law-maker, and the output is Acts '
+                'rather than Regulations.',
+                b),
+            'The furthest point of centralisation in the chapter, drawn: three '
+            'presidencies legislating for themselves become one legislature for '
+            'all British India, and its output changes from Regulations to Acts. '
+            'The code itself arrives later, in the penal code of 1860, which is '
+            'what the second date marks.')
+
+
+def ch01_bh_1853():
+    p = Pen(seed=109)
+    b = []
+    b.append(p.at(20, 22, '1853', 12, PENCIL))
+    b.append(p.box(220, 26, 200, 46, 'council'))
+    b.append(p.at(432, 54, '12', 13, PENCIL))
+    b.append(p.arrow([(300, 72), (200, 132)]))
+    b.append(p.arrow([(340, 72), (440, 132)]))
+    b.append(p.box(70, 132, 200, 48, 'executive'))
+    b.append(p.box(370, 132, 200, 48, 'legislature'))
+    return ('Margin sketch, 1853: one room becomes two functions',
+            svg(W, 210, 'One box named council splits downward into two boxes, '
+                'executive and legislature, with the added members counted at '
+                'twelve beside the first box.',
+                b),
+            'The invention of the Indian legislature in one drawing. Before '
+            '1853 a single council governed and legislated; after it there were '
+            'two bodies meeting separately, and only one of them existed to '
+            'legislate.')
+
+
+def ch01_bh_1858():
+    p = Pen(seed=113)
+    b = []
+    b.append(p.box(20, 70, 140, 56, 'Revolt', 13))
+    b.append(p.box(180, 70, 130, 56, 'Act', 13))
+    b.append(p.box(330, 70, 150, 56, 'Crown', 13))
+    b.append(p.box(500, 70, 120, 56, 'Viceroy', 13))
+    b.append(p.arrow([(160, 98), (178, 98)]))
+    b.append(p.arrow([(310, 98), (328, 98)]))
+    b.append(p.arrow([(480, 98), (498, 98)]))
+    b.append(p.at(90, 160, '1857', 12, PENCIL, 'middle'))
+    b.append(p.at(245, 160, '1858', 12, PENCIL, 'middle'))
+    return ('Margin sketch, 1858: the rising, the Act, and the Crown',
+            svg(W, 190, 'Four boxes in a line, the revolt leading to the Act, '
+                'the Act to the Crown and the Crown to a Viceroy, with the two '
+                'dates written under the first two boxes.',
+                b),
+            'The chain the paper asks for: a mutiny, a statute, a transfer of '
+            'sovereignty and an office. Nothing in the sequence was planned, '
+            'and the Act answers the rising rather than the argument about the '
+            'Company.')
+
+
+def ch01_bh_1909():
+    p = Pen(seed=127)
+    b = []
+    b.append(p.box(60, 50, 500, 66, '', 13))
+    b.append(p.stroke([(293, 50), (293, 116)], INK, 1.6))
+    b.append(p.at(176, 88, '28', 15, INK, 'middle'))
+    b.append(p.at(426, 88, '32', 15, INK, 'middle'))
+    b.append(p.at(176, 140, 'officials', 12, PENCIL, 'middle'))
+    b.append(p.at(426, 140, 'non-officials', 12, PENCIL, 'middle'))
+    for i in range(5):
+        b.append(p.box(300 + i * 26, 166, 18, 18, '', 11, RED))
+    b.append(p.arrow([(358, 162), (358, 122)], RED, 1.4))
+    b.append(p.at(300, 204, 'Muslim seats', 12, RED))
+    return ('Margin sketch, 1909: the sixty seats and the five',
+            svg(W, 220, 'A bar of sixty seats divided into twenty eight '
+                'officials and thirty two non-officials, with five small red '
+                'squares below the second half for the Muslim seats.',
+                b),
+            'The arithmetic that carries the marks: an official block large '
+            'enough to keep control, a non-official block large enough to be '
+            'called a majority, and five seats elected on a franchise of one '
+            'community.')
+
+
 SKETCHES = {
     'ch01-bh-1919': ch01_bh_1919,
     'ch01-bh-1935': ch01_bh_1935,
@@ -203,6 +343,12 @@ SKETCHES = {
     'ch01-bh-ladder': ch01_bh_ladder,
     'ch01-bh-356': ch01_bh_emergency,
     'ch01-bh-spine': ch01_bh_spine,
+    'ch01-bh-1793': ch01_bh_1793,
+    'ch01-bh-categories': ch01_bh_categories,
+    'ch01-bh-1833': ch01_bh_1833,
+    'ch01-bh-1853': ch01_bh_1853,
+    'ch01-bh-1858': ch01_bh_1858,
+    'ch01-bh-1909': ch01_bh_1909,
 }
 
 

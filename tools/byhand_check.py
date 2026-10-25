@@ -11,7 +11,9 @@ only in a document is a wish, so this reads the served page and counts.
 import re
 import sys
 
-PAGE = 'polity/01c-crown-and-transfer.html'
+PAGES = ['polity/01a-trading-company.html',
+         'polity/01b-company-rule.html',
+         'polity/01c-crown-and-transfer.html']
 LIMIT_WORDS = 60
 LIMIT_LABEL = 8
 LIMIT_NUMBERS = 2
@@ -72,7 +74,7 @@ def check(section):
     return sid, words, labels, numbers, got_words, got_marks, bad
 
 
-def check_page(path=PAGE):
+def check_page(path):
     """Return (rows, problems) for every BY HAND block on one page.
 
     check_polity.py calls this, so a round cannot report green with a block whose
@@ -87,13 +89,30 @@ def check_page(path=PAGE):
     return rows, problems
 
 
+def all_pages():
+    """Rows and problems across the three parts, in part order."""
+    rows, problems = [], []
+    for path in PAGES:
+        try:
+            found, bad = check_page(path)
+        except FileNotFoundError:
+            problems.append(f'{path}: missing')
+            continue
+        part = path.split('/')[-1][:3]
+        rows.extend((part,) + row for row in found)
+        problems.extend(bad)
+    return rows, problems
+
+
 def main():
-    rows, problems = check_page()
-    print(f'{len(rows)} BY HAND blocks on the page\n')
-    print(f'{"station":10} {"card":>5} {"label":>6} {"nums":>5} {"words":>6} {"marks":>6}  verdict')
-    for sid, words, labels, numbers, got_words, got_marks, bad in rows:
-        print(f'{sid:10} {words:5} {labels:6} {numbers:5} {str(got_words):>6} '
-              f'{str(got_marks):>6}  {"ok" if not bad else "; ".join(bad)}')
+    rows, problems = all_pages()
+    print(f'{len(rows)} BY HAND blocks in the three parts\n')
+    print(f'{"block":12} {"card":>5} {"label":>6} {"nums":>5} {"words":>6} '
+          f'{"marks":>6}  verdict')
+    for part, sid, words, labels, numbers, got_words, got_marks, bad in rows:
+        print(f'{part + " " + sid:12} {words:5} {labels:6} {numbers:5} '
+              f'{str(got_words):>6} {str(got_marks):>6}  '
+              f'{"ok" if not bad else "; ".join(bad)}')
     print()
     print('all three rules hold' if not problems else f'{len(problems)} rule(s) broken')
     return 1 if problems else 0

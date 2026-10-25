@@ -135,10 +135,11 @@ def check_byhand(pages):
     it is a wrong instruction, so the block rule is a gate and not a review note.
     """
     problems = []
-    page = os.path.join(ROOT, '01c-crown-and-transfer.html')
-    if os.path.exists(page):
-        _, found = byhand_check.check_page(page)
-        problems.extend(found)
+    for name in byhand_check.PAGES:
+        page = os.path.join(ROOT, '..', name)
+        if os.path.exists(page):
+            _, found = byhand_check.check_page(page)
+            problems.extend(found)
 
     sheet = open(os.path.join(ROOT, 'assets', 'notes.css'), encoding='utf-8').read()
     for token in ('/* byhand:start */', '.bh-card{', 'table.bh-order'):
