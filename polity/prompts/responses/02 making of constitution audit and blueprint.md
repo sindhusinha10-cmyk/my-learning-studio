@@ -568,7 +568,7 @@ Asset 1:
 
 Field	Specification
 Asset Number	1
-DOM ID	bookstawa-ch02-genesis-ladder-01
+DOM ID	cad-ch02-genesis-ladder-01
 Visual Type	Infographic Dashboard (Ladder)
 Title	Five Stages Between a British Plan and a Written Constitution (1946 to 1949)
 Layout	Ascending 5-tier ladder, viewBox 980x694, background #fbf7ef
@@ -583,7 +583,7 @@ Asset 2:
 
 Field	Specification
 Asset Number	2
-DOM ID	bookstawa-ch02-seats-hemicycle-01
+DOM ID	cad-ch02-seats-hemicycle-01
 Visual Type	Infographic Dashboard (Hemicycle/Seats)
 Title	The Assembly of 1946, Seat by Seat: 389 Planned, 296 Elected, 93 Nominated
 Layout	389 individual seat squares (12x12, rx=2.5) in seating grid, viewBox 980x441, background #fbf7ef
@@ -598,7 +598,7 @@ Asset 3:
 
 Field	Specification
 Asset Number	3
-DOM ID	bookstawa-ch02-election-flow-01
+DOM ID	cad-ch02-election-flow-01
 Visual Type	Infographic Dashboard (Flow)
 Title	How a Vote Became a Seat: The Two Filters of 1946
 Layout	Four-box horizontal chain with vector arrows, viewBox 980x304, background #fbf7ef
@@ -613,7 +613,7 @@ Asset 4:
 
 Field	Specification
 Asset Number	4
-DOM ID	bookstawa-ch02-objectives-stack-01
+DOM ID	cad-ch02-objectives-stack-01
 Visual Type	Infographic Dashboard (Stack)
 Title	The Objectives Resolution, Clause by Clause, 13 December 1946
 Layout	Five stacked horizontal bands of increasing width, viewBox 980x608, background #fbf7ef
@@ -628,7 +628,7 @@ Asset 5:
 
 Field	Specification
 Asset Number	5
-DOM ID	bookstawa-ch02-partition-delta-01
+DOM ID	cad-ch02-partition-delta-01
 Visual Type	Infographic Dashboard (Delta/Comparison)
 Title	What Partition Did to the Arithmetic of the Assembly
 Layout	Two standing panels with central bridge vector, viewBox 980x442, background #fbf7ef
@@ -643,7 +643,7 @@ Asset 6:
 
 Field	Specification
 Asset Number	6
-DOM ID	bookstawa-ch02-committees-tree-01
+DOM ID	cad-ch02-committees-tree-01
 Visual Type	Infographic Dashboard (Tree)
 Title	The Eight Committees That Did the Work Before the House Voted
 Layout	Root node branching into 5 chairman clusters, viewBox 980x644, background #fbf7ef
@@ -658,7 +658,7 @@ Asset 7:
 
 Field	Specification
 Asset Number	7
-DOM ID	bookstawa-ch02-drafting-flow-01
+DOM ID	cad-ch02-drafting-flow-01
 Visual Type	Infographic Dashboard (Flow)
 Title	How the Draft Was Made, and Who Was Allowed to Answer It
 Layout	Five-stage linear workflow, viewBox 980x322, background #fbf7ef
@@ -673,7 +673,7 @@ Asset 8:
 
 Field	Specification
 Asset Number	8
-DOM ID	bookstawa-ch02-readings-timeline-01
+DOM ID	cad-ch02-readings-timeline-01
 Visual Type	Infographic Dashboard (Timeline)
 Title	Three Readings, Thirteen Months, One Text
 Layout	Three milestone points on horizontal timeline, viewBox 980x320, background #fbf7ef
@@ -688,7 +688,7 @@ Asset 9:
 
 Field	Specification
 Asset Number	9
-DOM ID	bookstawa-ch02-final-story-01
+DOM ID	cad-ch02-final-story-01
 Visual Type	Infographic Dashboard (Story sequence)
 Title	The Last Three Months: Adoption, Signature, Commencement
 Layout	Four step-by-step sequence boxes, viewBox 980x362, background #fbf7ef
@@ -702,11 +702,11 @@ Examination Purpose	Critical date distinction for Prelims
 Assets 10 to 14 (Plates 02-I1 to 02-I5):
 
 Asset	DOM ID	Type	Title	Constitutional Proposition	Position
-10	bookstawa-ch02-inaugural-crisis-room-01	Crisis Room (Historical Scene)	The Inaugural Assembly (9 December 1946)	League boycott transformed confederal instrument into unitary-tilted sovereign body	Position 1 (Opening) for Assembly section
-11	bookstawa-ch02-objectives-crisis-room-01	Crisis Room (Historical Scene)	Moving the Objectives Resolution (13 December 1946)	Sovereign declaration that power derives from people, not Crown	Position 1 (Opening) for Objectives Resolution section
-12	bookstawa-ch02-drafting-crisis-room-01	Crisis Room (Historical Scene)	The Drafting Committee in Session (1947 to 1948)	141 sitting days synthesizing 60 constitutions into 395 Articles and 8 Schedules	Position 1 (Opening) for Drafting section
-13	bookstawa-ch02-calligraphy-crisis-room-01	Crisis Room (Historical Scene)	Calligraphy and Illumination (1949)	Constitution was handwritten and illuminated, not typeset; Central Indian artistry (Beohar Sinha)	Position 1 (Opening) for calligraphy section
-14	bookstawa-ch02-signing-crisis-room-01	Crisis Room (Historical Scene)	The Final Signing Session (24 January 1950)	284 signatures completed constituent process; simultaneous election of first President	Position 1 (Opening) for closing section
+10	cad-ch02-inaugural-crisis-room-01	Crisis Room (Historical Scene)	The Inaugural Assembly (9 December 1946)	League boycott transformed confederal instrument into unitary-tilted sovereign body	Position 1 (Opening) for Assembly section
+11	cad-ch02-objectives-crisis-room-01	Crisis Room (Historical Scene)	Moving the Objectives Resolution (13 December 1946)	Sovereign declaration that power derives from people, not Crown	Position 1 (Opening) for Objectives Resolution section
+12	cad-ch02-drafting-crisis-room-01	Crisis Room (Historical Scene)	The Drafting Committee in Session (1947 to 1948)	141 sitting days synthesizing 60 constitutions into 395 Articles and 8 Schedules	Position 1 (Opening) for Drafting section
+13	cad-ch02-calligraphy-crisis-room-01	Crisis Room (Historical Scene)	Calligraphy and Illumination (1949)	Constitution was handwritten and illuminated, not typeset; Central Indian artistry (Beohar Sinha)	Position 1 (Opening) for calligraphy section
+14	cad-ch02-signing-crisis-room-01	Crisis Room (Historical Scene)	The Final Signing Session (24 January 1950)	284 signatures completed constituent process; simultaneous election of first President	Position 1 (Opening) for closing section
 Art Direction Notes for All Five Plates:
 
 All plates should use a warm, semi-realistic historical illustration style with earth tones appropriate to the 1946 to 1950 period. Clothing must reflect the period: khadi for Congress members, Western suits for Ambedkar and Anglo-Indian delegates, formal attire for princely state delegates. Architecture must reflect Constitution Hall (Central Hall of Parliament): high colonial dome, clerestory windows, concentric seating arrangement. Each plate must include an overlay card on the right panel with the constitutional proposition and cascading effect. Recommended aspect ratio: 16:9 for full-width display. All plates are reconstructed historical scenes, not photographs, and should be labeled as artistic reconstructions.
@@ -1815,7 +1815,7 @@ Flowchart / Decision Tree	1
 Comparison Table	1
 SECTION A: THE DEMAND EVOLUTION (1895 TO 1946)
 VISUAL ASSET 01
-DOM ID: bookstawa-ch02-demand-timeline-infographic-01
+DOM ID: cad-ch02-demand-timeline-infographic-01
 
 Type: Infographic Dashboard (Timeline River)
 
@@ -1883,7 +1883,7 @@ Pillar: P2 (Oversight and Sovereignty), P4 (Legislative Architecture)
 Examination Function: Enables aspirants to answer any Prelims question on "Who first proposed a Constituent Assembly?" or "Which was the first party to demand a Constituent Assembly?" by locating the correct station on the timeline.
 
 VISUAL ASSET 02
-DOM ID: bookstawa-ch02-tilak-1895-crisis-room-01
+DOM ID: cad-ch02-tilak-1895-crisis-room-01
 
 Type: Crisis Room (Split-Screen)
 
@@ -1946,7 +1946,7 @@ Pillar: P6 (Judicial and Rights), P2 (Sovereignty)
 Examination Function: Answers the question "What was the first indigenous formulation of fundamental rights?" and distinguishes it from the 1925 Commonwealth Bill and the 1928 Nehru Report.
 
 VISUAL ASSET 03
-DOM ID: bookstawa-ch02-nehru-report-1928-meeting-room-01
+DOM ID: cad-ch02-nehru-report-1928-meeting-room-01
 
 Type: Meeting Room (Round Table)
 
@@ -2032,7 +2032,7 @@ Pillar: P2 (Sovereignty), P4 (Legislative Architecture), P6 (Rights)
 Examination Function: Enables precise answers to questions distinguishing the Nehru Report (1928, Dominion Status, 19 FRs, joint electorates) from the Swaraj Bill (1895, rights only), the Lahore Resolution (1929, Purna Swaraj), and the Commonwealth Bill (1925, Besant/Sapru).
 
 VISUAL ASSET 04
-DOM ID: bookstawa-ch02-cripps-1942-crisis-room-02
+DOM ID: cad-ch02-cripps-1942-crisis-room-02
 
 Type: Crisis Room (Split-Screen)
 
@@ -2102,7 +2102,7 @@ Pillar: P2 (Sovereignty), P3 (Executive Architecture)
 Examination Function: Distinguishes Cripps Mission (1942, rejected by both) from Cabinet Mission (1946, accepted by both initially). Tests knowledge of the opt-out clause as the specific reason for Congress rejection.
 
 VISUAL ASSET 05
-DOM ID: bookstawa-ch02-cabinet-mission-1946-meeting-room-02
+DOM ID: cad-ch02-cabinet-mission-1946-meeting-room-02
 
 Type: Meeting Room (Round Table)
 
@@ -2220,7 +2220,7 @@ Pillar: P2 (Sovereignty), P4 (Legislative Architecture)
 Examination Function: This is the single most important visual for answering any question about how the Constituent Assembly was created, the seat allocation, the electoral method, and the grouping formula.
 
 VISUAL ASSET 06
-DOM ID: bookstawa-ch02-election-filter-flowchart-01
+DOM ID: cad-ch02-election-filter-flowchart-01
 
 Type: Flowchart / Decision Tree
 
@@ -2309,7 +2309,7 @@ Examination Function: Directly answers any question about the electoral method o
 
 SECTION B: THE ASSEMBLY IN SESSION (1946 TO 1950)
 VISUAL ASSET 07
-DOM ID: bookstawa-ch02-9dec1946-newspaper-01
+DOM ID: cad-ch02-9dec1946-newspaper-01
 
 Type: Newspaper Front Page (Historical Recreation)
 
@@ -2376,7 +2376,7 @@ Figcaption: "Reconstructed front page, 10 December 1946. The 73 empty seats chan
 Pillar: P2 (Sovereignty), P4 (Legislative Architecture)
 
 VISUAL ASSET 08
-DOM ID: bookstawa-ch02-objectives-resolution-debate-floor-01
+DOM ID: cad-ch02-objectives-resolution-debate-floor-01
 
 Type: Debate Floor (Constituent Assembly)
 
@@ -2472,7 +2472,7 @@ Figcaption: "The promise before the machinery. Five pillars in deliberate order:
 Pillar: P2 (Sovereignty), P6 (Rights)
 
 VISUAL ASSET 09
-DOM ID: bookstawa-ch02-partition-arithmetic-mechanism-01
+DOM ID: cad-ch02-partition-arithmetic-mechanism-01
 
 Type: Mechanism Table (Before/After Grid)
 
@@ -2558,7 +2558,7 @@ Figcaption: "The Independence Act changed everything. A body designed for confed
 Pillar: All six pillars tracked
 
 VISUAL ASSET 10
-DOM ID: bookstawa-ch02-committee-tree-infographic-02
+DOM ID: cad-ch02-committee-tree-infographic-02
 
 Type: Infographic Dashboard (Morphing Organogram)
 
@@ -2669,7 +2669,7 @@ Figcaption: "Eight committees, four chairmen, one text. The organogram reveals t
 Pillar: P2 (Sovereignty), P3 (Executive), P4 (Legislative), P6 (Rights)
 
 VISUAL ASSET 11
-DOM ID: bookstawa-ch02-drafting-committee-character-cards-01
+DOM ID: cad-ch02-drafting-committee-character-cards-01
 
 Type: Character Card (Set of 7)
 
@@ -2791,7 +2791,7 @@ text
 Figcaption: "Seven members, two replacements, one constitutional advisor who was NOT a member. The committee was deliberately diverse: Ambedkar (non-Congress, Scheduled Castes), Saadullah (League), Ayyar (non-Congress jurist). This was not a party committee."
 
 VISUAL ASSET 12
-DOM ID: bookstawa-ch02-drafting-process-flowchart-02
+DOM ID: cad-ch02-drafting-process-flowchart-02
 
 Type: Infographic Dashboard (Linear Process Flow)
 
@@ -2883,7 +2883,7 @@ text
 Figcaption: "Six stages from advisor's draft to adopted Constitution. The second reading, 114 days of clause-by-clause debate, was where the Constitution was actually decided. Everything before was preparation; everything after was ratification."
 
 VISUAL ASSET 13
-DOM ID: bookstawa-ch02-three-dates-infographic-03
+DOM ID: cad-ch02-three-dates-infographic-03
 
 Type: Infographic Dashboard (Step Sequence)
 
@@ -2964,7 +2964,7 @@ text
 Figcaption: "Adopted, signed, commenced: three dates, three acts, three distinct constitutional events. November finished the text, January authenticated it, January plus two made it law."
 
 VISUAL ASSET 14
-DOM ID: bookstawa-ch02-borrowed-features-comparison-01
+DOM ID: cad-ch02-borrowed-features-comparison-01
 
 Type: Comparison Table (Multi-Column)
 
@@ -3084,7 +3084,7 @@ text
 Figcaption: "Five pillars, ten countries, one original synthesis. The parts are recognisable; the whole is uniquely Indian. The right-hand column shows what India changed, not just what it borrowed."
 
 VISUAL ASSET 15
-DOM ID: bookstawa-ch02-six-charges-mechanism-02
+DOM ID: cad-ch02-six-charges-mechanism-02
 
 Type: Mechanism Table (Charge and Rebuttal Grid)
 
@@ -3193,7 +3193,7 @@ text
 Figcaption: "Six charges, six rebuttals. Every criticism targets the Assembly's birth, not its work. The body born from a restricted franchise enacted universal suffrage. The body created by British plan repealed the British plan."
 
 VISUAL ASSET 16
-DOM ID: bookstawa-ch02-mp-footprint-infographic-04
+DOM ID: cad-ch02-mp-footprint-infographic-04
 
 Type: Infographic Dashboard (Regional Map and Data)
 
@@ -3297,7 +3297,7 @@ text
 Figcaption: "28 delegates from five territorial entities that became Madhya Pradesh. Their contributions span language policy, judicial independence, minority rights, due process, and the artistic illumination of the Preamble itself."
 
 VISUAL ASSET 17
-DOM ID: bookstawa-ch02-article-395-broken-gear-01
+DOM ID: cad-ch02-article-395-broken-gear-01
 
 Type: Broken Gear (Cracked Cog Diagram)
 
@@ -3390,7 +3390,7 @@ text
 Figcaption: "The ultimate sovereign act: the Assembly used the sovereignty given by the Independence Act to repeal the Independence Act. One Act survived because the Supreme Court needed two more days to open."
 
 VISUAL ASSET 18
-DOM ID: bookstawa-ch02-signing-1950-newspaper-02
+DOM ID: cad-ch02-signing-1950-newspaper-02
 
 Type: Newspaper Front Page (Historical Recreation)
 
@@ -3450,7 +3450,7 @@ text
 Figcaption: "Reconstructed front page, 27 January 1950. Twenty years from the Lahore pledge to the Republic. The journey from subject to citizen, completed."
 
 VISUAL ASSET 19
-DOM ID: bookstawa-ch02-operational-metrics-infographic-05
+DOM ID: cad-ch02-operational-metrics-infographic-05
 
 Type: Infographic Dashboard (Numeric Summary)
 
@@ -3530,7 +3530,7 @@ Figcaption: "Every number the examiner can ask, in one panel. Memorise the three
 
 SECTION C: THE STORIES BEHIND THE PROVISIONS
 VISUAL ASSET 20
-DOM ID: bookstawa-ch02-due-process-debate-floor-02
+DOM ID: cad-ch02-due-process-debate-floor-02
 
 Type: Debate Floor (Constituent Assembly)
 
@@ -3631,7 +3631,7 @@ text
 Figcaption: "The most consequential constitutional choice in Part III. Karimuddin of CP and Berar wanted due process. Ambedkar feared judges would block social reform. The Assembly chose 'procedure established by law.' The Supreme Court spent 28 years undoing that choice, culminating in Maneka Gandhi (1978)."
 
 VISUAL ASSET 21
-DOM ID: bookstawa-ch02-official-language-debate-floor-03
+DOM ID: cad-ch02-official-language-debate-floor-03
 
 Type: Debate Floor (Constituent Assembly)
 
@@ -3718,7 +3718,7 @@ text
 Figcaption: "The most emotional debate in the Assembly. Govind Das of Jabalpur demanded Hindi only. Southern delegates threatened to walk out. Munshi and Ayyangar devised the fifteen-year compromise. Article 343 was born. English continues to this day."
 
 VISUAL ASSET 22
-DOM ID: bookstawa-ch02-preamble-illumination-crisis-room-03
+DOM ID: cad-ch02-preamble-illumination-crisis-room-03
 
 Type: Crisis Room (Split-Screen)
 

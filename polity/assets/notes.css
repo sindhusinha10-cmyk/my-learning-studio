@@ -729,11 +729,128 @@ figure.fig.scene .fignum { float: right; margin: 0 0 6px 10px; }
   background:var(--gold-soft);border-left:3px solid var(--gold);padding:.85rem 1rem;margin:1.1rem 0}
 .settles b{color:var(--ink)}
 
-.stage{display:block;font-family:var(--sans);font-size:.66rem;letter-spacing:.2em;
-  text-transform:uppercase;color:var(--ink-mute);border-top:1px solid var(--rule);
-  padding-top:.5rem;margin:1.9rem 0 .8rem;font-weight:600}
-.calc{font-family:var(--sans);font-size:.9em;color:var(--ink-soft);
-  background:var(--indigo-soft);padding:.04em .3em;border-radius:2px}
+.stage {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-sans);
+  font-size: 0.96rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-left: 6px solid var(--ink-mute);
+  border-radius: 8px;
+  padding: 0.75rem 1.15rem;
+  margin: 2.4rem 0 1.2rem;
+  box-shadow: var(--shadow-sm);
+}
+.stage[data-stage="A"] {
+  border-left-color: var(--saffron);
+  background: color-mix(in srgb, var(--saffron-soft) 40%, var(--panel));
+  color: #9a3412;
+}
+.stage[data-stage="B"] {
+  border-left-color: var(--indigo);
+  background: color-mix(in srgb, var(--indigo-soft) 40%, var(--panel));
+  color: var(--indigo);
+}
+.stage[data-stage="C"] {
+  border-left-color: var(--crimson);
+  background: color-mix(in srgb, var(--crimson-soft) 40%, var(--panel));
+  color: var(--crimson);
+}
+.stage::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+/* Base Box */
+.box {
+  position: relative;
+  margin: 1.6rem 0;
+  padding: 1.2rem 1.4rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--rule);
+  background: var(--panel);
+  box-shadow: var(--shadow-sm);
+}
+.box .tag {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 5px;
+  margin-bottom: 0.75rem;
+}
+
+/* Trap Box (Defects & Exam Traps) */
+.box.trap {
+  border-left: 5px solid var(--crimson);
+  border-color: rgba(165, 29, 45, 0.25);
+  border-left-color: var(--crimson);
+  background: var(--crimson-soft);
+}
+.box.trap .tag {
+  background: var(--crimson);
+  color: #ffffff;
+}
+.box.trap p {
+  margin: 0.45rem 0 0;
+  color: var(--ink);
+  line-height: 1.65;
+}
+
+/* Story Box */
+.box.story {
+  border-left: 5px solid var(--gold);
+  border-color: rgba(138, 109, 31, 0.25);
+  border-left-color: var(--gold);
+  background: var(--gold-soft);
+}
+.box.story .tag {
+  background: var(--gold);
+  color: #ffffff;
+}
+.box.story p {
+  margin: 0.45rem 0 0;
+  color: var(--ink);
+  line-height: 1.65;
+}
+
+/* Card Box */
+.box.card {
+  border-left: 5px solid var(--indigo);
+  border-color: rgba(59, 59, 152, 0.25);
+  border-left-color: var(--indigo);
+  background: var(--panel);
+}
+.box.card .tag {
+  background: var(--indigo);
+  color: #ffffff;
+}
+
+.calc {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  font-weight: 600;
+  color: var(--indigo);
+  background: var(--indigo-soft);
+  padding: 0.15em 0.45em;
+  border-radius: 4px;
+  border: 1px solid rgba(59, 59, 152, 0.2);
+}
 
 table.pillar{font-size:.84rem;width:100%;border-collapse:collapse;margin:1.4rem 0}
 table.pillar th,table.pillar td{text-align:left;vertical-align:top;padding:.5rem .55rem;

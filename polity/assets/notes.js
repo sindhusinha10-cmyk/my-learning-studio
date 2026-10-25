@@ -173,6 +173,14 @@
     }, { threshold: 0.25 });
     io.observe(svg);
   });
+
+  /* ---------- automatic stage tagging ---------- */
+  document.querySelectorAll('.stage').forEach(function (el) {
+    var txt = el.textContent || '';
+    if (txt.indexOf('Stage A') !== -1) el.setAttribute('data-stage', 'A');
+    else if (txt.indexOf('Stage B') !== -1) el.setAttribute('data-stage', 'B');
+    else if (txt.indexOf('Stage C') !== -1) el.setAttribute('data-stage', 'C');
+  });
 })();
 
 /* wide comparison tables: drag to pan, and a vertical wheel moves them sideways */

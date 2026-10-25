@@ -5,7 +5,7 @@
 ========================================================================================
 EVALUATION SYSTEM & PROMPT ARCHITECTURE FOR EXTERNAL AI AUDITING
 TARGET DOMAIN: UPSC CIVIL SERVICES EXAMINATION (PRELIMS & MAINS GS-II) & MPPSC
-PEDAGOGICAL STANDARD: THE BOOKSTAWA 6-PILLAR COMPARATIVE MODEL & CAUSAL CHAIN DYNAMICS
+PEDAGOGICAL STANDARD: THE 6-PILLAR INSTITUTIONAL COMPARATIVE MODEL & CAUSAL CHAIN DYNAMICS
 COVERAGE: 15 IMPERIAL ACTS | 36 VISUAL ASSETS (28 SVGS + 8 ART PLATES) | 6 PILLARS | 4 CLOCKS
 ZERO-DASH RULE: ZERO EM-DASHES AND ZERO EN-DASHES (USE COMMAS, PARENTHESES, OR "TO")
 TARGET SCALE: ~700 TO 750 LINES OF HIGH-DENSITY, EXHAUSTIVE PEDAGOGICAL SPECIFICATION
@@ -24,7 +24,7 @@ This document serves as the master calibrated evaluation prompt and forensic spe
 When executing this prompt, you must **not** pause to ask clarifying questions. Proceed directly to produce a **Gold Standard Comprehensive Pedagogical Evaluation & Chapter Companion** adhering strictly to the following parameters:
 1. **Audience & Tone**: Geared toward serious UPSC Civil Services (Prelims & Mains GS-II) and MPPSC aspirants and academic evaluators. Deliver authoritative, academic, and deeply analytical prose.
 2. **Coverage of the 36 Visual Assets**: Provide full pedagogical analysis, architectural layout description, vector data logic, and conceptual meaning for each of the 36 SVGs and historical art plates as specified in Section 4. Explain *what constitutional doctrine each visual proves*.
-3. **Pillar & Causal Exhaustiveness**: Trace all 15 imperial instruments across the 6 Bookstawa Pillars using the Stage A (Crisis) -> Stage B (6-Pillar Processing) -> Stage C (Defect/Feed-Forward) sequence.
+3. **Pillar & Causal Exhaustiveness**: Trace all 15 imperial instruments across the 6 Structural Pillars using the Stage A (Crisis) -> Stage B (6-Pillar Processing) -> Stage C (Defect/Feed-Forward) sequence.
 4. **Subaltern & State Footprint**: Integrate tribal revolts (Tilka Manjhi, Santhal Hool, Birsa Munda) and the full Madhya Pradesh historical timeline (1857 martyrs, 1923 Flag Satyagraha, 1930 Jungle Satyagraha, 1931 Charan Paduka massacre, CP&Berar lineage).
 5. **Exam Mastery**: Answer the 15 Cross-Examination Questions and provide the model structural skeletons for Mains.
 6. **Typographical Zero-Dash Rule**: Strictly zero em-dashes (`—`) and zero en-dashes (`–`). Use commas, colons, parentheses, or the word "to" for ranges and interruptions. Hyphens are permitted only for compound words (e.g. Governor-General, non-official).
@@ -45,7 +45,7 @@ FEED-FORWARD INTO THE NEXT INSTRUMENT
 
 ---
 
-## 2. THE BOOKSTAWA 6-PILLAR FRAMEWORK & THE 4 MOMENTUM CLOCKS
+## 2. THE 6-PILLAR STRUCTURAL FRAMEWORK & THE 4 MOMENTUM CLOCKS
 
 ### 2.1 The Six Institutional Pillars (180-Year Trajectory)
 
