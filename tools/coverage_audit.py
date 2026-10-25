@@ -366,11 +366,17 @@ def main(argv):
 
     if '--gaps' in argv:
         print(f'{"subject":58}{"home page":30}{"source":16}state')
+        open_gaps = 0
         for subj, home, src, pat in GAPS:
             n = count(text, pat)
             state = 'absent' if n == 0 else ('passing mention' if n < 3 else 'TREATED')
+            open_gaps += state != 'TREATED'
             print(f'{subj:58}{home:30}{src:16}{state}')
-        print('\nA count below three is a mention inside another argument, not a treatment.')
+        print(f'\n{len(GAPS) - open_gaps} of {len(GAPS)} treated. A count below three '
+              'is a mention inside another argument, not a treatment.')
+        if '--strict' in argv and open_gaps:
+            print(f'{open_gaps} gap(s) open; the register is polity/work/GAPS.md')
+            return 1
         return 0
 
     if '--structure' in argv:

@@ -130,3 +130,7 @@ Two smaller omissions follow from the same source. The **Second Schedule** is ne
 **C. The citation pass.** Articles 371A to 371J, 299 and 300, Part XVII, the Second Schedule and the eight missing amendment facts, together with the numbers omitted where the doctrine is already stated. About forty edits across twelve pages and one new section on special provisions. This closes finding 4 and leaves findings 2 and 3 open.
 
 **D. The register only.** Enter the twenty one subjects and the three substantive absences in `work/REGISTER.md` as known gaps, and proceed to another subject.
+
+## 8. Where this leads
+
+The measurement is closed here. The work that follows is in two files: `work/GAPS.md`, one row for each thing the sources give and the notes do not, with the page that owns it; and `work/PLAN.md`, the order of the eight rewrites, the insertions into the written chapters and the depth audit, with the test that closes each row.
