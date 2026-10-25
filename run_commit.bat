@@ -22,11 +22,21 @@ echo [3/4] Checking status...
 git status
 
 echo.
-echo [4/4] Pushing feature branch to remote origin...
+echo [4/5] Pushing feature branch to remote origin...
 git push -u origin feature/ch02-making-audit
 
 echo.
-echo All done! Markdown files and visual assets committed and pushed cleanly.
-pause
+echo [5/5] Merging into arena/fee670f7-mp and pushing...
+git checkout arena/fee670f7-mp
+git pull origin arena/fee670f7-mp
+git merge feature/ch02-making-audit -m "merge: integrate visual specs, stage styling, and canonical sanitization into arena"
+git push origin arena/fee670f7-mp
+
+echo.
+echo ====================================================
+echo Starting Polity Notes Webapp on http://localhost:8080/polity/
+echo ====================================================
+start http://localhost:8080/polity/
+python -m http.server 8080
 
 
