@@ -8,10 +8,23 @@ Run:  python3 polity/audit/prototypes/missed_facts.py
 Writes polity/work/01/29-missed-facts.csv and prints a markdown table.
 """
 import csv
+import os
 import re
 import sys
 
-FILES = ["polity/01-historical-background.html", "polity/01b-crown-rule.html"]
+# The chapter is served as three split parts. The old combined file is a stub on
+# the implementor branch, so a probe pointed at it measures nothing: that mistake
+# was made once, on 26 October 2026, and is why the root is now an argument.
+PARTS = ["polity/01a-trading-company.html", "polity/01b-company-rule.html",
+         "polity/01c-crown-and-transfer.html"]
+ROOT = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.getcwd()
+FILES = [os.path.join(ROOT, f) for f in PARTS if os.path.exists(os.path.join(ROOT, f))]
+if not FILES:  # the pre split layout, still served on the audit branch
+    FILES = [os.path.join(ROOT, f) for f in
+             ("polity/01-historical-background.html", "polity/01b-crown-rule.html")
+             if os.path.exists(os.path.join(ROOT, f))]
+if not FILES:
+    raise SystemExit("no chapter parts under " + ROOT)
 
 # group, fact, probe (regular expression, case insensitive), priority, home
 ROWS = [
@@ -312,7 +325,11 @@ def main():
         n = len(re.findall(probe, body, re.I))
         status = "absent" if n == 0 else ("thin" if n <= 2 else "worked")
         out.append((group, fact, n, status, pri, home, probe))
-    with open("polity/work/01/29-missed-facts.csv", "w", newline="", encoding="utf-8") as fh:
+    if len(sys.argv) > 1:
+        dest = os.path.join("/tmp", "missed-" + os.path.basename(ROOT) + ".csv")
+    else:
+        dest = "polity/work/01/29-missed-facts.csv"
+    with open(dest, "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
         w.writerow(["group", "fact", "hits", "status", "priority", "home", "probe"])
         for r in out:
