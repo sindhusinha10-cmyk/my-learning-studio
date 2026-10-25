@@ -94,3 +94,64 @@ Not a merge, and recorded because it changes every picture: all 51 images now ca
 verbatim generated clause, real width and height, lazy loading and alt text, produced by
 `figures_all.scene_html` and `plates.plate_html` rather than typed into 51 captions. Any
 picture admitted later inherits the discipline.
+
+---
+
+## R8. The split, stage 0.a: two pages become three, and 41 sections move whole
+
+**Why.** The structure file of 26 October fixes three parts at two dates: 1600 to 1757, 1757
+to 1857, 1857 to 1947, with the apparatus after them. The chapter was cut in two at 1858, so
+the part boundary at 1857 had nothing behind it and the boundary at 1757 did not exist.
+
+**What moved, and where it landed.**
+
+| old page | old sections | new page | new sections | new numbers |
+| --- | --- | --- | --- | --- |
+| `01-historical-background.html` | 10, s1-0 to s1-9 | `01a-trading-company.html` | s1-0 to s1-1 | 1.1 to 1.2 |
+| `01-historical-background.html` | 10, s1-0 to s1-9 | `01b-company-rule.html` | s1-2 to s1-9 | 2.1 to 2.8 |
+| `01b-crown-rule.html` | 31, s1-9b to s1-31 | `01c-crown-and-transfer.html` | s1-9b to s1-20 | 3.1 to 3.20 |
+| `01b-crown-rule.html` | 31, s1-9b to s1-31 | `01c-crown-and-transfer.html`, apparatus | s1-21 to s1-31 | 4.1 to 4.11 |
+
+**The proof that nothing was lost or rewritten.** `tools/split_ch01.py --prove` compares each
+section's words before and after: 39 of 41 sections are byte for byte, and two carry a
+declared repair. `tools/figure_map.py` matches all 139 figures to their new ids by caption,
+with 0 unmatched. `check_polity.py` counts 578 diagrams before and after. `gap_scan.py`
+returns 37 absent, 18 thin, 84 present, the same three numbers it returned before the move.
+The running text measures 79,812 words before and 79,969 after, and the 157 are the three
+cards and the repairs listed below, not a fact.
+
+**The 18 repairs, in full.** Each is a reference to the chapter's own furniture: a part
+number, a section number or a phrase about halves. None touches a fact about India.
+
+| # | was | now | why |
+| --- | --- | --- | --- |
+| 1 | the forward half of this comparison now lives | the forward part of this comparison now lives | two pages, not two halves |
+| 2 | They have moved to part 1B at §1.18D | They have moved to part 3 at §3.17 | the destination moved |
+| 3 | Its opening is the subject of the second half of this chapter | Its opening is the subject of part 3 | the second half is part 3 |
+| 4 | from the 1860s, outside this half | from the 1860s, outside this part | as above |
+| 5 | status: outside this half, and the point of departure for the next | status: outside this part, and the point of departure for part 3 | as above |
+| 6 | The map for this half of the chapter, in two pages | The map for this part, in two pages | a heading |
+| 7 | data-nav: The map, second half | data-nav: The map, part 3 | the same heading, in the sidebar |
+| 8 | The first half closed with the Company dissolved and the Crown in its place. This half opens with the same three aids the first half used | Part 2 closed with the Company still in place and its charter running out. This part opens with the same three aids that part 1 used | the Company is dissolved inside part 3 now, so the old sentence described the wrong page |
+| 9 | It is the second half of the same map | It is the other part of the same map | two pages, not two halves |
+| 10 | The second half as a timeline | Part 3 as a timeline | a caption |
+| 11 | The eight numbers of this half | The eight numbers of this part | a subheading |
+| 12 | Carry these, with the first half's twelve | Carry these, with the twelve in part 2 | the twelve are in part 2 under the new numbering |
+| 13 | the category ledgers at 1.18B, the graft at 1.19 and 1.20, and the examination material at 1.21 and beyond | the same sentence with 3.15, 3.18, 3.19 and 4.1 | four section numbers, renumbered from the map |
+| 14 | Chapter 1A kept a ledger of the demands made from 1892 | Part 2 kept a ledger of the demands made from 1892 | the ledger is in part 2 |
+| 15 | Moved here from part 1A, section 1.6 | Moved here from part 2, section 2.5 | from the map |
+| 16 | Section 1.19 gave the borrowing ledger | Section 3.18 gave the borrowing ledger | from the map |
+| 17 | After every Act section in 1A and 1B | After every Act section in parts 2 and 3 | a coverage table |
+| 18 | the Section cell reading 1.12, 1.13 | 3.5, 3.9 | the eight-numbers table, two cells |
+
+**What was not touched, and is checked.** Every other `§` reference in the chapter, 93 of them,
+was renumbered by the same map and not by hand. The six category items in the 1858 ledger are
+still numbered 1.1 to 1.6, because they are item numbers in a list and not section references,
+and a bulk find and replace would have destroyed them. The one number that looks like a
+section number and is not, "1.4 million pounds", is also still there.
+
+**Verified.** `fact_register.py` rebuilds 1,137 rows from the three pages and finds every one.
+Against 1,136 before the split: one row more, because the canonical sources line is counted
+once per page and there is now one more page. Two rows differ, and they are repairs 5 and 14.
+`nodash.py` passes on nine served surfaces instead of seven. `platekit.py --test` passes.
+**Survivor.** All 41 sections, all 139 figures, all 51 images, all 1,136 facts of the register.

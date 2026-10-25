@@ -28,8 +28,35 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..'))
 OUT = os.path.join(ROOT, 'polity', 'work', '01', '31-gap-scan.md')
 
-PAGES = [('1A', 'polity/01-historical-background.html'),
-         ('1B', 'polity/01b-crown-rule.html')]
+# Old section number to new, so a stale reference cannot survive the split. The report is
+# read by whoever does the writing, and a "1A §1.6" that no longer exists costs more than
+# the line it sits on.
+NUM_MAP = {
+    '1.0': '1.1', '1.1': '1.2', '1.2': '2.1', '1.3': '2.2', '1.4': '2.3', '1.5': '2.4',
+    '1.6': '2.5', '1.7': '2.6', '1.8': '2.7', '1.9': '2.8', '1.9B': '3.1', '1.10': '3.2',
+    '1.10B': '3.3', '1.11': '3.4', '1.12': '3.5', '1.12B': '3.6', '1.12C': '3.7',
+    '1.12D': '3.8', '1.13': '3.9', '1.14': '3.10', '1.15': '3.11', '1.16': '3.12',
+    '1.17': '3.13', '1.18': '3.14', '1.18B': '3.15', '1.18C': '3.16', '1.18D': '3.17',
+    '1.19': '3.18', '1.19A': '3.19', '1.20': '3.20', '1.21': '4.1', '1.22': '4.2',
+    '1.23': '4.3', '1.24': '4.4', '1.32': '4.5', '1.25': '4.6', '1.26': '4.7',
+    '1.28': '4.8', '1.29': '4.9', '1.30': '4.10', '1.31': '4.11',
+}
+
+
+def modernise(home):
+    """'1A §1.6' becomes 'part 2 §2.5', because 1A is two parts now."""
+    def one(m):
+        new = NUM_MAP.get(m.group(1))
+        if not new:
+            return m.group(0)
+        part = '3' if new.startswith('4.') else new[0]
+        return f'part {part} §{new}'
+    return re.sub(r'1[AB]\s*§\s*(1\.\d+[A-Z]?)', one, home)
+
+
+PAGES = [('1', 'polity/01a-trading-company.html'),
+         ('2', 'polity/01b-company-rule.html'),
+         ('3', 'polity/01c-crown-and-transfer.html')]
 
 # (group, pattern, label, why it matters, where it belongs)
 CANDIDATES = [
@@ -676,11 +703,11 @@ def main(argv):
         sel = [r for r in rows if r['group'] == g and r['state'] != 'present']
         if not sel:
             continue
-        out += ['', f'## {g}', '', '| # | the fact | state | count 1A / 1B | where it belongs |',
+        out += ['', f'## {g}', '', '| # | the fact | state | count part 1 / 2 / 3 | where it belongs |',
                 '|---|---|---|---|---|']
         for i, r in enumerate(sel, 1):
             out.append(f"| {i} | **{r['label']}**. {r['why']} | {r['state']} | "
-                       f"{r['counts']['1A']} / {r['counts']['1B']} | {r['home']} |")
+                       f"{r['counts']['1']} / {r['counts']['2']} / {r['counts']['3']} | {modernise(r['home'])} |")
         out.append('')
     out += ['', '## Carried, and not on this list', '',
             'These were found three times or more, which is not proof that they are explained,',

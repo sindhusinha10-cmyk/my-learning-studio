@@ -21,8 +21,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..'))
 OUT = os.path.join(ROOT, 'polity', 'work', '01', '26-image-register.csv')
 
-PAGES = [('1A', 'polity/01-historical-background.html'),
-         ('1B', 'polity/01b-crown-rule.html')]
+PAGES = [('1', 'polity/01a-trading-company.html'),
+         ('2', 'polity/01b-company-rule.html'),
+         ('3', 'polity/01c-crown-and-transfer.html')]
 
 COLS = ['image_id', 'section', 'kind', 'subject', 'date', 'place', 'actors', 'must_show',
         'must_not_show', 'aspect', 'file', 'caption', 'alt', 'credit', 'generated',

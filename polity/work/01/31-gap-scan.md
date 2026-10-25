@@ -24,123 +24,123 @@ nowhere explained: 18. Carried: 84.**
 
 ## Charter age
 
-| # | the fact | state | count 1A / 1B | where it belongs |
+| # | the fact | state | count part 1 / 2 / 3 | where it belongs |
 |---|---|---|---|---|
-| 1 | **The Amboyna massacre, 1623**. The first time the Company learned that a chartered monopoly is defended with force, and the reason it turned from the spice islands to India. | absent | 0 / 0 | 1A §1.1, in the paragraph on the first voyages |
-| 2 | **Job Charnock and the founding of Calcutta, 1690**. The third presidency has a founder, a date and a river; the chapter gives the date and not the man. | absent | 0 / 0 | 1A §1.1, the three presidencies |
-| 3 | **Francis Day and Madras, 1639**. The second presidency, bought as a strip of coast; only the date appears. | thin | 2 / 0 | 1A §1.1 |
-| 4 | **Bombay, the dowry of 1661 and the transfer of 1668**. A presidency that arrived as a marriage settlement, which is the clearest proof that charters and treaties, not conquest, built the first century. | thin | 2 / 0 | 1A §1.1 |
-| 5 | **The rival company of 1698 and the union of 1708**. Two East India Companies existed at once, and their merger in 1708 is why the charter of 1600 is not the Company that ruled India. | absent | 0 / 0 | 1A §1.1, before the farman |
-| 6 | **The officers’ mutiny of 1766**. The Company’s own servants refused to serve, which shows that the authority of 1765 was not yet an authority at all. | thin | 1 / 0 | 1A §1.1 |
+| 1 | **The Amboyna massacre, 1623**. The first time the Company learned that a chartered monopoly is defended with force, and the reason it turned from the spice islands to India. | absent | 0 / 0 / 0 | part 1 §1.2, in the paragraph on the first voyages |
+| 2 | **Job Charnock and the founding of Calcutta, 1690**. The third presidency has a founder, a date and a river; the chapter gives the date and not the man. | absent | 0 / 0 / 0 | part 1 §1.2, the three presidencies |
+| 3 | **Francis Day and Madras, 1639**. The second presidency, bought as a strip of coast; only the date appears. | thin | 2 / 0 / 0 | part 1 §1.2 |
+| 4 | **Bombay, the dowry of 1661 and the transfer of 1668**. A presidency that arrived as a marriage settlement, which is the clearest proof that charters and treaties, not conquest, built the first century. | thin | 2 / 0 / 0 | part 1 §1.2 |
+| 5 | **The rival company of 1698 and the union of 1708**. Two East India Companies existed at once, and their merger in 1708 is why the charter of 1600 is not the Company that ruled India. | absent | 0 / 0 / 0 | part 1 §1.2, before the farman |
+| 6 | **The officers’ mutiny of 1766**. The Company’s own servants refused to serve, which shows that the authority of 1765 was not yet an authority at all. | thin | 1 / 0 / 0 | part 1 §1.2 |
 
 
 ## 1773 and the court
 
-| # | the fact | state | count 1A / 1B | where it belongs |
+| # | the fact | state | count part 1 / 2 / 3 | where it belongs |
 |---|---|---|---|---|
-| 1 | **The mayor’s courts that the Supreme Court replaced**. The Court of 1774 was not the first court in Calcutta; knowing what it replaced is the difference between a list and a history. | absent | 0 / 0 | 1A §1.2 |
-| 2 | **The appeal to the Privy Council above 1,000 pagodas**. The number that survives as the first rung of the appellate ladder; the plate carries it and the prose does not. | thin | 0 / 1 | 1A §1.2 |
+| 1 | **The mayor’s courts that the Supreme Court replaced**. The Court of 1774 was not the first court in Calcutta; knowing what it replaced is the difference between a list and a history. | absent | 0 / 0 / 0 | part 2 §2.1 |
+| 2 | **The appeal to the Privy Council above 1,000 pagodas**. The number that survives as the first rung of the appellate ladder; the plate carries it and the prose does not. | thin | 0 / 0 / 1 | part 2 §2.1 |
 
 
 ## 1781 to 1793
 
-| # | the fact | state | count 1A / 1B | where it belongs |
+| # | the fact | state | count part 1 / 2 / 3 | where it belongs |
 |---|---|---|---|---|
-| 1 | **The Cornwallis Code and the Permanent Settlement, 1793**. The charter of 1793 is remembered for its revenue system, which is a bigger fact than the monopoly it renewed. | absent | 0 / 0 | 1A §1.5 |
-| 2 | **The first President of the Board of Control**. The office that becomes the Secretary of State in 1858 has a first holder, and the chapter names no one. | thin | 1 / 0 | 1A §1.4 |
+| 1 | **The Cornwallis Code and the Permanent Settlement, 1793**. The charter of 1793 is remembered for its revenue system, which is a bigger fact than the monopoly it renewed. | absent | 0 / 0 / 0 | part 2 §2.4 |
+| 2 | **The first President of the Board of Control**. The office that becomes the Secretary of State in 1858 has a first holder, and the chapter names no one. | thin | 0 / 1 / 0 | part 2 §2.3 |
 
 
 ## 1813 to 1853
 
-| # | the fact | state | count 1A / 1B | where it belongs |
+| # | the fact | state | count part 1 / 2 / 3 | where it belongs |
 |---|---|---|---|---|
-| 1 | **The Vellore mutiny, 10 July 1806**. The first sepoy mutiny, caused by a dress order, fifty years before 1857. | absent | 0 / 0 | 1B §1.10, in the run-up to 1857 |
-| 2 | **The Caste Disabilities Removal Act, 1850 (Lex Loci)**. The first statute that touched religious personal law, and the ancestor of Articles 25 to 28 in practice. | absent | 0 / 0 | 1A §1.9 |
+| 1 | **The Vellore mutiny, 10 July 1806**. The first sepoy mutiny, caused by a dress order, fifty years before 1857. | absent | 0 / 0 / 0 | part 3 §3.2, in the run-up to 1857 |
+| 2 | **The Caste Disabilities Removal Act, 1850 (Lex Loci)**. The first statute that touched religious personal law, and the ancestor of Articles 25 to 28 in practice. | absent | 0 / 0 / 0 | part 2 §2.8 |
 
 
 ## 1857 and 1858
 
-| # | the fact | state | count 1A / 1B | where it belongs |
+| # | the fact | state | count part 1 / 2 / 3 | where it belongs |
 |---|---|---|---|---|
-| 1 | **Bakht Khan and the Bareilly brigade**. The only professional soldier to command at Delhi, and the reason the siege lasted. | absent | 0 / 0 | 1B §1.10 |
-| 2 | **The Allahabad Durbar, 1 November 1858**. Where the Proclamation was read; the chapter has the heading and the reader may not have the scene. | thin | 0 / 2 | 1B §1.10 |
+| 1 | **Bakht Khan and the Bareilly brigade**. The only professional soldier to command at Delhi, and the reason the siege lasted. | absent | 0 / 0 / 0 | part 3 §3.2 |
+| 2 | **The Allahabad Durbar, 1 November 1858**. Where the Proclamation was read; the chapter has the heading and the reader may not have the scene. | thin | 0 / 0 / 2 | part 3 §3.2 |
 
 
 ## Crown rule
 
-| # | the fact | state | count 1A / 1B | where it belongs |
+| # | the fact | state | count part 1 / 2 / 3 | where it belongs |
 |---|---|---|---|---|
-| 1 | **The Vernacular Press Act, 1878**. The first statutory control of the Indian press, repealed in 1882; the ancestor of every later press law. | absent | 0 / 0 | 1B §1.12B |
-| 2 | **The Indian Arms Act, 1878**. A disarmament statute, and one of the grievances the Congress listed in 1885. | absent | 0 / 0 | 1B §1.12B |
-| 3 | **A. O. Hume and the founding of the Congress, 1885**. The chapter has the Congress sessions and not the man who called the first one. | absent | 0 / 0 | 1B §1.12B |
-| 4 | **W. C. Bonnerjee, the first Congress president**. Named in ledger B and not in the chapter. | absent | 0 / 0 | 1B §1.12B |
-| 5 | **The transfer of the capital to Delhi, 1911**. Announced with the annulment, and the reason the 1919 legislature sat where it did. | thin | 0 / 1 | 1B §1.13 |
-| 6 | **The Age of Consent Act, 1891**. A social statute passed against organised Indian opinion, and the pattern the chapter needs for the argument about reform from above. | absent | 0 / 0 | 1B §1.12 |
+| 1 | **The Vernacular Press Act, 1878**. The first statutory control of the Indian press, repealed in 1882; the ancestor of every later press law. | absent | 0 / 0 / 0 | part 3 §3.6 |
+| 2 | **The Indian Arms Act, 1878**. A disarmament statute, and one of the grievances the Congress listed in 1885. | absent | 0 / 0 / 0 | part 3 §3.6 |
+| 3 | **A. O. Hume and the founding of the Congress, 1885**. The chapter has the Congress sessions and not the man who called the first one. | absent | 0 / 0 / 0 | part 3 §3.6 |
+| 4 | **W. C. Bonnerjee, the first Congress president**. Named in ledger B and not in the chapter. | absent | 0 / 0 / 0 | part 3 §3.6 |
+| 5 | **The transfer of the capital to Delhi, 1911**. Announced with the annulment, and the reason the 1919 legislature sat where it did. | thin | 0 / 0 / 1 | part 3 §3.9 |
+| 6 | **The Age of Consent Act, 1891**. A social statute passed against organised Indian opinion, and the pattern the chapter needs for the argument about reform from above. | absent | 0 / 0 / 0 | part 3 §3.5 |
 
 
 ## 1909 to 1919
 
-| # | the fact | state | count 1A / 1B | where it belongs |
+| # | the fact | state | count part 1 / 2 / 3 | where it belongs |
 |---|---|---|---|---|
-| 1 | **The Defence of India Act, 1915**. The wartime statute that made detention without trial normal, and the model Rowlatt copied in peacetime. | thin | 0 / 1 | 1B §1.14 |
-| 2 | **The Montagu-Chelmsford Report, 1918**. The report the Act implements; the chapter has the Act and may not have the report. | thin | 0 / 2 | 1B §1.14 |
-| 3 | **The High Commissioner for India, 1920**. The office that replaced the Company’s London agent; a fact about home government. | thin | 0 / 1 | 1B §1.14 |
+| 1 | **The Defence of India Act, 1915**. The wartime statute that made detention without trial normal, and the model Rowlatt copied in peacetime. | thin | 0 / 0 / 1 | part 3 §3.10 |
+| 2 | **The Montagu-Chelmsford Report, 1918**. The report the Act implements; the chapter has the Act and may not have the report. | thin | 0 / 0 / 2 | part 3 §3.10 |
+| 3 | **The High Commissioner for India, 1920**. The office that replaced the Company’s London agent; a fact about home government. | thin | 0 / 0 / 1 | part 3 §3.10 |
 
 
 ## Movements
 
-| # | the fact | state | count 1A / 1B | where it belongs |
+| # | the fact | state | count part 1 / 2 / 3 | where it belongs |
 |---|---|---|---|---|
-| 1 | **Chauri Chaura, 4 February 1922**. The event that stopped Non-Cooperation; check the numbers hanged and the date of withdrawal. | absent | 0 / 0 | 1B §1.14 or the movement register |
-| 2 | **Khilafat, 1919 to 1924**. The alliance that made Non-Cooperation national, and its collapse in 1924. | absent | 0 / 0 | 1B §1.14, a subsection |
-| 3 | **Champaran, 1917**. Gandhi’s first Indian satyagraha, and the statute it produced. | absent | 0 / 0 | 1B §1.14 or the movement register |
-| 4 | **Kheda, 1918**. The no-revenue campaign that invented the method Bardoli repeated. | absent | 0 / 0 | the movement register |
-| 5 | **Bardoli, 1928**. The campaign that proved the method could win, and the one that made Patel. | absent | 0 / 0 | the movement register |
-| 6 | **The Moplah rising, 1921**. A peasant and religious rising in one, and the statute it produced. | absent | 0 / 0 | the movement register |
-| 7 | **The Eka movement, 1921**. The Awadh rent strike, and the limit of the Congress’s reach into it. | absent | 0 / 0 | the movement register |
-| 8 | **The Rampa rebellion, 1922 to 1924**. The tribal rising the Congress did not lead. | thin | 0 / 1 | the movement register |
-| 9 | **Home Rule, 1916**. The demand that turns reform into self-government, and the internment that spread it. | thin | 0 / 1 | 1B §1.14 |
-| 10 | **Dharasana, May 1930**. Where the satyagraha is beaten and the world reads about it. | absent | 0 / 0 | 1B §1.16 |
-| 11 | **The RIN mutiny, 18 February 1946**. The last armed refusal, and the one the British remembered. | thin | 0 / 1 | 1B §1.18 |
-| 12 | **The Interim Government, 2 September 1946**. The government the Assembly worked beside. | absent | 0 / 0 | 1B §1.18 |
+| 1 | **Chauri Chaura, 4 February 1922**. The event that stopped Non-Cooperation; check the numbers hanged and the date of withdrawal. | absent | 0 / 0 / 0 | part 3 §3.10 or the movement register |
+| 2 | **Khilafat, 1919 to 1924**. The alliance that made Non-Cooperation national, and its collapse in 1924. | absent | 0 / 0 / 0 | part 3 §3.10, a subsection |
+| 3 | **Champaran, 1917**. Gandhi’s first Indian satyagraha, and the statute it produced. | absent | 0 / 0 / 0 | part 3 §3.10 or the movement register |
+| 4 | **Kheda, 1918**. The no-revenue campaign that invented the method Bardoli repeated. | absent | 0 / 0 / 0 | the movement register |
+| 5 | **Bardoli, 1928**. The campaign that proved the method could win, and the one that made Patel. | absent | 0 / 0 / 0 | the movement register |
+| 6 | **The Moplah rising, 1921**. A peasant and religious rising in one, and the statute it produced. | absent | 0 / 0 / 0 | the movement register |
+| 7 | **The Eka movement, 1921**. The Awadh rent strike, and the limit of the Congress’s reach into it. | absent | 0 / 0 / 0 | the movement register |
+| 8 | **The Rampa rebellion, 1922 to 1924**. The tribal rising the Congress did not lead. | thin | 0 / 0 / 1 | the movement register |
+| 9 | **Home Rule, 1916**. The demand that turns reform into self-government, and the internment that spread it. | thin | 0 / 0 / 1 | part 3 §3.10 |
+| 10 | **Dharasana, May 1930**. Where the satyagraha is beaten and the world reads about it. | absent | 0 / 0 / 0 | part 3 §3.12 |
+| 11 | **The RIN mutiny, 18 February 1946**. The last armed refusal, and the one the British remembered. | thin | 0 / 0 / 1 | part 3 §3.14 |
+| 12 | **The Interim Government, 2 September 1946**. The government the Assembly worked beside. | absent | 0 / 0 / 0 | part 3 §3.14 |
 
 
 ## The graft
 
-| # | the fact | state | count 1A / 1B | where it belongs |
+| # | the fact | state | count part 1 / 2 / 3 | where it belongs |
 |---|---|---|---|---|
-| 1 | **Article 315, the Public Service Commissions**. The descendant of the commission of 1926. | thin | 0 / 2 | 1B §1.19 |
-| 2 | **Article 326, adult suffrage**. The 1935 Act’s franchise was about fourteen per cent; the Republic’s is every adult. | thin | 0 / 2 | 1B §1.17 or §1.20 |
-| 3 | **The Meston Award, 1919**. The finance settlement that paid the provinces a fixed share and left the governor with the purse, which is the arithmetic behind dyarchy’s failure. | absent | 0 / 0 | 1B §1.14 |
-| 4 | **The Statute of Westminster, 1931**. The statute that defined dominion status, and therefore the thing the 1935 Act was refusing to concede at the centre. | absent | 0 / 0 | 1B §1.17 |
-| 5 | **The London Declaration, April 1949**. How a republic stayed in the Commonwealth, which is the last constitutional question before 26 January 1950. | absent | 0 / 0 | 1B §1.18 or §1.19 |
+| 1 | **Article 315, the Public Service Commissions**. The descendant of the commission of 1926. | thin | 0 / 0 / 2 | part 3 §3.18 |
+| 2 | **Article 326, adult suffrage**. The 1935 Act’s franchise was about fourteen per cent; the Republic’s is every adult. | thin | 0 / 0 / 2 | part 3 §3.13 or §1.20 |
+| 3 | **The Meston Award, 1919**. The finance settlement that paid the provinces a fixed share and left the governor with the purse, which is the arithmetic behind dyarchy’s failure. | absent | 0 / 0 / 0 | part 3 §3.10 |
+| 4 | **The Statute of Westminster, 1931**. The statute that defined dominion status, and therefore the thing the 1935 Act was refusing to concede at the centre. | absent | 0 / 0 / 0 | part 3 §3.13 |
+| 5 | **The London Declaration, April 1949**. How a republic stayed in the Commonwealth, which is the last constitutional question before 26 January 1950. | absent | 0 / 0 / 0 | part 3 §3.14 or §1.19 |
 
 
 ## Madhya Pradesh
 
-| # | the fact | state | count 1A / 1B | where it belongs |
+| # | the fact | state | count part 1 / 2 / 3 | where it belongs |
 |---|---|---|---|---|
-| 1 | **The Bundela rebellion of 1842**. The province’s first dated resistance in the chapter’s period. | absent | 0 / 0 | 1B §1.23 |
-| 2 | **Bhima Nayak and Tatya Bhil in Nimar**. The Bhil resistance and the corps raised against it. | thin | 0 / 1 | 1B §1.23 |
-| 3 | **S. B. Tambe and the first dyarchy ministry, 1920**. The province’s own experience of the 1919 Act. | absent | 0 / 0 | 1B §1.23 |
-| 4 | **The Tripuri session, March 1939**. The Congress’s own constitutional crisis, held in the province. | thin | 0 / 2 | 1B §1.23 |
-| 5 | **The 1942 risings in the Central Provinces**. Mandleshwar, Betul and Indore, with the firing in Sarafa Bazar. | absent | 0 / 0 | 1B §1.23 |
+| 1 | **The Bundela rebellion of 1842**. The province’s first dated resistance in the chapter’s period. | absent | 0 / 0 / 0 | part 3 §4.3 |
+| 2 | **Bhima Nayak and Tatya Bhil in Nimar**. The Bhil resistance and the corps raised against it. | thin | 0 / 0 / 1 | part 3 §4.3 |
+| 3 | **S. B. Tambe and the first dyarchy ministry, 1920**. The province’s own experience of the 1919 Act. | absent | 0 / 0 / 0 | part 3 §4.3 |
+| 4 | **The Tripuri session, March 1939**. The Congress’s own constitutional crisis, held in the province. | thin | 0 / 0 / 2 | part 3 §4.3 |
+| 5 | **The 1942 risings in the Central Provinces**. Mandleshwar, Betul and Indore, with the firing in Sarafa Bazar. | absent | 0 / 0 / 0 | part 3 §4.3 |
 
 
 ## Women
 
-| # | the fact | state | count 1A / 1B | where it belongs |
+| # | the fact | state | count part 1 / 2 / 3 | where it belongs |
 |---|---|---|---|---|
-| 1 | **Begum Hazrat Mahal**. ledger C, row 2 | absent | 0 / 0 | 1B §1.10 |
-| 2 | **Subhadra Kumari Chauhan**. ledger C, row 3 | thin | 0 / 1 | 1B §1.23 |
-| 3 | **Annie Besant**. ledger C, row 4 | absent | 0 / 0 | 1B §1.14 |
-| 4 | **Sarojini Naidu**. ledger C, row 5 | absent | 0 / 0 | 1B §1.16 |
-| 5 | **Kasturba Gandhi**. ledger C, row 6 | absent | 0 / 0 | 1B §1.16 |
-| 6 | **Kamaladevi Chattopadhyay**. ledger C, row 7 | absent | 0 / 0 | 1B §1.16 |
-| 7 | **Amrit Kaur**. ledger C, row 8 | absent | 0 / 0 | 1B §1.20 |
-| 8 | **Hansa Mehta**. ledger C, row 9 | absent | 0 / 0 | 1B §1.20 |
-| 9 | **Sucheta Kripalani**. ledger C, row 10 | absent | 0 / 0 | 1B §1.20 |
-| 10 | **Durgabai Deshmukh**. ledger C, row 11 | absent | 0 / 0 | 1B §1.20 |
+| 1 | **Begum Hazrat Mahal**. ledger C, row 2 | absent | 0 / 0 / 0 | part 3 §3.2 |
+| 2 | **Subhadra Kumari Chauhan**. ledger C, row 3 | thin | 0 / 0 / 1 | part 3 §4.3 |
+| 3 | **Annie Besant**. ledger C, row 4 | absent | 0 / 0 / 0 | part 3 §3.10 |
+| 4 | **Sarojini Naidu**. ledger C, row 5 | absent | 0 / 0 / 0 | part 3 §3.12 |
+| 5 | **Kasturba Gandhi**. ledger C, row 6 | absent | 0 / 0 / 0 | part 3 §3.12 |
+| 6 | **Kamaladevi Chattopadhyay**. ledger C, row 7 | absent | 0 / 0 / 0 | part 3 §3.12 |
+| 7 | **Amrit Kaur**. ledger C, row 8 | absent | 0 / 0 / 0 | part 3 §3.20 |
+| 8 | **Hansa Mehta**. ledger C, row 9 | absent | 0 / 0 / 0 | part 3 §3.20 |
+| 9 | **Sucheta Kripalani**. ledger C, row 10 | absent | 0 / 0 / 0 | part 3 §3.20 |
+| 10 | **Durgabai Deshmukh**. ledger C, row 11 | absent | 0 / 0 / 0 | part 3 §3.20 |
 
 
 ## Carried, and not on this list

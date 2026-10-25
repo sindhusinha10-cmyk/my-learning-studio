@@ -32,12 +32,14 @@ PAT = re.compile('[\u2014\u2013]')
 HERE = os.path.dirname(os.path.abspath(__file__))
 POLITY = os.path.abspath(os.path.join(HERE, '..', 'polity'))
 
-# the seven surfaces that are served to a reader
+# The surfaces served to a reader. Nine since the recut of 26 October 2026: the chapter
+# was two pages and is now three, and a guard that still watched the retired pair would
+# have been watching a redirect.
 SURFACES = [
-    '01-historical-background.html', '01b-crown-rule.html',
+    '01a-trading-company.html', '01b-company-rule.html', '01c-crown-and-transfer.html',
     'figures.html', 'scenes.html',
-    'book/01a-historical-background.html', 'book/01b-crown-rule.html',
-    'book/read.html',
+    'book/01a-trading-company.html', 'book/01b-company-rule.html',
+    'book/01c-crown-and-transfer.html', 'book/read.html',
 ]
 
 

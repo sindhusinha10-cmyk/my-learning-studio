@@ -1,5 +1,11 @@
 # Facts the chapter does not carry
 
+> Section numbers in this file are the pre-split ones, because the list was made
+> before the recut of 26 October 2026. The old to new map is
+> `polity/work/01/36-section-map.csv`, and `tools/gap_scan.py` now prints destinations
+> in the new numbering. Nothing in the list itself has changed.
+
+
 Checked 25 October 2026 against both served pages, by `tools/gap_scan.py` and by direct
 search of the built HTML. 139 candidate facts were tested. Each one was chosen because an
 examiner can ask for it on its own, not because it is interesting.

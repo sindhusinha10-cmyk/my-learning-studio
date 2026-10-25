@@ -1,5 +1,10 @@
 # Chapter 01: the plan, with the other auditor's report still to come
 
+> The recut of 26 October 2026 has been done: the chapter is three parts now, at
+> `01a-trading-company`, `01b-company-rule` and `01c-crown-and-transfer`, and the stage
+> table below still stands with the sections renumbered from the map.
+
+
 Written 25 October 2026, at `49b6e7a`, before the second auditor's report arrives. This file
 records what is finished, what is measured as missing, the order the missing items will be
 worked in, and the protocol that will be used to receive the incoming audit. It exists so

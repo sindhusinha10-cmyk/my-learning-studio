@@ -30,8 +30,9 @@ ROOT = os.path.abspath(os.path.join(HERE, '..'))
 STUDY_WPM = 180.0
 REVISION_WPM = 320.0
 
-PAGES = {'historical-background': 'polity/01-historical-background.html',
-         'crown-rule': 'polity/01b-crown-rule.html'}
+PAGES = {'trading-company': 'polity/01a-trading-company.html',
+         'company-rule': 'polity/01b-company-rule.html',
+         'crown-and-transfer': 'polity/01c-crown-and-transfer.html'}
 
 EXAM = re.compile(r'xamination|exam hall|Question bank|Practice', re.I)
 REVISION = re.compile(r'\brevision|Recall|for revision|Lexicon', re.I)
