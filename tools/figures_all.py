@@ -97,7 +97,7 @@ def ch01_charter():
 
 def ch01_dyarchy():
     svg, _ = F.tree(
-        ('Province, 1919–1937\n(a Governor at the top)', 'indigo'),
+        ('Province, 1919 to 1937\n(a Governor at the top)', 'indigo'),
         [('TRANSFERRED, ministers answerable to the council',
           ['education, public health', 'local self-government, agriculture', 'no control of the purse'],
           'green'),
@@ -220,7 +220,7 @@ def ch01_services():
           '1854 and the first examination is held in 1855', 'amber'),
          (1926, 'A commission of its own', 'the Lee Commission of 1924 recommends a statutory '
           'body; the Central Public Service Commission opens on 1 October 1926', 'indigo'),
-         (1950, 'Constitutional guarantee', 'Articles 315\u2013323 give the Union and every '
+         (1950, 'Constitutional guarantee', 'Articles 315 to 323 give the Union and every '
           'State a commission whose members can be removed only by the President on a '
           'Supreme Court finding', 'green')],
         'The civil service: from patronage to a constitutional body',
@@ -511,7 +511,7 @@ FACTS = {
     '01-P26-NORTH-1773': "Lord North, Prime Minister and First Lord of the Treasury, moves the Regulating Bill in the Commons on 18 May 1773. It carried the loan of 1.4 million pounds and the first statutory regulation of the Company's Indian government. Reconstruction.",
     '01-P27-ILBERT-BILL': 'A protest meeting against the Ilbert Bill of 1883, which would have allowed Indian magistrates to try European offenders. The agitation against it is the first organised defence of racial privilege, and it produced the counter-mobilisation of the Congress two years later. Reconstruction.',
     '01-P28-FLAG-SATYAGRAHA': 'Satyagrahis hoist the national flag over the Victoria Town Hall at Jabalpur on 18 March 1923, against the order of the district magistrate. The police pulled it down, the Congress members of the municipality resigned, and the agitation moved to Nagpur under Sardar Vallabhbhai Patel. Reconstruction.',
-    '01-P29-BHAGNADIH': 'Sidhu and Kanhu Murmu, with their brothers Chand and Bhairav, declare the Santhal hul at Bhagnadih in the Rajmahal hills on 30 June 1855. The rising produced Act XXXVII of 1855 and the Santhal Parganas. Reconstruction.',
+    '01-P29-BHAGNADIH': 'Sidhu and Kanhu Murmu, with their brothers Chand and Bhairav, declare the Santhal hul at Bhognadih (also written Bhagnadih) in the Rajmahal hills on 30 June 1855. The rising produced Act XXXVII of 1855 and the Santhal Parganas. Reconstruction.',
     '01-P30-1935-BILL': 'Sir Samuel Hoare, Secretary of State for India, presents the Government of India Bill in the Commons in 1935. It became the Act that gave the provinces autonomy, three lists and a Federal Court, and the Constitution of 1950 took its machinery. Reconstruction.',
     '01-P31-JALLIANWALA': 'A crowd enclosed in the Jallianwala Bagh at Amritsar on 13 April 1919 is fired on by troops under Brigadier General R. E. H. Dyer. The massacre emptied the reforms of 1919 of their credit. Reconstruction.',
     '01-P32-REVENUE-AND-FAMINE': 'A revenue officer collects in the Bengal countryside while the famine of 1769 and 1770 kills perhaps a third of the province. The Company held the diwani and had no duty to relieve, which is the case for the Regulating Act of 1773. Reconstruction.',
@@ -525,7 +525,7 @@ FACTS = {
              'with a country.',
     '01-I3': 'Jallianwala Bagh, 13 April 1919: the same year\u2019s reforms offered '
              'dyarchy, and the massacre emptied the offer of credit.',
-    '01-I4': 'Three Round Table Conferences, 1930\u201332, follow the Simon report; '
+    '01-I4': 'Three Round Table Conferences, 1930 to 32, follow the Simon report; '
              'their conclusions reach the 1935 Act only through a British White '
              'Paper and a Joint Select Committee.',
     '01-I5': 'The partition of Bengal in 1905 produced the Swadeshi and boycott '

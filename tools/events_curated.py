@@ -289,7 +289,7 @@ SCENES = {
         ('01-P28-FLAG-SATYAGRAHA', 'The Flag Satyagraha, 1923',
          'A reconstruction of the scene. The caption carries the names, the '
          'offices and the dates.', 1),
-        ('01-P29-BHAGNADIH', 'Bhagnadih, 30 June 1855',
+        ('01-P29-BHAGNADIH', 'Bhognadih, 30 June 1855',
          'A reconstruction of the scene. The caption carries the names, the '
          'offices and the dates.', 1),
         ('01-P30-1935-BILL', 'The bill of 1935',
