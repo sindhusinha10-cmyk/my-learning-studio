@@ -586,6 +586,15 @@ one instruction: draw all six from memory in six minutes, then check.
 
 **Rules, in order.**
 
+**A scene may be a sequence, and usually is.** The scene system is specified in
+`polity/prompts/08-scene-and-character-spec.md` and works to five plate kinds: the
+character card, the room, the action, the consequence panel and the place. A
+station may run two or three of them in order, numbered on the plate, to a maximum
+of three. Drawn plates carry text and are supposed to; photographs and generated
+images carry none and never do. No likeness of a named person is generated: a card
+carries an archive portrait with its licence, or an emblem that says so. The
+working pair is `polity/audit/prototypes/scene-pair-1773.svg`.
+
 1. A picture is never the sole carrier of a fact.
 2. No lettering inside a generated image. No map inside a generated image. No
    named person as a likeness target. No anachronism, no modern object.
@@ -707,11 +716,16 @@ list below.
     reads without horizontal scroll at 380px.
 17. A second independent read of the shelf is recorded, with its disagreements
     against the first read listed.
-13. The eleven women and the twelve MP rows each appear with a date.
+18. The eleven women and the twelve MP rows each appear with a date.
+19. No scene runs past three panels, every panel is numbered in its sequence, and
+    every character card carries the seven fields of the scene system.
+20. No generated image carries lettering or a named person, and every drawn plate
+    carries the labels that make it readable without the caption.
+21. Every fact that appears on a plate also appears in a sentence in its station.
 
 ### Part 18 · What to report back
 
-One page, no prose beyond it: the six stage commits; the thirteen acceptance
+One page, no prose beyond it: the stage commits; the twenty one acceptance
 results with the command output pasted; the reconciliation counts; the plate list
 with particulars per plate; the event count by register; the images registered by
 kind; the volumes read, against the shelf count; and any question you batched.
