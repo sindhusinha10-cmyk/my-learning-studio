@@ -155,3 +155,95 @@ Against 1,136 before the split: one row more, because the canonical sources line
 once per page and there is now one more page. Two rows differ, and they are repairs 5 and 14.
 `nodash.py` passes on nine served surfaces instead of seven. `platekit.py --test` passes.
 **Survivor.** All 41 sections, all 139 figures, all 51 images, all 1,136 facts of the register.
+
+---
+
+## R9. The cut at 1757, item 1: the paragraph before the statutes
+
+**Why.** Part 1 is called 1600 to 1757. The paragraph announces "the transaction that made them
+necessary", and the transaction is the diwani of 1765. It cannot announce an event that belongs
+to the next part.
+
+**What moved.** One paragraph, 89 words, opening "Before the statutes there is the transaction
+that made them necessary."
+
+| was | now |
+| --- | --- |
+| 1.2, second half, after the three governments | 2.1, third block, after the Buxar plate |
+
+**Survivor.** The paragraph itself, word for word, with its sentence about 1757 and 1764 intact.
+
+## R10. Item 2: the treaty of Allahabad, 1765
+
+**What moved.** Two paragraphs and two pictures: "He obtained two documents, four days apart",
+129 words, which carries the farman of 12 August and the grant of 16 August; and "The
+settlement is remembered for what it took", 80 words. With them went the plate of Buxar, 1764
+and the scene of the famine of 1770, because both are dated after 1757 and the plate stood
+between the machine of 1757 and the diwani of 1765.
+
+| was | now |
+| --- | --- |
+| 1.2, from the distance paragraph onward | 2.1, blocks four to six |
+| `PLATE:Buxar 1764` and `SCENE:01-i9` | 2.1, opening, before the narrative |
+
+**Survivor.** Both paragraphs and both pictures, in the same order relative to each other.
+
+## R11. Item 3: the figure that carries the treaty
+
+**What moved.** `FIG:ch01-allahabad`, the four-beat figure of 1765 with its "who was in it, the
+office each held, and what each got" panel, and `FIG:ch01-money1765`, the arithmetic of the
+diwani in four bars. A figure may not sit two thousand words away from the paragraph it
+belongs to, and after the cut that is where they would have been.
+
+| was | now |
+| --- | --- |
+| 1.2, figures 10 and 13 of part 1 | 2.1, figures 3 and 5 of part 2 |
+
+**Survivor.** Both figures, unredrawn. Their captions are unchanged, so the figure map matches
+139 of 139 after the cut as it did before it.
+
+## R12. Item 4: the settlement of 1765 in rupees
+
+**What moved.** The revenue subsection entire: the heading "Revenue: four streams, one of them
+invisible", its lead paragraph, the four-stream table, "Two words make the arrangement of 1765
+precise" with the diwani and the niabat defined, "the cost of the split was measured in 1770",
+and the salt micro-story. 340 words and one table.
+
+| was | now |
+| --- | --- |
+| 1.2, after the settlement paragraph | 2.1, back half |
+
+**Survivor.** Every row of the table, including the 28,700,000 rupees collected against
+14,700,000 retained, and the salt micro-story entire.
+
+## R13. The five blocks the ruling did not name, and why they had to cross
+
+The ruling named four items, about 950 words and four pictures. In the event four items came to
+493 words and two pictures, and a further 988 words and eight pictures had to follow them. This
+receipt is the difference, one line each, because a cut that quietly takes more than it was
+given is not a cut.
+
+| block | words | why it could not stay in a part that ends in 1757 |
+| --- | --- | --- |
+| "By 1765 the Company held the revenue of Bengal, Bihar and Orissa" | 52 | it states the revenue as already held, and the revenue is part 2's opening |
+| the Buxar plate, 1764 | picture | Buxar is seven years after the part's last date |
+| the famine scene, 1770 | picture | the famine is the consequence part 2 explains |
+| the six aspects of power as they stood in 1772, with its figure and table | 279 | it is the baseline the Regulating Act is written against, and it is dated 1772 |
+| "Why 1772, and not 1765", the famine figure, the four demands and the tea clause | 476 | four pressures of 1767 to 1773, and the part ends in 1757 |
+
+Part 1 now reads as its card says: a licence, a charter, a factory, three governments, and the
+victory at Plassey on the last page.
+
+## R14. Two references repaired while the numbers moved
+
+Both were wrong before the split and became visible when the map was applied to them.
+
+1. **The doctrine of lapse.** The Madhya Pradesh row on Nagpur said "the same instrument the
+   chapter describes in §1.5", which was the Charter Act of 1793. The doctrine is described in
+   the Charter Act of 1853, now §2.10, and the reference says so.
+2. **The map, second half.** `data-nav` on part 3's first section read "The map, second half",
+   which is a description of a two-page chapter. It reads "The map, part 3".
+
+**Verified after the cut.** 43 sections, 139 figures, 578 diagrams, 1,137 register rows all
+found, 79,987 words against 79,969 before, and the 18 are the two new headings. `gap_scan.py`
+returns 37 absent, 18 thin, 84 present, unchanged again.

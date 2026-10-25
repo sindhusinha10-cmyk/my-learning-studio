@@ -31,7 +31,7 @@ nowhere explained: 18. Carried: 84.**
 | 3 | **Francis Day and Madras, 1639**. The second presidency, bought as a strip of coast; only the date appears. | thin | 2 / 0 / 0 | part 1 §1.2 |
 | 4 | **Bombay, the dowry of 1661 and the transfer of 1668**. A presidency that arrived as a marriage settlement, which is the clearest proof that charters and treaties, not conquest, built the first century. | thin | 2 / 0 / 0 | part 1 §1.2 |
 | 5 | **The rival company of 1698 and the union of 1708**. Two East India Companies existed at once, and their merger in 1708 is why the charter of 1600 is not the Company that ruled India. | absent | 0 / 0 / 0 | part 1 §1.2, before the farman |
-| 6 | **The officers’ mutiny of 1766**. The Company’s own servants refused to serve, which shows that the authority of 1765 was not yet an authority at all. | thin | 1 / 0 / 0 | part 1 §1.2 |
+| 6 | **The officers’ mutiny of 1766**. The Company’s own servants refused to serve, which shows that the authority of 1765 was not yet an authority at all. | thin | 0 / 1 / 0 | part 1 §1.2 |
 
 
 ## 1773 and the court
