@@ -1,0 +1,656 @@
+# Chapter 01 · the master brief for the implementor AI
+
+One document, complete. It replaces every earlier brief (`PROMPT-01-revision.md`,
+`PROMPT-01-revision-v2.md`, `PROMPT-01-FINAL.md`, `PROMPT-01-FINAL-v3.md`) and the
+separate plate plan. Nothing outside it is required reading, except the four
+working papers on the branch named in part 2, and the shelf described in part 4.
+
+Copy everything between "Paste from here" and "Paste to here" into the other AI,
+in one message.
+
+Written for the branch `arena/edcf8c4f-mp`. Prepared by the auditor on
+25 October 2026.
+
+---
+
+## Paste from here
+
+You are the architect and implementor of Chapter 01 of a UPSC GS-II and MPPSC
+course on Indian polity. You plan the structure, you draw the figures, you write
+the HTML, and you may generate images. This brief is the contract. The auditor
+will mark the chapter against it, clause by clause, and will not accept a stage
+that fails an acceptance test in part 16.
+
+### Part 0 · The state of the work, measured
+
+| Measure | Part 1A | Part 1B | Total |
+|---|---|---|---|
+| Words | 25,558 | 54,419 | 79,977 |
+| Figures | 47 | 92 | 139 |
+| Drawn plates and boards | 30 | 58 | 88 |
+| Images | 17 | 34 | 51 |
+| Tables | 15 | 41 | 56 |
+| Dash codepoints on the seven served surfaces | 0 | 0 | 0 |
+
+Closed and not to be reopened: the dash guard in both builders and the pre-commit
+hook, the canonical sources line on all 32 pages, the renderer bug that printed a
+canvas height as a caption, the Linlithgow correction in the body text, and the
+six decisions in `polity/work/01/18-DECISIONS.md`.
+
+Open, and this brief closes it:
+
+1. no fact register, no merge receipts, no reconciliation;
+2. the movements, battles, sessions and associations are thin or missing;
+3. the six pillars appear as a word in a table and never as a picture;
+4. no act shows what was proposed and what was refused;
+5. 106 of 139 captions carry no clause saying what kind of picture they are;
+6. nine duplicate clusters of figures, unmerged;
+7. no sketch card, no pen drill;
+8. four text defects, listed in part 13.
+
+### Part 1 · The editor's decisions, which override everything else
+
+1. **No fact may be lost.** The chapter may grow. There is no word ceiling. A
+   sentence is cut only for padding, never for length.
+2. **Detail first.** Movements, battles, sessions and associations get real
+   detail. Where the detail cannot fit a table it gets its own section with its
+   own pictures. A one line row is the floor, not the target.
+3. **Every pillar shows three things**: what stood before, what was proposed,
+   and what was accepted. A refusal is recorded too, because a refusal shows what
+   the Act would not do.
+4. **No empty Madhya Pradesh slot.** If an act did nothing to the Central
+   Provinces, there is no line. The province appears where something happened to
+   it or where it did something, and in its own register.
+5. **Read every volume on the shelf**, and prove it, as part 4 requires.
+6. **The auditor does not edit chapter files, and you do not edit
+   `polity/audit/`.** That folder is the auditor's.
+
+### Part 2 · Branch, working papers, and delivery
+
+Cut your branch from `arena/edcf8c4f-mp`, not from an older branch. Older
+branches do not carry the working papers, and two branches editing the same two
+chapter files will collide.
+
+Four working papers live on that branch and are to be read before you write:
+
+| File | What it gives you |
+|---|---|
+| `polity/audit/plan-01.html` | the rendered plan: the station shape, the fifteen dossiers, the battle summary, the MP space, the plates and sketches. Open it in a browser |
+| `polity/audit/prototypes/delta-1773.svg` and `build_delta_1773.py` | the pillar delta plate, built, measured, with its build script |
+| `polity/audit/prototypes/pillar-arcs.svg` and `pillar-matrix.svg`, with `build_pillar_views.py` | the two chapter wide pillar views and their builder |
+| `polity/audit/PROMPT-01-FINAL-v3.md` | the decision record and the shelf tiers, if you want the long form |
+
+Do not copy those files into the chapter. Copy the geometry and the grammar, and
+rebuild the data from the statutes.
+
+Commit per stage, with the stage number in the message. Push each stage. The
+auditor re-runs the tests on every push and reports only what fails.
+
+### Part 3 · Invariants, which stop the work if broken
+
+1. **No em dash and no en dash anywhere**, in prose, tables, captions, `alt`
+   text, `aria-label`, or inside SVG text. `tools/nodash.py` enforces it in both
+   builders and in the pre-commit hook. Repair the sentence, never substitute a
+   comma mechanically, because a mechanical swap hides the sentence that needed
+   rewriting.
+2. **No coaching name, handle, channel or imprint** in any chapter, caption,
+   citation line, image prompt or diagram label. The file names on the shelf
+   carry commercial imprints; those names belong in a repository manifest and
+   nowhere in the book.
+3. **Canonical sources only**: the statutes as printed, the Constituent Assembly
+   Debates, the Constitution of India, and the standard references named in part
+   4. A fact you cannot trace is not printed. Where a number is contested, state
+   it once and name the basis in the same sentence, and never write a sentence
+   about how hard it is to count.
+4. **No silent loss.** Part 5 governs.
+5. **No renumbering of a section** without a mapping table from old number to
+   new, because the recall keys and the cross references depend on the numbers.
+
+### Part 4 · The shelf: read every volume, and prove it
+
+`polity/resource/` holds 38 entries, about 40 volumes, 881 MB. Sample nothing.
+
+**Tier 1, citable.** M. Laxmikanth, *Indian Polity*, 8th edition. Two further
+printings of Laxmikanth in the same folder, which differ in places and are read
+for the differences. D.D. Basu, *Introduction to the Constitution of India*, both
+printings. J.N. Pandey. S.G. Subramanian. Ghatna Chakra, *Purvavlokan Polity
+2026*. The Constituent Assembly Debates where the corpus holds them. The
+extracted text in `polity/corpus/`, 28 files, is for searching, and citations go
+to the book.
+
+**Tier 2, read and never cited.** The commercial revision compendia in the
+folder: the four part Polity set of 2021, the two volume comprehensive set, the
+compendium for prelims and state PSC, the three foundation course volumes, the mindmap, the
+quick revision notes, the two short note sets in English and Hindi, the personal
+notes, the mains notes, the current affairs annual, the judgments digest, and the
+miscellaneous volumes. Read them to find out what a fact is. Then trace the fact
+to Tier 1 or to the statute. Anything that exists only here is marked with the
+double dagger and named to the auditor in the report; it is not printed as fact.
+
+**Tier 3, technique.** The handwritten complete Polity volume, which is the model
+for the sketch card, and the two `.docx` note sets, and the vision and mains
+folders. A sketch is a technique and not a fact, so this volume may be named as
+the model for the sketches. No other Tier 3 material enters the book.
+
+**The shelf manifest.** Publish `polity/work/01/27-shelf-read.md`, one row per
+volume: file name, pages or sections used, what it supplied, what it could not
+supply, and the tier. A volume with no row counts as unread and the stage is not
+complete. Give the total count of volumes read at the foot of the file.
+
+**Where the printings disagree**, the 8th edition Laxmikanth governs over the
+other printings, and the later Basu printing governs over the earlier.
+
+### Part 5 · The no-loss protocol, before any new prose
+
+**Step 1. The fact register.** Extract every dated or numbered claim from both
+pages into `polity/work/01/20-fact-register.csv`:
+`id, part, section, quote, date, actor, instrument, article, source, status`.
+Expect 900 to 1,200 rows. Build it with a script over the HTML, not from memory.
+
+**Step 2. Merge receipts.** At `polity/work/01/21-merge-receipts.md`, a figure,
+table or paragraph leaves only when every fact it carried is named against the
+surviving section and sentence:
+
+```
+MERGE M-09
+REMOVED: 1A figures 27 and 30 (Cossijurah, scene and board)
+SURVIVES IN: s1-3 paragraph 4; plate P4 (court against council)
+FACTS CHECKED: the writ of 1779, the zamindar of Cossijurah, Hastings deploying
+  sepoys, the 1781 Act exempting revenue, the immunity that follows
+LOSSES: none
+```
+
+One fact without a survivor and the merge is refused.
+
+**Step 3. Reconciliation.** After the rewrite, re-run the register and publish
+`polity/work/01/22-reconciliation.md` with four counts: retained, added,
+relocated, dropped. Dropped must be zero.
+
+### Part 6 · The station, which is the unit for every instrument
+
+One station per instrument, from the charter of 1600 through the fifteen
+statutes to the 1947 Act and the 1950 Constitution. Seven elements, in this
+order.
+
+**6.1 The four questions**, forty to ninety words each. **Trigger** the crisis.
+**Mechanism** the clause. **Outcome** what changed at once. **Exam trap** written
+as a wrong statement followed by the correction, because that is how it is
+examined.
+
+**6.2 The nine field dossier table.** The same nine fields, always this order:
+
+| Field | Content | Test |
+|---|---|---|
+| Year and Act | year, short title, citation | one line |
+| Sitting | the body that passed it and the date of assent. For a movement, the session, place, president | a date, never a period |
+| Battle or movement that caused it | named, with its date | not "pressure" |
+| Key character, role | every named person with office, and one clause of biography | a role, not just a name |
+| What happened | the clause in plain words, with the numbers | a reader can redraw it |
+| Immediate impact | what broke, or who lost, within five years | dated |
+| 1950 consequence | the article that carries it, or the word refused | an article number |
+| Madhya Pradesh | one line, only if something happened, pointing at a row in the MP register | never empty and never blank |
+| Exam line | the trap in one sentence | tested by a paper |
+
+**6.3 The pillar delta**, part 7.
+
+**6.4 The picture.** One scene inside the table, in its own cell, and one plate
+beside the table. The scene shows the room, the plate shows the machine. Never
+two scenes for one event.
+
+**6.5 The event subsections**, for the movements that produced this act, written
+to the event page shape in part 8, 300 to 600 words each.
+
+**6.6 The drill.** Two recall lines and one sketch with the marks it earns.
+
+**6.7 The MP line**, absent where nothing happened.
+
+Length: 550 to 900 words of prose per station, plus the tables and plates, except
+where part 9 says otherwise.
+
+**The fifteen stations**, with the plate, the trap and the MP line each owns.
+Every date is verified against the source before printing; where an assent date
+cannot be confirmed, print the session and the year only.
+
+| Act | Assent | Cause | Key characters and offices | Plate | MP line | Trap |
+|---|---|---|---|---|---|---|
+| 1773 Regulating | 10 June 1773 | Buxar 1764, famine 1770, loan 1772 | North, PM; Hastings, first Governor-General; Impey, first Chief Justice | P3 | none | a Governor-General of Bengal, not of India, and no Crown power of appointment |
+| 1781 Amending, Act of Settlement | 1781 | Nandakumar 1775, Cossijurah 1779 | Hastings; Impey; Nandakumar, the zamindar hanged | P4 | none | revenue and official acts exempted from the Court, which is what Article 300 and Article 361 later answer |
+| 1784 Pitt's India | August 1784 | Fox's India Bill defeated, December 1783 | Pitt, PM; Dundas, the Board's first effective president; Fox | P5 | none | double government means two boards in London, not two governments in India |
+| 1786 Act | 1786 | Cornwallis refused the post without powers | Cornwallis; Dundas | with P3 | none | the override of 1786 is personal and temporary; Article 356 is statutory |
+| 1793 Charter | renewal | the twenty year cycle, and the Mysore war | Cornwallis; Dundas; the Directors | P6 | none | 1793 renewed the monopoly; trade ends in 1813 and 1833 |
+| 1813 Charter | renewal | the Continental System, Vellore 1806, the missionary petition | Lord Minto, Governor-General | P6 | none | the monopoly ended except tea and China, and one lakh was for education |
+| 1833 Charter, Saint Helena Act | 1833, after the Reform Act of 1832 | four competing jurisdictions | Macaulay, first Law Member; Bentinck | P6, P7 | the province does not exist yet; the gap is worth one clause | one Governor-General of India and one law-maker, and a promise in section 87 not delivered |
+| 1853 Charter | the last renewal | the service, and the open door | Macaulay, the committee; Dalhousie | P7 | none | legislation separated from the executive, and competition opened; the first examination is 1855 |
+| 1858 Government of India | 2 August 1858 | the revolt of 1857 | Palmerston then Derby; Canning, first Viceroy; Victoria, the Proclamation | P19, P6 | a full subsection: Shankar Shah and Raghunath Shah, Bhima Nayak, Tatya Tope | the Act transferred government; the promises of the Proclamation are not clauses of it |
+| 1861 Indian Councils | 1861 | the aftermath of the revolt, and the portfolio experiment | Canning; the Law Member in cabinet | P8 | the Central Provinces created at Nagpur | legislative power returns to Bombay and Madras; the direction reverses for the first time |
+| 1892 Indian Councils | 1892 | the Congress of 1885, and the British committee of 1889 | Bonnerjee, first Congress president; Lord Cross | P8 | the provincial council enlarged on the same principle | representation in practice, never in the text; the word election does not appear |
+| 1909 Indian Councils | 1909 | Bengal partitioned 1905, Swadeshi, the Simla deputation 1906 | Minto; Morley; Aga Khan; S. P. Sinha | P8, P18 | a non-official Indian member for the province | separate electorates are the answer of 1909; Article 325 is the refusal of 1950 |
+| 1919 Government of India | 23 December 1919 | the war, Lucknow 1916, Home Rule, Rowlatt, Jallianwala | Montagu; Chelmsford; Besant and Tilak; Dyer | P9, P10 | Tambe's ministry and the council at Nagpur | dyarchy failed because the money sat on the reserved side |
+| 1935 Government of India | 2 August 1935, after the Joint Select Committee of 1933 and 1934 | three Round Tables, the Award and the Pact | Linlithgow, chairman of the Joint Select Committee; Hoare, Secretary of State; Ambedkar and Gandhi | P11, P12, P13 | dyarchy ends; autonomy; the ministry of 1937 | the federation never formed, but the lists and provincial autonomy did |
+| 1947 Indian Independence | 18 July 1947 | Quit India, the INA trials, the RIN mutiny, the Cabinet Mission | Mountbatten; Attlee; Nehru; Patel; Jinnah | P14 | the Part A, B and C scheme, one clause | two dominions, and an Assembly already sovereign; the Constitution is not a schedule to the Act |
+
+**The four bridges**, each a short station with one plate: 1765 to 1773, why a
+trading company's accounts became a statute (P2); 1773 to 1781, which of the two
+sovereigns in Calcutta was real (P4); 1853 to 1858, why a revolt produced a
+transfer and not a reform (P19); 1935 to 1950, what was kept, struck out and
+added (P13).
+
+### Part 7 · The pillar delta, which every act carries
+
+The six pillars are fixed. Never rename them, never add a seventh.
+
+| Tag | Pillar | The 1950 provision it becomes |
+|---|---|---|
+| P1 | Trade and commerce, the monopoly and the open door | Articles 19(1)(g) and 301 |
+| P2 | Home government, who in London directs | Articles 53 and 77 |
+| P3 | The executive council and its arithmetic | Articles 74, 75 and 78 |
+| P4 | The legislature, the franchise, and the lists | Articles 79, 168, 246 and 326 |
+| P5 | Revenue, the purse, and the audit | Articles 148, 266 and 280 |
+| P6 | Judicature, the codes, and legal uniformity | Articles 124, 214 and 372 |
+
+**Columns of the plate**: the pillar; what stood, with the value in a chip and
+struck through when it changes; what was proposed in the bill or on the floor, in
+italic, naming who proposed it; what was accepted, with the new value in a chip;
+where the pillar moves next, the year and the act; the refusal, one line beneath
+the row; and the status.
+
+**The five statuses**, used for all fifteen acts, no synonyms:
+
+| Status | Meaning |
+|---|---|
+| ADDED | the pillar had no value, or did not exist, and now has one |
+| TIGHTENED | the value moved against the Company or against the executive |
+| IN FAVOUR OF INDIA | the value moved towards the Indian side |
+| UNTOUCHED | the act left the pillar exactly as it found it, and the omission is the finding |
+| CLOSED | the pillar ceased to exist as an instrument |
+
+Where a pillar is untouched, the chip is not struck, the row says so, and the
+status word carries it. A refusal that is not recorded in the record is printed
+as "no refusal recorded", never invented.
+
+**The worked example, to copy.** `delta-1773.svg` is the standard. Its content,
+which is also the content of the 1773 station:
+
+- **P1**: private trade allowed, struck; proposed, the servants asked to keep it
+  and a minority asked for the monopoly itself to end; accepted, servants barred
+  from private trade, gifts and agency, the monopoly and the China trade kept;
+  status TIGHTENED; refused, the end of the monopoly; next 1813 and 1833.
+- **P2**: no reports to Parliament, struck; proposed, the Crown to appoint the
+  Governor-General and the Company to surrender its correspondence; accepted,
+  annual reports to the Treasury and the Secretary of State; status ADDED;
+  refused, a Crown veto on treaties and war; next 1784 and 1858.
+- **P3**: no council, struck; proposed by Hastings, sole authority, and by the
+  House, a council to bound him with the members named in the Act; accepted, four
+  councillors, majority decision, a casting vote and not a veto; status ADDED;
+  refused, sole authority and any veto over the majority; next 1786, 1833.
+- **P4**: no electorate; proposed, Parliament to legislate for India directly;
+  accepted, the presidencies subordinated to Bengal in war and treaty, the room
+  and the vote untouched; status UNTOUCHED; refused, direct legislation; next
+  1853, 1861.
+- **P5**: no dividend cap, struck; proposed, a loan on terms, a dividend cap and
+  a fixed annual payment; accepted, 1.4 million pounds at 4 per cent, a cap of 6
+  per cent, 400,000 pounds a year; status TIGHTENED; refused, a parliamentary
+  audit, which arrives in 1858; next 1793, 1858.
+- **P6**: no royal judges, struck; proposed, a Supreme Court with jurisdiction
+  over every inhabitant; accepted, one Chief Justice and three judges from 1774,
+  appeal to the Privy Council above 1,000 pagodas; status ADDED; refused,
+  jurisdiction over revenue, which 1779 settles the other way; next 1781, 1861,
+  1937.
+
+Beneath the six rows, two bands: **TAKEN AWAY OUTRIGHT**, which for 1773 is the
+right of Bombay and Madras to make war or treaty alone; and **ADDED, AND NOBODY
+ASKED FOR IT**, which is the tea clause that reaches Boston.
+
+**Two chapter wide views**, both prototyped: `pillar-arcs.svg`, one strip per
+pillar from 1773 to 1950 with a dot for every act that moves it, and
+`pillar-matrix.svg`, fifteen statutes by six pillars with the status and the
+number in every cell. Rebuild both with verified cells and do not change the
+grammar. The matrix doubles as the master grid for revision.
+
+### Part 8 · The event page, for movements, battles, sessions and associations
+
+Seven fields. This is where the editor's demand for detail is met.
+
+| Field | Content | Test |
+|---|---|---|
+| Why | the grievance in one paragraph, with the number or the clause that caused it | names a fact |
+| How | the form of action: boycott, march, no revenue, walkout, strike, petition, boycott of a commission | names the method |
+| Who | every named person with role and one clause of biography, and the organisation with its founding date | no unnamed crowd |
+| What happened | the sequence in three to six dated beats | a reader can retell it |
+| Outcome | conceded, refused or suppressed, and the instrument within five years | linked to a statute |
+| Cost | who was killed, jailed, fined, dismissed, or lost land or forest | a number, or the record of its absence |
+| What survives | the article, the institution, the memory, or nothing | an article number or the word nothing |
+
+Each event page carries one image or one plate or one map, and one exam line.
+300 to 600 words: 600 where a statute followed, 300 for a local action.
+
+**Three registers, and every event belongs to exactly one.**
+
+1. **The station**: the event that caused the act is told at the station.
+2. **The movement register**, in date order, for events that changed the argument
+   without producing a statute.
+3. **The Madhya Pradesh register**, in date order, for the state's own line.
+
+**Minimum coverage**, all verified before printing. The event register at
+`polity/work/01/28-event-register.csv` carries these with the seven fields.
+
+- **Congress sessions that touched the constitution**, with year, place,
+  president and resolution: 1885 Bombay, 1907 Surat, 1908 Madras, 1916 Lucknow,
+  1917 Calcutta, 1919 Amritsar, 1920 Nagpur, 1922 Gaya, 1924 Belgaum, 1925
+  Cawnpore, 1927 Madras, 1928 Calcutta, 1929 Lahore, 1931 Karachi, 1938
+  Haripura, 1939 Tripuri, 1940 Ramgarh.
+- **Muslim League**: 1906 founding, 1913 self-government, 1916 Lucknow, 1929
+  Fourteen Points, 1940 Lahore, 1946 legislators' convention.
+- **Missions and conferences**: the three Round Tables 1930 to 1932, the Joint
+  Select Committee 1933, Simon 1927, Cripps 1942, Simla 1945, the Cabinet Mission
+  1946, the Wavell and Mountbatten stages.
+- **Mass movements**: Swadeshi 1905, Home Rule 1916, Rowlatt 1919, Khilafat 1919
+  to 1924, Non-Cooperation 1920 to 1922 including Chauri Chaura, Civil
+  Disobedience 1930 to 1934 including Dharasana, Quit India 1942, the INA trials
+  1945, the RIN mutiny 1946.
+- **Peasant, labour and tribal action**, each with the statute it produced or the
+  refusal it met: indigo 1859, Pabna 1873, the Deccan riots 1875, the Santhal hul
+  1855, the Munda Ulgulan 1899, Eka 1921, Moplah 1921, Rampa 1922 to 1924,
+  Champaran 1917, Kheda 1918, Bardoli 1928, and the kisan and trade union strand.
+- **Associations and parties**, one to three sentences each: the Indian
+  Association 1876, the Servants of India Society 1905, the Justice Party 1917,
+  the Self-Respect Movement, the Hindu Mahasabha, the Congress Socialist Party,
+  the Forward Bloc, the princes' chamber.
+- **Women**, each with a date and the clause she touched: Rani Lakshmibai, Begum
+  Hazrat Mahal, Subhadra Kumari Chauhan, Annie Besant, Sarojini Naidu, Kasturba
+  Gandhi, Kamaladevi Chattopadhyay, Amrit Kaur, Hansa Mehta, Sucheta Kripalani,
+  Durgabai Deshmukh. A name that cannot be sourced is left out and the omission
+  is recorded in the exclusion register.
+
+Roughly eighty event pages, twenty of them at 600 words.
+
+### Part 9 · 1858, which is the huge station
+
+The editor has called this the big one. It may run to 1,500 words, and it has one
+subsection per element:
+
+1. the revolt, May 1857 onward, place by place, with the leaders and their
+   offices, and the Central India column: Jhansi, Gwalior, Kanpur, Lucknow,
+   Sagar, Mandla, Nimar;
+2. the Central Provinces subsection: Shankar Shah and Raghunath Shah, executed
+   18 September 1857 at Malgodam Chowk; Bhima Nayak and Tatya Bhil in Nimar;
+   Tatya Tope's campaign; with their own pictures;
+3. the transfer: the Company dissolved, the Secretary of State with a council of
+   fifteen, the Viceroy;
+4. the Proclamation of 1 November 1858, and the difference between a promise in
+   a proclamation and a clause in a statute;
+5. the army, the finance and the Home Charges after 1858;
+6. doctrine of lapse before 1858 and paramountcy after, in one comparison;
+7. what 1858 did not change, which is most of the machinery.
+
+### Part 10 · Madhya Pradesh, without empty slots
+
+Twelve dated rows in the MP register, each with date, place, person and office,
+grievance and demand, and outcome:
+
+| Date | Place | Person and office | Demand | Outcome |
+|---|---|---|---|---|
+| 1842 | Chanderi, Narwar | Jawahar Singh Bundela, Madhukar Shah, local chiefs | relief from revenue extortion in the Sagar and Narmada territories | suppressed, and direct administration follows |
+| 1857 | Jabalpur, Garha-Mandla | Shankar Shah and Raghunath Shah, Gond rulers | restoration of the dynasty | executed by cannon on 18 September 1857 |
+| 1857 | Nimar | Bhima Nayak, Bhil leader; Tatya Bhil | land and forest grievance under the new settlements | suppressed, and Bhima Nayak transported |
+| 1861 | Nagpur | the Governor-General in council | consolidation after the revolt | the Central Provinces created, Nagpur the capital |
+| 1903 | Nagpur | Curzon, Viceroy | the Berar lease from the Nizam | Central Provinces and Berar, one administration |
+| 1920 | Nagpur | S. B. Tambe, minister | Indian responsibility for transferred subjects | the first dyarchy ministry in the province |
+| 1923 | Jabalpur | Sunderlal, Nathuram Modi | the right to hoist the national flag | flag satyagraha, arrests, the spread to Nagpur |
+| 1930 | Betul, Seoni | Banjari Dhal, Korku; Durga Shankar Mehta; the women of Turia | the forest grazing law | jungle satyagraha, and firing at Turia |
+| 1931 | Singhpur, Chhatarpur | the Political Agent, Fisher, and the crowd at Charan Paduka | a meeting on Makar Sankranti | firing on 14 January 1931 |
+| 1937 | Nagpur | N. B. Khare, then Ravi Shankar Shukla | office under provincial autonomy | the first Congress ministry, resigning in 1939 |
+| 1939 | Jabalpur, Tripuri | Bose and Pattabhi Sitaramayya, rival candidates | control of the Congress | Bose wins, resigns, and the Forward Bloc follows |
+| 1942 | Mandleshwar, Ghodadongri, Indore | local satyagrahis; Ganjan Singh Korku | Quit India | jailbreak, rail sabotage, firing in Sarafa Bazar |
+| 1948 to 1956 | Bhopal, Jabalpur | the States Reorganisation Commission | one state for the Hindi speaking centre | the state of 1 November 1956, Bhopal the capital, Jabalpur the High Court |
+
+**The rule for the station line**: an MP fact belongs in the act's station when
+the act did something to the province, and in the register when the province did
+something about the act. Where neither, there is no line, and that is correct.
+
+**Pictures for the register**: the two ancestries map P16, and the freedom trail
+P24. Every MP event page carries its own picture.
+
+### Part 11 · Battles and shocks, in one summary space
+
+Nine cards, one section, each answering the same five questions in the same order:
+
+1. who fought, and who had already changed sides;
+2. what the winner obtained on paper, not only on the field;
+3. what it cost the district that paid for it;
+4. which statute followed, and how many years later;
+5. which article of 1950 carries the consequence.
+
+The nine: Plassey 1757, Buxar 1764, the famine of 1770, Vellore 1806, the revolt
+of 1857, Jallianwala 1919, Chauri Chaura 1922, the INA trials 1945, the RIN
+mutiny 1946. Plate P19 holds the chain from battle to statute to article. A
+battle never appears twice: one card, one scene, one plate.
+
+### Part 12 · Figures: the plates, the sketches, and the rules
+
+**The plate rule.** A plate replaces the prose on its own subject. Everything in
+that subject is printed on the plate, and the paragraphs it replaces are deleted,
+not summarised beside it. Twelve particulars is the floor. A plate below the
+floor is a table or a sentence.
+
+**The four bands**, 980 wide, built with `tools/platekit.py`, which measures every
+label before drawing and refuses a collision, an overflow, text below 11px, a
+dash, or an empty 120 by 120 patch:
+
+| Band | Height | Contents |
+|---|---|---|
+| clause | 110 | the operative words quoted, with a number row of five key figures |
+| chart | 250 | a map, an authority chart, or a causal flow |
+| register | 165 | three or four columns of named actors and their facts |
+| ruler | 160 | a dated sequence, each date with its consequence |
+
+The pillar delta is the exception to the four bands: it is a seven column table
+plate, and its grammar is fixed by the 1773 prototype.
+
+**The twenty four plates**, with the section each belongs to:
+
+| No | Plate | Section | Form |
+|---|---|---|---|
+| P1 | The grant on a world map | 1600 | map with a ruler |
+| P2 | The Company machine, 1772 | 1600 to 1773 | authority chart |
+| P3 | The pillar delta, 1773 | 1773 | seven column plate |
+| P4 | Court against council, 1773 to 1781 | 1781 | process flow |
+| P5 | Double government, 1784 | 1784 | authority chart |
+| P6 | The renewal cycle, 1793 to 1853 | charters | axis with bars |
+| P7 | The civil service ladder, 1773 to 1950 | 1853 | ladder |
+| P8 | The chamber filling, 1861 to 1919 | 1909 | seat matrix |
+| P9 | Dyarchy, the fork | 1919 | decision tree |
+| P10 | Rowlatt to Non-Cooperation | 1919 to 1922 | causal flow |
+| P11 | 71 into 148 | 1932 | comparison rail |
+| P12 | The three lists | 1935 | tree |
+| P13 | The graft | 1935 to 1950 | before and after |
+| P14 | Nine months, 1947 | 1947 | timeline |
+| P15 | Emergency conversion | 1935 to 1950 | process flow |
+| P16 | Two ancestries of MP | MP | timeline tree |
+| P17 | The master grid | revision | matrix |
+| P18 | The demands answered, 1885 to 1947 | movement register | comparison rail |
+| P19 | The battles and their statutes | battle summary | causal chain |
+| P20 | The six threads, one matrix | revision | matrix |
+| P21 | Who held power, 1765 and 1950 | closing | before and after |
+| P22 | Revenue, diwani to Article 266 | fiscal | axis |
+| P23 | Law, 1774 to Article 124 | judicature | case ladder |
+| P24 | The MP freedom trail | MP | map |
+
+**The ten sketches**, each drawable in forty five seconds with a pen and no
+ruler, each with the marks it earns: S1 two masters 1784; S2 the 1773 collision;
+S3 the ladder talk, ask, vote, control, money; S4 the graft, kept and replaced;
+S5 emergency conversion; S6 MP, two arrows into one box; S7 dyarchy fork; S8 the
+three lists as three columns; S9 cause, battle, act, article; S10 the demand
+ledger as a seesaw.
+
+**The pen drill**, one card near the end, headed **Six sketches, forty five
+seconds each**, with the shape, the labels and the questions each answers, and
+one instruction: draw all six from memory in six minutes, then check.
+
+**Representations, chosen by the question and never by taste.**
+
+| Shape | Use when | Example |
+|---|---|---|
+| Stepper | a process with fixed stages | petition, select committee, three readings, assent |
+| Authority chart | who appoints, directs, removes | 1784, Crown and Directors |
+| Seat matrix | a chamber filling over time | 1861 to 1919, each square one seat |
+| Comparison rail | two things on the same criteria | 1935 against 1950 |
+| Ladder | power gained in steps | talk, ask, vote, control, money |
+| Causal flow | a crisis becoming a clause | famine to Act to court to collision |
+
+### Part 13 · Images
+
+**Three kinds, three caption clauses, one of them on every image, verbatim:**
+
+- drawn: `Drawn by this course from public domain geodata.`
+- photograph: `Photograph: <archive>, <licence>.`
+- generated: `Reconstruction: an illustration, not a photograph; details indicative.`
+
+**Rules, in order.**
+
+1. A picture is never the sole carrier of a fact.
+2. No lettering inside a generated image. No map inside a generated image. No
+   named person as a likeness target. No anachronism, no modern object.
+3. One house register: period engraving or oil, never photographic. Palette: ink
+   `#23211e`, paper `#fdfcf8`, amber `#96603f`, indigo `#33475b`, green `#3e5a4c`,
+   crimson `#74383c`, gold `#8b7434`.
+4. A photograph comes from an archive page whose licence permits reuse, with the
+   licence, file name and retrieval date in the register.
+5. Every `<img>` carries `alt`, `width`, `height` and `loading="lazy"`.
+6. An event page may not borrow another event's picture.
+7. A subject that is a place, a boundary or a spread of places is a drawn map and
+   not a photograph.
+
+**The generation template**, six parts, in this order: SCENE, one sentence with
+date and place. ACTORS, by role and dress, never by likeness. MOMENT, the single
+action. SETTING, architecture, ground, light, season. REGISTER, period engraving,
+the palette, no lettering, no map. AVOID, the anachronisms specific to the
+subject.
+
+**The register**, `polity/work/01/26-image-register.csv`:
+`image_id, section, kind, subject, date, place, actors, must_show, must_not_show,
+aspect, file, caption, alt, credit, generated, verified_against`.
+
+**Work the existing 51 images**: add the missing clause to the 18 image figures
+without one (1A figures 9, 10, 14, 17, 23, 27, 30; 1B figures 5, 23, 25, 36, 42,
+43, 44, 49, 66, 72, 89), merge the duplicates by event (Allahabad 3, Nandakumar
+3, Poona 3, Cossijurah 2, Simla 2, Jallianwala 2, Flag Satyagraha 2, Buxar 2,
+Round Table 2, 1857 2), and either delete or put back to work the three orphaned
+derivatives `01-i1-buxar.webp`, `01-i2-revolt-1857.webp`, `01-i3-jallianwala.webp`.
+
+### Part 14 · The house HTML conventions
+
+Keep the shape the chapter already uses, so the reader never has to relearn it.
+
+- Chapter page: `data-chapter` attribute, `<main>`, sections with `id="s1-N"`.
+- Figure: `<figure id="<chapter>-fig-N" class="fig">` for a board, `class="fig
+  scene"` for an image, `<svg ... data-kind="plate" data-layout="<form>"
+  role="img" aria-label="<the relationship, in one sentence>">`.
+- Caption: `<figcaption><span class="fignum">Fig N</span> <takeaway sentence></figcaption>`.
+  The caption states the point, never the description.
+- Tables: `<div class="tablewrap">` around the `<table>`, a `<thead>`, one idea
+  per column header.
+- Boxes: `<div class="box calc"><span class="tag">label</span> ...`, used for a
+  computation, never for prose in disguise.
+- Recall: `<details><summary>question</summary><div class="ans">answer</div></details>`.
+- Hindi: `<span class="hi" lang="hi">देवनागरी</span>`, in the lexicon block.
+- The footer on every page carries the canonical sources line, and nothing else.
+
+**Paragraph discipline**: forty to ninety words, one proposition each, first
+sentence stating it, last sentence stating the consequence. Name the actor, give
+the number, give the date. No second person outside an instruction box.
+
+### Part 15 · The heading tree, so no level is invented
+
+**H1** the chapter. **H2** the module: A the charter age, B the Company statutes,
+C battles and shocks, D Crown rule, E the transfer and the graft, F Madhya
+Pradesh, G the learning apparatus. **H3** the act, movement, session or
+association. **H4** the clause, the number, the collision, the trap.
+
+The MP register is F, and it is a module of the chapter, not an appendix. The
+movement register sits inside D and E in date order, or as its own H2 if it
+grows past a thousand words.
+
+### Part 16 · Order of work, with six stage gates
+
+**Stage 1, the shelf and the register.** Shelf manifest with a row per volume;
+fact register; event register planned. Gate: the manifest has every volume, the
+register has 900 rows or more.
+
+**Stage 2, the receipts and the reconciliation.** Merge receipts for every
+removal, and the reconciliation showing zero dropped. Gate: dropped equals zero.
+
+**Stage 3, the ledgers.** Five ledgers, A to E, every row placed or excluded with
+a reason. Gate: every row resolves to a live section.
+
+**Stage 4, the stations.** In date order, each with its four questions, its
+dossier, its pillar delta, its picture, its event subsections, its drill. Gate:
+each station passes the four checks, and the deltas carry all seven columns.
+
+**Stage 5, the registers and the apparatus.** The movement register, the MP
+register, the battle summary, the two pillar views, the master grid, the pen
+drill, the lexicon, the recall, the exam hall. Gate: the counts match the plan.
+
+**Stage 6, the images and the repairs.** The image register, the caption clauses,
+the duplicate merges, the four text defects, the final scan. Gate: the acceptance
+list below.
+
+### Part 17 · Acceptance, which the auditor repeats on every push
+
+1. `python3 tools/nodash.py` exits 0.
+2. `python3 tools/check_polity.py` reports every page and diagram clean.
+3. `python3 tools/platekit.py --test` passes.
+4. The reconciliation shows zero dropped.
+5. Every act carries a pillar delta with all seven columns and a refusal line, or
+   the words "no refusal recorded".
+6. No station carries an empty MP slot, and the MP register carries the twelve
+   rows.
+7. Every event page has all seven fields, a picture or a plate or a map, and an
+   exam line.
+8. The shelf manifest has a row for every volume on the shelf.
+9. Every Tier 2 fact is traced to Tier 1 or to the statute, or is flagged.
+10. Every image has a register row and one of the three clauses.
+11. Every plate passes the particulars and replacement tests, with no collision
+    and no overflow.
+12. The three chair references agree, figure 55's caption names Linlithgow, and
+    no stray figure sits in a caption.
+13. The eleven women and the twelve MP rows each appear with a date.
+
+### Part 18 · What to report back
+
+One page, no prose beyond it: the six stage commits; the thirteen acceptance
+results with the command output pasted; the reconciliation counts; the plate list
+with particulars per plate; the event count by register; the images registered by
+kind; the volumes read, against the shelf count; and any question you batched.
+
+### Part 19 · Questions to batch at the end of stage 1
+
+1. Is the 1773 proposal column drawn from the bill's text or from the recorded
+   debate, where the two differ?
+2. May the 1858 station run to 1,500 words, as part 9 assumes?
+3. The two Laxmikanth printings and the two Basu printings differ in places.
+   Where they do, the 8th edition Laxmikanth and the later Basu govern. Confirm.
+4. Does the movement register sit inside modules D and E, or stand as its own
+   module between E and F?
+
+## Paste to here
+
+---
+
+## For the editor, the three answers I would give the implementor
+
+1. **Which printing governs**: the 8th edition Laxmikanth, and the later Basu.
+   The other printings are read to catch a difference, not to settle one.
+2. **How long the 1858 station may be**: 1,500 words, because you called it the
+   huge one, and because the revolt, the transfer, the Proclamation, the army,
+   the finance and the province cannot be told in less.
+3. **Whether a revision volume may be named**: only the handwritten volume, and
+   only as the model for the sketch card, because a sketch is a technique and not
+   a fact. Everything else on the shelf is read and never named.
+
+Two things are worth watching as the stages arrive. The event register is where
+this chapter either becomes the one you asked for or stays a statute list, and it
+is the stage most likely to be rushed. And the pillar delta is only trustworthy
+if the proposal column carries a real proposal with a name attached; a proposal
+invented to fill a column is worse than an empty one, and the auditor will check
+three of them against the record.
