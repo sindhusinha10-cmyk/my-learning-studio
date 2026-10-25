@@ -3,7 +3,7 @@
 
 ```
 ========================================================================================
-EVALUATION OUTPUT: BOOKSTAWA 6-PILLAR COMPARATIVE MODEL
+EVALUATION OUTPUT: CANONICAL 6-PILLAR COMPARATIVE MODEL
 DOMAIN: UPSC CIVIL SERVICES (PRELIMS & MAINS GS-II) & MPPSC
 AUDITOR: CONSTITUTIONAL JURIST & SENIOR HISTORIAN OF BRITISH IMPERIAL ADMINISTRATION
 COVERAGE VERIFIED: 15 IMPERIAL ACTS | 36 VISUAL ASSETS | 6 PILLARS | 4 CLOCKS
@@ -4085,4 +4085,57 @@ STRATEGY SYNTHESIS VISUAL:
 │                      │ exam relevance             │                        │
 ├──────────────────────┼────────────────────────────┼────────────────────────┤
 │ 9. Newspaper Front   │ Recreate a historical      │ Key events: Buxar      │
-│    Page (NEW)        │ newspaper headline to
+│    Page (NEW)        │ newspaper headline to      │ (1764), Regulating Act │
+│                      │ capture public impact      │ (1773), 1857 Revolt    │
+└──────────────────────┴────────────────────────────┴────────────────────────┘
+
+---
+
+## SECTION VIII: THE 1772 TO 1773 BRITISH PARLIAMENTARY DOSSIER & ACTOR MATRIX
+
+### 8.1 The Parliamentary Scene: House of Commons (St. Stephen's Chapel, Westminster)
+In May 1773, Prime Minister Lord North introduced the Regulating Bill to resolve the double catastrophe of the Great Bengal Famine of 1769 to 1770 and the East India Company's insolvency (£1.4 million bailout request). 
+
+The parliamentary confrontation pitted Crown sovereignty against corporate chartered rights:
+
+```
++----------------------------------------------------------------------------------------------------------+
+| 1. LORD NORTH (Prime Minister & Chancellor of the Exchequer)                                             |
+|    - Post: Leader of His Majesty's Government.                                                          |
+|    - Action: Introduced the Regulating Bill (18 May 1773); tied the £1.4M loan to statutory regulation.   |
+|                                                                                                          |
+| 2. GENERAL JOHN BURGOYNE (Chairman, Select Committee of 31)                                              |
+|    - Post: Member of Parliament for Preston.                                                             |
+|    - Action: Moved the 13 April 1772 inquiry resolution; exposed Clive's private fortune (£234,000)      |
+|      and reported on systemic extortion and Bengal famine mortality.                                     |
+|                                                                                                          |
+| 3. THOMAS JENKINSON, later Lord Hawkesbury (Chairman, Secret Committee of 13)                            |
+|    - Post: Lord of the Treasury & Member of Parliament for Harwich.                                      |
+|    - Action: Audited the Company's secret ledgers, documenting £1.3M owed to the Bank of England        |
+|      and £1.0M in unpaid customs, providing the financial justification for state intervention.         |
+|                                                                                                          |
+| 4. EDMUND BURKE (Rockingham Whig Orator)                                                                 |
+|    - Post: Leader of the Parliamentary Opposition, MP for Wendover.                                      |
+|    - Action: Defended corporate property rights against arbitrary Crown expropriation while developing  |
+|      the constitutional doctrine that territorial empire is a moral trust answerable to Parliament.     |
+|                                                                                                          |
+| 5. GEORGE JOHNSTONE ("Governor Johnstone")                                                               |
+|    - Post: Member of Parliament & East India Company Director.                                           |
+|    - Action: Led the defense of Company shareholders and the Court of Proprietors against dividend caps. |
+|                                                                                                          |
+| 6. KING GEORGE III (Sovereign of Great Britain) [Remote Crown Anchor]                                    |
+|    - Post: King of Great Britain and Ireland.                                                            |
+|    - Action: Demanded that private subjects cannot command sovereign dominion over millions of people    |
+|      without Crown authority, driving Lord North's legislative insistence.                               |
+|                                                                                                          |
+| 7. ROBERT CLIVE, Baron Clive of Plassey [Remote / Under Censure Trial]                                   |
+|    - Post: Former Governor of Bengal & MP for Shrewsbury.                                                |
+|    - Action: Architect of the Dual Government of 1765 (Treaty of Allahabad); subjected to rigorous       |
+|      parliamentary censure trial over corruption before receiving a qualified acquittal in May 1773.     |
+|                                                                                                          |
+| 8. WARREN HASTINGS [Remote in Calcutta]                                                                  |
+|    - Post: Governor of Bengal (Appointed April 1772).                                                    |
+|    - Action: Sent to abolish Clive's Dual System; elevated by the 1773 Act to become the First           |
+|      Governor-General of Bengal with a 4-member collegial Council.                                       |
++----------------------------------------------------------------------------------------------------------+
+```
