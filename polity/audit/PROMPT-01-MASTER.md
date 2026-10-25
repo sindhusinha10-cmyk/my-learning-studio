@@ -722,10 +722,19 @@ list below.
 19. No generated image carries lettering or a named person, and every drawn plate
     carries the labels that make it readable without the caption.
 20. Every fact that appears on a plate also appears in a sentence in its station.
+21. No prose sentence exceeds 45 words, and no sentence carries a semicolon chain
+    of three or more clauses.
+22. No heading is a riddle: every heading states what the section contains.
+23. The chapter describes itself at most twice per part, and never in the first
+    sentence of a section.
+24. Every quotation carries its author, and the words "which is the examinable
+    point" appear nowhere.
+25. The clarity scan is run before every push and the flagged prose count does not
+    rise. The repair for an inventory sentence is a table, not a shorter inventory.
 
 ### Part 18 · What to report back
 
-One page, no prose beyond it: the stage commits; the twenty five acceptance
+One page, no prose beyond it: the stage commits; the thirty acceptance
 results with the command output pasted; the reconciliation counts; the plate list
 with particulars per plate; the event count by register; the images registered by
 kind; the volumes read, against the shelf count; and any question you batched.
