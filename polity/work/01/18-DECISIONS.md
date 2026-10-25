@@ -103,3 +103,50 @@ a rewrite.
    merge receipts, then reconciliation at zero.
 4. The five ledgers, one row at a time, each row also placed in the chapter.
 5. The plates, pile by pile, each one deleting the prose it replaces.
+
+## 8. The editor's answers, 26 October 2026
+
+Seven decisions, and one of them changes the architecture of the chapter. They
+supersede decision 1 of the earlier round, which cut the chapter into two halves
+at 1858.
+
+**8.1 The chapter is three parts, not two.**
+
+| Part | Range | The question |
+|---|---|---|
+| 1 | 1600 to 1757 | a licence becomes a power |
+| 2 | 1757 to 1857 | a power becomes a government |
+| 3 | 1857 to 1947 | a government becomes a constitution |
+
+The cut at 1757 is Plassey. The cut at 1857 is the transfer. The graft of 1935 to
+1950 stays in part 3 as its closing bridge, and the Assembly remains chapter 02's.
+The mechanics, the numbering and the migration order are in
+`polity/audit/STRUCTURE-01.md`.
+
+**8.2 There is no word ceiling anywhere.** The only limits are no exaggeration and
+no repetition: a fact is told once, at its station, and referred to afterwards by
+number. The 1858 station may run to 1,500 words.
+
+**8.3 The 1793 land settlement is in scope.** Permanent Settlement, zamindari and
+ryotwari enter the revenue pillar, with one plate.
+
+**8.4 The graft wants pictures, not a paragraph.** The four missing articles
+(105, 194, 361, 280) are shown on plates P25, P26 and P27: an icon panel wall, a
+comparison rail for privilege and immunity, and a purse axis from 1860 to 2026.
+
+**8.5 A movement gets a sheet, not a prose page.** The seven field table is the
+spine, the dated beats sit in the table, one plate or map carries what words
+cannot, and prose is capped at 250 words, with 400 where a movement produced a
+statute. A table with no prose beats prose with no table.
+
+**8.6 The internet is for verification, and books that disagree come to the
+editor.** A retrieval date goes in the register row. No coaching site is ever
+cited. Where two volumes conflict, the conflict is sent with both readings and the
+editor answers in one line, which is recorded here.
+
+**8.7 The handwritten volume belongs to the mains answers.** It is the model for
+the shape of a written answer, not for the sketch cards. The sketches come from
+the forty five second drill.
+
+The seven answers close the four questions batched in the master brief part 19,
+and the master brief now records the answers in place of the questions.
