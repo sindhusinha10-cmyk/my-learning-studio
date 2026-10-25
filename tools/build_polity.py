@@ -47,7 +47,7 @@ CHAPTERS = [
     ('00', 'index', 'Overview & study map', 'M1',
      'The whole course on one page: how to read it, what to study in what order, and the numbers worth memorising.',
      ['study map'], 6),
-    ('01', 'historical-background', 'Historical Background, 1773-1858', 'M1',
+    ('01', 'historical-background', 'Historical Background, 1600-1858', 'M1',
      'Fifteen acts, from a bankrupt trading company to the transfer of power. Every concession became a tool.',
      ['company rule', 'crown rule', 'evolution'], 48),
     ('01b', 'crown-rule', 'Crown Rule and the Republic, 1858-1950', 'M1',
@@ -295,7 +295,8 @@ def hub_grid(slug):
             taghtml = ''.join(f'<span>{html.escape(t)}</span>' for t in tags)
             out.append(
                 f'<a class="topic" href="{num}-{cslug}.html" data-filterable>'
-                f'<div class="n">{num} · {mins} min</div>'
+                f'<div class="n">{num} · '
+                + (mins if isinstance(mins, str) else f'{mins} min') + '</div>'
                 f'<h3>{html.escape(title)}</h3>'
                 f'<p>{html.escape(dek)}</p>'
                 f'<div class="tags">{taghtml}</div></a>')
@@ -475,6 +476,18 @@ def build(check=False):
         write_gallery()
         scenes_page()
     return written, problems
+
+
+# The reading time badges are measured, not asserted: the counts come from the built
+# pages, at the two rates stated in tools/reading_time.py. A page whose badge was written by
+# hand is a page that lies about what it costs to read.
+import reading_time  # noqa: E402
+
+for _i, _ch in enumerate(CHAPTERS):
+    if _ch[1] in ('historical-background', 'crown-rule'):
+        _badge = reading_time.badge(_ch[1])
+        if _badge:
+            CHAPTERS[_i] = _ch[:6] + (_badge,)
 
 
 CHAPTERS_TITLE = {'01': 'Historical Background', '08b': 'Rights II · Equality and Freedom'}
