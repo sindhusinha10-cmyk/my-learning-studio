@@ -493,6 +493,12 @@ def scenes_page():
         for sid, title, _prompt, part in scenes:
             want = have.get(sid.lower())
             if not want:
+                # a longer slug: 01-p29-bhagnadih belongs to the scene 01-P29-BHAGNADIH
+                for f in sorted(os.listdir(imgdir)) if os.path.isdir(imgdir) else []:
+                    if f.lower().startswith(sid.lower()) and f.endswith(('.webp', '.png')):
+                        want = f
+                        break
+            if not want:
                 continue
             # the curated row whose title matches this scene's title
             row = next((v for k, v in cur.items() if v[1].lower()[:14] in title.lower()

@@ -116,15 +116,33 @@ required on 25 October. The equivalent content is in the chapter already, in the
 that closes each Act. If the reader wants the box restored, it is a change of rule and not of facts,
 and it should be decided before it is applied to twenty two pages.
 
-**The 33 images.** They are in the repository, at `image repo/01 chapter/`. They are not linked from
-any page, for three reasons: the chapter already carries 29 figures, many of which show the same
-events; a generated image cannot carry a verified name and post, and the directive asks for names and
-posts marked on the image; and the house rule is that no name, date or number appears inside a picture
-unless a caption can verify it. The decision to adopt them belongs to the reader, and the question is
-put below.
+**The 33 images.** They were in the repository unused, at `image repo/01 chapter/`. On 25 October
+the reader directed that they be used as plates beside the drawn figures, one per event, with the name
+and the post in the caption rather than painted on the picture. That is now done: the thirty three
+plates are converted to WebP at 1,200 pixels and 6.85 MB, filed in `polity/assets/img/01-pNN-*.webp`,
+registered in `tools/events_curated.py` and `tools/figures_all.py` with a caption that carries the
+names, the offices and the dates, and placed in the section that treats the event. Every caption ends
+with the word Reconstruction, because none of them is a contemporary drawing. Two of the plates are
+duplicates of scene prompts already in the chapter (the Constituent Assembly and the Poona Pact) and
+are used for a second moment of the same event, the first sitting and the adoption.
 
-### The question
+**Two paragraphs added with the plates.** Two of the plates carry an event the chapter named only in
+passing, so the text was written to meet the plate. In §1.2 a paragraph now records the parliamentary
+route: Burgoyne's select committee of 1772, the Company's request for a loan, the 1.4 million pounds
+granted with conditions, and the bill carried in the spring of 1773 under Lord North. In §1.12B a
+paragraph now records the Ilbert Bill of 1883, the bar it would have removed in the district courts,
+the European agitation against it, and the compromise of January 1884 on the jury. Both are flagged,
+because neither is stated in the supplied pages.
 
-Whether the thirty three images are to be used, and if so on which rule: as plates beside the drawn
-figures, one per event, with the name and the post in the caption rather than painted on the picture;
-or not at all, in which case the folder can be marked as a source of reference and left as it is.
+**The two boxes.** The reader directed that the boxes be added only where the chapter has nothing of
+the kind, and then at the end of the chapter. The chapter already carries the equivalent twice: §1.21
+is a table of recurring errors with the ground on which each pair is confused, and §1.22 is a model
+answer with the reasoning set out. Nothing was added, and the directive is satisfied by the existing
+sections.
+
+### The decision, taken on 25 October 2026
+
+The reader answered both questions in the same turn: the images are used as plates beside the drawn
+figures, with the name and the post in the caption; and the boxes are added only where nothing of the
+kind exists, and then once at the end of the chapter. Both answers are implemented or, in the second
+case, found to be already met. Chapter 01 is closed.

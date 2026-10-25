@@ -205,6 +205,105 @@ SCENES = {
          'A viceregal reception room in Simla: a delegation of thirty-odd men in sherwanis and '
          'turbans presenting a written address to a British viceroy seated at a table, tall '
          'windows with pine forest beyond, heavy drapes, gaslight, no lettering', 4),
+        ('01-P01-TILKA-MANJHI', 'Tilka Manjhi, 1784',
+         'A reconstruction of the scene. The caption carries the names, the '
+         'offices and the dates.', 1),
+        ('01-P02-COSSIJURAH', 'Cossijurah, 1779',
+         'A reconstruction of the scene. The caption carries the names, the '
+         'offices and the dates.', 1),
+        ('01-P03-ASSEMBLY-FIRST-SITTING', 'The Constituent Assembly, 9 December 1946',
+         'A reconstruction of the scene. The caption carries the names, the '
+         'offices and the dates.', 1),
+        ('01-P04-BUXAR', 'Buxar, 1764',
+         'A reconstruction of the scene. The caption carries the names, the '
+         'offices and the dates.', 1),
+        ('01-P05-TROOPS-AND-VILLAGERS', 'The suppression of a rising',
+         'A reconstruction of the scene. The caption carries the names, the '
+         'offices and the dates.', 1),
+        ('01-P06-CHARAN-PADUKA', 'Charan Paduka, 14 January 1931',
+         'A reconstruction of the scene. The caption carries the names, the '
+         'offices and the dates.', 1),
+        ('01-P07-ASSEMBLY-ADOPTION', 'The Assembly, 26 November 1949',
+         'A reconstruction of the scene. The caption carries the names, the '
+         'offices and the dates.', 1),
+        ('01-P08-SIMLA-DEPUTATION', 'The Simla Deputation, 1906',
+         'A reconstruction of the scene. The caption carries the names, the '
+         'offices and the dates.', 1),
+        ('01-P09-SIMON-COMMISSION', 'The Simon Commission, 1928',
+         'A reconstruction of the scene. The caption carries the names, the '
+         'offices and the dates.', 1),
+        ('01-P10-ALLAHABAD-1765', 'The Treaty of Allahabad, 1765',
+         'A reconstruction of the scene. The caption carries the names, the '
+         'offices and the dates.', 1),
+        ('01-P11-HOARE-COMMITTEE', 'The Joint Select Committee, 1933',
+         'A reconstruction of the scene. The caption carries the names, the '
+         'offices and the dates.', 1),
+        ('01-P12-INDIAN-MEMBERS', 'The first Indian members',
+         'A reconstruction of the scene. The caption carries the names, the '
+         'offices and the dates.', 1),
+        ('01-P13-NANDAKUMAR', 'The trial of Nandakumar, 1775',
+         'A reconstruction of the scene. The caption carries the names, the '
+         'offices and the dates.', 1),
+        ('01-P14-KARACHI-1931', 'Karachi, 1931',
+         'A reconstruction of the scene. The caption carries the names, the '
+         'offices and the dates.', 1),
+        ('01-P15-CRIPPS', 'The Cripps Mission, 1942',
+         'A reconstruction of the scene. The caption carries the names, the '
+         'offices and the dates.', 1),
+        ('01-P16-CORNWALLIS', 'Cornwallis and the override, 1786',
+         'A reconstruction of the scene. The caption carries the names, the '
+         'offices and the dates.', 1),
+        ('01-P17-MACAULAY-PENAL-CODE', 'Macaulay and the Penal Code',
+         'A reconstruction of the scene. The caption carries the names, the '
+         'offices and the dates.', 1),
+        ('01-P18-BIRSA-MUNDA', 'Birsa Munda, 1899',
+         'A reconstruction of the scene. The caption carries the names, the '
+         'offices and the dates.', 1),
+        ('01-P19-SELECT-COMMITTEE', 'The Select Committee, 1772',
+         'A reconstruction of the scene. The caption carries the names, the '
+         'offices and the dates.', 1),
+        ('01-P20-SHANKAR-SHAH', 'Shankar Shah and Raghunath Shah, 1857',
+         'A reconstruction of the scene. The caption carries the names, the '
+         'offices and the dates.', 1),
+        ('01-P21-COMMUNAL-AWARD-TALKS', 'The talks of 1932',
+         'A reconstruction of the scene. The caption carries the names, the '
+         'offices and the dates.', 1),
+        ('01-P22-INDIGO', 'The indigo refusal, 1859',
+         'A reconstruction of the scene. The caption carries the names, the '
+         'offices and the dates.', 1),
+        ('01-P23-HOUSE-OF-LORDS', 'The Lords, December 1783',
+         'A reconstruction of the scene. The caption carries the names, the '
+         'offices and the dates.', 1),
+        ('01-P24-CABINET-MISSION', 'The Cabinet Mission, 1946',
+         'A reconstruction of the scene. The caption carries the names, the '
+         'offices and the dates.', 1),
+        ('01-P25-POONA-PACT', 'The Poona Pact, 1932',
+         'A reconstruction of the scene. The caption carries the names, the '
+         'offices and the dates.', 1),
+        ('01-P26-NORTH-1773', 'Lord North, 1773',
+         'A reconstruction of the scene. The caption carries the names, the '
+         'offices and the dates.', 1),
+        ('01-P27-ILBERT-BILL', 'The Ilbert Bill, 1883',
+         'A reconstruction of the scene. The caption carries the names, the '
+         'offices and the dates.', 1),
+        ('01-P28-FLAG-SATYAGRAHA', 'The Flag Satyagraha, 1923',
+         'A reconstruction of the scene. The caption carries the names, the '
+         'offices and the dates.', 1),
+        ('01-P29-BHAGNADIH', 'Bhagnadih, 30 June 1855',
+         'A reconstruction of the scene. The caption carries the names, the '
+         'offices and the dates.', 1),
+        ('01-P30-1935-BILL', 'The bill of 1935',
+         'A reconstruction of the scene. The caption carries the names, the '
+         'offices and the dates.', 1),
+        ('01-P31-JALLIANWALA', 'Jallianwala Bagh, 1919',
+         'A reconstruction of the scene. The caption carries the names, the '
+         'offices and the dates.', 1),
+        ('01-P32-REVENUE-AND-FAMINE', 'Revenue and famine, 1770',
+         'A reconstruction of the scene. The caption carries the names, the '
+         'offices and the dates.', 1),
+        ('01-P33-BETUL', 'The jungle satyagraha, 1930',
+         'A reconstruction of the scene. The caption carries the names, the '
+         'offices and the dates.', 1),
     ],
     '08b': [
         ('08b-I1', 'The Constituent Assembly, 1949',
