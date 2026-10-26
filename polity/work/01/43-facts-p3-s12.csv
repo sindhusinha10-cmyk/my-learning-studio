@@ -1,76 +1,76 @@
 id,fact,type,old_location,new_panel,status
-F01,The second Round Table broke on minority representation,cause,opening prose,P5-ruler,planned
-F02,"Having failed to get agreement, the Prime Minister settled it himself",cause,opening prose,P3-fork,planned
-F03,16 August 1932: Ramsay MacDonald announced the Communal Award,date,opening prose,P5-ruler,planned
-F04,"It continued separate electorates for Muslims, Sikhs, Indian Christians, Anglo-Indians and Europeans",provision,opening prose,P4-matrix,planned
-F05,"Weightage to Muslims where they were a minority, and to Hindus in Sind and the NWFP",provision,opening prose,P4-matrix,planned
-F06,It extended separate electorates to the Depressed Classes,provision,opening prose,P3-fork,planned
-F07,71 seats in the provincial legislatures under the Award,number,opening prose,P2-tile,planned
-F08,"A double vote: own constituency, and again in the general one",provision,opening prose,P3-fork,planned
-F09,Gandhi was in Yerawada Jail in Poona when the Award was announced,name,prose 2,P5-ruler,planned
-F10,He read the Award as a permanent division of Hindu society into two political communities,cause,prose 2,P3-fork,planned
-F11,20 September 1932: the fast unto death began,date,prose 2,P5-ruler,planned
-F12,The fast put the question beyond ordinary negotiation,consequence,prose 2,P3-fork,planned
-F13,24 September 1932: the settlement signed at Poona,date,prose 2,P5-ruler,planned
-F14,23 signatories to the Pact,number,prose 2,P2-tile,planned
-F15,Madan Mohan Malaviya signed for the caste Hindu leaders,name,prose 2,P1-ledger,planned
-F16,Dr B. R. Ambedkar signed for the Depressed Classes,name,prose 2,P1-ledger,planned
-F17,The Government accepted the Pact as an amendment to the Award,provision,prose 2,P3-fork,planned
-F18,26 September 1932: Gandhi ended the fast,date,prose 2,P5-ruler,planned
-F19,Madras: 30 reserved seats,number,Pact table,P1-ledger,planned
-F20,Bombay with Sind: 25 reserved seats,number,Pact table,P1-ledger,planned
-F21,Punjab: 8 reserved seats,number,Pact table,P1-ledger,planned
-F22,Bihar and Orissa: 18 reserved seats,number,Pact table,P1-ledger,planned
-F23,Central Provinces: 20 reserved seats,number,Pact table,P1-ledger,planned
-F24,Assam: 7 reserved seats,number,Pact table,P1-ledger,planned
-F25,Bengal: 30 reserved seats,number,Pact table,P1-ledger,planned
-F26,United Provinces: 20 reserved seats,number,Pact table,P1-ledger,planned
-F27,Total 148 reserved seats out of the general electorate,number,Pact table,P2-tile,planned
-F28,Central Legislature: 18 per cent of the general seats reserved,number,clauses,P2-tile,planned
-F29,The seats were filled by joint electorate,provision,clauses,P3-fork,planned
-F30,A two stage method: an electoral college elects a panel of four by single vote,provision,clauses,P3-fork,planned
-F31,The whole general electorate then chooses one of the four,provision,clauses,P3-fork,planned
-F32,The panel system was to end after ten years unless ended earlier by agreement,provision,clauses,P4-matrix,planned
-F33,The reserved seats continued until the communities agreed otherwise,provision,clauses,P1-ledger,planned
-F34,"The Pact asked for representation in the public services, subject to qualifications",provision,clauses,P4-matrix,planned
-F35,"The Pact asked for educational provision, subject to qualifications",provision,clauses,P4-matrix,planned
-F36,"The Award: 71 seats, separate electorate, double vote",number,comparison,P3-fork,planned
-F37,"The Pact: 148 seats, joint electorate, a primary election",number,comparison,P3-fork,planned
-F38,The Depressed Classes got more than double the seats and lost the separate constituency,consequence,comparison,P3-fork,planned
-F39,The caste Hindu majority kept the constituency and conceded the seats,consequence,comparison,P3-fork,planned
-F40,"Both Gandhi and Ambedkar could claim it as a victory, neither as a settlement",consequence,comparison,P6-gloss,planned
-F41,Separate electorate: only that community elects its members,provision,two devices table,P4-matrix,planned
-F42,"Reserved seat: all general voters vote, only a community candidate contests",provision,two devices table,P4-matrix,planned
-F43,Separate electorate: the member answers his community alone,provision,two devices table,P4-matrix,planned
-F44,Reserved seat: the member answers the whole constituency,provision,two devices table,P4-matrix,planned
-F45,Separate electorate makes a permanent bloc with an interest in separateness,consequence,two devices table,P4-matrix,planned
-F46,A reserved seat makes a member with an interest in the majority's goodwill,consequence,two devices table,P4-matrix,planned
-F47,Indian examples: 1909 Muslims,date,two devices table,P4-matrix,planned
-F48,"1919: Sikhs, Christians, Anglo-Indians, Europeans",date,two devices table,P4-matrix,planned
-F49,"1932: Depressed Classes, withdrawn",date,two devices table,P4-matrix,planned
-F50,"The line runs Poona Pact 1932, then the 1935 Act, then Articles 330 and 332",consequence,two devices table,P6-gloss,planned
-F51,Separate electorates were dropped for the Depressed Classes,provision,prose after table,P3-fork,planned
-F52,The Pact's terms were written into the Act of 1935,provision,prose after table,P5-ruler,planned
-F53,"May 1935, House of Commons: 151 seats across all provinces under the Pact",number,prose after table,P2-tile,planned
-F54,151 was a little over double what the original Award would have given,number,prose after table,P2-tile,planned
-F55,The composition under 1935 rested on the modified Communal Award,consequence,prose after table,P5-ruler,planned
-F56,The seats of 1937 were the Pact's seats,consequence,prose after table,P5-ruler,planned
-F57,"Punjab 1937: 175 seats, Muslims 86",number,Punjab and Bengal,P2-tile,planned
-F58,Punjab's 86 is 84 territorial and 2 women,number,Punjab and Bengal,P2-tile,planned
-F59,Muslims were somewhat over half the population of the Punjab,number,Punjab and Bengal,P4-matrix,planned
-F60,"Sikhs 34 seats, about one in seven of the population",number,Punjab and Bengal,P2-tile,planned
-F61,The Muslim majority of the province became a communal minority in its legislature,consequence,Punjab and Bengal,P4-matrix,planned
-F62,"Bengal 1937: 250 seats, Muslims 119",number,Punjab and Bengal,P2-tile,planned
-F63,Bengal's 119 is 117 territorial and 2 women,number,Punjab and Bengal,P2-tile,planned
-F64,Bengal: general Hindus 78 and Depressed Classes 30,number,Punjab and Bengal,P2-tile,planned
-F65,Weightage protected minorities by reducing majorities,provision,Punjab and Bengal,P4-matrix,planned
-F66,It made every provincial election a communal census rather than a contest of programmes,consequence,Punjab and Bengal,P6-gloss,planned
-F67,Article 330 and Article 332 reserve seats inside a joint electorate,provision,Constitution prose,P4-matrix,planned
-F68,"Article 325 forbids an electorate restricted by religion, race, caste or sex",provision,Constitution prose,P4-matrix,planned
-F69,"Article 334 fixed the reservation for ten years, extended by amendment each time",provision,Constitution prose,P4-matrix,planned
-F70,The Constitution adopts the Pact's device and rejects the Award's,consequence,Constitution prose,P6-gloss,planned
-F71,What the Pact left open: whether the reserved seats should be divided among the castes that hold them,consequence,Constitution prose,P6-gloss,planned
-F72,Three parties and one absence: the British Government made the Award and was not in the room,cause,room prose,P3-fork,planned
-F73,Ambedkar would not give up representation that could not be outvoted,cause,room prose,P3-fork,planned
-F74,Gandhi would not accept a separate political existence for the Depressed Classes,cause,room prose,P3-fork,planned
-F75,The reconciling device was not on the table when the fast began,consequence,room prose,P3-fork,planned
+F01,The second Round Table broke on minority representation,cause,opening prose,P5-ruler,placed
+F02,"Having failed to get agreement, the Prime Minister settled it himself",cause,opening prose,P3-fork,placed
+F03,16 August 1932: Ramsay MacDonald announced the Communal Award,date,opening prose,P5-ruler,placed
+F04,"It continued separate electorates for Muslims, Sikhs, Indian Christians, Anglo-Indians and Europeans",provision,opening prose,P4-matrix,placed
+F05,"Weightage to Muslims where they were a minority, and to Hindus in Sind and the NWFP",provision,opening prose,P4-matrix,placed
+F06,It extended separate electorates to the Depressed Classes,provision,opening prose,P3-fork,placed
+F07,71 seats in the provincial legislatures under the Award,number,opening prose,P2-tile,placed
+F08,"A double vote: own constituency, and again in the general one",provision,opening prose,P3-fork,placed
+F09,Gandhi was in Yerawada Jail in Poona when the Award was announced,name,prose 2,P5-ruler,placed
+F10,He read the Award as a permanent division of Hindu society into two political communities,cause,prose 2,P3-fork,placed
+F11,20 September 1932: the fast unto death began,date,prose 2,P5-ruler,placed
+F12,The fast put the question beyond ordinary negotiation,consequence,prose 2,P3-fork,placed
+F13,24 September 1932: the settlement signed at Poona,date,prose 2,P5-ruler,placed
+F14,23 signatories to the Pact,number,prose 2,P2-tile,placed
+F15,Madan Mohan Malaviya signed for the caste Hindu leaders,name,prose 2,P1-ledger,placed
+F16,Dr B. R. Ambedkar signed for the Depressed Classes,name,prose 2,P1-ledger,placed
+F17,The Government accepted the Pact as an amendment to the Award,provision,prose 2,P3-fork,placed
+F18,26 September 1932: Gandhi ended the fast,date,prose 2,P5-ruler,placed
+F19,Madras: 30 reserved seats,number,Pact table,P1-ledger,placed
+F20,Bombay with Sind: 25 reserved seats,number,Pact table,P1-ledger,placed
+F21,Punjab: 8 reserved seats,number,Pact table,P1-ledger,placed
+F22,Bihar and Orissa: 18 reserved seats,number,Pact table,P1-ledger,placed
+F23,Central Provinces: 20 reserved seats,number,Pact table,P1-ledger,placed
+F24,Assam: 7 reserved seats,number,Pact table,P1-ledger,placed
+F25,Bengal: 30 reserved seats,number,Pact table,P1-ledger,placed
+F26,United Provinces: 20 reserved seats,number,Pact table,P1-ledger,placed
+F27,Total 148 reserved seats out of the general electorate,number,Pact table,P2-tile,placed
+F28,Central Legislature: 18 per cent of the general seats reserved,number,clauses,P2-tile,placed
+F29,The seats were filled by joint electorate,provision,clauses,P3-fork,placed
+F30,A two stage method: an electoral college elects a panel of four by single vote,provision,clauses,P3-fork,placed
+F31,The whole general electorate then chooses one of the four,provision,clauses,P3-fork,placed
+F32,The panel system was to end after ten years unless ended earlier by agreement,provision,clauses,P4-matrix,placed
+F33,The reserved seats continued until the communities agreed otherwise,provision,clauses,P1-ledger,placed
+F34,"The Pact asked for representation in the public services, subject to qualifications",provision,clauses,P4-matrix,placed
+F35,"The Pact asked for educational provision, subject to qualifications",provision,clauses,P4-matrix,placed
+F36,"The Award: 71 seats, separate electorate, double vote",number,comparison,P3-fork,placed
+F37,"The Pact: 148 seats, joint electorate, a primary election",number,comparison,P3-fork,placed
+F38,The Depressed Classes got more than double the seats and lost the separate constituency,consequence,comparison,P3-fork,placed
+F39,The caste Hindu majority kept the constituency and conceded the seats,consequence,comparison,P3-fork,placed
+F40,"Both Gandhi and Ambedkar could claim it as a victory, neither as a settlement",consequence,comparison,P6-gloss,placed
+F41,Separate electorate: only that community elects its members,provision,two devices table,P4-matrix,placed
+F42,"Reserved seat: all general voters vote, only a community candidate contests",provision,two devices table,P4-matrix,placed
+F43,Separate electorate: the member answers his community alone,provision,two devices table,P4-matrix,placed
+F44,Reserved seat: the member answers the whole constituency,provision,two devices table,P4-matrix,placed
+F45,Separate electorate makes a permanent bloc with an interest in separateness,consequence,two devices table,P4-matrix,placed
+F46,A reserved seat makes a member with an interest in the majority's goodwill,consequence,two devices table,P4-matrix,placed
+F47,Indian examples: 1909 Muslims,date,two devices table,P4-matrix,placed
+F48,"1919: Sikhs, Christians, Anglo-Indians, Europeans",date,two devices table,P4-matrix,placed
+F49,"1932: Depressed Classes, withdrawn",date,two devices table,P4-matrix,placed
+F50,"The line runs Poona Pact 1932, then the 1935 Act, then Articles 330 and 332",consequence,two devices table,P6-gloss,placed
+F51,Separate electorates were dropped for the Depressed Classes,provision,prose after table,P3-fork,placed
+F52,The Pact's terms were written into the Act of 1935,provision,prose after table,P5-ruler,placed
+F53,"May 1935, House of Commons: 151 seats across all provinces under the Pact",number,prose after table,P2-tile,placed
+F54,151 was a little over double what the original Award would have given,number,prose after table,P2-tile,placed
+F55,The composition under 1935 rested on the modified Communal Award,consequence,prose after table,P5-ruler,placed
+F56,The seats of 1937 were the Pact's seats,consequence,prose after table,P5-ruler,placed
+F57,"Punjab 1937: 175 seats, Muslims 86",number,Punjab and Bengal,P2-tile,placed
+F58,Punjab's 86 is 84 territorial and 2 women,number,Punjab and Bengal,P2-tile,placed
+F59,Muslims were somewhat over half the population of the Punjab,number,Punjab and Bengal,P4-matrix,placed
+F60,"Sikhs 34 seats, about one in seven of the population",number,Punjab and Bengal,P2-tile,placed
+F61,The Muslim majority of the province became a communal minority in its legislature,consequence,Punjab and Bengal,P4-matrix,placed
+F62,"Bengal 1937: 250 seats, Muslims 119",number,Punjab and Bengal,P2-tile,placed
+F63,Bengal's 119 is 117 territorial and 2 women,number,Punjab and Bengal,P2-tile,placed
+F64,Bengal: general Hindus 78 and Depressed Classes 30,number,Punjab and Bengal,P2-tile,placed
+F65,Weightage protected minorities by reducing majorities,provision,Punjab and Bengal,P4-matrix,placed
+F66,It made every provincial election a communal census rather than a contest of programmes,consequence,Punjab and Bengal,P6-gloss,placed
+F67,Article 330 and Article 332 reserve seats inside a joint electorate,provision,Constitution prose,P4-matrix,placed
+F68,"Article 325 forbids an electorate restricted by religion, race, caste or sex",provision,Constitution prose,P4-matrix,placed
+F69,"Article 334 fixed the reservation for ten years, extended by amendment each time",provision,Constitution prose,P4-matrix,placed
+F70,The Constitution adopts the Pact's device and rejects the Award's,consequence,Constitution prose,P6-gloss,placed
+F71,What the Pact left open: whether the reserved seats should be divided among the castes that hold them,consequence,Constitution prose,P6-gloss,placed
+F72,Three parties and one absence: the British Government made the Award and was not in the room,cause,room prose,P3-fork,placed
+F73,Ambedkar would not give up representation that could not be outvoted,cause,room prose,P3-fork,placed
+F74,Gandhi would not accept a separate political existence for the Depressed Classes,cause,room prose,P3-fork,placed
+F75,The reconciling device was not on the table when the fast began,consequence,room prose,P3-fork,placed

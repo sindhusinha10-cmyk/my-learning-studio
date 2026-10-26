@@ -34,6 +34,12 @@ panel, text, lines, box, arrow, cell, colx, esc, wrap = (
 
 DEST = os.path.join(ROOT, 'polity', 'pages', 'page-1935.svg')
 
+# The denominator is not a guess. polity/audit/CONVERSION-MANIFEST-01.md section 7 reruns
+# the allocation by fact density at 60 numbers a page: 27 narrative stations, 959 distinct
+# numbers, 29 pages. Section 1's 63 came from words and was retired as the wrong instrument,
+# and the 45 that preceded both was never derived at all.
+SPREADS = 29
+
 # one fact per cell, twelve words at most, no semicolon: the station's pillar table
 MATRIX = [
     ('1 \u00b7 Control in London', 'Secretary of State + Council', 'Council of India, 15 members, abolished, advisers instead', 'modified'),
@@ -150,7 +156,7 @@ def build():
          20, INK, True, family=SERIF)
     text(M, 78, 'Act 14 of 15, in a sequence that begins at 1773 with the Regulating Act. '
                 'Autonomy in the provinces, a federation nobody joined.', 10.5, MUTE)
-    text(W - M, 54, 'SPREAD 1 OF 45', 9.5, OCHRE, True, 'end')
+    text(W - M, 54, f'SPREAD 1 OF {SPREADS}', 9.5, OCHRE, True, 'end')
     text(W - M, 72, 'one page  \u00b7  section 3.13', 9.5, MUTE, False, 'end')
     out.append(f'<line x1="{M}" y1="94" x2="{W - M}" y2="94" stroke="{INK}" stroke-width="1.6"/>')
 
