@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Borrowed Features Diagram Set | Station s3b-4 Prototype</title>
+<style>
+:root{
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --paper:#fbf8f1; --panel:#fdfcf8; --ink:#23211e; --soft:#3f3b34; --mute:#6f675c;
+  --rule:#e3ddd0; --rule2:#d2c9b8;
+  --sienna:#96603f; --sienna-soft:#f3e9e1;
+  --indigo:#33475b; --indigo-soft:#eceef1;
+  --green:#3e5a4c; --green-soft:#e9eee9;
+  --oxblood:#74383c; --oxblood-soft:#f1e5e5;
+  --gold:#8b7434; --gold-soft:#f2eddd;
+  --shadow:0 6px 24px -12px rgba(22,24,29,.28);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6}
+.wrap{max-width:1040px;margin:0 auto;padding:28px clamp(16px,4vw,44px) 80px}
+.eyebrow{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--sienna);font-weight:700}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(28px,4.6vw,42px);line-height:1.14;margin:8px 0 10px}
+h2{font-family:var(--serif);font-weight:600;font-size:25px;margin:42px 0 6px}
+h3.cluster{font-family:var(--serif);font-size:19px;margin:28px 0 10px;padding:8px 14px;border-radius:8px;background:var(--indigo-soft);color:var(--indigo);border-left:5px solid var(--indigo)}
+h3.cluster.ox{background:var(--oxblood-soft);color:var(--oxblood);border-left-color:var(--oxblood)}
+h3.cluster.gd{background:var(--gold-soft);color:var(--gold);border-left-color:var(--gold)}
+h3.cluster.gr{background:var(--green-soft);color:var(--green);border-left-color:var(--green)}
+h3.cluster.si{background:var(--sienna-soft);color:var(--sienna);border-left-color:var(--sienna)}
+.lede{font-size:16.5px;color:var(--soft);max-width:66ch}
+.note{font-size:13px;color:var(--mute)}
+figure.proto{margin:18px 0;background:var(--panel);border:1px solid var(--rule2);border-radius:12px;padding:20px clamp(14px,3vw,26px);box-shadow:var(--shadow)}
+figure.proto h4{font-family:var(--serif);font-size:19px;margin:0 0 2px}
+figure.proto .sub{font-size:13px;color:var(--mute);margin:0 0 14px}
+.shows{background:var(--gold-soft);border-left:4px solid var(--gold);border-radius:6px;padding:10px 14px;margin-top:16px;font-size:13.5px}
+.shows b{display:block;font-size:11px;letter-spacing:.1em;color:var(--gold);text-transform:uppercase;margin-bottom:3px}
+figcaption{font-size:13.5px;color:var(--soft);margin-top:12px}
+figcaption .fignum{font-weight:800;color:var(--indigo);margin-right:8px}
+.src{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold);border-radius:5px;padding:2px 7px;margin-left:8px}
+/* form chips */
+.form{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;padding:2px 8px;border-radius:999px;border:1.4px solid}
+.form.adopted{color:var(--green);border-color:var(--green);background:var(--green-soft)}
+.form.adapted{color:var(--indigo);border-color:var(--indigo);background:var(--indigo-soft)}
+.form.transformed{color:var(--gold);border-color:var(--gold);background:var(--gold-soft)}
+.form.refused{color:var(--oxblood);border-color:var(--oxblood);background:var(--oxblood-soft)}
+.origin{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:5px;background:var(--ink);color:#fff;margin-left:6px}
+.origin.amd{background:var(--oxblood)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin:14px 0;font-size:13px;color:var(--soft)}
+/* tables */
+.tscroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px;background:#fff;min-width:760px}
+th{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);text-align:left;padding:8px 10px;border-bottom:2px solid var(--rule2)}
+td{padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+td.c{font-weight:700;white-space:nowrap}
+/* passports */
+.passgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.pass{background:#fff;border:1px solid var(--rule2);border-radius:11px;padding:15px 17px;box-shadow:var(--shadow)}
+.pass header{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}
+.pass header b{font-family:var(--serif);font-size:18px;margin-right:auto}
+.pass p{font-size:13.5px;color:var(--soft);margin:5px 0}
+.pass p b.k{color:var(--ink);font-size:11px;letter-spacing:.07em;text-transform:uppercase;display:block}
+.pass .exam{background:var(--gold-soft);border-radius:6px;padding:7px 10px;font-size:12.5px;margin-top:9px}
+.pass .exam b{color:var(--gold)}
+/* ledger */
+.ledger{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.ledger .col{border-radius:9px;padding:12px 15px;font-size:13.5px}
+.ledger .debit{background:var(--oxblood-soft);border:1.4px solid var(--oxblood)}
+.ledger .credit{background:var(--green-soft);border:1.4px solid var(--green)}
+.ledger b.t{display:block;font-size:11px;letter-spacing:.09em;text-transform:uppercase;margin-bottom:5px}
+.stamp{display:inline-block;transform:rotate(-6deg);font-family:var(--serif);font-weight:700;font-size:20px;color:var(--gold);border:3px double var(--gold);border-radius:7px;padding:3px 14px;margin-top:14px;background:rgba(251,248,241,.9)}
+footer{margin-top:54px;border-top:1px solid var(--rule);padding-top:16px;font-size:13px;color:var(--mute)}
+.probes{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.probes span{font-size:11px;font-weight:700;background:var(--indigo-soft);color:var(--indigo);border-radius:5px;padding:3px 8px}
+@media print{body{background:#fff}figure.proto,.pass{box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">Station s3b-4 · Charge Four · Auditor Prototype · Not Production</div>
+  <h1>Borrowed Machinery, Refused Principles</h1>
+  <p class="lede">One master Matrix, eleven Passport diagrams (one per source constitution), one transformation Flow and a verdict Ledger. Every borrowing carries three answers: <b>what was taken</b>, <b>where it lives in the Constitution of India</b>, and <b>what India changed or refused</b>. That third answer is what turns a copied document charge into a Mains argument.</p>
+  <div class="legend">
+    <span><span class="form adopted">Adopted</span> taken intact</span>
+    <span><span class="form adapted">Adapted</span> taken with Indian modification</span>
+    <span><span class="form transformed">Transformed</span> principle narrowed or hardened</span>
+    <span><span class="form refused">Refused</span> debated and rejected on record</span>
+    <span><span class="origin">1950</span> Assembly text <span class="origin amd">1976</span> later amendment</span>
+  </div>
+</header>
+
+<h2>Layer 1 · The Master Matrix (all eleven sources in one view)</h2>
+<figure class="proto">
+  <h4>Sources of the Constitution at a glance</h4>
+  <p class="sub">The prelims revision surface. Detail and debate live in the Passports below; this Matrix never introduces a fact the Passports do not teach.</p>
+  <div class="tscroll">
+  <table>
+    <tr><th>Source</th><th>What was taken</th><th>Indian home</th><th>Form</th></tr>
+    <tr><td class="c">Govt of India Act 1935</td><td>Federal scheme, Governors, judiciary, Public Service Commissions, emergency provisions, administration</td><td>Seventh Schedule; Articles 153 to 167; 315 to 323; 352 to 360</td><td><span class="form adapted">Adapted</span></td></tr>
+    <tr><td class="c">United Kingdom</td><td>Parliamentary cabinet system, rule of law, single citizenship, writs, privileges, bicameralism</td><td>Articles 74 and 75; 14; 5 to 11; 32 and 226; 105</td><td><span class="form adapted">Adapted</span></td></tr>
+    <tr><td class="c">United States</td><td>Fundamental rights, judicial review, independent judiciary, impeachment, Vice President</td><td>Part III; Articles 13 and 32; 61; 63 to 66</td><td><span class="form adapted">Adapted</span></td></tr>
+    <tr><td class="c">Japan</td><td>One phrase: procedure established by law</td><td>Article 21</td><td><span class="form transformed">Transformed</span></td></tr>
+    <tr><td class="c">Ireland</td><td>Directive Principles, Rajya Sabha nomination, presidential election method</td><td>Part IV; Article 80(3); Articles 54 and 55</td><td><span class="form adapted">Adapted</span></td></tr>
+    <tr><td class="c">Canada</td><td>Strong Centre federation, residuary powers to Centre, Governors by Centre, advisory jurisdiction</td><td>Articles 248; 155; 143</td><td><span class="form transformed">Transformed</span></td></tr>
+    <tr><td class="c">Australia</td><td>Concurrent List, freedom of trade and commerce, joint sitting</td><td>List III; Articles 301 to 307; 108</td><td><span class="form adopted">Adopted</span> <span class="form adapted">Adapted</span></td></tr>
+    <tr><td class="c">Weimar Germany</td><td>Suspension of fundamental rights during emergency</td><td>Articles 358 and 359</td><td><span class="form transformed">Transformed</span></td></tr>
+    <tr><td class="c">USSR</td><td>Ideal of justice in the Preamble; Fundamental Duties</td><td>Preamble <span class="origin">1950</span> Article 51A <span class="origin amd">1976</span></td><td><span class="form adapted">Adapted</span></td></tr>
+    <tr><td class="c">France</td><td>Republic; liberty, equality, fraternity</td><td>Preamble; Articles 14 to 19</td><td><span class="form adapted">Adapted</span></td></tr>
+    <tr><td class="c">South Africa</td><td>Amendment procedure; Rajya Sabha election by proportional representation</td><td>Articles 368; 80(4)</td><td><span class="form transformed">Transformed</span></td></tr>
+  </table>
+  </div>
+  <div class="shows"><b>What this shows</b>Eleven sources, and not one borrowed whole. The Form column is the chapter thesis in miniature: machinery travelled, principles were re-decided in Constitution Hall.</div>
+  <figcaption><span class="fignum">Fig B1</span><b>Master sources Matrix</b>.<span class="src">Basu · Laxmikanth sources table</span></figcaption>
+</figure>
+
+<h2>Layer 2 · Eleven Passport diagrams</h2>
+<p class="lede" style="font-size:15px">One diagram per constitution, in five families. Fixed fields: Took, Indian form, India changed or refused, exam line. A coaching table gives the first field only.</p>
+
+<h3 class="cluster si">Cluster A · Structural bedrock</h3>
+<div class="passgrid">
+  <article class="pass">
+    <header><b>Government of India Act 1935</b><span class="form adapted">Adapted</span><span class="origin">1950</span></header>
+    <p><b class="k">Took</b>Federal scheme and subject lists, office of Governor, judiciary structure, Public Service Commissions, emergency provisions, administrative detail. The largest single source.</p>
+    <p><b class="k">Indian form</b>Seventh Schedule with Articles 245 and 246; Governors in Articles 153 to 167; Commissions in Articles 315 to 323; emergencies in Articles 352 to 360.</p>
+    <p><b class="k">India changed or refused</b><span class="form refused">Refused</span> the 1935 principle: responsible government withheld at the Centre. India placed adult suffrage (every adult citizen has one vote), enforceable rights and a sovereign Preamble over the borrowed machine.</p>
+    <p class="exam"><b>Exam line:</b> we took the machine and replaced its driver.</p>
+  </article>
+</div>
+
+<h3 class="cluster">Cluster B · Parliamentary government</h3>
+<div class="passgrid">
+  <article class="pass">
+    <header><b>United Kingdom</b><span class="form adapted">Adapted</span><span class="origin">1950</span></header>
+    <p><b class="k">Took</b>Parliamentary government and cabinet system, rule of law, legislative procedure, single citizenship, prerogative writs, parliamentary privileges, bicameralism.</p>
+    <p><b class="k">Indian form</b>Cabinet in Articles 74 and 75 (States: 163 and 164); rule of law in Article 14; citizenship in Articles 5 to 11; writs in Articles 32 and 226; privileges in Article 105.</p>
+    <p><b class="k">India changed or refused</b><span class="form refused">Refused</span> parliamentary sovereignty and monarchy. The Constitution is supreme, courts may void laws (Article 13), and the head of State is elected.</p>
+    <p class="exam"><b>Exam line:</b> British form of government, American supremacy of the text.</p>
+  </article>
+</div>
+
+<h3 class="cluster ox">Cluster C · Rights and courts</h3>
+<div class="passgrid">
+  <article class="pass">
+    <header><b>United States of America</b><span class="form adapted">Adapted</span><span class="origin">1950</span></header>
+    <p><b class="k">Took</b>Fundamental rights, independent judiciary, judicial review (power of courts to strike down laws breaching the Constitution), impeachment of the President, removal of higher judges, office of Vice President.</p>
+    <p><b class="k">Indian form</b>Part III, Articles 12 to 35; review in Articles 13, 32 and 226; impeachment in Article 61; removal in Article 124(4); Vice President in Articles 63 to 66.</p>
+    <p><b class="k">India changed or refused</b>Rights carry stated reasonable restrictions. <span class="form refused">Refused</span> the presidential executive and due process of law. See the Flow below.</p>
+    <p class="exam"><b>Exam line:</b> American rights, Indian restrictions written into the same Articles.</p>
+  </article>
+  <article class="pass">
+    <header><b>Japan</b><span class="form transformed">Transformed</span><span class="origin">1950</span></header>
+    <p><b class="k">Took</b>One phrase from Article 31 of the Japanese Constitution: procedure established by law (courts test only whether the legal procedure was followed).</p>
+    <p><b class="k">Indian form</b>Article 21: no deprivation of life or personal liberty except according to that procedure.</p>
+    <p><b class="k">India changed or refused</b>The narrower phrase was chosen over American due process in December 1948. Maneka Gandhi (1978) then required the procedure itself to be fair, just and reasonable.</p>
+    <p class="exam"><b>Exam line:</b> the phrase is Japanese, its present meaning is Indian case law.</p>
+  </article>
+</div>
+
+<h3 class="cluster gr">Cluster D · Federal and socio economic balancing</h3>
+<div class="passgrid">
+  <article class="pass">
+    <header><b>Ireland (1937)</b><span class="form adapted">Adapted</span><span class="origin">1950</span></header>
+    <p><b class="k">Took</b>Directive Principles of State Policy, nomination of members to the upper house, method of electing the President.</p>
+    <p><b class="k">Indian form</b>Part IV, Articles 36 to 51; twelve nominated Rajya Sabha members, Article 80(3); presidential election, Articles 54 and 55.</p>
+    <p><b class="k">India changed or refused</b>Article 37 keeps directives non justiciable (not enforceable by courts) yet fundamental in governance. Some later graduated into rights, education into Article 21A in 2002.</p>
+    <p class="exam"><b>Exam line:</b> Ireland supplied the conscience of the text, Part IV.</p>
+  </article>
+  <article class="pass">
+    <header><b>Canada (1867)</b><span class="form transformed">Transformed</span><span class="origin">1950</span></header>
+    <p><b class="k">Took</b>Federation with a strong Centre, residuary powers (subjects not listed anywhere) vested in the Centre, Governors appointed by the Centre, advisory jurisdiction of the Supreme Court.</p>
+    <p><b class="k">Indian form</b>Residuary power in Article 248 with Entry 97, Union List; Governors under Article 155; advisory opinion under Article 143.</p>
+    <p><b class="k">India changed or refused</b>Hardened further after Partition: an indestructible Union of destructible States (Articles 1 to 3), one Constitution, one citizenship.</p>
+    <p class="exam"><b>Exam line:</b> Canadian Centre, Indian Union. The word federation was itself refused.</p>
+  </article>
+  <article class="pass">
+    <header><b>Australia (1900)</b><span class="form adopted">Adopted</span><span class="form adapted">Adapted</span><span class="origin">1950</span></header>
+    <p><b class="k">Took</b>The Concurrent List, freedom of trade, commerce and intercourse, joint sitting to end deadlocks between the Houses.</p>
+    <p><b class="k">Indian form</b>List III of the Seventh Schedule; Part XIII, Articles 301 to 307; joint sitting in Article 108.</p>
+    <p><b class="k">India changed or refused</b>On concurrent subjects the Union law prevails in conflict (Article 254). Trade freedom carries public interest restrictions. No joint sitting for Money Bills or amendments.</p>
+    <p class="exam"><b>Exam line:</b> three borrowings, three different forms in a single Passport.</p>
+  </article>
+</div>
+
+<h3 class="cluster gd">Cluster E · Crisis, duties and procedure</h3>
+<div class="passgrid">
+  <article class="pass">
+    <header><b>Weimar Germany (1919)</b><span class="form transformed">Transformed</span><span class="origin">1950</span></header>
+    <p><b class="k">Took</b>Suspension of fundamental rights during an emergency.</p>
+    <p><b class="k">Indian form</b>Article 359, with Article 358 for the Article 19 freedoms.</p>
+    <p><b class="k">India changed or refused</b>After the 1975 Emergency, the 44th Amendment (1978) placed Articles 20 and 21 beyond suspension forever. The borrowing survives with an Indian lock on it.</p>
+    <p class="exam"><b>Exam line:</b> borrowed in fear in 1949, locked by experience in 1978.</p>
+  </article>
+  <article class="pass">
+    <header><b>USSR</b><span class="form adapted">Adapted</span><span class="origin">1950</span><span class="origin amd">1976</span></header>
+    <p><b class="k">Took</b>The ideal of justice, social, economic and political, for the Preamble. Separately, and later, Fundamental Duties.</p>
+    <p><b class="k">Indian form</b>Preamble JUSTICE <span class="origin">1950</span> Part IVA, Article 51A <span class="origin amd">1976</span> by the 42nd Amendment, Swaran Singh Committee.</p>
+    <p><b class="k">India changed or refused</b>The Assembly wrote no duties chapter in 1949. Ten duties arrived a generation later, an eleventh in 2002.</p>
+    <p class="exam"><b>Trap killed:</b> duties drawn as a 1950 Assembly decision are wrong by 26 years.</p>
+  </article>
+  <article class="pass">
+    <header><b>France</b><span class="form adapted">Adapted</span><span class="origin">1950</span></header>
+    <p><b class="k">Took</b>The Republic, and the ideals of liberty, equality and fraternity.</p>
+    <p><b class="k">Indian form</b>Preamble, with fraternity guarding the dignity of the individual and the unity and integrity of the Nation (integrity added in 1976).</p>
+    <p><b class="k">India changed or refused</b>Ideals were also made law: liberty and equality live enforceably in Articles 14 to 19, not only in the Preamble.</p>
+    <p class="exam"><b>Exam line:</b> French words in the Preamble, Indian remedies in Part III.</p>
+  </article>
+  <article class="pass">
+    <header><b>South Africa</b><span class="form transformed">Transformed</span><span class="origin">1950</span></header>
+    <p><b class="k">Took</b>The amendment procedure, and election of upper house members by proportional representation (seats shared in proportion to votes won).</p>
+    <p><b class="k">Indian form</b>Article 368; Rajya Sabha election in Article 80(4).</p>
+    <p><b class="k">India changed or refused</b>Kesavananda Bharati (1973) read a basic structure limit into the borrowed amending power. The source procedure carries no such limit.</p>
+    <p class="exam"><b>Exam line:</b> South African procedure, Indian basic structure brake.</p>
+  </article>
+</div>
+
+<h2>Layer 3 · The transformation Flow (one clause, whole thesis)</h2>
+<figure class="proto">
+  <h4>How American due process became Indian Article 21</h4>
+  <p class="sub">The single best answer to the copied charge: a borrowing debated, refused in its American form, replaced from Japan, and transformed by Indian courts.</p>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 590" style="display:block;width:100%;height:auto" role="img" aria-label="Flow: American due process, Frankfurter warning to Rau in 1947, Karimuddin amendment negatived 13 December 1948, Japanese phrase in Article 21, Maneka Gandhi 1978 reads in fairness.">
+    <defs><marker id="arB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs>
+    <rect x="90" y="16" width="800" height="88" rx="9" fill="#eceef1" stroke="#33475b" stroke-width="1.4"/>
+    <text x="112" y="46" font-family="Verdana,sans-serif" font-size="14" font-weight="700" fill="#33475b">1 · UNITED STATES: DUE PROCESS OF LAW</text>
+    <text x="112" y="70" font-family="Verdana,sans-serif" font-size="13" fill="#23211e">Courts may test whether a law itself is fair, not only whether procedure was followed.</text>
+    <text x="112" y="92" font-family="Verdana,sans-serif" font-size="12" fill="#6f675c">Fifth and Fourteenth Amendments. The strongest judicial weapon on offer in 1947.</text>
+    <line x1="490" y1="104" x2="490" y2="128" stroke="#6f675c" stroke-width="1.6" marker-end="url(#arB)"/>
+    <rect x="90" y="132" width="800" height="88" rx="9" fill="#f2eddd" stroke="#8b7434" stroke-width="1.4"/>
+    <text x="112" y="162" font-family="Verdana,sans-serif" font-size="14" font-weight="700" fill="#8b7434">2 · 1947: THE WARNING</text>
+    <text x="112" y="186" font-family="Verdana,sans-serif" font-size="13" fill="#23211e">Constitutional Adviser B. N. Rau tours for comparative study. Justice Felix Frankfurter warns him</text>
+    <text x="112" y="208" font-family="Verdana,sans-serif" font-size="13" fill="#23211e">that due process had let American courts strike down social and economic legislation.</text>
+    <line x1="490" y1="220" x2="490" y2="244" stroke="#6f675c" stroke-width="1.6" marker-end="url(#arB)"/>
+    <rect x="90" y="248" width="800" height="88" rx="9" fill="#f1e5e5" stroke="#74383c" stroke-width="1.6"/>
+    <text x="112" y="278" font-family="Verdana,sans-serif" font-size="14" font-weight="700" fill="#74383c">3 · 6 TO 13 DECEMBER 1948: REFUSED ON THE FLOOR (CAD VOL. VII)</text>
+    <text x="112" y="302" font-family="Verdana,sans-serif" font-size="13" fill="#23211e">Kazi Syed Karimuddin moves to insert due process. Every form of the substitution is negatived</text>
+    <text x="112" y="324" font-family="Verdana,sans-serif" font-size="13" fill="#23211e">on 13 December 1948. A Congress majority defeats its own civil libertarians.</text>
+    <line x1="490" y1="336" x2="490" y2="360" stroke="#6f675c" stroke-width="1.6" marker-end="url(#arB)"/>
+    <rect x="90" y="364" width="800" height="88" rx="9" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.4"/>
+    <text x="112" y="394" font-family="Verdana,sans-serif" font-size="14" font-weight="700" fill="#3e5a4c">4 · ARTICLE 21: THE JAPANESE PHRASE TAKES ITS PLACE</text>
+    <text x="112" y="418" font-family="Verdana,sans-serif" font-size="13" fill="#23211e">No deprivation of life or personal liberty except according to procedure established by law.</text>
+    <text x="112" y="440" font-family="Verdana,sans-serif" font-size="12" fill="#6f675c">Narrower by design: legislatures keep room for land reform and social law.</text>
+    <line x1="490" y1="452" x2="490" y2="476" stroke="#6f675c" stroke-width="1.6" marker-end="url(#arB)"/>
+    <rect x="90" y="480" width="800" height="92" rx="9" fill="#fdfcf8" stroke="#23211e" stroke-width="1.6"/>
+    <text x="112" y="510" font-family="Verdana,sans-serif" font-size="14" font-weight="700" fill="#23211e">5 · 1978: MANEKA GANDHI TRANSFORMS IT AGAIN</text>
+    <text x="112" y="534" font-family="Verdana,sans-serif" font-size="13" fill="#23211e">The Supreme Court holds the procedure must itself be fair, just and reasonable.</text>
+    <text x="112" y="556" font-family="Verdana,sans-serif" font-size="12" fill="#6f675c">The refused American substance returns, thirty years on, by Indian interpretation.</text>
+  </svg>
+  <div class="shows"><b>What this shows</b>Copied is the wrong verb. The Assembly compared two foreign texts, rejected one on a recorded vote, borrowed five words from the other, and left the meaning to be settled by Indian courts.</div>
+  <figcaption><span class="fignum">Fig B2</span><b>The due process transformation</b>.<span class="src">CAD Vol. VII · Austin · Pandey on Article 21</span></figcaption>
+</figure>
+
+<h2>Layer 4 · Charge Four, judged</h2>
+<figure class="proto">
+  <h4>The copied charge as a Ledger</h4>
+  <div class="ledger">
+    <div class="col debit"><b class="t" style="color:var(--oxblood)">What supports the charge</b>Eleven sources. Whole structures travelled: lists, writs, cabinets, emergencies. Ambedkar himself said nobody claimed a patent on the ideas of a constitution.</div>
+    <div class="col credit"><b class="t" style="color:var(--green)">What answers it</b>Every Passport above carries an Indian change, a refusal, or a later Indian lock. Adult suffrage, justiciable rights and one electoral roll have no single foreign source at all.</div>
+  </div>
+  <span class="stamp">HALF TRUE</span>
+  <p style="font-size:14px"><b>Verdict sentence:</b> borrowed in machinery, original in principle. The Assembly imported working parts the way an engineer imports bearings, then refused the foreign doctrines attached to them.</p>
+  <figcaption><span class="fignum">Fig B3</span><b>Verdict Ledger for Charge Four</b>. Pairs with the five other charge Ledgers and stamps in file 03b.</figcaption>
+</figure>
+
+<footer>
+  <b>Measurement note.</b> Thirteen probes (CH02-184 to CH02-196, register v2) now test this set: one per source, the Frankfurter chain, and the 1976 honesty tag. A Passport missing its Article home, form tag or refused line scores Thin by design. Placement is single home at s3b-4, with the Master Matrix echoed as a revision card at s3c-2.
+  <div class="probes">
+    <span>Closes CH02-141</span><span>CH02-103 Frankfurter</span><span>CH02-184 to 196 (new)</span><span>Supports s3b-4</span><span>Card echo s3c-2</span>
+  </div>
+  <p>Sources on every panel: Constituent Assembly Debates; Basu; Pandey; Laxmikanth; Austin. Prototype by the Second Auditor at polity/work/02/33-borrowed-features-prototype.html. No production file was edited.</p>
+</footer>
+
+</div>
+</body>
+</html>
