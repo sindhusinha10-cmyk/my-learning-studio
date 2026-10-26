@@ -4,7 +4,12 @@ Finds prose that is hard to understand even when every fact in it is true. Seven
 flags, each one a mechanical symptom of writing that was composed to sound
 considered rather than to be read:
 
-  LONG      more than 30 words a sentence, on average
+  LONG      a prose block averaging more than 38 words a sentence. Version 3 of
+            26 October 2026: version 2 used 30, which by then flagged paragraphs
+            sitting inside the style band, and it applied to table cells, which
+            carry no sentence stop and are measured by CELLPROSE instead.
+  WALL      a prose block over 140 words, whatever its sentences measure: the
+            paragraph a tired reader skips. New in version 3.
   ABSTRACT  three or more abstract nouns (logic, grammar, architecture, terms of ...)
   METAPHOR  a figure in a heading or a clause that explains nothing
   HEDGE     "and one that", "which is", "in the sense that" stacked twice or more
@@ -21,7 +26,14 @@ what is now counted. CLARITY_LEGACY=1 restores the length rule, so the two count
 can be compared and no score moves without the reason being visible.
 
 The score is a count of flags, weighted, and the output is a CSV ranked by it.
-Usage: python3 polity/audit/prototypes/clarity_scan.py <tree root>
+Version 3 of 26 October 2026 is the default. CLARITY_VERSION=2 or =1 reproduces the
+older rules, so every published count can be compared with the rule it was taken under:
+
+  v1  LONG above 30 words a sentence on any block, a cell counts as prose at 25 words
+  v2  LONG above 30 on any block, a cell counts as prose when it holds a clause chain
+  v3  LONG above 38 on prose only, WALL above 140, cells measured by CELLPROSE alone
+
+Usage: python3 polity/audit/prototypes/clarity_scan.py <tree root> [files...]
 """
 import csv
 import os
@@ -33,6 +45,10 @@ CHAPTER1 = ["polity/01a-trading-company.html", "polity/01b-company-rule.html",
 # Extra arguments are file paths relative to the root, so the scan can be pointed at any
 # chapter: python3 clarity_scan.py . polity/02-making-of-constitution.html polity/03a-the-assembly.html
 FILES = sys.argv[2:] or CHAPTER1
+
+VERSION = int(os.environ.get("CLARITY_VERSION", "3"))
+if os.environ.get("CLARITY_LEGACY"):
+    VERSION = 1
 
 ABSTRACT = r"\b(logic|grammar|architecture|machinery|vocabulary|register|paradox|tension|" \
            r"structural|structure of|the terms of|the language of|the question of|" \
@@ -49,11 +65,16 @@ def text_of(html):
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html)).strip()
 
 
-def flags_for(t):
+def flags_for(t, tag="p"):
     words = len(t.split())
     sents = max(1, len(re.findall(r"[.!?]", t)))
     f = []
-    if words / sents > 30:
+    if VERSION >= 3:
+        if tag != "td" and words / sents > 38:
+            f.append("LONG")
+        if tag != "td" and words > 140:
+            f.append("WALL")
+    elif words / sents > 30:
         f.append("LONG")
     if len(re.findall(ABSTRACT, t, re.I)) >= 3:
         f.append("ABSTRACT")
@@ -70,7 +91,7 @@ def flags_for(t):
 
 def cell_is_prose(t, words):
     """A cell is prose when it holds a chain of clauses, not when it is long."""
-    if os.environ.get("CLARITY_LEGACY"):
+    if VERSION == 1:
         return words >= 25
     if t.count(";") >= 2:
         return True
@@ -80,8 +101,8 @@ def cell_is_prose(t, words):
     return words > 90
 
 
-WEIGHT = {"LONG": 2, "ABSTRACT": 2, "METAPHOR": 1, "HEDGE": 2, "NOBODY": 2, "DEBRIS": 1,
-          "CELLPROSE": 2, "SENT45": 2}
+WEIGHT = {"LONG": 2, "WALL": 2, "ABSTRACT": 2, "METAPHOR": 1, "HEDGE": 2, "NOBODY": 2,
+          "DEBRIS": 1, "CELLPROSE": 2, "SENT45": 2}
 
 
 def main():
@@ -102,7 +123,7 @@ def main():
             tag, t = m.group(1), text_of(m.group(2))
             if len(t.split()) < (3 if tag in ("h2", "h3", "h4") else 12):
                 continue
-            f_, words, avg = flags_for(t)
+            f_, words, avg = flags_for(t, tag)
             if tag == "td" and cell_is_prose(t, words):
                 f_.append("CELLPROSE")
             if tag != "td" and tag != "figcaption":
