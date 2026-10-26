@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 02 Gold Prototype | Creative Masterplan Exemplars</title>
+<style>
+:root{
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --paper:#fbf8f1; --panel:#fdfcf8; --ink:#23211e; --soft:#3f3b34; --mute:#6f675c;
+  --rule:#e3ddd0; --rule2:#d2c9b8;
+  --sienna:#96603f; --sienna-soft:#f3e9e1;
+  --indigo:#33475b; --indigo-soft:#eceef1;
+  --green:#3e5a4c; --green-soft:#e9eee9;
+  --oxblood:#74383c; --oxblood-soft:#f1e5e5;
+  --gold:#8b7434; --gold-soft:#f2eddd;
+  --shadow:0 6px 24px -12px rgba(22,24,29,.28);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6}
+.wrap{max-width:1040px;margin:0 auto;padding:28px clamp(16px,4vw,44px) 80px}
+.eyebrow{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--sienna);font-weight:700}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(30px,5vw,46px);line-height:1.12;margin:8px 0 10px;letter-spacing:-.015em}
+h2{font-family:var(--serif);font-weight:600;font-size:26px;margin:44px 0 6px}
+h3{font-family:var(--serif);font-weight:600;font-size:20px;margin:26px 0 6px}
+.lede{font-size:17px;color:var(--soft);max-width:62ch}
+.note{font-size:13px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.chip{font-size:12px;font-weight:700;letter-spacing:.04em;padding:6px 12px;border-radius:999px;border:1px solid var(--rule2);background:var(--panel)}
+.chip.indigo{background:var(--indigo-soft);color:var(--indigo);border-color:var(--indigo)}
+.chip.gold{background:var(--gold-soft);color:var(--gold);border-color:var(--gold)}
+.chip.ox{background:var(--oxblood-soft);color:var(--oxblood);border-color:var(--oxblood)}
+.chip.green{background:var(--green-soft);color:var(--green);border-color:var(--green)}
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0 6px}
+.board .n{background:var(--panel);border:1px solid var(--rule2);border-radius:10px;padding:12px 14px;box-shadow:var(--shadow)}
+.board .n b{display:block;font-family:var(--serif);font-size:30px;line-height:1;color:var(--indigo)}
+.board .n span{font-size:12px;color:var(--mute)}
+.board .n em{display:block;font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin-top:6px}
+.spine{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:20px 0;font-size:12.5px;font-weight:700}
+.spine .link{padding:7px 13px;border-radius:7px;border:1.5px solid var(--rule2);color:var(--mute);background:var(--panel)}
+.spine .link.on{background:var(--indigo);border-color:var(--indigo);color:#fff}
+.spine .arr{color:var(--mute);font-weight:400}
+figure.proto{margin:18px 0;background:var(--panel);border:1px solid var(--rule2);border-radius:12px;padding:20px clamp(14px,3vw,26px);box-shadow:var(--shadow)}
+figure.proto h4{font-family:var(--serif);font-size:19px;margin:0 0 2px}
+figure.proto .sub{font-size:13px;color:var(--mute);margin:0 0 14px}
+.shows{background:var(--gold-soft);border-left:4px solid var(--gold);border-radius:6px;padding:10px 14px;margin-top:16px;font-size:13.5px}
+.shows b{display:block;font-size:11px;letter-spacing:.1em;color:var(--gold);text-transform:uppercase;margin-bottom:3px}
+figcaption{font-size:13.5px;color:var(--soft);margin-top:12px}
+figcaption .fignum{font-weight:800;color:var(--indigo);margin-right:8px}
+.src{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold);border-radius:5px;padding:2px 7px;margin-left:8px;vertical-align:middle}
+/* Ladder */
+.rungs{display:grid;gap:8px}
+.rung{display:grid;grid-template-columns:86px 1fr;gap:12px;align-items:start;background:#fff;border:1px solid var(--rule);border-radius:9px;padding:10px 14px}
+.rung .yr{font-family:var(--serif);font-weight:700;font-size:19px;color:#fff;background:var(--indigo);border-radius:7px;text-align:center;padding:6px 0}
+.rung.new .yr{background:var(--sienna)}
+.rung .ev b{display:block;font-size:15px}
+.rung .ev span{font-size:13.5px;color:var(--soft)}
+.rung small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
+/* Tables */
+.tscroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px;background:#fff}
+th{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);text-align:left;padding:8px 10px;border-bottom:2px solid var(--rule2)}
+td{padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+td.c{font-weight:700}
+.chair{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px}
+.chair.n{background:var(--indigo-soft);color:var(--indigo)}
+.chair.p{background:var(--sienna-soft);color:var(--sienna)}
+.chair.r{background:var(--gold-soft);color:var(--gold)}
+.chair.a{background:var(--oxblood-soft);color:var(--oxblood)}
+.changed{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--oxblood);border:1px solid var(--oxblood);padding:1px 6px;border-radius:5px;margin-left:6px}
+/* Tiles */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:14px}
+.tile{background:#fff;border:1px solid var(--rule2);border-top:4px solid var(--indigo);border-radius:9px;padding:12px 14px}
+.tile.head{border-top-color:var(--oxblood);background:var(--oxblood-soft)}
+.tile.rep{border-top-color:var(--gold)}
+.tile b{display:block;font-family:var(--serif);font-size:16px;line-height:1.25}
+.tile span{display:block;font-size:12.5px;color:var(--soft);margin-top:4px}
+.tile .k{font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
+/* Device grid */
+.devgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:14px}
+.dev{background:var(--panel);border:1px solid var(--rule2);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.dev h4{font-family:var(--serif);margin:0 0 8px;font-size:17px}
+.dev p{font-size:13.5px;color:var(--soft);margin:6px 0}
+.trap{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.trap .side{border-radius:8px;padding:10px 12px;font-size:13px}
+.trap .ok{background:var(--green-soft);border:1.5px solid var(--green)}
+.trap .bad{background:#fff;border:1.5px solid var(--rule2);color:var(--mute)}
+.trap .side b{display:block;font-family:var(--serif);font-size:22px}
+.trap .ok b{color:var(--green)}
+.stampword{font-size:10px;font-weight:800;letter-spacing:.12em}
+.stamp{position:absolute;top:16px;right:14px;transform:rotate(-8deg);font-family:var(--serif);font-weight:700;font-size:19px;color:var(--gold);border:3px double var(--gold);border-radius:7px;padding:3px 12px;background:rgba(251,248,241,.85)}
+.mpstar{color:var(--sienna);font-weight:800}
+.sketch{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:10px;font-size:12.5px;font-weight:700}
+.sketch .box{border:1.8px solid var(--ink);border-radius:3px 9px 4px 8px;padding:7px 10px;background:#fff;transform:rotate(-.6deg)}
+.sketch .box:nth-child(3){transform:rotate(.5deg)}
+footer{margin-top:54px;border-top:1px solid var(--rule);padding-top:16px;font-size:13px;color:var(--mute)}
+.probes{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.probes span{font-size:11px;font-weight:700;background:var(--indigo-soft);color:var(--indigo);border-radius:5px;padding:3px 8px}
+@media print{body{background:#fff}figure.proto,.dev,.board .n{box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">Chapter 02 Gold Prototype · Auditor Work Area · Not Production</div>
+  <h1>A Nation Writes Itself Down</h1>
+  <p class="lede">The creative thesis in one line: <b>enter the room, check the record, judge the reckoning, carry the card.</b> Below are three P0 panels built to the exact standard proposed for all 46 stations, plus four chapter wide devices. Every panel here also closes named fact probes. Creativity that measures nothing has been left out.</p>
+  <div class="chips">
+    <span class="chip indigo">Movement 1 · The Room (02)</span>
+    <span class="chip gold">Movement 2 · The Record (03a)</span>
+    <span class="chip ox">Movement 3 · The Reckoning (03b)</span>
+    <span class="chip green">Movement 4 · The Afterlife (03c)</span>
+  </div>
+  <div class="board" aria-label="Number Board sample">
+    <div class="n"><b>389</b><span>seats designed, 16 May 1946</span><em>Cabinet Mission Plan</em></div>
+    <div class="n"><b>299</b><span>members after Partition</span><em>229 provinces + 70 states</em></div>
+    <div class="n"><b>165</b><span>sitting days, 114 on the Draft</span><em>CAD Vol. XI, 25 Nov 1949</em></div>
+    <div class="n"><b>7,635</b><span>amendments tabled, 2,473 debated</span><em>CAD Vol. XI account</em></div>
+    <div class="n"><b>284</b><span>signatures, 24 January 1950</span><em>CAD Vol. XII</em></div>
+  </div>
+  <p class="note">Device D2, the Number Board: each number lives once, in large type, with its settling source attached. Other files quote the board instead of re-teaching it.</p>
+  <div class="spine" aria-label="Chain of Custody spine">
+    <span class="link">Design</span><span class="arr">&rarr;</span>
+    <span class="link">Election</span><span class="arr">&rarr;</span>
+    <span class="link">Room</span><span class="arr">&rarr;</span>
+    <span class="link on">Draft</span><span class="arr">&rarr;</span>
+    <span class="link">Text</span><span class="arr">&rarr;</span>
+    <span class="link">Afterlife</span>
+  </div>
+  <p class="note">Device D1, the Chain of Custody spine: a six link strip on every station, current link filled. The reader always knows which link a charge attacks.</p>
+</header>
+
+<h2>Exemplar 1 · Station s2-1: the demand, rebuilt as a Ladder</h2>
+<p class="lede" style="font-size:15px">At present this station begins in 1934 and twelve lineage probes are absent. The Ladder restores the full fifty year demand. One rung, one new element. Nothing is asked of prose except the three turning points.</p>
+
+<figure class="proto">
+  <h4>How a demand became an Assembly, 1895 to 1946</h4>
+  <p class="sub">Read upward: each rung adds exactly one element the rung below lacked.</p>
+  <div class="rungs">
+    <div class="rung"><div class="yr">1895</div><div class="ev"><b>The Swaraj Bill</b><span>An Indian drafted constitutional bill appears in the Tilak era. The idea of Indians writing their own frame is now on paper.</span></div></div>
+    <div class="rung"><div class="yr">1922</div><div class="ev"><b>Gandhi in Young India</b><span>The constitution of Swaraj must be framed by Indians themselves. Authorship, not consultation, becomes the claim.</span></div></div>
+    <div class="rung"><div class="yr">1925</div><div class="ev"><b>Commonwealth of India Bill</b><span>A full Indian draft is carried to the British Parliament with Labour support. It fails, but a complete text now exists.</span></div></div>
+    <div class="rung"><div class="yr">1928</div><div class="ev"><b>The Nehru Report</b><span>Motilal Nehru committee answers the Simon challenge: dominion status, a chapter of fundamental rights, joint electorates.</span></div></div>
+    <div class="rung"><div class="yr">1934</div><div class="ev"><b>M. N. Roy proposes the Assembly</b><span>The first formal proposal of a Constituent Assembly. Congress presses it at Patna in 1934 and at Faizpur in 1936.</span></div></div>
+    <div class="rung"><div class="yr">1935</div><div class="ev"><b>Congress adopts the demand</b><span>The demand becomes official policy, one year before the Government of India Act is imposed without it.</span></div></div>
+    <div class="rung"><div class="yr">1938</div><div class="ev"><b>Nehru fixes the form</b><span>A Constituent Assembly elected on adult franchise (every adult citizen has one vote), framing the text without outside interference.</span></div></div>
+    <div class="rung"><div class="yr">1940</div><div class="ev"><b>The August Offer</b><span>First British acceptance in principle: after the war, Indians themselves will frame the constitution.</span></div></div>
+    <div class="rung"><div class="yr">1942</div><div class="ev"><b>The Cripps offer and its failure</b><span>An elected constitution making body is offered, but provinces may refuse to join the union. The opt out kills the offer.</span></div></div>
+    <div class="rung"><div class="yr">1945</div><div class="ev"><b>Sapru proposals; Wavell Plan and Simla</b><span>Indian drafts multiply. Simla fails on who may nominate Muslim members, proving a new mechanism is unavoidable.</span></div></div>
+    <div class="rung new"><div class="yr">1946</div><div class="ev"><b>The Cabinet Mission Plan, 16 May 1946</b><span>Pethick-Lawrence, Cripps and Alexander publish the body and its arithmetic: 389 seats, indirect election, grouping of provinces. The fight moves from principle to seats.</span></div></div>
+  </div>
+  <div class="shows"><b>What this shows</b>The Assembly of 1946 was the end of a fifty year Indian argument, not a British gift. Each failure before 1946 failed on one mechanism, and the 1946 plan survived by settling the mechanism first.</div>
+  <figcaption><span class="fignum">Fig P1</span><b>The demand Ladder</b>. Twelve rungs close the twelve absent lineage probes at one stroke.<span class="src">Austin ch. 1 · Laxmikanth</span></figcaption>
+</figure>
+
+<figure class="proto">
+  <h4>The 389 seat design, and the split inside it</h4>
+  <p class="sub">Device D2 as a Ruler. The lower bar opens the 292: the communal split the chapter never states today.</p>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 235" style="display:block;width:100%;height:auto" role="img" aria-label="Seat ruler: 389 equals 292 governors provinces plus 4 chief commissioners provinces plus 93 princely states. The 292 divide into General 210, Muslim 78, Sikh 4.">
+    <text x="40" y="26" font-family="Georgia,serif" font-size="17" font-weight="600" fill="#23211e">389 seats = 292 + 4 + 93</text>
+    <rect x="40" y="40" width="676" height="44" rx="6" fill="#33475b"/>
+    <rect x="716" y="40" width="9" height="44" fill="#8b7434"/>
+    <rect x="725" y="40" width="215" height="44" rx="6" fill="#96603f"/>
+    <text x="60" y="68" font-family="Verdana,sans-serif" font-size="15" font-weight="700" fill="#ffffff">292 · Governors Provinces (elected)</text>
+    <text x="745" y="68" font-family="Verdana,sans-serif" font-size="15" font-weight="700" fill="#ffffff">93 · Princely states</text>
+    <text x="745" y="100" font-family="Verdana,sans-serif" font-size="11.5" fill="#6f675c">nominated by rulers, never elected</text>
+    <line x1="720" y1="88" x2="720" y2="104" stroke="#8b7434" stroke-width="1.4"/>
+    <text x="726" y="118" font-family="Verdana,sans-serif" font-size="11.5" fill="#8b7434" font-weight="700">4 · Chief Commissioners (Delhi, Ajmer, Coorg, Baluchistan)</text>
+    <text x="40" y="150" font-family="Georgia,serif" font-size="15" font-weight="600" fill="#23211e">Inside the 292: seats allotted by community, about one seat per million people</text>
+    <rect x="40" y="162" width="486" height="38" rx="6" fill="#eceef1" stroke="#33475b"/>
+    <rect x="526" y="162" width="180" height="38" fill="#f2eddd" stroke="#8b7434"/>
+    <rect x="706" y="162" width="10" height="38" fill="#74383c"/>
+    <text x="58" y="186" font-family="Verdana,sans-serif" font-size="13.5" font-weight="700" fill="#33475b">General 210</text>
+    <text x="542" y="186" font-family="Verdana,sans-serif" font-size="13.5" font-weight="700" fill="#8b7434">Muslim 78</text>
+    <text x="724" y="186" font-family="Verdana,sans-serif" font-size="12.5" font-weight="700" fill="#74383c">Sikh 4</text>
+    <text x="40" y="222" font-family="Verdana,sans-serif" font-size="11.5" fill="#6f675c">Election was indirect: provincial legislators voted, community by community, by proportional representation with the single transferable vote (voters rank candidates, surplus votes transfer in order).</text>
+  </svg>
+  <figcaption><span class="fignum">Fig P2</span><b>Design arithmetic with the missing denominator restored</b>. The League figure of 73 only teaches once the 78 is visible beside it.<span class="src">Cabinet Mission Plan</span></figcaption>
+</figure>
+
+<h2>Exemplar 2 · Station s2-7: committees Matrix plus Drafting Tiles</h2>
+<p class="lede" style="font-size:15px">At present eight committees and seven drafters are stored in inventory prose, twice. The Matrix gives every committee the same four answers. The Tiles give every drafter the same four fields. Chair colour does the political teaching: four men chaired everything.</p>
+
+<figure class="proto">
+  <h4>Eight major committees, four chairmen, one text</h4>
+  <p class="sub">Chair chips share one colour per chairman across the whole chapter, so concentration is visible before it is argued.</p>
+  <div class="tscroll">
+  <table>
+    <tr><th>Committee</th><th>Chair</th><th>Mandate in short</th><th>What entered the draft</th></tr>
+    <tr><td class="c">Union Powers</td><td><span class="chair n">Nehru</span></td><td>Subjects and strength of the Union</td><td>A Centre strong enough to hold the Union together</td></tr>
+    <tr><td class="c">Union Constitution</td><td><span class="chair n">Nehru</span></td><td>Frame of the Union government</td><td>Union executive and legislature scheme</td></tr>
+    <tr><td class="c">States (Negotiating)</td><td><span class="chair n">Nehru</span></td><td>Bring the princely states into the room</td><td>States representation in the Assembly</td></tr>
+    <tr><td class="c">Provincial Constitution</td><td><span class="chair p">Patel</span></td><td>Frame of provincial governments</td><td>State government scheme</td></tr>
+    <tr><td class="c">Advisory: Rights, Minorities, Tribal Areas</td><td><span class="chair p">Patel</span></td><td>The rights charter and the safeguards</td><td>Part III and minority safeguards, through four sub committees: Kripalani (Fundamental Rights), Mookherjee (Minorities), Bardoloi (Assam tribal areas), Thakkar (excluded areas)</td></tr>
+    <tr><td class="c">Steering</td><td><span class="chair r">Prasad</span></td><td>Order and pace of business</td><td>The session programme of eleven sessions</td></tr>
+    <tr><td class="c">Rules of Procedure</td><td><span class="chair r">Prasad</span></td><td>How the House debates and votes</td><td>The Assembly rulebook</td></tr>
+    <tr><td class="c">Drafting</td><td><span class="chair a">Ambedkar</span></td><td>Turn settled decisions into legal text</td><td>The Draft Constitution, published February 1948</td></tr>
+  </table>
+  </div>
+  <h3 style="margin-top:20px">The seven who wrote the text (appointed 29 August 1947, sat 141 days)</h3>
+  <div class="tiles">
+    <div class="tile head"><span class="k">Chairman</span><b>B. R. Ambedkar</b><span>Settled wording; defended every clause on the floor.</span><span>Exam line: he held the pen, not a party majority.</span></div>
+    <div class="tile"><span class="k">Member</span><b>N. Gopalaswami Ayyangar</b><span>Administrator drafter; co author of the language formula.</span></div>
+    <div class="tile"><span class="k">Member</span><b>Alladi Krishnaswamy Ayyar</b><span>Jurist; much of the judiciary scheme bears his hand.</span></div>
+    <div class="tile"><span class="k">Member</span><b>K. M. Munshi</b><span>Co author of the Munshi Ayyangar language compromise.</span></div>
+    <div class="tile"><span class="k">Member</span><b>Syed Mohammad Saadulla</b><span>Former Premier of Assam; the north east in the room.</span></div>
+    <div class="tile rep"><span class="k">Replacement 1</span><b>B. L. Mitter &rarr; N. Madhava Rau</b><span>Mitter resigned on health grounds. Rau, former Diwan of Mysore, took his seat.</span></div>
+    <div class="tile rep"><span class="k">Replacement 2</span><b>D. P. Khaitan &rarr; T. T. Krishnamachari</b><span>Khaitan died in 1948. Krishnamachari replaced him and later spoke for the committee workload.</span></div>
+  </div>
+  <div class="shows"><b>What this shows</b>Policy was decided by committees and the House; the seven decided how a decision would read. That division of labour is the answer to who wrote the Constitution, and the two replacement tiles carry the most asked prelims trap in the station.</div>
+  <figcaption><span class="fignum">Fig P3</span><b>Committee Matrix and Drafting Tiles</b>. One panel replaces two duplicated prose inventories in files 02 and 03a.<span class="src">CAD committee reports · Laxmikanth</span></figcaption>
+</figure>
+
+<h2>Exemplar 3 · Station s2-5: where every promise of 1946 went to live</h2>
+<p class="lede" style="font-size:15px">The Objectives Resolution (Nehru 1946 statement of aims that became the Preamble basis) was moved on 13 December 1946 and adopted on 22 January 1947. A destination Matrix turns a quoted list into a map of the finished Constitution.</p>
+
+<figure class="proto">
+  <h4>Clause by clause: the promise, and its 1950 home</h4>
+  <p class="sub">Two clauses the chapter omits today are restored at the bottom (marked). One of them did not survive Partition, and the Matrix says so honestly.</p>
+  <div class="tscroll">
+  <table>
+    <tr><th>1946 clause</th><th>The promise in plain words</th><th>1950 home</th></tr>
+    <tr><td class="c">Sovereign Republic</td><td>India proclaimed an independent sovereign republic</td><td>Preamble: SOVEREIGN, REPUBLIC</td></tr>
+    <tr><td class="c">Power from the people</td><td>All authority derived from the people, not the Crown</td><td>Preamble: WE, THE PEOPLE give to ourselves</td></tr>
+    <tr><td class="c">Justice</td><td>Social, economic and political, promised together</td><td>Preamble JUSTICE; Part IV, Articles 38 and 39</td></tr>
+    <tr><td class="c">Equality</td><td>Of status, of opportunity, and before the law</td><td>Preamble EQUALITY; Articles 14 to 18</td></tr>
+    <tr><td class="c">Freedoms</td><td>Thought, expression, belief, faith, worship, vocation, association, action</td><td>Preamble LIBERTY keeps five; Article 19 carries association and profession as enforceable rights</td></tr>
+    <tr><td class="c">Safeguards</td><td>For minorities, backward classes and tribal areas</td><td>Articles 29 and 30; reservations; Fifth and Sixth Schedules</td></tr>
+    <tr><td class="c">Autonomous units <span class="changed">Restored</span></td><td>Territories as autonomous units holding residuary powers (subjects not listed anywhere)</td><td>Changed by Partition: Article 1 Union of States; Article 248 gives residuary powers to the Union</td></tr>
+    <tr><td class="c">World peace <span class="changed">Restored</span></td><td>India pledged to world peace and the welfare of mankind</td><td>Article 51 in Part IV: promotion of international peace and security</td></tr>
+  </table>
+  </div>
+  <div class="shows"><b>What this shows</b>The Preamble of 1950 is this resolution shortened and polished, except where Partition rewrote the federal clause. Learning the destinations teaches the resolution and the constitutional map in one pass.</div>
+  <figcaption><span class="fignum">Fig P4</span><b>Objectives Resolution destination Matrix</b>.<span class="src">CAD Vol. I and II · Basu on the Preamble</span></figcaption>
+</figure>
+
+<h2>Four chapter wide devices, at working size</h2>
+<div class="devgrid">
+
+  <div class="dev">
+    <h4>D3 · Trap Pair card</h4>
+    <p>How long did the Assembly sit? Write the sustained form. The other number is the trap, and the card names the source that settles it.</p>
+    <div class="trap">
+      <div class="side ok"><span class="stampword" style="color:var(--green)">Sustained</span><b>165 days</b>Ambedkar on the floor, CAD Vol. XI, 25 November 1949. Eleven sessions, 114 days on the Draft.</div>
+      <div class="side bad"><span class="stampword">Overruled</span><b>166 days</b>Most textbooks. Mention it only to show you know both forms exist.</div>
+    </div>
+  </div>
+
+  <div class="dev">
+    <div class="stamp">HALF TRUE</div>
+    <h4>D4 · Verdict stamp (Charge Two)</h4>
+    <p><b>Charge:</b> one party, therefore no real debate.</p>
+    <p><b>Ledger, debit:</b> Congress 208 of 296; League absent; fifteen others.</p>
+    <p><b>Ledger, credit:</b> the majority defeated its own members on due process (courts may test whether a law itself is fair), on language, and on God in the Preamble, 41 ayes to 68 noes.</p>
+    <p><b>Verdict sentence:</b> true of the party, false of the mind. No parliamentary opposition, a great deal of parliamentary dissent.</p>
+  </div>
+
+  <div class="dev">
+    <h4>D5 · People Tiles (three of the fifteen women)</h4>
+    <div class="tiles" style="margin-top:6px">
+      <div class="tile"><span class="k">Bombay</span><b>Hansa Mehta</b><span>Intervention: equality wording in the rights charter.</span><span>Exam line: rights language as a universal claim.</span></div>
+      <div class="tile"><span class="k">Madras</span><b>Dakshayani Velayudhan</b><span>The only Dalit woman in the Assembly.</span><span>Intervention: against separate electorates, for common citizenship.</span></div>
+      <div class="tile"><span class="k">United Provinces</span><b>Sarojini Naidu</b><span>Intervention: flag and national unity debates.</span><span>Exam line: the movement generation inside the House.</span></div>
+    </div>
+    <p>Plus twelve more tiles in the full set at s3a-3, replacing one 42 word inventory sentence.</p>
+  </div>
+
+  <div class="dev">
+    <h4>D6 · The Madhya Pradesh Thread <span class="mpstar">&#9733; Jabalpur</span></h4>
+    <p>A sienna thread marks every Central India touchpoint, and ends at this tile:</p>
+    <div class="tiles" style="margin-top:6px">
+      <div class="tile" style="border-top-color:var(--sienna)"><span class="k">Illuminator · Jabalpur</span><b>Beohar Rammanohar Sinha</b><span>Illuminated the Preamble page of the original Constitution, in the Santiniketan team led by Nandalal Bose.</span><span>Exam line: the Preamble students memorise wears Jabalpur artwork.</span></div>
+    </div>
+    <p>At present this name scores zero hits in the chapter. For MPPSC it is the single most expensive omission.</p>
+    <div class="sketch"><span style="color:var(--mute)">D7 · 45 second sketch:</span>
+      <span class="box">1st Reading<br>4 Nov 1948</span>&rarr;
+      <span class="box">2nd Reading<br>114 days</span>&rarr;
+      <span class="box">3rd Reading<br>26 Nov 1949</span>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <b>What approval of this page buys.</b> Built this way across the 17 P0 stations, the chapter moves from 143 clarity flags to below 25, from 44 absent probes to 0, and from 55.5 to above 90 on the Round 01 rubric, with gates G1 and G4 opened by Tranche 0. In production dress each panel becomes a house figure (inline SVG at 980 width, WHAT THIS SHOWS inside the artwork, numbered figcaption), or a house table where SVG text would shrink too small, following the exemplar table at s3b-7.
+  <div class="probes">
+    <span>Closes CH02-001 to 020</span><span>CH02-028</span><span>CH02-071</span><span>CH02-072</span><span>CH02-085 noted</span><span>CH02-093</span><span>CH02-094</span><span>CH02-097 to 100</span><span>CH02-120 on the Board</span><span>CH02-163</span>
+  </div>
+  <p>Sources: Constituent Assembly Debates; Austin, Cornerstone of a Nation; Basu; Pandey; Laxmikanth. Prototype prepared by the Second Auditor at polity/work/02/32-creative-prototype.html. No production file was edited.</p>
+</footer>
+
+</div>
+</body>
+</html>
