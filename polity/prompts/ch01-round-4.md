@@ -113,8 +113,11 @@ instrument; the page is the output.
 
 Frame and grammar: `polity/prompts/ch01-page-system.md`, sections 2 to 5. Page 1240 by
 1754, margin 36, twelve columns of 88 with gutter 10, panel header 26, the eight types and
-no ninth, the text budgets enforced by the builder. Model pages to read as drawings:
-`page-1919.svg` (ten panels, 2,614 words to 848) and `page-revenue-1772.svg`.
+no ninth, the text budgets enforced by the builder. The two prototype pages,
+`page-1919.svg` (ten panels, 2,614 words to 848) and `page-revenue-1772.svg`, are **grammar
+references only**. Read them for the layout and the panel spine. Do not copy their coverage: I
+measured both against their own stations and they drop 13 and 12 numbers respectively. They
+prove the grammar, not the no fact lost rule. See `polity/audit/RULING-01-panels-vs-prose.md`.
 
 One page per station. One glossary and one answer box per page. Two sentence rails maximum.
 
@@ -170,6 +173,14 @@ is not shown.
 
 1. **No fact lost.** Facts out equal facts in, proven by the CSV, not by assertion. Every
    row `placed`.
+1a. **The number gate.** `python3 polity/audit/prototypes/fact_coverage.py <chapter.html>
+   <station-id> <page.svg>` must exit 0. It reports every numeral in the station's prose and
+   tables that is not on the page; it excludes figure references and it over-reports page
+   furniture and list numbering, so read each line rather than the total. A genuine missing
+   number is a cell to add. This is the test that decides, and it is new, and both of my own
+   model pages fail it.
+1b. **The station keeps its parts.** Page, two rails, glossary strip, answer box, BY HAND
+   block. A page without an answer box is a poster, not a station.
 2. **Words.** Report before and after. Target: `p3-s13` 2,717 to 900 or fewer, `p3-s12`
    1,860 to 700 or fewer, `p3-s23` 4,092 to 1,100 or fewer. If the page needs more, say so
    and say which panel overflowed, do not silently keep prose.
