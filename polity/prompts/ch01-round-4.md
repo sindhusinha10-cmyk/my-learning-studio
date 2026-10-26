@@ -200,7 +200,8 @@ is not shown.
    tables that is not on the page; it excludes figure references and it over-reports page
    furniture and list numbering, so read each line rather than the total. A genuine missing
    number is a cell to add. This is the test that decides, and it is new, and both of my own
-   model pages fail it.
+   model pages fail it. Run it against the tree **before** conversion, at `77f700e` or later,
+   never against the converted tree: a stub compared with its own page passes every time.
 1b. **The station keeps its parts.** Page, two rails, glossary strip, answer box, BY HAND
    block. A page without an answer box is a poster, not a station.
 2. **Words.** Report before and after. Target: `p3-s13` 2,717 to 900 or fewer, `p3-s12`
