@@ -88,10 +88,22 @@ class Page:
             self.text(x + w - 12, y + 18, note, 8.8, MUTE, False, 'end')
 
     # ---------------------------------------------------------------- CARD
-    def cards(self, x, y, w, cases, per_row=3, h=250, gap=14, field_lead=13):
-        """cases: [(name, years, [(FIELD, cell), ...]), ...]. Five fields, equal cards."""
+    def cards(self, x, y, w, cases, per_row=3, h=None, gap=14, field_lead=13):
+        """cases: [(name, years, [(FIELD, cell), ...]), ...]. Five fields, equal cards.
+
+        With h left as None the card is sized to its fullest case, so no card carries a
+        half empty band at the foot.
+        """
         n = len(cases)
         cw = (w - gap * (per_row - 1)) / per_row
+        if h is None:
+            need = 0
+            for _name, _years, fields in cases:
+                body = 60
+                for _label, cell in fields:
+                    body += field_lead + 12.4 * len(wrap(cell, int(cw / 5.9))) + 7
+                need = max(need, body)
+            h = need + 12
         rows = (n + per_row - 1) // per_row
         for i, (name, years, fields) in enumerate(cases):
             cx = x + (i % per_row) * (cw + gap)
@@ -114,7 +126,7 @@ class Page:
         return y + rows * h + (rows - 1) * gap
 
     # ---------------------------------------------------------------- ARROW
-    def arrows(self, x, y, w, rows, unit='years', h=None):
+    def arrows(self, x, y, w, rows, unit='years', h=None, step=26):
         """rows: [(name, start, end, produced, lag)] with lag None for a broken arrow.
 
         Bar length carries the wait in years, so a 35 year lag is 35 units of ink and a
@@ -124,23 +136,24 @@ class Page:
         top = max(lags) if lags else 1
         name_w, date_w, bar_w = 300, 120, 300
         bar_x = x + 24 + name_w + date_w + 20
-        step = 26
         for i, (name, start, end, produced, lag) in enumerate(rows):
             ry = y + 34 + i * step
             self.text(x + 24, ry, name, 10.4, INK)
-            self.text(x + 24 + name_w, ry, f'{start}\u2013{end}' if end else str(start),
+            self.text(x + 24 + name_w, ry, f'{start} to {end}' if end else str(start),
                       9.6, MUTE)
             if lag is None:
                 self.line(bar_x, ry - 4, bar_x + bar_w * 0.75, ry - 4, RED, 2.2, '9 6')
                 self.text(bar_x + bar_w * 0.75 + 8, ry, 'nothing', 9, RED, True)
             else:
                 length = max(6.0, bar_w * lag / top)
-                self.line(bar_x, ry - 4, bar_x + length, ry - 4, BLUE, 2.4)
+                self.o.append(f'<line x1="{bar_x:.1f}" y1="{ry - 4:.1f}" x2="{bar_x + length:.1f}" '
+                              f'y2="{ry - 4:.1f}" stroke="{BLUE}" stroke-width="2.4" '
+                              f'marker-end="url(#ah)"/>')
                 self.o.append(f'<circle cx="{bar_x:.1f}" cy="{ry - 4:.1f}" r="3.4" '
                               f'fill="{BLUE}"/>')
                 budget_label = f'{lag} {unit}'
                 self.text(bar_x + length + 8, ry, budget_label, 9, BLUE, True)
-            self.text(bar_x + bar_w + 60, ry, produced, 9.4, INK)
+            self.text(bar_x + bar_w + 130, ry, produced, 9.4, INK)
         return y + 34 + len(rows) * step
 
     # ---------------------------------------------------------------- TABLE
@@ -180,33 +193,42 @@ class Page:
         return ry
 
     # ---------------------------------------------------------------- TEXT
-    def textblock(self, x, y, w, h, title, numbered, size=10.2, lead=15, tint='paper'):
+    def textblock(self, x, y, w, title, numbered, size=10.2, lead=15, tint='paper'):
+        """The argument as written in the hall: numbered reasons, 120 words at most.
+
+        The block measures itself, so a two line reason and a one line reason produce the
+        same padding at the foot.
+        """
+        per = int((w - 44) / (size * 0.52))
+        total = sum(len(i.split()) for i in numbered)
+        if total > 120:
+            raise Overflow(f'text block {title} has {total} words, limit 120')
+        lines = sum(len(wrap(i, per)) for i in numbered)
+        h = 50 + lines * lead + 12
         self.rect(x, y, w, h, tint)
         self.text(x + 14, y + 20, title.upper(), 10, INK, True)
         self.line(x + 12, y + 28, x + w - 12, y + 28)
-        total = 0
         ry = y + 48
         for i, item in enumerate(numbered, 1):
             self.text(x + 14, ry, f'{i}.', 9.6, OCHRE, True)
-            for row in wrap(item, int((w - 44) / (size * 0.52))):
+            for row in wrap(item, per):
                 self.text(x + 34, ry, row, size, INK)
                 ry += lead
-            total += len(item.split())
-        if total > 120:
-            raise Overflow(f'text block {title} has {total} words, limit 120')
-        return ry
+        return y + h
+
 
     def answerbox(self, x, y, w, h, parts, total_words, total_marks):
         self.o.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h}" '
                       f'fill="{TINTS["ink"]}"/>')
         self.text(x + 14, y + 20, 'WRITE THIS: THE ANSWER IN THE HALL', 10.4, '#f4ecd6', True)
         self.line(x, y + 28, x + w, y + 28, '#6a655c')
-        ry = y + 48
+        step = (h - 62) / len(parts)
+        ry = y + 46
         for part, words, marks in parts:
             self.text(x + 14, ry, part.upper(), 8.2, '#c9bda4', True)
             self.text(x + 108, ry, words, 8.2, '#a89c84')
             self.text(x + w - 14, ry, marks, 9.6, '#f4ecd6', True, 'end')
-            ry += 18
+            ry += step
         self.line(x + 14, y + h - 30, x + w - 14, y + h - 30, '#6a655c')
         self.text(x + 14, y + h - 13, 'total', 8.2, '#c9bda4', True)
         self.text(x + 108, y + h - 13, total_words, 8.2, '#a89c84')
@@ -281,6 +303,23 @@ def wrap(text, chars):
 
 def colx(i, span=1):
     return M + i * (COL + GUT), span * COL + (span - 1) * GUT
+
+
+def reembed(chapter, station, next_station, svg_path):
+    """Refresh the page already inlined in a station, leaving its caption alone."""
+    src = open(chapter, encoding='utf-8').read()
+    i = src.index(f'<h2 id="{station}"')
+    j = src.index(f'<h2 id="{next_station}"') if next_station else len(src)
+    body = src[i:j]
+    a = body.index('<figure class="fig page"')
+    b = body.index('</figure>', a)
+    svg = open(svg_path, encoding='utf-8').read().strip()
+    inner = re.sub(r'<svg\b.*?</svg>', lambda m: svg, body[a:b], count=1, flags=re.S)
+    if '<svg' not in inner:
+        raise Overflow(f'{station} holds a page figure without an svg')
+    out = src[:i] + body[:a] + inner + body[b:] + src[j:]
+    open(chapter, 'w', encoding='utf-8').write(out)
+    return out.count('<figure class="fig page"')
 
 
 def embed(chapter, station, next_station, svg, plan, caption):
