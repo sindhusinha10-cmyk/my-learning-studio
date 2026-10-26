@@ -1,3 +1,7 @@
+> Superseded in one respect, 27 October 2026: do not merge the auditor branch. Read files
+> from it with the fetch and checkout in `polity/prompts/sync-protocol.md`. Everything else in
+> this file stands.
+
 # Chapter 01 · the handover, prompt and reference
 
 One file, two parts. **Part A is the prompt.** Copy the block between the markers

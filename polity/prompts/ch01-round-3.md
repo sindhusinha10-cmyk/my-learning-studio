@@ -1,3 +1,7 @@
+> Superseded in one respect, 27 October 2026: do not merge the auditor branch. Read files
+> from it with the fetch and checkout in `polity/prompts/sync-protocol.md`. Everything else in
+> this file stands.
+
 # Round 3 for chapter 01: merge, light round, and the conversion pilot
 
 One prompt, in order, with the reason for each step. Rounds 1 and 2 are verified at

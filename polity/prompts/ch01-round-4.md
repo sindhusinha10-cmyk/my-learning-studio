@@ -1,7 +1,8 @@
 # Round 4, the conversion pilot, three stations
 
-Dispatch date 27 October 2026. Auditor head `a15a753`, which carries `AUDIT-08.md` and the
-scanner fix. Implementor head before this round `77f700e`.
+Dispatch date 27 October 2026. Auditor head `9b785ec`, which carries `AUDIT-08.md`,
+`AUDIT-09-research-01.md`, `RULING-01-panels-vs-prose.md`, the adjudicated fact register and
+the scanner fix. Implementor head before this round `77f700e`.
 
 This round is not a batch of patches. It is three pages, one per turn, each a complete
 visible artefact: a builder script, an SVG, a rendered PNG, and a fact list that I can tick
@@ -9,19 +10,39 @@ off without taking your word for it.
 
 ---
 
-## Step 0, merge first, and it is not optional
+## Step 0, read the auditor branch, do not merge it
+
+You cannot merge `arena/edcf8c4f-mp`. You do not need to. The full protocol is
+`polity/prompts/sync-protocol.md`, which supersedes every earlier instruction to merge.
 
 ```
-git merge origin/arena/edcf8c4f-mp
+git fetch origin refs/heads/arena/edcf8c4f-mp:refs/remotes/origin/arena/edcf8c4f-mp
+git checkout origin/arena/edcf8c4f-mp -- polity/audit/prototypes/clarity_scan.py \
+    polity/audit/prototypes/fact_coverage.py polity/audit/AUDIT-08.md \
+    polity/audit/RULING-01-panels-vs-prose.md polity/prompts/ch01-round-4.md
 ```
 
-`a15a753` brings three things you do not have: `polity/audit/AUDIT-08.md`, the
-empty-safe fix in `polity/audit/prototypes/clarity_scan.py`, and this file.
+Then prove it arrived, because two identical lines are the receipt:
 
-The scanner fix matters to you directly. When your round 3 work reached zero flags, the
-scan you ran died with `IndexError` on `rows[0].keys()`. That was my defect, not yours, and
-fixing it was the right call to report rather than patch on your side. After the merge, run
-the scan again and it will print:
+```
+git rev-parse origin/arena/edcf8c4f-mp:polity/audit/prototypes/clarity_scan.py
+git hash-object polity/audit/prototypes/clarity_scan.py
+```
+
+Name every path. Never a directory, never `.`, never `git add -A`.
+
+What is waiting for you at `9b785ec`:
+
+- `polity/work/01/33-absent-facts-research.csv`, 24 adjudicated facts, 21 of them writable now,
+  with a verdict and a correction note on every row;
+- `polity/audit/AUDIT-09-research-01.md`, why each verdict was given;
+- `polity/audit/AUDIT-08.md`, the verification of `77f700e`;
+- `polity/audit/RULING-01-panels-vs-prose.md`, which settles what a converted page is;
+- `polity/audit/prototypes/fact_coverage.py`, the number gate.
+
+The scan fix matters to you directly. When your round 3 work reached zero flags, the scan you
+ran died with `IndexError` on `rows[0].keys()`. That was my defect, not yours, and reporting
+it rather than patching it locally was right. After the checkout it prints:
 
 ```
 0 flagged blocks, a clean chapter, header written to polity/work/01/31-clarity-scan.csv
@@ -30,7 +51,8 @@ the scan again and it will print:
 Rule for the whole round: `polity/audit/` and `polity/audit/prototypes/` are mine. Read
 them, run them, never edit them. Report a defect and I fix it at source.
 
----
+The facts go in before the panels: write the 21 publishable rows first, in one turn, then
+convert. A page built over a wrong date is a page that has to be built again.
 
 ## The three stations, and why these three
 
