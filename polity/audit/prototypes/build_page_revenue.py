@@ -313,9 +313,12 @@ def main():
 
     out.append("</svg>")
     svg = "\n".join(out)
-    with open("polity/audit/prototypes/page-revenue-1772.svg", "w", encoding="utf-8") as fh:
+    import os
+    dest = os.path.join(os.path.dirname(os.path.abspath(__file__)), "page-revenue-1772.svg")
+    with open(dest, "w", encoding="utf-8") as fh:
         fh.write(svg)
     print(f"written, {len(svg)} bytes, {svg.count('<text')} labels")
 
 
-main()
+if __name__ == "__main__":
+    main()
