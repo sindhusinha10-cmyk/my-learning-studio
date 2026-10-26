@@ -148,12 +148,20 @@ def main():
                 })
     rows.sort(key=lambda r: (-r["score"], -r["words"]))
     out = os.environ.get("CLARITY_OUT", "polity/work/01/31-clarity-scan.csv")
+    fields = ["file", "section", "tag", "words", "avg_sentence", "flags", "score", "text"]
+    os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
     with open(out, "w", newline="", encoding="utf-8") as fh:
-        w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()))
+        w = csv.DictWriter(fh, fieldnames=fields)
         w.writeheader()
         for r in rows:
             w.writerow(r)
-    print(f"{len(rows)} flagged blocks, written to {out}")
+    # A clean chapter is the target state, not an error: zero flags writes a header only,
+    # and says so. Found by the implementor on 26 October 2026, when v3.1 reached zero and
+    # the scan died on rows[0] with no rows to read.
+    if rows:
+        print(f"{len(rows)} flagged blocks, written to {out}")
+    else:
+        print(f"0 flagged blocks, a clean chapter, header written to {out}")
     for r in rows[:18]:
         print(f"\n[{r['score']}] {r['file']} {r['section']} {r['tag']} {r['words']}w "
               f"avg {r['avg_sentence']} :: {r['flags']}")
