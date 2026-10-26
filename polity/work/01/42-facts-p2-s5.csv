@@ -1,54 +1,54 @@
 id,fact,type,old_location,carrier,status
-F01,"By 1784 the defects of 1773 were administrative, and the court was settled in 1781",cause,input prose,text,allocated
-F02,The Company was a commercial corporation and a territorial sovereign at once,cause,defect 1,text,allocated
-F03,It has carried both offices since the diwani of 1765,date,defect 1,text,allocated
-F04,"The revenue decision is a decision of state, and a tax is the first mark of sovereignty",cause,defect 2,text,allocated
-F05,The trading decision is a decision of profit,cause,defect 3,text,allocated
-F06,"The remedy was to separate the two functions, government in London and commerce in the Company",provision,input prose,text,allocated
-F07,The coalition of Fox and North fell in December 1783 over a bill,date,input prose,arrow,allocated
-F08,Fox's India Bill would have given the territories to seven Crown commissioners,provision,input prose,arrow,allocated
-F09,The bill was defeated in the Lords and the King dismissed the ministry,consequence,input prose,arrow,allocated
-F10,William Pitt the Younger took office as Prime Minister in December 1783,date,input prose,arrow,allocated
-F11,Pitt entered Parliament in 1781 at twenty one,number,input prose,arrow,allocated
-F12,He was Chancellor of the Exchequer at twenty three,number,input prose,arrow,allocated
-F13,He was Prime Minister at twenty four,number,input prose,arrow,allocated
-F14,"The monopoly of trade was untouched, and deliberately so",provision,pillar row 1,table,allocated
-F15,A Board of Control of six commissioners is created,provision,pillar row 2,table,allocated
-F16,"Six: the Secretary of State, the Chancellor and four Privy Councillors",number,pillar row 2,table,allocated
-F17,"It supervises and directs all Indian affairs, civil, military and revenue",provision,pillar row 2,table,allocated
-F18,The Directors must obey its orders,provision,pillar row 2,table,allocated
-F19,The Indian correspondence passes through the Board,provision,pillar row 2,table,allocated
-F20,The Court of Proprietors loses its power to override the Directors,consequence,pillar row 2,table,allocated
-F21,The Executive Council is cut from four to three members,number,pillar row 3,table,allocated
-F22,The Governor-General gets a casting vote,provision,pillar row 3,table,allocated
-F23,The Commander-in-Chief is appointed by the Crown and sits in the Council,provision,pillar row 3,table,allocated
-F24,He is second in command,provision,pillar row 3,table,allocated
-F25,"The territories are called British possessions in India, for the first time",provision,pillar row 3,table,allocated
-F26,"No new legislative machinery, law remains a by-product of the executive",provision,pillar row 4,table,allocated
-F27,The provincial legislatures are untouched,provision,pillar row 5,table,allocated
-F28,The Board's reach now includes revenue as well as war and diplomacy,provision,pillar row 6,table,allocated
-F29,"The monopoly, the salt tax and the ban on private trade are carried forward",provision,pillar row 6,table,allocated
-F30,The Act of 1786 lets Cornwallis override his council,date,input prose,arrow,allocated
-F31,The Charter Act of 1793 makes that power permanent and general,date,input prose,arrow,allocated
-F32,Six commissioners: the Secretary of State and the Chancellor of the Exchequer,number,card,card,allocated
-F33,"Four Privy Councillors, appointed by the Crown",number,card,card,allocated
-F34,"Its reach is every Indian affair, civil, military and revenue",provision,card,card,allocated
-F35,"It directs, and the Directors must obey its orders",provision,card,card,allocated
-F36,It cannot appoint a single servant,provision,card,card,allocated
-F37,Control without a visible author of policy,consequence,card,card,allocated
-F38,"The Directors keep the trade, the patronage and every appointment",provision,card,card,allocated
-F39,The Court of Proprietors can no longer override them,provision,card,card,allocated
-F40,A direction arrives with two signatures and no answerable author,consequence,card,card,allocated
-F41,The Executive Council is cut to three,number,card,card,allocated
-F42,"One ally now produces a tie, and the casting vote carries it",number,card,card,allocated
-F43,The Commander-in-Chief is a Crown appointment inside the cabinet,provision,card,card,allocated
-F44,The Board has no say in who governs,consequence,card,card,allocated
-F45,"The political control lasts, and becomes the India Office in 1858",consequence,input prose,table,allocated
-F46,"Patronage survives, so the civil service is by nomination until 1853",consequence,input prose,table,allocated
-F47,"Sovereignty has been named, so the Company's extinction is a matter of time",consequence,input prose,table,allocated
-F48,The phrase to keep is blurred accountability under divided authority,provision,input prose,text,allocated
-F49,Every appointment in India belongs to the Directors,provision,card,card,allocated
-F50,They can be overruled on any question by the Board,provision,card,card,allocated
-F51,They execute what the Board orders and carry the blame,consequence,card,card,allocated
-F52,"The Commander-in-Chief is second in command, inside the room",provision,card,card,allocated
-F53,The Act calls the territories British possessions in India,provision,card,card,allocated
+F01,"By 1784 the defects of 1773 were administrative, and the court was settled in 1781",cause,input prose,text,placed
+F02,The Company was a commercial corporation and a territorial sovereign at once,cause,defect 1,text,placed
+F03,It has carried both offices since the diwani of 1765,date,defect 1,text,placed
+F04,"The revenue decision is a decision of state, and a tax is the first mark of sovereignty",cause,defect 2,text,placed
+F05,The trading decision is a decision of profit,cause,defect 3,text,placed
+F06,"The remedy was to separate the two functions, government in London and commerce in the Company",provision,input prose,text,placed
+F07,The coalition of Fox and North fell in December 1783 over a bill,date,input prose,arrow,placed
+F08,Fox's India Bill would have given the territories to seven Crown commissioners,provision,input prose,arrow,placed
+F09,The bill was defeated in the Lords and the King dismissed the ministry,consequence,input prose,arrow,placed
+F10,William Pitt the Younger took office as Prime Minister in December 1783,date,input prose,arrow,placed
+F11,Pitt entered Parliament in 1781 at twenty one,number,input prose,arrow,placed
+F12,He was Chancellor of the Exchequer at twenty three,number,input prose,arrow,placed
+F13,He was Prime Minister at twenty four,number,input prose,arrow,placed
+F14,"The monopoly of trade was untouched, and deliberately so",provision,pillar row 1,table,placed
+F15,A Board of Control of six commissioners is created,provision,pillar row 2,table,placed
+F16,"Six: the Secretary of State, the Chancellor and four Privy Councillors",number,pillar row 2,table,placed
+F17,"It supervises and directs all Indian affairs, civil, military and revenue",provision,pillar row 2,table,placed
+F18,The Directors must obey its orders,provision,pillar row 2,table,placed
+F19,The Indian correspondence passes through the Board,provision,pillar row 2,table,placed
+F20,The Court of Proprietors loses its power to override the Directors,consequence,pillar row 2,table,placed
+F21,The Executive Council is cut from four to three members,number,pillar row 3,table,placed
+F22,The Governor-General gets a casting vote,provision,pillar row 3,table,placed
+F23,The Commander-in-Chief is appointed by the Crown and sits in the Council,provision,pillar row 3,table,placed
+F24,He is second in command,provision,pillar row 3,table,placed
+F25,"The territories are called British possessions in India, for the first time",provision,pillar row 3,table,placed
+F26,"No new legislative machinery, law remains a by-product of the executive",provision,pillar row 4,table,placed
+F27,The provincial legislatures are untouched,provision,pillar row 5,table,placed
+F28,The Board's reach now includes revenue as well as war and diplomacy,provision,pillar row 6,table,placed
+F29,"The monopoly, the salt tax and the ban on private trade are carried forward",provision,pillar row 6,table,placed
+F30,The Act of 1786 lets Cornwallis override his council,date,input prose,arrow,placed
+F31,The Charter Act of 1793 makes that power permanent and general,date,input prose,arrow,placed
+F32,Six commissioners: the Secretary of State and the Chancellor of the Exchequer,number,card,card,placed
+F33,"Four Privy Councillors, appointed by the Crown",number,card,card,placed
+F34,"Its reach is every Indian affair, civil, military and revenue",provision,card,card,placed
+F35,"It directs, and the Directors must obey its orders",provision,card,card,placed
+F36,It cannot appoint a single servant,provision,card,card,placed
+F37,Control without a visible author of policy,consequence,card,card,placed
+F38,"The Directors keep the trade, the patronage and every appointment",provision,card,card,placed
+F39,The Court of Proprietors can no longer override them,provision,card,card,placed
+F40,A direction arrives with two signatures and no answerable author,consequence,card,card,placed
+F41,The Executive Council is cut to three,number,card,card,placed
+F42,"One ally now produces a tie, and the casting vote carries it",number,card,card,placed
+F43,The Commander-in-Chief is a Crown appointment inside the cabinet,provision,card,card,placed
+F44,The Board has no say in who governs,consequence,card,card,placed
+F45,"The political control lasts, and becomes the India Office in 1858",consequence,input prose,table,placed
+F46,"Patronage survives, so the civil service is by nomination until 1853",consequence,input prose,table,placed
+F47,"Sovereignty has been named, so the Company's extinction is a matter of time",consequence,input prose,table,placed
+F48,The phrase to keep is blurred accountability under divided authority,provision,input prose,text,placed
+F49,Every appointment in India belongs to the Directors,provision,card,card,placed
+F50,They can be overruled on any question by the Board,provision,card,card,placed
+F51,They execute what the Board orders and carry the blame,consequence,card,card,placed
+F52,"The Commander-in-Chief is second in command, inside the room",provision,card,card,placed
+F53,The Act calls the territories British possessions in India,provision,card,card,placed

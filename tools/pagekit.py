@@ -151,7 +151,7 @@ class Page:
                               f'marker-end="url(#ah)"/>')
                 self.o.append(f'<circle cx="{bar_x:.1f}" cy="{ry - 4:.1f}" r="3.4" '
                               f'fill="{BLUE}"/>')
-                budget_label = f'{lag} {unit}'
+                budget_label = f'{lag} {unit.rstrip("s") if lag == 1 else unit}'
                 self.text(bar_x + length + 8, ry, budget_label, 9, BLUE, True)
             self.text(bar_x + bar_w + 130, ry, produced, 9.4, INK)
         return y + 34 + len(rows) * step
