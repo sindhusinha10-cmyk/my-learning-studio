@@ -12,6 +12,14 @@ a tool that reports noise gets ignored.
 Exit code 0 when nothing is missing, 1 when numbers are missing, so it can gate
 a turn. Numerals that are figure references ("Fig 44") are excluded, because a
 figure number is a cross reference and not a fact.
+
+Run it against the tree BEFORE the station was converted, never against the
+converted tree. Once the prose is deleted the station is a stub, and comparing a
+stub to its own page passes every time. This loophole was found on 27 October
+2026, the first time a real page was audited: the converted station showed 22
+numbers against the page's 67 and reported a clean pass, while the station it
+replaced had 56. The command is
+    fact_coverage.py <baseline-tree>/polity/<chapter>.html <station> <page.svg>
 """
 import re
 import sys

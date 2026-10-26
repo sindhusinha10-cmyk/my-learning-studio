@@ -22,8 +22,18 @@ H = 628.0
 # The provenance clause. These plates are drawn from dates, offices and figures taken from
 # the record; there is no map and no geodata anywhere in them, so the geodata clause that
 # stood on the first three was false and is replaced by the one below.
+#
+# It is defined here and printed nowhere in this file. On 27 October 2026 the auditor counted
+# it under six of the six captions in station 3.6, and six times is clutter in the densest
+# station in the book. The clause now stands once, in the section note, and the captions end
+# on their own fact. Printed from SECTION_NOTE below so that the wording cannot drift.
 NODATA = ('Drawn by this course from the dates and figures stated in the sheet; no geodata '
           'and no generated lettering.')
+
+
+def section_note():
+    """The provenance clause, to be printed once in the section that holds the sheets."""
+    return NODATA
 
 
 def _band(p, y0, y1, tone, name):
@@ -104,7 +114,7 @@ def champaran():
     return p.svg(), ('Champaran, 1917: twenty kathas, three of them indigo',
                      'The holding in twenty squares, with the three that carried indigo '
                      'marked, and the people, the committee and the six dates of the '
-                     'campaign. ' + NODATA)
+                     'campaign.')
 
 
 # ------------------------------------------------------------------ kheda
@@ -176,7 +186,7 @@ def kheda():
                      'Sixteen anna squares, the three below the line that the revenue rules '
                      'allowed to claim suspension and the fourth that marks the threshold '
                      'itself, with the six people, the pledge and the five dates of the '
-                     'campaign. ' + NODATA)
+                     'campaign.')
 
 
 # ------------------------------------------------------------------ bardoli
@@ -241,7 +251,7 @@ def bardoli():
     return p.svg(), ('Bardoli, 1928: 22 per cent, and 6.03',
                      'The notified enhancement and the figure the inquiry left, drawn to '
                      'scale, with the resignations that stopped the revenue machine and the '
-                     'five dates of the campaign. ' + NODATA)
+                     'five dates of the campaign.')
 
 
 
@@ -321,7 +331,7 @@ def khilafat():
     return p.svg(), ('Khilafat and non-cooperation, 1919 to 1922: nineteen months',
                      'One cell to a month from the launch of 1 August 1920 to the withdrawal '
                      'of 12 February 1922, with the four boycotts, the Delhi conference of '
-                     'November 1919 and the six people who ran it. ' + NODATA)
+                     'November 1919 and the six people who ran it.')
 
 
 # ------------------------------------------------------------------ chauri chaura
@@ -389,7 +399,7 @@ def chauri():
     return p.svg(), ('Chauri Chaura, 1922: 225 charged, 19 hanged',
                      'Four bars to scale from the two hundred and twenty five brought to '
                      'trial to the nineteen hanged, with the liquor picket, the thana, the '
-                     'fast and the three dates of the appeal. ' + NODATA)
+                     'fast and the three dates of the appeal.')
 
 
 # ------------------------------------------------------------------ moplah
@@ -460,7 +470,7 @@ def moplah():
                      'One hundred squares for the sealed wagon of 10 November 1921, sixty '
                      'four dead when it was opened and six more in hospital, with '
                      'Tirurangadi, the two leaders, the martial law and the official '
-                     'returns. ' + NODATA)
+                     'returns.')
 
 
 PLATES = {'ch01-sheet-champaran': champaran, 'ch01-sheet-kheda': kheda,

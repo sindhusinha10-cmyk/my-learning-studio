@@ -148,7 +148,8 @@ def build():
     # ------------------------------------------------------------------ header
     text(M, 54, '3.13  The Government of India Act, 1935: the constitution India nearly had',
          20, INK, True, family=SERIF)
-    text(M, 78, 'Act 14 of 15. Autonomy in the provinces, a federation nobody joined.', 10.5, MUTE)
+    text(M, 78, 'Act 14 of 15, in a sequence that begins at 1773 with the Regulating Act. '
+                'Autonomy in the provinces, a federation nobody joined.', 10.5, MUTE)
     text(W - M, 54, 'SPREAD 1 OF 45', 9.5, OCHRE, True, 'end')
     text(W - M, 72, 'one page  \u00b7  section 3.13', 9.5, MUTE, False, 'end')
     out.append(f'<line x1="{M}" y1="94" x2="{W - M}" y2="94" stroke="{INK}" stroke-width="1.6"/>')

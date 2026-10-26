@@ -406,14 +406,14 @@ def build(check=False):
         # by inline_svg.number_figures, so drawings and photographs share one
         # sequence (Fig 1 to Fig N) instead of two competing ones.
         def _marker(m):
-            kind, name = m.group(1), m.group(2)
+            kind, name, flag = m.group(1), m.group(2), (m.group(3) or '')
             if kind == 'SCENE':
                 return figures_all.scene_html(name, '')
             if kind == 'PLATE':
                 return plates.plate_html(name, '')
-            return figures_all.figure_html(name, '')
+            return figures_all.figure_html(name, '', bare=(flag == 'bare'))
 
-        body = re.sub(r'<!--(FIG|SCENE|PLATE):([\w][\w -]*?)(?:#[\w.]+)?-->', _marker, body)
+        body = re.sub(r'<!--(FIG|SCENE|PLATE):([\w][\w -]*?)(?:#([\w.]+))?-->', _marker, body)
 
         # A marker the substitution did not recognise stays behind as an HTML
         # comment: an invisible hole where a figure should be. Say so loudly.

@@ -239,16 +239,16 @@ def resolve(body):
     figs = {'n': 0}
 
     def marker(m):
-        kind, name = m.group(1), m.group(2)
+        kind, name, flag = m.group(1), m.group(2), (m.group(3) or '')
         if kind == 'SCENE' and not figures_all.scene_html(name, '', prefix='../assets/'):
             return ''
         figs['n'] += 1
         label = f'Fig {figs["n"]}'
         if kind == 'SCENE':
             return figures_all.scene_html(name, label, prefix='../assets/')
-        return figures_all.figure_html(name, label)
+        return figures_all.figure_html(name, label, bare=(flag == 'bare'))
 
-    return re.sub(r'<!--(FIG|SCENE):([\w-]+)(?:#[\w.]+)?-->', marker, body)
+    return re.sub(r'<!--(FIG|SCENE):([\w-]+)(?:#([\w.]+))?-->', marker, body)
 
 
 def chapter_toc(body):

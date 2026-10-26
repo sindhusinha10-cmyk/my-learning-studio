@@ -629,7 +629,7 @@ FIGS = {
 
 # ---------------------------------------------------------------- scenes
 FACTS = {
-    '01-P01-TILKA-MANJHI': 'Tilka Manjhi, a Paharia leader of the Rajmahal hills whom the records also call Jabra Paharia, kills Augustus Cleveland, the Company officer at Bhagalpur, with an arrow in 1784. He was taken and hanged at Bhagalpur in 1785. Reconstruction.',
+    '01-P01-TILKA-MANJHI': 'Tilka Manjhi, a Paharia leader of the Rajmahal hills whom the records also call Jabra Paharia, kills Augustus Cleveland, the Company officer at Bhagalpur, with an arrow in 1784. Reconstruction.',
     '01-P02-COSSIJURAH': "A sheriff's party from the Supreme Court at Calcutta, with a writ against Raja Nandakumar's estate at Cossijurah, is met by sepoys of the Company under Warren Hastings, Governor-General of Bengal. The standoff produced the Amending Act of 1781. Reconstruction.",
     '01-P03-ASSEMBLY-FIRST-SITTING': 'The Constituent Assembly of India meets for the first time in the Constitution Hall at New Delhi on 9 December 1946. Dr Sachchidananda Sinha, the oldest member, presided; Dr Rajendra Prasad was elected chairman on 11 December. Reconstruction.',
     '01-P04-BUXAR': "The Company's army under Major Hector Munro defeats the combined forces of Mir Qasim, Nawab of Bengal, Shuja ud Daula, Nawab of Awadh, and Shah Alam II, the Mughal emperor, at Buxar on 22 October 1764. The diwani of 1765 follows. Reconstruction.",
@@ -791,14 +791,23 @@ PLAN = {
 }
 
 
-def figure_html(name, number=''):
+def figure_html(name, number='', bare=False):
+    """The figure markup. `bare` prints the drawing and no caption.
+
+    It exists for the drill lists, where the list item already carries the label and
+    the order of the strokes: a twelfth copy of the same caption under a twelfth
+    thumbnail is the repetition the auditor counts, and the caption is printed in
+    full in the BY HAND block of the station that owns the sketch.
+    """
     fn = FIGS.get(name)
     if not fn:
         return f'<!-- missing figure {name} -->'
     title, svg, caption = fn()
-    num = f'<span class="fignum">{number}</span>' if number else ''
     plan = ' '.join(PLAN.get(name, []))
     attr = f' data-plan="{plan}"' if plan else ''
+    if bare:
+        return f'<figure class="fig bare"{attr}>' + svg + '</figure>'
+    num = f'<span class="fignum">{number}</span>' if number else ''
     return (f'<figure class="fig"{attr}>' + svg +
             f'<figcaption>{num}<b>{title}</b>. {caption}</figcaption></figure>')
 
