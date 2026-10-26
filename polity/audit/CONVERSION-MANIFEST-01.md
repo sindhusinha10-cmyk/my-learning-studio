@@ -148,3 +148,31 @@ python3 polity/audit/prototypes/station_census.py <tree>
 
 which prints the station count, the two classes, the word totals and the page allocation used
 here, so the manifest can be regenerated instead of retyped.
+
+---
+
+## 7. Correction, 28 pages, and the instrument that was wrong
+
+Section 1 allocated pages by **words** and got 63. That was the wrong instrument. A page does
+not hold words, it holds facts, and the first real conversion proved it: `p3-s13` carried
+**56 distinct numbers** on one page, placed 80 facts, and passed the number gate (bar one
+caption). Its 1,966 words went onto a single page without crowding.
+
+Rerun by fact density, with a page capacity of 60 numbers, which is what has actually been
+demonstrated:
+
+| Stations | Distinct numbers | Pages at 60 per page |
+|---|---|---|
+| 27 narrative | 959 | **29** |
+
+`p3-s13` is 1 of 29. Twenty eight pages remain, not sixty two.
+
+The difference matters for the finish date and it matters for the page label: the first page
+prints "SPREAD 1 OF 45", which is wrong twice over. It is **1 of 29**, and the 45 was a guess
+that never had an instrument behind it.
+
+The command that prints this table:
+
+```
+python3 polity/audit/prototypes/station_census.py --by-facts <tree>
+```

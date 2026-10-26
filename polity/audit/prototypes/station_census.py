@@ -17,6 +17,7 @@ import re
 import sys
 
 FILES = ['01a-trading-company.html', '01b-company-rule.html', '01c-crown-and-transfer.html']
+FACT_CAPACITY = 60  # distinct numbers a proved page carries, from p3-s13
 # apparatus: reference stations, tabular by design, not read in a Z
 APPARATUS = {'p3-s1', 'p3-s15', 'p3-s16', 'p3-s17', 'p3-s18', 'p3-s20', 'p3-s21',
              'p3-s22', 'p3-s24', 'p3-s25', 'p3-s26', 'p3-s27', 'p3-s28', 'p3-s29',
@@ -40,15 +41,29 @@ def census(root):
             head = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', m.group(2))).strip()
             body = re.sub(r'<svg.*?</svg>', ' ', part, flags=re.S)
             words = len(html.unescape(re.sub(r'<[^>]+>', ' ', body)).split())
+            body_text = html.unescape(re.sub(r'<[^>]+>', ' ', body))
+            nums = set(re.findall(r'(?<![\w.])\d{2,4}(?![\w.])', body_text))
             out.append({'id': m.group(1), 'head': head, 'words': words,
-                        'svg': part.count('<svg')})
+                        'svg': part.count('<svg'), 'facts': len(nums)})
     return out
 
 
 def main(argv):
-    if len(argv) != 2:
+    args = [a for a in argv[1:] if not a.startswith('--')]
+    if len(args) != 1:
         raise SystemExit(__doc__)
-    st = census(argv[1])
+    root = args[0]
+    st = census(root)
+    if '--by-facts' in argv:
+        nar = [s for s in st if s['id'] not in APPARATUS]
+        total = 0
+        for s in sorted(nar, key=lambda x: -x['facts']):
+            pages = max(1, -(-s['facts'] // FACT_CAPACITY))
+            total += pages
+            print(f'{s["id"]:8} {s["facts"]:4} numbers -> {pages}p  {s["head"][:52]}')
+        print(f'narrative {len(nar)}  numbers {sum(s["facts"] for s in nar)}  '
+              f'pages at {FACT_CAPACITY} per page {total}')
+        return 0
     nar = [s for s in st if s['id'] not in APPARATUS]
     app = [s for s in st if s['id'] in APPARATUS]
     pages = sum(max(1, round(s['words'] / WORDS_PER_PAGE)) for s in nar)
