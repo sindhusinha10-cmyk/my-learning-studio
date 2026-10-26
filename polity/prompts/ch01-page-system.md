@@ -172,3 +172,41 @@ prints boxes is worse than a plate with no Hindi at all.
    the rail allows.
 8. The page reads in a Z without a caption. A caption adds a source line and nothing
    else.
+
+## 9. The second worked page, and the first realistic one
+
+`polity/audit/prototypes/page-1919.svg` is the same grammar on a full exam station, 3.10,
+the Act of 1919. It matters because the revenue page is easy: 478 words, four streams, one
+fork. Anybody can panel that. The 1919 page is what the conversion phase will actually ask
+for, and it carries ten panels:
+
+| Panel | Type | Content |
+|---|---|---|
+| What was asked, what was given | ledger | the five demands of 1916 against the five answers of 1919 |
+| Dyarchy: the province split | fork | reserved against transferred, with the purse named on the reserved side |
+| 205 seats, drawn to scale | ruler | Assembly 145 and Council 60 as bars, with the composition under them |
+| Six pillars, 1909 to 1919 | matrix | pillar, baseline, what the Act did, and a status word |
+| Terms to use | glossary | six terms, each glossed in twelve words or fewer |
+| Write this: ten marks | answer box | the skeleton with marks and words |
+| Five traps | trap list | wrong against right |
+| The note card, six bullets | handwritten card | the BY HAND layer, on the same page |
+| The answer in one line | closing band | the sentence to carry, and the payoff |
+
+The measurements: **848 words on the page against 2,614 words in the old station**, and
+every figure carried, including the ones the old prose buried: 47 and 50 subjects, the
+composition of both houses, 43 officials among 68 nominated, 17,000 voters, 65 and 70 per
+cent elected in 1920.
+
+Three things the page proves that the spec only asserted:
+
+1. **A ledger beats a paragraph for a demand and an answer.** The old station states the
+   Lucknow demands as a bulleted list in one section and the answers in another, 300 words
+   apart. On the page they are five rows, arrow between.
+2. **A ruler shows what a table cannot.** 68 nominated against 137 elected, drawn, is the
+   whole failure of 1919 in one look, and no sentence in the station says it that fast.
+3. **The handwritten layer belongs on the page, not in an appendix.** The note card sits
+   under the answer box, so a candidate sees the same facts twice in the two forms he will
+   use them.
+
+The page is a mock, not a scan: text over a generated image is allowed, and the note card
+here is drawn type, not handwriting. What it fixes is the layout and the fact coverage.

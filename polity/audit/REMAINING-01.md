@@ -95,3 +95,27 @@ probes, and an audit at 90 or above.**
 
 Until then, "everything we asked for is done" is true of the paperwork and not of the
 book.
+
+---
+
+## Status at `151abef`, 26 October 2026, evening
+
+The implementor's Phase 0 plus Phase 1 round 1 is in and verified: gates green at 39
+pages and **604** diagrams, zero dashes, **211** clarity flags, **7 of 43** BY HAND
+blocks, `byhand_check.py` passing all seven, the three riddle headings renamed, and the
+92 open probes unchanged, which is correct because the round added apparatus and not
+facts.
+
+| Item | Then | Now |
+|---|---|---|
+| BY HAND blocks | 0 | **7 of 43** |
+| Panel spreads | 0 | 0 of 45 |
+| Clarity flags | 214 | 211 |
+| Cells holding a clause chain | 150 | **126** |
+| Blocks with a sentence over 45 words | 285 | **44** |
+| Open probes | 92 | 92 |
+| Drill pages, model answers, coverage page | 0 | 0 |
+
+One correction to my own table above: the 285 figure counted paragraphs, and the scan
+counts blocks, so the two are not the same measure. The number to use is 44 blocks under
+SENT45, and 68 blocks under LONG, read from the CSV and not counted by hand.
