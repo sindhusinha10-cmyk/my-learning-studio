@@ -22,6 +22,17 @@ CELL = re.compile(r'<td\b[^>]*>(.*?)</td>', re.S)
 SPLIT = re.compile(r'&(?:[a-zA-Z]+|#\d+);|<[^>]*>|;')
 
 
+# Words that appear at the head of an item because it is an item, not because
+# they are names. Excluding them keeps the before and after count honest.
+OPENERS = {'The', 'A', 'An', 'This', 'These', 'Those', 'It', 'He', 'She', 'They',
+           'Its', 'Their', 'No', 'None', 'Both', 'Each', 'Every', 'One', 'Two',
+           'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten',
+           'There', 'Then', 'In', 'On', 'At', 'By', 'For', 'From', 'Under',
+           'After', 'Before', 'When', 'Where', 'Which', 'What', 'Who', 'If',
+           'But', 'And', 'Or', 'So', 'Not', 'Only', 'All', 'First', 'Second',
+           'Third', 'Left', 'Right', 'Above', 'Below', 'Seats', 'Seventy'}
+
+
 def clauses(inner):
     """Split a cell at its clause semicolons, leaving tags and entities whole."""
     parts, start, depth = [], 0, 0
@@ -80,19 +91,19 @@ def sentences(inner):
 
 
 def capitalise(html):
-    """Capitalise the first letter that is text, not a tag."""
-    out, i = '', 0
-    while i < len(html):
-        if html[i] == '<':
-            close = html.find('>', i)
-            out += html[i:close + 1]
-            i = close + 1
-            continue
-        if html[i].isalpha():
-            return out + html[i].upper() + html[i + 1:]
-        out += html[i]
+    """Capitalise an item only when it begins with a letter.
+
+    An item that begins with a figure, a currency sign or a bracket keeps its
+    opening word in lower case: "41 of 125 seats" must not become "41 Of 125".
+    """
+    i = 0
+    while i < len(html) and html[i] in ' \n\t':
         i += 1
-    return out
+    if i < len(html) and html[i] == '<':
+        return html
+    if i >= len(html) or not html[i].isalpha():
+        return html
+    return html[:i] + html[i].upper() + html[i + 1:]
 
 
 def rail(parts):
@@ -106,9 +117,16 @@ def rail(parts):
 
 
 def stock(text):
+    """Digits, proper names and words, where a name is not a sentence opening.
+
+    A split turns a clause into an item and the item is capitalised, so the
+    first word of an item is excluded from the name count: that is what "the
+    same count before and after" means for a cell that has been cut into items.
+    """
     plain = re.sub(r'<[^>]+>', ' ', text)
     nums = re.findall(r'\d+', plain)
-    names = {w for w in re.findall(r"[A-Z][A-Za-z'\u2019\-]+", plain)}
+    names = {w for w in re.findall(r"[A-Z][A-Za-z'\u2019\-]+", plain)
+             if w not in OPENERS}
     return nums, names, len(plain.split())
 
 

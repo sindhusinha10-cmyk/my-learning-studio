@@ -432,6 +432,96 @@ def ch01_bh_mp():
             'roads, two dates, one box.')
 
 
+
+# ------------------------------------------------- 1805, the temple gate and the tax
+def ch01_bh_gate():
+    p = Pen(seed=131)
+    b = []
+    b.append(p.stroke([(60, 60), (60, 150)], INK, 1.6))
+    b.append(p.stroke([(150, 60), (150, 150)], INK, 1.6))
+    b.append(p.stroke([(50, 60), (160, 60)], INK, 1.6))
+    b.append(p.at(105, 40, 'temple gate', 13, INK, 'middle'))
+    b.append(p.box(190, 84, 120, 44, 'tax', 13))
+    b.append(p.arrow([(160, 106), (188, 106)], INK, 1.4))
+    b.append(p.arrow([(310, 106), (400, 106)], INK, 1.4))
+    b.append(p.cross(388, 94, RED, 18))
+    b.append(p.at(230, 160, '1805', 12, PENCIL, 'middle'))
+    b.append(p.at(430, 150, '1840', 12, PENCIL, 'middle'))
+    return ('Margin sketch, 1805 and 1840: the gate, the tax, the cross',
+            svg(W, 200, 'A temple gate with a box marked tax beside it, an arrow '
+                'through the box to a red cross, dated 1805 and 1840.', b),
+            'The tax goes up at the gate in 1805 and is struck out in 1840. The '
+            'two dates are the whole history of a revenue line that a statute '
+            'created and another statute ended.')
+
+
+# ----------------------------------------------------- three risings, one statute
+def ch01_bh_risings():
+    p = Pen(seed=137)
+    b = []
+    for i in range(3):
+        y = 34 + i * 48
+        b.append(p.box(60, y, 110, 32, '', 12))
+        b.append(p.cross(104, y + 8, INK, 12))
+    b.append(p.at(115, 186, 'three risings', 13, PENCIL, 'middle'))
+    b.append(p.stroke([(170, 50), (200, 50)], INK, 1.2))
+    b.append(p.stroke([(170, 146), (200, 146)], INK, 1.2))
+    b.append(p.stroke([(200, 50), (200, 146)], INK, 1.2))
+    b.append(p.arrow([(200, 98), (300, 98)], INK, 1.5))
+    b.append(p.box(302, 74, 150, 48, 'one law', 13))
+    b.append(p.at(250, 200, '1855', 12, PENCIL, 'middle'))
+    b.append(p.at(377, 152, '1874', 12, PENCIL, 'middle'))
+    return ('Margin sketch, three risings: one track into one law',
+            svg(W, 230, 'Three boxes marked with crosses on a bracket, feeding '
+                'through one arrow into a box marked one law, dated 1855 and '
+                '1874.', b),
+            'Three risings in the hills, and one statute at the end of them. The '
+            'bracket is the point: separate risings, joined by a single '
+            'administrative answer.')
+
+
+# ------------------------------------------------------------ Lahore, 30 October 1928
+def ch01_bh_lahore():
+    p = Pen(seed=139)
+    b = []
+    b.append(p.box(20, 76, 150, 44, 'commission', 12))
+    b.append(p.arrow([(170, 98), (238, 98)], INK, 1.4))
+    b.append(p.box(240, 76, 150, 44, 'black flags', 12))
+    b.append(p.arrow([(390, 98), (458, 98)], INK, 1.4))
+    b.append(p.box(460, 76, 160, 44, 'Round Tables', 12))
+    b.append(p.at(100, 148, '1928', 12, PENCIL, 'middle'))
+    b.append(p.at(540, 148, '1930', 12, PENCIL, 'middle'))
+    return ('Margin sketch, 1928 and 1930: commission to flags to conference',
+            svg(W, 170, 'A box marked commission, an arrow to black flags, and a '
+                'second arrow to Round Tables, dated 1928 and 1930.', b),
+            'An all white commission, a procession in black flags, and a '
+            'conference in London. The drawing is the route the question '
+            'follows, from a refusal in the street to a table in Westminster.')
+
+
+# ---------------------------------------------------------- eight firsts, two dates
+def ch01_bh_firsts():
+    p = Pen(seed=149)
+    b = []
+    b.append(p.stroke([(230, 30), (230, 196)], INK, 1.6))
+    for i in range(8):
+        y = 34 + i * 23
+        b.append(p.stroke([(212, y), (248, y)], INK, 1.3))
+    b.append(p.arrow([(248, 30), (330, 30)], INK, 1.2))
+    b.append(p.arrow([(248, 196), (330, 196)], INK, 1.2))
+    b.append(p.at(340, 34, 'first control', 13, INK))
+    b.append(p.at(340, 200, 'first promise', 13, INK))
+    b.append(p.at(230, 20, '1773', 12, PENCIL, 'middle'))
+    b.append(p.at(230, 220, '1917', 12, PENCIL, 'middle'))
+    return ('Margin sketch, eight firsts: one line, two ends',
+            svg(W, 240, 'A vertical line with eight ticks, the first arrowed to '
+                'first control at 1773 and the last to first promise at 1917.',
+                b),
+            'Eight firsts down one line, and only the two ends carry a date. '
+            'The eight in between are the ones the examiner names without a '
+            'date, and the line is what keeps them in order.')
+
+
 SKETCHES = {
     'ch01-bh-1919': ch01_bh_1919,
     'ch01-bh-1935': ch01_bh_1935,
@@ -450,6 +540,10 @@ SKETCHES = {
     'ch01-bh-1773': ch01_bh_1773,
     'ch01-bh-pact': ch01_bh_pact,
     'ch01-bh-mp': ch01_bh_mp,
+    'ch01-bh-gate': ch01_bh_gate,
+    'ch01-bh-risings': ch01_bh_risings,
+    'ch01-bh-lahore': ch01_bh_lahore,
+    'ch01-bh-firsts': ch01_bh_firsts,
 }
 
 

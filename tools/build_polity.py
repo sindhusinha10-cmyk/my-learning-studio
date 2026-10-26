@@ -573,9 +573,9 @@ def write_gallery():
         # every figure carries the same internal marker ids; make them unique on
         # this page, or two figures on one page share a marker and one renders wrong
         nfig += 1
-        for mid in set(re.findall(r'id="(ar-\d+)"', blk)):
-            blk = blk.replace(f'id="{mid}"', f'id="{mid}-{nfig}"')
-            blk = blk.replace(f'url(#{mid})', f'url(#{mid}-{nfig})')
+        # every figkit figure numbers its marker ar-1 and every hand-drawn one
+        # calls its markers ah and ahr, so both families collide on one page
+        blk = inline_svg.unique_ids(blk, nfig)
         if slug != seen:
             seen = slug
             out.append(f'<h2 id="{slug}"><span class="num">{num}</span>'
