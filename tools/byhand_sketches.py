@@ -587,6 +587,30 @@ def ch01_bh_ledger():
             'is shown to an examiner in one look.')
 
 
+# ------------------------------------------------------------- the pyramid of courts
+def ch01_bh_pyramid():
+    p = Pen(seed=173)
+    b = []
+    b.append(p.box(84, 30, 120, 30, '', 12))
+    b.append(p.box(44, 76, 200, 30, '', 12))
+    b.append(p.box(16, 122, 256, 30, '', 12))
+    b.append(p.arrow([(392, 148), (392, 40)], PENCIL, 1.5))
+    b.append(p.at(402, 98, 'appeal', 13, INK))
+    b.append(p.at(220, 50, 'one court', 13, INK))
+    b.append(p.at(260, 96, 'High Courts', 13, INK))
+    b.append(p.at(288, 142, 'trial courts', 13, INK))
+    b.append(p.at(16, 176, '1774', 12, PENCIL))
+    b.append(p.at(272, 176, '1937', 12, PENCIL))
+    return ('Margin sketch, the pyramid of courts: three lines, widest at the bottom',
+            svg(W, 192, 'Three stacked rectangles, narrowest on top, labelled '
+                'one court, High Courts and trial courts, with one arrow rising '
+                'past them marked appeal, and 1774 and 1937 beside the base.',
+                b),
+            'Jurisdiction is a shape before it is a section: one court at the '
+            'top, the High Courts beneath it, and the trial courts at the base, '
+            'and 1774 and 1937 are the two dates that make the shape.')
+
+
 SKETCHES = {
     'ch01-bh-1919': ch01_bh_1919,
     'ch01-bh-1935': ch01_bh_1935,
@@ -612,6 +636,7 @@ SKETCHES = {
     'ch01-bh-1861': ch01_bh_1861,
     'ch01-bh-strategies': ch01_bh_strategies,
     'ch01-bh-ledger': ch01_bh_ledger,
+    'ch01-bh-pyramid': ch01_bh_pyramid,
 }
 
 
