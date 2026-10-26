@@ -522,6 +522,71 @@ def ch01_bh_firsts():
             'date, and the line is what keeps them in order.')
 
 
+# ------------------------------------------------------- 1861, strategies, ledger
+def ch01_bh_1861():
+    p = Pen(seed=157)
+    b = []
+    b.append(p.at(220, 30, 'council', 13, PENCIL, 'middle'))
+    b.append(p.box(30, 40, 380, 90, ''))
+    for i in range(5):
+        b.append(p.box(46 + i * 72, 70, 52, 34, '', 12))
+    b.append(p.box(470, 62, 60, 46, '', 12, RED))
+    b.append(p.arrow([(440, 84), (462, 84)], RED, 1.4))
+    b.append(p.at(500, 132, 'seat', 13, RED, 'middle'))
+    b.append(p.at(30, 160, '1861', 12, PENCIL))
+    b.append(p.at(470, 48, '1862', 12, PENCIL))
+    return ('Margin sketch, 1861: one room, and a seat added',
+            svg(W, 176, 'A council chamber drawn as five empty seats inside one '
+                'box, and a sixth seat in red outside it, arrowed in, labelled '
+                '1862 against a chamber of 1861.',
+                b),
+            'The Act of 1861 built the room and nominated its members; the '
+            'Indian came in the next year, by nomination, and not as a right.')
+
+
+def ch01_bh_strategies():
+    p = Pen(seed=163)
+    b = []
+    for i, lab in enumerate(['petition', 'deputation', 'boycott',
+                             'non-cooperation', 'refusal', 'drafting']):
+        y = 26 + i * 26
+        b.append(p.at(10, y + 4, lab, 13, INK))
+        b.append(p.arrow([(128, y), (250, 100)], PENCIL, 1.1))
+    b.append(p.box(250, 68, 96, 62, 'statute', 13, SLATE))
+    b.append(p.at(250, 160, '1909', 12, PENCIL, 'middle'))
+    return ('Margin sketch, six strategies: six roads into one door',
+            svg(W, 176, 'Six labelled arrows, petition, deputation, boycott, '
+                'non-cooperation, refusal and drafting, running into a single '
+                'box marked statute, with the date 1909 under it.',
+                b),
+            'Every statute in this part was produced by more than one method, '
+            'and the 1909 Act by two at once: the Swadeshi boycott and the '
+            'Simla deputation.')
+
+
+def ch01_bh_ledger():
+    p = Pen(seed=167)
+    b = []
+    b.append(p.at(120, 26, 'asked', 13, INK, 'middle'))
+    b.append(p.at(400, 26, 'back', 13, INK, 'middle'))
+    for i in range(4):
+        y = 60 + i * 34
+        b.append(p.stroke([(60, y), (190, y)], PENCIL, 1.2))
+        b.append(p.stroke([(340, y), (470, y)], SLATE, 1.2))
+        b.append(p.arrow([(200, y), (330, y)], INK, 1.1))
+    b.append(p.at(60, 216, '1885', 12, PENCIL))
+    b.append(p.at(470, 216, '1947', 12, PENCIL, 'end'))
+    return ('Margin sketch, the demand ledger: what was asked and what came back',
+            svg(W, 232, 'Two columns of four lines, the left marked asked and '
+                'the right marked back, with an arrow from each asked line to '
+                'the answer beside it, dated 1885 at the left and 1947 at the '
+                'right.',
+                b),
+            'Read every demand across the page and not down it: the answer is '
+            'rarely the thing asked for, and the ledger is how the difference '
+            'is shown to an examiner in one look.')
+
+
 SKETCHES = {
     'ch01-bh-1919': ch01_bh_1919,
     'ch01-bh-1935': ch01_bh_1935,
@@ -544,6 +609,9 @@ SKETCHES = {
     'ch01-bh-risings': ch01_bh_risings,
     'ch01-bh-lahore': ch01_bh_lahore,
     'ch01-bh-firsts': ch01_bh_firsts,
+    'ch01-bh-1861': ch01_bh_1861,
+    'ch01-bh-strategies': ch01_bh_strategies,
+    'ch01-bh-ledger': ch01_bh_ledger,
 }
 
 
