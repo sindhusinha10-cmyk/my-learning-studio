@@ -48,6 +48,15 @@ def check(svg):
     # cause, its outcome and its numbers written inside the drawing. It is marked
     # data-kind="plate" at the root and is held to a looser ceiling.
     ceiling = 90 if 'data-kind="plate"' in svg else 22
+    is_page = 'data-kind="page"' in svg
+    if is_page:
+        # A conversion page is a whole A4 of panels, laid out to the page system
+        # (polity/prompts/ch01-page-system.md): a hundred and fifty cells at the
+        # size the grammar sets, not a paragraph drawn as a figure. It is held to
+        # its own instruments, fact_coverage.py and the text budgets in the
+        # builder, and not to the figure contract, which exists to stop a
+        # three-box drawing from being written as prose.
+        ceiling = 300
     if n_text > ceiling:
         bad.append(f'{n_text} text nodes (panel, not figure)')
     if 'role="img"' not in svg:
@@ -61,7 +70,7 @@ def check(svg):
         if tok in svg:
             bad.append(why)
     sizes = [float(s) for s in re.findall(r'font-size="([\d.]+)', svg)]
-    if sizes and min(sizes) < 11:
+    if sizes and min(sizes) < 11 and not is_page:
         bad.append(f'smallest font {min(sizes):g}px')
     h = viewbox_h(svg)
     if h and h - lowest_baseline(svg) < 14:

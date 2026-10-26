@@ -335,6 +335,13 @@ figure.fig figcaption {
   font-size: 12.5px; color: var(--ink-mute); line-height: 1.5;
 }
 figure.fig figcaption b { color: var(--ink-soft); }
+/* A conversion page (spread 1 of 45 and the pages after it) is a whole A4 of
+   panels. At the width of the text column its nine pixel cells would print at
+   five, so the drawing keeps a floor and the figure scrolls sideways instead
+   of shrinking. On paper and in the book it takes the full measure. */
+figure.fig.page { overflow-x: auto; }
+figure.fig.page svg { min-width: 1080px; }
+@media print { figure.fig.page svg { min-width: 0; } }
 
 /* SVG design language (inline SVGs inherit page CSS) */
 .fig text { font-family: var(--font-sans); fill: var(--ink); }

@@ -1,81 +1,81 @@
 id,fact,type,old_location,new_panel,status
-F01,"Act 14 of 15; the Government of India Act 1935 runs to 1950",number,fact box,P5-tile,planned
-F02,"The machinery of 1950 was kept and its purpose reversed",consequence,fact box,P6-ledger,planned
-F03,"Repealed by Article 395 on 26 January 1950",date,fact box,P6-ledger,planned
-F04,"The Simon Report recommended abolishing provincial dyarchy",provision,A input,P1-matrix,planned
-F05,"The Simon Report recommended extending responsibility in the provinces",provision,A input,P1-matrix,planned
-F06,"The Simon Report recommended a federation",provision,A input,P1-matrix,planned
-F07,"Congress boycotted the Simon Commission, so no Indian consent stood behind the Act",cause,A input,P2-fork,planned
-F08,"The federation required the princely states to accede voluntarily",provision,A input,P2-fork,planned
-F09,"A prince could therefore wait, and waiting cost him nothing",cause,A input,P2-fork,planned
-F10,"The modified Communal Award fixed seats community by community",cause,A input,P6-ledger,planned
-F11,"The Act reproduced the communal divisions of 1909 and 1932",consequence,A input,P6-ledger,planned
-F12,"The Council of India, 15 members, is abolished",number,B pillar table r1,P1-matrix,planned
-F13,"The Secretary of State is retitled Secretary of State for India and Burma, with advisers",provision,B pillar table r1,P1-matrix,planned
-F14,"The last institutional trace of 1858 disappears",consequence,B pillar table r1,P1-matrix,planned
-F15,"The Viceroy and his executive council continue",provision,B pillar table r2,P1-matrix,planned
-F16,"The Viceroy's residuary powers and safeguards are enlarged, not reduced",provision,B pillar table r2,P1-matrix,planned
-F17,"An All India Federation of provinces and princely states is created",provision,B pillar table r3,P2-fork,planned
-F18,"Federal Assembly 375: 250 provincial and 125 princely",number,B pillar table r3,P1-matrix,planned
-F19,"Council of State 260: 156 provincial and 104 princely",number,B pillar table r3,P1-matrix,planned
-F20,"Three lists: Federal 59, Provincial 54, Concurrent 36",number,B pillar table r3,P1-matrix,planned
-F21,"Residuary powers go to the Viceroy",provision,B pillar table r3,P1-matrix,planned
-F22,"Dyarchy is introduced at the Centre and never came into operation",provision,B pillar table r3,P3-ladder,planned
-F23,"Provincial dyarchy is abolished",provision,B pillar table r4,P3-ladder,planned
-F24,"Provincial autonomy replaces it, ministers responsible to the provincial legislature",provision,B pillar table r4,P3-ladder,planned
-F25,"In force in 1937 and discontinued in 1939",date,B pillar table r4,P4-ruler,planned
-F26,"Bicameralism in six of eleven provinces: Bengal, Bombay, Madras, Bihar, Assam, United Provinces",name,B pillar table r4,P1-matrix,planned
-F27,"Franchise extended to about 14 per cent of the population",number,B pillar table r5,P5-tile,planned
-F28,"The Reserve Bank of India is provided for currency and credit",provision,B pillar table r5,P1-matrix,planned
-F29,"A Federal Railway Authority is set up",provision,B pillar table r5,P1-matrix,planned
-F30,"An Auditor-General serves the federation and the provinces",provision,B pillar table r5,P1-matrix,planned
-F31,"Seats reserved for the Depressed Classes",provision,B pillar table r6,P1-matrix,planned
-F32,"Special representation for women and labour",provision,B pillar table r6,P1-matrix,planned
-F33,"Burma is separated",provision,B pillar table r6,P1-matrix,planned
-F34,"Orissa and Sind are created as provinces",name,B pillar table r6,P1-matrix,planned
-F35,"The North-West Frontier Province becomes a full province in December 1931, giving eleven",date,B pillar table r6,P1-matrix,planned
-F36,"A Federal Court is set up in 1937",date,B pillar table r6,P1-matrix,planned
-F37,"Three classes of Public Service Commission",provision,B pillar table r6,P1-matrix,planned
-F38,"Safeguards for minorities are written into the Act",provision,B pillar table r6,P1-matrix,planned
-F39,"321 sections and 10 schedules, the longest constitutional document of its day",number,B pillar table r6,P5-tile,planned
-F40,"A specified number of states had to accede before the federation could be inaugurated",provision,Why the federation never formed,P2-fork,planned
-F41,"A prince chose between internal autonomy with rights for his subjects and staying out",cause,Why the federation never formed,P2-fork,planned
-F42,"The date the federation was due to be inaugurated is not stated in the station",date,Why the federation never formed,P2-fork,planned
-F43,"1950 named the states in the First Schedule and asked nobody",provision,Why the federation never formed,P2-fork,planned
-F44,"Article 3 lets Parliament change a state by ordinary law",provision,Why the federation never formed,P2-fork,planned
-F45,"A federation negotiated with princes against a Union formed by accession",consequence,Why the federation never formed,P2-fork,planned
-F46,"In 1919 the province had responsibility without money",cause,Two experiments,P4-ruler,planned
-F47,"In 1935 the province had both, and the centre got the split that had failed",provision,Two experiments,P3-ladder,planned
-F48,"Dyarchy at the centre could never have worked, and was never tried",consequence,Two experiments,P3-ladder,planned
-F49,"The Act is called a second milestone towards completely responsible government",provision,Two experiments,P4-ruler,planned
-F50,"No bill of rights in the Act",provision,Contained and not,P6-ledger,planned
-F51,"No provision for independence in the Act",provision,Contained and not,P6-ledger,planned
-F52,"The Viceroy keeps residuary power, a veto and the right to certify supply",provision,Contained and not,P6-ledger,planned
-F53,"The Constituent Assembly supplied both: Part III and the transfer of power",consequence,Contained and not,P6-ledger,planned
-F54,"The bicameral province becomes the State Legislative Council under Article 169",provision,Contained and not,P6-ledger,planned
-F55,"Reserved seats become Articles 330 and 332",provision,Contained and not,P6-ledger,planned
-F56,"Franchise becomes Article 326",provision,Contained and not,P6-ledger,planned
-F57,"Public Service Commissions become Articles 315 to 323",provision,Contained and not,P6-ledger,planned
-F58,"The Federal Court becomes the Supreme Court",provision,Contained and not,P6-ledger,planned
-F59,"The Auditor-General becomes the Comptroller and Auditor-General under Articles 148 to 151",provision,Contained and not,P6-ledger,planned
-F60,"The Letters Patent High Courts become the High Courts of Articles 214 to 216",provision,Contained and not,P6-ledger,planned
-F61,"Article 215 makes a High Court a court of record with contempt power",provision,Contained and not,P6-ledger,planned
-F62,"Article 227 gives a High Court superintendence over the courts below it",provision,Contained and not,P6-ledger,planned
-F63,"The Instrument of Instructions becomes the Directive Principles",provision,Contained and not,P6-ledger,planned
-F64,"The 1937 polls stood on a franchise of some three crore voters",number,C output,P4-ruler,planned
-F65,"The Congress formed ministries in most provinces in 1937",date,C output,P4-ruler,planned
-F66,"Two years of responsible government in the provinces and irresponsible government at the centre",consequence,C output,P4-ruler,planned
-F67,"The ministries resigned in 1939 when the Viceroy took India into the war",date,C output,P4-ruler,planned
-F68,"Autonomy at the bottom with autocracy at the top is a contradiction that cannot be lived with",consequence,C output,P4-ruler,planned
-F69,"After 1939: war, Quit India 1942, Cabinet Mission 1946, naval mutiny February 1946",date,C output,P4-ruler,planned
-F70,"The Simon report of 1930, three Round Tables, a White Paper of 1933 and a Joint Select Committee",date,card,P1-matrix,planned
-F71,"No Indian body voted on any of it",cause,card,P2-fork,planned
-F72,"Eleven provinces and 1,585 provincial assembly seats",number,card,P5-tile,planned
-F73,"151 reserved seats of the Depressed Classes under the Pact",number,card,P5-tile,planned
-F74,"The federation needed states holding half the seats, and the princes refused",provision,card,P2-fork,planned
-F75,"Section 93 survives as Article 356",provision,card,P6-ledger,planned
-F76,"It is the largest single instrument of the period, and every category but trade moved",consequence,card,P1-matrix,planned
-F77,"The province gains a ministry responsible to its own legislature",provision,card,P3-ladder,planned
-F78,"Hindi key terms: provincial autonomy, federal structure, three lists, franchise, minority",provision,header,P7-gloss,planned
-F79,"The Act is the 14th of 15 instruments in the chapter",number,fact box,P5-tile,planned
-F80,"Provincial autonomy is rung L5 on the ladder",provision,fact box,P3-ladder,planned
+F01,Act 14 of 15; the Government of India Act 1935 runs to 1950,number,fact box,P5-tile,placed
+F02,The machinery of 1950 was kept and its purpose reversed,consequence,fact box,P6-ledger,placed
+F03,Repealed by Article 395 on 26 January 1950,date,fact box,P6-ledger,placed
+F04,The Simon Report recommended abolishing provincial dyarchy,provision,A input,P1-matrix,placed
+F05,The Simon Report recommended extending responsibility in the provinces,provision,A input,P1-matrix,placed
+F06,The Simon Report recommended a federation,provision,A input,P1-matrix,placed
+F07,"Congress boycotted the Simon Commission, so no Indian consent stood behind the Act",cause,A input,P2-fork,placed
+F08,The federation required the princely states to accede voluntarily,provision,A input,P2-fork,placed
+F09,"A prince could therefore wait, and waiting cost him nothing",cause,A input,P2-fork,placed
+F10,The modified Communal Award fixed seats community by community,cause,A input,P6-ledger,placed
+F11,The Act reproduced the communal divisions of 1909 and 1932,consequence,A input,P6-ledger,placed
+F12,"The Council of India, 15 members, is abolished",number,B pillar table r1,P1-matrix,placed
+F13,"The Secretary of State is retitled Secretary of State for India and Burma, with advisers",provision,B pillar table r1,P1-matrix,placed
+F14,The last institutional trace of 1858 disappears,consequence,B pillar table r1,P1-matrix,placed
+F15,The Viceroy and his executive council continue,provision,B pillar table r2,P1-matrix,placed
+F16,"The Viceroy's residuary powers and safeguards are enlarged, not reduced",provision,B pillar table r2,P1-matrix,placed
+F17,An All India Federation of provinces and princely states is created,provision,B pillar table r3,P2-fork,placed
+F18,Federal Assembly 375: 250 provincial and 125 princely,number,B pillar table r3,P1-matrix,placed
+F19,Council of State 260: 156 provincial and 104 princely,number,B pillar table r3,P1-matrix,placed
+F20,"Three lists: Federal 59, Provincial 54, Concurrent 36",number,B pillar table r3,P1-matrix,placed
+F21,Residuary powers go to the Viceroy,provision,B pillar table r3,P1-matrix,placed
+F22,Dyarchy is introduced at the Centre and never came into operation,provision,B pillar table r3,P3-ladder,placed
+F23,Provincial dyarchy is abolished,provision,B pillar table r4,P3-ladder,placed
+F24,"Provincial autonomy replaces it, ministers responsible to the provincial legislature",provision,B pillar table r4,P3-ladder,placed
+F25,In force in 1937 and discontinued in 1939,date,B pillar table r4,P4-ruler,placed
+F26,"Bicameralism in six of eleven provinces: Bengal, Bombay, Madras, Bihar, Assam, United Provinces",name,B pillar table r4,P1-matrix,placed
+F27,Franchise extended to about 14 per cent of the population,number,B pillar table r5,P5-tile,placed
+F28,The Reserve Bank of India is provided for currency and credit,provision,B pillar table r5,P1-matrix,placed
+F29,A Federal Railway Authority is set up,provision,B pillar table r5,P1-matrix,placed
+F30,An Auditor-General serves the federation and the provinces,provision,B pillar table r5,P1-matrix,placed
+F31,Seats reserved for the Depressed Classes,provision,B pillar table r6,P1-matrix,placed
+F32,Special representation for women and labour,provision,B pillar table r6,P1-matrix,placed
+F33,Burma is separated,provision,B pillar table r6,P1-matrix,placed
+F34,Orissa and Sind are created as provinces,name,B pillar table r6,P1-matrix,placed
+F35,"The North-West Frontier Province becomes a full province in December 1931, giving eleven",date,B pillar table r6,P1-matrix,placed
+F36,A Federal Court is set up in 1937,date,B pillar table r6,P1-matrix,placed
+F37,Three classes of Public Service Commission,provision,B pillar table r6,P1-matrix,placed
+F38,Safeguards for minorities are written into the Act,provision,B pillar table r6,P1-matrix,placed
+F39,"321 sections and 10 schedules, the longest constitutional document of its day",number,B pillar table r6,P5-tile,placed
+F40,A specified number of states had to accede before the federation could be inaugurated,provision,Why the federation never formed,P2-fork,placed
+F41,A prince chose between internal autonomy with rights for his subjects and staying out,cause,Why the federation never formed,P2-fork,placed
+F42,The date the federation was due to be inaugurated is not stated in the station,date,Why the federation never formed,P2-fork,placed
+F43,1950 named the states in the First Schedule and asked nobody,provision,Why the federation never formed,P2-fork,placed
+F44,Article 3 lets Parliament change a state by ordinary law,provision,Why the federation never formed,P2-fork,placed
+F45,A federation negotiated with princes against a Union formed by accession,consequence,Why the federation never formed,P2-fork,placed
+F46,In 1919 the province had responsibility without money,cause,Two experiments,P4-ruler,placed
+F47,"In 1935 the province had both, and the centre got the split that had failed",provision,Two experiments,P3-ladder,placed
+F48,"Dyarchy at the centre could never have worked, and was never tried",consequence,Two experiments,P3-ladder,placed
+F49,The Act is called a second milestone towards completely responsible government,provision,Two experiments,P4-ruler,placed
+F50,No bill of rights in the Act,provision,Contained and not,P6-ledger,placed
+F51,No provision for independence in the Act,provision,Contained and not,P6-ledger,placed
+F52,"The Viceroy keeps residuary power, a veto and the right to certify supply",provision,Contained and not,P6-ledger,placed
+F53,The Constituent Assembly supplied both: Part III and the transfer of power,consequence,Contained and not,P6-ledger,placed
+F54,The bicameral province becomes the State Legislative Council under Article 169,provision,Contained and not,P6-ledger,placed
+F55,Reserved seats become Articles 330 and 332,provision,Contained and not,P6-ledger,placed
+F56,Franchise becomes Article 326,provision,Contained and not,P6-ledger,placed
+F57,Public Service Commissions become Articles 315 to 323,provision,Contained and not,P6-ledger,placed
+F58,The Federal Court becomes the Supreme Court,provision,Contained and not,P6-ledger,placed
+F59,The Auditor-General becomes the Comptroller and Auditor-General under Articles 148 to 151,provision,Contained and not,P6-ledger,placed
+F60,The Letters Patent High Courts become the High Courts of Articles 214 to 216,provision,Contained and not,P6-ledger,placed
+F61,Article 215 makes a High Court a court of record with contempt power,provision,Contained and not,P6-ledger,placed
+F62,Article 227 gives a High Court superintendence over the courts below it,provision,Contained and not,P6-ledger,placed
+F63,The Instrument of Instructions becomes the Directive Principles,provision,Contained and not,P6-ledger,placed
+F64,The 1937 polls stood on a franchise of some three crore voters,number,C output,P4-ruler,placed
+F65,The Congress formed ministries in most provinces in 1937,date,C output,P4-ruler,placed
+F66,Two years of responsible government in the provinces and irresponsible government at the centre,consequence,C output,P4-ruler,placed
+F67,The ministries resigned in 1939 when the Viceroy took India into the war,date,C output,P4-ruler,placed
+F68,Autonomy at the bottom with autocracy at the top is a contradiction that cannot be lived with,consequence,C output,P4-ruler,placed
+F69,"After 1939: war, Quit India 1942, Cabinet Mission 1946, naval mutiny February 1946",date,C output,P4-ruler,placed
+F70,"The Simon report of 1930, three Round Tables, a White Paper of 1933 and a Joint Select Committee",date,card,P1-matrix,placed
+F71,No Indian body voted on any of it,cause,card,P2-fork,placed
+F72,"Eleven provinces and 1,585 provincial assembly seats",number,card,P5-tile,placed
+F73,151 reserved seats of the Depressed Classes under the Pact,number,card,P5-tile,placed
+F74,"The federation needed states holding half the seats, and the princes refused",provision,card,P2-fork,placed
+F75,Section 93 survives as Article 356,provision,card,P6-ledger,placed
+F76,"It is the largest single instrument of the period, and every category but trade moved",consequence,card,P1-matrix,placed
+F77,The province gains a ministry responsible to its own legislature,provision,card,P3-ladder,placed
+F78,"Hindi key terms: provincial autonomy, federal structure, three lists, franchise, minority",provision,header,P7-gloss,placed
+F79,The Act is the 14th of 15 instruments in the chapter,number,fact box,P5-tile,placed
+F80,Provincial autonomy is rung L5 on the ladder,provision,fact box,P3-ladder,placed
