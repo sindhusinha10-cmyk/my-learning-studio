@@ -1,0 +1,52 @@
+id,fact,type,old_location,carrier,status
+F01,"1772, a Commons select committee under General John Burgoyne",date,input prose,table,allocated
+F02,"The reports made the servants' private fortunes a public record",consequence,input prose,table,allocated
+F03,"The Company could not meet its bills and asked for a loan",cause,input prose,table,allocated
+F04,"The loan was 1.4 million pounds, with conditions attached",number,input prose,table,allocated
+F05,"The bill went through the Commons in spring 1773",date,input prose,table,allocated
+F06,"Lord North was Prime Minister and Chancellor of the Exchequer",name,input prose,table,allocated
+F07,"The Act was replaced in 1781, after the Nandakumar affair",date,header note,table,allocated
+F08,"No veto for the Governor-General, 1773 to 1786",number,defect 1,arrow,allocated
+F09,"Subordination left undefined, 1773 to 1784",number,defect 2,arrow,allocated
+F10,"Two supremacies together, 1773 to 1781",number,defect 3,arrow,allocated
+F11,"The monopoly of trade was untouched",provision,pillar row 1,table,allocated
+F12,"The Commons said repeatedly that trade was not the subject",provision,pillar row 1,table,allocated
+F13,"The Court of Directors stays at 24",number,pillar row 2,table,allocated
+F14,"It must report to the British government",provision,pillar row 2,table,allocated
+F15,"That report was the first audit, with no power to act on it",provision,pillar row 3,table,allocated
+F16,"There was no power to act on the report",provision,pillar row 3,table,allocated
+F17,"Governor-General of Bengal, with an Executive Council of four",number,pillar row 4,table,allocated
+F18,"Warren Hastings was the first Governor-General",name,pillar row 4,table,allocated
+F19,"Bombay and Madras were made subordinate to Bengal",provision,pillar row 5,table,allocated
+F20,"The dual administration was abolished",provision,pillar row 6,table,allocated
+F21,"The Nawab became a pensioner",consequence,pillar row 6,table,allocated
+F22,"Law made by the Governor-General in council, by majority",provision,pillar row 7,table,allocated
+F23,"Of five votes he needed two of his four councillors",number,pillar row 7,table,allocated
+F24,"The foundations of central administration were laid",consequence,pillar row 8,table,allocated
+F25,"The presidencies kept their power to make local regulations",provision,pillar row 9,table,allocated
+F26,"They lost independence, not competence",consequence,pillar row 9,table,allocated
+F27,"Revenue continued from trade, territory and the salt tax",provision,pillar row 10,table,allocated
+F28,"A Supreme Court at Fort William, Calcutta, in 1774",date,pillar row 11,table,allocated
+F29,"One Chief Justice, Elijah Impey, and three judges",number,pillar row 11,table,allocated
+F30,"Private trade, presents and bribes were prohibited",provision,pillar row 11,table,allocated
+F31,"One of five votes, with no veto over the council",cause,defect 1,card,allocated
+F32,"GG plus two councillors is 3 of 5",number,defect 1,card,allocated
+F33,"GG plus one is 2 of 5",number,defect 1,card,allocated
+F34,"He needed two allies out of four",number,defect 1,card,allocated
+F35,"Two of his councillors were his open political enemies",cause,defect 1,card,allocated
+F36,"An office was given powers it did not possess",consequence,defect 1,card,allocated
+F37,"Subordination was written and never defined",cause,defect 2,card,allocated
+F38,"Nothing was said on direct correspondence with London",provision,defect 2,card,allocated
+F39,"Nothing was said on who controlled the presidency armies",provision,defect 2,card,allocated
+F40,"Nothing was said on whose orders prevailed in a dispute",provision,defect 2,card,allocated
+F41,"Each governor read the silence as permission",consequence,defect 2,card,allocated
+F42,"Vague subordination is worse than none",consequence,defect 2,card,allocated
+F43,"A Court by charter and a Council by statute, one province",provision,defect 3,card,allocated
+F44,"The Court claimed jurisdiction over acts of revenue collection",cause,defect 3,card,allocated
+F45,"The Court refused to register the Council's regulations",cause,defect 3,card,allocated
+F46,"1775, the Court hanged Maharaja Nandakumar for forgery",date,defect 3,card,allocated
+F47,"1779, writs against collectors at Cossijurah and Patna",date,defect 3,card,allocated
+F48,"Hastings answered the writs with armed sepoys",consequence,defect 3,card,allocated
+F49,"It was the first step by the British government to control the Company",consequence,input prose,text,allocated
+F50,"It recognised the political and administrative functions of the Company",consequence,input prose,text,allocated
+F51,"It laid the foundations of central administration in India",consequence,input prose,text,allocated
