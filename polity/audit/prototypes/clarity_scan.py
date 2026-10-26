@@ -53,8 +53,10 @@ if os.environ.get("CLARITY_LEGACY"):
 ABSTRACT = r"\b(logic|grammar|architecture|machinery|vocabulary|register|paradox|tension|" \
            r"structural|structure of|the terms of|the language of|the question of|" \
            r"the politics of|the economics of|the meaning of|the idea of|the fact of)\b"
+# v3.1 of 26 October 2026: "skeleton" is a literal term in this book now, because every
+# station carries an answer skeleton, so it is no longer counted as a figure of speech.
 METAPHOR = r"\b(invisible|hinge|seam|spine|shadow|silent|quiet|unspoken|backbone|" \
-           r"fault line|load bearing|reduced itself to|membrane|skeleton|nerve)\b"
+           r"fault line|load bearing|reduced itself to|membrane|nerve)\b"
 HEDGE = r"(which is|and one that|in the sense that|that is to say|in other words|" \
         r"what is really|not merely|rather than merely|if anything)"
 NOBODY = re.compile(r"[A-Z][a-z]{2,}|\d")
@@ -70,7 +72,10 @@ def flags_for(t, tag="p"):
     sents = max(1, len(re.findall(r"[.!?]", t)))
     f = []
     if VERSION >= 3:
-        if tag != "td" and words / sents > 38:
+        # v3.1: a block of one sentence under the 45 word ceiling is not long, it is one
+        # sentence. This is the third correction to LONG, and each one removed cases where
+        # the block already complied with the standard.
+        if tag != "td" and words > 45 and words / sents > 40:
             f.append("LONG")
         if tag != "td" and words > 140:
             f.append("WALL")
@@ -82,7 +87,9 @@ def flags_for(t, tag="p"):
         f.append("METAPHOR")
     if len(re.findall(HEDGE, t, re.I)) >= 2:
         f.append("HEDGE")
-    if not NOBODY.search(t.replace("India", "")) and words > 25:
+    # v3.1: NOBODY is a paragraph test. A table cell is a fragment by design, and a
+    # definitional cell has no name or digit in it because it does not need one.
+    if tag != "td" and not NOBODY.search(t.replace("India", "")) and words > 25:
         f.append("NOBODY")
     if t.count("\u2021") + t.count("\u2020") >= 3 and "DEBRIS" not in f:
         f.append("DEBRIS")

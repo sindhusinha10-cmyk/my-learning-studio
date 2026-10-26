@@ -73,3 +73,40 @@ An instrument change is allowed. An instrument change made to lower a number is 
 test, in future: state what the old rule got wrong, show the counts under both rules at
 both heads, keep the old rule runnable, and publish the file. This document does that, and
 the fivefold fall it produces is the reason the test has to exist.
+
+---
+
+## 6. Version 3.1, 26 October 2026, the same evening: three flags removed, and why each was wrong
+
+At `22ed03f` version 3 reported 11 flags. Four were LONG, on blocks of 43, 45, 45 and 79
+words. Three of those blocks are **one sentence each, at or under the 45-word ceiling**,
+and the fourth is two sentences inside the paragraph band. In other words, version 3 was
+still flagging prose that complies with the standard, which is the exact fault that
+version 3 existed to remove. Version 3.1 changes three things:
+
+| Change | Reason |
+|---|---|
+| LONG only when the block is over 45 words **and** averages over 40 a sentence | a block of one 45-word sentence is one sentence, not a wall |
+| NOBODY applies to paragraphs, not to table cells | a cell is a fragment by design; a definitional cell has no name in it because it needs none |
+| "skeleton" removed from METAPHOR | every station now carries an answer skeleton, so the word is literal in this book |
+
+The counts under each version, at each head:
+
+| Tree | v1 | v2 | v3 | v3.1 |
+|---|---|---|---|---|
+| `151abef` | 224 | 211 | 184 | 181 |
+| `6cbb222` | not run | 121 | 38 | 33 |
+| `7c89026` | 207 | 121 | 38 | 33 |
+| `22ed03f` | not run | 11 | 11 | **3** |
+
+What is left at `22ed03f` is three real figures of speech, and all three are the ones the
+editor named in the first place:
+
+```
+p2-s6  "The last item on row 6 is the one with the longest shadow."
+p2-s1  "The invisible fourth stream"
+p2-s1  "reduced itself to a handful of mud and salt"
+```
+
+That is a defensible end state for an instrument of this kind. The next move on prose is
+not another version, it is three edits.
