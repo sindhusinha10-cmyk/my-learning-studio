@@ -1,0 +1,104 @@
+# Station map for the three chapters that have research
+
+The research files were written against a station plan, and the served pages carry a slightly different set. Nothing is missing on either side; the ids simply do not line up one to one. This file is the translation, so the implementor never has to guess where a block goes.
+
+Read it with the three research files open. Each row is one station: the id on the served page today, the id the research uses, the title the station should carry, and the number of blocks that land in it. **The block counts are the test.** If a station ends up with fewer blocks than its row says, a block was dropped, and the build must not be committed.
+
+---
+
+## Chapter 12, Parliament, `polity/book/src/13-union-legislature.html`
+
+Research: `parts/part-11.md` (65 blocks) and `parts/part-12.md` (54 blocks), 119 in all. Served page today: 13 stations, 4,160 words.
+
+| Order | Served id today | Research HOME | Station | Blocks |
+|---:|---|---|---|---:|
+| 12.0 | `s12-0` | `s12-0` | Parliament is three parts, not two Houses | 2 |
+| 12.1 | `s12-1` | `s12-1` | The two Houses, and how each is filled | 8 |
+| 12.2 | `s12-2` | `s12-2` | Duration: a permanent House and a House with a life | 4 |
+| 12.3 | `s12-3` | `s12-3` | Membership, disqualification and the Tenth Schedule | 12 |
+| 12.4 | `s12-4` | `s12-4` | The Speaker, the Chairman and the vote that decides a tie | 8 |
+| 12.5 | `s12-5` | `s12-5` | Sessions, and the four ways of stopping | 6 |
+| 12.6 | `s12-6` | `s12-6` | The four majorities, and the article that uses each | 4 |
+| 12.7 | `s12-7` | `s12-7` | A bill, and the three kinds of bill | 11 |
+| 12.8 | `s12-8` | `s12-8` | The budget, and what the annual statement must show | 10 |
+| 12.9 | new | `s12-16` | From grant to appropriation: cut motions, the guillotine and three funds | 12 |
+| 12.10 | new | `s12-13` | The committees of the purse, and the twenty four that sit all year | 12 |
+| 12.11 | `s12-9` | `s12-9` | Privileges, and the question of sovereignty | 10 |
+| 12.12 | new | `s12-15` | The devices a member has: motions, hours and what each can do | 4 |
+| 12.13 | `s12-10` | `s12-10` | Madhya Pradesh in Parliament | 8 |
+| 12.14 | `s12-11` | `s12-11` | Current affairs: two windows | 8 |
+| 12.15 | `s12-12` | none | The card, and what this chapter admits | 0 |
+
+Three stations are new, and they are the three the blueprint called absent: the money after the budget, the committees, and the devices. Five served stations keep their content and change only their id, if ids are kept contiguous: what is `s12-9` today becomes `s12-11`, `s12-10` becomes `s12-13`, `s12-11` becomes `s12-14`, `s12-12` becomes `s12-15`. **If renumbering is more risk than it is worth, keep every served id as it is and give the three new stations the ids `s12-16`, `s12-13` and `s12-15`, placing them in the reading order above.** The reading order matters, the ids do not.
+
+The card carries no research, by design: it is a synthesis of the chapter, written from the chapter itself.
+
+## Chapter 15, the Supreme Court, `polity/book/src/16-supreme-court.html`
+
+Research: `parts/part-14.md` (73 blocks). Served page today: 13 stations, 4,726 words.
+
+| Order | Served id today | Research HOME | Station | Blocks |
+|---:|---|---|---|---:|
+| 15.0 | `s15-0` | `s15-0` | One court, one Constitution, and a remark that is quoted | 2 |
+| 15.1 | `s15-1` | `s15-1` | **Thirty eight** judges, seven statutes and no constitutional number | 6 |
+| 15.2 | `s15-2` | `s15-2` | Consultation: four cases and one word | 4 |
+| 15.3 | `s15-3` | `s15-3` | Who can be a judge, what a judge is paid, and how a judge is removed | 8 |
+| 15.4 | `s15-4` | `s15-4` | Three temporary judges, three different articles | 1 |
+| 15.5 | `s15-5` | `s15-5` | Delhi, a court of record, and the contempt power | 2 |
+| 15.6 | `s15-6` | `s15-6` | The jurisdictions, sorted by who else may act | 10 |
+| 15.7 | `s15-7` | `s15-7` | Review, activism and PIL are three things, not one | 1 |
+| 15.8 | `s15-8` | `s15-8` | The five locks, and the one that does not hold | 2 |
+| 15.9 | `s15-9` | `s15-9` | The amendment that lasted a year | 3 |
+| 15.10 | new | `s15-13` | Judicial review, from Golaknath to the ninth schedule | 7 |
+| 15.11 | new | `s15-14` | PIL: the four cases that built it | 4 |
+| 15.12 | new | `s15-15` | Six doctrines a reader is expected to name | 6 |
+| 15.13 | `s15-10` | `s15-10` | Madhya Pradesh in the Supreme Court | 9 |
+| 15.14 | `s15-11` | `s15-11` | Current affairs: two windows | 8 |
+| 15.15 | `s15-12` | none | The card, and what this chapter admits | 0 |
+
+**One headline must change before anything else in this chapter.** The station at `s15-1` is headed "Thirty four". The sanctioned strength of the Supreme Court has been 38 since August 2026, and three correction blocks in the research say so by naming that heading. The heading, the `data-nav` label, the number in the prose, and the card all have to move together, or the chapter prints a number that is no longer true in four places.
+
+## Chapter 16, the High Courts, `polity/book/src/17-high-courts.html`
+
+Research: `parts/part-15.md` (86 blocks). Served page today: 15 stations, 4,297 words.
+
+| Order | Served id today | Research HOME | Station | Blocks |
+|---:|---|---|---|---:|
+| 16.0 | `s16-0` | `s16-0` | The court most litigants reach | 6 |
+| 16.1 | `s16-1` | `s16-1` | Twenty five courts, and the three that serve more than one State | 5 |
+| 16.2 | `s16-2` | `s16-2` | Composition and appointment, from the text to the collegium | 6 |
+| 16.3 | `s16-3` | `s16-3` | Qualification, oath, salary, and a pension paid by the Union | 7 |
+| 16.4 | `s16-4` | `s16-4` | Sixty two, removal, and the transfer without a hearing | 4 |
+| 16.5 | `s16-5` | `s16-5` | Acting, additional and retired judges | 4 |
+| 16.6 | `s16-6` | `s16-6` | The safeguards, and the two that are particular to a High Court | 2 |
+| 16.7 | `s16-7` | `s16-7` | Seven heads of jurisdiction, and the writ that is wider than Article 32 | 12 |
+| 16.8 | `s16-8` | `s16-8` | What the Constitution added to a court that already existed | 3 |
+| 16.9 | `s16-9` | `s16-9` | The subordinate judiciary, and the officer with two names | 7 |
+| 16.10 | `s16-10` | `s16-10` | Five courts that Parliament invented | 5 |
+| 16.11 | `s16-11` | `s16-11` | The court that moved, and then divided | 2 |
+| 16.12 | `s16-12` | `s16-12` | Madhya Pradesh: Jabalpur, Indore, Gwalior | 6 |
+| 16.13 | new | `s16-15` | The All India Judicial Service: the power, the limit, the case | 3 |
+| 16.14 | new | `s16-16` | The courts outside the courts: Lok Adalat, Gram Nyayalaya, mediation | 5 |
+| 16.15 | `s16-13` | `s16-13` | Current affairs: two windows | 9 |
+| 16.16 | `s16-14` | none | The card, and what this chapter admits | 0 |
+
+Chapter 16 is the odd one out and the easiest to build: every served station has research, and only two stations are new.
+
+---
+
+## The test that must pass before a commit
+
+| Chapter | Blocks in research | Blocks placed | Stations served today | Stations after | Words today |
+|---|---:|---:|---:|---:|---:|
+| 12 | 119 | 119 | 13 | 16 | 4,160 |
+| 15 | 73 | 73 | 13 | 16 | 4,726 |
+| 16 | 86 | 86 | 15 | 17 | 4,297 |
+
+Two mechanical checks, both already in the repository, both run after every station rather than at the end: `python3 tools/check_chapter.py polity/book/src/<file>.html` and `python3 tools/nodash.py`. Then `python3 tools/build_book.py --check`. A station that loses a block does not pass the first; a paragraph that carries a dash does not pass the second.
+
+## What the research does not give you, and what to do about it
+
+- **No prose.** Every block is a claim with a source, a date and a home station. The sentences are yours to write, and they must be written to the chapter's own voice, not pasted as a list.
+- **No figure ids.** The diagrams are specified in words, in section 11 of each part, with the station they belong to and the numbers they must carry. Give them figkit ids yourself and add them to the figure register.
+- **No word ceiling.** The chapter's rule is no repetition and no exaggeration; where a claim in the research repeats a sentence already on the page, the research block wins and the older sentence goes.
+- **Four blocks are marked medium confidence, and three are marked to verify.** They are named in `polity/audit/AUDIT-11-research-02-chapter-12.md`. Print them as facts only if you can close them; otherwise print them as reported and say so in the sentence.
