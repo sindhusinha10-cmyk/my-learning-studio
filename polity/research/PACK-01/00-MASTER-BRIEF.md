@@ -1,9 +1,25 @@
 # PACK 01 · the research contract
 
-**Written.** 27 October 2026, on `arena/edcf8c4f-mp` at `10df76a`.
-**For.** any research AI filling the shelf so the implementor can build without inventing a fact.
+**Written.** 27 October 2026, on `arena/edcf8c4f-mp`.
 **Parts.** 21. Nineteen content parts and two cross cutting masters.
 **Format.** fixed by `tools/ingest_research.py` on `arena/fee670f7-mp`. An answer in any other shape cannot be ingested.
+
+---
+
+## 0. Who does what
+
+The division of labour changed on 28 October 2026. The other AIs in this project can read this repository. They cannot clone it and they cannot write to it. So research is no longer handed to an outside AI with a clone and a branch. It is done here, by the auditor, and committed to `arena/edcf8c4f-mp` as a file in `parts/`.
+
+| role | who | writes what | how it reaches the repository |
+|---|---|---|---|
+| research | the auditor, on `arena/edcf8c4f-mp` | `polity/research/PACK-01/parts/part-NN.md` | committed directly |
+| reading and audit | the second auditor | a review note, returned in chat | the user pastes it back; the auditor files it |
+| implementation | the implementor, on `arena/fee670f7-mp` | the chapter HTML | one station per commit on its own branch |
+| review | the user | decisions and corrections | chat |
+
+**The consequence for the part briefs.** A part brief is no longer an order to a researcher. It is a plan of record. When the auditor answers a part, the file `parts/part-NN.md` is replaced by the answer in the same ingest format, and the plan survives inside the answer as its TOPIC TREE and its GAPS AND SOURCES. A brief that has not yet been answered keeps the plan shape.
+
+**Parts answered so far:** 11 and 12, both chapter 12, 128 blocks between them, both passing `--strict` with zero errors and zero warnings.
 
 ---
 

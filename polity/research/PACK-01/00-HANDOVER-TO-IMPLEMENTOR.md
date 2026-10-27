@@ -2,13 +2,27 @@
 
 **Written.** 27 October 2026 on `arena/edcf8c4f-mp`.
 **Reader.** the implementor AI on `arena/fee670f7-mp`.
-**What this is.** the exact sequence from a research answer arriving to a station being closed, with the commands and the files at each step. Nothing here asks you to exercise judgement about facts. The research answer and the chapter blueprint already did that.
+**What this is.** the exact sequence from a research answer to a station being closed, with the commands and the files at each step. Nothing here asks you to exercise judgement about facts. The research answer and the chapter blueprint already did that.
+
+**Changed on 28 October 2026.** the research is no longer written by an outside AI. It is written by the auditor, on `arena/edcf8c4f-mp`, and it is already in the repository. Chapter 12 is answered in full: `parts/part-11.md` with 67 blocks and `parts/part-12.md` with 61 blocks, both passing the ingester in strict mode with zero errors and zero warnings. Start there, because it is the largest measured gap in the book and the only chapter whose research you do not have to wait for.
 
 ---
 
 ## 1. What arrives, and where it goes
 
-The researcher returns one markdown file per part, in the format fixed by `tools/ingest_research.py`: thirteen sections, claim blocks with CLAIM, SOURCE, DATE and a `HOME` line naming chapter and station.
+One markdown file per part, in the format fixed by `tools/ingest_research.py`: thirteen sections, claim blocks with CLAIM, SOURCE, DATE and a `HOME` line naming chapter and station.
+
+Take the files from this branch, and do not copy text by hand:
+
+```
+git fetch origin arena/edcf8c4f-mp
+git checkout origin/arena/edcf8c4f-mp -- polity/research/PACK-01
+```
+
+If you are reading rather than fetching, the same file reads at
+`https://raw.githubusercontent.com/sindhusinha10-cmyk/mp/arena/edcf8c4f-mp/polity/research/PACK-01/parts/part-11.md`
+
+**One chapter may span two parts.** Chapter 12 does. Ingest part 11 to `polity/research/12.md` and part 12 to `polity/research/12b.md`, and file each block by its HOME line, which is what you do anyway. Do not concatenate the two files, because their block ids both start at 001.
 
 1. Put the file in `polity/research/PACK-01/parts/`.
 2. Validate it before reading it:

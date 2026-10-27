@@ -404,10 +404,26 @@ part(21, ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12"
 
 HEAD_MASTER = """# PACK 01 · the research contract
 
-**Written.** 27 October 2026, on `arena/edcf8c4f-mp` at `10df76a`.
-**For.** any research AI filling the shelf so the implementor can build without inventing a fact.
+**Written.** 27 October 2026, on `arena/edcf8c4f-mp`.
 **Parts.** 21. Nineteen content parts and two cross cutting masters.
 **Format.** fixed by `tools/ingest_research.py` on `arena/fee670f7-mp`. An answer in any other shape cannot be ingested.
+
+---
+
+## 0. Who does what
+
+The division of labour changed on 28 October 2026. The other AIs in this project can read this repository. They cannot clone it and they cannot write to it. So research is no longer handed to an outside AI with a clone and a branch. It is done here, by the auditor, and committed to `arena/edcf8c4f-mp` as a file in `parts/`.
+
+| role | who | writes what | how it reaches the repository |
+|---|---|---|---|
+| research | the auditor, on `arena/edcf8c4f-mp` | `polity/research/PACK-01/parts/part-NN.md` | committed directly |
+| reading and audit | the second auditor | a review note, returned in chat | the user pastes it back; the auditor files it |
+| implementation | the implementor, on `arena/fee670f7-mp` | the chapter HTML | one station per commit on its own branch |
+| review | the user | decisions and corrections | chat |
+
+**The consequence for the part briefs.** A part brief is no longer an order to a researcher. It is a plan of record. When the auditor answers a part, the file `parts/part-NN.md` is replaced by the answer in the same ingest format, and the plan survives inside the answer as its TOPIC TREE and its GAPS AND SOURCES. A brief that has not yet been answered keeps the plan shape.
+
+**Parts answered so far:** 11 and 12, both chapter 12, 128 blocks between them, both passing `--strict` with zero errors and zero warnings.
 
 ---
 
@@ -582,11 +598,29 @@ AUDITOR2 = """# Brief for the second auditor
 **Reader.** a second audit AI, working independently of the first.
 **Task.** review three things: the blueprints, the research pack, and the implementation, in that order. Then say what neither the first auditor nor the planner has caught.
 
-You do not edit HTML. You do not edit another branch. You read, you measure, you report.
+You do not edit HTML. You do not edit another branch. You read, you measure, you report. You also cannot clone: the files below are read on GitHub, in the browser, at the raw addresses given in section 1. Do not ask for a clone and do not ask for a branch; nothing here needs one.
 
 ---
 
-## 1. Where everything is
+## 1. Where everything is, and how to read it without a clone
+
+Every path in the table reads at a URL of this shape:
+
+```
+https://raw.githubusercontent.com/sindhusinha10-cmyk/mp/<branch>/<path>
+```
+
+For example, this brief is at
+`https://raw.githubusercontent.com/sindhusinha10-cmyk/mp/arena/edcf8c4f-mp/polity/research/PACK-01/00-REVIEW-BRIEF-FOR-AUDITOR-2.md`
+
+and the researched part on chapter 12 is at
+`https://raw.githubusercontent.com/sindhusinha10-cmyk/mp/arena/edcf8c4f-mp/polity/research/PACK-01/parts/part-11.md`
+
+A directory listing, if you need one, reads at `https://github.com/sindhusinha10-cmyk/mp/tree/<branch>/<path>`. Where this brief tells you to run a script, you cannot run it. Say so in your return and check the same point by reading the two files the script would compare.
+
+---
+
+## 1a. Where everything is
 
 | What | Branch | Path |
 |---|---|---|
@@ -789,16 +823,24 @@ def render_part(d):
 
 def main():
     os.makedirs(PARTS, exist_ok=True)
-    rows = []
+    rows, kept = [], []
     for d in P:
-        open(os.path.join(PARTS, "part-%02d.md" % d["n"]), "w", encoding="utf-8").write(render_part(d))
+        path = os.path.join(PARTS, "part-%02d.md" % d["n"])
+        if os.path.exists(path) and "**Researched by.**" in open(path, encoding="utf-8").read(4000) \
+                and not os.environ.get("FORCE"):
+            kept.append(d["n"])
+        else:
+            open(path, "w", encoding="utf-8").write(render_part(d))
         rows.append("| %02d | %s | %s | about %d |" % (d["n"], ", ".join(d["chapters"]),
                                                        "; ".join(d["must"][:2])[:70] + " and more", d["blocks"]))
     open(os.path.join(OUT, "00-MASTER-BRIEF.md"), "w", encoding="utf-8").write(
         HEAD_MASTER + "\n".join(rows) + "\n" + TAIL_MASTER)
     open(os.path.join(OUT, "00-DATA-NEEDED.md"), "w", encoding="utf-8").write(DATA_NEEDED)
     open(os.path.join(OUT, "00-REVIEW-BRIEF-FOR-AUDITOR-2.md"), "w", encoding="utf-8").write(AUDITOR2)
-    print("wrote %d part briefs and 3 companion briefs to %s" % (len(P), OUT))
+    print("wrote %d part briefs and 3 companion briefs to %s" % (len(P) - len(kept), OUT))
+    if kept:
+        print("kept %d answered parts untouched: %s (set FORCE=1 to overwrite)"
+              % (len(kept), ", ".join("%02d" % n for n in kept)))
 
 
 if __name__ == "__main__":

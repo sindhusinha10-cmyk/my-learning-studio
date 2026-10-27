@@ -4,11 +4,29 @@
 **Reader.** a second audit AI, working independently of the first.
 **Task.** review three things: the blueprints, the research pack, and the implementation, in that order. Then say what neither the first auditor nor the planner has caught.
 
-You do not edit HTML. You do not edit another branch. You read, you measure, you report.
+You do not edit HTML. You do not edit another branch. You read, you measure, you report. You also cannot clone: the files below are read on GitHub, in the browser, at the raw addresses given in section 1. Do not ask for a clone and do not ask for a branch; nothing here needs one.
 
 ---
 
-## 1. Where everything is
+## 1. Where everything is, and how to read it without a clone
+
+Every path in the table reads at a URL of this shape:
+
+```
+https://raw.githubusercontent.com/sindhusinha10-cmyk/mp/<branch>/<path>
+```
+
+For example, this brief is at
+`https://raw.githubusercontent.com/sindhusinha10-cmyk/mp/arena/edcf8c4f-mp/polity/research/PACK-01/00-REVIEW-BRIEF-FOR-AUDITOR-2.md`
+
+and the researched part on chapter 12 is at
+`https://raw.githubusercontent.com/sindhusinha10-cmyk/mp/arena/edcf8c4f-mp/polity/research/PACK-01/parts/part-11.md`
+
+A directory listing, if you need one, reads at `https://github.com/sindhusinha10-cmyk/mp/tree/<branch>/<path>`. Where this brief tells you to run a script, you cannot run it. Say so in your return and check the same point by reading the two files the script would compare.
+
+---
+
+## 1a. Where everything is
 
 | What | Branch | Path |
 |---|---|---|
