@@ -337,10 +337,10 @@ CONFIDENCE: high
 HOME: ch12 s12-15
 
 ### [J-003] JUDGMENT · a Speaker must decide, and quickly
-CLAIM: In Keisham Meghachandra Singh v. Speaker, Manipur Legislative Assembly the Supreme Court held that a Speaker should decide a disqualification petition under the Tenth Schedule within a reasonable period, and indicated three months as the norm, so a Speaker's freedom to sit on a petition has a judicial edge; the report citation is disputed between (2020) 3 SCC 637 and a later volume and is to verify before print.
-SOURCE: Keisham Meghachandra Singh v. Hon'ble Speaker, Manipur Legislative Assembly, judgment of 2020, citation to verify.
-DATE: 2020
-CONFIDENCE: medium
+CLAIM: In Keisham Meghachandra Singh v. Hon'ble Speaker, Manipur Legislative Assembly the Supreme Court held that a Speaker should decide a disqualification petition under the Tenth Schedule within a reasonable period and observed that three months is a desirable norm, so a Speaker's freedom to sit on a petition has a judicial edge; the citation is (2021) 16 SCC 503 : 2020 SCC OnLine SC 55, and the volume year is 2021 although the judgment is of 21 January 2020.
+SOURCE: Keisham Meghachandra Singh v. Hon'ble Speaker, Manipur Legislative Assembly, (2021) 16 SCC 503 : 2020 SCC OnLine SC 55, judgment of 21 January 2020, reported at that citation in the Supreme Court's own judgment of 8 April 2025.
+DATE: 2020-01-21
+CONFIDENCE: high
 HOME: ch12 s12-3
 
 ---

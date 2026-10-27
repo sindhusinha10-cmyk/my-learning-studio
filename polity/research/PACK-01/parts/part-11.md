@@ -320,7 +320,7 @@ DATE: 1950-01-26
 CONFIDENCE: high
 HOME: ch12 s12-7
 
-### [F-037] FACT · the Speaker's certificate is final on its face
+### [F-037] FACT · the Explanation that keeps an ordinary bill ordinary
 CLAIM: The Explanation to Article 110 provides that a bill is not deemed to be a money bill by reason only that it provides for the imposition of fines or other pecuniary penalties, or for the demand or payment of fees for licences or fees for services, or for the imposition, abolition, remission, alteration or regulation of any local tax, so those incidental clauses do not change the character of a bill that is otherwise ordinary.
 SOURCE: Constitution of India, Article 110(3) and the Explanation to Article 110.
 DATE: 1950-01-26
@@ -363,8 +363,8 @@ CONFIDENCE: high
 HOME: ch12 s12-7
 
 ### [F-043] FACT · financial bills come in two kinds
-CLAIM: Article 117(1) covers a bill containing Article 110 matters plus other matters, and such a bill needs the President's recommendation and cannot be introduced in the Council of States; Article 117(3) covers a bill involving expenditure from the Consolidated Fund of India, which may be introduced in either House but cannot be considered without the President's recommendation.
-SOURCE: Constitution of India, Article 117(1) and 117(3).
+CLAIM: A bill making provision for Article 110(1)(a) to (f) matters, but not qualifying as a money bill because it also contains other matters, needs the President's recommendation for introduction and cannot be introduced in the Council of States, and after introduction in the House of the People it follows ordinary bicameral passage; a bill outside Article 117(1) whose enactment would involve expenditure from the Consolidated Fund of India may be introduced in either House, but neither House may pass it unless the President has recommended its consideration to that House.
+SOURCE: Constitution of India, Article 117(1) and 117(3); Ministry of Law and Justice, Legislative Department, handbook on financial business, on the recommendation being obtained for each House separately.
 DATE: 1950-01-26
 CONFIDENCE: high
 HOME: ch12 s12-7

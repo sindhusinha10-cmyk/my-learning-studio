@@ -118,7 +118,7 @@ Rules the ingester enforces or warns on, so write to them and not against them:
 | 13 | 13, 14 | the Governor, appointment, discretion and reservation of bills; the Ch and more | about 60 | plan |
 | 14 | 15 | the Court's place; judges, the collegium and the memorandum of procedu and more | about 55 | answered, see the file |
 | 15 | 16 | the High Courts, Article 214 to 231, and the twenty five courts; appoi and more | about 70 | answered, see the file |
-| 16 | 17, 19 | the three proclamations and their arithmetic; the effect on rights and and more | about 55 | plan |
+| 16 | 17, 19 | the three proclamations and their arithmetic; the effect on rights and and more | about 55 | answered, see the file |
 | 17 | 20, 21 | the 73rd and 74th Amendments in one grid each; the Eleventh and Twelft and more | about 65 | plan |
 | 18 | 22, 23 | the seven constitutional bodies, appointment, tenure, removal; the sta and more | about 65 | plan |
 | 19 | 24, 25, 26 | regulators and quasi judicial bodies, tribunals under 323A and 323B; t and more | about 75 | plan |
