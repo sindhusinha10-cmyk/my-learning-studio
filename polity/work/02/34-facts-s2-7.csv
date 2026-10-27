@@ -1,0 +1,5 @@
+id,fact,baseline_text,new_home,kind
+T01,B N Rau produced the first working draft in October 1947,"Ambedkar had been the principal author of the draft that the Committee was reworking","corrected in place, s2-7, chairman paragraph, Rau's draft stated",correction
+T02,Ambedkar chaired the Committee that reworked Rau's draft,"principal author sentence",s2-7 chairman paragraph,correction
+T03,Ambedkar had no party following in the Assembly,s2-7,s2-7 chairman paragraph retained,retained
+T04,Father of the Constitution attaches to Ambedkar and not Nehru or Patel,s2-7,s2-7 chairman paragraph retained,retained
