@@ -20,10 +20,10 @@ Not by pasting. The rule is:
 
 - **A `[V]` block** becomes the Verbatim block, or the source line under it.
 - **A `[J]` block** becomes a rung on the doctrine ladder, with its year and bench.
-- **An `[F]` block** may be asserted in the argument — it has a value, a year and a source, which is exactly what the rung tags require.
+- **An `[F]` block** may be asserted in the argument : it has a value, a year and a source, which is exactly what the rung tags require.
 - **A `[C]` block** fills the Current Affairs panel by window; `superseded` items stay, labelled.
 - **An `[M]` block** fills an MP slot, by its `SLOT` field.
-- **A `[P]` block** goes into the Exam block verbatim — never paraphrased.
+- **A `[P]` block** goes into the Exam block verbatim, never paraphrased.
 - **An `[X]` block** is a correction: check that the error is not reproduced anywhere in our text.
 
 Anything in a GAPS section is a known hole. It is either filled in a second round or the sentence that needed it is cut. **A chapter does not cite a gap.**
