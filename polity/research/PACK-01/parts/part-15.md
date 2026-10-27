@@ -518,6 +518,7 @@ CLAIM: Between March 2020 and April 2024 the High Courts and the Supreme Court t
 SOURCE: Supreme Court of India, e-Committee, e-Courts Project Phase II status report, April 2024.
 DATE: 2024-04
 WINDOW: A
+REVIEW_BY: 2027-04-30
 STATUS: current
 CONFIDENCE: medium
 HOME: ch16 s16-13
@@ -527,6 +528,7 @@ CLAIM: The Tribunals Reforms Act, 2021, being Act 33 of 2021, dissolved the appe
 SOURCE: Tribunals Reforms Act, 2021, sections 2 and 3 and the Schedule; Department of Legal Affairs note on the abolished tribunals.
 DATE: 2021-08-13
 WINDOW: A
+REVIEW_BY: 2027-04-30
 STATUS: current
 CONFIDENCE: high
 HOME: ch16 s16-13
@@ -536,6 +538,7 @@ CLAIM: In July 2021 the Supreme Court struck down the provisions of the Tribunal
 SOURCE: Madras Bar Association v. Union of India, (2021) 7 SCC 369, judgment of 14 July 2021.
 DATE: 2021-07-14
 WINDOW: A
+REVIEW_BY: 2027-04-30
 STATUS: current
 CONFIDENCE: high
 HOME: ch16 s16-13
@@ -545,6 +548,7 @@ CLAIM: The Bharatiya Nyaya Sanhita, 2023, the Bharatiya Nagarik Suraksha Sanhita
 SOURCE: Gazette notifications S.O. 850(E) and 851(E), 24 February 2024, bringing the three Acts into force on 1 July 2024.
 DATE: 2024-07-01
 WINDOW: B
+REVIEW_BY: 2027-04-30
 STATUS: current
 CONFIDENCE: high
 HOME: ch16 s16-13
@@ -554,6 +558,7 @@ CLAIM: Against a sanctioned strength of 1,122 judges in the 25 High Courts, 781 
 SOURCE: Department of Justice, statement of sanctioned, working and vacant posts, 3 August 2026; Law Ministry reply in the Council of States, July 2026.
 DATE: 2026-08-03
 WINDOW: B
+REVIEW_BY: 2027-04-30
 STATUS: current
 CONFIDENCE: high
 HOME: ch16 s16-13
@@ -563,6 +568,7 @@ CLAIM: In 2024 the Supreme Court, hearing a petition on the delay in processing 
 SOURCE: Supreme Court of India, order in the pending petition on collegium timelines, 2024.
 DATE: 2024
 WINDOW: B
+REVIEW_BY: 2027-04-30
 STATUS: current
 CONFIDENCE: medium
 HOME: ch16 s16-13
@@ -572,6 +578,7 @@ CLAIM: The Mediation Act, 2023 received assent in September 2023 and was brought
 SOURCE: Mediation Act, 2023, section 1(3) and notification S.O. 4384(E) dated 9 October 2023.
 DATE: 2023-10-09
 WINDOW: A
+REVIEW_BY: 2027-04-30
 STATUS: current
 CONFIDENCE: high
 HOME: ch16 s16-16
@@ -581,6 +588,7 @@ CLAIM: The National Judicial Data Grid, which reports pendency from the courts t
 SOURCE: National Judicial Data Grid, High Courts dashboard, read 28 October 2026.
 DATE: 2026-10-28
 WINDOW: B
+REVIEW_BY: 2027-04-30
 STATUS: current
 CONFIDENCE: high
 HOME: ch16 s16-13
@@ -590,6 +598,7 @@ CLAIM: The Supreme Court Collegium recommends transfers of High Court judges und
 SOURCE: Supreme Court of India, Collegium resolutions, 2025 and 2026 archive.
 DATE: 2026
 WINDOW: B
+REVIEW_BY: 2027-04-30
 STATUS: current
 CONFIDENCE: medium
 HOME: ch16 s16-4
@@ -599,6 +608,7 @@ CLAIM: The e-Committee's model e-filing rules were adopted by the High Courts in
 SOURCE: Supreme Court of India, e-Committee, Model Rules for e-Filing, 2021 as amended; e-Courts Phase III project note, 2024.
 DATE: 2024
 WINDOW: A
+REVIEW_BY: 2027-04-30
 STATUS: current
 CONFIDENCE: medium
 HOME: ch16 s16-13

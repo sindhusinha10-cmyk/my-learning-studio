@@ -473,6 +473,7 @@ CLAIM: The sanctioned strength of the Supreme Court rose from 34 to 38 in 2026, 
 SOURCE: Supreme Court (Number of Judges) Amendment Ordinance, 2026; Supreme Court (Number of Judges) Amendment Act, 2026; PIB, 5 May 2026.
 DATE: 2026-08-12
 WINDOW: B
+REVIEW_BY: 2027-04-30
 STATUS: current
 CONFIDENCE: high
 HOME: ch15 s15-11
@@ -482,6 +483,7 @@ CLAIM: The removal motion against Justice Yashwant Varma, admitted by the Speake
 SOURCE: Lok Sabha record of 12 August 2025; X v. Speaker of the House of the People, 16 January 2026; reports of the resignation in April 2026 and of the laying of the report in August 2026.
 DATE: 2026-08
 WINDOW: B
+REVIEW_BY: 2027-04-30
 STATUS: current
 CONFIDENCE: medium
 HOME: ch15 s15-11
@@ -491,6 +493,7 @@ CLAIM: On 11 December 2023 a five judge bench upheld the abrogation of Article 3
 SOURCE: In re Article 370, judgment of 11 December 2023.
 DATE: 2023-12-11
 WINDOW: A
+REVIEW_BY: 2027-04-30
 STATUS: current
 CONFIDENCE: high
 HOME: ch15 s15-11
@@ -500,6 +503,7 @@ CLAIM: On 15 February 2024 the Court struck down the electoral bond scheme and t
 SOURCE: Association for Democratic Reforms v. Union of India, judgment of 15 February 2024.
 DATE: 2024-02-15
 WINDOW: A
+REVIEW_BY: 2027-04-30
 STATUS: current
 CONFIDENCE: high
 HOME: ch15 s15-11
@@ -509,6 +513,7 @@ CLAIM: On 1 August 2024 a seven judge bench held by six to one in State of Punja
 SOURCE: State of Punjab v. Davinder Singh, judgment of 1 August 2024.
 DATE: 2024-08-01
 WINDOW: A
+REVIEW_BY: 2027-04-30
 STATUS: current
 CONFIDENCE: high
 HOME: ch15 s15-11
@@ -518,6 +523,7 @@ CLAIM: The 2023 winter session ended with 146 members suspended and the 2025 ses
 SOURCE: Parliament of India, proceedings of December 2023 and July 2025.
 DATE: 2025-07-21
 WINDOW: B
+REVIEW_BY: 2027-04-30
 STATUS: current
 CONFIDENCE: high
 HOME: ch15 s15-11
@@ -527,6 +533,7 @@ CLAIM: The Government's stated reason for the increase to 38 was pendency of mor
 SOURCE: PIB release of 5 May 2026 on the Supreme Court (Number of Judges) Amendment Bill, 2026.
 DATE: 2026-05-05
 WINDOW: B
+REVIEW_BY: 2027-04-30
 STATUS: current
 CONFIDENCE: high
 HOME: ch15 s15-11
@@ -536,6 +543,7 @@ CLAIM: High Court vacancies in 2026 remain in the thousands against a sanctioned
 SOURCE: Department of Justice, vacancy statements for the High Courts, 2026; Supreme Court, monthly pendency statement.
 DATE: 2026
 WINDOW: B
+REVIEW_BY: 2027-04-30
 STATUS: current
 CONFIDENCE: medium
 HOME: ch15 s15-11
@@ -545,6 +553,7 @@ CLAIM: The High Court of Madhya Pradesh has a sanctioned strength of 53 judges, 
 SOURCE: High Court of Madhya Pradesh, about the court and judges roster; Department of Justice vacancy statement, 2026.
 DATE: 2026
 WINDOW: B
+REVIEW_BY: 2027-04-30
 STATUS: current
 CONFIDENCE: high
 HOME: ch15 s15-10

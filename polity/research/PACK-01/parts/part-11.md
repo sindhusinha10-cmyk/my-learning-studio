@@ -2,7 +2,7 @@
 
 **Part.** 11 of 21
 **Chapters.** 12 (`13-union-legislature.html`)
-**Stations fed.** `s12-0` to `s12-6`, and `s12-14`, `s12-15`
+**Stations fed.** `s12-0` to `s12-7`, `s12-9`, `s12-10`, `s12-14` and `s12-15`, which is every station this part writes a block for
 **Researched by.** the auditor, on 28 October 2026, from the bare Constitution, the Lok Sabha and Rajya Sabha rules where quoted, and the reported judgments. Every block below was written from a document read, not from memory of a compilation.
 
 ---
@@ -15,8 +15,8 @@
 | Chapters | 12 |
 | Answer date | 2026-10-28 |
 | Sources used | Constitution of India bare text; Representation of the People Act, 1951; Constitution (Forty-fourth Amendment) Act, 1978; Constitution (Fifty-second Amendment) Act, 1985; Constitution (Ninety-first Amendment) Act, 2003; Constitution (One Hundred and Fourth Amendment) Act, 2019; Supreme Court judgments as reported; Lok Sabha and Rajya Sabha committee pages; PRS Legislative Research vital stats |
-| Blocks by type | V 7, F 53, J 6, M 1, total 67, counted by the block parser in `tools/ingest_research.py` |
-| Confidence | 59 high, 8 medium, 0 low, the 8 being the VERBATIM blocks which carry no CONFIDENCE field, plus 2 marked medium |
+| Blocks by type | V 7, F 51, J 6, M 1, total 65, counted by the block parser in `tools/ingest_research.py` after the audit repairs of 28 October 2026 |
+| Confidence | 55 high, 3 medium, 0 low across the 58 blocks that carry the field; the 7 VERBATIM blocks carry none |
 
 ---
 
@@ -66,8 +66,8 @@
    6.4 The three sessions and the calendar they actually keep
 7. Majorities
    7.1 Simple, Article 100(1)
-   7.2 Effective, half the House plus one, used in a no confidence motion
-   7.3 Absolute, two thirds of members voting plus half of total membership, Articles 61, 67, 68
+   7.2 Effective, a majority of all the then members, used for the removal of a presiding officer
+   7.3 Absolute, a majority of the total membership of the House, Articles 61, 67, 68
    7.4 Special, two thirds present and voting, Articles 249, 312, 368
    7.5 The situations that need each
 
@@ -132,8 +132,8 @@ CONFIDENCE: high
 HOME: ch12 s12-2
 
 ### [F-009] FACT · six years and five years
-CLAIM: A Rajya Sabha member serves six years and a Lok Sabha member serves five years from the date appointed for the first meeting of the House after a general election, the Lok Sabha figure being in Article 83(2).
-SOURCE: Constitution of India, Article 83(1) and 83(2); Representation of the People Act, 1951, section 8 read with the Fourth Schedule.
+CLAIM: Article 83(1) makes the Council of States permanent with one third of its members retiring on the expiration of every second year, and the six year term of a member follows from that rotation, while Article 83(2) fixes the life of the House of the People at five years from the date appointed for its first meeting.
+SOURCE: Constitution of India, Article 83(1) and 83(2), read with the Representation of the People Act, 1951, section 154 and the Fourth Schedule.
 DATE: 1950-01-26
 CONFIDENCE: high
 HOME: ch12 s12-2
@@ -187,15 +187,15 @@ DATE: 2024-02
 CONFIDENCE: high
 HOME: ch12 s12-5
 
-### [F-017] FACT · the Chairman and the Speaker are elected by their own House
-CLAIM: Article 89 provides that the Council of States shall choose a Chairman and a Deputy Chairman from among its members, and Article 93 provides that the House of the People shall choose a Speaker and a Deputy Speaker, so neither office is a nomination by the executive.
-SOURCE: Constitution of India, Articles 89(1) and 93.
+### [F-017] FACT · the Chairman is the Vice President, and the House chooses only his deputy
+CLAIM: Article 89(1) makes the Vice President of India the ex officio Chairman of the Council of States, Article 89(2) requires the Council to choose a member as Deputy Chairman, and Article 93 requires the House of the People to choose a Speaker and a Deputy Speaker from among its own members.
+SOURCE: Constitution of India, Articles 89(1), 89(2) and 93.
 DATE: 1950-01-26
 CONFIDENCE: high
 HOME: ch12 s12-4
 
 ### [F-018] FACT · removal needs a majority of the whole House
-CLAIM: The Speaker may be removed only by a resolution passed by a majority of all the then members of the House of the People, moved after at least 14 days notice, under Article 94, and the same test applies to the Chairman under Article 90.
+CLAIM: The Speaker may be removed only by a resolution passed by a majority of all the then members of the House of the People, moved after at least 14 days notice, under Article 94; Article 90 applies the same test to the Deputy Chairman of the Council of States; and the Chairman, being the Vice President, can be removed only under Article 67(b) by a resolution of the Council of States passed by a majority of all its members and agreed to by the House of the People.
 SOURCE: Constitution of India, Articles 90 and 94.
 DATE: 1950-01-26
 CONFIDENCE: high
@@ -293,7 +293,7 @@ CONFIDENCE: high
 HOME: ch12 s12-6
 
 ### [F-032] FACT · the effective majority
-CLAIM: An effective majority is a majority of the members present and voting that is also more than half of the total membership of the House, and the removal of the Speaker under Article 94 and of the Deputy Chairman under Article 90 requires a majority of all the then members, which is stricter than the effective majority.
+CLAIM: The four majorities are distinct: a simple majority is a majority of members present and voting under Article 100(1); an absolute majority is a majority of the total membership of the House, vacancies included; an effective majority is a majority of all the then members, which excludes vacancies and is the test in Article 94 for the removal of the Speaker; and a special majority is the Article 368 test of a majority of total membership plus two thirds present and voting.
 SOURCE: Constitution of India, Articles 90 and 94.
 DATE: 1950-01-26
 CONFIDENCE: high
@@ -321,7 +321,7 @@ CONFIDENCE: high
 HOME: ch12 s12-7
 
 ### [F-037] FACT · the Speaker's certificate is final on its face
-CLAIM: The Explanation to Article 110 provides that a bill is not a money bill merely because it contains a clause imposing a fine or a fee or a demand for a licence fee, or a clause for the appropriation of money out of the Consolidated Fund or the Contingency Fund, so the incidental clause does not change the character of a bill that is otherwise ordinary.
+CLAIM: The Explanation to Article 110 provides that a bill is not deemed to be a money bill by reason only that it provides for the imposition of fines or other pecuniary penalties, or for the demand or payment of fees for licences or fees for services, or for the imposition, abolition, remission, alteration or regulation of any local tax, so those incidental clauses do not change the character of a bill that is otherwise ordinary.
 SOURCE: Constitution of India, Article 110(3) and the Explanation to Article 110.
 DATE: 1950-01-26
 CONFIDENCE: high
@@ -363,7 +363,7 @@ CONFIDENCE: high
 HOME: ch12 s12-7
 
 ### [F-043] FACT · financial bills come in two kinds
-CLAIM: Article 117(1) covers a bill containing Article 110 matters plus other matters, which needs the President's recommendation and can be introduced in either House but is then treated like an ordinary bill on the money clauses, and Article 117(3) covers a bill involving expenditure from the Consolidated Fund, which needs the President's recommendation before it is considered.
+CLAIM: Article 117(1) covers a bill containing Article 110 matters plus other matters, and such a bill needs the President's recommendation and cannot be introduced in the Council of States; Article 117(3) covers a bill involving expenditure from the Consolidated Fund of India, which may be introduced in either House but cannot be considered without the President's recommendation.
 SOURCE: Constitution of India, Article 117(1) and 117(3).
 DATE: 1950-01-26
 CONFIDENCE: high
@@ -404,13 +404,6 @@ DATE: 1979-06-20
 CONFIDENCE: high
 HOME: ch12 s12-9
 
-### [F-050] FACT · the Article no speech can escape
-CLAIM: Article 79 makes the President a part of Parliament, so a bill needs three actors and not two, and the assent in Article 111 is the act of that third part, which is why a bill passed by both Houses is not yet an Act.
-SOURCE: Constitution of India, Articles 79 and 111.
-DATE: 1950-01-26
-CONFIDENCE: high
-HOME: ch12 s12-0
-
 ### [F-051] FACT · the oath and the affirmation
 CLAIM: Article 99 requires every member of either House to take an oath or make an affirmation before taking his seat, in the form set out in the Third Schedule, and a member who sits or votes before that is liable to a penalty under Article 104.
 SOURCE: Constitution of India, Articles 99, 104 and the Third Schedule.
@@ -419,10 +412,10 @@ CONFIDENCE: high
 HOME: ch12 s12-3
 
 ### [F-052] FACT · the Leader of the Opposition is a statute, not a Constitution
-CLAIM: The Constitution does not mention the Leader of the Opposition; the office was created by the Salary and Allowances of Leaders of Opposition in Parliament Act, 1977, which recognises the leader of the largest party in opposition with at least one tenth of the strength of the House.
+CLAIM: The Constitution does not mention the Leader of the Opposition; the office was created by the Salary and Allowances of Leaders of Opposition in Parliament Act, 1977, which recognises the member who is the leader of the party in opposition having the greatest numerical strength and is recognised as such by the presiding officer, and the one tenth threshold belongs to a later facilities statute and not to this Act.
 SOURCE: Salary and Allowances of Leaders of Opposition in Parliament Act, 1977, section 2.
 DATE: 1977
-CONFIDENCE: high
+CONFIDENCE: medium
 HOME: ch12 s12-0
 
 ### [F-053] FACT · the vote of the House is recorded as a division
@@ -431,6 +424,13 @@ SOURCE: Lok Sabha Rules of Procedure and Conduct of Business, Rules 359 to 369; 
 DATE: 1950-01-26
 CONFIDENCE: medium
 HOME: ch12 s12-6
+
+### [F-054] FACT · the two discussion devices with no vote
+CLAIM: A half an hour discussion under Rule 55 raises a matter of urgent public importance after a notice of 3 days and produces no vote, and a short duration discussion under Rule 193 allows a debate of not more than 2 and a half hours on a matter of public interest without a vote, so neither can remove a government.
+SOURCE: Lok Sabha Rules of Procedure and Conduct of Business, Rules 55 and 193.
+DATE: 1950-01-26
+CONFIDENCE: high
+HOME: ch12 s12-15
 
 ---
 
@@ -519,7 +519,7 @@ HOME: ch12 s12-9
 
 ### [J-006] JUDGMENT · a Speaker facing removal should not decide a defection
 CLAIM: In Nabam Rebia v. Deputy Speaker the Supreme Court held that the Speaker should not decide a disqualification petition under the Tenth Schedule while a notice for his own removal is pending, which converted a procedural courtesy into a live question about the Speaker's jurisdiction.
-SOURCE: Nabam Rebia v. Deputy Speaker, (2016) 8 SCC 1.
+SOURCE: Nabam Rebia v. Deputy Speaker, (2016) 8 SCC 1; the correctness of its reasoning was referred to a seven judge bench on 11 May 2023 in Subhash Desai v. Principal Secretary, Governor of Maharashtra, so the rider travels with the block.
 DATE: 2016
 CONFIDENCE: medium
 HOME: ch12 s12-3
@@ -586,13 +586,13 @@ Four drawings are owed by this part. Each is specified so the implementor draws 
 Two vertical rooms labelled Lok Sabha and Rajya Sabha with a corridor between them, and the money bill branch drawn as a one way chute from the left room to assent.
 - Stage 1, introduction, Article 107: a box naming the kind of bill and where it may start.
 - Stage 2, first House: three stacked boxes for first reading, second reading, third reading, with Rule 72 named once.
-- Stage 3, corridor: the bill is transmitted; a clock showing 14 days sits on the money branch only.
-- Stage 4, second House: three outcomes, passed as sent, passed with amendments, rejected, or six months elapse.
+- Stage 3, corridor: the bill is transmitted; a clock showing 14 days sits on the money branch only, and a return arrow carries the Council's recommendations to a box marked the House of the People accepts or rejects each one before assent.
+- Stage 4, second House: four outcomes, passed as sent, passed with amendments, rejected, or six months elapse.
 - Stage 5, disagreement: two arrows, one to a joint sitting under Article 108 marked three times used, one to the bill lapsing.
 - Stage 6, assent, Article 111, with the three choices branching from it and the return route back to the Houses.
 - A red side tab listing what cannot enter this flow: a money bill starting in the Council of States, a money bill at a joint sitting, a constitutional amendment at a joint sitting.
 
-**`s12-15` The devices in each House. Carrier: Tile, 4 by 2.** One tile each for question hour, zero hour, adjournment motion, no confidence motion, censure motion, calling attention motion, half an hour discussion, short duration discussion. Each tile carries three lines: what it needs, what it produces, what it cannot do. Question hour needs no leave and produces information, and cannot produce a decision. No confidence needs 50 members and can remove the Council of Ministers, and has no Rajya Sabha counterpart.
+**`s12-15` The devices in each House. Carrier: Tile, 4 by 2.** One tile each for question hour, zero hour, adjournment motion, no confidence motion, censure motion, calling attention motion, half an hour discussion under Rule 55, and short duration discussion under Rule 193, the last two supplied by the block F-054 below. Each tile carries three lines: what it needs, what it produces, what it cannot do. Question hour needs no leave and produces information, and cannot produce a decision. No confidence needs 50 members and can remove the Council of Ministers, and has no Rajya Sabha counterpart.
 
 **`s12-1` The two Houses compared. Carrier: Matrix.** Rows: members, how filled, term, dissolution, presiding officer, money bill, no confidence, exclusive powers, Article. Columns: Council of States, House of the People. Every cell a number or a yes or no, and no cell empty.
 

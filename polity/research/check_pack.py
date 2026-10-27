@@ -15,6 +15,7 @@ What it checks, per file:
   dates         DATE is YYYY, YYYY-MM or YYYY-MM-DD and inside 1600 to next year
   ids           no duplicate block id inside one file
   shape         a part is either a plan or an answer, and an answer says so in its first lines
+  expiry        every CURRENT block carries REVIEW_BY, and an expired one is a defect
 """
 import argparse
 import collections
@@ -78,6 +79,12 @@ def check(path):
             problems.append('%s WINDOW must be A or B' % tag)
         if kind == 'M' and not re.fullmatch(r'MP-[1-8]', fields.get('SLOT') or ''):
             problems.append('%s SLOT must be MP-1 to MP-8' % tag)
+        if kind == 'C':
+            rb = fields.get('REVIEW_BY')
+            if not rb:
+                problems.append('%s CURRENT with no REVIEW_BY, so it can never expire' % tag)
+            elif re.fullmatch(r'\d{4}-\d{2}-\d{2}', rb) and rb < dt.date.today().isoformat():
+                problems.append('%s expired on %s, recheck before serving' % (tag, rb))
 
     return {'file': os.path.basename(path), 'words': len(text.split()), 'blocks': len(marks),
             'types': types, 'missing': missing, 'dashes': dashes,

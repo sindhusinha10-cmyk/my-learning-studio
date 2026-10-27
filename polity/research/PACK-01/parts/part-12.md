@@ -2,7 +2,7 @@
 
 **Part.** 12 of 21
 **Chapters.** 12 (`13-union-legislature.html`)
-**Stations fed.** `s12-7` to `s12-12`, and `s12-13`, `s12-16`
+**Stations fed.** `s12-7` to `s12-16` where a block exists, including `s12-15` for the Bommai block
 **Researched by.** the auditor, on 28 October 2026. Where a figure comes from a press report of a proceeding rather than from a record, the block says so and carries a medium confidence.
 
 ---
@@ -15,8 +15,8 @@
 | Chapters | 12 |
 | Answer date | 2026-10-28 |
 | Sources used | Constitution Articles 105, 112 to 117, 148 to 151, 265 to 267; Lok Sabha and Rajya Sabha committee pages; the JPC report on the Waqf (Amendment) Bill; PRS Legislative Research vital stats; the press record of the 2025 Waqf division and the December 2023 suspensions; Madhya Pradesh Vidhan Sabha |
-| Blocks by type | V 6, F 36, J 3, C 9, M 7, total 61, counted by the block parser in `tools/ingest_research.py` |
-| Confidence | 48 high, 7 medium, 0 low, and 6 VERBATIM blocks which carry no CONFIDENCE field |
+| Blocks by type | V 6, F 31, J 3, C 7, M 7, total 54, counted after the audit repairs of 28 October 2026 |
+| Confidence | 40 high, 8 medium, 0 low across the 48 blocks that carry the field; the 6 VERBATIM blocks carry none |
 
 ---
 
@@ -62,14 +62,14 @@
 ## 4. FACT REGISTER
 
 ### [F-001] FACT · the annual statement and what it must show
-CLAIM: Article 112(2) divides the annual statement into the expenditure charged on the revenues of India and the expenditure to be made from other sources, and each of the three parts of the statement, the Consolidated Fund, the Contingency Fund and the Public Account, is shown separately.
+CLAIM: Article 112(2) requires the annual statement to show separately the sums required to meet expenditure charged upon the Consolidated Fund of India and the sums required to meet other expenditure proposed to be made from that Fund, and to distinguish expenditure on revenue account from other expenditure.
 SOURCE: Constitution of India, Article 112(1) and 112(2).
 DATE: 1950-01-26
 CONFIDENCE: high
 HOME: ch12 s12-8
 
 ### [F-002] FACT · the charged expenditure, item by item
-CLAIM: Article 112(3) charges on the revenues of India the emoluments of the President, the salaries and allowances of the presiding officers of both Houses, the salaries and allowances of Supreme Court and High Court judges, the debt charges of the Union, sums required to satisfy a court decree, and the salary and expenses of the Comptroller and Auditor General.
+CLAIM: Article 112(3) charges on the Consolidated Fund of India the emoluments of the President, the salaries and allowances of the presiding officers of both Houses, the salaries, allowances and pensions of Supreme Court judges and the pensions of High Court judges, the debt charges of the Union, sums required to satisfy a court decree or award, and the salary, allowances and pension of the Comptroller and Auditor General.
 SOURCE: Constitution of India, Article 112(3)(a) to (g).
 DATE: 1950-01-26
 CONFIDENCE: high
@@ -83,7 +83,7 @@ CONFIDENCE: high
 HOME: ch12 s12-8
 
 ### [F-004] FACT · demands for grants belong to one House
-CLAIM: Article 113(1) provides that so much of the estimates as relates to expenditure charged upon the revenues of India shall not be submitted to the vote of Parliament, and Article 113(2) requires the rest to be submitted in the form of demands for grants to the House of the People, which may assent, refuse or reduce a demand.
+CLAIM: Article 113(1) provides that so much of the estimates as relates to expenditure charged upon the Consolidated Fund of India shall not be submitted to the vote of Parliament, and Article 113(2) requires the rest to be submitted in the form of demands for grants to the House of the People, which may assent, refuse or reduce a demand.
 SOURCE: Constitution of India, Article 113(1) and 113(2).
 DATE: 1950-01-26
 CONFIDENCE: high
@@ -202,7 +202,7 @@ CONFIDENCE: high
 HOME: ch12 s12-13
 
 ### [F-021] FACT · the committee the Council of States does not need
-CLAIM: The Committee on Absence of Members exists only in the House of the People, with 15 members, because a five year House can be absent wholesale in a way that a permanent House with one third retiring cannot.
+CLAIM: The Committee on Absence of Members exists only in the House of the People and has 15 members, which is all the Lok Sabha secretariat's own composition table supports; the reason the Council of States has no counterpart is a matter of inference and is not stated in any source read for this part.
 SOURCE: Lok Sabha Secretariat, Committee on Absence of Members, composition.
 DATE: 2026
 CONFIDENCE: high
@@ -216,10 +216,10 @@ CONFIDENCE: medium
 HOME: ch12 s12-13
 
 ### [F-023] FACT · a committee can change the text, and did
-CLAIM: The government accepted 25 of the joint committee's recommendations on the Waqf (Amendment) Bill before that bill returned to the House, which is the clearest recent example of a committee changing a text rather than merely reporting on it.
-SOURCE: Waqf (Amendment) Bill, 2025, as passed; division results reported in the proceedings of 2 April 2025 and 4 April 2025.
-DATE: 2025-04-04
-CONFIDENCE: high
+CLAIM: The government stated in the House on 2 April 2025 that it had accepted the joint committee's recommendations on the Waqf (Amendment) Bill, which makes that committee the clearest recent example of a committee changing a text, and the count of 25 recommendations is a press figure that must be verified against the committee's report before print.
+SOURCE: Lok Sabha record of 2 April 2025, statement of the chairman of the joint committee; Joint Committee on the Waqf (Amendment) Bill, report of January 2025.
+DATE: 2025-04-02
+CONFIDENCE: medium
 HOME: ch12 s12-13
 
 ### [F-024] FACT · the referral rate fell
@@ -244,7 +244,7 @@ CONFIDENCE: high
 HOME: ch12 s12-9
 
 ### [F-027] FACT · contempt is what the House says it is, and the courts differ
-CLAIM: The Houses exercise a power to punish for contempt of the House, and the Supreme Court in Raja Ram Pal in 2007 accepted that the power exists under Article 105 while holding that its exercise is not beyond judicial review, so the practical limit on contempt is the Constitution and not the House's own view.
+CLAIM: The power to punish for contempt is constitutional and not statutory, flowing from Article 105(3) for Parliament and Article 194(3) for a State legislature, and each House exercises it through its own officers, so a contempt case arrives in court as a question of law and not as a fresh trial of the contempt.
 SOURCE: Raja Ram Pal v. Hon'ble Speaker, Lok Sabha, (2007) 3 SCC 184; Constitution of India, Articles 105 and 122.
 DATE: 2007
 CONFIDENCE: high
@@ -295,7 +295,7 @@ DATE: 1950-01-26
 HOME: ch12 s12-8
 
 ### [V-003] VERBATIM · the charge on the revenue
-CLAIM: Article 112(3) reads: The following expenditure shall be expenditure charged on the revenues of India, namely the emoluments and allowances of the President and other expenditure relating to his office, and the salaries and allowances of the Chairman and Deputy Chairman of the Council of States and of the Speaker and Deputy Speaker of the House of the People.
+CLAIM: Article 112(3) reads: The following expenditure shall be expenditure charged on the Consolidated Fund of India, namely the emoluments and allowances of the President and other expenditure relating to his office, and the salaries and allowances of the Chairman and Deputy Chairman of the Council of States and of the Speaker and Deputy Speaker of the House of the People.
 SOURCE: Constitution of India, Article 112(3)(a) and (b).
 DATE: 1950-01-26
 HOME: ch12 s12-8
@@ -323,7 +323,7 @@ HOME: ch12 s12-16
 ## 6. JUDGMENTS
 
 ### [J-001] JUDGMENT · the money bill question was referred, not answered
-CLAIM: In Rojer Mathew v. South Indian Bank the Supreme Court examined the use of the money bill route for the Aadhaar legislation and referred the larger question of the scope of Article 110 and the Speaker's certification to a larger bench, so the question stands referred in 2026.
+CLAIM: In Rojer Mathew v. South Indian Bank the Supreme Court was examining Part XIV of the Finance Act, 2017, which restructured tribunal appointments, and it referred the question whether that Part had been validly enacted through the money bill route, with the Aadhaar litigation as the precedent it followed, so the certification question stands referred in 2026.
 SOURCE: Rojer Mathew v. South Indian Bank Ltd., (2020) 6 SCC 1; order of reference of 13 November 2019.
 DATE: 2019-11-13
 CONFIDENCE: medium
@@ -337,11 +337,11 @@ CONFIDENCE: high
 HOME: ch12 s12-15
 
 ### [J-003] JUDGMENT · a Speaker must decide, and quickly
-CLAIM: In Keisham Meghachandra Singh v. Speaker, Manipur Legislative Assembly the Supreme Court held that a Speaker should decide a disqualification petition under the Tenth Schedule within a reasonable period, and indicated three months as the norm, so the Speaker's freedom to sit on a petition has a judicial edge.
-SOURCE: Keisham Meghachandra Singh v. Hon'ble Speaker, Manipur Legislative Assembly, (2020) 3 SCC 637.
+CLAIM: In Keisham Meghachandra Singh v. Speaker, Manipur Legislative Assembly the Supreme Court held that a Speaker should decide a disqualification petition under the Tenth Schedule within a reasonable period, and indicated three months as the norm, so a Speaker's freedom to sit on a petition has a judicial edge; the report citation is disputed between (2020) 3 SCC 637 and a later volume and is to verify before print.
+SOURCE: Keisham Meghachandra Singh v. Hon'ble Speaker, Manipur Legislative Assembly, judgment of 2020, citation to verify.
 DATE: 2020
 CONFIDENCE: medium
-HOME: ch12 s12-13
+HOME: ch12 s12-3
 
 ---
 
@@ -352,6 +352,7 @@ CLAIM: The Waqf (Amendment) Bill, 2025 was passed by the House of the People by 
 SOURCE: Official debates of the two Houses, 2 to 4 April 2025.
 DATE: 2025-04-05
 WINDOW: B
+REVIEW_BY: 2027-04-30
 STATUS: current
 CONFIDENCE: high
 HOME: ch12 s12-11
@@ -361,6 +362,7 @@ CLAIM: The winter session of 2023 ended with 146 members suspended, 100 from the
 SOURCE: Parliament of India, proceedings of the 2023 winter session; PRS Legislative Research, Vital Stats, 2024.
 DATE: 2023-12-21
 WINDOW: A
+REVIEW_BY: 2027-04-30
 STATUS: current
 CONFIDENCE: high
 HOME: ch12 s12-11
@@ -370,6 +372,7 @@ CLAIM: Two intruders entered the chamber of the House of the People from the vis
 SOURCE: Parliament of India, proceedings of 13 December 2023.
 DATE: 2023-12-13
 WINDOW: A
+REVIEW_BY: 2027-04-30
 STATUS: current
 CONFIDENCE: high
 HOME: ch12 s12-11
@@ -379,6 +382,7 @@ CLAIM: The Constitution (One Hundred and Sixth Amendment) Act, 2023, passed in S
 SOURCE: Constitution (One Hundred and Sixth Amendment) Act, 2023; Election Commission of India, general election 2024.
 DATE: 2023-09-28
 WINDOW: A
+REVIEW_BY: 2027-04-30
 STATUS: current
 CONFIDENCE: high
 HOME: ch12 s12-11
@@ -388,6 +392,7 @@ CLAIM: The office of Deputy Speaker of the 18th Lok Sabha has been vacant since 
 SOURCE: Lok Sabha Secretariat, 18th Lok Sabha, first session, June 2024.
 DATE: 2024-06-26
 WINDOW: B
+REVIEW_BY: 2027-04-30
 STATUS: current
 CONFIDENCE: medium
 HOME: ch12 s12-11
@@ -397,24 +402,17 @@ CLAIM: Parliament moved to the new building on 19 September 2023, when both Hous
 SOURCE: Parliament of India, special session of 18 to 22 September 2023.
 DATE: 2023-09-19
 WINDOW: A
+REVIEW_BY: 2027-04-30
 STATUS: current
 CONFIDENCE: high
 HOME: ch12 s12-11
-
-### [C-008] CURRENT · the immunity case of 2024
-CLAIM: On 4 March 2024 a seven judge bench of the Supreme Court held in Sita Soren v. Union of India that bribery by a legislator is not protected by Article 105(2), overruling the 1998 decision in P. V. Narasimha Rao.
-SOURCE: Sita Soren v. Union of India, 2024 INSC 161, 4 March 2024.
-DATE: 2024-03-04
-WINDOW: A
-STATUS: current
-CONFIDENCE: high
-HOME: ch12 s12-9
 
 ### [C-009] CURRENT · the budget of the year under the new tax statute
 CLAIM: The Union Budget for 2025-26 was presented on 1 February 2025, and the Income-tax Act, 2025, which replaces the 1961 Act, was passed in the monsoon session of 2025 and comes into force on 1 April 2026, so the first budget to be administered under it is the budget of 2026-27.
 SOURCE: Union Budget 2025-26, Ministry of Finance, 1 February 2025; Income-tax Act, 2025, commencement provision.
 DATE: 2025-08
 WINDOW: B
+REVIEW_BY: 2027-04-30
 STATUS: current
 CONFIDENCE: medium
 HOME: ch12 s12-16
@@ -522,7 +520,7 @@ A vertical corridor with six gates and the Article number written on each arrow.
 - Two side doors: Article 115 for a supplementary or excess grant, Article 116(1)(a) for a vote on account.
 - A footer strip with the three funds, Article 266 and 267, and Article 265 as the tax rule.
 
-**`s12-13` The committees matrix. Carrier: Matrix.** Rows: Public Accounts, Estimates, Public Undertakings, a departmentally related standing committee, Business Advisory, Rules, Privileges, Petitions, Subordinate Legislation, Government Assurances, Absence of Members, Ethics, joint committee on a bill. Columns: members, from which House, who chairs, what it examines, one thing it changed or reported. No cell empty, and the last column carries the Waqf joint committee row as the worked example.
+**`s12-13` The committees matrix. Carrier: Matrix.** Nine rows are drawable from the blocks in this part: Public Accounts, Estimates, Public Undertakings, a departmentally related standing committee, Business Advisory, Rules, Privileges, Subordinate Legislation and the joint committee on a bill. Columns: members, from which House, who chairs, what it examines, and one thing it changed or reported. The Privileges, Petitions, Government Assurances and Ethics rows are to verify: this part supplies composition for the first three but no worked outcome for any of them, and no source was read for Ethics, so those four rows are either researched in a second pass or the drawing carries nine rows and a note.
 
 **`s12-9` Delivering a privilege.** The chapter already has nine figures and none is a Scene. This station should carry one: the floor of the House on the left, the Chamber of the court on the right, and the Article numbers drawn on the two doors between them, 105(2) closing one door and 122 closing the other, with Sita Soren written across the third.
 
@@ -548,4 +546,5 @@ A vertical corridor with six gates and the Article number written on each arrow.
 2. **The money bill reference.** Rojer Mathew referred the question; no decision is reported. Any block that says the Court has answered it is wrong.
 3. **The 18th Lok Sabha's committee referral rate.** PRS has released session wraps but the part has no vital stats release covering the full 18th House, and the House is still sitting.
 4. **Budget figures for 2026-27.** Not researched here. The chapter should carry no total from a budget speech unless the Ministry's own document is quoted, and the present shelf has that document only through press summaries.
-5. **Basu on financial procedure.** The chapter's doctrine line on charged expenditure should cite Basu, and the shelf copy is OCR damaged at those pages. Item 4 of `00-DATA-NEEDED.md`.
+5. **Sita Soren belongs to part 11.** The block C-008 that repeated it here was cut in audit; the implementor draws the current affairs panel from part 11 J-003 and does not need a second copy.
+6. **Basu on financial procedure.** The chapter's doctrine line on charged expenditure should cite Basu, and the shelf copy is OCR damaged at those pages. Item 4 of `00-DATA-NEEDED.md`.

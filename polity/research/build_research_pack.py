@@ -484,7 +484,7 @@ The prefixes and what each requires:
 | `V` | VERBATIM | CLAIM, SOURCE |
 | `J` | JUDGMENT | CLAIM, SOURCE |
 | `F` | FACT | CLAIM, SOURCE, DATE |
-| `C` | CURRENT | CLAIM, SOURCE, DATE, WINDOW |
+| `C` | CURRENT | CLAIM, SOURCE, DATE, WINDOW, REVIEW_BY |
 | `M` | MP | CLAIM, SOURCE, SLOT |
 | `P` | PYQ | CLAIM, SOURCE |
 | `X` | CORRECTION | CLAIM, WRONG_IN, SOURCE |
@@ -494,6 +494,7 @@ Rules the ingester enforces or warns on, so write to them and not against them:
 - DATE is `YYYY`, `YYYY-MM` or `YYYY-MM-DD`. Never "recently", never "in the 1990s".
 - FACT must contain a digit in the claim. A fact without a number is a sentence, not a fact.
 - WINDOW is exactly `A` (2020 to 2024) or `B` (2024 to October 2026).
+- **REVIEW_BY is the expiry date of a CURRENT block, and a block without one is refused by `check_pack.py`.** Set it by how fast the fact moves: an office holder or a vacancy, 6 months; a reported figure such as a vacancy count or a pendency total, 6 months; a statute or a commenced notification, 2 years; a judgment, 2 years. An expired block is not deleted, it is rechecked and either the REVIEW_BY is moved with a fresh source or the block is marked `STATUS: superseded` with the block that replaced it named in the CLAIM. A superseded block stays in the file, because the record of what the book used to say is the only defence against reprinting it.
 - SLOT is `MP-1` to `MP-8`.
 - CONFIDENCE is `high`, `medium` or `low`. Use `low` rather than leaving it out.
 - STATUS is `current`, `superseded` or `withdrawn`, and only CURRENT blocks need it.
