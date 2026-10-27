@@ -1,0 +1,158 @@
+# PACK 01 · the research contract
+
+**Written.** 27 October 2026, on `arena/edcf8c4f-mp` at `10df76a`.
+**For.** any research AI filling the shelf so the implementor can build without inventing a fact.
+**Parts.** 21. Nineteen content parts and two cross cutting masters.
+**Format.** fixed by `tools/ingest_research.py` on `arena/fee670f7-mp`. An answer in any other shape cannot be ingested.
+
+---
+
+## 1. The rule that governs everything
+
+**A fact without a source is not a fact.** Every block carries a SOURCE and, where it is a fact, a DATE. The source is the document, named precisely enough that a reader can find the sentence: the Article, the section, the case with its citation, the notification with its number, the page of a book.
+
+The coaching shelf may be used to FIND a fact. It may never be the SOURCE that is returned, and its name may never appear on a served page. This is the Chapter 01 gate lesson applied to research, so it is fixed once here rather than argued per part.
+
+**Allowed sources, in order of authority:**
+1. The Constitution of India, bare Acts, rules and notifications, the Gazette.
+2. Judgments as reported, with the citation.
+3. Constituent Assembly Debates.
+4. Official papers: Law Commission reports, Finance Commission reports, commission reports, Election Commission and PIB material.
+5. Laxmikanth, 8th edition, for wording and coverage (`polity/corpus/NN-laxmikanth.txt`).
+6. Basu and Pandey for doctrine, flagged when the copy is an OCR extract.
+
+**Forbidden as a source:** any coaching compilation, any YouTube channel, any topper's notes, any blog, Wikipedia, and any undated web summary. These may be read to locate a primary document, and nothing more.
+
+---
+
+## 2. What one answer looks like
+
+Markdown, with these thirteen sections in this order. `ingest_research.py` looks for the section names and reports any that are missing, so a missing section is visible immediately.
+
+| # | Section | What goes in it |
+|---:|---|---|
+| 1 | METADATA | part number, chapters covered, answer date, the sources actually used, and the count of blocks by type |
+| 2 | GENESIS | the causal chain: problem, instrument, consequence, new problem. One line each |
+| 3 | TOPIC TREE | every topic and subtopic the chapters must teach, as a nested list, whether or not a fact was found |
+| 4 | FACT REGISTER | the numbered FACT blocks, one per fact |
+| 5 | PROVISIONS | the Articles and sections quoted verbatim, with the Article number |
+| 6 | JUDGMENTS | the CASE blocks: case, year, citation, holding, what changed |
+| 7 | CURRENT AFFAIRS | the CURRENT blocks, each with WINDOW A or B |
+| 8 | MADHYA PRADESH | the MP blocks, each with a SLOT |
+| 9 | PSC DRILL | the forms of question this material supports, with one worked example of each |
+| 10 | PYQ | the previous year questions found, with service, year and paper |
+| 11 | DIAGRAMS | for each topic, the carrier that should hold it: Flow, Fork, Matrix, Ladder, Ruler, Ledger, Section Cut, Tile, Sheet, Chart, Map, Scene. Say what the drawing must contain, not how to draw it |
+| 12 | CLAIMS | every block again, or the ones needing adjudication, with what is contested and what would settle it |
+| 13 | GAPS AND SOURCES | what could not be found, which acquisition would unblock it, and the list of every source used |
+
+### The block format
+
+Exactly this shape, because the ingester parses it:
+
+```
+### [F-001] FACT · Short title of the fact
+CLAIM: one sentence, with the number in it
+SOURCE: Constitution Article 243D(1) / Laxmikanth 8e p.412 / (2017) 10 SCC 1
+DATE: 1992-12-24
+CONFIDENCE: high
+HOME: ch20 s20-5
+```
+
+The prefixes and what each requires:
+
+| Prefix | Type | Required fields |
+|---|---|---|
+| `V` | VERBATIM | CLAIM, SOURCE |
+| `J` | JUDGMENT | CLAIM, SOURCE |
+| `F` | FACT | CLAIM, SOURCE, DATE |
+| `C` | CURRENT | CLAIM, SOURCE, DATE, WINDOW |
+| `M` | MP | CLAIM, SOURCE, SLOT |
+| `P` | PYQ | CLAIM, SOURCE |
+| `X` | CORRECTION | CLAIM, WRONG_IN, SOURCE |
+
+Rules the ingester enforces or warns on, so write to them and not against them:
+
+- DATE is `YYYY`, `YYYY-MM` or `YYYY-MM-DD`. Never "recently", never "in the 1990s".
+- FACT must contain a digit in the claim. A fact without a number is a sentence, not a fact.
+- WINDOW is exactly `A` (2020 to 2024) or `B` (2024 to October 2026).
+- SLOT is `MP-1` to `MP-8`.
+- CONFIDENCE is `high`, `medium` or `low`. Use `low` rather than leaving it out.
+- STATUS is `current`, `superseded` or `withdrawn`, and only CURRENT blocks need it.
+- `HOME:` is not required by the ingester and is required by us: it names the display chapter and the station the fact belongs to, for example `ch12 s12-8`. Without it the implementor has to guess, and guessing is the failure this pack exists to prevent.
+
+---
+
+## 3. The twenty one parts
+
+| Part | Chapters | What it fills | Expected blocks |
+|---:|---|---|---:|
+| 01 | 01 | the charter of 1600 and what a monopoly is; the presidencies and the t and more | about 60 |
+| 02 | 01 | Pitt's India Act 1784 and double government; the Charter Acts 1793, 18 and more | about 80 |
+| 03 | 02 | the demand for a constituent assembly, 1895 to 1946; the Cabinet Missi and more | about 60 |
+| 04 | 03 | who was in the room and who was not; the six charges, each tested agai and more | about 60 |
+| 05 | 04 | the text and its five jobs; the sources of every phrase and more | about 50 |
+| 06 | 05, 06 | Part II article by article, five ways in, three ways out; the OCI card and more | about 60 |
+| 07 | 07 | Article 12 and what a state is; Article 13 and the eclipse of inconsis and more | about 70 |
+| 08 | 07 | Articles 23 and 24 on exploitation; Articles 25 to 28 on religion and more | about 60 |
+| 09 | 08, 09 | the principles and their classification; the conflict with fundamental and more | about 65 |
+| 10 | 10, 11 | the parliamentary form and its marks; the presidential and federal alt and more | about 60 |
+| 11 | 12 | Articles 79 to 122 as the frame; the composition of the two Houses and more | about 55 |
+| 12 | 12 | a bill into an Act, with the money bill branch; the budget route from  and more | about 55 |
+| 13 | 13, 14 | the Governor, appointment, discretion and reservation of bills; the Ch and more | about 60 |
+| 14 | 15 | the Court's place; judges, the collegium and the memorandum of procedu and more | about 55 |
+| 15 | 15, 16 | the five jurisdictions with the Article for each; judicial review and  and more | about 70 |
+| 16 | 17, 19 | the three proclamations and their arithmetic; the effect on rights and and more | about 55 |
+| 17 | 20, 21 | the 73rd and 74th Amendments in one grid each; the Eleventh and Twelft and more | about 65 |
+| 18 | 22, 23 | the seven constitutional bodies, appointment, tenure, removal; the sta and more | about 65 |
+| 19 | 24, 25, 26 | regulators and quasi judicial bodies, tribunals under 323A and 323B; t and more | about 75 |
+| 20 | 01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26 | one Madhya Pradesh thread across the book: the state's formation, its  and more | about 90 |
+| 21 | 01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26 | two windows for every chapter: 2020 to 2024, and 2024 to October 2026; and more | about 90 |
+
+---
+
+## 4. How a part is executed
+
+1. Read the part brief and this contract.
+2. Read the chapter blueprint for every chapter named, in `polity/blueprints/chapters/`. It lists the topics, the stations and the drawings, so the answer can carry a HOME for every block.
+3. Work the gaps in the order given. They are ordered by what the chapter needs first.
+4. Write the answer file, named exactly as the brief says.
+5. Self check before returning, and state each check in the METADATA section:
+   - every FACT has a digit and a DATE;
+   - every block has a SOURCE that is not a coaching compilation;
+   - every block has a HOME;
+   - no section is empty, and an empty section says why;
+   - the block count is within the range in the brief.
+6. Return the file. Do not summarise it in chat as a substitute; the file is the deliverable.
+
+### If an answer does not fit in one reply
+
+It will happen on parts 1, 2, 14, 15 and 19, which are the heaviest. Do not compress, and do not
+drop the source to make room. Finish the section you are in, then write at the foot of the answer:
+
+```
+CONTINUES IN part-NNb: the remaining N items from section 2, in this order:
+1. ...
+2. ...
+```
+
+Return that file. The next reply picks up at the marked item with the same ids and the same HOME
+convention, so the two halves ingest without a seam. Numbering never restarts.
+
+## 5. What the implementor does with it
+
+On `arena/fee670f7-mp`:
+
+```
+python3 tools/ingest_research.py polity/research/PACK-01/parts/<name>.md --chapter <id> --dry-run
+python3 tools/ingest_research.py polity/research/PACK-01/parts/<name>.md --chapter <id> --strict
+```
+
+The first run reports missing sections, missing fields and warnings without writing anything. The second files the answer as `polity/research/<id>.md`, which is the file a chapter is written from. Then the station work begins, with each block's HOME saying where it goes.
+
+## 6. Acceptance for a part
+
+- The ingester reports **zero errors**. Warnings are permitted and are listed in the return.
+- Every gap in the brief is either answered or written into GAPS AND SOURCES with the reason.
+- Block count inside the range in the brief.
+- No coaching compilation named anywhere.
+- Zero em dashes and zero en dashes in the answer file. This is a house rule and it applies to research, not only to served pages.
