@@ -4253,6 +4253,32 @@ def ch17_twentyfive():
             'figure.')
 
 
+def ch17_jurisdiction():
+    svg, _ = F.tree(('The High Court', 'indigo'), [
+        ('Article 225, jurisdiction as it stood', ['the Letters Patent powers, continued',
+                                                   'original civil suits in four courts'], 'gold'),
+        ('Article 226, the writ power', ['habeas corpus, mandamus, prohibition',
+                                         'certiorari and quo warranto',
+                                         'for a right, or for any other purpose'], 'green'),
+        ('Article 227, superintendence', ['over all courts and tribunals in the territory',
+                                          'Article 227(4) leaves out the Armed Forces'], 'amber'),
+        ('Article 228, the constitutional question', ['withdraw the case from below',
+                                                      'decide it, or decide the question and return it'],
+         'slate'),
+        ('The appellate side', ['civil first and second appeals, and intra court appeals',
+                                'criminal appeals, and every death sentence confirmed'], 'crimson'),
+    ], 'Seven heads of jurisdiction, five of them drawn here',
+        'The jurisdiction of a High Court by the article that confers it. Article 226 is the widest '
+        'power in the chapter because it runs for a fundamental right and for any other purpose, '
+        'while Article 32 exists only for a fundamental right.',
+        note='Article 226(1) names five writs and then adds directions, orders or writs of any nature, '
+             'so the remedy is not limited to the five. Superintendence under Article 227 is both '
+             'judicial and administrative, and the Armed Forces are excluded by Article 227(4).')
+    return ('The court below has the wider writ', svg,
+            'How the seven heads of jurisdiction divide between the articles, with the writ power '
+            'and its five names.')
+
+
 def ch17_writ():
     svg, _ = F.stack([
         ('Who may be approached', 'the High Court under Article 226, or the Supreme Court under '
@@ -4416,7 +4442,8 @@ def ch17_mp():
             'The sanctioned and working strength of the Madhya Pradesh High Court.')
 
 
-FIGS.update({'ch17-common': ch17_common, 'ch17-twentyfive': ch17_twentyfive, 'ch17-writ': ch17_writ, 'ch17-delta': ch17_delta,
+FIGS.update({'ch17-common': ch17_common, 'ch17-twentyfive': ch17_twentyfive,
+             'ch17-jurisdiction': ch17_jurisdiction, 'ch17-writ': ch17_writ, 'ch17-delta': ch17_delta,
              'ch17-transfer': ch17_transfer, 'ch17-below': ch17_below,
              'ch17-statutes': ch17_statutes, 'ch17-story': ch17_story,
              'ch17-timeline': ch17_timeline, 'ch17-mp': ch17_mp})
