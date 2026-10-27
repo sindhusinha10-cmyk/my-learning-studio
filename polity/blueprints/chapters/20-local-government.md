@@ -1,0 +1,83 @@
+# Chapter 20 · Local Government
+
+**Display number.** 20  
+**Files.** `21-local-government.html`  
+**Branch.** built on `arena/fee670f7-mp`; specification on `arena/861081c9-mp`
+
+**Measured today.** 7 stations, 1502 words, 2 figures. Counted from the served HTML by `polity/blueprints/build_chapter_blueprints.py`; `h2` with an id is the station unit.
+
+## 1. The promise
+
+The third tier: what the 73rd and 74th Amendments created, and what the states did with them.
+
+## 2. What exists today
+
+7 stations with semantic ids, 1,502 words, coverage 22%. 1,600 words for two constitutional amendments and 29 subjects.
+
+## 3. Stations measured, and what happens to each
+
+### `21-local-government.html` · 7 stations, 1502 words, 2 figures
+
+| # | id | heading | words | figures | action |
+|---:|---|---|---:|---:|---|
+| 1 | `history` | (no data-nav) | 243 | 0 | rebuild: semantic id, no sequence |
+| 2 | `structure` | (no data-nav) | 216 | 1 | rebuild: semantic id, no sequence |
+| 3 | `73rd` | (no data-nav) | 297 | 0 | rebuild: semantic id, no sequence |
+| 4 | `74th` | (no data-nav) | 251 | 1 | rebuild: semantic id, no sequence |
+| 5 | `pesa` | (no data-nav) | 81 | 0 | rebuild: semantic id, no sequence |
+| 6 | `exam` | (no data-nav) | 228 | 0 | rebuild: semantic id, no sequence |
+| 7 | `quiz` | (no data-nav) | 186 | 0 | rebuild: semantic id, no sequence |
+
+### What each semantic id becomes in `21-local-government.html`
+
+| old id | becomes | note |
+|---|---|---|
+| `history` | `s20-0` | content kept, becomes the map |
+| `structure` | `s20-1 and s20-2` | split into the 73rd and 74th grids |
+| `73rd` | `s20-1` | kept |
+| `74th` | `s20-2` | kept |
+| `pesa` | `s20-1` | moved inside the 73rd grid as a row |
+| `exam` | retired | items move to Chapter 27 |
+| `quiz` | retired | items move to Chapter 27 |
+
+## 4. What is missing
+
+It is a skeleton. Panchayati Raj finances, the State Finance Commission and the district planning committees are all absent, and Madhya Pradesh is the state where panchayats have the most examinable record.
+
+## 5. Stations to add or extend
+
+| id | operation | station | panel type | what it must carry |
+|---|---|---|---|---|
+| `s20-0` | new | The map | Tile | urban and rural local government on one board, each with the Article and the schedule |
+| `s20-1` | new | The 73rd in one grid | Matrix | Articles 243 to 243O, the compulsory and the optional provisions, the three lists and the 29 subjects |
+| `s20-2` | new | The 74th in one grid | Matrix | Articles 243P to 243ZG, the types of urban body, and the twelfth schedule with its 18 subjects |
+| `s20-3` | new | The State Finance Commission | Flow | constitution, its report, the action to be taken, and why the money does not always follow |
+| `s20-4` | new | District planning | Flow | the Article 243ZD committee, its composition and its actual working |
+| `s20-5` | new | Reservation and rotation | Ledger | the SC and ST seats, the chairperson rotation, and the two judgments on it |
+
+## 6. Madhya Pradesh
+
+The state's panchayat elections, its finance commission awards and the district planning committees; MPPSC asks this directly.
+
+## 7. Current affairs, two windows
+
+One window; local government news is institutional.
+
+## 8. Examination feed
+
+A frequent MPPSC Mains question and a steady Prelims feeder.
+
+## 9. Fact register and acceptance
+
+New, about 70 probes.
+
+## 10. Gold checkpoint, phase, blocked
+
+- **Gold checkpoint.** The two grids, side by side.
+- **Phase.** 1.
+- **Blocked.** One Madhya Pradesh reference book, which this chapter needs more than any other.
+
+## 11. Standing rules restated for this chapter
+
+Zero em and en dashes. Canonical sources only on a served page; no compilation named. Sentences at most 45 words. Every term glossed in brackets at first use. No fact deleted for brevity; a station rewrite passes `station_delta.py` with zero numbers missing. One station per commit, message starting with the chapter number and name. The only permitted claim is ready for audit. Station ids are never renumbered; new ids extend the existing prefix.
+
