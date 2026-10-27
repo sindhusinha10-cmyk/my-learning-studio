@@ -92,7 +92,92 @@ Shared with Chapter 02, 196 probes, same acceptance.
 - **Phase.** 0 with Chapter 02.
 - **Blocked.** Austin, and the borrowed-features specification for the eleven sources.
 
-## 11. Standing rules restated for this chapter
+## 11. Topic coverage plan, and what the page actually carries
+
+Probe run against the served text of this chapter on the tree named at the top. A topic counts as covered only when the page prints the words a reader would need.
+
+**7 topics planned, 6 present, 1 absent.**
+
+| topic | home | probe | status |
+|---|---|---|---|
+| Who was in the room, and who was not | `s3a-3` | `207\|not in the room` | covered |
+| The six charges against the Assembly | `s3b-1` | `charge` | covered |
+| Borrowed in machinery, original in principle | `s3b-4` | `borrow` | covered |
+| The defeated amendments | `s3b-7` | `amendment` | covered |
+| The social revolution, tested | `s3b-9` | `social revolution\|land reform` | covered |
+| The legacy and the exam | `s3c-1` | `legacy` | covered |
+| Salient features of the Constitution | `s3a-9` | `salient feature\|Salient Features` | ABSENT |
+
+## 12. Text plan
+
+Argument style. Every charge is stated in the words of the charge, then tested against a fact. The verdict must be one sentence a reader can quote.
+
+Teaching stations should run **220 to 400 words** of prose. Measured today against that band:
+
+| stations in band | over | under |
+|---:|---:|---:|
+| 23 | 4 | 0 |
+
+Over means the station is carrying more prose than the band allows and should be split or turned into a carrier. Under means the station is a stub or a pointer. The band is a guide for teaching stations, not for apparatus stations such as a ledger or a card.
+
+## 13. Representation plan
+
+Twelve carriers are allowed: Flow, Fork, Matrix, Ladder, Ruler, Ledger, Section Cut, Tile, Sheet, Chart, Map, Scene. Every row below names the station, the carrier, the content it must hold and the medium it is drawn in. A row that says Scene names the room, so no scene is ever a stock photograph and no image is offered as evidence.
+
+| station | carrier | what it must carry | medium |
+|---|---|---|---|
+| `s3a-3` | Scene | the room on the first day: 207 figures in a semicircle, fifteen women as a strip below | session room, density carried by dots not portraits |
+| `s3a-9` | Matrix | salient features: feature, textual home, one line of proof, one line of criticism | matrix, four columns |
+| `s3b-2` | Matrix | the six charges against the evidence, charge by charge, with the fact that answers each | evidence matrix, already built |
+| `s3b-4` | Matrix | eleven borrowed sources and what each gave, as one matrix with a verdict ledger beneath | matrix plus ledger |
+| `s3b-7` | Ladder | the defeated amendments, each with mover, date and division | ladder with division counts |
+| `s3c-1` | Ruler | what later generations did with the document, on one line | timeline 1950 to 2024 |
+
+## 14. Coverage check on the carriers
+
+The classifier is coarse and its limits are stated: it reads arrows, embedded images, year counts, rectangles and text runs. A carrier reported as absent means this rule could not see it, so confirm by eye before commissioning it. A Map drawn as paths, for example, will usually be counted as a Section Cut.
+
+Every `<figure>` in the chapter, classified from the drawing itself by `build_chapter_blueprints.py` (instrument: arrows, years, rectangle and text counts). The rule is coarse on purpose and printed in the script.
+
+| carrier | planned | measured |
+|---|---:|---:|
+| Flow | 0 | 6 |
+| Matrix | 3 | 0 |
+| Ladder | 1 | 0 |
+| Ruler | 1 | 2 |
+| Tile | 0 | 3 |
+| Sheet | 0 | 1 |
+| Scene | 1 | 0 |
+| Other (unclassified) | 0 | 3 |
+
+**Planned but not present anywhere in the chapter: Scene, Matrix, Ladder.** These are the drawings the chapter is still owed.
+
+| # | file | figure | class | years in it | caption |
+|---:|---|---|---|---:|---|
+| 1 | 03a-the-assembly.html | `the-assembly-fig-1` | Flow | 6 | Fig 1 How the Assembly came to exist, and what it left behind . The last rung is the answe |
+| 2 | 03a-the-assembly.html | `the-assembly-fig-2` | Tile | 3 | Fig 2 The Assembly shrank by ninety members before it wrote anything . 389 planned, 296 el |
+| 3 | 03a-the-assembly.html | `the-assembly-fig-3` | Flow | 3 | Fig 3 Who chose whom, in 1946 . A voter chose a provincial legislator, and the legislator  |
+| 4 | 03a-the-assembly.html | `the-assembly-fig-4` | Other | 2 | Fig 4 The room on the first day: 207 members, nine of them women . Every dot is a member w |
+| 5 | 03a-the-assembly.html | `the-assembly-fig-5` | Flow | 2 | Fig 5 Who chaired what, and why it mattered . Nehru took the federation, Patel the rights  |
+| 6 | 03a-the-assembly.html | `the-assembly-fig-6` | Ruler | 6 | Fig 6 Eleven sessions, and the beat that matters . The Spine runs 1946 to 1950. One hundre |
+| 7 | 03a-the-assembly.html | `the-assembly-fig-7` | Flow | 4 | Fig 7 The five stages every article passed through . A draft published in February 1948, e |
+| 8 | 03a-the-assembly.html | `the-assembly-fig-8` | Other | 2 | Fig 8 What the empty benches changed . Separate electorates were the League position and i |
+| 9 | 03b-the-charges.html | `the-charges-fig-1` | Sheet | 1 | Fig 1 Six charges on one board . Not elected is true; lawyers is false of the content; the |
+| 10 | 03b-the-charges.html | `the-charges-fig-2` | Tile | 2 | Fig 2 Seventy per cent of the elected half, and a quarter of it absent . Congress 208, Lea |
+| 11 | 03b-the-charges.html | `the-charges-fig-3` | Other | 3 | Fig 3 The year of the defeats . Six sittings between December 1948 and October 1949 at whi |
+| 12 | 03b-the-charges.html | `the-charges-fig-4` | Tile | 2 | Fig 4 How large the losing side was . Forty one members voted for God in the Preamble and  |
+| 13 | 03b-the-charges.html | `the-charges-fig-5` | Flow | 3 | Fig 5 Six men, and what each of them lost . A tree naming the mover of each defeated amend |
+| 14 | 03b-the-charges.html | `the-charges-fig-6` | Flow | 1 | Fig 6 Four clauses a lawyers' document would not have written . Untouchability, the well a |
+| 15 | 03c-the-legacy.html | `the-legacy-fig-1` | Ruler | 8 | Fig 1 What later generations did with it . Five completions and one abandonment. The docum |
+
+## 15. Coverage verdict for this chapter
+
+- Topics: 6 of 7 (86%).
+- Carriers planned: 6. Carriers present: 1. Planned but absent: Scene, Matrix, Ladder.
+- Figures in the chapter: 15, of which 0 are scenes.
+- **Verdict: gaps remain.** The absences above are the work list, in the order they appear.
+
+## 16. Standing rules restated for this chapter
 
 Zero em and en dashes. Canonical sources only on a served page; no compilation named. Sentences at most 45 words. Every term glossed in brackets at first use. No fact deleted for brevity; a station rewrite passes `station_delta.py` with zero numbers missing. One station per commit, message starting with the chapter number and name. The only permitted claim is ready for audit. Station ids are never renumbered; new ids extend the existing prefix.
 

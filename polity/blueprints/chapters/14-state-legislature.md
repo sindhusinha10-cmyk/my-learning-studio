@@ -67,7 +67,79 @@ New, about 55 probes.
 - **Phase.** 3.
 - **Blocked.** None.
 
-## 11. Standing rules restated for this chapter
+## 11. Topic coverage plan, and what the page actually carries
+
+Probe run against the served text of this chapter on the tree named at the top. A topic counts as covered only when the page prints the words a reader would need.
+
+**7 topics planned, 6 present, 1 absent.**
+
+| topic | home | probe | status |
+|---|---|---|---|
+| The state legislature's composition | `s14-1` | `Legislative Assembly\|Vidhan Sabha` | covered |
+| Legislative councils, creation and abolition | `s14-3` | `Legislative Council\|Vidhan Parishad` | covered |
+| Membership and disqualification | `s14-4` | `Article 191` | ABSENT |
+| Officers, sessions and the state's calendar | `s14-5` | `sessions` | covered |
+| A state bill and the Governor's options | `s14-6` | `assent` | covered |
+| Anti-defection in the states | `s14-7` | `defection` | covered |
+| Madhya Pradesh assembly in fact | `s14-11` | `Madhya Pradesh` | covered |
+
+## 12. Text plan
+
+The House in the state, with the arithmetic that differs from Parliament made explicit.
+
+Teaching stations should run **200 to 360 words** of prose. Measured today against that band:
+
+| stations in band | over | under |
+|---:|---:|---:|
+| 10 | 3 | 0 |
+
+Over means the station is carrying more prose than the band allows and should be split or turned into a carrier. Under means the station is a stub or a pointer. The band is a guide for teaching stations, not for apparatus stations such as a ledger or a card.
+
+## 13. Representation plan
+
+Twelve carriers are allowed: Flow, Fork, Matrix, Ladder, Ruler, Ledger, Section Cut, Tile, Sheet, Chart, Map, Scene. Every row below names the station, the carrier, the content it must hold and the medium it is drawn in. A row that says Scene names the room, so no scene is ever a stock photograph and no image is offered as evidence.
+
+| station | carrier | what it must carry | medium |
+|---|---|---|---|
+| `s14-1` | Matrix | the Assembly and the Council compared | matrix |
+| `s14-3` | Ruler | every legislative council created and abolished, by year | timeline |
+| `s14-6` | Flow | a state bill through both Houses to the Governor's four options | flow |
+| `s14-11` | Scene | the state assembly chamber in session, the marshals, the well of the House | session room, one frame |
+
+## 14. Coverage check on the carriers
+
+The classifier is coarse and its limits are stated: it reads arrows, embedded images, year counts, rectangles and text runs. A carrier reported as absent means this rule could not see it, so confirm by eye before commissioning it. A Map drawn as paths, for example, will usually be counted as a Section Cut.
+
+Every `<figure>` in the chapter, classified from the drawing itself by `build_chapter_blueprints.py` (instrument: arrows, years, rectangle and text counts). The rule is coarse on purpose and printed in the script.
+
+| carrier | planned | measured |
+|---|---:|---:|
+| Flow | 1 | 4 |
+| Matrix | 1 | 0 |
+| Ruler | 1 | 1 |
+| Tile | 0 | 2 |
+| Scene | 1 | 0 |
+
+**Planned but not present anywhere in the chapter: Matrix, Scene.** These are the drawings the chapter is still owed.
+
+| # | file | figure | class | years in it | caption |
+|---:|---|---|---|---:|---|
+| 1 | 15-state-legislature.html | `state-legislature-fig-1` | Flow | 3 | Fig 1 Six with two Houses, the rest with one . The distribution of the second chamber acro |
+| 2 | 15-state-legislature.html | `state-legislature-fig-2` | Tile | 1 | Fig 2 Five electorates . The composition of a Legislative Council, in the proportions the  |
+| 3 | 15-state-legislature.html | `state-legislature-fig-3` | Flow | 1 | Fig 3 The four month ceiling . How an ordinary bill defeats a hostile Council in two passa |
+| 4 | 15-state-legislature.html | `state-legislature-fig-4` | Flow | 1 | Fig 4 What the Council can do, and to what . The Council four powers against the Assembly, |
+| 5 | 15-state-legislature.html | `state-legislature-fig-5` | Flow | 7 | Fig 5 A chamber that comes and goes . The political history of the Legislative Council in  |
+| 6 | 15-state-legislature.html | `state-legislature-fig-6` | Ruler | 7 | Fig 6 Article 169, in five dates . The record of the provision for creating and abolishing |
+| 7 | 15-state-legislature.html | `state-legislature-fig-7` | Tile | 3 | Fig 7 The House, seat by seat . The composition of the state Assembly as a grid, so that t |
+
+## 15. Coverage verdict for this chapter
+
+- Topics: 6 of 7 (86%).
+- Carriers planned: 4. Carriers present: 2. Planned but absent: Matrix, Scene.
+- Figures in the chapter: 7, of which 0 are scenes.
+- **Verdict: gaps remain.** The absences above are the work list, in the order they appear.
+
+## 16. Standing rules restated for this chapter
 
 Zero em and en dashes. Canonical sources only on a served page; no compilation named. Sentences at most 45 words. Every term glossed in brackets at first use. No fact deleted for brevity; a station rewrite passes `station_delta.py` with zero numbers missing. One station per commit, message starting with the chapter number and name. The only permitted claim is ready for audit. Station ids are never renumbered; new ids extend the existing prefix.
 

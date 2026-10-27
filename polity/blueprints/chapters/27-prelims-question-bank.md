@@ -63,7 +63,70 @@ The question ledger is the register: `polity/work/exam/question-ledger.csv`, one
 - **Phase.** 5, last of the content work, before Chapter 28.
 - **Blocked.** Official UPSC and MPPSC papers with keys, and the year spans the editor sets.
 
-## 11. Standing rules restated for this chapter
+## 11. Topic coverage plan, and what the page actually carries
+
+Probe run against the served text of this chapter on the tree named at the top. A topic counts as covered only when the page prints the words a reader would need.
+
+**6 topics planned, 0 present, 6 absent.**
+
+| topic | home | probe | status |
+|---|---|---|---|
+| How the bank works and its ids | `28a-0` | `^` | ABSENT |
+| Elimination and negative marking arithmetic | `28a-1` | `negative mark` | ABSENT |
+| The UPSC track | `28b-0` | `UPSC` | ABSENT |
+| The MPPSC track | `28c-0` | `MPPSC` | ABSENT |
+| Timed mocks | `28d-0` | `mock` | ABSENT |
+| The ledger of items and years | `28e-0` | `ledger` | ABSENT |
+
+## 12. Text plan
+
+Items are not prose. The explanation is two to four lines, and the only long text is the method station.
+
+Teaching stations should run **10 to 60 words** of prose. Measured today against that band:
+
+| stations in band | over | under |
+|---:|---:|---:|
+| 0 | 0 | 0 |
+
+Over means the station is carrying more prose than the band allows and should be split or turned into a carrier. Under means the station is a stub or a pointer. The band is a guide for teaching stations, not for apparatus stations such as a ledger or a card.
+
+## 13. Representation plan
+
+Twelve carriers are allowed: Flow, Fork, Matrix, Ladder, Ruler, Ledger, Section Cut, Tile, Sheet, Chart, Map, Scene. Every row below names the station, the carrier, the content it must hold and the medium it is drawn in. A row that says Scene names the room, so no scene is ever a stock photograph and no image is offered as evidence.
+
+| station | carrier | what it must carry | medium |
+|---|---|---|---|
+| `28a-0` | Tile | the ids, the tracks, the timers | tiles |
+| `28a-1` | Flow | elimination and the negative marking arithmetic worked once | flow with one worked item |
+| `28b-0` | Sheet | items by chapter and year, as a table a reader can tick | sheet |
+| `28e-0` | Chart | items per chapter and per year, two bars per chapter | bar chart |
+
+## 14. Coverage check on the carriers
+
+The classifier is coarse and its limits are stated: it reads arrows, embedded images, year counts, rectangles and text runs. A carrier reported as absent means this rule could not see it, so confirm by eye before commissioning it. A Map drawn as paths, for example, will usually be counted as a Section Cut.
+
+Every `<figure>` in the chapter, classified from the drawing itself by `build_chapter_blueprints.py` (instrument: arrows, years, rectangle and text counts). The rule is coarse on purpose and printed in the script.
+
+| carrier | planned | measured |
+|---|---:|---:|
+| Flow | 1 | 0 |
+| Tile | 1 | 0 |
+| Sheet | 1 | 0 |
+| Chart | 1 | 0 |
+
+**Planned but not present anywhere in the chapter: Tile, Flow, Sheet, Chart.** These are the drawings the chapter is still owed.
+
+| # | file | figure | class | years in it | caption |
+|---:|---|---|---|---:|---|
+
+## 15. Coverage verdict for this chapter
+
+- Topics: 0 of 6 (0%).
+- Carriers planned: 4. Carriers present: 0. Planned but absent: Tile, Flow, Sheet, Chart.
+- Figures in the chapter: 0, of which 0 are scenes.
+- **Verdict: gaps remain.** The absences above are the work list, in the order they appear.
+
+## 16. Standing rules restated for this chapter
 
 Zero em and en dashes. Canonical sources only on a served page; no compilation named. Sentences at most 45 words. Every term glossed in brackets at first use. No fact deleted for brevity; a station rewrite passes `station_delta.py` with zero numbers missing. One station per commit, message starting with the chapter number and name. The only permitted claim is ready for audit. Station ids are never renumbered; new ids extend the existing prefix.
 

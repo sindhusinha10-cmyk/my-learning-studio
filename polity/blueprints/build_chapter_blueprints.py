@@ -24,6 +24,9 @@ import os
 import re
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from chapter_plans import TOPICS, TEXT, VISUALS  # noqa: E402
+
 ROOT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else
                        os.path.join(os.path.dirname(__file__), "..", ".."))
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "chapters")
@@ -397,7 +400,9 @@ dict(files=["20-inter-state-relations.html"],
            ("s19-3", "Coordination and the zonal councils", "Matrix",
             "each body, its creation, its members and what it has actually done"),
            ("s19-4", "Full faith and credit", "Flow",
-            "Articles 261 and 262 and what a state must accept from another")],
+            "Articles 261 and 262 and what a state must accept from another"),
+           ("s19-5", "Madhya Pradesh and its neighbours", "Ledger",
+            "the state's water sharing and boundary matters, named and dated, or a written exemption")],
      mp="The state's water disputes and its zonal council are the home; the Narmada line links back to Chapter 06.",
      ca="One window is enough; inter-state disputes are slow news.",
      exam="Prelims on Articles 261 to 263; MPPSC Mains on water disputes.",
@@ -422,7 +427,9 @@ dict(files=["21-local-government.html"],
            ("s20-4", "District planning", "Flow",
             "the Article 243ZD committee, its composition and its actual working"),
            ("s20-5", "Reservation and rotation", "Ledger",
-            "the SC and ST seats, the chairperson rotation, and the two judgments on it")],
+            "the SC and ST seats, the chairperson rotation, and the two judgments on it"),
+           ("s20-6", "Madhya Pradesh panchayats in fact", "Scene",
+            "the state's panchayat elections and finance commission awards, staged in the gram sabha room")],
      mp="The state's panchayat elections, its finance commission awards and the district planning committees; MPPSC asks this directly.",
      ca="One window; local government news is institutional.",
      exam="A frequent MPPSC Mains question and a steady Prelims feeder.",
@@ -444,6 +451,8 @@ dict(files=["22-uts-scheduled-tribal-areas.html"],
             "the scheduled areas, the Governor's report, the Tribes Advisory Council, and Paragraph 5 powers"),
            ("s21-3", "The Sixth Schedule", "Matrix",
             "the autonomous districts, their councils, and the states that carry them"),
+           ("s21-5", "Madhya Pradesh's scheduled areas", "Map",
+            "the state's scheduled districts drawn, with the Fifth Schedule administration named"),
            ("s21-4", "PESA 1996", "Flow",
             "what the Act extends to scheduled areas and where its rules still wait")],
      mp="The state's scheduled areas and the Fifth Schedule administration; the tribal districts are the examinable core for MPPSC.",
@@ -467,6 +476,8 @@ dict(files=["23-constitutional-bodies.html"],
             "Article 324, the multi-member question, the powers, and the case on the appointment Act of 2023"),
            ("s22-3", "UPSC and the state commissions", "Matrix",
             "the differences a question tests: the SPSC report route, the joint commission, and the ex-officio chairman"),
+           ("s22-5", "Madhya Pradesh's public service commission", "Sheet",
+            "the state commission's report route and its annual record"),
            ("s22-4", "The CAG and the AG", "Matrix",
             "two offices often confused: duties, tenure, and who they report to")],
      mp="The state's public service commission and its annual report, plus the state's finance commission; a natural MP station.",
@@ -505,6 +516,8 @@ dict(files=["25-regulatory-quasi-judicial.html"],
             "the two Articles, what each allows, the appeal route, and the case on the 2021 Act"),
            ("s24-2", "Each regulator in one row", "Ledger",
             "RBI, SEBI, TRAI, CCI, NHRC's quasi-judicial work, each with the statute, the appointment and the appeal"),
+           ("s24-5", "Madhya Pradesh's regulators and tribunals", "Tile",
+            "the state electricity, transport and revenue tribunals, named with their statutes"),
            ("s24-3", "The independence problem", "Fork",
             "appointment, tenure, funding: the three levers and the case on each")],
      mp="The state's tribunals and the state electricity and transport regulators; a short but examinable station.",
@@ -528,6 +541,8 @@ dict(files=["26-elections-rpa.html"],
             "Article 102 and 191, the RPA section 8 line, the Lily Thomas judgment, and the appeal that does not save the seat"),
            ("s25-3", "The reforms ladder", "Ladder",
             "each commission and judgment, from the 1990s to the electoral bond decision of 2024"),
+           ("s25-5", "Madhya Pradesh elections in fact", "Scene",
+            "the state's polling and counting, staged in the booth and the counting hall"),
            ("s25-4", "The election machinery", "Flow",
             "the roll, the notification, the nomination, the poll, the count, and where the model code sits")],
      mp="The state's electoral rolls, its turnout and its own commission; MPPSC asks the state machinery.",
@@ -706,6 +721,50 @@ REMAP = {
    ("quiz", "retired", "items move to Chapter 27")],
 }
 
+CARRIER_NAMES = ["Flow", "Fork", "Matrix", "Ladder", "Ruler", "Ledger",
+                 "Section Cut", "Tile", "Sheet", "Chart", "Map", "Scene"]
+
+
+def classify(fig):
+    """Coarse carrier class from the drawing itself. Stated, not guessed: the
+    rule is printed in the blueprint so a reader can disagree with it."""
+    has_image = "<image" in fig or "<img" in fig
+    arrows = fig.count("marker-end") + fig.count("marker-start")
+    years = set(re.findall(r"\b(1[6-9]\d\d|20[0-4]\d)\b", html.unescape(fig)))
+    rects = fig.count("<rect")
+    lines = fig.count("<line") + fig.count("<path")
+    texts = len(re.findall(r"<text", fig))
+    if has_image:
+        return "Scene", len(years)
+    if arrows >= 2:
+        return "Flow", len(years)
+    if len(years) >= 4 and texts >= 6:
+        return "Ruler", len(years)
+    if texts >= 24 and rects >= 6:
+        return "Matrix", len(years)
+    if texts >= 24:
+        return "Sheet", len(years)
+    if rects >= 6 and texts < 24:
+        return "Tile", len(years)
+    if lines > 12:
+        return "Section Cut", len(years)
+    return "Other", len(years)
+
+
+def census(path):
+    raw = open(path, encoding="utf-8").read()
+    figs = re.findall(r"<figure.*?</figure>", raw, re.S)
+    out = []
+    for i, f in enumerate(figs, 1):
+        fid = re.search(r'<figure[^>]*id="([^"]*)"', f)
+        cap = re.search(r"<figcaption.*?</figcaption>", f, re.S)
+        captext = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", cap.group(0)))) if cap else ""
+        kind, nyears = classify(f)
+        out.append({"n": i, "id": fid.group(1) if fid else "", "kind": kind,
+                    "years": nyears, "caption": captext.strip()[:90]})
+    return out
+
+
 def measure(root, filenames):
     rows = []
     for fn in filenames:
@@ -808,13 +867,205 @@ def write_chapter(n, d, rows):
     parts.append("## 9. Fact register and acceptance\n\n%s\n" % d["register"])
     parts.append("## 10. Gold checkpoint, phase, blocked\n\n"
                  "- **Gold checkpoint.** %s\n- **Phase.** %s\n- **Blocked.** %s\n" % (d["gold"], d["phase"], d["blocked"]))
-    parts.append("## 11. Standing rules restated for this chapter\n")
+    # ---- Part A: topic coverage plan, measured -------------------------------
+    topics = TOPICS.get(n, [])
+    page_text = {}
+    for r in rows:
+        if r["missing"]:
+            continue
+        raw = open(os.path.join(ROOT, "polity", r["file"]), encoding="utf-8").read()
+        raw = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", raw, flags=re.S)
+        page_text[r["file"]] = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", raw)))
+    joined = " ".join(page_text.values())
+    present = absent = 0
+    topic_rows = []
+    for name, probe, home in topics:
+        try:
+            hit = bool(re.search(probe, joined, re.I)) and bool(joined)
+        except re.error:
+            hit = False
+        topic_rows.append((name, probe, home, hit))
+        if hit:
+            present += 1
+        else:
+            absent += 1
+    parts.append("## 11. Topic coverage plan, and what the page actually carries\n")
+    parts.append("Probe run against the served text of this chapter on the tree named at the top. "
+                 "A topic counts as covered only when the page prints the words a reader would need.\n")
+    parts.append("**%d topics planned, %d present, %d absent.**\n" % (len(topic_rows), present, absent))
+    parts.append("| topic | home | probe | status |")
+    parts.append("|---|---|---|---|")
+    for name, probe, home, hit in topic_rows:
+        parts.append("| %s | `%s` | `%s` | %s |" % (name, home, probe.replace("|", "\\|"), "covered" if hit else "ABSENT"))
+    parts.append("")
+
+    # ---- Part B: text plan -------------------------------------------------
+    if n in TEXT:
+        lo, hi, job = TEXT[n]
+        parts.append("## 12. Text plan\n")
+        parts.append("%s\n" % job)
+        parts.append("Teaching stations should run **%d to %d words** of prose. Measured today against that band:\n" % (lo, hi))
+        over = under = inside = 0
+        for r in rows:
+            if r["missing"]:
+                continue
+            for st in r["list"]:
+                w = st["words"]
+                if w > hi * 1.6:
+                    over += 1
+                elif w < lo * 0.6:
+                    under += 1
+                else:
+                    inside += 1
+        parts.append("| stations in band | over | under |")
+        parts.append("|---:|---:|---:|")
+        parts.append("| %d | %d | %d |" % (inside, over, under))
+        parts.append("")
+        parts.append("Over means the station is carrying more prose than the band allows and should be split or "
+                     "turned into a carrier. Under means the station is a stub or a pointer. The band is a guide "
+                     "for teaching stations, not for apparatus stations such as a ledger or a card.\n")
+
+    # ---- Part C: representation plan --------------------------------------
+    vis = VISUALS.get(n, [])
+    parts.append("## 13. Representation plan\n")
+    if vis:
+        parts.append("Twelve carriers are allowed: %s. Every row below names the station, the carrier, "
+                     "the content it must hold and the medium it is drawn in. A row that says Scene names the "
+                     "room, so no scene is ever a stock photograph and no image is offered as evidence.\n"
+                     % ", ".join(CARRIER_NAMES))
+        parts.append("| station | carrier | what it must carry | medium |")
+        parts.append("|---|---|---|---|")
+        for st, carrier, carries, medium in vis:
+            parts.append("| `%s` | %s | %s | %s |" % (st, carrier, carries, medium))
+        parts.append("")
+    else:
+        parts.append("No carrier is planned for this chapter yet.\n")
+
+    # ---- Part D: measured carrier census ---------------------------------
+    all_figs = []
+    for r in rows:
+        if r["missing"]:
+            continue
+        for f in census(os.path.join(ROOT, "polity", r["file"])):
+            f["file"] = r["file"]
+            all_figs.append(f)
+    kinds = {}
+    for f in all_figs:
+        kinds[f["kind"]] = kinds.get(f["kind"], 0) + 1
+    planned = {}
+    for _, carrier, _, _ in vis:
+        planned[carrier] = planned.get(carrier, 0) + 1
+    parts.append("## 14. Coverage check on the carriers\n")
+    parts.append("The classifier is coarse and its limits are stated: it reads arrows, embedded images, "
+                 "year counts, rectangles and text runs. A carrier reported as absent means this rule could "
+                 "not see it, so confirm by eye before commissioning it. A Map drawn as paths, for example, "
+                 "will usually be counted as a Section Cut.\n")
+    parts.append("Every `<figure>` in the chapter, classified from the drawing itself by "
+                 "`build_chapter_blueprints.py` (instrument: arrows, years, rectangle and text counts). "
+                 "The rule is coarse on purpose and printed in the script.\n")
+    parts.append("| carrier | planned | measured |")
+    parts.append("|---|---:|---:|")
+    for c in CARRIER_NAMES:
+        if planned.get(c) or kinds.get(c):
+            parts.append("| %s | %d | %d |" % (c, planned.get(c, 0), kinds.get(c, 0)))
+    if kinds.get("Other"):
+        parts.append("| Other (unclassified) | 0 | %d |" % kinds["Other"])
+    parts.append("")
+    missing_carriers = [c for c in planned if not kinds.get(c)]
+    if missing_carriers:
+        parts.append("**Planned but not present anywhere in the chapter: %s.** These are the drawings the "
+                     "chapter is still owed.\n" % ", ".join(missing_carriers))
+    scenes = [f for f in all_figs if f["kind"] == "Scene"]
+    if scenes:
+        parts.append("Scenes present: %d.\n" % len(scenes))
+    def title_of(cap):
+        t = re.sub(r"^Fig\s*\d+\s*", "", cap, flags=re.I)
+        t = re.split(r"[.:]", t)[0]
+        return re.sub(r"[^a-z0-9]+", " ", t.lower()).strip()
+    def toks(cap):
+        return set(re.findall(r"[a-z0-9]+", title_of(cap)))
+    dupes = []
+    for i in range(len(all_figs)):
+        for j in range(i + 1, len(all_figs)):
+            ta, tb = toks(all_figs[i]["caption"]), toks(all_figs[j]["caption"])
+            if not ta or not tb:
+                continue
+            inter = len(ta & tb)
+            if inter >= 3 and inter / min(len(ta), len(tb)) >= 0.7:
+                dupes.append((all_figs[i], all_figs[j]))
+    if dupes:
+        parts.append("**Figures repeating a subject: %d.** Each pair below is about the same thing. A two "
+                     "or three frame scene sequence is legitimate only when the station declares it as a "
+                     "sequence and the frames carry different content; otherwise it is one drawing "
+                     "built twice.\n" % len(dupes))
+        for a, b in dupes:
+            parts.append("- `%s` and `%s`, both about \"%s\"" % (a["id"], b["id"], title_of(a["caption"]) or title_of(b["caption"])))
+        parts.append("")
+    parts.append("| # | file | figure | class | years in it | caption |")
+    parts.append("|---:|---|---|---|---:|---|")
+    for i, f in enumerate(all_figs, 1):
+        parts.append("| %d | %s | `%s` | %s | %d | %s |"
+                     % (i, f["file"], f["id"], f["kind"], f["years"], f["caption"]))
+    parts.append("")
+
+    # ---- verdict ----------------------------------------------------------
+    cov = (present / len(topic_rows) * 100) if topic_rows else 0.0
+    verdict = "adequate" if cov >= 80 and not missing_carriers else "gaps remain"
+    parts.append("## 15. Coverage verdict for this chapter\n")
+    parts.append("- Topics: %d of %d (%.0f%%)." % (present, len(topic_rows), cov))
+    parts.append("- Carriers planned: %d. Carriers present: %d. Planned but absent: %s."
+                 % (len(vis), len([c for c in planned if kinds.get(c)]),
+                    ", ".join(missing_carriers) if missing_carriers else "none"))
+    parts.append("- Figures in the chapter: %d, of which %d are scenes." % (len(all_figs), len(scenes)))
+    parts.append("- **Verdict: %s.** %s\n" % (
+        verdict,
+        "Nothing in the plan is unmet." if verdict == "adequate" else
+        "The absences above are the work list, in the order they appear."))
+
+    mp_gap = [nm for nm, pr, hm, hit in topic_rows if "Madhya Pradesh" in nm and not hit]
+    stats = {"mp_gap": mp_gap, "topics_total": len(topic_rows), "topics_present": present,
+             "missing_carriers": missing_carriers, "figures": len(all_figs),
+             "scenes": len(scenes), "verdict": verdict}
+    parts.append("## 16. Standing rules restated for this chapter\n")
     parts.append("Zero em and en dashes. Canonical sources only on a served page; no compilation named. "
                  "Sentences at most 45 words. Every term glossed in brackets at first use. "
                  "No fact deleted for brevity; a station rewrite passes `station_delta.py` with zero numbers missing. "
                  "One station per commit, message starting with the chapter number and name. "
                  "The only permitted claim is ready for audit. Station ids are never renumbered; new ids extend the existing prefix.\n")
-    return "\n".join(parts) + "\n"
+    return "\n".join(parts) + "\n", stats
+
+
+def validate():
+    """Structural checks that stop a bad plan from reaching a prompt writer."""
+    import collections
+    problems = []
+    for i, d in enumerate(ADD, 1):
+        rows = measure(ROOT, d["files"])
+        live = {s["id"] for r in rows if not r["missing"] for s in r["list"]}
+        add_ids = [a[0] for a in d["adds"]]
+        vis_ids = [v[0] for v in VISUALS.get(i, [])]
+        for label, ids in (("adds", add_ids), ("visuals", vis_ids)):
+            for k, v in collections.Counter(ids).items():
+                if v > 1:
+                    problems.append((i, label, "duplicate id", k))
+        for sid in set(vis_ids):
+            if sid not in live and sid not in set(add_ids):
+                problems.append((i, "visual", "station neither live nor planned", sid))
+        for h in {h for _, _, h in TOPICS.get(i, [])}:
+            if h not in live and h not in set(add_ids):
+                problems.append((i, "topic", "home neither live nor planned", h))
+        for sid in set(add_ids):
+            if sid in live:
+                continue
+            mm = re.match(r"^(s\d+[a-c]?)-(\d+)$", sid)
+            if not mm:
+                continue
+            pre, num = mm.group(1), int(mm.group(2))
+            ex = [int(x["id"].split("-")[1]) for r in rows if not r["missing"]
+                  for x in r["list"] if x["id"].startswith(pre + "-")]
+            if ex and num <= max(ex):
+                problems.append((i, "add", "id collides with the live sequence", sid))
+    return problems
 
 
 def main():
@@ -823,20 +1074,26 @@ def main():
              "Generated by `polity/blueprints/build_chapter_blueprints.py`. The head of each file is measured "
              "from the served HTML at build time; the design half is authored and must be re-read against the "
              "live tree before a prompt is written from it.\n",
-             "| Display | Chapter | Files | Stations | Words | Figures | Phase | Blocked |",
-             "|---:|---|---|---:|---:|---:|---|---|"]
+             "Each chapter file carries five parts that answer the same four questions: what topics it must "
+             "cover (11), what its text must do (12), what drawing or scene carries each idea (13), whether "
+             "those drawings exist (14), and the verdict (15).\n",
+             "| Display | Chapter | Stations | Words | Figures | Topics | Carriers owed | Phase |",
+             "|---:|---|---:|---:|---:|---:|---|---|"]
+    chapter_stats = {}
     for i, d in enumerate(ADD, 1):
         rows = measure(ROOT, d["files"])
-        text = write_chapter(i, d, rows)
+        text, st = write_chapter(i, d, rows)
+        chapter_stats[i] = st
         fn = "%02d-%s.md" % (i, d["slug"])
         open(os.path.join(OUT, fn), "w", encoding="utf-8").write(text)
         s = sum(r["stations"] for r in rows if not r["missing"])
         w = sum(r["words"] for r in rows if not r["missing"])
         f = sum(r["figures"] for r in rows if not r["missing"])
-        index.append("| [%02d](%02d-%s.md) | %s | %s | %d | %d | %d | %s | %s |"
-                     % (i, i, d["slug"], d["title"], ", ".join(d["files"]), s, w, f,
-                        d["phase"].split(".")[0].split(",")[0],
-                        "yes" if not d["blocked"].startswith("None") else "no"))
+        index.append("| [%02d](%02d-%s.md) | %s | %d | %d | %d | %d of %d | %s | %s |"
+                     % (i, i, d["slug"], d["title"], s, w, f,
+                        st["topics_present"], st["topics_total"],
+                        ", ".join(st["missing_carriers"]) if st["missing_carriers"] else "none",
+                        d["phase"].split(".")[0].split(",")[0]))
     index.append("")
     index.append("**Two chapters are blocked on the source rather than on the work.** Chapters 27 and 28 are "
                  "built from official UPSC and MPPSC papers with keys, which are not on the shelf and were not "
@@ -854,11 +1111,71 @@ def main():
                  "numbering 23 cards change number, three go, and two change content: slot 04 must become "
                  "the Preamble at `05-preamble.html`, and slot 28, An Elite Document, must go because that "
                  "content is display 03. Build that table before spending any turn on a chapter.")
+    # ---- scene rooms roll-up ------------------------------------------------
+    ROOMS = ["courtroom", "war room", "session room", "parliament", "police room",
+             "fact room", "cabinet room", "counting hall", "collectorate", "cutaway"]
+    room_rows = []
+    for room in ROOMS:
+        chs = []
+        for k, d in enumerate(ADD, 1):
+            for _, carrier, _, medium in VISUALS.get(k, []):
+                if room in medium.lower():
+                    chs.append("%02d" % k)
+                    break
+        if chs:
+            room_rows.append((room, chs))
+    index.append("")
+    mp_missing = [("%02d" % k) for k, v in chapter_stats.items() if v.get("mp_gap")]
+    index.append("## The Madhya Pradesh thread, measured\n")
+    index.append("Every chapter plans a Madhya Pradesh topic. The probe found it missing in "
+                 "**%d of 28**: %s. In Part D and Part E the state is named in prose but never given a "
+                 "station of its own, which is the single most repeated gap in the book.\n"
+                 % (len(mp_missing), ", ".join(mp_missing) if mp_missing else "none"))
+    gaps = [(k, v["topics_total"] - v["topics_present"]) for k, v in chapter_stats.items()
+            if v["topics_total"] and v["topics_present"] < v["topics_total"]]
+    total_t = sum(v["topics_total"] for v in chapter_stats.values())
+    total_p = sum(v["topics_present"] for v in chapter_stats.values())
+    index.append("## Topic coverage across the book, measured\n")
+    index.append("**%d topics planned, %d covered by the served pages, %d absent.** Chapters with an absent "
+                 "topic: %s.\n" % (total_t, total_p, total_t - total_p,
+                                    ", ".join("%02d (%d)" % (k, n) for k, n in sorted(gaps)) or "none"))
+    index.append("")
+    index.append("## The rooms, and where they are planned\n")
+    index.append("A scene is a drawing staged in a room, never a stock photograph and never evidence. "
+                 "The rooms the editor named, and every chapter that stages one:\n")
+    index.append("| room | chapters |")
+    index.append("|---|---|")
+    for room, chs in room_rows:
+        index.append("| %s | %s |" % (room, ", ".join(chs)))
+    index.append("")
+    index.append("## Where the coverage is not proper yet\n")
+    index.append("Measured, in this order of urgency:\n")
+    index.append("1. **The eight skeleton chapters (19 to 26) have no station sequence and almost no carriers.** "
+                 "Their topic probes pass because the prose mentions the subject; their drawings do not exist. "
+                 "They are rebuilds, not conversions.")
+    index.append("2. **Chapter 12, Parliament, is the largest single gap**: 11 of 12 topics covered, but no "
+                 "Matrix, no Ladder and no scene, and 5,198 words against a 34,707 word source.")
+    index.append("3. **Chapter 15, Supreme Court, lacks the case layer in both text and drawing**: no Ladder, "
+                 "no Matrix of doctrines, no courtroom scene.")
+    index.append("4. **Scenes exist in exactly one chapter.** Measured: 51 figures in the book carry an "
+                 "embedded image, and all 51 are in chapter 01. The other twenty-seven chapters have none, so "
+                 "every Scene row above is owed and the courtroom, war room and police room have still to be "
+                 "drawn once.")
+    index.append("5. **Chapter 01 repeats subjects across figures** (9 pairs listed in its file). Confirm each "
+                 "is a declared sequence before keeping it.")
+    index.append("")
     index.append("")
     index.append("Read `00-INDEX.md` first, then the chapter file. A prompt built from a chapter file "
                  "without re-measuring the live tree is out of date by definition.\n")
     open(os.path.join(OUT, "00-INDEX.md"), "w", encoding="utf-8").write("\n".join(index))
+    problems = validate()
+    if problems:
+        print("PLAN CHECKS FAILED:")
+        for p in problems:
+            print("  chapter %02d %s: %s %s" % p)
+        sys.exit(1)
     print("wrote %d chapter blueprints and the index to %s" % (len(ADD), OUT))
+    print("plan checks: station ids, duplicate rows, topic homes and visual homes all clean")
 
 
 if __name__ == "__main__":

@@ -67,7 +67,90 @@ New for this chapter, about 60 probes. Acceptance: Absent 0, Thin at 6 or fewer.
 - **Phase.** 4.
 - **Blocked.** Constituent Assembly Debates volume ten for the 17 October 1949 locators.
 
-## 11. Standing rules restated for this chapter
+## 11. Topic coverage plan, and what the page actually carries
+
+Probe run against the served text of this chapter on the tree named at the top. A topic counts as covered only when the page prints the words a reader would need.
+
+**11 topics planned, 10 present, 1 absent.**
+
+| topic | home | probe | status |
+|---|---|---|---|
+| The text and its five jobs | `s4-0` | `We, the People` | covered |
+| Where each phrase came from | `s4-2` | `Objectives Resolution` | covered |
+| The five adjectives and their boundaries | `s4-3` | `Sovereign\|sovereign` | covered |
+| Justice, liberty, equality, fraternity as a chain | `s4-4` | `fraternity\|Fraternity` | covered |
+| Berubari to LIC: is the Preamble law | `s4-5` | `Berubari` | covered |
+| The 42nd Amendment and the 2024 order | `s4-6` | `42nd` | covered |
+| The Hindi text and Article 394A | `s4-7` | `394A` | covered |
+| The 1948 refusal of socialist and secular | `s4-6` | `K\. ?T\. ?Shah\|refus` | covered |
+| In the name of God, negatived | `s4-6` | `name of God` | covered |
+| Article 51A and the machinery of fraternity | `s4-4` | `51A\|51-A` | ABSENT |
+| Madhya Pradesh and the authoritative Hindi text | `s4-9` | `Madhya Pradesh` | covered |
+
+## 12. Text plan
+
+Quotation first, explanation second. Where the text is quoted, the quote is exact and the gloss follows in brackets.
+
+Teaching stations should run **200 to 360 words** of prose. Measured today against that band:
+
+| stations in band | over | under |
+|---:|---:|---:|
+| 7 | 5 | 0 |
+
+Over means the station is carrying more prose than the band allows and should be split or turned into a carrier. Under means the station is a stub or a pointer. The band is a guide for teaching stations, not for apparatus stations such as a ledger or a card.
+
+## 13. Representation plan
+
+Twelve carriers are allowed: Flow, Fork, Matrix, Ladder, Ruler, Ledger, Section Cut, Tile, Sheet, Chart, Map, Scene. Every row below names the station, the carrier, the content it must hold and the medium it is drawn in. A row that says Scene names the room, so no scene is ever a stock photograph and no image is offered as evidence.
+
+| station | carrier | what it must carry | medium |
+|---|---|---|---|
+| `s4-0` | Tile | five jobs of eleven lines, each tile carrying the function and its own law | tiles, already built |
+| `s4-1` | Sheet | the text clause by clause, with the 1976 insertions marked | sheet, the text itself as the carrier |
+| `s4-2` | Flow | the five traditions into one sentence: India, the United States, France, Russia, Ireland | flow with five arrows into one box |
+| `s4-3` | Matrix | the five adjectives, what each means, what it does not mean | matrix, three columns |
+| `s4-4` | Fork | the trinity as one shape with three connected sides | triangle, each side labelled, the joining lines carrying the argument |
+| `s4-5` | Ladder | Gopalan, Berubari, Golaknath, Kesavananda, Minerva Mills, Bommai, LIC | ladder, seven rungs, holding on each |
+| `s4-6` | Ruler | 1973, 1975, 1976, 2024: the amendment and the judgment that kept it | timeline with four markers |
+
+## 14. Coverage check on the carriers
+
+The classifier is coarse and its limits are stated: it reads arrows, embedded images, year counts, rectangles and text runs. A carrier reported as absent means this rule could not see it, so confirm by eye before commissioning it. A Map drawn as paths, for example, will usually be counted as a Section Cut.
+
+Every `<figure>` in the chapter, classified from the drawing itself by `build_chapter_blueprints.py` (instrument: arrows, years, rectangle and text counts). The rule is coarse on purpose and printed in the script.
+
+| carrier | planned | measured |
+|---|---:|---:|
+| Flow | 1 | 5 |
+| Fork | 1 | 0 |
+| Matrix | 1 | 0 |
+| Ladder | 1 | 0 |
+| Ruler | 1 | 1 |
+| Tile | 1 | 0 |
+| Sheet | 1 | 1 |
+| Other (unclassified) | 0 | 1 |
+
+**Planned but not present anywhere in the chapter: Tile, Matrix, Fork, Ladder.** These are the drawings the chapter is still owed.
+
+| # | file | figure | class | years in it | caption |
+|---:|---|---|---|---:|---|
+| 1 | 05-preamble.html | `preamble-fig-1` | Flow | 1 | Fig 1 What the Preamble does, in five moves . Authority, description, purpose, date, inter |
+| 2 | 05-preamble.html | `preamble-fig-2` | Other | 3 | Fig 2 Eleven lines, five jobs . One sentence, five functions. The republic is the means; t |
+| 3 | 05-preamble.html | `preamble-fig-3` | Flow | 7 | Fig 3 Where every phrase came from . The Objectives Resolution supplies the plan, America  |
+| 4 | 05-preamble.html | `preamble-fig-4` | Sheet | 1 | Fig 4 Six words, six boundaries . Each word carries a meaning and a limit. The limits are  |
+| 5 | 05-preamble.html | `preamble-fig-5` | Flow | 1 | Fig 5 Why justice comes before liberty . Each promise makes the next possible. Fraternity  |
+| 6 | 05-preamble.html | `preamble-fig-6` | Flow | 6 | Fig 6 The doctrine, in five cases . Berubari is overruled on status and still good on powe |
+| 7 | 05-preamble.html | `preamble-fig-7` | Flow | 5 | Fig 7 The one amendment, from cause to consequence . A court decision opened the door, an  |
+| 8 | 05-preamble.html | `preamble-fig-8` | Ruler | 9 | Fig 8 Eighty years of the same eleven lines . Drafted in 1946, carried in 1949, amended in |
+
+## 15. Coverage verdict for this chapter
+
+- Topics: 10 of 11 (91%).
+- Carriers planned: 7. Carriers present: 3. Planned but absent: Tile, Matrix, Fork, Ladder.
+- Figures in the chapter: 8, of which 0 are scenes.
+- **Verdict: gaps remain.** The absences above are the work list, in the order they appear.
+
+## 16. Standing rules restated for this chapter
 
 Zero em and en dashes. Canonical sources only on a served page; no compilation named. Sentences at most 45 words. Every term glossed in brackets at first use. No fact deleted for brevity; a station rewrite passes `station_delta.py` with zero numbers missing. One station per commit, message starting with the chapter number and name. The only permitted claim is ready for audit. Station ids are never renumbered; new ids extend the existing prefix.
 

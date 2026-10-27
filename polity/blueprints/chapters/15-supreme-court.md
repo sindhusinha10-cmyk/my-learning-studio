@@ -69,7 +69,84 @@ New, about 85 probes.
 - **Phase.** 1.
 - **Blocked.** Basu for doctrine.
 
-## 11. Standing rules restated for this chapter
+## 11. Topic coverage plan, and what the page actually carries
+
+Probe run against the served text of this chapter on the tree named at the top. A topic counts as covered only when the page prints the words a reader would need.
+
+**9 topics planned, 9 present, 0 absent.**
+
+| topic | home | probe | status |
+|---|---|---|---|
+| The Court's place in the scheme | `s15-0` | `apex\|highest court\|Supreme Court` | covered |
+| Judges: number, appointment and the collegium | `s15-2` | `collegium\|Collegium` | covered |
+| Qualifications, tenure and removal | `s15-3` | `removal\|impeach` | covered |
+| Jurisdiction: original, appellate, advisory, special | `s15-6` | `Article 131\|Article 143` | covered |
+| Judicial review and its textual hooks | `s15-13` | `judicial review\|Judicial Review` | covered |
+| Public interest litigation | `s15-14` | `PIL\|public interest litigation` | covered |
+| The doctrines | `s15-15` | `severability\|eclipse\|pith and substance\|doctrine` | covered |
+| Independence: salaries, contempt and the NJAC year | `s15-9` | `NJAC\|National Judicial Appointments` | covered |
+| Madhya Pradesh matters and the state as litigant | `s15-10` | `Madhya Pradesh\|Narmada` | covered |
+
+## 12. Text plan
+
+Court style: jurisdiction, appointment, doctrine, each with the Article or the case.
+
+Teaching stations should run **200 to 380 words** of prose. Measured today against that band:
+
+| stations in band | over | under |
+|---:|---:|---:|
+| 9 | 4 | 0 |
+
+Over means the station is carrying more prose than the band allows and should be split or turned into a carrier. Under means the station is a stub or a pointer. The band is a guide for teaching stations, not for apparatus stations such as a ledger or a card.
+
+## 13. Representation plan
+
+Twelve carriers are allowed: Flow, Fork, Matrix, Ladder, Ruler, Ledger, Section Cut, Tile, Sheet, Chart, Map, Scene. Every row below names the station, the carrier, the content it must hold and the medium it is drawn in. A row that says Scene names the room, so no scene is ever a stock photograph and no image is offered as evidence.
+
+| station | carrier | what it must carry | medium |
+|---|---|---|---|
+| `s15-2` | Ladder | the three Judges cases and NJAC, four rungs with the memorandum of procedure dated | ladder |
+| `s15-6` | Matrix | five jurisdictions: original, appellate, advisory, review, special leave | matrix |
+| `s15-13` | Scene | the courtroom: the bench, the bar, the petition, the writ issued | courtroom, one frame with the Article numbers inside it |
+| `s15-14` | Flow | a PIL from letter to judgment, with the epistolary step marked | flow |
+| `s15-15` | Matrix | the doctrines: severability, eclipse, waiver, prospective overruling, pith and substance | matrix, one case each |
+
+## 14. Coverage check on the carriers
+
+The classifier is coarse and its limits are stated: it reads arrows, embedded images, year counts, rectangles and text runs. A carrier reported as absent means this rule could not see it, so confirm by eye before commissioning it. A Map drawn as paths, for example, will usually be counted as a Section Cut.
+
+Every `<figure>` in the chapter, classified from the drawing itself by `build_chapter_blueprints.py` (instrument: arrows, years, rectangle and text counts). The rule is coarse on purpose and printed in the script.
+
+| carrier | planned | measured |
+|---|---:|---:|
+| Flow | 1 | 7 |
+| Matrix | 2 | 0 |
+| Ladder | 1 | 0 |
+| Ruler | 0 | 2 |
+| Scene | 1 | 0 |
+
+**Planned but not present anywhere in the chapter: Ladder, Matrix, Scene.** These are the drawings the chapter is still owed.
+
+| # | file | figure | class | years in it | caption |
+|---:|---|---|---|---:|---|
+| 1 | 16-supreme-court.html | `supreme-court-fig-1` | Ruler | 8 | Fig 1 Seven increases, no decrease . The authorised strength of the Supreme Court at each  |
+| 2 | 16-supreme-court.html | `supreme-court-fig-2` | Flow | 5 | Fig 2 What consultation came to mean . The four judicial readings of the word consultation |
+| 3 | 16-supreme-court.html | `supreme-court-fig-3` | Flow | 2 | Fig 3 The motion that has never succeeded . The procedure for removing a Supreme Court jud |
+| 4 | 16-supreme-court.html | `supreme-court-fig-4` | Flow | 1 | Fig 4 Exclusive, appellate, advisory . The jurisdictions of the Supreme Court sorted by wh |
+| 5 | 16-supreme-court.html | `supreme-court-fig-5` | Flow | 4 | Fig 5 No shelter in the Ninth Schedule . I. R. Coelho, 2007: laws after 24 April 1973 rema |
+| 6 | 16-supreme-court.html | `supreme-court-fig-6` | Flow | 1 | Fig 6 Five locks, one of them loose . The five constitutional safeguards of the independen |
+| 7 | 16-supreme-court.html | `supreme-court-fig-7` | Flow | 3 | Fig 7 The amendment that lasted a year . The National Judicial Appointments Commission fro |
+| 8 | 16-supreme-court.html | `supreme-court-fig-8` | Ruler | 6 | Fig 8 Five dates . The Supreme Court at five moments between 1950 and 2025. |
+| 9 | 16-supreme-court.html | `supreme-court-fig-9` | Flow | 6 | Fig 9 Four matters from the state . What Madhya Pradesh has asked of the higher judiciary, |
+
+## 15. Coverage verdict for this chapter
+
+- Topics: 9 of 9 (100%).
+- Carriers planned: 5. Carriers present: 1. Planned but absent: Ladder, Matrix, Scene.
+- Figures in the chapter: 9, of which 0 are scenes.
+- **Verdict: gaps remain.** The absences above are the work list, in the order they appear.
+
+## 16. Standing rules restated for this chapter
 
 Zero em and en dashes. Canonical sources only on a served page; no compilation named. Sentences at most 45 words. Every term glossed in brackets at first use. No fact deleted for brevity; a station rewrite passes `station_delta.py` with zero numbers missing. One station per commit, message starting with the chapter number and name. The only permitted claim is ready for audit. Station ids are never renumbered; new ids extend the existing prefix.
 

@@ -93,7 +93,87 @@ New, about 60 probes.
 - **Phase.** 2.
 - **Blocked.** None.
 
-## 11. Standing rules restated for this chapter
+## 11. Topic coverage plan, and what the page actually carries
+
+Probe run against the served text of this chapter on the tree named at the top. A topic counts as covered only when the page prints the words a reader would need.
+
+**10 topics planned, 9 present, 1 absent.**
+
+| topic | home | probe | status |
+|---|---|---|---|
+| Statutory, executive and judicial bodies | `s23-0` | `statutory\|executive body` | covered |
+| NITI Aayog | `niti` | `NITI` | covered |
+| The National Human Rights Commission | `nhrc` | `NHRC\|Human Rights Commission` | covered |
+| The information commissions | `cic` | `Information Commission` | covered |
+| The CVC | `cvc` | `Vigilance` | covered |
+| The CBI and consent | `cbi` | `CBI` | covered |
+| The Lokpal | `lokpal` | `Lokpal` | covered |
+| The NIA | `nia` | `NIA` | ABSENT |
+| The NDMA | `ndma` | `NDMA\|Disaster Management` | covered |
+| State commissions in Madhya Pradesh | `mp` | `Madhya Pradesh` | covered |
+
+## 12. Text plan
+
+The strongest skeleton: statutory against constitutional, body by body, with the power and its limit.
+
+Teaching stations should run **200 to 380 words** of prose. Measured today against that band:
+
+| stations in band | over | under |
+|---:|---:|---:|
+| 11 | 6 | 0 |
+
+Over means the station is carrying more prose than the band allows and should be split or turned into a carrier. Under means the station is a stub or a pointer. The band is a guide for teaching stations, not for apparatus stations such as a ledger or a card.
+
+## 13. Representation plan
+
+Twelve carriers are allowed: Flow, Fork, Matrix, Ladder, Ruler, Ledger, Section Cut, Tile, Sheet, Chart, Map, Scene. Every row below names the station, the carrier, the content it must hold and the medium it is drawn in. A row that says Scene names the room, so no scene is ever a stock photograph and no image is offered as evidence.
+
+| station | carrier | what it must carry | medium |
+|---|---|---|---|
+| `s23-0` | Fork | statutory, executive and judicial: three kinds of body, three kinds of power | fork |
+| `cbi` | Flow | the CBI consent question from state refusal to court | flow |
+| `mp` | Scene | the state commissions at work: the office, the complaint counter, the file | fact room, one frame |
+| `nhrc` | Ladder | the NHRC's jurisdiction from complaint to recommendation | ladder |
+
+## 14. Coverage check on the carriers
+
+The classifier is coarse and its limits are stated: it reads arrows, embedded images, year counts, rectangles and text runs. A carrier reported as absent means this rule could not see it, so confirm by eye before commissioning it. A Map drawn as paths, for example, will usually be counted as a Section Cut.
+
+Every `<figure>` in the chapter, classified from the drawing itself by `build_chapter_blueprints.py` (instrument: arrows, years, rectangle and text counts). The rule is coarse on purpose and printed in the script.
+
+| carrier | planned | measured |
+|---|---:|---:|
+| Flow | 1 | 0 |
+| Fork | 1 | 0 |
+| Ladder | 1 | 0 |
+| Ruler | 0 | 4 |
+| Sheet | 0 | 2 |
+| Scene | 1 | 0 |
+| Other (unclassified) | 0 | 4 |
+
+**Planned but not present anywhere in the chapter: Fork, Flow, Scene, Ladder.** These are the drawings the chapter is still owed.
+
+| # | file | figure | class | years in it | caption |
+|---:|---|---|---|---:|---|
+| 1 | 24-non-constitutional-bodies.html | `non-constitutional-bodies-fig-24-1` | Ruler | 16 | Fig 24.1 Figure 24.1. Ladder of instruments. The three columns are ordered by the difficul |
+| 2 | 24-non-constitutional-bodies.html | `non-constitutional-bodies-fig-24-2` | Other | 3 | Fig 24.2 Figure 24.2. Comparison plate. Four attributes separate the two bodies, and the f |
+| 3 | 24-non-constitutional-bodies.html | `non-constitutional-bodies-fig-24-3` | Other | 1 | Fig 24.3 Figure 24.3. Appointment chain and jurisdiction plate. The committee is broad, th |
+| 4 | 24-non-constitutional-bodies.html | `non-constitutional-bodies-fig-24-4` | Ruler | 5 | Fig 24.4 Figure 24.4. Timeline of the four social sector commissions. The gap between 1990 |
+| 5 | 24-non-constitutional-bodies.html | `non-constitutional-bodies-fig-24-5` | Other | 3 | Fig 24.5 Figure 24.5. Process plate. The appeal is the instrument, and the penalty is the  |
+| 6 | 24-non-constitutional-bodies.html | `non-constitutional-bodies-fig-24-6` | Ruler | 5 | Fig 24.6 Figure 24.6. Jurisdiction plate. The two doors are held by different authorities, |
+| 7 | 24-non-constitutional-bodies.html | `non-constitutional-bodies-fig-24-7` | Sheet | 1 | Fig 24.7 Figure 24.7. Jurisdiction plate. The Lokpal may inquire into the conduct of the P |
+| 8 | 24-non-constitutional-bodies.html | `non-constitutional-bodies-fig-24-8` | Sheet | 2 | Fig 24.8 Figure 24.8. Hierarchy plate. The Act places the political authority at the top a |
+| 9 | 24-non-constitutional-bodies.html | `non-constitutional-bodies-fig-24-9` | Other | 1 | Fig 24.9 Figure 24.9. Pipeline plate. The route has four stages and only the last produces |
+| 10 | 24-non-constitutional-bodies.html | `non-constitutional-bodies-fig-24-10` | Ruler | 11 | Fig 24.10 Figure 24.10. Timeline plate. Three commissions redrew the boundaries after each |
+
+## 15. Coverage verdict for this chapter
+
+- Topics: 9 of 10 (90%).
+- Carriers planned: 4. Carriers present: 0. Planned but absent: Fork, Flow, Scene, Ladder.
+- Figures in the chapter: 10, of which 0 are scenes.
+- **Verdict: gaps remain.** The absences above are the work list, in the order they appear.
+
+## 16. Standing rules restated for this chapter
 
 Zero em and en dashes. Canonical sources only on a served page; no compilation named. Sentences at most 45 words. Every term glossed in brackets at first use. No fact deleted for brevity; a station rewrite passes `station_delta.py` with zero numbers missing. One station per commit, message starting with the chapter number and name. The only permitted claim is ready for audit. Station ids are never renumbered; new ids extend the existing prefix.
 

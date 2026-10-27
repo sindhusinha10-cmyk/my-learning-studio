@@ -75,7 +75,89 @@ Shared with Chapter 03, 196 probes. Acceptance: Absent 0, Thin at 19 or fewer, W
 - **Phase.** 0. Round 02 audit on the next return.
 - **Blocked.** Constituent Assembly Debates for the paragraph-level locators; Granville Austin.
 
-## 11. Standing rules restated for this chapter
+## 11. Topic coverage plan, and what the page actually carries
+
+Probe run against the served text of this chapter on the tree named at the top. A topic counts as covered only when the page prints the words a reader would need.
+
+**10 topics planned, 10 present, 0 absent.**
+
+| topic | home | probe | status |
+|---|---|---|---|
+| The demand for a constituent assembly, 1895 to 1946 | `s2-1` | `Constituent Assembly` | covered |
+| The Cabinet Mission design and the arithmetic of 299 | `s2-2` | `299` | covered |
+| The first sitting, 9 December 1946 | `s2-4` | `9 December 1946\|December 9, 1946` | covered |
+| The Objectives Resolution | `s2-6` | `Objectives Resolution` | covered |
+| The committees and who chaired them | `s2-7` | `Union Powers Committee\|Drafting Committee` | covered |
+| The eleven sessions and the days sat | `s2-8` | `eleven sessions\|11 sessions\|165` | covered |
+| How a clause was made | `s2-9` | `clause` | covered |
+| The three readings, 1948 to 1949 | `s2-10` | `third reading\|second reading` | covered |
+| Adoption, signature and commencement | `s2-12` | `26 November 1949\|26 January 1950` | covered |
+| Madhya Pradesh in the Assembly | `s2-16` | `Madhya Pradesh\|Central Provinces` | covered |
+
+## 12. Text plan
+
+Report style. The station answers what happened, on what date, on whose motion, and what the record shows. No adjectives about the Assembly as a whole.
+
+Teaching stations should run **200 to 380 words** of prose. Measured today against that band:
+
+| stations in band | over | under |
+|---:|---:|---:|
+| 18 | 1 | 0 |
+
+Over means the station is carrying more prose than the band allows and should be split or turned into a carrier. Under means the station is a stub or a pointer. The band is a guide for teaching stations, not for apparatus stations such as a ledger or a card.
+
+## 13. Representation plan
+
+Twelve carriers are allowed: Flow, Fork, Matrix, Ladder, Ruler, Ledger, Section Cut, Tile, Sheet, Chart, Map, Scene. Every row below names the station, the carrier, the content it must hold and the medium it is drawn in. A row that says Scene names the room, so no scene is ever a stock photograph and no image is offered as evidence.
+
+| station | carrier | what it must carry | medium |
+|---|---|---|---|
+| `s2-3` | Sheet | the state-wise and community-wise seats of the Assembly, in a table a reader can copy | tabular sheet, numbers only |
+| `s2-4` | Scene | the first sitting, 9 December 1946: 207 members, the oldest member in the chair, the League benches empty | session room, empty benches carried in the image |
+| `s2-6` | Ruler | the Objectives Resolution from 13 December 1946 to 22 January 1947, with the clauses adopted | timeline with three markers |
+| `s2-7` | Matrix | eight major committees, four chairs, thirteen minor committees, the Drafting seven | matrix plus seven tiles, already built |
+| `s2-10` | Flow | first reading, general discussion, clause by clause, third reading, with the days each took | horizontal flow, 165 days in total printed on the spine |
+| `s2-12` | Scene | the signing, 24 January 1950: the calligraphed copies, the table, the two originals | session room, sequence of two frames if the Hindi and English originals are both shown |
+
+## 14. Coverage check on the carriers
+
+The classifier is coarse and its limits are stated: it reads arrows, embedded images, year counts, rectangles and text runs. A carrier reported as absent means this rule could not see it, so confirm by eye before commissioning it. A Map drawn as paths, for example, will usually be counted as a Section Cut.
+
+Every `<figure>` in the chapter, classified from the drawing itself by `build_chapter_blueprints.py` (instrument: arrows, years, rectangle and text counts). The rule is coarse on purpose and printed in the script.
+
+| carrier | planned | measured |
+|---|---:|---:|
+| Flow | 1 | 7 |
+| Matrix | 1 | 0 |
+| Ruler | 1 | 1 |
+| Tile | 0 | 1 |
+| Sheet | 1 | 0 |
+| Scene | 2 | 0 |
+| Other (unclassified) | 0 | 1 |
+
+**Planned but not present anywhere in the chapter: Sheet, Scene, Matrix.** These are the drawings the chapter is still owed.
+
+| # | file | figure | class | years in it | caption |
+|---:|---|---|---|---:|---|
+| 1 | 02-making-of-constitution.html | `making-of-constitution-fig-1` | Flow | 4 | Fig 1 Five stages, 1946 to 1949 . Design, election, room, drafting, text. The first two we |
+| 2 | 02-making-of-constitution.html | `making-of-constitution-fig-2` | Tile | 2 | Fig 2 Who was entitled to sit, and who was sent . Two thirds of the House was elected, ind |
+| 3 | 02-making-of-constitution.html | `making-of-constitution-fig-3` | Flow | 3 | Fig 3 From the roll to the seat: two filters, not one . The voter chose an assembly; the a |
+| 4 | 02-making-of-constitution.html | `making-of-constitution-fig-4` | Flow | 4 | Fig 4 The promise before the machinery . Sovereignty, justice, equality, freedom, safeguar |
+| 5 | 02-making-of-constitution.html | `making-of-constitution-fig-5` | Flow | 3 | Fig 5 Four parties, one date, and a line drawn afterwards . The 3 June 1947 plan as a nego |
+| 6 | 02-making-of-constitution.html | `making-of-constitution-fig-6` | Ruler | 4 | Fig 6 The board was redrawn in 1947 . 389 planned, 299 signed. The absent ninety are the r |
+| 7 | 02-making-of-constitution.html | `making-of-constitution-fig-7` | Flow | 1 | Fig 7 Eight committees, four chairmen, one text . Nehru built the frame, Patel settled rig |
+| 8 | 02-making-of-constitution.html | `making-of-constitution-fig-8` | Flow | 3 | Fig 8 A draft, a committee, and a country asked to comment . Rau wrote, the Committee rewo |
+| 9 | 02-making-of-constitution.html | `making-of-constitution-fig-9` | Other | 3 | Fig 9 The three readings . General debate, clause by clause, and a final vote. The middle  |
+| 10 | 02-making-of-constitution.html | `making-of-constitution-fig-10` | Flow | 4 | Fig 10 Adopted, signed, commenced: three dates, not one . The text was finished in Novembe |
+
+## 15. Coverage verdict for this chapter
+
+- Topics: 10 of 10 (100%).
+- Carriers planned: 6. Carriers present: 2. Planned but absent: Sheet, Scene, Matrix.
+- Figures in the chapter: 10, of which 0 are scenes.
+- **Verdict: gaps remain.** The absences above are the work list, in the order they appear.
+
+## 16. Standing rules restated for this chapter
 
 Zero em and en dashes. Canonical sources only on a served page; no compilation named. Sentences at most 45 words. Every term glossed in brackets at first use. No fact deleted for brevity; a station rewrite passes `station_delta.py` with zero numbers missing. One station per commit, message starting with the chapter number and name. The only permitted claim is ready for audit. Station ids are never renumbered; new ids extend the existing prefix.
 
