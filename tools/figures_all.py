@@ -4225,6 +4225,34 @@ def ch17_common():
             'How the twenty five High Courts map onto twenty eight states and eight territories.')
 
 
+def ch17_twentyfive():
+    svg, _ = F.tree(('Twenty five courts', 'indigo'), [
+        ('The three presidencies, 1862', ['Calcutta 1862', 'Bombay 1862', 'Madras 1862'], 'amber'),
+        ('The provincial additions, 1866 to 1949', ['Allahabad 1866', 'Patna 1916',
+                                                    'Jammu and Kashmir 1928', 'Nagpur 1936',
+                                                    'Punjab and Haryana 1947', 'Orissa 1948',
+                                                    'Gauhati 1948', 'Rajasthan 1949'], 'green'),
+        ('After the Constitution, 1954 to 1975', ['Telangana 1954, the court at Hyderabad',
+                                                  'Kerala 1956', 'Madhya Pradesh 1956',
+                                                  'Gujarat 1960', 'Delhi 1966',
+                                                  'Himachal Pradesh 1971', 'Sikkim 1975'], 'gold'),
+        ('The new states, 2000 to 2019', ['Chhattisgarh 2000', 'Jharkhand 2000',
+                                          'Uttarakhand 2000', 'Meghalaya 2013', 'Manipur 2013',
+                                          'Tripura 2013', 'Andhra Pradesh 2019'], 'crimson'),
+    ], 'Twenty five courts, twenty eight States, eight Union territories',
+        'Every High Court in the order it was founded, grouped by the era that produced it. Three '
+        'of the twenty five serve more than one State: Gauhati serves Assam, Nagaland, Mizoram and '
+        'Arunachal Pradesh, Punjab and Haryana serves two States and Chandigarh under Article 231, '
+        'and Jammu and Kashmir and Ladakh serves the two Union territories that were a State until '
+        '2019.',
+        note='The count has not changed since 1 January 2019, when the court for Telangana was '
+             'separated from the court of Andhra Pradesh. Delhi is the only Union territory with a '
+             'court of its own, and it has had one since 1966.')
+    return ('Twenty five, in four foundings', svg,
+            'The High Courts by year of establishment, with the three common courts named on the '
+            'figure.')
+
+
 def ch17_writ():
     svg, _ = F.stack([
         ('Who may be approached', 'the High Court under Article 226, or the Supreme Court under '
@@ -4388,7 +4416,7 @@ def ch17_mp():
             'The sanctioned and working strength of the Madhya Pradesh High Court.')
 
 
-FIGS.update({'ch17-common': ch17_common, 'ch17-writ': ch17_writ, 'ch17-delta': ch17_delta,
+FIGS.update({'ch17-common': ch17_common, 'ch17-twentyfive': ch17_twentyfive, 'ch17-writ': ch17_writ, 'ch17-delta': ch17_delta,
              'ch17-transfer': ch17_transfer, 'ch17-below': ch17_below,
              'ch17-statutes': ch17_statutes, 'ch17-story': ch17_story,
              'ch17-timeline': ch17_timeline, 'ch17-mp': ch17_mp})
