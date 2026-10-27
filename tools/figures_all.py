@@ -4363,6 +4363,31 @@ def ch17_below():
             'The subordinate judiciary below a High Court, tier by tier.')
 
 
+def ch17_ladder():
+    svg, _ = F.stack([
+        ('Elevation to the High Court',
+         'Article 217(2)(a): ten years of judicial office, and the collegium above it', 'crimson'),
+        ('District and sessions judge',
+         'the officer with two names; Article 233 has the Governor appoint in consultation with the '
+         'High Court, and seven years at the Bar for a direct entrant', 'green'),
+        ('Additional district and sessions judge',
+         'promotion within the service, under the control of the High Court in Article 235', 'slate'),
+        ('Senior civil judge, and chief judicial magistrate',
+         'promotion within the service, under the control of the High Court in Article 235', 'indigo'),
+        ('Civil judge, junior division, and judicial magistrate first class',
+         'Article 234: entry through the State judicial service examination, appointed by the Governor',
+         'amber'),
+    ], 'Five rungs, and a pyramid of courts',
+        'The subordinate judiciary from the High Court down to the civil judge. The ladder narrows as '
+        'it rises, and control of every rung below the district judge is vested in the High Court by '
+        'Article 235.',
+        note='An All India Judicial Service under Article 312 would recruit at the district judge level '
+             'and no lower, because Article 312(3) stops the service at that rank.')
+    return ('The ladder below the High Court', svg,
+            'The subordinate judiciary rung by rung, with the article that governs each rung and the '
+            'officer who is a district judge and a sessions judge at once.')
+
+
 def ch17_statutes():
     svg, _ = F.demand([
         ('Family Court', 'Marriage and family disputes, with conciliation first',
@@ -4443,6 +4468,7 @@ def ch17_mp():
 
 
 FIGS.update({'ch17-common': ch17_common, 'ch17-twentyfive': ch17_twentyfive,
+             'ch17-ladder': ch17_ladder,
              'ch17-jurisdiction': ch17_jurisdiction, 'ch17-writ': ch17_writ, 'ch17-delta': ch17_delta,
              'ch17-transfer': ch17_transfer, 'ch17-below': ch17_below,
              'ch17-statutes': ch17_statutes, 'ch17-story': ch17_story,
