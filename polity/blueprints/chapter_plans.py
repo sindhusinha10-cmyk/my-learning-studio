@@ -543,3 +543,49 @@ VISUALS = {
  ("29e-0", "Chart", "the themes that repeat, counted from the ledger", "bar chart"),
 ],
 }
+
+
+# ---------------------------------------------------------------------------
+# What is left, chapter by chapter, as a work list rather than a wish.
+# Each row: (item, why it matters, action, size)
+# Only chapters that still have work carry rows. The numbers behind each row
+# are measured by build_chapter_blueprints.py and printed beside it.
+# ---------------------------------------------------------------------------
+
+REMAINING = {
+1: [
+ ("Facts are still Absent",
+  "these are examinable and named: Mangal Pandey and Barrackpore, the Permanent Settlement and ryotwari, Dharasana, the August Offer, the interim government of 1946, Eka 1921, the Sagar and Narmada territories, and the 1935 lists with their counts",
+  "close them station by station from the register, in the order the chapter reads, and re-run the register after each", "about a quarter of the register, four to six stations"),
+ ("Facts are Thin at a single hit",
+  "a single mention is not teaching: the reader meets the name once and cannot use it",
+  "promote each to a second, teaching mention inside its home station, never a repetition of the same sentence", "about a third of the register"),
+ ("Lines are printed more than once",
+  "the same sentence printed twice reads as padding and is the one defect a reader notices without measuring",
+  "keep the stronger copy, delete the other, and where both sit in one station merge them", "26 groups in all visible text, 1 in prose alone"),
+ ("Figures about the same subject are redrawn instead of reused",
+  "four clusters are genuine duplicates (Allahabad three times, the Simla Deputation three times, two others), and ten clusters are the recurring margin sketch redrawn from scratch at every station",
+  "merge the four duplicate clusters into one drawing each, and once the margin sketch is settled, reuse it as one template rather than drawing it again", "4 clusters to merge, 10 to templatise"),
+ ("The exam hall still sits inside the chapter",
+  "under the 28 chapter design all full questions live in Chapters 27 and 28, and chapter 01 keeps a pointer",
+  "move the items with their official sources to the question ledger, leave one line of pointers, and record the ids", "one station, about 3,500 words"),
+ ("The women are still table rows, not person tiles",
+  "the ledger holds eleven women and all eleven are named somewhere, but only three appear inside a drawing, so eight are read as a list rather than met as people",
+  "build one person tile each, with name, year, one act and one consequence, then retire the rows", "11 tiles, 8 owed"),
+ ("Part 3 carries 31 stations against Part 2's 10 and Part 1's 2",
+  "the longest file in the book is also the least even, and it is the one a reader is most likely to abandon",
+  "no split. Rebalance by moving the apparatus stations (recall, lexicon, revision, coverage, map) out of the teaching count", "organisation only"),
+ ("The Chanderi correction sits inside a table cell",
+  "a disambiguation note in the middle of the Sagar row stops the row being a fact and starts it being apparatus",
+  "move it to a footnote under the table, or into the coverage station", "one cell"),
+ ("Three navigation cards point at files that do not exist",
+  "the served menu offers the Preamble and the Mains Lab and delivers neither",
+  "repoint after the display renumbering, and delete the Elite Document card, which is display 03", "3 cards"),
+ ("The register still addresses stations as s1-0",
+  "the live ids are p1-s1 and p1-s2, so a probe home of s1-0 points at nothing",
+  "rewrite the home column to the live ids before the next register run", "register hygiene"),
+ ("Clarity counts are published under one rule only",
+  "the house rule is that every published count names its instrument, and two rule versions exist",
+  "publish SENT45, PARA90, INVENTORY and UNGLOSS under both versions in the next return", "one line in the return"),
+],
+}

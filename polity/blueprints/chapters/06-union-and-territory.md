@@ -4,7 +4,7 @@
 **Files.** `07-union-and-territories.html`  
 **Branch.** built on `arena/fee670f7-mp`; specification on `arena/861081c9-mp`
 
-**Measured today.** 10 stations, 3911 words, 7 figures. Counted from the served HTML by `polity/blueprints/build_chapter_blueprints.py`; `h2` with an id is the station unit.
+**Measured today.** 10 stations, 3911 words, 7 figures, counted from the implementor tree at `arena/fee670f7-mp at 9ec1943` by `polity/blueprints/build_chapter_blueprints.py`; an `h2` with an id is the station unit.
 
 ## 1. The promise
 
@@ -65,7 +65,7 @@ New, about 50 probes.
 - **Phase.** 3.
 - **Blocked.** None.
 
-## 11. Topic coverage plan, and what the page actually carries
+## 12. Topic coverage plan, and what the page actually carries
 
 Probe run against the served text of this chapter on the tree named at the top. A topic counts as covered only when the page prints the words a reader would need.
 
@@ -81,7 +81,7 @@ Probe run against the served text of this chapter on the tree named at the top. 
 | The states that were made and unmade | `s6-5` | `Telangana\|Chhattisgarh\|Jharkhand` | covered |
 | Madhya Pradesh: 1956, 2000 and the boundary line | `s6-7` | `Madhya Pradesh` | covered |
 
-## 12. Text plan
+## 13. Text plan
 
 Procedure first, then the case, then the example state. The Article is quoted before it is explained.
 
@@ -93,7 +93,7 @@ Teaching stations should run **200 to 360 words** of prose. Measured today again
 
 Over means the station is carrying more prose than the band allows and should be split or turned into a carrier. Under means the station is a stub or a pointer. The band is a guide for teaching stations, not for apparatus stations such as a ledger or a card.
 
-## 13. Representation plan
+## 14. Representation plan
 
 Twelve carriers are allowed: Flow, Fork, Matrix, Ladder, Ruler, Ledger, Section Cut, Tile, Sheet, Chart, Map, Scene. Every row below names the station, the carrier, the content it must hold and the medium it is drawn in. A row that says Scene names the room, so no scene is ever a stock photograph and no image is offered as evidence.
 
@@ -104,7 +104,7 @@ Twelve carriers are allowed: Flow, Fork, Matrix, Ladder, Ruler, Ledger, Section 
 | `s6-7` | Map | Madhya Pradesh 1956 and 2000, with Chhattisgarh cut away | two-state map, same scale, before and after |
 | `s6-9` | Chart | the number of states by decade, as a step chart rather than a list | step chart |
 
-## 14. Coverage check on the carriers
+## 15. Coverage check on the carriers
 
 The classifier is coarse and its limits are stated: it reads arrows, embedded images, year counts, rectangles and text runs. A carrier reported as absent means this rule could not see it, so confirm by eye before commissioning it. A Map drawn as paths, for example, will usually be counted as a Section Cut.
 
@@ -130,14 +130,14 @@ Every `<figure>` in the chapter, classified from the drawing itself by `build_ch
 | 6 | 07-union-and-territories.html | `union-and-territories-fig-6` | Ruler | 9 | Fig 6 From no to language, to language as one factor . Andhra broke the principle in 1953; |
 | 7 | 07-union-and-territories.html | `union-and-territories-fig-7` | Flow | 6 | Fig 7 Five moves that made the present map . Inheritance, classification, concession, cons |
 
-## 15. Coverage verdict for this chapter
+## 16. Coverage verdict for this chapter
 
 - Topics: 7 of 7 (100%).
 - Carriers planned: 4. Carriers present: 1. Planned but absent: Fork, Map, Chart.
 - Figures in the chapter: 7, of which 0 are scenes.
 - **Verdict: gaps remain.** The absences above are the work list, in the order they appear.
 
-## 16. Standing rules restated for this chapter
+## 17. Standing rules restated for this chapter
 
 Zero em and en dashes. Canonical sources only on a served page; no compilation named. Sentences at most 45 words. Every term glossed in brackets at first use. No fact deleted for brevity; a station rewrite passes `station_delta.py` with zero numbers missing. One station per commit, message starting with the chapter number and name. The only permitted claim is ready for audit. Station ids are never renumbered; new ids extend the existing prefix.
 

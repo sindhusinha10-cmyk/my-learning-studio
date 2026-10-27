@@ -4,7 +4,7 @@
 **Files.** `24-non-constitutional-bodies.html`  
 **Branch.** built on `arena/fee670f7-mp`; specification on `arena/861081c9-mp`
 
-**Measured today.** 17 stations, 8911 words, 10 figures. Counted from the served HTML by `polity/blueprints/build_chapter_blueprints.py`; `h2` with an id is the station unit.
+**Measured today.** 17 stations, 8911 words, 10 figures, counted from the implementor tree at `arena/fee670f7-mp at 9ec1943` by `polity/blueprints/build_chapter_blueprints.py`; an `h2` with an id is the station unit.
 
 ## 1. The promise
 
@@ -93,7 +93,7 @@ New, about 60 probes.
 - **Phase.** 2.
 - **Blocked.** None.
 
-## 11. Topic coverage plan, and what the page actually carries
+## 12. Topic coverage plan, and what the page actually carries
 
 Probe run against the served text of this chapter on the tree named at the top. A topic counts as covered only when the page prints the words a reader would need.
 
@@ -112,7 +112,7 @@ Probe run against the served text of this chapter on the tree named at the top. 
 | The NDMA | `ndma` | `NDMA\|Disaster Management` | covered |
 | State commissions in Madhya Pradesh | `mp` | `Madhya Pradesh` | covered |
 
-## 12. Text plan
+## 13. Text plan
 
 The strongest skeleton: statutory against constitutional, body by body, with the power and its limit.
 
@@ -124,7 +124,7 @@ Teaching stations should run **200 to 380 words** of prose. Measured today again
 
 Over means the station is carrying more prose than the band allows and should be split or turned into a carrier. Under means the station is a stub or a pointer. The band is a guide for teaching stations, not for apparatus stations such as a ledger or a card.
 
-## 13. Representation plan
+## 14. Representation plan
 
 Twelve carriers are allowed: Flow, Fork, Matrix, Ladder, Ruler, Ledger, Section Cut, Tile, Sheet, Chart, Map, Scene. Every row below names the station, the carrier, the content it must hold and the medium it is drawn in. A row that says Scene names the room, so no scene is ever a stock photograph and no image is offered as evidence.
 
@@ -135,7 +135,7 @@ Twelve carriers are allowed: Flow, Fork, Matrix, Ladder, Ruler, Ledger, Section 
 | `mp` | Scene | the state commissions at work: the office, the complaint counter, the file | fact room, one frame |
 | `nhrc` | Ladder | the NHRC's jurisdiction from complaint to recommendation | ladder |
 
-## 14. Coverage check on the carriers
+## 15. Coverage check on the carriers
 
 The classifier is coarse and its limits are stated: it reads arrows, embedded images, year counts, rectangles and text runs. A carrier reported as absent means this rule could not see it, so confirm by eye before commissioning it. A Map drawn as paths, for example, will usually be counted as a Section Cut.
 
@@ -166,14 +166,14 @@ Every `<figure>` in the chapter, classified from the drawing itself by `build_ch
 | 9 | 24-non-constitutional-bodies.html | `non-constitutional-bodies-fig-24-9` | Other | 1 | Fig 24.9 Figure 24.9. Pipeline plate. The route has four stages and only the last produces |
 | 10 | 24-non-constitutional-bodies.html | `non-constitutional-bodies-fig-24-10` | Ruler | 11 | Fig 24.10 Figure 24.10. Timeline plate. Three commissions redrew the boundaries after each |
 
-## 15. Coverage verdict for this chapter
+## 16. Coverage verdict for this chapter
 
 - Topics: 9 of 10 (90%).
 - Carriers planned: 4. Carriers present: 0. Planned but absent: Fork, Flow, Scene, Ladder.
 - Figures in the chapter: 10, of which 0 are scenes.
 - **Verdict: gaps remain.** The absences above are the work list, in the order they appear.
 
-## 16. Standing rules restated for this chapter
+## 17. Standing rules restated for this chapter
 
 Zero em and en dashes. Canonical sources only on a served page; no compilation named. Sentences at most 45 words. Every term glossed in brackets at first use. No fact deleted for brevity; a station rewrite passes `station_delta.py` with zero numbers missing. One station per commit, message starting with the chapter number and name. The only permitted claim is ready for audit. Station ids are never renumbered; new ids extend the existing prefix.
 

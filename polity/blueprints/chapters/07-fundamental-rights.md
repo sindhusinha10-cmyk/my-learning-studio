@@ -4,7 +4,7 @@
 **Files.** `08a-architecture-of-rights.html`, `08b-equality-and-freedom.html`, `08c-exploitation-religion-minorities.html`  
 **Branch.** built on `arena/fee670f7-mp`; specification on `arena/861081c9-mp`
 
-**Measured today.** 36 stations, 13084 words, 21 figures. Counted from the served HTML by `polity/blueprints/build_chapter_blueprints.py`; `h2` with an id is the station unit.
+**Measured today.** 36 stations, 13084 words, 21 figures, counted from the implementor tree at `arena/fee670f7-mp at 9ec1943` by `polity/blueprints/build_chapter_blueprints.py`; an `h2` with an id is the station unit.
 
 ## 1. The promise
 
@@ -102,7 +102,7 @@ New, about 90 probes across the three files.
 - **Phase.** 1, deepen.
 - **Blocked.** Basu for doctrine; OCR or acquisition.
 
-## 11. Topic coverage plan, and what the page actually carries
+## 12. Topic coverage plan, and what the page actually carries
 
 Probe run against the served text of this chapter on the tree named at the top. A topic counts as covered only when the page prints the words a reader would need.
 
@@ -122,7 +122,7 @@ Probe run against the served text of this chapter on the tree named at the top. 
 | Article 32, the five writs and Article 226 | `s7a-5` | `Article 32` | covered |
 | Articles 31A to 31C and the property question | `s7c-4` | `31C` | ABSENT |
 
-## 12. Text plan
+## 13. Text plan
 
 One right, one test, one case, one limit per station. The limit is the examinable half and must not be left out.
 
@@ -134,7 +134,7 @@ Teaching stations should run **200 to 380 words** of prose. Measured today again
 
 Over means the station is carrying more prose than the band allows and should be split or turned into a carrier. Under means the station is a stub or a pointer. The band is a guide for teaching stations, not for apparatus stations such as a ledger or a card.
 
-## 13. Representation plan
+## 14. Representation plan
 
 Twelve carriers are allowed: Flow, Fork, Matrix, Ladder, Ruler, Ledger, Section Cut, Tile, Sheet, Chart, Map, Scene. Every row below names the station, the carrier, the content it must hold and the medium it is drawn in. A row that says Scene names the room, so no scene is ever a stock photograph and no image is offered as evidence.
 
@@ -147,7 +147,7 @@ Twelve carriers are allowed: Flow, Fork, Matrix, Ladder, Ruler, Ledger, Section 
 | `s7c-2` | Scene | the courtroom in a religion case: the bench, the shrine outside the frame, the question put | courtroom, text inside the frame naming the Article and the holding |
 | `s7a-1` | Tile | the six rights and the one removed by the 44th Amendment | tiles, one per right |
 
-## 14. Coverage check on the carriers
+## 15. Coverage check on the carriers
 
 The classifier is coarse and its limits are stated: it reads arrows, embedded images, year counts, rectangles and text runs. A carrier reported as absent means this rule could not see it, so confirm by eye before commissioning it. A Map drawn as paths, for example, will usually be counted as a Section Cut.
 
@@ -189,14 +189,14 @@ Every `<figure>` in the chapter, classified from the drawing itself by `build_ch
 | 20 | 08c-exploitation-religion-minorities.html | `exploitation-religion-minorities-fig-6` | Flow | 5 | Fig 6 Four panels on a doubtful doctrine . Written in 1949, invented in 1954, doubted in 2 |
 | 21 | 08c-exploitation-religion-minorities.html | `exploitation-religion-minorities-fig-7` | Flow | 1 | Fig 7 Which article for which claim . Individual or group, religion or culture. The four s |
 
-## 15. Coverage verdict for this chapter
+## 16. Coverage verdict for this chapter
 
 - Topics: 10 of 11 (91%).
 - Carriers planned: 6. Carriers present: 1. Planned but absent: Matrix, Ladder, Scene, Tile.
 - Figures in the chapter: 21, of which 0 are scenes.
 - **Verdict: gaps remain.** The absences above are the work list, in the order they appear.
 
-## 16. Standing rules restated for this chapter
+## 17. Standing rules restated for this chapter
 
 Zero em and en dashes. Canonical sources only on a served page; no compilation named. Sentences at most 45 words. Every term glossed in brackets at first use. No fact deleted for brevity; a station rewrite passes `station_delta.py` with zero numbers missing. One station per commit, message starting with the chapter number and name. The only permitted claim is ready for audit. Station ids are never renumbered; new ids extend the existing prefix.
 

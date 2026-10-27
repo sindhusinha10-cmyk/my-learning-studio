@@ -4,7 +4,7 @@
 **Files.** `05-preamble.html`  
 **Branch.** built on `arena/fee670f7-mp`; specification on `arena/861081c9-mp`
 
-**Measured today.** 12 stations, 6463 words, 8 figures. Counted from the served HTML by `polity/blueprints/build_chapter_blueprints.py`; `h2` with an id is the station unit.
+**Measured today.** 12 stations, 6463 words, 8 figures, counted from the implementor tree at `arena/fee670f7-mp at 9ec1943` by `polity/blueprints/build_chapter_blueprints.py`; an `h2` with an id is the station unit.
 
 ## 1. The promise
 
@@ -67,7 +67,7 @@ New for this chapter, about 60 probes. Acceptance: Absent 0, Thin at 6 or fewer.
 - **Phase.** 4.
 - **Blocked.** Constituent Assembly Debates volume ten for the 17 October 1949 locators.
 
-## 11. Topic coverage plan, and what the page actually carries
+## 12. Topic coverage plan, and what the page actually carries
 
 Probe run against the served text of this chapter on the tree named at the top. A topic counts as covered only when the page prints the words a reader would need.
 
@@ -87,7 +87,7 @@ Probe run against the served text of this chapter on the tree named at the top. 
 | Article 51A and the machinery of fraternity | `s4-4` | `51A\|51-A` | ABSENT |
 | Madhya Pradesh and the authoritative Hindi text | `s4-9` | `Madhya Pradesh` | covered |
 
-## 12. Text plan
+## 13. Text plan
 
 Quotation first, explanation second. Where the text is quoted, the quote is exact and the gloss follows in brackets.
 
@@ -99,7 +99,7 @@ Teaching stations should run **200 to 360 words** of prose. Measured today again
 
 Over means the station is carrying more prose than the band allows and should be split or turned into a carrier. Under means the station is a stub or a pointer. The band is a guide for teaching stations, not for apparatus stations such as a ledger or a card.
 
-## 13. Representation plan
+## 14. Representation plan
 
 Twelve carriers are allowed: Flow, Fork, Matrix, Ladder, Ruler, Ledger, Section Cut, Tile, Sheet, Chart, Map, Scene. Every row below names the station, the carrier, the content it must hold and the medium it is drawn in. A row that says Scene names the room, so no scene is ever a stock photograph and no image is offered as evidence.
 
@@ -113,7 +113,7 @@ Twelve carriers are allowed: Flow, Fork, Matrix, Ladder, Ruler, Ledger, Section 
 | `s4-5` | Ladder | Gopalan, Berubari, Golaknath, Kesavananda, Minerva Mills, Bommai, LIC | ladder, seven rungs, holding on each |
 | `s4-6` | Ruler | 1973, 1975, 1976, 2024: the amendment and the judgment that kept it | timeline with four markers |
 
-## 14. Coverage check on the carriers
+## 15. Coverage check on the carriers
 
 The classifier is coarse and its limits are stated: it reads arrows, embedded images, year counts, rectangles and text runs. A carrier reported as absent means this rule could not see it, so confirm by eye before commissioning it. A Map drawn as paths, for example, will usually be counted as a Section Cut.
 
@@ -143,14 +143,14 @@ Every `<figure>` in the chapter, classified from the drawing itself by `build_ch
 | 7 | 05-preamble.html | `preamble-fig-7` | Flow | 5 | Fig 7 The one amendment, from cause to consequence . A court decision opened the door, an  |
 | 8 | 05-preamble.html | `preamble-fig-8` | Ruler | 9 | Fig 8 Eighty years of the same eleven lines . Drafted in 1946, carried in 1949, amended in |
 
-## 15. Coverage verdict for this chapter
+## 16. Coverage verdict for this chapter
 
 - Topics: 10 of 11 (91%).
 - Carriers planned: 7. Carriers present: 3. Planned but absent: Tile, Matrix, Fork, Ladder.
 - Figures in the chapter: 8, of which 0 are scenes.
 - **Verdict: gaps remain.** The absences above are the work list, in the order they appear.
 
-## 16. Standing rules restated for this chapter
+## 17. Standing rules restated for this chapter
 
 Zero em and en dashes. Canonical sources only on a served page; no compilation named. Sentences at most 45 words. Every term glossed in brackets at first use. No fact deleted for brevity; a station rewrite passes `station_delta.py` with zero numbers missing. One station per commit, message starting with the chapter number and name. The only permitted claim is ready for audit. Station ids are never renumbered; new ids extend the existing prefix.
 

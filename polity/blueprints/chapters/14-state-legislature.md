@@ -4,7 +4,7 @@
 **Files.** `15-state-legislature.html`  
 **Branch.** built on `arena/fee670f7-mp`; specification on `arena/861081c9-mp`
 
-**Measured today.** 13 stations, 5682 words, 7 figures. Counted from the served HTML by `polity/blueprints/build_chapter_blueprints.py`; `h2` with an id is the station unit.
+**Measured today.** 13 stations, 5682 words, 7 figures, counted from the implementor tree at `arena/fee670f7-mp at 9ec1943` by `polity/blueprints/build_chapter_blueprints.py`; an `h2` with an id is the station unit.
 
 ## 1. The promise
 
@@ -67,7 +67,7 @@ New, about 55 probes.
 - **Phase.** 3.
 - **Blocked.** None.
 
-## 11. Topic coverage plan, and what the page actually carries
+## 12. Topic coverage plan, and what the page actually carries
 
 Probe run against the served text of this chapter on the tree named at the top. A topic counts as covered only when the page prints the words a reader would need.
 
@@ -83,7 +83,7 @@ Probe run against the served text of this chapter on the tree named at the top. 
 | Anti-defection in the states | `s14-7` | `defection` | covered |
 | Madhya Pradesh assembly in fact | `s14-11` | `Madhya Pradesh` | covered |
 
-## 12. Text plan
+## 13. Text plan
 
 The House in the state, with the arithmetic that differs from Parliament made explicit.
 
@@ -95,7 +95,7 @@ Teaching stations should run **200 to 360 words** of prose. Measured today again
 
 Over means the station is carrying more prose than the band allows and should be split or turned into a carrier. Under means the station is a stub or a pointer. The band is a guide for teaching stations, not for apparatus stations such as a ledger or a card.
 
-## 13. Representation plan
+## 14. Representation plan
 
 Twelve carriers are allowed: Flow, Fork, Matrix, Ladder, Ruler, Ledger, Section Cut, Tile, Sheet, Chart, Map, Scene. Every row below names the station, the carrier, the content it must hold and the medium it is drawn in. A row that says Scene names the room, so no scene is ever a stock photograph and no image is offered as evidence.
 
@@ -106,7 +106,7 @@ Twelve carriers are allowed: Flow, Fork, Matrix, Ladder, Ruler, Ledger, Section 
 | `s14-6` | Flow | a state bill through both Houses to the Governor's four options | flow |
 | `s14-11` | Scene | the state assembly chamber in session, the marshals, the well of the House | session room, one frame |
 
-## 14. Coverage check on the carriers
+## 15. Coverage check on the carriers
 
 The classifier is coarse and its limits are stated: it reads arrows, embedded images, year counts, rectangles and text runs. A carrier reported as absent means this rule could not see it, so confirm by eye before commissioning it. A Map drawn as paths, for example, will usually be counted as a Section Cut.
 
@@ -132,14 +132,14 @@ Every `<figure>` in the chapter, classified from the drawing itself by `build_ch
 | 6 | 15-state-legislature.html | `state-legislature-fig-6` | Ruler | 7 | Fig 6 Article 169, in five dates . The record of the provision for creating and abolishing |
 | 7 | 15-state-legislature.html | `state-legislature-fig-7` | Tile | 3 | Fig 7 The House, seat by seat . The composition of the state Assembly as a grid, so that t |
 
-## 15. Coverage verdict for this chapter
+## 16. Coverage verdict for this chapter
 
 - Topics: 6 of 7 (86%).
 - Carriers planned: 4. Carriers present: 2. Planned but absent: Matrix, Scene.
 - Figures in the chapter: 7, of which 0 are scenes.
 - **Verdict: gaps remain.** The absences above are the work list, in the order they appear.
 
-## 16. Standing rules restated for this chapter
+## 17. Standing rules restated for this chapter
 
 Zero em and en dashes. Canonical sources only on a served page; no compilation named. Sentences at most 45 words. Every term glossed in brackets at first use. No fact deleted for brevity; a station rewrite passes `station_delta.py` with zero numbers missing. One station per commit, message starting with the chapter number and name. The only permitted claim is ready for audit. Station ids are never renumbered; new ids extend the existing prefix.
 

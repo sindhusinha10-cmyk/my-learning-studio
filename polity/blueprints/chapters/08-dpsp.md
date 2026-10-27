@@ -4,7 +4,7 @@
 **Files.** `09-dpsp.html`  
 **Branch.** built on `arena/fee670f7-mp`; specification on `arena/861081c9-mp`
 
-**Measured today.** 11 stations, 4028 words, 6 figures. Counted from the served HTML by `polity/blueprints/build_chapter_blueprints.py`; `h2` with an id is the station unit.
+**Measured today.** 11 stations, 4028 words, 6 figures, counted from the implementor tree at `arena/fee670f7-mp at 9ec1943` by `polity/blueprints/build_chapter_blueprints.py`; an `h2` with an id is the station unit.
 
 ## 1. The promise
 
@@ -66,7 +66,7 @@ New, about 55 probes.
 - **Phase.** 3.
 - **Blocked.** Basu for the doctrine of the conflict.
 
-## 11. Topic coverage plan, and what the page actually carries
+## 12. Topic coverage plan, and what the page actually carries
 
 Probe run against the served text of this chapter on the tree named at the top. A topic counts as covered only when the page prints the words a reader would need.
 
@@ -83,7 +83,7 @@ Probe run against the served text of this chapter on the tree named at the top. 
 | The cases from Champakam to Minerva | `s8-4` | `Minerva\|Champakam` | covered |
 | Madhya Pradesh and delivery of the principles | `s8-9` | `Madhya Pradesh` | covered |
 
-## 12. Text plan
+## 13. Text plan
 
 Principle, conflict, resolution. No station describes the principles without the case that tested them.
 
@@ -95,7 +95,7 @@ Teaching stations should run **200 to 360 words** of prose. Measured today again
 
 Over means the station is carrying more prose than the band allows and should be split or turned into a carrier. Under means the station is a stub or a pointer. The band is a guide for teaching stations, not for apparatus stations such as a ledger or a card.
 
-## 13. Representation plan
+## 14. Representation plan
 
 Twelve carriers are allowed: Flow, Fork, Matrix, Ladder, Ruler, Ledger, Section Cut, Tile, Sheet, Chart, Map, Scene. Every row below names the station, the carrier, the content it must hold and the medium it is drawn in. A row that says Scene names the room, so no scene is ever a stock photograph and no image is offered as evidence.
 
@@ -106,7 +106,7 @@ Twelve carriers are allowed: Flow, Fork, Matrix, Ladder, Ruler, Ledger, Section 
 | `s8-6` | Sheet | Article 51A, ten duties as adopted and the eleventh added in 2002 | sheet |
 | `s8-9` | Chart | the state's delivery on the principles: years and counts, on one axis | bar chart, three measures |
 
-## 14. Coverage check on the carriers
+## 15. Coverage check on the carriers
 
 The classifier is coarse and its limits are stated: it reads arrows, embedded images, year counts, rectangles and text runs. A carrier reported as absent means this rule could not see it, so confirm by eye before commissioning it. A Map drawn as paths, for example, will usually be counted as a Section Cut.
 
@@ -132,14 +132,14 @@ Every `<figure>` in the chapter, classified from the drawing itself by `build_ch
 | 5 | 09-dpsp.html | `dpsp-fig-5` | Ruler | 6 | Fig 5 Five amendments to the directive part . 1971, 1976, 1978, 2002, 2011. The biggest is |
 | 6 | 09-dpsp.html | `dpsp-fig-6` | Flow | 5 | Fig 6 Four panels on a balance . Promise without enforcement, shield two, prefer all, rest |
 
-## 15. Coverage verdict for this chapter
+## 16. Coverage verdict for this chapter
 
 - Topics: 7 of 8 (88%).
 - Carriers planned: 4. Carriers present: 0. Planned but absent: Matrix, Ladder, Sheet, Chart.
 - Figures in the chapter: 6, of which 0 are scenes.
 - **Verdict: gaps remain.** The absences above are the work list, in the order they appear.
 
-## 16. Standing rules restated for this chapter
+## 17. Standing rules restated for this chapter
 
 Zero em and en dashes. Canonical sources only on a served page; no compilation named. Sentences at most 45 words. Every term glossed in brackets at first use. No fact deleted for brevity; a station rewrite passes `station_delta.py` with zero numbers missing. One station per commit, message starting with the chapter number and name. The only permitted claim is ready for audit. Station ids are never renumbered; new ids extend the existing prefix.
 

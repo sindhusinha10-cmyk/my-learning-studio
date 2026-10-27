@@ -4,7 +4,7 @@
 **Files.** `16-supreme-court.html`  
 **Branch.** built on `arena/fee670f7-mp`; specification on `arena/861081c9-mp`
 
-**Measured today.** 13 stations, 5676 words, 9 figures. Counted from the served HTML by `polity/blueprints/build_chapter_blueprints.py`; `h2` with an id is the station unit.
+**Measured today.** 13 stations, 5676 words, 9 figures, counted from the implementor tree at `arena/fee670f7-mp at 9ec1943` by `polity/blueprints/build_chapter_blueprints.py`; an `h2` with an id is the station unit.
 
 ## 1. The promise
 
@@ -69,7 +69,7 @@ New, about 85 probes.
 - **Phase.** 1.
 - **Blocked.** Basu for doctrine.
 
-## 11. Topic coverage plan, and what the page actually carries
+## 12. Topic coverage plan, and what the page actually carries
 
 Probe run against the served text of this chapter on the tree named at the top. A topic counts as covered only when the page prints the words a reader would need.
 
@@ -87,7 +87,7 @@ Probe run against the served text of this chapter on the tree named at the top. 
 | Independence: salaries, contempt and the NJAC year | `s15-9` | `NJAC\|National Judicial Appointments` | covered |
 | Madhya Pradesh matters and the state as litigant | `s15-10` | `Madhya Pradesh\|Narmada` | covered |
 
-## 12. Text plan
+## 13. Text plan
 
 Court style: jurisdiction, appointment, doctrine, each with the Article or the case.
 
@@ -99,7 +99,7 @@ Teaching stations should run **200 to 380 words** of prose. Measured today again
 
 Over means the station is carrying more prose than the band allows and should be split or turned into a carrier. Under means the station is a stub or a pointer. The band is a guide for teaching stations, not for apparatus stations such as a ledger or a card.
 
-## 13. Representation plan
+## 14. Representation plan
 
 Twelve carriers are allowed: Flow, Fork, Matrix, Ladder, Ruler, Ledger, Section Cut, Tile, Sheet, Chart, Map, Scene. Every row below names the station, the carrier, the content it must hold and the medium it is drawn in. A row that says Scene names the room, so no scene is ever a stock photograph and no image is offered as evidence.
 
@@ -111,7 +111,7 @@ Twelve carriers are allowed: Flow, Fork, Matrix, Ladder, Ruler, Ledger, Section 
 | `s15-14` | Flow | a PIL from letter to judgment, with the epistolary step marked | flow |
 | `s15-15` | Matrix | the doctrines: severability, eclipse, waiver, prospective overruling, pith and substance | matrix, one case each |
 
-## 14. Coverage check on the carriers
+## 15. Coverage check on the carriers
 
 The classifier is coarse and its limits are stated: it reads arrows, embedded images, year counts, rectangles and text runs. A carrier reported as absent means this rule could not see it, so confirm by eye before commissioning it. A Map drawn as paths, for example, will usually be counted as a Section Cut.
 
@@ -139,14 +139,14 @@ Every `<figure>` in the chapter, classified from the drawing itself by `build_ch
 | 8 | 16-supreme-court.html | `supreme-court-fig-8` | Ruler | 6 | Fig 8 Five dates . The Supreme Court at five moments between 1950 and 2025. |
 | 9 | 16-supreme-court.html | `supreme-court-fig-9` | Flow | 6 | Fig 9 Four matters from the state . What Madhya Pradesh has asked of the higher judiciary, |
 
-## 15. Coverage verdict for this chapter
+## 16. Coverage verdict for this chapter
 
 - Topics: 9 of 9 (100%).
 - Carriers planned: 5. Carriers present: 1. Planned but absent: Ladder, Matrix, Scene.
 - Figures in the chapter: 9, of which 0 are scenes.
 - **Verdict: gaps remain.** The absences above are the work list, in the order they appear.
 
-## 16. Standing rules restated for this chapter
+## 17. Standing rules restated for this chapter
 
 Zero em and en dashes. Canonical sources only on a served page; no compilation named. Sentences at most 45 words. Every term glossed in brackets at first use. No fact deleted for brevity; a station rewrite passes `station_delta.py` with zero numbers missing. One station per commit, message starting with the chapter number and name. The only permitted claim is ready for audit. Station ids are never renumbered; new ids extend the existing prefix.
 

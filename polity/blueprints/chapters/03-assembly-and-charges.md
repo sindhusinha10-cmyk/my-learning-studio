@@ -4,7 +4,7 @@
 **Files.** `03a-the-assembly.html`, `03b-the-charges.html`, `03c-the-legacy.html`  
 **Branch.** built on `arena/fee670f7-mp`; specification on `arena/861081c9-mp`
 
-**Measured today.** 27 stations, 12506 words, 15 figures. Counted from the served HTML by `polity/blueprints/build_chapter_blueprints.py`; `h2` with an id is the station unit.
+**Measured today.** 27 stations, 12836 words, 16 figures, counted from the implementor tree at `arena/fee670f7-mp at 9ec1943` by `polity/blueprints/build_chapter_blueprints.py`; an `h2` with an id is the station unit.
 
 ## 1. The promise
 
@@ -16,27 +16,27 @@ Judge the Assembly on evidence: who was in the room, the six charges tried one b
 
 ## 3. Stations measured, and what happens to each
 
-### `03a-the-assembly.html` · 9 stations, 3721 words, 8 figures
+### `03a-the-assembly.html` · 9 stations, 3960 words, 9 figures
 
 | # | id | heading | words | figures | action |
 |---:|---|---|---:|---:|---|
 | 1 | `s3a-0` | The map | 412 | 1 | keep |
 | 2 | `s3a-1` | The mandate and the arithmetic | 498 | 1 | keep |
 | 3 | `s3a-2` | Who voted, and how a member was chosen | 447 | 1 | keep |
-| 4 | `s3a-3` | Who sat in the room | 427 | 1 | keep |
+| 4 | `s3a-3` | Who sat in the room | 665 | 2 | keep |
 | 5 | `s3a-4` | The committees | 383 | 1 | keep |
 | 6 | `s3a-5` | Eleven sessions, 165 days | 439 | 1 | keep |
-| 7 | `s3a-6` | How a clause was made | 400 | 1 | keep |
+| 7 | `s3a-6` | How a clause was made | 401 | 1 | keep |
 | 8 | `s3a-7` | Who was not in the room | 439 | 1 | keep |
 | 9 | `s3a-8` | The card | 276 | 0 | keep |
 
-### `03b-the-charges.html` · 11 stations, 5601 words, 6 figures
+### `03b-the-charges.html` · 11 stations, 5692 words, 6 figures
 
 | # | id | heading | words | figures | action |
 |---:|---|---|---:|---:|---|
 | 1 | `s3b-0` | The six charges | 343 | 1 | keep |
 | 2 | `s3b-1` | Charge 1: not elected | 471 | 0 | keep |
-| 3 | `s3b-2` | Charge 2: one party | 736 | 1 | keep |
+| 3 | `s3b-2` | Charge 2: one party | 827 | 1 | keep |
 | 4 | `s3b-3` | Charge 3: a lawyers' document | 367 | 0 | keep |
 | 5 | `s3b-4` | Charge 4: fast and borrowed | 316 | 0 | keep |
 | 6 | `s3b-5` | Charge 5: the League absent | 327 | 0 | keep |
@@ -92,7 +92,7 @@ Shared with Chapter 02, 196 probes, same acceptance.
 - **Phase.** 0 with Chapter 02.
 - **Blocked.** Austin, and the borrowed-features specification for the eleven sources.
 
-## 11. Topic coverage plan, and what the page actually carries
+## 12. Topic coverage plan, and what the page actually carries
 
 Probe run against the served text of this chapter on the tree named at the top. A topic counts as covered only when the page prints the words a reader would need.
 
@@ -108,7 +108,7 @@ Probe run against the served text of this chapter on the tree named at the top. 
 | The legacy and the exam | `s3c-1` | `legacy` | covered |
 | Salient features of the Constitution | `s3a-9` | `salient feature\|Salient Features` | ABSENT |
 
-## 12. Text plan
+## 13. Text plan
 
 Argument style. Every charge is stated in the words of the charge, then tested against a fact. The verdict must be one sentence a reader can quote.
 
@@ -116,11 +116,11 @@ Teaching stations should run **220 to 400 words** of prose. Measured today again
 
 | stations in band | over | under |
 |---:|---:|---:|
-| 23 | 4 | 0 |
+| 22 | 5 | 0 |
 
 Over means the station is carrying more prose than the band allows and should be split or turned into a carrier. Under means the station is a stub or a pointer. The band is a guide for teaching stations, not for apparatus stations such as a ledger or a card.
 
-## 13. Representation plan
+## 14. Representation plan
 
 Twelve carriers are allowed: Flow, Fork, Matrix, Ladder, Ruler, Ledger, Section Cut, Tile, Sheet, Chart, Map, Scene. Every row below names the station, the carrier, the content it must hold and the medium it is drawn in. A row that says Scene names the room, so no scene is ever a stock photograph and no image is offered as evidence.
 
@@ -133,7 +133,7 @@ Twelve carriers are allowed: Flow, Fork, Matrix, Ladder, Ruler, Ledger, Section 
 | `s3b-7` | Ladder | the defeated amendments, each with mover, date and division | ladder with division counts |
 | `s3c-1` | Ruler | what later generations did with the document, on one line | timeline 1950 to 2024 |
 
-## 14. Coverage check on the carriers
+## 15. Coverage check on the carriers
 
 The classifier is coarse and its limits are stated: it reads arrows, embedded images, year counts, rectangles and text runs. A carrier reported as absent means this rule could not see it, so confirm by eye before commissioning it. A Map drawn as paths, for example, will usually be counted as a Section Cut.
 
@@ -142,7 +142,7 @@ Every `<figure>` in the chapter, classified from the drawing itself by `build_ch
 | carrier | planned | measured |
 |---|---:|---:|
 | Flow | 0 | 6 |
-| Matrix | 3 | 0 |
+| Matrix | 3 | 1 |
 | Ladder | 1 | 0 |
 | Ruler | 1 | 2 |
 | Tile | 0 | 3 |
@@ -150,7 +150,7 @@ Every `<figure>` in the chapter, classified from the drawing itself by `build_ch
 | Scene | 1 | 0 |
 | Other (unclassified) | 0 | 3 |
 
-**Planned but not present anywhere in the chapter: Scene, Matrix, Ladder.** These are the drawings the chapter is still owed.
+**Planned but not present anywhere in the chapter: Scene, Ladder.** These are the drawings the chapter is still owed.
 
 | # | file | figure | class | years in it | caption |
 |---:|---|---|---|---:|---|
@@ -158,26 +158,27 @@ Every `<figure>` in the chapter, classified from the drawing itself by `build_ch
 | 2 | 03a-the-assembly.html | `the-assembly-fig-2` | Tile | 3 | Fig 2 The Assembly shrank by ninety members before it wrote anything . 389 planned, 296 el |
 | 3 | 03a-the-assembly.html | `the-assembly-fig-3` | Flow | 3 | Fig 3 Who chose whom, in 1946 . A voter chose a provincial legislator, and the legislator  |
 | 4 | 03a-the-assembly.html | `the-assembly-fig-4` | Other | 2 | Fig 4 The room on the first day: 207 members, nine of them women . Every dot is a member w |
-| 5 | 03a-the-assembly.html | `the-assembly-fig-5` | Flow | 2 | Fig 5 Who chaired what, and why it mattered . Nehru took the federation, Patel the rights  |
-| 6 | 03a-the-assembly.html | `the-assembly-fig-6` | Ruler | 6 | Fig 6 Eleven sessions, and the beat that matters . The Spine runs 1946 to 1950. One hundre |
-| 7 | 03a-the-assembly.html | `the-assembly-fig-7` | Flow | 4 | Fig 7 The five stages every article passed through . A draft published in February 1948, e |
-| 8 | 03a-the-assembly.html | `the-assembly-fig-8` | Other | 2 | Fig 8 What the empty benches changed . Separate electorates were the League position and i |
-| 9 | 03b-the-charges.html | `the-charges-fig-1` | Sheet | 1 | Fig 1 Six charges on one board . Not elected is true; lawyers is false of the content; the |
-| 10 | 03b-the-charges.html | `the-charges-fig-2` | Tile | 2 | Fig 2 Seventy per cent of the elected half, and a quarter of it absent . Congress 208, Lea |
-| 11 | 03b-the-charges.html | `the-charges-fig-3` | Other | 3 | Fig 3 The year of the defeats . Six sittings between December 1948 and October 1949 at whi |
-| 12 | 03b-the-charges.html | `the-charges-fig-4` | Tile | 2 | Fig 4 How large the losing side was . Forty one members voted for God in the Preamble and  |
-| 13 | 03b-the-charges.html | `the-charges-fig-5` | Flow | 3 | Fig 5 Six men, and what each of them lost . A tree naming the mover of each defeated amend |
-| 14 | 03b-the-charges.html | `the-charges-fig-6` | Flow | 1 | Fig 6 Four clauses a lawyers' document would not have written . Untouchability, the well a |
-| 15 | 03c-the-legacy.html | `the-legacy-fig-1` | Ruler | 8 | Fig 1 What later generations did with it . Five completions and one abandonment. The docum |
+| 5 | 03a-the-assembly.html | `the-assembly-fig-5` | Matrix | 2 | Fig 5 Fifteen women, and where each was returned . The full list of women members with the |
+| 6 | 03a-the-assembly.html | `the-assembly-fig-6` | Flow | 2 | Fig 6 Who chaired what, and why it mattered . Nehru took the federation, Patel the rights  |
+| 7 | 03a-the-assembly.html | `the-assembly-fig-7` | Ruler | 6 | Fig 7 Eleven sessions, and the beat that matters . The Spine runs 1946 to 1950. One hundre |
+| 8 | 03a-the-assembly.html | `the-assembly-fig-8` | Flow | 4 | Fig 8 The five stages every article passed through . A draft published in February 1948, e |
+| 9 | 03a-the-assembly.html | `the-assembly-fig-9` | Other | 2 | Fig 9 What the empty benches changed . Separate electorates were the League position and i |
+| 10 | 03b-the-charges.html | `the-charges-fig-1` | Sheet | 1 | Fig 1 Six charges on one board . Not elected is true; lawyers is false of the content; the |
+| 11 | 03b-the-charges.html | `the-charges-fig-2` | Tile | 2 | Fig 2 Seventy per cent of the elected half, and a quarter of it absent . Congress 208, Lea |
+| 12 | 03b-the-charges.html | `the-charges-fig-3` | Other | 3 | Fig 3 The year of the defeats . Six sittings between December 1948 and October 1949 at whi |
+| 13 | 03b-the-charges.html | `the-charges-fig-4` | Tile | 2 | Fig 4 How large the losing side was . Forty one members voted for God in the Preamble and  |
+| 14 | 03b-the-charges.html | `the-charges-fig-5` | Flow | 3 | Fig 5 Six men, and what each of them lost . A tree naming the mover of each defeated amend |
+| 15 | 03b-the-charges.html | `the-charges-fig-6` | Flow | 1 | Fig 6 Four clauses a lawyers' document would not have written . Untouchability, the well a |
+| 16 | 03c-the-legacy.html | `the-legacy-fig-1` | Ruler | 8 | Fig 1 What later generations did with it . Five completions and one abandonment. The docum |
 
-## 15. Coverage verdict for this chapter
+## 16. Coverage verdict for this chapter
 
 - Topics: 6 of 7 (86%).
-- Carriers planned: 6. Carriers present: 1. Planned but absent: Scene, Matrix, Ladder.
-- Figures in the chapter: 15, of which 0 are scenes.
+- Carriers planned: 6. Carriers present: 2. Planned but absent: Scene, Ladder.
+- Figures in the chapter: 16, of which 0 are scenes.
 - **Verdict: gaps remain.** The absences above are the work list, in the order they appear.
 
-## 16. Standing rules restated for this chapter
+## 17. Standing rules restated for this chapter
 
 Zero em and en dashes. Canonical sources only on a served page; no compilation named. Sentences at most 45 words. Every term glossed in brackets at first use. No fact deleted for brevity; a station rewrite passes `station_delta.py` with zero numbers missing. One station per commit, message starting with the chapter number and name. The only permitted claim is ready for audit. Station ids are never renumbered; new ids extend the existing prefix.
 

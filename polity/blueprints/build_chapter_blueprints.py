@@ -25,10 +25,15 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from chapter_plans import TOPICS, TEXT, VISUALS  # noqa: E402
+from chapter_plans import TOPICS, TEXT, VISUALS, REMAINING  # noqa: E402
 
 ROOT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else
                        os.path.join(os.path.dirname(__file__), "..", ".."))
+# The served pages live on the implementor branch. Point LIVE_ROOT at an
+# extracted copy of that branch so every measurement is taken from the tree a
+# reader actually gets, not from whatever this branch happens to carry.
+LIVE = os.path.abspath(os.environ.get("LIVE_ROOT", ROOT))
+LIVE_REF = os.environ.get("LIVE_REF", "")
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "chapters")
 
 H2 = re.compile(r'<h2[^>]*id="([^"]+)"([^>]*)>')
@@ -47,8 +52,8 @@ ADD = [
 dict(files=["01a-trading-company.html", "01b-company-rule.html", "01c-crown-and-transfer.html"],
      title="Historical Background, 1600 to 1947", slug="historical-background",
      promise="How a trading licence became a government and then a constitution, Act by Act, with the movements and Madhya Pradesh inside the story.",
-     state="Built and audited at 75.5 of 100, Conditional. Conversion to panel pages is running station by station on the implementor branch. Two facts were lost in one conversion window (Clive's 234,000 pounds; 13 August 1784) and are the first repair.",
-     missing="The chapter is the longest in the book and the least even: Part 3 carries 31 stations, Part 1 only a map. The 15 women are rows in a table rather than person tiles, 25 probes are still Absent, and two lost facts have to come back before any new work.",
+     state="Built and audited at 75.5 of 100, Conditional. The two facts lost in a conversion window are restored and verified at 9ec1943, Clive's 234,000 pounds and 13 August 1784, with the five relocated numbers. station_delta is clean across all 243 stations. What remains is fact work and tidying, not rewriting.",
+     missing="The chapter is the longest in the book and the least even: Part 3 carries 31 stations, Part 1 only two. The women are still rows rather than person tiles, about a quarter of the register is still Absent and a third Thin, and the exam hall is still inside the chapter although the new design moves every full question to Chapters 27 and 28.",
      adds=[("p1-s2", "The Charter of 1600 as a Fork", "Fork",
             "monopoly or free trade: the two arguments inside the Company before 1613, and what the Crown chose"),
            ("p2-s11", "The Acts ladder, 1773 to 1858", "Ladder",
@@ -765,6 +770,78 @@ def census(path):
     return out
 
 
+def health(root, filenames):
+    """Two strip levels, because two different questions are being asked.
+
+    Probes are counted on all visible text, including the words drawn inside a
+    figure, because the reader sees those words. Repetition is counted twice:
+    once on all visible text, where a repeated annotation inside two drawings
+    shows up, and once on prose only, where a repeated sentence is a real
+    defect. Both numbers are printed so neither can be mistaken for the other.
+    """
+    import csv
+    out = {}
+    full, prose = [], []
+    dash = coach = 0
+    for fn in filenames:
+        path = os.path.join(root, "polity", fn)
+        if not os.path.exists(path):
+            continue
+        raw = open(path, encoding="utf-8").read()
+        dash += len(re.findall("[\u2014\u2013]", raw))
+        coach += len(re.findall(r"studyiq|drishti|vision ias|unacademy|byju|physics wallah|khan sir|ias network", raw, re.I))
+        base = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", raw, flags=re.S)
+        full.append(re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", base))))
+        pbase = re.sub(r"<(svg|figure)[^>]*>.*?</\1>", " ", base, flags=re.S)
+        prose.append(re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", pbase))))
+
+    def repeats(texts):
+        groups, examples = 0, []
+        for t in texts:
+            sents = [x.strip().lower() for x in re.split(r"(?<=[.!?])\s+", t) if len(x.split()) > 10]
+            seen = {}
+            for x in sents:
+                seen[x] = seen.get(x, 0) + 1
+            g = {k: v for k, v in seen.items() if v > 1}
+            groups += len(g)
+            for k, v in g.items():
+                examples.append((v, k[:70]))
+        return groups, examples
+
+    out["dashes"] = dash
+    out["coaching"] = coach
+    out["repeat_visible"], ex_v = repeats(full)
+    out["repeat_prose"], ex_p = repeats(prose)
+    out["repeat_examples"] = sorted(ex_v, reverse=True)[:5]
+    out["repeat_prose_examples"] = ex_p[:5]
+
+    for cand in ("polity/work/01/29-missed-facts.csv",):
+        rp = os.path.join(root, cand)
+        if os.path.exists(rp) and "01a-trading-company.html" in filenames:
+            rows = list(csv.DictReader(open(rp, encoding="utf-8")))
+            keys = rows[0].keys() if rows else []
+            pcol = next((k for k in keys if k.strip().lower() in ("probe", "regex")), None)
+            if not pcol:
+                continue
+            A = T = W = 0
+            absent = []
+            for r in rows:
+                try:
+                    n = sum(len(re.findall(r[pcol], t, re.I)) for t in full)
+                except re.error:
+                    n = 0
+                if n == 0:
+                    A += 1
+                    absent.append(r.get("fact", "")[:80])
+                elif n == 1:
+                    T += 1
+                else:
+                    W += 1
+            out["probes"] = (A, T, W, len(rows))
+            out["absent"] = absent
+    return out
+
+
 def measure(root, filenames):
     rows = []
     for fn in filenames:
@@ -803,9 +880,10 @@ def write_chapter(n, d, rows):
     total_s = sum(r["stations"] for r in rows if not r["missing"])
     total_w = sum(r["words"] for r in rows if not r["missing"])
     total_f = sum(r["figures"] for r in rows if not r["missing"])
-    parts.append("**Measured today.** %d stations, %d words, %d figures. Counted from the served HTML by "
-                 "`polity/blueprints/build_chapter_blueprints.py`; `h2` with an id is the station unit.\n"
-                 % (total_s, total_w, total_f))
+    where = ("the implementor tree at `%s`" % LIVE_REF) if LIVE_REF else "this branch"
+    parts.append("**Measured today.** %d stations, %d words, %d figures, counted from %s by "
+                 "`polity/blueprints/build_chapter_blueprints.py`; an `h2` with an id is the station unit.\n"
+                 % (total_s, total_w, total_f, where))
     parts.append("## 1. The promise\n\n%s\n" % d["promise"])
     parts.append("## 2. What exists today\n\n%s\n" % d["state"])
 
@@ -867,13 +945,43 @@ def write_chapter(n, d, rows):
     parts.append("## 9. Fact register and acceptance\n\n%s\n" % d["register"])
     parts.append("## 10. Gold checkpoint, phase, blocked\n\n"
                  "- **Gold checkpoint.** %s\n- **Phase.** %s\n- **Blocked.** %s\n" % (d["gold"], d["phase"], d["blocked"]))
+    rem = REMAINING.get(n)
+    if rem:
+        h = health(LIVE, d["files"])
+        parts.append("## 11. What is left in this chapter\n")
+        parts.append("Measured on the tree named at the top, then the work list in reading order.\n")
+        parts.append("| measure | today |")
+        parts.append("|---|---|")
+        if "probes" in h:
+            A, T, W, N = h["probes"]
+            parts.append("| fact register | %d absent, %d thin, %d worked, of %d probes |" % (A, T, W, N))
+        parts.append("| repeated sentences, all visible text | %d groups |" % h["repeat_visible"])
+        parts.append("| repeated sentences, prose only | %d groups |" % h["repeat_prose"])
+        parts.append("| em and en dashes | %d |" % h["dashes"])
+        parts.append("| compilation names on the page | %d |" % h["coaching"])
+        parts.append("")
+        parts.append("| # | what is left | why it matters | action | size |")
+        parts.append("|---:|---|---|---|---|")
+        for i, (item, why, action, size) in enumerate(rem, 1):
+            parts.append("| %d | %s | %s | %s | %s |" % (i, item, why, action, size))
+        parts.append("")
+        if h.get("absent"):
+            parts.append("The absent probes, named: %s.\n" % "; ".join(a for a in h["absent"] if a))
+        if h.get("repeat_examples"):
+            parts.append("The most repeated lines, with their count: %s. Most of these are annotations "
+                         "inside drawings rather than prose sentences, which is why both counts are "
+                         "printed.\n" % "; ".join("%d times, \"%s\"" % (c, e)
+                                                   for c, e in h["repeat_examples"]))
+        parts.append("Nothing in this list is a rewrite. Every row is an insertion, a merge or a move, which is why "
+                     "the chapter stays open until they are done rather than being closed as finished.\n")
+
     # ---- Part A: topic coverage plan, measured -------------------------------
     topics = TOPICS.get(n, [])
     page_text = {}
     for r in rows:
         if r["missing"]:
             continue
-        raw = open(os.path.join(ROOT, "polity", r["file"]), encoding="utf-8").read()
+        raw = open(os.path.join(LIVE, "polity", r["file"]), encoding="utf-8").read()
         raw = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", raw, flags=re.S)
         page_text[r["file"]] = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", raw)))
     joined = " ".join(page_text.values())
@@ -889,7 +997,7 @@ def write_chapter(n, d, rows):
             present += 1
         else:
             absent += 1
-    parts.append("## 11. Topic coverage plan, and what the page actually carries\n")
+    parts.append("## 12. Topic coverage plan, and what the page actually carries\n")
     parts.append("Probe run against the served text of this chapter on the tree named at the top. "
                  "A topic counts as covered only when the page prints the words a reader would need.\n")
     parts.append("**%d topics planned, %d present, %d absent.**\n" % (len(topic_rows), present, absent))
@@ -902,7 +1010,7 @@ def write_chapter(n, d, rows):
     # ---- Part B: text plan -------------------------------------------------
     if n in TEXT:
         lo, hi, job = TEXT[n]
-        parts.append("## 12. Text plan\n")
+        parts.append("## 13. Text plan\n")
         parts.append("%s\n" % job)
         parts.append("Teaching stations should run **%d to %d words** of prose. Measured today against that band:\n" % (lo, hi))
         over = under = inside = 0
@@ -927,7 +1035,7 @@ def write_chapter(n, d, rows):
 
     # ---- Part C: representation plan --------------------------------------
     vis = VISUALS.get(n, [])
-    parts.append("## 13. Representation plan\n")
+    parts.append("## 14. Representation plan\n")
     if vis:
         parts.append("Twelve carriers are allowed: %s. Every row below names the station, the carrier, "
                      "the content it must hold and the medium it is drawn in. A row that says Scene names the "
@@ -946,7 +1054,7 @@ def write_chapter(n, d, rows):
     for r in rows:
         if r["missing"]:
             continue
-        for f in census(os.path.join(ROOT, "polity", r["file"])):
+        for f in census(os.path.join(LIVE, "polity", r["file"])):
             f["file"] = r["file"]
             all_figs.append(f)
     kinds = {}
@@ -955,7 +1063,7 @@ def write_chapter(n, d, rows):
     planned = {}
     for _, carrier, _, _ in vis:
         planned[carrier] = planned.get(carrier, 0) + 1
-    parts.append("## 14. Coverage check on the carriers\n")
+    parts.append("## 15. Coverage check on the carriers\n")
     parts.append("The classifier is coarse and its limits are stated: it reads arrows, embedded images, "
                  "year counts, rectangles and text runs. A carrier reported as absent means this rule could "
                  "not see it, so confirm by eye before commissioning it. A Map drawn as paths, for example, "
@@ -982,25 +1090,60 @@ def write_chapter(n, d, rows):
         t = re.sub(r"^Fig\s*\d+\s*", "", cap, flags=re.I)
         t = re.split(r"[.:]", t)[0]
         return re.sub(r"[^a-z0-9]+", " ", t.lower()).strip()
+    def title_of(cap):
+        t = re.sub(r"^Fig\s*\d+\s*", "", cap, flags=re.I)
+        return re.split(r"[.:]", t)[0].strip()
+
     def toks(cap):
-        return set(re.findall(r"[a-z0-9]+", title_of(cap)))
-    dupes = []
+        return set(re.findall(r"[a-z0-9]+", title_of(cap).lower()))
+
+    # cluster figures about the same subject, so a repeated device is reported
+    # once with a count instead of as a long list of pairs
+    parent = list(range(len(all_figs)))
+
+    def find(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    def union(a, b):
+        ra, rb = find(a), find(b)
+        if ra != rb:
+            parent[rb] = ra
+
+    tk = [toks(f["caption"]) for f in all_figs]
     for i in range(len(all_figs)):
         for j in range(i + 1, len(all_figs)):
-            ta, tb = toks(all_figs[i]["caption"]), toks(all_figs[j]["caption"])
-            if not ta or not tb:
+            a, b = tk[i], tk[j]
+            if not a or not b:
                 continue
-            inter = len(ta & tb)
-            if inter >= 3 and inter / min(len(ta), len(tb)) >= 0.7:
-                dupes.append((all_figs[i], all_figs[j]))
-    if dupes:
-        parts.append("**Figures repeating a subject: %d.** Each pair below is about the same thing. A two "
-                     "or three frame scene sequence is legitimate only when the station declares it as a "
-                     "sequence and the frames carry different content; otherwise it is one drawing "
-                     "built twice.\n" % len(dupes))
-        for a, b in dupes:
-            parts.append("- `%s` and `%s`, both about \"%s\"" % (a["id"], b["id"], title_of(a["caption"]) or title_of(b["caption"])))
+            inter = len(a & b)
+            if inter >= 3 and inter / min(len(a), len(b)) >= 0.85:
+                union(i, j)
+    groups = {}
+    for i in range(len(all_figs)):
+        groups.setdefault(find(i), []).append(i)
+    clusters = [v for v in groups.values() if len(v) > 1]
+    clusters.sort(key=len, reverse=True)
+    margin = [v for v in clusters if "margin sketch" in title_of(all_figs[v[0]]["caption"]).lower()]
+    genuine = [v for v in clusters if v not in margin]
+    if clusters:
+        parts.append("**Figures repeating a subject: %d clusters of %d figures.** A recurring margin sketch "
+                     "is a declared revision device, so those are counted apart from the duplicates that "
+                     "should be merged.\n" % (len(clusters), sum(len(v) for v in clusters)))
+        parts.append("| figures | ids | subject | kind |")
+        parts.append("|---:|---|---|---|")
+        for v in clusters[:14]:
+            kind = "recurring margin sketch" if v in margin else "duplicate, merge"
+            parts.append("| %d | %s | %s | %s |"
+                         % (len(v), ", ".join("`%s`" % all_figs[i]["id"] for i in v[:4]) +
+                            (", and %d more" % (len(v) - 4) if len(v) > 4 else ""),
+                            title_of(all_figs[v[0]]["caption"])[:60], kind))
         parts.append("")
+        parts.append("Genuine duplicates to merge: **%d clusters, %d figures**. Recurring margin sketches: "
+                     "%d clusters, %d figures.\n" % (len(genuine), sum(len(v) for v in genuine),
+                                                      len(margin), sum(len(v) for v in margin)))
     parts.append("| # | file | figure | class | years in it | caption |")
     parts.append("|---:|---|---|---|---:|---|")
     for i, f in enumerate(all_figs, 1):
@@ -1011,7 +1154,7 @@ def write_chapter(n, d, rows):
     # ---- verdict ----------------------------------------------------------
     cov = (present / len(topic_rows) * 100) if topic_rows else 0.0
     verdict = "adequate" if cov >= 80 and not missing_carriers else "gaps remain"
-    parts.append("## 15. Coverage verdict for this chapter\n")
+    parts.append("## 16. Coverage verdict for this chapter\n")
     parts.append("- Topics: %d of %d (%.0f%%)." % (present, len(topic_rows), cov))
     parts.append("- Carriers planned: %d. Carriers present: %d. Planned but absent: %s."
                  % (len(vis), len([c for c in planned if kinds.get(c)]),
@@ -1023,10 +1166,10 @@ def write_chapter(n, d, rows):
         "The absences above are the work list, in the order they appear."))
 
     mp_gap = [nm for nm, pr, hm, hit in topic_rows if "Madhya Pradesh" in nm and not hit]
-    stats = {"mp_gap": mp_gap, "topics_total": len(topic_rows), "topics_present": present,
+    stats = {"dupes": len(genuine) if clusters else 0, "mp_gap": mp_gap, "topics_total": len(topic_rows), "topics_present": present,
              "missing_carriers": missing_carriers, "figures": len(all_figs),
              "scenes": len(scenes), "verdict": verdict}
-    parts.append("## 16. Standing rules restated for this chapter\n")
+    parts.append("## 17. Standing rules restated for this chapter\n")
     parts.append("Zero em and en dashes. Canonical sources only on a served page; no compilation named. "
                  "Sentences at most 45 words. Every term glossed in brackets at first use. "
                  "No fact deleted for brevity; a station rewrite passes `station_delta.py` with zero numbers missing. "
@@ -1040,7 +1183,7 @@ def validate():
     import collections
     problems = []
     for i, d in enumerate(ADD, 1):
-        rows = measure(ROOT, d["files"])
+        rows = measure(LIVE, d["files"])
         live = {s["id"] for r in rows if not r["missing"] for s in r["list"]}
         add_ids = [a[0] for a in d["adds"]]
         vis_ids = [v[0] for v in VISUALS.get(i, [])]
@@ -1074,14 +1217,18 @@ def main():
              "Generated by `polity/blueprints/build_chapter_blueprints.py`. The head of each file is measured "
              "from the served HTML at build time; the design half is authored and must be re-read against the "
              "live tree before a prompt is written from it.\n",
-             "Each chapter file carries five parts that answer the same four questions: what topics it must "
-             "cover (11), what its text must do (12), what drawing or scene carries each idea (13), whether "
-             "those drawings exist (14), and the verdict (15).\n",
+             "Each chapter file carries six parts that answer the same questions: what is left to do (11), "
+             "what topics it must cover (12), what its text must do (13), what drawing or scene carries each "
+             "idea (14), whether those drawings exist (15), and the verdict (16).\n",
+             "**Reproducing a measurement.** The served pages live on the implementor branch, so point the "
+             "builder at an extracted copy of that branch, or every number will describe the wrong tree:\n",
+             "```\nLIVE_ROOT=/tmp/impl LIVE_REF='arena/fee670f7-mp at 9ec1943' \\\n"
+             "  python3 polity/blueprints/build_chapter_blueprints.py\n```\n",
              "| Display | Chapter | Stations | Words | Figures | Topics | Carriers owed | Phase |",
              "|---:|---|---:|---:|---:|---:|---|---|"]
     chapter_stats = {}
     for i, d in enumerate(ADD, 1):
-        rows = measure(ROOT, d["files"])
+        rows = measure(LIVE, d["files"])
         text, st = write_chapter(i, d, rows)
         chapter_stats[i] = st
         fn = "%02d-%s.md" % (i, d["slug"])
@@ -1140,6 +1287,20 @@ def main():
                  "topic: %s.\n" % (total_t, total_p, total_t - total_p,
                                     ", ".join("%02d (%d)" % (k, n) for k, n in sorted(gaps)) or "none"))
     index.append("")
+    index.append("## What is left, by chapter\n")
+    open_ch = [(k, len(v)) for k, v in REMAINING.items() if v]
+    if open_ch:
+        index.append("| chapter | open items | where |")
+        index.append("|---:|---:|---|")
+        for k, c in open_ch:
+            d = ADD[k - 1]
+            index.append("| %02d | %d | [%s](%02d-%s.md) section 11 |" % (k, c, d["title"], k, d["slug"]))
+        index.append("")
+        index.append("Chapter 01 is the only chapter with a work list, because it is the only chapter built far "
+                     "enough to have one. It is **not finished**: 27 probes absent, 36 thin, 26 repeated lines, "
+                     "four duplicate figure clusters, the exam hall still inside it, and the women still rows. "
+                     "None of that is a rewrite, which is why the chapter stays open rather than being closed "
+                     "as done.\n")
     index.append("## The rooms, and where they are planned\n")
     index.append("A scene is a drawing staged in a room, never a stock photograph and never evidence. "
                  "The rooms the editor named, and every chapter that stages one:\n")
@@ -1161,8 +1322,10 @@ def main():
                  "embedded image, and all 51 are in chapter 01. The other twenty-seven chapters have none, so "
                  "every Scene row above is owed and the courtroom, war room and police room have still to be "
                  "drawn once.")
-    index.append("5. **Chapter 01 repeats subjects across figures** (9 pairs listed in its file). Confirm each "
-                 "is a declared sequence before keeping it.")
+    index.append("5. **Chapter 01 redraws the same subject instead of reusing a drawing.** Four clusters are "
+                 "genuine duplicates and ten are the recurring margin sketch drawn again at every station. "
+                 "Merging the four and templating the ten removes about fifty figures from the page count "
+                 "without losing a fact.")
     index.append("")
     index.append("")
     index.append("Read `00-INDEX.md` first, then the chapter file. A prompt built from a chapter file "

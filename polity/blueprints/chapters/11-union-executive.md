@@ -4,7 +4,7 @@
 **Files.** `12-union-executive.html`  
 **Branch.** built on `arena/fee670f7-mp`; specification on `arena/861081c9-mp`
 
-**Measured today.** 14 stations, 5974 words, 10 figures. Counted from the served HTML by `polity/blueprints/build_chapter_blueprints.py`; `h2` with an id is the station unit.
+**Measured today.** 14 stations, 5974 words, 10 figures, counted from the implementor tree at `arena/fee670f7-mp at 9ec1943` by `polity/blueprints/build_chapter_blueprints.py`; an `h2` with an id is the station unit.
 
 ## 1. The promise
 
@@ -69,7 +69,7 @@ New, about 65 probes.
 - **Phase.** 2.
 - **Blocked.** None.
 
-## 11. Topic coverage plan, and what the page actually carries
+## 12. Topic coverage plan, and what the page actually carries
 
 Probe run against the served text of this chapter on the tree named at the top. A topic counts as covered only when the page prints the words a reader would need.
 
@@ -87,7 +87,7 @@ Probe run against the served text of this chapter on the tree named at the top. 
 | The Attorney General | `s11-9` | `Attorney General` | covered |
 | Madhya Pradesh and the Governor as analogue | `s11-11` | `Madhya Pradesh` | covered |
 
-## 12. Text plan
+## 13. Text plan
 
 Office by office. Where an arithmetic exists, it is worked once and the working is shown.
 
@@ -99,7 +99,7 @@ Teaching stations should run **200 to 380 words** of prose. Measured today again
 
 Over means the station is carrying more prose than the band allows and should be split or turned into a carrier. Under means the station is a stub or a pointer. The band is a guide for teaching stations, not for apparatus stations such as a ledger or a card.
 
-## 13. Representation plan
+## 14. Representation plan
 
 Twelve carriers are allowed: Flow, Fork, Matrix, Ladder, Ruler, Ledger, Section Cut, Tile, Sheet, Chart, Map, Scene. Every row below names the station, the carrier, the content it must hold and the medium it is drawn in. A row that says Scene names the room, so no scene is ever a stock photograph and no image is offered as evidence.
 
@@ -110,7 +110,7 @@ Twelve carriers are allowed: Flow, Fork, Matrix, Ladder, Ruler, Ledger, Section 
 | `s11-6` | Ruler | the ordinance from 1950 to 2024, with the re-promulgation case marked | timeline |
 | `s11-8` | Scene | the cabinet room: the Council, the President's chair empty in the frame, the advice flowing | war room and cabinet room in one scene |
 
-## 14. Coverage check on the carriers
+## 15. Coverage check on the carriers
 
 The classifier is coarse and its limits are stated: it reads arrows, embedded images, year counts, rectangles and text runs. A carrier reported as absent means this rule could not see it, so confirm by eye before commissioning it. A Map drawn as paths, for example, will usually be counted as a Section Cut.
 
@@ -139,14 +139,14 @@ Every `<figure>` in the chapter, classified from the drawing itself by `build_ch
 | 9 | 12-union-executive.html | `union-executive-fig-9` | Flow | 2 | Fig 9 The satisfaction is the ministers . Shamsher Singh, 1974: the satisfaction of the he |
 | 10 | 12-union-executive.html | `union-executive-fig-10` | Ruler | 6 | Fig 10 Five moments, five rules . Five occasions on which the constitutional text of the U |
 
-## 15. Coverage verdict for this chapter
+## 16. Coverage verdict for this chapter
 
 - Topics: 9 of 9 (100%).
 - Carriers planned: 4. Carriers present: 1. Planned but absent: Chart, Fork, Scene.
 - Figures in the chapter: 10, of which 0 are scenes.
 - **Verdict: gaps remain.** The absences above are the work list, in the order they appear.
 
-## 16. Standing rules restated for this chapter
+## 17. Standing rules restated for this chapter
 
 Zero em and en dashes. Canonical sources only on a served page; no compilation named. Sentences at most 45 words. Every term glossed in brackets at first use. No fact deleted for brevity; a station rewrite passes `station_delta.py` with zero numbers missing. One station per commit, message starting with the chapter number and name. The only permitted claim is ready for audit. Station ids are never renumbered; new ids extend the existing prefix.
 

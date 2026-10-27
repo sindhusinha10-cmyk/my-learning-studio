@@ -4,7 +4,7 @@
 **Files.** `02-making-of-constitution.html`  
 **Branch.** built on `arena/fee670f7-mp`; specification on `arena/861081c9-mp`
 
-**Measured today.** 19 stations, 7519 words, 10 figures. Counted from the served HTML by `polity/blueprints/build_chapter_blueprints.py`; `h2` with an id is the station unit.
+**Measured today.** 19 stations, 9422 words, 13 figures, counted from the implementor tree at `arena/fee670f7-mp at 9ec1943` by `polity/blueprints/build_chapter_blueprints.py`; an `h2` with an id is the station unit.
 
 ## 1. The promise
 
@@ -16,28 +16,28 @@ Enter the room and check the record: demand, design, election, objectives, commi
 
 ## 3. Stations measured, and what happens to each
 
-### `02-making-of-constitution.html` · 19 stations, 7519 words, 10 figures
+### `02-making-of-constitution.html` · 19 stations, 9422 words, 13 figures
 
 | # | id | heading | words | figures | action |
 |---:|---|---|---:|---:|---|
-| 1 | `s2-0` | Three dates and one question | 551 | 1 | keep |
-| 2 | `s2-1` | The demand, 1934 to 1946 | 337 | 0 | keep |
-| 3 | `s2-2` | The design: 389 seats | 572 | 2 | keep |
+| 1 | `s2-0` | Three dates and one question | 552 | 1 | keep |
+| 2 | `s2-1` | The demand, 1895 to 1946 | 1180 | 1 | keep |
+| 3 | `s2-2` | The design: 389 seats | 910 | 3 | keep |
 | 4 | `s2-3` | The election of 1946 | 265 | 0 | keep |
-| 5 | `s2-4` | The first sitting | 249 | 0 | keep |
+| 5 | `s2-4` | The first sitting | 599 | 1 | keep |
 | 6 | `s2-5` | The Objectives Resolution | 494 | 1 | keep |
 | 7 | `s2-6` | 1947: the room changes | 1031 | 2 | keep |
-| 8 | `s2-7` | The committees | 522 | 1 | keep |
+| 8 | `s2-7` | The committees | 844 | 1 | keep |
 | 9 | `s2-8` | The draft and the country's reply | 450 | 1 | keep |
-| 10 | `s2-9` | Three readings | 421 | 1 | keep |
+| 10 | `s2-9` | Three readings | 423 | 1 | keep |
 | 11 | `s2-10` | The other Parliament | 282 | 0 | keep |
 | 12 | `s2-11` | The signature and the commencement | 350 | 1 | keep |
 | 13 | `s2-12` | What the Assembly thought a constitution was | 314 | 0 | keep |
-| 14 | `s2-13` | The Hindi text | 171 | 0 | keep |
+| 14 | `s2-13` | The Hindi text | 176 | 0 | keep |
 | 15 | `s2-14` | Who did what | 289 | 0 | keep |
 | 16 | `s2-15` | The exam lens | 252 | 0 | keep |
-| 17 | `s2-16` | Madhya Pradesh | 367 | 0 | keep |
-| 18 | `s2-17` | Current affairs | 249 | 0 | keep |
+| 17 | `s2-16` | Madhya Pradesh | 399 | 0 | keep |
+| 18 | `s2-17` | Current affairs | 259 | 0 | keep |
 | 19 | `s2-18` | The card | 353 | 0 | keep |
 
 ## 4. What is missing
@@ -75,7 +75,7 @@ Shared with Chapter 03, 196 probes. Acceptance: Absent 0, Thin at 19 or fewer, W
 - **Phase.** 0. Round 02 audit on the next return.
 - **Blocked.** Constituent Assembly Debates for the paragraph-level locators; Granville Austin.
 
-## 11. Topic coverage plan, and what the page actually carries
+## 12. Topic coverage plan, and what the page actually carries
 
 Probe run against the served text of this chapter on the tree named at the top. A topic counts as covered only when the page prints the words a reader would need.
 
@@ -94,7 +94,7 @@ Probe run against the served text of this chapter on the tree named at the top. 
 | Adoption, signature and commencement | `s2-12` | `26 November 1949\|26 January 1950` | covered |
 | Madhya Pradesh in the Assembly | `s2-16` | `Madhya Pradesh\|Central Provinces` | covered |
 
-## 12. Text plan
+## 13. Text plan
 
 Report style. The station answers what happened, on what date, on whose motion, and what the record shows. No adjectives about the Assembly as a whole.
 
@@ -102,11 +102,11 @@ Teaching stations should run **200 to 380 words** of prose. Measured today again
 
 | stations in band | over | under |
 |---:|---:|---:|
-| 18 | 1 | 0 |
+| 15 | 4 | 0 |
 
 Over means the station is carrying more prose than the band allows and should be split or turned into a carrier. Under means the station is a stub or a pointer. The band is a guide for teaching stations, not for apparatus stations such as a ledger or a card.
 
-## 13. Representation plan
+## 14. Representation plan
 
 Twelve carriers are allowed: Flow, Fork, Matrix, Ladder, Ruler, Ledger, Section Cut, Tile, Sheet, Chart, Map, Scene. Every row below names the station, the carrier, the content it must hold and the medium it is drawn in. A row that says Scene names the room, so no scene is ever a stock photograph and no image is offered as evidence.
 
@@ -119,7 +119,7 @@ Twelve carriers are allowed: Flow, Fork, Matrix, Ladder, Ruler, Ledger, Section 
 | `s2-10` | Flow | first reading, general discussion, clause by clause, third reading, with the days each took | horizontal flow, 165 days in total printed on the spine |
 | `s2-12` | Scene | the signing, 24 January 1950: the calligraphed copies, the table, the two originals | session room, sequence of two frames if the Hindi and English originals are both shown |
 
-## 14. Coverage check on the carriers
+## 15. Coverage check on the carriers
 
 The classifier is coarse and its limits are stated: it reads arrows, embedded images, year counts, rectangles and text runs. A carrier reported as absent means this rule could not see it, so confirm by eye before commissioning it. A Map drawn as paths, for example, will usually be counted as a Section Cut.
 
@@ -128,36 +128,39 @@ Every `<figure>` in the chapter, classified from the drawing itself by `build_ch
 | carrier | planned | measured |
 |---|---:|---:|
 | Flow | 1 | 7 |
-| Matrix | 1 | 0 |
-| Ruler | 1 | 1 |
+| Matrix | 1 | 2 |
+| Ruler | 1 | 2 |
 | Tile | 0 | 1 |
 | Sheet | 1 | 0 |
 | Scene | 2 | 0 |
 | Other (unclassified) | 0 | 1 |
 
-**Planned but not present anywhere in the chapter: Sheet, Scene, Matrix.** These are the drawings the chapter is still owed.
+**Planned but not present anywhere in the chapter: Sheet, Scene.** These are the drawings the chapter is still owed.
 
 | # | file | figure | class | years in it | caption |
 |---:|---|---|---|---:|---|
 | 1 | 02-making-of-constitution.html | `making-of-constitution-fig-1` | Flow | 4 | Fig 1 Five stages, 1946 to 1949 . Design, election, room, drafting, text. The first two we |
-| 2 | 02-making-of-constitution.html | `making-of-constitution-fig-2` | Tile | 2 | Fig 2 Who was entitled to sit, and who was sent . Two thirds of the House was elected, ind |
-| 3 | 02-making-of-constitution.html | `making-of-constitution-fig-3` | Flow | 3 | Fig 3 From the roll to the seat: two filters, not one . The voter chose an assembly; the a |
-| 4 | 02-making-of-constitution.html | `making-of-constitution-fig-4` | Flow | 4 | Fig 4 The promise before the machinery . Sovereignty, justice, equality, freedom, safeguar |
-| 5 | 02-making-of-constitution.html | `making-of-constitution-fig-5` | Flow | 3 | Fig 5 Four parties, one date, and a line drawn afterwards . The 3 June 1947 plan as a nego |
-| 6 | 02-making-of-constitution.html | `making-of-constitution-fig-6` | Ruler | 4 | Fig 6 The board was redrawn in 1947 . 389 planned, 299 signed. The absent ninety are the r |
-| 7 | 02-making-of-constitution.html | `making-of-constitution-fig-7` | Flow | 1 | Fig 7 Eight committees, four chairmen, one text . Nehru built the frame, Patel settled rig |
-| 8 | 02-making-of-constitution.html | `making-of-constitution-fig-8` | Flow | 3 | Fig 8 A draft, a committee, and a country asked to comment . Rau wrote, the Committee rewo |
-| 9 | 02-making-of-constitution.html | `making-of-constitution-fig-9` | Other | 3 | Fig 9 The three readings . General debate, clause by clause, and a final vote. The middle  |
-| 10 | 02-making-of-constitution.html | `making-of-constitution-fig-10` | Flow | 4 | Fig 10 Adopted, signed, commenced: three dates, not one . The text was finished in Novembe |
+| 2 | 02-making-of-constitution.html | `making-of-constitution-fig-2` | Ruler | 14 | Fig 2 The demand, rung by rung . Twelve steps from the first Indian draft constitution in  |
+| 3 | 02-making-of-constitution.html | `making-of-constitution-fig-3` | Matrix | 2 | Fig 3 The House, counted by community . The 296 members actually returned, from the commun |
+| 4 | 02-making-of-constitution.html | `making-of-constitution-fig-4` | Tile | 2 | Fig 4 Who was entitled to sit, and who was sent . Two thirds of the House was elected, ind |
+| 5 | 02-making-of-constitution.html | `making-of-constitution-fig-5` | Flow | 3 | Fig 5 From the roll to the seat: two filters, not one . The voter chose an assembly; the a |
+| 6 | 02-making-of-constitution.html | `making-of-constitution-fig-6` | Matrix | 3 | Fig 6 The officers of the first sitting . Six tiles, each carrying the date the office was |
+| 7 | 02-making-of-constitution.html | `making-of-constitution-fig-7` | Flow | 4 | Fig 7 The promise before the machinery . Sovereignty, justice, equality, freedom, safeguar |
+| 8 | 02-making-of-constitution.html | `making-of-constitution-fig-8` | Flow | 3 | Fig 8 Four parties, one date, and a line drawn afterwards . The 3 June 1947 plan as a nego |
+| 9 | 02-making-of-constitution.html | `making-of-constitution-fig-9` | Ruler | 4 | Fig 9 The board was redrawn in 1947 . 389 planned, 299 signed. The absent ninety are the r |
+| 10 | 02-making-of-constitution.html | `making-of-constitution-fig-10` | Flow | 3 | Fig 10 Seven on the warrant, nine in the room . The Drafting Committee as appointed on 29  |
+| 11 | 02-making-of-constitution.html | `making-of-constitution-fig-11` | Flow | 3 | Fig 11 A draft, a committee, and a country asked to comment . Rau wrote, the Committee rew |
+| 12 | 02-making-of-constitution.html | `making-of-constitution-fig-12` | Other | 3 | Fig 12 The three readings . General debate, clause by clause, and a final vote. The middle |
+| 13 | 02-making-of-constitution.html | `making-of-constitution-fig-13` | Flow | 4 | Fig 13 Adopted, signed, commenced: three dates, not one . The text was finished in Novembe |
 
-## 15. Coverage verdict for this chapter
+## 16. Coverage verdict for this chapter
 
 - Topics: 10 of 10 (100%).
-- Carriers planned: 6. Carriers present: 2. Planned but absent: Sheet, Scene, Matrix.
-- Figures in the chapter: 10, of which 0 are scenes.
+- Carriers planned: 6. Carriers present: 3. Planned but absent: Sheet, Scene.
+- Figures in the chapter: 13, of which 0 are scenes.
 - **Verdict: gaps remain.** The absences above are the work list, in the order they appear.
 
-## 16. Standing rules restated for this chapter
+## 17. Standing rules restated for this chapter
 
 Zero em and en dashes. Canonical sources only on a served page; no compilation named. Sentences at most 45 words. Every term glossed in brackets at first use. No fact deleted for brevity; a station rewrite passes `station_delta.py` with zero numbers missing. One station per commit, message starting with the chapter number and name. The only permitted claim is ready for audit. Station ids are never renumbered; new ids extend the existing prefix.
 
