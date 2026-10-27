@@ -423,7 +423,7 @@ The division of labour changed on 28 October 2026. The other AIs in this project
 
 **The consequence for the part briefs.** A part brief is no longer an order to a researcher. It is a plan of record. When the auditor answers a part, the file `parts/part-NN.md` is replaced by the answer in the same ingest format, and the plan survives inside the answer as its TOPIC TREE and its GAPS AND SOURCES. A brief that has not yet been answered keeps the plan shape.
 
-**Parts answered so far:** 11 and 12, both chapter 12, 128 blocks between them, both passing `--strict` with zero errors and zero warnings.
+**Parts answered so far:** 11 and 12, both chapter 12, 120 blocks between them (65 and 55), both carrying the thirteen sections with no missing field and no dash, checked by `tools/ingest_research.py` on the served branch and again by `polity/research/check_pack.py` on this one. `00-MANIFEST.md` prints that check file by file.
 
 ---
 
@@ -504,7 +504,7 @@ Rules the ingester enforces or warns on, so write to them and not against them:
 
 ## 3. The twenty one parts
 
-| Part | Chapters | What it fills | Expected blocks |
+| Part | Chapters | What it fills | Expected blocks | State |
 |---:|---|---|---:|
 """
 
@@ -594,128 +594,156 @@ Parts 1 to 19 can start today against Laxmikanth, Subramanian, the readable shel
 
 AUDITOR2 = """# Brief for the second auditor
 
-**Written.** 27 October 2026 on `arena/edcf8c4f-mp`.
+**Written.** 28 October 2026 on `arena/edcf8c4f-mp`.
 **Reader.** a second audit AI, working independently of the first.
-**Task.** review three things: the blueprints, the research pack, and the implementation, in that order. Then say what neither the first auditor nor the planner has caught.
+**Task.** judge three things in this order: the research written for chapter 12, the 28 blueprints, and the served implementation. Then say what neither the first auditor nor the planner has caught.
 
-You do not edit HTML. You do not edit another branch. You read, you measure, you report. You also cannot clone: the files below are read on GitHub, in the browser, at the raw addresses given in section 1. Do not ask for a clone and do not ask for a branch; nothing here needs one.
+You read and you report. You cannot clone this repository and you have no shell, so nothing under you asks for one: every check below is a comparison of two files you read, not a script you run. If a check seems to need a script, say so, and do the comparison by eye.
 
 ---
 
-## 1. Where everything is, and how to read it without a clone
+## 1. How to read it
 
-Every path in the table reads at a URL of this shape:
+Every path reads at
 
 ```
 https://raw.githubusercontent.com/sindhusinha10-cmyk/mp/<branch>/<path>
 ```
 
-For example, this brief is at
-`https://raw.githubusercontent.com/sindhusinha10-cmyk/mp/arena/edcf8c4f-mp/polity/research/PACK-01/00-REVIEW-BRIEF-FOR-AUDITOR-2.md`
+The three branches, and what each holds:
 
-and the researched part on chapter 12 is at
-`https://raw.githubusercontent.com/sindhusinha10-cmyk/mp/arena/edcf8c4f-mp/polity/research/PACK-01/parts/part-11.md`
+| branch | holds |
+|---|---|
+| `arena/fee670f7-mp` | the served pages `polity/*.html`, the gates in `tools/`, the corpus in `polity/corpus/` |
+| `arena/861081c9-mp` | the architecture of all 28 chapters |
+| `arena/edcf8c4f-mp` | the blueprints, this research pack, and every audit note |
 
-A directory listing, if you need one, reads at `https://github.com/sindhusinha10-cmyk/mp/tree/<branch>/<path>`. Where this brief tells you to run a script, you cannot run it. Say so in your return and check the same point by reading the two files the script would compare.
+A listing reads at `https://github.com/sindhusinha10-cmyk/mp/tree/<branch>/<path>`. A branch comparison reads at `https://github.com/sindhusinha10-cmyk/mp/compare/arena/fee670f7-mp...arena/edcf8c4f-mp`.
+
+Start with `.../PACK-01/00-START-HERE.md` and `.../PACK-01/00-MANIFEST.md`. The manifest carries the file by file counts, the section check and the dash check, so you do not have to compute any of them.
 
 ---
 
-## 1a. Where everything is
+## 2. Where everything is
 
-| What | Branch | Path |
+| what | branch | path |
 |---|---|---|
-| The served book, 39 pages | `arena/fee670f7-mp` | `polity/*.html` |
-| One blueprint per chapter, 28 files plus an index | `arena/edcf8c4f-mp` | `polity/blueprints/chapters/` |
-| The builder that generates them | `arena/edcf8c4f-mp` | `polity/blueprints/build_chapter_blueprints.py`, `chapter_plans.py` |
-| This research pack | `arena/edcf8c4f-mp` | `polity/research/PACK-01/` |
-| The 28 chapter design | `arena/861081c9-mp` | `polity/audit/ALL-CHAPTERS-BLUEPRINT-FOR-ARCHITECTURE-AI.md` |
-| The first auditor's findings | `arena/edcf8c4f-mp` | `polity/audit/AUDIT-10-ch03-preamble-gap.md`, `VALIDATION-02-45a5243.md`, `VALIDATION-03-blueprint-7881020.md` |
-| Earlier audits and rulings | `arena/edcf8c4f-mp` | `polity/audit/CHARTER.md`, `DEFECTS-01-repetition.md`, `RULING-01-panels-vs-prose.md`, `CLARITY-02.md`, `AUDIT-06` to `AUDIT-09`, `CONVERSION-MANIFEST-01.md` |
-| The standing house rules | `arena/edcf8c4f-mp` | `polity/WORK-ORDER.md`, `polity/TEACHING-SYSTEM.md`, `polity/references`, `polity/prompts/ch01-writing-standard.md` |
-| The research ingest contract | `arena/fee670f7-mp` | `tools/ingest_research.py` |
-| The no-number-lost gate | `arena/edcf8c4f-mp` | `polity/audit/prototypes/station_delta.py` |
-
-Clone once, then read the branches without checking them out:
-
-```
-git clone https://github.com/sindhusinha10-cmyk/mp
-cd mp
-git fetch origin arena/fee670f7-mp arena/861081c9-mp arena/edcf8c4f-mp
-git show origin/arena/edcf8c4f-mp:polity/blueprints/chapters/00-INDEX.md
-```
-
-To measure, extract the implementor branch rather than reading it through git:
-
-```
-mkdir -p /tmp/impl && git archive origin/arena/fee670f7-mp | tar -x -C /tmp/impl
-cd /tmp/impl && python3 tools/check_polity.py
-```
+| the research, chapter 12, part 11, 65 blocks | `arena/edcf8c4f-mp` | `polity/research/PACK-01/parts/part-11.md` |
+| the research, chapter 12, part 12, 55 blocks | `arena/edcf8c4f-mp` | `polity/research/PACK-01/parts/part-12.md` |
+| the 19 parts still unanswered, as plans | `arena/edcf8c4f-mp` | `polity/research/PACK-01/parts/` |
+| the contract every answer obeys | `arena/edcf8c4f-mp` | `polity/research/PACK-01/00-MASTER-BRIEF.md` |
+| what the shelf is missing, and what each item blocks | `arena/edcf8c4f-mp` | `polity/research/PACK-01/00-DATA-NEEDED.md` |
+| the implementor's sequence | `arena/edcf8c4f-mp` | `polity/research/PACK-01/00-HANDOVER-TO-IMPLEMENTOR.md` |
+| the file by file counts | `arena/edcf8c4f-mp` | `polity/research/PACK-01/00-MANIFEST.md` |
+| one blueprint per chapter, 28 plus an index | `arena/edcf8c4f-mp` | `polity/blueprints/chapters/` |
+| the served page for chapter 12 | `arena/fee670f7-mp` | `polity/13-union-legislature.html` |
+| the ingest contract the research must satisfy | `arena/fee670f7-mp` | `tools/ingest_research.py` |
+| the shelf text for chapter 12 | `arena/fee670f7-mp` | `polity/corpus/12-laxmikanth.txt` |
+| the first auditor's rulings and defects | `arena/edcf8c4f-mp` | `polity/audit/`, in the order its own index gives |
 
 ---
 
-## 2. What to review, and what to look for
+## 3. What to judge, in this order
 
-### A. The blueprints, 28 files plus an index
+### A. The chapter 12 research, which is the new work
 
-For each chapter file, check:
+It is 120 blocks over two files. Six tests, and the first two are the ones that matter.
 
-1. **Is the measurement true?** Re-run `LIVE_ROOT=/tmp/impl LIVE_REF=<ref> python3 polity/blueprints/build_chapter_blueprints.py` and compare. Any station count, word count or figure count that disagrees with the files is a defect.
-2. **Are the station ids real?** Every id in section 3 must exist on the implementor tree. Every id in section 5 marked `extend` must exist. Every id marked `new` must not.
-3. **Is the topic list examinable?** Cross read against `polity/corpus/NN-laxmikanth.txt` for that chapter. A topic missing from the blueprint that Laxmikanth gives a whole section is a gap.
-4. **Is the representation plan drawable?** A panel that needs a photograph, or a scene that names no room, fails. Every Scene row must name the room, and the room must exist in the subject.
-5. **Is the acceptance arithmetic possible?** Absent, Thin and Worked must add to the register size. Two chapters have had an off by one error already; check for more.
-6. **Is anything claimed as done that is not?** Section 2 of each file says what exists. Verify one claim per chapter by eye.
+**A1. Sample twenty blocks and check each against the source it names.** The block says `SOURCE: Constitution of India, Article 113(2)`. Read Article 113(2) and see whether the claim is what the Article says. Do the same for a judgment, a rule of the House, a committee page and a press report. A single block whose claim is larger than its source is a finding.
 
-### B. The research pack
+**A2. Read the nine blocks marked `CONFIDENCE: medium`.** They are the places where I could not read the document I was citing, or where the document I read is a report of a proceeding rather than the proceeding. Each names its own doubt. If any of them is wrong, say so plainly.
 
-1. **Does it conform to the ingester?** Run `python3 tools/ingest_research.py <a sample answer> --dry-run` on any answer that exists, and read the thirteen sections against the pack.
-2. **Is every part executable without a conversation?** The test: could a competent researcher who has never spoken to us produce the answer from the brief alone? If a brief refers to something not in the repo or not in the pack, it fails.
-3. **Are the gaps real gaps?** Spot check ten gaps per part against the corpus. A gap that Laxmikanth answers on one page is not a gap, it is a reading we have not done.
-4. **Are the source recipes lawful?** No part may make a coaching compilation the source. Check part 2 and part 19 especially, where the temptation is highest.
-5. **Are the parts the right size?** A part expecting more than about 100 blocks will not come back in one answer.
+| block | what it claims | why it is medium |
+|---|---|---|
+| part 11 F-053 | a division is recorded by the Chair and the record is what Article 122 protects | the rule numbers are from the Lok Sabha rules, the coupling to Article 122 is my inference |
+| part 11 J-006 | Nabam Rebia holds that a Speaker should not decide a defection while his own removal is pending | citation and holding taken from the reported judgment, not from the full text |
+| part 12 F-022 | the Waqf joint committee had 31 members, more than 30 sittings and 284 delegations | the sittings count differs between reports (36 and 38) |
+| part 12 F-028 | the 18th Lok Sabha convened in June 2024 and Om Birla was elected Speaker on 26 June 2024 | the Speaker's election date is from the record, the pro tem arrangement from report |
+| part 12 J-001 | Rojer Mathew referred the money bill question to a larger bench and it is unanswered | the reference is reported, the absence of an answer is a fact about a moving thing |
+| part 12 J-003 | Keisham Meghachandra Singh sets three months as the norm for a defection decision | citation taken as reported |
+| part 12 C-005 | the office of Deputy Speaker of the 18th Lok Sabha is vacant | a fact about an office, which can change at any sitting |
+| part 12 C-009 | the Income-tax Act, 2025 comes into force on 1 April 2026 | from the Act's commencement provision |
+| part 12 M-005 | Umang Singhar was recognised as Leader of the Opposition on 16 December 2023 | from the Assembly's record as reported |
+
+**A3. Are the drawing specifications drawable and do they carry facts?** Four are specified, for `s12-14` the bill flow, `s12-15` the devices, `s12-13` the committees and `s12-16` the budget. A specification that needs a photograph, or a box that carries a heading and no number, fails the house rule.
+
+**A4. Check that no fact is told twice.** Six blocks were cut in a self audit for repeating a current affairs block or a quoted Article. Look for a seventh: a FACT in section 4 that says the same thing as a CURRENT in section 7, or a FACT that only restates a VERBATIM quote.
+
+**A5. Do the HOME lines point at stations that exist?** Every block ends with `HOME: ch12 s12-n`. The station ids are in section 3 of `polity/blueprints/chapters/12-parliament.md`, and `s12-13` to `s12-16` are marked new there. A block homed on a station that neither exists nor is planned is a defect.
+
+**A6. Is the GAPS section honest?** It lists five open items, including the money bill reference and the absence of official question papers. If you can close one of them from a source you can reach, that is the most useful thing in your return.
+
+### B. The 28 blueprints
+
+For one chapter file of your choosing, and then for chapter 01 and chapter 12:
+
+1. **Is the measurement true?** Section 3 lists every station with a word count and a figure count. Read the page and count one station's words. A blueprint that is off by a lot has measured the wrong tree.
+2. **Are the station ids real?** Every id in section 3 must exist on the served branch. Every id in section 5 marked new must not.
+3. **Is the topic list examinable?** Cross read against `polity/corpus/NN-laxmikanth.txt`. A topic that Laxmikanth gives a whole section and the blueprint omits is a gap.
+4. **Does every Scene name a room?** A scene that names no room cannot be drawn.
+5. **Does the arithmetic add up?** Absent, Thin and Worked must sum to the register size. Two chapters have had an off by one error already.
 
 ### C. The implementation
 
-1. **Run every gate yourself** and report exit codes: `check_polity.py`, `nodash.py`, `byhand_check.py`, `numbers_agree.py`, and `station_delta.py` against the `c0eccef` baseline extracted beside it.
-2. **Sample ten stations** and read them as a student would, not as a checker. Say which of the ten you could use in an answer and which you could not.
-3. **Check the wiring:** do the nav cards resolve, do the station ids follow the sequence, does any figure repeat another figure's job.
-4. **Check the claims:** every return says MEASURE, EVIDENCE, DELTA. Re-run the numbers in the last return. A false number in a return is a more serious finding than a weak paragraph.
+1. The blueprint for chapter 12 says the chapter is owed a Matrix, a Scene and a Ladder, and that the committees are named and not shown. Open the page and confirm those three absences are still real.
+2. The blueprint says 13 stations and 5,198 words. Confirm the station count from the headings.
+3. Chapter 01 carries 27 absent probes. Take three from `polity/work/01/29-missed-facts.csv` on the served branch, read the page, and confirm the fact is genuinely missing rather than phrased differently.
 
 ---
 
-## 3. The questions I most want a second opinion on
+## 4. The defect register, so you do not rediscover it
 
-Answer these directly, in one paragraph each. They are the places where the first auditor may be wrong.
-
-1. **Is the 28 chapter structure right?** Two exam chapters at the end, content chapters keeping only pointers, file numbers frozen. The alternative is questions inside each chapter, as today. Which serves a candidate better?
-2. **Is the 15 slot chapter grammar too rigid?** Every content chapter takes the same shape. Does that flatten chapters whose subject does not fit, for example Emergency, which is 14 stations of one mechanism?
-3. **Is the panel-first design teaching, or is it decoration?** Count, across chapter 01, how many drawings carry facts that appear nowhere in the prose. If the answer is most of them, the book is a diagram book with commentary.
-4. **Are the word targets honest?** Chapter 12 at 9,000 to 11,000 words against a 34,707 word source, chapter 15 at 9,000 to 11,000 against 33,371. Is a 25 percent compression of a case-heavy source enough to be complete, or is the target hiding a gap?
-5. **Is the research pack asking the right questions?** It asks for facts, judgments, current affairs and drawings. What does it not ask for that a chapter needs?
-6. **Is the Madhya Pradesh thread a real thread or a compliance station?** Read three of them and say whether a candidate learns anything about the state that they could use in an MPPSC answer.
+| defect | where | status |
+|---|---|---|
+| chapter 01: 27 absent, 36 thin, 178 worked of 241 probes | chapter 01 register | open, and it is the chapter's work list |
+| chapter 01: 26 repeated lines, 1 in prose | chapter 01 | open |
+| chapter 01: 14 figure clusters, 4 genuine duplicates, 10 margin sketches | chapter 01 | open |
+| chapter 01: 11 women, 3 drawn, 8 not | chapter 01 | open |
+| 3 dead navigation cards | chapter 01 | open |
+| chapters 27 and 28 cannot start | official papers not on the shelf | blocked, items 1 and 2 of `00-DATA-NEEDED.md` |
+| 19 of 21 research parts are still plans | this pack | open, and it is the largest single piece of work left |
+| no chapter has been rebuilt from research | the served branch | open, chapter 12 is first |
+| the four older single file blueprints at the root of `polity/blueprints/` carry em dashes | `polity/blueprints/0*.md` outside `chapters/` | superseded by `chapters/`, which is clean; they are drafts, not the chapter blueprints, and nobody serves them |
 
 ---
 
-## 4. Return format
+## 5. The six questions
 
-Short first, table second, as the house requires.
+Answer each in one paragraph. These are the places where the first auditor is most likely to be wrong.
+
+1. **Is 21 parts the right cut?** It was sized by expected answer volume, not by chapter count. Chapter 12 takes two parts; chapters 24, 25 and 26 share one; two parts are cross cutting masters. Say what you would cut differently and why.
+2. **Is the medium block table right?** Nine blocks, listed above. Name any that you would raise to high or drop, and any block marked high that you would not trust.
+3. **Can a hallucinated fact survive this system?** A block carries a source, a date and a home. Trace one invented fact through the pipeline, from the research file to a station, and say where it would be stopped, if anywhere.
+4. **Is the HOME line the right routing device?** It asks the researcher to decide where a fact lives before the implementor sees it. The alternative is filing by topic at the chapter. Say which fails more safely.
+5. **Chapter 01 is the flagship chapter and its remaining work is a list of 27 absent probes.** Is that the right next task for it, or is the problem structural, in which case the list is a distraction?
+6. **What has nobody asked?** One thing, plainly.
+
+---
+
+## 6. How to return
+
+Short first. In this shape and no other:
 
 ```
-VERDICT: one sentence a non specialist can act on.
-
-WHAT I CHECKED: the commands you ran, with exit codes, and the files you read.
-
-WHAT IS WRONG: numbered, each with the file, the line or the number, and what it should be.
-Anything already known to the first auditor is marked KNOWN so it is not counted twice.
-
-WHAT IS RIGHT: the three things you would defend.
-
-ANSWERS TO THE SIX QUESTIONS: one paragraph each.
-
-WHAT NOBODY HAS ASKED YET: up to five findings that are not on any existing list.
+VERDICT: one sentence, no score.
+WHAT I CHECKED: the files and the tests, with what you found at each.
+WHAT IS WRONG: numbered, each marked KNOWN or NEW.
+WHAT IS RIGHT: only what you actually verified, not what you assume.
+ANSWERS TO THE SIX: one paragraph each.
+WHAT NOBODY HAS ASKED YET: one thing.
 ```
 
-Do not score a chapter out of ten unless you state the instrument and the ten categories you used. The first auditor scores on the house rubric in `polity/audit/CHARTER.md`; a second score on a different rubric is worse than no score.
+Do not score a chapter unless you name the instrument and the rubric. A verdict above a closed gate is not a verdict.
+
+---
+
+## 7. Do not
+
+- Do not ask for a clone, a branch or a script. Nothing here needs one.
+- Do not edit a file. You have no write access, and the audit note is filed by me.
+- Do not treat the research file as published text. It is the evidence a chapter is built from, and a served page cites the authority, never this file.
+- Do not credit a fact to a compilation. The source is the Article, the section, the case, the notification or the book, and the coaching shelf is never a source.
+- Do not praise a count without checking the instrument that produced it.
 """
 
 
@@ -831,8 +859,9 @@ def main():
             kept.append(d["n"])
         else:
             open(path, "w", encoding="utf-8").write(render_part(d))
-        rows.append("| %02d | %s | %s | about %d |" % (d["n"], ", ".join(d["chapters"]),
-                                                       "; ".join(d["must"][:2])[:70] + " and more", d["blocks"]))
+        rows.append("| %02d | %s | %s | about %d | %s |" % (
+            d["n"], ", ".join(d["chapters"]), "; ".join(d["must"][:2])[:70] + " and more",
+            d["blocks"], "answered, see the file" if d["n"] in kept else "plan"))
     open(os.path.join(OUT, "00-MASTER-BRIEF.md"), "w", encoding="utf-8").write(
         HEAD_MASTER + "\n".join(rows) + "\n" + TAIL_MASTER)
     open(os.path.join(OUT, "00-DATA-NEEDED.md"), "w", encoding="utf-8").write(DATA_NEEDED)

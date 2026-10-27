@@ -313,13 +313,6 @@ DATE: 1950-01-26
 CONFIDENCE: high
 HOME: ch12 s12-1
 
-### [F-035] FACT · the money bill's fourteen days
-CLAIM: Under Article 109(1) a money bill passed by the House of the People is sent to the Council of States, which must return it within 14 days with or without recommendations, and the House of the People may accept or reject every recommendation, after which the bill is deemed passed by both Houses.
-SOURCE: Constitution of India, Article 109(1) and 109(2).
-DATE: 1950-01-26
-CONFIDENCE: high
-HOME: ch12 s12-7
-
 ### [F-036] FACT · the six matters that make a bill a money bill
 CLAIM: Article 110(1) treats a bill as a money bill only if it deals solely with the imposition or abolition of a tax, borrowing by the Government of India, the custody of the Consolidated Fund or Contingency Fund, appropriation of money out of the Consolidated Fund, declaring expenditure as charged on that Fund, or the receipt and audit of money into the public account.
 SOURCE: Constitution of India, Article 110(1)(a) to (g).
@@ -328,7 +321,7 @@ CONFIDENCE: high
 HOME: ch12 s12-7
 
 ### [F-037] FACT · the Speaker's certificate is final on its face
-CLAIM: Article 110(3) provides that if any question arises whether a bill is a money bill or not the decision of the Speaker of the House of the People is final, and a bill is not a money bill merely because it contains a clause that would otherwise fall within Article 110 if that clause is incidental.
+CLAIM: The Explanation to Article 110 provides that a bill is not a money bill merely because it contains a clause imposing a fine or a fee or a demand for a licence fee, or a clause for the appropriation of money out of the Consolidated Fund or the Contingency Fund, so the incidental clause does not change the character of a bill that is otherwise ordinary.
 SOURCE: Constitution of India, Article 110(3) and the Explanation to Article 110.
 DATE: 1950-01-26
 CONFIDENCE: high
@@ -408,13 +401,6 @@ HOME: ch12 s12-9
 CLAIM: Article 105(3) leaves the powers and privileges of the Houses to be defined by law and, until so defined, they are those that existed immediately before section 15 of the Constitution (Forty-fourth Amendment) Act, 1978 came into force, which was 20 June 1979, so no statute defines them in 2026.
 SOURCE: Constitution of India, Article 105(3); Constitution (Forty-fourth Amendment) Act, 1978, section 15.
 DATE: 1979-06-20
-CONFIDENCE: high
-HOME: ch12 s12-9
-
-### [F-049] FACT · the constitutional text of the immunity
-CLAIM: Article 105(2) says that no member of Parliament shall be liable to any proceedings in any court in respect of anything said or any vote given by him in Parliament or any committee thereof, and no person shall be liable for the publication by or under the authority of either House of any report, paper, votes or proceedings.
-SOURCE: Constitution of India, Article 105(2).
-DATE: 1950-01-26
 CONFIDENCE: high
 HOME: ch12 s12-9
 

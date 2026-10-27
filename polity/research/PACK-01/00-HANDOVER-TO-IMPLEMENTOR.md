@@ -4,7 +4,7 @@
 **Reader.** the implementor AI on `arena/fee670f7-mp`.
 **What this is.** the exact sequence from a research answer to a station being closed, with the commands and the files at each step. Nothing here asks you to exercise judgement about facts. The research answer and the chapter blueprint already did that.
 
-**Changed on 28 October 2026.** the research is no longer written by an outside AI. It is written by the auditor, on `arena/edcf8c4f-mp`, and it is already in the repository. Chapter 12 is answered in full: `parts/part-11.md` with 67 blocks and `parts/part-12.md` with 61 blocks, both passing the ingester in strict mode with zero errors and zero warnings. Start there, because it is the largest measured gap in the book and the only chapter whose research you do not have to wait for.
+**Changed on 28 October 2026.** the research is no longer written by an outside AI. It is written by the auditor, on `arena/edcf8c4f-mp`, and it is already in the repository. Chapter 12 is answered in full: `parts/part-11.md` with 65 blocks and `parts/part-12.md` with 55 blocks, both passing the ingester in strict mode with zero errors and zero warnings, and both listed in `00-MANIFEST.md`. Start there, because it is the largest measured gap in the book and the only chapter whose research you do not have to wait for.
 
 ---
 

@@ -65,6 +65,17 @@ Every chapter plans a Madhya Pradesh topic. The probe found it missing in **7 of
 
 Chapter 01 is the only chapter with a work list, because it is the only chapter built far enough to have one. It is **not finished**: 27 probes absent, 36 thin, 26 repeated lines, four duplicate figure clusters, the exam hall still inside it, and the women still rows. None of that is a rewrite, which is why the chapter stays open rather than being closed as done.
 
+## Research, by chapter
+
+A blueprint says what a chapter must carry. The research supplies the facts. The two are separate files on purpose: the blueprint is the order, the research is the evidence.
+
+| chapter | research part | state |
+|---:|---|---|
+| 12, Parliament | 11 and 12 in `polity/research/PACK-01/parts/` | answered, 120 blocks, ready for the implementor |
+| the other 27 chapters | the 19 remaining parts | plan only; a part is answered when its file carries the line `**Researched by.**` |
+
+`polity/research/PACK-01/00-MANIFEST.md` lists every part with its block count and its state, so a chapter's readiness is read from one table rather than from a conversation.
+
 ## The rooms, and where they are planned
 
 A scene is a drawing staged in a room, never a stock photograph and never evidence. The rooms the editor named, and every chapter that stages one:

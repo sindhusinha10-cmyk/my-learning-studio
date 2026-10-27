@@ -19,7 +19,7 @@ The division of labour changed on 28 October 2026. The other AIs in this project
 
 **The consequence for the part briefs.** A part brief is no longer an order to a researcher. It is a plan of record. When the auditor answers a part, the file `parts/part-NN.md` is replaced by the answer in the same ingest format, and the plan survives inside the answer as its TOPIC TREE and its GAPS AND SOURCES. A brief that has not yet been answered keeps the plan shape.
 
-**Parts answered so far:** 11 and 12, both chapter 12, 128 blocks between them, both passing `--strict` with zero errors and zero warnings.
+**Parts answered so far:** 11 and 12, both chapter 12, 120 blocks between them (65 and 55), both carrying the thirteen sections with no missing field and no dash, checked by `tools/ingest_research.py` on the served branch and again by `polity/research/check_pack.py` on this one. `00-MANIFEST.md` prints that check file by file.
 
 ---
 
@@ -100,29 +100,29 @@ Rules the ingester enforces or warns on, so write to them and not against them:
 
 ## 3. The twenty one parts
 
-| Part | Chapters | What it fills | Expected blocks |
+| Part | Chapters | What it fills | Expected blocks | State |
 |---:|---|---|---:|
-| 01 | 01 | the charter of 1600 and what a monopoly is; the presidencies and the t and more | about 60 |
-| 02 | 01 | Pitt's India Act 1784 and double government; the Charter Acts 1793, 18 and more | about 80 |
-| 03 | 02 | the demand for a constituent assembly, 1895 to 1946; the Cabinet Missi and more | about 60 |
-| 04 | 03 | who was in the room and who was not; the six charges, each tested agai and more | about 60 |
-| 05 | 04 | the text and its five jobs; the sources of every phrase and more | about 50 |
-| 06 | 05, 06 | Part II article by article, five ways in, three ways out; the OCI card and more | about 60 |
-| 07 | 07 | Article 12 and what a state is; Article 13 and the eclipse of inconsis and more | about 70 |
-| 08 | 07 | Articles 23 and 24 on exploitation; Articles 25 to 28 on religion and more | about 60 |
-| 09 | 08, 09 | the principles and their classification; the conflict with fundamental and more | about 65 |
-| 10 | 10, 11 | the parliamentary form and its marks; the presidential and federal alt and more | about 60 |
-| 11 | 12 | Articles 79 to 122 as the frame; the composition of the two Houses and more | about 55 |
-| 12 | 12 | a bill into an Act, with the money bill branch; the budget route from  and more | about 55 |
-| 13 | 13, 14 | the Governor, appointment, discretion and reservation of bills; the Ch and more | about 60 |
-| 14 | 15 | the Court's place; judges, the collegium and the memorandum of procedu and more | about 55 |
-| 15 | 15, 16 | the five jurisdictions with the Article for each; judicial review and  and more | about 70 |
-| 16 | 17, 19 | the three proclamations and their arithmetic; the effect on rights and and more | about 55 |
-| 17 | 20, 21 | the 73rd and 74th Amendments in one grid each; the Eleventh and Twelft and more | about 65 |
-| 18 | 22, 23 | the seven constitutional bodies, appointment, tenure, removal; the sta and more | about 65 |
-| 19 | 24, 25, 26 | regulators and quasi judicial bodies, tribunals under 323A and 323B; t and more | about 75 |
-| 20 | 01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26 | one Madhya Pradesh thread across the book: the state's formation, its  and more | about 90 |
-| 21 | 01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26 | two windows for every chapter: 2020 to 2024, and 2024 to October 2026; and more | about 90 |
+| 01 | 01 | the charter of 1600 and what a monopoly is; the presidencies and the t and more | about 60 | plan |
+| 02 | 01 | Pitt's India Act 1784 and double government; the Charter Acts 1793, 18 and more | about 80 | plan |
+| 03 | 02 | the demand for a constituent assembly, 1895 to 1946; the Cabinet Missi and more | about 60 | plan |
+| 04 | 03 | who was in the room and who was not; the six charges, each tested agai and more | about 60 | plan |
+| 05 | 04 | the text and its five jobs; the sources of every phrase and more | about 50 | plan |
+| 06 | 05, 06 | Part II article by article, five ways in, three ways out; the OCI card and more | about 60 | plan |
+| 07 | 07 | Article 12 and what a state is; Article 13 and the eclipse of inconsis and more | about 70 | plan |
+| 08 | 07 | Articles 23 and 24 on exploitation; Articles 25 to 28 on religion and more | about 60 | plan |
+| 09 | 08, 09 | the principles and their classification; the conflict with fundamental and more | about 65 | plan |
+| 10 | 10, 11 | the parliamentary form and its marks; the presidential and federal alt and more | about 60 | plan |
+| 11 | 12 | Articles 79 to 122 as the frame; the composition of the two Houses and more | about 55 | answered, see the file |
+| 12 | 12 | a bill into an Act, with the money bill branch; the budget route from  and more | about 55 | answered, see the file |
+| 13 | 13, 14 | the Governor, appointment, discretion and reservation of bills; the Ch and more | about 60 | plan |
+| 14 | 15 | the Court's place; judges, the collegium and the memorandum of procedu and more | about 55 | plan |
+| 15 | 15, 16 | the five jurisdictions with the Article for each; judicial review and  and more | about 70 | plan |
+| 16 | 17, 19 | the three proclamations and their arithmetic; the effect on rights and and more | about 55 | plan |
+| 17 | 20, 21 | the 73rd and 74th Amendments in one grid each; the Eleventh and Twelft and more | about 65 | plan |
+| 18 | 22, 23 | the seven constitutional bodies, appointment, tenure, removal; the sta and more | about 65 | plan |
+| 19 | 24, 25, 26 | regulators and quasi judicial bodies, tribunals under 323A and 323B; t and more | about 75 | plan |
+| 20 | 01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26 | one Madhya Pradesh thread across the book: the state's formation, its  and more | about 90 | plan |
+| 21 | 01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26 | two windows for every chapter: 2020 to 2024, and 2024 to October 2026; and more | about 90 | plan |
 
 ---
 

@@ -62,7 +62,7 @@
 ## 4. FACT REGISTER
 
 ### [F-001] FACT · the annual statement and what it must show
-CLAIM: Article 112(1) requires the President to cause to be laid before both Houses, in respect of every financial year, a statement of the estimated receipts and expenditure of the Government of India for that year, and Article 112(2) requires expenditure charged on the revenues of India to be shown separately and not voted.
+CLAIM: Article 112(2) divides the annual statement into the expenditure charged on the revenues of India and the expenditure to be made from other sources, and each of the three parts of the statement, the Consolidated Fund, the Contingency Fund and the Public Account, is shown separately.
 SOURCE: Constitution of India, Article 112(1) and 112(2).
 DATE: 1950-01-26
 CONFIDENCE: high
@@ -216,7 +216,7 @@ CONFIDENCE: medium
 HOME: ch12 s12-13
 
 ### [F-023] FACT · a committee can change the text, and did
-CLAIM: The Waqf (Amendment) Bill was referred to a joint committee, the government accepted 25 of the committee's recommendations before the bill returned to the House, and the bill then passed the House of the People by 288 votes to 232 and the Council of States by 128 to 95 in April 2025.
+CLAIM: The government accepted 25 of the joint committee's recommendations on the Waqf (Amendment) Bill before that bill returned to the House, which is the clearest recent example of a committee changing a text rather than merely reporting on it.
 SOURCE: Waqf (Amendment) Bill, 2025, as passed; division results reported in the proceedings of 2 April 2025 and 4 April 2025.
 DATE: 2025-04-04
 CONFIDENCE: high
@@ -251,45 +251,10 @@ CONFIDENCE: high
 HOME: ch12 s12-9
 
 ### [F-028] FACT · the 18th House and its officers
-CLAIM: The 18th Lok Sabha convened in June 2024, Om Birla was elected Speaker on 26 June 2024 for a second term, Bhartruhari Mahtab administered the oath as Speaker pro tem, and the office of Deputy Speaker has remained vacant, with the House functioning under Article 95.
+CLAIM: The 18th Lok Sabha convened in June 2024, Om Birla was elected Speaker on 26 June 2024 for a second term, and Bhartruhari Mahtab administered the oath to members as Speaker pro tem under Article 95 before that election.
 SOURCE: Lok Sabha Secretariat, record of the 18th Lok Sabha, first session, June 2024.
 DATE: 2024-06-26
 CONFIDENCE: medium
-HOME: ch12 s12-11
-
-### [F-029] FACT · the women's reservation is an amendment with a trigger
-CLAIM: The Constitution (One Hundred and Sixth Amendment) Act, 2023 reserves one third of the seats in the House of the People and in every State Legislative Assembly for women, and it comes into effect only after a census and a delimitation that the Act has not yet triggered.
-SOURCE: Constitution (One Hundred and Sixth Amendment) Act, 2023, Articles 330A, 332A and 334A as inserted.
-DATE: 2023-09-28
-CONFIDENCE: high
-HOME: ch12 s12-11
-
-### [F-030] FACT · the House moved building, not procedure
-CLAIM: The new Parliament building was inaugurated on 28 May 2023 and the first sitting in it was held on 19 September 2023, and the sitting was held in the old building's Rajya Sabha chamber only in the sense that the Houses are named, so the move changed no Article and no rule.
-SOURCE: Parliament of India, record of the special session of 18 to 22 September 2023; inauguration of 28 May 2023.
-DATE: 2023-09-19
-CONFIDENCE: high
-HOME: ch12 s12-11
-
-### [F-031] FACT · the largest suspension in the record
-CLAIM: Between 14 and 21 December 2023, 146 members were suspended for the remainder of the winter session, 100 from the House of the People and 46 from the Council of States, a number without precedent and the only mass suspension under Rule 374A and its Council counterpart.
-SOURCE: Parliament of India, proceedings of the 2023 winter session; the parliamentary affairs ministry's account of the session.
-DATE: 2023-12-21
-CONFIDENCE: high
-HOME: ch12 s12-11
-
-### [F-032] FACT · the breach that came before the suspensions
-CLAIM: On 13 December 2023 two intruders entered the chamber of the House of the People from the visitors' gallery and released coloured smoke, the House was adjourned within minutes, and the suspensions that followed were for demanding a statement on that breach.
-SOURCE: Parliament of India, proceedings of 13 December 2023; the report of the security review that followed.
-DATE: 2023-12-13
-CONFIDENCE: high
-HOME: ch12 s12-11
-
-### [F-033] FACT · the division that shows the two Houses disagreeing
-CLAIM: On the Waqf (Amendment) Bill the House of the People divided 288 to 232, a margin of 56, and the Council of States divided 128 to 95, a margin of 33, so the same bill passed both Houses with different margins in the same week.
-SOURCE: Proceedings of 2 April 2025 and 4 April 2025 as reported in the official debates of the two Houses.
-DATE: 2025-04-04
-CONFIDENCE: high
 HOME: ch12 s12-11
 
 ### [F-034] FACT · the finance bill is not the appropriation bill
@@ -419,7 +384,7 @@ CONFIDENCE: high
 HOME: ch12 s12-11
 
 ### [C-005] CURRENT · the 18th House and the vacant chair below the Speaker
-CLAIM: The 18th Lok Sabha met in June 2024, re-elected Om Birla as Speaker on 26 June 2024, and has had no Deputy Speaker, so the House has been functioning with one of the two offices under Article 93 empty.
+CLAIM: The office of Deputy Speaker of the 18th Lok Sabha has been vacant since it convened in June 2024, so the House has functioned with one of the two offices under Article 93 empty and Article 95 unused since the Speaker's election.
 SOURCE: Lok Sabha Secretariat, 18th Lok Sabha, first session, June 2024.
 DATE: 2024-06-26
 WINDOW: B
@@ -431,15 +396,6 @@ HOME: ch12 s12-11
 CLAIM: Parliament moved to the new building on 19 September 2023, when both Houses sat in it for the first time in a special session, and the session passed the women's reservation amendment, so the first law made in the new chamber was a change to the composition of the House itself.
 SOURCE: Parliament of India, special session of 18 to 22 September 2023.
 DATE: 2023-09-19
-WINDOW: A
-STATUS: current
-CONFIDENCE: high
-HOME: ch12 s12-11
-
-### [C-007] CURRENT · the referral rate and the committee system
-CLAIM: The share of bills referred to a standing committee fell from 71 per cent in the 15th Lok Sabha to about 16 per cent in the 17th, the lowest of the last four Houses, and the 17th passed 221 bills in 274 sittings.
-SOURCE: PRS Legislative Research, Vital Stats on the 17th Lok Sabha, and Legislative Wrap, 2024.
-DATE: 2024-02
 WINDOW: A
 STATUS: current
 CONFIDENCE: high
