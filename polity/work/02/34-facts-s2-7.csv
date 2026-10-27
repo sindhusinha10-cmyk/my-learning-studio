@@ -1,5 +1,27 @@
 id,fact,baseline_text,new_home,kind
-T01,B N Rau produced the first working draft in October 1947,"Ambedkar had been the principal author of the draft that the Committee was reworking","corrected in place, s2-7, chairman paragraph, Rau's draft stated",correction
-T02,Ambedkar chaired the Committee that reworked Rau's draft,"principal author sentence",s2-7 chairman paragraph,correction
+T01,B N Rau produced the first working draft in October 1947,Ambedkar had been the principal author of the draft that the Committee was reworking,"corrected in place, s2-7, chairman paragraph, Rau's draft stated",correction
+T02,Ambedkar chaired the Committee that reworked Rau's draft,principal author sentence,s2-7 chairman paragraph,correction
 T03,Ambedkar had no party following in the Assembly,s2-7,s2-7 chairman paragraph retained,retained
 T04,Father of the Constitution attaches to Ambedkar and not Nehru or Patel,s2-7,s2-7 chairman paragraph retained,retained
+CH02-075,Eight major committees carried the substantive work before plenary voting,"Eight of them carry the word major, four men chaired them",s2-7 opening paragraph and the matrix table,restated
+CH02-076,Union Powers Committee chaired by Nehru,Nehru took the frame,s2-7 matrix row 1 and the frame paragraph,retained
+CH02-077,Union Constitution Committee chaired by Nehru,Nehru took the frame,s2-7 matrix row 2 and the frame paragraph,retained
+CH02-078,States Committee negotiated with the princely states under Nehru,States Committee chair Nehru,s2-7 matrix row 3,raised from Thin
+CH02-079,Provincial Constitution Committee chaired by Patel,Provincial Constitution chair Patel,s2-7 matrix row 4,retained
+CH02-080,"Advisory Committee on Fundamental Rights, Minorities and Tribal Areas chaired by Patel",Patel took the two committees that decided what the individual may claim,s2-7 matrix row 5 and the frame paragraph,retained
+CH02-081,Steering Committee chaired by Rajendra Prasad controlled the order of business,Prasad took the Steering Committee,s2-7 matrix row 6 and the frame paragraph,retained
+CH02-082,Rules of Procedure Committee chaired by Rajendra Prasad,Rules of Procedure chair Prasad,s2-7 matrix row 7 and the frame paragraph,retained
+CH02-083,Drafting Committee chaired by Ambedkar,Ambedkar took the Drafting Committee,s2-7 tiles figure chairman tile and the drafting paragraph,retained
+CH02-084,Eight committees under only four chairmen,four men chaired them,s2-7 opening paragraph and the matrix table,retained
+CH02-085,"Minor committees named individually: Finance and Staff, Credentials, House, Flag ad hoc",absent from the baseline station,s2-7 minor committee table with chairs,raised from Absent
+CH02-086,Circulating count of twenty two committees handled with source caution,absent from the baseline station,s2-7 paragraph giving the 22 committees caution,raised from Thin
+CH02-087,Drafting Committee appointed on 29 August 1947,appointed on 29 August 1947,s2-7 drafting paragraph and the tiles subtitle,retained
+CH02-088,Drafting Committee strength fixed at seven members including the chairman,seven members under Ambedkar,s2-7 tiles figure and the trap paragraph,retained
+CH02-089,Original member N. Gopalaswami Ayyangar named in the seven,seven members under Ambedkar,s2-7 tiles figure,retained
+CH02-090,Original member Alladi Krishnaswamy Ayyar named in the seven,seven members under Ambedkar,s2-7 tiles figure,retained
+CH02-091,Original member K. M. Munshi named in the seven,seven members under Ambedkar,s2-7 tiles figure,retained
+CH02-092,Original member Syed Mohammad Saadulla named in the seven,seven members under Ambedkar,s2-7 tiles figure and the appointment resolution paragraph,raised from Thin
+CH02-093,"Replacement one with reason: Mitter resigned on health grounds, Madhava Rau took the seat",Mitter resigned,s2-7 tiles figure arrow one and the replacement paragraph,retained
+CH02-094,"Replacement two with reason: Khaitan died in 1948, Krishnamachari took the seat",Khaitan died in 1948,s2-7 tiles figure arrow two and the replacement paragraph,retained
+CH02-095,Drafting Committee sat for 141 days in preparing the draft,141 days absent from the baseline station,s2-7 drafting paragraph,raised from Thin
+CH02-096,"Drafting Committee role bounded: it settled wording, policy belonged to committees and the House",no power to decide a question of policy,s2-7 drafting paragraph and the tiles figure shows panel,raised from Thin
