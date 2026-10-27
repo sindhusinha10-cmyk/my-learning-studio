@@ -1,21 +1,20 @@
-# Part 15 · chapters 15, 16
+# Part 15 · chapters 16
 
 **Part.** 15 of 21  
-**Chapters.** 15, 16  
+**Chapters.** 16  
 **Expected blocks.** about 70
 
-**Files on the implementor branch.** `16-supreme-court.html`, `17-high-courts.html`
+**Files on the implementor branch.** `17-high-courts.html`
 
-**Stations this part feeds.** `s15-6`, `s15-7`, `s16-0 to s16-14`
+**Stations this part feeds.** `s16-0 to s16-14, and the two stations the blueprint adds, s16-15 and s16-16`
 
 ## 1. What the chapter must end up teaching
 
-- the five jurisdictions with the Article for each
-- judicial review and its hooks
-- public interest litigation
-- the doctrines of interpretation
-- the High Courts, Article 226 and 227
+- the High Courts, Article 214 to 231, and the twenty five courts
+- appointment, Article 217, the collegium of the Chief Justice and two judges, transfer under Article 222
+- Articles 226, 227 and 228, and the five writs
 - the subordinate judiciary, Articles 233 to 237
+- Lok Adalats, Gram Nyayalayas and the tribunals
 
 ## 2. The gaps to close, in the order to work them
 
@@ -39,8 +38,8 @@ One answer file, `part-15.md`, in the format fixed by the master contract: thirt
 Every block carries `HOME: ch<display> s<station>`, because the implementor files each fact into a station and must not have to guess.
 
 ```
-python3 tools/ingest_research.py polity/research/PACK-01/parts/part-15.md --chapter 15 --dry-run
-python3 tools/ingest_research.py polity/research/PACK-01/parts/part-15.md --chapter 15 --strict
+python3 tools/ingest_research.py polity/research/PACK-01/parts/part-15.md --chapter 16 --dry-run
+python3 tools/ingest_research.py polity/research/PACK-01/parts/part-15.md --chapter 16 --strict
 ```
 
 ## 5. Do not
