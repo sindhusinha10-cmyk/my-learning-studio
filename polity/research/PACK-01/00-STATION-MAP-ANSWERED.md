@@ -102,3 +102,30 @@ Two mechanical checks, both already in the repository, both run after every stat
 - **No figure ids.** The diagrams are specified in words, in section 11 of each part, with the station they belong to and the numbers they must carry. Give them figkit ids yourself and add them to the figure register.
 - **No word ceiling.** The chapter's rule is no repetition and no exaggeration; where a claim in the research repeats a sentence already on the page, the research block wins and the older sentence goes.
 - **Four blocks are marked medium confidence, and three are marked to verify.** They are named in `polity/audit/AUDIT-11-research-02-chapter-12.md`. Print them as facts only if you can close them; otherwise print them as reported and say so in the sentence.
+
+## Chapter 17, Emergency, `polity/book/src/18-emergency.html`
+
+Research: `parts/part-16.md`, 41 of its 81 blocks. Served page today: 14 stations, 4,308 words, and every station id already matches the research, so nothing has to be renumbered. This is the first chapter where the mapping is the identity.
+
+| Order | Served id | Research HOME | Station | Blocks |
+|---:|---|---|---|---:|
+| 17.0 | `s17-0` | `s17-0` | A chapter written for the worst case, and the fear it produces | 2 |
+| 17.1 | `s17-1` | none | Three proclamations, and only one of them called an emergency | 0 |
+| 17.2 | `s17-2` | `s17-2` | The grounds, the Cabinet, and the word that was removed | 6 |
+| 17.3 | `s17-3` | `s17-3` | One month, six months at a time, and a way out | 4 |
+| 17.4 | `s17-4` | `s17-4` | What changes, and what does not | 4 |
+| 17.5 | `s17-5` | `s17-5` | The right and the remedy: Articles 358 and 359 | 2 |
+| 17.6 | `s17-6` | `s17-6` | Article 356, Article 365, and the three year ceiling | 7 |
+| 17.7 | `s17-7` | `s17-7` | Bommai, and the propositions that now bind the Centre | 5 |
+| 17.8 | `s17-8` | `s17-8` | The financial emergency that has never been declared | 2 |
+| 17.9 | `s17-9` | `s17-9` | Three emergencies, one amendment, and the count | 6 |
+| 17.10 | `s17-10` | `s17-10` | Nineteen months, and the repair | 5 |
+| 17.11 | `s17-11` | `s17-11` | Madhya Pradesh, December 1992 | 4 |
+| 17.12 | `s17-12` | `s17-12` | Current affairs: two windows | 3 |
+| 17.13 | `s17-13` | none | The card, and what this chapter admits | 0 |
+
+Two warnings for whoever builds this page. The station at `s17-6` must not print a single figure for the number of Article 356 proclamations, because the public record gives 132, 134 and 135; block F-018 explains why and the station should print the range with the reason. The heading at `s17-6` also says "three year ceiling", which was the pre-1978 rule; the ceiling is one year under the Forty-fourth Amendment unless a national emergency is in force and the Election Commission certifies that elections cannot be held.
+
+## Chapter 19, Inter-State Relations, `polity/20-inter-state-relations.html`
+
+Research: `parts/part-16.md`, the other 40 blocks. This page has no station ids at all, because it is an older notes page and not a book source yet. The research proposes `s19-0` to `s19-4`; the implementor may renumber them, provided the water blocks stay in one station and the three Madhya Pradesh and current blocks stay together.

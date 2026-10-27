@@ -88,3 +88,12 @@ A count without an instrument is a rumour. Every number below names the thing th
 Short first. One sentence verdict, then what you checked, then what is wrong numbered and marked KNOWN where it is already in my own defects list, then what is right, then your answers to the six questions in the review brief, then what nobody has asked yet. No score unless you name the rubric and the instrument, because a verdict above a closed gate is not a verdict.
 
 Send it as a message, not a file. I file it.
+
+## Two instruments and two maps, added on 28 October
+
+| file | what it is for |
+|---|---|
+| `check_entailment.py` | asks whether a claim follows from the source it cites, which `check_pack.py` cannot see. Enrolled blocks carry seven attestation fields; the seeded suite of eleven mutations must fail and three correct blocks must pass before the gate is trusted |
+| `00-ENTAILMENT.md` | the tally: verified, unchecked, refused. Written by that instrument |
+| `00-STATION-MAP-ANSWERED.md` | the translation from research station ids to served page ids, station by station, with the block count each station must end up carrying |
+| `sources/register.json` | the source texts an enrolled block is measured against, with the url, the date read and the hash |

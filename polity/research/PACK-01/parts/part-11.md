@@ -367,6 +367,12 @@ CLAIM: A bill making provision for Article 110(1)(a) to (f) matters, but not qua
 SOURCE: Constitution of India, Article 117(1) and 117(3); Ministry of Law and Justice, Legislative Department, handbook on financial business, on the recommendation being obtained for each House separately.
 DATE: 1950-01-26
 CONFIDENCE: high
+SOURCE_ID: coi-117-3
+LOCATOR: Article 117(3)
+ENTAILS: paraphrase
+SOURCE_HASH: 9a27befa428c
+VERIFIED_BY: auditor
+VERIFIED_ON: 2026-10-28
 HOME: ch12 s12-7
 
 ### [F-044] FACT · the devices a member can use, and what each can do

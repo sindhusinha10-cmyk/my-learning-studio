@@ -91,6 +91,19 @@ def check(path):
             'problems': problems, 'answered': answered}
 
 
+def entailment_tally():
+    """Read the entailment report if it exists, and say so plainly when it does not."""
+    path = os.path.join(PACK, '00-ENTAILMENT.md')
+    if not os.path.exists(path):
+        return ['- no entailment report, so every block is unchecked in that sense']
+    rows = []
+    for line in open(path, encoding='utf-8'):
+        m = re.match(r'\| (entailment verified|unchecked, no seven field attestation|failed) \| (\d+) \|', line)
+        if m:
+            rows.append('- %s: **%s**' % (m.group(1), m.group(2)))
+    return rows or ['- entailment report present but unreadable'] if rows is not None else []
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--check', action='store_true')
@@ -147,9 +160,14 @@ def main():
                 for r in rows if r['missing']]
         out += ['- `%s` carries %d dashes' % (r['file'], r['dashes']) for r in rows if r['dashes']]
     else:
-        out += ['', 'No defect found by this instrument: every file carries its thirteen sections, '
-                    'every block carries the fields its type requires, no file carries an em dash '
-                    'or an en dash, and no block id repeats inside a file.', '']
+        out += ['', '**No schema defect found by this instrument.** Every file carries its thirteen '
+                    'sections, every block carries the fields its type requires, no file carries an em '
+                    'dash or an en dash, and no block id repeats inside a file.', '',
+                    'Schema clean is not the same as true. This instrument cannot see whether a claim '
+                    'follows from the source it cites. That is `check_entailment.py`, and its tally is:',
+                    '']
+        tally = entailment_tally()
+        out += tally
 
     body = '\n'.join(out) + '\n'
     print(body)
