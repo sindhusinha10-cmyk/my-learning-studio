@@ -1,7 +1,10 @@
 id,fact,baseline_text,new_home,kind
-T01,Sachchidananda Sinha presided as temporary chairman on the French practice,"presided as temporary chairman, on the practice of the House of Commons that the senior member takes the chair","corrected in place, s2-4 paragraph 2, French practice with its meaning given",correction
-T02,The oldest member takes the chair until a President is elected,"senior member takes the chair until a Speaker is chosen","s2-4 paragraph 2, bracket-free clause in the same sentence",correction
-T03,Rajendra Prasad elected permanent President two days later,s2-4 paragraph 2,s2-4 paragraph 2 retained,retained
-T04,H C Mookherjee and V T Krishnamachari elected Vice Presidents,s2-4 paragraph 2,s2-4 paragraph 2 retained,retained
-T05,207 members present on 9 December 1946 and nine of them women,s2-4 paragraph 1,s2-4 paragraph 1 retained,retained
-T06,211 is a later membership count and not the first day attendance,s2-4 paragraph 1,s2-4 paragraph 1 retained,retained
+CH02-107,H. C. Mookherjee and V. T. Krishnamachari elected as the two Vice Presidents,"with Mookherjee and Krishnamachari as Vice Presidents",s2-4 officers tiles and the replacement paragraph with both dates,raised from Thin
+CH02-109,Sachchidananda Sinha as oldest member took the chair on the French practice,Sinha temporary chairman,s2-4 second paragraph and the tiles figure,retained
+F20,Nine women present on the first day,nine of them women,s2-4 opening paragraph and the 9 stat tile,retained
+F21,207 present and not 211,207 members present,s2-4 opening paragraph and the 207 stat tile,retained
+F22,Rajendra Prasad elected permanent President on 11 December 1946,two days later,s2-4 officers figure and the Prasad paragraph,dated
+F23,B. N. Rau was Constitutional Adviser from the start,B N Rau was Constitutional Adviser,s2-4 Rau paragraph and the tiles figure,retained
+F24,H. V. R. Iyengar Secretary to the Assembly,absent from this station,s2-4 tiles figure,added
+F25,The Assembly became a different body in 1947 and 1949 and 1950,it became a different body three times,s2-4 seating paragraph,retained
+NOTE,Frank Anthony as temporary deputy chairman at the first sitting,absent,NOT PLACED: the corpus in this repository carries no record of the nomination and the claim is held for source verification,to verify
