@@ -73,7 +73,8 @@ A blueprint says what a chapter must carry. The research supplies the facts. The
 |---:|---|---|
 | 12, Parliament | 11 and 12 in `polity/research/PACK-01/parts/` | answered, 120 blocks, ready for the implementor |
 | 15, Supreme Court | 14 in `polity/research/PACK-01/parts/` | answered, 73 blocks, and it carries three correction blocks naming stations on the served page that print a stale strength |
-| the other 26 chapters | the 19 remaining parts | plan only; a part is answered when its file carries the line `**Researched by.**` |
+| 16, High Courts | 15 in `polity/research/PACK-01/parts/` | answered, 86 blocks, written by an external AI from the prompt and then audited: 4 blocks corrected, 4 dropped, 13 added |
+| the other 25 chapters | the 19 remaining parts | plan only; a part is answered when its file carries the line `**Researched by.**` |
 
 `polity/research/PACK-01/00-MANIFEST.md` lists every part with its block count and its state, so a chapter's readiness is read from one table rather than from a conversation.
 

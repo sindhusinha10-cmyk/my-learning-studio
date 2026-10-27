@@ -19,7 +19,7 @@ The division of labour changed on 28 October 2026. The other AIs in this project
 
 **The consequence for the part briefs.** A part brief is no longer an order to a researcher. It is a plan of record. When the auditor answers a part, the file `parts/part-NN.md` is replaced by the answer in the same ingest format, and the plan survives inside the answer as its TOPIC TREE and its GAPS AND SOURCES. A brief that has not yet been answered keeps the plan shape.
 
-**Parts answered so far:** 11 and 12, both chapter 12, 120 blocks between them (65 and 55), both carrying the thirteen sections with no missing field and no dash, checked by `tools/ingest_research.py` on the served branch and again by `polity/research/check_pack.py` on this one. `00-MANIFEST.md` prints that check file by file.
+**Parts answered so far:** 11 and 12 (chapter 12, 120 blocks), 14 (chapter 15, 73 blocks) and 15 (chapter 16, 86 blocks). Part 15 is the first part written by an external AI from `EXTERNAL-PROMPT-part-15-chapter-16.md` and then audited here: 4 blocks corrected, 4 dropped as unverifiable, 13 added to fill three stations the external answer left with no block at all. Every answered part carries the thirteen sections with no missing field and no dash, checked by `tools/ingest_research.py` on the served branch and again by `polity/research/check_pack.py` on this one. `00-MANIFEST.md` prints that check file by file.
 
 ---
 
@@ -116,7 +116,7 @@ Rules the ingester enforces or warns on, so write to them and not against them:
 | 12 | 12 | a bill into an Act, with the money bill branch; the budget route from  and more | about 55 | answered, see the file |
 | 13 | 13, 14 | the Governor, appointment, discretion and reservation of bills; the Ch and more | about 60 | plan |
 | 14 | 15 | the Court's place; judges, the collegium and the memorandum of procedu and more | about 55 | answered, see the file |
-| 15 | 16 | the High Courts, Article 214 to 231, and the twenty five courts; appoi and more | about 70 | plan |
+| 15 | 16 | the High Courts, Article 214 to 231, and the twenty five courts; appoi and more | about 70 | answered, see the file |
 | 16 | 17, 19 | the three proclamations and their arithmetic; the effect on rights and and more | about 55 | plan |
 | 17 | 20, 21 | the 73rd and 74th Amendments in one grid each; the Eleventh and Twelft and more | about 65 | plan |
 | 18 | 22, 23 | the seven constitutional bodies, appointment, tenure, removal; the sta and more | about 65 | plan |
