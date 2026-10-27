@@ -39,10 +39,10 @@ LIVE_ROOT=/tmp/impl LIVE_REF='arena/fee670f7-mp at 9ec1943' \
 | [24](24-regulatory-and-quasi-judicial.md) | Regulatory and Quasi-Judicial Bodies | 6 | 1407 | 3 | 5 of 6 | Matrix, Ledger, Fork, Tile | 2 |
 | [25](25-elections.md) | Elections and the RPA | 6 | 1416 | 3 | 6 of 7 | Tile, Matrix, Flow, Scene, Ladder | 1 |
 | [26](26-administration-and-governance.md) | Administration and Governance | 5 | 1288 | 3 | 5 of 6 | Flow, Scene | 2 |
-| [27](27-prelims-question-bank.md) | Prelims Question Bank: UPSC and MPPSC | 0 | 0 | 0 | 0 of 6 | Tile, Flow, Sheet, Chart | 5 |
+| [27](27-prelims-question-bank.md) | Prelims Question Bank: UPSC, MPPSC and the State Commissions | 0 | 0 | 0 | 0 of 6 | Tile, Flow, Sheet, Chart | 5 |
 | [28](28-mains-answer-lab.md) | Mains Answer Lab: UPSC and MPPSC, All Mains Questions | 0 | 0 | 0 | 0 of 7 | Matrix, Flow, Scene, Chart | 5 |
 
-**Two chapters are blocked on the source rather than on the work.** Chapters 27 and 28 are built from official UPSC and MPPSC papers with keys, which are not on the shelf and were not on the acquisition list. Until they arrive, no prompt for those two chapters can be honest. Both are now five lettered files each, because their own sizes are two to three times the largest page in the book.
+**Two chapters come last by instruction, not by blockage.** Chapters 27 and 28 are the question paper chapters, and the publisher's order of work puts them after every content chapter: a question bank built before the chapters it tests would index pages that do not exist yet. Chapter 27 is the prelims bank, a separate chapter holding the polity questions of UPSC, MPPSC and the other State Public Service Commissions, each with its official key and a written solution. Chapter 28 is the mains lab, where every model answer is presented as a handwritten page with a hand-drawn diagram in the margin, because that is the object a candidate actually has to produce. Both are five lettered files each, because their own sizes are two to three times the largest page in the book. The official papers are still wanted, as `00-DATA-NEEDED.md` item 2 says, but an unopened paper delays the two chapters rather than blocking the twenty six.
 
 **Every content chapter carries the same acceptance.** Absent 0; Thin at 10 percent of probes or less, rounded down; Worked equal to the remainder; zero em and en dashes; `station_delta.py` clean after every station; the only permitted claim is ready for audit.
 

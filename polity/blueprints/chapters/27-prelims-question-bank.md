@@ -1,4 +1,4 @@
-# Chapter 27 · Prelims Question Bank: UPSC and MPPSC
+# Chapter 27 · Prelims Question Bank: UPSC, MPPSC and the State Commissions
 
 **Display number.** 27  
 **Files.** `28a-prelims-how-and-method.html`, `28b-prelims-upsc.html`, `28c-prelims-mppsc.html`, `28d-prelims-mocks.html`, `28e-prelims-ledger.html`  
@@ -12,7 +12,9 @@ Every previous-year prelims polity question, officially sourced, keyed, explaine
 
 ## 2. What exists today
 
-Not built. No file exists. The chapter is blocked until the official papers are on the shelf, which is not in any acquisition list yet.
+Not built, and not blocked. The publisher's order of work puts this chapter last, after all twenty six content chapters, because a bank of questions about pages that do not exist yet can only be a compilation. This is a separate chapter and not an appendix to any content chapter, and it carries three things no content chapter carries: the official key for every item, a written solution for every item, and the honest mark where an official key is disputed or absent.
+
+**The three tracks, fixed.** Track one, UPSC Civil Services Preliminary, General Studies Paper I, polity items. Track two, MPPSC State Service Preliminary, Paper I, polity items, in the language of the official paper. Track three, the other State Public Service Commissions, one ledger with a column per commission, so a candidate sitting a second state examination finds the polity items he will actually meet and the book never pretends that one state's paper is another's. Every item is a row with an id, a year, a paper, a commission, the question text, the four options, the official key, the solution, the trap and the home chapter.
 
 ## 3. Stations measured, and what happens to each
 
@@ -38,6 +40,9 @@ Everything, including the source. The shelf carries one previous-year book, and 
 | `28a-1` | new | Method | Flow | elimination, negative marking arithmetic for both services from the current notifications, and the time budget per item |
 | `28b-0` | new | UPSC track, by content chapter | Ledger | one station per content chapter 01 to 26, items in year order, each with key, explanation, trap note and link |
 | `28c-0` | new | MPPSC track, by content chapter | Ledger | the same grid, Hindi only where the official paper is Hindi or differs |
+| `28c-1` | new | The other State Public Service Commissions | Ledger | one column per commission, the polity items it has actually asked, each with its official key, and a note where the commission has not published a key |
+| `28b-1` | new | The solution, and how it is written | Flow | the four line solution that every item carries: the answer in one line, the reason in two, the trap in one, and the chapter that teaches it |
+| `28e-1` | new | The disputed keys, named | Sheet | every item where the official key is contested, with the commission's answer, the objection and what the book prints |
 | `28d-0` | new | Two timed mocks | Tile | one per service, built from the ledger, with the answer key withheld to the last station |
 | `28e-0` | new | The ledger | Ledger | papers covered, years listed, items total, items per chapter, and every item without an official source counted as a defect |
 
@@ -61,7 +66,8 @@ The question ledger is the register: `polity/work/exam/question-ledger.csv`, one
 
 - **Gold checkpoint.** 28a-1 method and the first twenty items of 28b.
 - **Phase.** 5, last of the content work, before Chapter 28.
-- **Blocked.** Official UPSC and MPPSC papers with keys, and the year spans the editor sets.
+- **Sequenced last.** By the publisher's instruction this chapter is built after all twenty six content chapters. What it waits on is not permission but pages: an item cannot link to a chapter that has not been rebuilt.
+- **Still wanted from the shelf.** Official UPSC and MPPSC papers with keys for every year the editor sets, and the papers of the other State Public Service Commissions that the state track will carry. Item 2 of `00-DATA-NEEDED.md`.
 
 ## 12. Topic coverage plan, and what the page actually carries
 

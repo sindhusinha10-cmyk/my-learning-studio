@@ -585,9 +585,9 @@ dict(files=["27-administration-governance.html"],
 # 27
 dict(files=["28a-prelims-how-and-method.html", "28b-prelims-upsc.html", "28c-prelims-mppsc.html",
              "28d-prelims-mocks.html", "28e-prelims-ledger.html"],
-     title="Prelims Question Bank: UPSC and MPPSC", slug="prelims-question-bank",
+     title="Prelims Question Bank: UPSC, MPPSC and the State Commissions", slug="prelims-question-bank",
      promise="Every previous-year prelims polity question, officially sourced, keyed, explained and linked to the page that teaches it.",
-     state="Not built. No file exists. The chapter is blocked until the official papers are on the shelf, which is not in any acquisition list yet.",
+     state="Not built, and not blocked. The publisher's order of work puts this chapter last, after all twenty six content chapters, because a bank of questions about pages that do not exist yet can only be a compilation. This is a separate chapter and not an appendix to any content chapter, and it carries three things no content chapter carries: the official key for every item, a written solution for every item, and the honest mark where an official key is disputed or absent. The three tracks are fixed: UPSC Civil Services Preliminary General Studies Paper I; MPPSC State Service Preliminary Paper I, in the language of the official paper; and the other State Public Service Commissions, one ledger with a column per commission, so the book never pretends that one state's paper is another's.",
      missing="Everything, including the source. The shelf carries one previous-year book, and it is a finding list that may not be cited.",
      adds=[("28a-0", "How to use this bank", "Tile",
             "the ids, the tracks, the timers and the honesty rule about official keys"),
@@ -597,6 +597,12 @@ dict(files=["28a-prelims-how-and-method.html", "28b-prelims-upsc.html", "28c-pre
             "one station per content chapter 01 to 26, items in year order, each with key, explanation, trap note and link"),
            ("28c-0", "MPPSC track, by content chapter", "Ledger",
             "the same grid, Hindi only where the official paper is Hindi or differs"),
+           ("28c-1", "The other State Public Service Commissions", "Ledger",
+            "one column per commission, the polity items it has actually asked, each with its official key, and a note where the commission has not published a key"),
+           ("28b-1", "The solution, and how it is written", "Flow",
+            "the four line solution every item carries: the answer in one line, the reason in two, the trap in one, and the chapter that teaches it"),
+           ("28e-1", "The disputed keys, named", "Sheet",
+            "every item where the official key is contested, with the commission's answer, the objection and what the book prints"),
            ("28d-0", "Two timed mocks", "Tile",
             "one per service, built from the ledger, with the answer key withheld to the last station"),
            ("28e-0", "The ledger", "Ledger",
@@ -607,7 +613,7 @@ dict(files=["28a-prelims-how-and-method.html", "28b-prelims-upsc.html", "28c-pre
      register="The question ledger is the register: `polity/work/exam/question-ledger.csv`, one row per item, ids P-U-YYYY-NNN and P-M-YYYY-NNN.",
      gold="28a-1 method and the first twenty items of 28b.",
      phase="5, last of the content work, before Chapter 28.",
-     blocked="Official UPSC and MPPSC papers with keys, and the year spans the editor sets."),
+     blocked="By the publisher\'s instruction this chapter is built after all twenty six content chapters. What it waits on is not permission but pages: an item cannot link to a chapter that has not been rebuilt. Still wanted from the shelf: official UPSC and MPPSC papers with keys for every year the editor sets, and the papers of the other State Public Service Commissions that the state track will carry. Item 2 of `00-DATA-NEEDED.md`."),
 # 28
 dict(files=["29a-mains-method.html", "29b-mains-upsc-bank.html", "29c-mains-models.html",
              "29d-mains-mppsc.html", "29e-mains-ledger.html"],
@@ -625,17 +631,21 @@ dict(files=["29a-mains-method.html", "29b-mains-upsc-bank.html", "29c-mains-mode
             "every GS-II polity question, verbatim, with a three to five demand decode and a skeleton"),
            ("29c-0", "The models", "Ledger",
             "50 to 70 full answers at 150 and 250 words, each with one BY HAND diagram inside its budget"),
+           ("29c-1", "The model page itself", "Sheet",
+            "one model answer rendered as the object a candidate produces: a ruled sheet, a margin, a handwriting face, two crossed out words that show the mind changing, and one diagram drawn in pen in the body of the answer, not beside it"),
+           ("29a-3", "How to read a model page", "Tile",
+            "the seven marks a reader should look for on a handwritten page: the directive word underlined, the opening in the first line, the diagram placed where the argument turns, the examples boxed, the counter view named, the conclusion that answers the question asked and not another"),
            ("29d-0", "The MPPSC bank and Hindi models", "Ledger",
             "the state's questions on the same grid, with Hindi models for at least half the priority set"),
            ("29e-0", "The ledger and the last 90 days", "Ledger",
             "which themes repeat, counted from the ledger, and the revision protocol")],
-     mp="29d is the MP home: state polity, local governance and tribal administration questions.",
+     mp="29d is the MP home: state polity, local governance and tribal administration questions. The handwritten page rule for every model is fixed in [`28-handwritten-rule.md`](28-handwritten-rule.md) and is not optional.",
      ca="No window; the lab is dated by the years it covers.",
      exam="This chapter closes the book, by the editor's decision.",
      register="The same question ledger, ids M-U-YYYY-NNN and M-M-YYYY-NNN.",
      gold="29a-2 budgets and the first ten skeletons.",
      phase="5, published last.",
-     blocked="Official UPSC and MPPSC Mains papers with keys.",
+     blocked="By the publisher\'s instruction this chapter is the last thing built in the book. Still wanted from the shelf: official UPSC and MPPSC Mains papers with keys. Item 2 of `00-DATA-NEEDED.md`. The handwritten page rule is fixed in `polity/blueprints/chapters/28-handwritten-rule.md` and is not optional.",
      migrate=("04-mains-answer.html", [
         ("question", "29a-0", "reading the question, kept"),
         ("decode", "29a-0", "merged into the directive words Matrix"),
@@ -1242,11 +1252,17 @@ def main():
                         ", ".join(st["missing_carriers"]) if st["missing_carriers"] else "none",
                         d["phase"].split(".")[0].split(",")[0]))
     index.append("")
-    index.append("**Two chapters are blocked on the source rather than on the work.** Chapters 27 and 28 are "
-                 "built from official UPSC and MPPSC papers with keys, which are not on the shelf and were not "
-                 "on the acquisition list. Until they arrive, no prompt for those two chapters can be honest. "
-                 "Both are now five lettered files each, because their own sizes are two to three times the "
-                 "largest page in the book.")
+    index.append("**Two chapters come last by instruction, not by blockage.** Chapters 27 and 28 are "
+                 "the question paper chapters, and the publisher's order of work puts them after every "
+                 "content chapter: a question bank built before the chapters it tests would index pages "
+                 "that do not exist yet. Chapter 27 is the prelims bank, a separate chapter holding the "
+                 "polity questions of UPSC, MPPSC and the other State Public Service Commissions, each "
+                 "with its official key and a written solution. Chapter 28 is the mains lab, where every "
+                 "model answer is presented as a handwritten page with a hand-drawn diagram in the margin, "
+                 "because that is the object a candidate actually has to produce. Both are five lettered "
+                 "files each, because their own sizes are two to three times the largest page in the book. "
+                 "The official papers are still wanted, as `00-DATA-NEEDED.md` item 2 says, but an unopened "
+                 "paper delays the two chapters rather than blocking the twenty six.")
     index.append("")
     index.append("**Every content chapter carries the same acceptance.** Absent 0; Thin at 10 percent of probes "
                  "or less, rounded down; Worked equal to the remainder; zero em and en dashes; "

@@ -59,12 +59,14 @@ The bank, the models and the Hindi models do not exist. The method needs a marks
 | `29a-2` | new | Word and time budgets | Matrix | marks to words to minutes for UPSC 10 and 15, and the MPPSC patterns |
 | `29b-0` | new | The UPSC bank, by chapter cluster | Ledger | every GS-II polity question, verbatim, with a three to five demand decode and a skeleton |
 | `29c-0` | new | The models | Ledger | 50 to 70 full answers at 150 and 250 words, each with one BY HAND diagram inside its budget |
+| `29c-1` | new | The model page itself | Sheet | one model answer rendered as the object a candidate produces: a ruled sheet, a margin, a handwriting face, two crossed out words that show the mind changing, and one diagram drawn in pen in the body of the answer, not beside it |
+| `29a-3` | new | How to read a model page | Tile | the seven marks a reader should look for on a handwritten page: the directive word underlined, the opening in the first line, the diagram placed where the argument turns, the examples boxed, the counter view named, the conclusion that answers the question asked and not another |
 | `29d-0` | new | The MPPSC bank and Hindi models | Ledger | the state's questions on the same grid, with Hindi models for at least half the priority set |
 | `29e-0` | new | The ledger and the last 90 days | Ledger | which themes repeat, counted from the ledger, and the revision protocol |
 
 ## 6. Madhya Pradesh
 
-29d is the MP home: state polity, local governance and tribal administration questions.
+29d is the MP home: state polity, local governance and tribal administration questions. The handwritten page rule for every model is fixed in [`28-handwritten-rule.md`](28-handwritten-rule.md) and is not optional.
 
 ## 7. Current affairs, two windows
 
@@ -82,7 +84,8 @@ The same question ledger, ids M-U-YYYY-NNN and M-M-YYYY-NNN.
 
 - **Gold checkpoint.** 29a-2 budgets and the first ten skeletons.
 - **Phase.** 5, published last.
-- **Blocked.** Official UPSC and MPPSC Mains papers with keys.
+- **Sequenced last.** By the publisher's instruction this chapter is the last thing built in the book.
+- **Still wanted from the shelf.** Official UPSC and MPPSC Mains papers with keys. Item 2 of `00-DATA-NEEDED.md`.
 
 ## 12. Topic coverage plan, and what the page actually carries
 
