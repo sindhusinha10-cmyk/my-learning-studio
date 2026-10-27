@@ -53,7 +53,7 @@ Start with `.../PACK-01/00-START-HERE.md` and `.../PACK-01/00-MANIFEST.md`. The 
 
 ### A. The chapter 12 research, which is the new work
 
-It is 120 blocks over two files. Six tests, and the first two are the ones that matter.
+It is 119 blocks over two files. Six tests, and the first two are the ones that matter.
 
 **A1. Sample twenty blocks and check each against the source it names.** The block says `SOURCE: Constitution of India, Article 113(2)`. Read Article 113(2) and see whether the claim is what the Article says. Do the same for a judgment, a rule of the House, a committee page and a press report. A single block whose claim is larger than its source is a finding.
 

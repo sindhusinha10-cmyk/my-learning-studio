@@ -38,7 +38,7 @@
    1.4 The integrated judiciary, Articles 214, 226, 227
 2. Strength and structure
    2.1 Article 124(1) and the Act of 1956
-   2.2 The eight increases, 1950 to 2026
+   2.2 Eight strengths and seven increases, 1950 to 2026
    2.3 The 2026 ordinance and Act, 34 to 38
    2.4 Working strength, vacancies and pendency
 3. Appointment
@@ -77,7 +77,7 @@ DATE: 1950-01-26
 CONFIDENCE: high
 HOME: ch15 s15-0
 
-### [F-002] FACT · eight increases in seventy six years
+### [F-002] FACT · eight strengths and seven increases in seventy six years
 CLAIM: The sanctioned strength of the Court went from 8 in 1950 to 11 in 1956, 14 in 1960, 18 in 1978, 26 in 1986, 31 in 2009, 34 in 2019 and 38 in 2026, every increase being made by amending section 2 of the Supreme Court (Number of Judges) Act, 1956.
 SOURCE: Supreme Court (Number of Judges) Act, 1956, section 2 as amended in 1956, 1960, 1978, 1986, 2009, 2019 and 2026; Department of Justice, judge strength note.
 DATE: 2026-08-12
@@ -691,7 +691,7 @@ CONFIDENCE: high
 HOME: ch15 s15-1
 
 ### [X-002] CORRECTION · the number of increases
-CLAIM: The strength has been raised eight times and not seven: 1956, 1960, 1978, 1986, 2009, 2019 and 2026, with the original figure of 8 in 1950, so any list that stops at 2019 is one entry short.
+CLAIM: There are eight strengths and seven increases: 8 in 1950, then 11 in 1956, 14 in 1960, 18 in 1978, 26 in 1986, 31 in 2009, 34 in 2019 and 38 in 2026, so a list that calls that eight increases is counting the starting figure as an increase, and a list that stops at 34 in 2019 is one entry short.
 WRONG_IN: `16-supreme-court.html`, station `s15-1`, wherever the history of the strength is listed.
 SOURCE: Supreme Court (Number of Judges) Act, 1956, section 2 and its amendments.
 DATE: 2026-08-12

@@ -19,7 +19,7 @@ The division of labour changed on 28 October 2026. The other AIs in this project
 
 **The consequence for the part briefs.** A part brief is no longer an order to a researcher. It is a plan of record. When the auditor answers a part, the file `parts/part-NN.md` is replaced by the answer in the same ingest format, and the plan survives inside the answer as its TOPIC TREE and its GAPS AND SOURCES. A brief that has not yet been answered keeps the plan shape.
 
-**Parts answered so far:** 11 and 12 (chapter 12, 120 blocks), 14 (chapter 15, 73 blocks) and 15 (chapter 16, 86 blocks). Part 15 is the first part written by an external AI from `EXTERNAL-PROMPT-part-15-chapter-16.md` and then audited here: 4 blocks corrected, 4 dropped as unverifiable, 13 added to fill three stations the external answer left with no block at all. Every answered part carries the thirteen sections with no missing field and no dash, checked by `tools/ingest_research.py` on the served branch and again by `polity/research/check_pack.py` on this one. `00-MANIFEST.md` prints that check file by file.
+**Parts answered so far:** 11 and 12 (chapter 12, 119 blocks), 14 (chapter 15, 73 blocks), 15 (chapter 16, 86 blocks) and 16 (chapters 17 and 19, 81 blocks), 359 blocks in all. Part 15 is the first part written by an external AI from `EXTERNAL-PROMPT-part-15-chapter-16.md` and then audited here: 4 blocks corrected, 4 dropped as unverifiable, 13 added to fill three stations the external answer left with no block at all. Every answered part carries the thirteen sections with no missing field and no dash, checked by `tools/ingest_research.py` on the served branch and again by `polity/research/check_pack.py` on this one. `00-MANIFEST.md` prints that check file by file.
 
 ---
 

@@ -77,8 +77,9 @@ Research: `parts/part-15.md` (86 blocks). Served page today: 15 stations, 4,297 
 | 16.10 | `s16-10` | `s16-10` | Five courts that Parliament invented | 5 |
 | 16.11 | `s16-11` | `s16-11` | The court that moved, and then divided | 2 |
 | 16.12 | `s16-12` | `s16-12` | Madhya Pradesh: Jabalpur, Indore, Gwalior | 6 |
+| 16.15b | `s16-14` | `s16-14` | The ten numbers a reader must keep, held for the card station | 1 |
 | 16.13 | new | `s16-15` | The All India Judicial Service: the power, the limit, the case | 3 |
-| 16.14 | new | `s16-16` | The courts outside the courts: Lok Adalat, Gram Nyayalaya, mediation | 5 |
+| 16.14 | new | `s16-16` | The courts outside the courts: Lok Adalat, Gram Nyayalaya, mediation | 4 |
 | 16.15 | `s16-13` | `s16-13` | Current affairs: two windows | 9 |
 | 16.16 | `s16-14` | none | The card, and what this chapter admits | 0 |
 

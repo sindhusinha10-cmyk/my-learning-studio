@@ -133,7 +133,7 @@ HOME: ch12 s12-2
 
 ### [F-009] FACT · six years and five years
 CLAIM: Article 83(1) makes the Council of States permanent with one third of its members retiring on the expiration of every second year, and the six year term of a member follows from that rotation, while Article 83(2) fixes the life of the House of the People at five years from the date appointed for its first meeting.
-SOURCE: Constitution of India, Article 83(1) and 83(2), read with the Representation of the People Act, 1951, section 154 and the Fourth Schedule.
+SOURCE: Constitution of India, Article 83(1) and 83(2), read with the Representation of the People Act, 1951, section 154, which is the provision on the term of office of members of the Council of States, and the Fourth Schedule.
 DATE: 1950-01-26
 CONFIDENCE: high
 HOME: ch12 s12-2
@@ -418,7 +418,7 @@ CONFIDENCE: high
 HOME: ch12 s12-3
 
 ### [F-052] FACT · the Leader of the Opposition is a statute, not a Constitution
-CLAIM: The Constitution does not mention the Leader of the Opposition; the office was created by the Salary and Allowances of Leaders of Opposition in Parliament Act, 1977, which recognises the member who is the leader of the party in opposition having the greatest numerical strength and is recognised as such by the presiding officer, and the one tenth threshold belongs to a later facilities statute and not to this Act.
+CLAIM: The Constitution does not mention the Leader of the Opposition; the office was created by the Salary and Allowances of Leaders of Opposition in Parliament Act, 1977, which recognises the member who is the leader of the party in opposition having the greatest numerical strength and is recognised as such by the presiding officer, and the Act requires a party of at least one tenth of the total membership of the House before its leader can be so recognised.
 SOURCE: Salary and Allowances of Leaders of Opposition in Parliament Act, 1977, section 2.
 DATE: 1977
 CONFIDENCE: medium

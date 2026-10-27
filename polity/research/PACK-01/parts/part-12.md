@@ -205,7 +205,7 @@ HOME: ch12 s12-13
 CLAIM: The Committee on Absence of Members exists only in the House of the People and has 15 members, which is all the Lok Sabha secretariat's own composition table supports; the reason the Council of States has no counterpart is a matter of inference and is not stated in any source read for this part.
 SOURCE: Lok Sabha Secretariat, Committee on Absence of Members, composition.
 DATE: 2026
-CONFIDENCE: high
+CONFIDENCE: medium
 HOME: ch12 s12-13
 
 ### [F-022] FACT · a joint committee is ad hoc and it can rewrite
@@ -492,7 +492,7 @@ HOME: ch12 s12-10
 | Can a Minister sit on a standing committee | no | Rajya Sabha Rule 269(1) proviso |
 | Which committee examines the CAG's reports on the Union accounts | Public Accounts | Article 151 read with the committee's terms |
 | Who chairs the Public Accounts Committee by convention | a member of the opposition, since 1967 | Lok Sabha committee record |
-| What did the Waqf joint committee change | 25 of its recommendations were accepted before the bill returned | JPC report 2025 |
+| What did the Waqf joint committee change | it reported the bill back with a revised text before the bill returned to the House | JPC report, January 2025 |
 
 Mains, three prompts:
 1. The Appropriation Bill cannot be amended to increase a grant. Show how Articles 113, 114 and 115 together give the House of the People a negative power over the purse and a positive power only through the executive.

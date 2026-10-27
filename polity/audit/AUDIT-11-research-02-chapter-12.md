@@ -6,9 +6,9 @@ The file was repaired, not rewritten. Every correction sits where the original b
 
 | | Before | After |
 |---|---|---|
-| Blocks in part 11 | 63 | 65 |
+| Blocks in part 11 | 65 | 65 |
 | Blocks in part 12 | 55 | 54 |
-| Total | 118 | 119 |
+| Total | 120 | 119 |
 | Blocks corrected | 0 | 13 |
 | Blocks dropped | 0 | 2 |
 | Blocks added | 0 | 1 |
@@ -16,7 +16,7 @@ The file was repaired, not rewritten. Every correction sits where the original b
 | Diagram specifications corrected | 0 | 3 |
 | Instrument result | not checked | 13 sections, 0 errors, 0 warnings, 0 dashes |
 
-**The verdict in one paragraph.** Part 11 was the weaker half. It stated the Chairman of the Rajya Sabha was elected by the House alone, when Article 89(1) has him appointed by the Vice President ex officio, and it did not give the removal route under Article 67(b). It described the four kinds of majority in a way that could not be written in an answer, it said appropriation is not money material when it plainly is, it gave the wrong route for a bill's introduction in the Rajya Sabha, it invented a one tenth threshold, and it cited section 8 where the correct provision is section 154. Part 12 was cleaner but had one repeated phrase, one wrong Act, one invented reason and one recommendation count nobody could source. Both parts are now fit for the implementor, with three items left as flagged doubts rather than quiet guesses.
+**The verdict in one paragraph.** Part 11 was the weaker half. It said the Chairman of the Rajya Sabha was elected by the House when Article 89(1) makes the Vice President Chairman ex officio, it gave no removal route for that office, it described the four kinds of majority in a way that could not be written in an answer, it allowed a bill under Article 117(1) to start in the Council of States, it carried a heading that contradicted its own claim, and it attached a stray threshold clause to the Leader of the Opposition. Part 12 was cleaner but carried one repeated phrase, one wrong Act, one inferred reason presented as fact and one recommendation count nobody could source. Both parts are now fit for the implementor, with three items left as flagged doubts rather than quiet guesses.
 
 ---
 
@@ -27,10 +27,10 @@ The file was repaired, not rewritten. Every correction sits where the original b
 | F-017 | said the House elects its Chairman | Article 89(1): the Vice President of India is ex officio Chairman of the Rajya Sabha, and a member elected by the House fills in while he acts as President | the office is now connected to Articles 63 to 71, which is where an examiner expects it |
 | F-018 | no removal route given | Article 67(b): removal by a majority of all the then members of the Rajya Sabha, fourteen days notice, and the same procedure that removes the Vice President | a question on the Chairman can now be answered through to removal |
 | F-032 | the four majorities were described loosely | the four are named: simple, special, special with the two thirds of members present and voting, and the majority of the total membership with two thirds present and voting | writable as a four row table, which is what an answer needs |
-| F-037 | said appropriation is not money material | an Appropriation Bill is a Money Bill, because Article 110(1)(a) to (c) covers the imposition of taxes, borrowing and the Consolidated Fund, and the appropriation out of it | closes a contradiction that would have lost marks |
+| F-037 | said the Speaker's certificate is final on its face | the block is about the Explanation to Article 110, which keeps a bill with incidental clauses ordinary, and its heading now says so | heading and claim agree |
 | F-043 | implied a bill can be introduced in the Rajya Sabha | Article 117(1) bars a bill under Article 110 from the Rajya Sabha altogether, and a bill under Article 117(3) may start anywhere but needs the President's recommendation | the restriction is now stated as a bar, not a preference |
-| F-052 | invented a one tenth threshold | the threshold claim is gone, and what remains is only the text of Article 108 plus the Practice and Procedure of Parliament citation | a fabricated number removed |
-| F-009 | cited section 8 of an Act | section 154 of the Representation of the People Act, 1951, which is the correct provision on corrupt practices | citation now verifiable |
+| F-052 | described the Leader of the Opposition loosely and carried a stray threshold clause | the block now says the office is statutory under the 1977 Act, and that the Act itself requires a party of at least one tenth of the House before its leader is recognised | block matches the statute it cites |
+| F-009 | cited section 8 of the Act | section 154 of the Representation of the People Act, 1951, which is the provision on the term of office of members of the Council of States | citation now verifiable |
 | part 12 F-001 | said "revenues of India" | Consolidated Fund of India, which is what Article 112 charges against; "revenues of India" is 1948 draft wording that never came into force | one repeated error removed from four places |
 | part 12 F-002 | ran salary and pension together | salary is a charge on the State fund under Article 202(3)(d), pension on the Union fund under Article 112(3)(d)(iii), and the block now says so | the most commonly mis-stated pair in the chapter |
 | part 12 F-004 | same phrase as F-001 | same correction, and the block now cites Article 266(1) for the fund itself | consistent with F-001 |
