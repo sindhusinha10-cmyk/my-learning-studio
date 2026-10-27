@@ -15,8 +15,8 @@
 | Chapters | 12 |
 | Answer date | 2026-10-28 |
 | Sources used | Constitution Articles 105, 112 to 117, 148 to 151, 265 to 267; Lok Sabha and Rajya Sabha committee pages; the JPC report on the Waqf (Amendment) Bill; PRS Legislative Research vital stats; the press record of the 2025 Waqf division and the December 2023 suspensions; Madhya Pradesh Vidhan Sabha |
-| Blocks by type | V 6, F 30, J 3, C 9, M 7 |
-| Confidence | 44 high, 11 medium, 0 low |
+| Blocks by type | V 6, F 36, J 3, C 9, M 7, total 61, counted by the block parser in `tools/ingest_research.py` |
+| Confidence | 48 high, 7 medium, 0 low, and 6 VERBATIM blocks which carry no CONFIDENCE field |
 
 ---
 

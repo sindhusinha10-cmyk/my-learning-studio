@@ -15,8 +15,8 @@
 | Chapters | 12 |
 | Answer date | 2026-10-28 |
 | Sources used | Constitution of India bare text; Representation of the People Act, 1951; Constitution (Forty-fourth Amendment) Act, 1978; Constitution (Fifty-second Amendment) Act, 1985; Constitution (Ninety-first Amendment) Act, 2003; Constitution (One Hundred and Fourth Amendment) Act, 2019; Supreme Court judgments as reported; Lok Sabha and Rajya Sabha committee pages; PRS Legislative Research vital stats |
-| Blocks by type | V 7, F 33, J 6 |
-| Confidence | 40 high, 6 medium, 0 low |
+| Blocks by type | V 7, F 53, J 6, M 1, total 67, counted by the block parser in `tools/ingest_research.py` |
+| Confidence | 59 high, 8 medium, 0 low, the 8 being the VERBATIM blocks which carry no CONFIDENCE field, plus 2 marked medium |
 
 ---
 
