@@ -79,7 +79,8 @@ A blueprint says what a chapter must carry. The research supplies the facts. The
 | 15, Supreme Court | 14 in `polity/research/PACK-01/parts/` | answered, 73 blocks, and it carries three correction blocks naming stations on the served page that print a stale strength |
 | 16, High Courts | 15 in `polity/research/PACK-01/parts/` | answered, 86 blocks, written by an external AI from the prompt and then audited: 4 blocks corrected, 4 dropped, 13 added |
 | 17, Emergency, and 19, Inter-State Relations | 16 in `polity/research/PACK-01/parts/` | answered, 81 blocks across the two chapters, strict clean, and the Article 356 count printed as a range because the public record gives three |
-| the other 23 chapters | the 16 remaining parts | plan only; a part is answered when its file carries the line `**Researched by.**` |
+| 20, Local Government, and 21, Union Territories and Tribal Areas | 17 in `polity/research/PACK-01/parts/` | answered, 59 blocks across the two chapters, strict clean; ten States under the Fifth Schedule and four under the Sixth are kept apart on purpose |
+| the other 21 chapters | the 15 remaining parts | plan only; a part is answered when its file carries the line `**Researched by.**` |
 
 `polity/research/PACK-01/00-MANIFEST.md` lists every part with its block count and its state, so a chapter's readiness is read from one table rather than from a conversation. For the four answered chapters, `polity/research/PACK-01/00-STATION-MAP-ANSWERED.md` translates the research station ids into the ids on the served pages, station by station, with the block count each station must end up carrying.
 

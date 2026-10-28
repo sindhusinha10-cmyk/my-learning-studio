@@ -136,3 +136,29 @@ Two warnings for whoever builds this page. The station at `s17-6` must not print
 ## Chapter 19, Inter-State Relations, `polity/20-inter-state-relations.html`
 
 Research: `parts/part-16.md`, the other 40 blocks. This page has no station ids at all, because it is an older notes page and not a book source yet. The research proposes `s19-0` to `s19-4`; the implementor may renumber them, provided the water blocks stay in one station and the three Madhya Pradesh and current blocks stay together.
+
+## Chapter 20, Local Government, `polity/21-local-government.html`
+
+Research: `parts/part-17.md`, 34 of its 59 blocks. This page is an older notes page with no station ids and no book source yet, so the build creates the book source and these ids are the order to build in. The blueprint's plan and the research do not agree on the order, so the order below is the research order and it wins: the blueprint had the 74th grid at `s20-2`, and the research puts the term, the reservation and the clock there, with the urban tier at `s20-6`.
+
+| Order | Served id | Research HOME | Station | Blocks |
+|---:|---|---|---|---:|
+| 20.0 | new | `s20-0` | Why the third tier had to be written into the Constitution | 3 |
+| 20.1 | new | `s20-1` | The Gram Sabha, the three tiers, and the smaller State | 4 |
+| 20.2 | new | `s20-2` | The five year term, the six month rule and the reservation floor | 5 |
+| 20.3 | new | `s20-3` | The 29 subjects, the funds and the State Finance Commission | 5 |
+| 20.4 | new | `s20-4` | The State Election Commission, and the bar on the courts | 3 |
+| 20.5 | new | `s20-5` | The exemption in Article 243M, and PESA 1996 | 3 |
+| 20.6 | new | `s20-6` | Towns, the 18 subjects, and Madhya Pradesh in fact | 10 |
+## Chapter 21, Union Territories, Scheduled and Tribal Areas, `polity/22-uts-scheduled-tribal-areas.html`
+
+Research: `parts/part-17.md`, the other 25 blocks. Also an older notes page with no station ids.
+
+| Order | Served id | Research HOME | Station | Blocks |
+|---:|---|---|---|---:|
+| 21.0 | new | `s21-0` | Eight Union territories, and the three with a legislature | 2 |
+| 21.1 | new | `s21-1` | Delhi: the 69th Amendment, three excluded subjects, and 2023 | 7 |
+| 21.2 | new | `s21-2` | Ordinances, regulations, and a High Court for a territory | 2 |
+| 21.3 | new | `s21-3` | The Fifth Schedule, the Tribes Advisory Council and paragraph 5 | 7 |
+| 21.4 | new | `s21-4` | The Sixth Schedule, ten councils, and Madhya Pradesh has none | 8 |
+**Two counts the implementor must not merge.** Ten States have Scheduled Areas under the Fifth Schedule and four States have Sixth Schedule areas. A page that prints fourteen, or that draws the two schedules as one list, is wrong in the way the examiner is testing for.

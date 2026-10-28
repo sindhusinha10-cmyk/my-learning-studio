@@ -47,3 +47,36 @@ Every room scene carries the same grammar: actors as seats, desks or counters an
 A photograph is allowed only to identify a building, a person already in the historical record, or a physical object such as a ballot unit. A photograph is never evidence for a legal rule, words are never baked into a raster image, and teaching labels stay in SVG text or HTML beside the image.
 
 On a narrow screen the room is redrawn as two stacked panels or replaced by labelled cards in reading order. The test is that a student reading on a phone sees the same facts at readable size, not the same poster at half scale.
+
+## Who makes what: the research handover and the drawing handover
+
+The division is fixed, because a chapter that is researched and built by the same hand has no check in it.
+
+**The auditor produces, and nothing else.** For every station: the claim blocks with a source, a date and a confidence, each carrying its `HOME` line; the verbatim text of the provisions that matter; the judgments with citation, issue, holding and limit; the current affairs blocks with a window and a `REVIEW_BY`; the Madhya Pradesh blocks; the drill questions with their authority; the correction blocks that say what a page currently prints wrongly; and, for each diagram, a **specification in words**, which names the station, the carrier type, the labels that must appear, the numbers that must be inside the drawing, and the trap the drawing has to kill.
+
+**The implementor produces, and nothing else.** The prose, in the chapter's own voice and to the station pattern above; the HTML; the SVG; the figure ids and the figure register entries; the plate placements; the chapter card; and the commit.
+
+**The auditor never writes prose and never draws.** The implementor never invents a fact, a date, a number, a citation or a home.
+
+### What a diagram specification must contain
+
+Five things, or it is not a specification and the builder is entitled to send it back.
+
+1. The station id it belongs to.
+2. The carrier: Room, Flow, Matrix, Ladder, Ruler, Sheet, Chart, Map or Tile.
+3. Every label that must appear, written out, and never more than 7 inside a room scene.
+4. Every number that must be inside the drawing, with the source date if the number moves.
+5. The wrong statement the drawing exists to kill.
+
+### Images, SVG and plates
+
+| Media | Where it is allowed | Rule |
+|---|---|---|
+| SVG diagram | every station that needs one | drawn from the specification, text as real SVG text so it can be searched and printed, no text baked into a raster |
+| Room scene SVG | the stations that teach who sits where or which door opens | 7 labels maximum, with the door, clock and output tray grammar |
+| By hand strip | beside every important room scene | monochrome, 5 boxes or 4 rungs, reproducible with a pen in about 45 seconds |
+| Generated image | the three fixed plates P25 to P27 only | carries a reconstruction clause in its caption, never offered as evidence, never carrying a fact that is not also in the text |
+| Photograph | identifying a building, a person already in the historical record, or a physical object such as a ballot unit | public domain or official source only, caption states the rule it helps the reader remember |
+| Handwritten model page | chapter 28 only | a font on real text plus a hand drawn SVG, never a picture of writing |
+
+A scene that needs more than one image becomes a sequence, not a collage. A named place is shown, not only named, but a drawing is never the authority for a rule: the rule lives in the text beside it.
