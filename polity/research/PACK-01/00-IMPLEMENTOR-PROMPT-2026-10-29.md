@@ -1,6 +1,8 @@
-# Prompt for the implementor, 29 October 2026
+# Prompt for the implementor, second issue, 29 October 2026
 
-Copy everything between the two rules into the implementor's chat. It assumes the implementor works on its own branch, cannot merge this one, and reads by fetch. Nothing here asks it to research a fact.
+Supersedes the first issue of today. Copy everything between the two rules into the implementor's chat. It assumes the implementor works on its own branch (`arena/fee670f7-mp`), cannot merge this one, and reads by fetch. Nothing here asks it to research a fact.
+
+What changed since the first issue: **all 23 parts are now answered, 1,584 blocks**, including chapter 18 (part 22, 60 blocks) and the movement layer of chapter 01 (part 23, 62 blocks). The station map's chapter 01 counts were wrong until this morning, through an instrument defect and not through anybody's arithmetic, so chapter 01's numbers in this issue are not the numbers in the last one.
 
 ---
 
@@ -13,15 +15,23 @@ Every fact you print comes from a research block that already exists in the bran
 ```
 git fetch origin arena/edcf8c4f-mp
 git show FETCH_HEAD:polity/research/PACK-01/00-STATION-MAP-ANSWERED.md
-git show FETCH_HEAD:polity/research/PACK-01/parts/part-07.md
+git show FETCH_HEAD:polity/research/PACK-01/parts/part-23.md
 git ls-tree --name-only FETCH_HEAD polity/research/PACK-01/parts
 ```
 
 Read, in this order, and only these three documents per chapter: the blueprint at `polity/blueprints/chapters/NN-*.md`, the station map, and the answer part. The map tells you, station by station, which research id feeds which served id and how many blocks must land there. **The block count is your test.** A station that ends with fewer blocks than its row means a block was dropped and the build is not committed.
 
-Thirteen parts are answered as at today: 07, 08 (chapter 07), 09 (chapters 08 and 09), 10 (10 and 11), 11 and 12 (12), 13 (13 and 14), 14 (15), 15 (16), 16 (17 and 19), 17 (20 and 21), 18 (22 and 23), 19 (24, 25 and 26). Together they are 1,023 blocks. Parts 01 to 06, 20 and 21 are still briefs and carry no block: **do not build a chapter from a brief.**
+**All 23 parts are answered. There is no brief left to build from and no chapter without research behind it.** The map carries per station tables for chapters 1, 2, 3, 4, 18 and 19, and the counts for every other chapter. Chapters 27 and 28 are the question papers and their evidence is the official papers, not a research part.
 
-## 2. The seven jobs, in this order
+| part | chapter | blocks | file it builds |
+|---|---|---:|---|
+| 01, 02, 23 | 01 | 53 + 70 + 62 | `01a-trading-company.html`, `01b-company-rule.html`, `01c-crown-and-transfer.html` |
+| 22 | 18 | 60 | `19-centre-state-relations.html` |
+| 20 | Madhya Pradesh master | 55 | every State station |
+| 21 | current affairs master | 54 | every current affairs station |
+| the rest | 02 to 17, 19 to 26 | see the map | one page each, or two where a chapter has two pages |
+
+## 2. The jobs, in this order
 
 **Job 1. Chapter 15, the strength correction, before anything else.** The served page says 34 judges. The sanctioned strength has been 38 since 11 August 2026. The page also prints 1977 for 1978 and 2008 for 2009, and draws seven bars where there are eight strengths. Three separate corrections are in part 14 as X blocks: print them, and correct the bars.
 
@@ -32,15 +42,39 @@ Thirteen parts are answered as at today: 07, 08 (chapter 07), 09 (chapters 08 an
 - Article 31C protects only Article 39(b) and 39(c) since Minerva Mills in 1980. Any page or plate that gives it all the directive principles is printing the law as it stood for four years.
 - Property is not in Part III after 1979. It is Article 300A, enforced under Article 226.
 
-**Job 3. Chapter 12, three scenes then three stations.** `s12-13`, `s12-15`, `s12-16` and the three room scenes the blueprint names.
+**Job 3. Chapter 18, which has never had research until today.** 60 blocks across `s18-0` to `s18-19` in part 22. Print these five things and no others as the spine of the page:
 
-**Job 4. Chapter 17, rebuild the page from part 16.** 41 blocks, 14 stations already aligned.
+- **Article 254(2) is the escape from repugnancy**, not a footnote. A State law that has been reserved and has received the President's assent prevails inside the State. A page that says the Union always wins under Article 254 is wrong.
+- **Five doors into the State List**: Article 249 (Rajya Sabha, two thirds, one year, renewable), 250 (emergency, plus six months after it ends), 252 (two or more States by resolution), 253 (a treaty), 356. The clocks on 249 and 250 differ; print both.
+- **Four levers of administrative control**: the Governor under 155 and 156, directions under 256 and 257 with the cost rule in 257(4), the All India Services under 312, and money under 275, 282 and 293(3). **Article 355 is the premise of 356, not a door of its own.**
+- **Article 263 is a council and not a court.** The Inter State Council was constituted on 28 May 1990, forty years after the Article. Say both.
+- **41 per cent is the 15th Finance Commission's** (report of November 2020), not the 16th's. The 16th was constituted on 31 December 2023 for the award period 2026 to 2031 and its report is not held: its figures print as "to verify". Cesses and surcharges sit outside the divisible pool under Article 270, which is the quiet grievance in the chapter. On GST, print the vote arithmetic (one third Union, two thirds States, three fourths to decide) and **Mohit Minerals (19 May 2022): the Council's recommendations are not binding.**
 
-**Job 5. Chapter 19, create the book file.** 40 blocks, five stations.
+**Job 4. Chapter 01, the movement layer, then the station gap.** The page stands at 32 served stations against 43 planned. Part 23 supplies what the first two parts never had: the organisations, the campaigns and the trials. Build these stations to the map's counts, which changed this morning:
 
-**Job 6. Chapters 20, 21, 22 to 26.** Research exists for all of them; six of these pages are notes pages and must be converted, station by station, with no prose carried across that has no block behind it.
+| station | blocks | what it must carry |
+|---|---:|---|
+| `p3-s6` | 20 | the organisations (1876 to 1934), Champaran, Kheda, Bardoli, Dandi, Chauri Chaura, Malabar |
+| `p3-s7` | 15 | the strategies: Chapekar, Tilak, Swadeshi, Surat, Ghadar, Kakori, Meerut |
+| `p3-s8` | 3 | the punitive regime: the Cellular Jail, the hunger strike of 1929 |
+| `p3-s9` | 2 | the Muslim League of 1906 and the separate electorates |
+| `p3-s10` | 8 | Rowlatt, Jallianwala Bagh, the 1919 Act and its failure |
+| `p3-s11` | 5 | the Simon Commission, the Lahore lathi charge, the Assembly bomb case |
+| `p3-s12` | 2 | the Award, the Pact, the Gandhi-Irwin Pact |
+| `p3-s13` | 5 | the 1935 Act and the federation clause that never operated |
+| `p3-s14` | 7 | Quit India, the INA and the Red Fort trial |
+| `p3-s21` | 7 | the examination station, including the four PYQ blocks |
+| `p3-s23` | 22 | the State's own record, 1817 to 1942 |
 
-**Job 7. Chapter 01.** It stands at 32 served stations against 43 planned. The gap is station work, not rewriting.
+**One instruction about the Madhya Pradesh strip in chapter 01.** Its eight slots are full, assigned in part 02 as `M-001` to `M-008`, and the schema allows eight. The nine State facts in part 23 carry as `FACT` blocks homed at `p3-s23` and go into the station's prose and its table, **not into a ninth slot**. Do not renumber the strip.
+
+**Job 5. Chapter 12, three scenes then three stations.** `s12-13`, `s12-15`, `s12-16` and the three room scenes the blueprint names.
+
+**Job 6. Chapter 17, rebuild the page from part 16.** 41 blocks, 14 stations already aligned.
+
+**Job 7. Chapter 19, create the book file.** 40 blocks, five stations, and the page carries no station ids today: create the five from the map's chapter 19 table (`s19-0` to `s19-4`) and report the ids you created.
+
+**Job 8. Chapters 20, 21, 22 to 26.** Six of these pages are notes pages and must be converted, station by station, with no prose carried across that has no block behind it.
 
 Chapters 27 and 28 are last, always. They wait on the official papers and they are never called blocked.
 
@@ -63,6 +97,8 @@ Chapters 27 and 28 are last, always. They wait on the official papers and they a
 
 These are open in the research and must print as "to verify" with a date, not as a figure: the Gazette notification numbers for the three Madhya Pradesh President's rule proclamations; the 16th Finance Commission's report figures and any share of 41 percent attributed to it; the count of States that have withdrawn general consent to the CBI; Lokpal disposal figures; vacancies at the CIC and the MP State Information Commission; the Madhya Pradesh High Court sanctioned strength and the dates of the Indore and Gwalior bench notifications; the MP State Human Rights Commission, MP State Information Commission, MP State Women's Commission and MPERC notification dates; the count of entries in the Ninth Schedule; the Madhya Pradesh ceiling law Act numbers; the number of minority institutions in Madhya Pradesh; the 2024 Preamble judgment citation; the Madhya Pradesh panchayat body counts and forest cover; bills reserved from Madhya Pradesh since 1950; any Tamil Nadu order after 20 November 2023; the Law Commission's cumulative report total.
 
+**And, added today:** the names and portfolios of the first Central Provinces ministry of January 1921; the municipal order, arrest count and withdrawal date of the Jabalpur flag satyagraha of 1923; the organisers, villages and arrests of the jungle satyagraha of 1930; the dead at Charan Paduka, which is 21 in some accounts and 23 in others; the arrest and detention counts of the 1942 underground in Malwa and Nimar; the Chanderi treaty text and the Bundela event of 1842; the Wagon Tragedy toll as a single number, which is 64 of about 90 on arrival and about 70 with the hospital deaths; the reported citations of the Tilak, Savarkar, Chapekar, Alipore, Banerjea, Kakori, Meerut, Assembly bomb and Red Fort trials; and the paper, year and question number of every PYQ block.
+
 ## 5. The tests, run before every commit
 
 ```
@@ -75,6 +111,8 @@ print(b.count(b'\xe2\x80\x94'), b.count(b'\xe2\x80\x93'))
 PY
 ```
 
+`station_counts.py` reads 377 map rows and compares every one of them with the HOME lines. Until this morning it read only rows numbered `18.13` and skipped every row numbered `1.s23`, which is why the chapter 01 counts in the last issue were wrong. If it now reports a disagreement, the map is right and the research file is not: do not edit the map.
+
 The no fact lost test is mechanical and it is this: for every station in the map, count the blocks that name that station in the research and count the facts you served from it. The two numbers are equal or the build is not committed. Write the pair into the commit message, station by station for the chapter you touched.
 
 ## 6. What you send back
@@ -83,4 +121,4 @@ One message per chapter, with: the station count before and after, the block cou
 
 ---
 
-End of prompt. The station map, the blueprints and the thirteen answered parts are the only sources. Do not research, do not infer a number, do not prettify a fact into a sentence it cannot support.
+End of prompt. The station map, the blueprints and the 23 answered parts are the only sources. Do not research, do not infer a number, do not prettify a fact into a sentence it cannot support.
