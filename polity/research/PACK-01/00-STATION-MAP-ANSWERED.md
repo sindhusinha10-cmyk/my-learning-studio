@@ -322,3 +322,43 @@ Research: `parts/part-10.md`, the other 53 blocks. Same rule: the page's ids are
 | 11.13 | `s11-13` | none, the card gathers what the stations say | The card, and what this chapter admits | 0 |
 
 **Two corrections the builder must carry into these pages.** The Council of Ministers is responsible to the House of the People and not to Parliament, which is the mistake the served page repeats in its collective responsibility paragraph. And India has no qualified veto: a bill returned and passed again must be assented to, so the American override vote must not appear in the veto station, which is `s11-5`.
+
+## Chapter 8, Directive Principles, `polity/09-dpsp.html`
+
+Research: `parts/part-09.md`, 47 of its 82 blocks. The page is already cut into stations, so the served id and the research id are the same.
+
+| Order | Served id today | Research HOME | Station | Blocks |
+|---:|---|---|---|---:|
+| 8.0 | `s8-0` | `s8-0` | The choice of 1949: a promise without a remedy | 3 |
+| 8.1 | `s8-1` | `s8-1` | The sixteen articles, in three families | 6 |
+| 8.2 | `s8-2` | `s8-2` | What non justiciability does and does not mean | 6 |
+| 8.3 | `s8-3` | `s8-3` | The conflict with Part III, and the balance | 7 |
+| 8.4 | `s8-4` | `s8-4` | Five cases in which a directive decided something | 5 |
+| 8.5 | `s8-5` | `s8-5` | Part IVA: the eleven duties | 4 |
+| 8.6 | `s8-6` | `s8-6` | Four amendments, and what each one changed | 2 |
+| 8.7 | `s8-7` | `s8-7` | Examination relevance: article numbers and three errors | 2 |
+| 8.8 | `s8-8` | `s8-8` | Madhya Pradesh: panchayats, forests and schools | 9 |
+| 8.9 | `s8-9` | `s8-9` | Current affairs: two windows | 3 |
+| 8.10 | `s8-10` | none, the card gathers what the stations say | The card | 0 |
+
+## Chapter 9, Amendment and Basic Structure, `polity/10-amendment-basic-structure.html`
+
+Research: `parts/part-09.md`, the other 35 blocks. Same rule: the page's ids are used unchanged.
+
+| Order | Served id today | Research HOME | Station | Blocks |
+|---:|---|---|---|---:|
+| 9.0 | `s9-0` | `s9-0` | Two questions, and the one the text answers | 2 |
+| 9.1 | `s9-1` | `s9-1` | Three routes, three depths | 3 |
+| 9.2 | `s9-2` | `s9-2` | The procedure, and the two details that are always asked | 4 |
+| 9.3 | `s9-3` | `s9-3` | The contest that produced the doctrine | 6 |
+| 9.4 | `s9-4` | `s9-4` | The basic structure, and what it has done | 8 |
+| 9.5 | `s9-5` | `s9-5` | The judgment of 2024 on the Preamble | 1 |
+| 9.6 | `s9-6` | `s9-6` | Amendment as an instrument of government | 2 |
+| 9.7 | `s9-7` | `s9-7` | Examination relevance: three lists and one doctrine | 1 |
+| 9.8 | `s9-8` | `s9-8` | Madhya Pradesh and the amending power | 5 |
+| 9.9 | `s9-9` | `s9-9` | Current affairs: two windows | 3 |
+| 9.10 | `s9-10` | none, the card gathers what the stations say | The card | 0 |
+
+**Three stations on these pages carry one block and that is the design.** `s9-5` is one judgment, `s9-7` is one table of three lists, and `s8-6` is one line of amendment history per amendment; each is a single idea with a plate, and the detail belongs in the plate and not in a padded paragraph.
+
+**Two corrections that must reach the pages.** The forty-second Amendment did not make the directive principles enforceable, and Article 31C has protected only Articles 39(b) and 39(c) since 1980, not every directive. Both errors are common and both are in the research as X-001 and X-002.
