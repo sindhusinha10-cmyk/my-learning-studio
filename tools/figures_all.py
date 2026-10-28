@@ -4035,19 +4035,22 @@ def ch16_strength():
         ('1950, the original eight', 8, 'indigo'),
         ('1956', 11, 'amber'),
         ('1960', 14, 'green'),
-        ('1977', 18, 'gold'),
+        ('1978', 18, 'gold'),
         ('1986', 26, 'crimson'),
-        ('2008', 31, 'indigo'),
-        ('2019, where it stands', 34, 'green'),
-    ], 'Parliament has raised the ceiling seven times and never lowered it',
-        'Seven bars show the strength of the Supreme Court as Parliament fixed it: eight in 1950, '
-        'eleven in 1956, fourteen in 1960, eighteen in 1977, twenty six in 1986, thirty one in 2008 '
-        'and thirty four in 2019.',
+        ('2009', 31, 'indigo'),
+        ('2019', 34, 'amber'),
+        ('2026, where it stands', 38, 'green'),
+    ], 'Eight strengths, and seven increases, with no decrease',
+        'Eight bars show the strength of the Supreme Court as Parliament fixed it: eight in 1950, '
+        'eleven in 1956, fourteen in 1960, eighteen in 1978, twenty six in 1986, thirty one in 2009, '
+        'thirty four in 2019 and thirty eight in 2026, which is eight strengths and seven increases.',
         note='The number is a parliamentary decision and not a constitutional one, which is why the '
-             'Court has grown faster than the Constitution says anything about it. Every increase '
-             'has followed a rise in the Court arrears, and none has been reversed.')
-    return ('Seven increases, no decrease', svg,
-            'The authorised strength of the Supreme Court at each increase since 1950.')
+             'Court has grown faster than the Constitution says anything about it. The two dates a '
+             'reader gets wrong are 1978 and 2009, because the increases came in those years and '
+             'not in 1977 and 2008.')
+    return ('Eight strengths, seven increases', svg,
+            'The authorised strength of the Supreme Court at each increase since 1950, eight '
+            'strengths in all.')
 
 
 def ch16_consultation():
