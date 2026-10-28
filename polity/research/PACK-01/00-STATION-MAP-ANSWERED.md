@@ -165,7 +165,7 @@ Research: `parts/part-17.md`, the other 25 blocks. Also an older notes page with
 
 ## Chapter 22, Constitutional Bodies, `polity/23-constitutional-bodies.html`
 
-Research: `parts/part-18.md`, 35 of its 76 blocks. The page exists and its 8 sections are `map`, `eci`, `tenure`, `upsc`, `finance`, `ag`, `exam`, `quiz`; the last two carry no research. The blueprint's own table needed one repair and this file records it: the blueprint had the Finance Commission folded into the grid at `s22-1` and gave `s22-5` to the State Public Service Commission, but the page keeps a section called `finance`, so the Finance Commission takes `s22-5` and the State commission stays inside `s22-3`, where block M-001 already sits.
+Research: `parts/part-18.md`, 43 of its 85 blocks. The page exists and its 8 sections are `map`, `eci`, `tenure`, `upsc`, `finance`, `ag`, `exam`, `quiz`; the last two carry no research. The blueprint's own table needed one repair and this file records it: the blueprint had the Finance Commission folded into the grid at `s22-1` and gave `s22-5` to the State Public Service Commission, but the page keeps a section called `finance`, so the Finance Commission takes `s22-5` and the State commission stays inside `s22-3`, where block M-001 already sits.
 
 | Order | Served id today | Research HOME | Station | Blocks |
 |---:|---|---|---|---:|
@@ -179,25 +179,25 @@ Three stations carry no block of their own and are plates built from the others:
 
 ## Chapter 23, Non Constitutional Bodies, `polity/24-non-constitutional-bodies.html`
 
-Research: `parts/part-18.md`, the other 41 blocks. The page exists and its 17 sections are `triage`, `niti`, `nhrc`, `shrc`, `women`, `cic`, `cvc`, `cbi`, `lokpal`, `nia`, `ndma`, `bci`, `law`, `delimitation`, `mp`, `live`, `quiz`. The station ids now run one to one with that order, which is a change from the blueprint's first draft: it had moved the State commissions to `s23-18` and pushed the State station to `s23-15`, leaving a gap at `s23-12` to `s23-14`. The blueprint table has been corrected to the numbering below, and both files agree.
+Research: `parts/part-18.md`, the other 42 blocks. The page exists and its 17 sections are `triage`, `niti`, `nhrc`, `shrc`, `women`, `cic`, `cvc`, `cbi`, `lokpal`, `nia`, `ndma`, `bci`, `law`, `delimitation`, `mp`, `live`, `quiz`. The station ids now run one to one with that order, which is a change from the blueprint's first draft: it had moved the State commissions to `s23-18` and pushed the State station to `s23-15`, leaving a gap at `s23-12` to `s23-14`. The blueprint table has been corrected to the numbering below, and both files agree.
 
 | Order | Served id today | Research HOME | Station | Blocks |
 |---:|---|---|---|---:|
 | 23.0 | `triage` | none, the fork is fed by every other station | Three kinds of body, three kinds of power | 0 |
 | 23.1 | `niti` | `s23-1` | NITI Aayog, the Law Commission and the bodies made by resolution | 2 |
 | 23.2 | `nhrc` | `s23-2` | The National Human Rights Commission, and what it may not do | 4 |
-| 23.3 | `shrc` | `s23-3` | The State commission, and the one year clock | 2 |
-| 23.4 | `women` | `s23-4` | The National Commission for Women, and the 2018 correction | 2 |
+| 23.3 | `shrc` | `s23-3` | The State commission, and the one year clock | 3 |
+| 23.4 | `women` | `s23-4` | The National Commission for Women, and the 2018 correction | 3 |
 | 23.5 | `cic` | `s23-5` | The Right to Information, four numbers and one chain | 5 |
 | 23.6 | `cvc` | `s23-6` | The Central Vigilance Commission, and the 2003 Act | 2 |
 | 23.7 | `cbi` | `s23-7` | The CBI, the 1946 Act and the consent door | 4 |
 | 23.8 | `lokpal` | `s23-8` | The Lokpal, its five clocks and its exception | 5 |
-| 23.9 | `nia` | `s23-9` | The National Investigation Agency, and the door it does not need | 2 |
-| 23.10 | `ndma` | `s23-10` | The disaster authorities, three levels and one force | 1 |
-| 23.11 | `bci` | `s23-11` | The professional councils, the only bodies here that can disqualify a person | 1 |
-| 23.12 | `law` | `s23-12` | The Law Commission, twenty two of them by resolution | 1 |
-| 23.13 | `delimitation` | `s23-13` | Delimitation, and why 2026 is not 2002 | 1 |
-| 23.14 | `mp` | `s23-14` | Madhya Pradesh's own five bodies, as a ledger | 1 |
+| 23.9 | `nia` | `s23-9` | The National Investigation Agency, and the door it does not need | 3 |
+| 23.10 | `ndma` | `s23-10` | The disaster authorities, three levels and one force | 2 |
+| 23.11 | `bci` | `s23-11` | The professional councils, the only bodies here that can disqualify a person | 2 |
+| 23.12 | `law` | `s23-12` | The Law Commission, twenty two of them by resolution | 2 |
+| 23.13 | `delimitation` | `s23-13` | Delimitation, and why 2026 is not 2002 | 3 |
+| 23.14 | `mp` | `s23-14` | Madhya Pradesh's own five bodies, as a ledger | 2 |
 | 23.15 | `live` | none, the windows collect the CURRENT blocks that sit at their subject stations | Two windows over the same page | 0 |
 | 23.16 | `quiz` | none | The quiz, which withdraws to chapter 27 | 0 |
 

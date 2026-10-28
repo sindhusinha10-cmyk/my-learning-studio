@@ -391,6 +391,70 @@ DATE: 2006
 CONFIDENCE: medium
 HOME: ch23 s23-1
 
+### [F-046] FACT · the disaster Act's own chain of command
+CLAIM: The Disaster Management Act, 2005 puts a National Executive Committee under the Chairperson of the National Disaster Management Authority to assist it, creates a National Institute of Disaster Management and the National Disaster Response Force, and requires every authority to prepare a plan, so the Act's architecture is 3 authorities, 4 plans and 2 support institutions rather than a single disaster service.
+SOURCE: Disaster Management Act, 2005, sections 8, 10, 11, 42, 44 and 46.
+DATE: 2005-12-23
+CONFIDENCE: high
+HOME: ch23 s23-10
+
+### [F-047] FACT · who may suspend an advocate or a doctor
+CLAIM: The Bar Council of India and a State Bar Council may reprimand, suspend or remove an advocate from the roll under sections 35 and 36 of the Advocates Act, 1961, with an appeal to the Bar Council of India and then to the Supreme Court under section 38, and the National Medical Commission may take disciplinary action against a registered medical practitioner under its 2019 Act, so these two bodies hold a power no advisory commission in this chapter holds: the power to stop a person from practising.
+SOURCE: Advocates Act, 1961, sections 35, 36, 37 and 38; National Medical Commission Act, 2019, sections 27 to 30.
+DATE: 2019-08-08
+CONFIDENCE: high
+HOME: ch23 s23-11
+
+### [F-048] FACT · the Law Commission's term is a resolution term
+CLAIM: The Law Commission is constituted for a fixed term, now 3 years, by a resolution that names its chairperson and members, and because the term is fixed by the executive and not by a statute, a Commission's work can stop with the expiry of its term and resume only when a new one is constituted, which is the practical cost of the category that also holds NITI Aayog.
+SOURCE: Government of India, Ministry of Law and Justice, resolutions constituting the Law Commission from 1955 onward, including the twenty second Commission.
+DATE: 2022
+CONFIDENCE: medium
+HOME: ch23 s23-12
+
+### [F-049] FACT · the Delimitation Commission and the court's door
+CLAIM: The Delimitation Act, 2002 provides a Commission of 3 members, a retired judge of the Supreme Court as chairperson and the Chief Election Commissioner or an Election Commissioner and the State Election Commissioner concerned as ex officio members, and section 10(2) says its orders have the force of law and shall not be called in question in any court.
+SOURCE: Delimitation Act, 2002, sections 3, 4 and 10.
+DATE: 2002-06-03
+CONFIDENCE: high
+HOME: ch23 s23-13
+
+### [F-050] FACT · the two censuses the freeze left behind
+CLAIM: The Constitution (Eighty-fourth Amendment) Act, 2001 continued the 1971 population for the allocation of seats to the States while permitting a readjustment of constituencies within a State on the 2001 census, and the Constitution (Eighty-seventh Amendment) Act, 2003 allowed the same readjustment of seats reserved for the Scheduled Castes and the Scheduled Tribes, so between 2001 and 2026 the boundaries could move and the numbers could not.
+SOURCE: Constitution (Eighty-fourth Amendment) Act, 2001; Constitution (Eighty-seventh Amendment) Act, 2003; Article 82 as amended.
+DATE: 2003-06-28
+CONFIDENCE: high
+HOME: ch23 s23-13
+
+### [F-051] FACT · the State Public Service Commission under the Constitution
+CLAIM: Article 315 provides that there shall be a Public Service Commission for the Union and one for each State, and Article 315(2) allows two or more States to agree to a Joint State Public Service Commission by a resolution of each House of their legislatures, with the President appointing its members and the Governor of the State that hosts it removing the power of appointment for that State, which is the one form of the commission that a question rarely asks about and the Constitution does provide.
+SOURCE: Constitution of India, Article 315(1) and 315(2); Article 316(1) and 316(2).
+DATE: 1950-01-26
+CONFIDENCE: high
+HOME: ch23 s23-14
+
+### [F-052] FACT · the State commission's own bar, in two parts
+CLAIM: A State Human Rights Commission may inquire into a complaint against a public servant of the State but not into a matter pending before a State commission or another commission, and the 2019 amendment allowed the Central Government to confer on State commissions the human rights work of Union territories other than Delhi, which was done by notification, so the State commission's map of jurisdiction changed in 2019 without a new Act for each territory.
+SOURCE: Protection of Human Rights Act, 1993, section 21(5), section 36(2) and section 21(6) as inserted in 2019.
+DATE: 2019
+CONFIDENCE: high
+HOME: ch23 s23-3
+
+### [F-053] FACT · what the NIA Act does with the Schedule
+CLAIM: The 2008 Act confines the Agency to offences listed in its Schedule and allows the Central Government to amend that Schedule by notification, which is how the 2019 amendment brought 4 sets of offences within the Agency's reach without a fresh statute, and the Agency must take up a case referred by a State government or investigated by it and may then take it over.
+SOURCE: National Investigation Agency Act, 2008, sections 3, 4, 5 and 6 and the Schedule; National Investigation Agency (Amendment) Act, 2019.
+DATE: 2019-08-02
+CONFIDENCE: high
+HOME: ch23 s23-9
+
+### [F-054] FACT · the three that were written into the Constitution, and when
+CLAIM: The National Commission for Scheduled Castes is the oldest of the three, made a constitutional body by the Constitution (Sixty-fifth Amendment) Act, 1990, the National Commission for Scheduled Tribes was carved out of it by the Constitution (Eighty-ninth Amendment) Act, 2003 with effect from 19 February 2004, and the National Commission for Backward Classes came last, by the Constitution (One Hundred and Second Amendment) Act, 2018, which added Article 338B and article 342A.
+SOURCE: Constitution of India, Articles 338, 338A, 338B and 342A; Constitution (Sixty-fifth Amendment) Act, 1990; Constitution (Eighty-ninth Amendment) Act, 2003; Constitution (One Hundred and Second Amendment) Act, 2018.
+DATE: 2018-08-11
+CONFIDENCE: high
+HOME: ch23 s23-4
+
+
 ---
 
 ## 5. PROVISIONS
