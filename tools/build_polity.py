@@ -394,7 +394,9 @@ def build(check=False):
                     'the-charges': '03b-the-charges.html',
                     'the-legacy': '03c-the-legacy.html',
                     'preamble': '05-preamble.html',
-                    'centre-state-relations': '19-centre-state-relations.html'}.get(slug, '')
+                    'centre-state-relations': '19-centre-state-relations.html',
+                    'constitutional-bodies': '23-constitutional-bodies.html',
+                    'non-constitutional-bodies': '24-non-constitutional-bodies.html'}.get(slug, '')
         if BOOK_SRC:
             BOOK_SRC = os.path.join(ROOT, 'book', 'src', BOOK_SRC)
         if BOOK_SRC and os.path.exists(BOOK_SRC):

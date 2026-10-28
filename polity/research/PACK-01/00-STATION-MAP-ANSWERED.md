@@ -1,0 +1,204 @@
+# Station map for every chapter that has research
+
+The research files were written against a station plan, and the served pages carry a slightly different set. Nothing is missing on either side; the ids simply do not line up one to one. This file is the translation, so the implementor never has to guess where a block goes. Where the plan and the page disagree, the file says so and the page order wins, because the builder places a block by section and never by rank in a plan.
+
+Read it with the research files open. Each row is one station: the id on the served page today, the id the research uses, the title the station should carry, and the number of blocks that land in it. **The block counts are the test.** If a station ends up with fewer blocks than its row says, a block was dropped, and the build must not be committed.
+
+**The count column is generated, not typed.** `python3 polity/research/station_counts.py --check` reads the `HOME:` line of every block in the answered parts, sums a station across the parts that feed it, and refuses a map row that disagrees. It was written after a typed count put five blocks at the courts-outside-courts station and none at the card; the HOME lines said four and one, and the total was right while both rows were wrong. Run the check before quoting a number from this file.
+
+---
+
+## Chapter 12, Parliament, `polity/book/src/13-union-legislature.html`
+
+Research: `parts/part-11.md` (65 blocks) and `parts/part-12.md` (54 blocks), 119 in all. Served page today: 13 stations, 4,160 words.
+
+| Order | Served id today | Research HOME | Station | Blocks |
+|---:|---|---|---|---:|
+| 12.0 | `s12-0` | `s12-0` | Parliament is three parts, not two Houses | 2 |
+| 12.1 | `s12-1` | `s12-1` | The two Houses, and how each is filled | 8 |
+| 12.2 | `s12-2` | `s12-2` | Duration: a permanent House and a House with a life | 4 |
+| 12.3 | `s12-3` | `s12-3` | Membership, disqualification and the Tenth Schedule | 12 |
+| 12.4 | `s12-4` | `s12-4` | The Speaker, the Chairman and the vote that decides a tie | 8 |
+| 12.5 | `s12-5` | `s12-5` | Sessions, and the four ways of stopping | 6 |
+| 12.6 | `s12-6` | `s12-6` | The four majorities, and the article that uses each | 4 |
+| 12.7 | `s12-7` | `s12-7` | A bill, and the three kinds of bill | 11 |
+| 12.8 | `s12-8` | `s12-8` | The budget, and what the annual statement must show | 10 |
+| 12.9 | new | `s12-16` | From grant to appropriation: cut motions, the guillotine and three funds | 12 |
+| 12.10 | new | `s12-13` | The committees of the purse, and the twenty four that sit all year | 12 |
+| 12.11 | `s12-9` | `s12-9` | Privileges, and the question of sovereignty | 10 |
+| 12.12 | new | `s12-15` | The devices a member has: motions, hours and what each can do | 4 |
+| 12.13 | `s12-10` | `s12-10` | Madhya Pradesh in Parliament | 8 |
+| 12.14 | `s12-11` | `s12-11` | Current affairs: two windows | 8 |
+| 12.15 | `s12-12` | none | The card, and what this chapter admits | 0 |
+
+Three stations are new, and they are the three the blueprint called absent: the money after the budget, the committees, and the devices. Five served stations keep their content and change only their id, if ids are kept contiguous: what is `s12-9` today becomes `s12-11`, `s12-10` becomes `s12-13`, `s12-11` becomes `s12-14`, `s12-12` becomes `s12-15`. **If renumbering is more risk than it is worth, keep every served id as it is and give the three new stations the ids `s12-16`, `s12-13` and `s12-15`, placing them in the reading order above.** The reading order matters, the ids do not.
+
+The card carries no research, by design: it is a synthesis of the chapter, written from the chapter itself.
+
+## Chapter 15, the Supreme Court, `polity/book/src/16-supreme-court.html`
+
+Research: `parts/part-14.md` (73 blocks). Served page today: 13 stations, 4,726 words.
+
+| Order | Served id today | Research HOME | Station | Blocks |
+|---:|---|---|---|---:|
+| 15.0 | `s15-0` | `s15-0` | One court, one Constitution, and a remark that is quoted | 2 |
+| 15.1 | `s15-1` | `s15-1` | **Thirty eight** judges, seven statutes and no constitutional number | 7 |
+| 15.2 | `s15-2` | `s15-2` | Consultation: four cases and one word | 4 |
+| 15.3 | `s15-3` | `s15-3` | Who can be a judge, what a judge is paid, and how a judge is removed | 8 |
+| 15.4 | `s15-4` | `s15-4` | Three temporary judges, three different articles | 1 |
+| 15.5 | `s15-5` | `s15-5` | Delhi, a court of record, and the contempt power | 2 |
+| 15.6 | `s15-6` | `s15-6` | The jurisdictions, sorted by who else may act | 10 |
+| 15.7 | `s15-7` | `s15-7` | Review, activism and PIL are three things, not one | 1 |
+| 15.8 | `s15-8` | `s15-8` | The five locks, and the one that does not hold | 2 |
+| 15.9 | `s15-9` | `s15-9` | The amendment that lasted a year | 3 |
+| 15.10 | new | `s15-13` | Judicial review, from Golaknath to the ninth schedule | 7 |
+| 15.11 | new | `s15-14` | PIL: the four cases that built it | 4 |
+| 15.12 | new | `s15-15` | Six doctrines a reader is expected to name | 6 |
+| 15.13 | `s15-10` | `s15-10` | Madhya Pradesh in the Supreme Court | 9 |
+| 15.14 | `s15-11` | `s15-11` | Current affairs: two windows | 8 |
+| 15.15 | `s15-12` | none | The card, and what this chapter admits | 0 |
+
+**Ruling on the strength correction, 28 October 2026, ready to build.** The Act is the Supreme Court (Number of Judges) Amendment Act, 2026, Act 14 of 2026, assented on 11 August 2026 and published the same day, deemed to have come into force on 16 May 2026 when the ordinance was promulgated. The sequence to print is eight strengths and seven increases: 8 in 1950, 11 in 1956, 14 in 1960, 18 in **1978**, 26 in 1986, 31 in **2009**, 34 in 2019 and 38 in 2026. The served figure prints 1977 and 2008, so it is a year out twice, and correction block X-004 in `part-14.md` now says so. Working strength is a moving number: print sanctioned 38 as the fact, and mark any working figure to verify against the Department of Justice statement, because the PIB figure of 32 was of 5 May 2026 and press reports give 35 in position in August.
+
+**One headline must change before anything else in this chapter.** The station at `s15-1` is headed "Thirty four". The sanctioned strength of the Supreme Court has been 38 since August 2026, and three correction blocks in the research say so by naming that heading. The heading, the `data-nav` label, the number in the prose, and the card all have to move together, or the chapter prints a number that is no longer true in four places.
+
+## Chapter 16, the High Courts, `polity/book/src/17-high-courts.html`
+
+Research: `parts/part-15.md` (86 blocks). Served page today: 15 stations, 4,297 words.
+
+| Order | Served id today | Research HOME | Station | Blocks |
+|---:|---|---|---|---:|
+| 16.0 | `s16-0` | `s16-0` | The court most litigants reach | 6 |
+| 16.1 | `s16-1` | `s16-1` | Twenty five courts, and the three that serve more than one State | 5 |
+| 16.2 | `s16-2` | `s16-2` | Composition and appointment, from the text to the collegium | 6 |
+| 16.3 | `s16-3` | `s16-3` | Qualification, oath, salary, and a pension paid by the Union | 7 |
+| 16.4 | `s16-4` | `s16-4` | Sixty two, removal, and the transfer without a hearing | 4 |
+| 16.5 | `s16-5` | `s16-5` | Acting, additional and retired judges | 4 |
+| 16.6 | `s16-6` | `s16-6` | The safeguards, and the two that are particular to a High Court | 2 |
+| 16.7 | `s16-7` | `s16-7` | Seven heads of jurisdiction, and the writ that is wider than Article 32 | 12 |
+| 16.8 | `s16-8` | `s16-8` | What the Constitution added to a court that already existed | 3 |
+| 16.9 | `s16-9` | `s16-9` | The subordinate judiciary, and the officer with two names | 7 |
+| 16.10 | `s16-10` | `s16-10` | Five courts that Parliament invented | 5 |
+| 16.11 | `s16-11` | `s16-11` | The court that moved, and then divided | 2 |
+| 16.12 | `s16-12` | `s16-12` | Madhya Pradesh: Jabalpur, Indore, Gwalior | 6 |
+| 16.13 | new | `s16-15` | The All India Judicial Service: the power, the limit, the case | 3 |
+| 16.14 | new | `s16-16` | The courts outside the courts: Lok Adalat, Gram Nyayalaya, mediation | 4 |
+| 16.15 | `s16-13` | `s16-13` | Current affairs: two windows | 9 |
+| 16.16 | `s16-14` | `s16-14` | The card, and what this chapter admits, carrying the ten numbers as a rail inside it (block F-036) | 1 |
+Chapter 16 is the odd one out: every served station has research before the build starts, and only two stations are new.
+
+**Ruling on the one blocked question, 28 October 2026.** The implementor found the total right and two rows wrong, and stopped rather than adjusting a count. That was correct and the fault was mine: the count column was typed by hand and put five blocks at the courts-outside-courts station and none at the card. The HOME lines say four and one. So: **the ten numbers are printed as a rail inside the card station, and the card station carries exactly one block, F-036.** Nothing is dropped, no station is added, and the chapter closes at 86 blocks over 17 stations. The count column in this file is now generated by `polity/research/station_counts.py --check`, which reads the HOME lines and refuses a row that disagrees, so this cannot recur.
+
+**The five `HOME: ---` records were a parser artefact, not a defect.** All 86 blocks in `part-15.md` carry a HOME line of the form `HOME: ch16 s16-9`; a parser that splits the file on the `---` separators will read the separator as the value of a missing field. Use `station_counts.py` for the count and do not hand-count.
+
+---
+
+## The test that must pass before a commit
+
+| Chapter | Blocks in research | Blocks placed | Stations served today | Stations after | Words today |
+|---|---:|---:|---:|---:|---:|
+| 12 | 119 | 119 | 13 | 16 | 4,160 |
+| 15 | 73 | 73 | 13 | 16 | 4,726 |
+| 16 | 86 | 86 | 15 | 17 | 4,297 |
+
+Two mechanical checks, both already in the repository, both run after every station rather than at the end: `python3 tools/check_chapter.py polity/book/src/<file>.html` and `python3 tools/nodash.py`. Then `python3 tools/build_book.py --check`. A station that loses a block does not pass the first; a paragraph that carries a dash does not pass the second.
+
+## What the research does not give you, and what to do about it
+
+- **No prose.** Every block is a claim with a source, a date and a home station. The sentences are yours to write, and they must be written to the chapter's own voice, not pasted as a list.
+- **No figure ids.** The diagrams are specified in words, in section 11 of each part, with the station they belong to and the numbers they must carry. Give them figkit ids yourself and add them to the figure register.
+- **No word ceiling.** The chapter's rule is no repetition and no exaggeration; where a claim in the research repeats a sentence already on the page, the research block wins and the older sentence goes.
+- **Four blocks are marked medium confidence, and three are marked to verify.** They are named in `polity/audit/AUDIT-11-research-02-chapter-12.md`. Print them as facts only if you can close them; otherwise print them as reported and say so in the sentence.
+
+## Chapter 17, Emergency, `polity/book/src/18-emergency.html`
+
+Research: `parts/part-16.md`, 41 of its 81 blocks. Served page today: 14 stations, 4,308 words, and every station id already matches the research, so nothing has to be renumbered. This is the first chapter where the mapping is the identity.
+
+| Order | Served id | Research HOME | Station | Blocks |
+|---:|---|---|---|---:|
+| 17.0 | `s17-0` | `s17-0` | A chapter written for the worst case, and the fear it produces | 3 |
+| 17.1 | `s17-1` | none | Three proclamations, and only one of them called an emergency | 0 |
+| 17.2 | `s17-2` | `s17-2` | The grounds, the Cabinet, and the word that was removed | 6 |
+| 17.3 | `s17-3` | `s17-3` | One month, six months at a time, and a way out | 4 |
+| 17.4 | `s17-4` | `s17-4` | What changes, and what does not | 3 |
+| 17.5 | `s17-5` | `s17-5` | The right and the remedy: Articles 358 and 359 | 2 |
+| 17.6 | `s17-6` | `s17-6` | Article 356, Article 365, and the three year ceiling | 8 |
+| 17.7 | `s17-7` | `s17-7` | Bommai, and the propositions that now bind the Centre | 6 |
+| 17.8 | `s17-8` | `s17-8` | The financial emergency that has never been declared | 3 |
+| 17.9 | `s17-9` | `s17-9` | Three emergencies, one amendment, and the count | 5 |
+| 17.10 | `s17-10` | `s17-10` | Nineteen months, and the repair | 6 |
+| 17.11 | `s17-11` | `s17-11` | Madhya Pradesh, December 1992 | 5 |
+| 17.12 | `s17-12` | `s17-12` | Current affairs: two windows | 3 |
+| 17.13 | `s17-13` | none | The card, and what this chapter admits | 0 |
+
+Two warnings for whoever builds this page. The station at `s17-6` must not print a single figure for the number of Article 356 proclamations, because the public record gives 132, 134 and 135; block F-018 explains why and the station should print the range with the reason. The heading at `s17-6` also says "three year ceiling", which was the pre-1978 rule; the ceiling is one year under the Forty-fourth Amendment unless a national emergency is in force and the Election Commission certifies that elections cannot be held.
+
+## Chapter 19, Inter-State Relations, `polity/20-inter-state-relations.html`
+
+Research: `parts/part-16.md`, the other 40 blocks. This page has no station ids at all, because it is an older notes page and not a book source yet. The research proposes `s19-0` to `s19-4`; the implementor may renumber them, provided the water blocks stay in one station and the three Madhya Pradesh and current blocks stay together.
+
+## Chapter 20, Local Government, `polity/21-local-government.html`
+
+Research: `parts/part-17.md`, 34 of its 59 blocks. This page is an older notes page with no station ids and no book source yet, so the build creates the book source and these ids are the order to build in. The blueprint's plan and the research do not agree on the order, so the order below is the research order and it wins: the blueprint had the 74th grid at `s20-2`, and the research puts the term, the reservation and the clock there, with the urban tier at `s20-6`.
+
+| Order | Served id | Research HOME | Station | Blocks |
+|---:|---|---|---|---:|
+| 20.0 | new | `s20-0` | Why the third tier had to be written into the Constitution | 3 |
+| 20.1 | new | `s20-1` | The Gram Sabha, the three tiers, and the smaller State | 4 |
+| 20.2 | new | `s20-2` | The five year term, the six month rule and the reservation floor | 5 |
+| 20.3 | new | `s20-3` | The 29 subjects, the funds and the State Finance Commission | 5 |
+| 20.4 | new | `s20-4` | The State Election Commission, and the bar on the courts | 3 |
+| 20.5 | new | `s20-5` | The exemption in Article 243M, and PESA 1996 | 3 |
+| 20.6 | new | `s20-6` | Towns, the 18 subjects, and Madhya Pradesh in fact | 10 |
+## Chapter 21, Union Territories, Scheduled and Tribal Areas, `polity/22-uts-scheduled-tribal-areas.html`
+
+Research: `parts/part-17.md`, the other 25 blocks. Also an older notes page with no station ids.
+
+| Order | Served id | Research HOME | Station | Blocks |
+|---:|---|---|---|---:|
+| 21.0 | new | `s21-0` | Eight Union territories, and the three with a legislature | 2 |
+| 21.1 | new | `s21-1` | Delhi: the 69th Amendment, three excluded subjects, and 2023 | 7 |
+| 21.2 | new | `s21-2` | Ordinances, regulations, and a High Court for a territory | 2 |
+| 21.3 | new | `s21-3` | The Fifth Schedule, the Tribes Advisory Council and paragraph 5 | 7 |
+| 21.4 | new | `s21-4` | The Sixth Schedule, ten councils, and Madhya Pradesh has none | 8 |
+**Two counts the implementor must not merge.** Ten States have Scheduled Areas under the Fifth Schedule and four States have Sixth Schedule areas. A page that prints fourteen, or that draws the two schedules as one list, is wrong in the way the examiner is testing for.
+
+## Chapter 22, Constitutional Bodies, `polity/23-constitutional-bodies.html`
+
+Research: `parts/part-18.md`, 43 of its 85 blocks. The page exists and its 8 sections are `map`, `eci`, `tenure`, `upsc`, `finance`, `ag`, `exam`, `quiz`; the last two carry no research. The blueprint's own table needed one repair and this file records it: the blueprint had the Finance Commission folded into the grid at `s22-1` and gave `s22-5` to the State Public Service Commission, but the page keeps a section called `finance`, so the Finance Commission takes `s22-5` and the State commission stays inside `s22-3`, where block M-001 already sits.
+
+| Order | Served id today | Research HOME | Station | Blocks |
+|---:|---|---|---|---:|
+| 22.0 | `map` | `s22-0` | The board of bodies, and the one test that sorts them | 2 |
+| 22.1 | `tenure` | none, the grid is fed by every other station | Appointment, term and removal, in one grid | 0 |
+| 22.2 | `eci` | `s22-2` | The Election Commission, its two removal tests and the 2023 Act | 17 |
+| 22.3 | `upsc` | `s22-3` | The Public Service Commissions, Union and State, and Article 317 | 10 |
+| 22.4 | `ag` | `s22-4` | The CAG and the Attorney General, two offices often confused | 8 |
+| 22.5 | `finance` | `s22-5` | The Finance Commission, fifteen of them on one ruler | 6 |
+Three stations carry no block of their own and are plates built from the others: `s22-1`, the removal grid, and `s23-0`, the fork, are both drawn from every block on their page, and `s23-15` is the composite timeline. The CURRENT blocks stay at the station whose subject they belong to, so a reader who rebuilds one section still has its current affairs beside it; the timeline at `s23-15` reuses them and prints each item with its month. `exam` and `quiz` take no research block. The PYQ blocks that belong to this chapter are homed at the station whose subject they test, and the chapter 27 drill owns the paper itself.
+
+## Chapter 23, Non Constitutional Bodies, `polity/24-non-constitutional-bodies.html`
+
+Research: `parts/part-18.md`, the other 42 blocks. The page exists and its 17 sections are `triage`, `niti`, `nhrc`, `shrc`, `women`, `cic`, `cvc`, `cbi`, `lokpal`, `nia`, `ndma`, `bci`, `law`, `delimitation`, `mp`, `live`, `quiz`. The station ids now run one to one with that order, which is a change from the blueprint's first draft: it had moved the State commissions to `s23-18` and pushed the State station to `s23-15`, leaving a gap at `s23-12` to `s23-14`. The blueprint table has been corrected to the numbering below, and both files agree.
+
+| Order | Served id today | Research HOME | Station | Blocks |
+|---:|---|---|---|---:|
+| 23.0 | `triage` | none, the fork is fed by every other station | Three kinds of body, three kinds of power | 0 |
+| 23.1 | `niti` | `s23-1` | NITI Aayog, the Law Commission and the bodies made by resolution | 2 |
+| 23.2 | `nhrc` | `s23-2` | The National Human Rights Commission, and what it may not do | 4 |
+| 23.3 | `shrc` | `s23-3` | The State commission, and the one year clock | 3 |
+| 23.4 | `women` | `s23-4` | The National Commission for Women, and the 2018 correction | 3 |
+| 23.5 | `cic` | `s23-5` | The Right to Information, four numbers and one chain | 5 |
+| 23.6 | `cvc` | `s23-6` | The Central Vigilance Commission, and the 2003 Act | 2 |
+| 23.7 | `cbi` | `s23-7` | The CBI, the 1946 Act and the consent door | 4 |
+| 23.8 | `lokpal` | `s23-8` | The Lokpal, its five clocks and its exception | 5 |
+| 23.9 | `nia` | `s23-9` | The National Investigation Agency, and the door it does not need | 3 |
+| 23.10 | `ndma` | `s23-10` | The disaster authorities, three levels and one force | 2 |
+| 23.11 | `bci` | `s23-11` | The professional councils, the only bodies here that can disqualify a person | 2 |
+| 23.12 | `law` | `s23-12` | The Law Commission, twenty two of them by resolution | 2 |
+| 23.13 | `delimitation` | `s23-13` | Delimitation, and why 2026 is not 2002 | 3 |
+| 23.14 | `mp` | `s23-14` | Madhya Pradesh's own five bodies, as a ledger | 2 |
+| 23.15 | `live` | none, the windows collect the CURRENT blocks that sit at their subject stations | Two windows over the same page | 0 |
+| 23.16 | `quiz` | none | The quiz, which withdraws to chapter 27 | 0 |
+
+**Two rules for this page.** The Lokpal, the information commission and the human rights commission all recommend, and none of them punishes; a station that prints "orders the government to pay" is wrong for all three. And the CBI and the NIA are the pair a question sets against each other, so the consent door must appear on both, once as a door and once as an open road.

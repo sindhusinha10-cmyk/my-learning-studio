@@ -168,52 +168,32 @@ def frame(h, body, title, aria, w=W, note='', plate=False):
 def ladder(rungs, title='', aria='', note=''):
     """A rising sequence of cases. rungs = [(year, name, holding, tone)].
 
-    Up to four rungs climb as a staircase across the page; five or more fall
-    back to a rising column, because a staircase that wide makes every box too
-    narrow to hold a holding.
+    The year column is measured and the name is drawn after it, so a rung whose
+    label is a word rather than a year ("section 21(5)", "3 years") cannot print
+    on top of the name beside it. The step is drawn as an indent and a connector
+    that joins one rung to the next, because a ladder whose arrows do not touch
+    its rungs is decoration.
     """
     n = len(rungs)
+    box_h, step_y, indent = 62.0, 82.0, 34.0
+    y0 = 84.0
+    height = y0 + n * step_y + 18
     body = []
-    if n <= 4:                                   # staircase
-        bw, bh, run, rise, top = 200, 104, 232, 62, 92
-        h = top + rise * (n - 1) + bh + 96
-        for i, (year, name, hold, tone) in enumerate(rungs):
-            tone = tone or ('indigo' if i % 2 == 0 else 'amber')
-            x, y = 58 + i * run, top + (n - 1 - i) * rise
-            body.append(rect(x, y, bw, bh, TINT[tone], C[tone], 9, sw=1.3))
-            body.append(text(x + 14, y + 24, str(year), 13, C[tone], True))
-            body.append(text(x + 14, y + 45, name, 13, INK, True))
-            pp, _ = para(x + 14, y + 66, hold, 11.2, bw - 26, MUTE)
-            body.append(pp)
-        body.append(line(58, h - 62, 58 + run * (n - 1) + bw, h - 62, RULE, 1.5, arrow=True))
-        body.append(text(58, h - 42, 'earlier · narrower', 11, MUTE))
-        body.append(text(58 + run * (n - 1) + bw, h - 42, 'later · wider',
-                         11, MUTE, anchor='end'))
-        return frame(h, '\n'.join(body), title, aria, note=note), h
-
-    ramp, top, x0 = 14, 88, 54                   # rising column
-    bw = W - x0 - 44 - (n - 1) * ramp
-    # each rung is as tall as its own wrapped holding needs, never one fixed height
-    boxes, y = [], top
-    for year, name, hold, tone in rungs:
+    yw = max(58.0, max(tw(str(r[0]), 12.2, True) for r in rungs) + 18)
+    for i, (year, name, holding, tone) in enumerate(rungs):
         tone = tone or 'indigo'
-        bh = 52 + 18 * len(wrap(hold, 11.6, bw - 100))
-        boxes.append((y, bh, tone, year, name, hold))
-        y += bh + 22
-    h = y + 34
-    for i, (y, bh, tone, year, name, hold) in enumerate(boxes):
-        x = x0 + i * ramp
-        body.append(rect(x, y, bw, bh, TINT[tone], C[tone], 8, sw=1.2))
-        body.append(text(x + 18, y + 30, str(year), 13.5, C[tone], True))
-        body.append(text(x + 82, y + 30, name, 13.2, INK, True))
-        pp, _ = para(x + 82, y + 52, hold, 11.6, bw - 100, MUTE)
-        body.append(pp)
+        x = 48.0 + i * indent
+        w = W - 48.0 - x
+        y = y0 + i * step_y
+        body.append(rect(x, y, w, box_h, TINT[tone], C[tone], 7, sw=1.2))
+        body.append(text(x + 14, y + 26, str(year), 12.2, C[tone], True))
+        body.append(text(x + 14 + yw, y + 26, name, 12.4, INK, True))
+        p, _ = para(x + 14 + yw, y + 44, holding, 11.2, w - yw - 34, INK)
+        body.append(p)
         if i < n - 1:
-            body.append(line(x + 30, y + bh, x + 30 + ramp, y + bh + 22,
-                             MUTE, 1.2, arrow=True))
-    body.append(path(f'M 40 {top - 8} L {40 + (n - 1) * ramp} {h - 26}', RULE, 1.2, dash='5 5'))
-    body.append(text(36, h - 10, 'earlier', 11, MUTE))
-    return frame(h, '\n'.join(body), title, aria, note=note), h
+            nx = 48.0 + (i + 1) * indent
+            body.append(line(x + 26, y + box_h, nx + 26, y + step_y, C[tone], 1.5, arrow=True))
+    return frame(height, '\n'.join(body), title, aria, note=note), height
 
 
 # ---------------------------------------------------------------- a timeline

@@ -7570,3 +7570,11 @@ for _key, _fn in (('ch01-sheet-champaran', _sheets.champaran),
 from byhand_sketches import SKETCHES as _BYHAND  # noqa: E402
 
 FIGS.update(_BYHAND)
+
+
+# Chapters 22 and 23 draw the twelve carriers the blueprint allows. Five of them,
+# Tile, Ruler, Fork, Ledger and Map, have no generic layout, so their drawings
+# live in their own module and are registered here.
+from figures_ch2223 import FIGS as _CH2223  # noqa: E402
+
+FIGS.update(_CH2223)
