@@ -465,7 +465,7 @@ Research: the other 44 blocks of `parts/part-06.md`. Same rule: the page's ids a
 
 ## Chapter 1, Historical Background 1600 to 1947, `01a-trading-company.html`, `01b-company-rule.html`, `01c-crown-and-transfer.html`
 
-Research: `parts/part-01.md` (53 blocks, 1600 to 1781) and `parts/part-02.md` (70 blocks, 1784 to 1947). **Chapter 01 is the one chapter whose station ids are not of the s-form**: the pages were built before the s-ids existed and carry `p1-s1`, `p2-s7`, `p3-s23`. `station_counts.py` reads that form as well as the other two, and a builder must not renumber them.
+Research: `parts/part-01.md` (53 blocks, 1600 to 1781), `parts/part-02.md` (70 blocks, 1784 to 1947) and `parts/part-23.md` (61 blocks, 1876 to 1946, the movements, the organisations and the trials). **The third part was added on 29 October 2026** after a search of the first two found no block at all on Jallianwala Bagh, the Dandi march, the Muslim League, the Ghadar Party, the AITUC, Tilak's trial or the INA trial. Its weight sits at `p3-s6` with 20 blocks, the organisations and the campaigns, and at `p3-s23` with 22, the State's own record. **Chapter 01 is the one chapter whose station ids are not of the s-form**: the pages were built before the s-ids existed and carry `p1-s1`, `p2-s7`, `p3-s23`. `station_counts.py` reads that form as well as the other two, and a builder must not renumber them.
 
 | Order | Served id today | Research HOME | Station | Blocks |
 |---:|---|---|---|---:|
@@ -487,24 +487,24 @@ Research: `parts/part-01.md` (53 blocks, 1600 to 1781) and `parts/part-02.md` (7
 | 1.s3 | `p3-s3` | `p3-s3` | Part 3 station 3 | 1 |
 | 1.s4 | `p3-s4` | `p3-s4` | Part 3 station 4 | 1 |
 | 1.s5 | `p3-s5` | `p3-s5` | Part 3 station 5 | 1 |
-| 1.s6 | `p3-s6` | `p3-s6` | Part 3 station 6 | 2 |
-| 1.s7 | `p3-s7` | `p3-s7` | Part 3 station 7 | 1 |
-| 1.s8 | `p3-s8` | `p3-s8` | Part 3 station 8 | 1 |
-| 1.s9 | `p3-s9` | `p3-s9` | Part 3 station 9 | 1 |
-| 1.s10 | `p3-s10` | `p3-s10` | Part 3 station 10 | 4 |
-| 1.s11 | `p3-s11` | `p3-s11` | Part 3 station 11 | 2 |
-| 1.s12 | `p3-s12` | `p3-s12` | Part 3 station 12 | 1 |
-| 1.s13 | `p3-s13` | `p3-s13` | Part 3 station 13 | 4 |
-| 1.s14 | `p3-s14` | `p3-s14` | Part 3 station 14 | 4 |
+| 1.s6 | `p3-s6` | `p3-s6` | Part 3 station 6 | 20 |
+| 1.s7 | `p3-s7` | `p3-s7` | Part 3 station 7 | 15 |
+| 1.s8 | `p3-s8` | `p3-s8` | Part 3 station 8 | 3 |
+| 1.s9 | `p3-s9` | `p3-s9` | Part 3 station 9 | 2 |
+| 1.s10 | `p3-s10` | `p3-s10` | Part 3 station 10 | 8 |
+| 1.s11 | `p3-s11` | `p3-s11` | Part 3 station 11 | 4 |
+| 1.s12 | `p3-s12` | `p3-s12` | Part 3 station 12 | 2 |
+| 1.s13 | `p3-s13` | `p3-s13` | Part 3 station 13 | 5 |
+| 1.s14 | `p3-s14` | `p3-s14` | Part 3 station 14 | 7 |
 | 1.s15 | `p3-s15` | `p3-s15` | Part 3 station 15 | 2 |
 | 1.s16 | `p3-s16` | `p3-s16` | Part 3 station 16 | 2 |
 | 1.s17 | `p3-s17` | `p3-s17` | Part 3 station 17 | 1 |
 | 1.s18 | `p3-s18` | `p3-s18` | Part 3 station 18 | 2 |
 | 1.s19 | `p3-s19` | none, written from the blocks beside it | Part 3 station 19 | 0 |
 | 1.s20 | `p3-s20` | `p3-s20` | Part 3 station 20 | 4 |
-| 1.s21 | `p3-s21` | `p3-s21` | Part 3 station 21 | 3 |
+| 1.s21 | `p3-s21` | `p3-s21` | Part 3 station 21 | 7 |
 | 1.s22 | `p3-s22` | none, written from the blocks beside it | Part 3 station 22 | 0 |
-| 1.s23 | `p3-s23` | `p3-s23` | Part 3 station 23 | 11 |
+| 1.s23 | `p3-s23` | `p3-s23` | Part 3 station 23 | 22 |
 | 1.s24 | `p3-s24` | `p3-s24` | Part 3 station 24 | 2 |
 | 1.s25 | `p3-s25` | none, written from the blocks beside it | Part 3 station 25 | 0 |
 | 1.s26 | `p3-s26` | none, written from the blocks beside it | Part 3 station 26 | 0 |
@@ -645,5 +645,4 @@ Chapter 19's note above says the page carries no station ids and the research pr
 | 19.2 | none | `s19-2` | Articles 261, 262 and the water tribunals | 10 |
 | 19.3 | none | `s19-3` | Inter State trade and Article 301 to 307 | 4 |
 | 19.4 | none | `s19-4` | Madhya Pradesh and current affairs | 3 |
-
 **A note on chapter 19's method.** Because the page has no ids, the implementor creates them from this table and must report back the 5 ids it created, so the next run of `station_counts.py` checks the same 5 rather than a new set.

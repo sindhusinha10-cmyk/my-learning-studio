@@ -36,7 +36,11 @@ HOME = re.compile(r'^HOME:\s*(.+)$', re.M)
 # is served as several pages (chapter 07 is s7a-*, s7b-* and s7c-*), and `p<page>-s<n>` for
 # chapter 01, which was built before the s-ids existed and still carries p1-s1 and p2-s7.
 STATION = re.compile(r'(?<![A-Za-z0-9])(?P<id>s[0-9]+[a-z]?-[0-9]+|p[0-9]+-s[0-9]+)(?![0-9])')
-MAP_ROW = re.compile(r'^\|\s*([0-9]+(?:\.[0-9]+)?[a-z]?)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*(\d+)\s*\|\s*$', re.M)
+# The order column is `18.13` for most chapters, `7a.3` where a chapter has parts, and
+# `1.s23` for chapter 01, whose ids are of the p-form (`p3-s23`). The earlier pattern read
+# only the numeric form, so every chapter 01 row was silently skipped and the check passed
+# on a table it had never read. The order cell is therefore matched as digits and letters.
+MAP_ROW = re.compile(r'^\|\s*([0-9][0-9.a-z]*)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*(\d+)\s*\|\s*$', re.M)
 
 
 def key(station):

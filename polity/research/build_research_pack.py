@@ -28,7 +28,7 @@ OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "PACK-01")
 PARTS = os.path.join(OUT, "parts")
 
 # ---------------------------------------------------------------------------
-# Part plan. 21 parts: 19 content parts and 2 cross-cutting masters.
+# Part plan. 23 parts: 19 planned, 2 cross-cutting masters, part 22 added for chapter 18 and part 23 for the movements layer of chapter 01.
 # The split is by expected answer size, not by chapter count: chapter 12 and
 # chapter 15 each take two parts because their shelf material is the largest,
 # while 24, 25 and 26 share one part because their sources are thin.
@@ -422,7 +422,7 @@ The division of labour changed on 28 October 2026. The other AIs in this project
 
 **The consequence for the part briefs.** A part brief is no longer an order to a researcher. It is a plan of record. When the auditor answers a part, the file `parts/part-NN.md` is replaced by the answer in the same ingest format, and the plan survives inside the answer as its TOPIC TREE and its GAPS AND SOURCES. A brief that has not yet been answered keeps the plan shape.
 
-**Parts answered:** all 22 of 22, 1,522 blocks, the 22nd added on 29 October for chapter 18. Part 01 and 02 (chapter 1, 123 blocks), 03 (chapter 2, 42 blocks), 04 (chapter 3, 46 blocks), 05 (chapter 4, 45 blocks), 06 (chapters 5 and 6, 74 blocks), 07 and 08 (chapter 7, 162 blocks), 11 and 12 (chapter 12, 119 blocks), 14 (chapter 15, 74 blocks), 15 (chapter 16, 86 blocks), 16 (chapters 17 and 19, 81 blocks), 17 (chapters 20 and 21, 59 blocks) 18 (chapters 22 and 23, 85 blocks) 19 (chapters 24, 25 and 26, 105 blocks) 13 (chapters 13 and 14, 84 blocks), 10 (chapters 10 and 11, 86 blocks) 09 (chapters 8 and 9, 82 blocks), 20 (the Madhya Pradesh master, 55 blocks), 21 (the current affairs master, 54 blocks) and 22 (chapter 18, 60 blocks). Part 15 is the first part written by an external AI from `EXTERNAL-PROMPT-part-15-chapter-16.md` and then audited here: 4 blocks corrected, 4 dropped as unverifiable, 13 added to fill three stations the external answer left with no block at all. Every answered part carries the thirteen sections with no missing field and no dash, checked by `tools/ingest_research.py` on the served branch and again by `polity/research/check_pack.py` on this one. `00-MANIFEST.md` prints that check file by file.
+**Parts answered:** all 23 of 23, 1,583 blocks, the 22nd added on 29 October for chapter 18 and the 23rd for the movements layer of chapter 01. Part 01 and 02 (chapter 1, 123 blocks), 03 (chapter 2, 42 blocks), 04 (chapter 3, 46 blocks), 05 (chapter 4, 45 blocks), 06 (chapters 5 and 6, 74 blocks), 07 and 08 (chapter 7, 162 blocks), 11 and 12 (chapter 12, 119 blocks), 14 (chapter 15, 74 blocks), 15 (chapter 16, 86 blocks), 16 (chapters 17 and 19, 81 blocks), 17 (chapters 20 and 21, 59 blocks) 18 (chapters 22 and 23, 85 blocks) 19 (chapters 24, 25 and 26, 105 blocks) 13 (chapters 13 and 14, 84 blocks), 10 (chapters 10 and 11, 86 blocks) 09 (chapters 8 and 9, 82 blocks), 20 (the Madhya Pradesh master, 55 blocks), 21 (the current affairs master, 54 blocks) and 22 (chapter 18, 60 blocks). Part 15 is the first part written by an external AI from `EXTERNAL-PROMPT-part-15-chapter-16.md` and then audited here: 4 blocks corrected, 4 dropped as unverifiable, 13 added to fill three stations the external answer left with no block at all. Every answered part carries the thirteen sections with no missing field and no dash, checked by `tools/ingest_research.py` on the served branch and again by `polity/research/check_pack.py` on this one. `00-MANIFEST.md` prints that check file by file.
 
 ---
 
@@ -848,6 +848,38 @@ def render_part(d):
                  "into GAPS AND SOURCES and say what would settle it.\n"
                  "- Do not use an em dash or an en dash anywhere.\n")
     return "\n".join(lines) + "\n"
+
+
+part(22, ["18"], ["19-centre-state-relations.html"],
+     ["s18-0 to s18-19"],
+     ["Article 246 and the three lists with their counts",
+      "Article 254 and the repugnancy rule with its clause (2) escape",
+      "the five doors: Articles 249, 250, 252, 253 and 356",
+      "the four levers: the Governor, the directions, the All India Services and money",
+      "Article 263 and the Inter State Council, and the Finance Commission from 1951 to the 16th",
+      "the GST Council and Mohit Minerals",
+      "Madhya Pradesh and the current affairs of the chapter"],
+     ["the exact date and terms of the 16th Finance Commission's report",
+      "the States named in the 2023 reference to the Commission",
+      "the current affairs of the chapter, dated and attributed"],
+     "Constitution Articles 245 to 263, 268 to 293; the Finance Commission reports; Sarkaria and Punchhi; the GST Council papers",
+     60,
+     "added on 29 October 2026, because the plan had written part 18 for chapters 22 and 23 and left chapter 18 with no part of its own")
+
+part(23, ["01"], ["01b-company-rule.html", "01c-crown-and-transfer.html"],
+     ["p3-s6", "p3-s7", "p3-s8", "p3-s9", "p3-s10", "p3-s11", "p3-s12", "p3-s13", "p3-s14", "p3-s21", "p3-s23"],
+     ["the organisations from 1876 to 1934, with their founding dates",
+      "the strategies: revolutionary, Gandhian and constitutional",
+      "the repression: sedition, transportation, Rowlatt, Jallianwala Bagh and the conspiracy trials",
+      "1939 to 1946: the Forward Bloc, Quit India and the Red Fort trial",
+      "the State's own record from 1817 to 1942"],
+     ["the Central Provinces ministers of January 1921",
+      "the Jabalpur flag satyagraha of 1923 and the jungle satyagraha of 1930",
+      "the Charan Paduka toll, 21 or 23",
+      "the reported citations of the 8 trials"],
+     "Bipan Chandra, Sumit Sarkar, Panikkar, Shahid Amin, Ramnath, Overstreet and Windmiller, Sugata Bose, the Hunter report, the Imperial Gazetteer and the Central Provinces gazetteers",
+     61,
+     "added on 29 October 2026, because parts 01 and 02 carried no block on the movements, the organisations or the trials")
 
 
 def main():
