@@ -146,10 +146,10 @@ CONFIDENCE: medium
 HOME: ch24 s24-2
 
 ### [F-014] FACT · the Competition Commission's turnover penalty, and the limit on it
-CLAIM: The Competition Act, 2002 allows the Commission to impose a penalty of up to 10 percent of the average turnover of the preceding 3 years for an abuse of a dominant position, and the Supreme Court in 2023 held that the penalty is computed on the turnover of the relevant business and not on the total turnover of the enterprise, which is the correction that changes every competition answer written before that year.
-SOURCE: Competition Act, 2002, section 27; the Supreme Court's decision of 2023 in the penalty composition matter, citation to verify before print.
-DATE: 2023
-CONFIDENCE: medium
+CLAIM: The Competition Act, 2002 allows the Commission to impose a penalty of up to 10 percent of the average turnover of the preceding 3 years, and in Excel Crop Care in 2017 the Supreme Court held that the penalty is computed on the relevant turnover of the product concerned in the abuse and not on the total turnover of the enterprise; the Competition (Amendment) Act, 2023 then wrote a global turnover based penalty into section 27, so the 2017 holding and the 2023 statute now sit side by side and must be stated together.
+SOURCE: Competition Act, 2002, section 27; Excel Crop Care Ltd v. Competition Commission of India, (2017) 8 SCC 47; Competition (Amendment) Act, 2023.
+DATE: 2017-05-08
+CONFIDENCE: high
 HOME: ch24 s24-2
 
 ### [F-015] FACT · why the regulators were given independence, and the three levers that secure it
@@ -914,9 +914,9 @@ CLAIM 1: The number of tribunal vacancies at any date.
 Dispute: the Department of Justice's statement, the tribunals' own annual reports and the press give different bases.
 Followed: the block states the mechanism and the station prints a figure only with the date of the statement.
 
-CLAIM 2: The exact citation of the 2023 competition penalty decision.
-Dispute: the judgment is widely reported and its citation is not settled in the copies seen.
-Followed: the block gives the year and the holding and marks the citation to verify.
+CLAIM 2: The competition penalty rule.
+Dispute: closed on 29 October 2026. The case is Excel Crop Care, (2017) 8 SCC 47, which holds that the penalty runs on relevant turnover, and the amendment of 2023 is a statute and not a judgment, so a page that cites a 2023 judgment is citing something that does not exist.
+Followed: the block gives the 2017 case and the 2023 Act together.
 
 CLAIM 3: The number of States with a public service guarantee Act.
 Dispute: counts range from 15 to 22 depending on whether a draft Bill or an Act is counted.
@@ -973,7 +973,7 @@ ANSWERED FROM PRIMARY TEXT:
 - Election Commission of India results for the Madhya Pradesh assembly election of 2023 and the general election of 2024.
 
 STILL OPEN (to verify before print):
-- The citation of the 2023 Supreme Court decision on the composition of a competition penalty.
+- Whether the Competition Commission has issued penalty guidelines under section 27 after the 2023 amendment, and their date.
 - The notification date of the Madhya Pradesh Electricity Regulatory Commission, the State Administrative Tribunal and the State Consumer Commission.
 - The number of States with a public service guarantee Act in force.
 - The expenditure ceilings after the 2022 enhancement, and the notification that fixed them.

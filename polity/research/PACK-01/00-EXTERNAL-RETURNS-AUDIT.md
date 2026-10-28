@@ -68,3 +68,29 @@ Four rows are worth naming, because on three of them the new return is weaker an
 The eight question prompt asked for a document per answer and got seven. It also asked for the URL to be exact and got homepages. The next version of that prompt gets one change: the URL must be the page that carries the figure, and if the researcher is on a homepage the answer is NOT FOUND.
 
 The chapter 01 prompt asked for a CSV with fifteen columns and got one, on time, in the right format, with the confidence column used honestly. It also allowed "to verify" in every field, and the answer used it in eleven of twenty four rows. The next version caps the number of "to verify" cells a row may carry at two, and requires the URL column to hold a real link or the row to be dropped.
+
+---
+
+## 5. The second return, nine questions on the 2023 to 2025 case line
+
+The raw text is `incoming/ch10-13-19-raw-external-2026-10-29.md`. The score was better than the first return: 2 answers were usable as they stood, 3 settled a figure or a case, 3 were NOT FOUND with the document named, and 1 was usable only after a correction of its own arithmetic.
+
+| Question | Verdict | What changed |
+|---|---|---|
+| Q1, the Tamil Nadu reference | Accepted with a correction | No 2025 order could be confirmed. The case is W.P.(C) 1138 of 2023 and the citable order is of 20 November 2023. Part 13 carried a 2025 order at medium confidence and it has been rewritten. |
+| Q2, Maharashtra | Accepted | The case is Subhash Desai, 11 May 2023, and the guide is the 3 month period from Keisham Meghachandra Singh, 2020. Part 10 carried a vague "2024" holding and has been rewritten, with a new judgment block J-011. |
+| Q3, the electoral college | Accepted with a correction | The figures are 131 for a Madhya Pradesh MLA, 700 for an MP and 10,86,431 in total. The return said the State's contribution was 30,130, which counts only the MLAs; the State's 29 members of the House of the People add 20,300, so the contribution is 50,430. |
+| Q4, President's rule in Madhya Pradesh | Accepted | The 3 proclamations are of 30 April 1977, 17 February 1980 and 15 December 1992, revoked on 26 June 1977, 8 June 1980 and 1 December 1993. Part 13 had 1967 and 1968, which are not proclamations against Madhya Pradesh at all. |
+| Q5, the competition penalty | Accepted, and it caught a fabrication | The case is Excel Crop Care, (2017) 8 SCC 47, on relevant turnover. The 2023 change is the Competition (Amendment) Act and is not a judgment. Part 19 had attributed the holding to a 2023 decision that does not exist. |
+| Q6, the two tribunals | NOT FOUND | Nothing printed. The blocks already say "to verify". |
+| Q7, three Madhya Pradesh notification dates | NOT FOUND | Nothing printed. The return guessed "likely around 2000" and a guess is not a date. |
+| Q8, the Law Commission | Accepted in part | The numbered list reaches Report No. 277 under the twenty first Commission. The twenty second was constituted on 1 September 2020 with Justice Ritu Raj Awasthi from 9 November 2022. Part 18 now says 277 instead of "more than 275". |
+| Q9, the Sixteenth Finance Commission | NOT FOUND again | Nothing printed. Block C-001 already stands at medium with the words "to verify". |
+
+**The check that made Q3 usable.** 776 elected members of Parliament at 700 each is 5,43,200, and the total college value of 10,86,431 leaves 5,43,231 for the members of the Assemblies. The 2 halves add up, which is why the figure is printed at high confidence and the return's own total is corrected rather than adopted.
+
+**Two fabrications of my own, found by a return that could not answer its own questions.** The 1967 and 1968 proclamations in part 13 were invented from a memory of a different State's record, and the 2023 competition judgment in part 19 was invented to give a known rule a recent date. Both are the exact failure the pack exists to catch, and both were caught only because a document was demanded and not produced.
+
+**What this changes about the method.** A block that names an order, a judgment or a figure should carry the notification or the case number at the time it is written, and not at the time it is checked. The 4 corrections above all had a number in them, and none had a document.
+
+**Still open, in the order of what it would fix.** The Sixteenth Finance Commission's report, which holds five figures; the Gazette notifications for the 3 proclamations; the order sheets in the two Supreme Court cases; the tribunal vacancy statements; the 3 Madhya Pradesh notification dates; and the Law Commission's total.

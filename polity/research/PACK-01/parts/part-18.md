@@ -364,9 +364,9 @@ CONFIDENCE: high
 HOME: ch23 s23-11
 
 ### [F-042] FACT · the Law Commission has no statute either
-CLAIM: The Law Commission of India is constituted by a Government of India resolution and not by a statute, its chairman has usually been a retired judge, and it has produced more than 275 reports since 1955, so it belongs with NITI Aayog in the executive category rather than with the statutory regulators.
-SOURCE: Government of India, Ministry of Law and Justice, resolution constituting the Law Commission; the Commission's report series from 1955.
-DATE: 2024
+CLAIM: The Law Commission of India is constituted by a Government of India resolution and not by a statute, its chairman has usually been a retired judge, and its numbered report series runs to Report No. 277 under the twenty first Commission, so it belongs with NITI Aayog in the executive category rather than with the statutory regulators; the twenty second Commission was constituted on 1 September 2020 for a 3 year term with Justice Ritu Raj Awasthi as chairperson from 9 November 2022, and the reports it has added since are to verify.
+SOURCE: Government of India, Ministry of Law and Justice, resolution constituting the Law Commission; the Commission's numbered report list, which reaches 277 under the twenty first Commission; the notification of 1 September 2020 constituting the twenty second.
+DATE: 2022-11-09
 CONFIDENCE: medium
 HOME: ch23 s23-12
 

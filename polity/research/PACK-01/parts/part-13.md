@@ -116,9 +116,9 @@ CONFIDENCE: high
 HOME: ch13 s13-4
 
 ### [F-010] FACT · the Tamil Nadu reference, and the second question the Court took
-CLAIM: In 2025 the Supreme Court took up a reference from Tamil Nadu on a Governor who had withheld assent and then kept the bills with him, and the Court's order went further than Punjab on one point, that withholding assent and returning a bill are not the same power and that a Governor who withholds must say why, with the exact terms of the order to verify before print.
-SOURCE: State of Tamil Nadu v. Governor of Tamil Nadu, orders of 2025, terms to verify.
-DATE: 2025
+CLAIM: The Tamil Nadu reference is State of Tamil Nadu v. Governor of Tamil Nadu, W.P.(C) No. 1138 of 2023, and the order that can be cited is of 20 November 2023, in which the Court observed that a Governor cannot withhold assent to bills indefinitely and must act as soon as possible, which is the same limit the Punjab order stated in different words; any order of 2025 or later is to verify against the Court's order sheet before print, and if none exists the station prints the 2023 order and its date.
+SOURCE: State of Tamil Nadu v. Governor of Tamil Nadu, W.P.(C) No. 1138 of 2023, order of 20 November 2023.
+DATE: 2023-11-20
 CONFIDENCE: medium
 HOME: ch13 s13-4
 
@@ -491,9 +491,9 @@ CONFIDENCE: high
 HOME: ch13 s13-4
 
 ### [J-005] JUDGMENT · the Tamil Nadu order of 2025
-CLAIM: In 2025 the Supreme Court dealt with a reference from Tamil Nadu on bills kept pending by the Governor, held that the Governor's options under Article 200 are exhaustive and that he has no power to refer a bill to the President at his own will after withholding assent, and the terms of the order are to verify before print.
-SOURCE: State of Tamil Nadu v. Governor of Tamil Nadu, orders of 2025, terms to verify.
-DATE: 2025
+CLAIM: In the Tamil Nadu reference the Court's order of 20 November 2023 recorded that a Governor who neither assents, nor returns, nor reserves a bill leaves the State's legislative power suspended, and that the Governor must act as soon as possible; whether a later order has held that the Article 200 options are exhaustive is to verify, and until it is verified the station must not print that holding.
+SOURCE: State of Tamil Nadu v. Governor of Tamil Nadu, W.P.(C) No. 1138 of 2023, order of 20 November 2023.
+DATE: 2023-11-20
 CONFIDENCE: medium
 HOME: ch13 s13-4
 
@@ -575,9 +575,9 @@ SLOT: MP-1
 HOME: ch13 s13-8
 
 ### [M-002] MP · the Governor's report and the State's record
-CLAIM: Madhya Pradesh has been under President's rule 3 times, briefly in 1967 and 1968 and for about 4 months in 1992 to 1993 after the demolition in Ayodhya, and each occasion is a case a State answer can cite for Article 356 rather than a general statement about the Centre's power.
-SOURCE: The proclamations under Article 356 affecting Madhya Pradesh, dates to verify before print.
-DATE: 1993
+CLAIM: Madhya Pradesh has been under President's rule 3 times, and the 3 proclamations are of 30 April 1977 revoked on 26 June 1977, of 17 February 1980 revoked on 8 June 1980, and of 15 December 1992 revoked on 1 December 1993 after the demolition at Ayodhya, so the State's spells are 2 of about 2 months and 1 of about 11 and a half months.
+SOURCE: Gazette of India notifications for the proclamations under Article 356 affecting Madhya Pradesh; notification numbers to verify against the eGazette before print.
+DATE: 1993-12-01
 CONFIDENCE: medium
 SLOT: MP-2
 HOME: ch13 s13-8
@@ -778,8 +778,8 @@ Dispute: the order has been reported in several paraphrases and the copy seen is
 Followed: the block states the holding qualitatively and marks the terms to verify.
 
 CLAIM 3: The number of times Madhya Pradesh has been under President's rule.
-Dispute: the short proclamations of 1967 and 1968 are counted by some and not by others.
-Followed: the block gives the years and marks the count to verify before print.
+Dispute: closed on 29 October 2026 at 3 proclamations, of 1977, 1980 and 1992, and the correction matters because an earlier draft of this file gave 1967 and 1968, which are not proclamations against Madhya Pradesh.
+Followed: the block gives the 3 dates and both revocation dates, and marks the Gazette numbers to verify.
 
 CLAIM 4: The present holders of the State offices.
 Dispute: no dispute, only change.

@@ -284,7 +284,7 @@ Research: `parts/part-13.md`, the other 33 blocks. Same rule: the page is alread
 
 ## Chapter 10, System of Government, `polity/11-system-of-government.html`
 
-Research: `parts/part-10.md`, 32 of its 85 blocks. The page is already cut into stations, so the served id and the research id are the same.
+Research: `parts/part-10.md`, 33 of its 86 blocks. The page is already cut into stations, so the served id and the research id are the same.
 
 | Order | Served id today | Research HOME | Station | Blocks |
 |---:|---|---|---|---:|
@@ -292,7 +292,7 @@ Research: `parts/part-10.md`, 32 of its 85 blocks. The page is already cut into 
 | 10.1 | `s10-1` | `s10-1` | Two models, and the traffic between the organs | 2 |
 | 10.2 | `s10-2` | `s10-2` | Why the Assembly chose it, and which reason is a principle | 2 |
 | 10.3 | `s10-3` | `s10-3` | The five clauses that carry the system | 7 |
-| 10.4 | `s10-4` | `s10-4` | Six points at which India is not Britain | 3 |
+| 10.4 | `s10-4` | `s10-4` | Six points at which India is not Britain | 4 |
 | 10.5 | `s10-5` | `s10-5` | The cost of the model, with the Indian evidence | 2 |
 | 10.6 | `s10-6` | `s10-6` | Six tests, and the question of where power lies | 3 |
 | 10.7 | `s10-7` | `s10-7` | Examination relevance: four questions and their errors | 1 |
