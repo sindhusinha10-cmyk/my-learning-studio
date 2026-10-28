@@ -92,9 +92,9 @@ CONFIDENCE: high
 HOME: ch15 s15-1
 
 ### [F-004] FACT · the 2026 increase, and the ordinance that preceded it
-CLAIM: The Supreme Court (Number of Judges) Amendment Ordinance, 2026, promulgated on 16 May 2026, replaced thirty-three with thirty-seven in section 2 of the 1956 Act, and the Supreme Court (Number of Judges) Amendment Act, 2026, which received assent on 12 August 2026, gave that change the force of an Act, so the sanctioned strength is now 38 including the Chief Justice.
-SOURCE: Supreme Court (Number of Judges) Amendment Ordinance, 2026, Gazette notification of 16 May 2026; Supreme Court (Number of Judges) Amendment Act, 2026, assent of 12 August 2026.
-DATE: 2026-08-12
+CLAIM: The Supreme Court (Number of Judges) Amendment Ordinance, 2026, promulgated on 16 May 2026, replaced thirty-three with thirty-seven in section 2 of the 1956 Act, and the Supreme Court (Number of Judges) Amendment Act, 2026 (Act 14 of 2026), which received assent on 11 August 2026 and was published in the Gazette the same day, gave that change the force of an Act while repealing the ordinance and protecting what had been done under it, so the sanctioned strength is 38 including the Chief Justice.
+SOURCE: Supreme Court (Number of Judges) Amendment Ordinance, 2026, Gazette notification of 16 May 2026; Supreme Court (Number of Judges) Amendment Act, 2026 (Act 14 of 2026), Gazette of India, Extraordinary, Part II, Section 1, 11 August 2026, assented that day and deemed to have come into force on 16 May 2026.
+DATE: 2026-08-11
 CONFIDENCE: high
 HOME: ch15 s15-1
 
@@ -663,6 +663,14 @@ Mains, three prompts a student should write in 250 words:
 - **The Varma proceeding is described from reports.** The committee, the admission and the judgment of 16 January 2026 are documented; the resignation and the laying of the report are from the press of 2026. The block is marked medium for that reason.
 - **The Kesavananda bench was thirteen judges and the split was seven to six.** Both numbers are frequently misprinted as eleven and six to five.
 - **The NJAC citation is (2016) 5 SCC 1 although the judgment is of 2015.** Print the date with the citation or a reader will think one of them is wrong.
+
+### [X-004] CORRECTION · the two years the strength figure prints wrongly
+CLAIM: The served figure prints 18 in 1977 and 31 in 2008. The amendments were made in 1978 and 2009, so an answer that copies the figure is a year out twice; the correct sequence is 8 in 1950, 11 in 1956, 14 in 1960, 18 in 1978, 26 in 1986, 31 in 2009, 34 in 2019 and 38 in 2026.
+WRONG_IN: `16-supreme-court.html` and `polity/book/src/16-supreme-court.html`, the strength figure at station `s15-1`, in the bar labels and in the figure's accessible label.
+SOURCE: Supreme Court (Number of Judges) Act, 1956, section 2 as amended in 1956, 1960, 1978, 1986, 2009, 2019 and 2026; the amendment years are also listed in the Law Ministry's note on the Bill of 2026.
+DATE: 2026-08-11
+CONFIDENCE: high
+HOME: ch15 s15-1
 
 ---
 

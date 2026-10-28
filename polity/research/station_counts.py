@@ -102,6 +102,33 @@ def check(path=MAP):
     return problems, by_chapter
 
 
+def pooled_counts():
+    pooled = collections.Counter()
+    for name in sorted(os.listdir(PARTS)):
+        if name.endswith('.md'):
+            counts, _, _ = parse_part(os.path.join(PARTS, name))
+            pooled.update(counts)
+    return pooled
+
+
+def write_map(path=MAP):
+    """Rewrite the Blocks column of every station table row from the HOME lines."""
+    pooled = pooled_counts()
+    text = open(path, encoding='utf-8').read()
+
+    def repl(m):
+        order, served, home, title, count = m.groups()
+        ids = STATION.findall(home)
+        if len(ids) != 1:
+            return m.group(0)
+        sid = 's%s-%s' % ids[0]
+        if sid not in pooled:
+            return m.group(0)
+        return '| %s | %s | %s | %s | %d |' % (order, served, home, title, pooled[sid])
+
+    open(path, 'w', encoding='utf-8').write(MAP_ROW.sub(repl, text))
+
+
 def table(part):
     path = os.path.join(PARTS, 'part-%02d.md' % part)
     counts, unplaced, total = parse_part(path)
@@ -118,11 +145,18 @@ def main():
     ap = argparse.ArgumentParser(description='Count research blocks per station from the HOME lines.')
     ap.add_argument('--table', type=int, help='print one part as a markdown table')
     ap.add_argument('--check', action='store_true', help='check the station map against the HOME lines')
+    ap.add_argument('--write', action='store_true',
+                    help='rewrite the count column of the station map from the HOME lines, then check')
     a = ap.parse_args()
 
     if a.table:
         table(a.table)
         return 0
+
+    if a.write:
+        write_map()
+        print('count column rewritten from the HOME lines')
+        a.check = True
 
     problems, by_chapter = check()
     grand = 0
