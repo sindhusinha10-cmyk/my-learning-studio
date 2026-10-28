@@ -281,3 +281,44 @@ Research: `parts/part-13.md`, the other 33 blocks. Same rule: the page is alread
 **Three stations on these pages carry one block and that is the design, not a shortfall.** `s14-1` is a floor and a ceiling, `s14-4` is the membership route and `s14-9` is a list of 5 dates; each is a single idea with a plate, and padding them would break the rule against repetition. If the builder finds a card short, the plate is where the detail goes and not the prose.
 
 **Two corrections that must reach the pages.** Withholding assent is not a veto, and a bill returned and passed again must be assented to; and a Legislative Council cannot pass a no confidence motion, because the ministry is responsible to the Assembly alone. Both are in the research as X-001 and X-003, and both are errors the served pages currently make.
+
+## Chapter 10, System of Government, `polity/11-system-of-government.html`
+
+Research: `parts/part-10.md`, 32 of its 85 blocks. The page is already cut into stations, so the served id and the research id are the same.
+
+| Order | Served id today | Research HOME | Station | Blocks |
+|---:|---|---|---|---:|
+| 10.0 | `s10-0` | `s10-0` | The choice a constitution makes first | 2 |
+| 10.1 | `s10-1` | `s10-1` | Two models, and the traffic between the organs | 2 |
+| 10.2 | `s10-2` | `s10-2` | Why the Assembly chose it, and which reason is a principle | 2 |
+| 10.3 | `s10-3` | `s10-3` | The five clauses that carry the system | 7 |
+| 10.4 | `s10-4` | `s10-4` | Six points at which India is not Britain | 3 |
+| 10.5 | `s10-5` | `s10-5` | The cost of the model, with the Indian evidence | 2 |
+| 10.6 | `s10-6` | `s10-6` | Six tests, and the question of where power lies | 3 |
+| 10.7 | `s10-7` | `s10-7` | Examination relevance: four questions and their errors | 1 |
+| 10.8 | `s10-8` | `s10-8` | Madhya Pradesh: a floor test in Bhopal | 8 |
+| 10.9 | `s10-9` | `s10-9` | Current affairs: two windows | 2 |
+| 10.10 | `s10-10` | none, the card gathers what the stations say | The card, and what this chapter admits | 0 |
+
+## Chapter 11, Union Executive, `polity/12-union-executive.html`
+
+Research: `parts/part-10.md`, the other 53 blocks. Same rule: the page's ids are used unchanged.
+
+| Order | Served id today | Research HOME | Station | Blocks |
+|---:|---|---|---|---:|
+| 11.0 | `s11-0` | `s11-0` | The five offices, and the article map | 3 |
+| 11.1 | `s11-1` | `s11-1` | Electing the President: the college, and who is left out | 5 |
+| 11.2 | `s11-2` | `s11-2` | The value of a vote, and the census that will not move | 4 |
+| 11.3 | `s11-3` | `s11-3` | Qualifications, term, impeachment and the six month vacancy | 5 |
+| 11.4 | `s11-4` | `s11-4` | The powers, sorted by kind rather than recited | 8 |
+| 11.5 | `s11-5` | `s11-5` | The veto: three of the four, and the one India does not have | 4 |
+| 11.6 | `s11-6` | `s11-6` | The ordinance, and the clock that makes it constitutional | 5 |
+| 11.7 | `s11-7` | `s11-7` | Mercy: Article 72, and the limits of a judicial review | 4 |
+| 11.8 | `s11-8` | `s11-8` | The Vice President, and the two ways the office is smaller | 2 |
+| 11.9 | `s11-9` | `s11-9` | The Prime Minister, the Council, and the Attorney General | 4 |
+| 11.10 | `s11-10` | `s11-10` | Five moments in which the text was tested | 3 |
+| 11.11 | `s11-11` | `s11-11` | Madhya Pradesh in the electoral college | 4 |
+| 11.12 | `s11-12` | `s11-12` | Current affairs: two windows | 2 |
+| 11.13 | `s11-13` | none, the card gathers what the stations say | The card, and what this chapter admits | 0 |
+
+**Two corrections the builder must carry into these pages.** The Council of Ministers is responsible to the House of the People and not to Parliament, which is the mistake the served page repeats in its collective responsibility paragraph. And India has no qualified veto: a bill returned and passed again must be assented to, so the American override vote must not appear in the veto station, which is `s11-5`.
