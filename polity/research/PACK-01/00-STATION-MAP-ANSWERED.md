@@ -465,7 +465,7 @@ Research: the other 44 blocks of `parts/part-06.md`. Same rule: the page's ids a
 
 ## Chapter 1, Historical Background 1600 to 1947, `01a-trading-company.html`, `01b-company-rule.html`, `01c-crown-and-transfer.html`
 
-Research: `parts/part-01.md` (53 blocks, 1600 to 1781), `parts/part-02.md` (70 blocks, 1784 to 1947) and `parts/part-23.md` (61 blocks, 1876 to 1946, the movements, the organisations and the trials). **The third part was added on 29 October 2026** after a search of the first two found no block at all on Jallianwala Bagh, the Dandi march, the Muslim League, the Ghadar Party, the AITUC, Tilak's trial or the INA trial. Its weight sits at `p3-s6` with 20 blocks, the organisations and the campaigns, and at `p3-s23` with 22, the State's own record. **Chapter 01 is the one chapter whose station ids are not of the s-form**: the pages were built before the s-ids existed and carry `p1-s1`, `p2-s7`, `p3-s23`. `station_counts.py` reads that form as well as the other two, and a builder must not renumber them.
+Research: `parts/part-01.md` (53 blocks, 1600 to 1781), `parts/part-02.md` (70 blocks, 1784 to 1947) and `parts/part-23.md` (62 blocks, 1876 to 1946, the movements, the organisations and the trials). **The third part was added on 29 October 2026** after a search of the first two found no block at all on Jallianwala Bagh, the Dandi march, the Muslim League, the Ghadar Party, the AITUC, Tilak's trial or the INA trial. Its weight sits at `p3-s6` with 20 blocks, the organisations and the campaigns, and at `p3-s23` with 22, the State's own record. **Chapter 01 is the one chapter whose station ids are not of the s-form**: the pages were built before the s-ids existed and carry `p1-s1`, `p2-s7`, `p3-s23`. `station_counts.py` reads that form as well as the other two, and a builder must not renumber them.
 
 | Order | Served id today | Research HOME | Station | Blocks |
 |---:|---|---|---|---:|
@@ -492,7 +492,7 @@ Research: `parts/part-01.md` (53 blocks, 1600 to 1781), `parts/part-02.md` (70 b
 | 1.s8 | `p3-s8` | `p3-s8` | Part 3 station 8 | 3 |
 | 1.s9 | `p3-s9` | `p3-s9` | Part 3 station 9 | 2 |
 | 1.s10 | `p3-s10` | `p3-s10` | Part 3 station 10 | 8 |
-| 1.s11 | `p3-s11` | `p3-s11` | Part 3 station 11 | 4 |
+| 1.s11 | `p3-s11` | `p3-s11` | Part 3 station 11 | 5 |
 | 1.s12 | `p3-s12` | `p3-s12` | Part 3 station 12 | 2 |
 | 1.s13 | `p3-s13` | `p3-s13` | Part 3 station 13 | 5 |
 | 1.s14 | `p3-s14` | `p3-s14` | Part 3 station 14 | 7 |

@@ -75,7 +75,7 @@ A blueprint says what a chapter must carry. The research supplies the facts. The
 
 | chapter | research part | state |
 |---:|---|---|
-| 1, Historical Background | 01, 02 and 23 in `polity/research/PACK-01/parts/` | answered, 184 blocks across the three parts, strict clean; chapter 01 keeps its p-form ids; part 23 was added on 29 October for the movements layer, because parts 01 and 02 carried no block on Jallianwala Bagh, Dandi, the Muslim League, the Ghadar Party or the INA trial |
+| 1, Historical Background | 01, 02 and 23 in `polity/research/PACK-01/parts/` | answered, 185 blocks across the three parts, strict clean; chapter 01 keeps its p-form ids; part 23 was added on 29 October for the movements layer, because parts 01 and 02 carried no block on Jallianwala Bagh, Dandi, the Muslim League, the Ghadar Party or the INA trial |
 | 2, Making of the Constitution | 03 | answered, 42 blocks, strict clean |
 | 3, the Assembly and the Six Charges | 04 | answered, 46 blocks, strict clean; the six charges carry the evidence for and the evidence against |
 | 4, the Preamble | 05 | answered, 45 blocks, strict clean; the 2024 order on the two words is in at medium confidence |

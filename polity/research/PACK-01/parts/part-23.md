@@ -347,6 +347,13 @@ DATE: 1946-01-03
 CONFIDENCE: high
 HOME: ch01 p3-s14
 
+### [J-009] JUDGMENT · the Assembly bomb case ended on the gallows
+CLAIM: Bhagat Singh and B.K. Dutt threw 2 bombs in the Central Legislative Assembly on 8 April 1929 to protest against the Public Safety Bill and the Trade Disputes Bill, and Bhagat Singh, Rajguru and Sukhdev were convicted by a special tribunal on 7 October 1930 and hanged at Lahore Central Jail on 23 March 1931, which is the trial the draft on this ground carried and my first pass dropped.
+SOURCE: The Assembly bomb case record, 1929; the Lahore Conspiracy Case judgment of 7 October 1930; the reported citation is to verify.
+DATE: 1931-03-23
+CONFIDENCE: high
+HOME: ch01 p3-s11
+
 ---
 
 ## 7. CURRENT AFFAIRS
@@ -546,8 +553,8 @@ HOME: ch01 p3-s21
 ## 12. CLAIMS
 
 CLAIM 1: What to do with the returned draft on this ground.
-Dispute: the draft supplied 63 blocks, 25 of which repeat a statute block that part 01 or part 02 already owns, 6 of which carry a wrong date or place, and all of which point at station ids from a numbering this book does not use.
-Followed: the 25 duplicates are not copied, the 6 errors are corrected in the blocks above and named in X-001 to X-007, and every kept block is remapped to the blueprint's own station: the statutes stay with part 02, and the organisations, campaigns and trials come here.
+Dispute: the draft supplied 63 blocks. Of these, **16 repeat a statute block that part 01 or part 02 already owns** (the Regulating Act 1773, Pitt 1784, the Charter Acts of 1813, 1833 and 1853, the Acts of 1858, 1861, 1892, 1909, 1919 and 1935, the Central Provinces Act, the Berar lease, the 1858 transfer clause and the 1909 electorate clause), **5 PYQ blocks could not be checked at all** and were replaced by 4 that name what is to be verified, and **41 are carried**. Of the 41, **7 carried a wrong date, place or count** and are corrected here: the Chapekar hangings, the Wagon Tragedy toll, the Forward Bloc's place, the Khare ministry's dates and seat count, the first Central Provinces ministry, the Charan Paduka toll and the Chapekar reference. **19 blocks were written fresh**, because the draft had nothing on the partition of Bengal, Swadeshi, the Surat split, the Muslim League, Rowlatt, Jallianwala Bagh, the Simon Commission's membership, the Lahore lathi charge, Dandi, the Gandhi-Irwin Pact, Quit India, or the afterlife of section 124A.
+Followed: the 21 rejected blocks are not copied, the 7 errors are corrected in the blocks above and 3 of them are named as correction blocks in X-005 to X-007, and every kept block is remapped to the blueprint's own station: the statutes stay with part 02, and the organisations, campaigns and trials come here. **One block was dropped in my own first pass and is restored above**, the Assembly bomb case at `J-009`, which is why this file carries 62 blocks and not 61.
 
 CLAIM 2: Whether the toll at the Wagon Tragedy is a number or a range.
 Dispute: 64 dead is printed in the Malabar literature, 61 in some local accounts, and about 70 where the hospital deaths are counted.
