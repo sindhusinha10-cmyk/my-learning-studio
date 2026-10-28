@@ -19,7 +19,7 @@ The division of labour changed on 28 October 2026. The other AIs in this project
 
 **The consequence for the part briefs.** A part brief is no longer an order to a researcher. It is a plan of record. When the auditor answers a part, the file `parts/part-NN.md` is replaced by the answer in the same ingest format, and the plan survives inside the answer as its TOPIC TREE and its GAPS AND SOURCES. A brief that has not yet been answered keeps the plan shape.
 
-**Parts answered so far:** 7 of 21, 504 blocks. Part 11 and 12 (chapter 12, 119 blocks), 14 (chapter 15, 74 blocks), 15 (chapter 16, 86 blocks), 16 (chapters 17 and 19, 81 blocks), 17 (chapters 20 and 21, 59 blocks) and 18 (chapters 22 and 23, 85 blocks). Part 15 is the first part written by an external AI from `EXTERNAL-PROMPT-part-15-chapter-16.md` and then audited here: 4 blocks corrected, 4 dropped as unverifiable, 13 added to fill three stations the external answer left with no block at all. Every answered part carries the thirteen sections with no missing field and no dash, checked by `tools/ingest_research.py` on the served branch and again by `polity/research/check_pack.py` on this one. `00-MANIFEST.md` prints that check file by file.
+**Parts answered so far:** 8 of 21, 609 blocks. Part 11 and 12 (chapter 12, 119 blocks), 14 (chapter 15, 74 blocks), 15 (chapter 16, 86 blocks), 16 (chapters 17 and 19, 81 blocks), 17 (chapters 20 and 21, 59 blocks) 18 (chapters 22 and 23, 85 blocks) and 19 (chapters 24, 25 and 26, 105 blocks). Part 15 is the first part written by an external AI from `EXTERNAL-PROMPT-part-15-chapter-16.md` and then audited here: 4 blocks corrected, 4 dropped as unverifiable, 13 added to fill three stations the external answer left with no block at all. Every answered part carries the thirteen sections with no missing field and no dash, checked by `tools/ingest_research.py` on the served branch and again by `polity/research/check_pack.py` on this one. `00-MANIFEST.md` prints that check file by file.
 
 ---
 
@@ -122,7 +122,7 @@ Rules the ingester enforces or warns on, so write to them and not against them:
 | 16 | 17, 19 | the three proclamations and their arithmetic; the effect on rights and and more | about 55 | answered, see the file |
 | 17 | 20, 21 | the 73rd and 74th Amendments in one grid each; the Eleventh and Twelft and more | about 65 | answered, see the file |
 | 18 | 22, 23 | the seven constitutional bodies, appointment, tenure, removal; the sta and more | about 65 | answered, see the file |
-| 19 | 24, 25, 26 | regulators and quasi judicial bodies, tribunals under 323A and 323B; t and more | about 75 | plan |
+| 19 | 24, 25, 26 | regulators and quasi judicial bodies, tribunals under 323A and 323B; t and more | about 75 | answered, see the file |
 | 20 | 01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26 | one Madhya Pradesh thread across the book: the state's formation, its  and more | about 90 | plan |
 | 21 | 01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26 | two windows for every chapter: 2020 to 2024, and 2024 to October 2026; and more | about 90 | plan |
 

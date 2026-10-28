@@ -202,3 +202,40 @@ Research: `parts/part-18.md`, the other 42 blocks. The page exists and its 17 se
 | 23.16 | `quiz` | none | The quiz, which withdraws to chapter 27 | 0 |
 
 **Two rules for this page.** The Lokpal, the information commission and the human rights commission all recommend, and none of them punishes; a station that prints "orders the government to pay" is wrong for all three. And the CBI and the NIA are the pair a question sets against each other, so the consent door must appear on both, once as a door and once as an open road.
+
+## Chapter 24, Regulatory and Quasi-Judicial Bodies, `polity/25-regulatory-quasi-judicial.html`
+
+Research: `parts/part-19.md`, 36 of its 105 blocks. The page exists with 6 sections, `meaning`, `map`, `rbi`, `tribunals`, `issues`, `quiz`. The blueprint's numbering skips `s24-4`; it is left unused here too, and the State station keeps the blueprint's `s24-5` and is delivered inside the `map` section.
+
+| Order | Served id today | Research HOME | Station | Blocks |
+|---:|---|---|---|---:|
+| 24.0 | `meaning` | `s24-0` | What a regulator is, and the 8 statutes that create the 8 of them | 3 |
+| 24.1 | `tribunals` | `s24-1` | Articles 323A and 323B, and the line from 1985 to 2021 | 14 |
+| 24.2 | `map` and `rbi` | `s24-2` | Each regulator in one row, with the appeal forum | 8 |
+| 24.3 | `issues` | `s24-3` | The independence problem, in 3 levers | 4 |
+| 24.5 | inside `map` | `s24-5` | Madhya Pradesh's own tribunals and regulators | 7 |
+## Chapter 25, Elections and the Representation of the People Acts, `polity/26-elections-rpa.html`
+
+Research: `parts/part-19.md`, 34 of its 105 blocks. The page exists with 6 sections, `framework`, `process`, `disqualification`, `cases`, `exam`, `quiz`. `exam` and `quiz` take no block.
+
+| Order | Served id today | Research HOME | Station | Blocks |
+|---:|---|---|---|---:|
+| 25.0 | `framework` | `s25-0` | The six articles that make the election frame | 1 |
+| 25.1 | `framework` | `s25-1` | The 1950 Act and the 1951 Act, section by section | 6 |
+| 25.2 | `disqualification` | `s25-2` | Section 8, Lily Thomas, and the seat that falls the same day | 7 |
+| 25.3 | `cases` | `s25-3` | Corrupt practice, the petition, and the bond judgment | 9 |
+| 25.4 | `process` | `s25-4` | The machinery, six steps from roll to result | 5 |
+| 25.5 | inside `process` | `s25-5` | Madhya Pradesh in fact: 230 seats, 17 November 2023 | 6 |
+## Chapter 26, Administration and Governance, `polity/27-administration-governance.html`
+
+Research: `parts/part-19.md`, the other 35 blocks. The page exists with 5 sections, `frame`, `structure`, `reforms`, `debates`, `quiz`.
+
+| Order | Served id today | Research HOME | Station | Blocks |
+|---:|---|---|---|---:|
+| 26.0 | `frame` | `s26-0` | The frame: 3 layers and one test | 3 |
+| 26.1 | `structure` | `s26-1` | The All India Services, and the one that does not exist | 5 |
+| 26.2 | `reforms` | `s26-2` | The reform commissions, and the 4 recommendations that became statutes | 8 |
+| 26.3 | `debates` | `s26-3` | Article 311, the conduct rules and the tribunal | 9 |
+| 26.4 | inside `frame` | `s26-4` | E-governance and the queue that shortens | 5 |
+| 26.5 | inside `structure` | `s26-5` | The State's administration: the collectorate and the 2010 Act | 5 |
+**Three warnings for whoever builds these pages.** The tribunal station is the heaviest in the chapter and must not be cut to a paragraph, because the 1997 holding that the High Court's door stays open is the answer to the only tribunal question the examination asks. The election chapter must print the model code outside the six steps, because it is not a statute and a page that lists it as a step teaches the wrong thing. And the administration chapter must keep the all India judicial service row in the matrix with the words "does not exist", because a question on it is asked every year and a matrix that omits the row invites a guess.
