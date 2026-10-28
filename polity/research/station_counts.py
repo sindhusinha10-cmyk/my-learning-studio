@@ -32,13 +32,15 @@ MAP = os.path.join(HERE, 'PACK-01', '00-STATION-MAP-ANSWERED.md')
 
 BLOCK = re.compile(r'^### \[([A-Z])-(\d+)\]', re.M)
 HOME = re.compile(r'^HOME:\s*(.+)$', re.M)
-STATION = re.compile(r'\bs(\d+)-(\d+)\b')
+# A station id is `s<chapter>-<n>` for most chapters, and `s<chapter><part>-<n>` where a
+# chapter is served as several pages: chapter 07 is served by s7a-*, s7b-* and s7c-*.
+STATION = re.compile(r'\bs(\d+)([a-z]?)-(\d+)\b')
 MAP_ROW = re.compile(r'^\|\s*([0-9]+(?:\.[0-9]+)?[a-z]?)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*(\d+)\s*\|\s*$', re.M)
 
 
 def key(station):
     m = STATION.search(station)
-    return (int(m.group(1)), int(m.group(2))) if m else (99, 99)
+    return (int(m.group(1)), m.group(2), int(m.group(3))) if m else (99, 'z', 99)
 
 
 def parse_part(path):
@@ -66,8 +68,8 @@ def map_rows(path=MAP):
         order, served, home, title, count = m.groups()
         home_ids = STATION.findall(home)
         rows = []
-        for a, b in home_ids:
-            rows.append('s%s-%s' % (a, b))
+        for a, letter, b in home_ids:
+            rows.append('s%s%s-%s' % (a, letter, b))
         yield order.strip(), served.strip().strip('`'), rows, int(count), title.strip()
 
 
@@ -121,7 +123,7 @@ def write_map(path=MAP):
         ids = STATION.findall(home)
         if len(ids) != 1:
             return m.group(0)
-        sid = 's%s-%s' % ids[0]
+        sid = 's%s%s-%s' % ids[0]
         if sid not in pooled:
             return m.group(0)
         return '| %s | %s | %s | %s | %d |' % (order, served, home, title, pooled[sid])
