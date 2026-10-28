@@ -4073,6 +4073,25 @@ def ch16_review():
             'Four judgments between 1967 and 2007 that built the review of constitutional amendments.')
 
 
+def ch16_doctrines():
+    svg, _ = F.tree(('Six doctrines, one question each', 'indigo'), [
+        ('About the statute', ['severability: the bad clause is cut out, 1957',
+                               'eclipse: the law sleeps while the right stands, 1955'], 'green'),
+        ('About the person', ['waiver: a right cannot be given up, 1959',
+                              'prospective overruling: the past is left alone, 1967'], 'amber'),
+        ('About the list', ['pith and substance: what the law is really about, 1947',
+                            'colourable legislation: the form hides the subject, 1953'], 'crimson'),
+    ], 'Three questions, two doctrines each, and the year that states it',
+        'A tree of six doctrines in three pairs: severability and eclipse about the statute, waiver '
+        'and prospective overruling about the person, and pith and substance and colourable '
+        'legislation about the legislative list, with the year of the case that states each.',
+        note='A challenge usually needs one doctrine from each branch. A land law challenged for '
+             'entering the state list needs pith and substance, a land law that conflicts with a '
+             'right needs eclipse, and a land law with one bad clause needs severability.')
+    return ('Six doctrines, in three pairs', svg,
+            'The six doctrines of constitutional interpretation, grouped by the question each answers.')
+
+
 def ch16_consultation():
     svg, _ = F.cascade([
         ('1981', 'Exchange of views', 'consultation does not mean concurrence', 'amber'),
@@ -4220,7 +4239,7 @@ def ch16_mp():
             'What Madhya Pradesh has asked of the higher judiciary, and what it received.')
 
 
-FIGS.update({'ch16-review': ch16_review, 'ch16-strength': ch16_strength, 'ch16-consultation': ch16_consultation,
+FIGS.update({'ch16-doctrines': ch16_doctrines, 'ch16-review': ch16_review, 'ch16-strength': ch16_strength, 'ch16-consultation': ch16_consultation,
              'ch16-jurisdiction': ch16_jurisdiction, 'ch16-removal': ch16_removal,
              'ch16-independence': ch16_independence, 'ch16-story': ch16_story,
              'ch16-timeline': ch16_timeline, 'ch16-mp': ch16_mp})
