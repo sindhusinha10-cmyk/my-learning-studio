@@ -284,7 +284,7 @@ Research: `parts/part-13.md`, the other 33 blocks. Same rule: the page is alread
 
 ## Chapter 10, System of Government, `polity/11-system-of-government.html`
 
-Research: `parts/part-10.md`, 32 of its 85 blocks. The page is already cut into stations, so the served id and the research id are the same.
+Research: `parts/part-10.md`, 33 of its 86 blocks. The page is already cut into stations, so the served id and the research id are the same.
 
 | Order | Served id today | Research HOME | Station | Blocks |
 |---:|---|---|---|---:|
@@ -292,7 +292,7 @@ Research: `parts/part-10.md`, 32 of its 85 blocks. The page is already cut into 
 | 10.1 | `s10-1` | `s10-1` | Two models, and the traffic between the organs | 2 |
 | 10.2 | `s10-2` | `s10-2` | Why the Assembly chose it, and which reason is a principle | 2 |
 | 10.3 | `s10-3` | `s10-3` | The five clauses that carry the system | 7 |
-| 10.4 | `s10-4` | `s10-4` | Six points at which India is not Britain | 3 |
+| 10.4 | `s10-4` | `s10-4` | Six points at which India is not Britain | 4 |
 | 10.5 | `s10-5` | `s10-5` | The cost of the model, with the Indian evidence | 2 |
 | 10.6 | `s10-6` | `s10-6` | Six tests, and the question of where power lies | 3 |
 | 10.7 | `s10-7` | `s10-7` | Examination relevance: four questions and their errors | 1 |
@@ -322,3 +322,99 @@ Research: `parts/part-10.md`, the other 53 blocks. Same rule: the page's ids are
 | 11.13 | `s11-13` | none, the card gathers what the stations say | The card, and what this chapter admits | 0 |
 
 **Two corrections the builder must carry into these pages.** The Council of Ministers is responsible to the House of the People and not to Parliament, which is the mistake the served page repeats in its collective responsibility paragraph. And India has no qualified veto: a bill returned and passed again must be assented to, so the American override vote must not appear in the veto station, which is `s11-5`.
+
+## Chapter 8, Directive Principles, `polity/09-dpsp.html`
+
+Research: `parts/part-09.md`, 47 of its 82 blocks. The page is already cut into stations, so the served id and the research id are the same.
+
+| Order | Served id today | Research HOME | Station | Blocks |
+|---:|---|---|---|---:|
+| 8.0 | `s8-0` | `s8-0` | The choice of 1949: a promise without a remedy | 3 |
+| 8.1 | `s8-1` | `s8-1` | The sixteen articles, in three families | 6 |
+| 8.2 | `s8-2` | `s8-2` | What non justiciability does and does not mean | 6 |
+| 8.3 | `s8-3` | `s8-3` | The conflict with Part III, and the balance | 7 |
+| 8.4 | `s8-4` | `s8-4` | Five cases in which a directive decided something | 5 |
+| 8.5 | `s8-5` | `s8-5` | Part IVA: the eleven duties | 4 |
+| 8.6 | `s8-6` | `s8-6` | Four amendments, and what each one changed | 2 |
+| 8.7 | `s8-7` | `s8-7` | Examination relevance: article numbers and three errors | 2 |
+| 8.8 | `s8-8` | `s8-8` | Madhya Pradesh: panchayats, forests and schools | 9 |
+| 8.9 | `s8-9` | `s8-9` | Current affairs: two windows | 3 |
+| 8.10 | `s8-10` | none, the card gathers what the stations say | The card | 0 |
+
+## Chapter 9, Amendment and Basic Structure, `polity/10-amendment-basic-structure.html`
+
+Research: `parts/part-09.md`, the other 35 blocks. Same rule: the page's ids are used unchanged.
+
+| Order | Served id today | Research HOME | Station | Blocks |
+|---:|---|---|---|---:|
+| 9.0 | `s9-0` | `s9-0` | Two questions, and the one the text answers | 2 |
+| 9.1 | `s9-1` | `s9-1` | Three routes, three depths | 3 |
+| 9.2 | `s9-2` | `s9-2` | The procedure, and the two details that are always asked | 4 |
+| 9.3 | `s9-3` | `s9-3` | The contest that produced the doctrine | 6 |
+| 9.4 | `s9-4` | `s9-4` | The basic structure, and what it has done | 8 |
+| 9.5 | `s9-5` | `s9-5` | The judgment of 2024 on the Preamble | 1 |
+| 9.6 | `s9-6` | `s9-6` | Amendment as an instrument of government | 2 |
+| 9.7 | `s9-7` | `s9-7` | Examination relevance: three lists and one doctrine | 1 |
+| 9.8 | `s9-8` | `s9-8` | Madhya Pradesh and the amending power | 5 |
+| 9.9 | `s9-9` | `s9-9` | Current affairs: two windows | 3 |
+| 9.10 | `s9-10` | none, the card gathers what the stations say | The card | 0 |
+
+**Three stations on these pages carry one block and that is the design.** `s9-5` is one judgment, `s9-7` is one table of three lists, and `s8-6` is one line of amendment history per amendment; each is a single idea with a plate, and the detail belongs in the plate and not in a padded paragraph.
+
+**Two corrections that must reach the pages.** The forty-second Amendment did not make the directive principles enforceable, and Article 31C has protected only Articles 39(b) and 39(c) since 1980, not every directive. Both errors are common and both are in the research as X-001 and X-002.
+## Chapter 7, Fundamental Rights, `08a-architecture-of-rights.html`, `08b-equality-and-freedom.html`, `08c-exploitation-religion-minorities.html`
+
+Research: `parts/part-07.md` (91 blocks, files 08a and 08b) and `parts/part-08.md` (71 blocks, file 08c). This chapter is served as 3 pages, so a station id carries the page letter: `s7a-1` is station 1 of the first file. `station_counts.py` reads that form as well as the plain form.
+
+Two things the implementor must know before placing a single block.
+
+1. **`s7c-4` carries two subjects.** The blueprint calls that station "Articles 27 and 28", and its own topic probe sends the property question, Articles 31A, 31B, 31C and 300A, to the same station, because the page has never had a property station of its own. The research follows the topic probe: 26 blocks land there, most of them about property. Do not split them to a new id without adding that id to this map first.
+2. **The property question is not a Part III right after 1979.** The blocks at `s7c-4` say so in the first line of every one of them, and the plate carries a red bar across 1976. A page that prints property among the six rights contradicts its own research.
+
+| Order | Served id today | Research HOME | Station | Blocks |
+|---:|---|---|---|---:|
+| 7.1 | `s7a-0` | `s7a-0` | The four moving parts | 1 |
+| 7.2 | `s7a-1` | `s7a-1` | Article 12 | 8 |
+| 7.3 | `s7a-2` | `s7a-2` | Article 13 | 8 |
+| 7.4 | `s7a-3` | `s7a-3` | Article 13 against Article 368 | 2 |
+| 7.5 | `s7a-4` | `s7a-4` | Article 32 | 4 |
+| 7.6 | `s7a-5` | `s7a-5` | Article 226 | 3 |
+| 7.7 | `s7a-6` | `s7a-6` | Articles 33, 34 and 35 | 4 |
+| 7.8 | `s7a-7` | none, the station is written from the blocks beside it | The exam lens | 0 |
+| 7.9 | `s7a-8` | `s7a-8` | Madhya Pradesh | 2 |
+| 7.10 | `s7a-9` | none, the station is written from the blocks beside it | Current affairs | 0 |
+| 7.11 | `s7a-10` | none, the station is written from the blocks beside it | The card | 0 |
+| 7.12 | `s7a-12` | none, the station is written from the blocks beside it | Article 32 against Article 226, new | 0 |
+| 7.13 | `s7a-13` | `s7a-13` | The six rights, and the one that is not, new | 1 |
+| 7.14 | `s7b-0` | `s7b-0` | The shape of the guarantee | 3 |
+| 7.15 | `s7b-1` | `s7b-1` | Article 14 | 7 |
+| 7.16 | `s7b-2` | `s7b-2` | Article 15 | 4 |
+| 7.17 | `s7b-3` | `s7b-3` | Article 16 and reservation | 6 |
+| 7.18 | `s7b-4` | `s7b-4` | Articles 17 and 18 | 4 |
+| 7.19 | `s7b-5` | `s7b-5` | Article 19 | 10 |
+| 7.20 | `s7b-6` | `s7b-6` | Article 20 | 3 |
+| 7.21 | `s7b-7` | `s7b-7` | Article 21 | 12 |
+| 7.22 | `s7b-8` | `s7b-8` | Article 22 | 5 |
+| 7.23 | `s7b-9` | `s7b-9` | The exam lens | 1 |
+| 7.24 | `s7b-10` | none, the station is written from the blocks beside it | Madhya Pradesh | 0 |
+| 7.25 | `s7b-11` | `s7b-11` | Current affairs | 2 |
+| 7.26 | `s7b-12` | none, the station is written from the blocks beside it | The card | 0 |
+| 7.27 | `s7b-14` | `s7b-14` | Article 21, the ladder 1950 to 2017, new | 2 |
+| 7.28 | `s7c-0` | `s7c-0` | The design | 1 |
+| 7.29 | `s7c-1` | `s7c-1` | Articles 23 and 24 | 10 |
+| 7.30 | `s7c-2` | `s7c-2` | Article 25 | 3 |
+| 7.31 | `s7c-3` | `s7c-3` | Article 26 | 2 |
+| 7.32 | `s7c-4` | `s7c-4` | Articles 27 and 28, and the property question | 26 |
+| 7.33 | `s7c-5` | `s7c-5` | Articles 29 and 30 | 13 |
+| 7.34 | `s7c-6` | `s7c-6` | The essential practices test | 6 |
+| 7.35 | `s7c-7` | `s7c-7` | Secularism | 1 |
+| 7.36 | `s7c-8` | none, the station is written from the blocks beside it | The exam lens | 0 |
+| 7.37 | `s7c-9` | `s7c-9` | Madhya Pradesh | 5 |
+| 7.38 | `s7c-10` | `s7c-10` | Current affairs | 3 |
+| 7.39 | `s7c-11` | none, the station is written from the blocks beside it | The card | 0 |
+| 7.40 | `s7c-13` | none, the station is written from the blocks beside it | The eight freedoms and the clause that cuts each one, new | 0 |
+
+**Stations with no blocks, and why.** `s7a-7`, `s7b-9` and `s7c-8` are the exam lens stations and are written from the drill and the drill's answers in section 9 of each part. `s7a-10`, `s7b-12` and `s7c-11` are the card stations and gather what the other stations already say. `s7a-9`, `s7b-10` and `s7c-11` are empty because the current affairs of this chapter sit at the stations they belong to, and because the Madhya Pradesh entries are at `s7a-8` and `s7c-9`. `s7a-12`, `s7a-13`, `s7b-14` and `s7c-13` are the four stations the blueprint asks to be added; `s7a-12` and `s7c-13` are plates and carry no block of their own, and are drawn from `s7b-5`, `s7b-14` and the judgments in section 6 of part 07.
+
+**What the research says that the pages do not.** Four corrections are attached to this chapter and each is a sentence a page must stop printing: Article 19 has 6 freedoms and not 7, Article 14 is for every person and not only for citizens, the 44th Amendment protected Articles 20 and 21 instead of abolishing emergency, and the 50 percent ceiling is a judgment and not a clause.
+
