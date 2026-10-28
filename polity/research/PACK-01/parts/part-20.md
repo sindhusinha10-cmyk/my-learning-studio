@@ -283,6 +283,20 @@ DATE: 2026-10-29
 CONFIDENCE: high
 HOME: ch08 s8-8
 
+### [F-034] FACT · the State's first woman Governor was Sarla Grewal
+CLAIM: Sarla Grewal was the first woman Governor of Madhya Pradesh, serving from 1989 to 1990 as the State's 9th Governor, and she was the second woman to join the Indian Administrative Service, in 1952, which makes the State's first woman Governor a career administrator and not a politician.
+SOURCE: MPPSC State Service Preliminary Examination 2022, the question on the first woman Governor of Madhya Pradesh and its key; the Governor's office list of the State's Governors is to verify the exact dates of taking and demitting office.
+DATE: 2022
+CONFIDENCE: medium
+HOME: ch13 s13-1
+
+### [P-004] PYQ · MPPSC Prelims 2022, the first woman Governor of Madhya Pradesh
+CLAIM: The 2022 preliminary examination asked who was the first woman Governor of Madhya Pradesh, with Sarla Grewal, Nandini Satpathy, Anandiben Patel and Droupadi Murmu as the options, and the key is Sarla Grewal; the trap is Nandini Satpathy, who was the State's Chief Minister and not its Governor, and the paper itself is to verify at mppsc.mp.gov.in.
+SOURCE: MPPSC State Service Preliminary Examination 2022, the question and key; the official paper to verify.
+DATE: 2022
+CONFIDENCE: medium
+HOME: ch13 s13-1
+
 ---
 
 ## 5. PROVISIONS

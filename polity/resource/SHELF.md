@@ -104,3 +104,20 @@ python3 tools/pull_source.py pmf --find "Finance Commission"
 ```
 
 `pull_source.py` reads the volume's text layer directly and prints the pages, so a finder is read at the page and never at the sentence: the block cites the Constitution, the judgment or the report, and the finder is the reason the page was opened, not the reason the sentence is true.
+
+## 8. What the other volumes settled, 29 October 2026, second pass
+
+Every text-layer volume was extracted in full (21 volumes, about 13 million characters) and searched for the pack's open items. Four results, and one of them is a defect in a published key.
+
+| Item | What the shelf gave | What the pack now says |
+|---|---|---|
+| Ninth Schedule entries | a Madhya Pradesh question bank prints "originally 13 but presently 284", the third independent volume to give 284 | part 08, `s7c-4`, raised from medium to high, with the count still to verify by counting the amended Schedule |
+| MPPSC question years | **189 polity questions from 1990 to 2025, with years and keys**, extracted into `polity/research/PACK-01/00-MPPSC-PYQ-REGISTER.md` | every PYQ block in the pack that named no year can now be searched for, because the register supplies the years |
+| The 1919 Act's last election | the 2020 paper keys 1945 for the last election under the 1919 Act | **the key is wrong**: 1945 was held under the Act of 1935, the last election under the 1919 Act was 1934. Recorded as `X-008` in part 23 and as a PYQ block that prints both keys, labelled |
+| The State's first woman Governor | the 2022 paper asks for her, key Sarla Grewal, 1989 to 1990, the 9th Governor, second woman IAS officer in 1952 | new fact and new PYQ block in part 20, and the trap is named: Nandini Satpathy was the Chief Minister, not the Governor |
+| The Madhya Pradesh High Court's seats | Jabalpur principal seat, benches at Indore and Gwalior | new fact in part 15 at `s16-0`, with the notification creating each bench still to verify |
+| The States that have withdrawn CBI consent | a 2026 question bank names 8, the pack's secondary list names 9, and they agree on 4 | the ambiguity is now written into part 18's gaps: the page prints the 4 certain States, every State named by either list as claimed, and the total as to verify |
+
+**What the other 20 volumes gave: nothing that closed an item.** They are finders, they were searched for all 42 open numbers in the pack, and they are silent on the Madhya Pradesh commissions, the bench notifications, the Charan Paduka toll, the Central Provinces ministry of 1921 and the reported citations. That silence is the finding: **those numbers are not in any book on this shelf, and no amount of reading these volumes will close them.** They need the Nagpur State Archives, the High Court's establishment list and the law reports, which is what the pack's gaps already say.
+
+**One volume is now worth more than it was.** `Ghatna Chakra` was filed as "MPPSC style questions, the best single volume for the State paper's phrasing". It turned out to carry the years and the keys, which turned 189 annual questions from unusable into a register. It stays a finder: the paper at `mppsc.mp.gov.in` is the authority, and the register says so on its first page.

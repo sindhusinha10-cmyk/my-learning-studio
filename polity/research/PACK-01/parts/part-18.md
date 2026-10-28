@@ -849,7 +849,7 @@ ANSWERED FROM PRIMARY TEXT:
 - The judgments in section 6 by citation.
 
 STILL OPEN (to verify before print):
-- The exact count of States that have withdrawn general consent under section 6 of the 1946 Act, and the date of the count.
+- The exact count of States that have withdrawn general consent under section 6 of the 1946 Act, and the date of the count. **The shelf made this worse before it can make it better, and that is recorded rather than hidden.** A 2026 question bank on the shelf names 8 States, Punjab, Jharkhand, Kerala, West Bengal, Telangana, Meghalaya, Tamil Nadu and Karnataka, while the secondary list used in this file names 9 others, Mizoram, West Bengal, Andhra Pradesh, Chhattisgarh, Rajasthan, Maharashtra, Punjab, Jharkhand and Meghalaya. The 2 lists agree only on West Bengal, Punjab, Jharkhand and Meghalaya, so neither is a count and the page prints the intersection as certain, every State named by either list as claimed, and the total as to verify. What settles it: the State Home Department notification withdrawing consent, for each State, in date order.
 - The Lokpal's disposal figures from its latest annual report, and the number of complaints it has received since 2019.
 - The current sanctioned strength and vacancy position of the Central Information Commission and of the Madhya Pradesh State Information Commission.
 - The exact date and citation of the Supreme Court's order in the challenge to the 2023 Election Commission Act, if any order has been passed.

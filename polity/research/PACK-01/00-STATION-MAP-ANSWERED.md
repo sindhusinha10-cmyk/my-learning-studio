@@ -68,7 +68,7 @@ Research: `parts/part-15.md` (86 blocks). Served page today: 15 stations, 4,297 
 
 | Order | Served id today | Research HOME | Station | Blocks |
 |---:|---|---|---|---:|
-| 16.0 | `s16-0` | `s16-0` | The court most litigants reach | 6 |
+| 16.0 | `s16-0` | `s16-0` | The court most litigants reach | 7 |
 | 16.1 | `s16-1` | `s16-1` | Twenty five courts, and the three that serve more than one State | 5 |
 | 16.2 | `s16-2` | `s16-2` | Composition and appointment, from the text to the collegium | 6 |
 | 16.3 | `s16-3` | `s16-3` | Qualification, oath, salary, and a pension paid by the Union | 7 |
@@ -247,7 +247,7 @@ Research: `parts/part-13.md`, 51 of its 84 blocks. This page is already cut into
 | Order | Served id today | Research HOME | Station | Blocks |
 |---:|---|---|---|---:|
 | 13.0 | `s13-0` | `s13-0` | The four offices, and the one that has no counterpart | 5 |
-| 13.1 | `s13-1` | `s13-1` | Appointment, and why the Assembly refused to elect him | 2 |
+| 13.1 | `s13-1` | `s13-1` | Appointment, and why the Assembly refused to elect him | 4 |
 | 13.2 | `s13-2` | `s13-2` | Qualifications, oath, and a term that is not a term | 4 |
 | 13.3 | `s13-3` | `s13-3` | Article 200: the four courses and the proviso that closes one | 5 |
 | 13.4 | `s13-4` | `s13-4` | From Punjab in 2023 to Tamil Nadu in 2025 | 4 |
@@ -491,7 +491,7 @@ Research: `parts/part-01.md` (53 blocks, 1600 to 1781), `parts/part-02.md` (70 b
 | 1.s7 | `p3-s7` | `p3-s7` | Part 3 station 7 | 15 |
 | 1.s8 | `p3-s8` | `p3-s8` | Part 3 station 8 | 3 |
 | 1.s9 | `p3-s9` | `p3-s9` | Part 3 station 9 | 2 |
-| 1.s10 | `p3-s10` | `p3-s10` | Part 3 station 10 | 8 |
+| 1.s10 | `p3-s10` | `p3-s10` | Part 3 station 10 | 9 |
 | 1.s11 | `p3-s11` | `p3-s11` | Part 3 station 11 | 5 |
 | 1.s12 | `p3-s12` | `p3-s12` | Part 3 station 12 | 2 |
 | 1.s13 | `p3-s13` | `p3-s13` | Part 3 station 13 | 5 |
@@ -502,7 +502,7 @@ Research: `parts/part-01.md` (53 blocks, 1600 to 1781), `parts/part-02.md` (70 b
 | 1.s18 | `p3-s18` | `p3-s18` | Part 3 station 18 | 2 |
 | 1.s19 | `p3-s19` | none, written from the blocks beside it | Part 3 station 19 | 0 |
 | 1.s20 | `p3-s20` | `p3-s20` | Part 3 station 20 | 4 |
-| 1.s21 | `p3-s21` | `p3-s21` | Part 3 station 21 | 7 |
+| 1.s21 | `p3-s21` | `p3-s21` | Part 3 station 21 | 8 |
 | 1.s22 | `p3-s22` | none, written from the blocks beside it | Part 3 station 22 | 0 |
 | 1.s23 | `p3-s23` | `p3-s23` | Part 3 station 23 | 22 |
 | 1.s24 | `p3-s24` | `p3-s24` | Part 3 station 24 | 2 |

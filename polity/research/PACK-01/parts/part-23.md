@@ -624,6 +624,21 @@ DATE: 1920-12-31
 CONFIDENCE: medium
 HOME: ch01 p3-s6
 
+### [X-008] CORRECTION · the 1945 election was held under the 1935 Act, not the 1919 Act
+CLAIM: A Madhya Pradesh question paper asks in which year the last election of the Indian legislature under the Government of India Act 1919 was held and keys 1945, and the year is right only for the wrong Act: the general election of 1945 was held under the Act of 1935, and the last election under the Act of 1919 was the general election of 1934, so the page prints 1934 for the 1919 Act and 1945 for the 1935 Act and shows the question's premise as the trap.
+WRONG_IN: MPPSC State Service Preliminary Examination 2020, the question on the last election under the 1919 Act, key 1945; and any page that carries that key unexamined.
+SOURCE: Government of India Act 1919 and Government of India Act 1935, with the election years of 1934 and 1945; both elections to verify from the India Office records or the Imperial Gazetteer's annual volumes.
+DATE: 1945
+CONFIDENCE: medium
+HOME: ch01 p3-s10
+
+### [P-005] PYQ · MPPSC Prelims 2020, the last election under the 1919 Act
+CLAIM: The 2020 preliminary examination asked for the year of the last election of the Indian legislature under the Government of India Act 1919 and keyed 1945, which is the year of the election held under the Act of 1935; the page must print the question, both keys and the reason, because a reasoned key that contradicts an official key is exactly what a question bank chapter exists to show.
+SOURCE: MPPSC State Service Preliminary Examination 2020, the question and key; the official paper to verify at mppsc.mp.gov.in.
+DATE: 2020
+CONFIDENCE: medium
+HOME: ch01 p3-s21
+
 ---
 
 ## 13. GAPS AND SOURCES

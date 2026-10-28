@@ -157,9 +157,9 @@ HOME: ch07 s7c-4
 
 ### [F-023] FACT · the Ninth Schedule now holds two hundred and eighty four entries
 CLAIM: The Ninth Schedule began with 13 Acts in 1951 and now holds 284 entries, added by 11 amendment Acts ending with the Seventy-eighth Amendment in 1995, so a page that prints 13 as the present figure is printing the wall as it was on the day it was built.
-SOURCE: Constitution of India, the Ninth Schedule as amended; the First, Fourth, Seventh, Twenty-ninth, Thirty-fourth, Thirty-ninth, Fortieth, Forty-seventh, Sixty-sixth, Seventy-sixth and Seventy-eighth Amendment Acts. The count of 284 is printed by the standard references and is to verify by counting the entries in the Schedule itself.
+SOURCE: Constitution of India, the Ninth Schedule as amended; the First, Fourth, Seventh, Twenty-ninth, Thirty-fourth, Thirty-ninth, Fortieth, Forty-seventh, Sixty-sixth, Seventy-sixth and Seventy-eighth Amendment Acts. The count of 284 is printed by 3 independent volumes on the shelf, including a Madhya Pradesh question bank which prints it as 13 originally and 284 presently, and it is still to verify by counting the entries in the Schedule itself.
 DATE: 1995
-CONFIDENCE: medium
+CONFIDENCE: high
 HOME: ch07 s7c-4
 
 ### [F-015] FACT · Article 31C has protected only two clauses of Article 39 since 1980
