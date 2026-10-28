@@ -202,3 +202,123 @@ Research: `parts/part-18.md`, the other 42 blocks. The page exists and its 17 se
 | 23.16 | `quiz` | none | The quiz, which withdraws to chapter 27 | 0 |
 
 **Two rules for this page.** The Lokpal, the information commission and the human rights commission all recommend, and none of them punishes; a station that prints "orders the government to pay" is wrong for all three. And the CBI and the NIA are the pair a question sets against each other, so the consent door must appear on both, once as a door and once as an open road.
+
+## Chapter 24, Regulatory and Quasi-Judicial Bodies, `polity/25-regulatory-quasi-judicial.html`
+
+Research: `parts/part-19.md`, 36 of its 105 blocks. The page exists with 6 sections, `meaning`, `map`, `rbi`, `tribunals`, `issues`, `quiz`. The blueprint's numbering skips `s24-4`; it is left unused here too, and the State station keeps the blueprint's `s24-5` and is delivered inside the `map` section.
+
+| Order | Served id today | Research HOME | Station | Blocks |
+|---:|---|---|---|---:|
+| 24.0 | `meaning` | `s24-0` | What a regulator is, and the 8 statutes that create the 8 of them | 3 |
+| 24.1 | `tribunals` | `s24-1` | Articles 323A and 323B, and the line from 1985 to 2021 | 14 |
+| 24.2 | `map` and `rbi` | `s24-2` | Each regulator in one row, with the appeal forum | 8 |
+| 24.3 | `issues` | `s24-3` | The independence problem, in 3 levers | 4 |
+| 24.5 | inside `map` | `s24-5` | Madhya Pradesh's own tribunals and regulators | 7 |
+## Chapter 25, Elections and the Representation of the People Acts, `polity/26-elections-rpa.html`
+
+Research: `parts/part-19.md`, 34 of its 105 blocks. The page exists with 6 sections, `framework`, `process`, `disqualification`, `cases`, `exam`, `quiz`. `exam` and `quiz` take no block.
+
+| Order | Served id today | Research HOME | Station | Blocks |
+|---:|---|---|---|---:|
+| 25.0 | `framework` | `s25-0` | The six articles that make the election frame | 1 |
+| 25.1 | `framework` | `s25-1` | The 1950 Act and the 1951 Act, section by section | 6 |
+| 25.2 | `disqualification` | `s25-2` | Section 8, Lily Thomas, and the seat that falls the same day | 7 |
+| 25.3 | `cases` | `s25-3` | Corrupt practice, the petition, and the bond judgment | 9 |
+| 25.4 | `process` | `s25-4` | The machinery, six steps from roll to result | 5 |
+| 25.5 | inside `process` | `s25-5` | Madhya Pradesh in fact: 230 seats, 17 November 2023 | 6 |
+## Chapter 26, Administration and Governance, `polity/27-administration-governance.html`
+
+Research: `parts/part-19.md`, the other 35 blocks. The page exists with 5 sections, `frame`, `structure`, `reforms`, `debates`, `quiz`.
+
+| Order | Served id today | Research HOME | Station | Blocks |
+|---:|---|---|---|---:|
+| 26.0 | `frame` | `s26-0` | The frame: 3 layers and one test | 3 |
+| 26.1 | `structure` | `s26-1` | The All India Services, and the one that does not exist | 5 |
+| 26.2 | `reforms` | `s26-2` | The reform commissions, and the 4 recommendations that became statutes | 8 |
+| 26.3 | `debates` | `s26-3` | Article 311, the conduct rules and the tribunal | 9 |
+| 26.4 | inside `frame` | `s26-4` | E-governance and the queue that shortens | 5 |
+| 26.5 | inside `structure` | `s26-5` | The State's administration: the collectorate and the 2010 Act | 5 |
+**Three warnings for whoever builds these pages.** The tribunal station is the heaviest in the chapter and must not be cut to a paragraph, because the 1997 holding that the High Court's door stays open is the answer to the only tribunal question the examination asks. The election chapter must print the model code outside the six steps, because it is not a statute and a page that lists it as a step teaches the wrong thing. And the administration chapter must keep the all India judicial service row in the matrix with the words "does not exist", because a question on it is asked every year and a matrix that omits the row invites a guess.
+
+## Chapter 13, State Executive, `polity/14-state-executive.html`
+
+Research: `parts/part-13.md`, 51 of its 84 blocks. This page is already cut into stations and the research follows the page, so the served id and the research id are the same and the translation column is a formality here.
+
+| Order | Served id today | Research HOME | Station | Blocks |
+|---:|---|---|---|---:|
+| 13.0 | `s13-0` | `s13-0` | The four offices, and the one that has no counterpart | 5 |
+| 13.1 | `s13-1` | `s13-1` | Appointment, and why the Assembly refused to elect him | 2 |
+| 13.2 | `s13-2` | `s13-2` | Qualifications, oath, and a term that is not a term | 4 |
+| 13.3 | `s13-3` | `s13-3` | Article 200: the four courses and the proviso that closes one | 5 |
+| 13.4 | `s13-4` | `s13-4` | From Punjab in 2023 to Tamil Nadu in 2025 | 4 |
+| 13.5 | `s13-5` | `s13-5` | The two kinds of discretion, and the special responsibilities | 5 |
+| 13.6 | `s13-6` | `s13-6` | Pardon, ordinance and the limits that mirror the Union | 8 |
+| 13.7 | `s13-7` | `s13-7` | Examination relevance: five errors and a table | 7 |
+| 13.8 | `s13-8` | `s13-8` | Madhya Pradesh: Raj Bhavan, Bhopal | 8 |
+| 13.9 | `s13-9` | `s13-9` | Current affairs: two windows | 3 |
+| 13.10 | `s13-10` | none, the card gathers what the stations say | The card, and what this chapter admits | 0 |
+
+## Chapter 14, State Legislature, `polity/15-state-legislature.html`
+
+Research: `parts/part-13.md`, the other 33 blocks. Same rule: the page is already cut into stations and the ids run one to one.
+
+| Order | Served id today | Research HOME | Station | Blocks |
+|---:|---|---|---|---:|
+| 14.0 | `s14-0` | `s14-0` | One House or two, and the article that lets a State change its mind | 4 |
+| 14.1 | `s14-1` | `s14-1` | The Assembly: between sixty and five hundred | 1 |
+| 14.2 | `s14-2` | `s14-2` | The Council: five electorates and one sixth nominated | 3 |
+| 14.3 | `s14-3` | `s14-3` | Five years against six, and what has to be re-elected | 2 |
+| 14.4 | `s14-4` | `s14-4` | Membership: the qualifications, the disqualifications and the seat | 1 |
+| 14.5 | `s14-5` | `s14-5` | The presiding officers, the sessions and the six month rule | 2 |
+| 14.6 | `s14-6` | `s14-6` | The four month machine: how the Assembly always wins | 4 |
+| 14.7 | `s14-7` | `s14-7` | The money bill: fourteen days, and no power to amend or reject | 3 |
+| 14.8 | `s14-8` | `s14-8` | The Council weighed: five where it is equal, three where it is not | 4 |
+| 14.9 | `s14-9` | `s14-9` | Seventy years of the same argument | 1 |
+| 14.10 | `s14-10` | `s14-10` | Madhya Pradesh: the Assembly of 230 | 6 |
+| 14.11 | `s14-11` | `s14-11` | Current affairs: two windows | 2 |
+| 14.12 | `s14-12` | none, the card gathers what the stations say | The card, and what this chapter admits | 0 |
+
+**Three stations on these pages carry one block and that is the design, not a shortfall.** `s14-1` is a floor and a ceiling, `s14-4` is the membership route and `s14-9` is a list of 5 dates; each is a single idea with a plate, and padding them would break the rule against repetition. If the builder finds a card short, the plate is where the detail goes and not the prose.
+
+**Two corrections that must reach the pages.** Withholding assent is not a veto, and a bill returned and passed again must be assented to; and a Legislative Council cannot pass a no confidence motion, because the ministry is responsible to the Assembly alone. Both are in the research as X-001 and X-003, and both are errors the served pages currently make.
+
+## Chapter 10, System of Government, `polity/11-system-of-government.html`
+
+Research: `parts/part-10.md`, 32 of its 85 blocks. The page is already cut into stations, so the served id and the research id are the same.
+
+| Order | Served id today | Research HOME | Station | Blocks |
+|---:|---|---|---|---:|
+| 10.0 | `s10-0` | `s10-0` | The choice a constitution makes first | 2 |
+| 10.1 | `s10-1` | `s10-1` | Two models, and the traffic between the organs | 2 |
+| 10.2 | `s10-2` | `s10-2` | Why the Assembly chose it, and which reason is a principle | 2 |
+| 10.3 | `s10-3` | `s10-3` | The five clauses that carry the system | 7 |
+| 10.4 | `s10-4` | `s10-4` | Six points at which India is not Britain | 3 |
+| 10.5 | `s10-5` | `s10-5` | The cost of the model, with the Indian evidence | 2 |
+| 10.6 | `s10-6` | `s10-6` | Six tests, and the question of where power lies | 3 |
+| 10.7 | `s10-7` | `s10-7` | Examination relevance: four questions and their errors | 1 |
+| 10.8 | `s10-8` | `s10-8` | Madhya Pradesh: a floor test in Bhopal | 8 |
+| 10.9 | `s10-9` | `s10-9` | Current affairs: two windows | 2 |
+| 10.10 | `s10-10` | none, the card gathers what the stations say | The card, and what this chapter admits | 0 |
+
+## Chapter 11, Union Executive, `polity/12-union-executive.html`
+
+Research: `parts/part-10.md`, the other 53 blocks. Same rule: the page's ids are used unchanged.
+
+| Order | Served id today | Research HOME | Station | Blocks |
+|---:|---|---|---|---:|
+| 11.0 | `s11-0` | `s11-0` | The five offices, and the article map | 3 |
+| 11.1 | `s11-1` | `s11-1` | Electing the President: the college, and who is left out | 5 |
+| 11.2 | `s11-2` | `s11-2` | The value of a vote, and the census that will not move | 4 |
+| 11.3 | `s11-3` | `s11-3` | Qualifications, term, impeachment and the six month vacancy | 5 |
+| 11.4 | `s11-4` | `s11-4` | The powers, sorted by kind rather than recited | 8 |
+| 11.5 | `s11-5` | `s11-5` | The veto: three of the four, and the one India does not have | 4 |
+| 11.6 | `s11-6` | `s11-6` | The ordinance, and the clock that makes it constitutional | 5 |
+| 11.7 | `s11-7` | `s11-7` | Mercy: Article 72, and the limits of a judicial review | 4 |
+| 11.8 | `s11-8` | `s11-8` | The Vice President, and the two ways the office is smaller | 2 |
+| 11.9 | `s11-9` | `s11-9` | The Prime Minister, the Council, and the Attorney General | 4 |
+| 11.10 | `s11-10` | `s11-10` | Five moments in which the text was tested | 3 |
+| 11.11 | `s11-11` | `s11-11` | Madhya Pradesh in the electoral college | 4 |
+| 11.12 | `s11-12` | `s11-12` | Current affairs: two windows | 2 |
+| 11.13 | `s11-13` | none, the card gathers what the stations say | The card, and what this chapter admits | 0 |
+
+**Two corrections the builder must carry into these pages.** The Council of Ministers is responsible to the House of the People and not to Parliament, which is the mistake the served page repeats in its collective responsibility paragraph. And India has no qualified veto: a bill returned and passed again must be assented to, so the American override vote must not appear in the veto station, which is `s11-5`.
