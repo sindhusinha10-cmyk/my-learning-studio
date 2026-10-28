@@ -566,13 +566,13 @@ HOME: ch23 s23-8
 ## 7. CURRENT AFFAIRS
 
 ### [C-001] CURRENT · the sixteenth Finance Commission
-CLAIM: The Sixteenth Finance Commission was constituted on 31 December 2023 under Article 280 with Arvind Panagariya as chairman and 4 other members, submitted its report for the award period 2026 to 2031 to the President on 17 November 2025, and retained the States' share of the divisible pool at 41 percent, unchanged from the Fifteenth Commission.
-SOURCE: Ministry of Finance, resolution constituting the Sixteenth Finance Commission, 31 December 2023; Press Information Bureau and the President's Secretariat on the report submitted on 17 November 2025; the report as tabled with the Union Budget 2026-27.
-DATE: 2025-11-17
+CLAIM: The Sixteenth Finance Commission was constituted on 31 December 2023 under Article 280 with Arvind Panagariya as chairman and 4 other members and an award period of 2026 to 2031; 2 figures are still secondary and must not be printed as settled, the date the report was submitted to the President, given as 17 November 2025, and the retention of the States' share at 41 percent, which is the Fifteenth Commission's own figure and is reported as unchanged. A search of the Commission's site and the PIB record on 29 October 2026 found the constitution date but not the report, so the submission date, the share, the horizontal weights and the total grants are to verify against the report itself before print.
+SOURCE: Ministry of Finance, resolution constituting the Sixteenth Finance Commission, 31 December 2023; Fifteenth Finance Commission report, November 2020, which is the source of the 41 percent; the Sixteenth Commission's report is the document owed.
+DATE: 2023-12-31
 WINDOW: B
 REVIEW_BY: 2027-04-30
 STATUS: current
-CONFIDENCE: high
+CONFIDENCE: medium
 HOME: ch22 s22-5
 
 ### [C-002] CURRENT · the first appointment under the 2023 Act
