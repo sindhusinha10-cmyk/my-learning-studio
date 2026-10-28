@@ -603,3 +603,47 @@ Two rules for the builder.
 1. **The Madhya Pradesh master is the weakest file in the pack.** 47 of the 208 State slots are filled and the other 161 are named in its section 13 with the document that would settle each. A page that needs an unfilled slot prints "to verify" with the date of the search. It must not be filled from memory.
 2. **The current affairs master is dated, not remembered.** Every block carries the day of the event, a window A or B, a review date and a status. A block whose review date has passed is a defect that `check_pack.py` refuses, and the file is rechecked rather than trusted.
 
+
+## Chapter 18, Centre-State Relations, `19-centre-state-relations.html`
+
+Research: `parts/part-22.md`, 60 blocks. **This part was added on 29 October 2026.** The pack had planned 21 parts and one of them, part 18, was written for chapters 22 and 23, so chapter 18 was left with no part of its own and only a Madhya Pradesh block and a current affairs block from the two masters. The gap was found by counting the HOME lines by chapter rather than by trusting the part count, and `part-22.md` closes it.
+
+**`s18-4` carries 7 blocks and `s18-6` carries 9**, and they are the two stations a page gets wrong: the 5 doors into the State List at `s18-4`, and the 4 levers of administrative control together with Article 355 and the Inter State Council at `s18-6`. Article 263 is not a court, and the plate at that station must say so.
+
+| Order | Served id today | Research HOME | Station | Blocks |
+|---:|---|---|---|---:|
+| 18.0 | `s18-0` | none, written from the blocks beside it | The quarrel | 0 |
+| 18.1 | `s18-1` | `s18-1` | Where a law runs | 2 |
+| 18.2 | `s18-2` | `s18-2` | The lists | 4 |
+| 18.3 | `s18-3` | `s18-3` | Supremacy and repugnancy | 5 |
+| 18.4 | `s18-4` | `s18-4` | Five doors | 7 |
+| 18.5 | `s18-5` | `s18-5` | Four levers | 1 |
+| 18.6 | `s18-6` | `s18-6` | Administration | 9 |
+| 18.7 | `s18-7` | `s18-7` | Money | 4 |
+| 18.8 | `s18-8` | `s18-8` | The Finance Commission | 4 |
+| 18.9 | `s18-9` | `s18-9` | GST | 5 |
+| 18.10 | `s18-10` | `s18-10` | West Bengal, 1962 | 3 |
+| 18.11 | `s18-11` | `s18-11` | The record | 3 |
+| 18.12 | `s18-12` | `s18-12` | Why the gap survives | 2 |
+| 18.13 | `s18-13` | `s18-13` | Madhya Pradesh | 6 |
+| 18.14 | `s18-14` | `s18-14` | Current affairs | 3 |
+| 18.15 | `s18-15` | none, written from the blocks beside it | Lexicon | 0 |
+| 18.16 | `s18-16` | none, written from the blocks beside it | Recall | 0 |
+| 18.17 | `s18-17` | `s18-17` | Prelims | 3 |
+| 18.18 | `s18-18` | `s18-18` | Mains | 1 |
+| 18.19 | `s18-19` | none, written from the blocks beside it | Coverage | 0 |
+**The one correction a builder must carry.** Article 254 does not say the Union always wins: clause (2) lets the State law prevail inside the State if it was reserved and received the President's assent. The repugnancy station is built on that pair.
+
+## Chapter 19, the station counts the page never had
+
+Chapter 19's note above says the page carries no station ids and the research proposes `s19-0` to `s19-4`. The counts are set out here, because a proposed id without a count cannot be checked.
+
+| Order | Served id today | Research HOME | Station | Blocks |
+|---:|---|---|---|---:|
+| 19.0 | none, the page has no ids | `s19-0` | The 3 kinds of inter State question | 2 |
+| 19.1 | none | `s19-1` | Article 131, the suit between States | 9 |
+| 19.2 | none | `s19-2` | Articles 261, 262 and the water tribunals | 10 |
+| 19.3 | none | `s19-3` | Inter State trade and Article 301 to 307 | 4 |
+| 19.4 | none | `s19-4` | Madhya Pradesh and current affairs | 3 |
+
+**A note on chapter 19's method.** Because the page has no ids, the implementor creates them from this table and must report back the 5 ids it created, so the next run of `station_counts.py` checks the same 5 rather than a new set.
