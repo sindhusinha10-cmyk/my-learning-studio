@@ -37,7 +37,7 @@ The bodies the Constitution itself creates, and the difference that makes to the
 | `eci` | `s22-2` | kept, raised to a Ladder |
 | `tenure` | `s22-1` | kept, becomes the appointment and removal grid |
 | `upsc` | `s22-3` | kept |
-| `finance` | `s22-1` | moved inside the grid |
+| `finance` | `s22-5` | given its own station, because the page keeps a section for it |
 | `ag` | `s22-4` | kept with the CAG |
 | `exam` | retired | items move to Chapter 27 |
 | `quiz` | retired | items move to Chapter 27 |
@@ -54,7 +54,7 @@ Each body needs its appointment, tenure, removal, powers and one record; today m
 | `s22-1` | new | Appointment and removal grid | Matrix | who appoints, what the term is, how removal differs, and which have the judges' protection |
 | `s22-2` | new | The Election Commission | Ladder | Article 324, the multi-member question, the powers, and the case on the appointment Act of 2023 |
 | `s22-3` | new | UPSC and the state commissions | Matrix | the differences a question tests: the SPSC report route, the joint commission, and the ex-officio chairman |
-| `s22-5` | new | Madhya Pradesh's public service commission | Sheet | the state commission's report route and its annual record |
+| `s22-5` | new | The Finance Commission | Ruler | the fifteen commissions on one rule, the 41 per cent share, and the award periods |
 | `s22-4` | new | The CAG and the AG | Matrix | two offices often confused: duties, tenure, and who they report to |
 
 ## 6. Madhya Pradesh
@@ -93,7 +93,8 @@ Probe run against the served text of this chapter on the tree named at the top. 
 | The CAG | `s22-4` | `Comptroller` | covered |
 | The Attorney General | `s22-4` | `Attorney General` | ABSENT |
 | Appointment, tenure and removal compared | `s22-1` | `removal` | covered |
-| Madhya Pradesh's public service commission | `s22-5` | `Madhya Pradesh` | ABSENT |
+| The Finance Commission, drawn as a ruler | `s22-5` | `Finance Commission` | covered |
+| Madhya Pradesh's public service commission | `s22-3` | `Madhya Pradesh` | covered by M-001 |
 
 ## 13. Text plan
 

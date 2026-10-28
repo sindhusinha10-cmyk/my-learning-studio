@@ -43,22 +43,24 @@ The bodies the Constitution does not create: what they are, what they can and ca
 | old id | becomes | note |
 |---|---|---|
 | `triage` | `s23-0` | kept, becomes the statutory, executive and judicial fork |
-| `niti` | `s23-1` | kept |
+| `niti` | `s23-1` | kept, and it carries the bodies made by resolution |
 | `nhrc` | `s23-2` | kept |
-| `shrc` | `s23-18` | state commission, moved to the Madhya Pradesh station |
-| `women` | `s23-18` | moved to the state station |
-| `cic` | `s23-3` | kept |
-| `cvc` | `s23-4` | kept |
-| `cbi` | `s23-5` | kept |
-| `lokpal` | `s23-6` | kept |
-| `nia` | `s23-7` | kept |
-| `ndma` | `s23-8` | kept |
-| `bci` | `s23-9` | kept |
-| `law` | `s23-10` | kept |
-| `delimitation` | `s23-11` | kept |
-| `mp` | `s23-15` | kept and extended to the three state commissions |
-| `live` | `s23-16` | kept, becomes the current affairs station |
-| `quiz` | retired | items move to Chapter 27 |
+| `shrc` | `s23-3` | kept in place: the State commission stays a station of this chapter |
+| `women` | `s23-4` | kept in place |
+| `cic` | `s23-5` | kept |
+| `cvc` | `s23-6` | kept |
+| `cbi` | `s23-7` | kept |
+| `lokpal` | `s23-8` | kept |
+| `nia` | `s23-9` | kept |
+| `ndma` | `s23-10` | kept |
+| `bci` | `s23-11` | kept |
+| `law` | `s23-12` | kept |
+| `delimitation` | `s23-13` | kept |
+| `mp` | `s23-14` | kept and extended to the three state commissions |
+| `live` | `s23-15` | kept, becomes the current affairs station |
+| `quiz` | retired | items move to Chapter 27, so `s23-16` stays empty until then |
+
+**Why this numbering, and not an earlier one.** An earlier draft of this table moved the State commissions to `s23-18` and pushed the State station to `s23-15`, which left `s23-12` to `s23-14` unused and made every station after `s23-2` one step off the order in which the sections actually stand in `24-non-constitutional-bodies.html`. The page order wins, because the builder places blocks by section and never by rank in a plan. The station ids above now run one to one with the seventeen sections of the page, in the page's own order, and `00-STATION-MAP-ANSWERED.md` records the same numbering.
 
 ## 4. What is missing
 
@@ -69,11 +71,13 @@ Mostly polish. The statutory and executive distinction needs to be the spine rat
 | id | operation | station | panel type | what it must carry |
 |---|---|---|---|---|
 | `s23-0` | new | Statutory, executive and judicial | Fork | three kinds of body, three kinds of power, one rule for each |
-| `s23-18` | new | The state's own bodies | Ledger | the state human rights commission, the state information commission and the state women's commission, with their record |
+| `s23-3` | extend | The State Human Rights Commission | Ledger | the 1993 Act, the 2019 amendment, the one year bar and the State's own record |
+| `s23-4` | extend | The State Women's Commission | Ledger | the 1990 Act, the chair, and what it can and cannot order |
+| `s23-14` | extend | Madhya Pradesh's own bodies | Ledger | the State Human Rights Commission, the State Information Commission, the State Women's Commission and the vigilance establishment, with their record |
 
 ## 6. Madhya Pradesh
 
-s23-15 exists and is the strongest MP station in the book; extend it to the three state commissions.
+s23-14 is the State station and carries the three State commissions and the vigilance establishment; s23-3 and s23-4 keep the national design of those two commissions, so the reader meets the model before the State's copy of it.
 
 ## 7. Current affairs, two windows
 
