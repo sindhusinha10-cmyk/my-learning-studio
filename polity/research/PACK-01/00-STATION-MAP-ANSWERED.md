@@ -239,3 +239,45 @@ Research: `parts/part-19.md`, the other 35 blocks. The page exists with 5 sectio
 | 26.4 | inside `frame` | `s26-4` | E-governance and the queue that shortens | 5 |
 | 26.5 | inside `structure` | `s26-5` | The State's administration: the collectorate and the 2010 Act | 5 |
 **Three warnings for whoever builds these pages.** The tribunal station is the heaviest in the chapter and must not be cut to a paragraph, because the 1997 holding that the High Court's door stays open is the answer to the only tribunal question the examination asks. The election chapter must print the model code outside the six steps, because it is not a statute and a page that lists it as a step teaches the wrong thing. And the administration chapter must keep the all India judicial service row in the matrix with the words "does not exist", because a question on it is asked every year and a matrix that omits the row invites a guess.
+
+## Chapter 13, State Executive, `polity/14-state-executive.html`
+
+Research: `parts/part-13.md`, 51 of its 84 blocks. This page is already cut into stations and the research follows the page, so the served id and the research id are the same and the translation column is a formality here.
+
+| Order | Served id today | Research HOME | Station | Blocks |
+|---:|---|---|---|---:|
+| 13.0 | `s13-0` | `s13-0` | The four offices, and the one that has no counterpart | 5 |
+| 13.1 | `s13-1` | `s13-1` | Appointment, and why the Assembly refused to elect him | 2 |
+| 13.2 | `s13-2` | `s13-2` | Qualifications, oath, and a term that is not a term | 4 |
+| 13.3 | `s13-3` | `s13-3` | Article 200: the four courses and the proviso that closes one | 5 |
+| 13.4 | `s13-4` | `s13-4` | From Punjab in 2023 to Tamil Nadu in 2025 | 4 |
+| 13.5 | `s13-5` | `s13-5` | The two kinds of discretion, and the special responsibilities | 5 |
+| 13.6 | `s13-6` | `s13-6` | Pardon, ordinance and the limits that mirror the Union | 8 |
+| 13.7 | `s13-7` | `s13-7` | Examination relevance: five errors and a table | 7 |
+| 13.8 | `s13-8` | `s13-8` | Madhya Pradesh: Raj Bhavan, Bhopal | 8 |
+| 13.9 | `s13-9` | `s13-9` | Current affairs: two windows | 3 |
+| 13.10 | `s13-10` | none, the card gathers what the stations say | The card, and what this chapter admits | 0 |
+
+## Chapter 14, State Legislature, `polity/15-state-legislature.html`
+
+Research: `parts/part-13.md`, the other 33 blocks. Same rule: the page is already cut into stations and the ids run one to one.
+
+| Order | Served id today | Research HOME | Station | Blocks |
+|---:|---|---|---|---:|
+| 14.0 | `s14-0` | `s14-0` | One House or two, and the article that lets a State change its mind | 4 |
+| 14.1 | `s14-1` | `s14-1` | The Assembly: between sixty and five hundred | 1 |
+| 14.2 | `s14-2` | `s14-2` | The Council: five electorates and one sixth nominated | 3 |
+| 14.3 | `s14-3` | `s14-3` | Five years against six, and what has to be re-elected | 2 |
+| 14.4 | `s14-4` | `s14-4` | Membership: the qualifications, the disqualifications and the seat | 1 |
+| 14.5 | `s14-5` | `s14-5` | The presiding officers, the sessions and the six month rule | 2 |
+| 14.6 | `s14-6` | `s14-6` | The four month machine: how the Assembly always wins | 4 |
+| 14.7 | `s14-7` | `s14-7` | The money bill: fourteen days, and no power to amend or reject | 3 |
+| 14.8 | `s14-8` | `s14-8` | The Council weighed: five where it is equal, three where it is not | 4 |
+| 14.9 | `s14-9` | `s14-9` | Seventy years of the same argument | 1 |
+| 14.10 | `s14-10` | `s14-10` | Madhya Pradesh: the Assembly of 230 | 6 |
+| 14.11 | `s14-11` | `s14-11` | Current affairs: two windows | 2 |
+| 14.12 | `s14-12` | none, the card gathers what the stations say | The card, and what this chapter admits | 0 |
+
+**Three stations on these pages carry one block and that is the design, not a shortfall.** `s14-1` is a floor and a ceiling, `s14-4` is the membership route and `s14-9` is a list of 5 dates; each is a single idea with a plate, and padding them would break the rule against repetition. If the builder finds a card short, the plate is where the detail goes and not the prose.
+
+**Two corrections that must reach the pages.** Withholding assent is not a veto, and a bill returned and passed again must be assented to; and a Legislative Council cannot pass a no confidence motion, because the ministry is responsible to the Assembly alone. Both are in the research as X-001 and X-003, and both are errors the served pages currently make.

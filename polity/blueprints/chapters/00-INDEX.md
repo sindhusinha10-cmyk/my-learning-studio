@@ -82,7 +82,8 @@ A blueprint says what a chapter must carry. The research supplies the facts. The
 | 20, Local Government, and 21, Union Territories and Tribal Areas | 17 in `polity/research/PACK-01/parts/` | answered, 59 blocks across the two chapters, strict clean; ten States under the Fifth Schedule and four under the Sixth are kept apart on purpose |
 | 22, Constitutional Bodies, and 23, Non-Constitutional Bodies | 18 in `polity/research/PACK-01/parts/` | answered, 85 blocks across the two chapters, strict clean, 0 errors and 0 warnings; every one of the page's 25 sections is named in the map |
 | 24, Regulatory Bodies, 25, Elections and the RPA, and 26, Administration and Governance | 19 in `polity/research/PACK-01/parts/` | answered, 105 blocks across the three chapters, strict clean, 0 errors and 0 warnings, 22 diagram specifications |
-| the remaining 16 chapters | the 13 remaining parts | plan only; a part is answered when its file carries the line `**Researched by.**` |
+| 13, State Executive, and 14, State Legislature | 13 in `polity/research/PACK-01/parts/` | answered, 84 blocks across the two chapters, strict clean; the page's own station ids are used unchanged, and 23 diagram specifications are in the file |
+| the remaining 12 chapters | the 12 remaining parts | plan only; a part is answered when its file carries the line `**Researched by.**` |
 
 `polity/research/PACK-01/00-MANIFEST.md` lists every part with its block count and its state, so a chapter's readiness is read from one table rather than from a conversation. For every answered chapter, `polity/research/PACK-01/00-STATION-MAP-ANSWERED.md` translates the research station ids into the ids on the served pages, station by station, with the block count each station must end up carrying.
 

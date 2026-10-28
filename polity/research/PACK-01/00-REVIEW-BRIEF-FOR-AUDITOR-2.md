@@ -36,7 +36,7 @@ Start with `.../PACK-01/00-START-HERE.md` and `.../PACK-01/00-MANIFEST.md`. The 
 |---|---|---|
 | the research, chapter 12, part 11, 65 blocks | `arena/edcf8c4f-mp` | `polity/research/PACK-01/parts/part-11.md` |
 | the research, chapter 12, part 12, 55 blocks | `arena/edcf8c4f-mp` | `polity/research/PACK-01/parts/part-12.md` |
-| the 13 parts still unanswered, as plans | `arena/edcf8c4f-mp` | `polity/research/PACK-01/parts/` |
+| the 12 parts still unanswered, as plans | `arena/edcf8c4f-mp` | `polity/research/PACK-01/parts/` |
 | the contract every answer obeys | `arena/edcf8c4f-mp` | `polity/research/PACK-01/00-MASTER-BRIEF.md` |
 | what the shelf is missing, and what each item blocks | `arena/edcf8c4f-mp` | `polity/research/PACK-01/00-DATA-NEEDED.md` |
 | the implementor's sequence | `arena/edcf8c4f-mp` | `polity/research/PACK-01/00-HANDOVER-TO-IMPLEMENTOR.md` |
