@@ -101,6 +101,8 @@ These are open in the research and must print as "to verify" with a date, not as
 
 **And, added today:** the names and portfolios of the first Central Provinces ministry of January 1921; the municipal order, arrest count and withdrawal date of the Jabalpur flag satyagraha of 1923; the organisers, villages and arrests of the jungle satyagraha of 1930; the dead at Charan Paduka, which is 21 in some accounts and 23 in others; the arrest and detention counts of the 1942 underground in Malwa and Nimar; the Chanderi treaty text and the Bundela event of 1842; the Wagon Tragedy toll as a single number, which is 64 of about 90 on arrival and about 70 with the hospital deaths; the reported citations of the Tilak, Savarkar, Chapekar, Alipore, Banerjea, Kakori, Meerut, Assembly bomb and Red Fort trials; and the paper, year and question number of every PYQ block.
 
+**A register exists for the question-paper chapters.** `00-MPPSC-PYQ-REGISTER.md` carries 189 MPPSC polity questions from 1990 to 2025 with the year and the answer a compilation prints, and it flags the one key that is wrong: the 2020 paper keys 1945 as the last election under the 1919 Act, and 1945 was held under the 1935 Act. Chapter 27 builds its State drill from this register, printing the candidate year, the compilation's key, and the official key beside it. Do not print a question from the register as though its year had been verified: the paper at `mppsc.mp.gov.in` is the authority.
+
 ## 5. The tests, run before every commit
 
 ```
