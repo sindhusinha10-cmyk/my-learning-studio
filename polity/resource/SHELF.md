@@ -121,3 +121,15 @@ Every text-layer volume was extracted in full (21 volumes, about 13 million char
 **What the other 20 volumes gave: nothing that closed an item.** They are finders, they were searched for all 42 open numbers in the pack, and they are silent on the Madhya Pradesh commissions, the bench notifications, the Charan Paduka toll, the Central Provinces ministry of 1921 and the reported citations. That silence is the finding: **those numbers are not in any book on this shelf, and no amount of reading these volumes will close them.** They need the Nagpur State Archives, the High Court's establishment list and the law reports, which is what the pack's gaps already say.
 
 **One volume is now worth more than it was.** `Ghatna Chakra` was filed as "MPPSC style questions, the best single volume for the State paper's phrasing". It turned out to carry the years and the keys, which turned 189 annual questions from unusable into a register. It stays a finder: the paper at `mppsc.mp.gov.in` is the authority, and the register says so on its first page.
+
+## 9. What the OCR added, as it ran
+
+`polity/corpus/ocr-basu.txt` reached page 132 of 248 on 29 October 2026, roughly 2 seconds a page, and the text is already usable as a finder even though it is not a quotation.
+
+| Found in Basu's OCR | Where it went |
+|---|---|
+| "by 1995 as many as 284 Acts, Central and State, have been shielded from judicial review" | a fourth corroboration of the Ninth Schedule count, and it carries the date the other sources leave implicit: part 08, `s7c-4` |
+| the Seventh Schedule's counts given as about 99, 61 and 52, against the 97, 66 and 47 of 1950 | a new fact in part 22 at `s18-2`: the three lists have all changed since 1950, so a page printing 97, 66 and 47 as the present counts is printing the Schedule as it stood on 26 January 1950 |
+| "99 items in the Union List, 61 in the State List and 52 in the Concurrent List" in the federalism chapter, with Wheare's Federal Government in the footnote | the same block, and it is the sort of cross-reference that only an OCR pass can find, because the page cannot be searched any other way |
+
+**What OCR cannot do, and does not pretend to.** The text reads `OUTSTANDINGFEATURESOFOURCONSTTTUTION` and joins words across spaces, so no verbatim block can rest on it. Every use above is a finder that sent me to the page, and each block says the page is to verify for the exact wording.

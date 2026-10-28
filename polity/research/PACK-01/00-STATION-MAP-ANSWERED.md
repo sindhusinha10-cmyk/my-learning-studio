@@ -614,7 +614,7 @@ Research: `parts/part-22.md`, 60 blocks. **This part was added on 29 October 202
 |---:|---|---|---|---:|
 | 18.0 | `s18-0` | none, written from the blocks beside it | The quarrel | 0 |
 | 18.1 | `s18-1` | `s18-1` | Where a law runs | 2 |
-| 18.2 | `s18-2` | `s18-2` | The lists | 4 |
+| 18.2 | `s18-2` | `s18-2` | The lists | 5 |
 | 18.3 | `s18-3` | `s18-3` | Supremacy and repugnancy | 5 |
 | 18.4 | `s18-4` | `s18-4` | Five doors | 7 |
 | 18.5 | `s18-5` | `s18-5` | Four levers | 1 |

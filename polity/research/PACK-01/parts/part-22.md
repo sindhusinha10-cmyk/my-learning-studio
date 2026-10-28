@@ -90,6 +90,13 @@ DATE: 1950-01-26
 CONFIDENCE: high
 HOME: ch18 s18-2
 
+### [F-032] FACT · the three lists have been amended since 1950 and every list changed
+CLAIM: The 97, 66 and 47 entries of 1950 are not the entries of today: the Union List has grown to about 99, the State List has shrunk to about 61 and the Concurrent List has grown to about 52, so a page that prints 97, 66 and 47 as the present counts is printing the Seventh Schedule as it stood on 26 January 1950, and the number to verify is the present one, entry by entry.
+SOURCE: Constitution of India, Seventh Schedule as amended; Basu, Introduction to the Constitution of India, the chapter on the Union and the States, read through OCR on 29 October 2026, which gives 99, 61 and 52 for the edition held.
+DATE: 1950-01-26
+CONFIDENCE: medium
+HOME: ch18 s18-2
+
 ### [F-005] FACT · Article 254 has two rules and the second depends on the President's assent
 CLAIM: Under Article 254(1) a State law that is repugnant to a Union law on a concurrent subject is void to the extent of the repugnancy, and under clause (2) the State law prevails in that State if it has been reserved for the President's consideration and has received his assent, so the rule is not simply that the Union wins.
 SOURCE: Constitution of India, Article 254.
