@@ -16,7 +16,7 @@
 | Answer date | 2026-10-29 |
 | Sources used | Constitution of India, Articles 245 to 263, the Seventh Schedule with the three lists, the Sixth Schedule, Articles 268 to 293, Article 280, Article 312, Article 356, Article 365; Government of India Act 1935, sections 99 to 107 and the three lists; Constitution (One Hundred and First Amendment) Act 2016 and the Central and Integrated Goods and Services Tax Acts 2017; Sarkaria Commission report 1988; Punchhi Commission report 2010; Rajamannar Committee report 1971; reported judgments from 1963 to 2022 |
 | Blocks by type | counted by the parser in `tools/ingest_research.py` after this file was written |
-| Confidence | stated per block; the Finance Commission figure carried forward is the Fifteenth's and the Sixteenth's report is not held, and the State-wise recovery figures are marked to verify |
+| Confidence | stated per block; the 16th Finance Commission's report was tabled on 1 February 2026 and is used here, and the State-wise recovery figures remain marked to verify |
 
 ---
 
@@ -195,10 +195,10 @@ DATE: 1950-01-26
 CONFIDENCE: high
 HOME: ch18 s18-8
 
-### [F-020] FACT · fifteen commissions and one figure that must not be carried forward
-CLAIM: The 15th Finance Commission reported in November 2020 and recommended a vertical share of 41 percent of the divisible pool for the States, and the 16th Commission was constituted on 31 December 2023 with an award period of 2026 to 2031 and its report is not held in this pack, so the page must print 41 percent as the 15th Commission's figure and mark the 16th's as to verify.
-SOURCE: Finance Commission report of November 2020, Volume I; resolution constituting the 16th Commission, 31 December 2023.
-DATE: 2020-11
+### [F-020] FACT · sixteen commissions and one figure that did not move
+CLAIM: The 15th Finance Commission reported in November 2020 and recommended a vertical share of 41 percent of the divisible pool for the States, the 16th Commission was constituted on 31 December 2023 under Dr Arvind Panagariya and its report was tabled in Parliament on 1 February 2026 for 2026-27 to 2030-31, and it recommended **41 percent again**, so the page prints the same figure twice with two sources and shows the change in the criteria instead of a change in the share.
+SOURCE: Report of the 15th Finance Commission, November 2020, Volume I; Report of the 16th Finance Commission, 2026-31, tabled 1 February 2026. The share and the criteria weights are as summarised by PRS Legislative Research from the report, and the report itself is the authority.
+DATE: 2026-02-01
 CONFIDENCE: high
 HOME: ch18 s18-8
 
@@ -396,15 +396,25 @@ HOME: ch18 s18-6
 
 ## 7. CURRENT AFFAIRS
 
-### [C-001] CURRENT · the sixteenth commission's award begins in 2026
-CLAIM: The 16th Finance Commission's award period runs from 1 April 2026 to 2031, and because its report is not held in this pack the page must print the constitution date of 31 December 2023, the award period, and every figure as to verify, with the 41 percent named as the 15th Commission's.
-SOURCE: Resolution constituting the 16th Finance Commission, 31 December 2023; the report, not obtained.
-DATE: 2023-12-31
+### [C-001] CURRENT · the sixteenth commission has reported, and the share is unchanged
+CLAIM: The 16th Finance Commission's report was tabled in Parliament on 1 February 2026 for the award period 2026-27 to 2030-31, and its 3 headline numbers are the 41 percent share, unchanged since the 15th Commission, grants of Rs 9,47,409 crore, and a fiscal path in which the Centre's deficit reaches 3.5 percent of GDP by 2030-31 while the States are held to 3 percent of GSDP, with combined debt falling from 77.3 percent to 73.1 percent of GDP.
+SOURCE: Report of the 16th Finance Commission, 2026-31, tabled 1 February 2026; the summary and tables published by PRS Legislative Research on 1 February 2026. The grant total divides into Rs 7,91,493 crore for local bodies and Rs 1,55,916 crore for disaster management.
+DATE: 2026-02-01
 WINDOW: A
 REVIEW_BY: 2027-04-30
 STATUS: current
-CONFIDENCE: medium
+CONFIDENCE: high
 HOME: ch18 s18-14
+
+### [C-003] CURRENT · what the sixteenth commission changed was the formula, not the share
+CLAIM: The 16th Finance Commission kept the 41 percent share and moved every weight under it: income distance fell from 45 to 42.5 percent, population rose from 15 to 17.5, demographic performance fell from 12.5 to 10 and is now measured by population growth between 1971 and 2011 instead of the total fertility rate, area fell from 15 to 10, forest stayed at 10, the 2.5 percent for tax and fiscal effort was dropped, and 10 percent was given to a new contribution to GDP criterion, which is the change a page must draw because the headline number hides it.
+SOURCE: Report of the 16th Finance Commission, 2026-31, tabled 1 February 2026; the criteria table published by PRS Legislative Research on 1 February 2026, comparing the 15th and 16th Commissions.
+DATE: 2026-02-01
+WINDOW: A
+REVIEW_BY: 2027-04-30
+STATUS: current
+CONFIDENCE: high
+HOME: ch18 s18-8
 
 ### [C-002] CURRENT · the Governor's assent line after 2023
 CLAIM: The Supreme Court decided the Punjab case on 10 November 2023 and recorded the Tamil Nadu position on 20 November 2023 in W.P.(C) No. 1138 of 2023, and this file holds no later holding, so the page prints those 2 orders and marks any 2025 development to verify.
@@ -584,7 +594,7 @@ HOME: ch18 s18-17
 
 **`s18-5` Four levers and no proclamation.** Carrier: a Chart of 4 levers, the Governor, the directions, the All India Services and the money, each drawn as a handle with a rope to the State, and a red line at the bottom marked Article 356 as the last resort. Numbers: 4 levers, 1 last resort.
 
-**`s18-8` Fifteen commissions on one ruler.** Carrier: a Ruler from 1951 to 2031 with every Commission marked, the 15th at 41 percent and the 16th drawn in outline because its report is owed. Numbers: 15 commissions, 5 years, 41 percent, 2026 to 2031.
+**`s18-8` Sixteen commissions on one ruler.** Carrier: a Ruler from 1951 to 2031 with every Commission marked, the 15th and the 16th both at 41 percent and the same figure printed twice with two dates, and under the second mark the 4 weights that moved, 45 to 42.5, 15 to 17.5, 15 to 10 and the new 10 for contribution to GDP. Numbers: 16 commissions, 5 years, 41 percent twice, 2026 to 2031. Trap killed: that a new Commission must mean a new share.
 
 **`s18-9` The GST Council's weighted vote as a see saw.** Carrier: a Gate with 3 fourths written on the bar, one third on the Union's side and two thirds on the States' side, and a note that no single State can block and the Union cannot carry alone. Numbers: 1 third, 2 thirds, 3 fourths.
 
@@ -601,8 +611,8 @@ Dispute: the Union's tables and the academic counts differ by a handful, and bot
 Followed: the block prints a range with its date and forbids a single figure, and the mains prompt asks the candidate to reason from Bommai rather than from a count.
 
 CLAIM 2: Whether the 41 percent belongs to the 15th or the 16th Commission.
-Dispute: the figure was carried forward into the 16th in an earlier draft of this pack, which the external return caught.
-Followed: the block names the 15th Commission's report of November 2020 as the source and marks the 16th's figure to verify, and the plate draws the 16th in outline.
+Dispute: the figure was carried into the 16th in an earlier draft of this pack, the external return caught it, and the correction then over corrected: the 16th's report appeared on 1 February 2026 and recommends 41 percent as well.
+Followed: both Commissions now carry the figure with their own date, the plate prints it twice, and X-004 records that the earlier to verify line is dead.
 
 CLAIM 3: Whether the GST Council decides or recommends.
 Dispute: the practice of the Council looks like decision making and Article 279A says recommend, and the Court resolved it in 2022.
@@ -615,6 +625,14 @@ SOURCE: Constitution of India, Article 254.
 DATE: 1950-01-26
 CONFIDENCE: high
 HOME: ch18 s18-3
+
+### [X-004] CORRECTION · the sixteenth report is no longer unheld
+CLAIM: Every line in this file that said the 16th Finance Commission's report was not held, and that printed its share as to verify, was true on 28 October 2026 and is false on 29 October 2026: the report was tabled on 1 February 2026 and recommends 41 percent, the same share as the 15th Commission, so a page that prints one 41 percent and leaves the other blank is now wrong in the opposite direction.
+WRONG_IN: blocks F-020 and C-001 of this file as first written, and the plate note at s18-8, all three corrected above.
+SOURCE: Report of the 16th Finance Commission, 2026-31, tabled 1 February 2026; PRS Legislative Research summary of the same report.
+DATE: 2026-02-01
+CONFIDENCE: high
+HOME: ch18 s18-14
 
 ### [X-002] CORRECTION · the Finance Commission recommends and does not decide
 CLAIM: A page that says the Finance Commission fixes the States' share is wrong; it recommends, the Union accepts by convention, and the action taken is laid before Parliament under Article 281.
@@ -638,7 +656,7 @@ HOME: ch18 s18-6
 
 **What this part could not settle, and what would settle it.**
 
-1. **The Finance Commission figures.** The 15th Commission's 41 percent is printed with its source; the 16th Commission's report is not held, so its vertical share, horizontal weights and grants are to verify. What settles them: Volume I of the 16th Commission's report.
+1. **The Finance Commission figures.** Both shares are now printed: 41 percent for the 15th Commission from its November 2020 report and 41 percent for the 16th from its report of 1 February 2026, with the weights of both. Still to verify: the State-wise share of Madhya Pradesh in the 16th award, which is in the report's annexure and not in the summary used here. What settles them: Volume I of the 16th Commission's report.
 2. **The count of Article 356 proclamations.** Printed as a range. What settles it: the Union home ministry's consolidated list of proclamations.
 3. **The States' share of their own revenue.** The ratio moves with the year. What settles it: the Reserve Bank's study of State finances for the year of print.
 4. **The Madhya Pradesh entries.** The State's share in the 16th award, any direction under Article 256, and the State's own Article 252 resolutions beyond the water Act are to verify. What settles them: the Commission's report, the Union's records and the State gazette.

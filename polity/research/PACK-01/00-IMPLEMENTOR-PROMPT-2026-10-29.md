@@ -2,7 +2,7 @@
 
 Supersedes the first issue of today. Copy everything between the two rules into the implementor's chat. It assumes the implementor works on its own branch (`arena/fee670f7-mp`), cannot merge this one, and reads by fetch. Nothing here asks it to research a fact.
 
-What changed since the first issue: **all 23 parts are now answered, 1,584 blocks**, including chapter 18 (part 22, 60 blocks) and the movement layer of chapter 01 (part 23, 62 blocks). The station map's chapter 01 counts were wrong until this morning, through an instrument defect and not through anybody's arithmetic, so chapter 01's numbers in this issue are not the numbers in the last one.
+What changed since the first issue: **all 23 parts are now answered, 1,587 blocks**, including chapter 18 (part 22, 60 blocks) and the movement layer of chapter 01 (part 23, 62 blocks). The station map's chapter 01 counts were wrong until this morning, through an instrument defect and not through anybody's arithmetic, so chapter 01's numbers in this issue are not the numbers in the last one.
 
 ---
 
@@ -26,10 +26,12 @@ Read, in this order, and only these three documents per chapter: the blueprint a
 | part | chapter | blocks | file it builds |
 |---|---|---:|---|
 | 01, 02, 23 | 01 | 53 + 70 + 62 | `01a-trading-company.html`, `01b-company-rule.html`, `01c-crown-and-transfer.html` |
-| 22 | 18 | 60 | `19-centre-state-relations.html` |
+| 22 | 18 | 62 | `19-centre-state-relations.html` |
 | 20 | Madhya Pradesh master | 55 | every State station |
 | 21 | current affairs master | 54 | every current affairs station |
 | the rest | 02 to 17, 19 to 26 | see the map | one page each, or two where a chapter has two pages |
+
+**The shelf is measured.** `polity/resource/SHELF.md` gives thirty unique volumes with pages, characters a page and role, and it corrects the old claim that the four Vision 2021 parts were locked: they are readable, and they are the contemporary layer. Basu is image only and is being OCR'd into `polity/corpus/ocr-basu.txt`; OCR text is a page finder, never a quotation. A finder volume is a lead, not a source, and no coaching name goes on a page.
 
 ## 2. The jobs, in this order
 
@@ -42,13 +44,13 @@ Read, in this order, and only these three documents per chapter: the blueprint a
 - Article 31C protects only Article 39(b) and 39(c) since Minerva Mills in 1980. Any page or plate that gives it all the directive principles is printing the law as it stood for four years.
 - Property is not in Part III after 1979. It is Article 300A, enforced under Article 226.
 
-**Job 3. Chapter 18, which has never had research until today.** 60 blocks across `s18-0` to `s18-19` in part 22. Print these five things and no others as the spine of the page:
+**Job 3. Chapter 18, which has never had research until today.** 62 blocks across `s18-0` to `s18-19` in part 22. Print these five things and no others as the spine of the page:
 
 - **Article 254(2) is the escape from repugnancy**, not a footnote. A State law that has been reserved and has received the President's assent prevails inside the State. A page that says the Union always wins under Article 254 is wrong.
 - **Five doors into the State List**: Article 249 (Rajya Sabha, two thirds, one year, renewable), 250 (emergency, plus six months after it ends), 252 (two or more States by resolution), 253 (a treaty), 356. The clocks on 249 and 250 differ; print both.
 - **Four levers of administrative control**: the Governor under 155 and 156, directions under 256 and 257 with the cost rule in 257(4), the All India Services under 312, and money under 275, 282 and 293(3). **Article 355 is the premise of 356, not a door of its own.**
 - **Article 263 is a council and not a court.** The Inter State Council was constituted on 28 May 1990, forty years after the Article. Say both.
-- **41 per cent is the 15th Finance Commission's** (report of November 2020), not the 16th's. The 16th was constituted on 31 December 2023 for the award period 2026 to 2031 and its report is not held: its figures print as "to verify". Cesses and surcharges sit outside the divisible pool under Article 270, which is the quiet grievance in the chapter. On GST, print the vote arithmetic (one third Union, two thirds States, three fourths to decide) and **Mohit Minerals (19 May 2022): the Council's recommendations are not binding.**
+- **41 per cent is now printed twice, with two dates.** The 15th Finance Commission reported in November 2020 and recommended it; the 16th, under Dr Arvind Panagariya, was constituted on 31 December 2023 and **its report was tabled on 1 February 2026 for 2026-27 to 2030-31, recommending 41 per cent again.** Print the same figure twice and show what moved under it: income distance 45 to 42.5, population 15 to 17.5, area 15 to 10, demographic performance 12.5 to 10 and now measured by population growth, tax effort dropped, and a new 10 for contribution to GDP. Grants are Rs 9,47,409 crore, the deficit path takes the Centre to 3.5 per cent of GDP by 2030-31 with the States at 3 per cent of GSDP, and combined debt falls from 77.3 to 73.1 per cent. **Madhya Pradesh's own share in the 16th award is in the report's annexure and is not in this pack: that one prints as "to verify".** Cesses and surcharges sit outside the divisible pool under Article 270, which is the quiet grievance in the chapter. On GST, print the vote arithmetic (one third Union, two thirds States, three fourths to decide) and **Mohit Minerals (19 May 2022): the Council's recommendations are not binding.**
 
 **Job 4. Chapter 01, the movement layer, then the station gap.** The page stands at 32 served stations against 43 planned. Part 23 supplies what the first two parts never had: the organisations, the campaigns and the trials. Build these stations to the map's counts, which changed this morning:
 
@@ -95,7 +97,7 @@ Chapters 27 and 28 are last, always. They wait on the official papers and they a
 
 ## 4. The numbers you must not print, and what to print instead
 
-These are open in the research and must print as "to verify" with a date, not as a figure: the Gazette notification numbers for the three Madhya Pradesh President's rule proclamations; the 16th Finance Commission's report figures and any share of 41 percent attributed to it; the count of States that have withdrawn general consent to the CBI; Lokpal disposal figures; vacancies at the CIC and the MP State Information Commission; the Madhya Pradesh High Court sanctioned strength and the dates of the Indore and Gwalior bench notifications; the MP State Human Rights Commission, MP State Information Commission, MP State Women's Commission and MPERC notification dates; the count of entries in the Ninth Schedule; the Madhya Pradesh ceiling law Act numbers; the number of minority institutions in Madhya Pradesh; the 2024 Preamble judgment citation; the Madhya Pradesh panchayat body counts and forest cover; bills reserved from Madhya Pradesh since 1950; any Tamil Nadu order after 20 November 2023; the Law Commission's cumulative report total.
+These are open in the research and must print as "to verify" with a date, not as a figure: the Gazette notification numbers for the three Madhya Pradesh President's rule proclamations; the count of States that have withdrawn general consent to the CBI; Lokpal disposal figures; vacancies at the CIC and the MP State Information Commission; the Madhya Pradesh High Court sanctioned strength and the dates of the Indore and Gwalior bench notifications; the MP State Human Rights Commission, MP State Information Commission, MP State Women's Commission and MPERC notification dates; the Madhya Pradesh ceiling law Act numbers; the number of minority institutions in Madhya Pradesh; the 2024 Preamble judgment citation; the Madhya Pradesh panchayat body counts and forest cover; bills reserved from Madhya Pradesh since 1950; any Tamil Nadu order after 20 November 2023; the Law Commission's cumulative report total.
 
 **And, added today:** the names and portfolios of the first Central Provinces ministry of January 1921; the municipal order, arrest count and withdrawal date of the Jabalpur flag satyagraha of 1923; the organisers, villages and arrests of the jungle satyagraha of 1930; the dead at Charan Paduka, which is 21 in some accounts and 23 in others; the arrest and detention counts of the 1942 underground in Malwa and Nimar; the Chanderi treaty text and the Bundela event of 1842; the Wagon Tragedy toll as a single number, which is 64 of about 90 on arrival and about 70 with the hospital deaths; the reported citations of the Tilak, Savarkar, Chapekar, Alipore, Banerjea, Kakori, Meerut, Assembly bomb and Red Fort trials; and the paper, year and question number of every PYQ block.
 

@@ -404,7 +404,7 @@ Two things the implementor must know before placing a single block.
 | 7.29 | `s7c-1` | `s7c-1` | Articles 23 and 24 | 10 |
 | 7.30 | `s7c-2` | `s7c-2` | Article 25 | 3 |
 | 7.31 | `s7c-3` | `s7c-3` | Article 26 | 2 |
-| 7.32 | `s7c-4` | `s7c-4` | Articles 27 and 28, and the property question | 26 |
+| 7.32 | `s7c-4` | `s7c-4` | Articles 27 and 28, and the property question | 27 |
 | 7.33 | `s7c-5` | `s7c-5` | Articles 29 and 30 | 13 |
 | 7.34 | `s7c-6` | `s7c-6` | The essential practices test | 6 |
 | 7.35 | `s7c-7` | `s7c-7` | Secularism | 1 |
@@ -620,13 +620,13 @@ Research: `parts/part-22.md`, 60 blocks. **This part was added on 29 October 202
 | 18.5 | `s18-5` | `s18-5` | Four levers | 1 |
 | 18.6 | `s18-6` | `s18-6` | Administration | 9 |
 | 18.7 | `s18-7` | `s18-7` | Money | 4 |
-| 18.8 | `s18-8` | `s18-8` | The Finance Commission | 4 |
+| 18.8 | `s18-8` | `s18-8` | The Finance Commission | 5 |
 | 18.9 | `s18-9` | `s18-9` | GST | 5 |
 | 18.10 | `s18-10` | `s18-10` | West Bengal, 1962 | 3 |
 | 18.11 | `s18-11` | `s18-11` | The record | 3 |
 | 18.12 | `s18-12` | `s18-12` | Why the gap survives | 2 |
 | 18.13 | `s18-13` | `s18-13` | Madhya Pradesh | 6 |
-| 18.14 | `s18-14` | `s18-14` | Current affairs | 3 |
+| 18.14 | `s18-14` | `s18-14` | Current affairs | 4 |
 | 18.15 | `s18-15` | none, written from the blocks beside it | Lexicon | 0 |
 | 18.16 | `s18-16` | none, written from the blocks beside it | Recall | 0 |
 | 18.17 | `s18-17` | `s18-17` | Prelims | 3 |
