@@ -143,7 +143,7 @@ def _door(x, y, w=150, h=64, label='', locked=False, tone='green'):
 
 def _tray(x, y, w=210, h=58, label='', tone='green', head='OUTPUT'):
     out = [K.rect(x, y, w, h, TINT[tone], C[tone], 5, sw=1.2)]
-    out.append(K.text(x + 9, y + 15, head, 9.4, C[tone], True))
+    out.append(K.text(x + 9, y + 16, head, 11.0, C[tone], True))
     p, _ = K.para(x + 9, y + 32, label, 10.8, w - 18, INK, bold=True)
     out.append(p)
     return '\n'.join(out)
@@ -723,12 +723,12 @@ def ch23_watch():
         body.append(K.line(x + 216, 252, x + 216, 284, C[tone], 3.6))
         p3, _ = K.para(x + 12, 306, does, 10.6, 236, INK)
         body.append(p3)
-    body.append(K.line(326, 208, 352, 208, C['indigo'], 1.7, arrow=True))
-    body.append(K.text(300, 196, 'superintendence,', 9.8, C['indigo'], True, 'end'))
-    body.append(K.text(300, 209, 'not command', 9.8, C['indigo'], True, 'end'))
-    body.append(K.text(62, 372, 'the CBI draws its police powers from the Delhi Special Police '
-                       'Establishment Act, 1946', 10.4, MUTE))
-    h = 448
+    body.append(K.line(322, 208, 358, 208, C['indigo'], 1.7, arrow=True))
+    body.append(K.text(62, 372, 'the arrow from the Commission to the Bureau is labelled '
+                       'superintendence and not command; the CBI draws its', 10.4, MUTE))
+    body.append(K.text(62, 390, 'police powers from the Delhi Special Police Establishment Act, 1946',
+                       10.4, MUTE))
+    h = 466
     svg = _PF(h, '\n'.join(body), 'Three desks that watch, and the words on the arrow',
                   'A room with three desks. The Central Vigilance Commission sits at the first, under the '
                   '2003 Act, with a term of four years or the age of 65, and its arrow points to the Central '
@@ -754,17 +754,17 @@ def ch23_consent():
                       tone='indigo'))
     body.append(K.text(96, 250, 'consent, general or case by case', 10.6, INK))
     body.append(K.rect(96, 268, 240, 82, TINT['amber'], C['amber'], 6, sw=1.2, dash='5 4'))
-    body.append(K.text(108, 290, 'HOW MANY STATES HAVE WITHDRAWN', 9.8, C['amber'], True))
-    body.append(K.text(108, 312, 'GENERAL CONSENT', 9.8, C['amber'], True))
-    body.append(K.text(108, 336, 'to verify, and the count needs its date', 10.4, INK))
+    body.append(K.text(108, 290, 'HOW MANY STATES HAVE', 10.8, C['amber'], True))
+    body.append(K.text(108, 306, 'WITHDRAWN GENERAL CONSENT', 10.8, C['amber'], True))
+    body.append(K.text(108, 334, 'to verify, and the count needs its date', 10.4, INK))
     for i in range(4):
         body.append(K.rect(96 + i * 62, 356, 52, 0, 'white', RULE, 0))
     body.append(K.rect(470, 90, 470, 300, '#fbfaf6', RULE, 8, sw=1.1))
     body.append(K.text(488, 112, 'THE NIA\u2019S ROAD, WITH NO DOOR', 10.4, C['crimson'], True))
-    body.append(K.line(500, 214, 906, 214, C['green'], 3.0, arrow=True))
-    body.append(K.text(500, 200, 'section 6 of the 2008 Act: the Central Government may direct the Agency', 10.6, INK))
-    body.append(K.text(500, 238, 'officers hold the powers of a police officer throughout India for that case',
-                       10.6, MUTE))
+    body.append(K.text(500, 194, 'section 6 of the 2008 Act: the Central Government may', 10.6, INK))
+    body.append(K.text(500, 212, 'direct the Agency, and its officers hold the powers of a', 10.6, INK))
+    body.append(K.text(500, 230, 'police officer throughout India for that case', 10.6, MUTE))
+    body.append(K.line(500, 252, 906, 252, C['green'], 3.0, arrow=True))
     body.append(K.text(500, 300, 'and the Schedule is what it may investigate:', 10.6, INK))
     body.append(K.text(500, 320, 'the 2019 amendment added 4 sets of offences to it', 10.6, INK))
     h = 430
@@ -864,9 +864,10 @@ def ch23_law():
     body = []
     left, right, axis = 100.0, W - 100.0, 170.0
     body.append(K.line(left - 24, axis, right + 20, axis, MUTE, 1.8, arrow=True))
-    for i, (year, label) in enumerate([(1955, 'the first Commission'), (1960, 'reports called out'),
-                                       (2000, 'the twenty second is the present term'),
-                                       (2024, 'more than 275 reports, and the count carries its date')]):
+    for i, (year, label) in enumerate([(1955, 'the first Commission, by a resolution'),
+                                       (1975, 'a new Commission each time a term ends'),
+                                       (2000, 'the reports pile up, and no Act authorises any of them'),
+                                       (2024, 'more than 275 reports, a count that carries its date')]):
         x = left + i * (right - left) / 3
         body.append(_circle(x, axis, 6.5, C['indigo'], PAPER, 2.0))
         body.append(K.text(x, axis - 12, str(year), 12.2, C['indigo'], True, 'middle'))
@@ -877,13 +878,15 @@ def ch23_law():
     body.append(K.text(left - 24, axis + 74, 'constituted by resolution, not by statute, and the '
                        'resolution fixes the term', 10.8, C['crimson'], True))
     body.append(K.rect(100, 300, 780, 56, TINT['amber'], C['amber'], 6, sw=1.2))
-    body.append(K.text(116, 322, 'THE COST OF THE CATEGORY', 9.8, C['amber'], True))
+    body.append(K.text(116, 322, 'THE COST OF THE CATEGORY', 11.0, C['amber'], True))
     body.append(K.text(116, 342, 'the work stops with the expiry of the term, and resumes only when a '
                        'new Commission is constituted', 10.8, INK))
     h = 416
     svg = _PF(h, '\n'.join(body), 'The Law Commission on a ruler, and the price of a resolution',
-                  'A ruler from 1955 to today. The first Commission is marked at 1955, the reports called '
-                  'out at 1960 and 2000, and more than 275 reports by 2024 with the count carrying its date. '
+                  'A ruler from 1955 to today. The first Commission is marked at 1955, constituted by a '
+                  'resolution, and a new Commission follows each time a term ends, with no Act behind any '
+                  'of them; by 2024 the series had produced more than 275 reports, a count that carries its '
+                  'date. '
                   'A line under the axis reads that the Commission is constituted by resolution and not by '
                   'statute, and the resolution fixes the term. A panel below states the cost of the '
                   'category: the work stops with the expiry of the term and resumes only when a new '
@@ -891,7 +894,7 @@ def ch23_law():
                   note='A page that calls the Law Commission statutory because it is permanent is wrong. It '
                        'is permanent only in the sense that a new resolution follows the old one.')
     return ('The Law Commission on a ruler', svg,
-            '1955 to today, with the reports, the twenty second Commission and the cost of living by '
+            '1955 to today, with the first resolution, the renewed term and the report count by '
             'resolution.')
 
 
@@ -914,12 +917,12 @@ def ch23_delimitation():
     body.append(K.text(left - 24, axis + 48, 'the Delimitation Act, 2002 governs the present exercise, '
                        'and section 10(2) keeps its orders out of court', 10.8, INK))
     body.append(K.rect(100, 300, 380, 88, TINT['gold'], C['gold'], 7, sw=1.3))
-    body.append(K.text(114, 322, 'WHAT COULD MOVE AND WHAT COULD NOT', 9.8, C['gold'], True))
+    body.append(K.text(114, 322, 'WHAT COULD MOVE AND WHAT COULD NOT', 10.8, C['gold'], True))
     p, _ = K.para(114, 342, 'Between 2001 and 2026 the boundaries could move and the numbers of seats '
                   'could not.', 10.8, 352, INK)
     body.append(p)
     body.append(K.rect(500, 300, 380, 88, TINT['indigo'], C['indigo'], 7, sw=1.3))
-    body.append(K.text(514, 322, 'WHY 2026 IS NOT 2002', 9.8, C['indigo'], True))
+    body.append(K.text(514, 322, 'WHY 2026 IS NOT 2002', 11.0, C['indigo'], True))
     p2, _ = K.para(514, 342, 'The Eighty-fourth Amendment froze the numbers until the first census after '
                    '2026, so the next exercise may change what the last two could not.', 10.8, 352, INK)
     body.append(p2)
@@ -981,14 +984,14 @@ def ch23_windows():
     """s23-15. Chart: two bands, six months and twenty four months."""
     _LAYOUT[:] = ['chart']
     body = []
-    body.append(K.text(40, 96, 'TWO WINDOWS OVER THE SAME PAGE, AND EVERY ITEM CARRIES ITS MONTH',
+    body.append(K.text(40, 96, 'TWO WINDOWS OVER THE SAME PAGE, AND EVERY ITEM CARRIES ITS SOURCE',
                        10.4, MUTE, True))
     bands = [('THE LAST SIX MONTHS', 112.0, 'crimson',
               [('the consent notifications under section 6 of the 1946 Act', 'a State act, dated'),
                ('the vacancy in the two information commissions', 'to verify, and the count needs its date')]),
              ('THE LAST TWENTY FOUR MONTHS', 244.0, 'indigo',
-              [('the appointment of the 26th Chief Election Commissioner, 19 February 2025', 'a Union act, dated'),
-               ('the Lokpal\u2019s first chairperson, March 2019, and its disposal record', 'from the annual report'),
+              [('the appointment of information commissioners at the two commissions', 'to verify, no date'),
+               ('the Lokpal\u2019s disposal record since its first chairperson', 'to verify, from the annual report'),
                ('the challenge to the 2023 Election Commission Act', 'the status is to verify')])]
     for title, y, tone, items in bands:
         body.append(K.rect(40, y, W - 92, 26, TINT[tone], C[tone], 5, sw=1.2))
@@ -1006,9 +1009,9 @@ def ch23_windows():
                   'A chart of two horizontal bands. The six month band carries the consent notifications '
                   'under section 6 of the 1946 Act, marked a State act and dated, and the vacancy in the two '
                   'information commissions, marked to verify and needing its date. The twenty four month '
-                  'band carries the appointment of the 26th Chief Election Commissioner on 19 February 2025, '
-                  'the Lokpal\u2019s first chairperson in March 2019 with its disposal record from the annual '
-                  'report, and the challenge to the 2023 Election Commission Act, whose status is to verify.',
+                  'band carries the appointment of information commissioners at the two commissions, the '
+                  'Lokpal\u2019s disposal record since its first chairperson, and the challenge to the 2023 '
+                  'Election Commission Act, each with the gap its source leaves.',
                   note='Anything without a dated source stays off this plate and goes into the text as to '
                        'verify, which is how six gaps in this part are handled.')
     return ('Two windows, and the source beside each item', svg,
