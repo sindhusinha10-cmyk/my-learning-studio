@@ -32,15 +32,23 @@ MAP = os.path.join(HERE, 'PACK-01', '00-STATION-MAP-ANSWERED.md')
 
 BLOCK = re.compile(r'^### \[([A-Z])-(\d+)\]', re.M)
 HOME = re.compile(r'^HOME:\s*(.+)$', re.M)
-# A station id is `s<chapter>-<n>` for most chapters, and `s<chapter><part>-<n>` where a
-# chapter is served as several pages: chapter 07 is served by s7a-*, s7b-* and s7c-*.
-STATION = re.compile(r'\bs(\d+)([a-z]?)-(\d+)\b')
+# A station id is `s<chapter>-<n>` for most chapters, `s<chapter><part>-<n>` where a chapter
+# is served as several pages (chapter 07 is s7a-*, s7b-* and s7c-*), and `p<page>-s<n>` for
+# chapter 01, which was built before the s-ids existed and still carries p1-s1 and p2-s7.
+STATION = re.compile(r'(?<![A-Za-z0-9])(?P<id>s[0-9]+[a-z]?-[0-9]+|p[0-9]+-s[0-9]+)(?![0-9])')
 MAP_ROW = re.compile(r'^\|\s*([0-9]+(?:\.[0-9]+)?[a-z]?)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*(\d+)\s*\|\s*$', re.M)
 
 
 def key(station):
     m = STATION.search(station)
-    return (int(m.group(1)), m.group(2), int(m.group(3))) if m else (99, 'z', 99)
+    if not m:
+        return ('z', 99, 'z', 99)
+    sid = m.group('id')
+    head, tail = sid.split('-')
+    prefix, letter = head[0], head[-1] if not head[-1].isdigit() else ''
+    number = head[1:] if not letter else head[1:-1]
+    return (prefix, int(number), letter, int(tail))
+
 
 
 def parse_part(path):
@@ -66,10 +74,7 @@ def map_rows(path=MAP):
     text = open(path, encoding='utf-8').read()
     for m in MAP_ROW.finditer(text):
         order, served, home, title, count = m.groups()
-        home_ids = STATION.findall(home)
-        rows = []
-        for a, letter, b in home_ids:
-            rows.append('s%s%s-%s' % (a, letter, b))
+        rows = [mm.group('id') for mm in STATION.finditer(home)]
         yield order.strip(), served.strip().strip('`'), rows, int(count), title.strip()
 
 
@@ -120,10 +125,10 @@ def write_map(path=MAP):
 
     def repl(m):
         order, served, home, title, count = m.groups()
-        ids = STATION.findall(home)
+        ids = [mm.group('id') for mm in STATION.finditer(home)]
         if len(ids) != 1:
             return m.group(0)
-        sid = 's%s%s-%s' % ids[0]
+        sid = ids[0]
         if sid not in pooled:
             return m.group(0)
         return '| %s | %s | %s | %s | %d |' % (order, served, home, title, pooled[sid])

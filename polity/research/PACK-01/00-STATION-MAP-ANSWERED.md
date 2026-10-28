@@ -27,8 +27,8 @@ Research: `parts/part-11.md` (65 blocks) and `parts/part-12.md` (54 blocks), 119
 | 12.10 | new | `s12-13` | The committees of the purse, and the twenty four that sit all year | 12 |
 | 12.11 | `s12-9` | `s12-9` | Privileges, and the question of sovereignty | 10 |
 | 12.12 | new | `s12-15` | The devices a member has: motions, hours and what each can do | 4 |
-| 12.13 | `s12-10` | `s12-10` | Madhya Pradesh in Parliament | 8 |
-| 12.14 | `s12-11` | `s12-11` | Current affairs: two windows | 8 |
+| 12.13 | `s12-10` | `s12-10` | Madhya Pradesh in Parliament | 9 |
+| 12.14 | `s12-11` | `s12-11` | Current affairs: two windows | 15 |
 | 12.15 | `s12-12` | none | The card, and what this chapter admits | 0 |
 
 Three stations are new, and they are the three the blueprint called absent: the money after the budget, the committees, and the devices. Five served stations keep their content and change only their id, if ids are kept contiguous: what is `s12-9` today becomes `s12-11`, `s12-10` becomes `s12-13`, `s12-11` becomes `s12-14`, `s12-12` becomes `s12-15`. **If renumbering is more risk than it is worth, keep every served id as it is and give the three new stations the ids `s12-16`, `s12-13` and `s12-15`, placing them in the reading order above.** The reading order matters, the ids do not.
@@ -54,8 +54,8 @@ Research: `parts/part-14.md` (73 blocks). Served page today: 13 stations, 4,726 
 | 15.10 | new | `s15-13` | Judicial review, from Golaknath to the ninth schedule | 7 |
 | 15.11 | new | `s15-14` | PIL: the four cases that built it | 4 |
 | 15.12 | new | `s15-15` | Six doctrines a reader is expected to name | 6 |
-| 15.13 | `s15-10` | `s15-10` | Madhya Pradesh in the Supreme Court | 9 |
-| 15.14 | `s15-11` | `s15-11` | Current affairs: two windows | 8 |
+| 15.13 | `s15-10` | `s15-10` | Madhya Pradesh in the Supreme Court | 11 |
+| 15.14 | `s15-11` | `s15-11` | Current affairs: two windows | 9 |
 | 15.15 | `s15-12` | none | The card, and what this chapter admits | 0 |
 
 **Ruling on the strength correction, 28 October 2026, ready to build.** The Act is the Supreme Court (Number of Judges) Amendment Act, 2026, Act 14 of 2026, assented on 11 August 2026 and published the same day, deemed to have come into force on 16 May 2026 when the ordinance was promulgated. The sequence to print is eight strengths and seven increases: 8 in 1950, 11 in 1956, 14 in 1960, 18 in **1978**, 26 in 1986, 31 in **2009**, 34 in 2019 and 38 in 2026. The served figure prints 1977 and 2008, so it is a year out twice, and correction block X-004 in `part-14.md` now says so. Working strength is a moving number: print sanctioned 38 as the fact, and mark any working figure to verify against the Department of Justice statement, because the PIB figure of 32 was of 5 May 2026 and press reports give 35 in position in August.
@@ -80,7 +80,7 @@ Research: `parts/part-15.md` (86 blocks). Served page today: 15 stations, 4,297 
 | 16.9 | `s16-9` | `s16-9` | The subordinate judiciary, and the officer with two names | 7 |
 | 16.10 | `s16-10` | `s16-10` | Five courts that Parliament invented | 5 |
 | 16.11 | `s16-11` | `s16-11` | The court that moved, and then divided | 2 |
-| 16.12 | `s16-12` | `s16-12` | Madhya Pradesh: Jabalpur, Indore, Gwalior | 6 |
+| 16.12 | `s16-12` | `s16-12` | Madhya Pradesh: Jabalpur, Indore, Gwalior | 8 |
 | 16.13 | new | `s16-15` | The All India Judicial Service: the power, the limit, the case | 3 |
 | 16.14 | new | `s16-16` | The courts outside the courts: Lok Adalat, Gram Nyayalaya, mediation | 4 |
 | 16.15 | `s16-13` | `s16-13` | Current affairs: two windows | 9 |
@@ -127,7 +127,7 @@ Research: `parts/part-16.md`, 41 of its 81 blocks. Served page today: 14 station
 | 17.8 | `s17-8` | `s17-8` | The financial emergency that has never been declared | 3 |
 | 17.9 | `s17-9` | `s17-9` | Three emergencies, one amendment, and the count | 5 |
 | 17.10 | `s17-10` | `s17-10` | Nineteen months, and the repair | 6 |
-| 17.11 | `s17-11` | `s17-11` | Madhya Pradesh, December 1992 | 5 |
+| 17.11 | `s17-11` | `s17-11` | Madhya Pradesh, December 1992 | 6 |
 | 17.12 | `s17-12` | `s17-12` | Current affairs: two windows | 3 |
 | 17.13 | `s17-13` | none | The card, and what this chapter admits | 0 |
 
@@ -149,7 +149,7 @@ Research: `parts/part-17.md`, 34 of its 59 blocks. This page is an older notes p
 | 20.3 | new | `s20-3` | The 29 subjects, the funds and the State Finance Commission | 5 |
 | 20.4 | new | `s20-4` | The State Election Commission, and the bar on the courts | 3 |
 | 20.5 | new | `s20-5` | The exemption in Article 243M, and PESA 1996 | 3 |
-| 20.6 | new | `s20-6` | Towns, the 18 subjects, and Madhya Pradesh in fact | 10 |
+| 20.6 | new | `s20-6` | Towns, the 18 subjects, and Madhya Pradesh in fact | 11 |
 ## Chapter 21, Union Territories, Scheduled and Tribal Areas, `polity/22-uts-scheduled-tribal-areas.html`
 
 Research: `parts/part-17.md`, the other 25 blocks. Also an older notes page with no station ids.
@@ -160,7 +160,7 @@ Research: `parts/part-17.md`, the other 25 blocks. Also an older notes page with
 | 21.1 | new | `s21-1` | Delhi: the 69th Amendment, three excluded subjects, and 2023 | 7 |
 | 21.2 | new | `s21-2` | Ordinances, regulations, and a High Court for a territory | 2 |
 | 21.3 | new | `s21-3` | The Fifth Schedule, the Tribes Advisory Council and paragraph 5 | 7 |
-| 21.4 | new | `s21-4` | The Sixth Schedule, ten councils, and Madhya Pradesh has none | 8 |
+| 21.4 | new | `s21-4` | The Sixth Schedule, ten councils, and Madhya Pradesh has none | 11 |
 **Two counts the implementor must not merge.** Ten States have Scheduled Areas under the Fifth Schedule and four States have Sixth Schedule areas. A page that prints fourteen, or that draws the two schedules as one list, is wrong in the way the examiner is testing for.
 
 ## Chapter 22, Constitutional Bodies, `polity/23-constitutional-bodies.html`
@@ -171,10 +171,10 @@ Research: `parts/part-18.md`, 43 of its 85 blocks. The page exists and its 8 sec
 |---:|---|---|---|---:|
 | 22.0 | `map` | `s22-0` | The board of bodies, and the one test that sorts them | 2 |
 | 22.1 | `tenure` | none, the grid is fed by every other station | Appointment, term and removal, in one grid | 0 |
-| 22.2 | `eci` | `s22-2` | The Election Commission, its two removal tests and the 2023 Act | 17 |
-| 22.3 | `upsc` | `s22-3` | The Public Service Commissions, Union and State, and Article 317 | 10 |
+| 22.2 | `eci` | `s22-2` | The Election Commission, its two removal tests and the 2023 Act | 21 |
+| 22.3 | `upsc` | `s22-3` | The Public Service Commissions, Union and State, and Article 317 | 11 |
 | 22.4 | `ag` | `s22-4` | The CAG and the Attorney General, two offices often confused | 8 |
-| 22.5 | `finance` | `s22-5` | The Finance Commission, fifteen of them on one ruler | 6 |
+| 22.5 | `finance` | `s22-5` | The Finance Commission, fifteen of them on one ruler | 7 |
 Three stations carry no block of their own and are plates built from the others: `s22-1`, the removal grid, and `s23-0`, the fork, are both drawn from every block on their page, and `s23-15` is the composite timeline. The CURRENT blocks stay at the station whose subject they belong to, so a reader who rebuilds one section still has its current affairs beside it; the timeline at `s23-15` reuses them and prints each item with its month. `exam` and `quiz` take no research block. The PYQ blocks that belong to this chapter are homed at the station whose subject they test, and the chapter 27 drill owns the paper itself.
 
 ## Chapter 23, Non Constitutional Bodies, `polity/24-non-constitutional-bodies.html`
@@ -191,13 +191,13 @@ Research: `parts/part-18.md`, the other 42 blocks. The page exists and its 17 se
 | 23.5 | `cic` | `s23-5` | The Right to Information, four numbers and one chain | 5 |
 | 23.6 | `cvc` | `s23-6` | The Central Vigilance Commission, and the 2003 Act | 2 |
 | 23.7 | `cbi` | `s23-7` | The CBI, the 1946 Act and the consent door | 4 |
-| 23.8 | `lokpal` | `s23-8` | The Lokpal, its five clocks and its exception | 5 |
+| 23.8 | `lokpal` | `s23-8` | The Lokpal, its five clocks and its exception | 6 |
 | 23.9 | `nia` | `s23-9` | The National Investigation Agency, and the door it does not need | 3 |
 | 23.10 | `ndma` | `s23-10` | The disaster authorities, three levels and one force | 2 |
 | 23.11 | `bci` | `s23-11` | The professional councils, the only bodies here that can disqualify a person | 2 |
 | 23.12 | `law` | `s23-12` | The Law Commission, twenty two of them by resolution | 2 |
 | 23.13 | `delimitation` | `s23-13` | Delimitation, and why 2026 is not 2002 | 3 |
-| 23.14 | `mp` | `s23-14` | Madhya Pradesh's own five bodies, as a ledger | 2 |
+| 23.14 | `mp` | `s23-14` | Madhya Pradesh's own five bodies, as a ledger | 4 |
 | 23.15 | `live` | none, the windows collect the CURRENT blocks that sit at their subject stations | Two windows over the same page | 0 |
 | 23.16 | `quiz` | none | The quiz, which withdraws to chapter 27 | 0 |
 
@@ -210,10 +210,10 @@ Research: `parts/part-19.md`, 36 of its 105 blocks. The page exists with 6 secti
 | Order | Served id today | Research HOME | Station | Blocks |
 |---:|---|---|---|---:|
 | 24.0 | `meaning` | `s24-0` | What a regulator is, and the 8 statutes that create the 8 of them | 3 |
-| 24.1 | `tribunals` | `s24-1` | Articles 323A and 323B, and the line from 1985 to 2021 | 14 |
+| 24.1 | `tribunals` | `s24-1` | Articles 323A and 323B, and the line from 1985 to 2021 | 17 |
 | 24.2 | `map` and `rbi` | `s24-2` | Each regulator in one row, with the appeal forum | 8 |
 | 24.3 | `issues` | `s24-3` | The independence problem, in 3 levers | 4 |
-| 24.5 | inside `map` | `s24-5` | Madhya Pradesh's own tribunals and regulators | 7 |
+| 24.5 | inside `map` | `s24-5` | Madhya Pradesh's own tribunals and regulators | 8 |
 ## Chapter 25, Elections and the Representation of the People Acts, `polity/26-elections-rpa.html`
 
 Research: `parts/part-19.md`, 34 of its 105 blocks. The page exists with 6 sections, `framework`, `process`, `disqualification`, `cases`, `exam`, `quiz`. `exam` and `quiz` take no block.
@@ -225,7 +225,7 @@ Research: `parts/part-19.md`, 34 of its 105 blocks. The page exists with 6 secti
 | 25.2 | `disqualification` | `s25-2` | Section 8, Lily Thomas, and the seat that falls the same day | 7 |
 | 25.3 | `cases` | `s25-3` | Corrupt practice, the petition, and the bond judgment | 9 |
 | 25.4 | `process` | `s25-4` | The machinery, six steps from roll to result | 5 |
-| 25.5 | inside `process` | `s25-5` | Madhya Pradesh in fact: 230 seats, 17 November 2023 | 6 |
+| 25.5 | inside `process` | `s25-5` | Madhya Pradesh in fact: 230 seats, 17 November 2023 | 21 |
 ## Chapter 26, Administration and Governance, `polity/27-administration-governance.html`
 
 Research: `parts/part-19.md`, the other 35 blocks. The page exists with 5 sections, `frame`, `structure`, `reforms`, `debates`, `quiz`.
@@ -237,7 +237,7 @@ Research: `parts/part-19.md`, the other 35 blocks. The page exists with 5 sectio
 | 26.2 | `reforms` | `s26-2` | The reform commissions, and the 4 recommendations that became statutes | 8 |
 | 26.3 | `debates` | `s26-3` | Article 311, the conduct rules and the tribunal | 9 |
 | 26.4 | inside `frame` | `s26-4` | E-governance and the queue that shortens | 5 |
-| 26.5 | inside `structure` | `s26-5` | The State's administration: the collectorate and the 2010 Act | 5 |
+| 26.5 | inside `structure` | `s26-5` | The State's administration: the collectorate and the 2010 Act | 8 |
 **Three warnings for whoever builds these pages.** The tribunal station is the heaviest in the chapter and must not be cut to a paragraph, because the 1997 holding that the High Court's door stays open is the answer to the only tribunal question the examination asks. The election chapter must print the model code outside the six steps, because it is not a statute and a page that lists it as a step teaches the wrong thing. And the administration chapter must keep the all India judicial service row in the matrix with the words "does not exist", because a question on it is asked every year and a matrix that omits the row invites a guess.
 
 ## Chapter 13, State Executive, `polity/14-state-executive.html`
@@ -254,8 +254,8 @@ Research: `parts/part-13.md`, 51 of its 84 blocks. This page is already cut into
 | 13.5 | `s13-5` | `s13-5` | The two kinds of discretion, and the special responsibilities | 5 |
 | 13.6 | `s13-6` | `s13-6` | Pardon, ordinance and the limits that mirror the Union | 8 |
 | 13.7 | `s13-7` | `s13-7` | Examination relevance: five errors and a table | 7 |
-| 13.8 | `s13-8` | `s13-8` | Madhya Pradesh: Raj Bhavan, Bhopal | 8 |
-| 13.9 | `s13-9` | `s13-9` | Current affairs: two windows | 3 |
+| 13.8 | `s13-8` | `s13-8` | Madhya Pradesh: Raj Bhavan, Bhopal | 11 |
+| 13.9 | `s13-9` | `s13-9` | Current affairs: two windows | 7 |
 | 13.10 | `s13-10` | none, the card gathers what the stations say | The card, and what this chapter admits | 0 |
 
 ## Chapter 14, State Legislature, `polity/15-state-legislature.html`
@@ -274,8 +274,8 @@ Research: `parts/part-13.md`, the other 33 blocks. Same rule: the page is alread
 | 14.7 | `s14-7` | `s14-7` | The money bill: fourteen days, and no power to amend or reject | 3 |
 | 14.8 | `s14-8` | `s14-8` | The Council weighed: five where it is equal, three where it is not | 4 |
 | 14.9 | `s14-9` | `s14-9` | Seventy years of the same argument | 1 |
-| 14.10 | `s14-10` | `s14-10` | Madhya Pradesh: the Assembly of 230 | 6 |
-| 14.11 | `s14-11` | `s14-11` | Current affairs: two windows | 2 |
+| 14.10 | `s14-10` | `s14-10` | Madhya Pradesh: the Assembly of 230 | 12 |
+| 14.11 | `s14-11` | `s14-11` | Current affairs: two windows | 5 |
 | 14.12 | `s14-12` | none, the card gathers what the stations say | The card, and what this chapter admits | 0 |
 
 **Three stations on these pages carry one block and that is the design, not a shortfall.** `s14-1` is a floor and a ceiling, `s14-4` is the membership route and `s14-9` is a list of 5 dates; each is a single idea with a plate, and padding them would break the rule against repetition. If the builder finds a card short, the plate is where the detail goes and not the prose.
@@ -296,7 +296,7 @@ Research: `parts/part-10.md`, 33 of its 86 blocks. The page is already cut into 
 | 10.5 | `s10-5` | `s10-5` | The cost of the model, with the Indian evidence | 2 |
 | 10.6 | `s10-6` | `s10-6` | Six tests, and the question of where power lies | 3 |
 | 10.7 | `s10-7` | `s10-7` | Examination relevance: four questions and their errors | 1 |
-| 10.8 | `s10-8` | `s10-8` | Madhya Pradesh: a floor test in Bhopal | 8 |
+| 10.8 | `s10-8` | `s10-8` | Madhya Pradesh: a floor test in Bhopal | 10 |
 | 10.9 | `s10-9` | `s10-9` | Current affairs: two windows | 2 |
 | 10.10 | `s10-10` | none, the card gathers what the stations say | The card, and what this chapter admits | 0 |
 
@@ -317,7 +317,7 @@ Research: `parts/part-10.md`, the other 53 blocks. Same rule: the page's ids are
 | 11.8 | `s11-8` | `s11-8` | The Vice President, and the two ways the office is smaller | 2 |
 | 11.9 | `s11-9` | `s11-9` | The Prime Minister, the Council, and the Attorney General | 4 |
 | 11.10 | `s11-10` | `s11-10` | Five moments in which the text was tested | 3 |
-| 11.11 | `s11-11` | `s11-11` | Madhya Pradesh in the electoral college | 4 |
+| 11.11 | `s11-11` | `s11-11` | Madhya Pradesh in the electoral college | 5 |
 | 11.12 | `s11-12` | `s11-12` | Current affairs: two windows | 2 |
 | 11.13 | `s11-13` | none, the card gathers what the stations say | The card, and what this chapter admits | 0 |
 
@@ -337,8 +337,8 @@ Research: `parts/part-09.md`, 47 of its 82 blocks. The page is already cut into 
 | 8.5 | `s8-5` | `s8-5` | Part IVA: the eleven duties | 4 |
 | 8.6 | `s8-6` | `s8-6` | Four amendments, and what each one changed | 2 |
 | 8.7 | `s8-7` | `s8-7` | Examination relevance: article numbers and three errors | 2 |
-| 8.8 | `s8-8` | `s8-8` | Madhya Pradesh: panchayats, forests and schools | 9 |
-| 8.9 | `s8-9` | `s8-9` | Current affairs: two windows | 3 |
+| 8.8 | `s8-8` | `s8-8` | Madhya Pradesh: panchayats, forests and schools | 11 |
+| 8.9 | `s8-9` | `s8-9` | Current affairs: two windows | 5 |
 | 8.10 | `s8-10` | none, the card gathers what the stations say | The card | 0 |
 
 ## Chapter 9, Amendment and Basic Structure, `polity/10-amendment-basic-structure.html`
@@ -355,8 +355,8 @@ Research: `parts/part-09.md`, the other 35 blocks. Same rule: the page's ids are
 | 9.5 | `s9-5` | `s9-5` | The judgment of 2024 on the Preamble | 1 |
 | 9.6 | `s9-6` | `s9-6` | Amendment as an instrument of government | 2 |
 | 9.7 | `s9-7` | `s9-7` | Examination relevance: three lists and one doctrine | 1 |
-| 9.8 | `s9-8` | `s9-8` | Madhya Pradesh and the amending power | 5 |
-| 9.9 | `s9-9` | `s9-9` | Current affairs: two windows | 3 |
+| 9.8 | `s9-8` | `s9-8` | Madhya Pradesh and the amending power | 7 |
+| 9.9 | `s9-9` | `s9-9` | Current affairs: two windows | 4 |
 | 9.10 | `s9-10` | none, the card gathers what the stations say | The card | 0 |
 
 **Three stations on these pages carry one block and that is the design.** `s9-5` is one judgment, `s9-7` is one table of three lists, and `s8-6` is one line of amendment history per amendment; each is a single idea with a plate, and the detail belongs in the plate and not in a padded paragraph.
@@ -381,7 +381,7 @@ Two things the implementor must know before placing a single block.
 | 7.6 | `s7a-5` | `s7a-5` | Article 226 | 3 |
 | 7.7 | `s7a-6` | `s7a-6` | Articles 33, 34 and 35 | 4 |
 | 7.8 | `s7a-7` | none, the station is written from the blocks beside it | The exam lens | 0 |
-| 7.9 | `s7a-8` | `s7a-8` | Madhya Pradesh | 2 |
+| 7.9 | `s7a-8` | `s7a-8` | Madhya Pradesh | 3 |
 | 7.10 | `s7a-9` | none, the station is written from the blocks beside it | Current affairs | 0 |
 | 7.11 | `s7a-10` | none, the station is written from the blocks beside it | The card | 0 |
 | 7.12 | `s7a-12` | none, the station is written from the blocks beside it | Article 32 against Article 226, new | 0 |
@@ -397,7 +397,7 @@ Two things the implementor must know before placing a single block.
 | 7.22 | `s7b-8` | `s7b-8` | Article 22 | 5 |
 | 7.23 | `s7b-9` | `s7b-9` | The exam lens | 1 |
 | 7.24 | `s7b-10` | none, the station is written from the blocks beside it | Madhya Pradesh | 0 |
-| 7.25 | `s7b-11` | `s7b-11` | Current affairs | 2 |
+| 7.25 | `s7b-11` | `s7b-11` | Current affairs | 8 |
 | 7.26 | `s7b-12` | none, the station is written from the blocks beside it | The card | 0 |
 | 7.27 | `s7b-14` | `s7b-14` | Article 21, the ladder 1950 to 2017, new | 2 |
 | 7.28 | `s7c-0` | `s7c-0` | The design | 1 |
@@ -409,8 +409,8 @@ Two things the implementor must know before placing a single block.
 | 7.34 | `s7c-6` | `s7c-6` | The essential practices test | 6 |
 | 7.35 | `s7c-7` | `s7c-7` | Secularism | 1 |
 | 7.36 | `s7c-8` | none, the station is written from the blocks beside it | The exam lens | 0 |
-| 7.37 | `s7c-9` | `s7c-9` | Madhya Pradesh | 5 |
-| 7.38 | `s7c-10` | `s7c-10` | Current affairs | 3 |
+| 7.37 | `s7c-9` | `s7c-9` | Madhya Pradesh | 7 |
+| 7.38 | `s7c-10` | `s7c-10` | Current affairs | 4 |
 | 7.39 | `s7c-11` | none, the station is written from the blocks beside it | The card | 0 |
 | 7.40 | `s7c-13` | none, the station is written from the blocks beside it | The eight freedoms and the clause that cuts each one, new | 0 |
 
@@ -436,8 +436,8 @@ The exception matters. **`s5-5` is the OCI card station and carries no block of 
 | 5.7 | `s5-7` | `s5-7` | Assam and the NRC | 2 |
 | 5.8 | `s5-8` | `s5-8` | The cases | 5 |
 | 5.9 | `s5-9` | `s5-9` | The exam lens | 4 |
-| 5.10 | `s5-10` | `s5-10` | Madhya Pradesh | 3 |
-| 5.11 | `s5-11` | `s5-11` | Current affairs | 3 |
+| 5.10 | `s5-10` | `s5-10` | Madhya Pradesh | 5 |
+| 5.11 | `s5-11` | `s5-11` | Current affairs | 5 |
 | 5.12 | `s5-12` | none, written from the blocks beside it | The card | 0 |
 
 **What the research says that the page has to stop getting wrong.** Citizenship is not a fundamental right and is not enforced under Article 32. India has one citizenship and not two. The consent of a State is not required for a change of boundary. A new State is made by an ordinary Act under Article 3 read with Article 4, and never by an amendment, the only exception being a territory that was not part of India at all.
@@ -455,11 +455,151 @@ Research: the other 44 blocks of `parts/part-06.md`. Same rule: the page's ids a
 | 6.4 | `s6-4` | `s6-4` | The map, 1950 to 2019 | 6 |
 | 6.5 | `s6-5` | `s6-5` | The 2023 judgment | 2 |
 | 6.6 | `s6-6` | `s6-6` | The exam lens | 2 |
-| 6.7 | `s6-7` | `s6-7` | Madhya Pradesh | 5 |
-| 6.8 | `s6-8` | `s6-8` | Current affairs | 1 |
+| 6.7 | `s6-7` | `s6-7` | Madhya Pradesh | 7 |
+| 6.8 | `s6-8` | `s6-8` | Current affairs | 3 |
 | 6.9 | `s6-9` | none, written from the blocks beside it | The card | 0 |
 
 **`s6-2` carries twelve blocks because the whole of Articles 2, 3 and 4 sits there**, including the proviso, both Explanations and the Berali rule's neighbour Article 4. That is the heaviest station in the chapter and the place where a page most easily prints "with the consent of the State", which the Constitution does not say.
 
 **Two stations are empty on purpose.** `s6-6` and `s5-9` are the exam lens stations and are written from the drill and its answers. `s5-12` and `s6-9` are the card stations and gather what the other stations already say.
+
+## Chapter 1, Historical Background 1600 to 1947, `01a-trading-company.html`, `01b-company-rule.html`, `01c-crown-and-transfer.html`
+
+Research: `parts/part-01.md` (53 blocks, 1600 to 1781) and `parts/part-02.md` (70 blocks, 1784 to 1947). **Chapter 01 is the one chapter whose station ids are not of the s-form**: the pages were built before the s-ids existed and carry `p1-s1`, `p2-s7`, `p3-s23`. `station_counts.py` reads that form as well as the other two, and a builder must not renumber them.
+
+| Order | Served id today | Research HOME | Station | Blocks |
+|---:|---|---|---|---:|
+| 1.s1 | `p1-s1` | `p1-s1` | How the British arrived | 10 |
+| 1.s2 | `p1-s2` | `p1-s2` | The machine in 1757 | 10 |
+| 1.s1 | `p2-s1` | `p2-s1` | The diwani, 1765 | 6 |
+| 1.s2 | `p2-s2` | `p2-s2` | The starting point, 1772 | 3 |
+| 1.s3 | `p2-s3` | `p2-s3` | Regulating Act 1773 | 9 |
+| 1.s4 | `p2-s4` | `p2-s4` | Amending Act 1781 | 15 |
+| 1.s5 | `p2-s5` | `p2-s5` | Pitt's India Act 1784 | 4 |
+| 1.s6 | `p2-s6` | `p2-s6` | Charter Act 1793 | 2 |
+| 1.s7 | `p2-s7` | `p2-s7` | The comparison table | 2 |
+| 1.s8 | `p2-s8` | `p2-s8` | Charter Act 1813 | 3 |
+| 1.s9 | `p2-s9` | `p2-s9` | Charter Act 1833 | 4 |
+| 1.s10 | `p2-s10` | `p2-s10` | Charter Act 1853 | 3 |
+| 1.s11 | `p2-s11` | none, written from the blocks beside it | The Acts ladder, new | 0 |
+| 1.s1 | `p3-s1` | none, written from the blocks beside it | Part 3 station 1 | 0 |
+| 1.s2 | `p3-s2` | `p3-s2` | Part 3 station 2 | 4 |
+| 1.s3 | `p3-s3` | `p3-s3` | Part 3 station 3 | 1 |
+| 1.s4 | `p3-s4` | `p3-s4` | Part 3 station 4 | 1 |
+| 1.s5 | `p3-s5` | `p3-s5` | Part 3 station 5 | 1 |
+| 1.s6 | `p3-s6` | `p3-s6` | Part 3 station 6 | 2 |
+| 1.s7 | `p3-s7` | `p3-s7` | Part 3 station 7 | 1 |
+| 1.s8 | `p3-s8` | `p3-s8` | Part 3 station 8 | 1 |
+| 1.s9 | `p3-s9` | `p3-s9` | Part 3 station 9 | 1 |
+| 1.s10 | `p3-s10` | `p3-s10` | Part 3 station 10 | 4 |
+| 1.s11 | `p3-s11` | `p3-s11` | Part 3 station 11 | 2 |
+| 1.s12 | `p3-s12` | `p3-s12` | Part 3 station 12 | 1 |
+| 1.s13 | `p3-s13` | `p3-s13` | Part 3 station 13 | 4 |
+| 1.s14 | `p3-s14` | `p3-s14` | Part 3 station 14 | 4 |
+| 1.s15 | `p3-s15` | `p3-s15` | Part 3 station 15 | 2 |
+| 1.s16 | `p3-s16` | `p3-s16` | Part 3 station 16 | 2 |
+| 1.s17 | `p3-s17` | `p3-s17` | Part 3 station 17 | 1 |
+| 1.s18 | `p3-s18` | `p3-s18` | Part 3 station 18 | 2 |
+| 1.s19 | `p3-s19` | none, written from the blocks beside it | Part 3 station 19 | 0 |
+| 1.s20 | `p3-s20` | `p3-s20` | Part 3 station 20 | 4 |
+| 1.s21 | `p3-s21` | `p3-s21` | Part 3 station 21 | 3 |
+| 1.s22 | `p3-s22` | none, written from the blocks beside it | Part 3 station 22 | 0 |
+| 1.s23 | `p3-s23` | `p3-s23` | Part 3 station 23 | 11 |
+| 1.s24 | `p3-s24` | `p3-s24` | Part 3 station 24 | 2 |
+| 1.s25 | `p3-s25` | none, written from the blocks beside it | Part 3 station 25 | 0 |
+| 1.s26 | `p3-s26` | none, written from the blocks beside it | Part 3 station 26 | 0 |
+| 1.s27 | `p3-s27` | none, written from the blocks beside it | Part 3 station 27 | 0 |
+| 1.s28 | `p3-s28` | `p3-s28` | Part 3 station 28 | 2 |
+| 1.s29 | `p3-s29` | none, written from the blocks beside it | Part 3 station 29 | 0 |
+| 1.s30 | `p3-s30` | none, written from the blocks beside it | Part 3 station 30 | 0 |
+| 1.s31 | `p3-s31` | none, written from the blocks beside it | Part 3 station 31 | 0 |
+
+## Chapter 2, Making of the Constitution, `02-making-of-constitution.html`
+
+Research: `parts/part-03.md`, 42 blocks. The page carries its own ids and the research uses them unchanged.
+
+| Order | Served id today | Research HOME | Station | Blocks |
+|---:|---|---|---|---:|
+| 2.0 | `s2-0` | none, written from the blocks beside it | Three dates and one question | 0 |
+| 2.1 | `s2-1` | `s2-1` | The demand, 1895 to 1946 | 2 |
+| 2.2 | `s2-2` | `s2-2` | The design: 389 seats | 1 |
+| 2.3 | `s2-3` | `s2-3` | The election of 1946 | 2 |
+| 2.4 | `s2-4` | `s2-4` | The first sitting | 2 |
+| 2.5 | `s2-5` | `s2-5` | The Objectives Resolution | 2 |
+| 2.6 | `s2-6` | `s2-6` | 1947: the room changes | 2 |
+| 2.7 | `s2-7` | `s2-7` | The committees | 1 |
+| 2.8 | `s2-8` | `s2-8` | The draft and the country's reply | 2 |
+| 2.9 | `s2-9` | `s2-9` | Three readings | 3 |
+| 2.10 | `s2-10` | `s2-10` | The other Parliament | 4 |
+| 2.11 | `s2-11` | `s2-11` | The signature and the commencement | 5 |
+| 2.12 | `s2-12` | `s2-12` | What the Assembly thought a constitution was | 3 |
+| 2.13 | `s2-13` | `s2-13` | The Hindi text | 1 |
+| 2.14 | `s2-14` | `s2-14` | Who did what | 1 |
+| 2.15 | `s2-15` | `s2-15` | The exam lens | 4 |
+| 2.16 | `s2-16` | `s2-16` | Madhya Pradesh | 7 |
+| 2.17 | `s2-17` | `s2-17` | Current affairs | 2 |
+| 2.18 | `s2-18` | none, written from the blocks beside it | The card | 0 |
+
+## Chapter 3, the Assembly and the Six Charges, `03a-the-assembly.html`, `03b-the-charges.html`, `03c-the-legacy.html`
+
+Research: `parts/part-04.md`, 46 blocks. The lettered form `s3a-1` is read by `station_counts.py` since 29 October.
+
+| Order | Served id today | Research HOME | Station | Blocks |
+|---:|---|---|---|---:|
+| 3.0 | `s3a-0` | none, written from the blocks beside it | The map | 0 |
+| 3.1 | `s3a-1` | `s3a-1` | The mandate and the arithmetic | 3 |
+| 3.2 | `s3a-2` | `s3a-2` | Who voted, and how a member was chosen | 2 |
+| 3.3 | `s3a-3` | `s3a-3` | Who sat in the room | 1 |
+| 3.4 | `s3a-4` | `s3a-4` | The committees | 2 |
+| 3.5 | `s3a-5` | `s3a-5` | Eleven sessions, 165 days | 2 |
+| 3.6 | `s3a-6` | `s3a-6` | How a clause was made | 2 |
+| 3.7 | `s3a-7` | `s3a-7` | Who was not in the room | 1 |
+| 3.8 | `s3a-8` | none, written from the blocks beside it | The card | 0 |
+| 3.9 | `s3a-9` | `s3a-9` | Salient features on one page, new | 1 |
+| 3.0 | `s3b-0` | none, written from the blocks beside it | The six charges | 0 |
+| 3.1 | `s3b-1` | `s3b-1` | Charge 1: not elected | 2 |
+| 3.2 | `s3b-2` | `s3b-2` | Charge 2: one party | 1 |
+| 3.3 | `s3b-3` | `s3b-3` | Charge 3: a lawyers' document | 1 |
+| 3.4 | `s3b-4` | `s3b-4` | Charge 4: fast and borrowed | 4 |
+| 3.5 | `s3b-5` | `s3b-5` | Charge 5: the League absent | 2 |
+| 3.6 | `s3b-6` | `s3b-6` | Charge 6: no social revolution | 2 |
+| 3.7 | `s3b-7` | `s3b-7` | The defeated amendments | 2 |
+| 3.8 | `s3b-8` | none, written from the blocks beside it | The social revolution, tested | 0 |
+| 3.9 | `s3b-9` | `s3b-9` | What the Assembly got wrong | 1 |
+| 3.10 | `s3b-10` | none, written from the blocks beside it | The verdict | 0 |
+| 3.0 | `s3c-0` | `s3c-0` | What it became | 2 |
+| 3.1 | `s3c-1` | `s3c-1` | Mains model answer | 3 |
+| 3.2 | `s3c-2` | `s3c-2` | Exam items and traps | 4 |
+| 3.3 | `s3c-3` | `s3c-3` | Madhya Pradesh | 7 |
+| 3.4 | `s3c-4` | `s3c-4` | Current affairs | 3 |
+| 3.5 | `s3c-5` | none, written from the blocks beside it | The memory hall | 0 |
+| 3.6 | `s3c-6` | none, written from the blocks beside it | The ledger | 0 |
+
+## Chapter 4, the Preamble, `05-preamble.html`
+
+Research: `parts/part-05.md`, 45 blocks. `s4-5` carries 9 blocks and is the doctrine station: the Preamble is a part of the Constitution and is not enforceable, and both sentences live there.
+
+| Order | Served id today | Research HOME | Station | Blocks |
+|---:|---|---|---|---:|
+| 4.0 | `s4-0` | `s4-0` | The map | 1 |
+| 4.1 | `s4-1` | `s4-1` | The text | 4 |
+| 4.2 | `s4-2` | `s4-2` | Where the words came from | 2 |
+| 4.3 | `s4-3` | `s4-3` | The six words | 4 |
+| 4.4 | `s4-4` | `s4-4` | The four promises | 5 |
+| 4.5 | `s4-5` | `s4-5` | Is it law? | 9 |
+| 4.6 | `s4-6` | `s4-6` | The one amendment | 7 |
+| 4.7 | `s4-7` | `s4-7` | The Hindi Preamble | 2 |
+| 4.8 | `s4-8` | `s4-8` | The examination | 3 |
+| 4.9 | `s4-9` | `s4-9` | Madhya Pradesh | 7 |
+| 4.10 | `s4-10` | `s4-10` | Current affairs | 4 |
+| 4.11 | `s4-11` | none, written from the blocks beside it | The ledger | 0 |
+
+## Parts 20 and 21, the two master files
+
+`parts/part-20.md` is the Madhya Pradesh master, 55 blocks, and `parts/part-21.md` is the current affairs master, 54 blocks. **Neither adds a station of its own.** A block in either file carries the HOME line of the chapter station it belongs to, so the two masters raise the count at stations this map already lists, and nothing else.
+
+Two rules for the builder.
+
+1. **The Madhya Pradesh master is the weakest file in the pack.** 47 of the 208 State slots are filled and the other 161 are named in its section 13 with the document that would settle each. A page that needs an unfilled slot prints "to verify" with the date of the search. It must not be filled from memory.
+2. **The current affairs master is dated, not remembered.** Every block carries the day of the event, a window A or B, a review date and a status. A block whose review date has passed is a defect that `check_pack.py` refuses, and the file is rechecked rather than trusted.
 
