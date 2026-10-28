@@ -1,0 +1,148 @@
+#!/usr/bin/env python3
+"""station_counts.py , the station counts, produced from HOME lines and not typed by hand.
+
+The station map states, for every station, how many research blocks it must end up
+carrying. That number is the implementor's test after every station: a station that lands
+short means a block was dropped. A number typed by hand is therefore a test that can be
+wrong in exactly the way the prose is wrong, and it was: the map gave the card station
+zero blocks and the courts-outside-courts station five, when the HOME lines say one and
+four. The total was right and both rows were wrong.
+
+So the map's count column is generated. This instrument reads the `HOME:` line of every
+block in the answered parts, publishes the count per station, and then checks the map
+against that count and refuses a disagreement.
+
+    python3 polity/research/station_counts.py              counts, then the map check
+    python3 polity/research/station_counts.py --table 15    one part, as a markdown table
+    python3 polity/research/station_counts.py --check       the map check only, exit 1 on a mismatch
+
+A block whose HOME is absent, empty or not of the form `ch<N> s<N>-<N>` is a defect of
+the research file, not of the map, and is printed as an unplaced block.
+"""
+
+import argparse
+import collections
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+PARTS = os.path.join(HERE, 'PACK-01', 'parts')
+MAP = os.path.join(HERE, 'PACK-01', '00-STATION-MAP-ANSWERED.md')
+
+BLOCK = re.compile(r'^### \[([A-Z])-(\d+)\]', re.M)
+HOME = re.compile(r'^HOME:\s*(.+)$', re.M)
+STATION = re.compile(r'\bs(\d+)-(\d+)\b')
+MAP_ROW = re.compile(r'^\|\s*([0-9]+(?:\.[0-9]+)?[a-z]?)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*(\d+)\s*\|\s*$', re.M)
+
+
+def key(station):
+    m = STATION.search(station)
+    return (int(m.group(1)), int(m.group(2))) if m else (99, 99)
+
+
+def parse_part(path):
+    """Return (counts, unplaced, total) for one part file."""
+    text = open(path, encoding='utf-8').read()
+    marks = [m for m in BLOCK.finditer(text)]
+    counts = collections.Counter()
+    unplaced = []
+    for i, m in enumerate(marks):
+        end = marks[i + 1].start() if i + 1 < len(marks) else len(text)
+        body = text[m.end():end]
+        h = HOME.search(body)
+        value = h.group(1).strip().strip('`') if h else ''
+        if not STATION.search(value):
+            unplaced.append('%s-%s' % (m.group(1), m.group(2)))
+            continue
+        counts[STATION.search(value).group(0)] += 1
+    return counts, unplaced, len(marks)
+
+
+def map_rows(path=MAP):
+    """Yield (chapter_number, served_id, home, count) from every station table in the map."""
+    text = open(path, encoding='utf-8').read()
+    for m in MAP_ROW.finditer(text):
+        order, served, home, title, count = m.groups()
+        home_ids = STATION.findall(home)
+        rows = []
+        for a, b in home_ids:
+            rows.append('s%s-%s' % (a, b))
+        yield order.strip(), served.strip().strip('`'), rows, int(count), title.strip()
+
+
+def check(path=MAP):
+    problems = []
+    by_chapter = {}
+    for name in sorted(os.listdir(PARTS)):
+        if not name.endswith('.md'):
+            continue
+        counts, unplaced, total = parse_part(os.path.join(PARTS, name))
+        if not total:
+            continue
+        by_chapter[name] = (counts, unplaced, total)
+        for b in unplaced:
+            problems.append('%s block %s has no usable HOME line' % (name, b))
+
+    # one chapter can span two parts, so the count for a station is the sum over all parts
+    pooled = collections.Counter()
+    for counts, _, _ in by_chapter.values():
+        pooled.update(counts)
+
+    # every research HOME id the map names must exist, with the count the HOME lines give
+    for order, served, homes, count, title in map_rows(path):
+        for h in homes:
+            found = pooled.get(h)
+            if found is None:
+                problems.append('map row %s (%s) names %s, which no HOME line in the parts uses'
+                                % (order, served, h))
+            elif found != count:
+                problems.append('map row %s (%s): map says %d block(s) at %s, HOME lines say %d'
+                                % (order, served, count, h, found))
+    return problems, by_chapter
+
+
+def table(part):
+    path = os.path.join(PARTS, 'part-%02d.md' % part)
+    counts, unplaced, total = parse_part(path)
+    print('| station | blocks |')
+    print('|---|---:|')
+    for s in sorted(counts, key=key):
+        print('| `%s` | %d |' % (s, counts[s]))
+    print('| **total** | **%d** |' % total)
+    if unplaced:
+        print('\nUnplaced blocks: %s' % ', '.join(unplaced), file=sys.stderr)
+
+
+def main():
+    ap = argparse.ArgumentParser(description='Count research blocks per station from the HOME lines.')
+    ap.add_argument('--table', type=int, help='print one part as a markdown table')
+    ap.add_argument('--check', action='store_true', help='check the station map against the HOME lines')
+    a = ap.parse_args()
+
+    if a.table:
+        table(a.table)
+        return 0
+
+    problems, by_chapter = check()
+    grand = 0
+    for name, (counts, unplaced, total) in sorted(by_chapter.items()):
+        grand += total
+        if a.check:
+            continue
+        print('%s: %d blocks over %d stations%s'
+              % (name, total, len(counts), (', %d unplaced' % len(unplaced)) if unplaced else ''))
+        for s in sorted(counts, key=key):
+            print('   %-8s %d' % (s, counts[s]))
+    print('\n%d blocks in the answered parts' % grand)
+    if problems:
+        print('\nThe map disagrees with the HOME lines:')
+        for p in problems:
+            print('  - ' + p)
+        return 1
+    print('The map agrees with the HOME lines, station by station.')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

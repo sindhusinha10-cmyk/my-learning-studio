@@ -449,30 +449,37 @@ HOME: ch19 s19-3
 ### [V-001] VERBATIM · Article 352(1)
 CLAIM: "If the President is satisfied that a grave emergency exists whereby the security of India or of any part of the territory thereof is threatened, whether by war or external aggression or armed rebellion, he may, by Proclamation, make a declaration to that effect in respect of the whole of India or of such part of the territory thereof as may be specified in the Proclamation."
 SOURCE: Constitution of India, Article 352(1), as substituted by the Constitution (Forty-fourth Amendment) Act, 1978.
+HOME: ch17 s17-2
 
 ### [V-002] VERBATIM · Article 356(1)
 CLAIM: "If the President, on receipt of a report from the Governor of a State or otherwise, is satisfied that a situation has arisen in which the Government of the State cannot be carried on in accordance with the provisions of this Article, the President may by Proclamation assume to himself all or any of the functions of the Government of the State and all or any of the powers vested in or exercisable by the Governor or any body or authority in the State other than the Legislature of the State."
 SOURCE: Constitution of India, Article 356(1), opening words and clause (a).
+HOME: ch17 s17-6
 
 ### [V-003] VERBATIM · Article 365
 CLAIM: "Where any State has failed to comply with, or to give effect to, any directions given in the exercise of the executive power of the Union under any of the provisions of this Constitution, it shall be lawful for the President to hold that a situation has arisen in which the Government of the State cannot be carried on in accordance with the provisions of this Constitution."
 SOURCE: Constitution of India, Article 365.
+HOME: ch17 s17-6
 
 ### [V-004] VERBATIM · Article 360(1)
 CLAIM: "If the President is satisfied that a situation has arisen whereby the financial stability or credit of India or of any part of the territory thereof is threatened, he may by a Proclamation make a declaration to that effect."
 SOURCE: Constitution of India, Article 360(1).
+HOME: ch17 s17-8
 
 ### [V-005] VERBATIM · Article 262
 CLAIM: "Parliament may by law provide for the adjudication of any dispute or complaint with respect to the use, distribution or control of the waters of, or in, any inter-State river or river valley." and "Notwithstanding anything in this Constitution, Parliament may by law provide that neither the Supreme Court nor any other court shall exercise jurisdiction in respect of any such dispute or complaint as is referred to in clause (1)."
 SOURCE: Constitution of India, Article 262(1) and 262(2).
+HOME: ch19 s19-1
 
 ### [V-006] VERBATIM · Article 263, the Council
 CLAIM: "If at any time it appears to the President that the public interests would be served by the establishment of a Council charged with the duty of inquiring into and advising upon disputes which may have arisen between States, or investigating and discussing subjects in which some or all of the States, or the Union and one or more of the States, have a common interest, or making recommendations upon any such subject and, in particular, recommendations for the better co-ordination of policy and action with respect to that subject, it shall be lawful for the President by order to establish such a Council, and to define the nature of the duties to be performed by it and its organisation and procedure."
 SOURCE: Constitution of India, Article 263, clauses (a), (b) and (c) read with the opening words.
+HOME: ch19 s19-2
 
 ### [V-007] VERBATIM · Article 261(1)
 CLAIM: "Full faith and credit shall be given throughout the territory of India to public acts, records and judicial proceedings of the Union and of every State."
 SOURCE: Constitution of India, Article 261(1).
+HOME: ch19 s19-3
 
 ---
 
@@ -744,18 +751,21 @@ CLAIM: A page that still lists internal disturbance as a ground under Article 35
 WRONG_IN: older editions of standard commentaries and many web pages.
 SOURCE: Constitution (Forty-fourth Amendment) Act, 1978, section 37.
 DATE: 1979-04-30
+HOME: ch17 s17-2
 
 ### [X-002] CORRECTION · the two month period
 CLAIM: A page that gives two months for approving a proclamation under Article 352 is printing the pre-1978 clock; the period is one month.
 WRONG_IN: older editions and pre-1979 notes.
 SOURCE: Constitution of India, Article 352(6); Constitution (Forty-fourth Amendment) Act, 1978.
 DATE: 1979-04-30
+HOME: ch17 s17-3
 
 ### [X-003] CORRECTION · Article 355 as a power
 CLAIM: Article 355 is a duty on the Union and confers no power to dismiss a State government; the power is in Article 356.
 WRONG_IN: answer keys and coaching compilations that describe Article 355 as an enabling provision.
 SOURCE: Constitution of India, Articles 355 and 356; Sarkaria Commission report, 1988.
 DATE: 1950-01-26
+HOME: ch17 s17-0
 
 ---
 
