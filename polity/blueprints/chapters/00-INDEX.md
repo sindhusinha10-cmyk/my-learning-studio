@@ -75,6 +75,7 @@ A blueprint says what a chapter must carry. The research supplies the facts. The
 
 | chapter | research part | state |
 |---:|---|---|
+| 5, Citizenship, and 6, The Union and its Territory | 06 in `polity/research/PACK-01/parts/` | answered, 74 blocks across the two chapters, strict clean, 0 errors and 0 warnings; `s5-5` the OCI station is built from the blocks at `s5-3`, `s5-6` and `s5-11` and carries none of its own |
 | 7, Fundamental Rights | 07 and 08 in `polity/research/PACK-01/parts/` | answered, 162 blocks across the two parts and the three pages, strict clean, 0 errors and 0 warnings; `s7c-4` carries the property question as the blueprint's own topic probe directs, and `station_counts.py` now reads the lettered station ids `s7a-1`, `s7b-5` and `s7c-13` |
 | 12, Parliament | 11 and 12 in `polity/research/PACK-01/parts/` | answered after second audit, 119 blocks, 13 corrections applied, 2 blocks dropped, 1 added |
 | 15, Supreme Court | 14 in `polity/research/PACK-01/parts/` | answered, 73 blocks, and it carries three correction blocks naming stations on the served page that print a stale strength |

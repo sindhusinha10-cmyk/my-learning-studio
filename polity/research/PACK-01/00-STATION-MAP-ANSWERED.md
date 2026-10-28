@@ -418,3 +418,48 @@ Two things the implementor must know before placing a single block.
 
 **What the research says that the pages do not.** Four corrections are attached to this chapter and each is a sentence a page must stop printing: Article 19 has 6 freedoms and not 7, Article 14 is for every person and not only for citizens, the 44th Amendment protected Articles 20 and 21 instead of abolishing emergency, and the 50 percent ceiling is a judgment and not a clause.
 
+## Chapter 5, Citizenship, `06-citizenship.html`
+
+Research: `parts/part-06.md`, 30 blocks of its 74. The page already carries station ids, so the served id and the research id are the same, with one exception below.
+
+The exception matters. **`s5-5` is the OCI card station and carries no block of its own**, because the OCI card is a statutory creature of the Citizenship Act and every fact about it sits in `s5-3` (the five ways in), `s5-6` (the 2019 Act) and `s5-11` (the current affairs). The implementor must build `s5-5` from C-003 and F-009 to F-014 and must not wait for a block homed there. If a block is wanted at `s5-5` for tidiness, it must be added to this map in the same commit.
+
+| Order | Served id today | Research HOME | Station | Blocks |
+|---:|---|---|---|---:|
+| 5.0 | `s5-0` | none, written from the blocks beside it | The question the text refuses | 0 |
+| 5.1 | `s5-1` | `s5-1` | Part II, article by article | 7 |
+| 5.2 | `s5-2` | `s5-2` | Why one citizenship | 2 |
+| 5.3 | `s5-3` | `s5-3` | Five ways in | 4 |
+| 5.4 | `s5-4` | `s5-4` | Three ways out | 5 |
+| 5.5 | `s5-5` | none, written from the blocks beside it | The OCI card | 0 |
+| 5.6 | `s5-6` | `s5-6` | The CAA 2019 | 3 |
+| 5.7 | `s5-7` | `s5-7` | Assam and the NRC | 2 |
+| 5.8 | `s5-8` | `s5-8` | The cases | 5 |
+| 5.9 | `s5-9` | `s5-9` | The exam lens | 4 |
+| 5.10 | `s5-10` | `s5-10` | Madhya Pradesh | 3 |
+| 5.11 | `s5-11` | `s5-11` | Current affairs | 3 |
+| 5.12 | `s5-12` | none, written from the blocks beside it | The card | 0 |
+
+**What the research says that the page has to stop getting wrong.** Citizenship is not a fundamental right and is not enforced under Article 32. India has one citizenship and not two. The consent of a State is not required for a change of boundary. A new State is made by an ordinary Act under Article 3 read with Article 4, and never by an amendment, the only exception being a territory that was not part of India at all.
+
+## Chapter 6, The Union and its Territory, `07-union-and-territories.html`
+
+Research: the other 44 blocks of `parts/part-06.md`. Same rule: the page's ids are used unchanged.
+
+| Order | Served id today | Research HOME | Station | Blocks |
+|---:|---|---|---|---:|
+| 6.0 | `s6-0` | `s6-0` | Union of States | 2 |
+| 6.1 | `s6-1` | `s6-1` | Territory of India | 2 |
+| 6.2 | `s6-2` | `s6-2` | Articles 2 and 3 | 12 |
+| 6.3 | `s6-3` | `s6-3` | Cession, boundary, statute | 4 |
+| 6.4 | `s6-4` | `s6-4` | The map, 1950 to 2019 | 6 |
+| 6.5 | `s6-5` | `s6-5` | The 2023 judgment | 2 |
+| 6.6 | `s6-6` | `s6-6` | The exam lens | 2 |
+| 6.7 | `s6-7` | `s6-7` | Madhya Pradesh | 5 |
+| 6.8 | `s6-8` | `s6-8` | Current affairs | 1 |
+| 6.9 | `s6-9` | none, written from the blocks beside it | The card | 0 |
+
+**`s6-2` carries twelve blocks because the whole of Articles 2, 3 and 4 sits there**, including the proviso, both Explanations and the Berali rule's neighbour Article 4. That is the heaviest station in the chapter and the place where a page most easily prints "with the consent of the State", which the Constitution does not say.
+
+**Two stations are empty on purpose.** `s6-6` and `s5-9` are the exam lens stations and are written from the drill and its answers. `s5-12` and `s6-9` are the card stations and gather what the other stations already say.
+

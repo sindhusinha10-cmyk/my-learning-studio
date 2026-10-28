@@ -19,7 +19,7 @@ The division of labour changed on 28 October 2026. The other AIs in this project
 
 **The consequence for the part briefs.** A part brief is no longer an order to a researcher. It is a plan of record. When the auditor answers a part, the file `parts/part-NN.md` is replaced by the answer in the same ingest format, and the plan survives inside the answer as its TOPIC TREE and its GAPS AND SOURCES. A brief that has not yet been answered keeps the plan shape.
 
-**Parts answered so far:** 13 of 21, 1,023 blocks. Part 07 and 08 (chapter 7, 162 blocks), 11 and 12 (chapter 12, 119 blocks), 14 (chapter 15, 74 blocks), 15 (chapter 16, 86 blocks), 16 (chapters 17 and 19, 81 blocks), 17 (chapters 20 and 21, 59 blocks) 18 (chapters 22 and 23, 85 blocks) 19 (chapters 24, 25 and 26, 105 blocks) 13 (chapters 13 and 14, 84 blocks), 10 (chapters 10 and 11, 86 blocks) and 09 (chapters 8 and 9, 82 blocks). Part 15 is the first part written by an external AI from `EXTERNAL-PROMPT-part-15-chapter-16.md` and then audited here: 4 blocks corrected, 4 dropped as unverifiable, 13 added to fill three stations the external answer left with no block at all. Every answered part carries the thirteen sections with no missing field and no dash, checked by `tools/ingest_research.py` on the served branch and again by `polity/research/check_pack.py` on this one. `00-MANIFEST.md` prints that check file by file.
+**Parts answered so far:** 14 of 21, 1,097 blocks. Part 06 (chapters 5 and 6, 74 blocks), 07 and 08 (chapter 7, 162 blocks), 11 and 12 (chapter 12, 119 blocks), 14 (chapter 15, 74 blocks), 15 (chapter 16, 86 blocks), 16 (chapters 17 and 19, 81 blocks), 17 (chapters 20 and 21, 59 blocks) 18 (chapters 22 and 23, 85 blocks) 19 (chapters 24, 25 and 26, 105 blocks) 13 (chapters 13 and 14, 84 blocks), 10 (chapters 10 and 11, 86 blocks) and 09 (chapters 8 and 9, 82 blocks). Part 15 is the first part written by an external AI from `EXTERNAL-PROMPT-part-15-chapter-16.md` and then audited here: 4 blocks corrected, 4 dropped as unverifiable, 13 added to fill three stations the external answer left with no block at all. Every answered part carries the thirteen sections with no missing field and no dash, checked by `tools/ingest_research.py` on the served branch and again by `polity/research/check_pack.py` on this one. `00-MANIFEST.md` prints that check file by file.
 
 ---
 
@@ -109,7 +109,7 @@ Rules the ingester enforces or warns on, so write to them and not against them:
 | 03 | 02 | the demand for a constituent assembly, 1895 to 1946; the Cabinet Missi and more | about 60 | plan |
 | 04 | 03 | who was in the room and who was not; the six charges, each tested agai and more | about 60 | plan |
 | 05 | 04 | the text and its five jobs; the sources of every phrase and more | about 50 | plan |
-| 06 | 05, 06 | Part II article by article, five ways in, three ways out; the OCI card and more | about 60 | plan |
+| 06 | 05, 06 | Part II article by article, five ways in, three ways out; the OCI card and more | about 60 | answered, see the file |
 | 07 | 07 | Article 12 and what a state is; Article 13 and the eclipse of inconsis and more | about 70 | answered, see the file |
 | 08 | 07 | Articles 23 and 24 on exploitation; Articles 25 to 28 on religion and more | about 60 | answered, see the file |
 | 09 | 08, 09 | the principles and their classification; the conflict with fundamental and more | about 65 | answered, see the file |
