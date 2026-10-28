@@ -4053,6 +4053,26 @@ def ch16_strength():
             'strengths in all.')
 
 
+def ch16_review():
+    svg, _ = F.timeline([
+        ('1967', 'Golaknath: an amendment is law, and Article 13 reaches it', 'amber'),
+        ('1973', 'Kesavananda: the basic structure, 7 to 6', 'indigo'),
+        ('1980', 'Minerva Mills: the amending power is not unlimited', 'green'),
+        ('2007', 'I. R. Coelho: the Ninth Schedule is not a shelter', 'crimson'),
+    ], 'Four cases, and the road from Article 13 to the Ninth Schedule',
+        'A timeline of four judgments: Golaknath in 1967 held that a constitutional amendment is a '
+        'law within Article 13, Kesavananda in 1973 held by seven to six that Parliament may not '
+        'destroy the basic structure, Minerva Mills in 1980 struck down the clauses that had made an '
+        'amendment immune from review, and I. R. Coelho in 2007 held that a law placed in the Ninth '
+        'Schedule after 24 April 1973 can be tested against the basic structure.',
+        note='Each case answers the case before it. Golaknath told Parliament that Article 13 reaches '
+             'an amendment, Kesavananda answered that Parliament may amend but not destroy, Minerva '
+             'Mills closed the route of making an amendment immune, and Coelho closed the last route, '
+             'which was to put a law in the Ninth Schedule and call it protected.')
+    return ('How the Court reached the Ninth Schedule', svg,
+            'Four judgments between 1967 and 2007 that built the review of constitutional amendments.')
+
+
 def ch16_consultation():
     svg, _ = F.cascade([
         ('1981', 'Exchange of views', 'consultation does not mean concurrence', 'amber'),
@@ -4200,7 +4220,7 @@ def ch16_mp():
             'What Madhya Pradesh has asked of the higher judiciary, and what it received.')
 
 
-FIGS.update({'ch16-strength': ch16_strength, 'ch16-consultation': ch16_consultation,
+FIGS.update({'ch16-review': ch16_review, 'ch16-strength': ch16_strength, 'ch16-consultation': ch16_consultation,
              'ch16-jurisdiction': ch16_jurisdiction, 'ch16-removal': ch16_removal,
              'ch16-independence': ch16_independence, 'ch16-story': ch16_story,
              'ch16-timeline': ch16_timeline, 'ch16-mp': ch16_mp})
