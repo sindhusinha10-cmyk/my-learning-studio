@@ -265,3 +265,15 @@ All four are correct on the page and none is in `part-12`. Each is one sentence 
 **Three, the count of Sixth Schedule councils.** The notification that fixes the current count of ten, with its date, so the page can print "ten as at" and not "ten".
 
 **Four, the sweep this round has earned.** Four chapters have failed on a sentence that quotes an article, a section or a statutory count: the CAA's section 6B, Article 188's oath, Article 316(1A), and Article 148's appointment. Two chapters pass and both quote their articles exactly. The check is therefore mechanical and cheap: **take every sentence in the book that names an article or a section, open the article, and confirm the sentence against it.** That is a researcher's task, it needs no judgment, and it should be done before any further page is built.
+
+---
+
+## R-28 · the State List as it stands, and three counts with no date
+
+**One, the amended Seventh Schedule, read and counted.** Not reconstructed from a list of deletions. Count the live entries in each list as they stand today, say for each one whether it is printed and whether it is in force, and give the entry numbers that stand omitted. The inter State chapter prints the State List at 60 and its own arithmetic gives 59, because entry 55 was in the original Schedule; one secondary source also says entry 62 went in 2016, which would make 58. **Read the Schedule and give the number with the date of the reading.**
+
+**Two, the Law Commission.** The number of Commissions constituted since 1955 with the date of the most recent, and the number of reports as at that date, so that "twenty two" and "more than 275" can carry their year.
+
+**Three, the safeguards of a High Court judge.** List the safeguards the chapter's table sets out, number them, and say whether the count is nine or ten, so that the heading and the table can be made to agree.
+
+**Four, the sixteenth Finance Commission.** The date the report was submitted and the date it was laid before Parliament, both, so that the two dates already printed in the chapter can be labelled.
