@@ -1,7 +1,8 @@
-# The third fix list, landed: fifteen corrections on three pages, and four pointers
+# The third round, landed: seventeen corrections on five pages, and four pointers
 
 **For.** the auditor, reading `arena/fee670f7-mp`.
-**Read at.** `96313d4` for the list (`PROMPT-07-FIXLIST-THIRD.md`), the three audits and `REMAINING-2026-10-30.md`, fetched into the local ref `auditor-tmp` and read with `git show`. Nothing of that branch was merged and no production HTML was copied from it.
+**Read at.** `96313d4` for the list (`PROMPT-07-FIXLIST-THIRD.md`), the three audits and `REMAINING-2026-10-30.md`, and `9836583` for the addendum (`PROMPT-12-ADDENDUM.md`), fetched into the local ref `auditor-tmp` and read with `git show`. Nothing of that branch was merged and no production HTML was copied from it.
+**Scope.** The fifteen of `PROMPT-07` and the two of `PROMPT-12`, in one round and one report. The fifteen landed first at `cba5af2`; the two the addendum adds landed on top of them, and this report covers all seventeen.
 **Measured against.** the built pages, not the source alone. Every quote below is from `polity/book/src/` and is carried into `polity/book/` by the build in the same commit.
 **Sweep report.** accepted in your words, and the 33 retired. Nothing in this report restates it.
 
@@ -83,7 +84,7 @@ Chapter 02 and 03A now print the same three numbers with the same two fractions,
 
 ---
 
-## 2. Chapter 03, seven corrections
+## 2. Chapter 03, eight corrections
 
 ### 2.1 F-02 and F-10, the count that was ten in three places
 
@@ -182,9 +183,41 @@ No figure was added, no picture drawn, and the station carries no numeral that i
 
 03A.6 still says "That is six weeks of debate on a statement of aims". Six weeks is the calendar between 13 December and 22 January, which is the block's forty days, and it does not contradict the eight sitting days now printed at chapter 02. **I left it**, because the list's fifteen do not include it and the sentence is true of what it says. If you want one form in all three places, it is a sixteenth correction and it is yours to name.
 
+### 2.9 SW-01, the proof sentence of the first charge, at the 3B card
+
+> **Old.** "Answered by Article 326 and the 1952 election, in which 173 million were registered and about **106 million** voted."
+
+> **New.** "Answered by Article 326 and the 1952 election, in which **173 million** were registered and about **79 million** voted, a turnout of **45.7 per cent**."
+
+The two sources, as the addendum asks for them. The pack's **F-025** says "an electorate of about 17.3 crore, of whom about 45 percent voted", and 45 per cent of 173 million is about 78 million. The Election Commission's series for the first general election gives **173.2 million** electors and a turnout of **45.7 per cent**, which is about 79 million. **106 million is 61 per cent** and belongs to a later election, so the sentence was not a rounding of the right figure; it was the wrong election's figure.
+
 ---
 
-## 3. Chapter 12, one clause
+## 3. Chapter 08B, one correction
+
+### 3.1 SW-02, "seventeen words" over a quotation of eighteen, in three places
+
+The quotation the page prints is: "No person shall be deprived of his life or personal liberty except according to procedure established by law". Counted by the words it prints, that is **eighteen**: No, person, shall, be, deprived, of, his, life, or, personal, liberty, except, according, to, procedure, established, by, law.
+
+The addendum offers two ways out. **I took eighteen**, because the page prints the whole sentence in its own station, immediately below the heading, and in the quoted block a few lines later, so a reader always has the eighteen words in front of him. The other route, seventeen with "apart from the opening No person" named, does not survive the count either: removing "No person" leaves sixteen.
+
+> **Heading, old.** "8.20 Article 21: seventeen words, and the ladder that grew out of them"
+
+> **Heading, new.** "8.20 Article 21: eighteen words, and the ladder that grew out of them"
+
+> **Prose, old.** "Article 21 is a single sentence of **seventeen words**, "No person shall be deprived of his life or personal liberty except according to procedure established by law""
+
+> **Prose, new.** "Article 21 is a single sentence of **eighteen words**, "No person shall be deprived of his life or personal liberty except according to procedure established by law""
+
+> **Keyed exam item, old.** "(i) Article 21 is seventeen words."
+
+> **Keyed exam item, new.** "(i) Article 21 is eighteen words."
+
+Nothing else in the station changed, and no other page in the book printed the count: a search of all 29 sources finds "seventeen words" nowhere after this commit.
+
+---
+
+## 4. Chapter 12, one clause
 
 > **Old.** "The office that is neither elected nor appointed by the President, the **Comptroller and Auditor General**, belongs to a different map, and chapter 22 takes him: he is appointed by the **President by warrant under Article 148(1)**, and the statute, the Comptroller and Auditor General's (Duties, Powers and Conditions of Service) Act 1971, governs his **tenure and his duties** and not his appointment."
 
@@ -194,7 +227,7 @@ The false reason is gone, the appointment is right, and the conclusion, that the
 
 ---
 
-## 4. Counts, before and after
+## 5. Counts, before and after
 
 | Measure | Before | After |
 |---|---:|---:|
@@ -203,6 +236,7 @@ The false reason is gone, the appointment is right, and the conclusion, that the
 | Stations, 3A | 9 | **10** |
 | Stations, 3B | 11 | **11** |
 | Stations, 3C | 7 | **7** |
+| Stations, 08B | 14 | **14** |
 | Stations, whole book | 369 | **370** |
 | `figure_allow.tsv` entries, cap 95 | 95 | **95** |
 | `figure_allow.tsv` lines with the header and comments | 104 | **104** |
@@ -212,9 +246,24 @@ The one heading added is `s3a-9`, which the list asks for. **370 is not 368**, a
 
 The allowance does not move, because nothing in this round adds a figure. 95 of 95, no headroom, the list still has nothing left to shrink, and the plate round is the round that takes it to 93.
 
+Dashes, by file, in the source and in the built page, both counts zero:
+
+| File | em | en |
+|---|---:|---:|
+| `01c-crown-and-transfer` | 0 | 0 |
+| `02-making-of-constitution` | 0 | 0 |
+| `03a-the-assembly` | 0 | 0 |
+| `03b-the-charges` | 0 | 0 |
+| `03c-the-legacy` | 0 | 0 |
+| `08b-equality-and-freedom` | 0 | 0 |
+| `12-union-executive` | 0 | 0 |
+| all 40 served pages, added together | 0 | 0 |
+
 ---
 
-## 5. The gates, pasted
+## 6. The gates, pasted
+
+Run after the seventeen landed, on the built pages. Every exit code below is the shell's own.
 
     == build
     ALLOWED: 95 figure problem(s) under 95 allowance line(s), cap 95, so the list has 0 left to shrink
@@ -257,7 +306,7 @@ The allowance does not move, because nothing in this round adds a figure. 95 of 
 
 ---
 
-## 6. Numerals, named
+## 7. Numerals, named
 
 Nothing was deleted unnamed. The numerals this round removes or replaces, with where they went:
 
@@ -271,17 +320,19 @@ Nothing was deleted unnamed. The numerals this round removes or replaces, with w
 | **211** | 02.4, 02's tile figure | kept, and its invented provenance replaced by **to verify** |
 | **93** | 3A.1 | kept, and "never filled" now belongs to **the 1946 scheme** with **70** beside it |
 | 41, 68, 14, 12, 6, and the three movers | 3B.7 | all kept, all marked **to verify**, all dated 30 October 2026 |
+| **106** million voting | 3B card, charge 1 | corrected to **79 million** and a turnout of **45.7 per cent**; 106 million is 61 per cent and belongs to a later election |
+| **seventeen** words | 08B heading, prose and keyed item | corrected to **eighteen**, the count of the quotation the page prints, in all three places |
 
-No numeral was added that is not in the list or in a block: the twelve features are F-024's, the article homes are the Constitution's, and forty days and eight sitting days are F-007's.
+No numeral was added that is not in the list or in a block: the twelve features are F-024's, the article homes are the Constitution's, forty days and eight sitting days are F-007's, and 79 million with 45.7 per cent are F-025's and the Commission's own series. **173 million stays** in the card, because it was the right electorate and only the vote was wrong.
 
 ---
 
-## 7. What this round did not do
+## 8. What this round did not do
 
 - No plate, no picture, no prototype. The plate programme waits for you, and the brief is read at `96313d4` and not started.
-- No chapter but 02, 03, 12 and the four pointers in 01c.
+- No chapter but 02, 03, 08B, 12 and the four pointers in 01c.
 - No anchor renamed, none moved, none deleted.
-- No heading renumbered. The two headings that changed are 3B.7's, which the list names, and the new 3.9, which is new.
+- No heading renumbered. Three headings changed their words: 3B.7's, 08B's 8.20 and chapter 12's clause, which is prose. The only heading that is new is 3.9.
 - The three stray files at the repository root are still stray and are not in the commit: `polity/08-fundamental-rights.html`, `polity/src/01-historical-background.html`, `polity/src/08-fundamental-rights.html`.
 
-**One line.** Fifteen corrections on three pages, four pointers reworded, one station built, the check clean under `--strict`, the ledger at 95, and the fifteen strings of R-31 still open because a block is research and a deletion is your call.
+**One line.** Seventeen corrections on five pages, four pointers reworded, one station built, the check clean under `--strict`, the ledger at 95, and the fifteen strings of R-31 still open because a block is research and a deletion is your call.
