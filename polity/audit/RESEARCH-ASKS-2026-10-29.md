@@ -253,3 +253,15 @@ All four are correct on the page and none is in `part-12`. Each is one sentence 
 **Three, the Central Zonal Council.** Confirm the twenty fifth meeting at Varanasi on **24 June 2025** and the States that attended, from the Inter State Council Secretariat, so the Madhya Pradesh station can print it as sourced rather than as reported.
 
 **Four, the number of Finance Commissions.** Confirm the date of constitution of the sixteenth, 31 December 2023, its chairman, and the date the report was laid, which the record gives as 1 February 2026, so that the count can be printed as sixteen with a date.
+
+---
+
+## R-27 · three dates, and the sweep that this round has earned
+
+**One, the Forest (Conservation) Amendment Act, 2023.** Date of assent, and what it changed about the land the Fifth Schedule also touches, in one sentence that a page can print.
+
+**Two, Ladakh.** The two rounds of talks with the Ministry of Home Affairs, their dates, and whether any notification has issued extending the Sixth Schedule or granting statehood, as at October 2026.
+
+**Three, the count of Sixth Schedule councils.** The notification that fixes the current count of ten, with its date, so the page can print "ten as at" and not "ten".
+
+**Four, the sweep this round has earned.** Four chapters have failed on a sentence that quotes an article, a section or a statutory count: the CAA's section 6B, Article 188's oath, Article 316(1A), and Article 148's appointment. Two chapters pass and both quote their articles exactly. The check is therefore mechanical and cheap: **take every sentence in the book that names an article or a section, open the article, and confirm the sentence against it.** That is a researcher's task, it needs no judgment, and it should be done before any further page is built.
