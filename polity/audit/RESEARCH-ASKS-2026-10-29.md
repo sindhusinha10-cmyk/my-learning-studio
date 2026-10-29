@@ -136,3 +136,11 @@ The served page now says the wagon "left Tirur on 19 November and was opened at 
 ## R-15 · the 2026 Supreme Court Act, its number and the ordinance date
 
 The page says the Supreme Court (Number of Judges) Amendment Act, 2026 is **Act 14 of 2026**, assented on 11 August 2026, and that the ordinance was promulgated on **16 May 2026** with the Act deemed in force the same day. Assent, the 34 to 38 increase, the 33 to 37 puisne change, and the eight strengths are confirmed. **The Act number is not confirmed anywhere I can find**, and one report places the ordinance on 17 May rather than 16. One block is needed with the Gazette number of the Act and the ordinance date as printed, both dates if the sources disagree.
+
+---
+
+## R-16 · the eight conquest blocks are homed under a station title that does not describe them
+
+In `parts/part-01.md`, `HOME: ch01 p1-s2` carries **F-009 to F-016** and **F-033**, which are the three Carnatic Wars, Dupleix and Arcot, Wandiwash, the composition of the army, the retaking of Calcutta, the Black Hole, Plassey, Clive's 234,000 pounds and the dividend. The station map titles `p1-s2` **"The machine in 1757"** and its diagram brief is a room with four zones. The builder wrote the machine, because that is what the station is called, and nine blocks consequently have no station.
+
+Two things are wanted. **One**, a station with its own id and title for the conquest, 1744 to 1764, because a part that runs to 1757 cannot end in 1756. **Two**, a rule for the map: a station's title must be derivable from the blocks homed under it, and `station_counts.py` should report any station whose title no block supports. Also confirm the amounts this page states without a block: the farman's fixed annual sum of 3,000 rupees and the dastak abuse (F-008 has both), the 1609 renewal, the union of the two companies in 1708, the guarantee to 1733, and the famine years 1769 and 1770.
