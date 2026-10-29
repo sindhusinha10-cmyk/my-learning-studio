@@ -42,7 +42,7 @@ The standard says "minimum core label size: **11 units on the 1200 unit master**
 
 ### F-02 · HIGH · the allowance ledger is full, so the plan cannot be additive
 
-`figure_allow.tsv` is at **95 of 95** and "may only shrink". Chapter 02 today carries **13 figures**. Eighteen new plates would take it to 31, in one chapter, and each plate's own failures would need lines the file does not have.
+`figure_allow.tsv` is at **95 of 95** and "may only shrink". Chapter 02 today carries **four figures**, at `s2-1`, `s2-2`, `s2-4` and `s2-7`, and between them they cost **seven allowance lines**, all of them the same two checks (a non-flow arrow, and one label at 10.4px or 10.5px). Eleven of the chapter's 19 stations are **not** empty, so most register rows are rewrites and not additions, and every rewrite can be finished by deleting the lines the old figure needed. **The ledger arithmetic, not the plate count, is the plan's real subject**: see `PLAN-CH02-PLATES-01.md`.
 
 This decides the question the plan asks at the end. **Room plates must replace existing figures, not join them**, and the plan's success metric should be the allowance lines **recovered**, plate by plate. A plan that reports "18 plates built" and leaves the ledger at 95 has made the build no greener.
 
