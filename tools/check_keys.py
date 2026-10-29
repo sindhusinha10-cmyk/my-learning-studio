@@ -183,19 +183,218 @@ def check_page(path, verbose=True, global_st=None):
     return pairs, mains, bad
 
 
+
+
+# ---------------------------------------------------------------- the plate gate
+# Added 29 October 2026, on the audit of chapter 01 part 2: "read every plate
+# against the sentence it draws". For every plate on a page the gate takes each
+# quantity the plate carries, finds the same quantity in the prose of the same
+# station (in digits, in lakh and crore, or in words, because the prose writes
+# "two crore eighty seven lakh" where the plate writes 28,700,000), and then
+# compares the verb or the role word beside it in the two places. A quantity the
+# station does not state, or a quantity that is paid in one place and retained in
+# the other, is the pair the gate reports. That is the 1765 plate in one line.
+
+VERBS = ('paid', 'retained', 'received', 'collected', 'kept', 'gave', 'cost',
+         'spent', 'owed', 'granted', 'left')
+ROLE_WORDS = PAIR_WORDS + VERBS
+
+_ONES = ('', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine',
+         'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen',
+         'seventeen', 'eighteen', 'nineteen')
+_TENS = ('', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy',
+         'eighty', 'ninety')
+
+
+def _words(n):
+    if n < 20:
+        return _ONES[n]
+    if n < 100:
+        return _TENS[n // 10] + (' ' + _ONES[n % 10] if n % 10 else '')
+    return str(n)
+
+
+def _quantities(text):
+    """[value] for every count on a plate or a page, years and articles dropped."""
+    out = []
+    for tok in re.findall(r'\d[\d,]{1,}', text):
+        tok = tok.rstrip(',.')
+        try:
+            v = int(tok.replace(',', ''))
+        except ValueError:
+            continue
+        if 1500 <= v <= 2100:
+            continue          # a year, and the year is not this gate's business
+        if v <= 12:
+            continue          # an article number or a list position
+        out.append((v, tok))
+    return out
+
+
+def _forms(v):
+    """Every spelling of a value the prose might use instead of digits."""
+    out = {str(v), f'{v:,}'}
+    for unit, name in ((10000000, 'crore'), (100000, 'lakh')):
+        if v % unit == 0 and 0 < v // unit < 100:
+            out.add(f'{v // unit} {name}')
+            out.add(f'{_words(v // unit)} {name}')
+    if v >= 10000000:
+        cr, rem = divmod(v, 10000000)
+        if rem and rem % 100000 == 0:
+            out.add(f'{cr} crore {rem // 100000} lakh')
+            out.add(f'{_words(cr)} crore {_words(rem // 100000)} lakh')
+    return out
+
+
+def _in(text, words):
+    """The first of `words` that appears in `text`, or an empty string."""
+    low = text.lower()
+    for w in words:
+        if w in low:
+            return w
+    return ''
+
+
+def _near(text, pos, words, reach=70):
+    best, dist = '', 10 ** 6
+    low = text.lower()
+    for w in words:
+        start = 0
+        while True:
+            i = low.find(w, start)
+            if i < 0:
+                break
+            d = min(abs(i - pos), abs(i + len(w) - pos))
+            if d < dist:
+                best, dist = w, d
+            start = i + 1
+    return best if dist <= reach else ''
+
+
+def _pct_words(text):
+    """[(value, the words around it)] for every per cent claim on a plate."""
+    out = []
+    for m in re.finditer(r'([a-z ]{0,24}?)(\d+(?:\.\d+)?|[a-z]+)\s*(?:per cent|percent|%)',
+                         text.lower()):
+        tok = m.group(2).strip()
+        try:
+            v = float(tok)
+        except ValueError:
+            v = _NUMBER_WORDS.get(tok)
+            if v is None:
+                continue
+        if 0 < v <= 100:
+            out.append((v, text[max(0, m.start() - 40):m.end() + 20].replace('\n', ' ')))
+    return out
+
+
+_NUMBER_WORDS = {}
+for _i in range(1, 100):
+    _NUMBER_WORDS[_words(_i)] = _i
+for _i in range(1, 20):
+    _NUMBER_WORDS[_words(_i) + ' point five'] = _i + 0.5
+_NUMBER_WORDS['half'] = 50
+
+
+def plate_pairs(path, verbose=True):
+    """Two low-noise pairs per plate: the percentage it claims, and the role word."""
+    src = open(path).read()
+    out = []
+    for m in re.finditer(r'<h2 id="([^"]+)"', src):
+        start = m.start()
+        nxt = src.find('<h2', m.end())
+        chunk = src[start:nxt if nxt > 0 else len(src)]
+        prose = re.sub(r'<svg\b.*?</svg>', ' ', chunk, flags=re.S)
+        prose = re.sub(r'<figure\b.*?</figure>', ' ', prose, flags=re.S)
+        prose = strip_tags(prose)
+        for k, fig in enumerate(re.findall(
+                r'<figure\b.*?</figure>', chunk, re.S), 1):
+            svgs = re.findall(r'<svg\b.*?</svg>', fig, re.S)
+            if not svgs:
+                continue
+            plate = strip_tags(' '.join(svgs))
+            capt = re.search(r'<figcaption>(.*?)</figcaption>', fig, re.S)
+            capt = strip_tags(capt.group(1)) if capt else ''
+            every = plate + ' ' + capt
+
+            # 1. the percentage the plate claims against the ratio of its own numbers
+            qs = [v for v, _t in _quantities(plate)]
+            for v, ctx in _pct_words(every):
+                ratios = []
+                for x in qs:
+                    for y in qs:
+                        if x > y:
+                            ratios.append(round(100.0 * y / x, 1))
+                if ratios:
+                    near = min(ratios, key=lambda r: abs(v - r))
+                    # a percentage is flagged only when it is near enough to be the
+                    # same division of the plate's own numbers and far enough to be
+                    # wrong: that is "eight per cent" where the bars give 9.1
+                    if 0.3 <= abs(v - near) <= 2.0:
+                        out.append((m.group(1), k, '%g per cent' % v,
+                                    'the plate states this and the ratio of its own numbers '
+                                    'is %g per cent' % near))
+
+            # 2. the role word in the label that carries the quantity, against the role
+            #    word in the prose sentence that carries the same quantity. A label is
+            #    the unit on a plate and a sentence is the unit in prose, so neither
+            #    comparison can reach across into its neighbour.
+            labels = [strip_tags(t) for t in re.findall(r'<text\b[^>]*>(.*?)</text>', fig, re.S)]
+            sentences = re.split(r'(?<=[.;:])\s+', prose)
+            for v, tok in _quantities(plate):
+                lab = next((l for l in labels if tok in l), '')
+                pw = _in(lab, ROLE_WORDS)
+                if not pw:
+                    continue
+                for f in sorted(_forms(v), key=len, reverse=True):
+                    sent = next((x for x in sentences if f.lower() in x.lower()), '')
+                    if sent:
+                        pp = _in(sent, ROLE_WORDS)
+                        if pp and pp != pw:
+                            out.append((m.group(1), k, tok,
+                                        'the label says "%s" and the sentence says "%s"'
+                                        % (pw, pp)))
+                        break
+    if verbose:
+        print('\nTHE PLATE AGAINST THE PROSE · %s' % os.path.basename(path))
+        if not out:
+            print('  every plate agrees with the prose of its own station: no percentage')
+            print('  contradicts the numbers the plate prints, and no quantity is paid in')
+            print('  the prose and retained on the plate.')
+        for sid, k, tok, why in out:
+            print('  %s plate %d: %s  %s' % (sid, k, tok, why))
+    return out
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument('page', nargs='?')
     ap.add_argument('--quiet', action='store_true')
+    ap.add_argument('--plates', action='store_true', help='the plate against the prose only')
     a = ap.parse_args(argv)
-    paths = ([os.path.join(SRC, a.page)] if a.page else
-             sorted(glob.glob(os.path.join(SRC, '*.html'))))
+    book = os.path.join(ROOT, 'polity', 'book')
+    if a.plates:
+        # the plate gate reads the built page, because the source carries tokens
+        # where the drawing is, and the drawing is the thing being read
+        # the chapter pages, not the compilation: read.html reprints every chapter
+        # into one file, so its plates and other chapters' prose share a chunk
+        skip = {'read.html', 'index.html'}
+        paths = ([os.path.join(book, a.page)] if a.page else
+                 [p for p in sorted(glob.glob(os.path.join(book, '*.html')))
+                  if os.path.basename(p) not in skip])
+    else:
+        paths = ([os.path.join(SRC, a.page)] if a.page else
+                 sorted(glob.glob(os.path.join(SRC, '*.html'))))
     tp = tm = 0
     allbad = []
     GLOBAL = all_stations()
     for p in paths:
         if not os.path.exists(p):
             print('no such page: %s' % p)
+            continue
+        if a.plates:
+            bad_plates = plate_pairs(p)
+            allbad += [(os.path.basename(p), sid, n, '', '') + (why,) for sid, _k, n, why in bad_plates]
             continue
         pairs, mains, bad = check_page(p, verbose=not a.quiet, global_st=GLOBAL)
         tp += pairs

@@ -40,16 +40,17 @@ MIN_LABELS, MIN_NUMERALS = 24, 6
 # PLATE-STANDARD-INFO.md; the second is the 14 stations the four audits named.
 PROMISED = [
     # (page source, station id, what the station is about)
-    ('01b-company-rule.html', 'p2-s2', "Burgoyne's select committee, 1772"),
+    ('01b-company-rule.html', 'p2-s3', "Burgoyne's select committee, 1772"),
     ('01b-company-rule.html', 'p2-s3', 'the trial of Nandakumar, 1775'),
     ('01b-company-rule.html', 'p2-s4', 'the Cossijurah standoff, 1779 to 1781'),
-    ('01b-company-rule.html', 'p2-s5', "Fox's India Bill and the Act of 1784"),
+    ('01b-company-rule.html', 'p2-s6', "the division in the Lords, 17 December 1783"),
     ('01c-crown-and-transfer.html', 'p3-s9', 'the Simla deputation, 1906'),
     ('01c-crown-and-transfer.html', 'p3-s11', 'the Simon Commission, 1927 to 1935'),
     ('01c-crown-and-transfer.html', 'p3-s12', 'the Award and the Poona Pact, 1932'),
     ('01c-crown-and-transfer.html', 'p3-s13', 'the Joint Select Committee and the Act of 1935'),
     ('01c-crown-and-transfer.html', 'p3-s14', 'Cripps, the Cabinet Mission and the first sitting'),
     ('01c-crown-and-transfer.html', 'p3-s18', 'the adoption, 26 November 1949'),
+    ('01c-crown-and-transfer.html', 'p3-s19', 'the three rooms the lineage starts in'),
     # the four audits
     ('11-system-of-government.html', 's10-0', 'chapter 10, the opening'),
     ('11-system-of-government.html', 's10-7', 'chapter 10, the seventh station'),

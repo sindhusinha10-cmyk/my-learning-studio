@@ -77,7 +77,7 @@ REASONS = [
 DATES_COLS = ['The date', 'What it did']
 DATES_W = [250, 898]
 DATES = [
-    ('18 December 1783', "Fox's India Bill passes the Commons, and dies in the Lords"),
+    ('17 December 1783', "Fox's India Bill passes the Commons, and is defeated in the Lords on 17 December, 95 to 76"),
     ('1786', 'Cornwallis accepts on two conditions, the override and the command'),
     ('1788 to 1795', 'the impeachment of Warren Hastings, and acquittal on every charge'),
     ('1799 to 1818', 'the wars after which the dividend could not be paid at all'),

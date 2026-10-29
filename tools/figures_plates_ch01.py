@@ -121,7 +121,7 @@ room({
 
 room({
     'key': 'ch01-fox-lords-room',
-    'title': "Fox's India Bill in the Lords, 18 December 1783",
+    'title': "Fox's India Bill in the Lords, 17 December 1783",
     'aria': 'Plan of a House of Lords sitting, six actor cards, the question of who names the '
             'commissioners, and four dated outputs from 1783 to 1786.',
     'room': HOUSE, 'room_h': 280.0,
@@ -130,7 +130,7 @@ room({
     'actors': [
         ('CHARLES JAMES FOX · Secretary of State', 'he named the seven commissioners in the bill', 'crimson'),
         ('LORD NORTH · the coalition', 'the ministry that carried the bill through the Commons', 'indigo'),
-        ('THE HOUSE OF LORDS', 'it could reject a money bill, and it did, on 18 December', 'slate'),
+        ('THE HOUSE OF LORDS', 'it rejected the bill on 17 December, 95 to 76', 'slate'),
         ('GEORGE III · the King', 'he dismissed the ministry the next day', 'amber'),
         ('WILLIAM PITT · Prime Minister, 1784', 'he wrote the Act that separated policy from patronage', 'green'),
     ],

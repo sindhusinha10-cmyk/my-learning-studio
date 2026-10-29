@@ -26,7 +26,7 @@ B['p2-s1'] = block(
      '26 lakh rupees a year to the emperor for it',
      '53 lakh to the Nawab, who kept order and courts',
      'four streams: land revenue, customs, salt, presents',
-     'famine of 1770 killed a third of the province',
+     'famine of 1770, and the revenue collected through it',
      'dual administration abolished by the Act of 1773'],
     [('opening', 'the diwani gave the Company a revenue and left it without '
       'the duty that made the revenue lawful', '25', 1),

@@ -17,7 +17,7 @@ SUBTITLE = 'Commerce to the Directors, politics to a Board chosen by the Crown'
 TAG = 'ACT 3 OF 15 · COMPANY RULE'
 
 ROAD = [
-    ('Fox and North fall', 1782, 1783, "Fox's India Bill is defeated in the Lords on 18 December 1783", 1),
+    ('Fox and North fall', 1782, 1783, "Fox's India Bill is defeated in the Lords on 17 December 1783", 1),
     ('Pitt the Younger takes office', 1783, 1784, 'the King dismisses the ministry, Pitt is Prime Minister', 1),
     ('The Act of 1784', 1784, 1786, 'Cornwallis is armed by the Act of 1786', 2),
     ('Override made general', 1786, 1793, 'Charter Act extends it to every Governor-General', 7),

@@ -651,7 +651,7 @@ FACTS = {
     '01-P20-SHANKAR-SHAH': "Shankar Shah, the Gond ruler of Jabalpur, and his son Raghunath Shah raised the standard in the Mahakoshal country in 1857 and were executed by being blown from guns. Their deaths are among the events that ended the Company's claim to govern. Reconstruction.",
     '01-P21-COMMUNAL-AWARD-TALKS': 'Negotiations in 1932 over the Communal Award of 16 August, which gave separate electorates to the Depressed Classes. M. K. Gandhi, in the Yerwada jail, resisted it by fast, and the result was the Poona Pact. Reconstruction.',
     '01-P22-INDIGO': "Ryots in Nadia and elsewhere in Bengal decline to sow indigo at the planter's price in 1859. The refusal was organised village by village, the Indigo Commission reported in 1860, and no ryot could afterwards be compelled to grow it. Reconstruction.",
-    '01-P23-HOUSE-OF-LORDS': "Peers in the House of Lords debate Fox's India Bill in December 1783. The bill, which would have transferred the Company's territories to seven Crown commissioners, was defeated on 18 December, and Pitt took office. Reconstruction.",
+    '01-P23-HOUSE-OF-LORDS': "Peers in the House of Lords debate Fox's India Bill in December 1783. The bill, which would have transferred the Company's territories to seven Crown commissioners, was defeated on 17 December 1783 by 95 votes to 76, and the ministry was dismissed the next day, when Pitt took office. Reconstruction.",
     '01-P24-CABINET-MISSION': 'The Cabinet Mission of 1946, with Lord Pethick-Lawrence, Secretary of State for India, Sir Stafford Cripps and A. V. Alexander at the table, negotiates with Indian leaders the plan that produced the Constituent Assembly. Reconstruction.',
     '01-P25-POONA-PACT': 'M. K. Gandhi and Dr B. R. Ambedkar negotiate the Poona Pact in September 1932, which replaced separate electorates for the Depressed Classes with reserved seats inside a joint electorate, and became the model for Articles 330 and 332. Reconstruction.',
     '01-P26-NORTH-1773': "Lord North, Prime Minister and First Lord of the Treasury, moves the Regulating Bill in the Commons on 18 May 1773. It carried the loan of 1.4 million pounds and the first statutory regulation of the Company's Indian government. Reconstruction.",
@@ -5859,7 +5859,7 @@ def ch01_room1784():
           'amber')],
         ('Control, without a new charter of rights', [
             'Fox\u2019s India Bill passed the Commons in November 1783 and was defeated in the '
-            'Lords on 18 December, after the King let it be known that anyone voting for it was '
+            'Lords on 17 December by 95 votes to 76, after the King let it be known that anyone voting for it was '
             'no friend of his.',
             'Pitt\u2019s India Act received royal assent on 13 August 1784: a Board of Control '
             'of six commissioners, and a secret committee of three that could send orders the '
@@ -6136,8 +6136,8 @@ def ch01_allahabad():
           ['The Company held an army, a treasury and three provinces, and answered to nobody '
            'in India and nobody in London for either: the dual government ran from 1765 to '
            '1772, with Muhammad Reza Khan collecting and the Company keeping the accounts.',
-           'Revenue was collected by force through the famine of 1770, which killed a third '
-           'of Bengal. Hastings ended the system in 1772, and the Regulating Act of 1773 made '
+           'Revenue was collected by force through the famine of 1770, which emptied the '
+           'districts that owed it. Hastings ended the system in 1772, and the Regulating Act of 1773 made '
            'Parliament supervise the Company. Every statute in this chapter begins there.'],
           'green')],
         'The Treaty of Allahabad, 1765: why, what, on what terms, and what followed',
@@ -7658,22 +7658,31 @@ def ch01_charter1600():
 
 
 def ch01_money1765():
+    """The settlement of 1765, drawn in the direction the money actually went."""
     svg, _ = F.bars('The settlement of 1765, in rupees', 'rupees a year',
-                    [('Diwani revenue of Bengal, Bihar and Orissa', 28700000, 'indigo'),
-                     ('Retained for the nizamat, the Company’s own charge', 5300000, 'slate'),
+                    [('Collected in Bengal, Bihar and Orissa', 28700000, 'indigo'),
                      ('Paid to the emperor at Allahabad', 2600000, 'gold'),
-                     ('Indemnity from Awadh, one payment', 5000000, 'amber')],
-                    'The Company collected about two crore eighty seven lakh, and the emperor who '
-                    'granted it received twenty six lakh.',
-                    'A bar chart of the four amounts in the settlement of 1765: the diwani revenue, '
-                    'the sum retained for the nizamat, the tribute to the emperor and the indemnity '
-                    'from Awadh.',
-                    note='The proportions are the constitution of 1765. A grantor who receives eight '
-                         'per cent of what he grants has transferred the substance and kept the '
-                         'ceremony, which is why the Act of 1773 has a treasury to regulate.')
-    return ('1765: the arithmetic of the diwani', svg,
-            'Four bars: two crore eighty seven lakh collected, fifty three lakh retained, twenty six '
-            'lakh to the emperor, fifty lakh from Awadh.')
+                     ('Paid to the Nawab for the nizamat', 5300000, 'amber'),
+                     ('Left with the Company, after both payments', 20800000, 'green')],
+                    'Collected about two crore eighty seven lakh; twenty six lakh to the '
+                    'emperor and fifty three lakh to the Nawab; two crore eight lakh left.',
+                    'A bar chart of the arithmetic of 1765: about two crore eighty seven lakh '
+                    'collected, twenty six lakh out to the emperor, fifty three lakh out to the '
+                    'Nawab for the nizamat, and about two crore eight lakh left with the Company.',
+                    note='The Company kept nine per cent of nothing: it kept what was left after '
+                         'paying the two men who supplied the title and the order. A grantor who '
+                         'receives nine per cent of what he grants has transferred the substance '
+                         'and kept the ceremony, which is why the Act of 1773 has a treasury to '
+                         'regulate. The fifty lakh from Shuja ud Daula at Awadh is not in this '
+                         'arithmetic: it came on 16 August 1765, under a separate treaty, out of a '
+                         'different treasury, and it bought the districts of Kara and Allahabad '
+                         'rather than a share of the diwani. The total is contested, one standard '
+                         'account giving about two crore twenty five lakh for the first year, to '
+                         'verify, 29 October 2026.')
+    return ('1765: the arithmetic of the diwani, and where the money went', svg,
+            'Four bars: two crore eighty seven lakh collected, twenty six lakh to the emperor, '
+            'fifty three lakh paid to the Nawab for the nizamat, and about two crore eight lakh '
+            'left with the Company. Nine per cent went out; the rest stayed.')
 
 
 def ch01_montagu():
@@ -7763,3 +7772,6 @@ FIGS.update(_CH21)
 # and hubs where an authority meets its instrument.
 from figures_plates_ch01 import PLATES as _PLATES01  # noqa: E402
 FIGS.update(_PLATES01)
+
+from figures_acts_ladder import FIGS as _ACTS  # noqa: E402
+FIGS.update(_ACTS)
