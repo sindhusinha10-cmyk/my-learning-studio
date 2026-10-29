@@ -1863,21 +1863,24 @@ def ch04_75():
         (1949, '17 October: the Preamble is carried; 26 November: adopted', 'crimson'),
         (1950, '26 January: the Constitution comes into force', 'green'),
         (1976, '42nd Amendment: socialist, secular, integrity', 'gold'),
-        (1987, '58th Amendment: Article 394A, the Hindi text', 'indigo'),
+        (1987, '9 December: Article 394A in force', 'indigo'),
+        (1988, 'The President publishes the Hindi text', 'slate'),
         (2015, 'Constitution Day instituted, on 26 November', 'amber'),
         (2024, '25 November: the words are upheld; 26 November: 75 years', 'green'),
     ], 'The Preamble\'s public life, 1946 to 2024',
-        'A vertical spine of eight beats: the Objectives Resolution of 1946 and 1947, the '
+        'A vertical spine of nine beats: the Objectives Resolution of 1946 and 1947, the '
         'Preamble carried in October 1949 and adopted in November, commencement in 1950, the '
-        '42nd Amendment of 1976, the Hindi text of 1987, Constitution Day in 2015 and the '
+        '42nd Amendment of 1976, the 58th Amendment in force on 9 December 1987, the '
+        'authoritative Hindi text published in 1988, Constitution Day in 2015 and the '
         'judgment of 2024.',
         note='The spine is the chapter in one line: a draft in 1946, a text in 1949, two words in '
-             '1976, a second authoritative language in 1987, and a civic ritual in 2015 that '
-             'finally made the adoption date the one the country marks.')
+             '1976, a second authoritative language in 1987 and 1988, and a civic ritual in 2015 '
+             'that finally made the adoption date the one the country marks.')
     return ('Eighty years of the same eleven lines',
             svg,
-            'Drafted in 1946, carried in 1949, amended in 1976, translated in 1987, celebrated '
-            'from 2015 and litigated until 2024.')
+            'Drafted in 1946, carried in 1949, amended in 1976, given a second authoritative text '
+            'by an amendment of 1987 in force on 9 December 1987 and a published text of 1988, '
+            'celebrated from 2015 and litigated until 2024.')
 
 
 FIGS.update({'ch04-jobs': ch04_jobs, 'ch04-text': ch04_text,

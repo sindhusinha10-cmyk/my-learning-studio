@@ -337,14 +337,14 @@ CONFIDENCE: high
 HOME: ch11 s11-10
 
 ### [F-041] FACT · the five offices and the one that is not elected at all
-CLAIM: Of the 5 offices at the top, the President and the Vice President are elected, the Prime Minister and the Ministers are appointed, and the Attorney General is appointed, and the one office that is neither elected nor appointed by the President but created by a statute is the Comptroller and Auditor General, which is why the Union executive and the constitutional bodies are 2 different maps.
+CLAIM: Of the 5 offices at the top, the President and the Vice President are elected, the Prime Minister and the Ministers are appointed, and the Attorney General is appointed, and the office that is outside this map is the Comptroller and Auditor General, who is appointed by the President by warrant under Article 148(1) and whose tenure and duties are governed by a statute and not his appointment, which is why the Union executive and the constitutional bodies are 2 different maps.
 SOURCE: Constitution of India, Articles 54, 66, 75 and 76; Article 148 for the CAG.
 DATE: 1950-01-26
 CONFIDENCE: high
 HOME: ch11 s11-0
 
 ### [F-042] FACT · the article map, as one line per office
-CLAIM: The article map of chapter 11 runs: Article 52 for the office, 54 and 55 for the election, 56 to 62 for the term, the vacancy and the impeachment, 72 to 78 for the powers and the Council, 63 to 71 for the Vice President, and 76 for the Attorney General, which is 13 articles for 5 offices and the reason the chapter is drawn as a map rather than as a list.
+CLAIM: The article map of chapter 11 runs: Article 52 for the office, 54 and 55 for the election, 56 to 62 for the term, the vacancy and the impeachment, 63 to 71 for the Vice President, 74 and 75 for the Council of Ministers with 78 for the Prime Minister duties, 76 for the Attorney General, and 72 for the pardon, which is a Presidential power and not the Council's; the articles do not run in the order of the offices, and that is the reason the chapter is drawn as a map rather than as a list. No count of the articles is printed, because the map names 26 distinct articles and no thirteen of them were ever listed.
 SOURCE: Constitution of India, Articles 52 to 78.
 DATE: 1950-01-26
 CONFIDENCE: high
@@ -555,7 +555,7 @@ CONFIDENCE: high
 HOME: ch10 s10-9
 
 ### [C-002] CURRENT · the offices at the top in 2026
-CLAIM: The President of India is Droupadi Murmu, in office since 25 July 2022, the Vice President is Jagdeep Dhankhar, in office since 11 August 2022, and the Prime Minister is Narendra Modi, in office since 2014 and re sworn in 2024, and all 3 are to verify against the official record before print.
+CLAIM: The President of India is Droupadi Murmu, in office since 25 July 2022; the Vice President is C. P. Radhakrishnan, elected on 9 September 2025 with 452 of 752 valid votes against 300 for B. Sudershan Reddy and sworn in on 12 September 2025, after Jagdeep Dhankhar resigned on 21 July 2025; and the Prime Minister is Narendra Modi, in office since 2014 and re sworn in 2024, and all 3 are to verify against the official record before print.
 SOURCE: President's Secretariat and Vice President's Secretariat; the general election of 2024.
 DATE: 2024-06-09
 WINDOW: B

@@ -534,10 +534,11 @@ def ch11_offices():
                       head_size=11.0, body_size=10.2)
     body.append(tiles)
     y += 24
-    body.append(K.text(40, y, 'THE ARTICLE MAP: 13 ARTICLES FOR 5 OFFICES', 10.4, C['amber'], True))
+    body.append(K.text(40, y, 'THE ARTICLE MAP: FIVE OFFICES, IN THE ORDER THE ARTICLES RUN',
+                       10.4, C['amber'], True))
     y += 12
-    spans = [('52', 60), ('54 to 55', 120), ('56 to 62', 140), ('63 to 71', 150),
-             ('72 to 78', 130), ('76', 70)]
+    spans = [('52', 48), ('54 to 55', 95), ('56 to 62', 115), ('63 to 71', 125),
+             ('72', 48), ('74 and 75', 105), ('76', 52), ('78', 48)]
     x = 40.0
     for label, w in spans:
         body.append(K.rect(x, y, w, 34, TINT['amber'], C['amber'], 5, sw=1.1))
@@ -545,20 +546,25 @@ def ch11_offices():
         x += w + 6
     y += 34
     body.append(K.text(40, y + 24,
-                       'the Comptroller and Auditor General, who is appointed under a statute and '
-                       'not by the President, has his own map in chapter 22', 10.4, MUTE))
+                       'the Comptroller and Auditor General, appointed by the President by warrant '
+                       'under Article 148(1), with his tenure and duties in a statute, has his own '
+                       'map in chapter 22', 10.4, MUTE))
     h = y + 78
-    svg = _PF(h, body, 'Five offices, their articles, and the bar that counts them',
+    svg = _PF(h, body, 'Five offices, their articles, and the order the articles run',
               'A board of five cards, one for each office of the Union executive: the President '
               'under Article 52 with Articles 54 and 55 for the election, the Vice President under '
               'Articles 63 to 71, the Prime Minister under Article 74 with Article 75(1), the '
               'Council of Ministers under Articles 74 and 75 with the size in Article 75(1A), and '
-              'the Attorney General under Article 76. Below the board a bar divides the 13 articles '
-              'into their spans, 52, 54 to 55, 56 to 62, 63 to 71, 72 to 78 and 76.',
+              'the Attorney General under Article 76. Below the board a bar sets the spans in the '
+              'order the articles run: 52 for the President, 54 and 55 for the election, 56 to 62 '
+              'for the term and the removal, 63 to 71 for the Vice President, 72 for the pardon, '
+              '74 and 75 for the Council, 76 for the Attorney General and 78 for the Prime '
+              'Minister duties.',
               note='Two of the five are elected, three are appointed, and the Comptroller and '
-                   'Auditor General belongs to the other map because a statute and not the '
-                   'President puts him in office.')
-    return ('Five offices, and the thirteen articles behind them', svg,
+                   'Auditor General belongs to the other map because he is appointed by the '
+                   'President by warrant under Article 148(1) and a statute governs his tenure and '
+                   'his duties, not his appointment.')
+    return ('Five offices, and the articles that make them', svg,
             'The President, the Vice President, the Prime Minister, the Council and the Attorney '
             'General, with the article range of each.')
 
@@ -1054,7 +1060,8 @@ def ch11_windows():
                 'the population', 'the proviso to Article 55(2)'),
                ('Droupadi Murmu took office as President on 25 July 2022',
                 'to verify against the record'),
-               ('Jagdeep Dhankhar took office as Vice President on 11 August 2022',
+               ('C. P. Radhakrishnan was elected Vice President on 9 September 2025 and sworn in on '
+                '12 September 2025, after Jagdeep Dhankhar resigned on 21 July 2025',
                 'to verify against the record'),
                ('the term is 5 years, so the next election falls due in the ordinary course',
                 'Article 56')]),
@@ -1082,8 +1089,9 @@ def ch11_windows():
     svg = _PF(h, body, 'Two offices, two clocks, and a college that does not move',
               'A chart of two bands. The Presidential band records that the college is frozen on '
               'the 1971 census by the proviso to Article 55(2), that Droupadi Murmu took office on '
-              '25 July 2022, that Jagdeep Dhankhar took office as Vice President on 11 August 2022, '
-              'and that the five year term fixes the ordinary date of the next election. The Prime '
+              '25 July 2022, that C. P. Radhakrishnan was elected Vice President on 9 September '
+              '2025 and sworn in on 12 September 2025 after Jagdeep Dhankhar resigned on 21 July '
+              '2025, and that the five year term fixes the ordinary date of the next election. The Prime '
               'Minister band records that Narendra Modi took office in 2014 and was sworn in again '
               'in 2024, that the Council holds office during the pleasure of the President, which '
               'in practice means the confidence of the House, and that no fixed date can be '

@@ -269,11 +269,11 @@ DATE: 1950-01-26
 CONFIDENCE: high
 HOME: ch07 s7a-4
 
-### [F-031] FACT · Article 32(3) lets Parliament widen the writ jurisdiction, and it did
-CLAIM: Article 32(3) allows Parliament to empower any other court to exercise the writ jurisdiction within its local limits, and Parliament used it in the Code of Civil Procedure and later in the Acts constituting the tribunals, which is why a district court can issue some writs today and could not in 1950.
-SOURCE: Constitution of India, Article 32(3); Code of Civil Procedure 1908, section 9 and the tribunals statutes.
+### [F-031] FACT · Article 32(3) lets Parliament widen the writ jurisdiction, and Parliament has never used it
+CLAIM: Article 32(3) allows Parliament to empower any other court to exercise the writ jurisdiction within its local limits, and it is an unused power: no law has been made under it in 75 years, no district court issues writs, section 9 of the Code of Civil Procedure 1908 confers general civil jurisdiction and has nothing to do with Part III. In Ujjam Bai v. State of U.P., 1962, the Supreme Court said that no court or tribunal other than the Supreme Court and the High Courts has been invested with jurisdiction over breaches of fundamental rights, and L. Chandra Kumar, 1997, is why the tribunals do not get it: the power of judicial review under Articles 226 and 32 is part of the basic structure and cannot be excluded by a law under clause (3).
+SOURCE: Constitution of India, Article 32(3); Ujjam Bai v. State of U.P., AIR 1962 SC 1621; L. Chandra Kumar v. Union of India, (1997) 3 SCC 261.
 DATE: 1950-01-26
-CONFIDENCE: medium
+CONFIDENCE: high
 HOME: ch07 s7a-4
 
 ### [F-032] FACT · Article 226 is wider in three directions and narrower in one
@@ -446,7 +446,7 @@ CONFIDENCE: high
 HOME: ch07 s7b-1
 
 ### [J-006] JUDGMENT · triple talaq was struck down for manifest arbitrariness
-CLAIM: On 22 August 2017 a bench of 5 judges in Shayara Bano held the practice of talaq-e-biddat to be void, with 3 of the judges resting on the ground that it was manifestly arbitrary and therefore contrary to Article 14, which is the leading use of the arbitrariness test against a personal law practice.
+CLAIM: On 22 August 2017 a bench of 5 judges in Shayara Bano held the practice of talaq-e-biddat to be void by a majority of 3 to 2, and the majority rests on two different grounds. Nariman J., with Lalit J., held it manifestly arbitrary and therefore contrary to Article 14, and Nariman J. struck down section 2 of the Shariat Act 1937 to that extent; Kurian Joseph J. held it void because the practice has no sanction in the Quran and so falls outside what the Shariat Act protects; Khehar C.J.I., with Nazeer J., dissented, held it protected under Article 25 and asked Parliament to legislate within six months. The arbitrariness ground therefore carries 2 judges and not 3, and the leading use of the arbitrariness test against a personal law practice is theirs.
 SOURCE: Shayara Bano v. Union of India, (2017) 9 SCC 1.
 DATE: 2017-08-22
 CONFIDENCE: high

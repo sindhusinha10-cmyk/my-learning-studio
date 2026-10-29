@@ -278,8 +278,8 @@ def ch07_doors():
     body += '\n' + K.text(40, end + 24, 'the 5 writs are the same in both articles: habeas corpus, '
                              'mandamus, prohibition, certiorari and quo warranto', 9.8, MUTE)
     body += '\n' + K.text(40, end + 44, 'Article 32(3): Parliament may empower another court, and it '
-                             'did, which is why a tribunal sits under both articles; L. Chandra '
-                             'Kumar, 1997', 9.8, MUTE)
+                             'has never done so, so no district court issues writs; L. Chandra Kumar, '
+                             '1997, is why a tribunal does not get the writ jurisdiction', 9.8, MUTE)
     body += '\n' + K.text(40, end + 64, 'Article 32(4): the guarantee can be suspended only by an '
                              'order under Article 359, and Article 359 cannot reach Articles 20 and '
                              '21 since 1978', 9.8, MUTE)

@@ -22,16 +22,16 @@ Research: `parts/part-11.md` (65 blocks) and `parts/part-12.md` (54 blocks), 119
 | 12.5 | `s12-5` | `s12-5` | Sessions, and the four ways of stopping | 6 |
 | 12.6 | `s12-6` | `s12-6` | The four majorities, and the article that uses each | 4 |
 | 12.7 | `s12-7` | `s12-7` | A bill, and the three kinds of bill | 11 |
-| 12.8 | `s12-8` | `s12-8` | The budget, and what the annual statement must show | 10 |
-| 12.9 | new | `s12-16` | From grant to appropriation: cut motions, the guillotine and three funds | 12 |
-| 12.10 | new | `s12-13` | The committees of the purse, and the twenty four that sit all year | 12 |
-| 12.11 | `s12-9` | `s12-9` | Privileges, and the question of sovereignty | 10 |
-| 12.12 | new | `s12-15` | The devices a member has: motions, hours and what each can do | 4 |
-| 12.13 | `s12-10` | `s12-10` | Madhya Pradesh in Parliament | 8 |
-| 12.14 | `s12-11` | `s12-11` | Current affairs: two windows | 8 |
-| 12.15 | `s12-12` | none | The card, and what this chapter admits | 0 |
+| 12.8 | `s12-8` | `s12-8` | The budget, and the word that is not in the Constitution | 10 |
+| 12.9 | `s12-9` | `s12-9` | From grant to appropriation: cut motions, the guillotine and three funds | 12 |
+| 12.10 | `s12-10` | `s12-10` | The committees of the purse, and the twenty four that sit all year | 12 |
+| 12.11 | `s12-11` | `s12-11` | Privileges, and the question of sovereignty | 10 |
+| 12.12 | `s12-12` | `s12-12` | The devices a member has: motions, hours and what each can do | 4 |
+| 12.13 | `s12-13` | `s12-13` | Madhya Pradesh in Parliament | 8 |
+| 12.14 | `s12-14` | `s12-14` | Current affairs: two windows | 8 |
+| 12.15 | `s12-15` | `s12-15` | The card, and what this chapter admits | 0 |
 
-Three stations are new, and they are the three the blueprint called absent: the money after the budget, the committees, and the devices. Five served stations keep their content and change only their id, if ids are kept contiguous: what is `s12-9` today becomes `s12-11`, `s12-10` becomes `s12-13`, `s12-11` becomes `s12-14`, `s12-12` becomes `s12-15`. **If renumbering is more risk than it is worth, keep every served id as it is and give the three new stations the ids `s12-16`, `s12-13` and `s12-15`, placing them in the reading order above.** The reading order matters, the ids do not.
+Three stations are new, and they are the three the blueprint called absent: the money after the budget, the committees, and the devices. Five served stations keep their content and change only their id, if ids are kept contiguous: what is `s12-9` today becomes `s12-11`, `s12-10` becomes `s12-13`, `s12-11` becomes `s12-14`, `s12-12` becomes `s12-15`. **If renumbering is more risk than it is worth, keep every served id as it is and give the three new stations the ids `s12-16`, `s12-13` and `s12-15`, placing them in the reading order above.** The reading order matters, the ids do not. **Carried out on 29 October 2026:** the page's ids now ascend in reading order, `s12-0` to `s12-15`; the display numbers 12.0 to 12.15 are unchanged, and every id in the table above is the id on the page.
 
 The card carries no research, by design: it is a synthesis of the chapter, written from the chapter itself.
 
@@ -319,7 +319,8 @@ Research: `parts/part-10.md`, the other 53 blocks. Same rule: the page's ids are
 | 11.10 | `s11-10` | `s11-10` | Five moments in which the text was tested | 3 |
 | 11.11 | `s11-11` | `s11-11` | Madhya Pradesh in the electoral college | 4 |
 | 11.12 | `s11-12` | `s11-12` | Current affairs: two windows | 2 |
-| 11.13 | `s11-13` | none, the card gathers what the stations say | The card, and what this chapter admits | 0 |
+| 11.13 | `s11-13` | `s11-13` | A resignation, a vacancy, and the election of September 2025 | 6 |
+| 11.14 | `s11-14` | none, the card gathers what the stations say | The card, and what this chapter admits | 0 |
 
 **Two corrections the builder must carry into these pages.** The Council of Ministers is responsible to the House of the People and not to Parliament, which is the mistake the served page repeats in its collective responsibility paragraph. And India has no qualified veto: a bill returned and passed again must be assented to, so the American override vote must not appear in the veto station, which is `s11-5`.
 

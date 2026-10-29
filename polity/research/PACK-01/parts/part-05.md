@@ -380,9 +380,9 @@ Q5. How many objects of liberty and of equality does the Preamble name?
 Answer: 5 objects of liberty, thought, expression, belief, faith and worship, and 3 of equality, status, opportunity and, in the fraternity clause, the assurance of dignity.
 Authority: The Preamble.
 
-Q6. Which words were proposed and refused in 1949?
-Answer: Socialist, secular and an invocation of God, all negatived on 17 October 1949.
-Authority: Constituent Assembly Debates, 17 October 1949.
+Q6. Which words were proposed and refused, and on what dates?
+Answer: K. T. Shah moved "secular, federal, socialist" and all three were refused on 15 November 1948. Only the invocation of God was negatived on 17 October 1949, by 41 ayes to 68 noes.
+Authority: Constituent Assembly Debates, 15 November 1948 and 17 October 1949.
 
 Q7. What does the word sovereign mean in the Preamble, and what does it not mean?
 Answer: It means freedom from external control and the power to legislate within the constitutional scheme; it does not mean unlimited power, because the Constitution limits its own organs.
@@ -397,8 +397,8 @@ Answer: Democratic describes the form of government through elections and accoun
 Authority: The Preamble; Articles 52 to 54.
 
 Q10. Which article provides for the authoritative Hindi text, and when did it take effect?
-Answer: Article 394A, inserted by the 58th Amendment in 1987; the text was published in 1988 and took effect in 1993.
-Authority: Article 394A; Official Languages Act 1963.
+Answer: Article 394A, inserted by the 58th Amendment of 1987 and brought into force with effect from 9 December 1987; the President's authoritative Hindi text was published in 1988. The 1993 figure is withdrawn: Article 394A contains no such date and section 5 of the Official Languages Act 1963 supplies none, so it is not printed again without a source.
+Authority: Article 394A; Constitution (Fifty-eighth Amendment) Act 1987; Official Languages Act 1963.
 
 Q11. Which judgment used the Preamble to hold that the 42nd Amendment had destroyed the balance between Parts III and IV?
 Answer: Minerva Mills in 1980.
