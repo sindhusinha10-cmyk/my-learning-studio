@@ -205,3 +205,17 @@ All four are correct on the page and none is in `part-12`. Each is one sentence 
 **Three, line 558.** The Vice President named in the block is Jagdeep Dhankhar, in office from 11 August 2022, who resigned on **21 July 2025**; **C. P. Radhakrishnan** was elected on **9 September 2025** with 452 of 752 valid votes against 300 and sworn in on **12 September 2025**. The block must carry the resignation, the election and the oath, because the vacancy is the only recent use of Article 65(2) and this chapter teaches that clause.
 
 **Four, the new station the chapter needs.** The 2025 Vice Presidential election is the cleanest recent illustration in the book of the difference between Article 54 and Article 66: the college was the members of **both Houses**, the vacancy came by **resignation**, the election was held within the sixty day window of Article 62 read with Article 65(2), and the result was a **452 to 300** division of 752 valid votes. Research it as a station, not as a footnote.
+
+---
+
+## R-23 · five facts for the directive principles chapter, four of which the pack already holds
+
+**One, the Second State.** A uniform civil code has reportedly been enacted by a second State in 2026. **I have not verified it and no page may print it.** Confirm the statute, its date of passage, its assent, and whether it is in force, and if it is, the chapter needs it in window two.
+
+**Two, the challenge to the Uttarakhand code.** `part-09` line 517 says the Act is under challenge in the High Court. Give the present position as at October 2026: pending, admitted, any interim order, and the grounds, so the page can print one sentence and not a guess.
+
+**Three, the Swaran Singh Committee's eighth duty.** The committee recommended eight duties and Parliament enacted ten. The standard account is that the duty to pay taxes was recommended and not adopted. **Verify from the committee's report or the Constituent Assembly style record before any page prints it**, because it is the fact that makes the eight and the ten interesting, and this chapter does not carry it at all.
+
+**Four, Madhya Pradesh's Ninth Schedule entries.** `part-09` line 593 says the State's land ceiling legislation of the 1970s was placed in the Ninth Schedule. Give the entry, the amendment that made it, and the year, so the chapter can print the State's own case with a date rather than a general sentence.
+
+**Five, the first three tier elections.** The record says Madhya Pradesh held elections to all three tiers in **May and June 1994** and was the first State to do so. Confirm against the State Election Commission's record, and give the exact date of the first notification, because the chapter currently prints the weaker claim.
