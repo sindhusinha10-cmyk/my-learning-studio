@@ -2452,7 +2452,8 @@ def ch07_map():
              'Maganbhai Patel: settling where a boundary runs is not the same as giving up land.')
     return ('Four ways to change the map', svg,
             'New states by statute, cession by amendment, and a boundary settlement by executive '
-            'action. Only three of the four squares are ever used.')
+            'action; the fourth square, a change inside India made by amendment, has no example, '
+            'because Article 4 excludes it.')
 
 
 def ch07_reorg():
@@ -5412,13 +5413,13 @@ def ch19_lists():
     svg, _ = F.bars('Where the subjects sit, and the counts that moved',
                     'entries in the Seventh Schedule today',
                     [('Union List', 100, 'indigo', 97),
-                     ('State List', 61, 'green', 66),
+                     ('State List', 59, 'green', 66),
                      ('Concurrent List', 52, 'amber', 47),
                      ('Union tax entries', 13, 'crimson'),
                      ('State tax entries', 18, 'gold'),
                      ('Concurrent tax entries', 0, 'crimson')],
                     caption='the struck figure beside each bar is the count in 1950',
-                    aria='Six bars: 100 entries in the Union List against 97 in 1950, 61 in the '
+                    aria='Six bars: 100 entries in the Union List against 97 in 1950, 59 in the '
                          'State List against 66, 52 in the Concurrent List against 47, and then '
                          'the tax entries, which are thirteen in the Union List, eighteen in the '
                          'State List and none at all in the Concurrent List.',
@@ -5426,7 +5427,8 @@ def ch19_lists():
                          'Concurrent List has no tax entry, which is why GST needed an amendment '
                          'in 2016, and the Union taxes income while the states tax land, stamps '
                          'and liquor. The Union List gained three entries and lost one, and the '
-                         'State List lost five to the Concurrent List in 1976.')
+                         'State List lost five to the Concurrent List in 1976 and six more to '
+                         'omission, which is why it stands at 59 of its 66 printed positions.')
     return ('The three lists, and the counts that moved', svg,
             'The lists by the number of entries, each bar carrying its 1950 count struck through '
             'beside the count of today, and the tax entries separated out.')
