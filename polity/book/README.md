@@ -27,8 +27,8 @@ until their source file exists.
 
 Source files carry the running text and figure tokens only:
 
-- `<!--FIG:ch01-machine 1.1-->` — a diagram from `tools/figures_all.py`, numbered
-- `<!--SCENE:01-i1-->` — a generated illustration; the build numbers it `Plate N`
+- `<!--FIG:ch01-machine 1.1-->`: a diagram from `tools/figures_all.py`, numbered
+- `<!--SCENE:01-i1-->`: a generated illustration; the build numbers it `Plate N`
   in reading order and captions it from `figures_all.FACTS`
 
 The build resolves the tokens, inlines every SVG's styling, checks each SVG with
@@ -40,21 +40,21 @@ maintained by hand, and no figure appears twice.
 From §1.1 the Acts are written as the same machine, so a reader always knows where
 they are:
 
-1. **Input** — the failure the previous Act left, the crisis that forced the issue,
+1. **Input**: the failure the previous Act left, the crisis that forced the issue,
    and (after 1885) the specific Indian demand.
-2. **Processing** — one table of the **six pillars**: the trade monopoly, control in
+2. **Processing**: one table of the **six pillars**: the trade monopoly, control in
    London, administration in India, the central legislature, the provincial
    legislatures, and revenue with the judiciary. Each row states the *previous*
    baseline, marks the pillar **modified** or **unchanged ✓**, and then gives the new
-   mechanism — including the arithmetic, as in the council of 1773 (five votes, two
+   mechanism: including the arithmetic, as in the council of 1773 (five votes, two
    allies needed) against the council of 1784 (four votes, one ally and a casting
    vote).
-3. **Output** — the new reality, the loophole it left, and the feed-forward into the
+3. **Output**: the new reality, the loophole it left, and the feed-forward into the
    next Act.
 
-**All four parts are written to this template** — §1.1–1.6 (the baseline, 1773, 1781,
-1784, 1786, 1793), §1.7–1.9 (1813, 1833, 1853), §1.10–1.13 (1858, 1861, 1892, 1909) and
-§1.14–1.18 (1919, Simon and the Round Tables, the Communal Award, 1935, 1947). Each Act
+**All four parts are written to this template**: §1.1-1.6 (the baseline, 1773, 1781,
+1784, 1786, 1793), §1.7-1.9 (1813, 1833, 1853), §1.10-1.13 (1858, 1861, 1892, 1909) and
+§1.14-1.18 (1919, Simon and the Round Tables, the Communal Award, 1935, 1947). Each Act
 carries the same three stages; what changes is the pillar set, because a firm and a
 government are not compared the same way.
 
@@ -79,5 +79,5 @@ than committed here.
 ## Fact policy
 
 Every fact in chapter 1 is traceable to `polity/corpus/01-laxmikanth.txt`
-(pp. 25–35) or `polity/corpus/03-laxmikanth.txt` (the borrowing table). Facts from
+(pp. 25-35) or `polity/corpus/03-laxmikanth.txt` (the borrowing table). Facts from
 the wider historical record carry a `‡` and are named in the closing note.

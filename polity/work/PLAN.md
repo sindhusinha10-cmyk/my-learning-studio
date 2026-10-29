@@ -255,3 +255,9 @@ After every step: `python3 tools/build_polity.py`, `python3 tools/check_polity.p
 ## 9. The recovery note
 
 On the morning of 25 October the working tree reverted to the first commit for the third time in two days. All work survived on the remote at `83a9e5e`, because every step had been pushed. The rule that follows is already in the method: commit and push at the end of each section, not at the end of each page.
+
+It happened again on the afternoon of 25 October, for the fourth time. The tree was found at `c93f576` with the
+superseded pages of the first week in place of the current ones, and `polity/assets/img` absent altogether, which
+is how the loss was noticed: the preview had nothing to serve. The tree was copied to `/home/user/reverted-2026-10-25c`,
+the branch was reset to `origin/arena/fee670f7-mp` at `9bb93b6`, the four stray superseded pages were removed, and the
+book was rebuilt and re-checked: 33 pages, 572 diagrams, register 0.0. Nothing was lost, because nothing was unpushed.

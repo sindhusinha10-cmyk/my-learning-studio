@@ -1,0 +1,10 @@
+id,fact,baseline_text,new_home,kind
+CH02-104,S. N. Mukherjee served as Chief Draftsman of the Constitution,absent from the baseline station,"s3a-3 officers paragraph and the officers table, row two",raised from Absent
+CH02-105,H. V. R. Iyengar served as Secretary to the Constituent Assembly,absent from the baseline station,"s3a-3 officers paragraph and the officers table, row one",raised from Absent
+CH02-106,Elephant adopted as the seal of the Constituent Assembly,absent from the baseline station,"s3a-3 officers paragraph and the officers table, row four",raised from Absent
+CH02-107,H. C. Mookherjee and V. T. Krishnamachari elected as the two Vice Presidents,"with H. C. Mookherjee and V. T. Krishnamachari as Vice Presidents",s3a-3 second paragraph with the dates 25 January 1947 and 16 July 1947,correction
+CH02-109,Sachchidananda Sinha took the chair temporarily on the French practice,Sinha as temporary Chairman on the French practice,s3a-3 second paragraph,retained
+F01,All fifteen women members of the Assembly named with their constituencies,"one inventory sentence naming fifteen women, no seat",s3a-3 women tiles figure and the lead-in paragraph,restructured
+F02,One of the fifteen women held a Muslim reserved seat,not stated,s3a-3 tiles figure and the shows panel,added
+F03,Nine women were present on 9 December 1946,9 of them were women,s3a-3 opening paragraph and the room figure caption,retained
+F04,207 members present at the first sitting,207 members were present,s3a-3 opening paragraph and the room figure caption,retained

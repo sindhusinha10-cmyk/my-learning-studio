@@ -1,0 +1,242 @@
+group,fact,hits,status,priority,home,probe
+A. Before 1773,"Charter of 31 December 1600, 218 named persons, trade east of the Cape",7,worked,2,s1-0,31 December 1600|Cape of Good Hope
+A. Before 1773,1609 charter made perpetual,0,absent,2,s1-0,1609|perpetual charter
+A. Before 1773,"Surat factory, 1613",5,worked,2,s1-0,Surat
+A. Before 1773,"Sir Thomas Roe embassy to Jahangir, 1615",0,absent,2,s1-0,\bRoe\b
+A. Before 1773,"Fort St George, Madras, 1639",2,thin,2,s1-0,Madras in 1639|Fort St George
+A. Before 1773,Bombay to the Company in 1668 for ten pounds a year,0,absent,2,s1-0,1668|ten pounds
+A. Before 1773,"1670 charter, right to coin money and command troops",0,absent,1,s1-0,coin money|mint money|1670
+A. Before 1773,"Job Charnock, Calcutta, 1690",0,absent,2,s1-0,Charnock
+A. Before 1773,"1694 Act, the interlopers' parallel trade",0,absent,1,s1-0,1694
+A. Before 1773,1698 New Company,0,absent,2,s1-0,1698
+A. Before 1773,"Godolphin's award, the two companies united, 1708",0,absent,2,s1-0,Godolphin|1708
+A. Before 1773,1712 charter confirmed after the union with Scotland,0,absent,1,s1-0,1712
+A. Before 1773,"Farrukhsiyar's firman, 1717, and the dastaks",13,worked,1,s1-0,Farrukhsiyar|1717|dastak
+A. Before 1773,"Plassey, 1757, Mir Jafar and the twenty four parganas",11,worked,1,s1-1,Plassey
+A. Before 1773,"Buxar, 1764, and Shah Alam's grant",16,worked,1,s1-1,Buxar
+A. Before 1773,"Treaty of Allahabad, 1765, the diwani bought for 26 lakh",25,worked,1,s1-1,Allahabad|26 lakh
+A. Before 1773,"dual government, the deputy diwan and the drain of wealth",8,worked,1,s1-1,dual government|deputy diwan
+A. Before 1773,famine of 1770 killed a third of Bengal,18,worked,1,s1-1,one third|one-third|third of
+A. Before 1773,"1767 agreement, four lakh a year to Parliament",1,thin,2,s1-1,1767|four lakh
+A. Before 1773,1772 loan of 1.4 million pounds,3,worked,1,s1-2,1\.4 million
+A. Before 1773,Company servants' private trade and presents as the corruption,12,worked,2,s1-2,presents|bribes
+A. Before 1773,"the French rivalry and Dupleix in the Carnatic, 1740s to 1760",0,absent,2,s1-1,Dupleix|French|Carnatic
+A. Before 1773,"Siraj ud Daula and the sack of Calcutta, June 1756",3,worked,2,s1-1,Siraj
+A. Before 1773,the Black Hole story and how it was used,0,absent,3,s1-1,Black Hole
+B. 1773,assent 10 June 1773,1,thin,2,s1-2,10 June 1773|June 1773
+B. 1773,"the four councillors, Clavering, Monson, Barwell, Francis",0,absent,1,s1-2,Clavering|Monson|Barwell
+B. 1773,Governor-General barred from overruling the majority,1,thin,2,s1-2,could not overrule|cannot overrule|no veto|not a veto
+B. 1773,"Supreme Court of 1774, Impey Chief Justice, three judges",8,worked,1,s1-2,Impey
+B. 1773,"the other three judges, Chambers, Lemaistre, Hyde",15,worked,3,s1-2,Lemaistre|Chambers
+B. 1773,"appeal to the Privy Council above 1,000 pagodas",0,absent,1,s1-2,pagoda
+B. 1773,four lakh a year to the Exchequer,4,worked,1,s1-2,Exchequer
+B. 1773,council deadlock and the failure of the Act,2,thin,2,s1-2,deadlock
+B. 1773,the Francis duel of 1779,0,absent,3,s1-2,duel
+C. 1781,"Nandakumar hanged, 5 August 1775",14,worked,1,s1-3,Nandakumar|Nanda Kumar
+C. 1781,the Cossijurah case of 1779,14,worked,1,s1-3,Cossijurah
+C. 1781,provincial courts and the appeal to the Governor-General in Council,6,worked,2,s1-3,provincial court
+C. 1781,the Act indemnified Impey,0,absent,2,s1-3,indemnif
+C. 1781,the Governor-General in Council given power to frame regulations,4,worked,2,s1-3,frame regulations|power to make regulations|regulations for the
+D. 1784 and 1786,Board of Control of six commissioners,6,worked,1,s1-4,six commissioner
+D. 1784 and 1786,Secret Committee of three directors for secret orders,2,thin,1,s1-4,Secret Committee|secret committee
+D. 1784 and 1786,the distinction between political and commercial business,0,absent,2,s1-4,political business|political matter|commercial business|commercial matter
+D. 1784 and 1786,the Governor-General's council cut from four to three,6,worked,2,s1-4,four to three|reduced to three|cut to three
+D. 1784 and 1786,"Act of 1786, Cornwallis refused the post without the power to override",29,worked,1,s1-4,1786
+D. 1784 and 1786,"the commander in chief made a member of council, 1786",26,worked,2,s1-4,commander
+D. 1784 and 1786,"Hastings impeached 1788, acquitted 1795",5,worked,1,s1-4,impeach
+E. 1793,renewal for twenty years,17,worked,1,s1-5,twenty years|20 years
+E. 1793,the Governor-General given power to override his council,38,worked,1,s1-5,override
+E. 1793,"separation of revenue and justice, the Cornwallis Code",17,worked,1,s1-5,Cornwallis Code|separation of revenue|Cornwallis
+E. 1793,salaries charged on the Indian revenues and the Board's control of expenditure,13,worked,2,s1-5,salar
+E. 1793,Indians excluded from the higher civil offices,5,worked,2,s1-5,excluded from|higher offices
+E. 1793,the Permanent Settlement of 1793,0,absent,1,s1-5,Permanent Settlement
+E. 1793,the zamindari and the ryotwari settlement,0,absent,2,s1-5,ryotwari|zamindari
+F. 1813,monopoly ended except tea and the China trade,18,worked,1,s1-7,tea and china|China trade|tea trade
+F. 1813,one lakh a year for education,9,worked,1,s1-7,one lakh
+F. 1813,"missions permitted, a bishop at Calcutta",18,worked,1,s1-7,missionar|bishop
+F. 1813,Crown sovereignty over the territories asserted,93,worked,2,s1-7,sovereignty
+F. 1813,the continental system and the loss of the European market,5,worked,2,s1-7,continental|Napoleon
+F. 1813,the Vellore mutiny of 1806 as the warning,0,absent,2,s1-7,Vellore
+G. 1833,"Bentinck, the first Governor-General of India",10,worked,1,s1-8,Bentinck
+G. 1833,"Macaulay, the first Law Member",19,worked,1,s1-8,Macaulay
+G. 1833,"the first Indian Law Commission, 1834",12,worked,1,s1-8,Law Commission
+G. 1833,"section 87, no exclusion by religion, colour or descent",8,worked,1,s1-8,colour|color
+G. 1833,"the monopoly ended entirely, tea included",7,worked,1,s1-8,tea trade|China trade
+G. 1833,"slavery to be abolished, and the Act of 1843 that did it",2,thin,2,s1-8,slave|slavery
+G. 1833,"the promise of section 87 not delivered, and the reason",11,worked,1,s1-8,section 87
+H. 1853,six new legislative members,1,thin,2,s1-9,six new member|six additional|twelve member
+H. 1853,the Macaulay Committee of 1854 on the civil service,3,worked,1,s1-9,Macaulay Committee|committee of 1854
+H. 1853,"the first competitive examination, London, 1855",32,worked,1,s1-9,1855
+H. 1853,the age band of eighteen to twenty three,5,worked,3,s1-9,eighteen|twenty three
+H. 1853,"Satyendra Nath Tagore, the first Indian in the service, 1863",18,worked,1,s1-9,Tagore|1863
+I. 1857,"Mangal Pandey, Barrackpore, 29 March 1857",0,absent,1,s1-10,Mangal Pandey|Barrackpore
+I. 1857,"Meerut, 10 May 1857",5,worked,1,s1-10,Meerut
+I. 1857,the greased cartridges and the Enfield rifle,7,worked,1,s1-10,cartridge|Enfield
+I. 1857,"doctrine of lapse, Dalhousie, Satara, Nagpur, Jhansi",30,worked,1,s1-10,doctrine of lapse|Doctrine of Lapse|lapse
+I. 1857,Nana Sahib and the Kanpur siege,4,worked,1,s1-10,Nana Saheb|Nana Sahib
+I. 1857,"Begum Hazrat Mahal, Lucknow",0,absent,1,s1-10,Hazrat Mahal
+I. 1857,Tantia Tope's campaign,5,worked,1,s1-10,Tantia|Tatya
+I. 1857,Kunwar Singh in Bihar,2,thin,2,s1-10,Kunwar Singh
+I. 1857,"Bahadur Shah Zafar proclaimed, Delhi, 11 May",4,worked,1,s1-10,Bahadur Shah
+I. 1857,the siege of Delhi and John Nicholson,0,absent,2,s1-10,Nicholson|siege of Delhi
+I. 1857,"the residency at Lucknow, Henry Lawrence, Colin Campbell",21,worked,2,s1-10,residency|Lawrence|Campbell
+I. 1857,"Hugh Rose in Central India, Jhansi and Gwalior, 1858",0,absent,1,s1-10,Hugh Rose|Sir Hugh
+I. 1857,"the Queen's Proclamation, 1 November 1858",13,worked,1,s1-10,1 November 1858|Proclamation of 1858|Queen.s Proclamation
+I. 1857,religious neutrality promised in the Proclamation,3,worked,1,s1-10,religious neutrality|neutrality
+I. 1857,"the army reorganised, one European to two Indian, artillery kept",2,thin,1,s1-10,artillery
+I. 1857,"the Peel Commission on the army, 1859",0,absent,2,s1-10,Peel
+I. 1857,the cost of the revolt and the debt it added,2,thin,2,s1-10,debt of|the debt|loan raised
+J. 1858 Act,"Secretary of State in Council, fifteen members, eight and seven",3,worked,1,s1-10,fifteen member
+J. 1858 Act,the Council of India as a body corporate,20,worked,3,s1-10,corporation|body corporate
+J. 1858 Act,"Company patronage ended, appointments by competition",41,worked,1,s1-10,patronage
+J. 1858 Act,"the Viceroy's title, and the Act's two August date",99,worked,1,s1-10,Viceroy
+J. 1858 Act,"the Act gave India no representation, and the omission is the finding",35,worked,2,s1-10,no Indian|not one Indian|no representation
+K. Codes,"the Indian Penal Code, 1860, from Macaulay's draft of 1837",7,worked,1,s1-11,Penal Code
+K. Codes,the Criminal Procedure Code,3,worked,2,s1-11,Criminal Procedure
+K. Codes,"the High Courts Act of 1861 and the court at Calcutta, 1862",21,worked,1,s1-11,High Court
+K. Codes,the Sadr courts abolished,1,thin,3,s1-11,Sadr|Sudder
+K. Codes,"the Indian Evidence Act, 1872",3,worked,2,s1-11,Evidence Act
+K. Codes,"the Indian Contract Act, 1872",0,absent,2,s1-11,Contract Act
+K. Codes,"the Transfer of Property Act, 1882",1,thin,3,s1-11,Transfer of Property
+K. Codes,"the Specific Relief Act, 1877",0,absent,3,s1-11,Specific Relief
+L. 1861,the portfolio system recognised,22,worked,1,s1-11,portfolio
+L. 1861,"additional members, six to twelve, half non official",20,worked,1,s1-11,additional member
+L. 1861,legislative councils restored to Bombay and Madras,17,worked,2,s1-11,Bombay and Madras
+L. 1861,the ordinance power with a six month clock,34,worked,1,s1-11,ordinance
+L. 1861,"the budget first presented, 1860, and the finance member",77,worked,1,s1-10B,finance member|budget
+L. 1861,the Council of India Act of 1869 reduced the council to ten,1,thin,2,s1-11,1869
+M. 1870 to 1909,the Act of 1870 and the nomination of Indians,1,thin,2,s1-12,1870
+M. 1870 to 1909,"the Scheduled Districts Act, 1874",6,worked,2,s1-12D,Scheduled Districts
+M. 1870 to 1909,"the Royal Titles Act, 1876, Queen Empress",2,thin,2,s1-12,Royal Titles|Empress
+M. 1870 to 1909,"the Vernacular Press Act, 1878",1,thin,2,s1-12B,Vernacular Press
+M. 1870 to 1909,"the Ilbert Bill and the white mutiny, 1883",6,worked,2,s1-12B,Ilbert
+M. 1870 to 1909,"the Congress of 1885, Bombay, W.C. Bonnerjee, seventy two delegates",1,thin,1,s1-12B,Bonnerjee|72 delegate|seventy two
+M. 1870 to 1909,"1892, the budget discussed and questions asked, no vote",74,worked,1,s1-12,budget
+M. 1870 to 1909,"the partition of Bengal, 1905",11,worked,1,s1-12B,partition of Bengal|1905
+M. 1870 to 1909,"the Simla deputation, 1906, and the Aga Khan",18,worked,1,s1-13,Aga Khan|Simla deputation
+M. 1870 to 1909,"the Surat split, 1907",5,worked,1,s1-13,Surat
+M. 1870 to 1909,"S.P. Sinha, the first Indian in the Viceroy's council, 1909",13,worked,1,s1-13,Sinha
+M. 1870 to 1909,the separate electorate as the answer of 1909,69,worked,1,s1-13,separate electorate
+N. 1919,the Montagu declaration of 20 August 1917,8,worked,1,s1-14,20 August 1917|Montagu declaration|declaration of 1917
+N. 1919,the Montagu Chelmsford report of July 1918,10,worked,1,s1-14,Montagu
+N. 1919,"the Rowlatt Act, March 1919",8,worked,1,s1-14,Rowlatt
+N. 1919,"Jallianwala Bagh, 13 April 1919",14,worked,1,s1-14,Jallianwala
+N. 1919,"dyarchy, reserved and transferred subjects",44,worked,1,s1-14,transferred
+N. 1919,"bicameralism at the centre, council of state and assembly",24,worked,1,s1-14,Council of State
+N. 1919,"the franchise, about three per cent of the population",4,worked,2,s1-14,three per cent|3 per cent
+N. 1919,"the statutory commission after ten years, which became Simon",18,worked,2,s1-15,ten years
+O. 1927 to 1932,"the Simon Commission, all British, 1927",34,worked,1,s1-15,Simon
+O. 1927 to 1932,"the Nehru Report, 1928, Motilal Nehru",4,worked,1,s1-15,Nehru Report|Motilal
+O. 1927 to 1932,"Lahore, 1929, complete independence and 26 January 1930",7,worked,1,s1-15,26 January 1930|Purna Swaraj|complete independence
+O. 1927 to 1932,"Dandi, 12 March to 6 April 1930",5,worked,1,s1-15,Dandi
+O. 1927 to 1932,"Dharasana, May 1930, and Sarojini Naidu",0,absent,1,s1-15,Dharasana
+O. 1927 to 1932,"the first Round Table, November 1930",40,worked,2,s1-15,1930
+O. 1927 to 1932,"the Gandhi Irwin Pact, March 1931",6,worked,1,s1-15,Gandhi.Irwin|Irwin
+O. 1927 to 1932,"the Communal Award, 16 August 1932",13,worked,1,s1-16,Communal Award
+O. 1927 to 1932,"the Poona Pact, 24 September 1932",25,worked,1,s1-16,Poona Pact
+O. 1927 to 1932,the White Paper of March 1933,9,worked,1,s1-17,White Paper
+O. 1927 to 1932,"the Joint Select Committee, Linlithgow, 1933 to 1934",2,thin,1,s1-17,Linlithgow
+P. 1935,eleven provinces and the federal scheme,7,worked,1,s1-17,eleven province|11 province
+P. 1935,the three lists and their counts,1,thin,1,s1-17,Federal List|Provincial List
+P. 1935,the safeguards and the Governor-General's discretion,10,worked,1,s1-17,safeguard
+P. 1935,"the Federal Court, 1937",24,worked,1,s1-17,Federal Court
+P. 1935,"the Reserve Bank of India Act, 1934, as part of the scheme",5,worked,3,s1-17,Reserve Bank
+P. 1935,the federation never formed because the princes did not accede,3,worked,1,s1-17,princes did not|princes never|accession of the princes|princes refused
+P. 1935,provincial autonomy and the 1937 elections,53,worked,1,s1-17,1937
+P. 1935,the Congress ministries resigning in 1939,13,worked,1,s1-17,1939
+Q. 1940 to 1950,"the Lahore resolution of the League, March 1940",3,worked,1,s1-18,Lahore Resolution|1940
+Q. 1940 to 1950,"the August Offer, 1940",0,absent,2,s1-18,August Offer
+Q. 1940 to 1950,"the Cripps Mission, 1942",18,worked,1,s1-18,Cripps
+Q. 1940 to 1950,"Quit India, 8 August 1942",5,worked,1,s1-18,Quit India
+Q. 1940 to 1950,"the Wavell plan and the Simla conference, 1945",6,worked,1,s1-18,Wavell|Simla Conference
+Q. 1940 to 1950,"the INA trials at the Red Fort, 1945",8,worked,1,s1-18,INA trial|Red Fort
+Q. 1940 to 1950,"the Royal Indian Navy mutiny, February 1946",199,worked,1,s1-18,Royal Indian Navy|RIN
+Q. 1940 to 1950,"the Cabinet Mission plan, three tiers, 1946",21,worked,1,s1-18,Cabinet Mission
+Q. 1940 to 1950,"Direct Action Day, 16 August 1946",4,worked,2,s1-18,Direct Action
+Q. 1940 to 1950,"the interim government, September 1946",0,absent,1,s1-18,interim government
+Q. 1940 to 1950,Attlee's statement of 20 February 1947,4,worked,1,s1-18,Attlee
+Q. 1940 to 1950,the Mountbatten plan of 3 June 1947,20,worked,1,s1-18,3 June|Mountbatten
+Q. 1940 to 1950,the Radcliffe award and the Boundary Commission,5,worked,1,s1-18,Radcliffe|Boundary Commission
+Q. 1940 to 1950,"the integration of the princely states, 1947 to 1949",9,worked,1,s1-18,integration|Instrument of Accession
+Q. 1940 to 1950,the Assembly first met 9 December 1946,7,worked,2,s1-18,9 December 1946
+Q. 1940 to 1950,"the Objectives Resolution, 13 December 1946",6,worked,2,s1-19,Objectives Resolution
+Q. 1940 to 1950,"the Constitution adopted 26 November 1949, in force 26 January 1950",19,worked,1,s1-19,26 November 1949|26 January 1950
+R. The graft,Article 105 against the 1919 privileges,0,absent,1,s1-19,Article 105
+R. The graft,"Article 194, the state legislature's privileges",0,absent,1,s1-19,Article 194
+R. The graft,"Article 361, the President and Governors shielded",0,absent,1,s1-19,Article 361
+R. The graft,"Article 143, the advisory jurisdiction, from the 1935 Federal Court",3,worked,1,s1-19,Article 143
+R. The graft,Article 246 and the three lists of 1950,2,thin,1,s1-19,Article 246
+R. The graft,"Article 266, the Consolidated Fund, from the 1935 sections",1,thin,1,s1-19,Articles? 266
+R. The graft,"Article 280, the Finance Commission, from the 1935 assignments",0,absent,1,s1-19,Article 280
+R. The graft,"Article 148, the Comptroller and Auditor General, from the 1919 and 1935 Auditor General",4,worked,1,s1-19,Article 148
+R. The graft,"Articles 352, 356, 360 from sections 93, 102 and 126 of 1935",10,worked,1,s1-19,Article 356
+R. The graft,"Article 372 and Article 395, the continuance and the repeal",24,worked,1,s1-20,Article 372|Article 395
+R. The graft,"Article 326, adult suffrage, against the 1935 franchise",2,thin,1,s1-19,Article 326
+R. The graft,the 80th Amendment of 2000 and the Fifteenth Finance Commission,0,absent,1,s1-19,80th Amendment|Fifteenth Finance
+S. Movements,"the Khilafat movement, 1919 to 1924",0,absent,1,s1-14,Khilafat
+S. Movements,"Non-Cooperation, 1920 to 1922",9,worked,1,s1-14,Non.Cooperation
+S. Movements,"Chauri Chaura, 5 February 1922",0,absent,1,s1-14,Chauri Chaura
+S. Movements,the Swadeshi movement of 1905,4,worked,1,s1-12B,Swadeshi
+S. Movements,"the Home Rule movement, 1916",1,thin,1,s1-12B,Home Rule
+S. Movements,"Champaran, 1917",0,absent,1,s1-12B,Champaran
+S. Movements,"Kheda, 1918",0,absent,1,s1-12B,Kheda|Kaira
+S. Movements,"Bardoli, 1928",0,absent,1,s1-12B,Bardoli
+S. Movements,"the Moplah rebellion, 1921",0,absent,1,s1-12B,Moplah|Mappila
+S. Movements,"Eka or Eki, 1921",0,absent,1,s1-12B,\bEka\b|\bEki\b
+S. Movements,"the indigo revolt, Bengal, 1859",17,worked,2,s1-12B,indigo
+S. Movements,"Pabna, 1873",4,worked,2,s1-12B,Pabna
+S. Movements,"the Deccan riots, 1875",3,worked,2,s1-12B,Deccan riot
+S. Movements,"the Santhal hul, 1855",10,worked,1,s1-12B,Santhal
+S. Movements,"the Munda Ulgulan, 1899",10,worked,1,s1-12B,Ulgulan|Munda
+S. Movements,"the Rampa rebellion, 1922 to 1924",1,thin,2,s1-12B,Rampa|Alluri
+S. Movements,the Bhil risings of the 1880s,1,thin,2,s1-12B,Bhil
+S. Movements,"the Sannyasi and Fakir resistance, 1760s",0,absent,3,s1-1,Sannyasi|Fakir
+S. Movements,"the Ghadar party, 1913",0,absent,2,s1-12B,Ghadar
+S. Movements,"the AITUC, 1920",0,absent,2,s1-12B,AITUC|Trade Union
+S. Movements,"the Communist Party of India, 1925",0,absent,2,s1-12B,Communist
+S. Movements,the Hindustan Socialist Republican Association and Bhagat Singh,4,worked,2,s1-12B,Bhagat Singh|HSRA
+S. Movements,"Kakori, 1925",0,absent,3,s1-12B,Kakori
+S. Movements,"the Indian Association, 1876",0,absent,2,s1-12B,Indian Association
+S. Movements,"the Servants of India Society, 1905",0,absent,2,s1-12B,Servants of India
+S. Movements,"the Justice Party, 1917",0,absent,3,s1-12B,Justice Party
+S. Movements,the Self Respect Movement,2,thin,3,s1-12B,Self Respect|Periyar
+S. Movements,the Hindu Mahasabha,0,absent,3,s1-12B,Hindu Mahasabha
+S. Movements,"the Congress Socialist Party, 1934",0,absent,2,s1-12B,Congress Socialist
+S. Movements,"the Forward Bloc, 1939",0,absent,2,s1-12B,Forward Bloc
+S. Women,Rani Lakshmibai of Jhansi,3,worked,1,s1-10,Lakshmibai|Lakshmi Bai
+S. Women,Begum Hazrat Mahal,0,absent,1,s1-10,Hazrat Mahal
+S. Women,Sarojini Naidu,0,absent,1,s1-15,Naidu
+S. Women,"Annie Besant, Home Rule and the Congress presidency 1917",0,absent,1,s1-12B,Besant
+S. Women,Kasturba Gandhi,0,absent,2,s1-12B,Kasturba
+S. Women,Kamaladevi Chattopadhyay,0,absent,2,s1-15,Kamaladevi
+S. Women,Amrit Kaur,0,absent,2,s1-19,Amrit Kaur
+S. Women,Hansa Mehta,0,absent,2,s1-19,Hansa Mehta
+S. Women,Sucheta Kripalani,0,absent,2,s1-18,Sucheta
+S. Women,Durgabai Deshmukh,0,absent,2,s1-18,Durgabai
+S. Women,Subhadra Kumari Chauhan,1,thin,2,s1-12B,Subhadra
+S. Women,Aruna Asaf Ali and the 1942 underground,0,absent,2,s1-18,Aruna
+S. Women,"Matangini Hazra, shot 1942",0,absent,3,s1-18,Matangini
+S. Women,Usha Mehta and the secret Congress radio,0,absent,3,s1-18,Usha Mehta
+S. Women,"Bhikaiji Cama and the flag raised at Stuttgart, 1907",0,absent,3,s1-12B,Cama
+T. Madhya Pradesh,"the Sagar and Narmada territories, 1818",0,absent,1,s1-23,Sagar and Narmada|Narmada territor
+T. Madhya Pradesh,"the Bhonsla house of Nagpur and Appa Sahib, 1817",2,thin,1,s1-23,Appa Sahib|Bhonsla|Bhonsle
+T. Madhya Pradesh,"Jawahar Singh Bundela of Chanderi, 1842",0,absent,1,s1-23,Bundela|Chanderi
+T. Madhya Pradesh,"Shankar Shah and Raghunath Shah, Jabalpur, 1857",5,worked,1,s1-23,Shankar Shah
+T. Madhya Pradesh,Bhima Nayak and Tantya Bhil in Nimar,1,thin,1,s1-23,Bhima Nayak|Tantya Bhil
+T. Madhya Pradesh,"the Central Provinces created in 1861, Nagpur the capital",22,worked,1,s1-23,Central Provinces
+T. Madhya Pradesh,"the Berar lease and Central Provinces and Berar, 1903",19,worked,1,s1-23,Berar
+T. Madhya Pradesh,"S.B. Tambe and the first dyarchy ministry, 1920",0,absent,1,s1-23,Tambe
+T. Madhya Pradesh,"the Nagpur session of the Congress, 1920",24,worked,1,s1-23,Nagpur
+T. Madhya Pradesh,"the Jabalpur flag satyagraha, 1923",27,worked,1,s1-23,[Ff]lag [Ss]atyagraha|Jabalpur
+T. Madhya Pradesh,Sunderlal and Nathuram Modi,0,absent,1,s1-23,Sunderlal|Nathuram Modi
+T. Madhya Pradesh,"the jungle satyagraha, 1930, Betul and Seoni",7,worked,1,s1-23,jungle satyagraha
+T. Madhya Pradesh,the firing at Turia and Ganjan Singh Korku,5,worked,1,s1-23,Turia|Ganjan
+T. Madhya Pradesh,"Charan Paduka, Chhatarpur, 14 January 1931",8,worked,1,s1-23,Charan Paduka
+T. Madhya Pradesh,N.B. Khare and the 1937 ministry,5,worked,1,s1-23,Khare
+T. Madhya Pradesh,Ravi Shankar Shukla,5,worked,2,s1-23,Shukla
+T. Madhya Pradesh,"the Tripuri session, 1939, Bose against Pattabhi Sitaramayya",2,thin,1,s1-23,Tripuri
+T. Madhya Pradesh,"the Quit India underground in Malwa and Nimar, 1942",22,worked,1,s1-23,1942
+T. Madhya Pradesh,"the accession of Bhopal, 1949",10,worked,1,s1-23,Bhopal
+T. Madhya Pradesh,"the states of Madhya Bharat, Vindhya Pradesh and Bhopal",8,worked,1,s1-23,Madhya Bharat|Vindhya Pradesh
+T. Madhya Pradesh,"the States Reorganisation Commission, 1955",4,worked,1,s1-23,States Reorganisation|Reorganisation Commission
+T. Madhya Pradesh,"the state of 1 November 1956, Bhopal the capital, Jabalpur the High Court",4,worked,1,s1-23,1 November 1956

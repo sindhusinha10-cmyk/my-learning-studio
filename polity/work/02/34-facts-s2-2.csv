@@ -1,0 +1,14 @@
+id,fact,baseline_text,new_home,kind
+CH02-021,Total strength designed at 389 seats,389 seats,s2-2 opening paragraph and the trap paragraph,retained
+CH02-022,296 seats allotted to British India,296 allotted to British India,s2-2 opening paragraph,retained
+CH02-023,292 seats from the eleven Governors Provinces,292 for the eleven Governors Provinces,s2-2 opening paragraph,retained
+CH02-024,"Four Chief Commissioners Provinces named: Delhi, Ajmer Merwara, Coorg, British Baluchistan",the same four named,s2-2 opening paragraph and the trap paragraph,retained
+CH02-025,"93 seats for princely states, nominated not elected",93 to the princely states,s2-2 opening and the states paragraph,retained
+CH02-026,Ratio of roughly one seat per million,one seat for every million,s2-2 opening paragraph,retained
+CH02-027,Seats divided by community with separate electorates,chosen by community,s2-2 community paragraph,retained
+CH02-028,"Communal split of the 292: General 210, Muslim 78, Sikh 4",not stated,s2-2 community paragraph and the community figure shows panel,"raised from Absent, carried with a double dagger"
+CH02-029,Proportional representation by single transferable vote,the method named,s2-2 electorate paragraph with a bracket gloss,retained
+CH02-030,Members chosen indirectly by provincial assemblies,chosen by provincial assemblies,s2-2 method paragraph,retained
+CH02-031,Provincial franchise restricted under the 1935 Act,one adult in six,s2-2 electorate paragraph,retained
+CH02-032,"Electorate about 30 million in 1937, about 41 million by 1946",one adult in six,s2-2 electorate paragraph with both counts,retained
+F10,Community-wise strength of the 296 members,absent,s2-2 community figure from the Assembly results table,added

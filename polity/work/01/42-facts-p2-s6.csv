@@ -1,0 +1,49 @@
+id,fact,type,old_location,carrier,status
+F01,"The charter was renewed for twenty years, the central fact of 1793",provision,header fact,table,placed
+F02,From 1773 the renewals ran in twenty year terms,number,input prose,arrow,placed
+F03,1793 was the first renewal to fall after Parliament had a Board of Control,cause,input prose,arrow,placed
+F04,The price of a commercial monopoly could be paid in constitutional coin,consequence,input prose,arrow,placed
+F05,"1786, Cornwallis accepted the office on two conditions",date,input prose,table,placed
+F06,He asked for power to override his council in special cases,provision,input prose,table,placed
+F07,He asked also to be made Commander-in-Chief,provision,input prose,table,placed
+F08,Both powers were temporary in form,provision,input prose,table,placed
+F09,1793 extends them to every future Governor-General,provision,input prose,table,placed
+F10,The monopoly is renewed for a further twenty years,provision,pillar row 1,table,placed
+F11,Territory acquired by subjects of the Crown is acquired for the Crown,provision,pillar row 1,table,placed
+F12,The six commissioners become a President and two junior members,number,pillar row 2,card,placed
+F13,They need not be Privy Councillors,provision,pillar row 2,table,placed
+F14,The Board and its staff are paid out of the Indian revenues,provision,pillar row 2,table,placed
+F15,That charge runs until 1919,date,pillar row 2,card,placed
+F16,The Commander-in-Chief may attend the Council but not sit as of right,provision,pillar row 3,table,placed
+F17,"The Governor-General, the Governors and the Commander need Crown approval",provision,pillar row 3,table,placed
+F18,His regulations may be disallowed by the Court of Directors,provision,pillar row 4,table,placed
+F19,They must not be repugnant to the laws of England,provision,pillar row 4,table,placed
+F20,Provincial councils continue to legislate under central supervision,provision,pillar row 5,table,placed
+F21,The dividend may be raised to ten per cent,number,pillar row 6,card,placed
+F22,"The Company must pay 500,000 pounds a year out of the Indian surplus",number,pillar row 6,table,placed
+F23,Revenue administration is separated from judicial functions,provision,pillar row 6,table,placed
+F24,"The Maal Adalat, the revenue court, disappears",consequence,pillar row 6,table,placed
+F25,The Company may license individuals and its own servants to trade,provision,pillar row 6,table,placed
+F26,The old dividend was five per cent,number,card,card,placed
+F27,The dividend is paid out of revenue raised in Bengal,provision,card,card,placed
+F28,By 1813 the Company could not pay its dividend at all,consequence,card,card,placed
+F29,The Board's President and two members are paid by India,provision,card,card,placed
+F30,Indian nationalists later called it the Home Charges,name,card,card,placed
+F31,The supervision of India was charged to India,consequence,card,card,placed
+F32,"The privilege, or country trade, opens in 1793",provision,card,card,placed
+F33,Malwa opium travels through Bombay under licence,provision,card,card,placed
+F34,The Company's own Bengal opium is sold at Patna,provision,card,card,placed
+F35,That trade destroys the finances of China in 1839,consequence,card,card,placed
+F36,Article 47 of the Constitution debates the same question,provision,card,card,placed
+F37,The revenue court was the one court that could ask a collector to justify a demand,cause,input prose,text,placed
+F38,"Its abolition left the demand an administrative act, reviewed only by superiors",consequence,input prose,text,placed
+F39,"The hierarchy runs Amin, Tehsildar, Nayab Tehsildar, SDO, Collector, Divisional Commissioner",name,input prose,text,placed
+F40,"Five changes in row six are one act of accounting, not a list",provision,input prose,text,placed
+F41,The Act creates no institution that belongs to Indians,consequence,input prose,text,placed
+F42,An official who left India without permission was deemed to have resigned,provision,input prose,text,placed
+F43,The voyage home took six to nine months,number,input prose,text,placed
+F44,The Act was replaced by the Charter Act of 1813,date,header note,arrow,placed
+F45,The Court of Proprietors loses its power to override the Directors,consequence,pillar row 2,table,placed
+F46,Twenty more years of trade for a permanent veto,provision,input prose,card,placed
+F49,"Pitt's India Act received royal assent on 13 August 1784, and its Board is the one 1793 made permanent",date,lost in the conversion,rail,restored
+F50,The Amending Act of 1781 taught the Supreme Court to keep out of the Council's way,provision,lost in the conversion,rail,restored

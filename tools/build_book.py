@@ -26,6 +26,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import inline_svg      # noqa: E402
+import nodash          # noqa: E402  (punctuation guard)
 import reader          # noqa: E402
 import reader          # noqa: E402
 import figures_all     # noqa: E402
@@ -36,11 +37,15 @@ SRC = os.path.join(ROOT, 'src')
 
 # slug, number, title, state, blurb
 BOOK = [
-    ('01a-historical-background', '1A', 'Company Rule, 1773-1858',
+    ('01a-trading-company', '1.1', 'Part 1: A Licence Becomes a Power, 1600-1757',
      'written',
-     'Eight instruments, from a bankrupt trading company to the end of its charter: '
-     'the map, the pillar grid, the votes, and the arithmetic of every concession.'),
-    ('01b-crown-rule', '1B', 'Crown Rule and the Republic, 1858-1950',
+     'The charter, the factories, the farman read two ways, the Carnatic, and Plassey: '
+     'how a licence became a power.'),
+    ('01b-company-rule', '1.2', 'Part 2: A Power Becomes a Government, 1757-1857',
+     'written',
+     'The diwani and the drain, the famine of 1770, and eight instruments from a bankrupt '
+     'company to the end of its charter: the map, the votes, and the arithmetic.'),
+    ('01c-crown-and-transfer', '1.3', 'Part 3: A Government Becomes a Constitution, 1857-1947',
      'written',
      'Nine instruments, one assembly, and the machinery a republic decided to keep: '
      'dyarchy, the federation that never formed, the transfer of power, and the graft.'),
@@ -103,9 +108,33 @@ BOOK = [
      'The six charges against the Assembly, and what survives them.'),
 ]
 
+
+
+# The BY HAND rules live in the notes stylesheet and are imported here, so the
+# panel, the dashed card and the marks column are defined once and cannot drift
+# into two designs. assets/notes.css is the source; this is a reader for it.
+def _shared_css(name):
+    """Read one marked block out of assets/notes.css, so the sheet has one home."""
+    path = os.path.join(HERE, "..", "polity", "assets", "notes.css")
+    sheet = open(path, encoding="utf-8").read()
+    m = re.search(r"/\* " + name + r":start \*/(.*?)/\* " + name + r":end \*/", sheet, re.S)
+    return m.group(1).strip() if m else ""
+
+
+def _byhand_css():
+    return _shared_css("byhand")
+
+
+def _rail_css():
+    return _shared_css("rail")
+
+
 CSS = r"""
 :root{
   --ink:#14161b; --soft:#3f4551; --mute:#6d7480; --rule:#e0dbd0;
+  --ink-soft:#3f4551; --ink-mute:#6d7480; --rule-strong:#c9c2b2;
+  --font-sans:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --font-mono:ui-monospace,Consolas,Menlo,monospace;
   --paper:#fffdf9; --panel:#fbf8f1; --saffron:#b3491a; --indigo:#33397f;
   --green:#14604a; --crimson:#9c1c2b; --gold:#7d6218;
   --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
@@ -187,143 +216,11 @@ figcaption .what{display:block;margin-top:.35rem;color:var(--mute);font-size:.96
 .box.card b{font-family:var(--sans);font-size:.72rem;letter-spacing:.04em;
   text-transform:uppercase;color:var(--mute)}
 
-.box p:last-child{margin-bottom:0}
-.box ul{margin-bottom:0}
-
-/* ---------- demands, cues, micro-stories ---------- */
-ol.demands{margin:1rem 0 1.2rem;padding-left:1.5rem}
-ol.demands li{margin:.35rem 0}
-.cue{display:block;font-family:var(--sans);font-size:.76rem;color:var(--mute);
-  border-left:2px dotted var(--rule-strong);padding:.25rem 0 .25rem .7rem;margin:.9rem 0}
-.cue::before{content:"▸ ";color:var(--saffron)}
-.box.story{border-top-color:var(--gold)}
-.box.story .tag{color:var(--gold)}
-
-/* ---------- tables ---------- */
-table{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:.8rem;
-  margin:1.8rem 0;break-inside:avoid}
-caption{caption-side:top;text-align:left;font-family:var(--sans);font-size:.72rem;
-  letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding-bottom:.5rem}
-th,td{text-align:left;vertical-align:top;padding:.5rem .6rem;border-bottom:1px solid var(--rule)}
-th{font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);
-   border-bottom:1.5px solid var(--soft)}
-tbody tr:nth-child(even){background:rgba(0,0,0,.017)}
-
-/* ---------- the input-processing-output frame ---------- */
-.stage{display:block;font-family:var(--sans);font-size:.64rem;letter-spacing:.22em;
-  text-transform:uppercase;color:var(--mute);border-top:1px solid var(--rule);
-  padding-top:.55rem;margin:2.2rem 0 .9rem}
-.calc{font-family:var(--sans);font-size:.86em;color:var(--soft);
-  background:rgba(51,57,127,.07);padding:.05em .3em;border-radius:2px;
-  white-space:normal}
-table.pillar{font-size:.78rem}
-table.pillar th:nth-child(2){width:24%}
-table.pillar th:nth-child(3){width:14%}
-table.pillar td.ok,table.pillar td.ch{font-size:.68rem;letter-spacing:.06em;
-  text-transform:uppercase;font-weight:600;white-space:nowrap}
-table.pillar td.ok{color:var(--green)}
-table.pillar td.ch{color:var(--crimson)}
-/* comparison grid: six pillars x many Acts, horizontally scrollable */
-.gridwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;
-  border:1px solid var(--rule-strong,#d9d0bd);border-radius:10px}
-.gridwrap table.pillar{margin:0;min-width:920px;font-size:.73rem;border:0}
-.gridwrap table.pillar th{font-size:.62rem;padding:.45rem .5rem}
-.gridwrap table.pillar td{padding:.5rem .5rem;line-height:1.45}
-.gridwrap{position:relative;cursor:grab;scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
-.gridwrap.dragging{cursor:grabbing;user-select:none}
-.gridwrap::-webkit-scrollbar{height:10px}
-.gridwrap::-webkit-scrollbar-thumb{background:var(--rule);border-radius:10px}
-.gridwrap table.pillar th:first-child,.gridwrap table.pillar td:first-child{
-  position:sticky;left:0;z-index:2;background:var(--panel);box-shadow:1px 0 0 var(--rule)}
-.panhint{font-family:var(--sans);font-size:.7rem;line-height:1.5;color:var(--mute);
-  margin:-.6rem 0 1.8rem}
-.panhint::before{content:"\2194 ";font-weight:700}
-/* ---------- the exam hall ---------- */
-ol.drill{counter-reset:q;list-style:none;padding:0;margin:1.2rem 0}
-ol.drill>li{position:relative;padding:.75rem 0 .75rem 2.4rem;border-bottom:1px solid var(--rule);
-  font-size:.92rem;line-height:1.6}
-ol.drill>li::before{counter-increment:q;content:counter(q);position:absolute;left:0;top:.8rem;
-  font-family:var(--sans);font-size:.66rem;font-weight:700;color:var(--saffron);
-  background:var(--panel);border:1px solid var(--rule);border-radius:99px;
-  width:1.6rem;height:1.6rem;display:flex;align-items:center;justify-content:center}
-p.statusline{font-family:var(--sans);font-size:.78rem;line-height:1.55;color:var(--soft);background:var(--panel);border-left:3px solid var(--green);padding:.55rem .8rem;margin:-.2rem 0 1.6rem}
-ol.drill .mk{display:block;font-family:var(--sans);font-size:.72rem;color:var(--mute);
-  margin-top:.3rem}
-
-.gridwrap table.pillar td:first-child{min-width:120px}
-
-
-/* ---------- answer canvas ---------- */
-.answer{margin:2rem 0;border:1px solid var(--rule);background:#fff}
-.answer .q{font-family:var(--sans);font-size:.84rem;padding:.9rem 1.1rem;
-  border-bottom:1px solid var(--rule);background:var(--panel);color:var(--soft)}
-.answer .q b{color:var(--ink)}
-.answer .body{padding:1.1rem 1.2rem;font-size:.97rem}
-.answer .body p{line-height:1.7}
-.marks{font-family:var(--sans);font-size:.72rem;letter-spacing:.1em;
-  text-transform:uppercase;color:var(--saffron)}
-
-/* ---------- contents page ---------- */
-.title-page{text-align:center;padding:5rem 3rem 4rem;max-width:42rem;margin:0 auto;
-  background:var(--paper);box-shadow:0 1px 24px rgba(0,0,0,.08)}
-.title-page .kicker{font-family:var(--sans);font-size:.7rem;letter-spacing:.3em;
-  text-transform:uppercase;color:var(--saffron)}
-.title-page h1{font-size:2.7rem;margin:1.2rem 0 .4rem;font-weight:600;line-height:1.15}
-.title-page .sub{font-style:italic;color:var(--soft);font-size:1.1rem;margin-bottom:2.4rem}
-.bookpage{display:grid;grid-template-columns:216px minmax(0,1fr);gap:30px;align-items:start}
-.booktoc{position:sticky;top:18px;align-self:start;max-height:82vh;overflow:auto;
-  font-size:.78rem;line-height:1.5;border-right:1px solid var(--rule);padding-right:14px}
-.booktoc h2{font-family:var(--sans);font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;
-  color:var(--mute);margin:0 0 .6rem}
-.booktoc .grp{margin:.9rem 0 .3rem;font-family:var(--sans);font-size:.58rem;letter-spacing:.12em;
-  text-transform:uppercase;color:var(--mute);border-top:1px solid var(--rule);padding-top:.5rem}
-.booktoc a{display:block;color:var(--ink-soft);text-decoration:none;padding:.22rem 0}
-.booktoc a:hover{color:var(--ink);text-decoration:underline}
-.booktoc a b{font-family:var(--sans);font-size:.62rem;color:var(--mute);margin-right:.4rem}
-.bookbody{min-width:0}
-@media (max-width:920px){.bookpage{grid-template-columns:1fr}.booktoc{position:static;max-height:none;
-  border-right:0;padding-right:0;border-bottom:1px solid var(--rule);padding-bottom:12px}}
-.toc{text-align:left;margin-top:2.4rem;border-top:1px solid var(--rule);padding-top:1.6rem}
-.toc h2{font-family:var(--sans);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;
-  color:var(--mute);margin:0 0 1rem}
-.toc ol{list-style:none;padding:0;margin:0}
-.toc li{display:flex;gap:.8rem;align-items:baseline;padding:.55rem 0;
-  border-bottom:1px dotted var(--rule);font-size:.95rem}
-.toc li .num{font-family:var(--sans);font-size:.72rem;color:var(--mute);min-width:1.4rem}
-.toc li .t{flex:1}
-.toc li .state{font-family:var(--sans);font-size:.64rem;letter-spacing:.12em;
-  text-transform:uppercase;color:var(--mute)}
-.toc li.ready .state{color:var(--green)}
-.toc li.pending .t{color:var(--mute)}
-.foot{font-family:var(--sans);font-size:.76rem;color:var(--mute);margin-top:3rem;
-  border-top:1px solid var(--rule);padding-top:1rem}
-
-/* ---------- screen-only furniture ---------- */
-.booknav{position:fixed;left:0;right:0;bottom:0;background:rgba(20,22,27,.94);
-  font-family:var(--sans);font-size:.76rem;padding:.55rem 1rem;display:flex;
-  gap:1.2rem;justify-content:center;color:#cfc9bd;z-index:9}
-.booknav a{color:#f0ece2;border:0}
-.booknav .sep{color:#6d7480}
-@media (max-width:720px){
-  html{font-size:17px}
-  .page{padding:2.4rem 1.2rem 5rem}
-  .chapopen h1{font-size:1.9rem}
-  .booknav{gap:.7rem;font-size:.68rem}
-}
-/* ---------- print: the actual book ---------- */
-@page{size:A4;margin:20mm 18mm 18mm}
-@media print{
-  html{font-size:11.2pt}
-  body{background:#fff}
-  .page{box-shadow:none;max-width:none;padding:0;margin:0;background:#fff}
-  .booknav{display:none}
-  a{color:var(--ink);border:0}
-  h2{break-after:avoid;page-break-after:avoid}
-  figure.fig,table,.box,.answer{break-inside:avoid;page-break-inside:avoid}
-  .chapopen{break-after:page;page-break-after:avoid}
-  .runhead{position:running(head);border:0}
-}
 """
+
+CSS = CSS + "\n/* imported: the BY HAND block from assets/notes.css */\n" + _byhand_css()
+CSS = CSS + "\n/* imported: the rail block from assets/notes.css */\n" + _rail_css()
+
 
 
 def nav(prev=None, nxt=None):
@@ -342,16 +239,16 @@ def resolve(body):
     figs = {'n': 0}
 
     def marker(m):
-        kind, name = m.group(1), m.group(2)
+        kind, name, flag = m.group(1), m.group(2), (m.group(3) or '')
         if kind == 'SCENE' and not figures_all.scene_html(name, '', prefix='../assets/'):
             return ''
         figs['n'] += 1
         label = f'Fig {figs["n"]}'
         if kind == 'SCENE':
             return figures_all.scene_html(name, label, prefix='../assets/')
-        return figures_all.figure_html(name, label)
+        return figures_all.figure_html(name, label, bare=(flag == 'bare'))
 
-    return re.sub(r'<!--(FIG|SCENE):([\w-]+)(?:#[\w.]+)?-->', marker, body)
+    return re.sub(r'<!--(FIG|SCENE):([\w-]+)(?:#([\w.]+))?-->', marker, body)
 
 
 def chapter_toc(body):
@@ -456,14 +353,19 @@ def build(check=False):
                 problems.append(f'{slug}: figure {k}: {bad}')
         collected.append((slug, BOOK[idx[0]][1] if idx else '',
                           BOOK[idx[0]][2] if idx else slug, body))
-        if not check:
+        hits = nodash.enforce(html_out, slug + '.html', soft=True)
+        if hits:
+            # refused, not repaired: the source sentence has to be rewritten
+            problems.extend(hits)
+        if not check and not hits:
             open(os.path.join(ROOT, slug + '.html'), 'w', encoding='utf-8').write(html_out)
-        else:
+        elif check:
             written.append((slug, len(html_out)))
     if not check:
         open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8').write(index_page())
-        open(os.path.join(ROOT, 'read.html'), 'w', encoding='utf-8').write(
-            reader.reader_page(collected, CSS))
+        read_page = reader.reader_page(collected, CSS)
+        nodash.enforce(read_page, 'book/read.html')
+        open(os.path.join(ROOT, 'read.html'), 'w', encoding='utf-8').write(read_page)
     for slug, s in written:
         print(f'{slug}: {s}')
     if problems:

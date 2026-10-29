@@ -1,0 +1,14 @@
+#!/bin/sh
+# Refuse a commit that would put an em dash or an en dash on a served polity page.
+#
+#   installed by:  sh tools/hooks/install.sh
+#   run by hand:   python3 tools/nodash.py
+#
+# The renderers already refuse to write such a page (tools/nodash.py is called
+# from build_polity.py and build_book.py), so this hook catches the other route:
+# a hand edit to a built file, committed without a rebuild.
+python3 tools/nodash.py || {
+    echo
+    echo "pre-commit: fix the sentence, do not swap the character."
+    exit 1
+}
