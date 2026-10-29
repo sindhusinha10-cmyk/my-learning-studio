@@ -2217,20 +2217,28 @@ def ch06_modes():
 def ch06_dates():
     svg, _ = F.timeline([
         ('26 Jan 1950', 'Part II comes into force and fixes citizenship at commencement only', 'indigo'),
-        ('1955', 'The Citizenship Act supplies the permanent law that Article 11 had promised', 'amber'),
-        ('1987 and 2003', 'Birth-based citizenship is narrowed twice, towards parentage', 'green'),
+        ('1955', 'The Citizenship Act, which is the law itself and not an amendment', 'amber'),
+        ('1986', 'The birth rule tightens to one citizen parent, in force on 1 July 1987', 'green'),
+        ('2003', 'The birth rule tightens again, to parentage, in force on 3 December 2004',
+         'indigo'),
+        ('2005', 'The OCI card is created', 'gold'),
         ('2015', 'The PIO scheme is merged into the OCI card', 'gold'),
-        ('2019 and 2024', 'The CAA is passed, and its rules are notified five years later', 'crimson'),
-    ], 'Five moments that changed Indian citizenship after the text was written',
-        'A vertical spine runs from 1950 to 2024, giving each amendment or statute and the single '
-        'change it made to the law of citizenship.',
+        ('2019', 'The CAA is passed, and its rules are notified in 2024', 'crimson'),
+    ], 'The Act, and the five amendments that changed it',
+        'A vertical spine runs from 1950 to 2024. The first beat is Part II in 1950, the second is '
+        'the Act of 1955, which is the law and not an amendment, and then the five amendments, each '
+        'with the year of its Act: 1986, in force on 1 July 1987, which tightened the birth rule to '
+        'one citizen parent; 2003, in force on 3 December 2004, which took the birth rule to '
+        'parentage; 2005, which created the OCI card; 2015, which merged the PIO scheme into it; and '
+        '2019, the CAA, whose rules were notified in 2024.',
         note='The pattern is the point. The Constitution has not been amended on citizenship since '
              '1950. Every change in this figure was made by statute under Article 11, which is why a '
              'question that asks what the Constitution says about citizenship has a short answer and '
              'a long footnote.')
     return ('The statute did all the work', svg,
-            'Part II frozen, the Act amended five times. The dates to carry are 1955, 1987, 2003, '
-            '2015 and 2019.')
+            'Part II frozen, and the Act amended five times: 1986, in force 1 July 1987; 2003, in '
+            'force 3 December 2004; 2005, the OCI card; 2015, the PIO merger; 2019, the CAA. 1955 is '
+            'the Act and not an amendment.')
 
 
 def ch06_loss():

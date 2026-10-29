@@ -142,8 +142,8 @@ CONFIDENCE: high
 HOME: ch05 s5-3
 
 ### [F-013] FACT · naturalisation needs eleven years, and the 2019 Act cuts it to five for six communities
-CLAIM: Naturalisation under the Third Schedule requires 11 years of aggregate residence in India in the 14 years before the application and 1 year of continuous residence immediately before it, and the Citizenship (Amendment) Act 2019 added a proviso reducing the aggregate requirement to 5 years for a person belonging to 1 of 6 named communities from 3 named countries.
-SOURCE: Citizenship Act 1955, section 6 and the Third Schedule; Citizenship (Amendment) Act 2019, section 2.
+CLAIM: Naturalisation under the Third Schedule requires 11 years of aggregate residence in India in the 14 years before the application and 1 year of continuous residence immediately before it, and the Citizenship (Amendment) Act 2019 amends the Third Schedule so that for a person belonging to 1 of 6 named communities from 3 named countries the aggregate is read as 5 years in place of 11; the Act makes 4 changes in all, the proviso to section 2(1)(b), the new section 6B for a certificate of registration or of naturalisation, the Third Schedule, and section 18(2)(eei) for the rules.
+SOURCE: Citizenship Act 1955, section 6, section 6B and the Third Schedule; Citizenship (Amendment) Act 2019 (No. 47 of 2019).
 DATE: 2019-12-12
 CONFIDENCE: high
 HOME: ch05 s5-3
@@ -157,7 +157,7 @@ HOME: ch05 s5-6
 
 ### [F-015] FACT · the 2019 Act names six communities and three countries and one cut off date
 CLAIM: The Citizenship (Amendment) Act 2019 covers 6 communities, Hindus, Sikhs, Buddhists, Jains, Parsis and Christians, from 3 countries, Afghanistan, Bangladesh and Pakistan, who entered India on or before 31 December 2014, and it does not apply to the tribal areas of Assam, Meghalaya, Mizoram and Tripura under the Sixth Schedule or to the States governed by the Inner Line Permit under the Bengal Eastern Frontier Regulation 1873.
-SOURCE: Citizenship (Amendment) Act 2019, sections 2 and 6B, and the Fourth Schedule inserted by it.
+SOURCE: Citizenship (Amendment) Act 2019, section 2 (the proviso to section 2(1)(b)), section 6B, and the amendment of the Third Schedule. No Fourth Schedule is inserted by this Act.
 DATE: 2019-12-12
 CONFIDENCE: high
 HOME: ch05 s5-6
