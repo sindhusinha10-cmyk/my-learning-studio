@@ -162,3 +162,13 @@ Two of these need care, because they will pass any grep: the pack's only **141**
 **Two, the four shared numbers.** These carry three chapters and none has a block: the franchise, **30 million in 1937 and 41 million in 1946**, with the fraction that follows (03A says a fifth to a quarter of adults, chapter 02 says one adult in six); **173 million electors in 1951 and 1952**, which collides with Article 173 in any token check; the **Objectives Resolution's duration**, which is eight sitting days over forty in block F-007, six weeks in 03A and six days in chapter 02; and **211 against 207** for the first sitting, which 3C.2 has attached to the wrong pair.
 
 **Three, the rule.** A numeral matched anywhere in the pack is not sourced. `station_counts.py` must report, per number, the block at the same station that carries it, and refuse a match from a block about another subject. The 141 against Article 141, the 173 against Article 173 and the 114 against 114 lawyers are the three test cases.
+
+---
+
+## R-19 · two blocks in `part-07` are wrong on the law, and one of them is a citation
+
+**One, F-031 on Article 32(3).** The block says Parliament "used it in the Code of Civil Procedure and later in the Acts constituting the tribunals, which is why a district court can issue some writs today and could not in 1950", and cites "Code of Civil Procedure 1908, section 9". **No law has been made under Article 32(3) in seventy five years**, no district court issues writs, and section 9 of the CPC confers general civil jurisdiction and has nothing to do with Part III. Ujjam Bai v. State of U.P. (1962) states in terms that no court or tribunal other than the Supreme Court and the High Courts has been invested with jurisdiction over breaches of fundamental rights. The block needs rewriting as a power Parliament has never used, with L. Chandra Kumar (1997) as the reason the unused power matters.
+
+**Two, the Shayara Bano block.** It says "3 of the judges resting on the ground that it was manifestly arbitrary and therefore contrary to Article 14". In `(2017) 9 SCC 1` only **Nariman J. (with Lalit J.)** decided on manifest arbitrariness; **Kurian Joseph J.** held the practice void because it has no sanction in the Quran and falls outside the Shariat Act; Khehar CJI and Nazeer J. dissented. Two judges, three opinions, one 3:2 majority. Correct the block before any page is edited.
+
+**Three, the rule this establishes.** A page that agrees with its pack is not thereby correct. The next pass this project needs is a **case-and-year verification over the blocks**, not another gate over the pages, and chapter 08 is the place to start because the rest of it is clean.
