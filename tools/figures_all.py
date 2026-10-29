@@ -7586,3 +7586,5 @@ from figures_ch19 import FIGS as _CH19  # noqa: E402
 FIGS.update(_CH19)
 from figures_ch12b import FIGS as _CH12B  # noqa: E402
 FIGS.update(_CH12B)
+from figures_ch20 import FIGS as _CH20  # noqa: E402
+FIGS.update(_CH20)
