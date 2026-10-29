@@ -467,7 +467,7 @@ def moplah():
     p.label(PK.MARGIN, ry + 78, 'The official return is the basis of the three figures above; '
             'unofficial estimates put the dead at about ten thousand.', 11.0)
     return p.svg(), ('Malabar, 1921: one hundred prisoners, seventy dead',
-                     'One hundred squares for the sealed wagon of 10 November 1921, sixty '
+                     'One hundred squares for the sealed wagon of 20 November 1921, sixty '
                      'four dead when it was opened and six more in hospital, with '
                      'Tirurangadi, the two leaders, the martial law and the official '
                      'returns.')
