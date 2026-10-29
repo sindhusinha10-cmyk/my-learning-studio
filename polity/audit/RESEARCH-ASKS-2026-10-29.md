@@ -54,3 +54,15 @@ The page called 163 seats "the largest any party had won in the state since 2003
 For every pending case, reference, bill or notification the book mentions, the block must carry a `STATUS` line with one of three values: decided on a date, pending as at a date, or not yet commenced. A block that says "pending" without a date is not a block the page can use, because the page cannot tell when it stopped being true.
 
 Two chapters out of three are now wrong for exactly this reason, and both were wrong about the same reference.
+
+---
+
+## R-06 · chapter 18's asks, added after its page was read
+
+1. **The Seventh Schedule as amended.** One block giving the present counts of the three lists, 100, 61 and 52, against 97, 66 and 47 in 1950, with the amendment that inserted or removed each entry that moved a count. The page prints 98 and 59 and the pack itself says "about 99 and 61", and neither is right. Source the Schedule as amended, not a summary, and state which entries were inserted as lettered entries (2A, 92A, 92B) and which was inserted and later removed (92C, by the 88th and the 101st).
+2. **The demand for 50 per cent.** One block with the number of states that asked the 16th Commission for 50 per cent of the divisible pool, with the date and the source. The page prints 18; the Commission's Chairman said 22 in public, and "one or two" asked for 45.
+3. **Three statute lists, so that eight years stop being unsourced.** One block for the five Article 252 statutes the page uses as examples: Prize Competition Act 1955, Wild Life (Protection) Act 1972, Water (Prevention and Control of Pollution) Act 1974, Urban Land (Ceiling and Regulation) Act 1976, Transplantation of Human Organs Act 1994. One block for the three Article 253 statutes: United Nations (Privileges and Immunities) Act 1947, Geneva Convention Act 1960, Anti-Hijacking Act 1982. One block for the political record's dates.
+4. **The tax entries.** The number of Union List and State List entries that carry a taxing power. The page prints 13 and 18, the Union figure reconciles with entries 82 to 92B, and at least one published table counts 20 on the State side. To verify both from the Schedule.
+5. **A correction to my own block.** `part-22.md` says the West Bengal case turned on entry 42 of the **Union** List. It turned on entry 42 of the **Concurrent** List, and the page has it right. The block is to be amended, not the page.
+6. **`[M-001]` is out of date and contradicts `[C-001]` in the same part.** The award gives Madhya Pradesh 7.347 per cent, not "to verify", and the block is to be rewritten with the state's share under the 15th and 16th Commissions and the three neighbours' shares beside it.
+7. **The December 2025 parliamentary reply** on the state's share of devolution exceeding its contribution to total taxes, with the question number and the text, and the date on which the compensation cess was wound down for most goods.
