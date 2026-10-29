@@ -346,6 +346,12 @@ def plate_pairs(path, verbose=True):
             sentences = re.split(r'(?<=[.;:])\s+', prose)
             for v, tok in _quantities(plate):
                 lab = next((l for l in labels if tok in l), '')
+                # a number that names a chapter, article, section, part or figure is a
+                # pointer and not a count, and the audit was right that a gate which
+                # reports one of those as a defect teaches a reader to ignore it
+                before = lab[:lab.find(tok)].lower()[-18:] if tok in lab else ''
+                if re.search(r'(chapter|article|section|part|figure|fig\.|schedule|annexure)\W*$', before):
+                    continue
                 pw = _in(lab, ROLE_WORDS)
                 if not pw:
                     continue

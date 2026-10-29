@@ -115,34 +115,46 @@ def unit_check(path, verbose=True):
 # One line per correction, and the noun that makes the number a fact. A bare 20
 # is a page number; "twenty vacancies" and "20 vacancies" are the defect, and the
 # noun is what tells them apart, so the gate greps the value with its noun and
-# never the value alone.
+# never the value alone. A fifth field, where it is given, is the year the fact
+# belongs to: without it "10 November" fires on the Simon Commission's 8 November
+# 1927 two hundred words away, and a gate that cries on a different century is a
+# gate a reader learns to scroll past.
 RETIRED = [
     ('17-high-courts.html', 33, r'(judges|judge|serving|in position)',
-     'the serving strength of the High Court of Madhya Pradesh'),
+     'the serving strength of the High Court of Madhya Pradesh', '2025'),
     ('17-high-courts.html', 20, r'(vacanc\w*|vacant|posts? (?:empty|vacant))',
-     'the vacancy count of the same court'),
+     'the vacancy count of the same court', '2025'),
     ('01b-company-rule.html', 18, r'(december)',
-     "the day Fox's India Bill was defeated in the Lords"),
+     "the day Fox's India Bill was defeated in the Lords", '1783'),
     ('01c-crown-and-transfer.html', 10, r'(november)',
-     'the day the wagon left Tirur'),
+     'the day the wagon left Tirur', '1921'),
 ]
 
 
 def reword_check(page=None, verbose=True):
     hits = []
-    pages = ([page] if page else sorted({p for p, _v, _n, _w in RETIRED}))
+    pages = ([page] if page else sorted({p for p, _v, _n, _w, _y in RETIRED}))
     for name in pages:
         path = os.path.join(SRC, name)
         if not os.path.exists(path):
             continue
         text = strip_tags(re.sub(r'<svg\b.*?</svg>', ' ', open(path).read(), flags=re.S))
-        for p, value, noun, what in RETIRED:
+        for p, value, noun, what, year in RETIRED:
             if p != name:
                 continue
             forms = {str(value), f'{value:,}', words(value)}
             for form in forms:
                 for m in re.finditer(r'\b%s\b[^.;]{0,30}?\b(?:%s)\b'
                                      % (re.escape(form), noun), text, re.I):
+                    window = text[max(0, m.start() - 120):m.end() + 120]
+                    # the year field is there to keep a fact out of another century,
+                    # not to demand a citation: a year in the window that is not this
+                    # one means a different event, and a window with no year at all is
+                    # still the event being tested
+                    if year and year not in window:
+                        years = re.findall(r'\b(?:1[0-9]{3}|20[0-9]{2})\b', window)
+                        if years:
+                            continue
                     ctx = text[max(0, m.start() - 60):m.end() + 40].replace('\n', ' ')
                     hits.append((name, value, m.group(0), what, ctx))
     if verbose:
