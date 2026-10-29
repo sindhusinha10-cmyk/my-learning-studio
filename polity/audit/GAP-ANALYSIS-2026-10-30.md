@@ -118,3 +118,15 @@ The publisher's instruction is to cut prose and carry facts in SVG. Twenty five 
 ## Gap 12 · What is genuinely finished, so that the list above is not read as despair
 
 The prose of twenty three chapters is written, sourced and clean: **zero open findings**, **370 headings agreeing with their metadata**, the sweep instrument at **774 sentences indexed**, the article check at **278 read with two defects found and corrected**, and every correction of the last three rounds verified. **The book's text is done. Its exam layer, its drawings and three of its chapters are not.**
+
+---
+
+## Correction, same day: Gap 8 was measured on the wrong tree
+
+**I counted figures in `polity/book/src`, which holds source pages with figure tokens. The served pages are `polity/book/*.html`, built by `tools/build_book.py`, and the figures are injected there from `tools/figures_all.py`.**
+
+**The real count, at `e624b49`, on the built tree: 391 figures across 29 served pages.** Two files carry none and they are legacy stubs (`01a-historical-background.html`, `01b-crown-rule.html`), not chapters. The per-page spread is 1 to 116, with chapter 01 part C at 116 and chapter 03 part C at 1.
+
+So **Gap 8 is withdrawn**: the book is not short of drawings, it is short of *specified* drawings only in the sense that about 20 of the 391 are the ones the chapter 02 programme wants rebuilt. **Everything else in this analysis stands**, and two of its counts were taken from the same wrong tree and are restated: figures are **391**, and "20 pages with zero figures" is **0 pages**, the two zeros being stubs.
+
+**The lesson, and it is the third time this month**: measure the artefact the reader sees. `src` is a source, `book` is the book. Every figure count in this file before this correction was a source count, and a source count is not a book count.
