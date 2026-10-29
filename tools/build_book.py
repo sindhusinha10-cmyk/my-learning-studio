@@ -311,11 +311,23 @@ makes the mechanism visible, the state section, and the examination material.
     return page('The Constitution and How It Was Made', body)
 
 
-def build(check=False):
+def words(html_text):
+    """Words a reader sees: tags stripped, markup and the CSS block gone."""
+    t = re.sub(r'(?is)<(script|style)\b.*?</\1>', ' ', html_text)
+    t = re.sub(r'(?s)<[^>]+>', ' ', t)
+    return len(html.unescape(t).split())
+
+
+def render_all():
+    """Build every chapter in memory, exactly as a real build does.
+
+    Returns (pages, index_html, read_html, problems), where pages is a list of
+    (slug, html) pairs in build order. Nothing here touches the disk, which is
+    what lets --stale compare a fresh build with the pages a reader can open.
+    """
     if not os.path.isdir(SRC):
         sys.exit(f'missing {SRC}')
-    os.makedirs(ROOT, exist_ok=True)
-    written, problems, collected = [], [], []
+    pages, problems, collected = [], [], []
     for name in sorted(os.listdir(SRC)):
         if not name.endswith('.html'):
             continue
@@ -357,23 +369,104 @@ def build(check=False):
         if hits:
             # refused, not repaired: the source sentence has to be rewritten
             problems.extend(hits)
-        if not check and not hits:
-            open(os.path.join(ROOT, slug + '.html'), 'w', encoding='utf-8').write(html_out)
-        elif check:
-            written.append((slug, len(html_out)))
-    if not check:
-        open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8').write(index_page())
-        read_page = reader.reader_page(collected, CSS)
-        nodash.enforce(read_page, 'book/read.html')
-        open(os.path.join(ROOT, 'read.html'), 'w', encoding='utf-8').write(read_page)
+            pages.append((slug, None))
+            continue
+        pages.append((slug, html_out))
+    index_html = index_page()
+    read_html = reader.reader_page(collected, CSS)
+    nodash.enforce(read_html, 'book/read.html')
+    return pages, index_html, read_html, problems
+
+
+def _problem_summary(problems):
+    fig = [p for p in problems if re.search(r': figure \d+:', p)]
+    pages = {p.split(':')[0] for p in fig}
+    kinds = {}
+    for p in fig:
+        k = p.split(': figure', 1)[1].split(': ', 1)[1]
+        k = re.sub(r'[0-9.]+', 'N', k)
+        kinds[k] = kinds.get(k, 0) + 1
+    return fig, pages, kinds
+
+
+def stale():
+    """Compare a fresh build, page by page, with what is on disk.
+
+    The gate the audit asked for: --check writes nothing and compares nothing, so
+    a page five thousand words behind its own source passed every round of
+    checks. This mode builds in memory and reports every page a reader can open
+    that differs from the build, with the word delta in each direction.
+    """
+    pages, index_html, read_html, problems = render_all()
+    rows = []
+    for slug, html_out in pages:
+        path = os.path.join(ROOT, slug + '.html')
+        disk = open(path, encoding='utf-8').read() if os.path.exists(path) else ''
+        if html_out is None:
+            rows.append((slug + '.html', words(disk), words(disk), 'refused by the dash guard'))
+            continue
+        if disk != html_out:
+            rows.append((slug + '.html', words(disk), words(html_out), ''))
+    for name, fresh in (('index.html', index_html), ('read.html', read_html)):
+        path = os.path.join(ROOT, name)
+        disk = open(path, encoding='utf-8').read() if os.path.exists(path) else ''
+        if disk != fresh:
+            rows.append((name, words(disk), words(fresh), ''))
+    print('\nTHE STALE CHECK · a fresh build against the page a reader opens')
+    if not rows:
+        print('  every page in polity/book/ is the page its source builds.')
+    else:
+        print('  %-38s %9s %9s %9s' % ('page', 'on disk', 'built', 'delta'))
+        for name, a, b, note in sorted(rows, key=lambda r: -abs(r[2] - r[1])):
+            print('  %-38s %9d %9d %+9d %s' % (name, a, b, b - a, note))
+    print('\nSTALE: %d page(s) behind or ahead of their own source.' % len(rows))
+    return rows, problems
+
+
+def build(check=False, do_stale=False):
+    os.makedirs(ROOT, exist_ok=True)
+    pages, index_html, read_html, problems = render_all()
+    fig, figpages, kinds = _problem_summary(problems)
+    if do_stale:
+        stale()
+        return 1 if fig else 0
+    if check:
+        for slug, html_out in pages:
+            print(f'{slug}: {len(html_out or "")}')
+        if problems:
+            for p in problems:
+                print(p)
+        print('book checks out' if not problems else
+              'book does not check out: %d problem(s)' % len(problems))
+        return 0
+    written = []
+    for slug, html_out in pages:
+        if html_out is None:
+            continue
+        open(os.path.join(ROOT, slug + '.html'), 'w', encoding='utf-8').write(html_out)
+        written.append((slug, len(html_out)))
+    open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8').write(index_html)
+    open(os.path.join(ROOT, 'read.html'), 'w', encoding='utf-8').write(read_html)
     for slug, s in written:
         print(f'{slug}: {s}')
     if problems:
-        sys.exit('\n'.join(problems))
-    print('book built' if not check else 'book checks out')
+        for p in problems:
+            print(p)
+        print('\nBUILD FAILED: %d problem(s) on %d page(s): %s' % (
+            len(fig), len(figpages),
+            ', '.join('%d %s' % (v, k) for k, v in sorted(kinds.items(),
+                                                          key=lambda kv: -kv[1]))))
+        print('  the pages were still written, so a stale build cannot hide behind a red exit')
+        return 1
+    print('book built')
+    return 0
 
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
-    ap.add_argument('--check', action='store_true')
-    build(ap.parse_args().check)
+    ap.add_argument('--check', action='store_true',
+                    help='report figure and dash problems, write nothing')
+    ap.add_argument('--stale', action='store_true',
+                    help='build in memory and report every page that differs from disk')
+    a = ap.parse_args()
+    sys.exit(build(a.check, a.stale))

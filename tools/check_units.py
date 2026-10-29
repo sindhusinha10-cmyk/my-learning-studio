@@ -128,6 +128,14 @@ RETIRED = [
      "the day Fox's India Bill was defeated in the Lords", '1783'),
     ('01c-crown-and-transfer.html', 10, r'(november)',
      'the day the wagon left Tirur', '1921'),
+    # a retired phrase, as well as a retired number: the seven heads were listed
+    # with Article 227 twice, and these are the two heads that came out
+    ('17-high-courts.html', 'the power of review', '',
+     'the old list of seven heads, which counted Article 227 twice', ''),
+    ('17-high-courts.html', 'the power over the subordinate judiciary', '',
+     'the same old list', ''),
+    ('12-union-executive.html', 'three of the fourteen questions', '',
+     'the count of questions the 2025 opinion left unanswered', '2025'),
 ]
 
 
@@ -142,10 +150,17 @@ def reword_check(page=None, verbose=True):
         for p, value, noun, what, year in RETIRED:
             if p != name:
                 continue
-            forms = {str(value), f'{value:,}', words(value)}
+            if isinstance(value, str):
+                forms = {value}
+            else:
+                forms = {str(value), f'{value:,}', words(value)}
             for form in forms:
-                for m in re.finditer(r'\b%s\b[^.;]{0,30}?\b(?:%s)\b'
-                                     % (re.escape(form), noun), text, re.I):
+                if isinstance(value, str):
+                    pat = r'%s' % re.escape(form)
+                else:
+                    pat = (r'\b%s\b[^.;]{0,30}?\b(?:%s)\b'
+                           % (re.escape(form), noun))
+                for m in re.finditer(pat, text, re.I):
                     window = text[max(0, m.start() - 120):m.end() + 120]
                     # the year field is there to keep a fact out of another century,
                     # not to demand a citation: a year in the window that is not this
