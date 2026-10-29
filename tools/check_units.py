@@ -67,19 +67,39 @@ def strip_tags(t):
     return html.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', t))).strip()
 
 
-def stations(src):
-    out = []
-    for m in re.finditer(r'<h2 id="([^"]+)" data-num="([\d.]+)"', src):
+def stations(src, strict=False):
+    """Every station heading, whatever order its attributes come in.
+
+    This used to require id and data-num to be adjacent, so a heading written
+    `<h2 id="map" data-station="s22-0" data-num="22.0">` was skipped in silence
+    and two pages reported no stations at all. A gate that skips a page is worse
+    than one that fails on it, so the parse is now attribute by attribute and a
+    heading that cannot be read is a problem and not a blank.
+    """
+    out, bad = [], []
+    for m in re.finditer(r'<h2\b([^>]*)>', src):
+        attrs = m.group(1)
+        hid = re.search(r'id="([^"]*)"', attrs)
+        num = re.search(r'data-num="([\dA-Za-z.]+)"', attrs)
+        if not num:
+            bad.append((hid.group(1) if hid else '(no id)', 'no data-num'))
+            continue
+        if not hid:
+            bad.append(('(no id)', num.group(1)))
+            continue
         start = m.start()
         nxt = src.find('<h2', m.end())
-        out.append((m.group(1), m.group(2), src[start:nxt if nxt > 0 else len(src)]))
-    return out
+        out.append((hid.group(1), num.group(1), src[start:nxt if nxt > 0 else len(src)]))
+    return (out, bad) if strict else out
 
 
 def unit_check(path, verbose=True):
     src = open(path).read()
     rows = []
-    for sid, num, chunk in stations(src):
+    st, bad = stations(src, strict=True)
+    for hid, why in bad:
+        rows.append((hid, '-', '-', '-', 'the heading has %s, so no station was read there' % why))
+    for sid, num, chunk in st:
         text = strip_tags(re.sub(r'<svg\b.*?</svg>', ' ', chunk, flags=re.S))
         found = {}
         for m in re.finditer(r'\b(\d{1,4})\b\s+([a-z]{3,})', text):
@@ -192,12 +212,71 @@ def reword_check(page=None, verbose=True):
     return hits
 
 
+def map_counts():
+    """The served station count the research station map gives for each page."""
+    path = os.path.join(ROOT, 'polity', 'research', 'PACK-01', '00-STATION-MAP-ANSWERED.md')
+    out = {}
+    if not os.path.exists(path):
+        return out
+    txt = open(path, encoding='utf-8').read()
+    for sec in re.split(r'\n## ', txt):
+        m = re.search(r'`polity/book/src/([\w-]+)\.html`', sec)
+        if not m:
+            continue
+        rows = re.findall(r'^\|\s*[\d.]+\s*\|\s*`?(s[0-9a-zA-Z]+-\d+|new)`?\s*\|', sec, re.M)
+        out[m.group(1)] = len([r for r in rows if r != 'new'])
+    return out
+
+
+def station_table(page=None):
+    """Prove that every page's headings can be resolved as stations, by id.
+
+    This is the answer to a gate that reported nothing for two pages and looked
+    clean: the count by id, the count by data-station and the count the research
+    map gives, side by side, with a mismatch printed rather than skipped.
+    """
+    pages = ([os.path.join(SRC, page)] if page else
+             sorted(glob.glob(os.path.join(SRC, '*.html'))))
+    mc = map_counts()
+    print('\nTHE STATION TABLE · headings, ids, data-station attributes and the map')
+    print('  %-38s %5s %7s %9s %5s  %s' % ('page', 'heads', 'sN-M', 'data-st', 'map', 'state'))
+    bad = 0
+    for p in pages:
+        slug = os.path.basename(p)[:-5]
+        src = open(p).read()
+        st, unreadable = stations(src, strict=True)
+        heads = len(re.findall(r'<h2\b', src))
+        by_id = len(re.findall(r'<h2 id="s[0-9a-zA-Z]+-\d+"', src))
+        other = heads - by_id
+        ds = len(re.findall(r'data-station="', src))
+        m = mc.get(slug)
+        state = []
+        if unreadable:
+            state.append('%d HEADING(S) UNREADABLE' % len(unreadable))
+        if len(st) != heads:
+            state.append('%d of %d read' % (len(st), heads))
+        if m is not None and m != len(st):
+            state.append('map says %d' % m)
+        if state:
+            bad += 1
+        print('  %-38s %5d %7d %9d %5s  %s' % (slug, heads, by_id, ds,
+                                               '-' if m is None else m,
+                                               '; '.join(state) if state else 'ok'))
+    print('\nSTATIONS: %d page(s) with a heading that could not be read or a count that '
+          'disagrees with the map.' % bad)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument('page', nargs='?')
     ap.add_argument('--reword', action='store_true')
+    ap.add_argument('--stations', action='store_true',
+                    help='one row per page: headings, ids in sN-M form, data-station, map count')
     ap.add_argument('--quiet', action='store_true')
     a = ap.parse_args(argv)
+    if a.stations:
+        station_table(a.page)
+        return 0
     if a.reword:
         hits = reword_check(a.page, verbose=not a.quiet)
         print('\nREWORD: %d hit(s) for %d retired value(s).' % (len(hits), len(RETIRED)))

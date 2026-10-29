@@ -4165,14 +4165,19 @@ def ch15_mp():
         ('Indian National Congress', 66, 'indigo'),
         ('Bharat Adivasi Party', 1, 'green'),
     ], 'The Madhya Pradesh Assembly, 2023',
-        'A seat by seat grid of the 230 member Madhya Pradesh Assembly after the election of '
-        'November 2023: 163 for the Bharatiya Janata Party, 66 for the Congress and 1 for the '
-        'Bharat Adivasi Party.',
-        note='The House is unicameral, so these 230 members are the whole legislature. Of the '
-             'seats, 35 are reserved for the Scheduled Castes and 47 for the Scheduled Tribes, and '
-             'that reservation now runs to 2030 under the 104th Amendment.',
-        footer='230 seats. A majority is 116. The same voters also choose the 11 members of the '
-               'Rajya Sabha allotted to the state.')
+        'A seat by seat grid of the 230 elective seats of the Madhya Pradesh Assembly after the '
+        'election of November 2023: 163 for the Bharatiya Janata Party, 66 for the Congress and 1 '
+        'for the Bharat Adivasi Party. The nominated Anglo-Indian seat has not existed since 25 '
+        'January 2020, so the grid has no twenty third category in it.',
+        note='The House is unicameral, so these 230 members are the whole legislature. Every one '
+             'of the 230 is elected: the nominated Anglo-Indian seat lapsed on 25 January 2020, so '
+             'the grid draws the elective House of 2023 and not the 231 a House with that '
+             'nomination would have had. Of the seats, 35 are reserved for the Scheduled Castes '
+             'and 47 for the Scheduled Tribes, and that reservation runs to 2030 under the 104th '
+             'Amendment.',
+        footer='230 seats, all of them elective since the nominated seat lapsed on 25 January 2020. '
+               'A majority is 116. The same voters also choose the 11 members of the Rajya Sabha '
+               'allotted to the state.')
     return ('The House, seat by seat', svg,
             'The composition of the state Assembly as a grid, so that the majority can be counted '
             'rather than read.')

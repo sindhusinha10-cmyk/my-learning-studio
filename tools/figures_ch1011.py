@@ -151,7 +151,11 @@ def ch10_models():
     body += '\n' + K.text(40, end + 38,
                           'a fourth answer is sometimes asked: Switzerland elects a collegial '
                           'executive of 7 members, with no prime minister at all', 10.4, MUTE)
-    h = end + 104
+    body, h = K.decides(body, end + 104,
+                        'Read down the four rows, the presidential column is the only one that '
+                        'fixes the executive and the legislature against each other on purpose, '
+                        'and the parliamentary column is the only one that leaves the House a way '
+                        'to end the executive any day. India chose the second.')
     svg = _PF(h, body, 'Three models, four questions, and the years they were written',
               'A matrix of three columns for the parliamentary, presidential and semi presidential '
               'forms and four rows: who elects the executive, whether a Minister may sit in the '
@@ -192,7 +196,11 @@ def ch10_board():
                   W - 92 - 32, INK)
     body.append(p)
     end = y + 92
-    h = end + 30
+    body, h = K.decides(body, end + 30,
+                        'Each of the three reasons is a way of answering a conflict, and the fourth '
+                        'card is not a reason at all: it is a record that the Assembly had already '
+                        'worked the model for eleven years, which is why a candidate who writes '
+                        '"prestige" or "familiarity" as the reason has written the wrong answer.')
     svg = _PF(h, body, 'Three reasons, and the one that is not a reason',
               'A board of three cards, each carrying one of the Assembly reasons for the '
               'parliamentary form: a directly elected President would become a rival centre of '
@@ -266,7 +274,11 @@ def ch10_britain():
                           'with three differences: the Governor has a discretion written into '
                           'Article 163, no emergency power except the report under Article 356, '
                           'and a reservation for the President under Article 200', 10.4, MUTE)
-    h = end + 60
+    body, h = K.decides(body, end + 60,
+                        'All six rows differ, and they are not six of a kind: four are limits '
+                        'written into a text, the constitution, the head of state, the division of '
+                        'power and the second chamber, and two are remedies Britain does not have, '
+                        'the anti defection rule and the review of an amendment.')
     svg = _PF(h, body, 'India against Britain, in six rows',
               'A matrix of six rows comparing India with Britain: a written constitution with '
               'judicial review against an unwritten one, an elected President against a hereditary '
@@ -341,7 +353,10 @@ def ch10_tests():
                           'and Kuldip Nayar held that the parliamentary', 10.4, MUTE)
     body += '\n' + K.text(40, end + 60,
                           'system is part of the basic structure', 10.4, MUTE)
-    h = end + 140
+    body, h = K.decides(body, end + 140,
+                        'Four of the six answers run to the legislature, the purse runs to the '
+                        'House of the People and the dissolution runs to the executive, and a '
+                        'reader who can say which row is which has the whole test.')
     svg = _PF(h, body, 'Six tests, and the one that runs the other way',
               'A matrix of six tests with the Indian answer and the article against each: who '
               'appoints the ministers at Article 75(1), who can dismiss them at 75(3), whether a '
@@ -471,7 +486,11 @@ def ch10_windows():
             yy += 32
         if y == 244.0:
             end = yy
-    h = end + 22
+    body, h = K.decides(body, end + 22,
+                        'The upper band closed in 2002 and the lower one did not: the form of '
+                        'government has not been reopened, and the reach of the Speaker\'s decision '
+                        'is still being decided, which is why only one of the two belongs in an '
+                        'answer as settled.')
     svg = _PF(h, body, 'Two arguments, and the state of each',
               'A chart of two bands. The form of government band records that the Commission of '
               '2002 considered the presidential form and kept the parliamentary one, and that no '

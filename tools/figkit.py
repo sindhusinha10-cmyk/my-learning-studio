@@ -164,6 +164,36 @@ def frame(h, body, title, aria, w=W, note='', plate=False):
             + body + '</svg>')
 
 
+# ---------------------------------------------------------------- the decision band
+def decides(body, h, sentence, tone='gold', x=None, w=None):
+
+    """Close a plate on a decision instead of on a list.
+
+    A plate that sets out a comparison and stops has left the reader to do the
+    work the plate was drawn for. This draws the last step: a rule down from the
+    body into a band carrying the sentence the comparison supports, with an
+    arrow, so the drawing answers as well as compares. It returns the new height,
+    and it appends to `body` in place, so a caller is one line longer and not
+    restructured.
+    """
+    if isinstance(body, str):
+        body = [body]
+    w = w or W
+    left = 40.0
+    inner = w - 80.0
+    y = h - 52
+    cx = x if x is not None else left + inner / 2.0
+    band_h = 20 + 19 * max(1, len(wrap(sentence, 12.4, inner - 34)))
+    # a short arrow, drawn only in the gap the caller left between its last
+    # baseline and the band, so it never strikes through a footnote
+    body.append(line(cx, y - 22, cx, y - 6, C[tone], 1.8, arrow=True))
+    body.append(rect(left, y, inner, band_h, TINT[tone], C[tone], 6, sw=1.3))
+    p, lines = para(left + 16, y + 24, sentence, 12.4, inner - 34, C[tone], bold=True)
+    body.append(p)
+    # clearance for the WHAT THIS SHOWS band, which frame() places at h - 26
+    return body, y + band_h + 40
+
+
 # ---------------------------------------------------------------- the ladder
 def ladder(rungs, title='', aria='', note=''):
     """A rising sequence of cases. rungs = [(year, name, holding, tone)].
