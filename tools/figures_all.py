@@ -3948,46 +3948,97 @@ def ch15_delay():
 
 
 def ch15_position():
-    svg, _ = F.stack([
-        ('Over an ordinary bill', 'it may delay, four months and no more, and the Assembly form '
-                                  'prevails', 'green'),
-        ('Over a money bill', 'fourteen days, without the power to amend or reject', 'amber'),
-        ('Over the ministry', 'nothing, because confidence is the Assembly alone', 'crimson'),
-        ('Over itself', 'its existence, which the Assembly may end by resolution', 'gold'),
-    ], 'The Council weighed against the Assembly',
-        'Four bands set out what the Legislative Council can do to an ordinary bill, a money '
-        'bill, the ministry and to its own existence.',
-        note='The fourth band is the one to remember. Article 169 makes the Council a body that '
-             'Parliament creates or abolishes on a resolution of the Assembly, so the House that '
-             'the Council is supposed to revise can also vote it out of existence.')
-    return ('What the Council can do, and to what', svg,
-            'The Council four powers against the Assembly, from delay to its own survival.')
+    """The five and the three the station counts, as an eight row matrix.
+
+    Two columns of ticks and crosses: what the Council can do on the same terms
+    as the Assembly, and the three things it cannot do that decide who governs.
+    The rows are the research's five and three, in that order, so a reader who
+    counts the ticks gets 5 and a reader who counts the crosses gets 3.
+    """
+    rows = [
+        ('Introduce any bill other than a money bill', True),
+        ('Amend an ordinary bill', True),
+        ('Move a resolution', True),
+        ('Ask a question or move an adjournment motion', True),
+        ('Survive the Assembly that elected it: no dissolution', True),
+        ('Introduce, amend or reject a money bill', False),
+        ('Remove a ministry by a no confidence motion', False),
+        ('Elect the government on its own floor', False),
+    ]
+    pad = 40.0
+    label_w = 560.0
+    x_c = pad + label_w + 70
+    x_a = x_c + 130
+    top = 108.0
+    row_h = 46.0
+    body = [F.text(pad, top - 22, 'THE MATTER', 11.6, F.MUTE, True),
+            F.text(x_c, top - 22, 'THE COUNCIL', 11.6, F.MUTE, True, anchor='middle'),
+            F.text(x_a, top - 22, 'THE ASSEMBLY', 11.6, F.MUTE, True, anchor='middle')]
+    y = top
+    for i, (matter, equal) in enumerate(rows):
+        fill = F.TINT['green'] if equal else F.TINT['crimson']
+        if i == 5:
+            # the first unequal row opens the second block, and a rule says so,
+            # set clear of the label rather than through it
+            body.append(F.line(pad, y - 26, pad + label_w + 200, y - 26, F.RULE, 1.2))
+            body.append(F.text(pad, y + 2, 'AND THE THREE THAT DECIDE WHO GOVERNS', 11.2,
+                               F.C['crimson'], True))
+            y += 40
+        body.append(F.rect(pad, y, label_w, row_h - 10, fill, F.RULE, 5, sw=1.0))
+        for j, ln in enumerate(F.wrap(matter, 12.2, label_w - 24)):
+            body.append(F.text(pad + 12, y + 22 + j * 15.0, ln, 12.2, F.INK))
+        body.append(F.text(x_c, y + 23, 'yes' if equal else 'no', 12.6,
+                           F.C['green'] if equal else F.C['crimson'], True, anchor='middle'))
+        body.append(F.text(x_a, y + 23, 'yes', 12.6, F.C['green'], True, anchor='middle'))
+        y += row_h
+    # the plate has to reach a decision and not only a comparison: the three
+    # crosses are where a government is made and unmade, and the band below says
+    # so, with an arrow from those three rows and not from the ticked ones
+    band_y = y + 24
+    body.append(F.line(x_c - 60, y - 30, x_c - 60, band_y + 6, F.C['crimson'], 1.8, arrow=True))
+    body.append(F.rect(pad, band_y, label_w + 200, 44, F.TINT['gold'], F.C['gold'], 6, sw=1.2))
+    body.append(F.text(pad + 14, band_y + 27, 'The five are a second opinion. The three are where '
+                                              'a government stands or falls.', 12.4, F.C['gold'], True))
+    svg = F.frame(band_y + 96, '\n'.join(body), 'The Council weighed: five and three',
+                  'Eight matters set out as two columns, the Council and the Assembly, with a tick '
+                  'for the five matters on which the Council is equal and a cross for the three, '
+                  'the money bill, the no confidence motion and the election of the government, on '
+                  'which it is not.', plate=True,
+                  note='The five are the Council doing what any second chamber does, and the '
+                       'three are what a government is made and unmade by. Everything else in '
+                       'this chapter, the four month rule and the fourteen days included, is '
+                       'procedure inside those eight rows.')
+    return ('The Council weighed: five and three', svg,
+            'Eight matters, the Council and the Assembly side by side: five where they are equal, '
+            'three where the Council has no say.')
 
 
 def ch15_story():
     svg, _ = F.story([
-        ('1957', 'Andhra Pradesh creates a Council under the Act of 1956', 'amber'),
-        ('1985', 'The same state abolishes the Council it had created', 'indigo'),
-        ('2007', 'It revives the Council, after the Act of 2005', 'crimson'),
+        ('1 July 1958', 'Andhra Pradesh has its Council constituted, two years after the Assembly '
+                        'resolved for one', 'amber'),
+        ('31 May 1985', 'The same state abolishes the Council it had created', 'indigo'),
+        ('30 March 2007', 'It revives the Council, after the Act of 2005', 'crimson'),
         ('2019', 'Jammu and Kashmir loses its Council to the Reorganisation Act', 'gold'),
     ], 'A chamber that comes and goes',
-        'Four beats follow the Legislative Council through Andhra Pradesh, which created one in '
-        '1957, abolished it in 1985 and revived it in 2007, and Jammu and Kashmir, whose Council '
-        'was abolished by the Reorganisation Act of 2019.',
+        'Four beats follow the Legislative Council through Andhra Pradesh, whose Assembly resolved '
+        'for one in 1956 and which had it constituted on 1 July 1958, abolished from 31 May 1985 '
+        'and reconstituted on 30 March 2007, and Jammu and Kashmir, whose Council was abolished by '
+        'the Reorganisation Act of 2019.',
         note='Why it happened: the Assembly of 1956 wanted the option of a second chamber and '
              'objected to the cost of one, so Article 169 gave every state both. What followed: a '
              'chamber abolished and revived inside one state, and a provision for Madhya Pradesh, '
              'made by the 7th Amendment, on which the presidential notification has never issued.')
     svg = _plate(svg)
     return ('A chamber that comes and goes', svg,
-            'The political history of the Legislative Council in four beats, from 1957 to 2019.')
+            'The political history of the Legislative Council in four beats, from 1958 to 2019.')
 
 
 def ch15_timeline():
     svg, _ = F.timeline([
         ('1956', 'The 7th Amendment permits one Governor for two states and a Council in Madhya '
                  'Pradesh', 'amber'),
-        ('1985', 'Andhra Pradesh abolishes the Council it created in 1957', 'crimson'),
+        ('1985', 'Andhra Pradesh abolishes the Council it had constituted in 1958', 'crimson'),
         ('2010', 'Tamil Nadu resolves to revive its Council; the Act of 2010 is never enforced',
          'indigo'),
         ('2019', 'The Jammu and Kashmir Reorganisation Act abolishes the state Council', 'gold'),
@@ -3995,8 +4046,9 @@ def ch15_timeline():
          'green'),
     ], 'Article 169, used and unused',
         'A vertical timeline of the use of Article 169: the amendment of 1956, the abolition in '
-        'Andhra Pradesh in 1985, the unenforced Tamil Nadu Act of 2010, the abolition in Jammu and '
-        'Kashmir in 2019, and the Madhya Pradesh provision that was never activated.',
+        'Andhra Pradesh in 1985 of the Council constituted there in 1958, the unenforced Tamil Nadu '
+        'Act of 2010, the abolition in Jammu and Kashmir in 2019, and the Madhya Pradesh provision '
+        'that was never activated.',
         note='The dates are the answer to a question that looks like trivia and is not: the '
              'Constitution permits a second chamber in a state, the state has to ask twice, and '
              'the record shows how rarely the asking has been carried through.')

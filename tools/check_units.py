@@ -134,6 +134,12 @@ RETIRED = [
      'the old list of seven heads, which counted Article 227 twice', ''),
     ('17-high-courts.html', 'the power over the subordinate judiciary', '',
      'the same old list', ''),
+    ('15-state-legislature.html', 'largest any party', '',
+     'the false 2023 superlative, 163 seats against 165 in 2013', '2023'),
+    ('15-state-legislature.html', 'narrowed to nothing', '',
+     'the claim that the 2025 opinion made a Governor remediable by deadline', '2025'),
+    ('15-state-legislature.html', 'the eleven', '',
+     'the count of matters on which the Council is subordinate', ''),
     ('12-union-executive.html', 'three of the fourteen questions', '',
      'the count of questions the 2025 opinion left unanswered', '2025'),
 ]
