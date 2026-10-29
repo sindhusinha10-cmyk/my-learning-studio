@@ -89,7 +89,7 @@ R02-07's panel prints "243 and 13; 315 and 8; 395 and 8". The 315 and 395 pairs 
 Six conditions on the pilot:
 
 1. **Restate the font floor in rendered pixels** and state the canvas: either 980 wide with a floor of 11, or 1200 wide with a floor of about 13.5. One convention, in the standard, before the plate is drawn.
-2. **Implement the plate as a `floor` layout in `tools/figkit.py`**, generated from data, so the build sees it. Retire the standalone builder from the production path, and keep it only as the prototype record.
+2. **Implement the plate in `tools/figkit.py`, generated from data**, so the build sees it. Checked against the file at `6e24d7d`, `figkit` already carries **`room`** (who was in the room, what each wanted, what each would not give, what came out) and **`scene`** (setting, cast and three fact cells). **Anything in the register that is really a who-wanted-what table must use `room` and not a new layout.** Only the seat count plates, which are plan views with counting symbols, need a new **`floor`** layout: seats as symbols, count lenses, an authority strip. Retire the standalone builder from the production path, and keep it only as the prototype record.
 3. **The pilot must not raise the allowance count.** Target: `figure_allow.tsv` at 95 or fewer after the plate lands, and it must replace the station's existing figure rather than sit beside it.
 4. **Carry the count symbol disclaimer** in the subtitle, and carry `title` and `desc` in the SVG plus the HTML data twin, as the standard already requires.
 5. **Every printed number carries a claim ID** from the research side; the nine above are the list for the pilot.
