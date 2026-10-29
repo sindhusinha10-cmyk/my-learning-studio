@@ -395,6 +395,7 @@ def build(check=False):
                     'the-legacy': '03c-the-legacy.html',
                     'preamble': '05-preamble.html',
                     'centre-state-relations': '19-centre-state-relations.html',
+                    'inter-state-relations': '20-inter-state-relations.html',
                     'constitutional-bodies': '23-constitutional-bodies.html',
                     'non-constitutional-bodies': '24-non-constitutional-bodies.html'}.get(slug, '')
         if BOOK_SRC:
