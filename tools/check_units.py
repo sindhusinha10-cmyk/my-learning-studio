@@ -1,0 +1,180 @@
+#!/usr/bin/env python3
+"""Two gates from the publisher's instruction of 29 October 2026.
+
+THE UNIT CHECK. A numeral on a page is only true with the noun it is counted
+against: 53 judges, 38 judges and 15 vacancies are three numbers and one fact,
+and a page that prints the vacancy count alone can be wrong by eighteen judges
+and still look right. This gate takes every numeral on a page, reads the noun
+after it, and lists the numerals whose noun is in the class of nouns the page
+treats as countable (judges, seats, entries, seats, articles, days, years of
+service). It then reports every such numeral beside the other numerals carrying
+the same noun in the same station, so that a count and its base are read
+together, and it reports a numeral whose count noun appears nowhere near a
+total: a vacancy without a sanctioned strength.
+
+THE REWORD CHECK. A number can be fixed in digits and left standing in words.
+"Twenty vacancies" is the same defect as "20 vacancies" and only one of them is
+visible to a numeral scan. This gate takes the old values a fix retired, in
+digits and in words, and greps the page for both.
+
+    python3 tools/check_units.py                       both gates, every page
+    python3 tools/check_units.py 17-high-courts.html    one page
+    python3 tools/check_units.py --reword              the reword check alone
+
+The retired values live in RETIRED below, one line per fix, so that the gate
+grows with the audit rather than being remembered.
+"""
+import argparse
+import glob
+import html
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+SRC = os.path.join(ROOT, 'polity', 'book', 'src')
+
+# ---------------------------------------------------------------- the unit check
+# The nouns that make a numeral a count of something, and the noun that supplies
+# the base against which the count has to be read.
+COUNTABLE = {
+    'judge': 'strength', 'judges': 'strength',
+    'vacanc': 'strength', 'vacant': 'strength', 'posts': 'strength',
+    'seat': 'house', 'seats': 'house', 'members': 'house',
+    'entry': 'list', 'entries': 'list',
+    'articles': 'part', 'states': 'union', 'provinces': 'crown',
+}
+BASE_WORDS = ('sanctioned', 'sanction', 'strength', 'total', 'in all', 'of the',
+              'house', 'list', 'court')
+
+ONES = ('', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine',
+        'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen',
+        'seventeen', 'eighteen', 'nineteen')
+TENS = ('', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty',
+        'ninety')
+
+
+def words(n):
+    if n < 20:
+        return ONES[n]
+    if n < 100:
+        return TENS[n // 10] + (' ' + ONES[n % 10] if n % 10 else '')
+    return str(n)
+
+
+def strip_tags(t):
+    return html.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', t))).strip()
+
+
+def stations(src):
+    out = []
+    for m in re.finditer(r'<h2 id="([^"]+)" data-num="([\d.]+)"', src):
+        start = m.start()
+        nxt = src.find('<h2', m.end())
+        out.append((m.group(1), m.group(2), src[start:nxt if nxt > 0 else len(src)]))
+    return out
+
+
+def unit_check(path, verbose=True):
+    src = open(path).read()
+    rows = []
+    for sid, num, chunk in stations(src):
+        text = strip_tags(re.sub(r'<svg\b.*?</svg>', ' ', chunk, flags=re.S))
+        found = {}
+        for m in re.finditer(r'\b(\d{1,4})\b\s+([a-z]{3,})', text):
+            noun = m.group(2).lower()
+            for key, base in COUNTABLE.items():
+                if noun.startswith(key):
+                    found.setdefault(base, []).append((int(m.group(1)), noun, text))
+                    break
+        for base, hits in found.items():
+            vals = sorted({v for v, _n, _t in hits})
+            # a count class with one value and no base word near it is the defect
+            if len(vals) == 1:
+                v, noun, t = hits[0]
+                i = t.find(str(v))
+                window = t[max(0, i - 160):i + 160].lower()
+                if not any(b in window for b in BASE_WORDS):
+                    rows.append((sid, num, v, noun,
+                                 'the only count of its class in this station, and no base word '
+                                 'within a sentence of it'))
+            elif len(vals) >= 2:
+                rows.append((sid, num, ' / '.join(str(v) for v in vals), hits[0][1],
+                             'read together, these are the count and its base'))
+    if verbose:
+        print('\nTHE UNIT CHECK · %s' % os.path.basename(path))
+        if not rows:
+            print('  every count on the page carries the base it is counted against.')
+        for sid, num, val, noun, why in rows:
+            print('  %-8s %-10s %-12s %-14s %s' % (sid, num, val, noun, why))
+    return rows
+
+
+# ---------------------------------------------------------------- the reword check
+# One line per correction, and the noun that makes the number a fact. A bare 20
+# is a page number; "twenty vacancies" and "20 vacancies" are the defect, and the
+# noun is what tells them apart, so the gate greps the value with its noun and
+# never the value alone.
+RETIRED = [
+    ('17-high-courts.html', 33, r'(judges|judge|serving|in position)',
+     'the serving strength of the High Court of Madhya Pradesh'),
+    ('17-high-courts.html', 20, r'(vacanc\w*|vacant|posts? (?:empty|vacant))',
+     'the vacancy count of the same court'),
+    ('01b-company-rule.html', 18, r'(december)',
+     "the day Fox's India Bill was defeated in the Lords"),
+    ('01c-crown-and-transfer.html', 10, r'(november)',
+     'the day the wagon left Tirur'),
+]
+
+
+def reword_check(page=None, verbose=True):
+    hits = []
+    pages = ([page] if page else sorted({p for p, _v, _n, _w in RETIRED}))
+    for name in pages:
+        path = os.path.join(SRC, name)
+        if not os.path.exists(path):
+            continue
+        text = strip_tags(re.sub(r'<svg\b.*?</svg>', ' ', open(path).read(), flags=re.S))
+        for p, value, noun, what in RETIRED:
+            if p != name:
+                continue
+            forms = {str(value), f'{value:,}', words(value)}
+            for form in forms:
+                for m in re.finditer(r'\b%s\b[^.;]{0,30}?\b(?:%s)\b'
+                                     % (re.escape(form), noun), text, re.I):
+                    ctx = text[max(0, m.start() - 60):m.end() + 40].replace('\n', ' ')
+                    hits.append((name, value, m.group(0), what, ctx))
+    if verbose:
+        print('\nTHE REWORD CHECK · retired values, searched in digits and in words, '
+              'each against the noun that makes it a fact')
+        if not hits:
+            print('  no retired value survives beside its noun on any page.')
+        for name, value, found, what, ctx in hits:
+            print('  %s: "%s" (%s)' % (name, found, what))
+            print('      ...%s...' % ctx)
+    return hits
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument('page', nargs='?')
+    ap.add_argument('--reword', action='store_true')
+    ap.add_argument('--quiet', action='store_true')
+    a = ap.parse_args(argv)
+    if a.reword:
+        hits = reword_check(a.page, verbose=not a.quiet)
+        print('\nREWORD: %d hit(s) for %d retired value(s).' % (len(hits), len(RETIRED)))
+        return 0
+    pages = ([os.path.join(SRC, a.page)] if a.page else
+             sorted(glob.glob(os.path.join(SRC, '*.html'))))
+    total = 0
+    for p in pages:
+        rows = unit_check(p, verbose=not a.quiet)
+        total += sum(1 for r in rows if 'no base word' in r[4])
+    print('\nUNIT CHECK: %d count(s) without a base on %d page(s).' % (total, len(pages)))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

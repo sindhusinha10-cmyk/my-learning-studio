@@ -405,14 +405,14 @@ def chauri():
 # ------------------------------------------------------------------ moplah
 def moplah():
     p = PK.Plate(H, 'Malabar, 1921: seventy dead in the wagon, and a tenancy grievance',
-                 'One hundred squares for the prisoners in the wagon that left Tirur on 10 '
+                 'One hundred squares for the prisoners in the wagon that left Tirur on 20 '
                  'November 1921, sixty four dead on opening and six more in hospital, with '
                  'the mosque, the leaders, the martial law and the official casualty figures')
     p.box(0, 0, W, 54, 'indigo')
     p.label(PK.MARGIN, 34, 'Malabar, 1921: one hundred prisoners, sixty four dead', 15.0,
             bold=True)
 
-    _band(p, 60, 268, 'amber', 'THE WAGON AT TIRUR, 10 NOVEMBER 1921, ONE SQUARE A PRISONER')
+    _band(p, 60, 268, 'amber', 'THE WAGON AT TIRUR, 20 NOVEMBER 1921, ONE SQUARE A PRISONER')
     gap, x0, y0, per = 3.0, PK.MARGIN, 90.0, 25
     cw = (W - 2 * PK.MARGIN - (per - 1) * gap) / per
     for i in range(100):
@@ -426,8 +426,8 @@ def moplah():
             p.box(cx, cy, cw, 24, 'green', r=3)
     p.label(x0, y0 + 146, '64 were dead when the wagon was opened at Podanur, six more died in '
             'hospital, 70 in all.', 12.0, bold=True, color='#7d2a20')
-    p.label(x0, y0 + 168, 'The district record gives 10 November 1921 for the journey and the '
-            'railway record 19 and 20, as the Chauri Chaura date is bracketed.', 11.0,
+    p.label(x0, y0 + 168, 'Left Tirur on 19 November and opened at Podanur on 20 November 1921; '
+            'the toll is 64 at the door and 70 with the six who died in hospital.', 11.0,
             color=PK.MUTE)
 
     _band(p, 274, 456, 'slate', 'WHO, AND WHAT EACH ONE DID')

@@ -4493,20 +4493,29 @@ def ch17_timeline():
 
 
 def ch17_mp():
+    """The Court at Jabalpur in September 2026: 53 sanctioned, 38 serving, 15 vacant.
+
+    The audit of chapter 16 found the old drawing carrying 33 serving and 20
+    vacant, which is 53 less 20 and reverses the error rather than fixing it. Both
+    old values are drawn struck through beside the new ones, so the correction is
+    visible in the drawing a candidate revises from.
+    """
     svg, _ = F.bars('The court and its vacancies', 'judges', [
         ('Sanctioned strength', 53, 'indigo'),
-        ('Working strength, September 2026', 33, 'amber'),
-        ('Vacant', 20, 'crimson'),
-    ], 'forty permanent and thirteen additional posts, twenty of them empty',
+        ('Serving, September 2026', 38, 'amber', 33),
+        ('Vacant', 15, 'crimson', 20),
+    ], '53 sanctioned, 38 serving, 15 vacant: about 28 per cent of the court is empty',
         'Three bars for the Madhya Pradesh High Court in September 2026: fifty three sanctioned '
-        'posts, thirty three judges in office and twenty vacancies.',
-        note='The gap is the ordinary condition of the High Courts, and it is why the figures in '
-             'this chapter matter: a court that is a third empty takes longer to hear an appeal, '
-             'and the delay is what the litigant experiences as the law. The sanctioned strength '
-             'has stood at fifty three in recent years, and the gap is filled only when the '
-             'collegium and the government agree.')
-    return ('Fifty three posts, thirty three judges', svg,
-            'The sanctioned and working strength of the Madhya Pradesh High Court.')
+        'posts, thirty eight judges serving and fifteen vacancies, about twenty eight per cent.',
+        note='53 less 38 is 15, and 53 less 20 is 33: a vacancy count printed without the '
+             'strength beside it can be wrong by eighteen judges and still look like a number. '
+             'That is why the three bars are read together. The gap is the ordinary condition of '
+             'the High Courts, and the sanction has stood at 53 in recent years; it is filled '
+             'only when the collegium and the government agree, which is the point the chapter '
+             'makes about capacity rather than money.')
+    return ('Fifty three posts, thirty eight judges', svg,
+            'The sanctioned and working strength of the Madhya Pradesh High Court, and the '
+            'fifteen vacancies between them.')
 
 
 FIGS.update({'ch17-common': ch17_common, 'ch17-twentyfive': ch17_twentyfive,

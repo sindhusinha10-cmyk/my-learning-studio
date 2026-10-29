@@ -330,7 +330,10 @@ def plate_pairs(path, verbose=True):
                     # a percentage is flagged only when it is near enough to be the
                     # same division of the plate's own numbers and far enough to be
                     # wrong: that is "eight per cent" where the bars give 9.1
-                    if 0.3 <= abs(v - near) <= 2.0:
+                    # a whole per cent is a rounding, so it is allowed to sit up to
+                    # half a point from the exact ratio; a decimal claim is not
+                    tol = 0.55 if float(v).is_integer() else 0.15
+                    if tol < abs(v - near) <= 2.0:
                         out.append((m.group(1), k, '%g per cent' % v,
                                     'the plate states this and the ratio of its own numbers '
                                     'is %g per cent' % near))
