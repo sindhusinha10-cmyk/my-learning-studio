@@ -116,3 +116,9 @@ The implementor writes pages. It does not write research, and an implementor tha
 The implementor's page prints 61 positions and 60 live entries for the State List, with the reasoning that entry 52, the entry tax on goods entering a local area, was omitted by the 101st Amendment in 2016, which is the sixth removal after the five moved by the 42nd Amendment in 1976. The reasoning is sound and **no block carries it**, so the page prints a "to verify" on the number an examiner is most likely to ask. One block is needed: the State List's omitted entries by number and by amendment, the position count and the live count, and the same pair for the Union List and the Concurrent List, from the amended Schedule and not from a summary.
 
 A second ask follows from `VERIFY-01`. **The Malabar wagon's date has a district record that says 10 November 1921**, according to a label the implementor has put inside its plate. If such a record exists it must be produced, with the book, the page and the sentence, because this project has logged 10 November as a known wrong date and a page may not keep a wrong date by calling it a second record.
+
+---
+
+## R-12 · the seven heads of a High Court's jurisdiction, so the list stops being substituted
+
+The served page now counts seven heads and does not map them: "supervisory" and "the power over the subordinate judiciary" are both Article 227, "the power of review" is named once and never explained, and Articles 228 and 229 are named in the sentence above and left out of the list. One block is needed that fixes the seven, gives each head its article, and states in one clause what each article does not cover. The natural seven from the text are Article 225 for the jurisdiction continued, 226 for writs, 227 for superintendence, 228 for withdrawal of a constitutional question, 229 for officers and servants, the appellate head, and Article 215 for contempt of a court of record.
