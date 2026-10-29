@@ -90,14 +90,6 @@ DATE: 1950-01-26
 CONFIDENCE: high
 HOME: ch18 s18-2
 
-### [F-032] FACT · the three lists have been amended since 1950 and every list changed
-CLAIM: The 97, 66 and 47 entries of 1950 are not the entries of today: the Union List stands at 100 and the State List at 61, and the Concurrent List at 52. The figures of 100 and 61 are printed with a caveat because the compilations count differently, one counting the positions a list occupies including the empty number of an omitted entry and the other counting only live entries; 100 is a count of positions, because the Union List's last number is 97 and entries 2A, 92A and 92B are lettered insertions after it, and 61 counts the five entries moved to the Concurrent List in 1976 without deducting the entry the State List lost in 1956. A page must say which count it is using and must not print 97, 66 or 47 as the present figures.
-SOURCE: Constitution of India, Seventh Schedule as amended; Constitution (Seventh Amendment) Act 1956, section 26, omitting entry 33 of the Union List and entry 36 of the State List; Constitution (Forty-second Amendment) Act 1976, which inserted Union List entry 2A and moved five entries to the Concurrent List; Constitution (Eighty-eighth Amendment) Act 2003 and Constitution (One Hundred and First Amendment) Act 2016 on entry 92C; EAC-PM Working Paper 13/2023, Enumeration of Legislative Powers in India, which states that the Union List had 97 subjects at independence and has since grown to 100.
-DATE: 2026-10-29
-STATUS: pending as at 2026-10-29, in the sense that the two present figures are to verify entry by entry against the Schedule as amended
-CONFIDENCE: medium
-HOME: ch18 s18-2
-
 ### [F-005] FACT · Article 254 has two rules and the second depends on the President's assent
 CLAIM: Under Article 254(1) a State law that is repugnant to a Union law on a concurrent subject is void to the extent of the repugnancy, and under clause (2) the State law prevails in that State if it has been reserved for the President's consideration and has received his assent, so the rule is not simply that the Union wins.
 SOURCE: Constitution of India, Article 254.
@@ -153,21 +145,6 @@ SOURCE: Constitution of India, Articles 155, 256, 257, 275, 293 and 312.
 DATE: 1950-01-26
 CONFIDENCE: high
 HOME: ch18 s18-5
-
-### [F-012A] FACT · withholding under Article 201 is final and a return is not, and re-presentation carries no duty to assent
-CLAIM: Under Article 201 the President declares either that he assents to a reserved Bill or that he withholds assent, and where the Bill is not a Money Bill the proviso lets him direct the Governor to return it with a message, whereupon the House must reconsider it within 6 months and, if it is passed again, present it to the President again; the proviso stops there and does not require assent on re-presentation, which is the whole difference from Article 111, where a Bill passed a second time by Parliament must be assented to. So a refusal is final for that Bill and a return is not final, but the State that re-passes the Bill has bought a second consideration and not a right to assent.
-SOURCE: Constitution of India, Articles 201 and 111, read together; the words of the proviso to Article 201, which end at presentation again for the President's consideration.
-DATE: 1950-01-26
-CONFIDENCE: high
-HOME: ch18 s18-5
-
-### [F-012B] FACT · 22 of the 28 States asked the 16th Commission for 50 per cent and were refused
-CLAIM: When the 16th Finance Commission toured the States in 2025, several States asked that the States' share of the divisible pool be raised from 41 to 50 per cent, and the Chairman of the Commission, Arvind Panagariya, told a press conference in Lucknow on 4 June 2025 that more than 22 of the 28 States had made that recommendation; the report tabled on 1 February 2026 retained the share at 41 per cent, so every one of those requests was refused. The figure is the Chairman's own count of the States that asked, and it is not a vote.
-SOURCE: Press conference of the 16th Finance Commission in Lucknow on 4 June 2025, as reported by PTI; Report of the 16th Finance Commission, tabled 1 February 2026, retaining 41 per cent.
-DATE: 2025-06-04
-STATUS: decided on 1 February 2026, when the report retained 41 per cent
-CONFIDENCE: high on the refusal, medium on the count of 22, which is the Chairman's own
-HOME: ch18 s18-8
 
 ### [F-013] FACT · Article 256 is a duty and Article 257 is a power of direction
 CLAIM: Article 256 makes it the duty of every State to exercise its executive power so as to ensure compliance with the laws of Parliament and empowers the Union executive to give such directions as may appear necessary, and Article 257 allows directions about the construction and maintenance of means of communication declared to be of national or military importance, with Article 257(4) requiring the Union to pay the extra cost.
