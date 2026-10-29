@@ -69,7 +69,7 @@ Research: `parts/part-15.md` (86 blocks). Served page today: 15 stations, 4,297 
 | Order | Served id today | Research HOME | Station | Blocks |
 |---:|---|---|---|---:|
 | 16.0 | `s16-0` | `s16-0` | The court most litigants reach | 7 |
-| 16.1 | `s16-1` | `s16-1` | Twenty five courts, and the three that serve more than one State | 5 |
+| 16.1 | `s16-1` | `s16-1` | Twenty five courts, and the three that serve more than one State | 6 |
 | 16.2 | `s16-2` | `s16-2` | Composition and appointment, from the text to the collegium | 6 |
 | 16.3 | `s16-3` | `s16-3` | Qualification, oath, salary, and a pension paid by the Union | 7 |
 | 16.4 | `s16-4` | `s16-4` | Sixty two, removal, and the transfer without a hearing | 4 |
@@ -80,7 +80,7 @@ Research: `parts/part-15.md` (86 blocks). Served page today: 15 stations, 4,297 
 | 16.9 | `s16-9` | `s16-9` | The subordinate judiciary, and the officer with two names | 7 |
 | 16.10 | `s16-10` | `s16-10` | Five courts that Parliament invented | 5 |
 | 16.11 | `s16-11` | `s16-11` | The court that moved, and then divided | 2 |
-| 16.12 | `s16-12` | `s16-12` | Madhya Pradesh: Jabalpur, Indore, Gwalior | 8 |
+| 16.12 | `s16-12` | `s16-12` | Madhya Pradesh: Jabalpur, Indore, Gwalior | 9 |
 | 16.13 | new | `s16-15` | The All India Judicial Service: the power, the limit, the case | 3 |
 | 16.14 | new | `s16-16` | The courts outside the courts: Lok Adalat, Gram Nyayalaya, mediation | 4 |
 | 16.15 | `s16-13` | `s16-13` | Current affairs: two windows | 9 |

@@ -439,8 +439,8 @@ DATE: 1993-10-06
 CONFIDENCE: high
 HOME: ch16 s16-2
 
-### [J-002] JUDGMENT · the Third Judges case
-CLAIM: On a presidential reference the Court held that the collegium for High Court appointments and transfers consists of the Chief Justice of India and the 2 senior most puisne judges of the Supreme Court, and that the recommendation must be in writing.
+### [J-002] JUDGMENT · the Third Judges case, and the two collegiums it created
+CLAIM: On a presidential reference answered on 28 October 1998 the Court held that for an appointment to a High Court the Chief Justice of India acts with the 2 senior most puisne judges of the Supreme Court, which is a collegium of 3, and that for a transfer of a High Court judge he acts with the 4 senior most, which is a collegium of 5, and that the recommendation must be in writing; a page that gives 1 number for both is giving the appointment figure to the transfer.
 SOURCE: Special Reference No. 1 of 1998, In re, (1998) 7 SCC 739.
 DATE: 1998-10-28
 CONFIDENCE: high
@@ -776,6 +776,22 @@ SOURCE: Supreme Court Advocates-on-Record Association v. Union of India, (1993) 
 DATE: 1998-10-28
 CONFIDENCE: high
 HOME: ch16 s16-2
+
+### [X-005] CORRECTION · the page prints 33 judges and 20 vacancies, and the figures are 38 and 15
+CLAIM: Station `s16-12` of the served page says the sanctioned strength is 53 with a working strength of 33 in September 2026 and 20 posts vacant, and its figure caption reads without a date, and station `s16-13` repeats the 20; the correct position for September 2026 is 38 judges in position against 53 sanctioned, which is 15 vacancies and a vacancy rate of about 28 percent, so the page is short by 5 judges and over by 5 vacancies in both places and in the caption of Fig 10.
+WRONG_IN: `17-high-courts.html`, station `s16-12` (MP 2), station `s16-13` (window two, third sentence), and the caption of Fig 10 at `s16-12`; and any plate that draws 33 bars against 53.
+SOURCE: Department of Justice statement of 3 August 2026 and the September 2026 figures reported on 26 and 27 October 2026 with the collegium's recommendation of 7 advocates to the court, which record 38 serving of 53 sanctioned and 15 vacancies.
+DATE: 2026-09
+CONFIDENCE: high
+HOME: ch16 s16-12
+
+### [X-006] CORRECTION · Delhi is not the only union territory with its own High Court
+CLAIM: Station `s16-1` of the served page says that of the 8 union territories Delhi alone has a separate High Court, and 3 sentences earlier the same station names the High Court of Jammu and Kashmir and Ladakh as a common court for 2 union territories, which is a second court of their own; the true statement is that 2 union territories have their own courts, Delhi since 1966 and Jammu and Kashmir and Ladakh since 2019, and that the other 6 fall within a neighbouring State's court.
+WRONG_IN: `17-high-courts.html`, station `s16-1`, the sentence beginning "Of the eight union territories".
+SOURCE: Constitution of India, Articles 214 and 231; the Jammu and Kashmir Reorganisation Act, 2019, which established the High Court of Jammu and Kashmir and Ladakh for the 2 union territories.
+DATE: 2019-10-31
+CONFIDENCE: high
+HOME: ch16 s16-1
 
 ### [X-004] CORRECTION · the Mediation Act commencement and the enforcement section
 CLAIM: The Mediation Act, 2023 was commenced only in part on 9 October 2023 by notification S.O. 4384(E), which did not bring sections 4 to 30 into force, and the enforcement provision is section 27 and not section 28, so no mediated settlement may be described as enforceable as a decree of a civil court on the present commencement.
