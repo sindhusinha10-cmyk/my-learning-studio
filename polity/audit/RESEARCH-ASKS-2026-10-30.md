@@ -1,0 +1,39 @@
+# Research asks, 30 October 2026: R-29 to R-31
+
+**Continues** `RESEARCH-ASKS-2026-10-29.md`, R-01 to R-28. Two of these gate plates in `PLAN-CH02-PLATES-01.md`; the third closes the last two HIGH findings on chapter 02.
+**Rule.** Every number with the return it comes from and the date of the reading. A disagreeing pair of sources is printed as a disagreement. "To verify" is a usable answer and an invented number is not.
+
+---
+
+## R-29 · the 1946 election, and the sixteen Muslim seats the League did not win
+
+The chapter prints **296 British Indian seats, Congress 208, Muslim League 73, others 15**, and **207 present** on 9 December. It never says how the 73 sits against the **89 Muslim seats**, so neither the chapter nor the plate can say what the absence actually was. Needed, in one block:
+
+1. The **Muslim seats in the 1946 election** as a total, and the League's **73**. If the total is 89, then **16** were won by others: name them, seat by seat or by group, and say what each winner did in the Assembly, whether he attended on 9 December and whether he joined the League bloc later.
+2. The **15 independents and small groups**: how many were Muslim, and their party label in the official return.
+3. **207 present on 9 December**, against the elected strength at that date as the Debates record it. State both numbers with the page or volume they come from, so the 207 can be printed as a reading and not as a claim.
+
+**Why it gates a plate.** `PLAN-CH02-PLATES-01.md` row 5 draws the League's two decisions. Without the 16, the plate prints 73 as though it were 89, which is the same failure shape as a heading that counts something else.
+
+## R-30 · Madhya Pradesh in the Constituent Assembly
+
+The chapter carries the State's own case in prose at `s2-16` and has never drawn it. One block, for a plate:
+
+1. **Every member returned from the Central Provinces and Berar and from the princely States that became Madhya Pradesh**, with the constituency or the ruler's nomination, the date each took his seat, and the committee each served on.
+2. What each is **known in the Debates for**, in one clause, drawn from the volume and not from a compilation.
+3. Any member who **signed the Constitution** on 24 January 1950, and any who did not.
+4. The **one** figure worth a plate: the number of members from this territory against the number of sittings they attended, or the number of times they spoke, whichever the Debates support cleanly.
+
+**Why it gates a plate.** Row 6 of the programme is this plate, and it must not repeat the prose already at `s2-16`.
+
+## R-31 · chapter 02's sixteen unsourced strings, one block or one deletion each
+
+`AUDIT-CH02-01.md` F-03 lists them and all sixteen are still printed at `aeed28c`: 30 million, 41 million, one adult in six, 340 million, 229, 141 days, 114 sitting days, eight major and thirteen minor committees, twenty two committees, 15 November 1948, Samvidhan Sadan, Raizada, Vaidya, 22 parts, and the phrase "five days after the first sitting".
+
+**Priority, because three of the sixteen are heavier than the rest:**
+
+1. **The electorate series.** 30 million in 1937, 41 million by 1946, one adult in six. This is the whole answer to the charge that the Assembly sat on a restricted franchise, and it is the only place in the book where the charge is answered with numbers. Needs the franchise qualification, the provincial electorate, and the denominator, each with its return.
+2. **229 and 141 days.** 229 is the members from the provinces of the new Union; 141 the days the Drafting Committee sat. Both appear in no block, and both collide with numbers the pack uses for other things, so a token check passes them. Give the return for each or strike the number.
+3. **The two calligraphers.** Raizada and Vaidya, with the form of each name the record prints, and what each wrote.
+
+The remaining thirteen take a block or a deletion, and **deletion is an acceptable answer**. A chapter that prints 30 million without a source is worse than a chapter that prints none.
