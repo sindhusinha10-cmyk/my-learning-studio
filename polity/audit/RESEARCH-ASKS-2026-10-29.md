@@ -183,3 +183,13 @@ All four are correct on the page and none is in `part-12`. Each is one sentence 
 2. **The Public Accounts Committee's chairmanship** from the opposition as a convention since 1967, which is a convention and not a rule.
 3. **The joint sitting list** with the three bills: Dowry Prohibition 1960, Banking Service Commission (Repeal) 1977, Prevention of Terrorism 2002. Confirm there has been no fourth sitting since 2002.
 4. **The only use of the emergency extension of a Lok Sabha's life**, the fifth Lok Sabha in 1976 to 1977, which the page rests a whole sentence on and no block supports.
+
+---
+
+## R-21 · `part-05` is wrong twice and one of the errors is a date the page had to correct
+
+**One, Q6.** The block answers "Which words were proposed and refused in 1949? Socialist, secular and an invocation of God, all negatived on 17 October 1949." K. T. Shah moved "secular, federal, socialist" on **15 November 1948** and Ambedkar rejected it then; only the "In the name of God" amendment was negatived on 17 October 1949, by 41 ayes to 68 noes. Rewrite the block with both dates and all three words.
+
+**Two, Q10.** The block says the authoritative Hindi text "was published in 1988 and took effect in 1993" and cites Article 394A with section 5 of the Official Languages Act 1963. Article 394A was brought into force on 9 December 1987 and contains no 1993. **Produce a source for 1993 or delete the figure**; if the point is that the Hindi text of later amendments is prepared under the Official Languages Act, say that instead.
+
+**Three, the substance behind R-21 one.** Ambedkar's reply on 15 November 1948 had two reasons, and the record should carry both: first, that the Constitution is a mechanism for regulating organs of the State and not for installing a social system, so committing to socialism in it takes away the people's liberty to decide; second, that the amendment was "purely superfluous" because Part IV already said it. Every chapter that argues 1948 against 1976 currently uses only the second, and the first is the one an examiner will put to a candidate.
