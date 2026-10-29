@@ -37,3 +37,11 @@ The chapter carries the State's own case in prose at `s2-16` and has never drawn
 3. **The two calligraphers.** Raizada and Vaidya, with the form of each name the record prints, and what each wrote.
 
 The remaining thirteen take a block or a deletion, and **deletion is an acceptable answer**. A chapter that prints 30 million without a source is worse than a chapter that prints none.
+
+## R-32 · the community-wise table of the 1946 return, and the schedule's split of the 292
+
+Chapter 02 prints a figure headed "Two hundred and ninety six members, by community" with **eight segments and seven percentages**: Hindus 163 (55 per cent), Muslims 80 (27), Scheduled Castes 31 (10), Indian Christians 6 (2), Backward Tribes 6 (2), Sikhs 4 (1.4), Anglo-Indians 3 (1), Parsees 3 (1). The same figure says "of the 292 provincial seats, **210 were General and 78 Muslim** before a single vote was cast", and the prose says the schedule adds **4 Sikh** seats to those.
+
+**None of those numbers is in any part of the pack.** I grepped all 23 parts for 163, for 80 Muslim, for 31 Scheduled, for Backward Tribes, for Anglo-Indian, for Parsees and for 210 General: only "Anglo-Indian" appears, in `part-11`, and it is about Article 331 and not about 1946.
+
+**Needed, in one block:** the community-wise table of the **Assembly election results of 1946** as the record prints it, with the total of 296 reconciled row by row, and separately the **schedule's allocation of the 292 provincial seats** (General 210, Muslim 78, Sikh 4), each with its document and page. If the eight counts cannot be reconciled to 296, say so and give the returns' own total, because a table that does not add up is the defect this project is trying to remove.
