@@ -135,7 +135,7 @@ def note_band(y, note, w=W):
     return '\n'.join(out), band_h + 22
 
 
-def frame(h, body, title, aria, w=W, note='', plate=False):
+def frame(h, body, title, aria, w=W, note='', plate=False, attrs='', layout=None):
     band, extra = note_band(h - 26 if note else 0, note, w)
     if extra:
         # the band sits below the drawing; the canvas grows to hold it
@@ -143,7 +143,7 @@ def frame(h, body, title, aria, w=W, note='', plate=False):
         h = h + extra - 12
     # The layout's own name labels the drawing, so a checker can count distinct
     # figure kinds without guessing from the geometry.
-    kind = sys._getframe(1).f_code.co_name
+    kind = layout or sys._getframe(1).f_code.co_name
     # A plate is a drawing meant to be read rather than glanced at, so it is
     # allowed more text than a diagram. A flow of five dated boxes with a
     # sentence inside each is a plate; the ceiling it used to break was written
@@ -151,7 +151,7 @@ def frame(h, body, title, aria, w=W, note='', plate=False):
     is_plate = plate or kind in ('storyboard', 'cascade', 'story', 'actors', 'matrix',
                                  'room', 'bench', 'demand', 'flow', 'tree')
     plate_attr = ' data-kind="plate"' if is_plate else ''
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w:.0f} {h:.0f}"' + plate_attr + ' '
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w:.0f} {h:.0f}"' + plate_attr + attrs + ' '
             # No width/height attributes: the layout must size itself from the
             # viewBox. The inline style keeps the drawing full width even when the
             # page's stylesheet has not loaded, which is how these pages are
@@ -1126,13 +1126,148 @@ def cascade(stages, title='', aria='', note=''):
 
 
 # ---------------------------------------------------------------- a house of seats
-def seats(groups, title, aria, note='', cols=40, cell=12, gap=9, footer=''):
+def _chiprow(x, y, total_w, items, h=62.0, gap=10.0):
+    """A row of count chips: the number large, its label beneath, the tone on the left."""
+    k = len(items)
+    cw_ = (total_w - gap * (k - 1)) / k
+    out = []
+    for i, (lab, cnt, tone) in enumerate(items):
+        cx = x + i * (cw_ + gap)
+        out.append(rect(cx, y, cw_, h, TINT[tone], RULE, 6, sw=1.0))
+        out.append(f'<rect x="{cx:.1f}" y="{y:.1f}" width="4" height="{h:.1f}" fill="{C[tone]}"/>')
+        out.append(text(cx + 14, y + 30, str(cnt), 21, C[tone], True, family=SERIF))
+        out.append(text(cx + 14, y + 50, lab, 11.0, MUTE))
+    return '\n'.join(out)
+
+
+def seats(groups, title, aria, note='', cols=40, cell=12, gap=9, footer='',
+          arrow=True, subtitle='', chips=(), strip=(), strip_head='', strip_mark='',
+          panel=None, lens=None, ledger=(), attrs='', center=False):
     """A legislature drawn seat by seat, coloured by category.
 
-    groups = [(label, count, tone)] in seating order. The reader can count the
+    groups = [(label, count, tone)] in seating order, or (label, count, tone,
+    'hollow') for a block allotted and never filled. The reader can count the
     blocks, which is the point: a table of 145 numbers tells you nothing about
     who could outvote whom, and a grid tells you at a glance.
+
+    The optional parts (subtitle, chips, strip, panel, lens, ledger) exist for
+    the chapter 02 plate, which has to carry the plan, the election and the
+    first sitting in one drawing. With none of them passed, the drawing is the
+    plain grid it always was, to the coordinate.
     """
+    n = sum(g[1] for g in groups)
+    rows = max(1, math.ceil(n / cols))
+    cw = cell + gap
+    body, idx = [], 0
+    if not (subtitle or chips or strip or panel or lens or ledger or center):
+        return _seats_plain(groups, title, aria, note, cols, cell, gap, footer, arrow)
+    grid_w = cols * cw - gap
+    left = (W - grid_w) / 2.0 if center else 54.0
+    top = 96.0
+    y = top
+    if subtitle:
+        p, k = para(28, 64, subtitle, 12.5, W - 56, MUTE)
+        body.append(p)
+        y = 64 + (k - 1) * 16.9 + 30
+    if chips:
+        body.append(_chiprow(28, y, W - 56, chips))
+        y += 62 + 28
+    top = y
+    for g in groups:
+        label, count, tone = g[0], g[1], g[2]
+        hollow = len(g) > 3 and g[3] == 'hollow'
+        for _ in range(count):
+            r, c = divmod(idx, cols)
+            x, yy = left + c * cw, top + r * cw
+            if hollow:
+                body.append(f'<rect x="{x:.1f}" y="{yy:.1f}" width="{cell}" height="{cell}" '
+                            f'rx="2.5" fill="none" stroke="{C[tone]}" stroke-width="1.4"/>')
+            else:
+                body.append(f'<rect x="{x:.1f}" y="{yy:.1f}" width="{cell}" height="{cell}" '
+                            f'rx="2.5" fill="{C[tone]}" stroke="{PAPER}" stroke-width="0.7"/>')
+            idx += 1
+    grid_h = rows * cw - gap
+    y = top + grid_h + 12
+    right = left + grid_w
+    body.append(line(left, y, right, y, MUTE, 1.4, arrow=True) if arrow
+                else line(left, y, right, y, MUTE, 1.2))
+    body.append(text(right, y + 16, f'{n} seats, in seating order', 11, MUTE, anchor='end'))
+    y += 16
+
+    if lens:
+        lab, tone = lens
+        lx = left + 12
+        body.append(f'<polygon points="{lx:.1f},{y + 16:.1f} {lx + 12:.1f},{y + 16:.1f} '
+                    f'{lx + 6:.1f},{y + 4:.1f}" fill="{C[tone]}"/>')
+        body.append(text(lx + 22, y + 15, lab, 11.2, INK))
+        y += 26
+
+    y += 12
+    per_col = math.ceil(len(groups) / 2)
+    for i, g in enumerate(groups):
+        label, count, tone = g[0], g[1], g[2]
+        hollow = len(g) > 3 and g[3] == 'hollow'
+        col, row = divmod(i, per_col)
+        x = 28 + col * 462
+        yy = y + row * 22
+        if hollow:
+            body.append(f'<rect x="{x:.1f}" y="{yy - 10:.1f}" width="13" height="13" rx="2.5" '
+                        f'fill="none" stroke="{C[tone]}" stroke-width="1.4"/>')
+        else:
+            body.append(f'<rect x="{x:.1f}" y="{yy - 10:.1f}" width="13" height="13" rx="2.5" '
+                        f'fill="{C[tone]}"/>')
+        body.append(text(x + 20, yy + 1, f'{label}', 11.4, INK))
+        body.append(text(x + 20 + tw(label, 11.4) + 8, yy + 1, str(count), 11.4, C[tone], True))
+    y += per_col * 22 + 4
+
+    if panel:
+        head, ptext, tone = panel
+        plines = wrap(ptext, 12.4, W - 100)
+        bh = 42 + len(plines) * 18
+        body.append(rect(28, y + 8, W - 56, bh, TINT[tone], RULE, 7, sw=1.0))
+        body.append(f'<rect x="28" y="{y + 8:.1f}" width="4" height="{bh:.0f}" fill="{C[tone]}"/>')
+        body.append(text(46, y + 30, head, 11.5, C[tone], True))
+        for i, ln in enumerate(plines):
+            body.append(text(46, y + 50 + i * 18, ln, 12.4, INK))
+        y += bh + 8 + 18
+
+    if strip:
+        body.append(text(28, y + 12, strip_head, 11.5, C['gold'], True))
+        if strip_mark:
+            body.append(text(W - 28, y + 12, strip_mark, 11.2, MUTE, anchor='end'))
+        yy = y + 34
+        per = math.ceil(len(strip) / 2)
+        for i, (lab, cnt, pct, tone) in enumerate(strip):
+            col, row = divmod(i, per)
+            x = 28 + col * 462
+            ry = yy + row * 22
+            body.append(f'<rect x="{x:.1f}" y="{ry - 11:.1f}" width="3" height="13" fill="{C[tone]}"/>')
+            body.append(text(x + 12, ry, lab, 11.4, INK))
+            body.append(text(x + 320, ry, str(cnt), 11.4, INK, True, anchor='end'))
+            body.append(text(x + 420, ry, pct, 11.4, MUTE, anchor='end'))
+        y = yy + per * 22 + 4
+
+    if footer:
+        y += 10
+        pp, flines = para(28, y + 10, footer, 11.6, W - 56, INK)
+        body.append(pp)
+        y += 10 + 15.6 * flines
+
+    if ledger:
+        y += 12
+    for lab, txt in ledger:
+        tlines = wrap(txt, 11.6, W - 56 - 152)
+        body.append(text(28, y + 11, lab, 11.2, C['gold'], True))
+        for i, ln in enumerate(tlines):
+            body.append(text(180, y + 11 + i * 15.6, ln, 11.6, INK))
+        y += 11 + 15.6 * (len(tlines) - 1) + 12
+
+    svg = frame(y + 18, '\n'.join(body), title, aria, note=note, plate=True, attrs=attrs)
+    return svg, y + 18
+
+
+def _seats_plain(groups, title, aria, note, cols, cell, gap, footer, arrow):
+    """The original grid, kept to the coordinate for every figure that came first."""
     n = sum(g[1] for g in groups)
     rows = max(1, math.ceil(n / cols))
     left, top = 54.0, 96.0
@@ -1147,10 +1282,9 @@ def seats(groups, title, aria, note='', cols=40, cell=12, gap=9, footer=''):
             idx += 1
     grid_h = rows * cw
     y_axis = top + grid_h + 16
-    body.append(line(left, y_axis, left + cols * cw - 10, y_axis, MUTE, 1.4, arrow=True))
+    body.append(line(left, y_axis, left + cols * cw - 10, y_axis, MUTE, 1.4, arrow=arrow))
     body.append(text(left + cols * cw - 12, y_axis + 16, f'{n} seats, in seating order',
                      11, MUTE, anchor='end'))
-    # the legend: two columns of chips, since six categories is normal
     y = y_axis + 34
     per_col = math.ceil(len(groups) / 2)
     for i, (label, count, tone) in enumerate(groups):
@@ -1166,7 +1300,7 @@ def seats(groups, title, aria, note='', cols=40, cell=12, gap=9, footer=''):
         pp, lines = para(left, y, footer, 11.6, W - 110, INK)
         body.append(pp)
         y += 18 * lines
-    svg = frame(y + 18, '\n'.join(body), title, aria, note=note)
+    svg = frame(y + 18, '\n'.join(body), title, aria, note=note, layout='seats')
     return svg, y + 18
 
 

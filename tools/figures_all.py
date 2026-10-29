@@ -2006,21 +2006,80 @@ def ch02_ladder():
             'last three by the Assembly itself.')
 
 
-def ch02_seats():
-    svg, _ = F.seats([
-        ('Congress', 208, 'indigo'),
-        ('Muslim League', 73, 'green'),
-        ('Others and independents', 15, 'gold'),
-        ('Princely states, nominated', 93, 'amber'),
-    ], 'The Assembly of 1946, seat by seat: 389 planned, 296 elected, 93 nominated',
-        'The board draws all 389 seats in seating order: 208 Congress, 73 Muslim League, 15 '
-        'others and 93 nominees of the princely states, so that the size of the nominated block '
-        'can be seen rather than read.',
-        cols=44, footer='The 93 were never filled by election. They were the price of bringing '
-                        'the states in, and after Partition the board was redrawn at 299.')
-    return ('Who was entitled to sit, and who was sent', svg,
-            'Two thirds of the House was elected, indirectly and by community; one quarter was '
-            'nominated. The nominated block is the part textbooks forget.')
+def ch02_seats1946():
+    """The plan, the election and the first sitting, counted in one grid.
+
+    Four groups in seating order: the 207 present on 9 December 1946, the 73
+    Muslim League members elected and absent, the 16 other elected members
+    absent, and the 93 princely states seats the 1946 scheme never filled. The
+    axis arrow is suppressed because the plate is a count and not a sequence.
+    """
+    groups = [
+        ('present on 9 December', 207, 'indigo'),
+        ('Muslim League, absent', 73, 'crimson'),
+        ('other elected members, absent', 16, 'gold'),
+        ('princely states, never filled', 93, 'amber', 'hollow'),
+    ]
+    chips = [
+        ('planned in 1946', 389, 'slate'),
+        ('filled at the polls', 296, 'green'),
+        ('present on 9 Dec', 207, 'indigo'),
+        ('absent that day', 89, 'crimson'),
+        ('never filled', 93, 'amber'),
+        ('women in the room', 9, 'gold'),
+    ]
+    strip = [
+        ('Hindus', 163, '55 per cent', 'green'),
+        ('Muslims', 80, '27 per cent', 'gold'),
+        ('Scheduled Castes', 31, '10 per cent', 'crimson'),
+        ('Indian Christians', 6, '2 per cent', 'indigo'),
+        ('Backward Tribes', 6, '2 per cent', 'slate'),
+        ('Sikhs', 4, '1.4 per cent', 'amber'),
+        ('Anglo-Indians', 3, '1 per cent', 'slate'),
+        ('Parsees', 3, '1 per cent', 'green'),
+    ]
+    footer = ("Of the 296 returned, the community-wise table gives 163 Hindus, 80 Muslims, "
+              "31 Scheduled Castes, 6 Indian Christians, 6 Backward Tribes, 4 Sikhs, "
+              "3 Anglo-Indians and 3 Parsees; of the 292 provincial seats, 210 were General "
+              "and 78 Muslim before a vote was cast. The four are from the Chief "
+              "Commissioners' Provinces.")
+    ledger = [
+        ('AUTHORITY', 'Cabinet Mission statement, 16 May 1946; the election of July and '
+                      'August 1946; the first sitting, 9 December 1946; Debates, volume 1.'),
+        ('FOR THE PAPER', '389 planned, 296 filled, 207 present, 89 absent, of whom 73 Muslim '
+                          'League and 16 others, 93 never filled, 9 women in the room.'),
+        ('THE TRAP', "An answer that gives 292 for the British Indian seats has dropped the four "
+                     "Chief Commissioners' Provinces."),
+        ('SOURCES', 'The Assembly record of the first sitting for the 207 and the nine; the '
+                    'community-wise table of the 1946 results, to verify; the Cabinet Mission '
+                    'statement for the 389.'),
+    ]
+    svg, _ = F.seats(
+        groups, '389 seats planned, 296 filled, 207 in the room',
+        'A grid of 389 seat marks in four groups: 207 members present on 9 December 1946, '
+        '73 Muslim League members elected and absent, 16 other elected members absent, and 93 '
+        'princely states seats never filled, with the community counts of the 296 returned '
+        'beneath it.',
+        cols=44, cell=12, gap=9, arrow=False,
+        subtitle='Dot positions are count symbols, not the historic seating plan. The grid runs '
+                 'in seating order, group after group, from the 207 who were present to the 93 '
+                 'seats the princely states never filled.',
+        chips=chips, strip=strip,
+        strip_head='THE 296 RETURNED, BY THE COMMUNITY EACH MEMBER WAS RETURNED FROM',
+        strip_mark='to verify against the community-wise table, R-32',
+        panel=('THE ABSENCE ON 9 DECEMBER 1946',
+               '89 of the 296 elected members were not in the room on 9 December 1946: 73 of '
+               'them the Muslim League, elected and absent, and 16 others, who are to verify. '
+               'The League was inside the interim government and outside the room.', 'crimson'),
+        lens=('9 of the 207 were women: a count inside the count, not nine separate marks', 'indigo'),
+        ledger=ledger, footer=footer,
+        attrs=' data-total="389" data-planned="389" data-elected="296" data-present="207" '
+              'data-absent="89" data-league="73" data-others-absent="16" '
+              'data-never-filled="93" data-women="9" data-groups="207|73|16|93"')
+    return ('Who was in the room, and who was not', svg,
+            'The plan, the election and the first sitting in one count: 389 planned, 296 '
+            'elected, 207 present, 89 absent, and the 93 princely states seats never filled. '
+            'The community totals of the 296 are carried at the foot of the plate.')
 
 
 def ch02_elect():
@@ -2167,7 +2226,7 @@ def ch02_signing():
             'later. Only the middle date is the signature.')
 
 
-FIGS.update({'ch02-ladder': ch02_ladder, 'ch02-seats': ch02_seats,
+FIGS.update({'ch02-ladder': ch02_ladder, 'ch02-seats1946': ch02_seats1946,
              'ch02-elect': ch02_elect, 'ch02-objectives': ch02_objectives,
              'ch02-partition': ch02_partition, 'ch02-committees': ch02_committees,
              'ch02-draft': ch02_draft, 'ch02-readings': ch02_readings,

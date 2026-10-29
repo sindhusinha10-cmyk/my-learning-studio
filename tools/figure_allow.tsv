@@ -6,14 +6,12 @@
 # shrink, and a build that adds a line past the cap fails.
 #
 # slug	figure	kind	smallest line, or what the plate does	reason
-# cap: 95
+# cap: 93
 02-making-of-constitution	2	no arrow or decision shape	not a flow: A twelve rung ladder from the Swaraj Bill of 1895 to the Cabinet Mission Plan of 16 May 19, so the plate compares rather than decides, and an arrow would invent an order the chapter does not claim
 02-making-of-constitution	2	smallest font	the smallest line is the label "YEAR" at 10.4px; the plate is drawn at its printed width and the label sits under the house 11px minimum, not under legibility
-02-making-of-constitution	3	no arrow or decision shape	not a flow: A single bar of the 296 members elected in 1946 divided by community: 163 Hindus, 80 Musli, so the plate compares rather than decides, and an arrow would invent an order the chapter does not claim
-02-making-of-constitution	3	smallest font	the smallest line is the label "Hindus" at 10.4px; the plate is drawn at its printed width and the label sits under the house 11px minimum, not under legibility
-02-making-of-constitution	6	no arrow or decision shape	not a flow: Six tiles name the officers of the Assembly with the date each office was filled: Sinha te, so the plate compares rather than decides, and an arrow would invent an order the chapter does not claim
-02-making-of-constitution	6	smallest font	the smallest line is the label "TEMPORARY CHAIRMAN" at 10.4px; the plate is drawn at its printed width and the label sits under the house 11px minimum, not under legibility
-02-making-of-constitution	10	smallest font	the smallest line is the label "CHAIRMAN" at 10.5px; the plate is drawn at its printed width and the label sits under the house 11px minimum, not under legibility
+02-making-of-constitution	5	no arrow or decision shape	not a flow: Six tiles name the officers of the Assembly with the date each office was filled: Sinha te, so the plate compares rather than decides, and an arrow would invent an order the chapter does not claim
+02-making-of-constitution	5	smallest font	the smallest line is the label "TEMPORARY CHAIRMAN" at 10.4px; the plate is drawn at its printed width and the label sits under the house 11px minimum, not under legibility
+02-making-of-constitution	9	smallest font	the smallest line is the label "CHAIRMAN" at 10.5px; the plate is drawn at its printed width and the label sits under the house 11px minimum, not under legibility
 03a-the-assembly	5	no arrow or decision shape	not a flow: Fifteen tiles name every woman member of the Constituent Assembly with her constituency an, so the plate compares rather than decides, and an arrow would invent an order the chapter does not claim
 03a-the-assembly	5	smallest font	the smallest line is the label "MADRAS" at 10.4px; the plate is drawn at its printed width and the label sits under the house 11px minimum, not under legibility
 08a-architecture-of-rights	1	no arrow or decision shape	not a flow: Part III drawn as a room. Article 12 is the door, because a right is a claim against the S, so the plate compares rather than decides, and an arrow would invent an order the chapter does not claim
