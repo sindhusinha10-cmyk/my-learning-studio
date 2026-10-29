@@ -9,9 +9,32 @@
 
 ---
 
+## 0. Correction, second pass, 29 October 2026
+
+Three corrections to section 1, made after the implementor's report and after I checked the amended Schedule entry by entry. They are printed before the findings because one of them withdraws a false statement of mine, and a correction that sits at the end of a file is a correction nobody reads.
+
+**C-01, withdrawn: my claim that entries 33 and 92 of the Union List are not omitted was false.** Both are omitted. **Entry 33** was omitted by the Constitution (Seventh Amendment) Act, 1956, section 26, with entry 36 of the State List, and entry 42 of the Concurrent List was substituted for it. **Entry 92**, the tax on the sale or purchase of newspapers and on advertisements published in them, was omitted by the Constitution (One Hundred and First Amendment) Act, 2016, section 17(a)(ii), at the same time as entry 92C, because both went into GST. My sentence in F-01 that "entry 92 [is] the tax on the sale of newspapers and advertisements on which the Union still legislates" is wrong in law and is withdrawn in full.
+
+**C-02, the finding in F-01 is reduced, and the page's number was not invented.** The consequence of C-01 is that the served page's **98** is a real count under a stated rule, and so is the **100** every table prints. They count different things:
+
+| Count | Rule | Union List |
+|---|---|---|
+| Numbered and lettered positions | 97 numbered entries, plus 2A, 92A and 92B inserted, counting the two that stand omitted | **100** |
+| Live entries | the same, less entry 33 and entry 92, which stand omitted | **98** |
+
+`[F-032]`'s "about 99" was the third value in the same family, and the canvass the implementor found that gives 99 is counting something else again. The page was therefore not wrong about the Union List; it was **right under a rule it did not name**. What survives of F-01 is one figure: the **State List's 59**, which is 61 by the standard count, and which no counting rule rescues.
+
+The instruction changes with it. The page must print **both** numbers with the rule, not one: 100 positions, of which 33 and 92 stand omitted, so 98 live entries, and a candidate should be able to give either and say which he is giving. A book that prints "100" and says nothing has taught a number it cannot defend when a question follows up, and a book that prints "98" and says nothing has contradicted every key the candidate has seen.
+
+**C-03, F-07 is superseded by a better sentence from the implementor.** I wrote that "one clause fixes it: the withholding under Article 201 is final, and a return under its proviso is not." The implementor's version is sharper and correct: **Article 201's proviso contains no "shall not withhold assent" clause**, unlike Article 200's first proviso and unlike Article 111, so a re-passed State Bill buys a second consideration and nothing more, while a Bill passed twice by Parliament must be assented to. That is the whole asymmetry and the page now carries it. It needs a verbatim block of Article 201 so that it cannot drift again.
+
+**C-04, a governance point, and it is not about this chapter.** The implementor rewrote `[F-032]` and added `[F-012A]` and `[F-012B]` to the pack. An implementor writing its own research blocks is a party marking its own paper, and `[J-002]`, the West Bengal entry, `[M-002]` and now this correction are all proof that the pack is edited by fallible hands and must be read by a second pair. Those three blocks stand as **proposals** until the pack owner verifies them, and the mechanism is set out in `RESEARCH-ASKS-2026-10-29.md`, R-08.
+
+---
+
 ## 1. The findings, by severity
 
-### F-01 · BLOCKER · the Seventh Schedule entry counts are wrong, in the station that warns about wrong entry counts
+### F-01 · HIGH, reduced from BLOCKER by C-01 and C-02 · the Seventh Schedule entry counts are stated without their counting rule, and one of the three is wrong
 
 `s18-2` prints this:
 

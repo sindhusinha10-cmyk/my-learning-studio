@@ -76,3 +76,17 @@ Two chapters out of three are now wrong for exactly this reason, and both were w
 3. **The Swaran Singh Committee.** Did it consider the presidential form, on what date, and what did it conclude? The page asserts it and the pack is silent. If the record is thin, say so and give the National Commission to Review the Working of the Constitution instead, which the pack already holds.
 4. **A correction to `[M-002]`.** The floor test was ordered on 19 March 2020 and fixed for 20 March, and it did not take place because the Chief Minister resigned an hour before it. The block says it was "held on 19 March". The block is to be rewritten.
 5. **A standing check for every part, and it is the cheapest one in the project.** For every station whose research names a numbered list, the block should print the count and the items in one line, so a page that prints a different list can be caught by reading one line instead of ten. Four stations of chapter 10 would have failed this check in a minute.
+
+---
+
+## R-08 · how an implementor proposal enters the pack, and the three that are waiting
+
+The implementor writes pages. It does not write research, and an implementor that adds its own blocks is a party marking its own paper. Four defects found so far were in research written by one hand with no second reader: `[J-002]`, the West Bengal entry that named the Union List for the Concurrent List, `[M-002]` on the floor test, and my own entry 92 sentence in `AUDIT-CH18-01.md`, withdrawn on the same day it was written.
+
+**The mechanism.** A proposal is written to `polity/research/PACK-01/00-IMPLEMENTOR-PROPOSALS.md` on the implementor's own branch, in the same schema as a part, with `STATUS: proposed` and a `PROPOSED_BY` line giving the page, the station and the date. It enters a part only when the pack owner has checked the source with his own eyes and changed `STATUS: proposed` to `current` or `verbatim`, with a `VERIFIED` line. Until then the page may use the fact and must mark it "to verify" with the date.
+
+**Three proposals now waiting, and what each needs:**
+
+1. `[F-032]`, rewritten on the Union List, the State List and the Concurrent List. It needs the counting rule stated in the block itself, both Union List figures, and the exact set of omitted entries in the State List taken from the amended Schedule, because 66 positions less five and less the Seventh Amendment's entry 36 does not obviously reach the 61 that every table prints, and that arithmetic is not yet mine to assert.
+2. `[F-012A]`, the Article 201 proviso. It needs Article 201 **verbatim**, so that the absence of the "shall not withhold assent" clause is visible in the text rather than asserted about it.
+3. `[F-012B]`, the number of States that asked for 50 per cent. It needs the document, not the report of the document: if the figure of 22 comes from the Chairman's remarks at a consultation on 4 June 2025, the block says so and the page prints it as what the Chairman said, not as what the Commission found.
