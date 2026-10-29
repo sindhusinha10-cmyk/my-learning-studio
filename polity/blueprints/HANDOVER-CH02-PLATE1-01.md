@@ -62,3 +62,18 @@ Report **four** counts, not two: allowance lines for chapter 02 before and after
 > Report: four allowance counts, text nodes before (35) and after, renders at 1200, 768 and 360, `check_units.py` and `check_numbering.py` output, dash count, and the served commit. Nothing else in this round. Do not touch `s2-4`, `s2-7` or `s2-1`; do not build a fifth prototype; do not open a second chapter.
 
 **Implementor, one line before you start:** chapter 03's `s3a-9` landed at `cba5af2` and is verified. That work is closed. This plate is the only build item.
+
+---
+
+## 6. What the auditor checks when the plate comes back
+
+Six tests, in this order, and a plate that fails 1, 2 or 3 does not land whatever else it does well.
+
+1. **The sum.** 207 plus 73 plus 16 plus 93 equals **389**, and the four numbers are printed, not implied by the cell count. A reader must be able to add them without counting cells.
+2. **The eleven survivors.** All eight community counts, **210** and **78** provincial General and Muslim seats, **296** returned and **292** provincial seats still appear on the served page after the plate lands. They may move into the footer, and they may not leave the book.
+3. **The font floor, measured in the render and not in the source.** At 980 wide, no text below **11 rendered px**; a downscale to 360 px may shrink the drawing and may not change the rule.
+4. **`73` is never alone.** Every place the plate prints it, **89** and **16** are within the same panel.
+5. **The allowance counts, four of them**: chapter 02 before and after, global before and after. Expected **7 to 5** and **95 to 93**; **7 to 6** and **95 to 94** is acceptable if the arrow could not be suppressed, and the report must say which happened.
+6. **The disclaimers.** The subtitle sentence, the count symbol sentence, `title` and `desc`, and the HTML data twin.
+
+**Text nodes are a warning, not a test.** The figure at `s2-2` has **35** text nodes and carries eleven numbers. A plate of 389 cells with thirty text nodes has lost something, and the first place to look is the footer.
