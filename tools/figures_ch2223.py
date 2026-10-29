@@ -122,7 +122,9 @@ def _chair(x, y, w=110, h=34, tone='indigo', label='', sub='', sub_tone=None):
     p, _n = K.para(x + 9, y + 17, label, 11.4, w - 18, INK, bold=True)
     out.append(p)
     if sub:
-        p2, _ = K.para(x + 9, y + h + 15, sub, 10.4, w - 18, C[sub_tone or tone], bold=False)
+        # the caption under a seat is read at the size of the rest of the plate:
+        # 10.4 is under the floor the structural checks enforce
+        p2, _ = K.para(x + 9, y + h + 15, sub, 11.2, w - 18, C[sub_tone or tone], bold=False)
         out.append(p2)
     return '\n'.join(out)
 

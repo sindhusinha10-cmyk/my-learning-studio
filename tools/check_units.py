@@ -134,6 +134,9 @@ RETIRED = [
      'the old list of seven heads, which counted Article 227 twice', ''),
     ('17-high-courts.html', 'the power over the subordinate judiciary', '',
      'the same old list', ''),
+    ('11-system-of-government.html', 'floor test was held on 19 March 2020', '',
+     'the claim that the 2020 floor test took place, when the order was for the next day and a '
+     'resignation overtook it', '2020'),
     ('15-state-legislature.html', 'largest any party', '',
      'the false 2023 superlative, 163 seats against 165 in 2013', '2023'),
     ('15-state-legislature.html', 'narrowed to nothing', '',

@@ -403,41 +403,46 @@ def ch10_bhopal():
     body = []
     room, _floor = _room_frame(40, 82, W - 92, 336, floor_y=402)
     body.append(room)
-    body.append(K.text(60, 106, 'THE MADHYA PRADESH ASSEMBLY, 19 MARCH 2020', 10.6, MUTE, True))
+    body.append(K.text(60, 106, 'THE ORDER OF 19 MARCH 2020, FOR A TEST ON 20 MARCH', 11.2,
+                       MUTE, True))
     body.append(_chair(64, 126, 208, 46, 'crimson', "the Speaker's chair",
                        'where the division is counted'))
     body.append(_chair(64, 210, 208, 46, 'indigo', '230 members', '116 is the majority'))
     body.append(_chair(64, 294, 208, 46, 'amber', "the observer's table",
                        'appointed by the Court'))
-    body.append(K.rect(310, 126, 292, 168, 'white', C['amber'], 7, sw=1.2, dash='5 4'))
-    body.append(K.text(324, 150, 'ON THE NOTICE BOARD', 10.4, C['amber'], True))
+    body.append(K.rect(310, 126, 292, 118, 'white', C['amber'], 7, sw=1.2, dash='5 4'))
+    body.append(K.text(324, 150, 'THE ORDER', 11.2, C['amber'], True))
     p, _ = K.para(324, 170,
-                  'the order of the Court: the test is held on a date the Court fixes, the '
-                  'proceedings are recorded, and an observer is appointed', 10.6, 264, INK)
+                  'the test is held on a date the Court fixes, by show of hands, videographed, '
+                  'with an observer appointed and the whole to be done by 5 p.m.', 11.0, 264, INK)
     body.append(p)
     body.append(K.rect(640, 126, 292, 168, TINT['green'], C['green'], 7, sw=1.3))
-    body.append(K.text(654, 150, 'WHAT THE COUNT PROVED', 10.4, C['green'], True))
-    p2, _ = K.para(654, 170, 'that a majority is proved on the floor of the House, and not '
-                   'claimed in a letter to the Governor', 10.8, 264, INK)
+    body.append(K.text(654, 150, 'WHAT THE ORDER SETTLED', 11.2, C['green'], True))
+    p2, _ = K.para(654, 170, 'that a majority must be proved on the floor of the House and cannot '
+                   'be claimed in a letter to the Governor. The House was never counted: the Chief '
+                   'Minister resigned on the morning the test was due.', 11.0, 264, INK)
     body.append(p2)
     body.append(K.line(606, 210, 634, 210, C['green'], 1.7, arrow=True))
-    body.append(K.text(64, 380, 'the Court has ordered a floor test in State assemblies in 2016, '
-                       '2017, 2019, 2020 and 2021', 10.4, MUTE))
+    body.append(K.text(64, 392, 'the Court has ordered a floor test in State assemblies in 2016, '
+                       '2017, 2019, 2020 and 2021', 11.2, MUTE))
     h = 448
-    svg = _PF(h, body, 'The floor test in Bhopal, 19 March 2020',
-              'A room laid out as the Madhya Pradesh Assembly on 19 March 2020. Three seats on the '
-              'left: the Speaker chair where the division is counted, the 230 members with 116 as '
-              'the majority, and the observer table appointed by the order of the Court. The notice '
-              'board in the middle carries that order: the test is held on a date the Court fixes, '
-              'the proceedings are recorded and an observer is appointed. The panel on the right, '
-              'reached by an arrow from the board, states what the count proved, that a majority is '
-              'proved on the floor of the House and not claimed in a letter to the Governor.',
+    svg = _PF(h, body, 'The order for a floor test in Bhopal, 19 March 2020',
+              'A room laid out as the Madhya Pradesh Assembly, with the order of 19 March 2020 '
+              'posted in it. Three seats on the left: the Speaker chair where a division would be '
+              'counted, the 230 members with 116 as the majority, and the observer table appointed '
+              'by the order of the Court. The panel in the middle carries the order: a test on a '
+              'date the Court fixes, by show of hands, videographed, an observer appointed, all by '
+              '5 p.m. The panel on the right, reached by an arrow from it, states what the order '
+              'settled, that a majority must be proved on the floor and cannot be claimed in a '
+              'letter to the Governor, and that the House was never counted because the Chief '
+              'Minister resigned on the morning the test was due.',
               note='The Court has ordered a floor test in State assemblies in 2016, 2017, 2019, '
                    '2020 and 2021, which makes the test the standard remedy and not an occasional '
                    'one.')
     return ('A majority is counted, not claimed', svg,
             'The Speaker chair, the 230 members and the 116 that make a majority, the observer '
-            'table and the order on the notice board.')
+            'table, and the order of 19 March 2020 that fixed a test for the next day which a '
+            'resignation overtook.')
 
 
 def ch10_windows():
