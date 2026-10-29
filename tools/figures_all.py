@@ -3947,6 +3947,109 @@ def ch15_delay():
             'How an ordinary bill defeats a hostile Council in two passages, within four months.')
 
 
+def ch15_size():
+    """s14-1. The ruler of an Assembly's size: the floor, the State's 230, the ceiling,
+    and the five States the Constitution lets below the floor."""
+    pad = 40.0
+    x0, x1 = pad + 30, 950.0
+    y = 190.0
+    scale = lambda v: x0 + (x1 - x0) * v / 500.0
+    body = [
+        F.text(pad, 96, 'THE ASSEMBLY, FROM THE FLOOR TO THE CEILING', 11.6, F.MUTE, True),
+        F.line(x0, y, x1, y, F.INK, 2.2),
+    ]
+    for v in (0, 60, 230, 500):
+        body.append(F.line(scale(v), y - 9, scale(v), y + 9, F.INK, 1.8))
+        body.append(F.text(scale(v), y + 28, str(v), 12.4, F.INK, True, anchor='middle'))
+    # the two ends are the Constitution's, the middle is Madhya Pradesh's
+    body.append(F.rect(scale(60), y - 62, 132, 42, F.TINT['green'], F.C['green'], 6, sw=1.2))
+    body.append(F.text(scale(60) + 10, y - 35, 'the floor, 60', 12.2, F.C['green'], True))
+    body.append(F.rect(scale(230) - 82, y - 62, 164, 42, F.TINT['indigo'], F.C['indigo'], 6, sw=1.2))
+    body.append(F.text(scale(230), y - 35, 'Madhya Pradesh, 230', 12.2, F.C['indigo'], True,
+                       anchor='middle'))
+    body.append(F.rect(scale(500) - 132, y - 62, 132, 42, F.TINT['crimson'], F.C['crimson'], 6, sw=1.2))
+    body.append(F.text(scale(500) - 10, y - 35, 'the ceiling, 500', 12.2, F.C['crimson'], True,
+                       anchor='end'))
+    for v in (60, 230, 500):
+        body.append(F.line(scale(v), y - 20, scale(v), y - 4, F.C['slate'], 1.4, arrow=True))
+    # the exceptions sit under the floor, because they are below it
+    # the pointer down to the exceptions is vertical and stops above the label,
+    # because a diagonal rule drawn through a heading is how a plate loses a reader
+    body.append(F.line(scale(60), y + 24, scale(60), y + 74, F.C['amber'], 1.5, arrow=True))
+    body.append(F.text(pad, y + 88, 'FIVE STATES MAY GO BELOW THE FLOOR OF SIXTY', 11.4,
+                       F.C['amber'], True))
+    chips = [('Arunachal Pradesh', '30'), ('Goa', '30'), ('Sikkim', '32'),
+             ('Mizoram', '40'), ('Nagaland', '46')]
+    cx = pad
+    for name, n in chips:
+        body.append(F.rect(cx, y + 96, 168, 52, F.TINT['amber'], F.C['amber'], 6, sw=1.1))
+        body.append(F.text(cx + 10, y + 118, name, 11.6, F.INK, True))
+        body.append(F.text(cx + 10, y + 137, 'an Assembly of ' + n, 11.4, F.C['amber']))
+        cx += 178
+    body.append(F.text(pad, y + 182, 'Every Assembly is directly elected. Sikkim alone fills one '
+                                     'seat indirectly, the Sangha seat, chosen by the monasteries.',
+                       11.8, F.MUTE))
+    svg = F.frame(y + 236, '\n'.join(body), 'An Assembly, from the floor to the ceiling',
+                  'A ruler of Assembly size from zero to five hundred, with the floor of sixty, the '
+                  'ceiling of five hundred and Madhya Pradesh at two hundred and thirty marked. '
+                  'Below the floor, five chips carry the States the Constitution allows under it: '
+                  'Arunachal Pradesh, Goa and Sikkim at thirty, thirty and thirty two, Mizoram at '
+                  'forty and Nagaland at forty six.', plate=True,
+                  note='The floor is a rule about a House and not about a State: a small State '
+                       'with fewer than sixty members would be an Assembly that could not staff '
+                       'its own committees, which is why the exceptions are named in the '
+                       'Constitution and not left to Parliament.')
+    return ('An Assembly, from the floor to the ceiling', svg,
+            'The 60 to 500 range, Madhya Pradesh at 230, and the five States allowed below the floor.')
+
+
+def ch15_clocks():
+    """s14-3. Two clocks side by side: a House that dissolves and a House that never does."""
+    pad = 40.0
+    body = []
+    # ---- the Assembly: one term, then an automatic end
+    top = 128.0
+    body.append(F.text(pad, 96, 'THE ASSEMBLY · FIVE YEARS, THEN IT ENDS', 12.0, F.C['indigo'], True))
+    body.append(F.rect(pad, top, 900, 74, F.TINT['indigo'], F.C['indigo'], 7, sw=1.3))
+    body.append(F.text(pad + 16, top + 30, 'first meeting after the election', 11.6, F.INK))
+    body.append(F.text(pad + 884, top + 30, 'dissolution on expiry', 11.6, F.INK, anchor='end'))
+    body.append(F.line(pad + 190, top + 48, pad + 700, top + 48, F.C['indigo'], 2.0, arrow=True))
+    body.append(F.text(pad + 445, top + 68, 'five years', 12.2, F.C['indigo'], True, anchor='middle'))
+    body.append(F.text(pad, top + 100, 'An emergency can extend it, one year at a time, and never '
+                                       'past six months after the emergency ends.', 11.8, F.MUTE))
+    # ---- the Council: permanent, with a third retiring every second year
+    top2 = top + 172
+    body.append(F.text(pad, top2 - 32, 'THE COUNCIL · PERMANENT, ONE THIRD RETIRING EVERY TWO YEARS',
+                       12.0, F.C['green'], True))
+    body.append(F.rect(pad, top2, 900, 74, F.TINT['green'], F.C['green'], 7, sw=1.3))
+    thirds = ['one third', 'one third', 'one third']
+    for i, t in enumerate(thirds):
+        x = pad + 16 + i * 296
+        body.append(F.rect(x, top2 + 12, 280, 50, 'white', F.C['green'], 5, sw=1.1))
+        body.append(F.text(x + 140, top2 + 40, t + ', six year term', 11.8, F.C['green'], True,
+                           anchor='middle'))
+    body.append(F.line(pad + 10, top2 + 96, pad + 890, top2 + 96, F.C['green'], 1.8, arrow=True))
+    body.append(F.text(pad + 10, top2 + 118, 'two years', 11.4, F.C['green'], True))
+    body.append(F.text(pad + 450, top2 + 118, 'two years', 11.4, F.C['green'], True, anchor='middle'))
+    body.append(F.text(pad + 890, top2 + 118, 'two years', 11.4, F.C['green'], True, anchor='end'))
+    body.append(F.text(pad, top2 + 152, 'It survives the fall of a government and the dissolution of '
+                                        'the Assembly, and a retiring member may be returned any '
+                                        'number of times.', 11.8, F.MUTE))
+    svg = F.frame(top2 + 216, '\n'.join(body), 'Five years against six, and what is re-elected',
+                  'Two bands. The upper band is the Assembly: five years from its first meeting to '
+                  'an automatic dissolution, extendable in an emergency for a year at a time. The '
+                  'lower band is the Council: a permanent House drawn as three blocks, one third of '
+                  'its members retiring every second year on a six year term, so that two thirds '
+                  'are always sitting.', plate=True,
+                  note='The difference that decides the exam answer is not the six years but the '
+                       'dissolution: the Assembly can be ended, early or on expiry, and the Council '
+                       'cannot be ended at all. That is why a Council outlives the government that '
+                       'created it, and why Article 169 is the only way out.')
+    return ('Five years against six, and what is re-elected', svg,
+            'The Assembly five year band against the Council permanent band, with a third retiring '
+            'every two years.')
+
+
 def ch15_position():
     """The five and the three the station counts, as an eight row matrix.
 
@@ -4078,6 +4181,7 @@ def ch15_mp():
 FIGS.update({'ch15-twochambers': ch15_twochambers, 'ch15-council': ch15_council,
              'ch15-delay': ch15_delay, 'ch15-position': ch15_position,
              'ch15-story': ch15_story, 'ch15-timeline': ch15_timeline,
+             'ch15-size': ch15_size, 'ch15-clocks': ch15_clocks,
              'ch15-mp': ch15_mp})
 
 
