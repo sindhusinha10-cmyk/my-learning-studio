@@ -1,0 +1,86 @@
+# Prompt index: what is live, what is history, and what to read
+
+**Made.** 30 October 2026 by the planner, replacing the audit that `PROMPT-16` asked the implementor to run. **76 prompt files exist in three folders**, all measured and dated here.
+
+**The rule.** A prompt is current only if it appears as **LIVE** below. From R1 onward the implementor reads `polity/blueprints/rounds/` and the three live prompts, and nothing else. Everything else is history, kept because an old instruction is evidence of what was asked and when.
+
+**Nothing was deleted or rewritten.** One file, `PROMPT-16-PROMPT-AUDIT.md`, is retired by this index existing.
+
+
+---
+
+## 1. LIVE: the whole instruction set
+
+| File | Date | What it is |
+|---|---|---|
+| `polity/blueprints/rounds/00-INDEX.md` | 2026-10-30 | the rules, the gates, the eight line report, the do-not list |
+| `polity/blueprints/rounds/R1-numbering.md` | 2026-10-30 | R1's full plan: what exists, what changes, research, code, SVG, acceptance |
+| `polity/blueprints/rounds/R2-three-drafts.md` | 2026-10-30 | R2's full plan: what exists, what changes, research, code, SVG, acceptance |
+| `polity/blueprints/rounds/R3-checkers.md` | 2026-10-30 | R3's full plan: what exists, what changes, research, code, SVG, acceptance |
+| `polity/blueprints/rounds/R4-facsimile.md` | 2026-10-30 | R4's full plan: what exists, what changes, research, code, SVG, acceptance |
+| `polity/blueprints/rounds/R5-mains-method.md` | 2026-10-30 | R5's full plan: what exists, what changes, research, code, SVG, acceptance |
+| `polity/blueprints/rounds/R6-mains-banks-and-models.md` | 2026-10-30 | R6's full plan: what exists, what changes, research, code, SVG, acceptance |
+| `polity/blueprints/rounds/R7-prelims-bank.md` | 2026-10-30 | R7's full plan: what exists, what changes, research, code, SVG, acceptance |
+| `polity/blueprints/rounds/R8-backfill.md` | 2026-10-30 | R8's full plan: what exists, what changes, research, code, SVG, acceptance |
+| `polity/blueprints/PROMPT-15-START-HERE-IMPLEMENTOR.md` | 2026-10-29 | the entry point: how to check the tree and read the branch |
+| `polity/blueprints/PROMPT-14-EXAM-VOLUMES.md` | 2026-10-29 | the item rules, the facsimile spec, the two checkers |
+| `polity/blueprints/PROMPT-13-NUMBERING-OFFSET.md` | 2026-10-29 | R1's mapping table, page by page |
+| `polity/blueprints/MASTER-PLAN-GAPS-01.md` | 2026-10-30 | why the rounds are in this order |
+
+**Read order for a new round: `00-INDEX.md`, the round file, `PROMPT-15` section 1, and only then your branch.**
+
+
+## 2. History: my prompts, by round
+
+| File | Date | Status | Why it is not live |
+|---|---|---|---|
+| `polity/blueprints/PROMPT-04-FIXLIST-4PAGES.md` | 2026-10-29 | historical | chapters 08, 13, 05 and 12, all landed and verified |
+| `polity/blueprints/PROMPT-05-FIXLIST-SECOND.md` | 2026-10-29 | historical, one clause retracted | 17 of 17 landed; its sweep instruction "take the number from the filename" is withdrawn because the filenames are one ahead |
+| `polity/blueprints/PROMPT-06-TWO-OUTBOUND.md` | 2026-10-29 | historical | its two prompts were sent; the ledger figures in it are now 93, not 95 |
+| `polity/blueprints/PROMPT-07-FIXLIST-THIRD.md` | 2026-10-29 | historical | 15 of 15 landed and verified at cba5af2 |
+| `polity/blueprints/PROMPT-08-RESEARCHER.md` | 2026-10-29 | LIVE for the researcher | the self-contained research pack, R-25 and R-28 to R-33; append R-34 to R-37 |
+| `polity/blueprints/PROMPT-09-IMPLEMENTOR.md` | 2026-10-29 | superseded by the rounds | its third fix list is done |
+| `polity/blueprints/PROMPT-10-SVG-AUDITOR-NOTE.md` | 2026-10-29 | live for auditor 2 | one plate, one hold |
+| `polity/blueprints/PROMPT-12-ADDENDUM.md` | 2026-10-29 | historical | corrections 16 and 17 landed at 5e078ce |
+| `polity/blueprints/PROMPT-16-PROMPT-AUDIT.md` | 2026-10-29 | retired by this file | the audit it asks for is this index |
+
+## 3. History: `polity/prompts/`, 61 files, all 25 or 26 October
+
+These are the founding briefs of the project: the master prompts, the per-chapter build prompts, the chapter 01 dispatch set, the visual and image specs, the research requests and the sync protocol. **Every one predates the audit round, the numbering sweep and the correction rounds**, so each is a record of intent and not an instruction.
+
+| Group | Files | Status |
+|---|---|---:|
+| Master prompts, the pack's own agent and verification briefs | 4 | historical |
+| Per-chapter build prompts, `01-historical-background` to `29-mains-answer` | 33 | historical, superseded by the blueprints and the rounds |
+| Chapter 01 dispatch and standards (`ch01-*`) | 9 | historical; the writing standard and the scene system still describe the house style |
+| Chapter 02 auditor briefs (`ch02-*`) | 2 | superseded by `REVIEW-CH02-SVG-PLAN-01.md` and the rounds |
+| Visual, image and storyboard specs | 5 | historical; `VISUAL-ASSET-MASTER-SPEC.md` is the nearest thing to a live image rule, and it is out of date on the 980 canvas |
+| Research requests and doubts (`research-01`, `research-02`) | 2 | superseded by `RESEARCH-ASKS-2026-10-29.md` and `-30.md` |
+| Sync protocol and the folder README | 2 | live in spirit, unmaintained in fact |
+| The 4142 line transcript `01 audit reponse from different ai.md` | 1 | evidence, not an instruction |
+
+## 4. History: the research pack's three prompts
+
+| File | Date | Status |
+|---|---|---|
+| `PACK-01/00-IMPLEMENTOR-PROMPT-2026-10-29.md` | 2026-10-28 | historical, superseded by the rounds |
+| `PACK-01/00-RESEARCHER-PROMPT-2026-10-29.md` | 2026-10-28 | historical, superseded by `PROMPT-08` |
+| `PACK-01/EXTERNAL-PROMPT-part-15-chapter-16.md` | 2026-10-27 | historical, its chapter is audited and closed |
+
+## 5. The eight superseded strings, and where each lives now
+
+A prompt that carries one of these would make a builder rebuild an error the book has already corrected. All eight are listed here so that a grep finds this file and stops.
+
+| String | Correct now | Files still carrying it |
+|---|---|---|
+| `106 million` votes polled | **79 million**, 45.7 per cent | `PROMPT-12` (as the old text), `PROMPT-16` |
+| Article 21 is `seventeen words` | **eighteen** | `PROMPT-03`, `PROMPT-12`, `PROMPT-16` |
+| `five days after the first sitting` | **four days** | `PROMPT-16` (as the string to grep) |
+| the debate ran `six days` | **eight sitting days**, forty days to adoption | `PROMPT-02`, `PROMPT-05` |
+| `33 cross references` | **158 tokens, 143 at stations, 0 orphaned** | `PROMPT-05`, `PROMPT-06`, `PROMPT-16` |
+| the `eighteen plate` chapter 02 programme | **six plates, four rewrites and two openers** | `PROMPT-06`, `PROMPT-16` |
+| `11 units` on a `1200` canvas | **11 px at 980 wide** | `PROMPT-16`, `PROMPT-10` |
+| the book has `15 figures` | **391 on the served tree** | `PROMPT-15`, `PROMPT-16` |
+
+**Two of those are in files I wrote for the implementor today**, and the reason is that they quote the wrong string as the thing to grep for. **A string quoted in order to be searched for is not an instruction to use it.** That distinction is why this index exists.
+

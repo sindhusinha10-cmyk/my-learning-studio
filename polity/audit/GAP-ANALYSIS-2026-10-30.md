@@ -130,3 +130,19 @@ The prose of twenty three chapters is written, sourced and clean: **zero open fi
 So **Gap 8 is withdrawn**: the book is not short of drawings, it is short of *specified* drawings only in the sense that about 20 of the 391 are the ones the chapter 02 programme wants rebuilt. **Everything else in this analysis stands**, and two of its counts were taken from the same wrong tree and are restated: figures are **391**, and "20 pages with zero figures" is **0 pages**, the two zeros being stubs.
 
 **The lesson, and it is the third time this month**: measure the artefact the reader sees. `src` is a source, `book` is the book. Every figure count in this file before this correction was a source count, and a source count is not a book count.
+
+---
+
+## Correction two, same day: chapters 24, 25 and 26 are not missing, they are unserved drafts
+
+**Gap 2 said three chapters do not exist. They do, outside the book.** Measured at `e624b49`:
+
+| Draft | Words | Stations | Figures | Dashes |
+|---|---:|---:|---:|---:|
+| `polity/25-regulatory-quasi-judicial.html` | 1,785 | 6 | 3 | 0 |
+| `polity/26-elections-rpa.html` | 1,805 | 6 | 3 | 0 |
+| `polity/27-administration-governance.html` | 1,643 | 5 | 3 | 0 |
+
+They carry their research (part-19, split 36, 34 and 35 blocks), they have figures, they are clean of dashes. **What they lack is the house station pattern, the blueprint anchors (`s24-*`, `s25-*`, `s26-*`), a contents link and an audit.** So the work is conversion and audit, not authoring, and it is cheaper than this file first said. **Gap 2 is restated, not withdrawn.**
+
+**Chapters 27 and 28 remain genuinely unbuilt**, with `polity/04-mains-answer.html` (13 stations, 2,717 words) their only ancestor.

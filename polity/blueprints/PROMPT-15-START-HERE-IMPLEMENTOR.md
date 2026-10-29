@@ -1,3 +1,5 @@
+> **Superseded in part, 30 October: read `polity/blueprints/rounds/00-INDEX.md` first.** The round files replace section 3 of this file. This file remains the entry point for checking your tree and reading the planner branch.
+
 # Start here: the implementor's plan, and how to check my branch before you build
 
 **For.** the implementor on `arena/fee670f7-mp`, reading at **`e624b49`**.

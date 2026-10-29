@@ -21,6 +21,8 @@
 
 ---
 
+> **Correction, 30 October: chapters 24, 25 and 26 are not written from scratch.** Drafts exist in `polity/` (1,785, 1,805 and 1,643 words, 6 and 6 and 5 sections, three figures each) with their research attached and no dashes. The work is conversion to the house station pattern and the blueprint anchors, then an audit. `rounds/R2-three-drafts.md` is the current instruction for that step; this file's section 1 stands as the station and research specification.
+
 ## 1. Step 3: the three missing chapters
 
 **Files, exactly these names.** `25-regulatory-quasi-judicial.html`, `26-elections-rpa.html`, `27-administration-governance.html`. The file numbers stay as they are; the **display numbers are 24, 25 and 26** after step 1, which is why step 1 comes first.

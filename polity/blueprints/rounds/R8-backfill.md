@@ -1,0 +1,59 @@
+# R8 · the backfill: one drill and one skeleton on every content station
+
+**Read also.** `00-INDEX.md` sections 2 and 3.
+**Depends on.** R7 (the ledger) and R6 (the facsimile template and the models).
+
+---
+
+## 1. What exists, measured on the built tree at `e624b49`
+
+- **MCQ items printing four options in the whole book: 2**, both in chapter 01 part C.
+- **Mains skeletons: 42, and every one is in chapter 01** (2 in `01a`, 10 in `01b`, 28 in `01c`, plus 2 more in `01a`). **Chapters 02 to 24 carry none.**
+- 40 of those 42 print the phrase "The order of the answer, with the marks", and the word budgets are stated as parts against a total.
+
+**So the book teaches twenty two chapters without showing a candidate a single question on any of them.** That is the gap this round closes, and it is the last thing built because it draws on the ledger.
+
+## 2. What to change
+
+**For every content station in chapters 02 to 26, two additions:**
+
+1. **One prelims drill of two items**, drawn from the ledger. **A station with no verified item in the ledger gets a drill that says "no verified previous year question on this station yet"** and names the year range searched. It does **not** get an invented item.
+2. **One mains skeleton**, in the house form: the question with its marks, the directive word decoded, the parts with word counts that **sum to the total**, and one line on where the diagram goes.
+
+**Ceilings, so this does not become twenty two rewrites:**
+- **Two items and one skeleton per station, and no more.**
+- The skeleton is **at most 120 words** of text: the question, the decode, the parts, the diagram line.
+- **No new prose.** This round adds questions, not paragraphs.
+
+## 3. Research needed
+
+**R-34 and R-35 feed the drills; R-36 feeds the skeletons.** Where they have not landed, the drill says so and the skeleton is written from the page's own facts with the line **"practice question, not a previous year question"**. **Every skeleton's facts must already be on the page it sits under**, because a skeleton that needs a fact the chapter does not carry is a research request in disguise.
+
+## 4. Implementation
+
+1. One shared component for the drill and one for the skeleton, in the page CSS, so 357 stations cannot drift apart.
+2. A report table, per page: stations, drills added, skeletons added, drills declined for want of a verified item.
+3. `check_exam_items.py` covers the drills; the skeleton budget test (parts sum to total) is added to it.
+
+## 5. SVG and images
+
+**One small diagram cue per skeleton, as text, not as a figure.** The floor already carries 391 figures and a ledger at 93. **This round adds no figure and no allowance line.** If a skeleton's diagram needs drawing to be understood, it belongs in R6's model set, not here.
+
+## 6. Acceptance
+
+1. Every content station in chapters 02 to 26 has a drill and a skeleton, or a named, dated reason it has not.
+2. **No invented item, anywhere**: `check_exam_items.py` passes and the count of drill items equals the ledger's verified count.
+3. Every skeleton's parts sum to its total, and to its mark band.
+4. The 42 existing skeletons in chapter 01 are re-tested against the same sum rule, and any that fails is corrected.
+5. Ledger 93 or lower, no dash, and no new prose.
+
+## 7. Report
+
+The eight lines, plus the per-page table and the count of skeletons corrected in chapter 01.
+
+## 8. Do not
+
+- Do not add prose.
+- Do not invent an item because a station "deserves" one.
+- Do not add a figure, and do not touch the ledger upward.
+- Do not restyle a page. This round adds two things per station and stops.

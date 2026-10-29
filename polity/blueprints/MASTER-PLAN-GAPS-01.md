@@ -2,6 +2,8 @@
 
 **Written.** 30 October 2026, planner, `arena/edcf8c4f-mp`.
 **Measured against.** `arena/fee670f7-mp` = **`e624b49`**, where **plate 1 has landed and passes my six tests** (see section 2).
+**The per-round instruction set is in `polity/blueprints/rounds/`**, nine files, one per round, each carrying what exists, what changes, the research it needs, the code, the SVG requirement, the acceptance list and the report form. `PROMPTS.md` is the index of every prompt in the repository and says which are live.
+
 **Rule of the plan.** One round at a time. Every round ends with two checker runs, a report in the eight line form, and a verification by me before the next round starts. **No round opens a second front.**
 
 ---
@@ -42,7 +44,7 @@ At `e624b49`, the plate at `s2-2` on the **built** tree:
 | Round | What | Owner | Gate to pass before the next round |
 |---:|---|---|---|
 | **R1** | The renumbering sweep, `PROMPT-13-NUMBERING-OFFSET.md` | implementor | `data-chapter` runs 1 to 23 with no hole, and the checker reads the blueprints |
-| **R2** | Chapter 25 **Elections**, then 24 and 26, `PROMPT-14` section 1 | implementor | three pages, 18 stations, each checked; chapter 25's gaps marked if research is short |
+| **R2** | Chapters 24, 25 and 26: **convert three existing drafts** in `polity/` into served chapters, then audit. `rounds/R2-three-drafts.md` | implementor | three pages, 18 stations, every draft fact preserved, the nine figures converted or retired |
 | **R3** | The two new checkers, `check_exam_items.py` and `check_facsimile.py`, built and failing on an empty tree | implementor | both run, both exit non zero on a deliberately broken sample |
 | **R4** | **The facsimile template**, one model page, on a proof sheet not a served page | implementor with me | font decision recorded with its licence, seven marks findable, no image in the DOM |
 | **R5** | Chapter 28's method half: `29a-0` to `29a-3` | implementor | 4 stations, budgets tested against the mark bands |
