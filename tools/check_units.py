@@ -154,6 +154,12 @@ RETIRED = [
      'the old list of seven heads, which counted Article 227 twice', ''),
     ('17-high-courts.html', 'the power over the subordinate judiciary', '',
      'the same old list', ''),
+    ('01b-company-rule.html', 'chapter 2', '',
+     'the old chapter pointer on the page that is part 2 of chapter 1', ''),
+    ('01c-crown-and-transfer.html', 'chapter 3', '',
+     'the same pointer on the page that is part 3 of chapter 1', ''),
+    ('01a-trading-company.html', '2.1', '',
+     'the old section label of the page that is now section 1.3 onward', ''),
     ('11-system-of-government.html', 'floor test was held on 19 March 2020', '',
      'the claim that the 2020 floor test took place, when the order was for the next day and a '
      'resignation overtook it', '2020'),
