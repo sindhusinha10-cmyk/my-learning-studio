@@ -219,3 +219,15 @@ All four are correct on the page and none is in `part-12`. Each is one sentence 
 **Four, Madhya Pradesh's Ninth Schedule entries.** `part-09` line 593 says the State's land ceiling legislation of the 1970s was placed in the Ninth Schedule. Give the entry, the amendment that made it, and the year, so the chapter can print the State's own case with a date rather than a general sentence.
 
 **Five, the first three tier elections.** The record says Madhya Pradesh held elections to all three tiers in **May and June 1994** and was the first State to do so. Confirm against the State Election Commission's record, and give the exact date of the first notification, because the chapter currently prints the weaker claim.
+
+---
+
+## R-24 · the CAA as an Act, and one case the page may have read backwards
+
+**One, the operative provisions of Act 47 of 2019.** The page must print the four and not one: the proviso to section 2(1)(b) exempting the class from being an illegal migrant; the new **section 6B**, under which the Central Government or an authority specified by it may grant a certificate of **registration or** naturalisation; the amendment of the **Third Schedule** reading five years in place of eleven; and section 18(2)(eei) for the rules. Confirm also whether section 6B(3) abates pending proceedings and, if it does, quote it, because it is the part of the Act that has an effect on a person before any certificate issues.
+
+**Two, Sarbananda Sonowal (II).** Give the citation and the holding: whether it is 2015 and whether it sustained or struck down the 2006 tribunal order. The page currently says it "sustained the process that produced the register", and the reported holding may be the opposite, an order struck down as an attempt to circumvent Sonowal (I).
+
+**Three, the cut off.** Verify from the Gazette that 31 December 2014 stands unchanged as at October 2026. One secondary page found in this search claims an extension to 31 December 2024 in September 2025, and **nothing official was found for it**; if there is no notification, say so in one line so that no page repeats the claim.
+
+**Four, the border count.** Name the eight States with a land border with Pakistan or Bangladesh and the two Union territories, with a source, so that the chapter prints names and not a number.
