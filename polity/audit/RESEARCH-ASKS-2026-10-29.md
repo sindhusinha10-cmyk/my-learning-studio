@@ -66,3 +66,13 @@ Two chapters out of three are now wrong for exactly this reason, and both were w
 5. **A correction to my own block.** `part-22.md` says the West Bengal case turned on entry 42 of the **Union** List. It turned on entry 42 of the **Concurrent** List, and the page has it right. The block is to be amended, not the page.
 6. **`[M-001]` is out of date and contradicts `[C-001]` in the same part.** The award gives Madhya Pradesh 7.347 per cent, not "to verify", and the block is to be rewritten with the state's share under the 15th and 16th Commissions and the three neighbours' shares beside it.
 7. **The December 2025 parliamentary reply** on the state's share of devolution exceeding its contribution to total taxes, with the question number and the text, and the date on which the compensation cess was wound down for most goods.
+
+---
+
+## R-07 · chapter 10's asks, added after its page was read
+
+1. **The Assembly's reasons, settled.** `[F-004]` gives three and the page gives four, and the page's first is familiarity while the research's first is the rival centre of power argument. One block that reconciles them, naming who said what on which date in the debate, so that the page can print a list the pack will defend.
+2. **The six tests, stated so they cannot be replaced by dates.** `[F-012]` is right and the page ignored it. Restate it as a numbered block with each test, India's answer and the article, and add a line saying explicitly that the historical occasions belong to the current affairs station and not to this one.
+3. **The Swaran Singh Committee.** Did it consider the presidential form, on what date, and what did it conclude? The page asserts it and the pack is silent. If the record is thin, say so and give the National Commission to Review the Working of the Constitution instead, which the pack already holds.
+4. **A correction to `[M-002]`.** The floor test was ordered on 19 March 2020 and fixed for 20 March, and it did not take place because the Chief Minister resigned an hour before it. The block says it was "held on 19 March". The block is to be rewritten.
+5. **A standing check for every part, and it is the cheapest one in the project.** For every station whose research names a numbered list, the block should print the count and the items in one line, so a page that prints a different list can be caught by reading one line instead of ten. Four stations of chapter 10 would have failed this check in a minute.
