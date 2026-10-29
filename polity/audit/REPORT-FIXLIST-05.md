@@ -182,27 +182,34 @@ The 2023 Act, its selection committee and the pending challenge were already on 
 |---|---|
 | Pages swept | 29 |
 | Headings carrying a `data-num` | **369** (368 at `6e24d7d` plus the GST Council station) |
-| Headings whose visible number was wrong and is now right | **348** |
-| Headings already right | 21 (chapter 1 part 1 and chapter 2) |
+| Headings printing a number that disagreed at `6e24d7d` | **280**, now **0** |
+| Headings printing a lettered label at `6e24d7d` (`3A`, `3B`, `3C`, `7A`, `7B`, `7C`) | **67**, now **0** |
+| Headings already right before the sweep | 21 (chapter 1 part 1 and chapter 2) |
 | In-text station references rewritten to the new numbering | **72** |
 | Chapter labels rewritten where a chapter was named in prose | 5 |
-| Station references that already matched a `data-num` | 154 |
+| Station references that resolve to a station now | 151 of 162 tokens |
+
+The before and after columns, chapter by chapter, and the reconciliation of the numbers 33, 67 and 280 are in `REPORT-SWEEP-05.md`, which is the sweep's own report. This table is the summary and that file is the measurement.
 
 **The check, pasted.** `python3 tools/check_numbering.py`, which is new in this commit and tests the four things the list names for every heading: the chapter part of the `data-num`, the chapter part of the visible number, the page's `data-chapter`, and the chapter the contents rail prints (the rail prints the `data-num`).
 
 ```
-pages 29, headings 369, mismatches 0, cross references 162
+TOTALS: headings 369, plain visible number 369, lettered 0, disagreeing 0
+REFERENCES: 162 tokens, 151 point at a station, 7 are decimal magnitudes and not references, 0 carry an old label only, 4 point nowhere
+WARNING: 4 reference(s) point at no station in the book and are listed above; they are pointers to a working file and not to a page, see the report
+SWEEP: labels and references agree with the metadata
 ```
 
-Exit code 0.
+Exit code 0. The same script pointed at `6e24d7d` with `--src` prints `headings 368, plain visible number 301, lettered 67, disagreeing 280` and exits 1, which is the before column.
 
 **The cross references, measured honestly.** The audit's number is **33**. I cannot reproduce 33 under any pattern I have tried, and I am reporting the measurement instead of the target, with the pattern, so that the difference can be audited rather than asserted. The pattern is a keyword from the set `station`, `section`, `See`, `at`, `in`, `Read`, `from`, `card at`, `ledger at`, `fork at`, `§` followed by a token of the form `N.M`, outside headings, comments and inline SVG:
 
 | Measure | Count |
 |---|---|
 | Tokens matched by that pattern | **162** |
-| Of those, tokens that point at a station that exists in the book | **154** |
-| Of those, tokens that are decimal magnitudes and not references | **8** |
+| Of those, tokens that point at a station that exists in the book | **151** |
+| Of those, tokens that are decimal magnitudes and not references | **7** |
+| Of those, tokens that point at no station at all | 4 (the `§` pointers named below) |
 | By keyword: `§` 42, `station` 37, `See` 26, `at` 21, `section` 14, `in` 9, `from` 6, `card at` 3, `Read` 2, `fork at` 1, `ledger at` 1 | 162 |
 
 The eight that are not references, and were deliberately left alone, are `at 6.03 per cent` in chapter 1, `from 17.94`, `from 7.52`, `from 7.85` (twice), `at 7.35` and `from 77.3` in chapter 19, and `at 31.88 lakh` in chapter 21. Converting any of them would have turned a percentage into a station number. If the audit's 33 counts only the `at N.M` form, the measured count for that keyword is 21; if it counts references that cross to another page, the measured count is 44. Neither is 33.
