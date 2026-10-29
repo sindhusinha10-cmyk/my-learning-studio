@@ -35,7 +35,8 @@ REF = re.compile(KEYWORDS + r'\s*(?:<[^>]+>\s*)*(\d{1,2}[A-C]?\.\d{1,2})(?![\d])
 HEAD = re.compile(r'<h2 id="([^"]+)"([^>]*)>(.*?)</h2>', re.S)
 PLAIN = re.compile(r'^\d+\.')
 LETTERED = re.compile(r'^\d+[A-C]\.')
-MAGNITUDE = re.compile(r'^\s*(?:per cent|percent|lakh|crore|km|hectares|million|percentage)')
+MAGNITUDE = re.compile(r'^\s*(?:per cent|percent|lakh|crore|km|hectares|million|percentage'
+                       r'|to\s+(?:<[^>]+>\s*)*\d{1,4})')
 
 
 def slug_chapter(s):
