@@ -231,3 +231,13 @@ All four are correct on the page and none is in `part-12`. Each is one sentence 
 **Three, the cut off.** Verify from the Gazette that 31 December 2014 stands unchanged as at October 2026. One secondary page found in this search claims an extension to 31 December 2024 in September 2025, and **nothing official was found for it**; if there is no notification, say so in one line so that no page repeats the claim.
 
 **Four, the border count.** Name the eight States with a land border with Pakistan or Bangladesh and the two Union territories, with a source, so that the chapter prints names and not a number.
+
+---
+
+## R-25 · Sikkim's four instruments and Nagaland's two statutes
+
+**One, Sikkim.** Give the dates and the instruments precisely: the Thirty-fifth Amendment Act 1974, its date of assent and commencement, inserting Article 2A and a Tenth Schedule; the referendum of April 1975 and its margin; the Thirty-sixth Amendment Act 1975, assented 26 April 1975, in force on which date, adding Sikkim to the First Schedule, repealing 2A and that Tenth Schedule and inserting Article 371F. State explicitly that the Tenth Schedule removed in 1975 is not the anti-defection Tenth Schedule inserted in 1985, because two chapters of this book now use the number for different things and no page says so.
+
+**Two, the Article 371A period.** Confirm when the period in Article 371A(2) expired and what happened to the Tuensang arrangement then, with the State of Nagaland Act 1962, section 11, and the Legislative Assembly of Nagaland (Change in Representation) Act 1968, section 2. The chapter prints six seats and the 1968 Act raised the figure to twelve with the House to fifty two.
+
+**Three, the captions with a count and no base.** "Only three of the four squares are ever used" in the territories chapter, "Four amendments" in the directive principles chapter, and "five dates" over six in the citizenship chapter. This is the fourth round in which a caption count does not survive its own paragraph, so the sweep should list every count in every caption and heading.
