@@ -51,3 +51,19 @@ Chapter 02 prints a figure headed "Two hundred and ninety six members, by commun
 **One, In re Article 370 and the route to abrogation.** The book prints: "On 11 December 2023 a five judge bench in In re Article 370 upheld the abrogation, holding that Article 370 was a temporary provision and that **the Union's power under Article 356 could be used to amend it**." The first two limbs are right. The third needs the judgment's own words: **which power did the Court say the abrogation rested on**, and at which paragraphs. If the route was the President's declaration under **370(3)**, and 356 appears only in the context of the temporary assumption of the State's functions, the book needs one clause changed.
 
 **Two, the thirty days for a review petition.** The book prints: "Review under Article 137 lies to the same bench that decided the case and must be filed **within thirty days**." Confirm that the thirty days is **Order XLVII Rule 1 of the Supreme Court Rules, 2013**, with the rule's own words, because the page must name the rule and not let a reader take the article as the source of the limit.
+
+## R-34 · official UPSC prelims papers, polity items, 2011 to 2025
+
+Chapter 27 cannot be built from the shelf: the pack's **70** PYQ blocks all say "the exact paper and question number are to verify", and the shelf's one previous-year book is a finder that may not be cited. Needed, for each year **2011 to 2025**: the official GS Paper I paper, the polity and constitutional items only, each with its **year, paper, question number, the four options verbatim, and the official key**. Where a key is disputed, the objection and the year it was raised. Source: the Commission's own papers and answer keys, and the year-wise official compilation.
+
+## R-35 · official MPPSC prelims papers, polity items, 1990 to 2025
+
+The register gives **189** questions across **30** years with **183** compiled keys, but **zero** rows carry all four options, **47** carry one option and **141** carry none. Needed: the official paper, the question number, the four options and the official key for each, year by year, and the State's Hindi wording where the paper is Hindi. **Priority: 2015 to 2025 first**, which is 90 of the 189 rows.
+
+## R-36 · the two mains banks
+
+Every **UPSC GS-II** polity question and every **MPPSC** mains polity question, verbatim, with **year, paper, question number and marks**, so that chapter 28's two banks can be built with a decode and a skeleton each. Where the Commission has published a marking scheme, that too.
+
+## R-37 · marks, words and minutes, from the notifications
+
+The marks to words to minutes table for **UPSC 10 and 15 mark** answers and for the **MPPSC** patterns, read from the current examination notifications and the syllabus documents of both commissions, with the date of the notification. This is one block and it unlocks the budgets station of chapter 28.
