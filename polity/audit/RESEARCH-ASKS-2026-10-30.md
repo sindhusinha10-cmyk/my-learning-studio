@@ -45,3 +45,9 @@ Chapter 02 prints a figure headed "Two hundred and ninety six members, by commun
 **None of those numbers is in any part of the pack.** I grepped all 23 parts for 163, for 80 Muslim, for 31 Scheduled, for Backward Tribes, for Anglo-Indian, for Parsees and for 210 General: only "Anglo-Indian" appears, in `part-11`, and it is about Article 331 and not about 1946.
 
 **Needed, in one block:** the community-wise table of the **Assembly election results of 1946** as the record prints it, with the total of 296 reconciled row by row, and separately the **schedule's allocation of the 292 provincial seats** (General 210, Muslim 78, Sikh 4), each with its document and page. If the eight counts cannot be reconciled to 296, say so and give the returns' own total, because a table that does not add up is the defect this project is trying to remove.
+
+## R-33 · two sentences the sweep could not settle from the text alone
+
+**One, In re Article 370 and the route to abrogation.** The book prints: "On 11 December 2023 a five judge bench in In re Article 370 upheld the abrogation, holding that Article 370 was a temporary provision and that **the Union's power under Article 356 could be used to amend it**." The first two limbs are right. The third needs the judgment's own words: **which power did the Court say the abrogation rested on**, and at which paragraphs. If the route was the President's declaration under **370(3)**, and 356 appears only in the context of the temporary assumption of the State's functions, the book needs one clause changed.
+
+**Two, the thirty days for a review petition.** The book prints: "Review under Article 137 lies to the same bench that decided the case and must be filed **within thirty days**." Confirm that the thirty days is **Order XLVII Rule 1 of the Supreme Court Rules, 2013**, with the rule's own words, because the page must name the rule and not let a reader take the article as the source of the limit.

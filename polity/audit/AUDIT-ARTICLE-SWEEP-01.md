@@ -57,3 +57,30 @@ I read the number bearing claims on the priority articles across chapters 01a to
 - **The implementor** takes SW-01 and SW-02 in the third round, as corrections 16 and 17 of `PROMPT-12-ADDENDUM.md`.
 - **The researcher** takes the CSV as the worklist for R-25, in the article order in `PROMPT-08-RESEARCHER.md` section 3, and reports against sentence, not against article: a provision atlas that does not say which sentence it clears has not cleared one.
 - **The planner** re-runs the tool after each implementor round, because a correction round that adds a sentence citing an article adds a row, and the row count is the coverage measure.
+
+---
+
+## 4. Second pass, 30 October 2026: the rest of the hot set
+
+**What was read.** Every number bearing sentence that cites one of **68** articles: the seventeen from the first pass plus 51 more on the same reasoning, being the articles where a wrong sentence costs a mark rather than a nuance (Articles 5, 13, 14, 19, 21, 32, 44, 105, 108 to 112, 122 to 124, 137, 141, 142, 143, 145, 148, 163, 164, 200, 213, 217, 226, 231, 233, 241, 243A, 243D, 243K, 243O, 239AA, 249, 250, 252, 263, 279A, 280, 300A, 316, 318, 324, 326, 334A, 338, 338A, 338B, 341, 342, 350A, 352, 356, 360, 361, 361A, 365, 368, 370, 371A, 372). **278 rows.**
+
+**Result: no new defect of the first pass's kind.** The claims that matter most are right, and they are right in the detail a candidate is tested on:
+
+- **Article 148(4)**, six years or 65, whichever is earlier. **Article 316(2)**, six years or 62 for a State Commission and 65 for the Union Commission, whichever is earlier. Both exact.
+- **Article 217(1)**, 62, and the sentence that makes it memorable: three years before a Supreme Court judge retires at 65.
+- **Article 368(4) and (5)** struck down in Minerva Mills in 1980, and **Article 31C**'s extension to every directive struck down in the same case, with the 2024 Property Owners judgment narrowing **39(b)** and, with it, 31C's reach. Correct on all four.
+- **Article 324(2)**, the number of Commissioners left to the President, with the three member Commission from 1 October 1993 and the March 2023 Constitution Bench on appointments. Correct.
+- **Article 338** split by the 89th Amendment 2003 into 338 and 338A, and **338B** inserted by the 102nd in 2018. Correct.
+- **Article 358** suspending Article 19 by itself only on war or external aggression since 1978, and **356** first used in Punjab in 1951. Correct.
+- **Article 13** with Golaknath's eleven judges and six to five, and the 24th Amendment's 13(4) and 368(1) and (3). Correct.
+
+**Two sentences go to research rather than to the fix list**, because I cannot settle them from the text alone and a wrong correction is worse than none:
+
+1. **`16-supreme-court`, Article 370.** "On 11 December 2023 a five judge bench in In re Article 370 upheld the abrogation, holding that Article 370 was a temporary provision and that **the Union's power under Article 356 could be used to amend it**." The first two limbs are right. The third needs the paragraph of the judgment it comes from, because the route the Court actually upheld was the President's power under **370(3)**, and 356 appears in the judgment in the different context of the temporary assumption of the State's functions. **Ask: the exact holding, and the paragraphs.** If 356 is not the route, one clause changes.
+2. **`16-supreme-court`, Article 137.** "Review under Article 137 lies to the same bench and must be filed **within thirty days**." The thirty days is right and it is not in the article: it is **Order XLVII Rule 1 of the Supreme Court Rules, 2013**. The sentence should name the rule, because this is the chapter that teaches the difference between a power and a procedure.
+
+**Coverage, stated honestly. 278 of 774 sentences read, which is 36 per cent**, and the 278 are the ones where a defect would cost a mark. **496 remain**, and they are the second order articles. The tool re-runs in a second against any tree, so coverage is now a decision about time and not about ability.
+
+## 5. What the next pass looks like
+
+Run `python3 tools/article_sweep.py --src <tree> --out <csv>`, then read the rows for the 496 uncovered sentences in article order, and record each as cleared or as a finding. **The target is a column in the CSV that says "read on <date>"**, so that coverage stops being a claim in prose and becomes a field in the file.
