@@ -12,6 +12,11 @@ Four counts, the same four the fix list measured:
               in their own data-num, their page's data-chapter, or the
               contents entry (the rail prints the data-num)
 
+and one rule that the four counts cannot express: the chapter number a page
+prints must equal the display number its blueprint states, read from
+polity/blueprints/chapters/*.md by file name. Comparing the page with itself
+is why a book whose numbers are all one too high went green.
+
 and then the cross references: the number of in-text tokens of the form N.M
 introduced by a reading keyword, how many of them name a station that exists
 in the book, and how many do not (decimal magnitudes such as "at 6.03 per
@@ -28,6 +33,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_SRC = os.path.join(HERE, '..', 'polity', 'book', 'src')
+DEFAULT_BLUEPRINTS = os.path.join(HERE, '..', 'polity', 'blueprints', 'chapters')
 
 KEYWORDS = (r'(?<![A-Za-z])(?:stations?|sections?|[Ss]ee|at|in|Read|read|from'
             r'|card at|ledger at|fork at|§)')
@@ -44,13 +50,54 @@ def slug_chapter(s):
     return m.group(1) if m else '?'
 
 
+DISPLAY = re.compile(r'\*\*Display number\.\*\*\s*(\d+)')
+FILES = re.compile(r'\*\*Files\.\*\*\s*(.+)')
+BACKTICK = re.compile(r'`([^`]+\.html)`')
+
+
+def load_blueprints(path):
+    """Map a page file name to the display number its blueprint states.
+
+    The blueprint is the specification, so this is the only comparison in the
+    tool that a self-consistent book cannot pass by accident. A blueprint that
+    states no display number, such as the method file, names no number and is
+    skipped; a blueprint that names three page files, such as chapter 01,
+    gives all three the one number.
+    """
+    if not os.path.isdir(path):
+        return None, 0
+    display = {}
+    chapters = 0
+    for bp in sorted(glob.glob(os.path.join(path, '*.md'))):
+        s = open(bp, encoding='utf-8').read()
+        d = DISPLAY.search(s)
+        f = FILES.search(s)
+        if not d or not f:
+            continue
+        chapters += 1
+        for page in BACKTICK.findall(f.group(1)):
+            display[page] = (int(d.group(1)), os.path.basename(bp))
+    return display, chapters
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--src', default=DEFAULT_SRC)
+    ap.add_argument('--blueprints', default=DEFAULT_BLUEPRINTS,
+                    help='directory of chapter blueprints, one per chapter; the '
+                         'page must print the display number its blueprint states')
     ap.add_argument('--quiet', action='store_true')
     ap.add_argument('--strict', action='store_true',
                     help='also fail on a reference that points at no station at all')
     a = ap.parse_args()
+
+    spec, chapters = load_blueprints(a.blueprints)
+    if spec is None:
+        print(f'BLUEPRINTS: no directory at {a.blueprints}, so the blueprint rule was not run; '
+              'pass --blueprints DIR to run it against the specification')
+    else:
+        print(f'BLUEPRINTS: {len(spec)} page file(s) named by {chapters} chapter blueprint(s) '
+              f'in {a.blueprints}')
 
     pages = {}
     for path in sorted(glob.glob(os.path.join(a.src, '*.html'))):
@@ -63,6 +110,19 @@ def main():
             vn = re.search(r'<span class="n">([^<]*)</span>', inner)
             rows.append((hid, dn.group(1), vn.group(1) if vn else None))
         pages[os.path.basename(path)[:-5]] = (slug_chapter(s), s, rows)
+
+    bp_bad = []
+    if spec is not None:
+        for slug, (chap, s, rows) in pages.items():
+            want = spec.get(slug + '.html')
+            if want is None:
+                bp_bad.append(f'{slug}: no blueprint in {a.blueprints} names this page')
+            elif want[0] != int(chap):
+                bp_bad.append(f'{slug}: prints chapter {chap}, blueprint {want[1]} states {want[0]:02d}')
+        gone = sorted(f for f in spec if f[:-5] not in pages)
+        print(f'BLUEPRINT RULE: {len(pages) - len(bp_bad)} of {len(pages)} page(s) print the display '
+              f'number their blueprint states; {len(gone)} named page file(s) do not exist yet and are '
+              f'absent from the check, not failed: ' + (', '.join(gone) if gone else 'none'))
 
     stations = {n for _, _, rows in pages.values() for _, n, _ in rows}
     oldlabels = {v for _, _, rows in pages.values() for _, _, v in rows if v}
@@ -113,6 +173,8 @@ def main():
           f'disagreeing {tot["disagree"]}')
     print(f'REFERENCES: {tot["refs"]} tokens, {tot["ok"]} point at a station, {tot["mag"]} are decimal '
           f'magnitudes and not references, {tot["stale"]} carry an old label only, {tot["nowhere"]} point nowhere')
+    for b in bp_bad:
+        print('  BLUEPRINT ' + b)
     for b in bad:
         print('  HEADING ' + b)
     for b in stale_refs:
@@ -120,9 +182,10 @@ def main():
     if tot['nowhere']:
         print(f'WARNING: {tot["nowhere"]} reference(s) point at no station in the book and are listed above; '
               'they are pointers to a working file and not to a page, see the report')
-    ok = not bad and not stale_refs and not (a.strict and tot['nowhere'])
-    print('SWEEP: ' + ('labels and references agree with the metadata' if ok
-                       else f'{len(bad)} heading(s) and {len(stale_refs)} reference(s) still on the old numbering'))
+    ok = not bad and not stale_refs and not bp_bad and not (a.strict and tot['nowhere'])
+    print('SWEEP: ' + ('labels, blueprints and references agree' if ok
+                       else f'{len(bad)} heading(s), {len(bp_bad)} blueprint(s) and '
+                            f'{len(stale_refs)} reference(s) still on the old numbering'))
     return 0 if ok else 1
 
 
