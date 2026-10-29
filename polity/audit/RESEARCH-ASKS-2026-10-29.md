@@ -122,3 +122,17 @@ A second ask follows from `VERIFY-01`. **The Malabar wagon's date has a district
 ## R-12 · the seven heads of a High Court's jurisdiction, so the list stops being substituted
 
 The served page now counts seven heads and does not map them: "supervisory" and "the power over the subordinate judiciary" are both Article 227, "the power of review" is named once and never explained, and Articles 228 and 229 are named in the sentence above and left out of the list. One block is needed that fixes the seven, gives each head its article, and states in one clause what each article does not cover. The natural seven from the text are Article 225 for the jurisdiction continued, 226 for writs, 227 for superintendence, 228 for withdrawal of a constitutional question, 229 for officers and servants, the appellate head, and Article 215 for contempt of a court of record.
+
+---
+
+## R-13 · the two questions the 20 November 2025 opinion left unanswered, and the number the page gets wrong
+
+The served page says the Court "declined to answer three of the fourteen questions". The opinion, `2025 INSC 1333` in Special Reference No. 1 of 2025, returned **question 12** (whether the proviso to Article 145(3) compels a reference to a five judge bench) and **question 14** (whether Article 131 is the only route for a Union and State dispute) unanswered, and answered question 13 on Article 142 narrowly rather than refusing it. **Two, not three.** A block is needed that names each unanswered question, quotes the Court's reason in one clause, and confirms the count. Also confirm the opinion's citation and its date of 20 November 2025 from the Supreme Court's own copy, because a coaching site dates it 25 November and that error is circulating.
+
+## R-14 · the wagon, one date and one toll
+
+The served page now says the wagon "left Tirur on 19 November and was opened at Podanur on 20 November 1921", under a heading dated 20 November. The records need to settle three things in one block: **the sealing date and hour at Tirur**, **the opening at Podanur**, and **the toll** on its four competing figures, 56 dead at the door with 6 more on the platform, 64, 67 and 70. The page prints 64 and 70. Name the return each figure comes from, the way the CSV rules require, and do not choose between them silently. The earlier "10 November" line has been deleted from the source and must not return.
+
+## R-15 · the 2026 Supreme Court Act, its number and the ordinance date
+
+The page says the Supreme Court (Number of Judges) Amendment Act, 2026 is **Act 14 of 2026**, assented on 11 August 2026, and that the ordinance was promulgated on **16 May 2026** with the Act deemed in force the same day. Assent, the 34 to 38 increase, the 33 to 37 puisne change, and the eight strengths are confirmed. **The Act number is not confirmed anywhere I can find**, and one report places the ordinance on 17 May rather than 16. One block is needed with the Gazette number of the Act and the ordinance date as printed, both dates if the sources disagree.
