@@ -7757,3 +7757,9 @@ from figures_ch20 import FIGS as _CH20  # noqa: E402
 FIGS.update(_CH20)
 from figures_ch21 import FIGS as _CH21  # noqa: E402
 FIGS.update(_CH21)
+
+# The Room and Hub plates of the standing instruction of 29 October 2026
+# (`polity/blueprints/PLATE-STANDARD-INFO.md`): rooms where a decision was taken,
+# and hubs where an authority meets its instrument.
+from figures_plates_ch01 import PLATES as _PLATES01  # noqa: E402
+FIGS.update(_PLATES01)
