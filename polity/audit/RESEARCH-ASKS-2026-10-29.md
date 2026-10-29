@@ -193,3 +193,15 @@ All four are correct on the page and none is in `part-12`. Each is one sentence 
 **Two, Q10.** The block says the authoritative Hindi text "was published in 1988 and took effect in 1993" and cites Article 394A with section 5 of the Official Languages Act 1963. Article 394A was brought into force on 9 December 1987 and contains no 1993. **Produce a source for 1993 or delete the figure**; if the point is that the Hindi text of later amendments is prepared under the Official Languages Act, say that instead.
 
 **Three, the substance behind R-21 one.** Ambedkar's reply on 15 November 1948 had two reasons, and the record should carry both: first, that the Constitution is a mechanism for regulating organs of the State and not for installing a social system, so committing to socialism in it takes away the people's liberty to decide; second, that the amendment was "purely superfluous" because Part IV already said it. Every chapter that argues 1948 against 1976 currently uses only the second, and the first is the one an examiner will put to a candidate.
+
+---
+
+## R-22 · three errors in `part-10` that the page copied, and one count the pack invented
+
+**One, line 340.** The block says the Comptroller and Auditor General is "neither elected nor appointed by the President but created by a statute". Article 148(1) says he "shall be appointed by the President by warrant under his hand and seal"; the statute governs his tenure and duties and his removal follows the judges' procedure. The distinction between this chapter's map and the constitutional bodies' map survives the correction, and it is the removal insulation and the statutory duties that make it, not the appointment.
+
+**Two, line 347 and 11.0.** "13 articles for 5 offices" is not a count of anything in the map, which names 52, 54, 55, 56 to 62, 63 to 71, 72 to 78 and 76. Either list thirteen or delete the number. And the range "72 to 78 for the powers and the Council" begins with Article 72, which is the pardoning power; the Council is 74, 75 and 78.
+
+**Three, line 558.** The Vice President named in the block is Jagdeep Dhankhar, in office from 11 August 2022, who resigned on **21 July 2025**; **C. P. Radhakrishnan** was elected on **9 September 2025** with 452 of 752 valid votes against 300 and sworn in on **12 September 2025**. The block must carry the resignation, the election and the oath, because the vacancy is the only recent use of Article 65(2) and this chapter teaches that clause.
+
+**Four, the new station the chapter needs.** The 2025 Vice Presidential election is the cleanest recent illustration in the book of the difference between Article 54 and Article 66: the college was the members of **both Houses**, the vacancy came by **resignation**, the election was held within the sixty day window of Article 62 read with Article 65(2), and the result was a **452 to 300** division of 752 valid votes. Research it as a station, not as a footnote.
