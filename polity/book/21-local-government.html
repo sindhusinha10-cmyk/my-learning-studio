@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Local Government</title>
+<style>
+:root{
+  --ink:#14161b; --soft:#3f4551; --mute:#6d7480; --rule:#e0dbd0;
+  --ink-soft:#3f4551; --ink-mute:#6d7480; --rule-strong:#c9c2b2;
+  --font-sans:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --font-mono:ui-monospace,Consolas,Menlo,monospace;
+  --paper:#fffdf9; --panel:#fbf8f1; --saffron:#b3491a; --indigo:#33397f;
+  --green:#14604a; --crimson:#9c1c2b; --gold:#7d6218;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{font-size:19px}
+body{margin:0;background:#efece4;color:var(--ink);font-family:var(--serif);
+     line-height:1.62;-webkit-font-smoothing:antialiased}
+.page{max-width:47rem;margin:0 auto;background:var(--paper);
+      padding:4.5rem 3.4rem 6rem;box-shadow:0 1px 24px rgba(0,0,0,.08)}
+a{color:var(--indigo);text-decoration:none;border-bottom:1px solid rgba(51,57,127,.3)}
+a:hover{border-bottom-color:var(--indigo)}
+
+/* ---------- running head and plates ---------- */
+.runhead{font-family:var(--sans);font-size:.66rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--mute);display:flex;justify-content:space-between;
+  border-bottom:1px solid var(--rule);padding-bottom:.5rem;margin-bottom:3rem}
+.chapopen{margin:0 0 3rem;border-bottom:3px double var(--rule);padding-bottom:2rem}
+.chapno{font-family:var(--sans);font-size:.72rem;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--saffron)}
+.chapopen h1{font-size:2.5rem;line-height:1.13;margin:.7rem 0 1rem;font-weight:600;
+  letter-spacing:-.01em}
+.dek{font-size:1.12rem;color:var(--soft);font-style:italic;margin:0 0 1.4rem;max-width:38rem}
+.settles{font-family:var(--sans);font-size:.86rem;line-height:1.55;color:var(--soft);
+  background:var(--panel);border-left:3px solid var(--gold);padding:.9rem 1.1rem}
+.settles b{color:var(--ink)}
+
+/* ---------- text ---------- */
+h2{font-size:1.36rem;margin:3.2rem 0 .9rem;font-weight:600;line-height:1.28;
+   letter-spacing:-.005em}
+h2 .n{font-family:var(--sans);font-size:.78rem;color:var(--saffron);
+  letter-spacing:.1em;display:block;margin-bottom:.35rem}
+h3{font-size:1.04rem;margin:2rem 0 .5rem;font-weight:600;font-family:var(--sans)}
+p{margin:0 0 1.05rem}
+p.lead{font-size:1.06rem;color:var(--soft)}
+p.lead::first-letter{float:left;font-size:3.1rem;line-height:.86;padding:.18rem .5rem 0 0;
+  color:var(--saffron);font-weight:600}
+em{font-style:italic}
+/* Hindi gloss line on a card: a sentence of terms, not a sentence of prose */
+p.hi{font-family:var(--sans);font-size:.82rem;color:var(--soft);
+  border-left:3px solid rgba(125,98,24,.45);padding:.1rem 0 .1rem .7rem;margin:.7rem 0 0}
+p.hi b{color:var(--ink);font-weight:600}
+.hi{font-family:var(--sans);font-size:.92em;color:var(--soft);
+    background:rgba(125,98,24,.10);padding:0 .18em;border-radius:2px}
+strong{font-weight:600}
+blockquote{margin:1.6rem 0;padding:.2rem 0 .2rem 1.3rem;border-left:3px solid var(--rule);
+  font-style:italic;color:var(--soft)}
+ul,ol{margin:0 0 1.1rem;padding-left:1.4rem}
+li{margin:.3rem 0}
+
+/* ---------- figures: one idea, one figure, one place ---------- */
+figure.fig{margin:2.3rem 0;padding:0;break-inside:avoid;page-break-inside:avoid}
+figure.fig svg{width:100%;height:auto;display:block;background:#fff;
+  border:1px solid var(--rule);border-radius:3px;padding:.6rem}
+figure.fig.scene img{width:100%;height:auto;display:block;border-radius:3px;
+  border:1px solid var(--rule)}
+figcaption{font-family:var(--sans);font-size:.78rem;line-height:1.5;color:var(--soft);
+  margin-top:.7rem;padding-left:.2rem;border-left:2px solid var(--saffron);
+  padding-left:.8rem}
+figcaption b{color:var(--ink);font-weight:600}
+figcaption .fignum{display:block;font-size:.66rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--mute);margin-bottom:.2rem}
+figcaption .what{display:block;margin-top:.35rem;color:var(--mute);font-size:.96em}
+
+/* ---------- boxes ---------- */
+.box{font-family:var(--sans);font-size:.87rem;line-height:1.55;margin:1.9rem 0;
+  padding:1.1rem 1.2rem;background:var(--panel);border:1px solid var(--rule);
+  border-top:3px solid var(--indigo);break-inside:avoid}
+.box .tag{display:block;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--indigo);margin-bottom:.45rem}
+.box.trap{border-top-color:var(--crimson)}.box.trap .tag{color:var(--crimson)}
+.box.mp{border-top-color:var(--green)}.box.mp .tag{color:var(--green)}
+.box.arg{border-top-color:var(--gold)}.box.arg .tag{color:var(--gold)}
+.box.def{border-top-color:var(--saffron)}.box.def .tag{color:var(--saffron)}
+.box.card{border-top-color:var(--indigo);background:var(--panel)}
+.box.card .tag{color:var(--indigo)}
+.box.card p{margin:.45rem 0}
+.box.card b{font-family:var(--sans);font-size:.72rem;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--mute)}
+
+
+/* imported: the BY HAND block from assets/notes.css */
+/* ---- BY HAND: the margin sketch, the note card, and the order of the answer ----
+   One block closes every station. It is the part a candidate carries into the
+   hall, so it is set apart from the prose and reads the same in print: a panel
+   with an indigo edge, the sketch at full measure, the card on a dashed box, and
+   the marks in their own column. */
+.byhand{margin:2.4rem 0 2rem;padding:1.1rem 1.25rem 1.25rem;
+  border:1px solid var(--rule-strong);border-left:3px solid var(--indigo);
+  border-radius:6px;background:var(--panel)}
+.byhand h3{margin:0 0 .55rem;font-size:1.02rem;font-weight:600;line-height:1.35;
+  color:var(--ink)}
+.byhand .bh-tag{display:inline-block;margin-right:.5rem;padding:.1rem .42rem;
+  font-family:var(--font-mono);font-size:.66rem;font-weight:700;letter-spacing:.14em;
+  color:var(--panel);background:var(--indigo);border-radius:3px;vertical-align:.08em}
+.byhand .bh-q{margin:0 0 .45rem;font-size:.96rem;line-height:1.5;color:var(--ink)}
+.byhand .bh-q b{font-family:var(--font-mono);font-size:.82rem;letter-spacing:.06em;
+  color:var(--indigo)}
+.byhand .bh-say{margin:0 0 1rem;font-size:.85rem;line-height:1.5;color:var(--ink-mute)}
+.byhand figure.fig{margin:.4rem 0 1.3rem}
+.byhand figure.fig svg{max-width:38rem}
+.byhand .bh-card{margin:0 0 1.1rem;padding:.85rem 1rem .9rem;
+  border:1px dashed var(--rule-strong);border-radius:5px;background:var(--paper)}
+.byhand .bh-cap{margin:0 0 .55rem;font-family:var(--font-mono);font-size:.68rem;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--ink-mute)}
+.byhand .bh-list{margin:0;padding:0;list-style:none;counter-reset:bh;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.32rem 1.6rem;
+  font-size:.9rem;line-height:1.45;color:var(--ink-soft)}
+.byhand .bh-list li{counter-increment:bh;position:relative;padding-left:1.45rem;margin:0}
+.byhand .bh-list li::before{content:counter(bh);position:absolute;left:0;top:.02rem;
+  font-family:var(--font-mono);font-size:.74rem;font-weight:700;color:var(--indigo)}
+.byhand table.bh-order{margin:0;font-size:.88rem}
+.byhand table.bh-order th{font-family:var(--font-mono);font-size:.66rem;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--ink-mute);font-weight:700}
+.byhand table.bh-order td{vertical-align:top;line-height:1.45}
+.byhand table.bh-order td:first-child{white-space:nowrap;font-weight:600;
+  color:var(--ink)}
+.byhand table.bh-order td.n{text-align:right;font-family:var(--font-mono);
+  font-size:.8rem;white-space:nowrap;color:var(--ink-soft)}
+.byhand table.bh-order tr.bh-tot td{border-top:1.5px solid var(--rule-strong);
+  font-weight:700;color:var(--ink)}
+.byhand table.bh-order tr.bh-tot td.n{color:var(--indigo)}
+@media (max-width:720px){.byhand .bh-list{grid-template-columns:1fr}}
+@media print{
+  .byhand{break-inside:auto}
+  .byhand .bh-card,.byhand table.bh-order{break-inside:avoid}
+  .byhand h3,.byhand .bh-q,.byhand .bh-say{break-after:avoid}
+}
+/* imported: the rail block from assets/notes.css */
+ul.rail { list-style: none; margin: 0.1rem 0 0; padding: 0; display: grid; gap: 0.22rem; }
+ul.rail > li { position: relative; margin: 0; padding-left: 0.8rem; line-height: 1.45; }
+ul.rail > li::before { content: ""; position: absolute; left: 0; top: 0.55em;
+  width: 0.3rem; height: 0.3rem; border-radius: 50%; background: var(--saffron); }</style>
+</head>
+<body>
+<div class="page"><div class="bookpage"><nav class="booktoc"><h2>On this page</h2><div class="grp">Part 1 · The amendment</div><a href="#s20-0"><b>20.0</b>Three dates</a><div class="grp">Part 1 · The amendment</div><a href="#s20-1"><b>20.1</b>Three tiers</a><div class="grp">Part 2 · The design</div><a href="#s20-2"><b>20.2</b>Reservation and term</a><div class="grp">Part 2 · The design</div><a href="#s20-3"><b>20.3</b>Subjects and money</a><div class="grp">Part 2 · The design</div><a href="#s20-4"><b>20.4</b>The commission and the court</a><div class="grp">Part 3 · The exception</div><a href="#s20-5"><b>20.5</b>PESA</a><div class="grp">Part 4 · Madhya Pradesh and the present</div><a href="#s20-6"><b>20.6</b>The towns and the State</a><div class="grp">Part 5 · The apparatus</div><a href="#s20-7"><b>20.7</b>The card</a><div class="grp">Part 5 · The apparatus</div><a href="#s20-8"><b>20.8</b>Current affairs</a><div class="grp">Part 5 · The apparatus</div><a href="#s20-9"><b>20.9</b>Questions</a></nav><div class="bookbody"><div class="runhead"><span>The Constitution and How It Was Made</span><span>Chapter 20</span></div><div class="chapopen" data-chapter="20">
+<span class="chapno">Chapter 20</span>
+<h1>Local Government,<br>and the Village That Was Written In</h1>
+<p class="dek">Until 1992 a panchayat existed because a State legislature had made one, and it could be
+dissolved by the same legislature on any working day. The <b>Seventy-third</b> and <b>Seventy-fourth</b>
+Amendments put three elected tiers and a village assembly into the Constitution itself, and gave them what a
+State statute can never give: a term of <b>five years</b>, an election that must be held before that term ends,
+and a <b>six month</b> ceiling on the interval after a dissolution. This chapter reads Part IX and Part IXA
+clause by clause, and it reads the State's own version of them in the last station, because a Madhya Pradesh
+paper asks about the State Act and not about the Union design.</p>
+<div class="settles"><b>What this chapter settles.</b> The one place the Constitution named local government
+before 1992; the two committees and the two Bills of December 1992 that came into force on <b>1 June 1993</b>;
+the <b>gram sabha</b> and why it is not a tier; <b>Article 243B</b> and the <b>20 lakh</b> proviso; the
+reservation floor in <b>Article 243D</b>; the <b>five year</b> term and the <b>six month</b> rule in
+<b>Article 243E</b>; the <b>29</b> subjects of the Eleventh Schedule and the <b>18</b> of the Twelfth; the
+<b>State Finance Commission</b> every five years; the <b>State Election Commission</b> and the door
+<b>Article 243-O</b> shuts; <b>PESA</b> and the one gram sabha that can refuse a mine; the counts as on
+<b>8 November 2024</b> and the reason they move; and Madhya Pradesh, whose <b>313</b> janpad panchayats have
+not moved in a decade while its gram panchayat count changes with every notification.</div>
+</div>
+
+<h2 id="s20-0" data-station="s20-0" data-num="20.0" data-nav="Three dates" data-group="Part 1 · The amendment"><span class="n">20.0</span>Three dates, and a body that had no constitution</h2>
+
+<p><b>The answer in twenty seconds.</b> Before the amendments of 1992, panchayats were created only by
+<b>State statutes</b>, so a State could dissolve them by ordinary law, and the Constitution named local
+government in <b>1</b> place: the directive in <b>Article 40</b> of the Directive Principles, which asks the
+State to organise village panchayats. A directive is a promise to legislate, not a guarantee of a body, and for
+forty two years the promise was the whole of the constitutional position.</p>
+
+<p><b>Two committees, two shapes.</b> The <b>Balwantrai Mehta Committee</b> of <b>1957</b> recommended a
+<b>3</b> tier system of democratic decentralisation, and the <b>Ashok Mehta Committee</b> of <b>1977</b>
+recommended a <b>2</b> tier system. The two reports are twenty years apart and they disagree about the middle
+rung, which is the disagreement the proviso to Article 243B later settled in favour of the States.<sup>‡</sup></p>
+
+<p><b>The two Bills, and the date that is not the date.</b> The Constitution (Seventy-third Amendment) Bill and
+the Seventy-fourth were passed in <b>December 1992</b> and came into force on <b>1 June 1993</b>. A page that
+gives <b>1993</b> as the year of the amendment is wrong: the Acts are of 1992 and their commencement is 1993,
+and the difference matters in a question that asks when the amendment was <i>made</i>.</p>
+
+<p class="hi">संक्षेप में: 1992 से पहले पंचायत केवल राज्य कानून की संतान थी; 73वें और 74वें संशोधन ने उसे संविधान में लिखा, और तारीख 1992 की है जबकि प्रारंभ 1 जून 1993 से हुआ।</p>
+
+<h2 id="s20-1" data-station="s20-1" data-num="20.1" data-nav="Three tiers" data-group="Part 1 · The amendment"><span class="n">20.1</span>The three tiers, and the body that is not one</h2>
+
+<p><b>Twenty seconds.</b> <b>Article 243B</b> requires panchayats at <b>3</b> levels, village, intermediate and
+district, and the proviso lets a State with a population not exceeding <b>20 lakh</b> leave the intermediate
+level out. <b>Article 243A</b> is a different animal altogether: the <b>gram sabha</b> consists of all persons
+registered in the electoral rolls of a village, so it is the only constitutional body in India whose membership
+needs no election at all.</p>
+
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 562" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="tree" role="img" aria-label="A tree of Part IX: Article 243B requires panchayats at the village, intermediate and district levels, the proviso lets a State with a population not exceeding 20 lakh skip the intermediate level, and Article 243A creates the gram sabha, which consists of all registered voters and is therefore not one of the three tiers."><desc>blocks F-003 F-004 V-001 X-002. The structure of Part IX: three tiers, the 20 lakh proviso, and the gram sabha.</desc><defs><marker id="ar-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="562" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17" fill="#23211e" font-weight="600">Three tiers and one body that is not a tier</text><rect x="44.0" y="82.0" width="206.0" height="62.0" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.4"/>
+<text x="58.0" y="107.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211e" font-weight="600">Part IX of the</text>
+<text x="58.0" y="124.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211e" font-weight="600">Constitution</text>
+<line x1="250.0" y1="109.0" x2="284.0" y2="109.0" stroke="#33475b" stroke-width="1.5"/>
+<line x1="284.0" y1="109.0" x2="284.0" y2="412.0" stroke="#33475b" stroke-width="1.5"/>
+<line x1="284.0" y1="110.0" x2="310.0" y2="110.0" stroke="#3e5a4c" stroke-width="1.4" marker-end="url(#ar-1)"/>
+<rect x="310.0" y="88.0" width="288.0" height="50.0" rx="7" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.1"/>
+<text x="324.0" y="112.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211e" font-weight="600">Article 243B: three levels in every</text>
+<text x="324.0" y="128.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211e" font-weight="600">State</text>
+<line x1="600.0" y1="112.0" x2="632.0" y2="132.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-1)"/>
+<circle cx="636" cy="132" r="3" fill="#3e5a4c"/>
+<text x="648.0" y="136.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6f675c">Village level: the gram panchayat</text>
+<line x1="600.0" y1="112.0" x2="632.0" y2="158.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-1)"/>
+<circle cx="636" cy="158" r="3" fill="#3e5a4c"/>
+<text x="648.0" y="162.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6f675c">Intermediate level: the panchayat samiti</text>
+<line x1="600.0" y1="112.0" x2="632.0" y2="184.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-1)"/>
+<circle cx="636" cy="184" r="3" fill="#3e5a4c"/>
+<text x="648.0" y="188.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6f675c">District level: the zila panchayat</text>
+<line x1="284.0" y1="234.0" x2="310.0" y2="234.0" stroke="#96603f" stroke-width="1.4" marker-end="url(#ar-1)"/>
+<rect x="310.0" y="212.0" width="288.0" height="50.0" rx="7" fill="#f3e9e1" stroke="#96603f" stroke-width="1.1"/>
+<text x="324.0" y="236.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211e" font-weight="600">The proviso: a State under 20 lakh</text>
+<text x="324.0" y="252.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211e" font-weight="600">may skip the middle</text>
+<line x1="600.0" y1="236.0" x2="632.0" y2="256.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-1)"/>
+<circle cx="636" cy="256" r="3" fill="#96603f"/>
+<text x="648.0" y="260.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6f675c">Article 243B proviso</text>
+<line x1="600.0" y1="236.0" x2="632.0" y2="282.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-1)"/>
+<circle cx="636" cy="282" r="3" fill="#96603f"/>
+<text x="648.0" y="286.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6f675c">Goa and Sikkim run two tiers</text>
+<line x1="600.0" y1="236.0" x2="632.0" y2="308.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-1)"/>
+<circle cx="636" cy="308" r="3" fill="#96603f"/>
+<text x="648.0" y="312.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6f675c">A Union territory may do the same</text>
+<line x1="284.0" y1="358.0" x2="310.0" y2="358.0" stroke="#74383c" stroke-width="1.4" marker-end="url(#ar-1)"/>
+<rect x="310.0" y="336.0" width="288.0" height="50.0" rx="7" fill="#f1e5e5" stroke="#74383c" stroke-width="1.1"/>
+<text x="324.0" y="360.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211e" font-weight="600">Article 243A: the gram sabha, which</text>
+<text x="324.0" y="376.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211e" font-weight="600">is not a tier</text>
+<line x1="600.0" y1="360.0" x2="632.0" y2="380.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-1)"/>
+<circle cx="636" cy="380" r="3" fill="#74383c"/>
+<text x="648.0" y="384.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6f675c">All voters registered in the village</text>
+<line x1="600.0" y1="360.0" x2="632.0" y2="406.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-1)"/>
+<circle cx="636" cy="406" r="3" fill="#74383c"/>
+<text x="648.0" y="410.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6f675c">No election of its own</text>
+<line x1="600.0" y1="360.0" x2="632.0" y2="432.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-1)"/>
+<circle cx="636" cy="432" r="3" fill="#74383c"/>
+<text x="648.0" y="436.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6f675c">Powers that the State legislature confers</text>
+<rect x="28" y="474" width="924" height="52" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="474" width="4" height="52" fill="#8b7434"/>
+<text x="46.0" y="494.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="514.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">The commonest error on this page is a drawing of four tiers. The gram sabha sits beside the three, not under them.</text></svg><figcaption><span class="fignum">Fig 1</span><b>Three tiers, and the body that is not one</b>. Part IX in one drawing: three elected tiers, a proviso that removes the middle one in a small State, and a village assembly that is not a tier at all.</figcaption></figure>
+
+<p><b>Why the second tier can vanish.</b> The proviso is not a drafting accident. It recognises that a small
+State has no room for three rungs, and it is why <b>Goa</b>, <b>Sikkim</b> and some <b>Union territories</b> run
+<b>2</b> tiers rather than three. A question that asks how many tiers a State must have has the answer "three,
+unless the proviso applies", and a candidate who answers "three" flatly has answered the general rule and not the
+article.</p>
+
+<blockquote class="box"><p>"There shall be constituted in every State, Panchayats at the village, intermediate
+and district levels in accordance with the provisions of this Part. Provided that Panchayats at the intermediate
+level may not be constituted in a State having a population not exceeding twenty lakhs."</p>
+<footer>Article 243B, in full, which is two sentences and one exception.</footer></blockquote>
+
+<p><b>The correction this station exists to make.</b> The gram sabha is not the lowest tier of the panchayat
+system. It is the body of all registered voters of a village, and the three tiers are the <b>gram panchayat</b>,
+the <b>intermediate panchayat</b> and the <b>district panchayat</b>. A page that draws four tiers, or that calls
+the gram sabha the first tier, has turned the electorate into an institution, which is precisely the confusion
+the article was written to avoid.</p>
+
+<p class="hi">हिंदी में · ग्राम सभा · पंचायत · त्रिस्तरीय व्यवस्था · जनसंख्या सीमा</p>
+
+<h2 id="s20-2" data-station="s20-2" data-num="20.2" data-nav="Reservation and term" data-group="Part 2 · The design"><span class="n">20.2</span>Reservation, the term, and the six month rule</h2>
+
+<p><b>Twenty seconds.</b> <b>Article 243D</b> reserves seats for the Scheduled Castes and the Scheduled Tribes
+in proportion to their population in the panchayat area, provides that not less than <b>3 tenths</b> of the total
+number of seats reserved for women, and applies the same reservation to the offices of chairperson.
+<b>Article 243E</b> gives every panchayat a term of <b>5 years</b> from its first meeting and a
+<b>6 month</b> ceiling for constituting a new body after a dissolution.</p>
+
+<p><b>Reservation as a floor, not a concession.</b> The words "in proportion to their population" and "not less
+than" do the work here. A State cannot decide that a panchayat area needs no reservation, and it cannot lower the
+women's share below <b>3 tenths</b>; it can only go higher, which most States have done in their own statutes,
+Madhya Pradesh among them at one half.</p>
+
+<blockquote class="box"><p>"Every Panchayat, unless sooner dissolved under any law for the time being in force,
+shall continue for five years from the date appointed for its first meeting and no longer."</p>
+<footer>Article 243E(1). The words "and no longer" are the part a State ordinance cannot reach.</footer></blockquote>
+
+<p><b>The case that made the clock mandatory.</b> In <b>Bhanumati v. State of Uttar Pradesh</b> the Supreme
+Court held that Article 243E is mandatory, that a State cannot extend the term of a panchayat or postpone its
+election by ordinance, and that the constitutional scheme of holding elections before the term ends is not a
+matter of State convenience. The judgment is the reason the <b>6 month</b> rule is read as a ceiling on
+administration by order and not as a target.</p>
+
+<p><b>The arithmetic of the women's share.</b> <b>13.79 lakh</b> of the <b>31.88 lakh</b> elected panchayat
+members in the country, about <b>43 per cent</b>, are women, which is above the constitutional floor of one third
+because States such as Madhya Pradesh have raised it to one half by statute. The figure is a national total and
+it is printed with the date of the count in <b>20.6</b>, because a total of this kind moves with every
+election.</p>
+
+<h2 id="s20-3" data-station="s20-3" data-num="20.3" data-nav="Subjects and money" data-group="Part 2 · The design"><span class="n">20.3</span>Twenty nine subjects, and the money to do them with</h2>
+
+<p><b>Twenty seconds.</b> <b>Article 243G</b> empowers a State legislature to endow panchayats with the powers
+and responsibilities needed to function as institutions of self government, and the <b>Eleventh Schedule</b>
+lists <b>29</b> subjects, from agriculture and land improvement to drinking water, rural housing and the
+maintenance of community assets. <b>Article 243I</b> requires the Governor to constitute a
+<b>Finance Commission every 5 years</b> to review the financial position of panchayats.</p>
+
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 356" style="display:block;width:100%;height:auto" data-layout="bars" role="img" aria-label="A bar chart of the two schedules: the Eleventh Schedule lists 29 subjects for panchayats under Article 243G, and the Twelfth Schedule lists 18 subjects for municipalities under Article 243W."><desc>blocks F-007 F-014. The Eleventh Schedule at 29 subjects and the Twelfth at 18.</desc><defs><marker id="ar-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="356" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17" fill="#23211e" font-weight="600">Two schedules, and the difference of eleven entries</text><line x1="320.0" y1="74.0" x2="320.0" y2="190.0" stroke="#6f675c" stroke-width="1.4"/>
+<line x1="320.0" y1="190.0" x2="886.0" y2="190.0" stroke="#6f675c" stroke-width="1.4" marker-end="url(#ar-2)"/>
+<text x="306.0" y="112.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e" text-anchor="end">Eleventh: panchayats, Article 243G</text>
+<rect x="322.0" y="96.0" width="540.0" height="24.0" rx="4" fill="#3e5a4c" stroke="#3e5a4c" stroke-width="0"/>
+<text x="872.0" y="113.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#3e5a4c" font-weight="600">29</text>
+<text x="306.0" y="158.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e" text-anchor="end">Twelfth: municipalities, Article 243W</text>
+<rect x="322.0" y="142.0" width="335.2" height="24.0" rx="4" fill="#33475b" stroke="#33475b" stroke-width="0"/>
+<text x="667.2" y="159.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#33475b" font-weight="600">18</text>
+<text x="886.0" y="212.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#6f675c" text-anchor="end">subjects entrusted, Eleventh Schedule against Twelfth Schedule</text>
+<text x="44.0" y="212.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#6f675c">A village is entrusted with 29 subjects and a town with 18</text>
+<rect x="28" y="250" width="924" height="70" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="250" width="4" height="70" fill="#8b7434"/>
+<text x="46.0" y="270.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="290.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">Agriculture, land improvement and drinking water are village subjects. Fire services, urban forestry and slum</text>
+<text x="46.0" y="308.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">improvement are town subjects.</text></svg><figcaption><span class="fignum">Fig 2</span><b>Twenty nine against eighteen</b>. The two lists of subjects side by side, 29 for the panchayat and 18 for the municipality, which is the arithmetic of what a village does that a town does not.</figcaption></figure>
+
+<blockquote class="box"><p>"Subject to the provisions of this Constitution, the Legislature of a State may, by
+law, endow the Panchayats with such powers and authority as may be necessary to enable them to function as
+institutions of self-government and such law may contain provisions for the devolution of powers and
+responsibilities upon Panchayats at the appropriate level."</p>
+<footer>Article 243G. The verb is "may", which is why the schedule is a menu and not a mandate.</footer></blockquote>
+
+<p><b>The word that decides the station.</b> Article 243G says the legislature <i>may</i> endow, and Article 243I
+says the Governor <i>shall</i> constitute a Finance Commission. The distinction is the whole of the State's
+discretion: a State can pass a law that devolves nothing to the 29 subjects and still be within the article, but
+it cannot refuse to appoint the commission that reports on what it has not devolved.</p>
+
+<p><b>The commission and its three jobs.</b> The State Finance Commission recommends the principles on which
+taxes, duties, tolls and fees may be assigned to the panchayats, the principles on which grants in aid may be
+given out of the <b>Consolidated Fund of the State</b>, and the measures needed to improve the finances of the
+panchayats. It is the state level twin of the Union Finance Commission, and it is the body a mains answer names
+when the question is why a panchayat with 29 subjects has no money to spend on any of them.</p>
+
+<p><b>What the papers ask at this station.</b> The prelims have asked for the number of subjects in the
+Eleventh Schedule, which is <b>29</b> and not 18. The mains have asked what a State Finance Commission does for
+panchayat finances, and the answer has to name the three recommendations above and the five year cycle, because a
+description of the body without its cycle is half an answer.</p>
+
+<h2 id="s20-4" data-station="s20-4" data-num="20.4" data-nav="The commission and the court" data-group="Part 2 · The design"><span class="n">20.4</span>The commission that runs the poll, and the door that is shut</h2>
+
+<p><b>Twenty seconds.</b> <b>Article 243K</b> vests the superintendence, direction and control of the
+preparation of electoral rolls and of the conduct of all panchayat elections in a <b>State Election
+Commission</b>, consisting of a single <b>State Election Commissioner</b>, appointed by the <b>Governor</b> and
+removable only in the manner provided for a judge of a <b>High Court</b>. <b>Article 243-O</b> bars a court from
+interfering in an electoral matter except by an election petition presented in the manner the State legislature
+provides.</p>
+
+<p><b>Why one officer and not a board.</b> A single commissioner is a design choice with a cost and a benefit:
+the benefit is that responsibility cannot be shared, and the cost is that the officer's independence has to be
+protected by the removal clause, because there is no collegial body to lean on. The removal clause is therefore
+the whole of the guarantee, and it is the clause a State government attacks when it wants an inconvenient
+election postponed.</p>
+
+<p><b>The case, and what it protects.</b> In <b>State of Punjab v. Salil Sabhlok</b> the Court held that the
+State Election Commissioner is a constitutional officer whose independence is protected, and that the tenure and
+removal provisions of Article 243K must be read so that a State government cannot remove the Commissioner for
+holding an inconvenient election. The article and the judgment together make the office a small copy of the
+Election Commission, with the same architecture and a smaller jurisdiction.</p>
+
+<p><b>The door, and why it is not a denial of justice.</b> Article 243-O has the same architecture as
+<b>Article 329</b> for Parliament and the State legislatures. The point of both is that an election is completed
+before it is litigated, so a defeated candidate cannot get an injunction stopping a result; the remedy is an
+election petition afterwards, which is slower and more accurate than a stay in the middle.</p>
+
+<h2 id="s20-5" data-station="s20-5" data-num="20.5" data-nav="PESA" data-group="Part 3 · The exception"><span class="n">20.5</span>The Fifth Schedule, PESA, and the strongest gram sabha in India</h2>
+
+<p><b>Twenty seconds.</b> <b>Article 243M</b> exempts the Fifth Schedule areas from Part IX, and Parliament then
+passed the <b>Panchayats (Extension to Scheduled Areas) Act, 1996</b> to extend the Part there with
+modifications. A Scheduled Area panchayat therefore draws its powers from a <b>parliamentary statute</b> and not
+only from a State law, which is why the gram sabha there can do what no other gram sabha can.</p>
+
+<p><b>What section 4 gives.</b> Under <b>section 4</b> of the 1996 Act the gram sabha of a Scheduled Area must
+be consulted before <b>land acquisition</b>, before the <b>rehabilitation of displaced persons</b>, before the
+grant of a <b>mining lease for minor minerals</b>, and before the <b>alienation of land</b> in a Scheduled Area,
+and <b>section 4(m)</b> makes it competent to manage <b>minor water bodies</b>. That is the strongest set of
+powers any gram sabha holds anywhere in India, and it is a set of powers that a State statute cannot take
+away.</p>
+
+<p><b>Niyamgiri.</b> In <b>Orissa Mining Corporation v. Ministry of Environment and Forest</b> the Court
+protected the gram sabha's power under PESA and the Forest Rights Act in the Niyamgiri hills, holding that the
+consent of the gram sabha was required before the mining lease could go forward. It is the leading illustration
+of section 4, and the reason a Scheduled Area answer should cite the statute first and the case second.</p>
+
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 286" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="flow" role="img" aria-label="A flow of the PESA powers: under section 4 of the 1996 Act the gram sabha of a Scheduled Area must be consulted before land acquisition, before the rehabilitation of displaced persons, before the grant of a mining lease for minor minerals and before the alienation of land, and section 4(m) makes it competent to manage minor water bodies."><desc>blocks F-011 F-012 J-003. The PESA consents of section 4.</desc><defs><marker id="ar-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="286" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17" fill="#23211e" font-weight="600">Five powers that a State statute cannot take away</text><rect x="60.0" y="88.0" width="151.2" height="74.0" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.2"/>
+<text x="72.0" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">Land acquisition:</text>
+<text x="72.0" y="130.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">consult first</text>
+<line x1="211.2" y1="125.0" x2="233.2" y2="125.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-3)"/>
+<rect x="237.2" y="88.0" width="151.2" height="74.0" rx="8" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.2"/>
+<text x="249.2" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">Rehabilitation of</text>
+<text x="249.2" y="130.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">the displaced</text>
+<line x1="388.4" y1="125.0" x2="410.4" y2="125.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-3)"/>
+<rect x="414.4" y="88.0" width="151.2" height="74.0" rx="8" fill="#f3e9e1" stroke="#96603f" stroke-width="1.2"/>
+<text x="426.4" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">A mining lease for</text>
+<text x="426.4" y="130.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">minor minerals</text>
+<line x1="565.6" y1="125.0" x2="587.6" y2="125.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-3)"/>
+<rect x="591.6" y="88.0" width="151.2" height="74.0" rx="8" fill="#f2eddd" stroke="#8b7434" stroke-width="1.2"/>
+<text x="603.6" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">Alienation of land</text>
+<text x="603.6" y="130.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">in a Scheduled</text>
+<text x="603.6" y="146.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">Area</text>
+<line x1="742.8" y1="125.0" x2="764.8" y2="125.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-3)"/>
+<rect x="768.8" y="88.0" width="151.2" height="74.0" rx="8" fill="#f1e5e5" stroke="#74383c" stroke-width="1.2"/>
+<text x="780.8" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">Minor water</text>
+<text x="780.8" y="130.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">bodies: section</text>
+<text x="780.8" y="146.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">4(m)</text>
+<rect x="28" y="180" width="924" height="70" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="180" width="4" height="70" fill="#8b7434"/>
+<text x="46.0" y="200.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="220.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">Article 243M exempts the Fifth Schedule areas from Part IX, so these powers come from Parliament and not from the</text>
+<text x="46.0" y="238.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">State legislature.</text></svg><figcaption><span class="fignum">Fig 3</span><b>The one gram sabha that can refuse</b>. The four consents and the water body power that make a Scheduled Area gram sabha the strongest village assembly in India.</figcaption></figure>
+
+<p class="hi">हिंदी में · अनुसूचित क्षेत्र · ग्राम सभा की सहमति · खनन पट्टा · पंचायत विस्तार अधिनियम</p>
+
+<h2 id="s20-6" data-station="s20-6" data-num="20.6" data-nav="The towns and the State" data-group="Part 4 · Madhya Pradesh and the present"><span class="n">20.6</span>The towns, the district plan, the counts, and Madhya Pradesh</h2>
+
+<p><b>Twenty seconds.</b> <b>Article 243Q</b> provides for <b>3</b> kinds of urban local body: a
+<b>Nagar Panchayat</b> for a transitional area, a <b>Municipal Council</b> for a smaller urban area and a
+<b>Municipal Corporation</b> for a larger urban area, and the State decides which area falls in which class on
+the basis of population, density and revenue. <b>Article 243W</b> read with the <b>Twelfth Schedule</b> gives
+municipal bodies <b>18</b> subjects, and <b>Article 243ZD</b> requires every district to have a
+<b>District Planning Committee</b>.</p>
+
+<p><b>The eleven subject gap.</b> The Twelfth Schedule is shorter than the Eleventh by <b>11</b> entries, because
+a town does fewer things than a village: it plans land use, runs fire services, regulates building, keeps urban
+forestry and attends to slums and urban poverty, and it does not do agriculture, land improvement, minor
+irrigation or rural housing. The comparison is the quickest way to remember both lists.</p>
+
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 286" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="flow" role="img" aria-label="A flow of the five clocks in Part IX: a panchayat holds office for five years from its first meeting under Article 243E, the election must be held before the term ends, a dissolved panchayat must be replaced within six months, Article 243I requires a Finance Commission every five years, and Article 243K hands the roll and the poll to a State Election Commission."><desc>blocks F-006 V-002 J-001 F-008 F-009. The five clocks of Part IX: term, election, dissolution, finance and poll.</desc><defs><marker id="ar-4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="286" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17" fill="#23211e" font-weight="600">Five clocks that a State cannot stop</text><rect x="60.0" y="88.0" width="151.2" height="74.0" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.2"/>
+<text x="72.0" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">Term: 5 years from</text>
+<text x="72.0" y="130.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">the first meeting</text>
+<line x1="211.2" y1="125.0" x2="233.2" y2="125.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-4)"/>
+<rect x="237.2" y="88.0" width="151.2" height="74.0" rx="8" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.2"/>
+<text x="249.2" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">Election before</text>
+<text x="249.2" y="130.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">the term ends</text>
+<line x1="388.4" y1="125.0" x2="410.4" y2="125.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-4)"/>
+<rect x="414.4" y="88.0" width="151.2" height="74.0" rx="8" fill="#f3e9e1" stroke="#96603f" stroke-width="1.2"/>
+<text x="426.4" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">Dissolution: new</text>
+<text x="426.4" y="130.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">body in 6 months</text>
+<line x1="565.6" y1="125.0" x2="587.6" y2="125.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-4)"/>
+<rect x="591.6" y="88.0" width="151.2" height="74.0" rx="8" fill="#f2eddd" stroke="#8b7434" stroke-width="1.2"/>
+<text x="603.6" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">Commission: a</text>
+<text x="603.6" y="130.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">Finance Commission</text>
+<text x="603.6" y="146.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">each 5 years</text>
+<line x1="742.8" y1="125.0" x2="764.8" y2="125.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-4)"/>
+<rect x="768.8" y="88.0" width="151.2" height="74.0" rx="8" fill="#f1e5e5" stroke="#74383c" stroke-width="1.2"/>
+<text x="780.8" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">Roll and poll: the</text>
+<text x="780.8" y="130.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">State Election</text>
+<text x="780.8" y="146.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">Commission</text>
+<rect x="28" y="180" width="924" height="70" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="180" width="4" height="70" fill="#8b7434"/>
+<text x="46.0" y="200.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="220.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">Bhanumati v. State of Uttar Pradesh held that Article 243E is mandatory, so none of these clocks can be paused by an</text>
+<text x="46.0" y="238.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">ordinance.</text></svg><figcaption><span class="fignum">Fig 4</span><b>Five clocks, and none of them may be paused</b>. Every clock in Part IX in one line: five years, an election before the end, six months after a dissolution, a Finance Commission every five years, and a commissioner who conducts the poll.</figcaption></figure>
+
+<p><b>The district plan, and the four fifths.</b> The District Planning Committee consolidates the plans prepared
+by the panchayats and the municipalities and prepares a draft development plan for the district, and
+<b>4 fifths</b> of its members are elected by and from the elected members of the district panchayat and the
+municipalities. The fraction is the constitutional guarantee that a district plan is written by the elected
+bodies of the district and not by the district officer.</p>
+
+<p><b>The counts, with their dates.</b> As on <b>8 November 2024</b> the Local Government Directory recorded
+<b>2,55,198</b> gram panchayats, <b>6,711</b> block panchayats and <b>665</b> district panchayats,
+<b>2,62,574</b> panchayats in all, with <b>31.88 lakh</b> elected members, of whom <b>13.79 lakh</b> are women,
+and <b>4,979</b> urban local bodies, of which <b>253</b> are municipal corporations, <b>2,187</b> municipalities
+and <b>2,107</b> Nagar Panchayats, the rest being cantonment boards and notified area councils.</p>
+
+<p><b>Why the count moves.</b> The panchayat count is not stable, and the page prints the date with the number
+for that reason. The same Ministry's material of <b>19 November 2024</b> gives <b>2.55 lakh</b> gram panchayats
+and <b>16,189</b> traditional local bodies, and the <b>September 2026</b> dashboard gives <b>2,55,392</b> gram
+panchayats, <b>6,769</b> block panchayats and <b>675</b> district panchayats. Three documents, three totals, and
+only one thing in common: each is right on its own date.</p>
+
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 400" style="display:block;width:100%;height:auto" data-layout="stat" role="img" aria-label="A panel of four numbers: 2,62,574 panchayats as on 8 November 2024, 31.88 lakh elected members of whom 13.79 lakh are women, 4,979 urban local bodies of which 253 are municipal corporations, and the 313 janpad panchayats of Madhya Pradesh."><desc>blocks F-016 F-017 C-002 M-001. The national and State counts of local bodies.</desc><defs><marker id="ar-5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="400" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17" fill="#23211e" font-weight="600">Four numbers, and every one of them carries a date</text><rect x="46.0" y="92.0" width="207.0" height="132.0" rx="9" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.3"/>
+<text x="62.0" y="144.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="34" fill="#3e5a4c" font-weight="600">2,62,574</text>
+<text x="233.2" y="142.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#6f675c" font-weight="600">panchayats</text>
+<text x="62.0" y="170.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211e">Gram, block and district,</text>
+<text x="62.0" y="186.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211e">as on 8 November 2024</text>
+<rect x="273.0" y="92.0" width="207.0" height="132.0" rx="9" fill="#f3e9e1" stroke="#96603f" stroke-width="1.3"/>
+<text x="289.0" y="144.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="34" fill="#96603f" font-weight="600">31.88 lakh</text>
+<text x="501.0" y="142.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#6f675c" font-weight="600">elected members</text>
+<text x="289.0" y="170.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211e">Of whom 13.79 lakh, about</text>
+<text x="289.0" y="186.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211e">43 per cent, are women</text>
+<rect x="500.0" y="92.0" width="207.0" height="132.0" rx="9" fill="#eceef1" stroke="#33475b" stroke-width="1.3"/>
+<text x="516.0" y="144.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="34" fill="#33475b" font-weight="600">4,979</text>
+<text x="626.0" y="142.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#6f675c" font-weight="600">urban local bodies</text>
+<text x="516.0" y="170.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211e">Of which 253 are municipal</text>
+<text x="516.0" y="186.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211e">corporations</text>
+<rect x="727.0" y="92.0" width="207.0" height="132.0" rx="9" fill="#f1e5e5" stroke="#74383c" stroke-width="1.3"/>
+<text x="743.0" y="144.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="34" fill="#74383c" font-weight="600">313</text>
+<text x="812.2" y="142.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#6f675c" font-weight="600">janpad panchayats</text>
+<text x="743.0" y="170.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211e">Madhya Pradesh, stable for</text>
+<text x="743.0" y="186.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211e">more than a decade</text>
+<line x1="46.0" y1="250.0" x2="934.0" y2="250.0" stroke="#6f675c" stroke-width="1.4" marker-end="url(#ar-5)"/>
+<rect x="28" y="294" width="924" height="70" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="294" width="4" height="70" fill="#8b7434"/>
+<text x="46.0" y="314.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="334.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">The national numbers move with a notification; the State janpad count has not moved in more than a decade. That</text>
+<text x="46.0" y="352.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">difference is the reason the page prints one with a date and one plainly.</text></svg><figcaption><span class="fignum">Fig 5</span><b>Four numbers, four dates</b>. The counts a reader should quote, each with the date that makes it true.</figcaption></figure>
+
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 448" style="display:block;width:100%;height:auto" data-layout="timeline" role="img" aria-label="A timeline of local government in Madhya Pradesh: the 1993 State Act, the Gram Swaraj provisions in force on 26 January 2001, the three phase election of 2022 for 52 zila panchayats, 313 janpad panchayats, 22,921 sarpanch posts and 3,63,726 panch posts, the national count of 8 November 2024, and the September 2026 dashboard that changes three of its figures."><desc>blocks M-001 M-002 M-003 F-016 F-017. Local government in Madhya Pradesh from the 1993 Act to September 2026.</desc><defs><marker id="ar-6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="448" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17" fill="#23211e" font-weight="600">Madhya Pradesh in five beats, and one number that moves</text><line x1="172.0" y1="68.0" x2="172.0" y2="307.0" stroke="#ddd5c6" stroke-width="1.6" marker-end="url(#ar-6)"/>
+<text x="58.0" y="92.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#33475b" font-weight="600">1993</text>
+<circle cx="172" cy="86" r="7" fill="#33475b" stroke="#fdfcf8" stroke-width="2"/>
+<text x="198.0" y="92.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211e">The State Act gives effect to Part IX</text>
+<text x="58.0" y="150.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#3e5a4c" font-weight="600">26 January 2001</text>
+<circle cx="172" cy="144" r="7" fill="#3e5a4c" stroke="#fdfcf8" stroke-width="2"/>
+<text x="198.0" y="150.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211e">Gram Swaraj: powers to the gram sabha</text>
+<text x="58.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#96603f" font-weight="600">2022</text>
+<circle cx="172" cy="202" r="7" fill="#96603f" stroke="#fdfcf8" stroke-width="2"/>
+<text x="198.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211e">Three phase poll: 52 zila, 313 janpad</text>
+<text x="58.0" y="266.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#8b7434" font-weight="600">8 November 2024</text>
+<circle cx="172" cy="260" r="7" fill="#8b7434" stroke="#fdfcf8" stroke-width="2"/>
+<text x="198.0" y="266.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211e">The national count, with the State inside it</text>
+<text x="58.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#74383c" font-weight="600">September 2026</text>
+<circle cx="172" cy="318" r="7" fill="#74383c" stroke="#fdfcf8" stroke-width="2"/>
+<text x="198.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211e">The dashboard moves, so the date is printed</text>
+<rect x="28" y="342" width="924" height="70" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="342" width="4" height="70" fill="#8b7434"/>
+<text x="46.0" y="362.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="382.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">The janpad count of 313 has been stable for more than a decade; the gram panchayat count is quoted as 22,824, 22,931</text>
+<text x="46.0" y="400.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">and 23,012 in different documents.</text></svg><figcaption><span class="fignum">Fig 6</span><b>The State in five beats</b>. Madhya Pradesh from its 1993 Act through Gram Swaraj to the 2022 poll, with the two national counts and the reason the gram panchayat figure is never printed without a date.</figcaption></figure>
+
+<p><b>Madhya Pradesh, three tiers and one statute.</b> The State has <b>3</b> tiers under the
+<b>Madhya Pradesh Panchayat Raj Avam Gram Swaraj Adhiniyam, 1993</b>, the statute it passed to give effect to
+Part IX, and its <b>2022</b> three phase election was held for <b>52</b> zila panchayats, <b>313</b> janpad
+panchayats, <b>22,921</b> sarpanch posts and <b>3,63,726</b> panch posts. The State also has the three urban
+tiers that Article 243Q describes, with the <b>18</b> subjects of the Twelfth Schedule distributed across them by
+its own municipal law.</p>
+
+<p><b>The number that moves and the number that does not.</b> The State's gram panchayat count is quoted as
+<b>22,824</b>, <b>22,931</b> and <b>23,012</b> in different documents, because the figure moves with every merger
+and every new notification, while the janpad count of <b>313</b> has been stable for more than a decade. A page
+should therefore print the janpad number firmly and the gram panchayat number with its date, which is the same
+rule the national counts follow.</p>
+
+<p><b>Gram Swaraj, 2001, which is the State's own contribution.</b> Madhya Pradesh gave the gram sabha powers of
+its own through the <b>Gram Swaraj</b> provisions brought into force on <b>26 January 2001</b>, which among other
+things entitled the gram sabha to select beneficiaries and to manage local resources. The experiment is not a
+Union scheme and it is not an amendment: it is a State statute using the room that Article 243A leaves to the
+State legislature, which is why it can be cited in a State answer and not only in a national one.</p>
+
+<div class="box mp"><span class="tag">MP 1 to MP 8</span>
+<p><b>MP 1 · The State's own statute.</b> Madhya Pradesh has the three panchayat tiers created by its
+<b>1993</b> Act and municipal corporations, municipal councils and nagar panchayats under its municipal law, so
+both Parts of the Constitution are answered in the State by two State statutes.</p>
+<p><b>MP 2 · The 2022 poll.</b> The three phase election of <b>2022</b> was held for <b>52</b> zila panchayats,
+<b>313</b> janpad panchayats, <b>22,921</b> sarpanch posts and <b>3,63,726</b> panch posts, which is the State's
+own set of numbers and the one an MPPSC answer needs.</p>
+<p><b>MP 3 · Gram Swaraj, 26 January 2001.</b> The State gave the gram sabha the power to select beneficiaries
+and to manage local resources, a use of Article 243A that no Union statute required and that no other State
+copied in the same form.</p>
+<p><b>MP 4 · The count that moves.</b> The gram panchayat count is quoted as <b>22,824</b>, <b>22,931</b> and
+<b>23,012</b>, so it is printed with a date; the janpad count of <b>313</b> is printed plainly because it has not
+moved in more than a decade.</p>
+<p><b>MP 5 · The questions the State asks.</b> The State papers have asked for the number of janpad panchayats,
+and the answer is <b>313</b>. They have also asked which State Act gives effect to Part IX, and the answer is the
+<b>1993</b> Adhiniyam and not the amendment.</p>
+<p><b>MP 6 · The urban half.</b> The State's towns are governed under its municipal law in the three classes of
+Article 243Q, and the <b>18</b> Twelfth Schedule subjects are divided among them by that law rather than by the
+Constitution.</p>
+<p><b>MP 7 · The sentence for the answer.</b> Madhya Pradesh runs a three tier panchayat system created by a
+State Act of <b>1993</b>, added the Gram Swaraj powers of <b>2001</b>, and elected <b>313</b> janpad panchayats
+in <b>2022</b>, which is the State's own version of Part IX and the version a State paper examines.</p>
+<p><b>MP 8 · The vocabulary.</b> ग्राम सभा · पंचायत · जनपद पंचायत · जिला पंचायत · नगर पालिका · स्वशासन. Six words
+carry the station, and each of them is a tier before it is a word.</p>
+</div>
+
+<h2 id="s20-7" data-station="s20-7" data-num="20.7" data-nav="The card" data-group="Part 5 · The apparatus"><span class="n">20.7</span>The card</h2>
+
+<div class="box card" data-card="live"><span class="tag">The card · Local government</span>
+<p><b>The test.</b> Who can dissolve the body, and how quickly must it come back: the Constitution for a
+panchayat, a State statute for anything older than 1992.</p>
+<p><b>The two dates.</b> Passed in <b>December 1992</b>, in force on <b>1 June 1993</b>. A page that prints only
+1993 has printed the commencement and lost the amendment.</p>
+<p><b>The three tiers.</b> Village, intermediate and district under <b>Article 243B</b>, with the
+<b>20 lakh</b> proviso that removes the middle one in a small State.</p>
+<p><b>The body that is not a tier.</b> The <b>gram sabha</b> under <b>Article 243A</b>, all registered voters of
+a village, no election of its own.</p>
+<p><b>The floors.</b> <b>3 tenths</b> of seats for women and proportional reservation for the Scheduled Castes
+and Tribes, extended to the offices of chairperson.</p>
+<p><b>The clocks.</b> <b>5</b> years, an election before the end, <b>6</b> months after a dissolution, a Finance
+Commission every <b>5</b> years, and a State Election Commission for the poll.</p>
+<p><b>The two schedules.</b> <b>29</b> subjects in the Eleventh, <b>18</b> in the Twelfth, and the difference of
+<b>11</b> is the difference between a village and a town.</p>
+<p><b>The exception that is stronger.</b> <b>PESA</b>, 1996, and the gram sabha of a Scheduled Area that must be
+consulted before land, rehabilitation, a mining lease or an alienation.</p>
+<p><b>The numbers to quote with a date.</b> <b>2,62,574</b> panchayats and <b>4,979</b> urban local bodies as on
+<b>8 November 2024</b>, and not one of them is printed without it.</p>
+</div>
+
+<h2 id="s20-8" data-station="s20-8" data-num="20.8" data-nav="Current affairs" data-group="Part 5 · The apparatus"><span class="n">20.8</span>Current affairs: two windows</h2>
+
+<p><b>Window one, 2020 to 2024.</b> The State's three phase panchayat election of <b>2022</b> filled
+<b>3,63,726</b> panch posts along with <b>22,921</b> sarpanch posts, <b>313</b> janpad panchayats and <b>52</b>
+zila panchayats, and it was conducted by the State Election Commission under Article 243K. In the same window the
+national count of <b>8 November 2024</b> put the elected membership at <b>31.88 lakh</b>, of whom
+<b>13.79 lakh</b>, about <b>43 per cent</b>, were women, and the urban count at <b>4,979</b> bodies with
+<b>253</b> municipal corporations.</p>
+
+<p><b>Window two, 2024 to 2026.</b> The <b>September 2026</b> dashboard records <b>2,55,392</b> gram panchayats,
+<b>6,769</b> block panchayats and <b>675</b> district panchayats, against the <b>2,55,198</b>, <b>6,711</b> and
+<b>665</b> of <b>8 November 2024</b>. Every one of those six figures is a number with a date on it, and the
+lesson of the window is the method rather than the totals: a count of local bodies is a count of notifications,
+so it changes when a notification changes and not when a policy does.</p>
+
+<p><b>The one thing that did not move.</b> The constitutional design has not been amended since 1992. What has
+moved is the number of units, the money that a Finance Commission recommends and the share of women in the
+elected seats, and those three are the three things a state level answer should be able to date.</p>
+
+<h2 id="s20-9" data-station="s20-9" data-num="20.9" data-nav="Questions" data-group="Part 5 · The apparatus"><span class="n">20.9</span>The questions, and where they are answered</h2>
+
+<p><b>Why the drill is not printed here.</b> The prelims drill for this chapter is built with the papers of
+<b>chapter 27</b>, because a question belongs to a year and not to a chapter. Every question below is indexed to
+the section that answers it.</p>
+
+<p><b>Seven questions this chapter answers.</b> (i) When were the two amendments made, and when did they come
+into force? See <b>20.0</b>. (ii) How many tiers must a State have, and when may it have two? See
+<b>20.1</b>. (iii) Why is the gram sabha not a tier? See <b>20.1</b>. (iv) What is the women's floor, and what
+does a State do when it raises it? See <b>20.2</b>. (v) How many subjects are in each schedule, and which article
+hands them over? See <b>20.3</b> and <b>20.6</b>. (vi) Which body runs the poll and which door is shut to a
+court? See <b>20.4</b>. (vii) What can the gram sabha of a Scheduled Area refuse? See <b>20.5</b>.</p>
+
+<p><b>Three questions that this chapter refuses to answer with a number.</b> The number of panchayats in the
+country, the number of women members and the number of urban local bodies are all printed above with a date, and
+none of them is printed as a bare total, because a bare total is wrong within a year. The reason is stated in
+<b>20.6</b> and it is the reason the State's gram panchayat count appears three times in different documents.</p>
+
+<p><b>How to revise this in one sitting.</b> Read <b>20.1</b> for the shape, <b>20.2</b> for the clocks,
+<b>20.6</b> for the numbers and the State, and then the card at <b>20.7</b>. The two traps the papers actually
+set are the date of the amendment and the gram sabha that is called a tier, and both are answered in the first
+two stations.</p>
+</div></div></div>
+<nav class="booknav"><a href="20-inter-state-relations.html">← Ch. 20</a><span class="sep">·</span><a href="index.html">Contents</a><span class="sep">·</span><a href="22-uts-scheduled-tribal-areas.html">Ch. 22 →</a></nav>
+</body>
+</html>

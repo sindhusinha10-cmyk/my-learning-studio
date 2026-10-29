@@ -52,16 +52,12 @@ BOOK = [
     ('02-making-of-constitution', '2', 'Making of the Constitution, 1946-50',
      'written', 'The demand, the design, the election, the room, the draft, three readings, and '
                 'the three dates that end it.'),
-    ('03-preamble', '3', 'The Preamble', 'written',
-     'Source of authority, nature of the state, the four promises, the one amendment, and 2024.'),
     ('03a-the-assembly', '3A', 'The Assembly: Who Was in the Room', 'written',
      'The mandate, the franchise, the committees, the sittings and the divisions.'),
     ('03b-the-charges', '3B', 'Six Charges, and What Survives Them', 'written',
      'Not elected, one party, lawyers, hurried, the League absent, no revolution.'),
     ('03c-the-legacy', '3C', 'The Legacy, the Exam and the Present', 'written',
      'Later amendments, the model answer, Madhya Pradesh and current affairs.'),
-    ('04-mains-answer', '4', 'Mains Answer Lab', 'written',
-     'Question decode, word budgets, a 249-word model answer, a Hindi version and the quote bank.'),
     ('05-preamble', '5', 'The Preamble (Archive)', 'written',
      'What it does, where every phrase came from, the doctrine, the one amendment, and 2024.'),
     ('06-citizenship', '6', 'Citizenship', 'written',
@@ -104,6 +100,24 @@ BOOK = [
     ('18-emergency', '18', 'Emergency Provisions', 'written',
      'Three proclamations, the clocks that now run on them, and the chapter that was rewritten by '
      'its own use.'),
+    ('19-centre-state-relations', '19', 'Centre and State Relations', 'written',
+     'A federation that divides power three ways, the four devices that keep it in one piece, '
+     'and the Governor as the centre\'s man.'),
+    ('20-inter-state-relations', '20', 'Inter-State Relations', 'written',
+     'Part XI ends with the administrative relations, the water disputes, and the councils that '
+     'are meant to keep the States talking.'),
+    ('21-local-government', '21', 'Local Government', 'written',
+     'The 73rd and 74th Amendments, the three lists, the reservations, and the State Finance '
+     'Commission that decides whether a panchayat has money.'),
+    ('22-uts-scheduled-tribal-areas', '22', 'Union Territories and Scheduled Areas', 'written',
+     'Article 239AA, the two union territories with legislatures, and the Fifth and Sixth '
+     'Schedules, which are two different instruments.'),
+    ('23-constitutional-bodies', '23', 'The Constitutional Bodies', 'written',
+     'The election machinery, the two auditors of power, the commissions, and the offices in '
+     'Articles 315 to 350B.'),
+    ('24-non-constitutional-bodies', '24', 'The Non Constitutional Bodies', 'written',
+     'Everything made by statute, resolution or executive order, and the difference that makes '
+     'to who can abolish it.'),
     ('28-elite-document', '28', '“An Elite Document”?', 'planned',
      'The six charges against the Assembly, and what survives them.'),
 ]
@@ -307,7 +321,7 @@ the same pattern: the map, the instrument, the failure it answered, the card, th
 makes the mechanism visible, the state section, and the examination material.
 </p>
 </div>
-{nav(nxt=('01a-historical-background.html', 'Chapter 1A'))}'''
+{nav(nxt=('01a-trading-company.html', 'Part 1'))}'''
     return page('The Constitution and How It Was Made', body)
 
 
@@ -378,6 +392,49 @@ def render_all():
     return pages, index_html, read_html, problems
 
 
+ALLOW = os.path.join(HERE, 'figure_allow.tsv')
+
+
+def load_allow():
+    """Read the figure allowances: (slug, figure, kind) -> reason, plus the cap.
+
+    The list is a debt, not a permission. It is capped at the count on the day it
+    was written so it can only shrink, and a line that no longer matches a real
+    problem is an error, so a fixed figure has to be taken off the list rather
+    than left to rot. A build that is always red is a build nobody reads.
+    """
+    allow, cap = {}, None
+    if not os.path.exists(ALLOW):
+        return allow, cap
+    for line in open(ALLOW, encoding='utf-8'):
+        line = line.rstrip('\n')
+        if not line.strip():
+            continue
+        if line.startswith('#'):
+            m = re.match(r'#\s*cap:\s*(\d+)', line)
+            if m:
+                cap = int(m.group(1))
+            continue
+        parts = line.split('\t')
+        if len(parts) < 4:
+            sys.exit(f'{ALLOW}: a line needs slug, figure, kind and reason: {line[:60]}')
+        slug, fig, kind, reason = parts[0], int(parts[1]), parts[2], parts[3]
+        key = (slug, fig, kind)
+        if key in allow:
+            sys.exit(f'{ALLOW}: {slug} figure {fig} {kind} is listed twice')
+        allow[key] = reason
+    return allow, cap
+
+
+def _fig_key(problem):
+    m = re.match(r'(.+?): figure (\d+): (.*)', problem)
+    if not m:
+        return None
+    kind = m.group(3)
+    kind = 'smallest font' if kind.startswith('smallest font') else kind
+    return (m.group(1), int(m.group(2)), kind)
+
+
 def _problem_summary(problems):
     fig = [p for p in problems if re.search(r': figure \d+:', p)]
     pages = {p.split(':')[0] for p in fig}
@@ -427,18 +484,38 @@ def build(check=False, do_stale=False):
     os.makedirs(ROOT, exist_ok=True)
     pages, index_html, read_html, problems = render_all()
     fig, figpages, kinds = _problem_summary(problems)
+    allow, cap = load_allow()
+    live = {}
+    for p in fig:
+        key = _fig_key(p)
+        if key is None:
+            continue
+        live[key] = p
+    if cap is not None and len(allow) > cap:
+        sys.exit('figure_allow.tsv: %d lines against a cap of %d. The list may only shrink; '
+                 'fix a figure or take a line off.' % (len(allow), cap))
+    stale_entries = [k for k in allow if k not in live]
+    if stale_entries:
+        sys.exit('figure_allow.tsv: %d line(s) no longer match a problem, so they are stale '
+                 'allowances and must be deleted:\n  %s'
+                 % (len(stale_entries), '\n  '.join('%s figure %d %s' % k for k in stale_entries)))
+    allowed = [p for p in fig if _fig_key(p) in allow]
+    open_problems = [p for p in problems if not (p in fig and _fig_key(p) in allow)]
     if do_stale:
         stale()
         return 1 if fig else 0
     if check:
         for slug, html_out in pages:
             print(f'{slug}: {len(html_out or "")}')
-        if problems:
-            for p in problems:
+        if open_problems:
+            for p in open_problems:
                 print(p)
-        print('book checks out' if not problems else
-              'book does not check out: %d problem(s)' % len(problems))
-        return 0
+        if allowed:
+            print('ALLOWED: %d figure problem(s) under %d allowance line(s), cap %d'
+                  % (len(allowed), len(allow), cap or 0))
+        print('book checks out' if not open_problems else
+              'book does not check out: %d problem(s)' % len(open_problems))
+        return 1 if open_problems else 0
     written = []
     for slug, html_out in pages:
         if html_out is None:
@@ -449,15 +526,29 @@ def build(check=False, do_stale=False):
     open(os.path.join(ROOT, 'read.html'), 'w', encoding='utf-8').write(read_html)
     for slug, s in written:
         print(f'{slug}: {s}')
-    if problems:
-        for p in problems:
+    allowance_note = ('ALLOWED: %d figure problem(s) under %d allowance line(s), cap %d, so the list '
+                      'has %d left to shrink' % (len(allowed), len(allow), cap or 0,
+                                                 (cap or len(allow)) - len(allow)))
+    if open_problems:
+        for p in open_problems:
             print(p)
+        kinds_open = {}
+        for p in fig:
+            if p in allowed:
+                continue
+            k = p.split(': figure', 1)[1].split(': ', 1)[1]
+            k = re.sub(r'[0-9.]+', 'N', k)
+            kinds_open[k] = kinds_open.get(k, 0) + 1
         print('\nBUILD FAILED: %d problem(s) on %d page(s): %s' % (
-            len(fig), len(figpages),
-            ', '.join('%d %s' % (v, k) for k, v in sorted(kinds.items(),
+            len(open_problems), len({p.split(':')[0] for p in open_problems}),
+            ', '.join('%d %s' % (v, k) for k, v in sorted(kinds_open.items(),
                                                           key=lambda kv: -kv[1]))))
         print('  the pages were still written, so a stale build cannot hide behind a red exit')
+        if allowed:
+            print('  ' + allowance_note)
         return 1
+    if allowed:
+        print(allowance_note)
     print('book built')
     return 0
 
