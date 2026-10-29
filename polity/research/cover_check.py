@@ -24,8 +24,14 @@ def plain(html):
     return re.sub(r'\s+', ' ', text)
 
 
+def station_pattern(prefix):
+    """Chapter 01 numbers its stations p3-s6, every other chapter s18-1."""
+    return r'%s\d+' % prefix if prefix.endswith('-') or re.search(r'-s$', prefix) \
+        else r'%s-\d+' % prefix
+
+
 def sections(page, prefix):
-    heads = list(re.finditer(r'<h2 id="(%s-\d+)"' % prefix, page))
+    heads = list(re.finditer(r'<h2 id="(%s)"' % station_pattern(prefix), page))
     out = {}
     for i, m in enumerate(heads):
         end = heads[i + 1].start() if i + 1 < len(heads) else len(page)
@@ -38,7 +44,7 @@ def blocks(part, prefix):
     home = {}
     for chunk in re.split(r'\n(?=### \[)', part):
         m = re.search(r'### \[([\w-]+)\]', chunk)
-        h = re.search(r'HOME:\s*(?:ch\d+\s*)?(%s-\d+)' % prefix, chunk)
+        h = re.search(r'HOME:\s*(?:ch\d+\s*)?(%s)' % station_pattern(prefix), chunk)
         c = re.search(r'CLAIM:\s*(.*?)\nSOURCE:', chunk, re.S)
         if m and h and c:
             home.setdefault(h.group(1), []).append((m.group(1), plain(c.group(1))))
@@ -54,7 +60,7 @@ def main():
     print('blocks on a HOME line: %d, stations served on the page: %d'
           % (sum(len(v) for v in home.values()), len(secs)))
     short = []
-    for st in sorted(home, key=lambda x: int(x.split('-')[1])):
+    for st in sorted(home, key=lambda x: int(re.search(r'(\d+)$', x).group(1))):
         if st not in secs:
             print('%-8s %2d blocks, NO SECTION ON THE PAGE' % (st, len(home[st])))
             short.append(st)
