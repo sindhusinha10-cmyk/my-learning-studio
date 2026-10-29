@@ -241,3 +241,15 @@ All four are correct on the page and none is in `part-12`. Each is one sentence 
 **Two, the Article 371A period.** Confirm when the period in Article 371A(2) expired and what happened to the Tuensang arrangement then, with the State of Nagaland Act 1962, section 11, and the Legislative Assembly of Nagaland (Change in Representation) Act 1968, section 2. The chapter prints six seats and the 1968 Act raised the figure to twelve with the House to fifty two.
 
 **Three, the captions with a count and no base.** "Only three of the four squares are ever used" in the territories chapter, "Four amendments" in the directive principles chapter, and "five dates" over six in the citizenship chapter. This is the fourth round in which a caption count does not survive its own paragraph, so the sweep should list every count in every caption and heading.
+
+---
+
+## R-26 · the GST Council, the 2023 appointments Act, and a zonal council meeting
+
+**One, Article 279A.** The inter State chapter has no GST Council and it needs a station: the **One Hundred and First Amendment, 2016**, Article 279A, the composition, the **Union's one third weight and the three fourths threshold**, and the fact that the Council's recommendations bind neither government in form and are followed by both in practice. Give the current status of the dispute over whether they bind, with the case name and year if there is one.
+
+**Two, the Election Commission appointments Act.** The **CEC and Other Election Commissioners (Appointment, Conditions of Service and Term of Office) Act, 2023**, the selection committee it creates, and the present status of the challenges to it as at October 2026. The chapter on constitutional bodies does not mention it at all.
+
+**Three, the Central Zonal Council.** Confirm the twenty fifth meeting at Varanasi on **24 June 2025** and the States that attended, from the Inter State Council Secretariat, so the Madhya Pradesh station can print it as sourced rather than as reported.
+
+**Four, the number of Finance Commissions.** Confirm the date of constitution of the sixteenth, 31 December 2023, its chairman, and the date the report was laid, which the record gives as 1 February 2026, so that the count can be printed as sixteen with a date.
