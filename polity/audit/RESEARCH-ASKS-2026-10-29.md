@@ -108,3 +108,11 @@ The implementor writes pages. It does not write research, and an implementor tha
 2. **Fox's India Bill.** One block: passed the Commons, defeated in the Lords on **17 December 1783 by 95 to 76**, the ministry dismissed on 18 December, Pitt commissioned on 19 December. Three dates, one block, and a page cannot collapse them again.
 3. **One block per Act, for the nineteen years the page prints unsourced.** Short title, year, royal assent, commencement, and the sections that changed the machinery: 1773, 1781, 1784, 1786, 1793, 1813, 1833, 1853. Eight blocks that pay for nineteen years and for every future page that mentions these Acts.
 4. **A rule for every plate that carries money.** A block that states a receipt and a payment must print both directions in words, "received by" and "paid to", beside the amounts, so that a drawing cannot reverse them without contradicting the block.
+
+---
+
+## R-11 · the State List's live count, now the most examined unbacked number in the book
+
+The implementor's page prints 61 positions and 60 live entries for the State List, with the reasoning that entry 52, the entry tax on goods entering a local area, was omitted by the 101st Amendment in 2016, which is the sixth removal after the five moved by the 42nd Amendment in 1976. The reasoning is sound and **no block carries it**, so the page prints a "to verify" on the number an examiner is most likely to ask. One block is needed: the State List's omitted entries by number and by amendment, the position count and the live count, and the same pair for the Union List and the Concurrent List, from the amended Schedule and not from a summary.
+
+A second ask follows from `VERIFY-01`. **The Malabar wagon's date has a district record that says 10 November 1921**, according to a label the implementor has put inside its plate. If such a record exists it must be produced, with the book, the page and the sentence, because this project has logged 10 November as a known wrong date and a page may not keep a wrong date by calling it a second record.
