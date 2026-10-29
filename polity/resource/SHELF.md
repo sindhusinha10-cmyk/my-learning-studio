@@ -124,7 +124,7 @@ Every text-layer volume was extracted in full (21 volumes, about 13 million char
 
 ## 9. What the OCR added, as it ran
 
-`polity/corpus/ocr-basu.txt` reached page 132 of 248 on 29 October 2026, roughly 2 seconds a page, and the text is already usable as a finder even though it is not a quotation.
+`polity/corpus/ocr-basu.txt` reached **page 248 of 248 on 29 October 2026** and the volume is now fully searchable, roughly 2 seconds a page, and the text is already usable as a finder even though it is not a quotation.
 
 | Found in Basu's OCR | Where it went |
 |---|---|
@@ -133,3 +133,15 @@ Every text-layer volume was extracted in full (21 volumes, about 13 million char
 | "99 items in the Union List, 61 in the State List and 52 in the Concurrent List" in the federalism chapter, with Wheare's Federal Government in the footnote | the same block, and it is the sort of cross-reference that only an OCR pass can find, because the page cannot be searched any other way |
 
 **What OCR cannot do, and does not pretend to.** The text reads `OUTSTANDINGFEATURESOFOURCONSTTTUTION` and joins words across spaces, so no verbatim block can rest on it. Every use above is a finder that sent me to the page, and each block says the page is to verify for the exact wording.
+
+### The completed pass, and what the last 80 pages were worth
+
+| Found in the completed OCR | Where it went |
+|---|---|
+| Article 131 described as vesting the Supreme Court with "original and exclusive jurisdiction" over justiciable disputes between the Union and the States | corroborates `F-035` in part 16, the first block of chapter 19, which has no page yet |
+| the Zonal Councils described as advisory bodies established under statutory authority, the States Reorganisation Act 1956, to advise on matters of common interest | corroborates `F-048`, and it is the sentence that kills the common error that a Zonal Council can decide anything |
+| Article 261(1) quoted in full, with the reason for it: a judgment has to be recognised in another State and without a provision to compel recognition a litigant would be stranded | corroborates `V-007`, which is the verbatim block at `s19-3` |
+| the All India Judicial Service: the Court has directed the Union and the States to constitute one, and "concrete steps in this direction are yet to be taken by the Government" | corroborates the 3 blocks at `s16-15` that the served chapter 16 page does not carry at all, which is finding F-06 of `AUDIT-CH16-01.md` |
+| the Inter-State Council listed among the bodies the President may establish | corroborates `F-043` |
+
+**The honest sum of the whole OCR pass.** 686,575 characters of a 248 page authority, fully searchable, and it produced **1 new fact** (the Seventh Schedule's 99, 61 and 52 against the 97, 66 and 47 of 1950), **2 corroborations that changed a confidence** (the 284 entries and their date; the AIJS direction) and **4 corroborations that changed nothing** because the blocks were already right. That is the correct yield from a text that overlaps a shelf already read: a volume is worth OCR when it is the only copy of something, and Basu's distinct value is doctrine in the author's own words, not numbers.
