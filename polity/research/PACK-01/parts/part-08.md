@@ -155,6 +155,13 @@ DATE: 1951-06-18
 CONFIDENCE: high
 HOME: ch07 s7c-4
 
+### [F-023] FACT · the Ninth Schedule now holds two hundred and eighty four entries
+CLAIM: The Ninth Schedule began with 13 Acts in 1951 and now holds 284 entries, added by 11 amendment Acts ending with the Seventy-eighth Amendment in 1995, so a page that prints 13 as the present figure is printing the wall as it was on the day it was built.
+SOURCE: Constitution of India, the Ninth Schedule as amended; the First, Fourth, Seventh, Twenty-ninth, Thirty-fourth, Thirty-ninth, Fortieth, Forty-seventh, Sixty-sixth, Seventy-sixth and Seventy-eighth Amendment Acts. The count of 284 is printed by 3 independent volumes on the shelf, including a Madhya Pradesh question bank which prints it as 13 originally and 284 presently, and Basu's own text, read through OCR on 29 October, says that by 1995 as many as 284 Acts, Central and State, had been shielded from judicial review, which is the count and its date in one sentence; it is still to verify by counting the entries in the Schedule itself.
+DATE: 1995
+CONFIDENCE: high
+HOME: ch07 s7c-4
+
 ### [F-015] FACT · Article 31C has protected only two clauses of Article 39 since 1980
 CLAIM: Article 31C was inserted by the Twenty-fifth Amendment in 1971 to protect a law giving effect to the policy in Article 39(b) and 39(c); the Forty-second Amendment widened it in 1976 to every directive principle; Minerva Mills struck that widening down in 1980, so the article today protects only 39(b) and 39(c), and a page that prints the 1976 version is 46 years out of date.
 SOURCE: Constitution of India, Article 31C; Constitution (Twenty-fifth Amendment) Act 1971; Constitution (Forty-second Amendment) Act 1976; Minerva Mills v. Union of India, (1980) 3 SCC 625.

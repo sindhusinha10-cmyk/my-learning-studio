@@ -285,16 +285,16 @@ CONFIDENCE: medium
 HOME: ch11 s11-10
 
 ### [F-034] FACT · Madhya Pradesh in the electoral college, in 2 numbers
-CLAIM: Madhya Pradesh has 230 elected members of the Assembly and 29 elected members of the House of the People, and each MLA's vote value follows the Article 55(2) formula on the 1971 census figure for the State, which gives the State a share of the college that a State examination can ask for as a number and that is to verify against the Election Commission's notification before print.
-SOURCE: Constitution of India, Article 55(2); Election Commission of India notifications for the Presidential election; the 1971 census.
-DATE: 2022
-CONFIDENCE: medium
+CLAIM: In the Presidential election of 2022 the value of a Madhya Pradesh MLA's vote was 131, so the State's 230 MLAs carried a value of 30,130, and its 29 members of the House of the People carried 700 each, which is 20,300, so the State's contribution to a total college value of 10,86,431 was 50,430, or about 4.6 percent.
+SOURCE: Election Commission of India notification No. 56/Pres/2022 of 15 June 2022; Constitution of India, Article 55(2).
+DATE: 2022-06-15
+CONFIDENCE: high
 HOME: ch11 s11-11
 
 ### [F-035] FACT · the State's 29 members in the college, and what they do not do
-CLAIM: The 29 members of the House of the People from Madhya Pradesh vote in the Presidential election, and the State's 11 members of the Council of States and its nominated members, if any, do not, and the State has no Legislative Council, so the college from Madhya Pradesh is exactly 230 plus 29 and 259 voters.
-SOURCE: Constitution of India, Articles 54 and 55; Election Commission of India notifications.
-DATE: 2022
+CLAIM: The 29 elected members of the House of the People from Madhya Pradesh vote in the Presidential election and its 11 elected members of the Council of States also vote, because both Houses contribute their elected members, and the State has no Legislative Council, so the college from Madhya Pradesh is 230 plus 29 plus 11, which is 270 voters at 2 different values.
+SOURCE: Constitution of India, Articles 54 and 55; Election Commission of India notification No. 56/Pres/2022.
+DATE: 2022-06-15
 CONFIDENCE: high
 HOME: ch11 s11-11
 
@@ -533,18 +533,25 @@ DATE: 1994-03-11
 CONFIDENCE: high
 HOME: ch10 s10-6
 
+### [J-011] JUDGMENT · the Speaker must decide, and within a reasonable time
+CLAIM: Subhash Desai held on 11 May 2023 that the Speaker is the sole authority under the Tenth Schedule, that a disqualification petition must be decided within a reasonable period, that the 3 month period suggested in Keisham Meghachandra Singh is the guide, and that the Speaker's decision is subject to judicial review, which together turn the anti defection law from a final word into a timed decision.
+SOURCE: Subhash Desai v. Principal Secretary, Governor of Maharashtra, judgment of 11 May 2023; Keisham Meghachandra Singh v. Speaker, Manipur Legislative Assembly, (2020) 3 SCC 637.
+DATE: 2023-05-11
+CONFIDENCE: high
+HOME: ch10 s10-4
+
 ---
 
 ## 7. CURRENT AFFAIRS
 
 ### [C-001] CURRENT · the anti defection question after 2023
-CLAIM: The Speaker's power to decide a defection case under the Tenth Schedule remained the live question through 2024 and 2025, with the Supreme Court holding in the Maharashtra case of 2024 that the Speaker's decision is subject to judicial review and must be taken within a reasonable time, so a page must print the case and not the old assumption that the Speaker's word is final.
-SOURCE: The Supreme Court's orders in the Maharashtra defection cases of 2023 and 2024, terms to verify.
-DATE: 2024
+CLAIM: The Speaker's power under the Tenth Schedule is the live question, and the case to print is Subhash Desai v. Principal Secretary, Governor of Maharashtra of 11 May 2023, in which a Constitution Bench held that the Speaker alone decides a disqualification petition but must do so within a reasonable time, taking the 3 month guide from Keisham Meghachandra Singh, and that a floor test directed by the Governor on the basis of intra party dissent alone was not justified. Any later order on the Speaker's actual disposal of the Maharashtra petitions is to verify before print.
+SOURCE: Subhash Desai v. Principal Secretary, Governor of Maharashtra, judgment of 11 May 2023; Keisham Meghachandra Singh v. Speaker, Manipur Legislative Assembly, (2020) 3 SCC 637.
+DATE: 2023-05-11
 WINDOW: A
 REVIEW_BY: 2027-04-30
 STATUS: current
-CONFIDENCE: medium
+CONFIDENCE: high
 HOME: ch10 s10-9
 
 ### [C-002] CURRENT · the offices at the top in 2026
@@ -779,8 +786,8 @@ HOME: ch10 s10-3
 ## 12. CLAIMS
 
 CLAIM 1: The exact vote values in the 2022 Presidential election and the State's share.
-Dispute: the aggregate figures are consistent across the Commission's return and the press, and the State wise values are not always printed to the same decimal.
-Followed: the blocks give the formula and the aggregate, and mark the State's share to verify against the Commission's notification.
+Dispute: closed on 29 October 2026 against the Election Commission's notification No. 56/Pres/2022, which gives 131 for a Madhya Pradesh MLA and 700 for an MP, and a total of 10,86,431; the component values add up to that total, which is the check that settles it.
+Followed: the blocks print the State's figures and the arithmetic.
 
 CLAIM 2: Whether the parliamentary system is part of the basic structure.
 Dispute: Kuldip Nayar is cited for it, and the holding is stated in different words in different summaries.

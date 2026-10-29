@@ -364,9 +364,9 @@ CONFIDENCE: high
 HOME: ch23 s23-11
 
 ### [F-042] FACT · the Law Commission has no statute either
-CLAIM: The Law Commission of India is constituted by a Government of India resolution and not by a statute, its chairman has usually been a retired judge, and it has produced more than 275 reports since 1955, so it belongs with NITI Aayog in the executive category rather than with the statutory regulators.
-SOURCE: Government of India, Ministry of Law and Justice, resolution constituting the Law Commission; the Commission's report series from 1955.
-DATE: 2024
+CLAIM: The Law Commission of India is constituted by a Government of India resolution and not by a statute, its chairman has usually been a retired judge, and its numbered report series runs to Report No. 277 under the twenty first Commission, so it belongs with NITI Aayog in the executive category rather than with the statutory regulators; the twenty second Commission was constituted on 1 September 2020 for a 3 year term with Justice Ritu Raj Awasthi as chairperson from 9 November 2022, and the reports it has added since are to verify.
+SOURCE: Government of India, Ministry of Law and Justice, resolution constituting the Law Commission; the Commission's numbered report list, which reaches 277 under the twenty first Commission; the notification of 1 September 2020 constituting the twenty second.
+DATE: 2022-11-09
 CONFIDENCE: medium
 HOME: ch23 s23-12
 
@@ -566,13 +566,13 @@ HOME: ch23 s23-8
 ## 7. CURRENT AFFAIRS
 
 ### [C-001] CURRENT · the sixteenth Finance Commission
-CLAIM: The Sixteenth Finance Commission was constituted on 31 December 2023 under Article 280 with Arvind Panagariya as chairman and 4 other members, submitted its report for the award period 2026 to 2031 to the President on 17 November 2025, and retained the States' share of the divisible pool at 41 percent, unchanged from the Fifteenth Commission.
-SOURCE: Ministry of Finance, resolution constituting the Sixteenth Finance Commission, 31 December 2023; Press Information Bureau and the President's Secretariat on the report submitted on 17 November 2025; the report as tabled with the Union Budget 2026-27.
-DATE: 2025-11-17
+CLAIM: The Sixteenth Finance Commission was constituted on 31 December 2023 under Article 280 with Arvind Panagariya as chairman and 4 other members and an award period of 2026 to 2031; 2 figures are still secondary and must not be printed as settled, the date the report was submitted to the President, given as 17 November 2025, and the retention of the States' share at 41 percent, which is the Fifteenth Commission's own figure and is reported as unchanged. A search of the Commission's site and the PIB record on 29 October 2026 found the constitution date but not the report, so the submission date, the share, the horizontal weights and the total grants are to verify against the report itself before print.
+SOURCE: Ministry of Finance, resolution constituting the Sixteenth Finance Commission, 31 December 2023; Fifteenth Finance Commission report, November 2020, which is the source of the 41 percent; the Sixteenth Commission's report is the document owed.
+DATE: 2023-12-31
 WINDOW: B
 REVIEW_BY: 2027-04-30
 STATUS: current
-CONFIDENCE: high
+CONFIDENCE: medium
 HOME: ch22 s22-5
 
 ### [C-002] CURRENT · the first appointment under the 2023 Act
@@ -849,7 +849,7 @@ ANSWERED FROM PRIMARY TEXT:
 - The judgments in section 6 by citation.
 
 STILL OPEN (to verify before print):
-- The exact count of States that have withdrawn general consent under section 6 of the 1946 Act, and the date of the count.
+- The exact count of States that have withdrawn general consent under section 6 of the 1946 Act, and the date of the count. **The shelf made this worse before it can make it better, and that is recorded rather than hidden.** A 2026 question bank on the shelf names 8 States, Punjab, Jharkhand, Kerala, West Bengal, Telangana, Meghalaya, Tamil Nadu and Karnataka, while the secondary list used in this file names 9 others, Mizoram, West Bengal, Andhra Pradesh, Chhattisgarh, Rajasthan, Maharashtra, Punjab, Jharkhand and Meghalaya. The 2 lists agree only on West Bengal, Punjab, Jharkhand and Meghalaya, so neither is a count and the page prints the intersection as certain, every State named by either list as claimed, and the total as to verify. What settles it: the State Home Department notification withdrawing consent, for each State, in date order.
 - The Lokpal's disposal figures from its latest annual report, and the number of complaints it has received since 2019.
 - The current sanctioned strength and vacancy position of the Central Information Commission and of the Madhya Pradesh State Information Commission.
 - The exact date and citation of the Supreme Court's order in the challenge to the 2023 Election Commission Act, if any order has been passed.

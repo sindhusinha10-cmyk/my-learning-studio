@@ -339,6 +339,13 @@ DATE: 2026-08-03
 CONFIDENCE: high
 HOME: ch16 s16-13
 
+### [F-042] FACT · the Madhya Pradesh High Court sits at Jabalpur and has two benches
+CLAIM: The High Court of Madhya Pradesh has its principal seat at Jabalpur and holds court at 2 other places, Indore and Gwalior, which is why a Madhya Pradesh litigant's Article 226 petition can be filed at 3 seats and why the State's question papers ask which bench hears a given matter; the instrument that created each bench and the date of each notification are to verify.
+SOURCE: The High Court of Madhya Pradesh, its seat and benches, as stated in the State examination record; the notification creating each bench is to verify from the High Court's own establishment list.
+DATE: 1956
+CONFIDENCE: medium
+HOME: ch16 s16-0
+
 ---
 
 ## 5. PROVISIONS
