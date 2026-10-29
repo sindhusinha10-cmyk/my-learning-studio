@@ -390,21 +390,37 @@ def stack(layers, title='', aria='', note=''):
 
 
 def bars(title, unit, series, caption='', aria='', note=''):
-    """series = [(label, value, tone)] drawn as a bar chart with a real axis."""
+    """series = [(label, value, tone)] drawn as a bar chart with a real axis.
+
+    A bar may carry a fourth element, the value it used to have, and the old
+    figure is then drawn struck through with the new one beside it. A chapter
+    that corrects a count on its own page has to show the correction in the
+    drawing, because the drawing is the thing a reader remembers.
+    """
     top, row = 92, 46
     h = top + row * len(series) + 92
-    mx = max(v for _l, v, _t in series) or 1
+    mx = max(v for _s in series for v in [_s[1]]) or 1
     left, right = 320, W - 120
     axis = top + row * len(series) + 6
     body = [line(left, top - 18, left, axis, MUTE, 1.4),
             line(left, axis, right + 26, axis, MUTE, 1.4, arrow=True)]
-    for i, (label, val, tone) in enumerate(series):
+    for i, item in enumerate(series):
+        label, val, tone = item[0], item[1], item[2]
+        old = item[3] if len(item) > 3 else None
         tone = tone or 'indigo'
         y = top + i * row
         bw = (right - left) * val / mx
         body.append(text(left - 14, y + 20, label, 12, INK, False, 'end'))
         body.append(rect(left + 2, y + 4, max(bw, 2), 24, C[tone], C[tone], 4, sw=0))
-        body.append(text(left + bw + 12, y + 21, f'{val:,}', 11.6, C[tone], True))
+        if old is None:
+            body.append(text(left + bw + 12, y + 21, f'{val:,}', 11.6, C[tone], True))
+        else:
+            old_s = f'{old:,}'
+            ox = left + bw + 12
+            ow = tw(old_s, 11.6, bold=True)
+            body.append(text(ox, y + 21, old_s, 11.6, C['crimson'], True))
+            body.append(line(ox - 1, y + 16, ox + ow + 1, y + 16, C['crimson'], 1.5))
+            body.append(text(ox + ow + 10, y + 21, f'{val:,}', 12.4, C[tone], True))
     body.append(text(right + 26, axis + 22, unit, 11, MUTE, False, 'end'))
     if caption:
         body.append(text(44, axis + 22, caption, 11.0, MUTE))

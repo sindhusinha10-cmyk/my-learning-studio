@@ -5228,26 +5228,27 @@ def ch19_three():
 
 
 def ch19_lists():
-    svg, _ = F.bars('Where the subjects sit, and how few of them are taxes',
-                    'entries',
-                    [('Union List', 98, 'indigo'),
-                     ('State List', 59, 'green'),
-                     ('Concurrent List', 52, 'amber'),
+    svg, _ = F.bars('Where the subjects sit, and the counts that moved',
+                    'entries in the Seventh Schedule today',
+                    [('Union List', 100, 'indigo', 97),
+                     ('State List', 61, 'green', 66),
+                     ('Concurrent List', 52, 'amber', 47),
                      ('Union tax entries', 13, 'crimson'),
                      ('State tax entries', 18, 'gold'),
                      ('Concurrent tax entries', 0, 'crimson')],
-                    caption='in 1950 the counts were 97, 66 and 47',
-                    aria='Six bars: 98 entries in the Union List, 59 in the State List, 52 in the '
-                         'Concurrent List, and then the tax entries, which are thirteen in the '
-                         'Union List, eighteen in the State List and none at all in the Concurrent '
-                         'List.',
+                    caption='the struck figure beside each bar is the count in 1950',
+                    aria='Six bars: 100 entries in the Union List against 97 in 1950, 61 in the '
+                         'State List against 66, 52 in the Concurrent List against 47, and then '
+                         'the tax entries, which are thirteen in the Union List, eighteen in the '
+                         'State List and none at all in the Concurrent List.',
                     note='A federal division of subjects is not a federal division of money. The '
                          'Concurrent List has no tax entry, which is why GST needed an amendment '
                          'in 2016, and the Union taxes income while the states tax land, stamps '
-                         'and liquor.')
-    return ('The three lists, by entries and by taxes', svg,
-            'The lists by the number of entries, and the tax entries separated out, where the '
-            'imbalance begins.')
+                         'and liquor. The Union List gained three entries and lost one, and the '
+                         'State List lost five to the Concurrent List in 1976.')
+    return ('The three lists, and the counts that moved', svg,
+            'The lists by the number of entries, each bar carrying its 1950 count struck through '
+            'beside the count of today, and the tax entries separated out.')
 
 
 def ch19_repugnancy():
@@ -5306,6 +5307,171 @@ def ch19_instruments():
     return ('Five doors, four confusions', svg,
             'The five articles through which Parliament legislates on a state subject, with the '
             'key, the effect and the duration of each.')
+
+
+def _strike(body, x, y, old, new, size=11.4, tone='crimson'):
+    """The value that was printed, struck through, and the value beside it.
+
+    Drawn as a rule over the text rather than as a CSS decoration, because the
+    drawings are read without the stylesheet and a strike has to survive that.
+    """
+    w = F.tw(old, size, True)
+    body.append(F.text(x, y, old, size, F.C[tone], True))
+    body.append(F.line(x - 1, y - 4, x + w + 1, y - 4, F.C[tone], 1.5))
+    # the new value is a value and not a sentence: the clause that explains the
+    # correction is set as a paragraph underneath, so the strike can never run
+    # into the words that follow it
+    body.append(F.text(x + w + 14, y, new, size, F.INK, True))
+    return x + w + 14 + F.tw(new, size, True)
+
+
+def ch19_doors():
+    """The four places a law of Parliament stops, as four doors."""
+    cards = [
+        ('A Union Territory with no House of its own',
+         'the President, by regulation',
+         'a regulation has the force of an Act of Parliament, and may amend one for that '
+         'territory', 'slate'),
+        ('Puducherry, while its Assembly is not sitting',
+         'the President, by regulation',
+         'the same force while the House is suspended or dissolved, and the House takes the '
+         'power back when it is restored', 'amber'),
+        ('A Scheduled Area inside a State',
+         'the Governor, by direction',
+         'an Act of Parliament may be shut out of the Area, or applied there with changes', 'green'),
+        ('A Sixth Schedule district',
+         'the Governor in Assam, the President in the three other States',
+         'the same power to exclude the Act or to modify it', 'crimson'),
+    ]
+    cw = (F.W - 56 - 3 * 14) / 4
+    top = 104.0
+    meas = []
+    for place, who, what, _t in cards:
+        n1 = len(F.wrap(place, 12.2, cw - 78, True))
+        n2 = len(F.wrap(who, 11.2, cw - 30))
+        n3 = len(F.wrap(what, 11.2, cw - 30))
+        meas.append((n1, n2, n3))
+    ch = max(22 + n1 * 15 + 16 + n2 * 14 + 26 + n3 * 14 for n1, n2, n3 in meas) + 22
+    foot = 76
+    h = top + ch + foot + 40
+    body = []
+    for i, (place, who, what, tone) in enumerate(cards):
+        n1, n2, n3 = meas[i]
+        x = 28 + i * (cw + 14)
+        body.append(F.rect(x, top, cw, ch, F.TINT[tone], F.C[tone], 9, sw=1.3))
+        body.append('<circle cx="%.1f" cy="%.1f" r="11" fill="%s"/>'
+                    % (x + 26, top + 26, F.C[tone]))
+        body.append(F.text(x + 26, top + 30, str(i + 1), 11.5, 'white', True, 'middle'))
+        pp, _ = F.para(x + 46, top + 22, place, 12.2, cw - 78, F.INK, bold=True)
+        body.append(pp)
+        y = top + 22 + n1 * 15 + 14
+        body.append(F.text(x + 16, y, 'WHO ACTS', 10.6, F.C[tone], True))
+        pw, _ = F.para(x + 16, y + 16, who, 11.2, cw - 30, F.INK)
+        body.append(pw)
+        y = y + 16 + n2 * 14 + 12
+        body.append(F.text(x + 16, y, 'WHAT IT CAN DO', 10.6, F.C[tone], True))
+        pd, _ = F.para(x + 16, y + 16, what, 11.2, cw - 30, F.MUTE)
+        body.append(pd)
+    fy = top + ch + 26
+    end = _strike(body, 28, fy, 'two Union Territories', 'one Territory')
+    body.append(F.text(end + 14, fy, 'the merger took effect on 26 January 2020', 11.2, F.MUTE))
+    pp, _ = F.para(28, fy + 24, 'Dadra and Nagar Haveli and Daman and Diu were two Territories '
+                   'until that day and one since. Ladakh, a State until 31 October 2019, is the '
+                   'newest door in the first box.', 11.2, F.W - 56, F.MUTE)
+    body.append(pp)
+    svg = F.frame(h, '\n'.join(body),
+                  'Four doors, and a law of Parliament stops at each',
+                  'Four numbered cards: a Union Territory with no House, where the President '
+                  'makes regulations that can amend an Act of Parliament; Puducherry, where the '
+                  'same power runs only while the Assembly is suspended or dissolved; a Scheduled '
+                  'Area inside a State, where the Governor may shut an Act out or change it; and '
+                  'a Sixth Schedule district, where the Governor in Assam and the President '
+                  'elsewhere hold the same power. Under them, one struck figure: two Union '
+                  'Territories became one on 26 January 2020.',
+                  note='The distinction that earns the mark is who acts, not what the instrument '
+                       'is called. A Territory regulation is a legislative power in the hands of '
+                       'an executive officer; the Scheduled Area direction is the one place '
+                       'where a Governor shields a population instead of serving the Union.',
+                  plate=True)
+    return ('Four doors, four keepers', svg,
+            'The four places where a law of Parliament does not run on its own, who opens each '
+            'door, and what the instrument there can do.')
+
+
+def ch19_levers():
+    """Four levers, and every one of them passes the Governor's desk."""
+    rows = [
+        ('Article 200 and 201 \u00b7 reserve it for the President',
+         'the Governor reserves, and the President then assents, withholds, or directs a return',
+         None, None),
+        ('Article 304 \u00b7 sanction before introduction',
+         'a Bill that restricts trade, commerce or intercourse needs the previous sanction of the '
+         'President before it can even be introduced', None, None),
+        ('Article 213 \u00b7 the ordinance, which is not a Bill',
+         'the Governor may not promulgate without the President\u2019s instructions where the '
+         'Constitution so requires', None, None),
+        ('Article 360 \u00b7 financial emergency',
+         'the Union may direct that money Bills and other financial Bills be reserved; the lever '
+         'has never been pulled', None, None),
+    ]
+    W = F.W
+    cx0, cw = 380.0, W - 380.0 - 28.0
+    top = 100.0
+    heights = []
+    for head, body_txt, _s, _x in rows:
+        nh = len(F.wrap(head, 12.2, cw - 32, True))
+        nb = len(F.wrap(body_txt, 11.2, cw - 32))
+        heights.append(20 + nh * 15 + 8 + nb * 14 + 14)
+    heights[0] += 22                     # the struck line under the first lever
+    gap = 12.0
+    total = sum(heights) + gap * (len(rows) - 1)
+    h = top + max(total, 96) + 44
+    b = []
+    # the Bill, and the desk it has to cross
+    by, bh = top + total / 2 - 36, 72.0
+    b.append(F.rect(28, by, 190, bh, F.TINT['slate'], F.C['slate'], 9, sw=1.3))
+    pp, _ = F.para(44, by + 26, 'A Bill passed by the State Assembly', 12.0, 158, F.INK, bold=True)
+    b.append(pp)
+    b.append(F.rect(240, top, 112, total, F.TINT['gold'], F.C['gold'], 9, sw=1.3))
+    lx, ly = 268, top + total / 2 - 24
+    b.append(F.text(lx, ly, 'THE', 10.6, F.C['gold'], True))
+    b.append(F.text(lx, ly + 16, 'GOVERNOR', 10.6, F.C['gold'], True))
+    b.append(F.text(lx, ly + 32, 'DESK', 10.6, F.C['gold'], True))
+    b.append(F.line(222, by + bh / 2, 236, by + bh / 2, F.MUTE, 1.6, arrow=True))
+    y = top
+    for i, (head, body_txt, _s, _x) in enumerate(rows):
+        tone = ['indigo', 'amber', 'green', 'crimson'][i]
+        b.append(F.rect(cx0, y, cw, heights[i], F.TINT[tone], F.C[tone], 9, sw=1.3))
+        b.append(F.text(cx0 + 16, y + 24, head, 12.2, F.INK, True))
+        nb = len(F.wrap(body_txt, 11.2, cw - 32))
+        pb, _ = F.para(cx0 + 16, y + 24 + 15 + 4, body_txt, 11.2, cw - 32, F.MUTE)
+        b.append(pb)
+        if i == 0:
+            yy = y + 24 + 15 + 4 + nb * 14 + 12
+            _strike(b, cx0 + 16, yy, 'the refusal is final in every case',
+                    'final when he withholds, not when he returns')
+        b.append(F.line(356, y + heights[i] / 2, cx0 - 8, y + heights[i] / 2, F.MUTE, 1.4,
+                        arrow=True))
+        y += heights[i] + gap
+    svg = F.frame(h, '\n'.join(b),
+                  'Four levers, one desk, and where each one is pulled',
+                  'One flow from left to right: a Bill passed by the State Assembly reaches the '
+                  'Governor\u2019s desk, and four levers act on it there. Article 200 and 201, '
+                  'reservation for the President, where withholding is final but a return is '
+                  'not; Article 304, the previous sanction of the President before a trade '
+                  'restricting Bill can be introduced; Article 213, the ordinance, where the '
+                  'Governor may need the President\u2019s instructions; and Article 360, a '
+                  'financial emergency, which has never been used. The struck phrase under the '
+                  'first lever corrects the common reading that any refusal is final.',
+                  note='Three of the four work on a Bill; the third works on an ordinance, '
+                       'which the Governor issues instead of a Bill, and that is why the set is '
+                       'taught together and confused together. The test that orders them is '
+                       'timing: Article 304 acts before the Bill is introduced, which makes it '
+                       'the earliest and the strongest of the four.',
+                  plate=True)
+    return ('Four levers, and the one desk they cross', svg,
+            'The four ways the Union reaches a State Bill, drawn as one flow through the '
+            'Governor\u2019s desk, with the corrected rule on Article 201 struck into the first.')
 
 
 def ch19_command():
@@ -5598,6 +5764,7 @@ def ch19_ca():
 
 
 FIGS.update({'ch19-three': ch19_three, 'ch19-lists': ch19_lists,
+             'ch19-doors': ch19_doors, 'ch19-levers': ch19_levers,
              'ch19-repugnancy': ch19_repugnancy, 'ch19-instruments': ch19_instruments,
              'ch19-command': ch19_command, 'ch19-money': ch19_money,
              'ch19-devolution': ch19_devolution, 'ch19-criteria': ch19_criteria,
