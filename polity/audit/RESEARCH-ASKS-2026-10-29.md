@@ -172,3 +172,14 @@ Two of these need care, because they will pass any grep: the pack's only **141**
 **Two, the Shayara Bano block.** It says "3 of the judges resting on the ground that it was manifestly arbitrary and therefore contrary to Article 14". In `(2017) 9 SCC 1` only **Nariman J. (with Lalit J.)** decided on manifest arbitrariness; **Kurian Joseph J.** held the practice void because it has no sanction in the Quran and falls outside the Shariat Act; Khehar CJI and Nazeer J. dissented. Two judges, three opinions, one 3:2 majority. Correct the block before any page is edited.
 
 **Three, the rule this establishes.** A page that agrees with its pack is not thereby correct. The next pass this project needs is a **case-and-year verification over the blocks**, not another gate over the pages, and chapter 08 is the place to start because the rest of it is clean.
+
+---
+
+## R-20 · four counts in the Parliament chapter that a block should carry
+
+All four are correct on the page and none is in `part-12`. Each is one sentence and each is examinable, so the pack should hold the version a page can be checked against.
+
+1. **The contested Speaker elections.** 1952, 1967, 1976 and 2024, with 1976 as the precedent named (Baliram Bhagat against Jagannathrao Joshi, fifth Lok Sabha).
+2. **The Public Accounts Committee's chairmanship** from the opposition as a convention since 1967, which is a convention and not a rule.
+3. **The joint sitting list** with the three bills: Dowry Prohibition 1960, Banking Service Commission (Repeal) 1977, Prevention of Terrorism 2002. Confirm there has been no fourth sitting since 2002.
+4. **The only use of the emergency extension of a Lok Sabha's life**, the fifth Lok Sabha in 1976 to 1977, which the page rests a whole sentence on and no block supports.
