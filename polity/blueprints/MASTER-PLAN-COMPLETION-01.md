@@ -7,9 +7,9 @@
 
 | | Now | At press |
 |---|---:|---:|
-| Served pages | **32** | **36** |
+| Served pages | **32** | **49** |
 | Display chapters | **26 of 28** | **29 of 29** |
-| Stations | 387 | about 470 |
+| Stations | 387 | **436, computed** |
 | Words | about 172,000 | about 245,000 |
 | Article ledger rows | **503, built** | 503 printed |
 | Missing facts register rows | **374, 0 closed** | 374, 0 untriaged |
@@ -79,7 +79,7 @@
 **The book is finished when all eleven read green on the same commit, in one run, printed in the R13 report.**
 
 1. **Every gate exits 0 without a pipe:** `check_plates`, `check_units`, `check_chapter`, `check_keys`, `check_render`, `check_annot`, `check_plate_context --strict` on new plates, `check_selfcontained`, `check_dated`, `check_links`, and the image ledger gate.
-2. **29 display chapters, 36 pages, every one served**, and `build_book.py` exits 0 with its index regenerated.
+2. **29 display chapters, 49 pages, every one served**, and `build_book.py` exits 0 with its index regenerated.
 3. **503 Article entries printed, and `503 = 395 + 108` printed on the page.**
 4. **The 374 register rows are all closed**, zero `untriaged`, and the count by state is printed.
 5. **At least 40 current affairs events, 2020 to press, each with an opened source, and zero rows without one.**
@@ -131,4 +131,44 @@
 
 ## 10. The one sentence
 
-**The book is nine rounds from press: four instruments, three products, one map, one chapter, one backfill, one audit, and the only thing that stands between the plan and the work is that R3 has not been closed yet.**
+**The book is eleven rounds from press: four instruments, three products, one map, one chapter, one backfill, one audit, and the only thing that stands between the plan and the work is that R3 has not been closed yet.**
+
+## 11. The arithmetic at press, corrected, and what is still outside the eleven rounds
+
+**An earlier line in this file said 36 pages and about 470 stations. That was arithmetic done in the head and it was wrong. Computed from the blueprints:**
+
+| | Now | Added by the rounds | At press |
+|---|---:|---:|---:|
+| Served pages | **32** | **17** (7 for `04a` to `04g`, 5 for `28a` to `28e`, 5 for `29a` to `29e`) | **49** |
+| Display chapters | 26 | 3 (04, 27, 28) | **29** |
+| Stations | 387 | **49** (31 in chapter 04, 9 in 28, 9 in 27) | **436** |
+| Words | about 172,000 | about 69,000 (15,000 current affairs, 22,000 chapter 04, 12,000 the two tail chapters, 20,000 the backfill) | **about 241,000** |
+
+### 11.1 What the eleven rounds do not finish, and it is deliberate
+
+**The rounds finish the plan. They do not finish every possible edition of the book. These are outside them by ruling, not by oversight:**
+
+| Item | Why it is outside | Where it lives |
+|---|---|---|
+| **38 to 58 more mains models** | the book prints **12**, each labelled practice; 50 to 70 needs both banks opened | **R-36**, second edition |
+| **The prelims item cards** | **zero are buildable today** because no item has four printed options and an opened key; chapter 27 prints that fact about itself | **R-34, R-35** |
+| **Urdu models** | Hindi is ruled for the first edition | second edition |
+| **New scene images** | frozen until the publisher rules | publisher decision |
+| **Print production** | DTP, proof read, ISBN, and the permissions question about the 30 volumes in `polity/resource`, which are published files committed to a public repository | **outside the plan and worth a decision now** |
+
+### 11.2 The percentage, in one table, with the weighting stated
+
+**Weights are the planner's, and they are stated so they can be argued with: content 40, evidence 20, instruments 15, the two tail products 15, plates and images 10.**
+
+| Dimension | Weight | After the eleven rounds | Weighted |
+|---|---:|---:|---:|
+| Content written, pages served | 40 | **100** | 40.0 |
+| Evidence: register closed, current affairs sourced, coverage map | 20 | **100** | 20.0 |
+| Instruments: eleven gates, selftests, status file | 15 | **100** | 15.0 |
+| The two tail products | 15 | **85**, structurally whole, item cards empty without R-34 and R-35 | 12.8 |
+| Plates, figures, images | 10 | **90**, the floor cleared and the 57 deleted, no new pictures | 9.0 |
+| **Total** | **100** |  | **96.8** |
+
+**So: about 97 per cent of this plan, and about 85 per cent of the book a publisher would print**, because the item bank, the extra models, Urdu and print production are not in the plan at all.
+
+**That gap is the honest answer to "how much is left". The last 15 per cent is not writing, it is opening sources that the repository does not yet contain.**
