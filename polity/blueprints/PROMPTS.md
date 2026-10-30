@@ -105,3 +105,4 @@ A prompt that carries one of these would make a builder rebuild an error the boo
 | `polity/research/ARTICLE-LEDGER-01.tsv` | 2026-10-31 | **generated**: 503 rows, quoted headings, category, part, status, word count and the amendments that touched each Article |
 | `polity/research/ARTICLE-LEDGER-01.md` | 2026-10-31 | the same ledger grouped by purpose, with the counts that teach |
 | `polity/audit/prototypes/article-dotmap.svg` | 2026-10-31 | 395 numbered dots, 20 to a row, eleven colours, hollow where spent, 11 pixel labels |
+| `polity/blueprints/MASTER-PLAN-COMPLETION-01.md` | 2026-11-01 | **the closed list**: the book in numbers now and at press, the eleven rounds in order with dependencies and size, the four lanes, the nine research items, the **eleven press gates**, the four publisher decisions, and the seven rulings that mean no round waits on the planner |
