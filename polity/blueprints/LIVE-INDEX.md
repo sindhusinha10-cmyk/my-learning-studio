@@ -1,4 +1,4 @@
-# The live index: thirteen documents that instruct, and everything else that records
+# The live index: fourteen documents that instruct, and everything else that records
 
 **Planner, 31 October 2026. This file exists because there are 163 planning documents in this repository and 255,000 words of them, which is more than the book's own 172,000. A document nobody can tell from another document is not an instruction, it is weather.**
 
@@ -6,7 +6,7 @@
 
 **If a document is not listed in section 2, it is not an instruction.** It is evidence, history, a measurement, or a superseded prompt. **Read it if you want the reasoning. Never build from it.** When a file in section 2 and a file outside it disagree, section 2 wins and the other is quoted only as the record of what was once thought.
 
-## 2. The thirteen that instruct, in the order to read them
+## 2. The fourteen that instruct, in the order to read them
 
 | # | Document | What it decides | Supersedes |
 |---:|---|---|---|
@@ -22,6 +22,7 @@
 | **10** | `PLATE-CONTEXT-STANDARD-01.md` | what a plate carries besides shape | `PLATE-STANDARD-INFO.md` |
 | **11** | `INTERACTIVE-SVG-SPEC-01.md` | the one `PINS` table, the three patterns, six fields a pin | `PLATE-SPEC-CH02-01.md` for new work |
 | **12** | `BLUEPRINT-CH27-28-TAIL.md` | displays 27 and 28, the files and stations | none |
+| **14** | `PROMPT-SET-01.md` | **the prompts themselves**: P0 for the whole sequence, one per round, the researcher, the auditor, the question and the answer | none |
 | **13** | `rounds/00-INDEX.md` | the six rules, the eight line report, the round files | none |
 
 **Read with them, but they record rather than instruct:**
@@ -44,7 +45,7 @@
 | Planning documents | **163** |
 | Words of planning | **255,000** |
 | Words of book | **172,000** |
-| Documents that instruct | **13** |
+| Documents that instruct | **14** |
 | Rounds left | **11** |
 | Rounds closed since the plan | **0** |
 
