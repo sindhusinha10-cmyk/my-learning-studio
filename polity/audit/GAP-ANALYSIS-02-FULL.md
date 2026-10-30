@@ -187,3 +187,13 @@ There is no single file that says, for each chapter, what it contains and what i
 **Two retired captions contradicted the page, and the page was right in both:** Fox's India Bill was defeated in the Lords on **17 December 1783** and the ministry was dismissed on 18 December; the Joint Select Committee was chaired by **Linlithgow**, not Hoare. **The wrong date still prints on two unserved surfaces**, `polity/figures.html` and `polity/pages/page-1784.svg`, and is to be corrected or deleted.
 
 **And one new gap, found by that report and belonging here: eight `<!--PLATE:-->` markers sit unexpanded in four source pages**, so eight intended pictures are HTML comments in the built book. `build_book.py` expands `FIG:` and `SCENE:` and has never heard of `PLATE:`. **Gap 11 is that the build does not fail on a marker it cannot expand**, and the fix is `check_markers.py`.
+
+---
+
+## 12. Correction: my station density numbers were keyed wrong, and the station is `p3-s6`
+
+**The book's density, on the correct split, is 131 under 350, 183 in band, 73 over 700, 43 over 1,000, median 445, largest 7,366 words.** That is Auditor 2's count at `e544e65` and I reproduce all six exactly.
+
+**My table said 124 / 178 / 79 / 39 with a 381 station base, and the error was mine.** I keyed each part on the first `s`-shaped id inside it. Chapter 01's headings are `p1-s*`, `p2-s*`, `p3-s*`, and **36 stations carry a legacy anchor** such as `<a id="s1-12c">`; my split found the anchor. **A station is its `h2` element's id and nothing else.**
+
+**So the largest station is `p3-s6`, display 1.19, and `s1-12c` is an anchor inside it.** Both identities go in the chapter 01 surgery report.

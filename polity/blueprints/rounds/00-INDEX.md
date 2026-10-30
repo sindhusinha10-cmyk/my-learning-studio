@@ -115,8 +115,9 @@ They carry the research the station map gives them (part-19, 105 blocks, split 3
 | Figures are counted on the **built** tree only | this file, section 2, rule 1 | the `src` token count, which is not a figure count |
 | **A plate may not carry fewer facts than the table it replaces**, and every entry carries what it was, who is named, what it produced, the number and why it matters | `PLATE-CONTEXT-STANDARD-01.md` | the thin plate, and the argument about whether a name belongs on the drawing |
 | **A scene may be annotated**: the image inside an SVG, six to ten numbered pins, the five slots on each, a dated chain, and a key that repeats every word with no script | `INTERACTIVE-SVG-SPEC-01.md` | the argument about whether an interactive plate is allowed at all, and the hover only tooltip |
+| **A reader never leaves the page**: every fact on a plate is also readable as text, every abbreviation expanded at first use, every person introduced before acting, every term glossed in brackets | `SELF-CONTAINMENT-STANDARD-01.md` | cutting an explanation to save words, and any "see the report" |
 | **A page is scored on seven flags** (one line answer, trap pair, source block, word band, the State, an item, a figure per four stations), and the book scores **3.73 of 7** | `IMPROVEMENT-ANALYSIS-01.md` | the argument about whether a page is "good enough" without a measurement |
 | Chapters 27 and 28 are specified in **`BLUEPRINT-CH27-28-TAIL.md`**, and the display number is one above the file prefix | that file, section 0 | indexing a page under the wrong number |
-| The station word band is **350 to 700**, the book's own median being 442 | `RULINGS-R2-01.md` section 2.4 | chapters measured against a band the served book itself never met |
+| The station word band is **350 to 700**, the book's own median being **445** on a heading-exclusive count | `RULINGS-R2-01.md` section 2.4 | chapters measured against a band the served book itself never met |
 
 **A round that finds one of these inconvenient reports it in line 7 and carries on.** It does not decide the opposite in a commit, because a decision changed inside a round is invisible to every later round.

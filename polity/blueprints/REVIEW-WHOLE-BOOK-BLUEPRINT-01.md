@@ -277,3 +277,23 @@ Format as the packet asks, with the answer in the first line so it can be read a
 This review closes when: **WB-D01 to WB-D16 each carry a decision here, which they now do**, eleven accepted with amendment, three deferred with a standing rule that binds, two accepted clean; **the first production wave is named, which it now is**; **Auditor 2 transcribes the decisions into the amendment log**; and **the first implementor prompt cites this commit**.
 
 **What I am not granting.** Production authority for chapters 27 and 28 beyond their proofs. Any new allowance line. Any annotation work before R3 closes. Any chapter 01 surgery before R7. And **any report number that does not carry its command.**
+
+---
+
+## 7. Transmittal accepted, and one of my numbers was keyed wrong
+
+**Auditor 2 transcribed the sixteen decisions into `e544e657f99f6b4ada33c3e8205f19c62139af95` and every transcription is faithful.** Checked line by line against section 2 of this review: the State case class, the 650 ceiling, the three named counters, the register consolidation, the standing prelims default, the 12 models, Kalam, one `PINS` table, the slug identity, E1's opening list, and the six round wave list. **Accepted without further amendment.**
+
+**Their density numbers are right and mine were wrong, and the cause is worth recording.** They report **131 under 350, 183 in band, 73 over 700, 43 over 1,000, median 445, largest station body 7,366.** I reproduce all six exactly with the split they use, keying every part on **the `h2` element's own id**.
+
+**My earlier numbers came from keying each part on the first `s`-shaped id found anywhere inside it.** Chapter 01's headings are `p1-s*`, `p2-s*` and `p3-s*`, and 36 stations carry a **legacy anchor** such as `<a id="s1-12c">` inside them. So my split found the anchor, not the heading, and reported **381 stations, 124 / 178 / 79 / 39, median 441**. **The word totals per part were right; the grouping and the labels were not.**
+
+**Which is why their identity note is correct and mine was not.** The 7,366-word station is **`p3-s6`**, display **1.19 The pressure from below**. **`s1-12c` is a legacy anchor inside it**, and my gap analysis wrongly named the anchor as the station. **`WB-D03` therefore requires both identities in the surgery report**, and this review adds the reason: chapter 01 carries **three id conventions at once**, `p1-s*`, `p2-s*`, `p3-s*` for headings, `s1-*` for legacy anchors, and a reader of the ledger cannot tell them apart.
+
+**One consequence, and it is now a rule.** **A station is identified by its `h2` element's id and by nothing else.** `tools/station_words.py` already did this, which is why the tool's numbers were right while my hand count was not, and it is a second reason D05 named the tool.
+
+## 8. Added on the publisher's instruction, after the transmittal
+
+**`SELF-CONTAINMENT-STANDARD-01.md`**, and it binds from this commit. In one line: **a reader with the page and nothing else can understand the station, and the text carries the explanation even where the plate carries the fact.**
+
+`WB-D02` is amended by it: **prose may grow where it explains**, and what may not grow is repetition. **R3 gains a ninth item**, `tools/check_selfcontained.py`, and the number it starts from is the measure of the problem: **120 distinct abbreviations across 32 pages, 12 expanded, 10 per cent.**

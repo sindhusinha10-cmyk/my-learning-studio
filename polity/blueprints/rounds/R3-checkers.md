@@ -70,3 +70,9 @@ The eight lines, plus the two tools' output on the broken sample, pasted, and th
 2. **`check_annot.py`**: every scene pin carries its six fields, pin ids are unique and the key covers them all, every source line is a chapter reference or says `to verify`, the floor is computed as `11 x canvas_width / 980`, the SVG carries no script, and **a run with every script stripped still leaves each pin's label and each key row in the markup** (`INTERACTIVE-SVG-SPEC-01.md`).
 
 **Both are proven on a deliberately broken sample in this round**, on the same principle as the exam checkers: a checker that has never failed has not been tested.
+
+## 10. Item 9, added 30 October on the publisher's instruction
+
+**`tools/check_selfcontained.py`**, proven on a deliberately broken page, per `SELF-CONTAINMENT-STANDARD-01.md` section 4: every abbreviation expanded at first use on the page, no bare reference standing as a whole sentence, every SVG figure carrying a caption of at least fifteen words and a text key or data twin, and a cross reference restated in words.
+
+**Why it is here and not later:** the book uses **120 distinct abbreviations and expands 12**, which is the largest single obstacle to reading it without a search engine, and the fix is a bracket per page.

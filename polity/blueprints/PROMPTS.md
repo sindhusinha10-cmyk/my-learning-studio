@@ -23,6 +23,7 @@
 | `polity/blueprints/rounds/R7-prelims-bank.md` | 2026-10-30 | R7's full plan: what exists, what changes, research, code, SVG, acceptance |
 | `polity/blueprints/rounds/R8-backfill.md` | 2026-10-30 | R8's full plan: what exists, what changes, research, code, SVG, acceptance |
 | `polity/blueprints/RULINGS-CH02-PLATE1-01.md` | 2026-10-30 | eleven rulings: the plate 1 audit baseline and attribution, the render measurement tool, R-29 and R-32, claim lists, and the whole book rules |
+| `polity/blueprints/SELF-CONTAINMENT-STANDARD-01.md` | 2026-10-30 | the reader never leaves the page: the ten rules, the text twin, and the abbreviation measurement |
 | `polity/blueprints/REVIEW-WHOLE-BOOK-BLUEPRINT-01.md` | 2026-10-30 | the sixteen decisions on Auditor 2's whole book packet, and the first authorised wave |
 | `polity/audit/GAP-ANALYSIS-02-FULL.md` | 2026-10-30 | the full measured gap analysis: 30 pages, 238,070 words, ten gaps, and the order of work |
 | `polity/blueprints/IMPROVEMENT-ANALYSIS-01.md` | 2026-10-30 | the seven flags, the chapter table with the first fix named, six craft moves and four repairs |
