@@ -25,6 +25,8 @@
 | **14** | `PROMPT-SET-01.md` | **the prompts themselves**: P0 for the whole sequence, one per round, the researcher, the auditor, the question and the answer | none |
 | **13** | `rounds/00-INDEX.md` | the six rules, the eight line report, the round files | none |
 
+**And one folder outside this list, for Auditor 2 only:** `polity/current-affairs/`, which holds `PROMPT-CA-01.md` and five working files. It is an instruction set for a lane, not a standard for the book.
+
 **Read with them, but they record rather than instruct:**
 
 - **Rulings**, newest first: `RULINGS-R3-03.md` (the 57 images), `RULINGS-R3-02.md`, `RULINGS-R3-01.md`, `RULINGS-R2-01.md`, `RULINGS-CH02-PLATE1-01.md`, `RULING-ANCHORS-01.md`. **A ruling outranks the pack, and the pack is corrected to match.**
