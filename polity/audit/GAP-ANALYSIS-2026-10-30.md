@@ -146,3 +146,22 @@ So **Gap 8 is withdrawn**: the book is not short of drawings, it is short of *sp
 They carry their research (part-19, split 36, 34 and 35 blocks), they have figures, they are clean of dashes. **What they lack is the house station pattern, the blueprint anchors (`s24-*`, `s25-*`, `s26-*`), a contents link and an audit.** So the work is conversion and audit, not authoring, and it is cheaper than this file first said. **Gap 2 is restated, not withdrawn.**
 
 **Chapters 27 and 28 remain genuinely unbuilt**, with `polity/04-mains-answer.html` (13 stations, 2,717 words) their only ancestor.
+
+---
+
+## Correction three, and it is against me: the MCQ count
+
+**Gap 4 said "2 items".** The implementor measured the tree and is right: `01c-crown-and-transfer.html` carries **six exercise items**, not two.
+
+| # | Item | Kind |
+|---:|---|---|
+| 1 | the Regulating Act, three statements, "which are correct" | statements item, keyed (i) and (iii) |
+| 2 | the Act of Settlement | **four options, key (b)** |
+| 3 | the Act that introduced open competition | **four options, key (b)** |
+| 4 | dyarchy introduced by the Act of ___ and abolished by the Act of ___ | fill in the blank, 1919 and 1935 |
+| 5 | the Communal Award of 1932 | **four options, key (c)** |
+| 6 | not a feature of the Act of 1935 | **four options, key (c)** |
+
+**So: 4 four-option MCQs with keys, one statements item, one fill in the blank, and zero of the six carries a paper, a year or a question number.** My count of 2 was wrong because I counted only the items my regex caught; the lesson is the same one as the figure count, and it is now the third time in one day: **count on the artefact, and count by opening it, not by pattern matching.**
+
+**"Zero verified PYQ" stands, and it is still an assertion and not a measurement.** `check_exam_items.py` in R3 turns it into one.

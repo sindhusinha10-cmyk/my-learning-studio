@@ -86,3 +86,17 @@ They carry the research the station map gives them (part-19, 105 blocks, split 3
 - Do not add an allowance line. The cap is 93 and it falls.
 - Do not renumber twice, and do not invent a station id for a chapter that has a blueprint.
 - Do not index a page in `read.html` before the page exists.
+
+## 8. Decision: the blueprints go onto the implementor branch, pinned
+
+**Asked by the implementor**: `polity/blueprints/chapters/` lives on the planner branch, so the blueprint rule runs only with `--blueprints DIR` against an extraction, and a gate that needs an external directory silently skips.
+
+**Decision: copy them, deliberately, once, and pin the copy.**
+
+1. Copy **`polity/blueprints/chapters/`** from the planner branch at **`6abada8`** into the same path on the implementor branch. It is **28 chapter blueprint files plus `00-INDEX.md`**, and they are **specification, not content**.
+2. Add **`polity/blueprints/SPEC-PIN.md`** with four lines: the source branch, the source commit, the date, and the rule below. Nothing else.
+3. **Those files are read only on the implementor branch.** A blueprint change comes from the planner with a commit hash, is copied whole, and the pin is updated in the same commit. An implementor that edits a blueprint to make a check pass has changed the specification to fit the build, which is the one thing this whole arrangement exists to prevent.
+4. `check_numbering.py` reads the local directory by default once the pin exists, and **fails when the directory is missing** rather than skipping. A gate that can be absent is not a gate.
+5. The report's line 7 gains a fourth item: **the pin, and whether the local blueprints still match the pinned commit**.
+
+**Why not a 28-row TSV of display numbers?** Because it is a second source of truth for the same fact, and the first drift would be invisible. The blueprints already state the display number and the file name together; the copy carries that pair intact.

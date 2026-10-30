@@ -1,7 +1,9 @@
 # R2 · chapters 24, 25 and 26: three drafts that exist and are not served
 
 **Read also.** `00-INDEX.md` sections 2, 3 and 4.
-**Depends on.** R1, because these pages take display numbers 24, 25 and 26.
+**Depends on.** R1, because these pages take display numbers 24, 25 and 26, and on the blueprint pin in `00-INDEX.md` section 8.
+
+**Opens on chapter 25, Elections.** It is the one a polity book cannot ship without, it is the heaviest of the three in research (34 blocks plus a 21 block State station), and it is the one whose fixture the examination tests every year. Chapters 24 and 26 follow in the same round, in that order, and each is reported separately.
 
 ---
 
