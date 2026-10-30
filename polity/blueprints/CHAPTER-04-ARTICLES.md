@@ -45,7 +45,7 @@
 | **H** | Elections and representation | 26 | 324 to 342 |
 | **I** | Language | 11 | 343 to 351 |
 | **J** | Emergencies | 10 | 352 to 360 |
-| **K** | Amendment, transitional and repeal | 51 | 361 to 395 |
+| **K** | Protection, amendment, temporary and special provisions | 51 | 361 to 395 |
 
 **The count is the teaching.** A reader who remembers **146, 104, 68, 51** has remembered that the Constitution spends most of itself on the States and the Union, on property and services, and on rights. **That is a fact no summary table in any coaching volume prints**, and it is arithmetic from the ledger.
 

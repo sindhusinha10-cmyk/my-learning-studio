@@ -37,7 +37,7 @@ CATEGORIES = [
     ("H", "Elections and representation", 324, 342, "#a04b73"),
     ("I", "Language", 343, 351, "#4d7f3f"),
     ("J", "Emergencies", 352, 360, "#a33b3b"),
-    ("K", "Amendment, transitional and repeal", 361, 395, "#555f6b"),
+    ("K", "Protection, amendment, temporary and special provisions", 361, 395, "#555f6b"),
 ]
 
 HEAD_RE = re.compile(r"(?m)^##\s+(\d{1,3}[A-Z]{0,2})\.\s+(.+?)\s*$")

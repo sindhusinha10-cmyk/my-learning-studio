@@ -20,7 +20,7 @@
 | H | Elections and representation | 26 | 324 to 342 |
 | I | Language | 11 | 343 to 351 |
 | J | Emergencies | 10 | 352 to 360 |
-| K | Amendment, transitional and repeal | 51 | 361 to 395 |
+| K | Protection, amendment, temporary and special provisions | 51 | 361 to 395 |
 
 ## 2. The dot map
 
@@ -528,7 +528,7 @@
 | 359A | [Application of this Part to the State of Punjab.] | spent | 59,63 |
 | 360 | Provisions as to financial emergency | in force | 38,44 |
 
-## K. Amendment, transitional and repeal
+## K. Protection, amendment, temporary and special provisions
 
 | Article | Heading | Status | Amended by |
 |---|---|---|---|
