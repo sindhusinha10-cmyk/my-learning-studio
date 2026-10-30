@@ -75,18 +75,19 @@ The served HTML should be generated from this ledger or from structured records 
 
 Every in scope previous year Prelims polity question is officially sourced, keyed, explained, tagged and linked to the content station that teaches it.
 
-### 4.2 Scope decision required
+### 4.2 Standing scope default
 
-Before ingestion, the planner and publisher must record:
+Planner decision WB-D08 defers the final scope to the publisher but sets a standing default so R7 is not blocked:
 
-- first and last year for UPSC;
-- first and last year for MPPSC;
-- which other State commissions are included in version 1;
-- whether CSAT polity adjacent items are excluded;
-- how deleted, revised or disputed questions are displayed;
-- Hindi policy where official English and Hindi differ.
+- **UPSC Prelims: 2016 to 2025**, the last ten papers in the default.
+- **MPPSC Prelims: 2018 to 2025**, the last eight papers in the default.
+- **Other State commissions:** include only where all options and an official key are opened; give each commission one column.
+- A paper that cannot be opened is a ledger row, never an item card.
+- Deleted, revised and disputed questions keep their key status visible.
+- Hindi is preserved where the official paper is Hindi or the meaning differs.
+- CSAT polity adjacent treatment remains outside this default unless the publisher amends it.
 
-Do not begin bulk collection with an undefined denominator.
+The publisher may raise the year range by amendment. Raising the range expands the ledger; it does not change the item architecture.
 
 ### 4.3 File and station architecture
 
@@ -200,16 +201,16 @@ The planner and auditor approve the item form before bulk ingestion.
 
 Teach a candidate to produce a complete Mains answer on paper: decode, plan, write, draw, conclude and finish within the marks, words and minutes available.
 
-### 5.2 Scope decision required
+### 5.2 Standing scope rule
 
-Record before model writing:
+Planner decision WB-D10 defers the previous year range to the publisher. The model count is already ruled:
 
-- UPSC years and papers in scope;
-- MPPSC years, papers and current pattern source;
-- number of full models in version 1;
-- skeleton only set;
-- Hindi model quota and terminology standard;
-- handwriting font or facsimile rendering decision from the planner facsimile round.
+- **Now:** 12 facsimile models, each answering a question posed by the book at the end of a served chapter.
+- Every model spine carries the exact label **"practice question, not a previous year question"**.
+- **Later:** a 50 to 70 model set only after R-36 lands with years, papers and marks.
+- Hindi models form at least half of the priority set.
+- Hindi uses the settled Kalam route in WB-D12; no silent machine translation is accepted.
+- The R4 proof sheet precedes any model scale.
 
 ### 5.3 File and station architecture
 
@@ -239,7 +240,7 @@ Every question receives:
 
 #### `29c-mains-models.html`
 
-Version 1 target from the planner blueprint: 50 to 70 full answers at the applicable word budgets.
+Immediate authorised set under WB-D10: 12 full practice answers at the applicable word budgets. The 50 to 70 set is a later expansion only after R-36 lands.
 
 Each model includes:
 
@@ -271,6 +272,8 @@ Each model includes:
 
 The facsimile is the object a candidate produces, not a decorative scan.
 
+Planner decision WB-D12 folds in the settled font and page method. The page uses cream `#fbf8f1`, rules every 26 px, a 64 px margin and ink `#1c2b4a`. Handwriting sits at 16 to 19 px on 26 px leading. The face is Kalam Regular 2.001 under OFL 1.1, in two script subsets. The build uses the `{{A}}` asset prefix, and `check_fonts.py` guards face URLs. The answer remains selectable and screen readable text. A 10 mark answer carries one diagram. A 15 mark answer carries two. No arrow is typed as a character, because Kalam has no rightwards arrow glyph.
+
 It must include:
 
 - ruled answer sheet structure;
@@ -281,7 +284,7 @@ It must include:
 - word count and completion state;
 - typed twin for accessibility and search.
 
-Do not build the facsimile as a raster image, canvas or SVG glyph outline if the planner facsimile rule forbids it. The production method must follow the planner proof.
+Do not build the facsimile as a raster image, canvas or SVG glyph outline. Nothing beyond the R4 proof sheet is authorised until that proof passes its five planner questions.
 
 ### 5.5 Model answer rubric
 
@@ -310,7 +313,7 @@ Build first:
 - one Hindi model or terminology proof;
 - ledger summary for the proof set.
 
-The planner and auditor approve the page form before the 50 to 70 model set is commissioned.
+The planner and auditor approve the R4 page form before the 12 model set is commissioned. No 50 to 70 set is commissioned before R-36.
 
 ### 5.7 Acceptance
 

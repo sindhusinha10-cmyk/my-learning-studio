@@ -5,7 +5,7 @@
 The project does **not** primarily suffer from a lack of plans or research. It suffers from five conversion gaps:
 
 1. **Verification gap:** research exists, but very little has completed source entailment.
-2. **Explanation gap:** station density is extremely uneven, from 96 word stubs to a 7,374 word mega station.
+2. **Explanation gap:** station density is extremely uneven, from 86 word stubs to a 7,366 word mega station by the canonical station counter.
 3. **Visual information gap:** many SVGs label a topic but do not yet carry the people, mechanism, result and limits that make it understandable.
 4. **Product gap:** display Chapters 27 and 28 do not exist, so the book has content without its final examination engine.
 5. **Governance gap:** counts, visual registers and specification pins drift because several surfaces count different things.
@@ -14,7 +14,7 @@ The right response is not a complete rewrite. The book already has a strong skel
 
 ## 2. Measured baseline
 
-Measured from implementor `aa3dbda3ca2615032b71845f2300229f6b895a03` and planner `8599999037ea1bdfaa96fd36bc6d79e4ccd2afd3`.
+Originally measured from implementor `aa3dbda3ca2615032b71845f2300229f6b895a03` and planner `8599999037ea1bdfaa96fd36bc6d79e4ccd2afd3`, then independently remeasured by the planner at implementor `bfe37cd`. Station word figures below use the canonical `tools/station_words.py --all` station lines at that remeasurement baseline.
 
 | Measure | Current reading | Interpretation |
 |---|---:|---|
@@ -29,16 +29,16 @@ Measured from implementor `aa3dbda3ca2615032b71845f2300229f6b895a03` and planner
 | Book source scene tokens | 7 | Scene use in the book build is very low |
 | Figure allowance lines | 93 | Ledger remains at its reduced cap |
 | SVG figures below 11 rendered px at 980 | 71 | Font floor failure remains material |
-| Stations under 350 measured prose words | 125 | Thin station risk |
-| Stations between 350 and 700 words | 179 | Present target band for core teaching |
-| Stations over 700 words | 83 | Split or carrier conversion candidates |
+| Stations under 350 measured prose words | 131 | Thin station risk |
+| Stations between 350 and 700 words | 183 | Present target band for core teaching |
+| Stations over 700 words | 73 | Split or carrier conversion candidates |
 | Stations over 1,000 words | 43 | Reading load is concentrated |
-| Median station | 452 words | Centre is healthy |
-| Mean station | about 602 words | Mega stations pull the mean upward |
-| Largest station | 7,374 words | Chapter 01 requires structural surgery |
+| Median station | 445 words | Centre is healthy |
+| Mean station | 592.4 words | Mega stations pull the mean upward |
+| Largest station | 7,366 station body words | `p3-s6` in `01c-crown-and-transfer`, legacy anchor `s1-12c`; the planner reproduced the packet 7,374 count on its heading inclusive split |
 | SVG text node profile | 94 under 15 nodes; 211 at 15 to 34; 74 at 35 to 69; 13 at 70 or above | Many figures are structurally thin |
 
-Word counts in this packet count station text in `polity/book/src`, exclude figure tokens and are intended for comparison. Production returns should use the implementor counter named in the prompt and quote its command.
+Canonical word rule, adopted in WB-D05: `tools/station_words.py` counts `polity/book/src`, treats an h2 with an id as a station, strips SVG and comments, unescapes entities, excludes the station heading from the station body count and counts the opening block separately. Production returns must quote the exact command.
 
 ## 3. The real status by layer
 
@@ -79,30 +79,31 @@ Examples visible at the baseline:
 - Planner status reports 1,595 research blocks.
 - The pack manifest reports 1,593 blocks in the parts.
 - The entailment report covers only 359 blocks.
-- Planner material refers to 41 scenes, while the book source carries 7 scene tokens, the scene prompt registry carries 48 prompts and the Chapter 01 image register carries 51 rows.
+- Scene surfaces once used different denominators: 41 formerly served, 48 scene prompts and 51 Chapter 01 register rows. `REPORT-IMAGES-01.md` at `bfe37cd` reconciles all 76 files in `polity/assets/img` as 7 served, 34 retired and 35 unused.
 - The figure allowance ledger is keyed by figure ordinal, so a renumber can silently repoint a row.
 
 These are not cosmetic disagreements. A prompt built from the wrong denominator creates false acceptance.
 
-**Fill:** one canonical counter for blocks, one slug keyed figure ledger, one visual asset register and one generated status table. Human status prose should quote generated counts, not replace them.
+**Planner adopted fill:** `tools/station_words.py` is the station counter; `tools/check_render.py` will be the render counter; `tools/book_status.py` must generate `polity/audit/GENERATED-STATUS-01.md`; figure identity migrates to station plus figure slug; `polity/audit/REPORT-IMAGES-01.md` remains the image register. Every report number names its command.
 
 ### G03. Missing render and context instruments
 
-At the baseline, the production tree has strong structural checkers but still lacks:
+At the remeasurement baseline, `tools/check_plate_context.py` exists and reports 234 plates, 8 declared and 226 not declared. Still owed are:
 
 - `tools/check_render.py`;
-- `tools/check_plate_context.py`;
+- `tools/check_markers.py`;
 - `tools/check_annot.py`;
 - `tools/check_exam_items.py`;
-- `tools/check_facsimile.py`.
+- `tools/check_facsimile.py`;
+- `tools/book_status.py`.
 
-**Fill:** R3 should complete the instruments before a whole book visual sweep. Each checker must be proven on a deliberately broken sample.
+**Planner adopted fill:** R3 completes the R3 instruments before a whole book visual sweep. `check_plate_context.py` runs in `--strict` for new plates only until R8 makes it green overall. Each checker must be proven on a deliberately broken sample.
 
 ### G04. Stale architecture row
 
-The implementor build list still contains a planned `28-elite-document` row. The elite document argument is display Chapter 03. Display Chapter 28 is the Mains Answer Lab. Leaving the row creates a false missing chapter and risks wrong navigation.
+The implementor build lists still contain a planned `28-elite-document` row. The elite document argument is display Chapter 03. Display Chapter 28 is the Mains Answer Lab. Leaving the row creates a false missing chapter and a live navigation bug.
 
-**Fill:** planner to confirm removal or redirect treatment in the navigation round. Do not create a second elite document chapter.
+**Planner adopted fill, R3 item 3:** delete the row at `tools/build_book.py:130` and the matching row at `tools/build_polity.py:152`; correct `tools/chapter_data_c.py:197` and `tools/make_prompts.py:54` in the same commit; extend `check_numbering.py` so a planned row cannot hold a display number owned by another chapter.
 
 ## 5. Priority zero gaps: missing products
 
@@ -129,7 +130,7 @@ Missing objects:
 - question bank;
 - demand decodes and skeletons;
 - handwritten facsimile proof;
-- 50 to 70 model answers;
+- 12 immediate practice facsimile models, with any 50 to 70 set deferred until R-36 lands;
 - MPPSC and Hindi model set;
 - repeat theme ledger;
 - last 90 days protocol.
@@ -143,8 +144,8 @@ Missing objects:
 | Pattern | Evidence | Learning harm |
 |---|---|---|
 | Mega stations | 43 stations over 1,000 words | Working memory overload; weak revision value |
-| Thin stations | 125 stations under 350 words | Topic is named but mechanism and example may be absent |
-| Chapter concentration | Chapter 01 has 73,692 station words and median 1,301 | One chapter behaves like an archive while others behave like notes |
+| Thin stations | 131 stations under 350 words | Topic is named but mechanism and example may be absent |
+| Chapter concentration | Chapter 01 has 67,793 station body words and median 1,191 by `station_words.py` | One chapter behaves like an archive while others behave like notes |
 | Top heavy new chapters | Chapters 24 to 26 sit near the upper prose band | Little room for updates without exceeding the band |
 | All thin chapter | Chapter 09 has all 11 stations under 350 by this packet count | High value doctrine needs richer case and worked layers |
 
@@ -210,24 +211,15 @@ Node count is not a quality score, but 305 of 392 SVG figures carry fewer than 3
 
 ### G13. Chapter 01 duplication and scale
 
-Chapter 01 carries 167 built SVG figures, repeated figure tokens and 73,692 station words. It is both the visual laboratory and the largest maintenance burden.
+Chapter 01 carries 167 built SVG figures, repeated figure tokens and 67,793 station body words by the canonical counter. It is both the visual laboratory and the largest maintenance burden.
 
-**Fill:** preserve its best rooms and ladders, merge duplicate figure clusters, template recurring sketches and split archive stations. Do not treat Chapter 01 volume as the target for other chapters.
+**Planner adopted fill:** split inside the current three files, with no recut. Divide the `p3-s6` mega station first by subject. Renumber station IDs in document order inside each file. Gaps are permitted; lettered suffixes and disorder are forbidden after surgery. Carry the picture register so no plate holding a retired image fact is silently dropped. The surgery is in R8, after R7, and Chapter 01 goes last unless the publisher overrides.
 
 ### G14. Scene system incoherence
 
-At the baseline:
+At the original baseline, different surfaces carried 41 formerly served scenes, 48 scene prompts, 51 Chapter 01 register rows and 7 book scene tokens. At `bfe37cd`, `REPORT-IMAGES-01.md` reconciles all 76 files in `polity/assets/img` as 7 served, 34 retired and 35 unused.
 
-- 55 WebP and 21 JPG files sit in `polity/assets/img/`;
-- 54 JPG files sit in `image repo/`;
-- the Chapter 01 image register has 51 generated rows;
-- the scene prompt registry has 48 prompts;
-- the book source has only 7 scene tokens;
-- the planner interactive specification speaks of 41 scenes.
-
-The counts refer to different surfaces, but no single register reconciles them.
-
-**Fill:** one whole book visual asset register keyed by image ID, with served file, source prompt or archive, station homes, caption fact, rights or generation status, annotation status and quarantine status.
+**Planner adopted fill:** do not create a second register. `polity/audit/REPORT-IMAGES-01.md` is the maintained register. When next maintained, it gains four status values (`served`, `held: <round>, <station>`, `retired`, `deleted`), the sha256 of each file and, where a plate is the retirement reason, the sha256 of that named plate. The planner authorises no further image work in R3.
 
 ### G15. Rooms are planned more than built
 
@@ -239,14 +231,11 @@ The planner room map names courtrooms, Parliament, cabinet rooms, counting halls
 
 The planner courtroom prototype proves that a scene can carry eight source backed pins at low byte cost. Production still needs:
 
-- a figkit or build level implementation route;
-- one page script only;
-- static key and print twin;
-- keyboard order;
+- the accepted production route implemented in the production tree;
 - `check_annot.py`;
-- a mobile rule.
+- one production proof audited on phone, keyboard, print and no script surfaces.
 
-**Fill:** one production proof on an existing served scene, audited before any sweep.
+**Planner adopted route:** pin data lives as one `PINS` table in `tools/figures_all.py` beside its figure; one table generates the SVG, page panel and static key inside the same `<figure>`; no script sits in the SVG; one delegated listener in `notes.js` stays under 5 KB. No annotation work is authorised before R3 closes.
 
 ## 8. Priority two gaps: learner system
 
@@ -313,18 +302,19 @@ MPPSC needs Hindi where the official paper or model requires it. Across the book
 
 ## 11. Fill order
 
-| Order | Work | Reason |
-|---:|---|
-| 1 | Canonical counts, slug ledger, missing checkers | Prevents false acceptance |
-| 2 | High risk entailment and perishables | Protects truth |
-| 3 | Chapter 02 plate audit and sequence | Existing gated proof |
-| 4 | Visual rewrites in Chapters 07, 11, 23, 10 and 22 | Largest font and allowance concentration |
-| 5 | Chapter 01 structural rebalance | Largest reading load |
-| 6 | Room and annotated scene production proof | Settles the visual method |
-| 7 | Whole book plate context backfill | Converts thin figures |
-| 8 | Chapter 27 ledger and gold proof | Opens Prelims engine safely |
-| 9 | Chapter 28 facsimile and gold proof | Opens Mains engine safely |
-| 10 | Full question banks and backfill | Scale only after forms are proven |
+The planner compressed the packet waves into six rounds. Priority and build order are related but not identical.
+
+| Build order | Work | Gate |
+|---|---|---|
+| R3 | Instruments and truth: stale repair, markers, elite row, render checker, slug ledger, annotation checker, strict new plate context, generated status | First and only production wave authorised from this packet |
+| R4 | Facsimile proof | No model scale before the proof passes |
+| R5 | Mains method | Teaches the reader to use R6 models |
+| R6 | Mains models | 12 practice models first; previous year scale only after R-36 |
+| R7 | Prelims bank | Ledger and item proofs before scale |
+| R8 | Backfill, plates, scenes and Chapter 01 surgery | Chapter 01 last |
+| After R8 | Whole book measurement | Generated status and audit closure |
+
+Chapter 02 plate work runs in parallel under its existing programme. Entailment priority remains P0, with E1 opening on the 105 served `to verify` marks and the four R-38 facts.
 
 ## 12. Definition of a filled gap
 

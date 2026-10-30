@@ -21,12 +21,12 @@ This file does not replace the planner chapter blueprints. It adds a whole book 
 
 **Promise.** Explain how a trading licence became a territorial government, how Indians entered and pressured that government, and how each constitutional instrument changed the location of power.
 
-**Main gap.** Structural imbalance: 42 stations, about 73,692 station words, 167 built SVG figures, repeated figure tokens and mega-stations up to 7,374 words. The chapter behaves as narrative, archive, atlas and exam hall at once.
+**Main gap.** Structural imbalance: 42 stations, 67,793 station body words and median 1,191 by `tools/station_words.py --all`, 167 built SVG figures, repeated figure tokens and a 7,366 word mega station. The chapter behaves as narrative, archive, atlas and exam hall at once.
 
 **Explanation architecture.**
 - Teach every Act through one dossier: problem → people in the room → instrument → new power → Indian entry → unresolved problem → modern constitutional descendant.
 - Teach every movement through one pressure card: issue → organisers and social base → method → official response → result → limit.
-- Split archive stations by governing question, not by adding new facts.
+- Split archive stations by governing question, not by adding new facts. Planner amendment WB-D03: keep the current three files, divide production station `p3-s6` first by subject, and only then renumber station IDs in document order inside each file. The legacy anchor for the mega station is `s1-12c`; the production h2 at `bfe37cd` is `p3-s6`, so the surgery report must print both identities. Lettered suffixes and out of order IDs are forbidden after surgery; gaps are permitted.
 - Move full examination sets to Chapters 27 and 28; keep only short retrieval prompts inside the chapter.
 
 **Signature visuals.**
@@ -38,7 +38,7 @@ This file does not replace the planner chapter blueprints. It adds a whole book 
 
 **Exam and MP output.** Act distinction bank, movement-result pairs, MP resistance and state-formation skeletons.
 
-**Acceptance.** No unclassified mega-station; duplicate figure clusters merged; every movement row carries people, method and result; every Act row states what power moved.
+**Acceptance.** No unclassified mega-station; duplicate figure clusters merged; every movement row carries people, method and result; every Act row states what power moved. The surgery carries `REPORT-IMAGES-01.md`: for each of the 34 retired images, the report names the plate or prose home that received its fact. Chapter 01 surgery is R8 work and goes last, after R7, unless the publisher overrides.
 
 ## Chapter 02 · Making of the Constitution
 
@@ -618,7 +618,7 @@ This file does not replace the planner chapter blueprints. It adds a whole book 
 
 **Main gap.** Missing product. Only an ancestor method page exists; no bank, facsimile system or Hindi model set exists.
 
-**Explanation architecture.** Method, UPSC bank, model facsimiles, MPPSC/Hindi track and revision ledger. Full specification is in `05-MISSING-CHAPTERS-27-28-BLUEPRINT.md`.
+**Explanation architecture.** Method, UPSC bank, model facsimiles, MPPSC/Hindi track and revision ledger. Full specification is in `05-MISSING-CHAPTERS-27-28-BLUEPRINT.md`. Planner amendment WB-D10: build 12 facsimile practice models now, each explicitly marked "practice question, not a previous year question"; a 50 to 70 previous year set waits for R-36.
 
 **Signature visuals.** Directive-word matrix, answer architecture flow, marks-words-minutes sheet, handwritten model page and repeat-theme chart.
 
@@ -643,10 +643,12 @@ This file does not replace the planner chapter blueprints. It adds a whole book 
 
 ## Improvement priority queue
 
-| Priority | Chapters | Reason |
-|---|---|---|
-| P0 | 02, 07, 10, 11, 22, 23, 27, 28 | Active gate, visual floor clusters or missing products |
-| P1 | 01, 03, 05, 06, 08, 09, 12, 13, 15, 16, 17, 18, 20, 21, 25, 26 | High exam value with thin, dense or mechanism gaps |
-| P2 | 04, 14, 19, 24 | Serviceable structure; targeted enrichment and visual upgrades |
+Planner amendment WB-D16 separates priority from build order:
 
-Priority is a sequencing aid, not permission to ignore a factual error in a lower-priority chapter.
+| Class | Meaning |
+|---|---|
+| P0 truth | Entailment, 105 served `to verify` marks, R-38 and checkers that catch wrong numbers |
+| P1 missing products and visual floor | Chapters 27 and 28 proofs, then below floor rewrites |
+| P2 explanation rebalance | Thin or dense stations and Chapter 01 surgery |
+
+The build order is R3, R4, R5, R6, R7, R8, then whole book measurement. Chapter 02 plates run in parallel. For the eventual below floor rewrite queue, the planner order is Chapter 11 (13), Chapter 23 (13), Chapter 10 (9), Chapter 07 (17 across three pages), then Chapter 22 (6). Priority is not permission to ignore a factual error elsewhere.

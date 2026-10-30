@@ -2,7 +2,7 @@
 
 ## Status
 
-**Draft for planner and auditor review. Not a production instruction until the planner accepts or amends it.**
+**Planner reviewed at `4503d8026ff71663bb9ed75b9d9c184f3527d8a4`. Accepted with amendments. Production authority is limited to R3, the eight items in section 5 of the planner review. Chapters 27 and 28 have no production authority beyond their proofs.**
 
 This packet answers four questions for all 28 display chapters:
 
@@ -42,8 +42,11 @@ This packet was measured from these trees:
 | Planner | `8599999037ea1bdfaa96fd36bc6d79e4ccd2afd3` |
 | Implementor | `aa3dbda3ca2615032b71845f2300229f6b895a03` |
 | Auditor 2 base before this packet | `d846387294b8638603daaa5784956716bb9746c3` |
+| Auditor 2 packet as reviewed | `26a13cc9c8e04b2d97a8a94d3de6db510232293b` |
+| Planner review | `4503d8026ff71663bb9ed75b9d9c184f3527d8a4` |
+| Implementor remeasurement baseline | `bfe37cd0f64a9b9a11b8caaba10d5bdf72409f03` |
 
-The implementor branch moves quickly. Before any production prompt is issued, the implementor must remeasure the then current implementor head and report the new commit.
+The implementor branch moves quickly. Before any production prompt is issued, the implementor must remeasure the then current implementor head and report the new commit. Every number in a prompt or report must name its command. A prompt that cites a section without the planner and auditor commits is not an instruction.
 
 ## Files in this folder
 
@@ -76,9 +79,13 @@ At the measured implementor head, display Chapters 01 to 26 all have production 
 
 ## Review route
 
+### Completed review
+
+The planner review is filed at `polity/blueprints/REVIEW-WHOLE-BOOK-BLUEPRINT-01.md` on `arena/edcf8c4f-mp` at `4503d8026ff71663bb9ed75b9d9c184f3527d8a4`. All eight findings are accepted. Sixteen decisions are recorded in `08-AUDITOR-REVIEW-AND-AMENDMENT-LOG.md`. The first authorised production wave is R3 only.
+
 ### Step 1: Publisher sends the review prompt
 
-Use `10-PROMPT-FOR-PLANNER-AUDITOR-REVIEW.md`. Replace the auditor commit placeholder with the commit that contains this folder.
+The completed request is preserved in `10-PROMPT-FOR-PLANNER-AUDITOR-REVIEW.md`. Future packets should replace the auditor commit placeholder with the commit that contains the reviewed folder.
 
 ### Step 2: Planner and Auditor 1 review on their own branch
 

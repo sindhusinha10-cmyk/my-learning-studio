@@ -53,7 +53,7 @@ Retain the existing seven field discipline:
 
 ## 4. Entailment enrolment plan
 
-Do not enrol 1,500 plus blocks in page order. Enrol by risk.
+Do not enrol 1,500 plus blocks in page order. Enrol by risk. Planner amendment WB-D15 opens E1 with facts already printed: the 105 served `to verify` marks and the four R-38 orphan facts (the Penal Code as submitted in 1837; March 1931; the Karachi ratification of the Gandhi-Irwin Pact; Patel as Congress president in 1931). A wrong printed number is worse than an unchecked block.
 
 ### Wave E1: numbers and legal absolutes
 
@@ -91,7 +91,7 @@ Each wave should close with a generated report: blocks enrolled, verified, faile
 
 ## 5. Canonical counters
 
-Create or designate one generated status source for:
+Planner decision WB-D05 names the counters. `tools/station_words.py` governs station words. `tools/check_render.py` will govern rendered type. `tools/book_status.py` must generate `polity/audit/GENERATED-STATUS-01.md`, committed and never hand edited, with the measured commit printed. It should carry:
 
 - research parts and blocks;
 - entailment states;
@@ -109,16 +109,16 @@ Human reports may interpret the output. They should not maintain a second hand c
 
 The figure allowance ledger should migrate from figure ordinal to a stable identity.
 
-Recommended key:
+Planner adopted identity, WB-D04:
 
 ```text
-page slug / figure slug / problem code
+station + figure slug, with generator call recorded; built ordinal is a report field only
 ```
 
 Migration requirements:
 
 1. Preserve every current line and reason.
-2. Print old ordinal and new slug side by side in the migration report.
+2. Until migration lands, every renumber carries a row diff. The migration report prints old ordinal, station, figure slug, generator call and problem side by side.
 3. Prove that deleting or inserting a figure does not repoint another allowance.
 4. Keep the cap rule: the ledger may only shrink unless the planner issues a written exception.
 5. Treat a stale allowance as a build failure.
@@ -138,6 +138,8 @@ Migration requirements:
 
 ### Instruments to complete
 
+Status at `bfe37cd`: `tools/check_plate_context.py` exists and reports 234 plates, 8 declared and 226 not declared. In R3 it is used in `--strict` for new plates only; the undeclared set is R8 backfill. `tools/check_markers.py`, `tools/check_render.py`, `tools/check_annot.py` and `tools/book_status.py` are R3 items. Exam and facsimile checkers follow their product rounds.
+
 | Tool | Must prove | Deliberate failure sample |
 |---|---|---|
 | `tools/check_render.py` | Rendered font at 980, plus overlap and frame checks at smaller widths | Label at 10.99 rendered px and overlapping labels |
@@ -145,17 +147,20 @@ Migration requirements:
 | `tools/check_annot.py` | Pins, sources, key coverage, no script twin and image href | Pin missing RESULT and pin absent from key |
 | `tools/check_exam_items.py` | Official source, options, key status and live station link | Item with missing key and invented station |
 | `tools/check_facsimile.py` | Word budget, typed twin, diagram slot and page structure | Model 20 words over budget with no typed twin |
-| Whole book image register checker | Every served image has identity, file, station, caption and status | Orphan WebP and unregistered JPG |
+| `tools/check_markers.py` | No unexpanded `<!--PLATE:-->` marker reaches a built page | One marker left in source |
+| Image register consistency | Every file in `REPORT-IMAGES-01.md` has one of the four statuses and a current sha256 | Changed file bytes without a register update |
 
 A checker that has never failed a broken sample is a report generator, not a gate.
 
 ## 8. Visual asset register
 
-Create one register for all raster scenes and annotated plates. Proposed production path:
+Planner amendment WB-D06 rejects a second register. The maintained register is the implementor file:
 
-`polity/work/visuals/image-register.csv`
+`polity/audit/REPORT-IMAGES-01.md`
 
-Fields:
+At `bfe37cd` it reconciles 76 files as 7 served, 34 retired and 35 unused. When next maintained it gains a fourth status value so the set becomes `served`, `held: <round>, <station>`, `retired`, `deleted`; the sha256 of each file; and the sha256 of the named plate for retired rows where a plate is the reason. No further image work is authorised inside R3.
+
+The register should preserve these fields or their existing equivalents:
 
 - image ID;
 - display chapter and station;
@@ -176,7 +181,7 @@ Fields:
 - quarantine status;
 - last visual inspection date.
 
-Existing Chapter 01 registration should migrate into it without losing IDs.
+Existing Chapter 01 registration remains supporting detail and must not become a second whole book source of truth. IDs must not be lost when rows are maintained.
 
 ## 9. Perishables register
 

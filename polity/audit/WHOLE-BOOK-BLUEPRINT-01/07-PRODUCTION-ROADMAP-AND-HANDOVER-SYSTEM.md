@@ -17,150 +17,46 @@ Whole book instructions are architecture only. They are not build prompts.
 
 ## 2. Roadmap waves
 
-### Wave 0: Freeze the measuring system
+Planner amendment WB-D16 compresses the original waves 0 to 9 into six rounds. **The first and only production wave authorised from this packet is R3.**
 
-**Owner:** implementor, planner acceptance.
+### R3: instruments and truth (authorised)
 
-Deliver:
+Eight items, in planner order:
 
-- canonical generated status counts;
-- slug keyed figure allowance migration plan;
-- `check_render.py`;
-- `check_plate_context.py`;
-- whole book image register design;
-- deliberate failure samples for each new checker.
+1. Repair `--stale` and prove it in both directions; correct or delete the two surfaces carrying the wrong 18 December 1783 date.
+2. Build `tools/check_markers.py`; expand, convert or report the eight unexpanded `<!--PLATE:-->` markers.
+3. Delete the elite document row from `tools/build_book.py:130` and `tools/build_polity.py:152`; correct `tools/chapter_data_c.py:197` and `tools/make_prompts.py:54`; extend `check_numbering.py` so a planned row cannot hold another chapter display number.
+4. Build `tools/check_render.py`; order the 71 below floor figures by chapter count.
+5. Migrate the figure allowance ledger from ordinals to station plus figure slug identity, with a row diff.
+6. Build `tools/check_annot.py`; prove it on a plate with a pin stripped of its source.
+7. Run `tools/check_plate_context.py --strict` for new plates only until R8 makes it green overall.
+8. Build `tools/book_status.py` to generate `polity/audit/GENERATED-STATUS-01.md`; from that commit, reports use generated counts.
 
-**Exit gate:** two agents running the named commands on the same commit obtain the same counts.
+The images report is accepted and closed. No further image work sits inside R3. Chapter 02 plate work continues in parallel under its existing programme.
 
-### Wave 1: Truth protection
+### R4: facsimile proof
 
-**Owner:** researcher and implementor, auditor sampling.
+One proof sheet under WB-D12. Nothing beyond the proof until it passes the planner five questions.
 
-Deliver:
+### R5: Mains method
 
-- entailment Wave E1 for numbers, dates, cases and absolutes;
-- perishables register;
-- correction of stale navigation identity;
-- visible `to verify` where source closure is pending.
+Build `29a-0` to `29a-3` so readers can use the model pages that follow.
 
-**Exit gate:** high risk claims in the target chapters are verified, corrected or visibly marked.
+### R6: Mains models
 
-### Wave 2: Chapter 02 proof sequence
+Build the question banks and the 12 practice facsimile models under WB-D10. Expansion to 50 to 70 waits for R-36.
 
-**Owner:** implementor, Auditor 2 return audits, planner rulings.
+### R7: Prelims bank
 
-Deliver:
+Build the ledger first, then the UPSC and MPPSC tracks at the WB-D08 standing default unless the publisher amends the years.
 
-- plate 1 formal audit closure;
-- Chapter 02 plates 2 to 6 under the six tests plus plate context;
-- claim lists and render outputs.
+### R8: backfill, plates, scenes and Chapter 01
 
-**Exit gate:** Chapter 02 demonstrates count, actor, room, ladder and opener forms without allowance growth.
+Backfill drills and skeletons, plate context, scene annotation and names into plates. Chapter 01 surgery sits here and goes last, after R7.
 
-### Wave 3: Visual floor and thin plate rewrites
+### After R8: whole book measurement
 
-**Owner:** implementor by chapter packet.
-
-Priority clusters:
-
-1. Chapter 07 Fundamental Rights.
-2. Chapter 11 Union Executive.
-3. Chapter 23 Non-Constitutional Bodies.
-4. Chapter 10 System of Government.
-5. Chapter 22 Constitutional Bodies.
-6. Chapter 02 and Chapter 18 residual below floor figures.
-
-**Exit gate:** global allowance falls materially from 93 and no target chapter retains a below floor teaching plate.
-
-### Wave 4: Explanation rebalance
-
-**Owner:** implementor by chapter, planner station decisions.
-
-Work:
-
-- split archive and mega stations;
-- classify stations;
-- enrich thin core stations;
-- move fact lists into plates;
-- remove prose restatements;
-- add worked examples and hand redraw strips.
-
-First structural target: Chapter 01. First thin chapter targets: Chapters 05, 06, 08, 09, 13, 17, 20 and 21.
-
-**Exit gate:** core stations meet class bands or carry planner exceptions; no fact is lost.
-
-### Wave 5: Rooms and annotated scenes
-
-**Owner:** implementor, with planner interactive specification.
-
-Deliver:
-
-- one production annotated scene proof;
-- `check_annot.py`;
-- Parliament, courtroom, counting hall and collectorate room forms;
-- image register migration;
-- static key, data twin and print proof.
-
-**Exit gate:** one room and one annotated scene pass visual, keyboard, phone and print audits.
-
-### Wave 6: Whole book plate context backfill
-
-**Owner:** implementor in ranked chapter packets; Auditor 2 measurement and return audits.
-
-Ranking:
-
-1. unsupported printed number;
-2. label below rendered floor;
-3. plate carrying fewer facts than the table or paragraph it replaced;
-4. duplicated teaching;
-5. high exam weight station with no useful figure;
-6. recoverable allowance lines;
-7. cosmetic improvement.
-
-**Exit gate:** every teaching plate either passes context slots or is classified as a deliberately small diagram with a reason.
-
-### Wave 7: Chapter 27 Prelims engine
-
-**Owner:** implementor and researcher.
-
-Stages:
-
-1. Scope and official source acquisition.
-2. Ledger and checker.
-3. Twenty item gold proof.
-4. UPSC track.
-5. MPPSC track.
-6. Other State commission ledger.
-7. Mocks and disputed key page.
-
-**Exit gate:** ledger and served counts agree; zero unofficial silent keys.
-
-### Wave 8: Chapter 28 Mains engine
-
-**Owner:** implementor, planner facsimile proof, auditor review.
-
-Stages:
-
-1. Facsimile proof.
-2. Method stations.
-3. Ten skeleton gold proof.
-4. UPSC bank.
-5. Full model set.
-6. MPPSC and Hindi set.
-7. Theme ledger and last 90 days.
-
-**Exit gate:** model form, word budgets and typed twins pass; no practice prompt is mislabelled as a previous year question.
-
-### Wave 9: Integration and release audit
-
-Deliver:
-
-- content to exam links;
-- removal or redirection of migrated exam halls;
-- navigation and stale row closure;
-- whole book rebuild from a clean tree;
-- print, phone and accessibility passes;
-- final generated status and audit index.
+Regenerate status, reconcile links and registers, run print, phone and accessibility passes, and complete the final audit index.
 
 ## 3. Dependency map
 
@@ -250,10 +146,10 @@ A new layout belongs in `tools/figkit.py` only after the planner accepts that ex
 
 ## 7. Image production route
 
-1. Search the visual asset register and scene registries.
+1. Search `polity/audit/REPORT-IMAGES-01.md` and the supporting scene registries.
 2. Record one decision: no image, existing verified image, or generation brief.
 3. For an existing image, cite image ID and served file.
-4. For generation, complete the brief in `04-EXPLANATION-AND-VISUAL-INFORMATION-SYSTEM.md`.
+4. For generation, complete the brief in `04-EXPLANATION-AND-VISUAL-INFORMATION-SYSTEM.md`, but do not generate while WB-D07 remains deferred to the publisher.
 5. Save the served copy in `polity/assets/img/` as WebP or PNG.
 6. Add title, factual caption, alt text and register row.
 7. Insert `<!--SCENE:<image-id>-->` only after registration.
@@ -325,7 +221,7 @@ Auditor 2 then updates this folder by a new commit and records the change in `08
 
 ## 11. Prompt issuance rule
 
-An implementor prompt may cite this packet only after the relevant sections are planner accepted or the prompt itself records the planner amendment.
+An implementor prompt may cite this packet only within the authority recorded in the planner review. At this amendment, that authority is R3 only, plus the parallel Chapter 02 programme. It does not include Chapter 27 or 28 production beyond proofs, any new allowance line, annotation work before R3 closes, Chapter 01 surgery before R7, or any report number without its command.
 
 The prompt must not say “follow the blueprint folder” without section references. It must identify the exact chapter row, station list, figure slugs, image decision, research blocks and acceptance commands.
 

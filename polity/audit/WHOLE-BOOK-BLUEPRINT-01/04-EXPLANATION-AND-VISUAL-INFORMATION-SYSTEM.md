@@ -31,13 +31,14 @@ A station may omit a move only for a stated reason. A map, opener, card or ledge
 
 ## 3. Station classes and prose budgets
 
-One word band cannot govern every object. The planner should approve these classes or amend them once for the whole book.
+One word band cannot govern every object. Planner decisions WB-D01 and WB-D02 adopt the eight classes below.
 
 | Class | Function | Prose guide | Visual expectation |
 |---|---|---:|---|
 | Core teaching | Rule, mechanism, case and evaluation | 350 to 700 words | One information plate where structure matters |
 | Concept opener | Frame a chapter or cluster | 250 to 450 words | Route map or anatomy plate |
 | Worked case | Apply a rule to one event | 350 to 650 words | Bench, room or journey plate |
+| State case | Apply the chapter rule through Madhya Pradesh evidence | 250 to 500 words | State dossier, map, institution anatomy or dated data plate |
 | Map or opener | Orient the reader | 100 to 350 words | Visual carries most information |
 | Card | Compress for recall | 100 to 300 words | Summary plate or table |
 | Ledger | Register, chronology or data inventory | 100 to 400 words plus data | Table is primary; plate optional |
@@ -45,11 +46,12 @@ One word band cannot govern every object. The planner should approve these class
 
 Rules:
 
-1. A core station over 700 words must split, move facts to a carrier or record a planner exception.
-2. A core station under 350 words must add mechanism, example or visual context, not filler.
-3. A station over 900 words should not remain a single teaching unit without a formal archive decision.
-4. Word count excludes SVG text, captions and data twins, but the return must report those separately.
-5. Reading time must not rise merely because prose moved into a plate; total station words across prose and plate should be reported for conversions.
+1. A station above 650 words splits before it takes another fact. The report states what was removed or moved to fit.
+2. A core station over 700 words must split, move facts to a carrier or record a planner exception.
+3. A core station under 350 words must add mechanism, example or visual context, not filler.
+4. Archive is an instruction to divide, not a permission. A station over 900 words may not remain one teaching unit.
+5. Word count excludes SVG text, captions and data twins, but the return must report those separately.
+6. Reading time must not rise merely because prose moved into a plate. The measurable form is the plate context rule: the plate grows and surrounding prose shrinks by at least as much.
 
 ## 4. The solid paragraph test
 
@@ -174,12 +176,12 @@ The served SVG may be rich. The memory object must be simple. Chapter 28 should 
 
 ### Existing image search order
 
-1. Whole book visual asset register, once created.
-2. `polity/work/01/26-image-register.csv` for Chapter 01 registered scenes.
+1. `polity/audit/REPORT-IMAGES-01.md`, the maintained register adopted in WB-D06.
+2. `polity/work/01/26-image-register.csv` for the older Chapter 01 registration detail.
 3. `tools/events_curated.py` scene prompts.
 4. `polity/assets/img/` served WebP or PNG files.
 5. `image repo/` raw archive.
-6. Generate only after the packet records that no approved image exists.
+6. Generation is deferred until the publisher decides the generating hand under WB-D07.
 
 ### New image brief
 
@@ -204,16 +206,18 @@ annotation pins proposed:
 
 ### Generation rules
 
+**Status under WB-D07: deferred.** No new scene generation is authorised until the publisher decides who generates and inspects it. The following rules bind when that decision is made: no generated scene without an opened fact source and register row; no generated picture as the only home of a fact; and no scene for a station with no sourced fact to pin.
+
 - No lettering, map, modern object, wrong flag or named person likeness.
 - The image is atmosphere unless it is a verified photograph.
 - Generated material is labelled reconstruction.
 - Save the served copy as WebP or PNG in `polity/assets/img/`.
-- Add title, factual caption and register identity before inserting a scene token.
+- Add title, factual caption and a row in `REPORT-IMAGES-01.md` before inserting a scene token.
 - Inspect the image visually; a file existence check is not an accuracy check.
 
 ## 10. Annotated scene and interaction rules
 
-The planner has authorised three interaction patterns. No fourth pattern should be introduced by this blueprint.
+The planner has authorised three interaction patterns. No fourth pattern should be introduced by this blueprint. Planner amendment WB-D13 fixes the production route: one `PINS` table in `tools/figures_all.py` beside the figure generates the SVG, the page panel and the static key.
 
 1. **Pin panel:** numbered pins on a scene, each with WHO, WHAT HAPPENED, WHY, RESULT, FACT and SOURCE.
 2. **Table and plate toggle:** both views exist in the page; the toggle changes presentation only.
@@ -224,10 +228,10 @@ Rules:
 - Static content is the artefact.
 - Nothing essential appears only on hover or click.
 - Every pin is reachable by keyboard in reading order.
-- The key under an annotated scene carries the same facts in short form.
+- The static key is generated from the same `PINS` table, sits inside the same `<figure>`, and carries the same facts in short form. A fact only in the panel is a defect.
 - Print output includes pins, leaders, result chain and key.
 - No script inside the SVG.
-- One delegated page script only.
+- One delegated listener in `notes.js`, under 5 KB, with keyboard order, visible focus and `aria-live="polite"`.
 - A phone reader must receive the key and result chain without precision tapping.
 
 ## 11. Creative devices worth systematising
@@ -274,7 +278,7 @@ At phone width, a dense plate may become a scrollable learning object only if th
 4. Choose the visual family.
 5. Draft plate entries in data form with source blocks.
 6. Check missing WHO, RESULT and NUMBER slots.
-7. Decide image status: none, existing verified, or generation brief required.
+7. Decide image status: none, existing verified, or generation brief required. A generation brief does not authorise generation while WB-D07 remains deferred.
 8. Estimate height, nodes and allowance effect.
 9. Build through figkit and the chapter source token.
 10. Cut only prose that restates moved facts.

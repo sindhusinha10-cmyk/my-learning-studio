@@ -1,5 +1,7 @@
 # Prompt for planner and Auditor 1 review
 
+**Status: sent and completed.** The planner response is `polity/blueprints/REVIEW-WHOLE-BOOK-BLUEPRINT-01.md` at `4503d8026ff71663bb9ed75b9d9c184f3527d8a4` on `arena/edcf8c4f-mp`. This file is retained as the record of the request and as a template for later packets.
+
 Replace `<AUDITOR_COMMIT>` with the full commit hash that contains this folder, then send the block below to the planner and Auditor 1.
 
 ```text

@@ -1,6 +1,6 @@
 # Whole Book Blueprint 01: implementor prompt template
 
-Use this template only after the planner has accepted or amended the relevant blueprint sections. Replace every angle bracket field. Delete a section only when it is genuinely not applicable and state why.
+Use this template only within the authority in planner review `4503d8026ff71663bb9ed75b9d9c184f3527d8a4`. At this amendment, R3 is the only production wave authorised from this packet, with Chapter 02 plates in parallel. Replace every angle bracket field. Delete a section only when it is genuinely not applicable and state why.
 
 ```text
 Chapter <NO> · <CHAPTER NAME>
@@ -107,7 +107,7 @@ served file: polity/assets/img/<FILE>.webp
 register path and row: <...>
 scene token: <!--SCENE:<ID>-->
 
-C. IMAGE: generation required.
+C. IMAGE: generation brief proposed. Generation itself is NOT authorised while WB-D07 remains deferred to the publisher.
 image_id: <ID TO BE ASSIGNED OR ASSIGNED ID>
 subject:
 date:
@@ -140,14 +140,14 @@ Run and report exact commands and exit codes:
 - python3 tools/nodash.py
 - station word command: <COMMAND>
 - render command: <COMMAND>
-- plate context command: <COMMAND OR NOT YET AVAILABLE WITH REASON>
+- plate context command: python3 tools/check_plate_context.py --strict for new plates, or the exact current command printed by the tool
 - annotation command, if applicable: <COMMAND>
 
 ALLOWANCE
 Before: <GLOBAL AND CHAPTER COUNTS, WITH COMMAND>
 Expected: <RETIRED ROWS OR NO CHANGE>
 Rule: the ledger may not rise. Report rows by stable identity when
-available; until migration, report slug, ordinal and problem together.
+available; until migration, report station, figure slug, generator call, ordinal and problem together, with a row diff for any renumber.
 
 RETURN
 Create: polity/audit/REPORT-<WORK-UNIT>.md
@@ -179,5 +179,6 @@ Stop and report instead of improvising if:
 - a new layout appears necessary;
 - an image has no approved brief or register identity;
 - a checker cannot fail its broken sample;
+- the work would start annotation before R3 closes, Chapter 01 surgery before R7, or Chapter 27 or 28 production beyond its authorised proof;
 - the allowance would rise.
 ```
