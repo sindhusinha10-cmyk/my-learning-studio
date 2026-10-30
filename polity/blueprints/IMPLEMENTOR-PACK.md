@@ -4,7 +4,7 @@
 **Planner branch `arena/edcf8c4f-mp`. Implementor baseline `arena/fee670f7-mp` at `53d576e`. Auditor 2 `arena/861081c9-mp` at `e544e65`.**
 **Take the planner commit from `git log -1 -- polity/blueprints/IMPLEMENTOR-PACK.md` rather than from this line**, because a hash written inside a file is stale the moment the file changes, which has already happened once here.
 
-**How to use this file.** Section 1 is the one screen a chat prompt carries. Sections 2 to 10 are one round each, and each says the same seven things: **the files to change, the stations, the figures and SVG, the images, the research it needs, the acceptance, and the report.** Section 11 is the standing rules that no round repeats. Section 12 is the address list, so nothing has to be guessed. **Section 13 is Auditor 2's sixteen decisions, each mapped to the round that carries it**, so no implementor has to read a second packet to know what was accepted. **Sections 14, 15 and 16 are the three rounds added by the omnibus audit: R11 the shelf deep read, R9 current affairs, R10 cross links.**
+**How to use this file.** Section 1 is the one screen a chat prompt carries. Sections 2 to 10 are one round each, and each says the same seven things: **the files to change, the stations, the figures and SVG, the images, the research it needs, the acceptance, and the report.** Section 11 is the standing rules that no round repeats. Section 12 is the address list, so nothing has to be guessed. **Section 13 is Auditor 2's sixteen decisions, each mapped to the round that carries it**, so no implementor has to read a second packet to know what was accepted. **Sections 14, 15 and 16 are the three rounds added by the omnibus audit: R11 the shelf deep read, R9 current affairs, R10 cross links. Section 17 is chapter 04, the article by article chapter, which takes the one vacant display number.**
 
 **One rule about the whole pack.** If a chat message and this file disagree, **this file wins**. If this file and a ruling disagree, **the ruling wins and this file is corrected in the same commit**.
 
@@ -73,6 +73,7 @@ Measured by the planner at implementor `53d576e` on a clean archive.
 | R6 | chapter 28's banks and 12 facsimile models | after R5 |
 | R7 | chapter 27, the prelims bank, nine stations | after R6 |
 | **R10** | **cross links: three to five per chapter, with a reason sentence** | after R7 and R9 |
+| **R12** | **chapter 04, the article by article chapter: 503 entries, the dot map, three ledgers** | after R10, before R8 |
 | R8 | backfill, plates, scenes, the 71 rewrites, and the image deletion | last |
 
 **Why R9 and R10 sit before R8:** R8 rewrites plates. A plate rewritten before a link block or a dated paragraph lands must be rewritten twice, and R8's report would then be false.
@@ -352,3 +353,27 @@ Measured by the planner at implementor `53d576e` on a clean archive.
 | **May not** | restate the other chapter (**two sentences is the ceiling**); link to a station R9 moved without moving the link in the same commit |
 
 **Acceptance:** green on all 30 content chapters, and the report prints the link matrix and the three most linked pairs.
+
+---
+
+## 17. R12: chapter 04, the article by article chapter
+
+**Full blueprint: `polity/blueprints/CHAPTER-04-ARTICLES.md`. Built on `polity/research/ARTICLE-LEDGER-01.tsv`.**
+
+**The number is 04 because 04 is the only vacant display number**, and it costs no renumbering of the 25 built pages. Display 27 and 28 stay the tail. **The book becomes 29 chapters.**
+
+| What | Detail |
+|---|---|
+| **The ledger** | **503 rows: 395 plain Articles, 108 lettered, 470 in force, 31 spent, 168 touched by an amendment.** Nine columns, and **the heading column is quoted from the Constitution, never paraphrased** |
+| **Two transcript gaps** | **Articles 315 and 316 are missing from the archive's Part XIV** and must be read from print. They are in the ledger marked `transcript gap` |
+| **The eleven purposes** | A to K, with the counts that teach: **146 for the States, 104 for the Union, 68 property and services, 51 rights** |
+| **The dot map** | `polity/audit/prototypes/article-dotmap.svg`, already generated: **395 dots, 20 to a row, numbered, 11 pixel labels, hollow where spent**, and the 108 lettered Articles as named chips |
+| **The pages** | seven: `04a` the dot and the key, `04b` Articles 1 to 51, `04c` 52 to 151, `04d` 152 to 243ZT, `04e` 244 to 323B, `04f` 324 to 360, `04g` 361 to 395 |
+| **The stations** | **31, never more than twenty Articles in one**, so the 650 word rule holds |
+| **The entry** | six lines and no seventh: quoted heading, what it does, why it exists, what changed, the case that reads it, **where it is explained in depth** |
+| **The three ledgers** | case ledger about 120 rows, amendment ledger 106, **reverse index about 120 topic to Article rows** |
+| **Research** | **R-41** the 503 headings against print, and the two gaps; **R-42** the about 120 cases, each opened |
+| **Why it earns its place** | it prints **the 67 Articles the missing facts register found absent**, closing most of those rows in one chapter |
+| **May not** | become a commentary, invent a heading or a case, restate a deep chapter, add an allowance line, or change another chapter's number |
+
+**Acceptance: the chapter prints 503 = 395 + 108, every heading matches the ledger byte for byte, every sixth line resolves to a station id that exists, the eight plates clear 11 pixels, and the register's 67 Article rows close as `printed`.**

@@ -134,3 +134,11 @@ They carry the research the station map gives them (part-19, 105 blocks, split 3
 
 **The order is R3, R4, R11, R9, R5, R6, R7, R10, R8, and R8 is last because it deletes the images.**
 **The evidence base is `polity/audit/GAP-ANALYSIS-03-OMNIBUS.md`: 0 of 32 pages carry a cross reference block, 20 of 47 checked current affairs events are absent, 859 pages of three volumes have never been OCR'd, and two .docx volumes were never opened.**
+
+## R12, chapter 04, added 31 October 2026
+
+| Round | Question it answers | File |
+|---|---|---|
+| **R12** | can a reader name the purpose of any of the 503 Articles and say what reads it? | `polity/blueprints/CHAPTER-04-ARTICLES.md` |
+
+**Display 04 is the only vacant number, so this chapter costs no renumbering. It closes the 67 Article rows the missing facts register found absent.**

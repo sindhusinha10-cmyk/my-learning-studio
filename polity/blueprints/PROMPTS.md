@@ -101,3 +101,7 @@ A prompt that carries one of these would make a builder rebuild an error the boo
 | `polity/research/MISSING-FACTS-REGISTER-01.md` | 2026-10-31 | **generated**: 374 rows, each with a first status, a volume count, and for Articles the chapter that owns it; the R11 to do list |
 | `polity/audit/shelf_coverage.py` | 2026-10-31 | the tool: reads every volume with pymupdf, writes the coverage report and the register, 23 seconds for the shelf |
 | `polity/audit/ocr_shelf.py` | 2026-10-31 | OCR for the 3 volumes with no text layer, 859 pages, resumable, 7.6 seconds a page |
+| `polity/blueprints/CHAPTER-04-ARTICLES.md` | 2026-10-31 | display 04, the article by article chapter: the eleven purposes, the dot map, seven pages, 31 stations, the six line entry, three ledgers, R-41 and R-42 |
+| `polity/research/ARTICLE-LEDGER-01.tsv` | 2026-10-31 | **generated**: 503 rows, quoted headings, category, part, status, word count and the amendments that touched each Article |
+| `polity/research/ARTICLE-LEDGER-01.md` | 2026-10-31 | the same ledger grouped by purpose, with the counts that teach |
+| `polity/audit/prototypes/article-dotmap.svg` | 2026-10-31 | 395 numbered dots, 20 to a row, eleven colours, hollow where spent, 11 pixel labels |
