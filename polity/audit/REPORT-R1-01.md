@@ -2,6 +2,7 @@
 
 **For.** the user and the planner, auditing `arena/fee670f7-mp`.
 **At.** parent `e624b49` (plate 1 at `s2-2`). This round is one commit on top of it, and the hash is in the PR comment that carries this report, because a file cannot print the hash of the commit that adds it.
+**Amended.** The two counts of items on `01c-crown-and-transfer` in lines 4 and 7g were wrong in the first version of this report, which said two four option items where the page has four. Nothing else changed and no page, tool or figure was touched by the amendment.
 **Scope.** R1 alone. No page, no station, no figure, no item, no anchor and no file name was created, deleted or moved. R2 was not started.
 
 ---
@@ -37,7 +38,7 @@ Three of the four numbers match the plan exactly. The figure command does not, a
 
 **3. Stations.** **357** unique station ids before and after, so no id changed, as R1 section 6.5 requires. The 23 blueprints that name a built page sum to **348** stations, which is the number they were measured at on `9ec1943`; the tree has added nine since. No station's text is `to verify` only. Every station on all 29 pages carries a `data-num` that is now the same as its blueprint chapter.
 
-**4. What this round was meant to produce.** Nothing but the mapping: no page, no item, no model, no plate. Produced: 0 of each. The book still prints the two MCQ items it printed before (questions 5 and 6 of the drill on `01c-crown-and-transfer`), each with four options and a key and no paper, and **0** items with a paper, a year, a number, four options and an official key. That count is unchanged by this round and is what R7 is for.
+**4. What this round was meant to produce.** Nothing but the mapping: no page, no item, no model, no plate. Produced: 0 of each. The book still prints the six items of the drill on `01c-crown-and-transfer`, four of which carry four options and a key (items 2, 3, 5 and 6), one of which is a statements item answered "(i) and (iii)" with no options printed (item 1), and one of which is a fill in the blank (item 4). **0** items carry a paper, a year, a number, four options and an official key. That count is unchanged by this round and is what R7 is for. An amendment to this report corrects the count first written here, which was two.
 
 **5. Checkers, exit codes pasted.**
 
@@ -73,7 +74,7 @@ e. **The contents rail still prints a bare `28`.** `tools/build_book.py` carries
 
 f. **Two tracked served pages no source builds.** `polity/book/01a-historical-background.html` and `polity/book/01b-crown-rule.html` are in git, print `Chapter 01`, and are not in `BOOK`, so `--stale` and the build never look at them. They are leftovers of an older file naming. Not deleted in this round.
 
-g. **"2 MCQ items, 0 verified PYQ items" cannot be re-derived from the tree.** No item in the book carries a paper, a year, a number, four options and a key together, so nothing can be counted as verified. The two MCQ items are counted by hand, by their four options and their key. R3 is the round that makes this a measurement.
+g. **"2 MCQ items" is four in this tree, and "0 verified PYQ items" cannot be re-derived.** Four items carry four options and a key, all on `01c-crown-and-transfer` (items 2, 3, 5 and 6), and two more items on the same page carry a key without four options. Zero items carry a paper, a year, a number, four options and a key together, so nothing can be counted as verified: that zero is not a measurement yet. R3 is the round that makes both counts a measurement.
 
 h. **`PROMPT-13` section 6.4 says the ledger is 95.** It is 93, because the plate round removed two lines and lowered the cap. `PROMPT-13` was written at `5e078ce`, three rounds ago.
 
