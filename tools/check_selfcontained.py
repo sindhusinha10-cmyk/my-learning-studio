@@ -183,8 +183,14 @@ def scan(book=BOOK, verbose=True):
     if not pages:
         print('check_selfcontained.py: no page under %s' % book)
         return None
-    rows = [scan_page(p) for p in pages
-            if os.path.basename(p) not in ('read.html', 'index.html')]
+    # A redirect stub is a page that sends the reader somewhere else, not a
+    # chapter, and counting one inflated this share from 32 pages to 34.
+    def is_content_page(path):
+        if os.path.basename(path) in ('read.html', 'index.html'):
+            return False
+        return 'http-equiv="refresh"' not in open(path, encoding='utf-8').read()
+
+    rows = [scan_page(p) for p in pages if is_content_page(p)]
     if verbose:
         print('SELF CONTAINMENT · abbreviations of three to six capitals, first use on the page')
         print('  %-40s %5s %9s %7s %8s' % ('page', 'used', 'expanded', 'share', 'svg only'))

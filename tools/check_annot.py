@@ -1,21 +1,22 @@
 #!/usr/bin/env python3
 """The annotation gate: a pin is a fact with a source, and the plate prints alone.
 
-Per INTERACTIVE-SVG-SPEC-01.md section 6, checked on a file rather than
-described in prose. Eight checks:
+Per INTERACTIVE-SVG-SPEC-01.md section 6, checked on a file rather than described
+in prose. The spec's seven items, in its order:
 
-  1. every pin carries its six fields: an id, a position, a label, a source, the
-     facts it stands for, and a row in the static key;
-  2. pin ids are unique;
-  3. the key covers every pin and names no pin that does not exist;
-  4. every source is a chapter reference or the literal `to verify`, because a
-     pin whose source cannot be opened is a caption with a number on it;
-  5. the smallest label is at least 11 rendered px, computed as
-     `11 x canvas width / 980` at the width the plate is drawn;
-  6. no `<script>` inside the `<svg>`: the plate prints from the drawing;
-  7. every image href resolves from the file's own directory;
-  8. the stripped run: with every script removed, every pin's label and every key
-     row is still in the output. The panel repeats the plate, it is not the plate.
+  1. every pin has all six fields, none empty and none shorter than ten
+     characters, so a pin that carries only a name fails;
+  2. pin ids are unique, and the static key covers every pin and no others;
+  3. every source is a chapter reference or contains `to verify`, because a pin
+     whose source cannot be opened is a caption with a number on it;
+  4. no font size below the floor for the canvas, computed as
+     `11 x canvas width / 980`, which at 1240 wide is 14;
+  5. the svg carries no `<script>`, and the page carries no more than the one
+     delegated script the spec allows;
+  6. every image href resolves from the file's own directory, and the figure
+     carries a `role` or an `alt`;
+  7. the stripped run: with every script removed, every pin's `aria-label` and
+     every key row are still in the markup, so the plate loses nothing.
 
     python3 tools/check_annot.py path/to/plate.html
     python3 tools/check_annot.py --report X.tsv path/to/plate.html
@@ -23,6 +24,7 @@ described in prose. Eight checks:
 
 Exit 0 clean, 1 a failure was found, 2 the tool could not run.
 """
+
 import argparse
 import os
 import re
@@ -33,6 +35,8 @@ ROOT = os.path.dirname(HERE)
 FLOOR = 11.0
 BASE_CANVAS = 980.0
 FACTS = ('data-who', 'data-what', 'data-why', 'data-result', 'data-fact')
+MIN_FIELD = 10      # characters, per spec item 1
+MAX_PAGE_SCRIPTS = 1  # the one delegated notes.js, per spec item 5
 
 
 def _svg(html):
@@ -52,7 +56,7 @@ def _canvas(svg):
 
 def _source_ok(src):
     s = src.strip()
-    if s.lower().startswith('to verify'):
+    if 'to verify' in s.lower():
         return True
     return bool(re.match(r'(Chapter|ch\.?)\s*\d', s)) or bool(re.match(r'\d+\.\d+', s))
 
@@ -78,10 +82,16 @@ def check(path):
         label = re.search(r'aria-label="([^"]+)"', pin)
         if not label:
             fails.append((name, 'NO LABEL the pin has no aria-label'))
+        elif len(label.group(1).strip()) < MIN_FIELD:
+            fails.append((name, 'SHORT LABEL the aria-label is %d characters and the floor '
+                                'is %d' % (len(label.group(1).strip()), MIN_FIELD)))
         for f in FACTS:
             v = re.search(f + r'="([^"]*)"', pin)
             if not v or not v.group(1).strip():
                 fails.append((name, 'MISSING FIELD %s' % f))
+            elif len(v.group(1).strip()) < MIN_FIELD:
+                fails.append((name, 'SHORT FIELD %s is %d characters and the floor is %d'
+                              % (f, len(v.group(1).strip()), MIN_FIELD)))
         placed = ('data-x' in pin and 'data-y' in pin) or re.search(r'<circle[^>]*cx="', svg) is not None
         if not placed:
             fails.append((name, 'NO POSITION the pin is neither at data-x/data-y nor on a circle'))
@@ -110,6 +120,20 @@ def check(path):
                                    'at a %.0f canvas' % (len(small), floor, canvas)))
     if '<script' in svg:
         fails.append(('plate', 'SCRIPT IN SVG the plate must print from the drawing'))
+    page_scripts = len(re.findall(r'<script\b', html))
+    if page_scripts > MAX_PAGE_SCRIPTS:
+        fails.append(('plate', 'PAGE SCRIPTS the page carries %d script tag(s) and the spec '
+                               'allows %d, the delegated one' % (page_scripts, MAX_PAGE_SCRIPTS)))
+    figure = re.search(r'<figure\b[^>]*>', html)
+    if figure:
+        tag = figure.group(0)
+        if 'role=' not in tag and 'alt=' not in tag and 'aria-label=' not in tag:
+            # the figure or the svg beside it must say what the drawing is
+            if 'role=' not in svg and 'aria-label=' not in svg:
+                fails.append(('plate', 'NO ROLE OR ALT neither the figure nor the svg carries a '
+                                       'role, an alt or an aria-label'))
+    else:
+        fails.append(('plate', 'NO FIGURE the plate is not inside a figure element'))
     for src in re.findall(r'<image[^>]*\b(?:href|xlink:href)="([^"]+)"', svg):
         if src.startswith(('http:', 'https:', 'data:')):
             fails.append(('plate', 'REMOTE IMAGE the picture is fetched from %s' % src[:40]))
@@ -131,31 +155,49 @@ def check(path):
 
 
 def selftest():
+    """A good plate that meets all seven items, and the same plate broken four ways.
+
+    The good plate is realistic on purpose: a fixture with one-character fields
+    would pass a rule that asks for ten, and the rules are the point.
+    """
     tmp = os.path.join(ROOT, '.annot-selftest')
     os.makedirs(tmp, exist_ok=True)
     open(os.path.join(tmp, 'x.webp'), 'wb').write(b'x')
-    good_pin = ('<g class="pin" data-pin="a" data-who="w" data-what="x" data-why="y" '
-                'data-result="r" data-fact="f" data-source="Chapter 1, p2-s3" '
-                'aria-label="Pin 1: the bench"><circle cx="10" cy="10" r="4"/></g>')
-    good = ('<html><body><svg viewBox="0 0 980 600">'
-            '<image href="x.webp"/><text font-size="12">a label</text>' + good_pin +
-            '</svg><ol class="key"><li><button class="pinlink" data-pin="a">'
-            '<span class="n">1</span> the bench</button></li></ol></body></html>')
+    good_pin = ('<g class="pin" data-pin="bench" '
+                'data-who="Elijah Impey, the Chief Justice" '
+                'data-what="He presides over the trial." '
+                'data-why="Two supremacies met in one province." '
+                'data-result="The Court hanged the accused." '
+                'data-fact="The Council answered the writ with troops." '
+                'data-source="Chapter 1, p2-s3" '
+                'aria-label="Pin 1: the bench and the Chief Justice">'
+                '<circle cx="10" cy="10" r="4"/></g>')
+    good = ('<html><body><figure role="group" aria-label="the annotated courtroom">'
+            '<svg viewBox="0 0 980 600">'
+            '<image href="x.webp"/><text font-size="12">a label at twelve pixels</text>'
+            + good_pin +
+            '</svg><ol class="key"><li><button class="pinlink" data-pin="bench">'
+            '<span class="n">1</span> the bench and the Chief Justice</button></li></ol>'
+            '</figure><script src="notes.js"></script></body></html>')
     bad = (good.replace('data-source="Chapter 1, p2-s3"', 'data-source="a picture"')
-               .replace('data-why="y" ', '')
+               .replace('data-why="Two supremacies met in one province." ', '')
                .replace('font-size="12"', 'font-size="9"')
                .replace('</svg>', '<script>var x=1;</script></svg>'))
     gp, bp = os.path.join(tmp, 'good.html'), os.path.join(tmp, 'bad.html')
     open(gp, 'w', encoding='utf-8').write(good)
     open(bp, 'w', encoding='utf-8').write(bad)
-    good_fails, _ = check(gp)
-    bad_fails, _ = check(bp)
+    good_fails, good_counts = check(gp)
+    bad_fails, bad_counts = check(bp)
+    for pin, why in good_fails:
+        print('SELFTEST good plate still reports  pin=%s  %s' % (pin, why))
     for pin, why in bad_fails:
         print('SELFTEST caught  pin=%s  %s' % (pin, why))
     rules = {w.split()[0] for _p, w in bad_fails}
-    ok = not good_fails and len(rules) >= 4
-    print('SELFTEST:', 'a clean plate passes and the broken one trips four rules: %s'
-          % ', '.join(sorted(rules)) if ok else 'THE GATE DOES NOT DISCRIMINATE')
+    ok = (not good_fails and len(rules) >= 4
+          and good_counts.get('pins') == bad_counts.get('pins') == 1)
+    print('SELFTEST: %s' % (
+        'the clean plate passes all seven and the broken one trips four rules: %s'
+        % ', '.join(sorted(rules)) if ok else 'THE GATE DOES NOT DISCRIMINATE'))
     for f in ('good.html', 'bad.html', 'x.webp'):
         os.remove(os.path.join(tmp, f))
     os.rmdir(tmp)

@@ -82,7 +82,99 @@ def load_blueprints(path):
     return display, chapters
 
 
-def main():
+def planned_problems():
+    """Planned rows that hold a display number something else already owns.
+
+    The book carried one at display 28 for a chapter that had no page while the
+    chapter's content printed at 3B, so the number was owned by nothing and
+    promised to nobody. The rule, across every table that assigns a display
+    number: a planned row may not hold a number another chapter owns in any
+    table, nor share one with another planned row.
+    """
+    planned = []
+    try:
+        sys.path.insert(0, HERE)
+        import build_book
+        import build_polity
+        owners = {}
+        for slug, num, title, state, _blurb in build_book.BOOK:
+            if state != 'planned':
+                owners.setdefault(str(num), slug)
+        for row in build_polity.CHAPTERS:
+            num, slug = str(row[0]), row[1]
+            owners.setdefault(num, slug)
+        seen = {}
+        for slug, num, title, state, _blurb in build_book.BOOK:
+            if state != 'planned':
+                continue
+            if str(num) in owners and owners[str(num)] != slug:
+                planned.append('%s plans display %s, which %s already owns'
+                               % (slug, num, owners[str(num)]))
+            if str(num) in seen:
+                planned.append('%s and %s both claim display %s'
+                               % (seen[str(num)], slug, num))
+            seen.setdefault(str(num), slug)
+    except Exception as e:  # the check may not skip silently
+        planned.append('the planned row rule did not run: %s' % e)
+    return planned
+
+
+def selftest():
+    """Prove the gate discriminates: put the deleted row back and break a label.
+
+    Leg one restores the planned row for 28-elite-document in memory, the exact
+    row build_book.BOOK carried until R3, and expects the planned rule to name
+    it, then expects silence once it is gone. Leg two copies one source page to
+    a temporary directory, moves one heading's data-num to another chapter, and
+    expects the sweep to exit 1 on that one page.
+    """
+    import contextlib
+    import io
+    import shutil
+    import tempfile
+    sys.path.insert(0, HERE)
+    import build_book
+    row = ('28-elite-document', 28, 'The elite document', 'planned', '')
+    before = list(build_book.BOOK)
+    build_book.BOOK.append(row)
+    caught = planned_problems()
+    build_book.BOOK[:] = before
+    clean = planned_problems()
+    print('SELFTEST planned: with the deleted row restored %d finding(s); without it %d'
+          % (len(caught), len(clean)))
+    for c in caught:
+        print('  CAUGHT ' + c)
+    ok1 = bool(caught) and not clean
+
+    pages = sorted(glob.glob(os.path.join(DEFAULT_SRC, '*.html')))
+    if not pages:
+        print('check_numbering.py: no source page under %s' % DEFAULT_SRC)
+        return 2
+    page = pages[0]
+    tmp = tempfile.mkdtemp(prefix='numbering-selftest-')
+    text = open(page, encoding='utf-8').read()
+    m = re.search(r'data-num="(\d+)\.', text)
+    broken = (text.replace(m.group(0), 'data-num="%d.' % (int(m.group(1)) + 10), 1)
+              if m else text)
+    shutil.copy(page, tmp)
+    open(os.path.join(tmp, os.path.basename(page)), 'w', encoding='utf-8').write(broken)
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        code = main(['--src', tmp, '--blueprints', DEFAULT_BLUEPRINTS, '--quiet'])
+    shutil.rmtree(tmp, ignore_errors=True)
+    head = [l for l in buf.getvalue().splitlines() if l.startswith('  HEADING ')]
+    print('SELFTEST heading: one data-num moved to another chapter gives exit %d and %d '
+          'heading finding(s)' % (code, len(head)))
+    for h in head[:2]:
+        print('  CAUGHT' + h)
+    ok2 = code == 1 and len(head) >= 1
+    ok = ok1 and ok2
+    print('SELFTEST:', 'the deleted row is caught, the clean table is quiet, and a moved '
+          'label exits 1' if ok else 'THE GATE DOES NOT DISCRIMINATE')
+    return 0 if ok else 1
+
+
+def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument('--src', default=DEFAULT_SRC)
     ap.add_argument('--blueprints', default=DEFAULT_BLUEPRINTS,
@@ -91,7 +183,14 @@ def main():
     ap.add_argument('--quiet', action='store_true')
     ap.add_argument('--strict', action='store_true',
                     help='also fail on a reference that points at no station at all')
-    a = ap.parse_args()
+    ap.add_argument('--selftest', action='store_true',
+                    help='prove the gate catches a restored planned row and a moved label')
+    ap.add_argument('--book', default='', help='accepted for the house rule; the source '
+                    'directory is --src')
+    a = ap.parse_args(argv)
+
+    if a.selftest:
+        return selftest()
 
     spec, chapters = load_blueprints(a.blueprints)
     if spec is None:
@@ -201,31 +300,7 @@ def main():
     # The rule, across every table that assigns a display number: a planned row
     # may not hold a number another chapter owns in any table, nor share one with
     # another planned row.
-    planned = []
-    try:
-        sys.path.insert(0, HERE)
-        import build_book
-        import build_polity
-        owners = {}
-        for slug, num, title, state, _blurb in build_book.BOOK:
-            if state != 'planned':
-                owners.setdefault(str(num), slug)
-        for row in build_polity.CHAPTERS:
-            num, slug = str(row[0]), row[1]
-            owners.setdefault(num, slug)
-        seen = {}
-        for slug, num, title, state, _blurb in build_book.BOOK:
-            if state != 'planned':
-                continue
-            if str(num) in owners and owners[str(num)] != slug:
-                planned.append('%s plans display %s, which %s already owns'
-                               % (slug, num, owners[str(num)]))
-            if str(num) in seen:
-                planned.append('%s and %s both claim display %s'
-                               % (seen[str(num)], slug, num))
-            seen.setdefault(str(num), slug)
-    except Exception as e:  # the check may not skip silently
-        planned.append('the planned row rule did not run: %s' % e)
+    planned = planned_problems()
     if planned:
         print('\nPLANNED ROWS')
         for p_ in planned:

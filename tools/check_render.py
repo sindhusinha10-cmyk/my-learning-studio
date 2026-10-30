@@ -30,7 +30,9 @@ import glob
 import html as htmllib
 import os
 import re
+import shutil
 import sys
+import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -41,6 +43,18 @@ DEFAULT_DISPLAY = 980.0
 
 TAG = re.compile(r'<(/?)(svg|g|text|tspan|defs|marker|clipPath|symbol|style|script)\b([^>]*?)(/?)>',
                  re.I)
+
+
+def is_content_page(name, text):
+    """True for a page a reader opens as part of the book.
+
+    index and read are the contents and the reader, and a redirect stub is a
+    page that sends a reader somewhere else. Three kinds of file in polity/book
+    are not a chapter, and a count that includes them is a count of files.
+    """
+    if name in ('index', 'read'):
+        return False
+    return 'http-equiv="refresh"' not in text
 
 
 def page_display(text):
@@ -159,12 +173,16 @@ def floor_scan(book=BOOK, verbose=True):
         return None
     rows, total_figs, total_runs, below, unmeasured = [], 0, 0, 0, 0
     figs_below, fig_rows = 0, []
+    assumed, scanned = [], 0
     for path in pages:
         name = os.path.basename(path)[:-5]
-        if name in ('index', 'read'):
-            continue
         text = open(path, encoding='utf-8').read()
+        if not is_content_page(name, text):
+            continue
+        scanned += 1
         display, how = page_display(text)
+        if how.startswith('assumed'):
+            assumed.append(name)
         for slug, svg in figures(text):
             total_figs += 1
             runs, un = text_runs(svg, display)
@@ -184,9 +202,10 @@ def floor_scan(book=BOOK, verbose=True):
                     rows.append((name, slug, label, round(rendered, 2), display, vb, 'BELOW FLOOR'))
                     if verbose:
                         print('BELOW FLOOR  page=%s  figure=%s  label="%s"  size=%.1f  '
-                              'display=%.0f  viewBox=%.0f%s'
+                              'display=%.0f  viewBox=%.0f%s%s'
                               % (name, slug, label, rendered, display, vb,
-                                 '  depth=%d' % (depth + 1) if depth else ''))
+                                 '  depth=%d' % (depth + 1) if depth else '',
+                                 '  assumed 980' if how.startswith('assumed') else ''))
             if any_below:
                 figs_below += 1
                 fig_rows.append((name, slug, len(runs)))
@@ -196,6 +215,10 @@ def floor_scan(book=BOOK, verbose=True):
               % (total_figs, total_runs, below, FLOOR, unmeasured, 1 if (below or unmeasured) else 0))
         print('check_render.py: %d figure(s) carry at least one line under the floor; '
               'the rewrites are R8' % figs_below)
+        print('check_render.py: display width read from a page rule on %d of %d content '
+              'page(s); the other %d measured at the assumed 980, because the book sets '
+              'its column in rem and this tool converts no rem'
+              % (scanned - len(assumed), scanned, len(assumed)))
     return rows, total_figs, total_runs, below, unmeasured, figs_below
 
 
@@ -208,9 +231,9 @@ def numbering(book=BOOK, verbose=True):
     bad = 0
     for path in pages:
         name = os.path.basename(path)[:-5]
-        if name in ('index', 'read'):
-            continue
         text = open(path, encoding='utf-8').read()
+        if not is_content_page(name, text):
+            continue
         blocks = re.findall(r'<figure\b[^>]*>.*?</figure>', text, re.S)
         nums, unnumbered = [], 0
         for b in blocks:
@@ -245,7 +268,13 @@ def selftest():
     if not os.path.exists(fixture):
         print('check_render.py: the fixture is missing at %s' % fixture)
         return 2
-    got = floor_scan(os.path.dirname(fixture), verbose=False)
+    # Scan the one fixture in a directory of its own. The fixtures folder also
+    # holds the self-containment page, and scanning the folder counted its
+    # figures as this fixture's, which made the selftest fail on a good gate.
+    tmp = tempfile.mkdtemp(prefix='render-selftest-')
+    shutil.copy(fixture, tmp)
+    got = floor_scan(tmp, verbose=False)
+    shutil.rmtree(tmp, ignore_errors=True)
     if got is None:
         return 2
     rows, figs, runs, below, unmeasured, figs_below = got
