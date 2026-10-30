@@ -156,7 +156,8 @@ def ch24_board():
                        'authority in 2003 and 2013, and the competition commission, recommended '
                        'in 2000 and constituted in 2009. None of the eight appears in the '
                        'Constitution, so none of them can be removed by an amendment to it.',
-                  layout='ledger', plate=True)
+                  layout='ledger', plate=True,
+                  attrs=' data-slots="NAME, DATE, WHO, WHAT, WHY HERE" data-entries="8"')
     return ('Eight regulators and the test that sorts them', svg,
             'Eight regulators with the year and the statute that made each, who answers for it, '
             'what it decides and why it is on this page, then the one test, the two questions '
@@ -216,17 +217,17 @@ def ch24_tribunals():
     tw = 300.0
     for name, statute, what, appeal in rows:
         ln = len(K.wrap(name, 11.5, tw))
-        la = len(K.wrap(what, 11.0, 250.0))
-        lb = len(K.wrap(appeal, 11.0, 300.0))
+        la = len(K.wrap('WHAT IT DECIDES  ' + what, 11.0, 250.0))
+        lb = len(K.wrap('WHO HEARS THE APPEAL  ' + appeal, 11.0, 300.0))
         h = max(ln * 15.6 + 16, la * 15.0, lb * 15.0) + 18
         body.append(K.rect(lx, y, 912.0, h, K.TINT['amber'], K.C['amber'], 7, sw=1.0))
         p, _n = K.para(lx + 10, y + 20, name, 11.5, tw)
         body.append(p)
         p, _n = K.para(lx + 10, y + 20 + ln * 15.6, statute, 11.0, tw, K.MUTE)
         body.append(p)
-        p, _n = K.para(lx + 330, y + 20, what, 11.0, 250.0)
+        p, _n = K.para(lx + 330, y + 20, 'WHAT IT DECIDES  ' + what, 11.0, 250.0)
         body.append(p)
-        p, _n = K.para(lx + 600, y + 20, appeal, 11.0, 300.0, K.INK)
+        p, _n = K.para(lx + 600, y + 20, 'WHO HEARS THE APPEAL  ' + appeal, 11.0, 300.0, K.INK)
         body.append(p)
         y += h + 6
 
@@ -264,7 +265,8 @@ def ch24_tribunals():
                        'alone and covers one subject, while 323B can be used by a State and covers '
                        'eight. Both were read down in 1997, so the appeal routes in the table are '
                        'the statutory route and never the only one.',
-                  layout='matrix', plate=True)
+                  layout='matrix', plate=True,
+                  attrs=' data-slots="WHAT, WHO, NUMBER" data-entries="5"')
     return ('323A against 323B and the five tribunals', svg,
             'The two Articles compared by who may create a tribunal, for what, and by which Act, '
             'then five tribunals each with its statute, what it decides and where the appeal goes, '
@@ -345,7 +347,8 @@ def ch24_levers():
                        'the government\'s hands, and the Reserve Bank and the securities board '
                        'differ from the rest on all three. The footnote of the whole chapter is '
                        'that Article 324(5) protects one officer and no statute protects the rest.',
-                  layout='fork', plate=True)
+                  layout='fork', plate=True,
+                  attrs=' data-slots="WHAT, WHO" data-entries="3"')
     return ('The three levers and where each fails', svg,
             'Three levers of independence, each with who holds it, where it fails, the instance '
             'that shows the failure and what it settles, closed by section 7 of the Reserve Bank '

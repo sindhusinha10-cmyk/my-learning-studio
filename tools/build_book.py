@@ -528,6 +528,21 @@ def build(check=False, do_stale=False):
         if allowed:
             print('ALLOWED: %d figure problem(s) under %d allowance line(s), cap %d'
                   % (len(allowed), len(allow), cap or 0))
+        # The plate context standard, section 5: the rule runs on every check.
+        # It reads the built pages, so it is asked after they are written and it
+        # fails only on a plate that declares a slot it does not carry.
+        try:
+            import check_plate_context as plc
+            rows, pfails, undeclared = plc.scan(ROOT)
+            print('PLATES: %d plate(s), %d declare their slots, %d do not; %d break the rule'
+                  % (len(rows), len(rows) - len(undeclared), len(undeclared), len(pfails)))
+            for slug, kind, bad in pfails:
+                print('  plate %s %s: %s' % (slug, kind, '; '.join(bad)))
+            if pfails:
+                open_problems = open_problems + ['plate context'] * len(pfails)
+        except ImportError:
+            print('PLATES: check_plate_context.py is not importable, so the plate rule did not run')
+            open_problems = open_problems + ['plate context did not run']
         print('book checks out' if not open_problems else
               'book does not check out: %d problem(s)' % len(open_problems))
         return 1 if open_problems else 0

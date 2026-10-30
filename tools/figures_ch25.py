@@ -166,7 +166,8 @@ def ch25_steps():
                        'the Commission under Article 324, so a breach is met by the Commission and '
                        'by the ordinary law and not by the code. The 45 day clock for an election '
                        'petition starts at the last row.',
-                  layout='flow')
+                  layout='flow',
+                  attrs=' data-slots="WHAT, WHO, PRODUCED, WHY HERE" data-entries="6"')
     return ('Six steps and the panel outside them', svg,
             'Each step names the officer who acts and the thing that exists after it. The model '
             'code of conduct is not a seventh step: it covers the campaign and it has no section '
@@ -198,24 +199,25 @@ def ch25_state():
     ]
     x0, x1 = 28.0, 952.0
     y = 84.0
-    body = [K.text(x0 + 4, y - 8, 'NUMBER   WHAT IT COUNTS   THE INSTRUMENT   THE ARITHMETIC',
+    body = [K.text(x0 + 4, y - 8, 'NUMBER', 11.0, K.MUTE, True),
+            K.text(x0 + 170, y - 8, 'WHAT IT COUNTS · THE INSTRUMENT · THE ARITHMETIC',
                    11.0, K.MUTE, True)]
     for num, what, inst, arith, tone in rows:
         inner = x1 - x0 - 200
-        la = len(K.wrap(what, 11.5, inner))
-        lb = len(K.wrap(inst, 11.0, inner))
-        lc = len(K.wrap(arith, 11.0, inner))
+        la = len(K.wrap('WHAT  ' + what, 11.5, inner))
+        lb = len(K.wrap('INSTRUMENT  ' + inst, 11.0, inner))
+        lc = len(K.wrap('ARITHMETIC  ' + arith, 11.0, inner))
         h = 12 + (la + lb + lc) * 15.6 + 12
         body.append(K.rect(x0, y, x1 - x0, h, K.TINT[tone], K.C[tone], 8, sw=1.2))
         body.append(K.text(x0 + 12, y + 22, num, 15.0, K.C[tone], True))
         ty = y + 22
-        p, _n = K.para(x0 + 170, ty, what, 11.5, inner)
+        p, _n = K.para(x0 + 170, ty, 'WHAT  ' + what, 11.5, inner)
         body.append(p)
         ty += la * 15.6
-        p, _n = K.para(x0 + 170, ty, inst, 11.0, inner, K.MUTE)
+        p, _n = K.para(x0 + 170, ty, 'INSTRUMENT  ' + inst, 11.0, inner, K.MUTE)
         body.append(p)
         ty += lb * 15.6
-        p, _n = K.para(x0 + 170, ty, arith, 11.0, inner, K.INK)
+        p, _n = K.para(x0 + 170, ty, 'ARITHMETIC  ' + arith, 11.0, inner, K.INK)
         body.append(p)
         y += h + 8
 
@@ -248,7 +250,8 @@ def ch25_state():
                        'gives 11. The State has no Legislative Council because Article 169 has never '
                        'been used here, and the panchayat polls belong to the State Election '
                        'Commission under Article 243K and not to the Election Commission.',
-                  layout='bars', plate=True)
+                  layout='bars', plate=True,
+                  attrs=' data-slots="NUMBER, WHAT, INSTRUMENT, ARITHMETIC" data-entries="6"')
     return ("Madhya Pradesh's counts and the arithmetic", svg,
             'Six numbers, each with the instrument that provides it and the sum it implies, the '
             '2023 poll marked with the date on which the book last held its figures, and the '

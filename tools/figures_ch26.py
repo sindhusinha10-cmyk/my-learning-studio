@@ -54,23 +54,28 @@ def ch26_services():
          'by not less than two thirds of the members present and voting that it is necessary in the '
          'national interest',
          'The one service power in the Constitution that begins in the Upper House and not in the '
-         'House of the People'),
+         'House of the People',
+         'The Council of States, which resolves, and then Parliament, which legislates'),
         ('WHAT THE ACT OF 1951 MADE',
          'Three services exist under the All India Services Act, 1951: the Indian Administrative '
          'Service and the Indian Police Service from that year, and the Indian Forest Service from '
          '1966',
-         'Three services, one Act, and a fourth that the Act has never been asked to carry'),
+         'Three services, one Act, and a fourth that the Act has never been asked to carry',
+         'Parliament, which made the Act of 1951, and the Union, which makes the rules under it'),
         ('HOW A CADRE WORKS',
          'An officer is allotted to a State cadre, is under the State government while serving there '
          'and under the Central Government on deputation, and rule 6 of the cadre rules, as amended '
          'in 2022, requires the State to relieve an officer the Centre asks for',
          'The rule that the disputes about central deputation in 2022 turned on, and the reason the '
-         'cadre is the unit of the service'),
+         'cadre is the unit of the service',
+         'The State government while the officer serves there, the Central Government on deputation'),
         ('THE SERVICE THAT WAS NEVER MADE',
          'The Forty-second Amendment of 1976 added the words "including an all India judicial '
          'service" to Article 312, so that the Council of States could create one',
          'No such service exists, and the proposal has failed twice on the objection that a national '
-         'service would take the High Courts\' control of the subordinate judiciary away'),
+         'service would take the High Courts\' control of the subordinate judiciary away',
+         'The Council of States and Parliament, which could create it, and the High Courts, which '
+         'object'),
     ]
     x0, x1 = 28.0, 952.0
     lw = 210.0
@@ -80,8 +85,8 @@ def ch26_services():
     body = [K.text(x0 + 4, y - 12, 'THE PROVISION', 11.0, K.MUTE, True),
             K.text(ca, y - 12, 'WHAT THE TEXT SAYS', 11.0, K.MUTE, True),
             K.text(cb, y - 12, 'WHAT IT PUT IN PLACE', 11.0, K.MUTE, True)]
-    for label, text, out in rows:
-        la = len(K.wrap(text, 11.5, cw - 20))
+    for label, text, out, who in rows:
+        la = len(K.wrap(text, 11.5, cw - 20)) + len(K.wrap('WHO  ' + who, 11.0, cw - 20))
         lb = len(K.wrap(out, 11.0, bw - 20))
         h = max(la * 15.6, lb * 15.0, 34.0) + 26
         body.append(K.rect(x0, y, x1 - x0, h, K.TINT['indigo'], K.C['indigo'], 8, sw=1.1))
@@ -90,6 +95,9 @@ def ch26_services():
         p, _n = K.para(ca, y + 20, text, 11.5, cw - 20)
         body.append(p)
         p, _n = K.para(cb, y + 20, out, 11.0, bw - 20, K.INK)
+        body.append(p)
+        p, _n = K.para(ca, y + 22 + len(K.wrap(text, 11.5, cw - 20)) * 15.6 + 4,
+                       'WHO  ' + who, 11.0, cw - 20, K.INK)
         body.append(p)
         y += h + 8
 
@@ -120,7 +128,8 @@ def ch26_services():
                        'begin the creation of an office. The Forest Service came in 1966, fourteen '
                        'years after the Act, and the judicial service has been available since 1976 '
                        'and never used.',
-                  layout='matrix', plate=True)
+                  layout='matrix', plate=True,
+                  attrs=' data-slots="WHAT, WHO" data-entries="4"')
     return ('Article 312 and the three services', svg,
             'The text of Article 312 against what it put in place, row by row, with the cadre rule of '
             '2022 and the judicial service that was written in and never made.')
@@ -188,7 +197,8 @@ def ch26_reforms():
                        'Corruption amendment in 2018. The four that did not are a fixed tenure, the '
                        'abolition of the attestation of annual reports, a merged railways and '
                        'defence service, and the all India judicial service.',
-                  layout='timeline', plate=True)
+                  layout='timeline', plate=True,
+                  attrs=' data-slots="WHAT, PRODUCED, NUMBER" data-entries="7"')
     return ('The commissions and what became law', svg,
             'Seven rows from 1966 to 2020, each naming the body, what it proposed and what happened, '
             'closed by the count of four reforms that reached a statute and four that did not.')
@@ -219,7 +229,7 @@ def ch26_delivery():
     body = []
     boxes = []
     for name, what, who, out in steps:
-        h = max(len(K.wrap(what, 11.5, 370)), len(K.wrap('WHO ACTS  ' + who, 11.0, 162)),
+        h = max(len(K.wrap('WHAT  ' + what, 11.5, 370)), len(K.wrap('WHO ACTS  ' + who, 11.0, 162)),
                 len(K.wrap('PRODUCED  ' + out, 11.0, 168))) * 15.6 + 34
         boxes.append((name, what, who, out, y, h))
         y += h + 22
@@ -229,7 +239,7 @@ def ch26_delivery():
     for name, what, who, out, by, h in boxes:
         body.append(K.rect(x0 + 22, by, x1 - x0 - 22, h, K.TINT['green'], K.C['green'], 8, sw=1.2))
         body.append(K.text(x0 + 40, by + 24, name, 11.5, K.C['green'], True))
-        p, _n = K.para(x0 + 180, by + 22, what, 11.5, 370)
+        p, _n = K.para(x0 + 180, by + 22, 'WHAT  ' + what, 11.5, 370)
         body.append(p)
         p, _n = K.para(x0 + 566, by + 22, 'WHO ACTS  ' + who, 11.0, 162, K.INK)
         body.append(p)
@@ -274,7 +284,8 @@ def ch26_delivery():
                        'this chapter: every other citizen\'s charter in India is a statement with no '
                        'statutory force, and this one Act gives an appeal and a penalty for delay. '
                        'The digital layers sit under it and do not replace it.',
-                  layout='flow', plate=True)
+                  layout='flow', plate=True,
+                  attrs=' data-slots="WHAT, WHO, PRODUCED" data-entries="4"')
     return ('The counter and the three layers under it', svg,
             'The citizen at a counter, the middle layer, the back end and the grievance recorder, '
             'then the charter, the State Act of 2010 and the correction that no Union e governance '
