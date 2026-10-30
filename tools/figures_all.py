@@ -8022,6 +8022,12 @@ FIGS.update(_CH25)
 from figures_ch24 import FIGS as _CH24  # noqa: E402
 FIGS.update(_CH24)
 
+# Chapter 26 draws three plates: Article 312 against what it put in place, the
+# reform commissions from 1966 to 2020, and the counter with the three layers
+# under it and the State Act of 2010.
+from figures_ch26 import FIGS as _CH26  # noqa: E402
+FIGS.update(_CH26)
+
 # The Room and Hub plates of the standing instruction of 29 October 2026
 # (`polity/blueprints/PLATE-STANDARD-INFO.md`): rooms where a decision was taken,
 # and hubs where an authority meets its instrument.

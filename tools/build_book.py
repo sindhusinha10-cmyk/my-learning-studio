@@ -124,6 +124,9 @@ BOOK = [
     ('26-elections-rpa', '25', 'Elections and the RPA', 'written',
      'Six constitutional articles, two statutes of 1950 and 1951, the disqualification code, the '
      "election petition and the State's 230 seats."),
+    ('27-administration-governance', '26', 'Administration and Governance', 'written',
+     'The three layers of administration, Article 312 and the three All India Services, the reform '
+     'commissions, the pleasure read down, and the State Act that gives a service a clock.'),
     ('28-elite-document', '28', '“An Elite Document”?', 'planned',
      'The six charges against the Assembly, and what survives them.'),
 ]

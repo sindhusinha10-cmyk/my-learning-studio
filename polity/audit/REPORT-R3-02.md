@@ -34,9 +34,11 @@ stripped, split on `h2`, the block before the first `h2` counted separately.
 | **stations** | **993** | | **3419** |
 | opening block | 73 | | 133 |
 
-Every station is inside 350 to 700. The average is 684 against a band that ends at 700, so this
-chapter sits at the top of the band rather than the 550 target, and it is the number to check first
-if a later round wants room: 29 words of slack in the whole chapter.
+Every station is inside 350 to 700. The average is **684** station words a station, and the tool prints
+**710**, which divides the page including the 133 word opening block; both are named so the number in this
+report can be matched to the line the tool prints. Against a band that ends at 700 this chapter sits at
+the top of it rather than at the 550 target, and that is the number to check first if a later round wants
+room: 29 words of slack across five stations.
 
 ## The eight lines
 
