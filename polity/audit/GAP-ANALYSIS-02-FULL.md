@@ -171,3 +171,19 @@ There is no single file that says, for each chapter, what it contains and what i
 | 9 | Whole book measurement, then the ranked improvement pass | last, because a measurement before the checkers measures nothing | auditor |
 
 **The reason chapter 1 goes last and not first is a judgement and it is worth stating.** It is the largest gap and the least urgent, because it is teaching and not examining: a candidate loses marks to a missing question bank today, and loses nothing to a chapter that has no trap pair. **It is also the largest single job, and starting with it would delay the two chapters that justify the book.**
+
+---
+
+## 11. Gap 3 answered, and the answer changes the number without changing the gap
+
+**`REPORT-IMAGES-01.md` at `bfe37cd` answers it. 76 files: 7 served, 34 retired, 35 unused, one row each.**
+
+**The 34 were retired, not lost.** Twenty nine name at least one plate, 24 distinct plates; five name prose that survives and a plate that was never drawn. The reasons come from the record: commit **`5204034`** drew the rooms as plates and capped generated pictures at three a page, and its message says the pictures were not deleted. Four duplicate pairs showed one event twice, and the book now shows each once.
+
+**My "69 images displayed nowhere" was arithmetically true and analytically wrong**, and the report says so: 69 was 76 minus the 7 served, which files 34 files that had served at a named station under "unused". **The three-way split is the fact; the subtraction was not.**
+
+**Four facts genuinely live nowhere** and are opened as **R-38** for the researcher: the Penal Code as submitted in 1837, March 1931, the ratification of the Gandhi-Irwin Pact, and Patel as president of the 1931 session.
+
+**Two retired captions contradicted the page, and the page was right in both:** Fox's India Bill was defeated in the Lords on **17 December 1783** and the ministry was dismissed on 18 December; the Joint Select Committee was chaired by **Linlithgow**, not Hoare. **The wrong date still prints on two unserved surfaces**, `polity/figures.html` and `polity/pages/page-1784.svg`, and is to be corrected or deleted.
+
+**And one new gap, found by that report and belonging here: eight `<!--PLATE:-->` markers sit unexpanded in four source pages**, so eight intended pictures are HTML comments in the built book. `build_book.py` expands `FIG:` and `SCENE:` and has never heard of `PLATE:`. **Gap 11 is that the build does not fail on a marker it cannot expand**, and the fix is `check_markers.py`.

@@ -101,6 +101,10 @@ They carry the research the station map gives them (part-19, 105 blocks, split 3
 
 **Why not a 28-row TSV of display numbers?** Because it is a second source of truth for the same fact, and the first drift would be invisible. The blueprints already state the display number and the file name together; the copy carries that pair intact.
 
+## 8b. One line added to the report form, after the planner got it wrong
+
+**A pasted exit code comes from the command itself.** No pipe, or `set -o pipefail`, or `${PIPESTATUS[0]}`. A command piped into `tail` reports `tail`. **The planner reported `--stale` as exit 0 for exactly this reason and the implementor was right to correct it.**
+
 ## 9. Decisions the planner has already taken, so the rounds do not re-open them
 
 | Decision | Where it is written | What it removes from your round |
