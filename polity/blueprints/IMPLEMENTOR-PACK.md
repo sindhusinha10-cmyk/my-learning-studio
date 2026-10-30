@@ -1,9 +1,10 @@
 # Implementor pack: every round, in full, in one place
 
 **Planner, 30 October 2026. This is the file a chat prompt points at.**
-**Planner branch `arena/edcf8c4f-mp` at commit `bff087e`. Implementor baseline `arena/fee670f7-mp` at `53d576e`. Auditor 2 `arena/861081c9-mp` at `e544e65`.**
+**Planner branch `arena/edcf8c4f-mp`. Implementor baseline `arena/fee670f7-mp` at `53d576e`. Auditor 2 `arena/861081c9-mp` at `e544e65`.**
+**Take the planner commit from `git log -1 -- polity/blueprints/IMPLEMENTOR-PACK.md` rather than from this line**, because a hash written inside a file is stale the moment the file changes, which has already happened once here.
 
-**How to use this file.** Section 1 is the one screen a chat prompt carries. Sections 2 to 10 are one round each, and each says the same seven things: **the files to change, the stations, the figures and SVG, the images, the research it needs, the acceptance, and the report.** Section 11 is the standing rules that no round repeats. Section 12 is the address list, so nothing has to be guessed.
+**How to use this file.** Section 1 is the one screen a chat prompt carries. Sections 2 to 10 are one round each, and each says the same seven things: **the files to change, the stations, the figures and SVG, the images, the research it needs, the acceptance, and the report.** Section 11 is the standing rules that no round repeats. Section 12 is the address list, so nothing has to be guessed. **Section 13 is Auditor 2's sixteen decisions, each mapped to the round that carries it**, so no implementor has to read a second packet to know what was accepted.
 
 **One rule about the whole pack.** If a chat message and this file disagree, **this file wins**. If this file and a ruling disagree, **the ruling wins and this file is corrected in the same commit**.
 
@@ -254,3 +255,41 @@ Measured by the planner at implementor `53d576e` on a clean archive.
 | the worked plate with context | `polity/audit/prototypes/build_page_lag2.py` and `page-lag-2.svg` |
 | on **your** branch: the images ledger | `polity/audit/REPORT-IMAGES-01.md` |
 | on **your** branch: your own R3 reports | `polity/audit/REPORT-R3-01.md` to `REPORT-R3-04.md` |
+
+---
+
+## 13. Auditor 2's sixteen decisions, and where each one lands here
+
+**Source.** `polity/audit/WHOLE-BOOK-BLUEPRINT-01/` at `arena/861081c9-mp` commit **`e544e657f99f6b4ada33c3e8205f19c62139af95`**, the amended packet, transcribed from my review at `polity/blueprints/REVIEW-WHOLE-BOOK-BLUEPRINT-01.md`.
+
+**Why this section exists.** The pack carried the rounds and the rulings, and it did **not** carry the sixteen accepted amendments as a list. An implementor reading only the pack could not have told whether the State case class, the 650 rule or the slug identity were binding. **They are, and this is the list.**
+
+**Every row is accepted. Eleven were amended, three deferred with a rule that binds now, two accepted clean.**
+
+| Decision | What was decided | Where it lands in this pack |
+|---|---|---|
+| **WB-D01** station classes | seven classes accepted, **plus a `State case` class at 250 to 500 words**, and **a station above 650 words splits before it takes another fact** | standing rule **8** in section 11; the word bands in `rounds/R2-three-drafts.md` and every round's acceptance |
+| **WB-D02** prose bands | per class; core stays **350 to 700**; 45 word sentence cap; **reading time may rise where it explains, never for repetition** | standing rules 5, 6 and 8; `SELF-CONTAINMENT-STANDARD-01.md` |
+| **WB-D03** chapter 01 surgery | **split inside the three files, no recut; renumber ids in document order; `p3-s6` first; both identities printed; the picture register carried** | **R8 step 6**, section 10 |
+| **WB-D04** figure identity | **station plus figure slug**, generator recorded, **ordinal a report field only** | **R3 item 5**, section 5 |
+| **WB-D05** canonical counters | `tools/station_words.py` counts stations, `tools/check_render.py` counts rendered pixels, `tools/book_status.py` writes the status file | **R3 items 4.1 and 8**, section 5 |
+| **WB-D06** image register | **`polity/audit/REPORT-IMAGES-01.md` is the register**, not a new folder; four statuses `served`, `held: <round>, <station>`, `retired`, `deleted`; sha256 per file | **R3 item 10**, and the 57 image ruling, section 5 |
+| **WB-D07** image generation | **deferred to the publisher**, and three rules bind now: no scene without an opened source and a register row, **no fact whose only home is a picture**, no scene for a station with no sourced fact | section 11 rule 2; **R8 step 4** |
+| **WB-D08** prelims scope | **deferred, standing default UPSC 2016 to 2025 and MPPSC 2018 to 2025**, other commissions only with four options and an official key | **R7**, section 9 |
+| **WB-D09** prelims file names | display **27** lives in `28a` to `28e`, stations `28a-*` to `28e-*`, **the display number comes from the blueprint and nowhere else** | **R7**, section 9; standing rule 7 is the identity form of it |
+| **WB-D10** mains scope | **12 practice models now**, each labelled **"practice question, not a previous year question"**; **50 to 70 only after R-36**; Hindi at least half the priority set | **R6**, section 8 |
+| **WB-D11** mains file names | display **28** lives in `29a` to `29e` | **R5** and **R6**, sections 7 and 8 |
+| **WB-D12** facsimile method | the settled page numbers, **Kalam 2.001 with `check_fonts.py`**, the answer is text, one diagram in a 10 and two in a 15, seven marks in under a minute | **R4**, section 6; `FONT-DECISION-01.md` |
+| **WB-D13** interactive route | **one `PINS` table in `tools/figures_all.py` builds the SVG, the panel and the static key**; three patterns only; `check_annot.py` enforces it | **R3 item 6**; **R8 step 4** |
+| **WB-D14** the elite row | **delete the row at `build_book.py` 131 and `build_polity.py` 152**, correct `chapter_data_c.py` 197 and `make_prompts.py` 54, and add **a planned row may not hold another chapter's display number** | **R3 item 3.1**, section 5 |
+| **WB-D15** entailment waves | **E1 numbers, E2 mechanisms, E3 people, E4 interpretation**, and **E1 opens with the 105 `to verify` marks and the four R-38 facts** | **R3 item 9's** measurement is the page half; the research half is `PROMPT-08-RESEARCHER.md` |
+| **WB-D16** priority and waves | truth first, then the missing products, then explanation; **nine packet waves compress to six rounds**; **chapter 01 last** | sections 3 and 10 |
+
+**The eight findings, all accepted:** `WB-F01` counts unified by D05; `WB-F02` 71 figures below the floor, ordered 11, 23, 10, 7, 22, rest, **rewritten in R8 and only measured in R3**; `WB-F03` density, answered by D01 and D03; `WB-F04` scene counts reconciled in the image register; `WB-F05` chapter packets stay local, one round one commit; `WB-F06` the two gold proofs before scale, which are R4 and the first item cards; `WB-F07` entailment, D15; `WB-F08` full addresses, this section and section 12.
+
+**The bindings that an implementor is most likely to get wrong, collected in four lines:**
+
+1. **A station above 650 words splits before it takes another fact.**
+2. **A `State case` station is 250 to 500 words and every content chapter has one.**
+3. **A figure is identified by station plus slug, never by its ordinal in the ledger.**
+4. **No image file is deleted before the plate that absorbed its fact proves the fact is on the plate.**
