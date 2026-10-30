@@ -173,3 +173,78 @@ Six dimensions were measured. **Three pass, three fail, and one of the failures 
 - **Chapter 28's Hindi models were not read**, because the page is not built. The Devanagari coverage of Kalam is 94 of 128 codepoints and the one Hindi page is still owed.
 - **The law reports and the Constitution are outside `polity/resource/`** and were measured only through the source register, which holds **one file**.
 - **The examination volumes under `polity/resource/vision/` and `mains365-2025` were counted, not read.** The two mains365 extracts are 36 KB, which is not a volume.
+
+---
+
+## 10. The full shelf read, done, not sampled
+
+**Section 1 above reported a shelf that had only been sampled. This section replaces it with a full read, run on 31 October 2026, and it changes the numbers.**
+
+### 10.1 What was run
+
+| | |
+|---|---:|
+| Unique volumes opened | **30** |
+| Files, after 7 duplicate groups | **40 PDFs, 30 unique** |
+| Pages read | **10,382** |
+| Pages with no text at all | **1,131** |
+| Volumes with readable text | **25** |
+| Volumes blind | **5** |
+| Wall clock for the whole shelf | **23 seconds** |
+
+**The tool is `polity/audit/shelf_coverage.py`, committed, so the read is reproducible rather than quoted.** It opens every PDF with `pymupdf`, counts the pages with under 40 characters, and keeps the text.
+
+**The 5 blind volumes:** Basu 248 pages, Basu 513 pages, Vision Governance 2021 98 pages, and the two handwritten volumes, `7. Polity complete Hand Written.pdf` 96 pages and `M.Laxmikant Polity Notes By Raj holkar.pdf` 64 pages, which are 15 and 21 characters a page and will never OCR usefully.
+
+**So 859 pages of readable material have never been read, and 761 of them are Basu, one of the four authorities the book cites.** That is the single worst finding in this audit.
+
+### 10.2 The coverage check, by fact class
+
+**Every volume was searched for six classes of fact an examiner tests, and every served page was searched for the same string.** A fact is counted absent when no page carries it, and, for names, when no distinctive token of it appears anywhere.
+
+| Class | Distinct on the shelf | In two or more volumes | Absent from the book |
+|---|---:|---:|---:|
+| Articles of the Constitution | 439 | 394 | **67** |
+| Amendment numbers, 1 to 110 | 105 | 91 | **1** |
+| Schedules | 12 | 12 | **0** |
+| Named cases | 919 | 340 | **86** |
+| Acts and Codes | 1,862 | 853 | **108** |
+| Named bodies | 1,993 | 722 | **112** |
+
+**Four of the six classes are in good shape and two are not.** The Schedules are complete, 104 of 105 amendment numbers are carried, and the single missing amendment is **the 106th, the women's reservation amendment**, which is the same hole the current affairs check found independently. **Articles, cases, Acts and bodies are where the book is thin.**
+
+### 10.3 The register, 374 rows
+
+**`polity/research/MISSING-FACTS-REGISTER-01.md`, generated, one row per fact, each with a first status so that no row reaches a human being blank.**
+
+| Status | Rows |
+|---|---:|
+| owed: named body | 112 |
+| owed: named Act or Code | 93 |
+| owed: check the substance, then print the number | 67 |
+| artefact: extraction fragment, check by hand | 61 |
+| owed: named case | 27 |
+| covered by the amendment number | 12 |
+| owed | 1 |
+
+**Spot checks by hand, to prove the register is not noise:** Article **335** and Article **351** are genuinely absent, and so are the **Santhanam Committee**, the **FRBM Act**, the **Official Secrets Act**, the **National Green Tribunal**, the **sub classification of Scheduled Castes** and **106th**. **Minerva Mills and Kihoto Hollohan are present**, and the first pass wrongly flagged them, which is why the case rule is written to accept one full side of a citation.
+
+### 10.4 The limits, stated before anyone relies on this
+
+1. **A number absent is not a fact absent.** The substance of Article 335 may sit in a page that never prints "335". **So 67 is a to do list, not 67 holes.** Each row is closed one of four ways: `printed`, `substance carried and the number added`, `artefact`, or `not owed` with the reason.
+2. **Matching is lexical.** A case cited as "Kesavananda" is not matched against "Kesavananda Bharati v State of Kerala". The register errs towards absent, so a human read is mandatory and cheap.
+3. **The 5 blind volumes are outside the check entirely**, so a fact that only Basu carries cannot appear in this register. **Basu's 761 pages are the known hole in the known hole.**
+4. **Foreign cases are not owed.** Marbury against Madison appears once and is context, not syllabus.
+
+### 10.5 The OCR, running
+
+**`polity/audit/ocr_shelf.py` renders each page at 150 dpi and reads it with RapidOCR, one JSON line per page, and it resumes where it stops.** It is running over the three readable blind volumes in this order: Basu 248, Vision Governance 2021, Basu 513. Measured rate **7.6 seconds a page**, so **248 pages take about 31 minutes and the full 859 take about 1 hour 49 minutes**.
+
+**Two rules already ruled and repeated because OCR invites cheating:**
+
+- **OCR text locates a passage, it never becomes the citation.** The citation is the printed page of the volume.
+- **A sentence whose only reading is OCR carries `to verify` until a human eye reads that page.**
+
+### 10.6 What this changes in the plan
+
+**R11 is no longer "build the map". It is "close the register".** The read is done, the extraction is committed, the register exists. What remains is the triage of 374 rows, the OCR corpus, and the coverage map that assigns every closed row to a station. **The acceptance for R11 is now: no row left `untriaged` and every row closed into one of the four states.**

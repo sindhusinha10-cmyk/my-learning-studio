@@ -97,3 +97,7 @@ A prompt that carries one of these would make a builder rebuild an error the boo
 **Two of those are in files I wrote for the implementor today**, and the reason is that they quote the wrong string as the thing to grep for. **A string quoted in order to be searched for is not an instruction to use it.** That distinction is why this index exists.
 | `polity/audit/GAP-ANALYSIS-03-OMNIBUS.md` | 2026-10-31 | the six dimension audit: chapters, books, OCR, current affairs, cross links, State case, with the ruling that the shelf is covered by a coverage map and never by transcription |
 | `polity/blueprints/R9-R11-WORK-ORDER.md` | 2026-10-31 | three rounds with commands and acceptance: the shelf deep read and coverage map, current affairs from 2020 with a gate, and three to five cross links per chapter with a gate |
+| `polity/audit/SHELF-COVERAGE-01.md` | 2026-10-31 | **generated**: all 30 volumes, 10,382 pages read, six fact classes checked against all 32 pages, 67 Articles, 86 cases, 108 Acts, 112 bodies absent, 1 amendment absent (106th) |
+| `polity/research/MISSING-FACTS-REGISTER-01.md` | 2026-10-31 | **generated**: 374 rows, each with a first status, a volume count, and for Articles the chapter that owns it; the R11 to do list |
+| `polity/audit/shelf_coverage.py` | 2026-10-31 | the tool: reads every volume with pymupdf, writes the coverage report and the register, 23 seconds for the shelf |
+| `polity/audit/ocr_shelf.py` | 2026-10-31 | OCR for the 3 volumes with no text layer, 859 pages, resumable, 7.6 seconds a page |

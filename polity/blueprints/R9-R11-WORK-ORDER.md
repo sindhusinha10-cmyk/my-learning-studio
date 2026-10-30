@@ -9,54 +9,46 @@
 
 ## R11 first, because R9 depends on it
 
-**R11 is research, and it may not edit a chapter.** Its output is a map, an OCR corpus, and four taught disagreements.
+**The read is already done, on 31 October 2026, by the planner. R11 is no longer "map the shelf". It is "close the register".**
 
-### 11.1 The shelf repaired, before anything is mapped
+**What exists and must not be redone:** `polity/audit/shelf_coverage.py` reads all **30 unique volumes, 10,382 pages**, in **23 seconds**, and writes **`polity/audit/SHELF-COVERAGE-01.md`** and **`polity/research/MISSING-FACTS-REGISTER-01.md`**. The register holds **374 rows**. `polity/audit/ocr_shelf.py` OCRs a volume page by page and resumes.
 
-| Step | Command | Acceptance |
+### 11.1 Close the 374 rows
+
+**Every row is closed into exactly one of four states, in the register, in place:**
+
+| State | Meaning | Evidence the row needs |
 |---|---|---|
-| open the two .docx | `python3 -c "import zipfile,re;print(re.sub(r'<[^>]+>',' ',zipfile.ZipFile('polity/resource/Polity Notes.docx').read('word/document.xml').decode()))"` | **both files get a shelf row**, with word count and role; the shelf's file count is corrected from forty six to the number on disk |
-| reconcile the count | `find polity/resource -name '*.pdf' \| wc -l`, then sha256 grouping | the shelf prints **40 PDFs, 30 unique, 7 duplicate groups, 2 .docx**, and the arithmetic closes |
-| name the seven duplicate groups | sha256 per file | each group has one kept copy and the rest marked **copy of**, never deleted in this round |
+| `printed` | the page carries it | page and station id |
+| `substance carried, number added` | the explanation is there, the name or number was not printed | the station, and the string added |
+| `artefact` | the extraction invented it | the reason, in one clause |
+| `not owed` | foreign, obsolete, or below the syllabus | the reason, named |
 
-### 11.2 The OCR, 859 pages
+**Acceptance:** `grep -c untriaged` returns **0**, the counts by state are printed, and **every `printed` row resolves to a station id that exists**.
 
-**Tooling is absent in the planning sandbox. It must be run where `ocrmypdf`, `tesseract` and `pdftoppm` exist, or with `pymupdf` plus `pytesseract`.**
+**Do the 67 Articles first**, because they are mechanical and the chapter mapping is already in the tool. **Then the 27 cases, then the 93 Acts, then the 112 bodies.**
 
-| Volume | Pages | Target |
+### 11.2 The OCR, running now, 859 pages
+
+| Volume | Pages | Output |
 |---|---:|---|
-| `Introduction to the Constitution of India by D D Basu (z-lib.org).pdf` | 248 | `polity/research/sources/ocr/basu-248.txt` |
-| `Introduction To The Constitution Of India (Dr. Durga Das Basu).pdf` | 513 | `polity/research/sources/ocr/basu-513.txt` |
-| `Polity  Governance 2021 in English (Vision IAS)` | 98 | `polity/research/sources/ocr/vision-governance-2021.txt` |
+| `Introduction to the Constitution of India by D D Basu (z-lib.org).pdf` | 248 | `polity/research/sources/ocr/basu248.jsonl` |
+| `Polity  Governance 2021 in English (Vision IAS)` | 98 | `polity/research/sources/ocr/vision-governance-2021.jsonl` |
+| `Introduction To The Constitution Of India (Dr. Durga Das Basu).pdf` | 513 | `polity/research/sources/ocr/basu513.jsonl` |
 
-**Two volumes are excluded, with a reason:** `7. Polity complete Hand Written.pdf` and `M.Laxmikant Polity Notes By Raj holkar.pdf` are **15 and 21 characters a page**, handwriting with no OCR value, and they are the same file twice.
+**Measured 7.6 seconds a page at 150 dpi: 859 pages is about 1 hour 49 minutes, and a killed run resumes.** The two handwritten volumes are excluded, 15 and 21 characters a page, and the report says so rather than spending 160 minutes on them.
 
-**Acceptance:** each OCR text file opens, its first and last page are quoted in the report with the page numbers, and **the OCR error rate is measured on one page taken at random: ten proper nouns, how many are wrong.** A corpus at more than three wrong in ten is not usable and the report says so rather than pretending.
+**Acceptance:** the three files are committed under `polity/research/sources/ocr/`, the report quotes the first and last page of each with the page number, and **ten proper nouns are read off one random page: more than three wrong makes the corpus unusable and the report says so.**
 
-**One rule on OCR text.** OCR text may locate a passage. **The citation is the printed page of the volume, never the OCR string**, and where the OCR is the only reading available the sentence carries `to verify` until a human eye reads the page.
+**Two rules on OCR, and they are not negotiable:** the citation is **the printed page of the volume, never the OCR string**; and a sentence whose only reading is OCR carries **`to verify`** until a human eye reads that page.
 
-### 11.3 The coverage map
+### 11.3 Re-run the same read over the OCR text
 
-**File: `polity/research/COVERAGE-MAP-01.md`.** One row per volume and chapter, but only where the pair is meaningful. **Do not produce 30 by 28 empty cells.** Produce:
+**When the OCR lands, re-run `shelf_coverage.py` with the OCR text added to the shelf count.** The register will grow, and **the growth is the measurement of what Basu was hiding.** Print the before and after row count in the report. A register that does not move would mean the OCR failed.
 
-1. **A chapter table**, 28 rows, naming for each chapter the **two authorities that own it** and the **one finder** that is best for its question pattern.
-2. **A volume table**, 30 rows, naming for each volume **the chapters it fed** and **the facts it carries that the book does not**, one line each, capped at five per volume.
-3. **A missing list**, the only part that creates work: each row says **the fact, the chapters that carry it in two or more volumes, and the station where it is owed.** A fact carried by one finder only is not owed and is not listed.
+### 11.4 The coverage map, now a by product
 
-**Acceptance:** the missing list is closed in R9 or R10 or carries `deferred: R8` with the round named; the four authority disagreements below are printed; and the map's own arithmetic is stated: **how many rows, how many closed, how many deferred, and by what rule.**
-
-### 11.4 The four disagreements worth teaching
-
-| Disagreement | What to print |
-|---|---|
-| Basu against Laxmikanth on the amendability of a fundamental right | two columns, each with its page, and the judgment that settled it |
-| J.N. Pandey against S.G. Subramanian on one case reading | the two readings and which the Court adopted |
-| The earlier Laxmikanth against the 8th edition where a page number moved | the fact that page numbers do not transfer, printed once, so no ledger repeats the error |
-| The Constitution against a finder on one Article's proviso | the proviso, in full, and the finder's omission |
-
-**Acceptance:** four rows, each with two citations to printed pages, and each landing on a named station.
-
----
+**`polity/research/COVERAGE-MAP-01.md`:** a 28 row chapter table naming the two authorities that own each chapter, a 30 row volume table naming the chapters each volume fed, and **the four authority disagreements worth teaching**, each with two printed page citations. **Acceptance:** the map's arithmetic closes: rows, closed, deferred, by rule.
 
 ## R9: current affairs 2020 to 2026
 
