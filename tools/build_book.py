@@ -118,6 +118,9 @@ BOOK = [
     ('24-non-constitutional-bodies', '23', 'The Non Constitutional Bodies', 'written',
      'Everything made by statute, resolution or executive order, and the difference that makes '
      'to who can abolish it.'),
+    ('25-regulatory-quasi-judicial', '24', 'Regulatory and Quasi-Judicial Bodies', 'written',
+     'Eight regulators under eight statutes, the two Articles that allow a tribunal, the judgment that '
+     'kept the High Court door open, and the three levers of independence.'),
     ('26-elections-rpa', '25', 'Elections and the RPA', 'written',
      'Six constitutional articles, two statutes of 1950 and 1951, the disqualification code, the '
      "election petition and the State's 230 seats."),

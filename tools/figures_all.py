@@ -8016,6 +8016,12 @@ FIGS.update(_CH21)
 from figures_ch25 import FIGS as _CH25  # noqa: E402
 FIGS.update(_CH25)
 
+# Chapter 24 draws three plates: the roster of the eight regulators, the two
+# Articles that allow a tribunal with the five tribunals and the reform of 2021,
+# and the three levers of independence. Rows grow and the type does not move.
+from figures_ch24 import FIGS as _CH24  # noqa: E402
+FIGS.update(_CH24)
+
 # The Room and Hub plates of the standing instruction of 29 October 2026
 # (`polity/blueprints/PLATE-STANDARD-INFO.md`): rooms where a decision was taken,
 # and hubs where an authority meets its instrument.
