@@ -214,6 +214,8 @@ Research: `parts/part-19.md`, 36 of its 105 blocks. The page exists with 6 secti
 | 24.2 | `map` and `rbi` | `s24-2` | Each regulator in one row, with the appeal forum | 8 |
 | 24.3 | `issues` | `s24-3` | The independence problem, in 3 levers | 4 |
 | 24.5 | inside `map` | `s24-5` | Madhya Pradesh's own tribunals and regulators | 8 |
+> **Correction, 30 October, planner.** **The block column below is indicative and the chapter total governs.** The chapter 25 rows sum to 49 against the 34 the same file states, and the chapter 26 rows to 38 against 35, so the per station figures double count something. Measured against the blocks actually placed, `s25-5` carries **6**, not 21, and the implementor is right. Read this column as a share of attention, never as a count of blocks.
+
 ## Chapter 25, Elections and the Representation of the People Acts, `polity/26-elections-rpa.html`
 
 Research: `parts/part-19.md`, 34 of its 105 blocks. The page exists with 6 sections, `framework`, `process`, `disqualification`, `cases`, `exam`, `quiz`. `exam` and `quiz` take no block.

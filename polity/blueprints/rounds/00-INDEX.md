@@ -109,5 +109,7 @@ They carry the research the station map gives them (part-19, 105 blocks, split 3
 | The handwriting face is **Kalam Regular 2.001, OFL 1.1**, self hosted, two script subsets, 131,656 bytes | `polity/research/FONT-DECISION-01.md` | R4's question 1, and R6's Devanagari fallback clause |
 | A face URL carries a `{{A}}` token because the CSS is inlined at two depths | same file, section 5 | the silent fallback that looks correct and is not |
 | Figures are counted on the **built** tree only | this file, section 2, rule 1 | the `src` token count, which is not a figure count |
+| **A plate may not carry fewer facts than the table it replaces**, and every entry carries what it was, who is named, what it produced, the number and why it matters | `PLATE-CONTEXT-STANDARD-01.md` | the thin plate, and the argument about whether a name belongs on the drawing |
+| The station word band is **350 to 700**, the book's own median being 442 | `RULINGS-R2-01.md` section 2.4 | chapters measured against a band the served book itself never met |
 
 **A round that finds one of these inconvenient reports it in line 7 and carries on.** It does not decide the opposite in a commit, because a decision changed inside a round is invisible to every later round.

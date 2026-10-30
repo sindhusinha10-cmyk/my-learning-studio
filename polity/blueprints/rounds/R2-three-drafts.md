@@ -56,7 +56,9 @@ Target, and it is a ceiling: **three figures per page, nine in all, and the ledg
 ## 6. Acceptance
 
 1. Three pages served, **18 stations** in all (6, 6 and 6, with `s24-4` unused), and the ids exactly as the blueprints name them.
-2. Every content sentence of the three drafts survives, shown by an old id to new id table and a word count per section, old against new.
+2. Every content sentence of the three drafts survives, shown by an old id to new id table and a word count per section, old against new. **A retired section is not a licence to drop its sentences:** where a section such as `examquiz` is retired, its sentences are placed in the stations they belong to, and chapter 25 has already set that precedent. **State the command beside every word count** (see `RULINGS-R2-01.md` section 2.1).
+2a. **Words per station between 350 and 700**, with the reason stated for any chapter above 700. The band was 200 to 380, which the served book itself misses: the median is **442** words per station across 30 pages at `2609ff2`. **Chapter 25 is at 698 and is to come down to about 550**, by moving facts into its plate under `PLATE-CONTEXT-STANDARD-01.md` and cutting prose that restates a table. Not by deleting a block.
+2b. **Every figure carries the five slots** of `PLATE-CONTEXT-STANDARD-01.md`: what it was, who is named, what it produced, the number, and why it matters here.
 3. The three station map warnings are visible on the page, quoted in the report.
 4. Each page is indexed in `read.html` and opens from the contents rail.
 5. Checkers: `check_units.py` exit 0 or every remaining problem on a live line; `check_numbering.py` exit 0 with the blueprint rule.
