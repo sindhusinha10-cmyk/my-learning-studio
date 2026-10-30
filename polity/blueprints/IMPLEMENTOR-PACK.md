@@ -4,7 +4,7 @@
 **Planner branch `arena/edcf8c4f-mp`. Implementor baseline `arena/fee670f7-mp` at `53d576e`. Auditor 2 `arena/861081c9-mp` at `e544e65`.**
 **Take the planner commit from `git log -1 -- polity/blueprints/IMPLEMENTOR-PACK.md` rather than from this line**, because a hash written inside a file is stale the moment the file changes, which has already happened once here.
 
-**How to use this file.** Section 1 is the one screen a chat prompt carries. Sections 2 to 10 are one round each, and each says the same seven things: **the files to change, the stations, the figures and SVG, the images, the research it needs, the acceptance, and the report.** Section 11 is the standing rules that no round repeats. Section 12 is the address list, so nothing has to be guessed. **Section 13 is Auditor 2's sixteen decisions, each mapped to the round that carries it**, so no implementor has to read a second packet to know what was accepted.
+**How to use this file.** Section 1 is the one screen a chat prompt carries. Sections 2 to 10 are one round each, and each says the same seven things: **the files to change, the stations, the figures and SVG, the images, the research it needs, the acceptance, and the report.** Section 11 is the standing rules that no round repeats. Section 12 is the address list, so nothing has to be guessed. **Section 13 is Auditor 2's sixteen decisions, each mapped to the round that carries it**, so no implementor has to read a second packet to know what was accepted. **Sections 14, 15 and 16 are the three rounds added by the omnibus audit: R11 the shelf deep read, R9 current affairs, R10 cross links.**
 
 **One rule about the whole pack.** If a chat message and this file disagree, **this file wins**. If this file and a ruling disagree, **the ruling wins and this file is corrected in the same commit**.
 
@@ -67,10 +67,15 @@ Measured by the planner at implementor `53d576e` on a clean archive.
 | **R2** | chapters 24, 25, 26 converted and served | **done** |
 | **R3** | **the instruments and the truth gates** | **OPEN, this round** |
 | R4 | the handwritten facsimile proof, one page | next |
-| R5 | chapter 28's method half, `29a-0` to `29a-3` | after R4 |
+| **R11** | **the shelf deep read: OCR, the coverage map, the four disagreements** | after R4, research only |
+| **R9** | **current affairs 2020 to press: the register and the dated paragraph** | after R11 |
+| R5 | chapter 28's method half, `29a-0` to `29a-3` | after R9 |
 | R6 | chapter 28's banks and 12 facsimile models | after R5 |
 | R7 | chapter 27, the prelims bank, nine stations | after R6 |
-| R8 | backfill, plates, scenes, and the image deletion | after R7 |
+| **R10** | **cross links: three to five per chapter, with a reason sentence** | after R7 and R9 |
+| R8 | backfill, plates, scenes, the 71 rewrites, and the image deletion | last |
+
+**Why R9 and R10 sit before R8:** R8 rewrites plates. A plate rewritten before a link block or a dated paragraph lands must be rewritten twice, and R8's report would then be false.
 
 ---
 
@@ -293,3 +298,57 @@ Measured by the planner at implementor `53d576e` on a clean archive.
 2. **A `State case` station is 250 to 500 words and every content chapter has one.**
 3. **A figure is identified by station plus slug, never by its ordinal in the ledger.**
 4. **No image file is deleted before the plate that absorbed its fact proves the fact is on the plate.**
+
+---
+
+## 14. R11: the shelf deep read, and the coverage map
+
+**Full order: `polity/blueprints/R9-R11-WORK-ORDER.md`, part R11. Research only. It may not edit a chapter.**
+**Why it is not optional: `polity/audit/GAP-ANALYSIS-03-OMNIBUS.md` found that only a shelf measurement exists and no map of what the volumes contain.**
+
+| What | Detail |
+|---|---|
+| **The two .docx** | `Polity Notes.docx` and `Polity short Notes.docx` were never opened, 3,763 words. **Give both a shelf row.** |
+| **The count** | the shelf says **forty six files**; the disk has **40 PDFs in 7 duplicate groups, 30 unique, and 2 .docx**. **Correct the row and close the arithmetic.** |
+| **The OCR** | **859 pages in three volumes, unread:** Basu 248 pages, Basu 513 pages, Vision Governance 2021 98 pages. Output to `polity/research/sources/ocr/`. **The two handwritten volumes are excluded with a reason.** |
+| **The OCR test** | ten proper nouns on one random page, and **more than three wrong makes the corpus unusable**. The citation stays **the printed page, never the OCR string**. |
+| **The map** | `polity/research/COVERAGE-MAP-01.md`: a 28 row chapter table, a 30 row volume table capped at five missing facts each, and **a missing list that names the station where each fact is owed**. |
+| **The four disagreements** | Basu against Laxmikanth on amending a fundamental right; J.N. Pandey against S.G. Subramanian on one case; the earlier Laxmikanth against the 8th edition on page transfer; the Constitution against a finder on one proviso. **Two citations each, landing on a named station.** |
+
+**Acceptance:** the arithmetic closes, the OCR exists or is deferred with a reason, the missing list is closed or carries a named round, and the four disagreements are printed.
+
+---
+
+## 15. R9: current affairs, 2020 to press
+
+**Full order: `R9-R11-WORK-ORDER.md`, part R9.**
+**Measured today: 627 year mentions, and 20 of 47 checked events absent, 16 of them owed. 2021 has 21 mentions against 2026's 129.**
+
+| What | Detail |
+|---|---|
+| **The register** | `polity/research/CA-REGISTER-01.md`, nine fields, and **a row without "why it changes the reading" is not a row** |
+| **The floor** | **every display chapter carries three dated events from 2020 or later, one of them 2024 or later; the book carries forty** |
+| **The paragraph** | one per content station: **date, what happened, which article or bench, how it changes the reading, the 1950 link.** Sixty words normal, **120 the cap** |
+| **The sixteen owed** | data protection 2023, SC sub classification 2024, Assam delimitation 2023, UAPA and PMLA 2024 to 2025, SIR 2025 to 2026, same sex judgment 2023, One Nation One Election and the Kovind report, the 106th Amendment, Viksit Bharat, AI and deepfake regulation, Covid orders 2020 to 2021, Ladli Behna, Ken Betwa, the 18th Lok Sabha, Bihar 2025, CBI consent, Places of Worship. **Sources opened, or `to verify` with the date** |
+| **The eight thin pages** | `02`, `03a`, `06`, `07`, `10`, `20`, `23`, `26`. **`20` and `26` first** |
+| **The gate** | new `tools/check_dated.py`: an owed station without a dated event, an event without a row, a printed row without its string, a paragraph over 120 words, a date past press, a row without a source |
+| **May not** | create a current affairs chapter; print a judgment from a newspaper summary; exceed 120 words; use the paragraph to smuggle back prose that R8 is cutting |
+
+**Acceptance:** the gate is green and the register prints **rows by year, by chapter, by status**, with the thin years named and answered.
+
+---
+
+## 16. R10: cross links
+
+**Full order: `R9-R11-WORK-ORDER.md`, part R10.**
+**Measured today: 0 of 32 pages carry a cross reference block; GS tags 1 hit; geography 0; economy 2 pages; ethics 7.**
+
+| What | Detail |
+|---|---|
+| **The block** | `What this chapter connects to`, after the last content station, before the question material |
+| **A link is four things** | the target **chapter plus station**, the **subject tag** from `GS-I history`, `GS-I geography`, `GS-II polity`, `GS-III economy`, `GS-III environment`, `GS-IV ethics`, a **reason sentence of 25 to 40 words**, and **one way or both** |
+| **The floor** | **three to five links per chapter; at least one out of GS-II; one to the State case; and every content chapter links to display 27 and display 28** |
+| **The gate** | new `tools/check_links.py`: count, a target that does not exist, a missing or unknown tag, a reason under 25 or over 40 words, a self link, a chapter with no GS-II link |
+| **May not** | restate the other chapter (**two sentences is the ceiling**); link to a station R9 moved without moving the link in the same commit |
+
+**Acceptance:** green on all 30 content chapters, and the report prints the link matrix and the three most linked pairs.

@@ -123,3 +123,14 @@ They carry the research the station map gives them (part-19, 105 blocks, split 3
 | The station word band is **350 to 700**, the book's own median being **445** on a heading-exclusive count | `RULINGS-R2-01.md` section 2.4 | chapters measured against a band the served book itself never met |
 
 **A round that finds one of these inconvenient reports it in line 7 and carries on.** It does not decide the opposite in a commit, because a decision changed inside a round is invisible to every later round.
+
+## Rounds added by the omnibus audit, 31 October 2026
+
+| Round | Question it answers | File |
+|---|---|---|
+| **R11** | are the books actually read, and mapped? | `polity/blueprints/R9-R11-WORK-ORDER.md` |
+| **R9** | is the current affairs there to press? | the same file |
+| **R10** | is every chapter joined to the subject it belongs to? | the same file |
+
+**The order is R3, R4, R11, R9, R5, R6, R7, R10, R8, and R8 is last because it deletes the images.**
+**The evidence base is `polity/audit/GAP-ANALYSIS-03-OMNIBUS.md`: 0 of 32 pages carry a cross reference block, 20 of 47 checked current affairs events are absent, 859 pages of three volumes have never been OCR'd, and two .docx volumes were never opened.**

@@ -95,4 +95,5 @@ A prompt that carries one of these would make a builder rebuild an error the boo
 | the book has `15 figures` | **391 on the served tree** | `PROMPT-15`, `PROMPT-16` |
 
 **Two of those are in files I wrote for the implementor today**, and the reason is that they quote the wrong string as the thing to grep for. **A string quoted in order to be searched for is not an instruction to use it.** That distinction is why this index exists.
-
+| `polity/audit/GAP-ANALYSIS-03-OMNIBUS.md` | 2026-10-31 | the six dimension audit: chapters, books, OCR, current affairs, cross links, State case, with the ruling that the shelf is covered by a coverage map and never by transcription |
+| `polity/blueprints/R9-R11-WORK-ORDER.md` | 2026-10-31 | three rounds with commands and acceptance: the shelf deep read and coverage map, current affairs from 2020 with a gate, and three to five cross links per chapter with a gate |
