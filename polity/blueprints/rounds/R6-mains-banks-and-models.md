@@ -34,7 +34,7 @@ Everything settled in R4, plus: the spine's year, service, paper and marks; the 
 
 ### 2.3 The MPPSC half
 
-Devanagari in the same facsimile, in a Devanagari-capable handwriting face or the declared stack. **Test the face on Devanagari before committing**: a Latin-only handwriting font will fall back to a system serif mid-page and the page will look broken. If no Devanagari handwriting face can be licensed, **the MPPSC models use the declared stack and the report says so**, and the page carries a line explaining that the face varies by device.
+Devanagari in the same facsimile. **The face is settled and it covers Devanagari**: Kalam Regular, 94 of the 128 U+0900 to U+097F codepoints, including every letter, matra, anusvara, visarga, nukta, virama, danda, double danda, OM and all ten digits, plus U+20B9. `polity/research/FONT-DECISION-01.md` section 2 lists the 34 absent codepoints so no page meets one. **The fallback clause therefore does not fire**, and the report says so. **Still test it**: print one Hindi model page and read every conjunct, because a font that has a matra is not a font that shapes it correctly.
 
 ## 3. Research needed
 
@@ -60,4 +60,4 @@ Devanagari in the same facsimile, in a Devanagari-capable handwriting face or th
 
 ## 7. Report
 
-The eight lines, plus: models built and their marks, the word total of each against its band, the diagram count per model, the Devanagari decision, and the R-36 status.
+The eight lines, plus: models built and their marks, the word total of each against its band, the diagram count per model, the Devanagari coverage read off the page and not off this file, and the R-36 status.

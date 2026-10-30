@@ -100,3 +100,14 @@ They carry the research the station map gives them (part-19, 105 blocks, split 3
 5. The report's line 7 gains a fourth item: **the pin, and whether the local blueprints still match the pinned commit**.
 
 **Why not a 28-row TSV of display numbers?** Because it is a second source of truth for the same fact, and the first drift would be invisible. The blueprints already state the display number and the file name together; the copy carries that pair intact.
+
+## 9. Decisions the planner has already taken, so the rounds do not re-open them
+
+| Decision | Where it is written | What it removes from your round |
+|---|---|---|
+| The blueprints are copied to your branch, pinned at `6abada8`, and are **read only** | this file, section 8 | the "missing directory" skip, and any argument about which blueprint is current |
+| The handwriting face is **Kalam Regular 2.001, OFL 1.1**, self hosted, two script subsets, 131,656 bytes | `polity/research/FONT-DECISION-01.md` | R4's question 1, and R6's Devanagari fallback clause |
+| A face URL carries a `{{A}}` token because the CSS is inlined at two depths | same file, section 5 | the silent fallback that looks correct and is not |
+| Figures are counted on the **built** tree only | this file, section 2, rule 1 | the `src` token count, which is not a figure count |
+
+**A round that finds one of these inconvenient reports it in line 7 and carries on.** It does not decide the opposite in a commit, because a decision changed inside a round is invisible to every later round.
