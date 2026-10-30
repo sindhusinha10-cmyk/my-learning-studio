@@ -1,0 +1,256 @@
+# Implementor pack: every round, in full, in one place
+
+**Planner, 30 October 2026. This is the file a chat prompt points at.**
+**Planner branch `arena/edcf8c4f-mp` at commit `bff087e`. Implementor baseline `arena/fee670f7-mp` at `53d576e`. Auditor 2 `arena/861081c9-mp` at `e544e65`.**
+
+**How to use this file.** Section 1 is the one screen a chat prompt carries. Sections 2 to 10 are one round each, and each says the same seven things: **the files to change, the stations, the figures and SVG, the images, the research it needs, the acceptance, and the report.** Section 11 is the standing rules that no round repeats. Section 12 is the address list, so nothing has to be guessed.
+
+**One rule about the whole pack.** If a chat message and this file disagree, **this file wins**. If this file and a ruling disagree, **the ruling wins and this file is corrected in the same commit**.
+
+---
+
+## 1. The one screen
+
+```
+READ THIS FILE FIRST, THEN YOUR ROUND:
+  polity/blueprints/IMPLEMENTOR-PACK.md        (this file)
+
+  repo    sindhusinha10-cmyk/mp
+  planner branch  arena/edcf8c4f-mp   commit bff087e
+  your branch     arena/fee670f7-mp   baseline 53d576e
+  auditor branch  arena/861081c9-mp   commit e544e65
+
+READ THE PLANNER BRANCH, NEVER MERGE IT:
+  git fetch origin arena/edcf8c4f-mp
+  git show bff087e:polity/blueprints/IMPLEMENTOR-PACK.md
+
+YOUR ROUND IS R3. Its numbered items are in
+  polity/blueprints/R3-WORK-ORDER.md
+and this file's section 5 summarises them.
+
+ORDER OF WORK: one round, one commit, one report.
+Do not start the next round in the same commit.
+```
+
+---
+
+## 2. What the book is, in numbers, so no round starts blind
+
+Measured by the planner at implementor `53d576e` on a clean archive.
+
+| | |
+|---|---:|
+| Served pages | **32** |
+| Display chapters built | **26 of 28** |
+| Missing display chapters | **27 the prelims bank, 28 the mains lab** |
+| Stations | **387** |
+| Station words, median | **445** |
+| Largest station | **7,366**, `p3-s6`, display 1.19 |
+| Figures on built pages | **392** |
+| Figures below 11 rendered px at 980 | **71** |
+| Scene images on served pages | **7** |
+| Image files on disk | **76** |
+| Allowance ledger lines, cap | **93, may only shrink** |
+| Facts marked `to verify` | **105** |
+| Keyed preliminary items | **6** |
+| Distinct abbreviations, expanded | **120, of which 12** |
+| Interactive elements | **0** |
+
+---
+
+## 3. The rounds, and which one is open
+
+| Round | What it is | State |
+|---|---|---|
+| **R1** | numbering: 20 pages to display 1 to 23, no hole | **done** |
+| **R2** | chapters 24, 25, 26 converted and served | **done** |
+| **R3** | **the instruments and the truth gates** | **OPEN, this round** |
+| R4 | the handwritten facsimile proof, one page | next |
+| R5 | chapter 28's method half, `29a-0` to `29a-3` | after R4 |
+| R6 | chapter 28's banks and 12 facsimile models | after R5 |
+| R7 | chapter 27, the prelims bank, nine stations | after R6 |
+| R8 | backfill, plates, scenes, and the image deletion | after R7 |
+
+---
+
+## 4. The five documents that decide the writing
+
+**No round may set a rule of its own where one of these already rules.** Each is in `polity/blueprints/` unless stated.
+
+| Document | What it decides | The line to remember |
+|---|---|---|
+| **`SELF-CONTAINMENT-STANDARD-01.md`** | the reader never leaves the page | every fact on a plate is also readable as text, inside the same figure |
+| **`PLATE-CONTEXT-STANDARD-01.md`** | what a plate carries | a plate may not carry fewer facts than the table it replaced |
+| **`INTERACTIVE-SVG-SPEC-01.md`** | scenes and interaction | the static plate is the artefact, the panel repeats it |
+| **`FONT-DECISION-01.md`** (in `polity/research/`) | the handwriting face | Kalam 2.001, OFL 1.1, `{{A}}` prefix per build |
+| **`BLUEPRINT-CH27-28-TAIL.md`** | chapters 27 and 28 | display 27 lives in `28a` to `28e` files, display 28 in `29a` to `29e` |
+
+---
+
+## 5. R3, the open round
+
+**Full item list: `polity/blueprints/R3-WORK-ORDER.md`. Ten items. This is the summary, and the file governs.**
+
+| Item | What | Files | Acceptance |
+|---|---|---|---|
+| **0.1 to 0.4** | the four standing gates reported | `tools/check_plates.py`, `check_units.py`, `check_chapter.py`, `check_keys.py` | each exit code read from the process, not from a pipe; the 14 plate promises resolved one of three ways and recorded; only the "no base within a sentence" unit rows fixed; `check_chapter` wired as a printed table; `check_keys` reported as **0 keyed answers checked** |
+| **3.1** | the elite document rows | `tools/build_book.py` line **131**, `tools/build_polity.py` line **152**, `tools/chapter_data_c.py` line **197**, `tools/make_prompts.py` line **54** | display **28 is the Mains Lab**, the elite document is display **03**; and `check_numbering.py` gains **a `planned` row may not hold a display number another chapter owns** |
+| **3.2** | the two remaining markers | `polity/book/src/01a-trading-company.html` line 275 `<!--PLATE:Plassey-->`, `01b-company-rule.html` line 14 `<!--PLATE:Buxar 1764-->` | each expanded to a `FIG:` or a `SCENE:`, or deleted with a reason; **no allowance line added, cap 93** |
+| **4.1** | the render gate | `tools/check_render.py`, new | computed floor, `font size x 980 / viewBox width`, fails under **11.00**, prints page, slug, label, size. **The 71 rewrites do not happen this round** |
+| **4.2** | printed figure numbers | `tools/check_render.py` or beside it, plus `01c` | fails on a hole, a duplicate or an unnumbered figure; **the 14 holes on 01c closed**: 79, 87 to 98, 105 |
+| **5** | the ledger to slugs | `tools/figure_allow.tsv`, `tools/figures_all.py` | keys become `(page, figure slug, problem)`, **93 lines before and after**, row diff in the report |
+| **6** | the annotation gate | `tools/check_annot.py`, new, proven on the prototype | six fields a pin, unique ids, key covers all, source or `to verify`, floor `11 x canvas / 980`, no script in the SVG, **and a run with every script stripped still carrying every label and key row** |
+| **7** | plate context strict | `tools/check_plate_context.py` | `--strict` for **new plates only**; the 226 undeclared stay counted, not failing |
+| **8** | the status file | `tools/book_status.py`, new, writing `polity/audit/GENERATED-STATUS-01.md` | per chapter: pages, stations, words, median, figures, below floor, plates declared, scene tokens, `to verify`, and **the commit measured** |
+| **9** | self containment | `tools/check_selfcontained.py`, new | every abbreviation expanded at first use, no bare reference as a whole sentence, every SVG figure with a caption of 15 words and a text key, cross references restated. **Starting number 120 used, 12 expanded** |
+| **10** | the image ledger gate | new gate beside `check_markers.py` | every file in `polity/assets/img` has a status row; every `<img src>` and `SCENE:` id resolves **from that page's own directory** |
+
+**R3 does not do:** any new plate or allowance line, any annotation of a served scene, any chapter edit beyond the two markers, chapter 01's surgery, chapters 27 and 28, and any rewrite of the 71 figures below the floor. **The checker lands this round; the rewrites are R8.**
+
+**The 57 images, settled:** rows change to `retired, deletion scheduled: end of R8`, the 10 held become `held: R8, <station>`, a count reconciliation is filed, and **no file moves**. Deletion is one commit at the end of R8 behind three gates (`RULINGS-R3-03.md`).
+
+---
+
+## 6. R4, the facsimile proof
+
+**Instruction: `polity/blueprints/rounds/R4-facsimile.md`. One page, not a chapter.**
+
+| What | Detail |
+|---|---|
+| **File** | `polity/work/exam/facsimile-proof.html`, **not in the served book** |
+| **Content** | a real question from chapter 01's served mains stations, answered at its own word budget **from facts the page already carries** |
+| **Page numbers** | cream `#fbf8f1`, rules every **26 px** at 1 px `#d9e2ea`, margin at **64 px** `#e0a0a0`, handwriting **16 to 19 px** on **26 px** leading, ink `#1c2b4a` |
+| **Font** | **Kalam 2.001**, `polity/assets/fonts/`, `{{A}}` prefix, `tools/check_fonts.py` green |
+| **Diagram** | one, drawn in the body **where the argument turns**, wobbly, labels in the face |
+| **Figure count** | **a model page's diagram is not a figure** for the ledger, and the report says how many it carries |
+| **Images** | **none.** A printed scene may not sit inside a handwritten page |
+| **Five questions to answer** | which face and licence and size; does it survive 360 px; is it selectable text; does the diagram sit at the turn; do the seven marks read in under a minute |
+| **Research** | none for the template |
+| **Report** | the five answers, the byte cost, the render at 1200, 768, 360, and the seven marks with a numbered overlay or side panel |
+
+---
+
+## 7. R5, chapter 28's method half
+
+**Instruction: `polity/blueprints/rounds/R5-mains-method.md`. Four stations in one page, `29a-mains-method.html`, display 28.**
+
+| Station | Carrier | What it carries |
+|---|---|---|
+| `29a-0` | matrix | the directive words for both services, each with what it demands |
+| `29a-1` | flow, one decision | opening kinds, body machines, conclusion kinds, one worked example each; the errors station migrates here |
+| `29a-2` | matrix | marks to words to minutes, **the parts of every skeleton summing visibly to the total** |
+| `29a-3` | tiles | the seven marks, in order, each pointing to where it sits on a model page |
+
+**Migration, not deletion:** old ids `question` and `decode` to `29a-0`; `architecture`, `page` and `mistakes` to `29a-1`; `short` and `bold` to `29a-2`. **The report carries the old to new table and a word count per station.**
+**Figures:** two, both figkit layouts inside `figures_all.py`. **Allowance: two lines out, zero in.**
+**Images:** none.
+**Research:** **R-37**, the marks to words table for both services. Until it lands, `29a-2` prints the book's own bands (10 marks 200 words, 15 marks 250, one diagram) and marks the notification line `to verify` with the date. **Do not print an MPPSC pattern from memory.**
+**Also:** `polity/04-mains-answer.html` becomes a redirect stub in the house style, and `read.html` gains the page only after it builds.
+
+---
+
+## 8. R6, chapter 28's banks and models
+
+**Instruction: `polity/blueprints/rounds/R6-mains-banks-and-models.md` and `BLUEPRINT-CH27-28-TAIL.md` Part B.**
+
+| File | Station | Carries |
+|---|---|---|
+| `29b-mains-upsc-bank.html` | `29b-0` | every UPSC GS-II polity question, by cluster, verbatim, with year, paper, marks, a demand decode and a skeleton with part word counts |
+| `29c-mains-models.html` | `29c-0` | the facsimile models |
+| | `29c-1` | one model full size, teaching how to read it |
+| `29d-mains-mppsc.html` | `29d-0` | the State's questions on the same grid, Hindi models for at least half the priority set |
+| `29e-mains-ledger.html` | `29e-0` | what repeats, counted, and the 90 day protocol |
+
+**How many models.** **12 now**, each on a question the book itself poses, and **every spine carries "practice question, not a previous year question"**. **50 to 70 only after R-36 lands.** Twelve, not fifty, because a labelled invented question is the one unrecoverable failure.
+**Figures:** every facsimile page carries its own hand drawn diagram in the body. **The two stations' plates are three at most, allowance zero in.**
+**Images:** none inside a facsimile.
+**Research:** **R-36** both banks; **R-37** the budgets.
+**Hindi:** Kalam covers Devanagari, **94 of 128 codepoints**; the fallback clause does not fire; **still print one Hindi page and read every conjunct.**
+
+---
+
+## 9. R7, chapter 27 the prelims bank
+
+**Instruction: `polity/blueprints/rounds/R7-prelims-bank.md` and `BLUEPRINT-CH27-28-TAIL.md` Part A.**
+
+**Five files, display 27:** `28a-prelims-how-and-method`, `28b-prelims-upsc`, `28c-prelims-mppsc`, `28d-prelims-mocks`, `28e-prelims-ledger`. **Nine stations:** `28a-0`, `28a-1`, `28b-0`, `28b-1`, `28c-0`, `28c-1`, `28d-0`, `28e-0`, `28e-1`.
+
+| Station | Buildable today |
+|---|---|
+| `28a-0` how to use the bank | yes |
+| `28a-1` method, elimination, negative marking, time | yes |
+| `28b-1` how a solution is written, the four lines | yes |
+| `28e-0` the ledger | yes |
+| `28e-1` disputed keys, including the one known wrong key | yes |
+| `28b-0`, `28c-0`, `28c-1`, `28d-0` | **only with items that carry year, paper, number, four options and an opened key** |
+
+**The stock, and it is the number the chapter must print:** 189 MPPSC questions over 30 years, 183 with a compiled key, 6 with none, **0 with four options printed, 1 known wrong key**. **Buildable item cards today: zero.** The chapter is built to say so.
+**Standing default until the publisher says otherwise:** UPSC 2016 to 2025, MPPSC 2018 to 2025, other commissions only where four options and an official key are opened.
+**Figures:** three, `flow` for the decision at an unknown question, `matrix` for 30 years shaded by whether the options are known, `tiles` for the four line solution. **Allowance zero in.**
+**Images:** none.
+**Research:** **R-34** UPSC papers, **R-35** MPPSC and other commissions.
+
+---
+
+## 10. R8, backfill, plates, scenes, and the deletion
+
+**Instruction: `polity/blueprints/rounds/R8-backfill.md`, with `IMPROVEMENT-ANALYSIS-01.md` as the page list.**
+
+**The order inside the round:**
+
+1. **The pattern backfill**, one drill and one skeleton per content station, **ceiling two items and 120 words**. Chapter 01 last.
+2. **The seven flags**, per page, from `IMPROVEMENT-ANALYSIS-01.md` section 2, which names the first fix for every page. **Cheapest win: `10-amendment-basic-structure`, 2,831 words, 11 stations, no pattern.**
+3. **The names into plates**, per `PLATE-CONTEXT-STANDARD-01.md`, cheapest first, **the twelve organisations page is the worked example**.
+4. **The scenes**, per `INTERACTIVE-SVG-SPEC-01.md`, **seven served, then the held ones**, six to eight pins, `PINS` in `figures_all.py`, both outputs from one table.
+5. **The 71 figures below the floor**, in the order 11 (13), 23 (13), 10 (9), 7 (17), 22 (6), rest.
+6. **Chapter 01's surgery** (`WB-D03`): split inside the three files, **renumber ids in document order**, `p3-s6` first, legacy anchors retired, **and the picture register carried**.
+7. **The deletion commit**, last, behind three gates.
+
+**Not in R8:** anything from R4, R5, R6 or R7, and any new allowance line.
+
+---
+
+## 11. The standing rules no round repeats
+
+**These bind in every round and every report, and a violation fails the round whatever else it does.**
+
+1. **Zero em dashes and zero en dashes**, checked bytewise on every file written.
+2. **No fact without an opened source, and `to verify` with the date is a pass**, not a failure. **Nothing enters a page from a caption.**
+3. **The allowance ledger, 93 lines, may only shrink.** A round that adds a line fails.
+4. **Eleven rendered px at a 980 display** is the floor, computed and never eyeballed.
+5. **A plate may not carry fewer facts than the table it replaced**, and every plate's facts are also readable as text inside the same figure.
+6. **Every abbreviation expanded at first use, every person introduced before acting, every place placed, every term glossed in brackets.**
+7. **A station is its `h2` element's id and nothing else.** Chapter 01's headings are `p1-s*`, `p2-s*`, `p3-s*`, and `s1-*` are legacy anchors inside 36 of them.
+8. **A station above 650 words splits before it takes another fact**, and the report says what was removed to fit.
+9. **Every number in a report carries the command that produced it**, and **an exit code comes from the process, never from a pipe**.
+10. **One round, one commit, one report.** Never two rounds in one commit.
+11. **No third party coaching or YouTube attribution, no Wikipedia as a source.**
+12. **Question paper material goes last.** Chapters 27 and 28 are the tail.
+13. **Mains answers look handwritten with handmade diagrams, and the text stays text.**
+14. **Every chapter carries the State's own case**, named and dated.
+15. **The implementor may not write its own research blocks.** Proposals only, `STATUS: proposed`.
+
+---
+
+## 12. The address list
+
+**Every path below is on the planner branch at `bff087e` unless it says otherwise.**
+
+| What | Path |
+|---|---|
+| this file | `polity/blueprints/IMPLEMENTOR-PACK.md` |
+| the round index, the six rules and the eight line report | `polity/blueprints/rounds/00-INDEX.md` |
+| R3 in full, ten items | `polity/blueprints/R3-WORK-ORDER.md` |
+| R1 to R8, one file each | `polity/blueprints/rounds/R1-numbering.md` to `R8-backfill.md` |
+| the five writing standards | `SELF-CONTAINMENT-STANDARD-01.md`, `PLATE-CONTEXT-STANDARD-01.md`, `INTERACTIVE-SVG-SPEC-01.md`, `FONT-DECISION-01.md`, `BLUEPRINT-CH27-28-TAIL.md` |
+| the whole book gaps, measured | `polity/audit/GAP-ANALYSIS-02-FULL.md` |
+| every page's score and first fix | `polity/blueprints/IMPROVEMENT-ANALYSIS-01.md` |
+| the rulings, newest first | `RULINGS-R3-03.md`, `RULINGS-R3-02.md`, `RULINGS-R3-01.md`, `RULINGS-R2-01.md`, `RULINGS-CH02-PLATE1-01.md` |
+| chapter 02's ruling set, for the plate programme | `RULINGS-CH02-PLATE1-01.md` |
+| Auditor 2's packet and my review | `polity/audit/WHOLE-BOOK-BLUEPRINT-01/` and `polity/blueprints/REVIEW-WHOLE-BOOK-BLUEPRINT-01.md` |
+| the prompts index | `polity/blueprints/PROMPTS.md` |
+| the chapter blueprints, 28 files, **read only** | `polity/blueprints/chapters/`, pinned at `6abada8` |
+| the working prototype for scenes | `polity/audit/prototypes/build_scene_annot.py` and `scene-nandakumar.html` |
+| the worked plate with context | `polity/audit/prototypes/build_page_lag2.py` and `page-lag-2.svg` |
+| on **your** branch: the images ledger | `polity/audit/REPORT-IMAGES-01.md` |
+| on **your** branch: your own R3 reports | `polity/audit/REPORT-R3-01.md` to `REPORT-R3-04.md` |
