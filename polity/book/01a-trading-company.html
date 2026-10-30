@@ -74,6 +74,25 @@ figcaption b{color:var(--ink);font-weight:600}
 figcaption .fignum{display:block;font-size:.66rem;letter-spacing:.16em;
   text-transform:uppercase;color:var(--mute);margin-bottom:.2rem}
 figcaption .what{display:block;margin-top:.35rem;color:var(--mute);font-size:.96em}
+/* a scene plate: the picture, its numbered pins, and the three facts under it */
+figure.fig.sceneplate .plate-img{position:relative;line-height:0}
+figure.fig.sceneplate img{width:100%;height:auto;display:block;border-radius:3px;
+  border:1px solid var(--rule)}
+figure.fig.sceneplate .pin{position:absolute;transform:translate(-50%,-50%);
+  width:1.6rem;height:1.6rem;border-radius:50%;background:var(--paper);
+  border:1px solid var(--ink);color:var(--ink);text-align:center;
+  font-family:var(--sans);font-size:.66rem;line-height:1.5rem;font-weight:600}
+figure.fig.sceneplate .kind{display:block;margin-top:.3rem;color:var(--mute);
+  font-size:.92em}
+figure.fig.sceneplate .pinlegend{font-family:var(--sans);font-size:.74rem;
+  color:var(--soft);margin:.45rem 0 0;padding-left:1.2rem}
+figure.fig.sceneplate .factstrip{display:grid;grid-template-columns:repeat(3,1fr);
+  gap:.6rem;margin-top:.75rem}
+figure.fig.sceneplate .factstrip .fc{font-family:var(--sans);font-size:.74rem;
+  line-height:1.45;color:var(--soft);border-top:2px solid var(--rule);padding-top:.4rem}
+figure.fig.sceneplate .factstrip .fh{display:block;font-size:.6rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--mute)}
+figure.fig.sceneplate .factstrip p{margin:.15rem 0 0}
 
 /* ---------- boxes ---------- */
 .box{font-family:var(--sans);font-size:.87rem;line-height:1.55;margin:1.9rem 0;
@@ -914,7 +933,7 @@ This single fact explains almost the whole of 1773: <b>an authority which cannot
 </div>
 </div>
 
-<!--PLATE:Plassey-->
+<figure class="fig sceneplate"><div class="plate-img"><img src="../assets/img/01-s01-plassey.webp" width="1400" height="781" loading="lazy" alt="Company sepoys advancing behind an earthwork at Plassey, Mughal cavalry in the middle distance, smoke and a low sky"><span class="pin" style="left:30%;top:66%">1</span><span class="pin" style="left:61%;top:50%">2</span><span class="pin" style="left:80%;top:51%">3</span></div><figcaption><span class="fignum">Fig 17</span><b>Plassey, 23 June 1757: a battle won before it was fought, because the commander of the opposing army had already changed sides</b><span class="kind">Reconstruction: an illustration, not a photograph; details indicative.</span><ol class="pinlegend"><li>Company sepoys · behind the earthwork</li><li>Robert Clive · commanding</li><li>Mughal cavalry · the army of Siraj ud Daula</li></ol></figcaption><div class="factstrip"><div class="fc"><span class="fh">What happened</span><p>On 23 June 1757 the Company beat Siraj ud Daula at Plassey.</p></div><div class="fc"><span class="fh">Why it happened</span><p>The battle was won in the nawab’s own court, where a conspiracy had been made before it was fought.</p></div><div class="fc"><span class="fh">What followed</span><p>The Company installed Mir Jafar, and still had no legal right to the revenue of Bengal until the diwani of 1765.</p></div></div></figure>
 </div></div></div>
 <nav class="booknav"><a href="index.html">Contents</a><span class="sep">·</span><a href="01b-company-rule.html">Ch. 1.2 →</a></nav>
 </body>

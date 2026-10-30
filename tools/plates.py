@@ -35,14 +35,14 @@ PLATES = {
         'distance, smoke and a low sky',
         'Plassey, 23 June 1757: a battle won before it was fought, because the commander of the '
         'opposing army had already changed sides',
-        [(30, 66, 'Company sepoys · two battalions of the Madras and Bombay line, behind the '
-                  'earthwork'),
-         (61, 50, 'Robert Clive · Colonel, East India Company, commanding'),
-         (80, 51, 'Mughal cavalry · the army of Siraj ud Daula, much of it standing off')],
-        ('Clive’s 3,000 men met a force of about 50,000 and won in a few hours.',
-         'Mir Jafar, the Nawab’s commander, had agreed not to fight; the battle ratified a '
-         'bargain rather than deciding a contest.',
-         'The Company became the revenue power of Bengal, and the diwani followed in 1765.')),
+        [(30, 66, 'Company sepoys · behind the earthwork'),
+         (61, 50, 'Robert Clive · commanding'),
+         (80, 51, 'Mughal cavalry · the army of Siraj ud Daula')],
+        ('On 23 June 1757 the Company beat Siraj ud Daula at Plassey.',
+         'The battle was won in the nawab’s own court, where a conspiracy had been made '
+         'before it was fought.',
+         'The Company installed Mir Jafar, and still had no legal right to the revenue of '
+         'Bengal until the diwani of 1765.')),
     'Commons 1772': (
         '01-s02-commons-1772.webp',
         'The House of Commons in committee in 1772, members in Georgian dress around a table of '
@@ -61,13 +61,13 @@ PLATES = {
         'elephant with a howdah in the distance',
         'Buxar, 22 October 1764: the battle that made the Company the power in the north, and the '
         'diwani of Bengal a year later',
-        [(22, 62, 'Company infantry · the Bengal brigade, in line behind the earthwork'),
-         (40, 58, 'Artillery · six field guns, the advantage the Company never lost'),
+        [(22, 62, 'Company infantry · in line behind the earthwork'),
+         (40, 58, 'Artillery · a field gun behind the earthwork'),
          (68, 44, 'Mughal cavalry and the elephant · the army of Shuja ud Daula, Nawab of Awadh')],
         ('Major Hector Munro defeated the combined armies of Mir Qasim, Shuja ud Daula and the '
          'emperor Shah Alam II.',
          'The three allies wanted Bengal back; the Company wanted the revenue of Bengal legalised.',
-         'The treaty of Allahabad, 1765: the diwani to the Company, and the emperor a pensioner.')),
+         'The treaty of Allahabad, 1765: the diwani of Bengal, Bihar and Orissa to the Company.')),
     'Nandakumar 1775': (
         '01-s04-nandakumar-1775.webp',
         'A colonial courtroom in Calcutta: four judges on a raised bench, an Indian nobleman in the '

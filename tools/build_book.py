@@ -31,6 +31,7 @@ import reader          # noqa: E402
 import reader          # noqa: E402
 import figures_all     # noqa: E402
 import figcheck        # noqa: E402  (unchanged, reused for the SVG checks)
+import plates          # noqa: E402  (the scene plates of the pre-book surface)
 
 ROOT = os.path.join(HERE, '..', 'polity', 'book')
 SRC = os.path.join(ROOT, 'src')
@@ -222,6 +223,25 @@ figcaption b{color:var(--ink);font-weight:600}
 figcaption .fignum{display:block;font-size:.66rem;letter-spacing:.16em;
   text-transform:uppercase;color:var(--mute);margin-bottom:.2rem}
 figcaption .what{display:block;margin-top:.35rem;color:var(--mute);font-size:.96em}
+/* a scene plate: the picture, its numbered pins, and the three facts under it */
+figure.fig.sceneplate .plate-img{position:relative;line-height:0}
+figure.fig.sceneplate img{width:100%;height:auto;display:block;border-radius:3px;
+  border:1px solid var(--rule)}
+figure.fig.sceneplate .pin{position:absolute;transform:translate(-50%,-50%);
+  width:1.6rem;height:1.6rem;border-radius:50%;background:var(--paper);
+  border:1px solid var(--ink);color:var(--ink);text-align:center;
+  font-family:var(--sans);font-size:.66rem;line-height:1.5rem;font-weight:600}
+figure.fig.sceneplate .kind{display:block;margin-top:.3rem;color:var(--mute);
+  font-size:.92em}
+figure.fig.sceneplate .pinlegend{font-family:var(--sans);font-size:.74rem;
+  color:var(--soft);margin:.45rem 0 0;padding-left:1.2rem}
+figure.fig.sceneplate .factstrip{display:grid;grid-template-columns:repeat(3,1fr);
+  gap:.6rem;margin-top:.75rem}
+figure.fig.sceneplate .factstrip .fc{font-family:var(--sans);font-size:.74rem;
+  line-height:1.45;color:var(--soft);border-top:2px solid var(--rule);padding-top:.4rem}
+figure.fig.sceneplate .factstrip .fh{display:block;font-size:.6rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--mute)}
+figure.fig.sceneplate .factstrip p{margin:.15rem 0 0}
 
 /* ---------- boxes ---------- */
 .box{font-family:var(--sans);font-size:.87rem;line-height:1.55;margin:1.9rem 0;
@@ -258,20 +278,31 @@ def nav(prev=None, nxt=None):
 
 def resolve(body):
     """Fill the figure tokens. The book numbers drawings and pictures together,
-    on one sequence, because to a reader they are both figures."""
+    on one sequence, because to a reader they are both figures.
+
+    Three kinds since R3 item 4. PLATE was the kind this function did not know:
+    `tools/build_polity.py` expanded it on the pre-book surface and the book
+    copied the comment through, so eight pictures sat in the source and in no
+    page. The renderer is the same one the older surface uses, so a plate looks
+    in the book as it looks there: picture, pins, caption, three facts.
+    """
     figs = {'n': 0}
 
     def marker(m):
-        kind, name, flag = m.group(1), m.group(2), (m.group(3) or '')
+        kind, name, flag = m.group(1), m.group(2).strip(), (m.group(3) or '')
         if kind == 'SCENE' and not figures_all.scene_html(name, '', prefix='../assets/'):
             return ''
+        if kind == 'PLATE' and name not in plates.PLATES:
+            return f'<!-- missing plate {name} -->'
         figs['n'] += 1
         label = f'Fig {figs["n"]}'
         if kind == 'SCENE':
             return figures_all.scene_html(name, label, prefix='../assets/')
+        if kind == 'PLATE':
+            return plates.plate_html(name, label, prefix='../assets/')
         return figures_all.figure_html(name, label, bare=(flag == 'bare'))
 
-    return re.sub(r'<!--(FIG|SCENE):([\w-]+)(?:#([\w.]+))?-->', marker, body)
+    return re.sub(r'<!--(FIG|SCENE|PLATE):([\w][\w -]*?)(?:#([\w.]+))?-->', marker, body)
 
 
 def chapter_toc(body):
@@ -356,12 +387,14 @@ def render_all():
             continue
         slug = name[:-5]
         raw = open(os.path.join(SRC, name), encoding='utf-8').read()
-        if '<!--SCENE:' in raw or '<!--FIG:' in raw:
+        if '<!--SCENE:' in raw or '<!--FIG:' in raw or '<!--PLATE:' in raw:
             body = resolve(raw)
         else:
             body = raw
         if '<!-- missing figure' in body:
             problems.append(f'{slug}: missing figure token')
+        if '<!-- missing plate' in body:
+            problems.append(f'{slug}: missing plate token')
         body = inline_svg.inline_all(body)
         n = int(re.search(r'data-chapter="(\d+)"', body).group(1)) if re.search(
             r'data-chapter="(\d+)"', body) else 0
@@ -547,6 +580,21 @@ def build(check=False, do_stale=False):
         except ImportError:
             print('PLATES: check_plate_context.py is not importable, so the plate rule did not run')
             open_problems = open_problems + ['plate context did not run']
+        # A marker in the built page is a picture the reader does not get. This
+        # is the check that would have caught the eight PLATE markers, and the
+        # only one that looks at the page the build just wrote rather than at
+        # the source it wrote it from.
+        try:
+            import check_markers as cmk
+            found = cmk.scan(ROOT)
+            print('MARKERS: %d unresolved marker(s) in the built pages' % len(found))
+            for page, line, kind, marker in found:
+                print('  %s:%d %s' % (page, line, marker))
+            if found:
+                open_problems = open_problems + ['unresolved marker'] * len(found)
+        except ImportError:
+            print('MARKERS: check_markers.py is not importable, so the marker rule did not run')
+            open_problems = open_problems + ['marker rule did not run']
         print('book checks out' if not open_problems else
               'book does not check out: %d problem(s)' % len(open_problems))
         return 1 if open_problems else 0
