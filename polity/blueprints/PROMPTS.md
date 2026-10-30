@@ -22,6 +22,8 @@
 | `polity/blueprints/rounds/R6-mains-banks-and-models.md` | 2026-10-30 | R6's full plan: what exists, what changes, research, code, SVG, acceptance |
 | `polity/blueprints/rounds/R7-prelims-bank.md` | 2026-10-30 | R7's full plan: what exists, what changes, research, code, SVG, acceptance |
 | `polity/blueprints/rounds/R8-backfill.md` | 2026-10-30 | R8's full plan: what exists, what changes, research, code, SVG, acceptance |
+| `polity/blueprints/RULINGS-CH02-PLATE1-01.md` | 2026-10-30 | eleven rulings: the plate 1 audit baseline and attribution, the render measurement tool, R-29 and R-32, claim lists, and the whole book rules |
+| `polity/research/FONT-DECISION-01.md` | 2026-10-30 | the handwriting face, its licence, its coverage and the two rules to paste |
 | `polity/blueprints/PROMPT-15-START-HERE-IMPLEMENTOR.md` | 2026-10-29 | the entry point: how to check the tree and read the branch |
 | `polity/blueprints/PROMPT-14-EXAM-VOLUMES.md` | 2026-10-29 | the item rules, the facsimile spec, the two checkers |
 | `polity/blueprints/PROMPT-13-NUMBERING-OFFSET.md` | 2026-10-29 | R1's mapping table, page by page |
