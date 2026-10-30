@@ -8009,6 +8009,13 @@ FIGS.update(_CH20)
 from figures_ch21 import FIGS as _CH21  # noqa: E402
 FIGS.update(_CH21)
 
+# Chapter 25 draws one figure, the six statutory steps with the model code of
+# conduct bracketed outside them. It lives in its own module for the same reason
+# the chapter 22 and 23 carriers do: the drawing is a bespoke layout rather than a
+# call to a generic one.
+from figures_ch25 import FIGS as _CH25  # noqa: E402
+FIGS.update(_CH25)
+
 # The Room and Hub plates of the standing instruction of 29 October 2026
 # (`polity/blueprints/PLATE-STANDARD-INFO.md`): rooms where a decision was taken,
 # and hubs where an authority meets its instrument.

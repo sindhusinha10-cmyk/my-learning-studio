@@ -14,8 +14,10 @@ Four counts, the same four the fix list measured:
 
 and one rule that the four counts cannot express: the chapter number a page
 prints must equal the display number its blueprint states, read from
-polity/blueprints/chapters/*.md by file name. Comparing the page with itself
-is why a book whose numbers are all one too high went green.
+polity/blueprints/chapters/*.md by file name, that directory being a pinned
+copy of the planner's specification (see polity/blueprints/SPEC-PIN.md).
+Comparing the page with itself is why a book whose numbers are all one too high
+went green, and a missing directory exits 2 rather than passing quietly.
 
 and then the cross references: the number of in-text tokens of the form N.M
 introduced by a reading keyword, how many of them name a station that exists
@@ -93,11 +95,17 @@ def main():
 
     spec, chapters = load_blueprints(a.blueprints)
     if spec is None:
-        print(f'BLUEPRINTS: no directory at {a.blueprints}, so the blueprint rule was not run; '
-              'pass --blueprints DIR to run it against the specification')
-    else:
-        print(f'BLUEPRINTS: {len(spec)} page file(s) named by {chapters} chapter blueprint(s) '
-              f'in {a.blueprints}')
+        # A rule that skips when its input is absent is the rule that let twenty
+        # pages print a number one too high for four rounds. The specification is
+        # pinned in polity/blueprints/SPEC-PIN.md; if the directory is gone, the
+        # check has not run and the exit code has to say so.
+        print(f'BLUEPRINTS: MISSING. There is no directory at {a.blueprints}, so the blueprint '
+              'rule cannot run and the pages have not been checked against the specification. '
+              'See polity/blueprints/SPEC-PIN.md for the pinned commit.')
+        print('SWEEP: the blueprint rule did not run, so nothing is certified')
+        return 2
+    print(f'BLUEPRINTS: {len(spec)} page file(s) named by {chapters} chapter blueprint(s) '
+          f'in {a.blueprints}')
 
     pages = {}
     for path in sorted(glob.glob(os.path.join(a.src, '*.html'))):
@@ -112,7 +120,7 @@ def main():
         pages[os.path.basename(path)[:-5]] = (slug_chapter(s), s, rows)
 
     bp_bad = []
-    if spec is not None:
+    if True:
         for slug, (chap, s, rows) in pages.items():
             want = spec.get(slug + '.html')
             if want is None:

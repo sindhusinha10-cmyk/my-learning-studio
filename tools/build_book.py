@@ -118,6 +118,9 @@ BOOK = [
     ('24-non-constitutional-bodies', '23', 'The Non Constitutional Bodies', 'written',
      'Everything made by statute, resolution or executive order, and the difference that makes '
      'to who can abolish it.'),
+    ('26-elections-rpa', '25', 'Elections and the RPA', 'written',
+     'Six constitutional articles, two statutes of 1950 and 1951, the disqualification code, the '
+     "election petition and the State's 230 seats."),
     ('28-elite-document', '28', '“An Elite Document”?', 'planned',
      'The six charges against the Assembly, and what survives them.'),
 ]
@@ -357,8 +360,14 @@ def render_all():
         n = int(re.search(r'data-chapter="(\d+)"', body).group(1)) if re.search(
             r'data-chapter="(\d+)"', body) else 0
         idx = [i for i, b in enumerate(BOOK) if b[0] == slug]
-        prev = BOOK[idx[0] - 1] if idx and idx[0] > 0 else None
-        nxt = BOOK[idx[0] + 1] if idx and idx[0] + 1 < len(BOOK) else None
+        # The neighbours a reader can actually open. A planned row is not a page,
+        # so a link to one is a dead link on a live page, and the row for chapter
+        # 28 is planned. Skipping it changes no other page: the only written row
+        # that had a planned row after it is the one being built.
+        live = [i for i, b in enumerate(BOOK) if b[3] == 'written']
+        here = live.index(idx[0]) if idx and idx[0] in live else None
+        prev = BOOK[live[here - 1]] if here not in (None, 0) else None
+        nxt = BOOK[live[here + 1]] if here is not None and here + 1 < len(live) else None
         head = (f'<div class="runhead"><span>The Constitution and How It Was Made</span>'
                 f'<span>Chapter {n}</span></div>')
         toc = chapter_toc(body)
