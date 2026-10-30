@@ -4,6 +4,8 @@
 **Planner branch `arena/edcf8c4f-mp`. Implementor baseline `arena/fee670f7-mp` at `53d576e`. Auditor 2 `arena/861081c9-mp` at `e544e65`.**
 **Take the planner commit from `git log -1 -- polity/blueprints/IMPLEMENTOR-PACK.md` rather than from this line**, because a hash written inside a file is stale the moment the file changes, which has already happened once here.
 
+**Questions go in `polity/audit/QUESTIONS-<ROUND>-01.md` on your branch after the commit, per `polity/blueprints/QUESTION-PROTOCOL-01.md`. Plates and SVGs may be made by planner or implementor, per `polity/blueprints/IMAGE-AND-SVG-POLICY-01.md`. The R3 build sheet is `polity/blueprints/R3-IMPLEMENTATION-01.md`.**
+
 **The final sequence, the definition of done and the four publisher decisions are in `polity/blueprints/MASTER-PLAN-COMPLETION-01.md`. This file carries the detail of each round; that file carries the order and the press gates.**
 
 **How to use this file.** Section 1 is the one screen a chat prompt carries. Sections 2 to 10 are one round each, and each says the same seven things: **the files to change, the stations, the figures and SVG, the images, the research it needs, the acceptance, and the report.** Section 11 is the standing rules that no round repeats. Section 12 is the address list, so nothing has to be guessed. **Section 13 is Auditor 2's sixteen decisions, each mapped to the round that carries it**, so no implementor has to read a second packet to know what was accepted. **Sections 14, 15 and 16 are the three rounds added by the omnibus audit: R11 the shelf deep read, R9 current affairs, R10 cross links. Section 17 is chapter 04, the article by article chapter, which takes the one vacant display number.**

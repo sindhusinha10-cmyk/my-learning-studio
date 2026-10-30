@@ -106,3 +106,6 @@ A prompt that carries one of these would make a builder rebuild an error the boo
 | `polity/research/ARTICLE-LEDGER-01.md` | 2026-10-31 | the same ledger grouped by purpose, with the counts that teach |
 | `polity/audit/prototypes/article-dotmap.svg` | 2026-10-31 | 395 numbered dots, 20 to a row, eleven colours, hollow where spent, 11 pixel labels |
 | `polity/blueprints/MASTER-PLAN-COMPLETION-01.md` | 2026-11-01 | **the closed list**: the book in numbers now and at press, the eleven rounds in order with dependencies and size, the four lanes, the nine research items, the **eleven press gates**, the four publisher decisions, and the seven rulings that mean no round waits on the planner |
+| `polity/blueprints/R3-IMPLEMENTATION-01.md` | 2026-11-01 | **the build sheet for R3**: every item with its file, its exact edit, the tool's CLI, output lines, selftests, the six session order, and the nine line definition of done |
+| `polity/blueprints/IMAGE-AND-SVG-POLICY-01.md` | 2026-11-01 | who may make a plate or a scene, where each lives, the ten things a plate must carry, the 93 line ledger, the eight things nobody may make, and the six step build sequence |
+| `polity/blueprints/QUESTION-PROTOCOL-01.md` | 2026-11-01 | questions in one file per round, blocking capped at three, every question with a default, answers in the publisher's own branch joined by id |

@@ -31,7 +31,7 @@
 
 | # | Round | What it delivers | Depends on | Size |
 |---|---|---|---|---|
-| **1** | **R3** | the four standing gates reported, the elite rows fixed, the two dead markers resolved, **`check_render.py`**, **the figure number gate with the 14 holes on `01c` closed**, the ledger keyed to slugs, **`check_annot.py`**, `--strict` for new plates, `book_status.py`, **`check_selfcontained.py`**, **the image ledger gate** | nothing, **open now** | 10 items, 4 new tools |
+| **1** | **R3**, build sheet at `polity/blueprints/R3-IMPLEMENTATION-01.md` | the four standing gates reported, the elite rows fixed, the two dead markers resolved, **`check_render.py`**, **the figure number gate with the 14 holes on `01c` closed**, the ledger keyed to slugs, **`check_annot.py`**, `--strict` for new plates, `book_status.py`, **`check_selfcontained.py`**, **the image ledger gate** | nothing, **open now** | 10 items, 4 new tools |
 | **2** | **R4** | the handwritten facsimile proof, one page, Kalam, at 1200, 768 and 360 | R3 | 1 page, 1 diagram, 0 images |
 | **3** | **R11** | **the shelf closed:** OCR 859 pages, the 374 register rows triaged to zero, the coverage map, the four authority disagreements | runs in parallel from today; R3 not required | research only, no chapter edit |
 | **4** | **R9** | **current affairs:** the register, at least 40 dated events, **a dated paragraph at the end of every content station**, the eight thin pages fixed | R11 for two rows | about 183 paragraphs, 11,000 to 22,000 words |
