@@ -517,8 +517,12 @@ def build(check=False, do_stale=False):
     allowed = [p for p in fig if _fig_key(p) in allow]
     open_problems = [p for p in problems if not (p in fig and _fig_key(p) in allow)]
     if do_stale:
-        stale()
-        return 1 if fig else 0
+        rows, _ = stale()
+        # The exit code is the stale count and nothing else. It used to be
+        # `1 if fig else 0`, where fig is every figure problem on the tree, so a
+        # clean tree exited 1 and a real staleness could not be told from the
+        # baseline. A gate whose code does not mean what it prints is not a gate.
+        return 1 if rows else 0
     if check:
         for slug, html_out in pages:
             print(f'{slug}: {len(html_out or "")}')
