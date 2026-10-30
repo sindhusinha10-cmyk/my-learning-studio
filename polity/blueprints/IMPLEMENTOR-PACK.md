@@ -4,6 +4,8 @@
 **Planner branch `arena/edcf8c4f-mp`. Implementor baseline `arena/fee670f7-mp` at `53d576e`. Auditor 2 `arena/861081c9-mp` at `e544e65`.**
 **Take the planner commit from `git log -1 -- polity/blueprints/IMPLEMENTOR-PACK.md` rather than from this line**, because a hash written inside a file is stale the moment the file changes, which has already happened once here.
 
+**Read `polity/blueprints/LIVE-INDEX.md` first: it names the thirteen documents that instruct. Everything else records.**
+
 **Questions go in `polity/audit/QUESTIONS-<ROUND>-01.md` on your branch after the commit, per `polity/blueprints/QUESTION-PROTOCOL-01.md`. Plates and SVGs may be made by planner or implementor, per `polity/blueprints/IMAGE-AND-SVG-POLICY-01.md`. The R3 build sheet is `polity/blueprints/R3-IMPLEMENTATION-01.md`.**
 
 **The final sequence, the definition of done and the four publisher decisions are in `polity/blueprints/MASTER-PLAN-COMPLETION-01.md`. This file carries the detail of each round; that file carries the order and the press gates.**
