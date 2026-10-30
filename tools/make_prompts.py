@@ -51,8 +51,7 @@ ANCHOR = {
     '25': 'tribunals India Madras Bar Association',
     '26': 'Election Commission electoral bonds 2024',
     '27': 'civil services India governance reform RTI',
-    '28': 'Constituent Assembly criticism elite',
-    '29': 'UPSC GS Paper 2 answer writing',
+    '28': 'UPSC GS Paper 2 answer writing',
 }
 
 

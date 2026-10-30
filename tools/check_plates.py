@@ -69,6 +69,64 @@ PROMISED = [
 ]
 
 
+# The 14 stations the four audits named, and what this round decided about each.
+# The rule of 30 October: every one is resolved one of three ways and the choice
+# is recorded per station. Two ways are used here: the plate is drawn in R8, with
+# a slug, or the promise is withdrawn with a reason because the station depicts
+# no room and no proceeding. Deferred by name is not used: it is allowed only for
+# a station on the chapter 01 surgery list, and none of these is.
+#
+# A withdrawn promise is withdrawn in the chapter blueprint in the same commit:
+# a promise nobody intends to keep is a false gate, and a gate that cannot go
+# green is a gate somebody disables.
+RESOLVED = {
+    ('11-system-of-government.html', 's10-0'):
+        ('withdrawn', '', 'the station is an argument about two models, one '
+                          'westminster and one presidential; no room is shown and no '
+                          'body meets'),
+    ('11-system-of-government.html', 's10-7'):
+        ('withdrawn', '', 'an exam station: it prints the shape of a question and '
+                          'the answer to it, and depicts nothing'),
+    ('11-system-of-government.html', 's10-8'):
+        ('withdrawn', '', 'a state block of names, dates and one figure; there is no '
+                          'room and no proceeding in it'),
+    ('12-union-executive.html', 's11-3'):
+        ('drawn in R8', 'ch11-impeachment-hub', 'impeachment is a proceeding and a '
+                          'Hub plate carries its route and its arithmetic'),
+    ('12-union-executive.html', 's11-5'):
+        ('drawn in R8', 'ch11-veto-hub', 'the veto is a proceeding over a bill: four '
+                          'choices and the arithmetic of an override'),
+    ('12-union-executive.html', 's11-11'):
+        ('drawn in R8', 'ch11-college-mp-hub', 'the electoral college is a body, and '
+                          'the state share of it is what the station prints'),
+    ('15-state-legislature.html', 's14-1'):
+        ('drawn in R8', 'ch14-assembly-room', 'the House itself: a Room plate of the '
+                          'chamber and the 230 seats'),
+    ('15-state-legislature.html', 's14-3'):
+        ('withdrawn', '', 'a term and its clock, five years against six; no room and '
+                          'no proceeding'),
+    ('15-state-legislature.html', 's14-4'):
+        ('drawn in R8', 'ch14-membership-room', 'who may sit is a body question, and '
+                          'the seats, the qualifications and the disqualifications '
+                          'belong on one plate'),
+    ('15-state-legislature.html', 's14-5'):
+        ('drawn in R8', 'ch14-officers-room', 'the officers of the House and its '
+                          'sittings: presiding officers and the session calendar'),
+    ('15-state-legislature.html', 's14-7'):
+        ('drawn in R8', 'ch14-money-bill-hub', 'a money bill is a proceeding: the '
+                          'route, the fourteen days and who certifies'),
+    ('15-state-legislature.html', 's14-11'):
+        ('withdrawn', '', 'a current affairs station: dated events and no room'),
+    ('19-centre-state-relations.html', 's18-1'):
+        ('withdrawn', '', 'where a law runs is a map of territorial application, not '
+                          'a room and not a proceeding'),
+    ('19-centre-state-relations.html', 's18-5'):
+        ('drawn in R8', 'ch18-levers-hub', 'four levers over a state bill is a '
+                          'proceeding, and the Hub plate carries the four and what '
+                          'each one needs'),
+}
+
+
 def _page(path):
     p = os.path.join(ROOT, 'polity', 'book', 'src', path)
     return open(p).read() if os.path.exists(p) else ''
@@ -126,8 +184,23 @@ def room_gate(verbose=True):
         print()
         print('%d station(s) promised a plate, %d still without one.' %
               (len(PROMISED), len(missing)))
+        drawn = withdrawn = unrecorded = 0
         for page, sid, what, why in missing:
+            how, slug, reason = RESOLVED.get((page, sid), ('', '', ''))
+            if how.startswith('drawn'):
+                drawn += 1
+            elif how == 'withdrawn':
+                withdrawn += 1
+            else:
+                unrecorded += 1
+            tag = ('%s as %s' % (how, slug)) if slug else (how or 'NO RESOLUTION RECORDED')
             print('   %s %s  %s  (%s)' % (page, sid, what, why))
+            print('       %s: %s' % (tag, reason))
+        print('   %d drawn in R8 by name, %d promise(s) withdrawn with a reason, '
+              '%d with no resolution recorded.' % (drawn, withdrawn, unrecorded))
+        if unrecorded:
+            print('   FAIL: every promised station is resolved one of the three ways, '
+                  'and %d is not' % unrecorded)
     return len(missing)
 
 

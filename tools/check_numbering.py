@@ -190,7 +190,39 @@ def main():
     if tot['nowhere']:
         print(f'WARNING: {tot["nowhere"]} reference(s) point at no station in the book and are listed above; '
               'they are pointers to a working file and not to a page, see the report')
-    ok = not bad and not stale_refs and not bp_bad and not (a.strict and tot['nowhere'])
+    # A planned row is a promise with a number on it. The book carried one at
+    # display 28 for a chapter that had no page while the chapter's content
+    # printed at 3B, so the number was owned by nothing and promised to nobody.
+    # The rule: a planned row may not hold a display number another chapter owns,
+    # nor share one with another planned row.
+    planned = []
+    try:
+        sys.path.insert(0, HERE)
+        import build_book
+        rows = build_book.BOOK
+        owners, seen = {}, {}
+        for slug, num, title, state, _blurb in rows:
+            if state != 'planned':
+                owners.setdefault(str(num), slug)
+        for slug, num, title, state, _blurb in rows:
+            if state != 'planned':
+                continue
+            if str(num) in owners:
+                planned.append('%s holds display %s, which %s already owns'
+                               % (slug, num, owners[str(num)]))
+            if str(num) in seen:
+                planned.append('%s holds display %s, which %s already holds'
+                               % (slug, num, seen[str(num)]))
+            seen.setdefault(str(num), slug)
+    except Exception as e:  # the check may not skip silently
+        planned.append('the planned row rule did not run: %s' % e)
+    if planned:
+        print('\nPLANNED ROWS')
+        for p_ in planned:
+            print('  PLANNED ' + p_)
+    print('PLANNED: %d row(s) promised a number the book does not have' % len(planned))
+    ok = (not bad and not stale_refs and not bp_bad and not planned
+          and not (a.strict and tot['nowhere']))
     print('SWEEP: ' + ('labels, blueprints and references agree' if ok
                        else f'{len(bad)} heading(s), {len(bp_bad)} blueprint(s) and '
                             f'{len(stale_refs)} reference(s) still on the old numbering'))

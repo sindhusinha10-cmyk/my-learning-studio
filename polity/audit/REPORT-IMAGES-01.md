@@ -271,3 +271,101 @@ hold at this commit; the count it prints is 0 and its exit code is 1. The repair
 5. One spelling for one place: the page prints Bhognadih, the file and its caption print Bhagnadih. The page is right
    to be the authority; nothing is renamed in this round, and the file name stays as it is until the deletion or the
    placement of item 3 decides its fate.
+
+## The ledger at R3, in the vocabulary that binds
+
+Settled at R3 under the planner's ruling of 30 October. Three states and no fourth: **served**,
+**held: round, station**, and **retired, deletion scheduled: end of R8**. A file that is served is
+printed on a page of the book; a file that is held has a round and a station; a file that is
+retired is going, on a date, behind the three gates written into
+`polity/audit/R8-BACKFILL-ACCEPTANCE.md`. Nothing in this section deletes a file.
+
+**The reconciliation, 7 / 34 / 35 at `bfe37cd` to 9 / 10 / 57 here, both summing to 76.**
+
+| from, at bfe37cd | to, now | the movement and why |
+|---|---|---|
+| 7 served | **9 served** | `01-s01-plassey` and `01-s03-buxar-1764` entered service this round, as Fig 17 on 01a p1-s2 and Fig 1 on 01b p2-s1 |
+| 34 retired | **34 of the 57** | unchanged, and each still names the plate that carries its fact, in its own row above |
+| 35 unused | **2 served + 10 held + 23 of the 57** | the 2 are the expanded markers; the 10 are 6 `01-s*` and 4 `08b-i*`; the 23 are 21 ingested jpgs and 2 `01-s*` orphans. 2 + 10 + 23 = 35 |
+| | **57 = 34 + 21 + 2** | 34 that were retired at `bfe37cd`, 21 ingested jpgs, 2 orphans, which are `01-s*` files and not a separate species |
+
+| file | status | where it is displayed, or why it is not |
+|---|---|---|
+| `01-i10-simla-deputation.webp` | retired, deletion scheduled: end of R8 | the reason and the plate that carries its fact are in its own row above |
+| `01-i11-cossijurah.webp` | retired, deletion scheduled: end of R8 | the reason and the plate that carries its fact are in its own row above |
+| `01-i4-round-table.webp` | retired, deletion scheduled: end of R8 | the reason and the plate that carries its fact are in its own row above |
+| `01-i5-partition-bengal.webp` | retired, deletion scheduled: end of R8 | the reason and the plate that carries its fact are in its own row above |
+| `01-i6-simon-boycott.webp` | retired, deletion scheduled: end of R8 | the reason and the plate that carries its fact are in its own row above |
+| `01-i7-poona-pact.webp` | retired, deletion scheduled: end of R8 | the reason and the plate that carries its fact are in its own row above |
+| `01-i8-jabalpur-flag.webp` | retired, deletion scheduled: end of R8 | the reason and the plate that carries its fact are in its own row above |
+| `01-i9-treaty-allahabad.webp` | served | printed at 01b p2-s1 |
+| `01-p01-tilka-manjhi.webp` | retired, deletion scheduled: end of R8 | the reason and the plate that carries its fact are in its own row above |
+| `01-p02-cossijurah.webp` | retired, deletion scheduled: end of R8 | the reason and the plate that carries its fact are in its own row above |
+| `01-p03-assembly-first-sitting.webp` | retired, deletion scheduled: end of R8 | the reason and the plate that carries its fact are in its own row above |
+| `01-p04-buxar.webp` | served | printed at 01a p1-s1 |
+| `01-p05-troops-and-villagers.webp` | retired, deletion scheduled: end of R8 | the reason and the plate that carries its fact are in its own row above |
+| `01-p06-charan-paduka.webp` | retired, deletion scheduled: end of R8 | the reason and the plate that carries its fact are in its own row above |
+| `01-p07-assembly-adoption.webp` | served | printed at 01c p3-s14 |
+| `01-p08-simla-deputation.webp` | served | printed at 01c p3-s9 |
+| `01-p09-simon-commission.webp` | retired, deletion scheduled: end of R8 | the reason and the plate that carries its fact are in its own row above |
+| `01-p10-allahabad-1765.webp` | served | printed at 01b p2-s1 |
+| `01-p11-hoare-committee.webp` | retired, deletion scheduled: end of R8 | the reason and the plate that carries its fact are in its own row above |
+| `01-p12-indian-members.webp` | retired, deletion scheduled: end of R8 | the reason and the plate that carries its fact are in its own row above |
+| `01-p13-nandakumar.webp` | retired, deletion scheduled: end of R8 | the reason and the plate that carries its fact are in its own row above |
+| `01-p14-karachi-1931.webp` | retired, deletion scheduled: end of R8 | the reason and the plate that carries its fact are in its own row above |
+| `01-p15-cripps.webp` | retired, deletion scheduled: end of R8 | the reason and the plate that carries its fact are in its own row above |
+| `01-p16-cornwallis.webp` | retired, deletion scheduled: end of R8 | the reason and the plate that carries its fact are in its own row above |
+| `01-p17-macaulay-penal-code.webp` | retired, deletion scheduled: end of R8 | the reason and the plate that carries its fact are in its own row above |
+| `01-p18-birsa-munda.webp` | retired, deletion scheduled: end of R8 | the reason and the plate that carries its fact are in its own row above |
+| `01-p19-select-committee.webp` | retired, deletion scheduled: end of R8 | the reason and the plate that carries its fact are in its own row above |
+| `01-p20-shankar-shah.webp` | retired, deletion scheduled: end of R8 | the reason and the plate that carries its fact are in its own row above |
+| `01-p21-communal-award-talks.webp` | retired, deletion scheduled: end of R8 | the reason and the plate that carries its fact are in its own row above |
+| `01-p22-indigo.webp` | retired, deletion scheduled: end of R8 | the reason and the plate that carries its fact are in its own row above |
+| `01-p23-house-of-lords.webp` | retired, deletion scheduled: end of R8 | the reason and the plate that carries its fact are in its own row above |
+| `01-p24-cabinet-mission.webp` | retired, deletion scheduled: end of R8 | the reason and the plate that carries its fact are in its own row above |
+| `01-p25-poona-pact.webp` | retired, deletion scheduled: end of R8 | the reason and the plate that carries its fact are in its own row above |
+| `01-p26-north-1773.webp` | retired, deletion scheduled: end of R8 | the reason and the plate that carries its fact are in its own row above |
+| `01-p27-ilbert-bill.webp` | retired, deletion scheduled: end of R8 | the reason and the plate that carries its fact are in its own row above |
+| `01-p28-flag-satyagraha.webp` | retired, deletion scheduled: end of R8 | the reason and the plate that carries its fact are in its own row above |
+| `01-p29-bhagnadih.webp` | retired, deletion scheduled: end of R8 | the reason and the plate that carries its fact are in its own row above |
+| `01-p30-1935-bill.webp` | retired, deletion scheduled: end of R8 | the reason and the plate that carries its fact are in its own row above |
+| `01-p31-jallianwala.webp` | served | printed at 01c p3-s10 |
+| `01-p32-revenue-and-famine.webp` | served | printed at 01a p1-s2 |
+| `01-p33-betul.webp` | retired, deletion scheduled: end of R8 | the reason and the plate that carries its fact are in its own row above |
+| `01-s01-plassey.webp` | served | printed at 01a p1-s2 |
+| `01-s02-commons-1772.webp` | held: R8, p2-s2 | held to R4, not drawn: 01b takes its third picture at p2-s1 with Buxar and is at the cap of three, and the same room is drawn at p2-s3 as the plate Burgoyne select committee, 1772 |
+| `01-s03-buxar-1764.webp` | served | printed at 01b p2-s1 |
+| `01-s04-nandakumar-1775.webp` | retired, deletion scheduled: end of R8 | named by no token, no page and no gallery. Its subject is on the plate ch01-nandakumar-room at p2-s3 and in the prose at p2-s4 |
+| `01-s05-hastings-1788.webp` | retired, deletion scheduled: end of R8 | named by no token, no page and no gallery. Its subject is on the plate ch01-hoare-room at p2-s4 and in the prose that carries the impeachment |
+| `01-s06-meerut-1857.webp` | held: R8, p3-s2 | held to R4, not drawn: 01c prints three pictures, at p3-s9, p3-s10 and p3-s14, and the cap holds |
+| `01-s07-jallianwala-1919.webp` | held: R8, p3-s10 | held to R4. The station already prints 01-p31-jallianwala, and two pictures of one event at one station is the repetition the house forbids: a duplicate, and R4 decides between the two |
+| `01-s08-assembly-1946.webp` | held: R8, p3-s14 | held to R4. The first sitting is drawn at p3-s14 as the plate The Constituent Assembly, 9 December 1946, and the station also prints 01-p07-assembly-adoption |
+| `01-s09-august-1947.webp` | held: R8, p3-s15 | held to R4, not drawn: 01c is at the cap of three |
+| `01-s10-dandi-1930.webp` | held: R8, p3-s11 | held to R4, not drawn: 01c is at the cap of three |
+| `08b-i1-constituent-assembly.webp` | held: R8, s2-4 | held to R8 for chapter 02 at s2-4, The first sitting, a page that prints no raster at all |
+| `08b-i2-the-queue.webp` | held: R8, s2-3 | held to R8 for chapter 02 at s2-3, The election of 1946 |
+| `08b-i3-the-courtroom.webp` | held: R8, s7b-1 | held to R8 for chapter 08b at s7b-1, Article 14 |
+| `08b-i4-the-amendment.webp` | held: R8, s9-2 | held to R8 for chapter 10 at s9-2, The procedure |
+| `Ambedkar_addressing_assembly_20261026014432.jpg` | retired, deletion scheduled: end of R8 | ingested at 96cbde1 for chapter 2, which prints no raster; no register, no caption and no source names it |
+| `Artists_creating_illuminated_par…_20261026014432.jpg` | retired, deletion scheduled: end of R8 | ingested at 96cbde1 for chapter 2, which prints no raster; no register, no caption and no source names it |
+| `Artists_illustrating_manuscript_…_20261026014432.jpg` | retired, deletion scheduled: end of R8 | ingested at 96cbde1 for chapter 2, which prints no raster; no register, no caption and no source names it |
+| `Assembly_in_circular_hall_20261026014432.jpg` | retired, deletion scheduled: end of R8 | ingested at 96cbde1 for chapter 2, which prints no raster; no register, no caption and no source names it |
+| `Assembly_taking_sovereign_oath_20261026014432.jpg` | retired, deletion scheduled: end of R8 | ingested at 96cbde1 for chapter 2, which prints no raster; no register, no caption and no source names it |
+| `Committee_drafting_legal_manuscr…_20261026014432.jpg` | retired, deletion scheduled: end of R8 | ingested at 96cbde1 for chapter 2, which prints no raster; no register, no caption and no source names it |
+| `Delegates_claiming_Constituent_A…_20261026014432.jpg` | retired, deletion scheduled: end of R8 | ingested at 96cbde1 for chapter 2, which prints no raster; no register, no caption and no source names it |
+| `Delegates_debating_language_comp…_20261026014432.jpg` | retired, deletion scheduled: end of R8 | ingested at 96cbde1 for chapter 2, which prints no raster; no register, no caption and no source names it |
+| `Delegates_voting_for_universal_s…_20261026014432.jpg` | retired, deletion scheduled: end of R8 | ingested at 96cbde1 for chapter 2, which prints no raster; no register, no caption and no source names it |
+| `Drafting_committee_debating_lega…_20261026014432.jpg` | retired, deletion scheduled: end of R8 | ingested at 96cbde1 for chapter 2, which prints no raster; no register, no caption and no source names it |
+| `Gandhi_rejects_Cripps_mission_pr…_20261026014432.jpg` | retired, deletion scheduled: end of R8 | ingested at 96cbde1 for chapter 2, which prints no raster; no register, no caption and no source names it |
+| `Leaders_adopting_the_objectives_…_20261026014432.jpg` | retired, deletion scheduled: end of R8 | ingested at 96cbde1 for chapter 2, which prints no raster; no register, no caption and no source names it |
+| `Leaders_negotiating_at_conferenc…_20261026014432.jpg` | retired, deletion scheduled: end of R8 | ingested at 96cbde1 for chapter 2, which prints no raster; no register, no caption and no source names it |
+| `Leaders_signing_the_constitution…_20261026014432.jpg` | retired, deletion scheduled: end of R8 | ingested at 96cbde1 for chapter 2, which prints no raster; no register, no caption and no source names it |
+| `Man_writing_Swaraj_Bill_20261026014432.jpg` | retired, deletion scheduled: end of R8 | ingested at 96cbde1 for chapter 2, which prints no raster; no register, no caption and no source names it |
+| `Men_at_historical_assembly_20261026014432.jpg` | retired, deletion scheduled: end of R8 | ingested at 96cbde1 for chapter 2, which prints no raster; no register, no caption and no source names it |
+| `Men_signing_historical_manuscrip…_20261026014432.jpg` | retired, deletion scheduled: end of R8 | ingested at 96cbde1 for chapter 2, which prints no raster; no register, no caption and no source names it |
+| `Nehru_Report_drafting_in_library_20261026014432.jpg` | retired, deletion scheduled: end of R8 | ingested at 96cbde1 for chapter 2, which prints no raster; no register, no caption and no source names it |
+| `Statesmen_attend_the_inaugural_a…_20261026014432.jpg` | retired, deletion scheduled: end of R8 | ingested at 96cbde1 for chapter 2, which prints no raster; no register, no caption and no source names it |
+| `Statesmen_debating_in_Constituti…_20261026014432.jpg` | retired, deletion scheduled: end of R8 | ingested at 96cbde1 for chapter 2, which prints no raster; no register, no caption and no source names it |
+| `Storyboard_of_historical_politic…_20261026014432.jpg` | retired, deletion scheduled: end of R8 | ingested at 96cbde1 for chapter 2, which prints no raster; no register, no caption and no source names it |
+
+**Counts, checkable by counting the rows above:** 9 served, 10 held, 57 retired and scheduled.

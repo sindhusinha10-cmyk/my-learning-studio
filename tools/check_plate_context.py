@@ -7,7 +7,8 @@ PRODUCED, THE NUMBER and WHY it is here. This tool is the mechanical part of
 that rule.
 
     python3 tools/check_plate_context.py            # report, exit 0 unless a lie
-    python3 tools/check_plate_context.py --strict    # also fail an undeclared plate
+    python3 tools/check_plate_context.py --strict    # fail a NEW undeclared plate
+    python3 tools/check_plate_context.py --strict --all   # fail any undeclared plate
     python3 tools/check_plate_context.py --selftest  # prove the rule on a thin plate
 
 How it reads a plate
@@ -165,11 +166,36 @@ def scan(book=BOOK):
     return rows, fails, undeclared
 
 
+BASE = os.path.join(HERE, 'plate_undeclared.tsv')
+
+
+def load_baseline():
+    """The undeclared plates that predate the standard, frozen at R3.
+
+    The list may only fall. A plate that is drawn now and declares nothing is a
+    new debt, not an old one, and --strict fails on it; the 226 that predate the
+    standard stay counted and named until the R8 backfill reaches them.
+    """
+    out = set()
+    if not os.path.exists(BASE):
+        return out
+    for line in open(BASE, encoding='utf-8'):
+        if line.startswith('#') or not line.strip():
+            continue
+        parts = line.rstrip('\n').split('\t')
+        if len(parts) >= 2:
+            out.add((parts[0], parts[1]))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--book', default=BOOK)
     ap.add_argument('--strict', action='store_true',
-                    help='also fail on a plate that declares neither slots nor entries')
+                    help='fail on an undeclared plate that is not in the frozen baseline, '
+                         'which is the rule for every plate a round builds')
+    ap.add_argument('--all', action='store_true',
+                    help='with --strict, fail on any undeclared plate: the gate for the end of R8')
     ap.add_argument('--selftest', action='store_true',
                     help='run the rule on a deliberately thin plate and on a good one')
     ap.add_argument('--report', default='',
@@ -218,9 +244,19 @@ def main():
     if fails:
         print(f'FAIL: {len(fails)} plate(s) break the rule')
         return 1
-    if a.strict and undeclared:
-        print(f'FAIL: {len(undeclared)} plate(s) declare nothing, and --strict was asked')
-        return 1
+    if a.strict:
+        base = load_baseline()
+        if a.all:
+            new_undeclared = undeclared
+        else:
+            new_undeclared = [u for u in undeclared if (u[0], u[1]) not in base]
+        print('STRICT: %d undeclared plate(s), %d in the frozen baseline, %d built since'
+              % (len(undeclared), len(undeclared) - len(new_undeclared), len(new_undeclared)))
+        for slug, kind, _n in new_undeclared:
+            print('  NEW UNDECLARED %s %s' % (slug, kind))
+        if new_undeclared:
+            print('FAIL: %d plate(s) declare nothing and were not in the baseline' % len(new_undeclared))
+            return 1
     print('PLATES: every plate that declares its slots carries them')
     return 0
 

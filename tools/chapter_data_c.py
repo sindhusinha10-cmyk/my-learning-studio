@@ -194,33 +194,10 @@ ch('27', 'administration-governance', 'Administration and Governance',
    ['2024-26: Mission Karmayogi numbers, DPDP implementation, governance reform'],
    ['MP: Cyber Tehsil, Samadhan Yojana, the 2025-26 budget governance allocations, and the state e-governance awards.'])
 
-ch('28', 'elite-document', '“An Elite Document”?',
-   'Is the charge true in authorship and false in purpose?',
-   'The six standard charges against the Assembly (representation, sovereignty, speed, one-party dominance, lawyer-politician dominance, communal composition) and the replies',
-   [('1895', 'The demand for a constitution written by Indians is first articulated.',
-     'The Constitution of India Bill (1895)', 'The first Indian draft; the ancestry of the rights chapter.'),
-    ('1928', 'The British are unmoved by constitutional petitions.',
-     'Nehru Report', 'A dominion constitution drafted by Indians, with a bill of rights and a Supreme Court.'),
-    ('1934', 'The Congress needs a concrete constitutional position.',
-     'Swaraj Constitution (M.N. Roy)', 'The first demand for a Constituent Assembly elected on adult franchise.'),
-    ('1946', 'The Assembly is elected indirectly, on a restricted franchise, by provincial legislatures.',
-     'The Assembly convenes', 'The "elite" charge: no direct election, no universal suffrage, a Congress majority.'),
-    ('1949', 'The Assembly adopts the Constitution in under three years.',
-     'Adoption', 'The "speed" charge, and the reply: the drafting was long; the adoption was the last step.')],
-   ['The six charges, each stated in its strongest form',
-    'The socioeconomic composition of the Assembly: occupations, education, caste, community, with numbers',
-    'The Congress system and one-party dominance: what it did to debate, and the dissent that survived',
-    "The lawyer-politician charge and the reply from the text (the Directive Principles are not a lawyers' document)",
-    'The absence of the Muslim League and what it meant for the secular settlement',
-    "Austin's verdict, Ambedkar's reply on 25 November 1949, and Nehru's",
-    'The defeated amendments as evidence of real argument',
-    'What the Assembly got wrong: the emergency provisions, Article 356, the absence of a right to privacy'],
-   ['Article 326 (adult suffrage)', 'Articles 39(b) and 39(c)', 'Article 356'],
-   [('Kesavananda Bharati (on the Assembly intent)', 1973)],
-   ['Members by occupation, with a source', 'Lawyers as a share of the Assembly (verify)',
-    'Number and fate of amendments defeated'],
-   ['Any 2024-26 reassessment of the Assembly composition or legitimacy'],
-   ['MP members of the Assembly and their recorded interventions.'])
+# The elite document was moved here from display 03 and is display 03: its
+# page polity/03-elite-document.html exists and its content is chapter 3B.
+# The row was deleted rather than renumbered, because display 03 is already
+# held by the preamble in this file's own legacy numbering.
 
 ch('29', 'mains-answer', 'Mains Answer Lab',
    'What separates a 9-mark answer from a 13-mark answer on identical content?',

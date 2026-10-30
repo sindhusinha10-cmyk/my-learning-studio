@@ -210,7 +210,7 @@ def plate_html(key, number='', prefix='assets/'):
         f'<div class="fc"><span class="fh">{h}</span><p>{esc(t)}</p></div>'
         for h, t in zip(('What happened', 'Why it happened', 'What followed'), facts))
     kind = PLATE_KIND.get(key, 'generated')
-    return ('<figure class="fig sceneplate">'
+    return (f'<figure class="fig sceneplate" data-fig="plate-{key.lower().replace(chr(32), chr(45))}">'
             f'<div class="plate-img"><img {_attrs(stem, prefix)} alt="{esc(alt)}">'
             f'{"".join(marks)}</div>'
             f'<figcaption>{num}<b>{esc(caption)}</b>'

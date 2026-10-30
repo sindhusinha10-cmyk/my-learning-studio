@@ -23,7 +23,7 @@ The assembly in the state, the council where it exists, and the different arithm
 | 1 | `s14-0` | One House or two | 613 | 1 | keep |
 | 2 | `s14-1` | The Assembly | 360 | 0 | keep |
 | 3 | `s14-2` | The Council | 417 | 1 | keep |
-| 4 | `s14-3` | Duration | 320 | 0 | keep |
+| 4 | `s14-3` | Duration | 320 | 0 | keep; no plate promised: the promise was withdrawn at R3, because the station depicts no room and no proceeding |
 | 5 | `s14-4` | Membership | 455 | 0 | keep |
 | 6 | `s14-5` | Officers, sessions | 428 | 0 | keep |
 | 7 | `s14-6` | The four months | 592 | 1 | keep |
@@ -31,7 +31,7 @@ The assembly in the state, the council where it exists, and the different arithm
 | 9 | `s14-8` | Weighing the Council | 721 | 2 | keep |
 | 10 | `s14-9` | Seventy years | 242 | 1 | keep |
 | 11 | `s14-10` | The Assembly of 230 | 552 | 1 | keep |
-| 12 | `s14-11` | Current affairs | 284 | 0 | keep |
+| 12 | `s14-11` | Current affairs | 284 | 0 | keep; no plate promised: the promise was withdrawn at R3, because the station depicts no room and no proceeding |
 | 13 | `s14-12` | The card | 389 | 0 | keep |
 
 ## 4. What is missing

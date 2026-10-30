@@ -128,8 +128,11 @@ BOOK = [
     ('27-administration-governance', '26', 'Administration and Governance', 'written',
      'The three layers of administration, Article 312 and the three All India Services, the reform '
      'commissions, the pleasure read down, and the State Act that gives a service a clock.'),
-    ('28-elite-document', '28', '“An Elite Document”?', 'planned',
-     'The six charges against the Assembly, and what survives them.'),
+    # A planned row used to sit here holding display 28 for a chapter that has no
+    # page. Its content is chapter 3B, Six Charges and What Survives Them, and the
+    # elite document already prints at display 03. A planned row that owns a
+    # display number is a promise the book cannot keep, and check_numbering now
+    # fails on it.
 ]
 
 
@@ -294,13 +297,21 @@ def resolve(body):
             return ''
         if kind == 'PLATE' and name not in plates.PLATES:
             return f'<!-- missing plate {name} -->'
+        if kind == 'FIG' and flag == 'bare':
+            # A thumbnail that prints no caption takes no number. It used to take
+            # one, and the counter moved on without the page: fourteen holes on
+            # 01c at 79, 87 to 98 and 105, a reader turning from 78 to 80.
+            return figures_all.figure_html(name, '', bare=True)
         figs['n'] += 1
         label = f'Fig {figs["n"]}'
         if kind == 'SCENE':
             return figures_all.scene_html(name, label, prefix='../assets/')
-        if kind == 'PLATE':
+        if kind == 'PLATE' or (kind == 'FIG' and name in plates.PLATES):
+            # FIG naming a registered plate draws the plate: one kind of token in
+            # the source, and the two pictures that were PLATE markers are FIG
+            # markers with the plate layout they always had.
             return plates.plate_html(name, label, prefix='../assets/')
-        return figures_all.figure_html(name, label, bare=(flag == 'bare'))
+        return figures_all.figure_html(name, label)
 
     return re.sub(r'<!--(FIG|SCENE|PLATE):([\w][\w -]*?)(?:#([\w.]+))?-->', marker, body)
 
@@ -409,6 +420,9 @@ def render_all():
         nxt = BOOK[live[here + 1]] if here is not None and here + 1 < len(live) else None
         head = (f'<div class="runhead"><span>The Constitution and How It Was Made</span>'
                 f'<span>Chapter {n}</span></div>')
+        # One pass, one counter: every figure gets its own id and the number it
+        # prints, in page order, before the page is wrapped.
+        body = stamp_figures(body)
         toc = chapter_toc(body)
         inner = (f'<div class="bookpage">{toc}<div class="bookbody">{head}{body}</div></div>'
                  if toc else head + body)
@@ -417,14 +431,17 @@ def render_all():
                         nav(prev=(prev[0] + '.html', f'Ch. {prev[1]}') if prev else None,
                             nxt=(nxt[0] + '.html', f'Ch. {nxt[1]}') if nxt else None))
         # every SVG in the book must pass the same structural checks as the notes
-        svgs = re.findall(r'<svg\b.*?</svg>', html_out, re.S)
-        for k, svg in enumerate(svgs, 1):
+        # Every figure carries an id before it is checked, so a problem names the
+        # drawing and not its place in a list. An ordinal moves when any figure is
+        # added or removed: when chapter 02 lost a duplicate three allowance keys
+        # moved and no plate moved, which is the defect this stamping ends.
+        for figid, svg in figures_of(body):
             for bad in figcheck.check(svg):
                 # a figure that explains itself inside the frame is allowed to
                 # carry more text than a one-line diagram on a notes page
                 if 'WHAT THIS SHOWS' in svg and 'text nodes' in bad:
                     continue
-                problems.append(f'{slug}: figure {k}: {bad}')
+                problems.append(f'{slug}: figure {figid}: {bad}')
         collected.append((slug, BOOK[idx[0]][1] if idx else '',
                           BOOK[idx[0]][2] if idx else slug, body))
         hits = nodash.enforce(html_out, slug + '.html', soft=True)
@@ -444,7 +461,7 @@ ALLOW = os.path.join(HERE, 'figure_allow.tsv')
 
 
 def load_allow():
-    """Read the figure allowances: (slug, figure, kind) -> reason, plus the cap.
+    """Read the figure allowances: (slug, figure id, kind) -> reason, plus the cap.
 
     The list is a debt, not a permission. It is capped at the count on the day it
     was written so it can only shrink, and a line that no longer matches a real
@@ -466,7 +483,7 @@ def load_allow():
         parts = line.split('\t')
         if len(parts) < 4:
             sys.exit(f'{ALLOW}: a line needs slug, figure, kind and reason: {line[:60]}')
-        slug, fig, kind, reason = parts[0], int(parts[1]), parts[2], parts[3]
+        slug, fig, kind, reason = parts[0], parts[1], parts[2], parts[3]
         key = (slug, fig, kind)
         if key in allow:
             sys.exit(f'{ALLOW}: {slug} figure {fig} {kind} is listed twice')
@@ -474,17 +491,61 @@ def load_allow():
     return allow, cap
 
 
+def stamp_figures(html):
+    """One pass that gives every figure its id and its printed number.
+
+    The id is the figure's own, not its place in a list: a token figure carries
+    its registry slug, a scene is scene-<id>, a plate is plate-<key>, and a hand
+    written figure is hand-<n> among the hand written figures on its page.
+
+    The number is spent here and nowhere else, in page order, and only on a
+    figure that prints a caption. A figure with no caption is a thumbnail and
+    prints no number, so it must not spend one: a counter that spends a number
+    on a figure the reader cannot see leaves a hole, and a hole is how a reader
+    loses their place. Two defects lived here: 01c printed 1 to 114 with holes
+    at 79, 87 to 98 and 105, and four pages carried captions with no number at
+    all because the number was hand written or never written.
+    """
+    state = {'hand': 0, 'fig': 0}
+
+    def one(m):
+        block = m.group(0)
+        end = block.index('>')
+        tag, body = block[:end + 1], block[end + 1:-len('</figure>')]
+        if 'data-fig=' not in tag:
+            state['hand'] += 1
+            tag = tag[:-1] + f' data-fig="hand-{state["hand"]}">'
+        if '<figcaption' in body:
+            state['fig'] += 1
+            label = f'<span class="fignum">Fig {state["fig"]}</span>'
+            body = re.sub(r'(<figcaption[^>]*>)(?:\s*<span class="fignum">[^<]*</span>)?',
+                          lambda mm: mm.group(1) + label, body, count=1)
+        return tag + body + '</figure>'
+
+    return re.sub(r'<figure\b[^>]*>.*?</figure>', one, html, flags=re.S)
+
+
+def figures_of(html):
+    """(figure id, svg) for every drawing on a built page, in page order."""
+    for m in re.finditer(r'<figure\b[^>]*>', html):
+        fid = re.search(r'data-fig="([^"]+)"', m.group(0))
+        end = html.find('</figure>', m.end())
+        chunk = html[m.end():end if end > 0 else len(html)]
+        for svg in re.findall(r'<svg\b.*?</svg>', chunk, re.S):
+            yield (fid.group(1) if fid else 'figure'), svg
+
+
 def _fig_key(problem):
-    m = re.match(r'(.+?): figure (\d+): (.*)', problem)
+    m = re.match(r'(.+?): figure ([^:]+): (.*)', problem)
     if not m:
         return None
     kind = m.group(3)
     kind = 'smallest font' if kind.startswith('smallest font') else kind
-    return (m.group(1), int(m.group(2)), kind)
+    return (m.group(1), m.group(2), kind)
 
 
 def _problem_summary(problems):
-    fig = [p for p in problems if re.search(r': figure \d+:', p)]
+    fig = [p for p in problems if _fig_key(p)]
     pages = {p.split(':')[0] for p in fig}
     kinds = {}
     for p in fig:
@@ -546,7 +607,7 @@ def build(check=False, do_stale=False):
     if stale_entries:
         sys.exit('figure_allow.tsv: %d line(s) no longer match a problem, so they are stale '
                  'allowances and must be deleted:\n  %s'
-                 % (len(stale_entries), '\n  '.join('%s figure %d %s' % k for k in stale_entries)))
+                 % (len(stale_entries), '\n  '.join('%s figure %s %s' % k for k in stale_entries)))
     allowed = [p for p in fig if _fig_key(p) in allow]
     open_problems = [p for p in problems if not (p in fig and _fig_key(p) in allow)]
     if do_stale:
@@ -595,6 +656,56 @@ def build(check=False, do_stale=False):
         except ImportError:
             print('MARKERS: check_markers.py is not importable, so the marker rule did not run')
             open_problems = open_problems + ['marker rule did not run']
+        # The chapter scorecard, printed and not failed: it is the R8 work list,
+        # and a table every build carries is a table nobody has to ask for.
+        try:
+            import check_chapter as cch
+            print()
+            print('CHAPTERS: the scorecard below is a report and not a gate')
+            cch.main([])
+        except Exception as exc:
+            print('CHAPTERS: the scorecard did not run: %s' % exc)
+        # The image ledger: every file has a status, every reference resolves.
+        try:
+            import check_images as cim
+            iprob = cim.scan(verbose=False)
+            print('IMAGES: %d problem(s)' % len(iprob))
+            for p_ in iprob[:10]:
+                print('  ' + p_)
+            if iprob:
+                open_problems = open_problems + ['image ledger'] * len(iprob)
+        except ImportError:
+            print('IMAGES: check_images.py is not importable, so the ledger did not run')
+            open_problems = open_problems + ['image ledger did not run']
+        # The render floor and the figure count. The floor count is reported; the
+        # figure count is a gate, because a hole is a reader losing their place.
+        try:
+            import check_render as crn
+            rok, holes, below, total = crn.scan(strict=False, verbose=False)
+            print('RENDER: %d drawn figure(s), %d with text under %.2f rendered px'
+                  % (total, below, crn.FLOOR))
+            print('FIGURE COUNT: %d page(s) break the count' % len(holes))
+            for name, why in holes:
+                print('  %s: %s' % (name, why))
+            if holes:
+                open_problems = open_problems + ['figure count'] * len(holes)
+        except ImportError:
+            print('RENDER: check_render.py is not importable, so the floor did not run')
+            open_problems = open_problems + ['render did not run']
+        # The plate context strict rule for plates a round builds: the 226 that
+        # predate the standard are counted and named, and a new one fails.
+        try:
+            import check_plate_context as cpc
+            _rows2, _fails2, undecl2 = cpc.scan(ROOT)
+            base = cpc.load_baseline()
+            new_undeclared = [u for u in undecl2 if (u[0], u[1]) not in base]
+            print('STRICT PLATES: %d undeclared, %d in the frozen baseline, %d built since'
+                  % (len(undecl2), len(undecl2) - len(new_undeclared), len(new_undeclared)))
+            if new_undeclared:
+                open_problems = open_problems + ['new undeclared plate'] * len(new_undeclared)
+        except ImportError:
+            print('STRICT PLATES: check_plate_context.py is not importable')
+            open_problems = open_problems + ['plate strict did not run']
         print('book checks out' if not open_problems else
               'book does not check out: %d problem(s)' % len(open_problems))
         return 1 if open_problems else 0

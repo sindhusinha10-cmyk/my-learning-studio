@@ -21,7 +21,7 @@ The quarrel written into the text: who may legislate, who may instruct, and who 
 | # | id | heading | words | figures | action |
 |---:|---|---|---:|---:|---|
 | 1 | `s18-0` | The quarrel | 578 | 1 | keep |
-| 2 | `s18-1` | Where a law runs | 528 | 0 | keep |
+| 2 | `s18-1` | Where a law runs | 528 | 0 | keep; no plate promised: the promise was withdrawn at R3, because the station depicts no room and no proceeding |
 | 3 | `s18-2` | The lists | 669 | 1 | keep |
 | 4 | `s18-3` | Supremacy and repugnancy | 679 | 1 | keep |
 | 5 | `s18-4` | Five doors | 799 | 1 | keep |

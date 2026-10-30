@@ -149,10 +149,7 @@ CHAPTERS = [
     ('27', 'administration-governance', 'Administration & Governance', 'M6',
      'Civil services, the administrative structure, and the governance themes that dominate Mains GS-II.',
      ['civil services', 'governance', 'transparency'], 40),
-    ('28', 'elite-document', '“An Elite Document”?', 'M6',
-     'Six charges against the Constituent Assembly, six counters, and the verdict that survives both.',
-     ['debate', 'Austin', 'Ambedkar'], 26),
-    ('29', 'mains-answer', 'Mains Answer Lab', 'M6',
+    ('28', 'mains-answer', 'Mains Answer Lab', 'M6',
      'Question decode, word budgets, a 249-word model answer, a Hindi version and the quote bank.',
      ['15 marks', 'answer writing'], 22),
 ]

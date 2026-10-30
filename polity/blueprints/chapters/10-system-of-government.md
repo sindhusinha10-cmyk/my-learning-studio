@@ -20,15 +20,15 @@ Why the Indian Constitution is parliamentary at the centre, and what that choice
 
 | # | id | heading | words | figures | action |
 |---:|---|---|---:|---:|---|
-| 1 | `s10-0` | The choice | 228 | 0 | keep |
+| 1 | `s10-0` | The choice | 228 | 0 | keep; no plate promised: the promise was withdrawn at R3, because the station depicts no room and no proceeding |
 | 2 | `s10-1` | Two models, one test | 544 | 1 | keep |
 | 3 | `s10-2` | Why this model | 492 | 1 | keep |
 | 4 | `s10-3` | The clauses | 558 | 2 | keep |
 | 5 | `s10-4` | Not a replica | 424 | 1 | keep |
 | 6 | `s10-5` | The cost | 407 | 1 | keep |
 | 7 | `s10-6` | Six tests | 491 | 1 | keep |
-| 8 | `s10-7` | The exam lens | 247 | 0 | keep |
-| 9 | `s10-8` | Madhya Pradesh | 488 | 0 | keep |
+| 8 | `s10-7` | The exam lens | 247 | 0 | keep; no plate promised: the promise was withdrawn at R3, because the station depicts no room and no proceeding |
+| 9 | `s10-8` | Madhya Pradesh | 488 | 0 | keep; no plate promised: the promise was withdrawn at R3, because the station depicts no room and no proceeding |
 | 10 | `s10-9` | Current affairs | 469 | 1 | keep |
 | 11 | `s10-10` | The card | 351 | 0 | keep |
 
