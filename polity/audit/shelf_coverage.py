@@ -82,7 +82,7 @@ FOREIGN_CASES = {"marbury v madison", "mcculloch v maryland", "lochner v new yor
 
 
 def chapter_for_article(key):
-    m = re.match(r"^(\\d{1,3})", key)
+    m = re.match(r"^(\d{1,3})", key)
     if not m:
         return "unmapped"
     num = int(m.group(1))

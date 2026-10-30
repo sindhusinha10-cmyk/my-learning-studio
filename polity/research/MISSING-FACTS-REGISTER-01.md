@@ -22,73 +22,73 @@
 | # | Class | Fact | Volumes | Where it is owed | Status |
 |---:|---|---|---:|---|---|
 | 1 | amendments | 106 | 4 |  | owed |
-| 2 | articles | 351 | 13 | unmapped | owed: check the substance, then print the number |
-| 3 | articles | 335 | 12 | unmapped | owed: check the substance, then print the number |
-| 4 | articles | 334 | 9 | unmapped | owed: check the substance, then print the number |
-| 5 | articles | 118 | 8 | unmapped | owed: check the substance, then print the number |
-| 6 | articles | 157 | 8 | unmapped | owed: check the substance, then print the number |
-| 7 | articles | 307 | 8 | unmapped | owed: check the substance, then print the number |
-| 8 | articles | 243t | 6 | unmapped | owed: check the substance, then print the number |
-| 9 | articles | 243u | 6 | unmapped | owed: check the substance, then print the number |
-| 10 | articles | 344 | 6 | unmapped | owed: check the substance, then print the number |
-| 11 | articles | 348 | 6 | unmapped | owed: check the substance, then print the number |
-| 12 | articles | 135 | 5 | unmapped | owed: check the substance, then print the number |
-| 13 | articles | 162 | 5 | unmapped | owed: check the substance, then print the number |
-| 14 | articles | 243c | 5 | unmapped | owed: check the substance, then print the number |
-| 15 | articles | 243r | 5 | unmapped | owed: check the substance, then print the number |
-| 16 | articles | 331 | 5 | unmapped | owed: check the substance, then print the number |
-| 17 | articles | 350b | 5 | unmapped | owed: check the substance, then print the number |
-| 18 | articles | 371j | 5 | unmapped | owed: check the substance, then print the number |
-| 19 | articles | 159 | 4 | unmapped | owed: check the substance, then print the number |
-| 20 | articles | 243j | 4 | unmapped | owed: check the substance, then print the number |
-| 21 | articles | 243p | 4 | unmapped | owed: check the substance, then print the number |
-| 22 | articles | 274 | 4 | unmapped | owed: check the substance, then print the number |
-| 23 | articles | 333 | 4 | unmapped | owed: check the substance, then print the number |
-| 24 | articles | 346 | 4 | unmapped | owed: check the substance, then print the number |
-| 25 | articles | 349 | 4 | unmapped | owed: check the substance, then print the number |
-| 26 | articles | 139 | 3 | unmapped | owed: check the substance, then print the number |
-| 27 | articles | 139a | 3 | unmapped | owed: check the substance, then print the number |
-| 28 | articles | 216 | 3 | unmapped | owed: check the substance, then print the number |
-| 29 | articles | 220 | 3 | unmapped | owed: check the substance, then print the number |
-| 30 | articles | 243s | 3 | unmapped | owed: check the substance, then print the number |
-| 31 | articles | 243v | 3 | unmapped | owed: check the substance, then print the number |
-| 32 | articles | 243y | 3 | unmapped | owed: check the substance, then print the number |
-| 33 | articles | 264 | 3 | unmapped | owed: check the substance, then print the number |
-| 34 | articles | 272 | 3 | unmapped | owed: check the substance, then print the number |
-| 35 | articles | 286 | 3 | unmapped | owed: check the substance, then print the number |
-| 36 | articles | 289 | 3 | unmapped | owed: check the substance, then print the number |
-| 37 | articles | 298 | 3 | unmapped | owed: check the substance, then print the number |
-| 38 | articles | 312a | 3 | unmapped | owed: check the substance, then print the number |
-| 39 | articles | 314 | 3 | unmapped | owed: check the substance, then print the number |
-| 40 | articles | 322 | 3 | unmapped | owed: check the substance, then print the number |
-| 41 | articles | 347 | 3 | unmapped | owed: check the substance, then print the number |
-| 42 | articles | 354 | 3 | unmapped | owed: check the substance, then print the number |
-| 43 | articles | 35a | 3 | unmapped | owed: check the substance, then print the number |
-| 44 | articles | 361b | 3 | unmapped | owed: check the substance, then print the number |
-| 45 | articles | 366 | 3 | unmapped | owed: check the substance, then print the number |
-| 46 | articles | 371g | 3 | unmapped | owed: check the substance, then print the number |
-| 47 | articles | 106 | 2 | unmapped | owed: check the substance, then print the number |
-| 48 | articles | 119 | 2 | unmapped | owed: check the substance, then print the number |
-| 49 | articles | 131a | 2 | unmapped | owed: check the substance, then print the number |
-| 50 | articles | 243f | 2 | unmapped | owed: check the substance, then print the number |
-| 51 | articles | 243h | 2 | unmapped | owed: check the substance, then print the number |
-| 52 | articles | 243l | 2 | unmapped | owed: check the substance, then print the number |
-| 53 | articles | 243x | 2 | unmapped | owed: check the substance, then print the number |
-| 54 | articles | 278 | 2 | unmapped | owed: check the substance, then print the number |
-| 55 | articles | 285 | 2 | unmapped | owed: check the substance, then print the number |
-| 56 | articles | 290 | 2 | unmapped | owed: check the substance, then print the number |
-| 57 | articles | 302 | 2 | unmapped | owed: check the substance, then print the number |
-| 58 | articles | 303 | 2 | unmapped | owed: check the substance, then print the number |
-| 59 | articles | 330a | 2 | unmapped | owed: check the substance, then print the number |
-| 60 | articles | 332a | 2 | unmapped | owed: check the substance, then print the number |
-| 61 | articles | 334a | 2 | unmapped | owed: check the substance, then print the number |
-| 62 | articles | 353 | 2 | unmapped | owed: check the substance, then print the number |
-| 63 | articles | 359a | 2 | unmapped | owed: check the substance, then print the number |
-| 64 | articles | 367 | 2 | unmapped | owed: check the substance, then print the number |
-| 65 | articles | 371b | 2 | unmapped | owed: check the substance, then print the number |
-| 66 | articles | 371c | 2 | unmapped | owed: check the substance, then print the number |
-| 67 | articles | 371h | 2 | unmapped | owed: check the substance, then print the number |
-| 68 | articles | 386 | 2 | unmapped | owed: check the substance, then print the number |
+| 2 | articles | 351 | 13 | official language, chapter 13 or 27 | owed: check the substance, then print the number |
+| 3 | articles | 335 | 12 | 22-uts-scheduled-tribal-areas | owed: check the substance, then print the number |
+| 4 | articles | 334 | 9 | 22-uts-scheduled-tribal-areas | owed: check the substance, then print the number |
+| 5 | articles | 118 | 8 | 13-union-legislature | owed: check the substance, then print the number |
+| 6 | articles | 157 | 8 | 14-state-executive | owed: check the substance, then print the number |
+| 7 | articles | 307 | 8 | 20-inter-state-relations | owed: check the substance, then print the number |
+| 8 | articles | 243t | 6 | 21-local-government | owed: check the substance, then print the number |
+| 9 | articles | 243u | 6 | 21-local-government | owed: check the substance, then print the number |
+| 10 | articles | 344 | 6 | official language, chapter 13 or 27 | owed: check the substance, then print the number |
+| 11 | articles | 348 | 6 | official language, chapter 13 or 27 | owed: check the substance, then print the number |
+| 12 | articles | 135 | 5 | 15-state-legislature | owed: check the substance, then print the number |
+| 13 | articles | 162 | 5 | 14-state-executive | owed: check the substance, then print the number |
+| 14 | articles | 243c | 5 | 21-local-government | owed: check the substance, then print the number |
+| 15 | articles | 243r | 5 | 21-local-government | owed: check the substance, then print the number |
+| 16 | articles | 331 | 5 | 22-uts-scheduled-tribal-areas | owed: check the substance, then print the number |
+| 17 | articles | 350b | 5 | official language, chapter 13 or 27 | owed: check the substance, then print the number |
+| 18 | articles | 371j | 5 | 23-constitutional-bodies or 24 | owed: check the substance, then print the number |
+| 19 | articles | 159 | 4 | 14-state-executive | owed: check the substance, then print the number |
+| 20 | articles | 243j | 4 | 21-local-government | owed: check the substance, then print the number |
+| 21 | articles | 243p | 4 | 21-local-government | owed: check the substance, then print the number |
+| 22 | articles | 274 | 4 | 20-inter-state-relations | owed: check the substance, then print the number |
+| 23 | articles | 333 | 4 | 22-uts-scheduled-tribal-areas | owed: check the substance, then print the number |
+| 24 | articles | 346 | 4 | official language, chapter 13 or 27 | owed: check the substance, then print the number |
+| 25 | articles | 349 | 4 | official language, chapter 13 or 27 | owed: check the substance, then print the number |
+| 26 | articles | 139 | 3 | 15-state-legislature | owed: check the substance, then print the number |
+| 27 | articles | 139a | 3 | 15-state-legislature | owed: check the substance, then print the number |
+| 28 | articles | 216 | 3 | 17-high-courts | owed: check the substance, then print the number |
+| 29 | articles | 220 | 3 | 17-high-courts | owed: check the substance, then print the number |
+| 30 | articles | 243s | 3 | 21-local-government | owed: check the substance, then print the number |
+| 31 | articles | 243v | 3 | 21-local-government | owed: check the substance, then print the number |
+| 32 | articles | 243y | 3 | 21-local-government | owed: check the substance, then print the number |
+| 33 | articles | 264 | 3 | 20-inter-state-relations | owed: check the substance, then print the number |
+| 34 | articles | 272 | 3 | 20-inter-state-relations | owed: check the substance, then print the number |
+| 35 | articles | 286 | 3 | 20-inter-state-relations | owed: check the substance, then print the number |
+| 36 | articles | 289 | 3 | 20-inter-state-relations | owed: check the substance, then print the number |
+| 37 | articles | 298 | 3 | 20-inter-state-relations | owed: check the substance, then print the number |
+| 38 | articles | 312a | 3 | 23-constitutional-bodies | owed: check the substance, then print the number |
+| 39 | articles | 314 | 3 | 23-constitutional-bodies | owed: check the substance, then print the number |
+| 40 | articles | 322 | 3 | 23-constitutional-bodies | owed: check the substance, then print the number |
+| 41 | articles | 347 | 3 | official language, chapter 13 or 27 | owed: check the substance, then print the number |
+| 42 | articles | 354 | 3 | 18-emergency | owed: check the substance, then print the number |
+| 43 | articles | 35a | 3 | 08a-08b-08c fundamental rights | owed: check the substance, then print the number |
+| 44 | articles | 361b | 3 | 12-union-executive | owed: check the substance, then print the number |
+| 45 | articles | 366 | 3 | 12-union-executive | owed: check the substance, then print the number |
+| 46 | articles | 371g | 3 | 23-constitutional-bodies or 24 | owed: check the substance, then print the number |
+| 47 | articles | 106 | 2 | 13-union-legislature | owed: check the substance, then print the number |
+| 48 | articles | 119 | 2 | 13-union-legislature | owed: check the substance, then print the number |
+| 49 | articles | 131a | 2 | 15-state-legislature | owed: check the substance, then print the number |
+| 50 | articles | 243f | 2 | 21-local-government | owed: check the substance, then print the number |
+| 51 | articles | 243h | 2 | 21-local-government | owed: check the substance, then print the number |
+| 52 | articles | 243l | 2 | 21-local-government | owed: check the substance, then print the number |
+| 53 | articles | 243x | 2 | 21-local-government | owed: check the substance, then print the number |
+| 54 | articles | 278 | 2 | 20-inter-state-relations | owed: check the substance, then print the number |
+| 55 | articles | 285 | 2 | 20-inter-state-relations | owed: check the substance, then print the number |
+| 56 | articles | 290 | 2 | 20-inter-state-relations | owed: check the substance, then print the number |
+| 57 | articles | 302 | 2 | 20-inter-state-relations | owed: check the substance, then print the number |
+| 58 | articles | 303 | 2 | 20-inter-state-relations | owed: check the substance, then print the number |
+| 59 | articles | 330a | 2 | 22-uts-scheduled-tribal-areas | owed: check the substance, then print the number |
+| 60 | articles | 332a | 2 | 22-uts-scheduled-tribal-areas | owed: check the substance, then print the number |
+| 61 | articles | 334a | 2 | 22-uts-scheduled-tribal-areas | owed: check the substance, then print the number |
+| 62 | articles | 353 | 2 | 18-emergency | owed: check the substance, then print the number |
+| 63 | articles | 359a | 2 | 18-emergency | owed: check the substance, then print the number |
+| 64 | articles | 367 | 2 | 12-union-executive | owed: check the substance, then print the number |
+| 65 | articles | 371b | 2 | 23-constitutional-bodies or 24 | owed: check the substance, then print the number |
+| 66 | articles | 371c | 2 | 23-constitutional-bodies or 24 | owed: check the substance, then print the number |
+| 67 | articles | 371h | 2 | 23-constitutional-bodies or 24 | owed: check the substance, then print the number |
+| 68 | articles | 386 | 2 | 23-constitutional-bodies or 24 | owed: check the substance, then print the number |
 | 69 | cases | a p v challa ramkrishna reddy | 3 |  | owed: named case |
 | 70 | cases | a p v m r apparao | 3 |  | owed: named case |
 | 71 | cases | ashok hurra v ashok hurra | 3 |  | owed: named case |
