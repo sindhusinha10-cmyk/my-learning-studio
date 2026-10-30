@@ -1,91 +1,91 @@
 # The Madhya Pradesh section: the State's own current affairs, 2020 to press
 
-**STATUS: proposed. Auditor 2's working file. Planner seed, 31 October 2026.**
-**Measured today: 568 Madhya Pradesh mentions across 28 of 32 pages, and `26-elections-rpa` has one. The State case is a chapter duty that most chapters pass thinly.**
+**STATUS: proposed. Prepared by the planner acting as Auditor 2 on 31 October 2026. Every row is a register row; the id is the evidence.**
 
-## 1. Where the section lives, and it lives in two places
+**30 State rows in five groups. 5 are `owed` with a certain instrument and 25 are `to verify` with what to open.**
 
-| Place | What it carries | Why there |
+## Group 1, the Constitution and the State
+
+**6 rows.**
+
+| Id | Date | Event | Lands in | Status | Source to open |
+|---|---|---|---|---|---|
+| `CA-0024` | 2021-12-20 | Madhya Pradesh reorganisation of districts announced by the State | `07` at `s6-4` | to verify | the State notifications of 2021 |
+| `CA-0048` | 2023-11-17 | Madhya Pradesh Assembly election held, result on 3 December 2023 | `15` at `s14-5` | owed | Election Commission result sheets of December 2023 |
+| `CA-0056` | 2023-06-15 | Madhya Pradesh's Legislative Council demand resolution repeated | `15` at `s14-2` | to verify | the Assembly resolution and the Union's reply |
+| `CA-0057` | 2023-09-01 | Madhya Pradesh High Court benches question raised in the Assembly | `17` at `s16-1` | to verify | the Assembly questions and the Union law ministry replies |
+| `CA-0112` | 2025-12-10 | Article 169 and the Madhya Pradesh Council demand revived | `15` at `s14-2` | to verify | the 2025 resolution and the Union's reply |
+| `CA-0125` | 2026-08-01 | Madhya Pradesh High Court benches demand and the 2026 replies | `17` at `s16-1` | to verify | the 2026 correspondence |
+
+## Group 2, the schemes that became practice
+
+**2 rows.**
+
+| Id | Date | Event | Lands in | Status | Source to open |
+|---|---|---|---|---|---|
+| `CA-0037` | 2022-12-19 | Madhya Pradesh's Ladli Behna announced in the State Budget | `09` at `s8-4` | to verify | the State Budget speech of 2023 and the scheme order |
+| `CA-0039` | 2023-03-01 | Ladli Behna Yojana payments begin in Madhya Pradesh | `09` at `s8-4` | owed | the State order and the 2023 budget line |
+
+## Group 3, the courts and the commissions
+
+**4 rows.**
+
+| Id | Date | Event | Lands in | Status | Source to open |
+|---|---|---|---|---|---|
+| `CA-0079` | 2024-12-02 | Fortieth year of the Bhopal gas tragedy observed | `24` at `s23-4` | to verify | the surviving litigation record and the 2024 proceedings |
+| `CA-0088` | 2024-09-05 | Madhya Pradesh State Information Commission orders on RTI | `24` at `s23-5` | to verify | the Commission's orders of 2024 |
+| `CA-0089` | 2024-10-10 | Madhya Pradesh Lokayukta annual report tabled | `24` at `s23-1` | to verify | the report and the Assembly tabling |
+| `CA-0114` | 2025-06-10 | Madhya Pradesh State Human Rights Commission reports | `24` at `s23-3` | to verify | the Commission's annual reports |
+
+## Group 4, the elections
+
+**4 rows.**
+
+| Id | Date | Event | Lands in | Status | Source to open |
+|---|---|---|---|---|---|
+| `CA-0046` | 2023-09-28 | Constitution (106th Amendment) Act 2023 receives assent, Act 47 of 2023 | `26` at `s25-1` | owed | Act 47 of 2023, Articles 330A and 332A |
+| `CA-0067` | 2024-06-05 | Madhya Pradesh's Lok Sabha result declared | `26` at `s25-2` | to verify | the State results of 2024 |
+| `CA-0092` | 2025-01-15 | Madhya Pradesh panchayat elections held | `21` at `s20-4` | to verify | State Election Commission orders and results |
+| `CA-0098` | 2025-05-05 | Madhya Pradesh urban local body elections held | `21` at `s20-1` | to verify | State Election Commission results |
+
+## Group 5, the geography that is law
+
+**14 rows.**
+
+| Id | Date | Event | Lands in | Status | Source to open |
+|---|---|---|---|---|---|
+| `CA-0014` | 2021-03-22 | Ken-Betwa link memorandum signed between Madhya Pradesh and Uttar Pradesh | `20` at `s19-4` | owed | the memorandum of 22 March 2021 |
+| `CA-0054` | 2023-12-31 | Sixteenth Finance Commission constituted for the period from 2026 | `19` at `s18-10` | owed | the Finance Commission notification and terms of reference |
+| `CA-0069` | 2024-07-01 | Madhya Pradesh Global Investors Summit preparation and the State budget line | `27` at `s26-4` | to verify | the State budget 2024 to 2025 |
+| `CA-0090` | 2024-12-25 | Ken-Betwa link foundation stone laid | `20` at `s19-4` | to verify | the 2024 announcement and the project documents |
+| `CA-0093` | 2025-02-24 | Madhya Pradesh Global Investors Summit held at Bhopal | `27` at `s26-4` | to verify | the State government's summit papers |
+| `CA-0099` | 2025-05-20 | Sixteenth Finance Commission report finalised before submission | `19` at `s18-10` | to verify | the Commission's papers |
+| `CA-0108` | 2025-10-15 | Madhya Pradesh's welfare budget share for 2025 to 2026 | `19` at `s18-12` | to verify | the State budget documents |
+| `CA-0111` | 2025-12-01 | Madhya Pradesh skill and employment mission ordered | `27` at `s26-4` | to verify | the State order of 2025 |
+| `CA-0113` | 2025-01-05 | Madhya Pradesh tribal districts and the Fifth Schedule in Jhabua and Mandla | `22` at `s21-5` | to verify | the State notifications and the Governor's reports |
+| `CA-0116` | 2026-02-01 | Sixteenth Finance Commission submits its report | `19` at `s18-10` | to verify | the report, the devolution share, the grant heads |
+| `CA-0119` | 2026-03-15 | States' fiscal demands before the new Finance Commission cycle | `19` at `s18-10` | to verify | the States' memoranda |
+| `CA-0120` | 2026-04-01 | Madhya Pradesh budget 2026 to 2027 and the welfare line | `19` at `s18-12` | to verify | the State budget documents |
+| `CA-0122` | 2026-06-01 | Madhya Pradesh forest rights rules and the Fifth Schedule consultation | `22` at `s21-5` | to verify | the State rules |
+| `CA-0134` | 2021-11-01 | Madhya Pradesh Fifth Schedule districts and the Governor's report | `22` at `s21-5` | to verify | the Governor's report and the State notifications |
+
+## The test that keeps the section from padding
+
+**A State row is not a national row with the State appended.** The test: would this sentence be true of any State? If yes it is a national row and this section does not carry it.
+
+**A pass:** the Madhya Pradesh Assembly election of 2023, because the House it constituted, the Ministry formed in December 2023 and the Assembly's own business are the State's. **A fail:** any sentence of the form "the State welcomed the Finance Commission report".
+
+## What is still missing, said plainly
+
+**The State material is not on the shelf.** The thirty volumes carry national polity; the State gazette, the budgets, the High Court orders and the Commission reports are outside them. **So eight to twelve of these rows are openable now and the rest are `to verify` until the State documents are pulled.** The auditor's review should say which is which, and the count of thirty must not be read as thirty sourced facts.
+
+## The State's own constitutional text, and where the section uses it
+
+| Provision | The State's use | Rows |
 |---|---|---|
-| **Appendix A, `sA-2`** | the full State ledger, 2020 to press, grouped as below | the revision instrument, one place to find the State |
-| **the chapters named in the last column** | one dated paragraph each, at the station that teaches the subject | the standing rule that a fact lives where it is explained |
-
-**The appendix does not replace the chapter paragraph.** It indexes it.
-
-## 2. The five groups, and the rows each needs
-
-### Group 1, the Constitution and the State (4 rows)
-
-| Row to open | Date to verify | Lands in |
-|---|---|---|
-| Madhya Pradesh's demand for a Legislative Council under Article 169, and where the resolution stands | 2024 to 2026 | `15-state-legislature` |
-| The Madhya Pradesh High Court benches question, principal seat at Jabalpur, benches at Indore and Gwalior | 2023 to 2026 | `17-high-courts` |
-| Fifth Schedule districts and PESA in Jhabua, Mandla, Dindori, Alirajpur and Barwani | 2020 to 2026 | `22-uts-scheduled-tribal-areas` |
-| The State's Article 131 and water references, including the Narmada and the Ken-Betwa | 2021 to 2026 | `19` and `20` |
-
-### Group 2, the schemes that became law (5 rows)
-
-| Row to open | Date to verify | Lands in |
-|---|---|---|
-| Ladli Behna Yojana, the order, the amount, and the 2024 and 2025 changes | 2023 to 2026 | `09-dpsp` |
-| The 2025 litigation and the cash transfer questions | 2025 | `09-dpsp` |
-| The State's food security and Article 47 line | 2023 to 2026 | `09-dpsp` |
-| The State Budget's welfare share, from the budget documents | 2024 to 2026 | `19-centre-state-relations` |
-| The 2025 skill and employment mission, by government order | 2025 | `27-administration-governance` |
-
-### Group 3, the courts and the commissions (4 rows)
-
-| Row to open | Date to verify | Lands in |
-|---|---|---|
-| The Madhya Pradesh Human Rights Commission's reports and vacancies | 2023 to 2026 | `24-non-constitutional-bodies` |
-| The State Information Commission and RTI orders | 2023 to 2026 | `24` |
-| The State Election Commission and the 2025 panchayat and municipal elections | 2025 | `21-local-government` |
-| The Lokayukta's 2024 to 2026 reports | 2024 to 2026 | `24` |
-
-### Group 4, the elections (4 rows)
-
-| Row to open | Date to verify | Lands in |
-|---|---|---|
-| The November 2023 Assembly election, the result and the new Ministry sworn in December 2023 | 2023 | `15-state-legislature` |
-| The 2024 Lok Sabha result in the State, seat by seat | 2024 | `26-elections-rpa` |
-| The 2025 urban local body elections and the reservation litigation | 2025 | `21-local-government` |
-| The 2025 panchayat elections and the State Election Commission orders | 2025 | `21` |
-
-### Group 5, the geography that is law (4 rows)
-
-| Row to open | Date to verify | Lands in |
-|---|---|---|
-| Ken-Betwa, the memorandum, the works and the displacement question | 2021 to 2026 | `20-inter-state-relations` |
-| The Narmada and the Sardar Sarovar share, and the State's stand | 2020 to 2026 | `20` |
-| The 2024 Bhopal gas tragedy fortieth year, and the pending litigation | 2024 | `18-emergency` or `24` |
-| The State's forest rights and the 2026 rules | 2023 to 2026 | `22` |
-
-## 3. The rule that keeps the section from padding
-
-**A State row is not a national row with the State appended.** The test, applied to every row:
-
-> **Would this sentence be true of any State?** If yes, it is a national row, it goes in the national ledger, and the Madhya Pradesh section does not carry it.
-
-**Example of a pass:** the 2025 panchayat elections are held in every State, but **the reservation litigation and the State Election Commission's orders are Madhya Pradesh's own**, so the row stands and it quotes the order.
-
-**Example of a fail:** "the State welcomed the 16th Finance Commission report". That is not an event.
-
-## 4. The floor, and how it is checked
-
-1. **Twenty rows minimum**, at least three in each of the five groups.
-2. **Every row carries a government order, a judgment, a commission report or a gazette**, or it is `to verify` with the date.
-3. **Every row names its chapter and station**, and the station must exist or be proposed with an id.
-4. **At least four rows must reference the State's own constitutional text**: Article 169, Article 226 and the benches, the Fifth Schedule, or Article 131.
-5. **The appendix section prints the five groups in order**, with a line count under each, so a reader sees the balance.
-
-## 5. What the auditor must open, and it is the hard part
-
-**State material is not in the 30 volumes on the shelf.** The sources are:
-
-- the **Madhya Pradesh Gazette** and the **State Budget documents**;
-- the **Madhya Pradesh High Court** judgments, which publish their own text;
-- the **State Election Commission** orders and results;
-- the **Lokayukta** and **State Information Commission** annual reports;
-- the **Ministry of Home Affairs** and **Finance Commission** papers for the inter state rows.
-
-**None of that is in the repository today.** So the honest expectation: **the auditor will close perhaps eight of the twenty rows from openable sources and will mark the rest `to verify` with the date and what to open.** That is a pass, and the report says it plainly rather than filling the gaps from memory.
+| Article 169 | the Legislative Council demand, unresolved | `CA-0056` |
+| Article 214 and 226 | the principal seat at Jabalpur and the benches at Indore and Gwalior | `CA-0057` |
+| Article 243C to 243K | the panchayat and municipal elections of 2025 | group 4 |
+| Article 262 and the Ken-Betwa agreement | water shared without a tribunal | `CA-0014` |
+| Paragraph 3 of the Fifth Schedule | six scheduled districts | `CA-0102` |
+| Article 202 to 204 | the State Budget and the welfare line | group 5 |

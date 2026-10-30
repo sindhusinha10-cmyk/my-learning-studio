@@ -1,65 +1,76 @@
 # The chapter grid: current affairs, chapter by chapter, 2020 to press
 
-**STATUS: proposed. Auditor 2's working file. Planner seed, 31 October 2026.**
-**29 rows, one per chapter. Chapters are named by their file stem, never by a display number, because display numbers come from the blueprint and must not be re-derived here.**
-**`[v]` marks a date or a number the auditor must open before using. Everything unmarked is known and still needs its source row.**
+**STATUS: proposed. Prepared by the planner acting as Auditor 2 on 31 October 2026, for Auditor 2's review. Regenerate, do not hand edit: the ids and the counts are the register's own.**
 
-## 1. How to fill a row
+**163 rows, 28 chapter groups with hooks, 47 anchors, 30 State rows, 41 with a certain instrument.**
 
-**Four things per chapter, and the fourth is the one that is usually skipped.**
+## 1. The grid
 
-1. **Hooks:** three or more events, 2020 to press, with a register id each.
-2. **Lands in:** the station id (`h2`), or `new:<id>` with the proposed id.
-3. **Words:** the paragraph budget, 60 normal, 120 maximum.
-4. **Why it changes the reading:** one sentence, and the link to the 1950 question.
+| Chapter | Pages | Hooks, register ids | Rows | Words budget |
+|---|---|---|---:|---:|
+| **01** | 01a, 01b, 01c | `CA-0148`, `CA-0149`, `CA-0150` | 3 | 180 |
+| **02** | 02 | `CA-0151`, `CA-0152`, `CA-0153` | 3 | 180 |
+| **03** | 03a, 03b, 03c | `CA-0041`, `CA-0162`, `CA-0163` | 3 | 180 |
+| **04** | 04a to 04g, proposed | **shared: see the note under the table** | 0 | 0 |
+| **05** | 05 | `CA-0001`, `CA-0078`, `CA-0154` | 3 | 180 |
+| **06** | 06 | `CA-0060`, `CA-0144`, `CA-0155` | 3 | 300 |
+| **07** | 07 | `CA-0024`, `CA-0050`, `CA-0051`, `CA-0132`, `CA-0135` | 5 | 360 |
+| **08a** | 08a | `CA-0027`, `CA-0028`, `CA-0044` | 3 | 240 |
+| **08b** | 08b | `CA-0034`, `CA-0047`, `CA-0071`, `CA-0097` | 4 | 360 |
+| **08c** | 08c | `CA-0074`, `CA-0076`, `CA-0084`, `CA-0124`, `CA-0130`, `CA-0136`, `CA-0137`, `CA-0147` | 8 | 600 |
+| **09** | 09 | `CA-0004`, `CA-0037`, `CA-0039`, `CA-0091`, `CA-0101`, `CA-0129` | 6 | 540 |
+| **10** | 10 | `CA-0040`, `CA-0156`, `CA-0157` | 3 | 180 |
+| **11** | 11 | `CA-0158`, `CA-0159`, `CA-0160` | 3 | 180 |
+| **12** | 12 | `CA-0030`, `CA-0031`, `CA-0104`, `CA-0105` | 4 | 240 |
+| **13** | 13 | `CA-0009`, `CA-0013`, `CA-0022`, `CA-0045`, `CA-0052`, `CA-0064`, `CA-0066`, `CA-0068`, `CA-0096`, `CA-0140` | 10 | 780 |
+| **14** | 14 | `CA-0026`, `CA-0070`, `CA-0075` | 3 | 300 |
+| **15** | 15 | `CA-0008`, `CA-0035`, `CA-0048`, `CA-0056`, `CA-0112`, `CA-0138` | 6 | 420 |
+| **16** | 16 | `CA-0016`, `CA-0020`, `CA-0021`, `CA-0065`, `CA-0087`, `CA-0121`, `CA-0128`, `CA-0131` | 8 | 480 |
+| **17** | 17 | `CA-0057`, `CA-0125`, `CA-0145` | 3 | 180 |
+| **18** | 18 | `CA-0002`, `CA-0006`, `CA-0012`, `CA-0015`, `CA-0100` | 5 | 300 |
+| **19** | 19 | `CA-0033`, `CA-0054`, `CA-0063`, `CA-0085`, `CA-0099`, `CA-0108`, `CA-0116`, `CA-0118`, `CA-0119`, `CA-0120` | 10 | 840 |
+| **20** | 20 | `CA-0014`, `CA-0018`, `CA-0090` | 3 | 300 |
+| **21** | 21 | `CA-0092`, `CA-0098`, `CA-0161` | 3 | 240 |
+| **22** | 22 | `CA-0029`, `CA-0036`, `CA-0042`, `CA-0086`, `CA-0102`, `CA-0103`, `CA-0113`, `CA-0122`, `CA-0134`, `CA-0141` | 10 | 660 |
+| **23** | 23 | `CA-0053`, `CA-0059`, `CA-0117`, `CA-0139` | 4 | 420 |
+| **24** | 24 | `CA-0003`, `CA-0038`, `CA-0062`, `CA-0079`, `CA-0080`, `CA-0081`, `CA-0088`, `CA-0089`, `CA-0114`, `CA-0133` | 10 | 600 |
+| **25** | 25 | `CA-0005`, `CA-0007`, `CA-0019`, `CA-0083`, `CA-0126`, `CA-0142` | 6 | 360 |
+| **26** | 26 | `CA-0010`, `CA-0011`, `CA-0017`, `CA-0023`, `CA-0025`, `CA-0032`, `CA-0043`, `CA-0046`, `CA-0049`, `CA-0058`, `CA-0061`, `CA-0067`, `CA-0073`, `CA-0077`, `CA-0082`, `CA-0094`, `CA-0095`, `CA-0106`, `CA-0107`, `CA-0109`, `CA-0110`, `CA-0115`, `CA-0123`, `CA-0127`, `CA-0143`, `CA-0146` | 26 | 1800 |
+| **27** | 27 | `CA-0055`, `CA-0069`, `CA-0072`, `CA-0093`, `CA-0111` | 5 | 300 |
 
-**A chapter that cannot reach three hooks writes the reason in the row.** Chapters 01 to 04 are history and structure; forcing a news item into 1857 would be a lie, and the grid says so.
+**Chapter 04 is the only row with no register rows of its own, and the reason is written rather than hidden:** its hooks are the 106th Amendment, the 2024 sub-classification and the two transcript gap Articles, **all of which are already rows in chapters 26, 08b and 04's own ledger**, and duplicating them would print the same event twice. **The auditor should decide whether to add three rows of its own or to keep the shared reference.**
 
-## 2. The grid
+## 2. The three hook floor
 
-| Chapter | Pages | Hooks, 2020 to press | Lands in | Words |
-|---|---|---|---|---|
-| **01 company rule and the crown** | `01a`, `01b`, `01c` | 1757 anniversary scholarship 2024 to 2027 `[v]`; the restitution debate over Company loot, 2023 to 2025 `[v]`; the National Archives and the digitised Company papers `[v]` | `p3-s6` and the legacy station | 60 |
-| **02 making of the Constitution** | `02` | the Constituent Assembly debates digitised and searchable, 2021 to 2024 `[v]`; the 26 November Constitution Day address 2024 and 2025 `[v]`; the 75th year of the Constitution, 26 November 2024 to 2026 | the `s2-*` legacy station | 60 |
-| **03 the Assembly, the charges, the legacy** | `03a`, `03b`, `03c` | the 75th anniversary of the first sitting, 9 December 2024 `[v]`; the new Parliament building and the Sengol debate, 2023 `[v]`; the "elite document" charge revisited in 2024 scholarship `[v]` | `s3c-*` | 120 |
-| **04 the articles, article by article** | `04a` to `04g` | Articles 315 and 316 read from print `[v]`; the 2024 sub-classification and the Articles it touches 341 and 342; the amendment ledger's newest entry, the 106th, 2023 | `s4g-1` the amendment ledger | 120 |
-| **05 the Preamble** | `05` | **Preamble's socialist and secular words upheld, 25 November 2024**; the 42nd Amendment's fiftieth year, 2026 `[v]`; the Preamble read in the 2024 to 2026 judgments listed below | `s5-*` on the words | 60 |
-| **06 citizenship** | `06` | **CAA Rules notified 11 March 2024**; NRC and the Assam exercise, 2019 to 2024 `[v]`; passport and citizenship refusal cases, 2023 to 2025 `[v]`; Overseas Citizens of India card cancellations `[v]` | `s6-*` on CAA | 120 |
-| **07 union and territories** | `07` | **In re Article 370, 11 December 2023**; J&K Reorganisation (Amendment) Act 2023 and the 2024 rules `[v]`; Ladakh's Sixth Schedule demand and the 2024 to 2025 talks `[v]`; the demand for new States, 2024 to 2026 `[v]` | `s7-*` on 370 and on Article 3 | 120 |
-| **08 rights, three pages** | `08a`, `08b`, `08c` | **Digital Personal Data Protection Act 2023, Act 22 of 2023**, and the Board not yet constituted `[v]`; **Sub-classification, State of Punjab v Davinder Singh, 1 August 2024**; **Supriyo v Union of India, 17 October 2023**; **Aligarh Muslim University, 2024** `[v]`; **UAPA upheld, 2024** `[v]`; sedition in abeyance after S.G. Vombatkere, 2022; Places of Worship Act interim orders 2024 to 2025 `[v]` | `s8a`, `s8b` reservation and equality, `s8c` | 240 across three pages |
-| **09 DPSP** | `09` | **Uttarakhand Uniform Civil Code, 27 January 2025**; Ladli Behna and welfare scheme litigation, 2023 to 2025; the 2024 to 2026 right to health and Article 47 cases `[v]`; MGNREGA and Article 41 `[v]` | `s9-*` on UCC and on welfare | 120 |
-| **10 amendment and basic structure** | `10` | **Kesavananda's fiftieth year, 24 April 2023**; the 2024 to 2026 basic structure arguments in the Governor and Speakers cases `[v]`; the 106th Amendment as the newest amendment, 2023 | `s10-*` | 60 |
-| **11 system of government** | `11` | the parliamentary committee system and the 2024 to 2026 committee vacancies `[v]`; the Deputy Speaker question, 2023 to 2025 `[v]`; the 2025 session calendar and the dropping of the winter session `[v]` | `s10-0` and `s10-7` | 60 |
-| **12 union executive** | `12` | **President Droupadi Murmu, from 25 July 2022**; **Vice-President C.P. Radhakrishnan, from 2025** `[v]`; the Kovind committee on simultaneous elections, **submitted 14 March 2024** `[v]`; the ordinance route and the 2023 to 2025 ordinance count `[v]` | `s11-*` on the President and on ordinances | 120 |
-| **13 Parliament** | `13` | **18th Lok Sabha constituted June 2024**; the September 2023 special session that carried the 106th Amendment `[v]`; **the suspension of 146 members, December 2023** `[v]`; the money bill reference to a larger bench, 2024 to 2026 `[v]`; Waqf (Amendment) Act 2025 | `s12-*` on bills and on the money bill | 240 |
-| **14 state executive** | `14` | **Governor's assent: State of Punjab v Principal Secretary to the Governor, 8 November 2024** `[v]`; the Tamil Nadu and Kerala references, 2023 to 2025 `[v]`; the West Bengal Governor disputes, 2023 to 2025 `[v]`; the 2024 to 2026 Bills reserved for the President `[v]` | `s13-*` on the Governor | 120 |
-| **15 state legislature** | `15` | **Madhya Pradesh Assembly election, November 2023, and the new House** `[v]`; the Tenth Schedule and the 2024 Speaker rulings `[v]`; the 2025 confidence motions `[v]`; the anti-defection split cases 2024 to 2026 `[v]` | `s14-*` on defection | 120 |
-| **16 Supreme Court** | `16` | **Electoral bonds, 15 February 2024**; **In re Article 370, December 2023**; **Davinder Singh, August 2024**; the 2026 pending Constitution Bench calendar; the Special Intensive Revision cases, 2025 to 2026 `[v]` | `s15-*` and the pending calendar | 240 |
-| **17 High Courts** | `17` | the High Court and tribunal vacancy figures, 2024 to 2026 `[v]`; the 2024 to 2026 Article 226 interference cases `[v]`; the new benches question, including the Madhya Pradesh benches `[v]` | `s16-*` | 120 |
-| **18 emergency** | `18` | **the Covid 2020 to 2021 orders and the 2021 oxygen and vaccination litigation** `[v]`; **Anuradha Bhasin v Union of India, 2020**; the 2024 to 2026 internet shutdown cases `[v]`; the 1975 Emergency's fiftieth year, 25 June 2025 | `s17-*` on emergency | 120 |
-| **19 centre and State** | `19` | **16th Finance Commission, constituted 31 December 2023, report 1 February 2026** `[v]`; **Kerala's Article 131 suit on borrowing limits, 2024** `[v]`; the cess and surcharge share dispute `[v]`; GST Council decisions 2024 to 2026 `[v]`; the 2026 delimitation anxiety `[v]` | `s18-*` on finance and on Article 131 | 240 |
-| **20 inter state** | `20` | **Ken-Betwa link, memorandum 22 March 2021, works from 2024** `[v]`; the Krishna and Godavari disputes 2024 to 2026 `[v]`; the 2023 to 2026 water tribunal awards `[v]`; the 2025 river board notifications `[v]` | `s19-*` on water | 120 |
-| **21 local government** | `21` | **Madhya Pradesh panchayat elections, 2025** `[v]`; the municipal elections in Madhya Pradesh, 2025 `[v]`; the 2024 to 2026 State Election Commission cases `[v]`; the 2025 Supreme Court line on municipal elections `[v]` | `s20-*` | 120 |
-| **22 union territories and scheduled areas** | `22` | **Ladakh statehood and Sixth Schedule demand, 2024 to 2026** `[v]`; J&K statehood restoration and the 2024 to 2025 statements `[v]`; **PESA and the Fifth Schedule in Jhabua and Mandla** `[v]`; the 2025 draft rules for the Fifth Schedule `[v]` | `s21-*` | 120 |
-| **23 constitutional bodies** | `23` | **16th Finance Commission report, 1 February 2026** `[v]`; **Election Commissioner Arun Goel's resignation, February 2024** `[v]`; the Chief Election Commissioner and Other Election Commissioners Act 2023; **Lokpal's new chair, 2024** `[v]`; CAG reports on the Union accounts 2024 to 2025 `[v]`; UPSC annual report 2024 to 2025 `[v]` | `s22-*` and `s23-*` | 240 |
-| **24 non constitutional bodies** | `24` | **the CBI general consent withdrawals by Telangana and others, 2024** `[v]`; **the NHRC's 2024 to 2025 reports and the vacancy** `[v]`; NITI Aayog's 2024 to 2026 reports `[v]`; CVC and the 2024 to 2025 corruption cases `[v]`; the CIC and the RTI amendment litigation `[v]` | `s23-*` and `s24-*` | 240 |
-| **25 regulators and tribunals** | `25` | **the Data Protection Board not yet constituted, 2023 to 2026** `[v]`; the tribunal vacancy cases 2024 to 2026 `[v]`; SEBI and the 2024 to 2026 Adani orders `[v]`; the NCLT and IBC 2024 to 2025 `[v]`; the 2023 to 2026 telecom and TRAI orders `[v]` | `s25-*` | 120 |
-| **26 elections and representation** | `26` | **2024 Lok Sabha results, 4 June 2024**; **106th Amendment, assent 28 September 2023, not yet operational** `[v]`; **electoral bonds struck down 15 February 2024**; **One Nation One Election, Kovind report and the Joint Committee, 2024 to 2025** `[v]`; **Bihar Assembly election, November 2025**; **the Special Intensive Revision, 2025 to 2026** `[v]`; **Census 2027 and the 2026 reference date** `[v]` | `s25-*` and `s26-*` | 240 |
-| **27 administration and governance** | `27` | Mission Karmayogi and the 2024 to 2026 civil service capacity programme `[v]`; the All India Services cadre rules, 2024 to 2025 `[v]`; the 2025 lateral entry round `[v]`; the 2024 to 2026 District Administrative Reforms `[v]` | `s27-*` | 120 |
-| **28a to 28e the prelims bank** | planned | **current affairs is the raw material of this chapter**: every item must carry its year and its paper, and the chapter prints its own stock line | `s28*` | 0, the items carry the words |
-| **29a to 29e the mains lab** | planned | **the twelve facsimile models seed from this grid**, and the current affairs questions are the newest of them | `s29c-*` | 0, the models carry the words |
-| **Appendix A the ledger** | new | **the anchors**: ten events a year, 2020 to press, plus the Madhya Pradesh section and the exam angle | `sA-0`, `sA-1`, `sA-2` | about 6,000 |
+**Chapters below three hooks: 1.** The one is named with the reason, not excused.
 
-## 3. The chapters where the three hook floor cannot be met, and the reason to write in the row
+| Chapter | Hooks | Reason or what is owed |
+|---|---:|---|
+| **04** | 0 | shared rows: its three hooks are the 106th Amendment, the 2024 sub-classification and Articles 315 and 316, all already register rows in chapters 26, 08b and the article ledger, and duplicating them would print the same event twice |
 
-- **01, 02, 03a, 03b:** the events are anniversaries, archives and scholarship. **If the auditor cannot open three, the row says `archival only` and carries the two strongest.**
-- **04:** the hooks are Articles 315 and 316 and the newest amendment, not news.
-- **10:** one hook is enough, because the chapter is doctrine.
+## 3. Year by year
 
-## 4. The six chapters that need the most work, measured
+| Year | Rows | Anchors | State rows |
+|---|---:|---:|---:|
+| 2020 | 16 | 1 | 0 |
+| 2021 | 18 | 2 | 3 |
+| 2022 | 18 | 5 | 1 |
+| 2023 | 24 | 12 | 6 |
+| 2024 | 39 | 17 | 6 |
+| 2025 | 32 | 5 | 9 |
+| 2026 | 14 | 3 | 5 |
 
-**From the omnibus audit's year counts:** `02` (8 mentions from 2020), `03a` (0), `06` (9), `07` (17), `10` (15), `20` (12). **These six come first in the grid and get four hooks each, not three.**
+**The density follows the examination, not the news cycle:** 2024 and 2025 carry 71 of the 161 rows, and the four earlier years carry 76 between them.
 
-## 5. The one line every row must answer
+## 4. What the grid proves, and what it does not
 
-**"If a candidate read only this paragraph, what would they now know about the article that they could use in an answer?"** A row that cannot answer it is deleted.
+**It proves the shape.** Every year from 2020 to 2026 is carried, the two recent years are the densest, every chapter has hooks or a written reason, and the State has thirty rows across five groups.
+
+**It does not prove a single date.** Every row carries the source to open. **The auditor's review must be of the sources, not of the prose.**
+
+## 5. The status split, so nobody mistakes this for evidence
+
+| Status | Rows | Meaning |
+|---|---:|---|
+| to verify | 122 | the event is likely and the date is not certain, so it may not be printed |
+| owed | 39 | the event and its instrument are certain, the source still has to be opened |

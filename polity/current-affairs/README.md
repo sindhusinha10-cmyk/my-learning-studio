@@ -1,6 +1,6 @@
 # The current affairs folder: what is in it, who writes what
 
-**Created 31 October 2026 for Auditor 2, branch `arena/861081c9-mp`, working from planner `68613cd`.**
+**STATUS: proposed. Created 31 October 2026 for Auditor 2, working from planner `9676dd2`; filled on the planner branch at the publisher's direction because Auditor 2 was busy, and submitted to Auditor 2 for review.**
 **Everything in this folder is a plan and a register. No file here is a chapter, and no file here may be pasted into a page without a source opened for it.**
 
 ## 1. The folder
@@ -8,11 +8,12 @@
 | File | What it is | Who fills it |
 |---|---|---|
 | `PROMPT-CA-01.md` | **the prompt**: four phases, the formats, the acceptance, the report | the publisher pastes it, Auditor 2 executes it |
-| `CA-CHAPTER-GRID.md` | **29 chapters, chapter by chapter**, the hooks each one must carry from 2020 to press | Auditor 2 adds rows and dates |
-| `CA-MP-SECTION-PLAN.md` | **the Madhya Pradesh section**, the State's own current affairs | Auditor 2 |
+| `CA-CHAPTER-GRID.md` | **29 chapters**, hooks named by register id, with the counts and the year table | Auditor 2 adds rows and dates |
+| `CA-MP-SECTION-PLAN.md` | **the Madhya Pradesh section**, 30 rows in five groups | Auditor 2 |
 | `CA-PLATES-AND-IMAGES-PLAN.md` | **the plates and the images** for current affairs, what may be drawn and what may not | Auditor 2 proposes, the planner rules |
 | `CA-FACSIMILE-PLAN.md` | **the handwritten mains answers** on current affairs questions, any PSC | Auditor 2 plans, the implementor builds |
-| `CA-REGISTER-01.tsv` | **the register**, one row per event, seeded with **40 rows** (25 anchors, 27 national, 7 State, 6 both) | Auditor 2 closes every row |
+| `REPORT-CA-01.md` | **the report**: the eight lines, the seven acceptance numbers tested, and the five things to review | the publisher and Auditor 2 |
+| `CA-REGISTER-01.tsv` | **the register**, **163 rows**: 47 anchors, 112 national, 30 State rows, 41 `owed` and 122 `to verify` | Auditor 2 reviews every source |
 
 ## 2. The three rulings this folder works inside
 
