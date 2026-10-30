@@ -67,3 +67,15 @@ The eight lines, plus the per-page table and the count of skeletons corrected in
 3. **The ceiling still applies.** No new allowance line for a plate that only gains rows of text in existing styles. A plate that needs a new layout is a different decision, and `Q10` of `RULINGS-CH02-PLATE1-01.md` governs it.
 4. **Scenes are annotated in the same round**, cheapest first: `INTERACTIVE-SVG-SPEC-01.md` gives the method, `build_scene_annot.py` is the worked example, and the work is pins and text, not new drawings. A scene whose caption already names a person and a year is the first candidate.
 5. **Acceptance for this half:** a list of plates audited, the columns each dropped, the names restored, and the text node count before and after. A plate carrying zero of its table's names is a finding.
+
+## 10. The deletion commit, at the END of this round, behind three gates
+
+**Ruled in `RULINGS-R3-03.md`: the 57 image files scheduled for deletion go in one commit at the end of R8, and not before.** One commit, one report, 57 deletions each with its sha256 and the reason line `REPORT-IMAGES-01.md` already wrote, the ledger row changing from `retired, deletion scheduled: end of R8` to `deleted, <commit>`, and the served and held counts printed before and after.
+
+**The three gates, all green first:**
+
+1. **`check_plate_context.py --strict` green on every plate a retired row names as its carrier.** The picture goes only when its fact is provably on the plate, and 226 plates declare nothing today.
+2. **The chapter 01 surgery is done**, because `p3-s6` holds 7,366 words that will divide, and a divided station may need a picture.
+3. **The image ledger gate is green**, so a page still pointing at a deleted file fails the build instead of shipping a broken image.
+
+**If any gate is red, the same commit moves to the round that turns it green, and the report names the gate.** No file moves before that, and none is recorded as "kept".
