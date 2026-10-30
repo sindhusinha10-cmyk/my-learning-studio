@@ -16,6 +16,7 @@
 | `polity/blueprints/rounds/00-INDEX.md` | 2026-10-30 | the rules, the gates, the eight line report, the do-not list |
 | `polity/blueprints/rounds/R1-numbering.md` | 2026-10-30 | R1's full plan: what exists, what changes, research, code, SVG, acceptance |
 | `polity/blueprints/rounds/R2-three-drafts.md` | 2026-10-30 | R2's full plan: what exists, what changes, research, code, SVG, acceptance |
+| `polity/blueprints/R3-WORK-ORDER.md` | 2026-10-30 | **the authority for R3**: item numbers, the four standing gates answered, ten items with commands and acceptance |
 | `polity/blueprints/rounds/R3-checkers.md` | 2026-10-30 | R3's full plan: what exists, what changes, research, code, SVG, acceptance |
 | `polity/blueprints/rounds/R4-facsimile.md` | 2026-10-30 | R4's full plan: what exists, what changes, research, code, SVG, acceptance |
 | `polity/blueprints/rounds/R5-mains-method.md` | 2026-10-30 | R5's full plan: what exists, what changes, research, code, SVG, acceptance |

@@ -105,6 +105,8 @@ They carry the research the station map gives them (part-19, 105 blocks, split 3
 
 **A pasted exit code comes from the command itself.** No pipe, or `set -o pipefail`, or `${PIPESTATUS[0]}`. A command piped into `tail` reports `tail`. **The planner reported `--stale` as exit 0 for exactly this reason and the implementor was right to correct it.**
 
+**R3's numbered items are in `polity/blueprints/R3-WORK-ORDER.md`**, which governs the round and answers "which four checkers".
+
 ## 9. Decisions the planner has already taken, so the rounds do not re-open them
 
 | Decision | Where it is written | What it removes from your round |
