@@ -110,6 +110,7 @@ They carry the research the station map gives them (part-19, 105 blocks, split 3
 | A face URL carries a `{{A}}` token because the CSS is inlined at two depths | same file, section 5 | the silent fallback that looks correct and is not |
 | Figures are counted on the **built** tree only | this file, section 2, rule 1 | the `src` token count, which is not a figure count |
 | **A plate may not carry fewer facts than the table it replaces**, and every entry carries what it was, who is named, what it produced, the number and why it matters | `PLATE-CONTEXT-STANDARD-01.md` | the thin plate, and the argument about whether a name belongs on the drawing |
+| **A scene may be annotated**: the image inside an SVG, six to ten numbered pins, the five slots on each, a dated chain, and a key that repeats every word with no script | `INTERACTIVE-SVG-SPEC-01.md` | the argument about whether an interactive plate is allowed at all, and the hover only tooltip |
 | The station word band is **350 to 700**, the book's own median being 442 | `RULINGS-R2-01.md` section 2.4 | chapters measured against a band the served book itself never met |
 
 **A round that finds one of these inconvenient reports it in line 7 and carries on.** It does not decide the opposite in a commit, because a decision changed inside a round is invisible to every later round.

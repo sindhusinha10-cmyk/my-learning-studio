@@ -63,3 +63,10 @@ The eight lines, plus the two tools' output on the broken sample, pasted, and th
 
 - Do not write an item or a facsimile page in this round. **Gates first, content after.**
 - Do not make the checker lenient to get a pass. If the spec is wrong, report it and stop.
+
+## 9. Two more checkers, added 30 October
+
+1. **`check_plate_context.py`**: every plate entry carries what it was, who is named, what it produced, the number and why it matters, and **no plate carries fewer facts than the table it replaced** (`PLATE-CONTEXT-STANDARD-01.md`).
+2. **`check_annot.py`**: every scene pin carries its six fields, pin ids are unique and the key covers them all, every source line is a chapter reference or says `to verify`, the floor is computed as `11 x canvas_width / 980`, the SVG carries no script, and **a run with every script stripped still leaves each pin's label and each key row in the markup** (`INTERACTIVE-SVG-SPEC-01.md`).
+
+**Both are proven on a deliberately broken sample in this round**, on the same principle as the exam checkers: a checker that has never failed has not been tested.
