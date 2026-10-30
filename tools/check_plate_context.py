@@ -38,12 +38,15 @@ says.
 
 import argparse
 import glob
+import hashlib
 import html
 import os
 import re
+import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
 BOOK = os.path.join(HERE, '..', 'polity', 'book')
 
 SVG = re.compile(r'<svg\b([^>]*)>(.*?)</svg>', re.S)
@@ -169,6 +172,76 @@ def scan(book=BOOK):
 BASE = os.path.join(HERE, 'plate_undeclared.tsv')
 
 
+def _plate_hashes(page_html):
+    """The multiset of plate drawings on one page, as hashes of their svg.
+
+    Two plates are the same drawing when the svg is the same, whatever the
+    caption's number says, so a figure renumbered by a build is not a plate the
+    round built.
+    """
+    out = {}
+    for m in SVG.finditer(page_html):
+        attrs = m.group(1)
+        if 'data-kind="plate"' not in attrs:
+            continue
+        h = hashlib.sha1(m.group(0).encode('utf-8')).hexdigest()
+        out[h] = out.get(h, 0) + 1
+    return out
+
+
+def built_since(ref, pages, book=BOOK):
+    """{page: [(kind, nodes)]} for plates on those pages that are new or changed.
+
+    The rule of R3 item 7: a plate a round builds must declare its slots, and the
+    226 that predate the standard stay counted and named. So the comparison is
+    against the same page at the ref, drawing by drawing.
+    """
+    out = {}
+    for page in sorted(pages):
+        old_html = subprocess.run(['git', 'show', '%s:polity/book/%s.html' % (ref, page)],
+                                  cwd=ROOT, capture_output=True, text=True)
+        old_hashes = _plate_hashes(old_html.stdout) if old_html.returncode == 0 else {}
+        live = os.path.join(book, '%s.html' % page)
+        if not os.path.exists(live):
+            continue
+        live_html = open(live, encoding='utf-8').read()
+        seen = {}
+        for m in SVG.finditer(live_html):
+            attrs = m.group(1)
+            if 'data-kind="plate"' not in attrs:
+                continue
+            h = hashlib.sha1(m.group(0).encode('utf-8')).hexdigest()
+            seen[h] = seen.get(h, 0) + 1
+            if seen[h] <= old_hashes.get(h, 0):
+                continue  # this exact drawing was already there
+            lay = re.search(r'data-layout="([^"]*)"', attrs)
+            out.setdefault(page, []).append(
+                (lay.group(1) if lay else '?', len(re.findall(r'<text\b', m.group(0)))))
+    return out
+
+
+def changed_pages(ref):
+    """The built pages whose source changed since `ref`, as page names without .html.
+
+    The source is what a round edits: polity/book/src/<page>.html. The built page
+    is what this tool reads, and it carries the same name. A ref git cannot read
+    returns None, and the caller fails rather than passing quietly.
+    """
+    try:
+        r = subprocess.run(['git', 'diff', '--name-only', ref, '--', 'polity/book/src'],
+                           cwd=ROOT, capture_output=True, text=True)
+    except Exception:
+        return None
+    if r.returncode != 0:
+        return None
+    out = set()
+    for line in r.stdout.split():
+        name = os.path.basename(line)
+        if name.endswith('.html'):
+            out.add(name[:-5])
+    return out
+
+
 def load_baseline():
     """The undeclared plates that predate the standard, frozen at R3.
 
@@ -196,6 +269,10 @@ def main():
                          'which is the rule for every plate a round builds')
     ap.add_argument('--all', action='store_true',
                     help='with --strict, fail on any undeclared plate: the gate for the end of R8')
+    ap.add_argument('--since', default='',
+                    help='with --strict, fail only on an undeclared plate on a page changed '
+                         'since this commit, so a round answers for what it built and the '
+                         '226 that predate the standard stay counted')
     ap.add_argument('--selftest', action='store_true',
                     help='run the rule on a deliberately thin plate and on a good one')
     ap.add_argument('--report', default='',
@@ -245,17 +322,34 @@ def main():
         print(f'FAIL: {len(fails)} plate(s) break the rule')
         return 1
     if a.strict:
-        base = load_baseline()
-        if a.all:
+        if a.since:
+            pages = changed_pages(a.since)
+            if pages is None:
+                print('FAIL: --since %s could not be read, so the gate cannot say what this '
+                      'round built' % a.since)
+                return 2
+            built = built_since(a.since, pages, a.book)
+            new_undeclared = []
+            for page, plates in sorted(built.items()):
+                for kind, nodes in plates:
+                    if any(u[0] == page and u[1] == kind for u in undeclared):
+                        new_undeclared.append((page, kind, nodes))
+            print('SINCE %s: %d page(s) changed, %d drawing(s) new or changed on them, '
+                  '%d of those undeclared'
+                  % (a.since, len(pages), sum(len(v) for v in built.values()),
+                     len(new_undeclared)))
+        elif a.all:
             new_undeclared = undeclared
         else:
+            base = load_baseline()
             new_undeclared = [u for u in undeclared if (u[0], u[1]) not in base]
-        print('STRICT: %d undeclared plate(s), %d in the frozen baseline, %d built since'
-              % (len(undeclared), len(undeclared) - len(new_undeclared), len(new_undeclared)))
+        print('STRICT: %d undeclared plate(s) in the book, %d this round must answer for'
+              % (len(undeclared), len(new_undeclared)))
         for slug, kind, _n in new_undeclared:
             print('  NEW UNDECLARED %s %s' % (slug, kind))
         if new_undeclared:
-            print('FAIL: %d plate(s) declare nothing and were not in the baseline' % len(new_undeclared))
+            print('FAIL: %d plate(s) declare nothing and this round built them'
+                  % len(new_undeclared))
             return 1
     print('PLATES: every plate that declares its slots carries them')
     return 0

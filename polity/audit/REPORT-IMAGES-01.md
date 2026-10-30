@@ -284,10 +284,10 @@ retired is going, on a date, behind the three gates written into
 
 | from, at bfe37cd | to, now | the movement and why |
 |---|---|---|
-| 7 served | **9 served** | `01-s01-plassey` and `01-s03-buxar-1764` entered service this round, as Fig 17 on 01a p1-s2 and Fig 1 on 01b p2-s1 |
-| 34 retired | **34 of the 57** | unchanged, and each still names the plate that carries its fact, in its own row above |
-| 35 unused | **2 served + 10 held + 23 of the 57** | the 2 are the expanded markers; the 10 are 6 `01-s*` and 4 `08b-i*`; the 23 are 21 ingested jpgs and 2 `01-s*` orphans. 2 + 10 + 23 = 35 |
-| | **57 = 34 + 21 + 2** | 34 that were retired at `bfe37cd`, 21 ingested jpgs, 2 orphans, which are `01-s*` files and not a separate species |
+| 7 served | **7 served** | unchanged: the two files served for one commit at `b6328a9` left the book at R3 item 3.2, because each page already draws the event |
+| 34 retired | **34 of the 59** | unchanged, and each still names the plate that carries its fact, in its own row above |
+| 35 unused | **10 held + 25 of the 59** | the 10 are 6 `01-s*` and 4 `08b-i*`; the 25 are the 21 ingested jpgs, the 2 orphans, and the 2 that were served for one commit. 10 + 25 = 35 |
+| | **59 = 34 + 21 + 2 + 2** | 34 retired at `bfe37cd`, 21 ingested jpgs, 2 orphans, and the 2 the book stopped printing at R3 item 3.2 |
 
 | file | status | where it is displayed, or why it is not |
 |---|---|---|
@@ -332,9 +332,9 @@ retired is going, on a date, behind the three gates written into
 | `01-p31-jallianwala.webp` | served | printed at 01c p3-s10 |
 | `01-p32-revenue-and-famine.webp` | served | printed at 01a p1-s2 |
 | `01-p33-betul.webp` | retired, deletion scheduled: end of R8 | the reason and the plate that carries its fact are in its own row above |
-| `01-s01-plassey.webp` | served | printed at 01a p1-s2 |
+| `01-s01-plassey.webp` | retired, deletion scheduled: end of R8 | a second plate of an event the page already draws, deleted at R3 item 3.2 per IMAGE-AND-SVG-POLICY-01 section 5.7. The carrier is the page itself: 01a Fig 2, "How the British arrived, 1600 to 1765, in four moves", prints Siraj ud Daula taking Calcutta in June 1756 and Clive beating him at Plassey on 23 June 1757, and 01a Fig 5 prints "Plassey: a trading company becomes the power behind a Nawab" on the timeline. 189 KB |
 | `01-s02-commons-1772.webp` | held: R8, p2-s2 | held to R4, not drawn: 01b takes its third picture at p2-s1 with Buxar and is at the cap of three, and the same room is drawn at p2-s3 as the plate Burgoyne select committee, 1772 |
-| `01-s03-buxar-1764.webp` | served | printed at 01b p2-s1 |
+| `01-s03-buxar-1764.webp` | retired, deletion scheduled: end of R8 | a second plate of an event the page already draws, deleted at R3 item 3.2 per IMAGE-AND-SVG-POLICY-01 section 5.7. The carrier is 01b Fig 3, "The Treaty of Allahabad: why, what, on what terms, and what followed", which prints the three allies who fought at Buxar, the loss, and the limit of the result: "Buxar settled who could fight. It did not settle who could tax." 146 KB |
 | `01-s04-nandakumar-1775.webp` | retired, deletion scheduled: end of R8 | named by no token, no page and no gallery. Its subject is on the plate ch01-nandakumar-room at p2-s3 and in the prose at p2-s4 |
 | `01-s05-hastings-1788.webp` | retired, deletion scheduled: end of R8 | named by no token, no page and no gallery. Its subject is on the plate ch01-hoare-room at p2-s4 and in the prose that carries the impeachment |
 | `01-s06-meerut-1857.webp` | held: R8, p3-s2 | held to R4, not drawn: 01c prints three pictures, at p3-s9, p3-s10 and p3-s14, and the cap holds |
@@ -368,4 +368,4 @@ retired is going, on a date, behind the three gates written into
 | `Statesmen_debating_in_Constituti…_20261026014432.jpg` | retired, deletion scheduled: end of R8 | ingested at 96cbde1 for chapter 2, which prints no raster; no register, no caption and no source names it |
 | `Storyboard_of_historical_politic…_20261026014432.jpg` | retired, deletion scheduled: end of R8 | ingested at 96cbde1 for chapter 2, which prints no raster; no register, no caption and no source names it |
 
-**Counts, checkable by counting the rows above:** 9 served, 10 held, 57 retired and scheduled.
+**Counts, checkable by counting the rows above:** 7 served, 10 held, 59 retired and scheduled.

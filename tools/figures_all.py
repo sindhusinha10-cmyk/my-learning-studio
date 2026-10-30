@@ -753,7 +753,7 @@ def scene_html(sid, number='', prefix='assets/'):
     # the kind of picture, in the clause the brief fixes word for word; a generated scene is
     # atmosphere and says so, so that no reader takes it for a photograph of the event
     kind = SCENE_KIND.get(sid.upper(), 'generated')
-    return (f'<figure class="fig scene" data-fig="scene-{sid.lower()}">'
+    return (f'<figure class="fig scene" data-slug="scene-{sid.lower()}">'
             f'<img {_img_attrs(hits[0], prefix)} alt="{esc(title)}">'
             f'<figcaption>{num}<b>{esc(title)}</b>'
             f'<span class="what">{fact}</span>'
@@ -806,9 +806,9 @@ def figure_html(name, number='', bare=False):
     plan = ' '.join(PLAN.get(name, []))
     attr = f' data-plan="{plan}"' if plan else ''
     if bare:
-        return f'<figure class="fig bare" data-fig="{name}"{attr}>' + svg + '</figure>'
+        return f'<figure class="fig bare" data-slug="{name}"{attr}>' + svg + '</figure>'
     num = f'<span class="fignum">{number}</span>' if number else ''
-    return (f'<figure class="fig" data-fig="{name}"{attr}>' + svg +
+    return (f'<figure class="fig" data-slug="{name}"{attr}>' + svg +
             f'<figcaption>{num}<b>{title}</b>. {caption}</figcaption></figure>')
 
 

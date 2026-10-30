@@ -1,19 +1,23 @@
 #!/usr/bin/env python3
-"""The status file: one command, one table, the commit it measured.
+"""The status file: one command, one table, and the commit it measured.
 
 `polity/audit/GENERATED-STATUS-01.md` is generated and committed, and never hand
 edited. From the commit that carries it, no report may quote a status number that
-is not in it, which is the rule that stops a round quoting last round's counts.
+is not in this file.
 
-Per chapter: the page, the stations, the station words and their median, the
-figures and how many sit under the 11 px floor, the plates and how many declare
-their slots, the scene tokens still in the source, the `to verify` notes, and the
-commit all of it was measured at.
+    python3 tools/book_status.py > polity/audit/GENERATED-STATUS-01.md
+    python3 tools/book_status.py --print          the same text, write nothing
+    python3 tools/book_status.py --out X.md       another path
 
-    python3 tools/book_status.py            write the file
-    python3 tools/book_status.py --print    the same table, write nothing
+It re-implements no counter. Stations and words come from `station_words.py`,
+the floor from `check_render.py`, declarations from `check_plate_context.py`,
+abbreviations from `check_selfcontained.py`, and scene tokens from the source
+pages, because `image_register.py` writes a picture register and counts no
+token. If a number here disagrees with one of those tools, the tool wins and
+this file is corrected.
 """
 import argparse
+import datetime
 import glob
 import os
 import re
@@ -25,8 +29,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 
-import check_render  # noqa: E402
-import check_plate_context as plc  # noqa: E402
+import check_plate_context as plc      # noqa: E402
+import check_render as crn             # noqa: E402
+import check_selfcontained as csc      # noqa: E402
+import station_words as sw             # noqa: E402
 
 BOOK = os.path.join(ROOT, 'polity', 'book')
 SRC = os.path.join(BOOK, 'src')
@@ -41,78 +47,122 @@ def commit():
         return 'unknown'
 
 
-def stations(html):
-    """[(id, words)] for every h2 that carries an id."""
-    marks = [(m.start(), m.group(1)) for m in re.finditer(r'<h2 id="([^"]+)"', html)]
-    marks.append((len(html), None))
-    out = []
-    for i in range(len(marks) - 1):
-        start, sid = marks[i]
-        chunk = html[start:marks[i + 1][0]]
-        text = re.sub(r'<svg\b.*?</svg>', ' ', chunk, flags=re.S)
-        text = re.sub(r'<[^>]+>', ' ', text)
-        out.append((sid, len(text.split())))
+def floor_by_page():
+    """{page: (figures, figures with a line under the floor)} from check_render."""
+    out = {}
+    for path in sorted(glob.glob(os.path.join(BOOK, '*.html'))):
+        name = os.path.basename(path)[:-5]
+        if name in ('index', 'read'):
+            continue
+        text = open(path, encoding='utf-8').read()
+        display, _how = crn.page_display(text)
+        figs = list(crn.figures(text))
+        below = 0
+        for _slug, svg in figs:
+            runs, _un = crn.text_runs(svg, display)
+            if any(size * display / vb < crn.FLOOR - 0.005 for _l, size, vb, _d in runs):
+                below += 1
+        out[name] = (len(figs), below)
     return out
 
 
-def rows_for_page(name):
-    path = os.path.join(BOOK, name)
-    html = open(path, encoding='utf-8').read()
-    src_path = os.path.join(SRC, name)
-    # a page in the built tree with no source is an orphan and is counted, not skipped
-    src = open(src_path, encoding='utf-8').read() if os.path.exists(src_path) else ''
-    st = stations(html)
-    words = [w for _s, w in st]
-    figs = re.findall(r'<figure\b.*?</figure>', html, re.S)
-    below = sum(1 for f in figs for svg in re.findall(r'<svg\b.*?</svg>', f, re.S)
-                if check_render.small_text(svg))
-    plates = re.findall(r'data-kind="plate"', html)
-    declared = 0
-    for m in re.finditer(r'<svg\b[^>]*data-kind="plate"[^>]*>', html):
-        if 'data-slots=' in m.group(0):
-            declared += 1
-    scenes = len(re.findall(r'<!--SCENE:', src))
-    orphan = 0 if src else 1
-    toverify = len(re.findall(r'to verify', src, re.I))
-    return {
-        'page': name, 'stations': len(st), 'words': sum(words),
-        'median': int(statistics.median(words)) if words else 0,
-        'figures': len(figs), 'below': below,
-        'plates': len(plates), 'declared': declared,
-        'scenes': scenes, 'toverify': toverify, 'orphan': orphan,
-    }
+def plates_by_page():
+    """{page: (plates, declared)} from check_plate_context."""
+    out = {}
+    rows, _fails, _undecl = plc.scan(BOOK)
+    for page, _kind, state, _entries, _slots, _nodes, _why in rows:
+        plates, declared = out.get(page, (0, 0))
+        out[page] = (plates + 1, declared + (1 if state == 'declared' else 0))
+    return out
+
+
+def abbreviations_by_page():
+    """{page: (used, expanded)} from check_selfcontained."""
+    out = {}
+    for path in sorted(glob.glob(os.path.join(BOOK, '*.html'))):
+        name = os.path.basename(path)[:-5]
+        if name in ('index', 'read'):
+            continue
+        row = csc.scan_page(path)
+        out[name] = (row['used'], row['expanded'])
+    return out
+
+
+def rows():
+    floor = floor_by_page()
+    plates = plates_by_page()
+    abbr = abbreviations_by_page()
+    out = []
+    for path in sorted(glob.glob(os.path.join(SRC, '*.html'))):
+        name = os.path.basename(path)[:-5]
+        opening, stations = sw.stations(path)
+        words = [w for _sid, w, _t in stations]
+        src_path = path
+        src = open(src_path, encoding='utf-8').read()
+        figs, below = floor.get(name, (0, 0))
+        nplates, declared = plates.get(name, (0, 0))
+        used, expanded = abbr.get(name, (0, 0))
+        out.append({
+            'page': name,
+            'stations': len(stations),
+            'words': sum(words),
+            'median': int(statistics.median(words)) if words else 0,
+            'figures': figs,
+            'below': below,
+            'plates': nplates,
+            'declared': declared,
+            'scenes': len(re.findall(r'<!--SCENE:', src)),
+            'toverify': len(re.findall(r'to verify', src, re.I)),
+            'abbr_used': used,
+            'abbr_expanded': expanded,
+        })
+    return out
+
+
+def build_text():
+    data = rows()
+    head = ('| page | stations | words | median | figures | below floor | plates | declare | '
+            'scene tokens | to verify | abbreviations | expanded |')
+    sep = '|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|'
+    body = '\n'.join(
+        '| %s | %d | %d | %d | %d | %d | %d | %d | %d | %d | %d | %d |'
+        % (r['page'], r['stations'], r['words'], r['median'], r['figures'], r['below'],
+           r['plates'], r['declared'], r['scenes'], r['toverify'], r['abbr_used'],
+           r['abbr_expanded']) for r in data)
+    totals = ('| **%d page(s)** | **%d** | **%d** | | **%d** | **%d** | **%d** | **%d** | '
+              '**%d** | **%d** | **%d** | **%d** |'
+              % (len(data), sum(r['stations'] for r in data), sum(r['words'] for r in data),
+                 sum(r['figures'] for r in data), sum(r['below'] for r in data),
+                 sum(r['plates'] for r in data), sum(r['declared'] for r in data),
+                 sum(r['scenes'] for r in data), sum(r['toverify'] for r in data),
+                 sum(r['abbr_used'] for r in data), sum(r['abbr_expanded'] for r in data)))
+    used = sum(r['abbr_used'] for r in data)
+    exp = sum(r['abbr_expanded'] for r in data)
+    return ('# Generated status, measured at `%s` on %s\n\n'
+            '**Generated by `python3 tools/book_status.py`. Never hand edited.** From this\n'
+            'commit, no report may quote a status number that is not in this file.\n\n'
+            'Counters, and none of them re-implemented here: stations and words from\n'
+            '`tools/station_words.py`, the floor from `tools/check_render.py`, declarations\n'
+            'from `tools/check_plate_context.py`, abbreviations from\n'
+            '`tools/check_selfcontained.py`. Scene tokens are counted from the source pages,\n'
+            'because `tools/image_register.py` writes a picture register and counts no token.\n\n'
+            % (commit(), datetime.date.today().isoformat())
+            + head + '\n' + sep + '\n' + body + '\n' + totals + '\n\n'
+            + 'ABBREVIATIONS: %d used across %d pages, %d expanded, %.0f per cent.\n'
+            % (used, len(data), exp, (100.0 * exp / used) if used else 100.0))
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
+    ap.add_argument('--out', default=OUT)
     ap.add_argument('--print', dest='show', action='store_true')
     a = ap.parse_args(argv)
-    pages = sorted(os.path.basename(p) for p in glob.glob(os.path.join(BOOK, '*.html'))
-                   if os.path.basename(p) not in ('index.html', 'read.html'))
-    rows = [rows_for_page(p) for p in pages]
-    head = ('| page | stations | words | median | figures | below floor | plates | '
-            'declare | scene tokens | to verify |\n|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|')
-    body = '\n'.join('| %s | %d | %d | %d | %d | %d | %d | %d | %d | %d |'
-                     % (r['page'], r['stations'], r['words'], r['median'], r['figures'],
-                        r['below'], r['plates'], r['declared'], r['scenes'], r['toverify'])
-                     for r in rows)
-    totals = ('| **%d page(s)** | **%d** | **%d** | | **%d** | **%d** | **%d** | **%d** | **%d** | **%d** |'
-              % (len(rows), sum(r['stations'] for r in rows), sum(r['words'] for r in rows),
-                 sum(r['figures'] for r in rows), sum(r['below'] for r in rows),
-                 sum(r['plates'] for r in rows), sum(r['declared'] for r in rows),
-                 sum(r['scenes'] for r in rows), sum(r['toverify'] for r in rows)))
-    table = head + '\n' + body + '\n' + totals
-    text = ('# Generated status, measured at `%s`\n\n'
-            '**Generated by `python3 tools/book_status.py`. Never hand edited.** From this\n'
-            'commit, no report may quote a status number that is not in this file. The command\n'
-            'reads the built pages in `polity/book/` and the sources in `polity/book/src/`;\n'
-            'a station is an `h2` with an id, and its words include everything under it up to\n'
-            'the next one.\n\n' % commit()) + table + '\n'
+    text = build_text()
     if a.show:
-        print(text)
+        sys.stdout.write(text)
         return 0
-    open(OUT, 'w', encoding='utf-8').write(text)
-    print('STATUS: %s, %d page(s), measured at %s' % (os.path.relpath(OUT, ROOT), len(rows), commit()))
+    open(a.out, 'w', encoding='utf-8').write(text)
+    print('STATUS: %s, measured at %s' % (os.path.relpath(a.out, ROOT), commit()))
     return 0
 
 

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fixture: two sizes, one under the floor</title>
+</head>
+<!-- data-fixture="render-two-sizes". A page built to trip check_render.py: the
+     first line is 14px on a 980 viewBox, so it renders at 14.00px and passes;
+     the second is 9px, so it renders at 9.00px and fails. Never served, no
+     register row, and excluded from every other check by this tag. -->
+<body>
+<figure data-slug="fixture-two-sizes">
+<svg viewBox="0 0 980 200" role="img" aria-label="fixture">
+<text x="10" y="40" font-size="14">a line that passes the floor</text>
+<text x="10" y="80" font-size="9">a line under the floor</text>
+</svg>
+<figcaption><span class="fignum">Fig 1</span><b>Two sizes.</b> One line above the floor and one below it, drawn at a 980 viewBox so the arithmetic is the size.</figcaption>
+</figure>
+</body>
+</html>

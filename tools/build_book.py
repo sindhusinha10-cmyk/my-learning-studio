@@ -457,6 +457,11 @@ def render_all():
     return pages, index_html, read_html, problems
 
 
+# The commit this round is measured against, for the plates a round builds. A
+# round's report bumps it, and nothing else does: a baseline that moves quietly
+# is a gate that measures nothing.
+ROUND_BASELINE = '53d576e'
+
 ALLOW = os.path.join(HERE, 'figure_allow.tsv')
 
 
@@ -498,13 +503,14 @@ def stamp_figures(html):
     its registry slug, a scene is scene-<id>, a plate is plate-<key>, and a hand
     written figure is hand-<n> among the hand written figures on its page.
 
-    The number is spent here and nowhere else, in page order, and only on a
-    figure that prints a caption. A figure with no caption is a thumbnail and
-    prints no number, so it must not spend one: a counter that spends a number
-    on a figure the reader cannot see leaves a hole, and a hole is how a reader
-    loses their place. Two defects lived here: 01c printed 1 to 114 with holes
-    at 79, 87 to 98 and 105, and four pages carried captions with no number at
-    all because the number was hand written or never written.
+    Every figure takes a number, in page order, whether or not it prints a
+    caption, because a reader who counts the figures and a text that says "Fig
+    66" must agree. A thumbnail that printed no number used to spend one anyway,
+    which left fourteen holes on 01c at 79, 87 to 98 and 105; a thumbnail that
+    printed no number and spent none left four pages with figures a reader could
+    not cite. Both are one defect seen from two sides, and this pass ends both:
+    the counter counts what the page draws, and every drawn figure prints the
+    number it was given.
     """
     state = {'hand': 0, 'fig': 0}
 
@@ -512,14 +518,16 @@ def stamp_figures(html):
         block = m.group(0)
         end = block.index('>')
         tag, body = block[:end + 1], block[end + 1:-len('</figure>')]
-        if 'data-fig=' not in tag:
+        if 'data-slug=' not in tag:
             state['hand'] += 1
-            tag = tag[:-1] + f' data-fig="hand-{state["hand"]}">'
+            tag = tag[:-1] + f' data-slug="hand-{state["hand"]}">'
+        state['fig'] += 1
+        label = f'<span class="fignum">Fig {state["fig"]}</span>'
         if '<figcaption' in body:
-            state['fig'] += 1
-            label = f'<span class="fignum">Fig {state["fig"]}</span>'
             body = re.sub(r'(<figcaption[^>]*>)(?:\s*<span class="fignum">[^<]*</span>)?',
                           lambda mm: mm.group(1) + label, body, count=1)
+        else:
+            body = label + body
         return tag + body + '</figure>'
 
     return re.sub(r'<figure\b[^>]*>.*?</figure>', one, html, flags=re.S)
@@ -528,7 +536,7 @@ def stamp_figures(html):
 def figures_of(html):
     """(figure id, svg) for every drawing on a built page, in page order."""
     for m in re.finditer(r'<figure\b[^>]*>', html):
-        fid = re.search(r'data-fig="([^"]+)"', m.group(0))
+        fid = re.search(r'data-slug="([^"]+)"', m.group(0))
         end = html.find('</figure>', m.end())
         chunk = html[m.end():end if end > 0 else len(html)]
         for svg in re.findall(r'<svg\b.*?</svg>', chunk, re.S):
@@ -679,32 +687,48 @@ def build(check=False, do_stale=False):
             open_problems = open_problems + ['image ledger did not run']
         # The render floor and the figure count. The floor count is reported; the
         # figure count is a gate, because a hole is a reader losing their place.
+        # The figure count is a gate and it is green: every page numbers every
+        # figure 1..n with no hole and no duplicate. The 11px floor is a count and
+        # not a gate while it is red; check_render.py --strict is the gate for the
+        # round that has finished the R8 rewrites.
         try:
             import check_render as crn
-            rok, holes, below, total = crn.scan(strict=False, verbose=False)
-            print('RENDER: %d drawn figure(s), %d with text under %.2f rendered px'
-                  % (total, below, crn.FLOOR))
-            print('FIGURE COUNT: %d page(s) break the count' % len(holes))
-            for name, why in holes:
-                print('  %s: %s' % (name, why))
-            if holes:
-                open_problems = open_problems + ['figure count'] * len(holes)
-        except ImportError:
-            print('RENDER: check_render.py is not importable, so the floor did not run')
+            got = crn.floor_scan(ROOT, verbose=False)
+            if got is None:
+                print('RENDER: the floor did not run: no page under polity/book')
+                open_problems = open_problems + ['render did not run']
+            else:
+                _rows, figs, runs, below, unmeasured, figs_below = got
+                print('RENDER: %d drawn figure(s), %d text run(s), %d figure(s) with a line '
+                      'under %.2f rendered px, %d unmeasured'
+                      % (figs, runs, figs_below, crn.FLOOR, unmeasured))
+                bad_pages = crn.numbering(ROOT, verbose=False)
+                print('FIGURE COUNT: %d page(s) break the count' % (bad_pages or 0))
+                if bad_pages:
+                    open_problems = open_problems + ['figure count'] * bad_pages
+        except Exception as exc:
+            print('RENDER: the render rule did not run: %s' % exc)
             open_problems = open_problems + ['render did not run']
-        # The plate context strict rule for plates a round builds: the 226 that
-        # predate the standard are counted and named, and a new one fails.
+        # The plate context strict rule for plates a round builds: a plate built
+        # or changed since the round's baseline must declare its slots, and the
+        # 226 that predate the standard stay counted and named. The baseline is
+        # bumped by each round's report, which is the only place it changes.
         try:
             import check_plate_context as cpc
             _rows2, _fails2, undecl2 = cpc.scan(ROOT)
-            base = cpc.load_baseline()
-            new_undeclared = [u for u in undecl2 if (u[0], u[1]) not in base]
-            print('STRICT PLATES: %d undeclared, %d in the frozen baseline, %d built since'
-                  % (len(undecl2), len(undecl2) - len(new_undeclared), len(new_undeclared)))
+            pages = cpc.changed_pages(ROUND_BASELINE)
+            built = cpc.built_since(ROUND_BASELINE, pages or set(), ROOT) if pages else {}
+            new_undeclared = [(pg, k, n) for pg, plates in built.items()
+                              for k, n in plates
+                              if any(u[0] == pg and u[1] == k for u in undecl2)]
+            print('STRICT PLATES: %d undeclared in the book, %d built or changed since %s '
+                  'and undeclared' % (len(undecl2), len(new_undeclared), ROUND_BASELINE))
+            for pg, k, n in new_undeclared:
+                print('  %s %s declares nothing' % (pg, k))
             if new_undeclared:
                 open_problems = open_problems + ['new undeclared plate'] * len(new_undeclared)
-        except ImportError:
-            print('STRICT PLATES: check_plate_context.py is not importable')
+        except (ImportError, Exception) as exc:
+            print('STRICT PLATES: the plate strict rule did not run: %s' % exc)
             open_problems = open_problems + ['plate strict did not run']
         print('book checks out' if not open_problems else
               'book does not check out: %d problem(s)' % len(open_problems))

@@ -195,24 +195,34 @@ def main():
     # printed at 3B, so the number was owned by nothing and promised to nobody.
     # The rule: a planned row may not hold a display number another chapter owns,
     # nor share one with another planned row.
+    # A planned row is a promise with a number on it. The book carried one at
+    # display 28 for a chapter that had no page while the chapter's content
+    # printed at 3B, so the number was owned by nothing and promised to nobody.
+    # The rule, across every table that assigns a display number: a planned row
+    # may not hold a number another chapter owns in any table, nor share one with
+    # another planned row.
     planned = []
     try:
         sys.path.insert(0, HERE)
         import build_book
-        rows = build_book.BOOK
-        owners, seen = {}, {}
-        for slug, num, title, state, _blurb in rows:
+        import build_polity
+        owners = {}
+        for slug, num, title, state, _blurb in build_book.BOOK:
             if state != 'planned':
                 owners.setdefault(str(num), slug)
-        for slug, num, title, state, _blurb in rows:
+        for row in build_polity.CHAPTERS:
+            num, slug = str(row[0]), row[1]
+            owners.setdefault(num, slug)
+        seen = {}
+        for slug, num, title, state, _blurb in build_book.BOOK:
             if state != 'planned':
                 continue
-            if str(num) in owners:
-                planned.append('%s holds display %s, which %s already owns'
+            if str(num) in owners and owners[str(num)] != slug:
+                planned.append('%s plans display %s, which %s already owns'
                                % (slug, num, owners[str(num)]))
             if str(num) in seen:
-                planned.append('%s holds display %s, which %s already holds'
-                               % (slug, num, seen[str(num)]))
+                planned.append('%s and %s both claim display %s'
+                               % (seen[str(num)], slug, num))
             seen.setdefault(str(num), slug)
     except Exception as e:  # the check may not skip silently
         planned.append('the planned row rule did not run: %s' % e)

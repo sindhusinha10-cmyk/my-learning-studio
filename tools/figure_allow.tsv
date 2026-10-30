@@ -1,3 +1,7 @@
+# slug	figure id	kind	what the line allows	reason
+# Migrated at R3 item 5 from (page, ordinal, problem) to (page, figure id,
+# problem) by tools/migrate_allow.py --from 53d576e. 93 rows before, 93 after,
+# and no line moved except its key. The diff is tools/allow-diff.tsv.
 # Figure allowances: one line per figure that the structural checks flag and
 # that is kept on purpose, with the reason it is kept. A line is matched
 # against the problems a build actually reports, so an allowance that has
@@ -5,13 +9,6 @@
 # below is the count on the day the file was written: the list may only
 # shrink, and a build that adds a line past the cap fails.
 #
-# slug	figure id	kind	smallest line, or what the plate does	reason
-# The key is the figure's own id, not its ordinal on the page: a token
-# figure carries its registry slug, a scene "scene-<id>", a plate
-# "plate-<key>", and a hand written figure "hand-<n>" among the hand
-# written figures on its page. Migrated at R3 item 5 from (slug, ordinal,
-# problem) to (slug, figure id, problem): 93 lines before, 93 after, and
-# no line moved except its key, which is the whole diff.
 # cap: 93
 02-making-of-constitution	hand-1	no arrow or decision shape	not a flow: A twelve rung ladder from the Swaraj Bill of 1895 to the Cabinet Mission Plan of 16 May 19, so the plate compares rather than decides, and an arrow would invent an order the chapter does not claim
 02-making-of-constitution	hand-1	smallest font	the smallest line is the label "YEAR" at 10.4px; the plate is drawn at its printed width and the label sits under the house 11px minimum, not under legibility

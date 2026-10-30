@@ -80,22 +80,24 @@ def scan(verbose=True):
         problems.append(err)
     for f in files:
         if f not in rows:
-            problems.append('no ledger row: %s' % f)
+            problems.append('NO ROW       file=polity/assets/img/%s' % f)
             continue
         st = rows[f]
         if not any(st.startswith(s) for s in STATUSES):
-            problems.append('%s: status "%s" is not one of served, held: round, station, '
+            problems.append('BAD STATUS   row=%s  status="%s"  expected one of served, held, '
                             'retired, deleted' % (f, st))
         if st.startswith('held:') and not re.match(r'held: *R\d+, *\S', st):
-            problems.append('%s: a hold names a round and a station, and this reads "%s"'
-                            % (f, st))
+            problems.append('BAD HOLD     row=%s  status="%s"  a hold names a round and a '
+                            'station' % (f, st))
     for f in rows:
-        if f not in files:
-            problems.append('ledger row for a file that is not there: %s' % f)
+        if f not in files and not rows[f].startswith('deleted'):
+            problems.append('MISSING FILE status=%s row=%s resolved=polity/assets/img/%s'
+                            % (rows[f], f, f))
     refs = references()
     dead = [r for r in refs if not r[2]]
     for page, src, _ok in dead:
-        problems.append('%s: %s resolves to no file from that page' % (page, src))
+        problems.append('BROKEN SRC   page=%s  src=%s  resolved=polity/assets/img/%s'
+                        % (page, src, os.path.basename(src)))
     if verbose:
         served = sum(1 for f in files if rows.get(f, '').startswith('served'))
         held = sum(1 for f in files if rows.get(f, '').startswith('held:'))

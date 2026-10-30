@@ -199,7 +199,7 @@ ch('27', 'administration-governance', 'Administration and Governance',
 # The row was deleted rather than renumbered, because display 03 is already
 # held by the preamble in this file's own legacy numbering.
 
-ch('29', 'mains-answer', 'Mains Answer Lab',
+ch('28', 'mains-answer', 'Mains Answer Lab',
    'What separates a 9-mark answer from a 13-mark answer on identical content?',
    'Question decoding, word budgets, structure, the model answer, the Hindi version, the quote bank',
    [('2013', 'UPSC introduces a separate GS-II paper of 250 marks, half of it polity and governance.',

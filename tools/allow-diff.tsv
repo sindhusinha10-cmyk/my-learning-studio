@@ -1,0 +1,94 @@
+page	old ordinal	new slug	problem
+02-making-of-constitution	2	hand-1	no arrow or decision shape
+02-making-of-constitution	2	hand-1	smallest font
+02-making-of-constitution	5	hand-2	no arrow or decision shape
+02-making-of-constitution	5	hand-2	smallest font
+02-making-of-constitution	9	hand-3	smallest font
+03a-the-assembly	5	hand-2	no arrow or decision shape
+03a-the-assembly	5	hand-2	smallest font
+08a-architecture-of-rights	1	ch07-room	no arrow or decision shape
+08a-architecture-of-rights	1	ch07-room	smallest font
+08a-architecture-of-rights	2	ch07-fork	smallest font
+08a-architecture-of-rights	3	ch07-eclipse	smallest font
+08a-architecture-of-rights	4	ch07-doors	no arrow or decision shape
+08a-architecture-of-rights	4	ch07-doors	smallest font
+08a-architecture-of-rights	5	ch07-six	no arrow or decision shape
+08a-architecture-of-rights	5	ch07-six	smallest font
+08b-equality-and-freedom	1	ch07b-funnel	smallest font
+08b-equality-and-freedom	2	ch07b-newsroom	no arrow or decision shape
+08b-equality-and-freedom	2	ch07b-newsroom	smallest font
+08b-equality-and-freedom	3	ch07b-ladder	no arrow or decision shape
+08b-equality-and-freedom	3	ch07b-ladder	smallest font
+08b-equality-and-freedom	4	ch07b-arrest	smallest font
+08b-equality-and-freedom	5	ch07b-dissent	no arrow or decision shape
+08b-equality-and-freedom	5	ch07b-dissent	smallest font
+08c-exploitation-religion-minorities	1	ch07c-design	smallest font
+08c-exploitation-religion-minorities	2	ch07c-workplace	no arrow or decision shape
+08c-exploitation-religion-minorities	2	ch07c-workplace	smallest font
+08c-exploitation-religion-minorities	3	ch07c-gate	no arrow or decision shape
+08c-exploitation-religion-minorities	3	ch07c-gate	smallest font
+08c-exploitation-religion-minorities	4	ch07c-property	no arrow or decision shape
+08c-exploitation-religion-minorities	4	ch07c-property	smallest font
+08c-exploitation-religion-minorities	5	ch07c-triangle	no arrow or decision shape
+08c-exploitation-religion-minorities	5	ch07c-triangle	smallest font
+08c-exploitation-religion-minorities	6	ch07c-bench	no arrow or decision shape
+08c-exploitation-religion-minorities	6	ch07c-bench	smallest font
+08c-exploitation-religion-minorities	7	ch07c-freedoms	no arrow or decision shape
+08c-exploitation-religion-minorities	7	ch07c-freedoms	smallest font
+11-system-of-government	1	ch10-fork	smallest font
+11-system-of-government	2	ch10-models	smallest font
+11-system-of-government	3	ch10-board	smallest font
+11-system-of-government	4	ch10-flow	smallest font
+11-system-of-government	5	ch10-britain	smallest font
+11-system-of-government	6	ch10-cost	smallest font
+11-system-of-government	7	ch10-tests	smallest font
+11-system-of-government	8	ch10-errors	smallest font
+11-system-of-government	10	ch10-windows	smallest font
+12-union-executive	1	ch11-offices	no arrow or decision shape
+12-union-executive	1	ch11-offices	smallest font
+12-union-executive	2	ch11-college	smallest font
+12-union-executive	3	ch11-values	smallest font
+12-union-executive	4	ch11-term	smallest font
+12-union-executive	5	ch11-powers	no arrow or decision shape
+12-union-executive	5	ch11-powers	smallest font
+12-union-executive	6	ch11-veto	smallest font
+12-union-executive	7	ch11-ordinance	smallest font
+12-union-executive	8	ch11-pardon	no arrow or decision shape
+12-union-executive	8	ch11-pardon	smallest font
+12-union-executive	9	ch11-vp	no arrow or decision shape
+12-union-executive	9	ch11-vp	smallest font
+12-union-executive	10	ch11-pm	smallest font
+12-union-executive	11	ch11-moments	smallest font
+12-union-executive	12	ch11-mpcollege	smallest font
+12-union-executive	13	ch11-windows	no arrow or decision shape
+12-union-executive	13	ch11-windows	smallest font
+19-centre-state-relations	2	ch19-doors	no arrow or decision shape
+19-centre-state-relations	2	ch19-doors	smallest font
+19-centre-state-relations	6	ch19-levers	smallest font
+23-constitutional-bodies	1	ch22-board	no arrow or decision shape
+23-constitutional-bodies	1	ch22-board	smallest font
+23-constitutional-bodies	2	ch22-grid	no arrow or decision shape
+23-constitutional-bodies	2	ch22-grid	smallest font
+23-constitutional-bodies	3	ch22-eci	smallest font
+23-constitutional-bodies	4	ch22-psc	smallest font
+23-constitutional-bodies	5	ch22-desks	no arrow or decision shape
+23-constitutional-bodies	5	ch22-desks	smallest font
+23-constitutional-bodies	6	ch22-ruler	smallest font
+24-non-constitutional-bodies	1	ch23-fork	smallest font
+24-non-constitutional-bodies	2	ch23-niti	no arrow or decision shape
+24-non-constitutional-bodies	2	ch23-niti	smallest font
+24-non-constitutional-bodies	3	ch23-nhrc	smallest font
+24-non-constitutional-bodies	5	ch23-women	no arrow or decision shape
+24-non-constitutional-bodies	5	ch23-women	smallest font
+24-non-constitutional-bodies	7	ch23-watch	smallest font
+24-non-constitutional-bodies	8	ch23-consent	smallest font
+24-non-constitutional-bodies	9	ch23-lokpal	smallest font
+24-non-constitutional-bodies	10	ch23-nia	smallest font
+24-non-constitutional-bodies	12	ch23-professional	no arrow or decision shape
+24-non-constitutional-bodies	12	ch23-professional	smallest font
+24-non-constitutional-bodies	13	ch23-law	smallest font
+24-non-constitutional-bodies	14	ch23-delimitation	smallest font
+24-non-constitutional-bodies	15	ch23-ledger	no arrow or decision shape
+24-non-constitutional-bodies	15	ch23-ledger	smallest font
+24-non-constitutional-bodies	16	ch23-windows	no arrow or decision shape
+24-non-constitutional-bodies	16	ch23-windows	smallest font
