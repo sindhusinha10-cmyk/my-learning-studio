@@ -156,6 +156,29 @@ def _rail_css():
     return _shared_css("rail")
 
 
+def _facsimile_css():
+    """The facsimile page block from assets/notes.css, which carries no URL.
+
+    Comments are dropped from the copy that goes into a page: the source keeps the
+    explanation, and 32 pages do not need to carry it in every stylesheet.
+    """
+    return re.sub(r"/\*.*?\*/", "", _shared_css("facsimile"), flags=re.S).strip()
+
+
+def _fonts_css():
+    """The two @font-face rules, with the URL prefix this build needs.
+
+    assets/fonts.css carries the face as `url({{A}}fonts/...)` because the file is
+    read by two builds that stand in different directories. The book pages live in
+    polity/book/, so from a page here the files are at ../assets/. A page left
+    holding the token would fetch nothing and still look handwritten, which is why
+    tools/check_fonts.py resolves every url() after the build.
+    """
+    path = os.path.join(HERE, "..", "polity", "assets", "fonts.css")
+    sheet = open(path, encoding="utf-8").read()
+    return sheet.replace("url({{A}}", "url(../assets/")
+
+
 CSS = r"""
 :root{
   --ink:#14161b; --soft:#3f4551; --mute:#6d7480; --rule:#e0dbd0;
@@ -266,6 +289,8 @@ figure.fig.sceneplate .factstrip p{margin:.15rem 0 0}
 
 CSS = CSS + "\n/* imported: the BY HAND block from assets/notes.css */\n" + _byhand_css()
 CSS = CSS + "\n/* imported: the rail block from assets/notes.css */\n" + _rail_css()
+CSS = CSS + "\n/* imported: the facsimile block from assets/notes.css */\n" + _facsimile_css()
+CSS = CSS + "\n/* imported: the two faces from assets/fonts.css */\n" + _fonts_css()
 
 
 

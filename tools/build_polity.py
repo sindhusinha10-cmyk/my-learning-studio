@@ -316,6 +316,23 @@ FOOTER_GENERAL = ('Sources: M. Laxmikanth, Indian Polity, 8th edition; the Const
 FOOTER_INDEX = ('Polity Notes · complete GS-II course · static HTML, no dependencies, A4 print '
                 'stylesheet.')
 
+FONTS_CSS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                         "polity", "assets", "fonts.css")
+
+
+def fonts_block():
+    """The two @font-face rules, with the prefix this build needs.
+
+    The site pages sit in polity/ beside assets/, so from a page here the files are
+    at assets/fonts/. assets/fonts.css carries the token {{A}} because the book build
+    inlines the same file from polity/book/, where the same files are at
+    ../assets/fonts/. A page left holding the token fetches nothing and still looks
+    handwritten, so tools/check_fonts.py resolves every url() after either build.
+    """
+    sheet = open(FONTS_CSS, encoding="utf-8").read()
+    return '<style>\n' + sheet.replace("url({{A}}", "url(assets/") + '</style>\n'
+
+
 PAGE = """<!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
@@ -324,7 +341,7 @@ PAGE = """<!DOCTYPE html>
 <title>{title} | Polity Notes</title>
 <meta name="description" content="{desc}">
 <link rel="stylesheet" href="assets/notes.css">
-</head>
+{fonts}</head>
 <body>
 <div class="readbar"></div>
 
@@ -458,7 +475,7 @@ def build(check=False):
 
         page = PAGE.format(
             title=html.escape(chapter[2]), desc=desc, topbar=topbar(slug),
-            sidebar=sb, body=body, prevnext=pn, footer=footer)
+            sidebar=sb, body=body, prevnext=pn, footer=footer, fonts=fonts_block())
 
         out_path = os.path.join(ROOT, name)
         hits = nodash.enforce(page, name, soft=True)
@@ -556,7 +573,8 @@ def scenes_page():
     page = PAGE.format(title='The scenes', desc='Every illustrated event in the polity course',
                        topbar=topbar('scenes'), sidebar=sb, body=body, prevnext='',
                        footer='Generated illustrations in one house style. No date, name or '
-                              'number appears inside a picture; the caption carries it.')
+                              'number appears inside a picture; the caption carries it.',
+                       fonts=fonts_block())
     nodash.enforce(page, 'scenes.html')
     open(os.path.join(ROOT, 'scenes.html'), 'w', encoding='utf-8').write(page)
     print(f'  built: scenes.html')
@@ -590,7 +608,8 @@ def write_gallery():
     page = PAGE.format(title='All figures', desc='Every diagram in the Polity Notes course',
                        topbar=topbar('figures'), sidebar=sb, body=body, prevnext='',
                        footer='Hand-authored SVG. Each figure is self-contained: no stylesheet '
-                              'needed, so it prints, exports and embeds correctly.')
+                              'needed, so it prints, exports and embeds correctly.',
+                       fonts=fonts_block())
     nodash.enforce(page, 'figures.html')
     open(os.path.join(ROOT, 'figures.html'), 'w', encoding='utf-8').write(page)
     print(f'  built: figures.html  ({len(GALLERY)} figures)')

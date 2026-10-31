@@ -1276,3 +1276,63 @@ figure.fig.sceneplate{margin:2rem 0 2.4rem}
   .byhand h3,.byhand .bh-q,.byhand .bh-say{break-after:avoid}
 }
 /* byhand:end */
+
+/* facsimile:start */
+/* The two @font-face rules live in assets/fonts.css and not here: this sheet is
+   linked by the site build, and a url() inside a linked sheet resolves against the
+   sheet's own directory, so a token written here could never be substituted. The
+   build inlines that file into every page and substitutes the prefix there. */
+
+/* The handwriting face, per polity/research/FONT-DECISION-01.md section 5.1, pasted
+   and not rewritten. The URL prefix is a token because this block is read by two
+   builds that stand in different directories: the book pages are in polity/book/ and
+   reach the files as ../assets/, a page beside assets/ reaches them as assets/. The
+   build substitutes {{A}} with its own prefix and tools/check_fonts.py fails the
+   build if the substituted URL does not resolve from the page's own directory. */
+/* The page a candidate writes in the hall. Cream paper, ruled every 26px in 1px
+   #d9e2ea, a red margin line at 64px, ink #1c2b4a, handwriting at 16 to 19px on a
+   26px pitch. The block sets its own line height, because inheriting the body's 1.6
+   would put the text off the rules. Nothing here is a bitmap: the paper is a CSS
+   gradient and the margin is a border. */
+.facsimile{position:relative;margin:2.3rem 0;padding:34px 150px 40px 96px;
+  background-color:#fbf8f1;color:#1c2b4a;
+  background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 25px,
+    #d9e2ea 25px,#d9e2ea 26px);
+  background-position:0 34px;
+  border:1px solid #d9e2ea;border-radius:2px;
+  font-family:"Kalam","Segoe Print","Bradley Hand",cursive;
+  font-size:18px;line-height:26px;letter-spacing:.005em}
+.facsimile .marginline{position:absolute;left:64px;top:0;bottom:0;width:1px;background:#e0a0a0}
+.facsimile .spine{position:relative;z-index:1;border-bottom:1px dashed #d9e2ea;
+  padding-bottom:6px;margin-bottom:14px;font-size:16px;color:#4a5b7a}
+.facsimile .spine b{color:#1c2b4a;font-weight:400;text-decoration:underline}
+.facsimile .body{position:relative;z-index:1}
+.facsimile .body p{margin:0 0 26px}
+.facsimile .strike{text-decoration:line-through;text-decoration-thickness:1px}
+.facsimile .ins{color:#7a2b2b}
+.facsimile .marginnote{position:absolute;right:14px;top:120px;width:118px;z-index:1;
+  font-size:16px;line-height:26px;color:#4a5b7a}
+.facsimile .corner{position:absolute;right:14px;bottom:10px;font-size:13px;color:#6d7480;
+  z-index:1;text-align:right}
+.facsimile .pagenum{position:absolute;left:14px;bottom:10px;font-size:13px;color:#6d7480;z-index:1}
+.facsimile svg{display:block;margin:6px 0 24px;position:relative;z-index:1}
+.facsimile svg text{font-family:"Kalam","Segoe Print","Bradley Hand",cursive;fill:#1c2b4a}
+.facsimile figcaption{font-family:var(--sans,"Segoe UI",Roboto,sans-serif);font-size:.78rem;
+  line-height:1.5;color:#3f4551;margin-top:.7rem;padding-left:.8rem;border-left:2px solid #b3491a}
+/* The seven marks, listed beside the page so an auditor can find them in under a
+   minute. This panel is proof furniture: it is not part of the page a candidate
+   writes, and it is marked as such so no later build mistakes it for content. */
+.markmap{font-family:var(--sans,"Segoe UI",Roboto,sans-serif);font-size:.8rem;
+  line-height:1.45;border:1px solid #e0dbd0;background:#fffdf9;padding:.8rem 1rem;
+  margin:2.3rem 0;border-radius:2px}
+.markmap h3{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#b3491a;
+  margin:0 0 .5rem}
+.markmap ol{margin:0;padding-left:1.2rem}
+.markmap li{margin:.15rem 0}
+.markmap code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.72rem;color:#33397f}
+@media (max-width:420px){
+  .facsimile{padding:26px 20px 34px 76px;font-size:16px;line-height:26px}
+  .facsimile .marginnote{position:static;width:auto;margin:0 0 26px;font-size:16px}
+  .facsimile .marginline{left:58px}
+}
+/* facsimile:end */
