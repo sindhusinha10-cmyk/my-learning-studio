@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fixture: one current affairs block, clean</title>
+</head>
+<!-- data-fixture="current-affairs-clean". One block carrying the seventeen fields
+     of ruling 8.1, and nothing else, so that check_current_affairs.py can show a
+     pass on a page a reader can read as well as a failure. Never served, no
+     register row.
+
+     The block is dated 13 February 2025 and the window is NOT printed: window A
+     is 2020 to 2023 and window B is 2024 to press, so the tool derives B from the
+     date and a page that printed A here would fail. The source is the Ministry of
+     Home Affairs release of 4 April 2025, cited the way a source has to be cited:
+     a body, a number and a date, not the word "reports".
+
+     Its homes are stations that exist in the book today: s17-6 and s17-7 in
+     polity/book/src/18-emergency.html. If those stations are renamed the fixture
+     gains a finding and the self test says so, which is the safe direction: the
+     fixture fails louder than the corpus, never quieter. -->
+<body>
+
+<h2 id="s17-6">Article 356 in practice</h2>
+
+<article class="ca" data-id="CA-0001" data-date="2025-02-13" data-kind="notification"
+ data-instrument="Article 356(1), notification of 13 February 2025" data-subject-home="s17-6"
+ data-secondary-homes="s17-7" data-digest-home="sA-0" data-older-context-link="none"
+ data-cross-subject="GS-II polity" data-status="in force" data-commenced="13 February 2025"
+ data-as-of="2026-10-31" data-review-by="2027-02-13"
+ data-source="PIB Release 2118913, Ministry of Home Affairs, 4 April 2025"
+ data-why-it-changes="It turns the chapter's own claim that the article had fallen out of use into a dated exception the reader can check."
+ data-later-status="unchanged">
+<p>A proclamation was issued on 13 February 2025 under article 356, the assembly of sixty
+members was kept in suspended animation, and both houses adopted the statutory resolution
+within the two months the article allows.</p>
+</article>
+
+</body>
+</html>
