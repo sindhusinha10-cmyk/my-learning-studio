@@ -63,12 +63,28 @@ def work():
         return None
     rows = [l.rstrip("\n").split("\t") for l in open(WORK, encoding="utf-8")]
     head, body = rows[0], [r for r in rows[1:] if r and r[0]]
-    i = head.index("status") if "status" in head else -1
-    counts = {}
+    col = {name: i for i, name in enumerate(head)}
+    need = ("book", "unit", "target", "action", "count", "status")
+    missing = [c for c in need if c not in col]
+    if missing:
+        raise SystemExit("LEDGER: the ledger lacks column(s) " + ", ".join(missing))
+    books, total = {}, {}
     for r in body:
-        counts[r[i]] = counts.get(r[i], 0) + 1
-    nxt = next((r for r in body if r[i] != "done"), None)
-    return {"packets": len(body), "counts": counts, "next": nxt}
+        b = r[col["book"]]
+        st = r[col["status"]]
+        total[st] = total.get(st, 0) + 1
+        d = books.setdefault(b, {"packets": 0, "counts": {}, "next": None, "next_blocked": None})
+        d["packets"] += 1
+        d["counts"][st] = d["counts"].get(st, 0) + 1
+        pick = {"unit": r[col["unit"]], "target": r[col["target"]],
+                "action": r[col["action"]], "gate": r[col["gate"]],
+                "needs": r[col["needs"]], "round": r[col["round"]]}
+        if st == "ready" and d["next"] is None:
+            d["next"] = pick
+        if st == "blocked" and d["next_blocked"] is None:
+            d["next_blocked"] = pick
+    return {"packets": len(body), "counts": total, "books": books,
+            "rows": len(body), "denominator": len(body)}
 
 
 def main():
@@ -102,10 +118,19 @@ def main():
     print()
     if w:
         parts = ", ".join(f"{k} {v}" for k, v in sorted(w["counts"].items()))
-        print(f"WORK: {w['packets']} packet(s): {parts}")
-        if w["next"]:
-            r = w["next"]
-            print(f"NEXT: {r[0]}  {r[2]}  {r[4][:90]}")
+        print(f"WORK: {w['packets']} packet(s), {len(w['books'])} book(s): {parts}")
+        print(f"BOOK {w['books'].get('polity', {}).get('packets', 0):>3} packet(s)  polity, the reference book")
+        for b, d in sorted(w["books"].items(), key=lambda kv: (-kv[1]["packets"], kv[0])):
+            if b == "polity":
+                continue
+            print(f"BOOK {d['packets']:>3} packet(s)  {b}")
+        nxt = w["books"].get("polity", {})
+        r = nxt.get("next")
+        if r:
+            print(f"NEXT: {r['unit']} {r['round']}  {r['target']}  {r['action'][:80]}")
+        elif nxt.get("next_blocked"):
+            r = nxt["next_blocked"]
+            print(f"NEXT: none ready in polity; first blocked is {r['unit']}  {r['target']}  needs {r['needs']}")
     else:
         print(f"WORK: {WORK} not found, so the work half was not read")
     print()
@@ -129,7 +154,7 @@ def main():
     if unexpectedly_green:
         print("NOTE: " + ", ".join(r["gate"] for r in unexpectedly_green)
               + " is green ahead of its round, so that round starts from a measured pass")
-    if w and w["counts"].get("done", 0) != w["packets"]:
+    if w and w["counts"].get("done", 0) != w["books"].get("polity", {}).get("packets", 0):
         print("NOTE: the gates are green but packets remain, so the book is not at press")
     return 0
 
