@@ -310,14 +310,14 @@ Every number below came from a command in this session, unpiped.
 
 ## 14. The exact planner files approved for transfer to fee
 
-**These 27 files, at the commit that carries this ruling, and every hash below was printed on that commit.** **If a hash differs from the file you are holding, the planner has changed that file since this ruling and the change is the newer instruction: reprint the list with `sha256sum` before the transfer.** Sha 256 is given to 12 characters here and each file's full hash is printed by `sha256sum` on the same list; the implementor verifies the hash before committing a row as `DONE`.** No other planner file is approved, and the implementor may not read anything else by `git show` for its content.
+**These 27 files, at the commit that carries this ruling, and every hash below was printed on that commit.** **Three of these hashes were reprinted at `86d747b`, when the ledger gained its `book` and `checkpoint` columns and the runner learned to count per book. **If a hash differs from the file you are holding, the planner has changed that file since this ruling and the change is the newer instruction: reprint the list with `sha256sum` before the transfer.** Sha 256 is given to 12 characters here and each file's full hash is printed by `sha256sum` on the same list; the implementor verifies the hash before committing a row as `DONE`.** No other planner file is approved, and the implementor may not read anything else by `git show` for its content.
 
 | # | File | Sha 256, first 12 | Bytes | Why it crosses |
 |---:|---|---|---:|---|
 | 1 | `polity/blueprints/RULINGS-PSC-MULTIBOOK-MASTER-SYSTEM-01.md` | its own hash and size are printed by the commit that carries it, since a file cannot hold its own | printed by the commit | the system and this ruling |
-| 2 | `polity/blueprints/MASTER-PROMPT-SYSTEM-01.md` | 98f89cee3e20 | 12718 | the one paste prompt |
-| 3 | `polity/blueprints/WORK-UNITS-01.tsv` | 7fcb8b9c1788 | 4287 | the ledger, the only denominator |
-| 4 | `tools/check_all.py` | 4bf2c882002e | 5378 | the runner, fifteen gates, one verdict |
+| 2 | `polity/blueprints/MASTER-PROMPT-SYSTEM-01.md` | 8c00e622292e | 20593 | the one paste prompt |
+| 3 | `polity/blueprints/WORK-UNITS-01.tsv` | 8969ec003623 | 8073 | the ledger, the only denominator |
+| 4 | `tools/check_all.py` | b24039eaab6a | 6840 | the runner, fifteen gates, one verdict |
 | 5 | `polity/blueprints/RULINGS-HANDWRITTEN-RESOURCE-CURRENT-01.md` | 4e56993dfcf2 | 24125 | the 17 block fields, the 12 link fields |
 | 6 | `polity/blueprints/RULINGS-R4-01.md` | e07be0e52d93 | 8956 | R3 and R4 accepted, R8F added |
 | 7 | `polity/blueprints/MASTER-PLAN-COMPLETION-01.md` | 444a4e0d0b06 | 13793 | the plan, with section 12 corrections applied on the fee side |
