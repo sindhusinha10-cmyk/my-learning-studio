@@ -38,6 +38,7 @@ GATES = [
     ("plate context", "check_plate_context.py", "green"),
     ("annot", "check_annot.py", "green"),
     ("images", "check_images.py", "green"),
+    ("copy", "check_copy.py", "open"),
     ("fonts", "check_fonts.py", "green"),
     ("self contained", "check_selfcontained.py", "green"),
     ("facsimile", "check_facsimile.py", "green"),
@@ -108,7 +109,9 @@ def main():
 
     if "--json" in sys.argv:
         print(json.dumps({"gates": results, "red": len(red), "open_red": len(openred),
-                          "work": w}, indent=1))
+                          "absent": absent, "work": w}, indent=1))
+        if absent:
+            return 2
         return 0 if not red else 1
 
     print("GATE                 EXIT  EXPECT  LAST LINE")

@@ -310,18 +310,18 @@ Every number below came from a command in this session, unpiped.
 
 ## 14. The exact planner files approved for transfer to fee
 
-**These 27 files, at the commit that carries this ruling, and every hash below was printed on that commit.** **Three of these hashes were reprinted at `86d747b`, when the ledger gained its `book` and `checkpoint` columns and the runner learned to count per book. **If a hash differs from the file you are holding, the planner has changed that file since this ruling and the change is the newer instruction: reprint the list with `sha256sum` before the transfer.** Sha 256 is given to 12 characters here and each file's full hash is printed by `sha256sum` on the same list; the implementor verifies the hash before committing a row as `DONE`.** No other planner file is approved, and the implementor may not read anything else by `git show` for its content.
+**These 30 files, at the commit that carries this ruling, and every hash below was printed on that commit.** **Three of these hashes were reprinted at `86d747b`, when the ledger gained its `book` and `checkpoint` columns and the runner learned to count per book, and five were reprinted again on 1 November 2026 in the round that added the copy gate and the Governor-General chapter (items 2, 3, 4, 8 and the three new items 28 to 30). **If a hash differs from the file you are holding, the planner has changed that file since this ruling and the change is the newer instruction: reprint the list with `sha256sum` before the transfer.** Sha 256 is given to 12 characters here and each file's full hash is printed by `sha256sum` on the same list; the implementor verifies the hash before committing a row as `DONE`.** No other planner file is approved, and the implementor may not read anything else by `git show` for its content.
 
 | # | File | Sha 256, first 12 | Bytes | Why it crosses |
 |---:|---|---|---:|---|
 | 1 | `polity/blueprints/RULINGS-PSC-MULTIBOOK-MASTER-SYSTEM-01.md` | its own hash and size are printed by the commit that carries it, since a file cannot hold its own | printed by the commit | the system and this ruling |
-| 2 | `polity/blueprints/MASTER-PROMPT-SYSTEM-01.md` | 8c00e622292e | 20593 | the one paste prompt |
-| 3 | `polity/blueprints/WORK-UNITS-01.tsv` | 8969ec003623 | 8073 | the ledger, the only denominator |
-| 4 | `tools/check_all.py` | b24039eaab6a | 6840 | the runner, fifteen gates, one verdict |
+| 2 | `polity/blueprints/MASTER-PROMPT-SYSTEM-01.md` | 05b71b0a8824 | 21710 | the one paste prompt, reprinted on 1 November with the sixteenth gate and the copy rules |
+| 3 | `polity/blueprints/WORK-UNITS-01.tsv` | a28a7817f950 | 8641 | the ledger, the only denominator, 55 rows and 41 of them polity after P38 to P40 |
+| 4 | `tools/check_all.py` | 2c566e06a81b | 6937 | the runner, sixteen gates, one verdict, and `--json` now exits 2 when a gate file is absent |
 | 5 | `polity/blueprints/RULINGS-HANDWRITTEN-RESOURCE-CURRENT-01.md` | 4e56993dfcf2 | 24125 | the 17 block fields, the 12 link fields |
 | 6 | `polity/blueprints/RULINGS-R4-01.md` | e07be0e52d93 | 8956 | R3 and R4 accepted, R8F added |
 | 7 | `polity/blueprints/MASTER-PLAN-COMPLETION-01.md` | 444a4e0d0b06 | 13793 | the plan, with section 12 corrections applied on the fee side |
-| 8 | `polity/blueprints/IMAGE-AND-SVG-POLICY-01.md` | aeb0489b50b9 | 6558 | the five fields and the column floor |
+| 8 | `polity/blueprints/IMAGE-AND-SVG-POLICY-01.md` | 084bf3443c33 | 8465 | the five fields and the column floor, and from 1 November the person rule and the publisher's five lines |
 | 9 | `polity/blueprints/PLATE-CONTEXT-STANDARD-01.md` | 841ccd9eeb0f | 8856 | what a plate owes a reader |
 | 10 | `polity/blueprints/QUESTION-PROTOCOL-01.md` | 89f37aa4a13a | 5081 | three questions, a default each |
 | 11 | `polity/blueprints/SELF-CONTAINMENT-STANDARD-01.md` | a500bc5ea3e4 | 8970 | the 650 word station rule |
@@ -329,7 +329,7 @@ Every number below came from a command in this session, unpiped.
 | 13 | `polity/blueprints/R9-R11-WORK-ORDER.md` | a2784e7ac517 | 10081 | the current affairs and links order |
 | 14 | `polity/blueprints/BLUEPRINT-CH27-28-TAIL.md` | 6c31d1457910 | 14300 | the two tail chapters |
 | 15 | `polity/blueprints/chapters/28-handwritten-rule.md` | b3c147c19cbf | 3350 | the handwritten rule |
-| 16 | `polity/blueprints/LIVE-INDEX.md` | c966cc5dfd9f | 6059 | which document instructs |
+| 16 | `polity/blueprints/LIVE-INDEX.md` | 953e5eae8b39 | 6536 | which document instructs |
 | 17 | `polity/blueprints/rounds/00-INDEX.md` | 615ad1b18c03 | 12480 | the round index |
 | 18 | `polity/research/FONT-DECISION-01.md` | 907428321f70 | 11001 | the four Kalam files and their hashes |
 | 19 | `polity/research/ARTICLE-LEDGER-01.tsv` | bb6df1846a35 | 79898 | the 503 Article rows |
@@ -341,6 +341,9 @@ Every number below came from a command in this session, unpiped.
 | 25 | `polity/current-affairs/CA-FACSIMILE-PLAN.md` | af21910db03d | 5594 | the facsimile pages planned |
 | 26 | `polity/audit/GAP-ANALYSIS-04-IMPLEMENTOR.md` | a3631eaf7962 | 11223 | the measured state and the two answered questions |
 | 27 | `polity/assets/fonts/` four files | see item 18 | | already byte identical on both branches, no re transfer |
+| 28 | `polity/blueprints/RULINGS-IMAGE-AND-GOVERNOR-GENERAL-01.md` | b64c3aa5d2b2 | 24965 | the copy rule, the picture rule, the Governor-General chapter, the twenty rows |
+| 29 | `polity/blueprints/PORTRAIT-REGISTER-01.tsv` | a0c4da15ebb9 | 7054 | the only picture list, 21 tenures and 14 columns |
+| 30 | `tools/check_copy.py` | 743b0cf10bd0 | 5660 | the copy gate, the sixteenth gate in the runner |
 
 **What is not on this list is not transferred.** The auditor packet is read at its own commit, named in the transmittal, and is not copied. **No production file crosses in either direction.**
 

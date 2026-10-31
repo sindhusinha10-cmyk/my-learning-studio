@@ -11,12 +11,12 @@ You asked why we are not doing all of it in one plan and one run. The honest ans
 | **The gates did not exist** | Before R3 there was no `check_render`, no `check_plates`, no `check_current_affairs`, no `check_links`, no `check_selfcontained`, no `check_images`. A single run would have produced 400 pages that nothing could certify. **Fifteen gates now exist and every one has been proved on a deliberately broken page.** |
 | **The registers were not on the implementor's branch** | The implementor tree at `3af7782` has **no** `CA-REGISTER-01.tsv`, **no** `MISSING-FACTS-REGISTER-01.tsv`, **no** `ARTICLE-LEDGER-01.tsv`, and **no** OCR corpus. A prompt that says "cover everything" cannot begin when the list of everything is in another tree. |
 | **The truth was false in the middle of it** | `s17-12` said Article 356 was never seriously raised, and Manipur appeared **0 times** in `18-emergency.html`. A long run over a false page is a long run that must be redone. It is now repaired and measured at **6 occurrences**. |
-| **One more, and it is mine** | I sent you **fourteen separate prompts** because each round had to be measured before the next was ordered, and measuring was manual. **That reason disappears today**, because one command now measures all fifteen gates and one ledger says what is left. |
+| **One more, and it is mine** | I sent you **fourteen separate prompts** because each round had to be measured before the next was ordered, and measuring was manual. **That reason disappears today**, because one command now measures all sixteen gates and one ledger says what is left. |
 | **And the book had not been counted** | **98 stations over 650 words, 326 figures under the floor, 1131 OCR pages unread, 374 register rows with 0 closed, 163 current affairs blocks with 0 placed.** "Cover everything" was a sentence with no number in it. **Every one of those five numbers is now a row, and `check_all.py` reprints them.** |
 
 **So the answer is not "we chose not to". It is "the instruments to run the whole book unattended were finished on 30 October, and the prompt to use them is this one."**
 
-**The same answer holds for the other eleven books, and it is the reason this file now has a portfolio section.** One system, twelve adapter rows, one ledger with a `book` column. **A new subject costs two research rows and one charter row, not a rebuild**, and it enters production only when its shelf, its syllabus and its architecture are proved. **That is section 8, and it is why Polity is finished first: every book after it inherits fifteen gates it did not pay for.**
+**The same answer holds for the other eleven books, and it is the reason this file now has a portfolio section.** One system, twelve adapter rows, one ledger with a `book` column. **A new subject costs two research rows and one charter row, not a rebuild**, and it enters production only when its shelf, its syllabus and its architecture are proved. **That is section 8, and it is why Polity is finished first: every book after it inherits sixteen gates it did not pay for.**
 
 ## 1. What the system is
 
@@ -26,7 +26,7 @@ You asked why we are not doing all of it in one plan and one run. The honest ans
 |---|---|---|
 | **The driver** | `polity/blueprints/MASTER-PROMPT-SYSTEM-01.md`, section 6 | the prompt to paste, once, for the whole book |
 | **The ledger** | `polity/blueprints/WORK-UNITS-01.tsv` | **35 packets**, each with its round, its target, its count, its gate, its dependency and its status |
-| **The runner** | `tools/check_all.py` | runs all fifteen gates, prints one verdict, and prints what is next from the ledger |
+| **The runner** | `tools/check_all.py` | runs all sixteen gates, prints one verdict, and prints what is next from the ledger |
 | **The evidence** | one report per packet, `polity/audit/REPORT-<UNIT>-01.md` | the command, its exit code, and the before and after number |
 
 **The ledger is the whole book.** 35 rows carry every remaining obligation: **1131 OCR pages, 374 register rows, 98 splits, 163 blocks, 65 links, 392 figures, 179 scaled, 21 hand fixes, 13 hand plates, 183 backfilled stations, 226 plate contexts, 503 article entries, 31 chapter 04 stations, 12 models, 9 prelims stations, 59 deleted images, 117 dated markers, 17 new pages, 49 served pages.** Nothing in the plan is outside those rows, and section 4 proves it row by row.
@@ -57,7 +57,7 @@ when every row is done:
 
 ## 3. The runner, and what it will print on the branch today
 
-`tools/check_all.py` is written and tested. Its four exit codes were checked by me, unpiped, on fixtures: **exit 2 when a gate file is absent, exit 1 when a gate that must be green is red, exit 0 when every closed gate is green and some are open by plan, exit 0 when everything is green.** It prints the fifteen gates, then the ledger counts, then the next packet.
+`tools/check_all.py` is written and tested. Its four exit codes were checked by me, unpiped, on fixtures: **exit 2 when a gate file is absent, exit 1 when a gate that must be green is red, exit 0 when every closed gate is green and some are open by plan, exit 0 when everything is green.** It prints the sixteen gates, then the ledger counts, then the next packet. **The sixteenth, `copy`, was added on 1 November and is declared open until P40 closes it: it fails a page that talks about the book instead of about India, which is the defect the publisher found on the 1773 strip.**
 
 **On the implementor branch at `3af7782`, run as it stands, it will print this:**
 
@@ -145,20 +145,25 @@ Repository: sindhusinha10-cmyk/mp.  Your branch only: arena/fee670f7-mp.
 Planner branch: arena/edcf8c4f-mp.  Auditor branch: arena/861081c9-mp.  Read both
 by git show.  Never merge them, never push to them, never write to them.
 
-Copy these four into your tree first, by git show, each as its own commit if absent:
+Copy these seven into your tree first, by git show, each as its own commit if absent:
   polity/blueprints/MASTER-PROMPT-SYSTEM-01.md   the system you are working under
-  polity/blueprints/WORK-UNITS-01.tsv            the ledger, ten columns, 52 rows
+  polity/blueprints/WORK-UNITS-01.tsv            the ledger, ten columns, 55 rows
   polity/blueprints/RULINGS-PSC-MULTIBOOK-MASTER-SYSTEM-01.md   the ruling behind it
-  tools/check_all.py                             the runner, fifteen gates, one verdict
+  polity/blueprints/RULINGS-IMAGE-AND-GOVERNOR-GENERAL-01.md    the copy rule, the picture
+                                                rule, the Governor-General chapter
+  polity/blueprints/PORTRAIT-REGISTER-01.tsv     21 tenures, 14 columns, the only picture list
+  polity/blueprints/IMAGE-AND-SVG-POLICY-01.md   who may make what, and what it carries
+  tools/check_all.py                             the runner, sixteen gates, one verdict
+  tools/check_copy.py                            the copy gate, run on every page
 
-The ledger has a book column.  YOUR BOOK IS polity: 38 rows, P00 to P37.
+The ledger has a book column.  YOUR BOOK IS polity: 41 rows, P00 to P40.
 The other 14 rows belong to eleven other books and are none of your work.  Do not
 touch a row whose book is not polity, and do not start a second book.
 
 Work the polity rows in order, skipping rows whose status is blocked:
   1. The row's needs column names a file. If it is not in your tree, copy it by
      git show from the planner branch and commit it first, as its own commit,
-     and say so in the report.  Five files are expected this way at the start.
+     and say so in the report.  Seven files are expected this way at the start.
   2. Do the action on the target. This branch only. No other row's files.
   3. Run the row's gate, then python3 tools/check_all.py. The row is done only
      when its gate is green and check_all prints VERDICT without RED.
@@ -178,6 +183,12 @@ Rules that do not bend:
   OCR locates and never cites; a row stays to verify until a human reads the page
   the planner does not edit chapter HTML and you do not edit a planner file
   no information lost: cutting prose may not cut a gloss, an actor or a case name
+  no line of copy may talk about the page: no seconds, no word counts, no component
+    names, no place in the works, and never an apology for a picture; a caption
+    states a fact that could be false
+  a picture of a named man is a sourced likeness of him with the holder, the licence
+    and the credit line printed beside it, or the row is set in type with no picture;
+    a generated face of a real person is never made, and no emblem stands in for one
   question paper material stays last, displays 27 and 28 at the tail
   no rendered label below 11.00 px at the page's own column, which is 739.0 and
     697.2 inside a byhand block, and never 980

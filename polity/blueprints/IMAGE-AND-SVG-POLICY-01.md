@@ -11,7 +11,7 @@
 | | **A vector plate** | **A scene image** |
 |---|---|---|
 | What it is | an inline `<svg>` in a page, or an SVG built by `figkit` and drawn into the page | a raster file in `polity/assets/img`, shown through `<img>` or a `SCENE:` marker |
-| Who may make it | **planner or implementor, freely** | **nobody, until the publisher rules** |
+| Who may make it | **planner or implementor, freely** | **planner or implementor, from a cleared file only. The publisher ruled on 1 November: a sourced photograph or artwork of a named person, carried by a register row. A generated face of a named man is never made, and no emblem is drawn in place of one. See section 10.** |
 | Where it lives | inside `polity/book/src/<page>.html`, or a layout function in `tools/figures_*.py` | `polity/assets/img/<slug>.<ext>` |
 | Register row | **a plate declaration** (`PLATE-CONTEXT-STANDARD-01.md`) | **a row in `polity/audit/REPORT-IMAGES-01.md`** with sha256 |
 | Allowance ledger | **one line if a structural check flags it, and a line must be retired to pay for it** | not applicable |
@@ -76,6 +76,10 @@
 
 **The planner does not edit chapter files. That is the only hard rule in this table, and it is the publisher's own.**
 
+## 7A. A person on a page
+
+**One rule, and it is not negotiable: no picture of a named man is drawn, generated or improvised.** He is shown as a cleared photograph or a cleared artwork, with the holder, the shelfmark, the licence and the credit line printed in the frame or directly under it, or his row is set in type with a rule and no picture, and nothing is said about the absence. A ring, a seal, a monogram, a silhouette or a generic figure is not a picture of a man and may not stand where his face would go. Full clause set: `RULINGS-IMAGE-AND-GOVERNOR-GENERAL-01.md` clauses 2 and 4, and the only picture list is `PORTRAIT-REGISTER-01.tsv`.
+
 ## 8. Fixtures are not plates
 
 `tools/fixtures/*.html` are pages built to trip a gate. They are excluded from every check by tag, they are never served, and they carry no register row. **A fixture that reaches `polity/book/src` is a defect.**
@@ -87,3 +91,11 @@
 3. **A retired image's fact must be findable as text on the page**, not only as a shape.
 4. **No new allowance line, ever, for a plate made after 1 November 2026.**
 5. **A plate's caption and key are part of the plate**, so a caption added later still needs the gate run.
+
+## 10. The publisher's ruling of 1 November, in five lines
+
+1. **No line of copy may talk about the page.** No seconds, no word counts, no component names, no place in the works, and never an apology for a picture. A caption states a fact that could be false. The gate is `tools/check_copy.py`.
+2. **A picture must read with no context**, at thumbnail size, with the caption covered. If a stranger says "a seal", the picture fails and does not print.
+3. **A photograph is evidence and is not written over.** A drawn plate still carries its text inside the frame; a photograph carries a five field block beside it: who, tenure, what the picture is, who holds it, what it shows.
+4. **The men of 1773 to 1858 get their own chapter**, `01d-governors-general.html`, twenty portrait rows, and the pictures come first from the portrait register.
+5. **The register is the only picture list.** A picture on a page without a register row is a defect, and the row is `to verify` until a catalogue page or a negative is opened for it.

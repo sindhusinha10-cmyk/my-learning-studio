@@ -1,4 +1,4 @@
-# The live index: seventeen documents that instruct, and everything else that records
+# The live index: eighteen documents that instruct, and everything else that records
 
 **Planner, 31 October 2026. This file exists because there are 163 planning documents in this repository and 255,000 words of them, which is more than the book's own 172,000. A document nobody can tell from another document is not an instruction, it is weather.**
 
@@ -6,7 +6,7 @@
 
 **If a document is not listed in section 2, it is not an instruction.** It is evidence, history, a measurement, or a superseded prompt. **Read it if you want the reasoning. Never build from it.** When a file in section 2 and a file outside it disagree, section 2 wins and the other is quoted only as the record of what was once thought.
 
-## 2. The fifteen that instruct, in the order to read them
+## 2. The eighteen that instruct, in the order to read them
 
 | # | Document | What it decides | Supersedes |
 |---:|---|---|---|
@@ -22,11 +22,12 @@
 | **10** | `PLATE-CONTEXT-STANDARD-01.md` | what a plate carries besides shape | `PLATE-STANDARD-INFO.md` |
 | **11** | `INTERACTIVE-SVG-SPEC-01.md` | the one `PINS` table, the three patterns, six fields a pin | `PLATE-SPEC-CH02-01.md` for new work |
 | **12** | `BLUEPRINT-CH27-28-TAIL.md` | displays 27 and 28, the files and stations | none |
+| **13** | `rounds/00-INDEX.md` | the six rules, the eight line report, the round files | none |
+| **14** | `PROMPT-SET-01.md` | **the prompts themselves**: P0 for the whole sequence, one per round, the researcher, the auditor, the question and the answer | none |
 | **15** | `PROMPT-FINAL-IMPLEMENTOR-01.md` | the fourteen item prompt, **now history**: superseded by row 16, kept because it is the evidence for how each item was ordered | the fourteen prompt series |
 | **16** | `MASTER-PROMPT-SYSTEM-01.md` and `WORK-UNITS-01.tsv`, run with `tools/check_all.py` | **the whole remainder as one prompt: 35 packets in a checked in ledger, one gate per packet, one command that prints the verdict and the next row**, superseding rows 15 and the prompt set | `PROMPT-FINAL-IMPLEMENTOR-01.md`, `PROMPT-SET-01.md` |
 | **17** | `RULINGS-PSC-MULTIBOOK-MASTER-SYSTEM-01.md` | **the multibook system ruled, 42 clauses, 13 accepted, 26 modified, 3 refused, with the one ledger, the eleven questions and the 27 file transfer list** | the auditor packet at `5630847` for anything not ruled here |
-| **14** | `PROMPT-SET-01.md` | **the prompts themselves**: P0 for the whole sequence, one per round, the researcher, the auditor, the question and the answer | none |
-| **13** | `rounds/00-INDEX.md` | the six rules, the eight line report, the round files | none |
+| **18** | `RULINGS-IMAGE-AND-GOVERNOR-GENERAL-01.md` | **the copy rule and the picture rule**: no line about the page, a picture that reads with no context, the Governor-General chapter, and `PORTRAIT-REGISTER-01.tsv` as the only picture list | sections 3 and 4 of `polity/prompts/ch01-scene-system.md`, and the person rows of `REPORT-IMAGES-01.md` |
 
 **And one folder outside this list, for Auditor 2 only:** `polity/current-affairs/`, which holds `PROMPT-CA-01.md` and five working files. It is an instruction set for a lane, not a standard for the book.
 
@@ -58,4 +59,4 @@
 
 ## 5. The one sentence
 
-**Thirteen documents instruct, a hundred and fifty record, and not one of them writes a word of the book: that is the implementor's branch, and it has not moved since `53d576e`.**
+**Eighteen documents instruct, a hundred and fifty record, and not one of them writes a word of the book: that is the implementor's branch, and it has not moved since `53d576e`.**
