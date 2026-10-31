@@ -1,4 +1,4 @@
-# The live index: sixteen documents that instruct, and everything else that records
+# The live index: seventeen documents that instruct, and everything else that records
 
 **Planner, 31 October 2026. This file exists because there are 163 planning documents in this repository and 255,000 words of them, which is more than the book's own 172,000. A document nobody can tell from another document is not an instruction, it is weather.**
 
@@ -24,6 +24,7 @@
 | **12** | `BLUEPRINT-CH27-28-TAIL.md` | displays 27 and 28, the files and stations | none |
 | **15** | `PROMPT-FINAL-IMPLEMENTOR-01.md` | the fourteen item prompt, **now history**: superseded by row 16, kept because it is the evidence for how each item was ordered | the fourteen prompt series |
 | **16** | `MASTER-PROMPT-SYSTEM-01.md` and `WORK-UNITS-01.tsv`, run with `tools/check_all.py` | **the whole remainder as one prompt: 35 packets in a checked in ledger, one gate per packet, one command that prints the verdict and the next row**, superseding rows 15 and the prompt set | `PROMPT-FINAL-IMPLEMENTOR-01.md`, `PROMPT-SET-01.md` |
+| **17** | `RULINGS-PSC-MULTIBOOK-MASTER-SYSTEM-01.md` | **the multibook system ruled, 42 clauses, 13 accepted, 26 modified, 3 refused, with the one ledger, the eleven questions and the 27 file transfer list** | the auditor packet at `5630847` for anything not ruled here |
 | **14** | `PROMPT-SET-01.md` | **the prompts themselves**: P0 for the whole sequence, one per round, the researcher, the auditor, the question and the answer | none |
 | **13** | `rounds/00-INDEX.md` | the six rules, the eight line report, the round files | none |
 
