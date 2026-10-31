@@ -130,6 +130,7 @@ No R5 to R8 work should be described as already authorised by this audit.
 | `11-OCR-AND-MEASUREMENT-REGISTER.md` | OCR outputs, quality limits and reproducible commands. |
 | `12-measure-shelf.py` | Auditor measurement script for PDF text layers and duplicate hashes. |
 | `13-NEXT-PLAN-VISUAL-FIRST-HANDOVER.md` | Visual first conversion contract, pilot order and exact handover timing. |
+| `14-ONE-PROMPT-MASTER-HANDOVER-SYSTEM.md` | One master assignment, checkpoint engine and copy ready implementor prompt. |
 
 ## 5. Measurement basis
 

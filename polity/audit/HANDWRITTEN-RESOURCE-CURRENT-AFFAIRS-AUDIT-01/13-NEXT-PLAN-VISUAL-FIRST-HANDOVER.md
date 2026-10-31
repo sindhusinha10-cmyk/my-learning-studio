@@ -34,6 +34,10 @@ Wave 5 then becomes residual backfill, not the first visual pass.
 
 There is no separate waiting period after the H1 artefacts exist.
 
+File 14 offers the same sequence as one master assignment.
+
+In that mode, H1 to H6 become unlocks and checkpoints inside one prompt.
+
 The planner ruling and the R3 verdict can proceed in parallel.
 
 The Display Chapter 02 plate 1 audit also remains parallel.

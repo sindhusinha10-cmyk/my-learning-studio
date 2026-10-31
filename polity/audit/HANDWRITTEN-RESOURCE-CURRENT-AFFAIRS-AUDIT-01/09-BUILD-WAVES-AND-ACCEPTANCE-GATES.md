@@ -12,6 +12,7 @@ R5 waits for R4.
 Full model production waits for the relevant current affairs homes.
 Then build the exam chapters.
 Use the visual first contract in File 13 from Wave 1A onward.
+File 14 may issue these waves as one master assignment with internal checkpoints.
 Wave 5 is residual visual and drill backfill.
 The Chapter 02 plate programme may run in parallel.
 Its own plate audit gate remains separate.
