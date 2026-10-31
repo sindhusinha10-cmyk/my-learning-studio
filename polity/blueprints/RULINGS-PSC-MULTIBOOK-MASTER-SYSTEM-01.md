@@ -344,7 +344,7 @@ Every number below came from a command in this session, unpiped.
 | 28 | `polity/blueprints/RULINGS-IMAGE-AND-GOVERNOR-GENERAL-01.md` | 4c3f37efb333 | 31176 | the copy rule, the picture rule, the Governor-General chapter, the twenty rows |
 | 29 | `polity/blueprints/PORTRAIT-REGISTER-01.tsv` | d595d1b184a5 | 12434 | the only picture list, 21 tenures and 14 columns |
 | 30 | `tools/check_copy.py` | 743b0cf10bd0 | 5660 | the copy gate, the sixteenth gate in the runner |
-| 31 | `polity/blueprints/ARCHITECTURE-MAP-01.html` | fce37594618f | 121540 | the architecture, the gaps and the office chapter, rendered for a reader |
+| 31 | `polity/blueprints/ARCHITECTURE-MAP-01.html` | 9141c01dc329 | 131521 | the architecture, the gaps and the office chapter, rendered for a reader |
 
 **What is not on this list is not transferred.** The auditor packet is read at its own commit, named in the transmittal, and is not copied. **No production file crosses in either direction.**
 
