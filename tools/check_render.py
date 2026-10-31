@@ -5,10 +5,19 @@ THE FLOOR. A line of SVG text is printed at
 
     rendered px = font size x display width / viewBox width
 
-and the floor is 11.00 rendered px at the book's 980 display. Nothing here is
-eyeballed: the display width is read from the page, the viewBox from the svg the
-text sits in, and the font size from the element, its style, the nearest group or
-the svg's own default, in that order, with the nesting depth reported.
+and the floor is 11.00 rendered px. Nothing here is eyeballed: the display width
+is read from the page's own rules, the viewBox from the svg the text sits in, and
+the font size from the element, its style, the nearest group or the svg's own
+default, in that order, with the nesting depth reported.
+
+THE DISPLAY WIDTH is the svg's own content box, which is what its viewBox is
+scaled into. The book sets its column in rem, so the chain is converted at the
+page's root size rather than assumed: html{font-size:19px}, .page{max-width:47rem}
+less 3.4rem of side padding, then the svg's own .6rem padding and 1px border come
+off, which leaves 739.0px, and a drawing inside a .byhand block is capped at
+38rem, which leaves 697.2px. A page that declares no column still falls back to
+the 980 convention, and the summary line prints how many pages were read and how
+many were assumed, so a run of this tool can never be quoted without that count.
 
     python3 tools/check_render.py                  the floor; exit 1 if any line is under it
     python3 tools/check_render.py --figures        the figure numbers; exit 1 on a hole,
@@ -57,20 +66,135 @@ def is_content_page(name, text):
     return 'http-equiv="refresh"' not in text
 
 
-def page_display(text):
-    """(display width, how it was read) for one built page.
+ROOT_PX = 16.0
 
-    The book sets no px width on a figure, so the width a reader sees is the
-    measure of the column, and the house convention fixes that at 980. A page
-    that sets its own width in a rule is believed over the convention.
+
+def _css_rules(text):
+    """[(selector, declarations)] from every style block, media queries dropped.
+
+    Media queries are removed before parsing, because this tool measures the
+    page as a reader's window shows it at the book's own column: a rule that
+    applies only below a breakpoint is not the measure, and reading it as one
+    would report a width nobody sees.
     """
-    m = re.search(r'\.bookbody\s*\{[^}]*max-width:\s*(\d+)px', text)
-    if m:
-        return float(m.group(1)), 'bookbody max-width'
-    m = re.search(r'(?:figure|\.fig)[^{}]*\{[^}]*width:\s*(\d+)px', text)
-    if m:
-        return float(m.group(1)), 'figure rule'
-    return DEFAULT_DISPLAY, 'assumed 980'
+    out = []
+    for block in re.findall(r'<style\b[^>]*>(.*?)</style>', text, re.S):
+        block = re.sub(r'/\*.*?\*/', '', block, flags=re.S)
+        block = re.sub(r'@media[^{]*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}', '', block, flags=re.S)
+        for m in re.finditer(r'([^{}@]+)\{([^{}]*)\}', block):
+            out.append((' '.join(m.group(1).split()), m.group(2)))
+    return out
+
+
+def _px(token, root):
+    """A CSS length as pixels, converting rem and em at the page's root size."""
+    m = re.fullmatch(r'\s*(-?[\d.]+)\s*(px|rem|em)?\s*', token or '')
+    if not m:
+        return None
+    v = float(m.group(1))
+    return v * root if (m.group(2) or 'px') in ('rem', 'em') else v
+
+
+def _shorthand_lr(value, root):
+    """The left plus right pixels of a padding or border shorthand."""
+    parts = (value or '').split()
+    if not parts:
+        return 0.0
+    if len(parts) == 1:
+        return 2 * (_px(parts[0], root) or 0.0)
+    if len(parts) in (2, 3):
+        return 2 * (_px(parts[1], root) or 0.0)
+    return (_px(parts[1], root) or 0.0) + (_px(parts[3], root) or 0.0)
+
+
+def layout(text):
+    """The width a figure inside this page is actually drawn at, and its chain.
+
+    The book sets its column in rem, so a measurement that assumes 980 measures
+    a canvas the reader never sees. The chain, read from the page's own rules:
+
+        root        html{font-size:19px}                       the rem's size
+        column      .page{max-width:47rem}                     the box
+        padding     .page{padding:... 3.4rem ...}              the column inside it
+        svg box     figure.fig svg{width:100%;padding:.6rem;border:1px}
+        cap         .byhand figure.fig svg{max-width:38rem}    where the page sets one
+
+    and the display a drawing is scaled into is the svg's own content box, which
+    is the box the viewBox maps onto. Returns {wide, capped, chain, read}.
+    """
+    rules = _css_rules(text)
+    root, root_how = None, 'no root rule, the browser default'
+    for sel, decls in rules:
+        if sel.replace(' ', '') in ('html', ':root', 'html,:root', 'html,:root,html'):
+            m = re.search(r'font-size:\s*(\d+(?:\.\d+)?)px', decls)
+            if m:
+                root = float(m.group(1))
+                root_how = 'html{font-size:%gpx}' % root
+    if root is None:
+        root = ROOT_PX
+    column, pad_lr, col_how = None, 0.0, ''
+    for sel, decls in rules:
+        if not re.search(r'(?:^|[\s,>])\.page\s*(?:,|$)', sel + ' '):
+            continue
+        m = re.search(r'max-width:\s*([^;]+)', decls)
+        if not m:
+            m = re.search(r'width:\s*([^;]+)', decls)
+        if not m:
+            continue
+        column = _px(m.group(1), root)
+        if column is None:
+            continue
+        pd = re.search(r'padding:\s*([^;}]+)', decls)
+        if pd:
+            pad_lr = _shorthand_lr(pd.group(1), root)
+        else:
+            for side in ('padding-left', 'padding-right'):
+                m2 = re.search(side + r':\s*([^;}]+)', decls)
+                if m2:
+                    pad_lr += _px(m2.group(1), root) or 0.0
+        col_how = '.page{max-width:%s}' % m.group(1).strip()
+        if pad_lr:
+            col_how += ' less %gpx of side padding' % pad_lr
+        break
+    if column is None:
+        return {'wide': None, 'capped': None, 'read': False,
+                'chain': 'no column rule on the page, so 980 was assumed',
+                'chain_capped': 'no column rule on the page, so 980 was assumed',
+                'root': root, 'root_how': root_how}
+    svg_pad, svg_border, cap = 0.0, 0.0, None
+    for sel, decls in rules:
+        if 'svg' not in sel:
+            continue
+        if 'width:100%' in decls.replace(' ', ''):
+            m = re.search(r'padding:\s*([^;}]+)', decls)
+            if m:
+                svg_pad = _shorthand_lr(m.group(1), root)
+            m = re.search(r'border:\s*([^;}]+)', decls)
+            if m:
+                w = re.match(r'\s*([\d.]+)\s*(px|rem)?', m.group(1))
+                if w:
+                    svg_border = 2 * ((float(w.group(1)) * (root if w.group(2) == 'rem' else 1)))
+        if 'max-width' in decls:
+            m = re.search(r'max-width:\s*([^;}]+)', decls)
+            if m and 'byhand' in sel:
+                cap = _px(m.group(1), root)
+    wide = column - pad_lr - svg_pad - svg_border
+    capped = (cap - svg_pad - svg_border) if cap else None
+    chain = ('root %s; %s; the svg\'s own %gpx padding and %gpx border taken off'
+             % (root_how, col_how, svg_pad, svg_border))
+    chain_capped = chain
+    if capped:
+        chain_capped = chain + '; the drawing sits in a .byhand block, capped at %gpx' % cap
+    return {'wide': wide, 'capped': capped, 'read': True, 'chain': chain,
+            'chain_capped': chain_capped, 'root': root, 'root_how': root_how}
+
+
+def page_display(text):
+    """(display width, how it was read) for a page with no .byhand figures."""
+    lay = layout(text)
+    if not lay['read']:
+        return DEFAULT_DISPLAY, 'assumed 980'
+    return lay['wide'], 'the page rule'
 
 
 def _attrs(s):
@@ -90,13 +214,37 @@ def _size_from(attrs):
     return None
 
 
+def byhand_ranges(text):
+    """[(start, end)] of every .byhand block on a page, by element nesting.
+
+    A byhand block is a `<section class="byhand">` in this book, not a div, so
+    the scan tracks every block level element and remembers whether the element
+    it opened carried the class.
+    """
+    ranges, stack = [], []
+    for m in re.finditer(r'<(/?)(div|section|article)\b([^>]*)>', text):
+        if m.group(1):
+            if stack:
+                start = stack.pop()
+                if start is not None:
+                    ranges.append((start, m.start()))
+        else:
+            stack.append(m.start() if 'byhand' in m.group(3) else None)
+    for start in stack:
+        if start is not None:
+            ranges.append((start, len(text)))
+    return ranges
+
+
 def figures(html):
-    """(slug, svg) for every figure on a built page, in document order."""
+    """[(slug, svg, in_byhand)] for every figure on a built page, in order."""
+    spans = byhand_ranges(html)
     for m in re.finditer(r'<figure\b[^>]*>.*?</figure>', html, re.S):
         block = m.group(0)
         slug = re.search(r'data-slug="([^"]+)"', block)
+        in_byhand = any(a < m.start() < b for a, b in spans)
         for svg in re.finditer(r'<svg\b.*?</svg>', block, re.S):
-            yield (slug.group(1) if slug else 'unnamed', svg.group(0))
+            yield (slug.group(1) if slug else 'unnamed', svg.group(0), in_byhand)
 
 
 def text_runs(svg, display):
@@ -166,6 +314,26 @@ def text_runs(svg, display):
     return out, unmeasured
 
 
+def page_figures(text):
+    """([(slug, svg, display, in_byhand)], layout) for one built page.
+
+    The display is resolved per figure, because a page can cap one figure and not
+    another: `.byhand figure.fig svg{max-width:38rem}` binds only inside a byhand
+    block, and a drawing's rendered width is its own svg content box.
+    """
+    lay = layout(text)
+    out = []
+    for slug, svg, in_byhand in figures(text):
+        if not lay['read']:
+            disp = DEFAULT_DISPLAY
+        elif in_byhand and lay['capped']:
+            disp = lay['capped']
+        else:
+            disp = lay['wide']
+        out.append((slug, svg, disp, in_byhand))
+    return out, lay
+
+
 def floor_scan(book=BOOK, verbose=True):
     pages = sorted(glob.glob(os.path.join(book, '*.html')))
     if not pages:
@@ -173,18 +341,23 @@ def floor_scan(book=BOOK, verbose=True):
         return None
     rows, total_figs, total_runs, below, unmeasured = [], 0, 0, 0, 0
     figs_below, fig_rows = 0, []
-    assumed, scanned = [], 0
+    figs_in_units = 0
+    scanned, assumed, measures = 0, [], {}
     for path in pages:
         name = os.path.basename(path)[:-5]
         text = open(path, encoding='utf-8').read()
         if not is_content_page(name, text):
             continue
         scanned += 1
-        display, how = page_display(text)
-        if how.startswith('assumed'):
+        figs, lay = page_figures(text)
+        if not lay['read']:
             assumed.append(name)
-        for slug, svg in figures(text):
+        for slug, svg, display, in_byhand in figs:
             total_figs += 1
+            why = lay['chain_capped'] if (in_byhand and lay['capped']) else lay['chain']
+            measures.setdefault(round(display, 1), {'pages': set(), 'figures': 0, 'why': why})
+            measures[round(display, 1)]['pages'].add(name)
+            measures[round(display, 1)]['figures'] += 1
             runs, un = text_runs(svg, display)
             total_runs += len(runs) + len(un)
             unmeasured += len(un)
@@ -202,10 +375,16 @@ def floor_scan(book=BOOK, verbose=True):
                     rows.append((name, slug, label, round(rendered, 2), display, vb, 'BELOW FLOOR'))
                     if verbose:
                         print('BELOW FLOOR  page=%s  figure=%s  label="%s"  size=%.1f  '
-                              'display=%.0f  viewBox=%.0f%s%s'
+                              'display=%.1f  viewBox=%.0f%s%s'
                               % (name, slug, label, rendered, display, vb,
                                  '  depth=%d' % (depth + 1) if depth else '',
-                                 '  assumed 980' if how.startswith('assumed') else ''))
+                                 '  assumed 980' if not lay['read'] else ''))
+            # the same lines read against the drawing's own units, which is the
+            # convention the sheet's 71 was counted under: a size under 11 on a
+            # canvas equal to the viewBox. Scored here only so a report can quote
+            # both numbers from one command, never as the gate.
+            if any(size < FLOOR - 0.005 for _l, size, _vb, _d in runs):
+                figs_in_units += 1
             if any_below:
                 figs_below += 1
                 fig_rows.append((name, slug, len(runs)))
@@ -215,10 +394,16 @@ def floor_scan(book=BOOK, verbose=True):
               % (total_figs, total_runs, below, FLOOR, unmeasured, 1 if (below or unmeasured) else 0))
         print('check_render.py: %d figure(s) carry at least one line under the floor; '
               'the rewrites are R8' % figs_below)
-        print('check_render.py: display width read from a page rule on %d of %d content '
-              'page(s); the other %d measured at the assumed 980, because the book sets '
-              'its column in rem and this tool converts no rem'
-              % (scanned - len(assumed), scanned, len(assumed)))
+        print('check_render.py: display width read from the page\'s own rules on %d of %d '
+              'content page(s), assumed 980 on %d; %d of %d figures under the floor'
+              % (scanned - len(assumed), scanned, len(assumed), figs_below, total_figs))
+        print('check_render.py: %d figure(s) carry a line under 11.00 read against their own '
+              'units, the canvas equal to the viewBox; the gate scores the page measure above, '
+              'and the sheet\'s earlier 71 was this count' % figs_in_units)
+        for d in sorted(measures, reverse=True):
+            m = measures[d]
+            print('  display %.1fpx on %d page(s) and %d figure(s): %s'
+                  % (d, len(m['pages']), m['figures'], m['why']))
     return rows, total_figs, total_runs, below, unmeasured, figs_below
 
 
@@ -263,18 +448,31 @@ def numbering(book=BOOK, verbose=True):
     return bad
 
 
-def selftest():
-    fixture = os.path.join(FIXTURES, 'render-two-sizes.html')
-    if not os.path.exists(fixture):
-        print('check_render.py: the fixture is missing at %s' % fixture)
-        return 2
-    # Scan the one fixture in a directory of its own. The fixtures folder also
-    # holds the self-containment page, and scanning the folder counted its
-    # figures as this fixture's, which made the selftest fail on a good gate.
+def _scan_one(fixture):
+    """floor_scan on one fixture in a directory of its own."""
     tmp = tempfile.mkdtemp(prefix='render-selftest-')
     shutil.copy(fixture, tmp)
     got = floor_scan(tmp, verbose=False)
     shutil.rmtree(tmp, ignore_errors=True)
+    return got
+
+
+def selftest():
+    """Two legs: the floor catches a small line, and rem is converted, not assumed.
+
+    Leg one is a page with no styling, so the 980 convention applies and a 9px
+    line fails where a 14px line passes. Leg two carries the book's own rules and
+    proves the arithmetic: the column is 47rem at a 19px root, so the drawing is
+    scaled into 739.0px, and an 11 unit line that passes at an assumed 980 fails
+    there. A tool that assumed 980 would pass leg two, which is the defect this
+    leg exists to catch.
+    """
+    ok = True
+    fixture = os.path.join(FIXTURES, 'render-two-sizes.html')
+    if not os.path.exists(fixture):
+        print('check_render.py: the fixture is missing at %s' % fixture)
+        return 2
+    got = _scan_one(fixture)
     if got is None:
         return 2
     rows, figs, runs, below, unmeasured, figs_below = got
@@ -282,10 +480,29 @@ def selftest():
           % (figs, runs, below, unmeasured))
     for r in rows:
         print('  %s  label="%s"  size=%s' % (r[6], r[2], r[3]))
-    ok = below == 1 and unmeasured == 0 and figs == 1
-    print('SELFTEST:', 'the 9px line is caught and the 14px line passes, one failure and no more'
-          if ok else 'THE GATE DOES NOT DISCRIMINATE')
-    return 0 if ok else 1
+    ok1 = below == 1 and unmeasured == 0 and figs == 1
+    print('SELFTEST leg one:', 'the 9px line is caught and the 14px line passes, one failure '
+          'and no more' if ok1 else 'DOES NOT DISCRIMINATE')
+
+    rem = os.path.join(FIXTURES, 'render-rem-column.html')
+    if not os.path.exists(rem):
+        print('check_render.py: the rem fixture is missing at %s' % rem)
+        return 2
+    got = _scan_one(rem)
+    if got is None:
+        return 2
+    rows, figs, runs, below, unmeasured, figs_below = got
+    display = rows[0][4] if rows else None
+    print('SELFTEST rem column: display %s, %d figure(s), %d text run(s), %d below the floor'
+          % ('%.1f' % display if display else 'unread', figs, runs, below))
+    for r in rows:
+        print('  %s  label="%s"  size=%s  display=%s' % (r[6], r[2], r[3], r[4]))
+    ok2 = display is not None and abs(display - 739.0) < 0.1 and below == 1 and figs == 1
+    print('SELFTEST leg two:', "the rem column is read as 739.0px and the 11 unit line that "
+          "passes at 980 is caught" if ok2 else 'DOES NOT DISCRIMINATE: the rem was not converted')
+    print('SELFTEST:', 'the floor measures the page as it is drawn, not a canvas it assumed'
+          if (ok1 and ok2) else 'THE GATE DOES NOT DISCRIMINATE')
+    return 0 if (ok1 and ok2) else 1
 
 
 def main(argv=None):

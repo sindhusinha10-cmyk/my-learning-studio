@@ -48,6 +48,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 BOOK = os.path.join(HERE, '..', 'polity', 'book')
+BASELINE_DIR = os.path.join(HERE, 'baseline')
 
 SVG = re.compile(r'<svg\b([^>]*)>(.*?)</svg>', re.S)
 TAG = re.compile(r'<[^>]+>')
@@ -261,6 +262,87 @@ def load_baseline():
     return out
 
 
+def manifest_path(ref):
+    return os.path.join(BASELINE_DIR, 'plates-%s.tsv' % ref)
+
+
+def write_manifest(ref, book=BOOK):
+    """Store every plate drawing on every page as it stands at `ref`.
+
+    This is what lets --since answer on an archive. Git history is the better
+    source while it is there, because it names the pages that changed; a stored
+    manifest cannot know that, so it compares every page instead, which is
+    strictly more work and never less honest.
+    """
+    os.makedirs(BASELINE_DIR, exist_ok=True)
+    pages = sorted(glob.glob(os.path.join(book, '*.html')))
+    if not pages:
+        print('check_plate_context.py: no page under %s' % book)
+        return 2
+    rows, missing = [], []
+    for path in pages:
+        name = os.path.basename(path)[:-5]
+        r = subprocess.run(['git', 'show', '%s:polity/book/%s.html' % (ref, name)],
+                           cwd=ROOT, capture_output=True, text=True)
+        if r.returncode != 0:
+            missing.append(name)
+            continue
+        for sha, count in sorted(_plate_hashes(r.stdout).items()):
+            rows.append((name, sha, count))
+    if missing:
+        print('check_plate_context.py: git cannot read %d page(s) at %s: %s'
+              % (len(missing), ref, ', '.join(missing)))
+        return 2
+    out = manifest_path(ref)
+    with open(out, 'w', encoding='utf-8') as fh:
+        fh.write('# every plate drawing in the built book at %s, one row per drawing\n' % ref)
+        fh.write('# written by python3 tools/check_plate_context.py --write-baseline %s\n' % ref)
+        fh.write('# page\tsha1 of the svg\tcount of identical drawings on that page\n')
+        for name, sha, count in rows:
+            fh.write('%s\t%s\t%d\n' % (name, sha, count))
+    print('BASELINE: %s, %d drawing(s) on %d page(s) at %s'
+          % (os.path.relpath(out, ROOT), len(rows), len({r[0] for r in rows}), ref))
+    return 0
+
+
+def load_manifest(ref):
+    """{page: {sha1: count}} from the stored manifest, or None if there is none."""
+    path = manifest_path(ref)
+    if not os.path.exists(path):
+        return None
+    out = {}
+    for line in open(path, encoding='utf-8'):
+        if line.startswith('#') or not line.strip():
+            continue
+        parts = line.rstrip('\n').split('\t')
+        if len(parts) < 3:
+            continue
+        out.setdefault(parts[0], {})[parts[1]] = int(parts[2])
+    return out
+
+
+def built_since_manifest(manifest, book=BOOK):
+    """{page: [(kind, nodes)]} for drawings that are not in the stored manifest."""
+    out = {}
+    for path in sorted(glob.glob(os.path.join(book, '*.html'))):
+        page = os.path.basename(path)[:-5]
+        old = manifest.get(page, {})
+        live_html = open(path, encoding='utf-8').read()
+        seen = {}
+        for m in SVG.finditer(live_html):
+            attrs = m.group(1)
+            if 'data-kind="plate"' not in attrs:
+                continue
+            h = hashlib.sha1(m.group(0).encode('utf-8')).hexdigest()
+            seen[h] = seen.get(h, 0) + 1
+            if seen[h] <= old.get(h, 0):
+                continue
+            lay = re.search(r'data-layout="([^"]*)"', attrs)
+            out.setdefault(page, []).append(
+                (lay.group(1) if lay else '?', len(re.findall(r'<text\b', m.group(0)))))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--book', default=BOOK)
@@ -277,7 +359,13 @@ def main():
                     help='run the rule on a deliberately thin plate and on a good one')
     ap.add_argument('--report', default='',
                     help='write a markdown table of every plate to this path')
+    ap.add_argument('--write-baseline', default='', metavar='REF',
+                    help='store every plate drawing at REF, so --since REF answers on an '
+                         'archive with no git history')
     a = ap.parse_args()
+
+    if a.write_baseline:
+        return write_manifest(a.write_baseline, a.book)
 
     if a.selftest:
         thin_bad, _ = check_plate(re.search(r'data-[^>]*', THIN).group(0), THIN)
@@ -323,21 +411,29 @@ def main():
         return 1
     if a.strict:
         if a.since:
+            source = 'git history'
             pages = changed_pages(a.since)
             if pages is None:
-                print('FAIL: --since %s could not be read, so the gate cannot say what this '
-                      'round built' % a.since)
-                return 2
-            built = built_since(a.since, pages, a.book)
+                stored = load_manifest(a.since)
+                if stored is None:
+                    print('FAIL: --since %s could not be read: there is no git history here '
+                          'and no stored manifest at %s, so the gate cannot say what this '
+                          'round built' % (a.since, os.path.relpath(manifest_path(a.since), ROOT)))
+                    return 2
+                built = built_since_manifest(stored, a.book)
+                pages = sorted(built)
+                source = 'stored manifest ' + os.path.relpath(manifest_path(a.since), ROOT)
+            else:
+                built = built_since(a.since, pages, a.book)
             new_undeclared = []
             for page, plates in sorted(built.items()):
                 for kind, nodes in plates:
                     if any(u[0] == page and u[1] == kind for u in undeclared):
                         new_undeclared.append((page, kind, nodes))
-            print('SINCE %s: %d page(s) changed, %d drawing(s) new or changed on them, '
-                  '%d of those undeclared'
+            print('SINCE %s: %d page(s) carrying a new or changed drawing, '
+                  '%d drawing(s) new or changed, %d of those undeclared [read from %s]'
                   % (a.since, len(pages), sum(len(v) for v in built.values()),
-                     len(new_undeclared)))
+                     len(new_undeclared), source))
         elif a.all:
             new_undeclared = undeclared
         else:

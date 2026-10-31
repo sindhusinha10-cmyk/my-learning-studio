@@ -20,7 +20,16 @@ in prose. The spec's seven items, in its order:
 
     python3 tools/check_annot.py path/to/plate.html
     python3 tools/check_annot.py --report X.tsv path/to/plate.html
+    python3 tools/check_annot.py            the prototype, or the selftest if the
+                                            prototype is not in this tree
     python3 tools/check_annot.py --selftest
+
+Run with no file named, the tool reads `polity/audit/prototypes/scene-nandakumar.html`,
+which is the plate the spec was written against and which lives on the planner's branch
+and not in this one. Where that file is absent the tool does not stop: it proves itself
+on its own fixture and exits with the fixture's code, so a tool that cannot be given a
+plate still shows that it works. A path given explicitly is different: a missing file
+is reported as a failure, never passed.
 
 Exit 0 clean, 1 a failure was found, 2 the tool could not run.
 """
@@ -32,6 +41,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
+PROTOTYPE = os.path.join(ROOT, 'polity', 'audit', 'prototypes', 'scene-nandakumar.html')
 FLOOR = 11.0
 BASE_CANVAS = 980.0
 FACTS = ('data-who', 'data-what', 'data-why', 'data-result', 'data-fact')
@@ -204,29 +214,40 @@ def selftest():
     return 0 if ok else 1
 
 
+def audit(path, report=''):
+    fails, counts = check(path)
+    print('ANNOTATION: %s, %d pin(s), %d key row(s), %d failure line(s)'
+          % (path, counts.get('pins', 0), counts.get('key rows', 0), len(fails)))
+    for pin, why in fails:
+        print('  FAIL  pin=%s  %s' % (pin, why))
+    if report:
+        with open(report, 'w', encoding='utf-8') as fh:
+            fh.write('pin\tfinding\n')
+            for pin, why in fails:
+                fh.write('%s\t%s\n' % (pin, why))
+        print('REPORT: %s' % report)
+    return 1 if fails else 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument('path', nargs='?')
+    ap.add_argument('path', nargs='?', default=None,
+                    help='the plate to check; with none given the prototype is read, and '
+                         'if the prototype is not in this tree the tool proves itself')
     ap.add_argument('--report', default='')
     ap.add_argument('--selftest', action='store_true')
     a = ap.parse_args(argv)
     if a.selftest:
         return selftest()
-    if not a.path:
-        print('check_annot.py: give a plate to check, or --selftest')
-        return 2
-    fails, counts = check(a.path)
-    print('ANNOTATION: %s, %d pin(s), %d key row(s), %d failure line(s)'
-          % (a.path, counts.get('pins', 0), counts.get('key rows', 0), len(fails)))
-    for pin, why in fails:
-        print('  FAIL  pin=%s  %s' % (pin, why))
-    if a.report:
-        with open(a.report, 'w', encoding='utf-8') as fh:
-            fh.write('pin\tfinding\n')
-            for pin, why in fails:
-                fh.write('%s\t%s\n' % (pin, why))
-        print('REPORT: %s' % a.report)
-    return 1 if fails else 0
+    if a.path is None:
+        if os.path.exists(PROTOTYPE):
+            return audit(PROTOTYPE, a.report)
+        print('check_annot.py: the prototype is not in this tree at %s'
+              % os.path.relpath(PROTOTYPE, ROOT))
+        print('check_annot.py: no plate was named, so the tool proves itself on its own '
+              'fixture rather than exiting 2')
+        return selftest()
+    return audit(a.path, a.report)
 
 
 if __name__ == '__main__':

@@ -1,4 +1,4 @@
-# Questions for R3, six of them, two blocking
+# Questions for R3, eight of them, three blocking
 
 Written at the end of R3, per `QUESTION-PROTOCOL-01.md`, in the branch the work is in. The `sha` field
 names the parent and says plainly that the questions travel in the commit that carries this file,
@@ -7,8 +7,9 @@ applied where the answer was needed to finish, marked `assumed, see Q-R3-nn` in 
 
 Questions 1 to 3 were written in the first commit of this round and name `b6328a9` as their parent.
 Questions 4 to 6 were added when the round was re-run from `PROMPT-SET-01.md` at `a5dc17d` and name
-`ca7a6f2`. Nothing in the first three is withdrawn; Q-R3-02's evidence is corrected where the first
-commit misdescribed the prototype's broken href.
+`ca7a6f2`; **Q-R3-06 is answered by instruction** and that answer is recorded under it. Questions 7 and
+8 were added in the third pass, which closed the four defects named at `7cae724`, and name that commit.
+Nothing in the first six is withdrawn.
 
 ---
 
@@ -89,3 +90,38 @@ commit misdescribed the prototype's broken href.
 | `default` | **(a)**: the sheet's own acceptance number is the 980 number, the round must not silently change the basis of a count it is reporting, and the tool prints the basis on every run so no report can quote the number without it. |
 | `blocking` | **not blocking for this round**, and blocking for R8: the rewrite order is a list of figures under the floor, and a different basis produces a different list. |
 | `needed by` | R8, the rewrite of the 71 figures |
+
+**ANSWERED BY INSTRUCTION, third pass.** Q-R3-06 asked whether the display width stays at the assumed 980
+or is converted from the page's `rem` column. The instruction at `7cae724` says *convert the root rem to
+px, or make pages declare a px width, and print how many pages were read rather than assumed*, so option
+(b), convert, is the answer and it is applied: `check_render.py` reads `html{font-size:19px}`,
+`.page{max-width:47rem}`, the page's side padding and the svg's own padding and border, prints the chain,
+and prints `read from the page's own rules on 32 of 32 content page(s), assumed 980 on 0`. The fallback to
+980 survives only for a page that declares no column, which no page in this book does. The consequence is
+Q-R3-07, and it is not a re-opening of this question.
+
+## Q-R3-07
+
+| field | value |
+|---|---|
+| `id` | Q-R3-07 |
+| `sha` | the commit that carries this file, on top of `7cae724` |
+| `question` | Is the round's floor number 326, the drawings that render under 11.00px in the column the page gives them, or 71, the drawings that carry a line under 11.00 units on their own 980 wide viewBox, and which of the two orders the R8 rewrite list? |
+| `evidence` | `python3 tools/check_render.py` exit 1 prints both counts in one run: `326 figure(s) carry at least one line under the floor` against the page's own measure, and `71 figure(s) carry a line under 11.00 read against their own units, the canvas equal to the viewBox; the sheet's earlier 71 was this count`. The measure is read from the pages: root 19px, `.page{max-width:47rem}` less 3.4rem of side padding, the svg's own 0.6rem padding and 1px border, which leaves 739.0px on 32 pages and 352 figures, and 697.2px on 40 figures inside `.byhand` blocks capped at 38rem. At 739.0px a line drawn at 11 units renders at 8.29px, and a line needs about 14.59 units to reach 11.00px. The sheet's line 3 acceptance is the 71, and the R8 order 11 (13), 23 (13), 10 (9), 7 (17), 22 (6) was derived from the 71. |
+| `options` | **(a) 326 scores, 71 is quoted beside it:** the gate keeps the page measure, every report quotes both with their definitions, and the R8 rewrite list is the 326. **(b) 71 is the acceptance:** the floor is defined against the drawing's own canvas, the tool prints 326 as a reading advisory and does not gate on it, and the R8 list stays the 71. **(c) widen the column:** the press column is set so that an 980 wide viewBox is drawn at 980px, which needs about 1134px of column at a 19px root, and then the 71 is the rendered count too. This is a press decision and not a tool one, and it changes every page's layout. |
+| `default` | **(a)**: the sheet's own section 4 says the display width comes from the page's own rule, so the page measure is what the rule was written for, and a gate that scores a canvas nobody sees is the defect this pass was sent to fix. The 71 is printed by the same command so nothing is lost, and R8 is the round that must decide (c) if the column is to be widened. |
+| `blocking` | **blocking**: it fixes the size of the R8 rewrite and it decides which number every report from here quotes as the floor. |
+| `needed by` | R8, and any report that quotes a below-floor count |
+
+## Q-R3-08
+
+| field | value |
+|---|---|
+| `id` | Q-R3-08 |
+| `sha` | the commit that carries this file, on top of `7cae724` |
+| `question` | Is the R8 rewrite order, given as 11 (13), 23 (13), 10 (9), 7 (17), 22 (6), re-derived against the 326, or kept as the named pages with their counts recomputed when R8 opens? |
+| `evidence` | The order was written against the 71, which counts a line drawn under 11 units. At the page's own measure the per-page counts are larger and their ranking need not be the same: `python3 tools/book_status.py` prints a below-floor column per page in `polity/audit/GENERATED-STATUS-01.md`, and its total is 326. Nothing in the work order says which measure the order was ranked on, and the round cannot know whether the planner ranked by drawings under the floor, by printed lines, or by drawing count per chapter. |
+| `options` | **(a) keep the named pages, recompute counts in R8:** the five pages named stay first and their counts are printed from the tool when R8 opens. **(b) re-derive now:** the tool prints a fresh ordering and this report adopts it, which edits an order the work order wrote. **(c) re-derive at R8 open, with the planner's ranking rule stated:** the ranking key is written into the R8 round file before the rewrites start. |
+| `default` | **(a)**: this round does not rewrite and does not re-rank somebody else's order; it reports the counts and leaves the ranking to the round that does the work. |
+| `blocking` | **not blocking**: the round closes without it, and R8 opens with a decision either way. |
+| `needed by` | R8's first session |

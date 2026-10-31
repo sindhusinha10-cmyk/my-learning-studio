@@ -56,12 +56,14 @@ def floor_by_page():
         if name in ('index', 'read'):
             continue
         text = open(path, encoding='utf-8').read()
-        display, _how = crn.page_display(text)
+        # the display is resolved per figure by check_render, because the column
+        # is set in rem and a byhand drawing is capped inside its own block
+        figs, _lay = crn.page_figures(text)
         # every figure the page prints, drawing or raster, is a figure a reader
         # counts; the floor applies to the drawn ones, which are the svg figures
         blocks = len(re.findall(r'<figure\b', text))
         below = 0
-        for _slug, svg in crn.figures(text):
+        for _slug, svg, display, _bh in figs:
             runs, _un = crn.text_runs(svg, display)
             if any(size * display / vb < crn.FLOOR - 0.005 for _l, size, vb, _d in runs):
                 below += 1

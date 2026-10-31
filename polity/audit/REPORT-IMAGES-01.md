@@ -280,14 +280,21 @@ printed on a page of the book; a file that is held has a round and a station; a 
 retired is going, on a date, behind the three gates written into
 `polity/audit/R8-BACKFILL-ACCEPTANCE.md`. Nothing in this section deletes a file.
 
-**The reconciliation, 7 / 34 / 35 at `bfe37cd` to 9 / 10 / 57 here, both summing to 76.**
+**The reconciliation the ruling owes, in the form it asked for: 7 / 34 / 35 at `bfe37cd`, through 9 / 10 / 57 at
+`b6328a9`, to 7 / 10 / 59 here. Every column sums to 76.**
 
-| from, at bfe37cd | to, now | the movement and why |
-|---|---|---|
-| 7 served | **7 served** | unchanged: the two files served for one commit at `b6328a9` left the book at R3 item 3.2, because each page already draws the event |
-| 34 retired | **34 of the 59** | unchanged, and each still names the plate that carries its fact, in its own row above |
-| 35 unused | **10 held + 25 of the 59** | the 10 are 6 `01-s*` and 4 `08b-i*`; the 25 are the 21 ingested jpgs, the 2 orphans, and the 2 that were served for one commit. 10 + 25 = 35 |
-| | **59 = 34 + 21 + 2 + 2** | 34 retired at `bfe37cd`, 21 ingested jpgs, 2 orphans, and the 2 the book stopped printing at R3 item 3.2 |
+| from, at bfe37cd | to, at b6328a9 | to, now | the movement and why |
+|---|---|---|---|
+| 7 served | **9 served** | **7 served** | **two files entered service and two left it.** Entered: `01-s01-plassey.webp`, printed as 01a Fig 17, "Plassey, 23 June 1757: a battle won before it was fought, because the commander of the opposing army had already changed sides", and `01-s03-buxar-1764.webp`, printed as 01b Fig 1, "Buxar, 22 October 1764: the battle that made the Company the power in the north, and the diwani of Bengal a year later". Both left at R3 item 3.2, when their markers were deleted under `R3-IMPLEMENTATION-01.md` section 3, and each carries its reason in its own row below: **a second plate of an event the page already draws**, which `IMAGE-AND-SVG-POLICY-01.md` section 5.7 forbids. The carriers are named in those two rows: 01a Fig 2 and 01a Fig 5 for Plassey, 01b Fig 3 for Buxar. Entered and left within one round, so the count of 7 at `bfe37cd` and the count of 7 now are the same seven files and not the same seven rows |
+| 34 retired | **34 of the 57** | **34 of the 59** | unchanged, and each still names the plate that carries its fact, in its own row below |
+| 35 unused | **10 held + 23 of the 57** | **10 held + 25 of the 59** | the 10 are `01-s02`, `01-s06`, `01-s07`, `01-s08`, `01-s09`, `01-s10`, `08b-i1`, `08b-i2`, `08b-i3`, `08b-i4`, each held with its round and station in its own row. The 25 are the 21 ingested jpgs, the 2 orphans, and the 2 that were served for one commit. 10 + 25 = 35 |
+| | **57 = 34 + 21 + 2** | **59 = 34 + 21 + 2 + 2** | 34 retired at `bfe37cd`, 21 ingested jpgs, 2 orphans, and the 2 the book stopped printing at R3 item 3.2, named in the first row |
+
+**Why the 9 is not a mistake and not a loss.** The ruling of 30 October asked which two entered service and why,
+and the answer is that they entered on a marker deletion earlier in this same round and left when the sheet's own
+section 3 ordered those markers deleted. They are the one movement in this table that ran both ways, and they are
+the reason the ledger's served count is 7 in a round that once printed 9. `python3 tools/check_images.py` reads
+the rows and not this table: 7 served, 10 held, 59 retired or deleted, 0 unaccounted.
 
 | file | status | where it is displayed, or why it is not |
 |---|---|---|
