@@ -15,7 +15,7 @@
 | Missing facts register rows | **374, 0 closed** | 374, 0 untriaged |
 | Current affairs events in the register | 0 | at least 40, each sourced |
 | Cross link blocks | **0 of 32** | 30 of 30 chapters |
-| Figures below the 11 pixel floor | **71** | 0 |
+| Figures below the 11 pixel floor, measured at the column | **325** | 0 |
 | Plates with a declared context | **8 of 234** | 234 |
 | Image files | **76, of which 9 served** | 9 served, 57 deleted, ledger reconciled |
 | Keyed preliminary items | **6** | every item keyed, with four options |
@@ -40,10 +40,11 @@
 | **7** | **R7** | display 27, the prelims bank, nine stations, the stock printed as it is | R9 | 9 stations, 3 figures |
 | **8** | **R10** | **cross links:** three to five per chapter, each with a reason sentence, the link matrix printed | R9, because a link may not point at a station that moved | 30 blocks, about 65 links |
 | **9** | **R12** | **chapter 04, article by article:** 503 entries, the dot map, seven pages, 31 stations, three ledgers | R10, R11 | 31 stations, 22,000 words, 8 plates |
-| **10** | **R8** | the pattern backfill, the seven flags, the names into plates, the scenes, **the 71 rewrites**, chapter 01's surgery, **then the image deletion commit, last** | every round above | 183 stations, 71 figures, 1 deletion commit |
-| **11** | **R13** | **the press audit:** no new content, every gate read fresh, the definition of done printed | R8 | 1 commit, 0 edits unless a gate is red |
+| **10** | **R8F** | **the figure floor: the viewBox re-based to the real column, a 1.5 type scale, 21 hand fixes, and the 13 hand plates redrawn or moved to prose** | R12, because a new plate built before the layer is re-based is built wrong twice | 325 figures, 9,769 runs |
+| **11** | **R8** | the pattern backfill, the seven flags, the names into plates, the scenes, **the 71 rewrites**, chapter 01's surgery, **then the image deletion commit, last** | every round above | 183 stations, 71 figures, 1 deletion commit |
+| **12** | **R13** | **the press audit:** no new content, every gate read fresh, the definition of done printed | R8 | 1 commit, 0 edits unless a gate is red |
 
-**Eleven commits, eleven reports, no round inside another round.**
+**Twelve commits, twelve reports, no round inside another round.**
 
 ## 3. The three lanes, so the calendar is not serial
 
@@ -85,7 +86,7 @@
 5. **At least 40 current affairs events, 2020 to press, each with an opened source, and zero rows without one.**
 6. **Every content chapter carries three to five links**, each with a reason sentence of 25 to 40 words.
 7. **Allowance ledger at 93 lines or fewer**, with a row diff showing no growth.
-8. **Zero figures below 11 rendered pixels at 980**, and **234 plates with a declared context**.
+8. **Zero figures below 11.00 rendered pixels at the page's own column, out of 392**, proved by `check_render` exiting 0, and every plate built after November 2026 declares its context with the 226 undeclared recorded as findings.
 9. **Images: 9 served, 57 deleted in one commit at the end of R8**, sha256 per file, the ledger row changed in the same commit, **and the three gates green before it runs**.
 10. **Zero em dashes and zero en dashes** on every file written, checked bytewise.
 11. **A named `to verify` list**, each row dated, with no row undated and none that changes a mark scheme.

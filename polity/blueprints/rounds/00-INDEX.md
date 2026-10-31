@@ -142,3 +142,11 @@ They carry the research the station map gives them (part-19, 105 blocks, split 3
 | **R12** | can a reader name the purpose of any of the 503 Articles and say what reads it? | `polity/blueprints/CHAPTER-04-ARTICLES.md` |
 
 **Display 04 is the only vacant number, so this chapter costs no renumbering. It closes the 67 Article rows the missing facts register found absent.**
+
+## R8F, the figure floor, added 31 October 2026
+
+| Round | Question it answers | Authority |
+|---|---|---|
+| **R8F** | can a reader read every label at the size the page actually gives? | `polity/blueprints/RULINGS-R4-01.md` sections 2 to 4 and 6 |
+
+**325 figures below 11.00 at the real 739.0 column, not 71. A 1.5 type scale clears 304 of them, 21 need a hand fix, and 13 hand plates are redrawn or their detail moves into prose. R8F sits after R12 and before R8.**

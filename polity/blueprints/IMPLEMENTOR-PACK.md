@@ -54,7 +54,7 @@ Measured by the planner at implementor `53d576e` on a clean archive.
 | Station words, median | **445** |
 | Largest station | **7,366**, `p3-s6`, display 1.19 |
 | Figures on built pages | **392** |
-| Figures below 11 rendered px at 980 | **71** |
+| Figures below 11 rendered px, at the page's column | **325** |
 | Scene images on served pages | **7** |
 | Image files on disk | **76** |
 | Allowance ledger lines, cap | **93, may only shrink** |
@@ -215,7 +215,7 @@ Measured by the planner at implementor `53d576e` on a clean archive.
 2. **The seven flags**, per page, from `IMPROVEMENT-ANALYSIS-01.md` section 2, which names the first fix for every page. **Cheapest win: `10-amendment-basic-structure`, 2,831 words, 11 stations, no pattern.**
 3. **The names into plates**, per `PLATE-CONTEXT-STANDARD-01.md`, cheapest first, **the twelve organisations page is the worked example**.
 4. **The scenes**, per `INTERACTIVE-SVG-SPEC-01.md`, **seven served, then the held ones**, six to eight pins, `PINS` in `figures_all.py`, both outputs from one table.
-5. **The 71 figures below the floor**, in the order 11 (13), 23 (13), 10 (9), 7 (17), 22 (6), rest.
+5. **The figure floor is R8F, a round of its own and not this step**: 325 figures below 11.00 measured at the column of 739.0, of which **304 clear by a 1.5 type scale at the plate layer**, 21 need a hand fix, and 13 hand plates must be redrawn or their detail moved into prose.
 6. **Chapter 01's surgery** (`WB-D03`): split inside the three files, **renumber ids in document order**, `p3-s6` first, legacy anchors retired, **and the picture register carried**.
 7. **The deletion commit**, last, behind three gates.
 

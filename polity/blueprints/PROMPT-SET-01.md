@@ -268,8 +268,7 @@ In this order:
   3 the names into plates, per PLATE-CONTEXT-STANDARD-01.md, cheapest first, the twelve
     organisations page is the worked example
   4 the scenes, per INTERACTIVE-SVG-SPEC-01.md, seven served then the held ones
-  5 the 71 figures below the floor, in the order 11, 23, 10, 7, 22, rest, and each rewrite
-    retires the allowance line it no longer needs
+  5 no figure work: the floor is R8F, a round of its own, 325 figures at the column
   6 chapter 01 surgery: split inside the three files, renumber ids in document order,
     p3-s6 first, legacy anchors retired, the picture register carried
   7 then, and only then, the deletion commit
