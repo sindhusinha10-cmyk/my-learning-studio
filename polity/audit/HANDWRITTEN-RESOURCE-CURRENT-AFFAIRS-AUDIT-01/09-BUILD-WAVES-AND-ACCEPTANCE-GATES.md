@@ -11,7 +11,8 @@ Wave 1B builds the handwritten proofs.
 R5 waits for R4.
 Full model production waits for the relevant current affairs homes.
 Then build the exam chapters.
-Backfill visuals and drills after the text homes settle.
+Use the visual first contract in File 13 from Wave 1A onward.
+Wave 5 is residual visual and drill backfill.
 The Chapter 02 plate programme may run in parallel.
 Its own plate audit gate remains separate.
 
@@ -158,13 +159,13 @@ No key rests on a coaching compilation.
 No item is counted before its official key is opened.
 Chapter counts are generated from the ledger.
 
-## 8. Wave 5. R8 backfill
+## 8. Wave 5. R8 residual backfill
 
 ### Work
 
 1. Split archive stations across the book.
 2. Redraw all figures below 11 rendered px at 980 width.
-3. Complete Room and Hub plates named by earlier rounds.
+3. Complete Room and Hub plates not already closed by the File 13 visual batches.
 4. Add BY HAND drills outside Chapter 01.
 5. Add chapter bridge rails.
 6. Complete plate context declarations.

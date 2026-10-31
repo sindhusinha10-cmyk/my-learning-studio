@@ -126,13 +126,15 @@ Auditor branch: arena/861081c9-mp.
 Planner branch: arena/edcf8c4f-mp.
 Implementor branch: arena/fee670f7-mp.
 Expand only the approved wave named in the transmittal.
-Read auditor Files 08 and 09 before expanding.
+Read auditor Files 08, 09 and 13 before expanding.
 Use one chapter per prompt part.
 State source file names, not only display chapter names.
 State station ids, word bands and split decisions.
 State current ledger ids from File 05.
 State older context and cross subject tags from File 06.
 State figure ids, alt text duty and rendered type floor.
+State the fact inventory and representation map required by File 13.
+State WHAT, WHO, output, number and why it matters for every plate.
 State handwritten duties only where the wave authorises them.
 State commands and exit codes required in the return.
 State stop conditions where a source is missing.
@@ -162,4 +164,26 @@ Run station words and check_render.py.
 Refuse any completion claim that mixes drills with models.
 Return findings by HW, RS, CA, LC and WB id.
 State chapter name, chapter number and branch in every finding.
+```
+
+## 7. Prompt for the visual first pilot
+
+```text
+Repository: sindhusinha10-cmyk/mp.
+Your branch only: arena/fee670f7-mp.
+Auditor branch: arena/861081c9-mp.
+Planner branch: arena/edcf8c4f-mp.
+Read File 13 in polity/audit/HANDWRITTEN-RESOURCE-CURRENT-AFFAIRS-AUDIT-01/.
+Start only after the H1 instruments return passes auditor validation.
+Build Pilot A for Display Chapter 24, Regulatory and Quasi Judicial Bodies.
+Source file: 25-regulatory-quasi-judicial.html.
+Inventory every fact before cutting prose.
+Return polity/work/25/VISUAL-PILOT-REPRESENTATION-MAP.csv.
+Split the five stations to at least seven teaching stations.
+Build the regulator anatomy, tribunal route and digital regulation plates.
+Open one official source for every current fact.
+End with no station over 650 words.
+End with no touched figure below 11 rendered px at 980 px width.
+Return commands, exit codes, phone screenshots and print screenshots.
+Stop before Pilot B for auditor validation.
 ```
