@@ -51,6 +51,6 @@ ethics	CETHICS01	S0	S0	Ethics Integrity and Aptitude charter	the book charter of
 cayear	CCAYEAR01	S0	S0	Current Affairs Yearbook charter	the book charter of File 06 filled from the subject adapter: exams, languages, source class and visual grammar; no production file	9	none	Polity release at CP9	blocked
 csat	CCSAT01	S0	S0	CSAT and Aptitude charter	the book charter of File 06 filled from the subject adapter: exams, languages, source class and visual grammar; no production file	9	none	Polity release at CP9	blocked
 essayhi	CESSAYHI01	S0	S0	Essay and General Hindi charter	the book charter of File 06 filled from the subject adapter: exams, languages, source class and visual grammar; no production file	9	none	Polity release at CP9	blocked
-polity	P38	R14	CP6	01d-governors-general.html	the twenty portrait rows of the office, four era openers, the closing plate and the question block	20	check_chapter	PORTRAIT-REGISTER-01.tsv	blocked
-polity	P39	R14	CP6	PORTRAIT-REGISTER-01.tsv	every tenure either cleared with a file, a holder, a licence and a credit line, or set to print in type	21	check_copy	RULINGS-IMAGE-AND-GOVERNOR-GENERAL-01.md	ready
+polity	P38	R14	CP6	01d-governors-general.html and 01e-viceroys.html	the forty portrait rows of the office, eight era openers, the closing plate and the question block	40	check_chapter	PORTRAIT-REGISTER-01.tsv	blocked
+polity	P39	R14	CP6	PORTRAIT-REGISTER-01.tsv	every tenure either cleared with a file, a holder, a licence and a credit line, or set to print in type	41	check_copy	RULINGS-IMAGE-AND-GOVERNOR-GENERAL-01.md	ready
 polity	P40	R14	CP6	the 280 lines	every reader facing line that talks about the page replaced with a line that can be false	280	check_copy	tools/check_copy.py	ready

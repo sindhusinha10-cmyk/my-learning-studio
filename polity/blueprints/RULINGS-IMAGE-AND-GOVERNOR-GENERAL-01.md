@@ -71,7 +71,7 @@ place where the user caught it.
 
 ### 1.4 The other half: the men are missing
 
-The user asks for the Governor-General material to be a proper chapter. The 01b and 01c pages were read and the
+The user asks for the Governor-General and Viceroy material to be a proper chapter. The 01b and 01c pages were read and the
 office holders counted:
 
 | office holder, 1773 to 1858 | mentions in `01b` and `01c` |
@@ -184,13 +184,17 @@ sentence**. The user must never have to search for any of those.
 
 ### 4.1 Where it goes, and what it does not disturb
 
-New build file `polity/book/src/01d-governors-general.html`, served as a fourth part of Chapter 01, printed
-under the running head `Chapter 01, the office and the men`. It does not create a numbered chapter: display 04
-stays the Preamble, the chapter count stays as it is, and nothing is renumbered.
+Two build files, `polity/book/src/01d-governors-general.html` and `polity/book/src/01e-viceroys.html`, served as
+a fourth and a fifth part of Chapter 01, printed under the running head `Chapter 01, the office and the men`. They
+do not create a numbered chapter: display 04 stays the Preamble, the chapter count stays as it is, and nothing is
+renumbered. Forty rows in one file is a page nobody can hold, so the office is split where the office itself
+changed, at 1858.
 
-The file takes one ledger row and one gate. It duplicates nothing: the eight Charter Acts, the wars as campaigns
-and the map changes stay in `01b` and `01c`, and this file carries the men, their tenures, and one line of
-cross-reference to the statute page that carries the Act.
+The two files take one ledger row and one gate between them (P38). They duplicate nothing: the eight Charter Acts,
+the wars as campaigns and the map changes stay in `01b` and `01c`; 01d carries the twenty Governors-General,
+01e the twenty Viceroys, and each row carries the men, their tenures, the good, the bad and what was left behind.
+Canning held both offices, and he is printed once, in 01d, with 01e carrying a cross reference and no second
+picture.
 
 ### 4.2 Shape
 
@@ -238,6 +242,34 @@ Tenure dates are the record of the office. A cell marked `t.v.` may not print un
 | 19 | Marquess of Dalhousie, 1848 to 1856 | Punjab annexed in 1849 and then governed by a board; the first railway, Bombay to Thane, 1853; the telegraph; Wood's Despatch 1854 and the plan for schools | the Doctrine of Lapse: Satara 1848, Nagpur and Jhansi 1854; the outright annexation of Awadh in 1856, which broke the oldest alliance of the Company and turned tens of thousands of its soldiers out | the doctrine, and the annexations that made 1857 likely | Compare Article 1: the map of 1950 holds no princely state of Jhansi, and the reason is a minute of 1854 |
 | 20 | Viscount Canning, 1856 to 1858, then first Viceroy to 1862 | held Calcutta through 1857; the universities of Calcutta, Bombay and Madras, 1857; the Government of India Act 1858 ended the Company | the General Service Enlistment Act of 1856 was a grievance before it was a reform; the vengeance of 1857 was answered with a clemency proclamation his own council fought | the end of Company rule by statute | Compare Article 239: the Governor of a state is the last item in this line, and in 1950 the office holds a state's executive, not a company's trade |
 
+### 4.4 The Viceroys, 1858 to 1947
+Every one of these men was in India after photography arrived in 1840, so every row is a photograph first and a
+print second. A Viceroy row carries one line more than a Governor-General row: the statute or the report of his
+tenure, because that is the document the Constitution of 1950 answered. Canning is printed once, in 01d, and
+01e opens with a cross reference and no second picture, under the no repetition rule.
+
+| # | the Viceroy and his tenure | what he did that helped | what he did that harmed | what he left behind |
+|---|---|---|---|---|
+| 21 | Canning, 1858 to 1862 | the universities of 1857, and the Crown's takeover carried through | the punitive record after 1857, and the finance that the transfer left unsettled | the office of Viceroy |
+| 22 | Elgin I, 1862 to 1863 | a short tenure, and the Wahabi trials concluded | died at Dharamsala in November 1863 with the frontier question open | no measure of his own |
+| 23 | Lawrence, 1864 to 1869 | masterly inactivity on the frontier; the Bhutan war 1864 to 1865 settled by treaty | the Bhutan war was entered on a boundary quarrel the record does not settle | a quiet frontier policy |
+| 24 | Mayo, 1869 to 1872 | the first census, 1872; the Department of Agriculture, Revenue and Commerce; financial decentralisation | assassinated at Port Blair in February 1872; the revenue settlements of the period pressed the cultivator | the census, and a decentralised budget |
+| 25 | Northbrook, 1872 to 1876 | famine policy after the Bihar famine of 1873 to 1874; the Kuka movement put down by trial, not by massacre | resigned in 1876, and left the Gaikwad question to his successor | the first written famine code |
+| 26 | Lytton, 1876 to 1880 | the Delhi Durbar of 1877, and the title Kaisar-i-Hind | the Vernacular Press Act 1878; the Arms Act 1878; the second Afghan war 1878 to 1880; the famine of 1876 to 1878 | a press act that was repealed, and a war that was not won |
+| 27 | Ripon, 1880 to 1884 | repealed the Vernacular Press Act; the first Factory Act 1881; the Hunter Commission 1882; the local self government resolution 1882 | the Ilbert Bill 1883, introduced and then gutted, which taught the educated class what a settler lobby could do | the local self government resolution, which is where the 73rd Amendment begins |
+| 28 | Dufferin, 1884 to 1888 | the Indian National Congress was founded in 1885 in the years of his tenure | the third Burma war 1885 and the annexation of 1886, taken for the trade route | Burma as a province of India, until 1937 |
+| 29 | Lansdowne, 1888 to 1894 | the Indian Councils Act 1892, which put the first elected member into a council | the Durand Line of 1893, drawn to separate spheres and not to settle a people | a frontier line that outlived the empire |
+| 30 | Elgin II, 1894 to 1899 | the plague administration and the Epidemic Diseases Act 1897 | the famine of 1896 to 1897 and the revenue demand that was not relaxed; the prosecutions of 1897 | the epidemic Act, still on the books in a state form |
+| 31 | Curzon, 1899 to 1905 | the Universities Commission and Act 1904; the Ancient Monuments Act 1904; the famine commission 1901; the Tibet expedition 1904 | the partition of Bengal 1905, which produced swadeshi; the official inquiry into the universities that treated them as examination boards | the partition, and the reversal of 1911 |
+| 32 | Minto II, 1905 to 1910 | the Indian Councils Act 1909 carried through with Morley | separate electorates written into a statute, which is the hinge of the next forty years | the communal electorate |
+| 33 | Hardinge II, 1910 to 1916 | the capital moved to Delhi, announced at the Durbar of 1911; Indian troops in France in 1914 | the Defence of India Act 1915 and the tribunals it set up | a capital, and a war debt |
+| 34 | Chelmsford, 1916 to 1921 | the Montagu Chelmsford report and the Government of India Act 1919, which brought dyarchy | the Rowlatt Act 1919; Jallianwala Bagh on 13 April 1919 and the Hunter Committee that followed it | dyarchy, and a massacre the reforms could not answer |
+| 35 | Reading, 1921 to 1926 | the Lee Commission 1924 on the public services; the Belgaum session of the Congress in 1924 | the first non cooperation was broken by arrest, and the Moplah outbreak of 1921 was put down hard | a service settlement that shaped the 1926 cadre |
+| 36 | Irwin, 1926 to 1931 | the Gandhi Irwin Pact of 1931, and the first Round Table Conference | the Simon Commission of 1928, sent without one Indian member; the arrests after Dandi in 1930 | the pact, and the phrase dominion status |
+| 37 | Willingdon, 1931 to 1936 | the Government of India Act 1935 carried through, and Burma separated in 1937 | the Communal Award of 1932 and the repression that followed the second civil disobedience | the Act of 1935, which is the draft the Assembly argued with |
+| 38 | Linlithgow, 1936 to 1943 | the elections of 1937 held and the ministries formed | the August Offer 1940, the Cripps Mission refused in 1942, Quit India and the arrests of August 1942, and the Bengal famine of 1943 | a record the Assembly wrote against |
+| 39 | Wavell, 1943 to 1947 | the Bengal famine relief; the Simla Conference 1945; the Cabinet Mission of 1946 and the interim government | the INA trials of 1945 to 1946 and the communal violence of 1946 that the award structure had made likely | the Cabinet Mission plan, and the decision to leave |
+| 40 | Mountbatten, 1947 | the plan of 3 June 1947 and the transfer on 15 August 1947, nine months after his arrival | the Radcliffe line drawn in five weeks, and the displacement it caused | the two dominions |
 Sources: every cell is a design instruction and not a printed fact. Before a row prints, a source is opened for
 each cell, from the Company's own despatches and minutes (India Office records), the statute book, and a standard
 history, in that order. `t.v.` cells: the number of men thrown out of employ by the Awadh annexation of 1856
@@ -262,9 +294,10 @@ Photography reached India in 1840. So:
 
 ### 5.2 The register
 
-`polity/blueprints/PORTRAIT-REGISTER-01.tsv`, 21 rows and 14 columns: `id name office tenure carrier object
-holder shelfmark licence credit_line shows status checked next_step`. One row an office holder, twenty of them, with Cornwallis's two
-separate tenures on one row because one picture covers both, and the handover row last.
+`polity/blueprints/PORTRAIT-REGISTER-01.tsv`, 41 rows and 14 columns: `id name office tenure carrier object
+holder shelfmark licence credit_line shows status checked next_step`. One row an office holder: twenty Governors-General as GG-01 to GG-20,
+twenty Viceroys as V-01 to V-20, and one closing row. Cornwallis's two separate tenures share one row because one
+picture covers both, and Canning's Viceroy row carries a cross reference rather than a second picture.
 Three rows are verified against a catalogue page opened on 2026-11-01:
 
 | row | what was opened | what it says |
@@ -308,8 +341,8 @@ Three rows are added to `polity/blueprints/WORK-UNITS-01.tsv`, which stays the o
 
 | unit | target | count | action | gate | status |
 |---|---|---|---|---|---|
-| P38 | `01d-governors-general.html` | 20 | the twenty portrait rows, four era openers, the closing plate, the question block | `check_chapter` | blocked, needs P39 |
-| P39 | `PORTRAIT-REGISTER-01.tsv` | 21 | every row either cleared with a file and a credit line, or set to print in type | `check_copy` | ready |
+| P38 | `01d-governors-general.html` and `01e-viceroys.html` | 40 | the forty portrait rows, eight era openers, the closing plate, the question block | `check_chapter` | blocked, needs P39 |
+| P39 | `PORTRAIT-REGISTER-01.tsv` | 41 | every row either cleared with a file and a credit line, or set to print in type | `check_copy` | ready |
 | P40 | the 280 lines | 280 | every reader facing line that talks about the page replaced with a line that can be false | `check_copy` | ready |
 
 ### 6.3 What this does not change
@@ -327,9 +360,9 @@ The round is accepted when all five hold, and each is a command and its exit cod
 1. `python3 tools/check_copy.py polity/book/src` prints `0 line(s) that talk about the page` and exits 0.
 2. `python3 tools/check_copy.py polity/audit/prototypes` exits 0, which means `scene-pair-1773.svg` no longer
    carries the deck or the emblem.
-3. `01d-governors-general.html` holds 20 rows, and every row has a picture with a credit line or is set in type
+3. `01d-governors-general.html` holds 20 rows and `01e-viceroys.html` holds 20, and every row has a picture with a credit line or is set in type
    with a rule and no picture; the count of rows and the count of credits are printed by `check_chapter`.
-4. Every one of the 21 rows in `PORTRAIT-REGISTER-01.tsv` is `verified` or `to verify, printed in type`. No row
+4. Every one of the 41 rows in `PORTRAIT-REGISTER-01.tsv` is `verified` or `to verify, printed in type`. No row
    is blank, and no row says `cleared` without a holder, a shelfmark and a licence.
 5. A stranger is shown the chapter at thumbnail size with the captions covered, and can say of every picture
    whether it is a man, a room or a paper. Any picture that draws the answer "a seal" is removed.

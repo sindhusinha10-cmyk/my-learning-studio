@@ -145,7 +145,7 @@ Repository: sindhusinha10-cmyk/mp.  Your branch only: arena/fee670f7-mp.
 Planner branch: arena/edcf8c4f-mp.  Auditor branch: arena/861081c9-mp.  Read both
 by git show.  Never merge them, never push to them, never write to them.
 
-Copy these seven into your tree first, by git show, each as its own commit if absent:
+Copy these eight into your tree first, by git show, each as its own commit if absent:
   polity/blueprints/MASTER-PROMPT-SYSTEM-01.md   the system you are working under
   polity/blueprints/WORK-UNITS-01.tsv            the ledger, ten columns, 55 rows
   polity/blueprints/RULINGS-PSC-MULTIBOOK-MASTER-SYSTEM-01.md   the ruling behind it
@@ -155,6 +155,8 @@ Copy these seven into your tree first, by git show, each as its own commit if ab
   polity/blueprints/IMAGE-AND-SVG-POLICY-01.md   who may make what, and what it carries
   tools/check_all.py                             the runner, sixteen gates, one verdict
   tools/check_copy.py                            the copy gate, run on every page
+  polity/blueprints/ARCHITECTURE-MAP-01.html    the map: what is built, what is missing,
+                                                and the office chapter, for a human reader
 
 The ledger has a book column.  YOUR BOOK IS polity: 41 rows, P00 to P40.
 The other 14 rows belong to eleven other books and are none of your work.  Do not
@@ -163,7 +165,7 @@ touch a row whose book is not polity, and do not start a second book.
 Work the polity rows in order, skipping rows whose status is blocked:
   1. The row's needs column names a file. If it is not in your tree, copy it by
      git show from the planner branch and commit it first, as its own commit,
-     and say so in the report.  Seven files are expected this way at the start.
+     and say so in the report.  Eight files are expected this way at the start.
   2. Do the action on the target. This branch only. No other row's files.
   3. Run the row's gate, then python3 tools/check_all.py. The row is done only
      when its gate is green and check_all prints VERDICT without RED.
