@@ -258,3 +258,23 @@ Run and verify exit code 0 on all 12 gates sequentially:
     python3 tools/check_parity.py ; echo "EXIT=$?"
 
 Report each commit with the 10-line report format.  All 12 gates must return EXIT=0.
+
+=====================================================================
+11. THE SPECIFICATION-DRIVEN ACCEPTANCE & SELF-VALIDATION LOOP
+=====================================================================
+You must govern your work via the live ledger file:
+    polity/work/IMPLEMENTATION-ACCEPTANCE-CHECKLIST.md
+
+1. TEST-DRIVEN LOOP: Just like a software engineer doing unit testing:
+   Write code -> Run gate command -> If exit != 0, inspect errors, fix
+   mistakes, re-run command -> When exit == 0, check off the corresponding
+   box [x] in IMPLEMENTATION-ACCEPTANCE-CHECKLIST.md -> Commit.
+2. PRE-FLIGHT QUESTIONS: If you encounter an ambiguous requirement or need
+   clarification before a task, write your question into:
+   polity/work/IMPLEMENTOR-PRE-FLIGHT-DOUBTS.md
+   State your question, state the default reading you will adopt if unanswered,
+   and continue working on all non-blocked tasks.
+3. COMPLETION GATE: You are strictly forbidden from announcing "Work is done"
+   until 100% of the checkboxes in IMPLEMENTATION-ACCEPTANCE-CHECKLIST.md are
+   marked [x] and all 12 gates return EXIT=0.
+
