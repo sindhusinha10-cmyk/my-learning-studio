@@ -1,0 +1,4 @@
+source_row_id	generation_status	exclusion_reason	name	tenure_start	tenure_end	sourced_measure	linked_article	teaching_station_ids
+OFF-FIX-001	included		Fixture Holder One	1901	1905	Fixture measure alpha	F1	fix-office-1
+OFF-FIX-002	included		Fixture Holder Two	1905	1909	Fixture measure beta	F2	fix-office-2
+OFF-FIX-003	excluded	Fixture exclusion for completeness testing	Fixture Holder Three	1909	1910	Fixture measure gamma	F3	fix-office-3

@@ -1,0 +1,16 @@
+fixture	register	source_row_id	mutation	expected_code
+drifted	office	OFF-FIX-001	tenure_end changes from 1905 to 1906	FIELD_MISMATCH
+drifted	office	OFF-FIX-001	teaching station changes to fix-office-404	FIELD_MISMATCH
+drifted	office	OFF-FIX-001	teaching station does not resolve in book-src	UNRESOLVED_STATION
+drifted	office	OFF-FIX-001	generated row is duplicated	DUPLICATE_GENERATED_ROW
+drifted	office	OFF-FIX-002	included generated row is removed	MISSING_GENERATED_ROW
+drifted	office	OFF-FIX-003	excluded canonical row is generated	EXCLUDED_ROW_GENERATED
+drifted	office	OFF-FIX-999	generated row has no canonical source	ORPHAN_GENERATED_ROW
+drifted	office	blank	generated row has no data-source-row-id	MISSING_SOURCE_ID
+drifted	articles	ART-FIX-001	status changes from in force to omitted	FIELD_MISMATCH
+drifted	articles	ART-FIX-002	article_id changes from F2 to F9	FIELD_MISMATCH
+drifted	articles	ART-FIX-002	operative_purpose cell is removed	MISSING_FIELD
+drifted	amendments	AMD-FIX-001	commencement_date changes by one day	FIELD_MISMATCH
+drifted	amendments	AMD-FIX-002	present_effect changes from current to spent	FIELD_MISMATCH
+drifted	doctrines	DOC-FIX-001	bench_strength changes from 5 to 7	FIELD_MISMATCH
+drifted	doctrines	DOC-FIX-002	later_status changes from distinguished to overruled	FIELD_MISMATCH

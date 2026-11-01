@@ -1,0 +1,4 @@
+source_row_id	generation_status	exclusion_reason	article_id	official_heading	status	operative_purpose	teaching_station_ids
+ART-FIX-001	included		F1	Fixture heading one	in force	Fixture purpose one	fix-article-1
+ART-FIX-002	included		F2	Fixture heading two	amended	Fixture purpose two	fix-article-2
+ART-FIX-003	excluded	Fixture exclusion for completeness testing	F3	Fixture heading three	omitted	Fixture purpose three	fix-article-3

@@ -1,0 +1,4 @@
+source_row_id	generation_status	exclusion_reason	legal_question	case_citation	case_year	bench_strength	ratio_summary	later_status	review_date	teaching_station_ids
+DOC-FIX-001	included		Fixture question one	Fixture Case One	2001	5	Fixture ratio one	Fixture later status current	2026-11-01	fix-doctrine-1
+DOC-FIX-002	included		Fixture question two	Fixture Case Two	2002	3	Fixture ratio two	Fixture later status distinguished	2026-11-01	fix-doctrine-2
+DOC-FIX-003	excluded	Fixture exclusion for completeness testing	Fixture question three	Fixture Case Three	2003	2	Fixture ratio three	Fixture later status referred	2026-11-01	fix-doctrine-3
