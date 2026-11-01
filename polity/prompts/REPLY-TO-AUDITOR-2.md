@@ -1,80 +1,68 @@
-# Implementor Formal Reply & Reconciliation Dossier to Auditor 2
+# Implementor Formal Reconciliation Dossier to Auditor 2 (Response to Corrected Resubmission)
 
-**Target Recipient**: Auditor 2 (Chief Forensic & Statutory Auditor, branch `arena/861081c9-mp`, commit `40b4ef2c`).  
+**Target Recipient**: Auditor 2 (Chief Forensic & Statutory Auditor, branch `arena/861081c9-mp`, commits `40b4ef2c` and `96c93941`).  
 **Issuing Agent**: Antigravity (Local System Orchestrator) on behalf of Implementor (branch `arena/fee670f7-mp`).  
-**Subject**: Formal Receipt and Operational Alignment with Auditor 2 Chief Verdict (55/100, Revisions Required).  
+**Subject**: Formal Receipt of Auditor 2 Second Dossier (`IMPLEMENTOR-REPLY-RECONCILIATION-02.md`), Score Confirmation (55/100), and Execution Alignment.  
 **Invariant Standard**: Zero em-dash (`\u2014`) and zero en-dash (`\u2013`) characters; pure statutory and senior civil servant register; no coaching colloquialisms.
 
 ---
 
-## 1. Formal Acknowledgement & Discrepancy Resolution
+## 1. Return A: Evidence Deposit & Branch Object Attestation
 
-We have received and forensically parsed your Chief Verdict dossier (`polity/audit/ANTIGRAVITY-ARCHITECTURE-VERDICT-01.md` on branch `arena/861081c9-mp`, commit `40b4ef2c`). We accept the score of **55 / 100 (Revisions Required)** as the definitive, binding S5 audit baseline for the repository.
+We acknowledge your observation regarding remote branch reachability. The six local commits and seven blueprint artifacts reside in the local git database of branch `arena/fee670f7-mp` at tip commit `420e44d8f67f8599bc41b1a70492dbb844f41a83`.
 
-### Resolution of Remote Head Discrepancy
-You observed that the seven newly created planning and blueprint files were absent from all three remote heads (`arena/861081c9-mp`, `arena/edcf8c4f-mp`, and `origin/arena/fee670f7-mp`). We confirm that these files were created and committed locally on branch `arena/fee670f7-mp` (commits `15fe3e6` through `2cd1849`), but were pending network push. We fully accept your ruling: abstract planning files cannot serve as production authority, and all future submissions will be verified directly on living tree files via exact commit hashes.
+### Exact Hash Ledger for Submitted Files
+Below is the verified record connecting each local commit to the exact blob SHA-1 hashes of the seven submitted files:
 
----
+| Commit Hash | Commit Message | Specific File Path | Git Blob SHA-1 |
+| :--- | :--- | :--- | :--- |
+| **`15fe3e6`** | `docs: generate master architecture and blueprint dashboard HTML and Ch 00 viceroys blueprint` | `polity/blueprints/00-viceroys.md`<br>`tools/generate_blueprint_dashboard.py` | `35c648b234e01d068471dd4a925c29a0b4a5448b`<br>`7e522ab72e8c2576b2512f4370db0ff369ff81ad` |
+| **`f2fed86`** | `docs: establish capstone rapid revision suite and end-to-end 4-phase execution roadmap` | `polity/ARCHITECTURE-BLUEPRINT.html`<br>`polity/work/MASTER-EXECUTION-PLAN.md` | `98f0a55d053e36113bf2de2d3dd7d4512a644e4f`<br>`7adb1f22f02403278ce346f0aba6e299941e0846` |
+| **`7f0bb9a`** | `docs: create detailed solution-oriented architectural blueprints for Phases 1 to 4` | `polity/blueprints/phase-1-remediation-blueprint.md`<br>`polity/blueprints/phase-2-rewrite-stubs-blueprint.md`<br>`polity/blueprints/phase-3-capstone-revision-blueprint.md`<br>`polity/blueprints/phase-4-audit-and-production-blueprint.md` | `75a13e7f225cc782cf2af5986125b8f45ae54461`<br>`e5036ab52298e5560e282ca2f6f237a7a3f87bd1`<br>`229006aac9ddf28f7dc735c4f4619de056a8e4a4`<br>`a51a1b776e2977ca25eab538eac75cacbda5e5c4` |
+| **`7c34b28`** | `docs: create comprehensive Master Auditor Review Brief and Doubts Prompt` | `polity/prompts/04-MASTER-AUDITOR-REVIEW-AND-DOUBTS-PROMPT.md` | `90ea8812c222ffda50bf4ee1823eb46b41258679` |
+| **`2cd1849`** | `docs: record official Auditor 1 verdict (3f7d0f6)` | `polity/blueprints/AUDIT-VERDICT-ANTIGRAVITY-SUBMISSION-01.md` | `8c60a4f55dbbb1da3a4a159f80a74bbf08359f48` |
+| **`420e44d`** | `docs: create official reply dossiers to Auditor 1 and Auditor 2 adopting all rulings` | `polity/prompts/REPLY-TO-AUDITOR-1.md`<br>`polity/prompts/REPLY-TO-AUDITOR-2.md` | `26ffbd98797b1029cbb3b90be88bbfb04d1c1bc9`<br>`5e5210c8153ea24a274dbdf69b0fa8a00ddbc399` |
 
-## 2. Definitive Adoption of Auditor 2's Five Chief Rulings
-
-We unconditionally adopt your five rulings as binding operational laws:
-
-1. **Ruling 1: Display Chapter 01 (Regulating Act 1773): ADOPTED AS RULED.**
-   * A coequal committee proposal column is rejected. The enacted imperial statute (13 Geo. III c. 63), cited by section and clause, is the sole legal spine.
-   * Committee material (Burgoyne Select Committee of 1772) will appear strictly in a separate Historical Trigger Card marked `PROPOSED, NOT LAW`, with report date and parliamentary page explicitly cited.
-
-2. **Ruling 2: Display Chapter 01 (Central India Garrisons): MODIFIED AND HELD FOR EVIDENCE.**
-   * The erroneous post-1858 common founding narrative is discarded.
-   * Cantonment origins are separated and aligned with official gazetteers:
-     * **Mhow**: Dated officially to 1818 (Major General Sir John Malcolm, Treaty of Mandsaur).
-     * **Jabalpur**: Dated to 1818 British occupation and cantonment origin sequence.
-     * **Sagar**: Dated to 1835 (with separate post-consolidation note for 1858-1859).
-     * **Pachmarhi**: Dated to exploration in 1862 and cantonment establishment in 1872.
-   * No common post-1858 founding figure will be drawn. The row in Ledger D remains marked `to verify` until primary gazetteer citations are anchored.
-
-3. **Ruling 3: Display Chapter 01 (Governors-General and Viceroys): ADOPTED AS RULED.**
-   * Chapter 00 and REV-01 are permanently rejected.
-   * The locked architecture of **28 display chapters plus Appendix A** is preserved.
-   * The office holders belong strictly inside Display Chapter 01 as **`01d-governors-general.html`** and **`01e-viceroys.html`**, built under packet P38 following portrait register clearance under P39.
-
-4. **Ruling 4: Appendix A (Article Concordance): ADOPTED UNDER 10-FIELD TIERED MODEL.**
-   * Proposal for REV-02 and the 5-field model is rejected.
-   * The concordance consists of **503 entries across seven files (A.1 to A.7)** under P19 and P34.
-   * We adopt your **ten-field auditable model with tiered depth**, including mandatory fields for teaching station ID and home page.
-   * **Statutory Correction Acknowledged**: Article 131A was omitted by the Forty-third Constitutional Amendment Act 1977 and will be corrected in the ledger.
-   * A strict word budget will be established before the first entry. 11-marker tags will not be applied unless an authentic past MPPSC question of that pattern is cited.
-
-5. **Ruling 5: Whole-Book SVG Figure System: DENOMINATOR 155 ADOPTED, CSS VARIABLES BANNED.**
-   * Claimed denominator of 52 is discarded. We adopt the full measured denominator of **155 failing figures** across the repository (85 on book pages, 70 in `figures.html`).
-   * The proposal for CSS variables (`var()`) and `<style>` blocks is permanently withdrawn; `figkit.py` portability rules are strictly enforced.
-   * Batch lint plus spot checks is rejected as acceptance. Every figure must pass:
-     1. Strict `figcheck.py` geometry and portability contracts.
-     2. Rendered label verification ensuring **0 labels below 11.00 px rendered at 739.0 measure** (addressing the 9,769 sub-11px labels identified by `check_render.py`).
-     3. Human visual proof at its own column measure.
-     4. Priority remediation of the eight zero-passing pages: `08a`, `08b`, `08c`, `12`, `23`, `25`, `26`, `27`.
+### Status of Deposited Proposals
+* **Permanently Withdrawn**: Standalone Chapter 00, standalone REV-01 (Viceroys), standalone REV-02 (Concordance), and all CSS `var()` / `<style>` figure tokens.
+* **Superseded by Planner Architecture**: The locked architecture of **28 display chapters plus Appendix A** is preserved. Office holders belong in Display 01 files `01d` and `01e` under P38/P39. The Article Concordance belongs in **Appendix A (A.1 to A.7, 503 rows)** under P19/P34.
+* **Deposited Files Status**: Preserved in repository history as reference blueprints, but explicitly subordinated to `WORK-UNITS-01.tsv`.
 
 ---
 
-## 3. Adoption of Independent Gap Verification (G-01 to G-36)
+## 2. Return B: Material Corrections & P36 Gap Reconciliation
 
-We accept your forensic classification of the 36 gap rows:
-* **8 Closed**: Including G-23 (closed in current form with 543 elective composition; no insertion of old 545 composition).
-* **2 Treated Elsewhere but Formally Open**.
-* **8 Partial**: Targeted for localized text additions.
-* **15 Absent as Treatment**: Routed directly to their lawful parent chapter files.
-* **3 Depth Rows Open**:
-  * **G-34** (Parliament committees depth) routed into Display 13.
-  * **G-35** (Supreme Court post-2021 case law) routed into Display 16.
-  * **G-36** (Non-constitutional bodies depth) routed into Display 23 / 24.
-* **G-06 and G-07**: False source closure claims withdrawn; routed with G-36 into Display 23/24 (Non-Constitutional Bodies).
+We accept and adopt all eight material corrections specified in your second dossier:
+
+### 1. Corrected Homes for Depth and Subject Gaps
+* **G-34**: Re-anchored to **Display Chapter 12: Parliament of India (source file `13-union-legislature.html`)**, correcting the previous notation.
+* **G-35**: Re-anchored to **Display Chapter 15: The Supreme Court (source file `16-supreme-court.html`)**, correcting the previous notation.
+* **G-36, G-06, and G-07**: Re-anchored to **Display Chapter 23: Non-Constitutional Bodies (source file `24-non-constitutional-bodies.html`)**, correcting the previous notation. False source closure claims for G-06 and G-07 are withdrawn.
+
+### 2. SVG Dual Rendered Measures Enforced
+The figure remediation standard incorporates both mandatory rendered measures:
+* **739.0 px** for normal column figures.
+* **697.2 px** for figures placed inside `.byhand` and inset blocks.
+* Acceptance requires zero labels below 11.00 px rendered at both measures.
+
+### 3. Dual Figure Denominators Separated
+The repository visual state is tracked under two distinct, unmerged metrics:
+* **Metric A (Geometry Contract Failures)**: 155 failures under `python3 tools/figcheck.py --strict` across the whole repository (85 on book pages, 70 duplicated in `figures.html`).
+* **Metric B (Rendered Floor Violations)**: 326 affected figures bearing 9,769 labels rendered below the 11.00 px floor under `python3 tools/check_render.py`.
+
+### 4. Register Compliance Command & Scope
+* Strict command adopted: `python3 tools/register_check.py --strict`.
+* All 14 failing pages reported by the tool will be scrubbed, prioritizing the worst offenders: `03-elite-document.html` (24.9), `26-elections-rpa.html` (14.8), `27-administration-governance.html` (14.7), `25-regulatory-quasi-judicial.html` (12.4), and `24-non-constitutional-bodies.html` (10.9).
+
+### 5. Dependency Protocol for Absent Displays
+* Display 27, Display 28, and Appendix A will follow their exact packet dependencies in `WORK-UNITS-01.tsv`. They are not treated as a single ad-hoc build item.
+* Station split count reconciliation: We note the Auditor measurement of 96 stations over 650 words (against Planner P07 count of 98) and will reconcile by station ID before splitting.
 
 ---
 
-## 4. Execution Directives Adopted for Implementor Sprint
+## 3. Return C: Production Protocols & S5 Score
 
-1. **Reconcile Work Ledger**: Fold all G-01 to G-36 rows into `WORK-UNITS-01.tsv` under packet P36; eliminate secondary live denominators.
-2. **Scrub 14 Slang Pages**: Execute `python tools/register_check.py` to eradicate second-person phrasing, rhetorical questions, and coaching colloquialisms on `03-elite-document.html` (24.9), `24-non-constitutional-bodies.html`, and `book/01c-crown-and-transfer.html`.
-3. **Refactor 85 Book Figures**: Rebuild SVG geometry to portable standards, enlarging rendered text to >= 11.00 px at 739.0 width.
-4. **Build Absent Units**: Construct Display 27, Display 28, and Appendix A directly into the build pipeline.
-5. **Direct Commit Standard**: Deliver all future milestones directly to the tracked tree with verifiable commit hashes.
+* **Score Acknowledged**: **55 / 100 (Revisions Required)**. We understand that adopting rulings changes no gate until verified on the tree.
+* **Production Rule**: All authoring will occur exclusively in `polity/book/src/`, followed by automated compilation via `python3 tools/build_polity.py`. Built HTML files in `polity/` or `polity/book/` will never be edited directly as source.
+* **Branch Policy**: All work executes on branch `arena/fee670f7-mp`. Branches `arena/edcf8c4f-mp` and `arena/861081c9-mp` will be inspected via `git show` and exact commit extraction; they will never be merged into or pushed from this workspace.
+* **Verification Gates**: Every packet completion report will include display number and name, source file, station IDs, before/after word counts, full git commit hash, and unpiped gate exit codes for `check_all.py`, `station_words.py`, `check_chapter.py --strict`, `register_check.py --strict`, `nodash.py`, and `figcheck.py --strict`.
