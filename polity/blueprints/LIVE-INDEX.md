@@ -10,7 +10,8 @@
 
 | # | Document | What it decides | Supersedes |
 |---:|---|---|---|
-| **1** | `MASTER-PLAN-COMPLETION-01.md` (version 2) | **the sequence**: eight waves, the implementor judged on countable triggers, the two dependency corrections that unblock the plate layer and Appendix A, the thirteen press gates, and this office's own three debts | `PLAN-REMAINING-2026-10-29.md`, `MASTER-PLAN-GAPS-01.md` |
+| **0** | `CHAPTER-PLAN-ALL-01.md` | **the page by page order**: every built page measured, every page that does not exist yet, and the wave that finishes each one. Read this one first | none, it is the annex to row 1 |
+| **1** | `MASTER-PLAN-COMPLETION-01.md` (version 3) | **the sequence**: eleven waves, the implementor judged on countable triggers, the two dependency corrections that unblock the plate layer and Appendix A, the thirteen press gates, and this office's own three debts | `PLAN-REMAINING-2026-10-29.md`, `MASTER-PLAN-GAPS-01.md` |
 | **2** | `IMPLEMENTOR-PACK.md` | every round in detail, the fifteen standing rules, the address list, Auditor 2's sixteen decisions | the whole `PROMPT-0x` series |
 | **3** | `R3-IMPLEMENTATION-01.md` | **how R3 is built**, item by item, with selftests | every earlier R3 note in chat |
 | **4** | `R3-WORK-ORDER.md` | what R3's ten items are and why | `PROMPT-15-START-HERE-IMPLEMENTOR.md` |
