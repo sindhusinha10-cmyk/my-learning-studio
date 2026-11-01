@@ -315,9 +315,9 @@ Every number below came from a command in this session, unpiped.
 | # | File | Sha 256, first 12 | Bytes | Why it crosses |
 |---:|---|---|---:|---|
 | 1 | `polity/blueprints/RULINGS-PSC-MULTIBOOK-MASTER-SYSTEM-01.md` | its own hash and size are printed by the commit that carries it, since a file cannot hold its own | printed by the commit | the system and this ruling |
-| 1a | `polity/blueprints/MASTER-PLAN-COMPLETION-01.md` | 4b1ad34a29ac | 13377 | the plan, version 2: eight waves, the replacement triggers, the two dependency corrections, thirteen press gates |
+| 1a | `polity/blueprints/MASTER-PLAN-COMPLETION-01.md` | c5f095ab6074 | 14453 | the plan, version 3: eleven waves including current affairs and the links, the replacement triggers, the two dependency corrections, thirteen press gates |
 | 2 | `polity/blueprints/MASTER-PROMPT-SYSTEM-01.md` | dbfe616e4d38 | 21890 | the one paste prompt, reprinted on 1 November with the sixteenth gate and the copy rules |
-| 3 | `polity/blueprints/WORK-UNITS-01.tsv` | c87e3a2ca292 | 11371 | the ledger, the only denominator, 68 rows and 54 of them polity after P51 to P53, this office's three owed registers, with P50 retired and the plate layer unblocked |
+| 3 | `polity/blueprints/WORK-UNITS-01.tsv` | 2cb5eb6b23d5 | 11368 | the ledger, the only denominator, 68 rows and 54 of them polity after P51 to P53, this office's three owed registers, with P50 retired and the plate layer unblocked |
 | 4 | `tools/check_all.py` | 2c566e06a81b | 6937 | the runner, sixteen gates, one verdict, and `--json` now exits 2 when a gate file is absent |
 | 5 | `polity/blueprints/RULINGS-HANDWRITTEN-RESOURCE-CURRENT-01.md` | 4e56993dfcf2 | 24125 | the 17 block fields, the 12 link fields |
 | 6 | `polity/blueprints/RULINGS-R4-01.md` | e07be0e52d93 | 8956 | R3 and R4 accepted, R8F added |
@@ -347,7 +347,7 @@ Every number below came from a command in this session, unpiped.
 | 30 | `tools/check_copy.py` | 743b0cf10bd0 | 5660 | the copy gate, the sixteenth gate in the runner |
 | 31 | `polity/blueprints/ARCHITECTURE-MAP-01.html` | 8e9283f2e0d4 | 304240 | the architecture, the gaps, the office chapter and section 10A, Option B recorded, rendered for a reader |
 | 32 | `polity/blueprints/AUDIT-VERDICT-ANTIGRAVITY-SUBMISSION-01.md` | c4ed3ca65595 | 30876 | the verdict on the submission, the five rulings, the scorecard |
-| 33 | `polity/blueprints/FINAL-IMPLEMENTOR-MASTER-PROMPT.md` | 0730747e864f | 43896 | the turnkey prompt, version 2: the two surface build map, the four state gap recheck, the seven rule parity gate, the 46,415 word Article budget, the pre-flight doubt log |
+| 33 | `polity/blueprints/FINAL-IMPLEMENTOR-MASTER-PROMPT.md` | e40e8102dcdb | 44227 | the turnkey prompt, version 2: the two surface build map, the four state gap recheck, the seven rule parity gate, the 46,415 word Article budget, the pre-flight doubt log |
 | 34 | `polity/work/GAPS.md` | 56f3a3c87273 | 15502 | the 36 gap rows with the four state legend, G-02 re-homed to 17 and G-10 to 24, and the state column marked as the stale snapshot it is |
 | 35 | `polity/blueprints/RULING-ROUND-02-DOUBTS-01.md` | 26547a75f670 | 14596 | the twenty pre-flight doubts answered, the 326 retraction, the retirement of the elite document page, the 739 native figure rule, and the home page aware gap gate |
 

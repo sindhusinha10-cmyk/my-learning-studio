@@ -131,17 +131,22 @@ This prompt is the whole system.  A round works ONE wave and reports.  If you
 finish a wave early, take the next READY row in the ledger, never the next
 workstream, and never a blocked row.
 
-    W1  R16  rows P48, P49, P47    the instruments        section 6A, A and B
-    W2  R17  rows P20, P21         the plate layer        section 5, B and C
-    W3  R18  rows P22, P23         the hand plates        section 5, A and C
-    W4  R19  rows P40, P39         the copy               sections 2 and 4
-    W5  R20  row  P19              Appendix A             section 7, step 4a
-    W6  R21  row  P38              the office             section 7, step 4c
-    W7  R22  rows P16, P17, P18    the tail               section 7, step 4b
-    W8  R23  rows P41 to P46       the back matter        section 8
-    W9  R24  rows P33, P34         the press audit        section 11
+    W1   rows P48, P49, P47        the instruments      section 6A A and B
+    W2   rows P20, P21             the plate layer      section 5 B and C
+    W3   rows P22, P23             the hand plates      section 5 A and C
+    W4   rows P40, P39             the copy             sections 2 and 4
+    W5   rows P07, P08, P09        current affairs      section 6, dated paragraph
+    W6   rows P10, P11, P12, P13   thin pages and links section 6 and the link rows
+    W7   row  P19                  Appendix A           section 7, step 4a
+    W8   row  P38                  the office           section 7, step 4c
+    W9   rows P16, P17, P18        the tail             section 7, step 4b
+    W10  rows P41 to P46           the back matter      section 8
+    W11  rows P33, P34             the press audit      section 11
 
     unless the wave on the line says otherwise, THIS ROUND IS W1.
+    The ledger's round column reads W1 to W11 for every row this office has
+    touched since the wave plan; an old R number on a historic row is history
+    and is not an instruction.
 
 A wave is finished when its gate exits 0 and the report prints the command and
 the exit code.  A wave is not finished because you ran out of time, and it is not

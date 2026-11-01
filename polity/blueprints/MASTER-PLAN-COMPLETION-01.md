@@ -1,4 +1,4 @@
-# The completion plan, version 2: eight waves, and what to do about the implementor
+# The completion plan, version 3: eleven waves, and what to do about the implementor
 
 **Planner, 1 November 2026. This file replaces `MASTER-PLAN-COMPLETION-01.md` version 1 in place. There is no second plan and no twelfth round.**
 **Measured state: implementor `arena/fee670f7-mp` at `7755b4f`, fifteen commits, push exit 0. Planner `arena/edcf8c4f-mp` at `f944c8b`. Every number below was read on one of those two commits today.**
@@ -72,21 +72,23 @@
 
 ---
 
-## 2. The eight waves
+## 2. The eleven waves
 
-**A wave is one round: one branch, one report, one push. A wave that needs more than one workstream is split, and that is the whole correction this plan makes.** Every wave names its ledger rows, so no agent has to decide the order.
+**A wave is one round: one branch, one report, one push. A wave that needs more than one workstream is split, and that is the whole correction this plan makes.** Every wave names its ledger rows, so no agent has to decide the order. **Wave numbers replace round numbers in the ledger from this version: the `round` column now reads `W1` to `W11` for every row this office touches, and the old `R` numbers on the historic rows are kept as history and are not an instruction.**
 
 | Wave | Rows | What it delivers | Gate that proves it | Size | Blocked by |
 |---|---|---|---|---|---|
-| **W1, R16** | `P48`, `P49`, `P47` | **the instruments.** the orphan page retired to a redirect, the gap gate rewritten to read the home page, the measurement set wired into every report | `build_polity --check` 0, `coverage_audit --gaps` 4 states over 36 rows, `check_all` | 3 commits, 3 tools touched | nothing |
-| **W2, R17** | `P20`, `P21` | **the plate layer re-based to 739 native.** every plate drawn at the column width, the scaling deleted, the proof sheet generated | `check_render` **exit 0, 0 BELOW FLOOR**, `figcheck` no new failures | 32 pages, 392 figures, 1 library change and a re-render | nothing, **unblocked by section 3** |
-| **W3, R18** | `P22`, `P23` | **the hand plates.** the 21 plates a re-base cannot save, redrawn at native or split, and the 13 plates moved to prose | `figcheck --strict` exit 0 on chapter pages | 34 plates, 71 figures | W2 |
-| **W4, R19** | `P40`, `P39` | **the copy.** 43 lines replaced by lines that can be false, and the 41 portrait rows classified | `check_copy` exit 0, `check_chapter` moving up | 43 lines, 41 rows | nothing |
-| **W5, R20** | `P19` | **Appendix A.** 503 Article rows, seven files `04a` to `04g`, display `A.1` to `A.7`, 31 stations, within the 46,415 word budget | `check_numbering`, the tier budget checker | 7 files, 503 rows | W2, and `ARTICLE-LEDGER-01.tsv` which exists |
-| **W6, R21** | `P38` (and `P39` carried in) | **the office.** `01d-governors-general.html` and `01e-viceroys.html`, 40 printed rows from 41 | `check_chapter`, `check_copy` | 2 files, 40 rows | W4 |
-| **W7, R22** | `P16`, `P17`, `P18` | **the tail.** displays 27 and 28, the question banks and the facsimile lab | `check_keys`, `facsimile` | 10 files, 25 stations | **`P53`, the question ledger, owed by this office** |
-| **W8, R23** | `P41` to `P46` | **the back matter.** the four generated parts and the seven rule parity gate | `check_parity` exit 0, both fixtures | 4 files, 2 tools | W5, W6, **`P51` and `P52` owed by this office** |
-| **W9, R24** | `P33`, `P34` | **the press audit.** every gate read fresh on one commit, 49 pages, nothing edited | the whole list in section 5 | 1 commit, 0 edits | every wave above |
+| **W1** | `P48`, `P49`, `P47` | **the instruments.** the orphan page retired to a redirect, the gap gate rewritten to read the home page, the measurement set wired into every report | `build_polity --check` 0, `coverage_audit --gaps` 4 states over 36 rows, `check_all` | 3 commits, 3 tools touched | nothing |
+| **W2** | `P20`, `P21` | **the plate layer re-based to 739 native.** every plate drawn at the column width, the scaling deleted, the proof sheet generated | `check_render` **exit 0, 0 BELOW FLOOR** | 32 pages, 392 figures, 1 library change and a re-render | nothing, **unblocked by section 3** |
+| **W3** | `P22`, `P23` | **the hand plates.** the 21 plates a re-base cannot save, redrawn at native or split, and the 13 moved to prose | `figcheck --strict` exit 0 on chapter pages | 34 plates, 71 figures | W2 |
+| **W4** | `P40`, `P39` | **the copy.** 43 lines replaced by lines that can be false, and the 41 portrait rows classified | `check_copy` exit 0 | 43 lines, 41 rows | nothing |
+| **W5** | `P07`, `P08`, `P09` | **current affairs.** a dated paragraph at the end of each of 98 stations, the register wired to 30 chapters, the 163 events placed | `check_current_affairs`, `station_words` | 98 stations, 163 events, 11,000 to 22,000 words | nothing |
+| **W6** | `P10`, `P11`, `P12`, `P13` | **the thin pages and the cross links.** 8 thin pages filled, 3 to 5 links per chapter with a reason sentence, the link matrix printed | `check_selfcontained`, `check_links` | 65 links, 30 chapters, 1 matrix | W5 |
+| **W7** | `P19` | **Appendix A.** 503 Article rows, seven files `04a` to `04g`, display `A.1` to `A.7`, 31 stations, within the 46,415 word budget | `check_numbering`, the tier budget checker | 7 files, 503 rows | W2, and `ARTICLE-LEDGER-01.tsv`, which exists |
+| **W8** | `P38` | **the office.** `01d-governors-general.html` and `01e-viceroys.html`, 40 printed rows from 41 | `check_chapter`, `check_copy` | 2 files, 40 rows | W4 |
+| **W9** | `P16`, `P17`, `P18` | **the tail.** displays 27 and 28, the question banks and the facsimile lab | `check_keys`, `facsimile` | 10 files, 25 stations | **`P53`, the question ledger, owed by this office** |
+| **W10** | `P41` to `P46` | **the back matter.** the four generated parts and the seven rule parity gate | `check_parity` exit 0, both fixtures | 4 files, 2 tools | W7, W8, **`P51` and `P52` owed by this office** |
+| **W11** | `P33`, `P34` | **the press audit.** every gate read fresh on one commit, nothing edited | the whole list in section 5 | 1 commit, 0 edits | every wave above |
 
 **In parallel from today, and it never touches a chapter file:** the research lane, rows `P03` (1,131 resource volumes, a shelf row each), `P04` (374 register rows triaged), `P06` (4 authority disagreements). **The researcher works these while the implementor works the waves.**
 
@@ -161,7 +163,9 @@ The prompt hands an agent five workstreams. From this round it hands **one wave*
 | **2** | implementor, **W1** | `P49`: the gap gate reads the home page, four states, 36 rows, two fixtures |
 | **3** | implementor, **W1** | `P47`: `station_words.py`, the two build checks and the gap gate wired into the report |
 
-**Then W2 starts on the plate layer, and it is the largest single act left in the book: 326 figures, one library change, one re-render, one generated proof sheet.**
+**Then W2 starts on the plate layer, and it is the largest single act left in the book: 326 figures, one library change, one re-render, one generated proof sheet. Then the order is W3 plates, W4 copy, W5 current affairs, W6 links, W7 Appendix A, W8 the office, W9 the tail, W10 the back matter, W11 the audit.**
+
+**Why this order and not the old one: the three waves that add words (W5, W6, W7) come after the two that fix geometry, because a paragraph written into a station whose plate is about to be rebuilt is written twice, and the plate rebuild is one library change that pays on all 32 pages at once.**
 
 ## 8. The one sentence
 
