@@ -317,9 +317,12 @@ def ch07_six():
                   '1979: a constitutional right, not a fundamental one', 9.8, 264, INK)
     body.append(p)
     body.append(K.text(352, 352, 'THE ARITHMETIC OF THE QUESTION', 10.2, C['crimson'], True))
-    body.append(K.notes(352, 372, ['7 rights in the 1950 text, 6 families today, 1 removed in 1979'], 10.2, INK)[0])
-    body.append(K.notes(352, 392, ['Part III itself runs from Article 12 to Article 35, which is 24 articles'], 10.2, INK)[0])
-    body.append(K.notes(352, 412, ['and Articles 32, 33, 34 and 35 are the remedy and the power to restrict, not a right'], 10.2, INK)[0])
+    body.append(K.text(352, 372, '7 rights in the 1950 text, 6 families today, 1 removed in 1979',
+                       10.2, INK))
+    body.append(K.text(352, 392, 'Part III itself runs from Article 12 to Article 35, which is 24 '
+                       'articles', 10.2, INK))
+    body.append(K.text(352, 412, 'and Articles 32, 33, 34 and 35 are the remedy and the power to '
+                       'restrict, not a right', 10.2, INK))
     h = 500
     svg = _PF(h, body, 'Six tiles, one empty slot, and the arithmetic behind them',
               'A board of seven tiles. Six are filled: equality at Articles 14 to 18 with Anwar '
@@ -549,15 +552,19 @@ def ch07b_arrest():
 
     body.append(K.rect(40, 288, 440, 92, TINT['indigo'], C['indigo'], 7, sw=1.2))
     body.append(K.text(52, 310, 'AN ORDINARY ARREST: 2 RIGHTS AND A COURT', 10.2, C['indigo'], True))
-    body.append(K.notes(52, 330, ['to be told the grounds, and to consult a lawyer, under clause (1)'], 9.8, INK)[0])
-    body.append(K.notes(52, 348, ['to be produced within 24 hours, under clause (2)'], 9.8, INK)[0])
-    body.append(K.notes(52, 366, ['and the journey to the court is excluded from the 24 hours'], 9.8, MUTE)[0])
+    body.append(K.text(52, 330, 'to be told the grounds, and to consult a lawyer, under clause (1)',
+                       9.8, INK))
+    body.append(K.text(52, 348, 'to be produced within 24 hours, under clause (2)', 9.8, INK))
+    body.append(K.text(52, 366, 'and the journey to the court is excluded from the 24 hours', 9.8,
+                       MUTE))
     body.append(K.rect(500, 288, 440, 92, TINT['crimson'], C['crimson'], 7, sw=1.2))
     body.append(K.text(512, 310, 'PREVENTIVE DETENTION: 2 RIGHTS TAKEN AWAY', 10.2, C['crimson'],
                        True))
-    body.append(K.notes(512, 330, ['clause (3) withdraws clauses (1) and (2) from a preventive detainee'], 9.8, INK)[0])
-    body.append(K.notes(512, 348, ['beyond 3 months, an advisory board of persons qualified to be High'], 9.8, INK)[0])
-    body.append(K.notes(512, 366, ['Court judges must report before the 3 months expire'], 9.8, INK)[0])
+    body.append(K.text(512, 330, 'clause (3) withdraws clauses (1) and (2) from a preventive '
+                       'detainee', 9.8, INK))
+    body.append(K.text(512, 348, 'beyond 3 months, an advisory board of persons qualified to be High',
+                       9.8, INK))
+    body.append(K.text(512, 366, 'Court judges must report before the 3 months expire', 9.8, INK))
     h = 430
     svg = _PF(h, body, 'Four rooms, one clock, and the regime that has no clock',
               'A flow of four rooms from the street where the arrest happens, to the police station '
@@ -601,14 +608,19 @@ def ch07b_dissent():
 
     body.append(K.rect(40, 232, 430, 96, TINT['crimson'], C['crimson'], 7, sw=1.2))
     body.append(K.text(52, 254, 'WHAT GOPALAN HELD, AND FOR HOW LONG', 10.2, C['crimson'], True))
-    body.append(K.notes(52, 274, ['procedure established by law meant a procedure laid down by a valid'], 9.8, INK)[0])
-    body.append(K.notes(52, 292, ['law, and the Court would not test its fairness: 28 years, and the'], 9.8, INK)[0])
-    body.append(K.notes(52, 310, ['emergency of 1975 was decided on that reading'], 9.8, INK)[0])
+    body.append(K.text(52, 274, 'procedure established by law meant a procedure laid down by a valid',
+                       9.8, INK))
+    body.append(K.text(52, 292, 'law, and the Court would not test its fairness: 28 years, and the',
+                       9.8, INK))
+    body.append(K.text(52, 310, 'emergency of 1975 was decided on that reading', 9.8, INK))
     body.append(K.rect(490, 232, 450, 96, TINT['green'], C['green'], 7, sw=1.2))
     body.append(K.text(502, 254, 'WHAT MANEKA GANDHI REPLACED IT WITH', 10.2, C['green'], True))
-    body.append(K.notes(502, 274, ['the procedure must be right, just and fair and not arbitrary,'], 9.8, INK)[0])
-    body.append(K.notes(502, 292, ['fanciful or oppressive, and Articles 14, 19 and 21 are not'], 9.8, INK)[0])
-    body.append(K.notes(502, 310, ['watertight compartments: every later expansion follows from this'], 9.8, INK)[0])
+    body.append(K.text(502, 274, 'the procedure must be right, just and fair and not arbitrary,',
+                       9.8, INK))
+    body.append(K.text(502, 292, 'fanciful or oppressive, and Articles 14, 19 and 21 are not',
+                       9.8, INK))
+    body.append(K.text(502, 310, 'watertight compartments: every later expansion follows from this',
+                       9.8, INK))
     body.append(K.notes(40, 356, ['a candidate who writes that the Court has always read Article 21 widely is wrong by 28 years'], 9.8, C['crimson'])[0])
     h = 400
     svg = _PF(h, body, 'The ladder again, with the dissents marked',
@@ -759,13 +771,17 @@ def ch07c_gate():
 
     body.append(K.rect(40, 288, 420, 96, TINT['amber'], C['amber'], 7, sw=1.2))
     body.append(K.text(52, 310, 'THE SIDE DOOR, ARTICLE 25(2)(b)', 10.2, C['amber'], True))
-    body.append(K.notes(52, 330, ['social welfare and reform, and the throwing open of a Hindu'], 9.6, INK)[0])
-    body.append(K.notes(52, 348, ['religious institution of a public character to all classes and'], 9.6, INK)[0])
-    body.append(K.notes(52, 366, ['sections: the clause that carried temple entry'], 9.6, INK)[0])
+    body.append(K.text(52, 330, 'social welfare and reform, and the throwing open of a Hindu', 9.6,
+                       INK))
+    body.append(K.text(52, 348, 'religious institution of a public character to all classes and', 9.6,
+                       INK))
+    body.append(K.text(52, 366, 'sections: the clause that carried temple entry', 9.6, INK))
     body.append(K.rect(480, 288, 440, 96, 'white', RULE, 7, sw=1.1))
     body.append(K.text(492, 310, 'THE TWO EXPLANATIONS', 10.2, MUTE, True))
-    body.append(K.notes(492, 330, ['the wearing and carrying of kirpans is part of the profession of the'], 9.6, INK)[0])
-    body.append(K.notes(492, 348, ['Sikh religion, and a reference to Hindus includes the Sikh, Jaina'], 9.6, INK)[0])
+    body.append(K.text(492, 330, 'the wearing and carrying of kirpans is part of the profession of the',
+                       9.6, INK))
+    body.append(K.text(492, 348, 'Sikh religion, and a reference to Hindus includes the Sikh, Jaina',
+                       9.6, INK))
     body.append(K.text(492, 366, 'and Buddhist religion', 9.6, INK))
     h = 434
     svg = _PF(h, body, 'Four openings, three locks, and a side door',
@@ -850,15 +866,20 @@ def ch07c_triangle():
     body.append(K.text(54, 278, 'THE BASE: minority status is decided STATE WISE, D.A.V. College '
                        '1971, and Article 15(5) does not reach a minority institution, P.A. '
                        'Inamdar 2005', 9.8, INK, True))
-    body.append(K.notes(54, 298, ['a minority may administer, but not maladminister: T.M.A. Pai, eleven judges, 2002'], 9.6, MUTE)[0])
+    body.append(K.text(54, 298, 'a minority may administer, but not maladminister: T.M.A. Pai, '
+                       'eleven judges, 2002', 9.6, MUTE))
     body.append(K.rect(40, 326, 440, 84, 'white', C['crimson'], 7, sw=1.2, dash='5 4'))
     body.append(K.text(52, 348, 'WHAT ARTICLE 29 IS NOT', 10.2, C['crimson'], True))
-    body.append(K.notes(52, 368, ['clause (1) protects ANY section of citizens, which need not be a'], 9.6, INK)[0])
-    body.append(K.notes(52, 384, ['minority, and clause (2) protects ANY citizen on 5 grounds'], 9.6, INK)[0])
+    body.append(K.text(52, 368, 'clause (1) protects ANY section of citizens, which need not be a',
+                       9.6, INK))
+    body.append(K.text(52, 384, 'minority, and clause (2) protects ANY citizen on 5 grounds', 9.6,
+                       INK))
     body.append(K.rect(500, 326, 440, 84, TINT['green'], C['green'], 7, sw=1.2))
     body.append(K.text(512, 348, 'WHAT ARTICLE 30 DOES THAT 29 DOES NOT', 10.2, C['green'], True))
-    body.append(K.notes(512, 368, ['it names minorities, and it protects the institution itself, its'], 9.6, INK)[0])
-    body.append(K.notes(512, 384, ['establishment and its administration, against a reservation policy'], 9.6, INK)[0])
+    body.append(K.text(512, 368, 'it names minorities, and it protects the institution itself, its',
+                       9.6, INK))
+    body.append(K.text(512, 384, 'establishment and its administration, against a reservation policy',
+                       9.6, INK))
     h = 452
     svg = _PF(h, body, 'Three corners, and the base that carries them',
               'A board of three corners. Article 29(1) protects a culture and is available to any '
@@ -951,7 +972,8 @@ def ch07c_freedoms():
     body.append(K.rect(40, end + 6, 900, 34, 'white', C['crimson'], 5, sw=1.1, dash='5 4'))
     body.append(K.notes(48, end + 28, ['(f) acquire, hold and dispose of property'], 10.0, C['crimson'])[0])
     body.append(K.line(48, end + 24, 262, end + 24, C['crimson'], 1.6))
-    body.append(K.notes(352, end + 28, ['repealed on 20 June 1979, and the letters were never renumbered'], 9.8, MUTE)[0])
+    body.append(K.text(352, end + 28, 'repealed on 20 June 1979, and the letters were never '
+                       'renumbered', 9.8, MUTE))
     body.append(K.notes(40, end + 62, ['6 freedoms, 1 struck through, 5 restriction clauses, and 8 grounds in clause (2) alone: a restriction on movement cannot be defended with the grounds of clause (2)'], 9.6, MUTE)[0])
     h = end + 122
     svg = _PF(h, body, 'One freedom, one clause, and the word that limits it',

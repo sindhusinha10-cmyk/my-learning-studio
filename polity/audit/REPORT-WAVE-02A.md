@@ -113,37 +113,50 @@ AC 2.3 are ticked without a prose edit being needed.
 Work is not done. The completion gate in section 11 forbids saying so until every
 box is ticked and all twelve gates are 0, and three of the twelve are not.
 
-## 6. First pass of the layout repair, after the ledger commit
+## 6. The layout repair, first pass, and the fault it caught in itself
 
 The 73 under the floor were not one fault. Two classes were separated by reading
 each drawing's own text nodes rather than by guesswork:
 
-* the note lines. A long sentence handed to `figkit.text()` is one line, so it
-  runs past the canvas, and `fit_canvas()` then widens the canvas to hold it,
-  which lowers the rendered pixel size of every other line on that drawing. The
-  repair is `figkit.notes()`, which wraps each sentence to the column and grows
-  the drawing downward. 26 note lines were converted in the first pass and 35 in
-  the second, in the layouts of chapters 7, 10, 11 and 23.
+* the full width note lines. A long sentence handed to `figkit.text()` is one
+  line, so it runs past the canvas, and `fit_canvas()` then widens the canvas to
+  hold it, which lowers the rendered pixel size of every other line on that
+  drawing. The repair is `figkit.notes()`, which wraps each sentence to the column
+  and grows the drawing downward. 20 note lines were converted, at the left and
+  centre columns of the layouts of chapters 7, 10, 11 and 23.
 * the sheets and the facsimiles. `ch01-sheet-*` are `platekit` drawings whose
   floor is still the 11.0 unit floor of the 739 canvas, and the `hand-*` drawings
-  never pass through either kit. Neither is repaired by wrapping a note, and
-  neither is claimed here.
+  never pass through either kit. Neither is repaired by wrapping a note.
 
 ```
-                       at 269dedf   after the notes
-check_render below-floor lines   2,983        2,420
-figures under the floor             73           54
-proof sheet floor clean        319/392      338/392
-words lost against 269dedf            0            0
-words gained against 269dedf         0            0
+                       at 269dedf   after 20 notes
+check_render below-floor lines   2,983          2,683
+figures under the floor             73             63
+proof sheet floor clean        319/392        329/392
+text runs                       11,887         11,905
+words lost against 269dedf            0              0
+words gained against 269dedf         0              0
 ```
 
 Zero lost and zero gained is the measurement that matters: the text nodes were
-re-flowed and not one word of fact moved, which is what a repair to the floor is
-supposed to be. Two drawings still put a line past their own canvas and both were
-already past it at 269dedf: one pagekit sheet on `01b-company-rule` and one hand
-drawn figure on `02-making-of-constitution`.
+re-flowed and not one word of fact moved.
 
-The remaining 54 are the next pass. They are the panel labels inside cards, whose
-wrap width has to come from the panel rather than from the page, and the two kits
-that do not use figkit at all.
+### The pass that was reverted, and why
+
+A wider version of the same substitution was tried first, and it converted 61
+sites including the labels inside cards. It read better on the sheet, 54 figures
+under the floor, and it was wrong. Those card labels are not sentences: a single
+sentence was laid out as two or three `K.text` calls at fixed baselines inside a
+card of fixed height, so wrapping one fragment on its own broke the sentence
+across a card edge and left the next fragment stranded at its old baseline. The
+sheet cannot see that, because both fragments are still inside the canvas and
+still above the floor.
+
+The substitution was therefore reverted for every site whose x is inside a panel
+or a card, and kept only for the full width notes, where the string handed over is
+a whole sentence. The card case is the next pass, and its repair is not a
+substitution: the fragments have to be joined into one sentence, wrapped to the
+card's own width, and the card grown to hold the lines it needs.
+
+That is the state this report is written in: 63 figures under the floor, none of
+them made worse, and the remaining work named rather than counted as done.

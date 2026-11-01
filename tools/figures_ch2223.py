@@ -1051,7 +1051,8 @@ def ch23_nia():
                      ['section 6 of the 2008 Act allows the Central Government to direct the Agency'],
                      'a clear road, and the powers of a police officer throughout India'))
     body.append(K.line(300, 238, 514, 238, C['green'], 3.0, arrow=True))
-    body.append(K.notes(58, 372, ['2008 Act: the Schedule lists the offences, and the 2019 amendment added 4 sets'], 10.6, INK)[0])
+    body.append(K.text(58, 372, '2008 Act: the Schedule lists the offences, and the 2019 amendment added 4 sets',
+                       10.6, INK))
     body.append(K.text(520, 372, 'the count of States behind gate 1 is to verify, and needs its date',
                        10.6, C['amber'], True))
     h = 448

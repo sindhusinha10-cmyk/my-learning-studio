@@ -668,8 +668,10 @@ def ch11_values():
                   'census at 1971, so the ratio of an MLA vote to an MP vote stays the same '
                   'across States', 10.4, 402, INK)
     body += '\n' + p
-    body += '\n' + K.notes(490, end + 24, ['the election itself: proportional representation by single transferable vote, secret ballot'], 10.4, MUTE)[0]
-    body += '\n' + K.notes(490, end + 46, ['the 2022 election: 2,824 votes of a college value of 10,86,431'], 10.4, MUTE)[0]
+    body += '\n' + K.text(490, end + 24, 'the election itself: proportional representation by '
+                          'single transferable vote, secret ballot', 10.4, MUTE)
+    body += '\n' + K.text(490, end + 46, 'the 2022 election: 2,824 votes of a college value of '
+                          '10,86,431', 10.4, MUTE)
     h = end + 150
     svg = _PF(h, body, 'Two values, and the census that decides both',
               'A ladder of two rungs. The lower rung is the MLA: the population of the State on '
@@ -715,7 +717,8 @@ def ch11_term():
     p3, _ = K.para(726, gy + 40, 'not a trial in a court: it is a proceeding in Parliament, and no '
                    'President has ever been impeached', 10.2, 192, INK)
     body += '\n' + p3
-    body += '\n' + K.notes(96, gy + 136, ['the salary is a charge on the Consolidated Fund under Article 112(3)(a) and cannot be reduced during the term, Article 59(3)'], 10.4, MUTE)[0]
+    body += '\n' + K.text(96, gy + 136, 'the salary is a charge on the Consolidated Fund under Article 112(3)(a) and '
+                          'cannot be reduced during the term, Article 59(3)', 10.4, MUTE)
     h = gy + 212
     svg = _PF(h, body, 'Five years, three ways it can end, and one gate with two keys',
               'A ruler of the Presidential term with four marks: the ordinary five years under '
@@ -836,7 +839,8 @@ def ch11_ordinance():
     yy += 12
     body += '\n' + K.rect(96, yy, 788, 58, TINT['amber'], C['amber'], 7, sw=1.2)
     body += '\n' + K.text(110, yy + 22, 'WHAT AN ORDINANCE IS NOT', 10.4, C['amber'], True)
-    body += '\n' + K.notes(110, yy + 42, ['it is not a permanent law and not a substitute for a bill: it has the force of an Act while it lives, and it dies on its clock'], 10.6, INK)[0]
+    body += '\n' + K.text(110, yy + 42, 'it is not a permanent law and not a substitute for a bill: it has '
+                          'the force of an Act while it lives, and it dies on its clock', 10.6, INK)
     h = yy + 96
     svg = _PF(h, body, 'The ordinance on a clock, and the case that stopped the practice',
               'A ruler of the ordinance with four marks: promulgation under Article 123 when both '
@@ -910,8 +914,10 @@ def ch11_vp():
                    'and no charge of a violation of the Constitution is needed to remove him',
                    10.4, 222, INK)
     body.append(p2)
-    body.append(K.notes(60, 330, ['Article 66: elected by the members of both Houses by proportional representation with a single transferable vote, for 5 years'], 10.4, MUTE)[0])
-    body.append(K.notes(60, 352, ['Article 65(1): he acts as President and does not become one, and he draws the salary of his own office'], 10.4, MUTE)[0])
+    body.append(K.text(60, 330, 'Article 66: elected by the members of both Houses by proportional '
+                       'representation with a single transferable vote, for 5 years', 10.4, MUTE))
+    body.append(K.text(60, 352, 'Article 65(1): he acts as President and does not become one, and '
+                       'he draws the salary of his own office', 10.4, MUTE))
     h = 470
     svg = _PF(h, body, 'The Vice President, drawn small',
               'A room laid out as the Council of States. The Chairman chair is the Vice President '
@@ -969,8 +975,10 @@ def ch11_moments():
                    (1999, 'a government fell by one vote, and a caretaker ran the election'),
                    (2020, 'the floor test became the standard remedy, ordered by the Court')],
                   axis=150.0, right=W - 150.0, caption='')
-    body += '\n' + K.notes(96, 262, ['the range an answer should quote: a government that lasted 13 days in 1996, and one that fell by a single vote in 1999'], 10.6, INK)[0]
-    body += '\n' + K.notes(96, 284, ['the 2018 no confidence motion was defeated by a large margin, which is the other end of the range'], 10.6, INK)[0]
+    body += '\n' + K.text(96, 262, 'the range an answer should quote: a government that lasted 13 days in '
+                          '1996, and one that fell by a single vote in 1999', 10.6, INK)
+    body += '\n' + K.text(96, 284, 'the 2018 no confidence motion was defeated by a large margin, which is '
+                          'the other end of the range', 10.6, INK)
     body += '\n' + K.rect(96, 306, 780, 78, TINT['amber'], C['amber'], 7, sw=1.2)
     body += '\n' + K.text(110, 330, 'THE CARETAKER, WHICH IS A CONVENTION AND NOT AN OFFICE', 10.4,
                           C['amber'], True)
