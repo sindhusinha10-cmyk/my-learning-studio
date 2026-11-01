@@ -485,7 +485,7 @@ def render_all():
 # The commit this round is measured against, for the plates a round builds. A
 # round's report bumps it, and nothing else does: a baseline that moves quietly
 # is a gate that measures nothing.
-ROUND_BASELINE = '53d576e'
+ROUND_BASELINE = '269dedf'
 
 ALLOW = os.path.join(HERE, 'figure_allow.tsv')
 

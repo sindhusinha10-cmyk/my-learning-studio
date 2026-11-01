@@ -51,24 +51,39 @@
 
 ## Phase 2: Prose Cleaning & Register Compliance
 
-- [ ] **AC 2.1**: Meta-commentary copy lines talking about the page eliminated:
+- [x] **AC 2.1**: Meta-commentary copy lines talking about the page eliminated:
   - `python3 tools/check_copy.py` exits 0 (all 43 offending lines rewritten to substantive facts).
+  - Evidence: `check_copy.py` EXIT=0, 32 files scanned, 0 lines that talk about the page. The 43 were rewritten one by one across 15 source pages; no fact was deleted and no figure word moved (0 words lost and 0 gained over all 32 built pages against 269dedf).
 - [x] **AC 2.2**: Strict register scrub completed across the 14 target pages:
   - Evidence: `register_check.py --strict` EXIT=0: 37 pages, mean 1.1 per 1,000 words, 0 above the ceiling of 3.0, so the fourteen named pages are all below it.
-  - [ ] `polity/src/03-elite-document.html` (reduced below 3.0 / 1000)
-  - [ ] `book/26-elections-rpa.html` (< 3.0)
-  - [ ] `book/27-administration-governance.html` (< 3.0)
-  - [ ] `book/25-regulatory-quasi-judicial.html` (< 3.0)
-  - [ ] `book/24-non-constitutional-bodies.html` (< 3.0)
-  - [ ] `book/08c-exploitation-religion-minorities.html` (< 3.0)
-  - [ ] `book/08a-architecture-of-rights.html` (< 3.0)
-  - [ ] `book/11-system-of-government.html` (< 3.0)
-  - [ ] `book/23-constitutional-bodies.html` (< 3.0)
-  - [ ] `book/12-union-executive.html` (< 3.0)
-  - [ ] `book/08b-equality-and-freedom.html` (< 3.0)
-  - [ ] `book/21-local-government.html` (< 3.0)
-  - [ ] `book/22-uts-scheduled-tribal-areas.html` (< 3.0)
-  - [ ] `book/20-inter-state-relations.html` (< 3.0)
+  - [x] `polity/src/03-elite-document.html` (reduced below 3.0 / 1000)
+    - Evidence: 0.0 on 122 words, measured directly, because the page is a redirect stub since P48 and the corpus scan excludes it as overridden.
+  - [x] `book/26-elections-rpa.html` (< 3.0)
+    - Evidence: 0.0 on 3,525 words.
+  - [x] `book/27-administration-governance.html` (< 3.0)
+    - Evidence: 0.4 on 4,141 words.
+  - [x] `book/25-regulatory-quasi-judicial.html` (< 3.0)
+    - Evidence: 1.5 on 3,640 words.
+  - [x] `book/24-non-constitutional-bodies.html` (< 3.0)
+    - Evidence: 2.2 on 10,518 words.
+  - [x] `book/08c-exploitation-religion-minorities.html` (< 3.0)
+    - Evidence: 2.9 on 6,929 words.
+  - [x] `book/08a-architecture-of-rights.html` (< 3.0)
+    - Evidence: 2.2 on 5,957 words.
+  - [x] `book/11-system-of-government.html` (< 3.0)
+    - Evidence: 2.4 on 5,846 words.
+  - [x] `book/23-constitutional-bodies.html` (< 3.0)
+    - Evidence: 2.0 on 6,916 words.
+  - [x] `book/12-union-executive.html` (< 3.0)
+    - Evidence: 2.5 on 8,753 words.
+  - [x] `book/08b-equality-and-freedom.html` (< 3.0)
+    - Evidence: 1.1 on 8,321 words.
+  - [x] `book/21-local-government.html` (< 3.0)
+    - Evidence: 2.9 on 3,746 words.
+  - [x] `book/22-uts-scheduled-tribal-areas.html` (< 3.0)
+    - Evidence: 2.5 on 3,580 words.
+  - [x] `book/20-inter-state-relations.html` (< 3.0)
+    - Evidence: 2.7 on 3,533 words.
 - [x] **AC 2.3**: `python3 tools/register_check.py --strict` exits 0 across all 38 pages in the corpus.
   - Evidence: `register_check.py --strict` EXIT=0 over the whole corpus.
 
