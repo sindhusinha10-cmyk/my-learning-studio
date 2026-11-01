@@ -310,7 +310,7 @@ Every number below came from a command in this session, unpiped.
 
 ## 14. The exact planner files approved for transfer to fee
 
-**These 31 files, at the commit that carries this ruling, and every hash below was printed on that commit.** **Three of these hashes were reprinted at `86d747b`, when the ledger gained its `book` and `checkpoint` columns and the runner learned to count per book, and five were reprinted again on 1 November 2026 in the round that added the copy gate and the Governor-General chapter (items 2, 3, 4, 8 and the items 28 to 31). **If a hash differs from the file you are holding, the planner has changed that file since this ruling and the change is the newer instruction: reprint the list with `sha256sum` before the transfer.** Sha 256 is given to 12 characters here and each file's full hash is printed by `sha256sum` on the same list; the implementor verifies the hash before committing a row as `DONE`.** No other planner file is approved, and the implementor may not read anything else by `git show` for its content.
+**These 32 files, at the commit that carries this ruling, and every hash below was printed on that commit.** **Three of these hashes were reprinted at `86d747b`, when the ledger gained its `book` and `checkpoint` columns and the runner learned to count per book, and five were reprinted again on 1 November 2026 in the round that added the copy gate and the Governor-General chapter (items 2, 3, 4, 8 and the items 28 to 31). **If a hash differs from the file you are holding, the planner has changed that file since this ruling and the change is the newer instruction: reprint the list with `sha256sum` before the transfer.** Sha 256 is given to 12 characters here and each file's full hash is printed by `sha256sum` on the same list; the implementor verifies the hash before committing a row as `DONE`.** No other planner file is approved, and the implementor may not read anything else by `git show` for its content.
 
 | # | File | Sha 256, first 12 | Bytes | Why it crosses |
 |---:|---|---|---:|---|
@@ -345,6 +345,7 @@ Every number below came from a command in this session, unpiped.
 | 29 | `polity/blueprints/PORTRAIT-REGISTER-01.tsv` | d595d1b184a5 | 12434 | the only picture list, 21 tenures and 14 columns |
 | 30 | `tools/check_copy.py` | 743b0cf10bd0 | 5660 | the copy gate, the sixteenth gate in the runner |
 | 31 | `polity/blueprints/ARCHITECTURE-MAP-01.html` | fc7576d5848b | 296945 | the architecture, the gaps and the office chapter, rendered for a reader |
+| 32 | `polity/blueprints/AUDIT-VERDICT-ANTIGRAVITY-SUBMISSION-01.md` | 00eaa74ceb16 | 22230 | the verdict on the submission, the five rulings, the scorecard |
 
 **What is not on this list is not transferred.** The auditor packet is read at its own commit, named in the transmittal, and is not copied. **No production file crosses in either direction.**
 
