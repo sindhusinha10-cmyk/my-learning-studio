@@ -310,13 +310,13 @@ Every number below came from a command in this session, unpiped.
 
 ## 14. The exact planner files approved for transfer to fee
 
-**These 33 files, at the commit that carries this ruling, and every hash below was printed on that commit.** **Three of these hashes were reprinted at `86d747b`, when the ledger gained its `book` and `checkpoint` columns and the runner learned to count per book, and five were reprinted again on 1 November 2026 in the round that added the copy gate and the Governor-General chapter (items 2, 3, 4, 8 and the items 28 to 31). **If a hash differs from the file you are holding, the planner has changed that file since this ruling and the change is the newer instruction: reprint the list with `sha256sum` before the transfer.** Sha 256 is given to 12 characters here and each file's full hash is printed by `sha256sum` on the same list; the implementor verifies the hash before committing a row as `DONE`.** No other planner file is approved, and the implementor may not read anything else by `git show` for its content.
+**These 34 files, at the commit that carries this ruling, and every hash below was printed on that commit.** **Three of these hashes were reprinted at `86d747b`, when the ledger gained its `book` and `checkpoint` columns and the runner learned to count per book, and five were reprinted again on 1 November 2026 in the round that added the copy gate and the Governor-General chapter (items 2, 3, 4, 8 and the items 28 to 31). Item 3 and items 31 and 33 were reprinted at `4d9c427`, the Audit 04 corrigendum round, when the ledger gained P41 to P47, the map gained section 10A and the prompt went to version 2, and item 34 was added in that round.** **If a hash differs from the file you are holding, the planner has changed that file since this ruling and the change is the newer instruction: reprint the list with `sha256sum` before the transfer.** Sha 256 is given to 12 characters here and each file's full hash is printed by `sha256sum` on the same list; the implementor verifies the hash before committing a row as `DONE`.** No other planner file is approved, and the implementor may not read anything else by `git show` for its content.
 
 | # | File | Sha 256, first 12 | Bytes | Why it crosses |
 |---:|---|---|---:|---|
 | 1 | `polity/blueprints/RULINGS-PSC-MULTIBOOK-MASTER-SYSTEM-01.md` | its own hash and size are printed by the commit that carries it, since a file cannot hold its own | printed by the commit | the system and this ruling |
 | 2 | `polity/blueprints/MASTER-PROMPT-SYSTEM-01.md` | dbfe616e4d38 | 21890 | the one paste prompt, reprinted on 1 November with the sixteenth gate and the copy rules |
-| 3 | `polity/blueprints/WORK-UNITS-01.tsv` | c67f808d59db | 8663 | the ledger, the only denominator, 55 rows and 41 of them polity after P38 to P40 |
+| 3 | `polity/blueprints/WORK-UNITS-01.tsv` | a853bfb02596 | 9871 | the ledger, the only denominator, 62 rows and 48 of them polity after P41 to P47, the seven back matter rows |
 | 4 | `tools/check_all.py` | 2c566e06a81b | 6937 | the runner, sixteen gates, one verdict, and `--json` now exits 2 when a gate file is absent |
 | 5 | `polity/blueprints/RULINGS-HANDWRITTEN-RESOURCE-CURRENT-01.md` | 4e56993dfcf2 | 24125 | the 17 block fields, the 12 link fields |
 | 6 | `polity/blueprints/RULINGS-R4-01.md` | e07be0e52d93 | 8956 | R3 and R4 accepted, R8F added |
@@ -344,9 +344,10 @@ Every number below came from a command in this session, unpiped.
 | 28 | `polity/blueprints/RULINGS-IMAGE-AND-GOVERNOR-GENERAL-01.md` | 4c3f37efb333 | 31176 | the copy rule, the picture rule, the Governor-General chapter, the twenty rows |
 | 29 | `polity/blueprints/PORTRAIT-REGISTER-01.tsv` | d595d1b184a5 | 12434 | the only picture list, 21 tenures and 14 columns |
 | 30 | `tools/check_copy.py` | 743b0cf10bd0 | 5660 | the copy gate, the sixteenth gate in the runner |
-| 31 | `polity/blueprints/ARCHITECTURE-MAP-01.html` | fc7576d5848b | 296945 | the architecture, the gaps and the office chapter, rendered for a reader |
+| 31 | `polity/blueprints/ARCHITECTURE-MAP-01.html` | ad72df639cb7 | 304049 | the architecture, the gaps, the office chapter and section 10A, Option B recorded, rendered for a reader |
 | 32 | `polity/blueprints/AUDIT-VERDICT-ANTIGRAVITY-SUBMISSION-01.md` | c4ed3ca65595 | 30876 | the verdict on the submission, the five rulings, the scorecard |
-| 33 | `polity/blueprints/FINAL-IMPLEMENTOR-MASTER-PROMPT.md` | edb613913755 | 28678 | the turnkey prompt: invariants, four workstreams, the capstone ruling |
+| 33 | `polity/blueprints/FINAL-IMPLEMENTOR-MASTER-PROMPT.md` | a69972f85d49 | 36305 | the turnkey prompt, version 2: the two surface build map, the four state gap recheck, the seven rule parity gate, the 46,415 word Article budget, the pre-flight doubt log |
+| 34 | `polity/work/GAPS.md` | 56f3a3c87273 | 15502 | the 36 gap rows with the four state legend, G-02 re-homed to 17 and G-10 to 24, and the state column marked as the stale snapshot it is |
 
 **What is not on this list is not transferred.** The auditor packet is read at its own commit, named in the transmittal, and is not copied. **No production file crosses in either direction.**
 
