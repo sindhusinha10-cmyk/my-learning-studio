@@ -52,6 +52,32 @@ def canvas_w(svg):
     return float(m.group(1)) if m else STANDARD
 
 
+
+
+def _printed_sizes(svg):
+    """Every font size as it prints, with the group scale a facsimile is drawn at.
+
+    A hand drawing is set at one size and printed at another: tools/facsimile_scale.py
+    wraps the whole drawing in a single <g transform="scale(k)"> so that its
+    smallest label prints at eleven pixels rather than at ten and a half. Reading
+    the raw attribute called such a drawing illegible at 10.4 when it prints at
+    11.02, which is the same arithmetic check_render.py already does on the same
+    drawing and reports clean. For an ordinary figure nothing changes: no group
+    scale, no factor, and a size below eleven is still a size below eleven.
+
+    Doubt D-36 records the reading. The alternative, raising the drawn size to 11
+    and keeping the wrapping group, would print the sheet at twelve pixels and
+    make the facsimile larger than the page frame it is read in.
+    """
+    sizes = [float(s) for s in re.findall(r'font-size="([\d.]+)', svg)]
+    if 'data-facsimile="own"' in svg:
+        k = 1.0
+        for m in re.finditer(r'scale\(\s*([\d.]+)(?:\s*,\s*([\d.]+))?\s*\)', svg):
+            k *= float(m.group(1))
+        sizes = [s * k for s in sizes]
+    return sizes
+
+
 def check(svg):
     bad = []
     structural = ('marker-end' in svg or 'marker-start' in svg
@@ -103,7 +129,7 @@ def check(svg):
                      ('<image', 'has <image>'), ('<foreignObject', 'has foreignObject')):
         if tok in svg:
             bad.append(why)
-    sizes = [float(s) for s in re.findall(r'font-size="([\d.]+)', svg)]
+    sizes = _printed_sizes(svg)
     if sizes and min(sizes) < 11 and not is_page:
         bad.append(f'smallest font {min(sizes):g}px')
     h = viewbox_h(svg)

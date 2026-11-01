@@ -71,10 +71,21 @@ def _table(x0, y0, widths, head, rows, fs=10.8, pad=8, head_h=30,
     overrun by it.
     """
     total = sum(widths)
+    # A cell is set on a pitch taken from the type it prints at, not from the size
+    # it was written at: at the floor a header that says what a column means is
+    # two lines, and a row whose pitch stayed at 13.8 printed its own lines into
+    # one another. The header band is measured the same way, so a long header
+    # wraps inside its column instead of running past the right edge of the grid.
+    bf, hf = K.fs(fs), K.fs(head_fs)
+    pitch, h_pitch = bf * 1.35, hf * 1.3
+    head_lines = [K.wrap(h, head_fs, w - 2 * pad, True) or [''] for w, h in zip(widths, head)]
+    head_h = max(head_h, 10 + max(len(l) for l in head_lines) * h_pitch + 6)
     out = [K.rect(x0, y0, total, head_h, TINT['slate'], RULE, 5, sw=1.0)]
     x = x0
-    for w, h in zip(widths, head):
-        out.append(K.text(x + pad, y0 + 19, h, head_fs, MUTE, True))
+    for w, lines in zip(widths, head_lines):
+        for i, ln in enumerate(lines):
+            out.append(K.text(x + pad, y0 + 6 + hf * 0.85 + i * h_pitch, ln, head_fs,
+                              MUTE, True))
         x += w
     y = y0 + head_h
     for i, row in enumerate(rows):
@@ -85,19 +96,19 @@ def _table(x0, y0, widths, head, rows, fs=10.8, pad=8, head_h=30,
                 lines.extend(K.wrap(part, fs, w - 2 * pad) or [''])
             wrapped.append(lines)
         n_lines = max(len(ls) for ls in wrapped)
-        hh = max(16 + n_lines * 13.8, 34)
+        hh = max(8 + n_lines * pitch + 6, 34)
         tone = (tints or {}).get(i)
         if tone:
             out.append(K.rect(x0, y, total, hh, TINT[tone], RULE, 0, sw=0.9))
         out.append(K.line(x0, y, x0 + total, y, RULE, 0.9))
         x = x0
         for ci, (w, lines) in enumerate(zip(widths, wrapped)):
-            yy = y + 16
+            yy = y + 6 + bf * 0.85
             bold = ci == 0
             for ln in lines:
                 out.append(K.text(x + pad, yy, ln, fs,
                                   C[tone] if (bold and tone) else INK, bold))
-                yy += 13.8
+                yy += pitch
             x += w
         y += hh
     out.append(K.line(x0, y, x0 + total, y, RULE, 0.9))
@@ -594,8 +605,10 @@ def ch23_nhrc():
         body.append(p)
         if i < n - 1:
             body.append(K.line(x + bw, 144, x + bw + gap - 4, 144, MUTE, 1.6, arrow=True))
-    body.append(K.line(x0 + 4 * (bw + gap) - gap + bw / 2, 192, x0 + 4 * (bw + gap) - gap + bw / 2,
-                       214, MUTE, 1.6, arrow=True))
+    # the arrow drops from the centre of the last box, not from a point 100 units
+    # beyond it: the old expression reached x=1018 on a 980 canvas
+    last_cx = x0 + (n - 1) * (bw + gap) + bw / 2
+    body.append(K.line(last_cx, 192, last_cx, 214, MUTE, 1.6, arrow=True))
     body.append(K.rect(540, 214, 400, 52, TINT['crimson'], C['crimson'], 6, sw=1.4))
     body.append(K.text(556, 236, 'RECOMMENDATION ONLY', 11.0, C['crimson'], True))
     body.append(K.text(556, 254, 'the Act gives it no power to punish', 10.6, INK))
@@ -910,9 +923,17 @@ def ch23_delimitation():
         x = left + i * (right - left) / (len(pts) - 1)
         body.append(_circle(x, axis, 6.5, C['indigo'], PAPER, 2.0))
         body.append(K.text(x, axis - 12, str(year), 12.2, C['indigo'], True, 'middle'))
-    body.append(K.rect(left, axis - 54, right - left, 22, TINT['crimson'], C['crimson'], 4, sw=1.1))
-    body.append(K.text(left + 12, axis - 38, 'the freeze: the Forty-second Amendment in 1976, and the '
-                       'Eighty-fourth in 2001, to the first census after 2026', 10.4, C['crimson'], True))
+    # the band is measured, so the sentence that names the two amendments wraps inside
+    # it instead of running past the axis and widening the canvas
+    freeze = ('the freeze: the Forty-second Amendment in 1976, and the Eighty-fourth in '
+              '2001, to the first census after 2026')
+    f_lines = K.wrap(freeze, 10.4, (right - left) - 24, True)
+    f_h = 12 + len(f_lines) * K.fs(10.4) * 1.35
+    body.append(K.rect(left, axis - 32 - f_h, right - left, f_h, TINT['crimson'], C['crimson'],
+                       4, sw=1.1))
+    p, _n = K.para(left + 12, axis - 32 - f_h + 6 + K.fs(10.4) * 0.85, freeze, 10.4,
+                   (right - left) - 24, C['crimson'], bold=True)
+    body.append(p)
     body.append(K.text(left - 24, axis + 28, 'Article 82 requires a readjustment after every census, and '
                        'Article 170 the same for the States', 10.8, INK))
     body.append(K.text(left - 24, axis + 48, 'the Delimitation Act, 2002 governs the present exercise, '
@@ -1052,8 +1073,8 @@ def ch23_nia():
                      'a clear road, and the powers of a police officer throughout India'))
     body.append(K.line(300, 238, 514, 238, C['green'], 3.0, arrow=True))
     body.append(K.notes(58, 372, ['2008 Act: the Schedule lists the offences, and the 2019 amendment added 4 sets'], 10.6, INK)[0])
-    body.append(K.text(520, 372, 'the count of States behind gate 1 is to verify, and needs its date',
-                       10.6, C['amber'], True))
+    body.append(K.notes(520, 372, ['the count of States behind gate 1 is to verify, and '
+                                   'needs its date'], 10.6, C['amber'])[0])
     h = 448
     svg = _PF(h, '\n'.join(body), 'Two gates at one border, and only one of them asks',
                   'A drawing of one State boundary with two gates on it. Gate 1 is the Central Bureau of '

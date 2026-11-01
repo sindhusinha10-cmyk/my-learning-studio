@@ -78,20 +78,23 @@ def _fork(hub, prongs, hub_w=150.0, row_h=98.0, y0=92.0):
     """
     n = len(prongs)
     route_w = 306.0
-    decide_w = W - 40 - 378 - 24
-    line = 1.35
+    # The right hand column starts at spine_x + 390, not at the page margin, so its
+    # width is what is left from there. Taking it from the margin instead wrote a
+    # hundred units past the canvas and the canvas was widened to hold the word.
+    spine_x = 132.0 + 96
+    decide_w = W - 40 - (spine_x + 390)
+    line = K.fs(10.8) * 1.35
     heights = []
     for _title, body, why, _tone in prongs:
         nb = len(K.wrap(body, 10.8, route_w))
         nw = len(K.wrap(why, 10.8, decide_w))
-        heights.append(max(row_h, 40 + (nb - 1) * 10.8 * line + 12,
-                           22 + (nw - 1) * 10.8 * line + 12))
+        heights.append(max(row_h, 40 + (nb - 1) * line + 12,
+                           22 + (nw - 1) * line + 12))
     hub_x, hub_y = 132.0, y0 + heights[0] / 2
     out = []
     out.append(K.rect(hub_x - 68, hub_y - 44, 136, 88, TINT['slate'], C['slate'], 8, sw=1.4))
     p, _ = K.para(hub_x - 58, hub_y - 20, hub, 11.4, 116, INK, bold=True)
     out.append(p)
-    spine_x = hub_x + 96
     tops, y = [], y0
     for h in heights:
         tops.append(y)
@@ -668,10 +671,12 @@ def ch11_values():
                   'census at 1971, so the ratio of an MLA vote to an MP vote stays the same '
                   'across States', 10.4, 402, INK)
     body += '\n' + p
-    body += '\n' + K.text(490, end + 24, 'the election itself: proportional representation by '
-                          'single transferable vote, secret ballot', 10.4, MUTE)
-    body += '\n' + K.text(490, end + 46, 'the 2022 election: 2,824 votes of a college value of '
-                          '10,86,431', 10.4, MUTE)
+    p, _n = K.para(490, end + 24, 'the election itself: proportional representation by single '
+                   'transferable vote, secret ballot', 10.4, K.W - 490 - 40, MUTE)
+    body += '\n' + p
+    p, _n = K.para(490, end + 24 + _n * K.fs(10.4) * 1.35 + 6, 'the 2022 election: 2,824 votes '
+                   'of a college value of 10,86,431', 10.4, K.W - 490 - 40, MUTE)
+    body += '\n' + p
     h = end + 150
     svg = _PF(h, body, 'Two values, and the census that decides both',
               'A ladder of two rungs. The lower rung is the MLA: the population of the State on '
@@ -717,8 +722,10 @@ def ch11_term():
     p3, _ = K.para(726, gy + 40, 'not a trial in a court: it is a proceeding in Parliament, and no '
                    'President has ever been impeached', 10.2, 192, INK)
     body += '\n' + p3
-    body += '\n' + K.text(96, gy + 136, 'the salary is a charge on the Consolidated Fund under Article 112(3)(a) and '
-                          'cannot be reduced during the term, Article 59(3)', 10.4, MUTE)
+    p, _n = K.para(96, gy + 136, 'the salary is a charge on the Consolidated Fund under Article '
+                   '112(3)(a) and cannot be reduced during the term, Article 59(3)',
+                   10.4, K.W - 96 - 40, MUTE)
+    body += '\n' + p
     h = gy + 212
     svg = _PF(h, body, 'Five years, three ways it can end, and one gate with two keys',
               'A ruler of the Presidential term with four marks: the ordinary five years under '
@@ -837,11 +844,15 @@ def ch11_ordinance():
         body += '\n' + p
         yy += nlines * 10.4 * 1.35 + 4
     yy += 12
-    body += '\n' + K.rect(96, yy, 788, 58, TINT['amber'], C['amber'], 7, sw=1.2)
+    # the box is measured after its sentence is wrapped, not before it is written
+    not_svg, not_n = K.para(110, yy + 42, 'it is not a permanent law and not a substitute for a '
+                            'bill: it has the force of an Act while it lives, and it dies on '
+                            'its clock', 10.6, 760, INK)
+    box_h = max(58.0, 42.0 + (not_n - 1) * K.fs(10.6) * 1.35 + 16)
+    body += '\n' + K.rect(96, yy, 788, box_h, TINT['amber'], C['amber'], 7, sw=1.2)
     body += '\n' + K.text(110, yy + 22, 'WHAT AN ORDINANCE IS NOT', 10.4, C['amber'], True)
-    body += '\n' + K.text(110, yy + 42, 'it is not a permanent law and not a substitute for a bill: it has '
-                          'the force of an Act while it lives, and it dies on its clock', 10.6, INK)
-    h = yy + 96
+    body += '\n' + not_svg
+    h = yy + box_h + 38
     svg = _PF(h, body, 'The ordinance on a clock, and the case that stopped the practice',
               'A ruler of the ordinance with four marks: promulgation under Article 123 when both '
               'Houses are not in session and immediate action is necessary, the reassembly at which '
@@ -869,13 +880,24 @@ def ch11_pardon():
     ]
     body, end = _table(40, 96, [320, 260, 268], head, rows, fs=10.6,
                        tints={2: 'crimson', 3: 'crimson'})
-    body += '\n' + K.text(40, end + 22, 'the three that Article 72 alone reaches, and that Article 161 does '
-                          'not: a death sentence, a court martial, and an offence against a Union law',
-                          10.6, C['crimson'], True)
-    body += '\n' + K.notes(40, end + 44, ['Article 72 also covers a pardon, a reprieve, a respite and a remission, and the power to suspend, remit or commute, and it is exercised on the advice of the Council'], 10.4, MUTE)[0]
-    body += '\n' + K.notes(40, end + 64, ['Kehar Singh: the President may examine the record and take a different view from the court, and the order is not a judicial order'], 10.4, MUTE)[0]
-    body += '\n' + K.notes(40, end + 84, ['Epuru Sudhakar: the order is still open to judicial review on limited grounds, and the reasons must be relevant'], 10.4, MUTE)[0]
-    h = end + 162
+    # one cursor down the column, so a line that wraps pushes the next one down
+    yy = end + 22
+    p, n = K.para(40, yy, 'the three that Article 72 alone reaches, and that Article 161 does '
+                   'not: a death sentence, a court martial, and an offence against a Union law',
+                  10.6, K.W - 80, C['crimson'], bold=True)
+    body += '\n' + p
+    yy += n * K.fs(10.6) * 1.35 + 8
+    for sentence in ('Article 72 also covers a pardon, a reprieve, a respite and a remission, '
+                     'and the power to suspend, remit or commute, and it is exercised on the '
+                     'advice of the Council',
+                     'Kehar Singh: the President may examine the record and take a different '
+                     'view from the court, and the order is not a judicial order',
+                     'Epuru Sudhakar: the order is still open to judicial review on limited '
+                     'grounds, and the reasons must be relevant'):
+        p, n = K.para(40, yy, sentence, 10.4, K.W - 80, MUTE)
+        body += '\n' + p
+        yy += n * K.fs(10.4) * 1.35 + 6
+    h = yy + 30
     svg = _PF(h, body, 'The pardon in two columns, and the three rows that differ',
               'A matrix of two columns, the President under Article 72 and the Governor under '
               'Article 161, against four rows: an ordinary offence under a State law, which both '

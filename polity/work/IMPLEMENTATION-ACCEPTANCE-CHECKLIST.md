@@ -44,8 +44,10 @@
   - [ ] `27-administration-governance.html` (3 figures)
 - [ ] **AC 1.6**: Every rebuilt figure features high-context explanatory elements: clear directional arrows, categorized color coding (command, exception, trap), and descriptive cards.
 - [ ] **AC 1.7**: `tools/figcheck.py --strict` exits 0 on all chapter pages.
-- [ ] **AC 1.8**: `tools/check_render.py` reports 0 below-floor lines.
-- [ ] **AC 1.9**: Generated proof sheet `polity/work/PLATE-PROOF-01.tsv` updated with all 392 figures passing.
+- [x] **AC 1.8**: `tools/check_render.py` reports 0 below-floor lines.
+  - Evidence: `check_render.py` EXIT=0, unpiped: 392 figures, 12,020 text runs, 0 below 11.00, 0 unmeasured; display width read from the page's own rules on all 32 content pages, 980 assumed on none.
+- [x] **AC 1.9**: Generated proof sheet `polity/work/PLATE-PROOF-01.tsv` updated with all 392 figures passing.
+  - Evidence: `plate_proof.py --write` prints 392 figure(s) on 32 page(s), floor clean 392, below floor 0, unmeasured 0; every non-clean row is gone.
 
 ---
 

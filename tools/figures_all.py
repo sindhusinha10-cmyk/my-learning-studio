@@ -566,7 +566,10 @@ def ch01_london():
         b.append(F.rect(796, y - 18, 140, 36, PAPER, R['green'], 5, sw=1))
         b.append(F.text(806, y - 2, nm, 12, INK, True))
         b.append(F.text(806, y + 12, sub, 11, MUTE))
-    b.append(F.text(798, 486, 'No Indian holds any office.', 11, MUTE))
+    # the note under the column is wrapped to the column, because printed as one
+    # line it reached past the right edge and the canvas was widened to hold it
+    pp, _n = F.para(798, 486, 'No Indian holds any office.', 11, 132, MUTE)
+    b.append(pp)
 
     # ------------------------------------------------------ the four connectors
     def drop(x, y1, y2, tone, dash=None):
@@ -1037,7 +1040,10 @@ def ch01_legisize():
             ('1919, Assembly and Council of State', 205, 108)]
     top, rw = 96, 48
     mx = 205
-    left, right = 300, F.W - 130
+    # the label column is measured from the longest label at the size it prints;
+    # a fixed 300 was fine at 11.6 units and began outside the plate at the floor
+    lab = max(F.tw(r[0], F.fs(11.6)) for r in rows)
+    left, right = max(300.0, lab + 26.0), F.W - 130
     body = [F.line(left, top - 22, left, top + rw * len(rows) + 4, F.MUTE, 1.4)]
     for i, (label, total, elected) in enumerate(rows):
         y = top + i * rw
@@ -4059,9 +4065,10 @@ def ch15_size():
         body.append(F.text(cx + 10, y + 118, name, 11.6, F.INK, True))
         body.append(F.text(cx + 10, y + 137, 'an Assembly of ' + n, 11.4, F.C['amber']))
         cx += 178
-    body.append(F.text(pad, y + 182, 'Every Assembly is directly elected. Sikkim alone fills one '
-                                     'seat indirectly, the Sangha seat, chosen by the monasteries.',
-                       11.8, F.MUTE))
+    pp, _n = F.para(pad, y + 182, 'Every Assembly is directly elected. Sikkim alone fills one '
+                    'seat indirectly, the Sangha seat, chosen by the monasteries.',
+                    11.8, F.W - 2 * pad, F.MUTE)
+    body.append(pp)
     svg = F.frame(y + 236, '\n'.join(body), 'An Assembly, from the floor to the ceiling',
                   'A ruler of Assembly size from zero to five hundred, with the floor of sixty, the '
                   'ceiling of five hundred and Madhya Pradesh at two hundred and thirty marked. '
@@ -4105,9 +4112,10 @@ def ch15_clocks():
     body.append(F.text(pad + 10, top2 + 118, 'two years', 11.4, F.C['green'], True))
     body.append(F.text(pad + 450, top2 + 118, 'two years', 11.4, F.C['green'], True, anchor='middle'))
     body.append(F.text(pad + 890, top2 + 118, 'two years', 11.4, F.C['green'], True, anchor='end'))
-    body.append(F.text(pad, top2 + 152, 'It survives the fall of a government and the dissolution of '
-                                        'the Assembly, and a retiring member may be returned any '
-                                        'number of times.', 11.8, F.MUTE))
+    pp, _n = F.para(pad, top2 + 152, 'It survives the fall of a government and the dissolution '
+                    'of the Assembly, and a retiring member may be returned any number of '
+                    'times.', 11.8, F.W - 2 * pad, F.MUTE)
+    body.append(pp)
     svg = F.frame(top2 + 216, '\n'.join(body), 'Five years against six, and what is re-elected',
                   'Two bands. The upper band is the Assembly: five years from its first meeting to '
                   'an automatic dissolution, extendable in an emergency for a year at a time. The '
@@ -5553,7 +5561,7 @@ def ch19_instruments():
             'key, the effect and the duration of each.')
 
 
-def _strike(body, x, y, old, new, size=11.4, tone='crimson'):
+def _strike(body, x, y, old, new, size=11.4, tone='crimson', stack=False):
     """The value that was printed, struck through, and the value beside it.
 
     Drawn as a rule over the text rather than as a CSS decoration, because the
@@ -5565,6 +5573,12 @@ def _strike(body, x, y, old, new, size=11.4, tone='crimson'):
     # the new value is a value and not a sentence: the clause that explains the
     # correction is set as a paragraph underneath, so the strike can never run
     # into the words that follow it
+    if stack:
+        # the correction is a sentence here, not a value: set under the strike and
+        # wrapped to the canvas, so it cannot run off the right edge
+        p, _n = F.para(x, y + F.fs(size) * 1.45, new, size, F.W - 40 - x, F.INK, bold=True)
+        body.append(p)
+        return y + F.fs(size) * 1.45 + _n * F.fs(size) * 1.35
     body.append(F.text(x + w + 14, y, new, size, F.INK, True))
     return x + w + 14 + F.tw(new, size, True)
 
@@ -5666,7 +5680,7 @@ def ch19_levers():
         nh = len(F.wrap(head, 12.2, cw - 32, True))
         nb = len(F.wrap(body_txt, 11.2, cw - 32))
         heights.append(20 + nh * 15 + 8 + nb * 14 + 14)
-    heights[0] += 22                     # the struck line under the first lever
+    heights[0] += 48                     # the struck line and its wrapped correction
     gap = 12.0
     total = sum(heights) + gap * (len(rows) - 1)
     h = top + max(total, 96) + 44
@@ -5693,7 +5707,7 @@ def ch19_levers():
         if i == 0:
             yy = y + 24 + 15 + 4 + nb * 14 + 12
             _strike(b, cx0 + 16, yy, 'the refusal is final in every case',
-                    'final when he withholds, not when he returns')
+                    'final when he withholds, not when he returns', stack=True)
         b.append(F.line(356, y + heights[i] / 2, cx0 - 8, y + heights[i] / 2, F.MUTE, 1.4,
                         arrow=True))
         y += heights[i] + gap

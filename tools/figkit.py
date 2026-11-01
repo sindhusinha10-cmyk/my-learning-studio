@@ -229,7 +229,34 @@ def note_band(y, note, w=W):
     return '\n'.join(out), band_h + 22
 
 
+def _bottom(svg):
+    """The lowest y a drawing actually reaches, in its own units.
+
+    Width is not free: a word that reaches past the right edge widens the canvas
+    and lowers every rendered pixel on it. Height is free, so a drawing whose text
+    was wrapped after its height was computed grows downward here instead of
+    printing outside the frame it was given.
+    """
+    ys = []
+    for m in re.finditer(r'<rect\b[^>]*\by="([\d.]+)"[^>]*\bheight="([\d.]+)"', svg):
+        ys.append(float(m.group(1)) + float(m.group(2)))
+    for m in re.finditer(r'<circle\b[^>]*\bcy="([\d.]+)"[^>]*\br="([\d.]+)"', svg):
+        ys.append(float(m.group(1)) + float(m.group(2)))
+    for m in re.finditer(r'<line\b[^>]*\by1="([\d.]+)"[^>]*\by2="([\d.]+)"', svg):
+        ys.append(max(float(m.group(1)), float(m.group(2))))
+    for m in re.finditer(r'<text\b([^>]*)>([^<]*)</text>', svg):
+        attrs, text_body = m.group(1), m.group(2)
+        y = re.search(r'\by="([\d.]+)"', attrs)
+        size = re.search(r'font-size="([\d.]+)"', attrs)
+        if y:
+            ys.append(float(y.group(1)) + (0.32 * float(size.group(1)) if size else 4.0))
+    return max(ys) if ys else 0.0
+
+
 def frame(h, body, title, aria, w=W, note='', plate=False, attrs='', layout=None):
+    # 14 units of clearance under the lowest ink, which is the bottom padding the
+    # render gate asks for. A drawing is allowed to be taller than it was drawn.
+    h = max(h, _bottom(body) + 14.0)
     band, extra = note_band(h - 26 if note else 0, note, w)
     if extra:
         # the band sits below the drawing; the canvas grows to hold it
@@ -351,9 +378,18 @@ def timeline(steps, title='', aria='', note=''):
     n = len(steps)
     body = []
     if n <= 3:
-        h = 226
-        left, right, axis = 66, W - 66, 128
+        left, right = 66, W - 66
         step = (right - left) / max(n - 1, 1)
+        lw = min(236.0, step + 40.0)
+        lh = fs(11.6) * 1.35
+        lines = [wrap(label, 11.6, lw) for _y, label, _t in steps]
+        above = max([len(ls) for i, ls in enumerate(lines) if i % 2 == 0] or [0])
+        below = max([len(ls) for i, ls in enumerate(lines) if i % 2 == 1] or [0])
+        # the axis moves down far enough for the tallest block above it, and the
+        # canvas grows for the tallest block below it, so an edge beat can wrap
+        # instead of printing half its label outside the frame
+        axis = max(128.0, 62.0 + fs(12.5) + above * lh + 30.0)
+        h = axis + 42.0 + below * lh + 26.0
         body.append(line(left, axis, right + 6, axis, MUTE, 1.6, arrow=True))
         for i, (year, label, tone) in enumerate(steps):
             x = left + i * step
@@ -361,12 +397,21 @@ def timeline(steps, title='', aria='', note=''):
             up = i % 2 == 0
             body.append(f'<circle cx="{x:.1f}" cy="{axis}" r="7" fill="{C[tone]}" '
                         f'stroke="{PAPER}" stroke-width="2"/>')
+            # the label is centred on a box that is kept inside the canvas, and
+            # the pointer jogs to it: at the last beat the beat itself sits 26
+            # units from the edge, which no centred sentence of any length fits in
+            cx = min(max(x, 40 + lw / 2), W - 40 - lw / 2)
             yy = axis - 24 if up else axis + 24
             body.append(line(x, axis, x, yy, C[tone], 1.2))
-            body.append(text(x, yy - 8 if up else yy + 18, str(year), 12.5, C[tone],
+            if abs(cx - x) > 0.5:
+                body.append(line(x, yy, cx, yy, C[tone], 1.2))
+            body.append(text(cx, yy - 8 if up else yy + 18, str(year), 12.5, C[tone],
                              True, 'middle'))
-            pp, _ = para(x, yy - 28 if up else yy + 38, label, 11.6, 236,
-                         INK, anchor='middle')
+            if up:
+                y0 = yy - 28 - (len(lines[i]) - 1) * lh
+            else:
+                y0 = yy + 38
+            pp, _ = para(cx, y0, label, 11.6, lw, INK, anchor='middle')
             body.append(pp)
         return frame(h, '\n'.join(body), title, aria, note=note), h
 
@@ -430,31 +475,49 @@ def flow(boxes, title='', aria='', decision_at=None, note=''):
 
 # ---------------------------------------------------------------- a tree
 def tree(root, branches, title='', aria='', note=''):
-    """root = (label, tone); branches = [(label, [leaves], tone)]."""
-    h = 90 + sum(46 + 26 * max(1, len(l)) for _b, l, _t in branches) + 10
-    body = []
+    """root = (label, tone); branches = [(label, [leaves], tone)].
+
+    A leaf is wrapped to the room that is left on the canvas and the branch grows
+    to hold the lines it takes. A leaf printed as one line ran past the right edge
+    as soon as the floor raised its type, and the canvas was then widened to hold
+    it, which pushed every rendered pixel down again.
+    """
     rx, ry, rw = 44, 82, 206
-    body.append(rect(rx, ry, rw, 62, TINT['indigo'], C['indigo'], 8, sw=1.4))
-    p, _ = para(rx + 14, ry + 25, root[0], 12.6, rw - 30, INK, bold=True)
-    body.append(p)
     spine = rx + rw + 34
+    leaf_x = spine + 364
+    leaf_w = max(120.0, W - 26.0 - leaf_x)
+    body = []
+    body.append(rect(rx, ry, rw, 62, TINT['indigo'], C['indigo'], 8, sw=1.4))
+    p, _n = para(rx + 14, ry + 25, root[0], 12.6, rw - 30, INK, bold=True)
+    body.append(p)
     body.append(line(rx + rw, ry + 27, spine, ry + 27, C['indigo'], 1.5))
-    body.append(line(spine, ry + 27, spine, h - 60, C['indigo'], 1.5))
     y = ry + 6
     for label, leaves, tone in branches:
         tone = tone or 'green'
+        wrapped = [wrap(leaf, 11.5, leaf_w) or [''] for leaf in leaves]
+        head_lines = wrap(label, 12.2, 258, True) or ['']
+        row_h = max(50.0, 24.0 + len(head_lines) * 15.5 + 6.0,
+                    18.0 + sum(len(ls) for ls in wrapped) * 26.0 + 8.0)
         body.append(line(spine, y + 22, spine + 26, y + 22, C[tone], 1.4, arrow=True))
-        body.append(rect(spine + 26, y, 288, 50, TINT[tone], C[tone], 7, sw=1.1))
-        p, _ = para(spine + 40, y + 24, label, 12.2, 258, INK, bold=True)
+        body.append(rect(spine + 26, y, 288, row_h, TINT[tone], C[tone], 7, sw=1.1))
+        p, _n = para(spine + 40, y + 24, label, 12.2, 258, INK, bold=True)
         body.append(p)
         ly = y + 18
-        for leaf in leaves:
-            ly += 26
-            body.append(line(spine + 316, y + 24, spine + 348, ly, RULE, 1.1, arrow=True))
-            body.append(f'<circle cx="{spine + 352}" cy="{ly}" r="3" fill="{C[tone]}"/>')
-            body.append(text(spine + 364, ly + 4, leaf, 11.5, MUTE))
-        y += 46 + 26 * len(leaves)
-    return frame(max(h, y + 40), '\n'.join(body), title, aria, note=note), h
+        for lines in wrapped:
+            first = True
+            for line_text in lines:
+                ly += 26
+                if first:
+                    body.append(line(spine + 316, y + 24, spine + 348, ly, RULE, 1.1,
+                                     arrow=True))
+                    body.append(f'<circle cx="{spine + 352}" cy="{ly}" r="3" '
+                                f'fill="{C[tone]}"/>')
+                    first = False
+                body.append(text(leaf_x, ly + 4, line_text, 11.5, MUTE))
+        y += row_h + 8.0
+    h = max(y + 24, ry + 62 + 24)
+    body.append(line(spine, ry + 27, spine, y - 6, C['indigo'], 1.5))
+    return frame(h, '\n'.join(body), title, aria, note=note), h
 
 
 # ---------------------------------------------------------------- a matrix
@@ -524,7 +587,11 @@ def bars(title, unit, series, caption='', aria='', note=''):
     top, row = 92, 46
     h = top + row * len(series) + 92
     mx = max(v for _s in series for v in [_s[1]]) or 1
-    left, right = 320, W - 120
+    # The label column is measured from the longest label at the size it prints,
+    # not fixed at 320: at the floor a label of forty characters is 346 units and
+    # an end-anchored one at a fixed 320 began outside the left edge of the plate.
+    lab = max(tw(item[0], fs(12)) for item in series)
+    left, right = max(320.0, min(lab + 40.0, W * 0.52)), W - 120
     axis = top + row * len(series) + 6
     body = [line(left, top - 18, left, axis, MUTE, 1.4),
             line(left, axis, right + 26, axis, MUTE, 1.4, arrow=True)]
@@ -547,7 +614,11 @@ def bars(title, unit, series, caption='', aria='', note=''):
             body.append(text(ox + ow + 10, y + 21, f'{val:,}', 12.4, C[tone], True))
     body.append(text(right + 26, axis + 22, unit, 11, MUTE, False, 'end'))
     if caption:
-        body.append(text(44, axis + 22, caption, 11.0, MUTE))
+        # the caption is a sentence, so it is wrapped to the canvas and the canvas
+        # grows downward for the lines it takes; printed as one line it reached
+        # past the right edge and the whole plate was widened to hold it
+        for i, ln in enumerate(wrap(caption, 11.0, W - 88)):
+            body.append(text(44, axis + 40 + i * fs(11.0) * 1.35, ln, 11.0, MUTE))
     return frame(h, '\n'.join(body), title, aria, note=note), h
 
 
@@ -972,36 +1043,49 @@ def bench(bench_line, question, parties, holding, dissent='', title='', aria='',
     bx = (W - bw) / 2
     q_w = 520.0
     qx = (W - q_w) / 2
-    y_q = top + 96
+    lead = 1.35
+    # Every band is measured at the size it prints, which is the floor. The bench
+    # caption and each party's name used to be drawn as one line on a pitch of 17
+    # units that the floor outgrew, so a name of forty characters printed past the
+    # right edge of the plate and the canvas was widened to keep it.
+    bench_lines = wrap(bench_line, 12.2, bw - 36)
+    bench_h = 42 + (len(bench_lines) - 1) * fs(12.2) * lead + 16
+    y_q = top + bench_h + 44
     q_lines = wrap(question, 11.6, q_w - 44)
-    q_h = 26 + len(q_lines) * 16
+    q_h = 28 + len(q_lines) * fs(11.6) * lead + 6
     p_w = 410.0
+    who_lines = [wrap(who, 12, p_w - 32, True) for who, _w, _t in parties[:2]]
     p_lines = [wrap(what, 11.4, p_w - 32) for _w, what, _t in parties[:2]]
-    p_h = 40 + 17 * max(len(l) for l in p_lines) if p_lines else 60.0
+    p_h = (40 + max(len(a) * fs(12) * 1.3 + 8 + len(b) * fs(11.4) * lead
+                    for a, b in zip(who_lines, p_lines))) if p_lines else 60.0
     y_p = y_q + q_h + 46
     y_h = y_p + p_h + 40
     hold_lines = wrap(holding, 11.4, W - 150)
-    h_h = 30 + len(hold_lines) * 18.5
+    h_h = 30 + len(hold_lines) * fs(11.4) * lead
     y_d = y_h + h_h + 16
     dis_lines = wrap(dissent, 11.4, W - 150) if dissent else []
-    d_h = 34 + len(dis_lines) * 17 if dissent else 0
+    d_h = 34 + len(dis_lines) * fs(11.4) * lead if dissent else 0
     h = y_d + d_h + (28 if dissent else 22)
 
-    body = [rect(bx, top, bw, 52, TINT['indigo'], C['indigo'], 8, sw=1.3),
-            text(bx + 18, top + 22, 'THE BENCH', 11, C['indigo'], True),
-            text(bx + 18, top + 40, bench_line, 12.2, INK)]
+    body = [rect(bx, top, bw, bench_h, TINT['indigo'], C['indigo'], 8, sw=1.3),
+            text(bx + 18, top + 22, 'THE BENCH', 11, C['indigo'], True)]
+    for i, ln in enumerate(bench_lines):
+        body.append(text(bx + 18, top + 42 + i * fs(12.2) * lead, ln, 12.2, INK))
     # the case rises: question to bench, arguments to question
-    body.append(line(W / 2, y_q - 10, W / 2, top + 56, MUTE, 1.5, arrow=True))
+    body.append(line(W / 2, y_q - 10, W / 2, top + bench_h + 4, MUTE, 1.5, arrow=True))
     body.append(rect(qx, y_q, q_w, q_h, TINT['gold'], C['gold'], 7, sw=1.2))
     body.append(text(qx + 16, y_q + 18, 'THE QUESTION AT THE BAR', 11, C['gold'], True))
     for i, ln in enumerate(q_lines):
-        body.append(text(qx + 16, y_q + 36 + i * 16, ln, 11.6, INK))
+        body.append(text(qx + 16, y_q + 38 + i * fs(11.6) * lead, ln, 11.6, INK))
     for i, (who, what, tone) in enumerate(parties[:2]):
         tone = tone or party_tone[i]
         x = 46 if i == 0 else W - 46 - p_w
         body.append(rect(x, y_p, p_w, p_h, TINT[tone], C[tone], 8, sw=1.2))
-        body.append(text(x + 16, y_p + 22, who, 12, C[tone], True))
-        body.append(para(x + 16, y_p + 44, what, 11.4, p_w - 32, INK)[0])
+        yy = y_p + 22
+        for ln in who_lines[i]:
+            body.append(text(x + 16, yy, ln, 12, C[tone], True))
+            yy += fs(12) * 1.3
+        body.append(para(x + 16, yy + 6, what, 11.4, p_w - 32, INK)[0])
         sx = x + p_w / 2
         ex = qx + 70 if i == 0 else qx + q_w - 70
         body.append(path(f'M {sx} {y_p - 4} C {sx} {y_p - 26}, {ex} {y_q + q_h + 26}, {ex} '
@@ -1009,12 +1093,12 @@ def bench(bench_line, question, parties, holding, dissent='', title='', aria='',
     body.append(rect(46, y_h, W - 92, h_h, TINT['green'], C['green'], 8, sw=1.3))
     body.append(text(62, y_h + 20, 'WHAT THE COURT HELD', 11, C['green'], True))
     for i, ln in enumerate(hold_lines):
-        body.append(text(62, y_h + 40 + i * 17, ln, 11.4, INK))
+        body.append(text(62, y_h + 40 + i * fs(11.4) * lead, ln, 11.4, INK))
     if dissent:
         body.append(rect(46, y_d, W - 92, d_h, TINT['crimson'], C['crimson'], 8, sw=1.1))
         body.append(text(62, y_d + 20, 'THE DISSENT', 11, C['crimson'], True))
         for i, ln in enumerate(dis_lines):
-            body.append(text(62, y_d + 40 + i * 17, ln, 11.4, INK))
+            body.append(text(62, y_d + 40 + i * fs(11.4) * lead, ln, 11.4, INK))
     # the dissent band runs into the note band without this padding
     return frame(h + 22, '\n'.join(body), title, aria, note=note), h + 22
 

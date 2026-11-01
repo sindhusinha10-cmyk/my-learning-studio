@@ -600,23 +600,24 @@ def ch07b_dissent():
         body.append(K.text(x + 8, 170, note, 8.4, MUTE))
     body.append(K.notes(40, 206, ['4 of the 8 are drawn in outline, because the Court overruled itself or the reading has been questioned, and the first was the law for 28 years: 1950 to 1978'], 9.8, MUTE)[0])
 
-    body.append(K.rect(40, 232, 430, 96, TINT['crimson'], C['crimson'], 7, sw=1.2))
-    body.append(K.text(52, 254, 'WHAT GOPALAN HELD, AND FOR HOW LONG', 10.2, C['crimson'], True))
-    body.append(K.text(52, 274, 'procedure established by law meant a procedure laid down by a valid',
-                       9.8, INK))
-    body.append(K.text(52, 292, 'law, and the Court would not test its fairness: 28 years, and the',
-                       9.8, INK))
-    body.append(K.text(52, 310, 'emergency of 1975 was decided on that reading', 9.8, INK))
-    body.append(K.rect(490, 232, 450, 96, TINT['green'], C['green'], 7, sw=1.2))
-    body.append(K.text(502, 254, 'WHAT MANEKA GANDHI REPLACED IT WITH', 10.2, C['green'], True))
-    body.append(K.text(502, 274, 'the procedure must be right, just and fair and not arbitrary,',
-                       9.8, INK))
-    body.append(K.text(502, 292, 'fanciful or oppressive, and Articles 14, 19 and 21 are not',
-                       9.8, INK))
-    body.append(K.text(502, 310, 'watertight compartments: every later expansion follows from this',
-                       9.8, INK))
-    body.append(K.notes(40, 356, ['a candidate who writes that the Court has always read Article 21 widely is wrong by 28 years'], 9.8, C['crimson'])[0])
-    h = 400
+    # Two measured panels. Each was drawn as three pre-split lines on a pitch of 18
+    # units, and at the floor those lines are wider than the panel, so the canvas
+    # was widened to keep the last words. A card measures its own text and the
+    # panel grows downward instead.
+    left_svg, lh = K.card(40, 232, 430, 'WHAT GOPALAN HELD, AND FOR HOW LONG',
+                          ['procedure established by law meant a procedure laid down by a '
+                           'valid law, and the Court would not test its fairness: 28 years, '
+                           'and the emergency of 1975 was decided on that reading'],
+                          'crimson', head_size=10.2, body_size=9.8)
+    right_svg, rh = K.card(490, 232, 450, 'WHAT MANEKA GANDHI REPLACED IT WITH',
+                           ['the procedure must be right, just and fair and not arbitrary, '
+                            'fanciful or oppressive, and Articles 14, 19 and 21 are not '
+                            'watertight compartments: every later expansion follows from '
+                            'this'], 'green', head_size=10.2, body_size=9.8)
+    body += [left_svg, right_svg]
+    tail = 232 + max(lh, rh) + 22
+    body.append(K.notes(40, tail, ['a candidate who writes that the Court has always read Article 21 widely is wrong by 28 years'], 9.8, C['crimson'])[0])
+    h = tail + 44
     svg = _PF(h, body, 'The ladder again, with the dissents marked',
               'The eight rungs of Article 21 drawn as a strip, with four of them in outline because '
               'the Court was divided or because the reading has been questioned: Gopalan, which was '
@@ -770,14 +771,13 @@ def ch07c_gate():
     body.append(K.text(52, 348, 'religious institution of a public character to all classes and', 9.6,
                        INK))
     body.append(K.text(52, 366, 'sections: the clause that carried temple entry', 9.6, INK))
-    body.append(K.rect(480, 288, 440, 96, 'white', RULE, 7, sw=1.1))
-    body.append(K.text(492, 310, 'THE TWO EXPLANATIONS', 10.2, MUTE, True))
-    body.append(K.text(492, 330, 'the wearing and carrying of kirpans is part of the profession of the',
-                       9.6, INK))
-    body.append(K.text(492, 348, 'Sikh religion, and a reference to Hindus includes the Sikh, Jaina',
-                       9.6, INK))
-    body.append(K.text(492, 366, 'and Buddhist religion', 9.6, INK))
-    h = 434
+    expl_svg, eh = K.card(480, 288, 440, 'THE TWO EXPLANATIONS',
+                          ['the wearing and carrying of kirpans is part of the profession of '
+                           'the Sikh religion, and a reference to Hindus includes the Sikh, '
+                           'Jaina and Buddhist religion'], 'slate',
+                          head_size=10.2, body_size=9.6, min_h=96.0)
+    body.append(expl_svg)
+    h = max(434, 288 + eh + 24)
     svg = _PF(h, body, 'Four openings, three locks, and a side door',
               'Article 25(1) drawn as a gate with four openings, conscience, profess, practise and '
               'propagate, and three locks outside them, public order, morality and health, with a '
@@ -856,25 +856,25 @@ def ch07c_triangle():
         body.append(K.text(x + 12, 132, head, 11.4, C[tone], True))
         p, _ = K.para(x + 12, 152, tail, 9.6, 244, INK)
         body.append(p)
-    body.append(K.rect(40, 256, 900, 54, TINT['slate'], C['slate'], 7, sw=1.2))
-    body.append(K.text(54, 278, 'THE BASE: minority status is decided STATE WISE, D.A.V. College '
-                       '1971, and Article 15(5) does not reach a minority institution, P.A. '
-                       'Inamdar 2005', 9.8, INK, True))
-    body.append(K.text(54, 298, 'a minority may administer, but not maladminister: T.M.A. Pai, '
-                       'eleven judges, 2002', 9.6, MUTE))
-    body.append(K.rect(40, 326, 440, 84, 'white', C['crimson'], 7, sw=1.2, dash='5 4'))
-    body.append(K.text(52, 348, 'WHAT ARTICLE 29 IS NOT', 10.2, C['crimson'], True))
-    body.append(K.text(52, 368, 'clause (1) protects ANY section of citizens, which need not be a',
-                       9.6, INK))
-    body.append(K.text(52, 384, 'minority, and clause (2) protects ANY citizen on 5 grounds', 9.6,
-                       INK))
-    body.append(K.rect(500, 326, 440, 84, TINT['green'], C['green'], 7, sw=1.2))
-    body.append(K.text(512, 348, 'WHAT ARTICLE 30 DOES THAT 29 DOES NOT', 10.2, C['green'], True))
-    body.append(K.text(512, 368, 'it names minorities, and it protects the institution itself, its',
-                       9.6, INK))
-    body.append(K.text(512, 384, 'establishment and its administration, against a reservation policy',
-                       9.6, INK))
-    h = 452
+    base_svg, bh = K.card(40, 256, 900,
+                          'THE BASE: minority status is decided STATE WISE, D.A.V. College '
+                          '1971, and Article 15(5) does not reach a minority institution, '
+                          'P.A. Inamdar 2005',
+                          ['a minority may administer, but not maladminister: T.M.A. Pai, '
+                           'eleven judges, 2002'], 'slate',
+                          head_size=9.8, body_size=9.6, head_lc=True, min_h=54.0)
+    body.append(base_svg)
+    y_lo = 256 + bh + 18
+    not_svg, nh = K.card(40, y_lo, 440, 'WHAT ARTICLE 29 IS NOT',
+                         ['clause (1) protects ANY section of citizens, which need not be a '
+                          'minority, and clause (2) protects ANY citizen on 5 grounds'],
+                         'crimson', head_size=10.2, body_size=9.6, min_h=84.0)
+    does_svg, dh = K.card(500, y_lo, 440, 'WHAT ARTICLE 30 DOES THAT 29 DOES NOT',
+                          ['it names minorities, and it protects the institution itself, its '
+                           'establishment and its administration, against a reservation '
+                           'policy'], 'green', head_size=10.2, body_size=9.6, min_h=84.0)
+    body += [not_svg, does_svg]
+    h = y_lo + max(nh, dh) + 24
     svg = _PF(h, body, 'Three corners, and the base that carries them',
               'A board of three corners. Article 29(1) protects a culture and is available to any '
               'section of citizens. Article 30(1) protects the establishment and administration of '
