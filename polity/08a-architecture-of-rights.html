@@ -6,6 +6,31 @@
 <title>Rights I · The Architecture | Polity Notes</title>
 <meta name="description" content="Articles 12, 13 and 32: who can be sued, what counts as a law, which court enforces it, and how a right may lawfully be cut.">
 <link rel="stylesheet" href="assets/notes.css">
+<style>
+/* The handwriting face, per polity/research/FONT-DECISION-01.md section 5.1, pasted
+   and not rewritten except for one thing: the URL prefix is the token {{A}}, because
+   this file is read by two builds that stand in different directories. build_book.py
+   substitutes ../assets/ for the pages in polity/book/; build_polity.py substitutes
+   assets/ for the site pages beside assets/. tools/check_fonts.py resolves every
+   substituted URL against the page that carries it and fails the build on a miss.
+
+   Why this is a separate file and not a block of notes.css: the site build LINKS
+   notes.css rather than inlining it, and a url() inside a linked sheet resolves
+   against the sheet's own directory, so a token written there could not be
+   substituted by any build. A file that is only ever inlined has no such problem. */
+@font-face{
+  font-family:"Kalam";font-style:normal;font-weight:400;font-display:swap;
+  src:url(assets/fonts/kalam-latin-400-normal.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,
+    U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face{
+  font-family:"Kalam";font-style:normal;font-weight:400;font-display:swap;
+  src:url(assets/fonts/kalam-devanagari-400-normal.woff2) format("woff2");
+  unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,
+    U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;
+}
+</style>
 </head>
 <body>
 <div class="readbar"></div>
@@ -24,31 +49,31 @@
   <aside class="sidebar">
     <h4>On this page</h4>
     <div class="navgroup">Part 1 · The machine</div>
-    <a href="#s7a-0" data-spy="1">The four moving parts</a>
+    <a href="#s7a-0" data-spy="1"><span>7.0</span>The four moving parts</a>
     <div class="navgroup">Part 1 · The machine</div>
-    <a href="#s7a-1" data-spy="1">Article 12</a>
+    <a href="#s7a-1" data-spy="1"><span>7.1</span>Article 12</a>
     <div class="navgroup">Part 1 · The machine</div>
-    <a href="#s7a-2" data-spy="1">Article 13</a>
+    <a href="#s7a-2" data-spy="1"><span>7.2</span>Article 13</a>
     <div class="navgroup">Part 2 · The amendment question</div>
-    <a href="#s7a-3" data-spy="1">Article 13 against Article 368</a>
+    <a href="#s7a-3" data-spy="1"><span>7.3</span>Article 13 against Article 368</a>
     <div class="navgroup">Part 3 · The remedy</div>
-    <a href="#s7a-4" data-spy="1">Article 32</a>
+    <a href="#s7a-4" data-spy="1"><span>7.4</span>Article 32</a>
     <div class="navgroup">Part 3 · The remedy</div>
-    <a href="#s7a-5" data-spy="1">Article 226</a>
+    <a href="#s7a-5" data-spy="1"><span>7.5</span>Article 226</a>
     <div class="navgroup">Part 3 · The remedy</div>
-    <a href="#s7a-6" data-spy="1">Articles 33, 34, 35</a>
+    <a href="#s7a-6" data-spy="1"><span>7.6</span>Articles 33, 34, 35</a>
     <div class="navgroup">Part 4 · The examination</div>
-    <a href="#s7a-7" data-spy="1">The exam lens</a>
+    <a href="#s7a-7" data-spy="1"><span>7.7</span>Five questions</a>
     <div class="navgroup">Part 5 · Madhya Pradesh and the present</div>
-    <a href="#s7a-8" data-spy="1">Madhya Pradesh</a>
+    <a href="#s7a-8" data-spy="1"><span>7.8</span>Madhya Pradesh</a>
     <div class="navgroup">Part 5 · Madhya Pradesh and the present</div>
-    <a href="#s7a-9" data-spy="1">Current affairs</a>
+    <a href="#s7a-9" data-spy="1"><span>7.9</span>Current affairs</a>
     <div class="navgroup">Part 5 · Madhya Pradesh and the present</div>
-    <a href="#s7a-10" data-spy="1">The card</a>
+    <a href="#s7a-10" data-spy="1"><span>7.10</span>The card</a>
     <div class="navgroup">Part 4 · The examination</div>
-    <a href="#s7a-12" data-spy="1">32 against 226</a>
+    <a href="#s7a-12" data-spy="1"><span>7.11</span>32 against 226</a>
     <div class="navgroup">Part 5 · Madhya Pradesh and the present</div>
-    <a href="#s7a-13" data-spy="1">Six rights, one removed</a>
+    <a href="#s7a-13" data-spy="1"><span>7.12</span>Six rights, one removed</a>
     <details class="navbox"><summary>Figures and plates · 5</summary>
     <a class="figlink" href="#architecture-of-rights-fig-1" title="Four moving parts, and one empty place . Part III as a room: the door that names the defen"><span>1</span> Four moving parts, and one empty p…</a>
     <a class="figlink" href="#architecture-of-rights-fig-2" title="Four limbs, and the one that litigates . The definition of the State in four limbs, with t"><span>2</span> Four limbs, and the one that litig…</a>
@@ -102,16 +127,15 @@
     <a href="25-regulatory-quasi-judicial.html" class="chap"><span>25</span> Regulatory &amp; Quasi-Judicial Bodies</a>
     <a href="26-elections-rpa.html" class="chap"><span>26</span> Elections &amp; Electoral Reforms</a>
     <a href="27-administration-governance.html" class="chap"><span>27</span> Administration &amp; Governance</a>
-    <a href="28-elite-document.html" class="chap"><span>28</span> “An Elite Document”?</a>
-    <a href="29-mains-answer.html" class="chap"><span>29</span> Mains Answer Lab</a>
+    <a href="28-mains-answer.html" class="chap"><span>28</span> Mains Answer Lab</a>
     </div>
     </details>
     </aside>
 
   <main class="main">
     <div class="wrap">
-<div class="chapopen" data-chapter="8" data-chapter="7A">
-<span class="chapno">Chapter 8 · Part A</span>
+<div class="chapopen" data-chapter="7" data-chapter="7A">
+<span class="chapno">Chapter 7 · Part A</span>
 <h1>The Architecture<br>of Rights</h1>
 <p class="dek">Part III is not a list of rights. It is a machine with four moving parts: a definition of
 who can be sued, a rule about what happens to a law that conflicts with a right, a remedy, and three
@@ -122,11 +146,11 @@ three cases that turned its fourth limb into a test; what counts as law under Ar
 doctrine of eclipse that lets a shadowed law come back; the conflict between Article 13 and Article
 368 that produced the basic structure; the five writs, and the five questions on which Article 32 and
 Article 226 give different answers; the three closing articles on the armed forces, martial law and
-Parliament's exclusive power; and the arithmetic of the Part: twenty four articles, seven rights in
+Parliament's exclusive power; and the count of the Part: twenty four articles, seven rights in
 1950 and six families now.</div>
 </div>
 
-<h2 id="s7a-0" data-station="s7a-0" data-num="8.0" data-nav="The four moving parts" data-group="Part 1 · The machine"><span class="n">7A.0</span>Why the chapter begins with a definition</h2>
+<h2 id="s7a-0" data-station="s7a-0" data-num="7.0" data-nav="The four moving parts" data-group="Part 1 · The machine"><span class="n">7.0</span>Why the chapter begins with a definition</h2>
 
 <p><b>The answer in twenty seconds.</b> Part III runs from <b>Article 12</b> to <b>Article 35</b>, which
 is <b>24 articles</b>, and the last four of them, Articles 32, 33, 34 and 35, are about the remedy and
@@ -141,52 +165,54 @@ articles are not rights at all but the machinery: Article 32 gives the remedy, A
 Parliament cut the rights of the armed forces and indemnify an act done in martial law, and Article 35
 tells Parliament what only it may legislate on.</p></div>
 
-<figure id="architecture-of-rights-fig-1" class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 566" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="room" role="img" aria-label="Part III drawn as a room. Article 12 is the door, because a right is a claim against the State and the claim needs a defendant. Article 13 is the desk on the left, because a bad law is void to the extent of its inconsistency. Six files on the shelf carry the six families of rights, Articles 14 to 18 for equality, 19 for the six freedoms, 20 to 22 for life and liberty, 23 and 24 for exploitation, 25 to 28 for religion and 29 and 30 for minorities, and the seventh place is drawn empty and labelled property, removed in 1979. Article 32 is the key cabinet at the back, with the five writs. Articles 33, 34 and 35 sit at the sill."><defs><marker id="ar-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="566" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17" fill="#23211e" font-weight="600">The four moving parts, and the place that is empty</text><desc>blocks F-013</desc>
+<figure id="architecture-of-rights-fig-1" class="fig" data-slug="ch07-room"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 566" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="room" role="img" aria-label="Part III drawn as a room. Article 12 is the door, because a right is a claim against the State and the claim needs a defendant. Article 13 is the desk on the left, because a bad law is void to the extent of its inconsistency. Six files on the shelf carry the six families of rights, Articles 14 to 18 for equality, 19 for the six freedoms, 20 to 22 for life and liberty, 23 and 24 for exploitation, 25 to 28 for religion and 29 and 30 for minorities, and the seventh place is drawn empty and labelled property, removed in 1979. Article 32 is the key cabinet at the back, with the five writs. Articles 33, 34 and 35 sit at the sill."><defs><marker id="ar-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="566" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">The four moving parts, and the place that is empty</text><desc>blocks F-013</desc>
 <rect x="40.0" y="86.0" width="892.0" height="330.0" rx="8" fill="#fbfaf6" stroke="#ddd5c6" stroke-width="1.1"/>
 <line x1="52.0" y1="382.0" x2="920.0" y2="382.0" stroke="#ddd5c6" stroke-width="1.6"/>
-<text x="60.0" y="112.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#6f675c" font-weight="600">PART III, DRAWN AS A ROOM: WHO IS SUED, WHAT A BAD LAW MEETS, WHAT IS PROTECTED, WHO OPENS THE DOOR</text>
+<text x="60.0" y="112.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#6f675c" font-weight="600">PART III, DRAWN AS A ROOM: WHO IS SUED, WHAT A BAD LAW MEETS, WHAT IS PROTECTED, WHO OPENS THE DOOR</text>
 <rect x="60.0" y="128.0" width="150.0" height="74.0" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.4"/>
 <text x="72.0" y="150.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#33475b" font-weight="600">ARTICLE 12</text>
 <text x="72.0" y="168.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211e" font-weight="600">the door</text>
-<text x="72.0" y="186.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="9.8" fill="#23211e">who can be sued: 4</text>
-<text x="72.0" y="199.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="9.8" fill="#23211e">limbs</text>
+<text x="72.0" y="186.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">who can be sued: 4</text>
+<text x="72.0" y="200.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">limbs</text>
 <line x1="60.0" y1="232.0" x2="214.0" y2="232.0" stroke="#96603f" stroke-width="2.4"/>
 <rect x="60.0" y="236.0" width="154.0" height="92.0" rx="8" fill="#f3e9e1" stroke="#96603f" stroke-width="1.4"/>
 <text x="72.0" y="258.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#96603f" font-weight="600">ARTICLE 13</text>
-<text x="72.0" y="276.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.6" fill="#23211e" font-weight="600">the desk on the left</text>
-<text x="72.0" y="294.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="9.8" fill="#23211e">what a bad law meets:</text>
-<text x="72.0" y="307.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="9.8" fill="#23211e">void to the extent of</text>
-<text x="72.0" y="320.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="9.8" fill="#23211e">the inconsistency</text>
-<text x="252.0" y="150.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#3e5a4c" font-weight="600">ARTICLES 14 TO 30: 6 FAMILIES ON THE SHELF</text>
+<text x="72.0" y="276.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e" font-weight="600">the desk on the left</text>
+<text x="72.0" y="294.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">what a bad law</text>
+<text x="72.0" y="308.9" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">meets: void to the</text>
+<text x="72.0" y="323.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">extent of the</text>
+<text x="72.0" y="338.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">inconsistency</text>
+<text x="252.0" y="150.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#3e5a4c" font-weight="600">ARTICLES 14 TO 30: 6 FAMILIES ON THE SHELF</text>
 <rect x="252.0" y="162.0" width="142.0" height="74.0" rx="6" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.2"/>
-<text x="261.0" y="182.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.6" fill="#3e5a4c" font-weight="600">14 to 18</text>
-<text x="261.0" y="199.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.0" fill="#23211e">equality</text>
+<text x="261.0" y="182.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#3e5a4c" font-weight="600">14 to 18</text>
+<text x="261.0" y="199.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">equality</text>
 <rect x="404.0" y="162.0" width="142.0" height="74.0" rx="6" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.2"/>
-<text x="413.0" y="182.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.6" fill="#3e5a4c" font-weight="600">19</text>
-<text x="413.0" y="199.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.0" fill="#23211e">the six freedoms</text>
+<text x="413.0" y="182.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#3e5a4c" font-weight="600">19</text>
+<text x="413.0" y="199.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">the six freedoms</text>
 <rect x="556.0" y="162.0" width="142.0" height="74.0" rx="6" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.2"/>
-<text x="565.0" y="182.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.6" fill="#3e5a4c" font-weight="600">20 to 22</text>
-<text x="565.0" y="199.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.0" fill="#23211e">life, liberty, arrest</text>
+<text x="565.0" y="182.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#3e5a4c" font-weight="600">20 to 22</text>
+<text x="565.0" y="199.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">life, liberty,</text>
+<text x="565.0" y="213.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">arrest</text>
 <rect x="252.0" y="248.0" width="142.0" height="74.0" rx="6" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.2"/>
-<text x="261.0" y="268.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.6" fill="#3e5a4c" font-weight="600">23 and 24</text>
-<text x="261.0" y="285.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.0" fill="#23211e">exploitation</text>
+<text x="261.0" y="268.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#3e5a4c" font-weight="600">23 and 24</text>
+<text x="261.0" y="285.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">exploitation</text>
 <rect x="404.0" y="248.0" width="142.0" height="74.0" rx="6" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.2"/>
-<text x="413.0" y="268.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.6" fill="#3e5a4c" font-weight="600">25 to 28</text>
-<text x="413.0" y="285.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.0" fill="#23211e">religion</text>
+<text x="413.0" y="268.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#3e5a4c" font-weight="600">25 to 28</text>
+<text x="413.0" y="285.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">religion</text>
 <rect x="556.0" y="248.0" width="142.0" height="74.0" rx="6" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.2"/>
-<text x="565.0" y="268.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.6" fill="#3e5a4c" font-weight="600">29 and 30</text>
-<text x="565.0" y="285.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.0" fill="#23211e">minorities</text>
+<text x="565.0" y="268.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#3e5a4c" font-weight="600">29 and 30</text>
+<text x="565.0" y="285.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">minorities</text>
 <rect x="708.0" y="162.0" width="142.0" height="74.0" rx="6" fill="white" stroke="#74383c" stroke-width="1.2" stroke-dasharray="5 4"/>
-<text x="717.0" y="182.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.6" fill="#74383c" font-weight="600">the seventh place</text>
-<text x="717.0" y="199.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.0" fill="#6f675c">property, removed in</text>
-<text x="717.0" y="212.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.0" fill="#6f675c">1979</text>
-<text x="717.0" y="250.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="9.4" fill="#74383c">no article stands here</text>
+<text x="717.0" y="182.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#74383c" font-weight="600">the seventh place</text>
+<text x="717.0" y="199.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#6f675c">property, removed</text>
+<text x="717.0" y="213.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#6f675c">in 1979</text>
+<text x="717.0" y="250.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#74383c">no article stands here</text>
 <rect x="560.0" y="336.0" width="290.0" height="66.0" rx="8" fill="#f1e5e5" stroke="#74383c" stroke-width="1.4"/>
 <text x="572.0" y="358.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#74383c" font-weight="600">ARTICLE 32</text>
-<text x="572.0" y="376.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.6" fill="#23211e" font-weight="600">the key cabinet at the back: 5 writs</text>
-<text x="572.0" y="392.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="9.8" fill="#6f675c">the remedy is itself a fundamental right</text>
-<text x="60.0" y="360.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="9.8" fill="#6f675c">ARTICLES 33, 34 and 35 wait at the sill: who may cut a right,</text>
-<text x="60.0" y="376.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="9.8" fill="#6f675c">who may indemnify an act done in martial law, and who alone may legislate on it</text>
+<text x="572.0" y="376.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e" font-weight="600">the key cabinet at the back: 5 writs</text>
+<text x="572.0" y="392.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#6f675c">the remedy is itself a fundamental right</text>
+<text x="60.0" y="360.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#6f675c">ARTICLES 33, 34 and 35 wait at the sill: who may cut a right,</text>
+<text x="60.0" y="376.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#6f675c">who may indemnify an act done in martial law, and who alone may legislate on it</text>
 <rect x="28" y="460" width="924" height="70" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
 <rect x="28" y="460" width="4" height="70" fill="#8b7434"/>
 <text x="46.0" y="480.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
@@ -215,7 +241,7 @@ is therefore not a preamble to the rights but a limit on whom they can be used a
 <p><b>The prelims check, from this station.</b> (i) Part III is Articles 12 to 35. (ii) That is 24
 articles. (iii) Articles 32 to 35 are the remedy and the power to restrict.</p>
 
-<h2 id="s7a-1" data-station="s7a-1" data-num="8.1" data-nav="Article 12" data-group="Part 1 · The machine"><span class="n">7A.1</span>Article 12: four limbs, and the fourth is the one that litigates</h2>
+<h2 id="s7a-1" data-station="s7a-1" data-num="7.1" data-nav="Article 12" data-group="Part 1 · The machine"><span class="n">7.1</span>Article 12: four limbs, and the fourth is the one that litigates</h2>
 
 <p><b>The answer in twenty seconds.</b> Article 12 defines the State for Part III in <b>four limbs</b>:
 the Government and Parliament of India, the Government and legislature of each State, all local
@@ -229,53 +255,54 @@ States and all local or other authorities within the territory of India or under
 Government of India." Two words in the last limb do the work: <b>other</b>, which keeps the list open,
 and <b>control</b>, which is what the courts have spent seventy years measuring.</p>
 
-<figure id="architecture-of-rights-fig-2" class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 600" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="fork" role="img" aria-label="A fork with four prongs from Article 12. The first prong is the Government and Parliament of India, the second the Government and legislature of each State, the third all local authorities, and the fourth other authorities. Three tags hang on the fourth prong: Mohan Lal in 1967 on a body created by a statute, Ajay Hasia in 1981 on six indicia, and Pradeep Kumar Biswas in 2002 on control that is deep and pervasive. A detached prong in outline carries the cricket board, which is not a State under Article 12 but is answerable under Article 226."><defs><marker id="ar-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="600" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17" fill="#23211e" font-weight="600">Four limbs, three cases, and one body that falls between them</text><desc>blocks F-001 F-002 F-003 F-004 V-001 J-021 J-022 P-004</desc>
+<figure id="architecture-of-rights-fig-2" class="fig" data-slug="ch07-fork"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 600" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="fork" role="img" aria-label="A fork with four prongs from Article 12. The first prong is the Government and Parliament of India, the second the Government and legislature of each State, the third all local authorities, and the fourth other authorities. Three tags hang on the fourth prong: Mohan Lal in 1967 on a body created by a statute, Ajay Hasia in 1981 on six indicia, and Pradeep Kumar Biswas in 2002 on control that is deep and pervasive. A detached prong in outline carries the cricket board, which is not a State under Article 12 but is answerable under Article 226."><defs><marker id="ar-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="600" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Four limbs, three cases, and one body that falls between them</text><desc>blocks F-001 F-002 F-003 F-004 V-001 J-021 J-022 P-004</desc>
 <rect x="40.0" y="150.0" width="150.0" height="74.0" rx="8" fill="#edebe6" stroke="#5a544b" stroke-width="1.4"/>
 <text x="52.0" y="172.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#5a544b" font-weight="600">ARTICLE 12</text>
-<text x="52.0" y="190.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="9.8" fill="#23211e">who the rights bind: 4</text>
-<text x="52.0" y="203.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="9.8" fill="#23211e">limbs</text>
+<text x="52.0" y="190.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">who the rights bind:</text>
+<text x="52.0" y="204.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">4 limbs</text>
 <line x1="192.0" y1="187.0" x2="232.0" y2="187.0" stroke="#5a544b" stroke-width="1.6"/>
 <line x1="232.0" y1="104.0" x2="232.0" y2="424.0" stroke="#5a544b" stroke-width="1.6"/>
 <line x1="232.0" y1="124.0" x2="262.0" y2="124.0" stroke="#33475b" stroke-width="1.6" marker-end="url(#ar-2)"/>
 <rect x="266.0" y="96.0" width="320.0" height="56.0" rx="7" fill="#eceef1" stroke="#33475b" stroke-width="1.3"/>
-<text x="278.0" y="118.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#33475b" font-weight="600">the Government and Parliament of India</text>
-<text x="278.0" y="136.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="9.8" fill="#23211e">the Union, and the statute it passes</text>
+<text x="278.0" y="118.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#33475b" font-weight="600">the Government and Parliament of India</text>
+<text x="278.0" y="136.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">the Union, and the statute it passes</text>
 <line x1="232.0" y1="218.0" x2="262.0" y2="218.0" stroke="#3e5a4c" stroke-width="1.6" marker-end="url(#ar-2)"/>
 <rect x="266.0" y="190.0" width="320.0" height="56.0" rx="7" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.3"/>
-<text x="278.0" y="212.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#3e5a4c" font-weight="600">the Government and legislature of each State</text>
-<text x="278.0" y="230.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="9.8" fill="#23211e">the State, its Assembly and its law</text>
+<text x="278.0" y="212.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#3e5a4c" font-weight="600">the Government and legislature of each State</text>
+<text x="278.0" y="230.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">the State, its Assembly and its law</text>
 <line x1="232.0" y1="312.0" x2="262.0" y2="312.0" stroke="#8b7434" stroke-width="1.6" marker-end="url(#ar-2)"/>
 <rect x="266.0" y="284.0" width="320.0" height="56.0" rx="7" fill="#f2eddd" stroke="#8b7434" stroke-width="1.3"/>
-<text x="278.0" y="306.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#8b7434" font-weight="600">all local authorities</text>
-<text x="278.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="9.8" fill="#23211e">a panchayat, a municipality, a board that a statute makes</text>
+<text x="278.0" y="306.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#8b7434" font-weight="600">all local authorities</text>
+<text x="278.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">a panchayat, a municipality, a board that a statute makes</text>
 <line x1="232.0" y1="406.0" x2="262.0" y2="406.0" stroke="#74383c" stroke-width="1.6" marker-end="url(#ar-2)"/>
 <rect x="266.0" y="378.0" width="320.0" height="56.0" rx="7" fill="#f1e5e5" stroke="#74383c" stroke-width="1.3"/>
-<text x="278.0" y="400.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#74383c" font-weight="600">other authorities</text>
-<text x="278.0" y="418.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="9.8" fill="#23211e">the fourth limb, and the one that litigates</text>
+<text x="278.0" y="400.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#74383c" font-weight="600">other authorities</text>
+<text x="278.0" y="418.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">the fourth limb, and the one that litigates</text>
 <line x1="586.0" y1="406.0" x2="604.0" y2="406.0" stroke="#74383c" stroke-width="1.4"/>
 <line x1="604.0" y1="118.0" x2="604.0" y2="406.0" stroke="#74383c" stroke-width="1.4"/>
 <line x1="604.0" y1="118.0" x2="618.0" y2="118.0" stroke="#74383c" stroke-width="1.4" marker-end="url(#ar-2)"/>
 <rect x="622.0" y="92.0" width="318.0" height="56.0" rx="6" fill="white" stroke="#74383c" stroke-width="1.1" stroke-dasharray="4 4"/>
-<text x="634.0" y="112.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#74383c" font-weight="600">Mohan Lal, 1967</text>
-<text x="634.0" y="128.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="9.4" fill="#23211e">created by a statute, with the power to make binding</text>
-<text x="634.0" y="140.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="9.4" fill="#23211e">rules</text>
+<text x="634.0" y="112.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#74383c" font-weight="600">Mohan Lal, 1967</text>
+<text x="634.0" y="128.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">created by a statute, with the power to make</text>
+<text x="634.0" y="142.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">binding rules</text>
 <line x1="604.0" y1="186.0" x2="618.0" y2="186.0" stroke="#74383c" stroke-width="1.4" marker-end="url(#ar-2)"/>
 <rect x="622.0" y="160.0" width="318.0" height="56.0" rx="6" fill="white" stroke="#74383c" stroke-width="1.1" stroke-dasharray="4 4"/>
-<text x="634.0" y="180.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#74383c" font-weight="600">Ajay Hasia, 1981</text>
-<text x="634.0" y="196.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="9.4" fill="#23211e">6 indicia, and a registered society can be the State</text>
+<text x="634.0" y="180.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#74383c" font-weight="600">Ajay Hasia, 1981</text>
+<text x="634.0" y="196.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">6 indicia, and a registered society can be the</text>
+<text x="634.0" y="210.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">State</text>
 <line x1="604.0" y1="254.0" x2="618.0" y2="254.0" stroke="#74383c" stroke-width="1.4" marker-end="url(#ar-2)"/>
 <rect x="622.0" y="228.0" width="318.0" height="56.0" rx="6" fill="white" stroke="#74383c" stroke-width="1.1" stroke-dasharray="4 4"/>
-<text x="634.0" y="248.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#74383c" font-weight="600">Pradeep Kumar Biswas, 2002</text>
-<text x="634.0" y="264.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="9.4" fill="#23211e">control that is deep and pervasive, 7 judges</text>
+<text x="634.0" y="248.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#74383c" font-weight="600">Pradeep Kumar Biswas, 2002</text>
+<text x="634.0" y="264.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">control that is deep and pervasive, 7 judges</text>
 <line x1="586.0" y1="406.0" x2="604.0" y2="406.0" stroke="#5a544b" stroke-width="1.2" stroke-dasharray="4 4"/>
 <line x1="604.0" y1="406.0" x2="604.0" y2="336.0" stroke="#5a544b" stroke-width="1.2" stroke-dasharray="4 4"/>
 <line x1="604.0" y1="336.0" x2="618.0" y2="336.0" stroke="#5a544b" stroke-width="1.2" stroke-dasharray="4 4"/>
 <rect x="622.0" y="292.0" width="318.0" height="78.0" rx="6" fill="white" stroke="#5a544b" stroke-width="1.1" stroke-dasharray="5 4"/>
-<text x="634.0" y="314.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#5a544b" font-weight="600">the cricket board, 2005</text>
-<text x="634.0" y="332.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="9.4" fill="#23211e">not a State under Article 12, because no statute</text>
-<text x="634.0" y="344.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="9.4" fill="#23211e">creates it, and still answerable to a writ under</text>
-<text x="634.0" y="357.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="9.4" fill="#23211e">Article 226</text>
-<text x="40.0" y="462.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.0" fill="#6f675c">the fourth limb is where the litigation lives: 3 cases in 38 years turned one phrase into a test</text>
+<text x="634.0" y="314.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#5a544b" font-weight="600">the cricket board, 2005</text>
+<text x="634.0" y="332.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">not a State under Article 12, because no</text>
+<text x="634.0" y="346.9" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">statute creates it, and still answerable to a</text>
+<text x="634.0" y="361.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">writ under Article 226</text>
+<text x="40.0" y="462.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#6f675c">the fourth limb is where the litigation lives: 3 cases in 38 years turned one phrase into a test</text>
 <rect x="28" y="494" width="924" height="70" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
 <rect x="28" y="494" width="4" height="70" fill="#8b7434"/>
 <text x="46.0" y="514.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
@@ -315,7 +342,7 @@ is <b>amenable to Article 226</b> because it discharges a public function. That 
 distinction a question on Article 12 and Article 226 turns on: the definition of the State in Part III
 is narrower than the reach of a High Court's writ.</p>
 
-<p><b>The trap pair.</b> Not "a body that performs a public function is a State". Zee Telefilms says
+<p><b>The distinction.</b> Not "a body that performs a public function is a State". Zee Telefilms says
 the opposite for Article 12, and the writ still lies under Article 226. The definition asks who the
 body is; Article 226 asks what it does.</p>
 
@@ -329,7 +356,7 @@ creation by a statute with power to make binding rules. (iii) The BCCI is not a 
 under Article 226. MPPSC has asked which article defines the State for Part III, the answer being
 Article 12; the exact paper and the wording are <b>to verify</b> from the Commission's papers.</p>
 
-<h2 id="s7a-2" data-station="s7a-2" data-num="8.2" data-nav="Article 13" data-group="Part 1 · The machine"><span class="n">7A.2</span>Article 13: what happens to a bad law, and the doctrine of eclipse</h2>
+<h2 id="s7a-2" data-station="s7a-2" data-num="7.2" data-nav="Article 13" data-group="Part 1 · The machine"><span class="n">7.2</span>Article 13: what happens to a bad law, and the doctrine of eclipse</h2>
 
 <p><b>The answer in twenty seconds.</b> Article 13 does <b>two different things</b>. Clause <b>(1)</b>
 makes a <b>pre-constitutional law void to the extent of its inconsistency</b> with Part III. Clause
@@ -344,36 +371,38 @@ this Part, shall, to the extent of such inconsistency, be void." Clause (2): "Th
 any law which takes away or abridges the rights conferred by this Part and any law made in
 contravention of this clause shall, to the extent of the contravention, be void."</p>
 
-<figure id="architecture-of-rights-fig-3" class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 528" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="chart" role="img" aria-label="A chart of three panels. In 1950 a State transport law stood in full sun. Under Article 13(1) the same law is drawn under a shadow, void to the extent of its inconsistency. In 1951 the First Amendment put reasonable restrictions into Article 19(6), the inconsistency ended, and the law came back into the sun, which is the eclipse doctrine of Bhikaji Narain, decided in 1955 on a Madhya Pradesh law. Two panels record the seven things that count as law under Article 13(3) and the doctrine of severability."><defs><marker id="ar-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="528" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17" fill="#23211e" font-weight="600">The eclipse: a bad law sleeps, and comes back</text><desc>blocks V-002 V-003 F-005 F-006 F-007 F-008 J-013 M-001</desc>
+<figure id="architecture-of-rights-fig-3" class="fig" data-slug="ch07-eclipse"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 528" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="chart" role="img" aria-label="A chart of three panels. In 1950 a State transport law stood in full sun. Under Article 13(1) the same law is drawn under a shadow, void to the extent of its inconsistency. In 1951 the First Amendment put reasonable restrictions into Article 19(6), the inconsistency ended, and the law came back into the sun, which is the eclipse doctrine of Bhikaji Narain, decided in 1955 on a Madhya Pradesh law. Two panels record the seven things that count as law under Article 13(3) and the doctrine of severability."><defs><marker id="ar-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="528" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">The eclipse: a bad law sleeps, and comes back</text><desc>blocks V-002 V-003 F-005 F-006 F-007 F-008 J-013 M-001</desc>
 <rect x="40.0" y="100.0" width="260.0" height="132.0" rx="8" fill="#f2eddd" stroke="#8b7434" stroke-width="1.4"/>
 <text x="52.0" y="124.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#8b7434" font-weight="600">1950</text>
-<text x="52.0" y="144.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.6" fill="#23211e" font-weight="600">the law in full sun</text>
-<text x="52.0" y="164.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="9.8" fill="#23211e">a State transport law was on the statute</text>
-<text x="52.0" y="177.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="9.8" fill="#23211e">book before the Constitution</text>
+<text x="52.0" y="144.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e" font-weight="600">the law in full sun</text>
+<text x="52.0" y="164.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">a State transport law was on the</text>
+<text x="52.0" y="178.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">statute book before the Constitution</text>
 <rect x="320.0" y="100.0" width="260.0" height="132.0" rx="8" fill="#f1e5e5" stroke="#74383c" stroke-width="1.4"/>
 <text x="332.0" y="124.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#74383c" font-weight="600">Article 13(1)</text>
-<text x="332.0" y="144.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.6" fill="#23211e" font-weight="600">the same law under a shadow</text>
-<text x="332.0" y="164.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="9.8" fill="#23211e">inconsistent with a fundamental right, so</text>
-<text x="332.0" y="177.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="9.8" fill="#23211e">void to the extent of the inconsistency</text>
+<text x="332.0" y="144.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e" font-weight="600">the same law under a shadow</text>
+<text x="332.0" y="164.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">inconsistent with a fundamental</text>
+<text x="332.0" y="178.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">right, so void to the extent of the</text>
+<text x="332.0" y="193.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">inconsistency</text>
 <rect x="600.0" y="100.0" width="260.0" height="132.0" rx="8" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.4"/>
 <text x="612.0" y="124.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#3e5a4c" font-weight="600">1951</text>
-<text x="612.0" y="144.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.6" fill="#23211e" font-weight="600">back in the sun</text>
-<text x="612.0" y="164.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="9.8" fill="#23211e">the First Amendment put reasonable</text>
-<text x="612.0" y="177.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="9.8" fill="#23211e">restrictions into Article 19(6), and the</text>
-<text x="612.0" y="190.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="9.8" fill="#23211e">inconsistency ended</text>
+<text x="612.0" y="144.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e" font-weight="600">back in the sun</text>
+<text x="612.0" y="164.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">the First Amendment put reasonable</text>
+<text x="612.0" y="178.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">restrictions into Article 19(6), and</text>
+<text x="612.0" y="193.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">the inconsistency ended</text>
 <line x1="302.0" y1="166.0" x2="318.0" y2="166.0" stroke="#74383c" stroke-width="1.8" marker-end="url(#ar-3)"/>
 <line x1="582.0" y1="166.0" x2="598.0" y2="166.0" stroke="#3e5a4c" stroke-width="1.8" marker-end="url(#ar-3)"/>
-<text x="40.0" y="258.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.4" fill="#74383c" font-weight="600">NOT DESTROYED, ONLY SHADOWED, AND THE CASE CAME FROM MADHYA PRADESH: BHIKAJI NARAIN, 1955</text>
+<text x="40.0" y="258.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#74383c" font-weight="600">NOT DESTROYED, ONLY SHADOWED, AND THE CASE CAME FROM MADHYA PRADESH: BHIKAJI NARAIN, 1955</text>
 <rect x="40.0" y="272.0" width="430.0" height="104.0" rx="7" fill="white" stroke="#ddd5c6" stroke-width="1.1"/>
-<text x="54.0" y="294.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#6f675c" font-weight="600">THE 7 THINGS THAT COUNT AS LAW, ARTICLE 13(3)</text>
-<text x="54.0" y="312.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="9.8" fill="#23211e">an Ordinance, an order, a bye-law, a rule, a regulation, a notification,</text>
-<text x="54.0" y="325.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="9.8" fill="#23211e">and custom or usage having the force of law: a rule can be struck down</text>
-<text x="54.0" y="338.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="9.8" fill="#23211e">as easily as an Act</text>
+<text x="54.0" y="294.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#6f675c" font-weight="600">THE 7 THINGS THAT COUNT AS LAW, ARTICLE 13(3)</text>
+<text x="54.0" y="312.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">an Ordinance, an order, a bye-law, a rule, a regulation, a</text>
+<text x="54.0" y="326.9" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">notification, and custom or usage having the force of law: a</text>
+<text x="54.0" y="341.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">rule can be struck down as easily as an Act</text>
 <rect x="486.0" y="272.0" width="454.0" height="104.0" rx="7" fill="#eceef1" stroke="#33475b" stroke-width="1.1"/>
-<text x="500.0" y="294.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#33475b" font-weight="600">SEVERABILITY: THE STATUTE SURVIVES WITH ONE LIMB MISSING</text>
-<text x="500.0" y="312.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="9.8" fill="#23211e">Article 13(1) voids a law only to the extent of the inconsistency, so the</text>
-<text x="500.0" y="325.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="9.8" fill="#23211e">court strikes the offending section and leaves the rest standing</text>
-<text x="40.0" y="400.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.0" fill="#6f675c">the same article reaches in two directions: clause (1) the statute book inherited in 1950, clause (2) the Act that Parliament passes tomorrow</text>
+<text x="500.0" y="294.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#33475b" font-weight="600">SEVERABILITY: THE STATUTE SURVIVES WITH ONE LIMB MISSING</text>
+<text x="500.0" y="312.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">Article 13(1) voids a law only to the extent of the inconsistency,</text>
+<text x="500.0" y="326.9" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">so the court strikes the offending section and leaves the rest</text>
+<text x="500.0" y="341.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">standing</text>
+<text x="40.0" y="400.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#6f675c">the same article reaches in two directions: clause (1) the statute book inherited in 1950, clause (2) the Act that Parliament passes tomorrow</text>
 <rect x="28" y="422" width="924" height="70" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
 <rect x="28" y="422" width="4" height="70" fill="#8b7434"/>
 <text x="46.0" y="442.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
@@ -383,7 +412,7 @@ contravention of this clause shall, to the extent of the contravention, be void.
 <p><b>Seven things count as law.</b> Article 13(3) lists what the word <b>law</b> covers: an
 <b>Ordinance</b>, an <b>order</b>, a <b>bye-law</b>, a <b>rule</b>, a <b>regulation</b>, a
 <b>notification</b>, and <b>custom or usage</b> having in the territory of India the force of law. The
-list is the reason a challenge is rarely about an Act: it is about the rule under the Act, or the
+list is what makes a challenge rarely an argument about an Act: it is about the rule under the Act, or the
 notification under the rule.</p>
 
 <p><b>The eclipse, and the case that came from Madhya Pradesh.</b> A pre-1950 law that conflicts with a
@@ -392,7 +421,7 @@ doctrine is <b>Bhikaji Narain Dhakras v. State of Madhya Pradesh</b>, decided in
 transport law, and the conflict ended because the <b>First Amendment of 1951</b> put the words
 <i>reasonable restrictions</i> into Article 19(6): the law that had been shadowed became enforceable
 again. The case is the one Madhya Pradesh judgment that every other State's book also has to cite, and
-it is the reason the expression in the answer is <b>not repealed</b>.<sup>‡</sup></p>
+so the expression in the answer stands <b>not repealed</b>.<sup>‡</sup></p>
 
 <p><b>Severability, which saves the rest of the statute.</b> Article 13(1) voids a law only "to the
 extent of such inconsistency", and that phrase is the textual basis of <b>severability</b>: the court
@@ -401,7 +430,7 @@ missing. Severability and eclipse are the two doctrines that stop Article 13 fro
 all-or-nothing weapon, and they work in opposite directions: one cuts a statute down, the other brings
 a statute back.</p>
 
-<p><b>Trap pair.</b> Not "the law was repealed". It was void to the extent of the inconsistency, which
+<p><b>The distinction.</b> Not "the law was repealed". It was void to the extent of the inconsistency, which
 is a different thing, and in the Bhikaji Narain situation it came back to life when the inconsistency
 was removed. A reader who writes "repealed" has the wrong doctrine and, in an answer, the wrong
 consequence.</p>
@@ -415,7 +444,7 @@ constitutional amendment, which is the subject of the next station.</p>
 (ii) The doctrine of eclipse comes from Bhikaji Narain, 1955. (iii) Severability rests on the words "to
 the extent of such inconsistency".</p>
 
-<h2 id="s7a-3" data-station="s7a-3" data-num="8.3" data-nav="Article 13 against Article 368" data-group="Part 2 · The amendment question"><span class="n">7A.3</span>Article 13 against Article 368, and the two years that decided it</h2>
+<h2 id="s7a-3" data-station="s7a-3" data-num="7.3" data-nav="Article 13 against Article 368" data-group="Part 2 · The amendment question"><span class="n">7.3</span>Article 13 against Article 368, and the two years that decided it</h2>
 
 <p><b>The answer in twenty seconds.</b> The <b>Twenty-fourth Amendment Act, 1971</b> inserted <b>Article
 13(4)</b> and <b>Article 368(3)</b> so that a <b>constitutional amendment could not be treated as
@@ -441,7 +470,7 @@ the amendment was taken out of Article 13, and the judicial answer to that devic
 whether Article 13 applies to an amendment is answered here, and a question that asks what the basic
 structure is is answered there.</p>
 
-<p><b>Trap pair.</b> Not "Article 13(4) makes an amendment unchallengeable". Kesavananda reads the
+<p><b>The distinction.</b> Not "Article 13(4) makes an amendment unchallengeable". Kesavananda reads the
 clause as keeping an amendment out of Article 13's <b>text</b> and not out of the Court's <b>review</b>.
 The clause is a fence around one article, not a wall around the amending power.</p>
 
@@ -450,14 +479,14 @@ theme: India solves a conflict between the legislature and the Court by writing 
 letting the Court read it. Article 13(4) is the clause; Kesavananda is the reading; and the reader who
 knows both can answer either half of the question without confusing the two.</p>
 
-<h2 id="s7a-4" data-station="s7a-4" data-num="8.4" data-nav="Article 32" data-group="Part 3 · The remedy"><span class="n">7A.4</span>Article 32: a right that is itself a right</h2>
+<h2 id="s7a-4" data-station="s7a-4" data-num="7.4" data-nav="Article 32" data-group="Part 3 · The remedy"><span class="n">7.4</span>Article 32: a right that is itself a right</h2>
 
 <p><b>The answer in twenty seconds.</b> Article 32 gives a <b>guaranteed right to move the Supreme
 Court</b> for the enforcement of a Part III right, and because that guarantee sits inside Part III it
 is <b>itself a fundamental right</b>. Clause (2) names <b>five writs</b>: <b>habeas corpus</b> (produce
 the body), <b>mandamus</b> (perform the duty), <b>prohibition</b> (stop the lower court), <b>certiorari</b>
-(quash the lower court's order) and <b>quo warranto</b> (by what authority do you hold the
-office).<sup>‡</sup></p>
+(quash the lower court's order) and <b>quo warranto</b> (by what authority the office is
+held).<sup>‡</sup></p>
 
 <p><b>The guarantee, quoted.</b> "The right to move the Supreme Court by appropriate proceedings for
 the enforcement of the rights conferred by this Part is guaranteed", and clause (2): "The Supreme Court
@@ -468,14 +497,19 @@ enforcement of any of the rights conferred by this Part."</p>
 <p><b>Why "itself a right" matters.</b> Because the remedy is inside Part III, it can be suspended only
 in the manner Article 32(4) allows, that is by an order under <b>Article 359</b> during an emergency.
 Every other remedy in the Constitution can be taken away by an ordinary statute; this one cannot. The
-distinction is the whole point of the word <b>guaranteed</b>: the citizen does not ask the Court for a
+word <b>guaranteed</b> carries the whole distinction: the citizen does not ask the Court for a
 favour, he exercises a right that the Court is bound to receive.</p>
 
-<p><b>Article 32(3), which widened the door.</b> Parliament may by law empower <b>any other court</b>
-to exercise the writ jurisdiction within its local limits, and Parliament has used the power, in the
-Code of Civil Procedure and later in the Acts constituting the tribunals. That is why a district court
-can issue some writs today and could not in 1950, and it is the textual basis of the tribunal system
-that the next paragraph limits.</p>
+<p><b>Article 32(3), the door that was never opened.</b> The clause allows Parliament, by law, to
+empower <b>any other court</b> to exercise the writ jurisdiction within its local limits. It is an
+<b>unused power</b>: no law has been made under it in seventy five years, and no district court issues
+writs today. Section <b>9</b> of the Code of Civil Procedure 1908, which is the provision sometimes
+cited for it, confers general civil jurisdiction and has nothing to do with Part III. In <b>Ujjam Bai
+v. State of U.P.</b>, <b>1962</b>, the Supreme Court said that no court or tribunal other than the
+Supreme Court and the High Courts has been invested with jurisdiction over breaches of fundamental
+rights, and <b>L. Chandra Kumar</b>, <b>1997</b>, in the next paragraph, is why the tribunals do not
+get that jurisdiction: the review power is part of the basic structure and a law under clause (3)
+cannot take it away from the courts that have it.</p>
 
 <p><b>The case that keeps the door open.</b> In <b>L. Chandra Kumar</b> a bench of <b>seven</b> judges
 held in <b>1997</b> that the power of judicial review under <b>Article 226 and Article 32 is part of the
@@ -484,16 +518,17 @@ subject to the scrutiny of the High Court's Division Bench. That is why every tr
 appeal route, and it is the answer to a question that asks whether a tribunal can replace a writ
 court.<sup>‡</sup></p>
 
-<p><b>Trap pair.</b> Not "Article 32(3) lets Parliament take away the Supreme Court's writ power". It
-lets Parliament <b>add</b> courts to the writ system, and L. Chandra Kumar holds that the High Court's
-and the Supreme Court's review cannot be subtracted even by a law under clause (3).</p>
+<p><b>The distinction.</b> Not "Article 32(3) lets Parliament take away the Supreme Court's writ power". It
+lets Parliament <b>add</b> courts to the writ system, and although the power has never been used, L.
+Chandra Kumar holds that the High Court's and the Supreme Court's review cannot be subtracted even by a
+law under clause (3).</p>
 
 <p><b>The mains ingredient.</b> Article 32 is the shortest route from a right to a remedy in the
 Constitution, and its strength is procedural: no leave, no alternative remedy, no discretion to refuse
 on the ground that another court exists. The station that follows sets out the High Court's wider door,
-and the station at 7A.12 puts the two side by side.</p>
+and the station at 7.11 puts the two side by side.</p>
 
-<h2 id="s7a-5" data-station="s7a-5" data-num="8.5" data-nav="Article 226" data-group="Part 3 · The remedy"><span class="n">7A.5</span>Article 226: the wider door, and the word "purpose"</h2>
+<h2 id="s7a-5" data-station="s7a-5" data-num="7.5" data-nav="Article 226" data-group="Part 3 · The remedy"><span class="n">7.5</span>Article 226: the wider door, and the word "purpose"</h2>
 
 <p><b>The answer in twenty seconds.</b> Article 226 is <b>wider than Article 32 in three directions</b>
 and narrower in one. It covers a <b>fundamental right and any other legal right</b>; it lies against
@@ -509,12 +544,12 @@ directions, orders or writs... for the enforcement of any of the rights conferre
 then anything else the law gives.</p>
 
 <p><b>The five differences a question tests.</b> Which court, which right, against whom, the
-territorial limit, and whether the remedy may be refused. The table at 7A.12 sets them out side by
+territorial limit, and whether the remedy may be refused. The table at 7.11 sets them out side by
 side, and the answer to the last is the one candidates lose: Article 32 cannot be refused on the ground
 that another remedy exists, because the right to move the Court is itself a fundamental right, and
 Article 226 can.</p>
 
-<p><b>Trap pair.</b> Not "Article 226 is a smaller Article 32". It is a larger jurisdiction with a
+<p><b>The distinction.</b> Not "Article 226 is a smaller Article 32". It is a larger jurisdiction with a
 weaker guarantee: more rights, more respondents, and a discretion to say no. A page that treats the two
 as the same remedy with two addresses has missed both the width and the weakness.</p>
 
@@ -528,7 +563,7 @@ other legal right. (ii) It lies against any person or authority. (iii) Its juris
 UPSC Prelims asks the writ pair recurrently, the answer turning on that difference; the exact paper and
 question number are <b>to verify</b> from the official papers.</p>
 
-<h2 id="s7a-6" data-station="s7a-6" data-num="8.6" data-nav="Articles 33, 34, 35" data-group="Part 3 · The remedy"><span class="n">7A.6</span>Articles 33, 34 and 35: who may cut a right, and who alone may legislate</h2>
+<h2 id="s7a-6" data-station="s7a-6" data-num="7.6" data-nav="Articles 33, 34, 35" data-group="Part 3 · The remedy"><span class="n">7.6</span>Articles 33, 34 and 35: who may cut a right, and who alone may legislate</h2>
 
 <p><b>The answer in twenty seconds.</b> <b>Article 33</b> lets <b>Parliament</b> restrict or abrogate the
 fundamental rights of the members of the <b>armed forces</b>, the forces charged with the maintenance of
@@ -562,13 +597,13 @@ they work in opposite ways. <b>Article 358</b> is <b>automatic</b>: once a procl
 made on the ground of <b>war or external aggression</b>, <b>Article 19</b> itself stands suspended and no
 order is needed, so a law made while that proclamation operates cannot be challenged for violating the six
 freedoms. <b>Article 359</b> is <b>by order</b>: the President must issue an order, and the order suspends
-the <b>enforcement</b> of such rights as it names and not the rights themselves, which is why a right
+the <b>enforcement</b> of such rights as it names and not the rights themselves, so a right
 suspended under it revives when the order is withdrawn. Three limits carry the comparison: 358 reaches
 <b>Article 19 alone</b> and 359 may name any right in Part III; 358 needs an <b>external</b> emergency and
 359 needs any proclamation; and since the <b>Forty-fourth Amendment</b> neither can reach <b>Articles 20
 and 21</b>.<sup>‡</sup></p>
 
-<p><b>Trap pair.</b> Not "the Forty-fourth Amendment removed the emergency provisions". It did many
+<p><b>The distinction.</b> Not "the Forty-fourth Amendment removed the emergency provisions". It did many
 things, and the one this station needs is narrow: it put Articles 20 and 21 beyond the reach of a
 suspension order. The emergency provisions survive in Part XVIII, and chapter 17 takes them.</p>
 
@@ -581,7 +616,7 @@ had read it too widely.</p>
 maintaining public order. (ii) Article 35 gives Parliament the exclusive power to punish the offences
 under Articles 17, 23 and 24. (iii) Articles 20 and 21 cannot be suspended since 1978.</p>
 
-<h2 id="s7a-7" data-station="s7a-7" data-num="8.7" data-nav="The exam lens" data-group="Part 4 · The examination"><span class="n">7A.7</span>The exam lens: five questions, and the answer each wants</h2>
+<h2 id="s7a-7" data-station="s7a-7" data-num="7.7" data-nav="Five questions" data-group="Part 4 · The examination"><span class="n">7.7</span>Five questions, and the answer each wants</h2>
 
 <p><b>This station carries no new fact.</b> It is the drill for the page, written from the questions
 and answers of the research part, and every sentence in it is a restatement of a station above.</p>
@@ -619,7 +654,7 @@ Kumar and the tribunal system in the body. "The right to property was not destro
 moved to another room" belongs to the third file, and it wants Article 300A and Article 226 in the
 answer.</p>
 
-<h2 id="s7a-8" data-station="s7a-8" data-num="8.8" data-nav="Madhya Pradesh" data-group="Part 5 · Madhya Pradesh and the present"><span class="n">7A.8</span>Madhya Pradesh: three places, two doctrines, and one blank</h2>
+<h2 id="s7a-8" data-station="s7a-8" data-num="7.8" data-nav="Madhya Pradesh" data-group="Part 5 · Madhya Pradesh and the present"><span class="n">7.8</span>Madhya Pradesh: three places, two doctrines, and one blank</h2>
 
 <p><b>MP 1 · Where the writ is filed.</b> The High Court of Madhya Pradesh has its <b>principal seat at
 Jabalpur</b> and <b>permanent benches at Indore and Gwalior</b>, and every Article 226 petition in the
@@ -640,17 +675,17 @@ the remedy and the figure prints as <b>to verify</b>, dated to this edition, rat
 A State answer can still be written: it names the three seats, the two doctrines and the case, and it
 says that the filing figures are the High Court's own return.</p>
 
-<p><b>Trap pair.</b> Not "the Madhya Pradesh High Court is the State's constitutional court and
+<p><b>The distinction.</b> Not "the Madhya Pradesh High Court is the State's constitutional court and
 therefore the only place a right can be enforced". It is the place where an Article 226 petition is
 filed, and the Supreme Court's Article 32 jurisdiction is untouched by it. The two are separate doors,
-which is the subject of the station at 7A.12.</p>
+which is the subject of the station at 7.11.</p>
 
 <p><b>The mains ingredient.</b> A State illustration is worth one paragraph and no more, and the best
 one here is the eclipse case, because it is a doctrine and not an anecdote. An answer that names
 Bhikaji Narain, gives the year, and says that the State's transport law came back when the First
 Amendment added reasonable restrictions has done the work in three sentences.</p>
 
-<h2 id="s7a-9" data-station="s7a-9" data-num="8.9" data-nav="Current affairs" data-group="Part 5 · Madhya Pradesh and the present"><span class="n">7A.9</span>Current affairs: what has moved on this page, and what has not</h2>
+<h2 id="s7a-9" data-station="s7a-9" data-num="7.9" data-nav="Current affairs" data-group="Part 5 · Madhya Pradesh and the present"><span class="n">7.9</span>Current affairs: what has moved on this page, and what has not</h2>
 
 <p><b>The answer in twenty seconds.</b> Nothing in the <b>text</b> of Articles 12, 13, 32, 33, 34 and 35
 has changed since <b>1978</b>. What has moved is the case law, and the movement is in three places: the
@@ -665,12 +700,13 @@ Article 21 line added the right against the adverse effects of climate change in
 are carried at the stations that own them, and this page does not restate them.</p>
 
 <p><b>Window two, 2024 to today.</b> The two live questions on this page are jurisdictional and neither
-has a final answer in the material held for this part: how far a tribunal may be given the writ
-jurisdiction under Article 32(3) without crossing L. Chandra Kumar, and whether a body that is not a
-State under Article 12 can be reached under Article 226 for a public function. The second is Zee
+has a final answer in the material held for this part: whether Parliament could in fact use Article
+32(3), which it has never used, to give a tribunal the writ jurisdiction without crossing L. Chandra
+Kumar, and whether a body that is not a State under Article 12 can be reached under Article 226 for a
+public function. The second is Zee
 Telefilms, and its logic is applied case by case rather than by a fresh article.</p>
 
-<p><b>Trap pair.</b> Not "the current affairs of chapter 07 all live in one station". This file has
+<p><b>The distinction.</b> Not "the current affairs of chapter 07 all live in one station". This file has
 none of its own, because the amendments of the last decade amended the rights and not the machinery, and
 a page that manufactures a current item for Article 12 would be inventing one.</p>
 
@@ -678,7 +714,7 @@ a page that manufactures a current item for Article 12 would be inventing one.</
 is precise. The precise version is one sentence: the machinery has been stable since 1978, and the
 development since 1990 is judicial, in the three cases this page has named.</p>
 
-<h2 id="s7a-10" data-station="s7a-10" data-num="8.10" data-nav="The card" data-group="Part 5 · Madhya Pradesh and the present"><span class="n">7A.10</span>The card, and what this chapter admits</h2>
+<h2 id="s7a-10" data-station="s7a-10" data-num="7.10" data-nav="The card" data-group="Part 5 · Madhya Pradesh and the present"><span class="n">7.10</span>The card, and what this chapter admits</h2>
 
 <div class="box card" data-card="s7a-10"><span class="tag">The card · The architecture of rights</span>
 <p><b>The count.</b> Articles 12 to 35, which is 24 articles. Six rights today, seven in 1950, property
@@ -700,50 +736,50 @@ law, and punishes untouchability, forced labour and child labour.</p>
 <p class="hi">संक्षेप में: अनुच्छेद 12 बताता है कि मुकदमा किस पर होगा, अनुच्छेद 13 बताता है कि टकराने वाला कानून कितना शून्य होगा, और अनुच्छेद 32 वह दरवाज़ा है जो स्वयं भी एक मूल अधिकार है।</p>
 </div>
 
-<h2 id="s7a-12" data-station="s7a-12" data-num="8.11" data-nav="32 against 226" data-group="Part 4 · The examination"><span class="n">7A.12</span>Article 32 against Article 226, on one page</h2>
+<h2 id="s7a-12" data-station="s7a-12" data-num="7.11" data-nav="32 against 226" data-group="Part 4 · The examination"><span class="n">7.11</span>Article 32 against Article 226, on one page</h2>
 
 <p><b>This station carries no new fact.</b> It is the comparison the page has been building towards, and
-it is written from the blocks at 7A.4 and 7A.5 so that a reader does not have to turn back.</p>
+it is written from the blocks at 7.4 and 7A.5 so that a reader does not have to turn back.</p>
 
-<figure id="architecture-of-rights-fig-4" class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 504" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="matrix" role="img" aria-label="A matrix of two columns, Article 32 and Article 226, against five questions: which court, which right, against whom, the territorial limit, and whether the remedy may be refused. Article 32 gives the Supreme Court alone, a Part III right only, the State, no territorial limit and no refusal, because the right to move the Court is itself a fundamental right. Article 226 gives a High Court, a Part III right and any other legal right, any person or authority, its own territories, and a discretion to refuse where an alternative remedy exists. Below the table, three lines record the five writs, Article 32(3) and Article 32(4)."><defs><marker id="ar-4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="504" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17" fill="#23211e" font-weight="600">Two doors, and the five questions that separate them</text><desc>blocks V-014 V-015 F-030 F-031 F-032 J-014 P-001</desc>
+<figure id="architecture-of-rights-fig-4" class="fig" data-slug="ch07-doors"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1225 504" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="matrix" role="img" aria-label="A matrix of two columns, Article 32 and Article 226, against five questions: which court, which right, against whom, the territorial limit, and whether the remedy may be refused. Article 32 gives the Supreme Court alone, a Part III right only, the State, no territorial limit and no refusal, because the right to move the Court is itself a fundamental right. Article 226 gives a High Court, a Part III right and any other legal right, any person or authority, its own territories, and a discretion to refuse where an alternative remedy exists. Below the table, three lines record the five writs, Article 32(3) and Article 32(4)."><defs><marker id="ar-4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="1225" height="504" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Two doors, and the five questions that separate them</text><desc>blocks V-014 V-015 F-030 F-031 F-032 J-014 P-001</desc>
 <rect x="40.0" y="96.0" width="940.0" height="30.0" rx="5" fill="#edebe6" stroke="#ddd5c6" stroke-width="1.0"/>
-<text x="48.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#6f675c" font-weight="600">the question</text>
-<text x="244.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#6f675c" font-weight="600">Article 32</text>
-<text x="588.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#6f675c" font-weight="600">Article 226</text>
+<text x="48.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#6f675c" font-weight="600">the question</text>
+<text x="244.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#6f675c" font-weight="600">Article 32</text>
+<text x="588.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#6f675c" font-weight="600">Article 226</text>
 <line x1="40.0" y1="126.0" x2="980.0" y2="126.0" stroke="#ddd5c6" stroke-width="0.9"/>
-<text x="48.0" y="142.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#23211e" font-weight="600">which court</text>
-<text x="244.0" y="142.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#23211e">the Supreme Court alone</text>
-<text x="588.0" y="142.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#23211e">a High Court</text>
+<text x="48.0" y="142.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e" font-weight="600">which court</text>
+<text x="244.0" y="142.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">the Supreme Court alone</text>
+<text x="588.0" y="142.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">a High Court</text>
 <line x1="40.0" y1="160.0" x2="980.0" y2="160.0" stroke="#ddd5c6" stroke-width="0.9"/>
-<text x="48.0" y="176.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#23211e" font-weight="600">which right</text>
-<text x="244.0" y="176.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#23211e">a Part III right, and nothing else</text>
-<text x="588.0" y="176.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#23211e">a Part III right, and any other legal right</text>
+<text x="48.0" y="176.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e" font-weight="600">which right</text>
+<text x="244.0" y="176.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">a Part III right, and nothing else</text>
+<text x="588.0" y="176.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">a Part III right, and any other legal right</text>
 <line x1="40.0" y1="194.0" x2="980.0" y2="194.0" stroke="#ddd5c6" stroke-width="0.9"/>
-<text x="48.0" y="210.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#23211e" font-weight="600">against whom</text>
-<text x="244.0" y="210.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#23211e">the State as Article 12 defines it</text>
-<text x="588.0" y="210.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#23211e">any person or authority, including a Government</text>
+<text x="48.0" y="210.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e" font-weight="600">against whom</text>
+<text x="244.0" y="210.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">the State as Article 12 defines it</text>
+<text x="588.0" y="210.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">any person or authority, including a Government</text>
 <line x1="40.0" y1="228.0" x2="980.0" y2="228.0" stroke="#ddd5c6" stroke-width="0.9"/>
-<text x="48.0" y="244.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#23211e" font-weight="600">the territorial limit</text>
-<text x="244.0" y="244.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#23211e">none: any right, anywhere in India</text>
-<text x="588.0" y="244.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#23211e">within its territories, or a cause of action arising there</text>
+<text x="48.0" y="244.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e" font-weight="600">the territorial limit</text>
+<text x="244.0" y="244.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">none: any right, anywhere in India</text>
+<text x="588.0" y="244.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">within its territories, or a cause of action arising there</text>
 <rect x="40.0" y="262.0" width="940.0" height="34.0" rx="0" fill="#eceef1" stroke="#ddd5c6" stroke-width="0.9"/>
 <line x1="40.0" y1="262.0" x2="980.0" y2="262.0" stroke="#ddd5c6" stroke-width="0.9"/>
-<text x="48.0" y="278.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#33475b" font-weight="600">may it be refused</text>
-<text x="244.0" y="278.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#23211e">no: the right to move is itself a fundamental right</text>
-<text x="588.0" y="278.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#23211e">yes: an alternative remedy is a ground</text>
+<text x="48.0" y="278.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#33475b" font-weight="600">may it be refused</text>
+<text x="244.0" y="278.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">no: the right to move is itself a fundamental right</text>
+<text x="588.0" y="278.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">yes: an alternative remedy is a ground</text>
 <line x1="40.0" y1="296.0" x2="980.0" y2="296.0" stroke="#ddd5c6" stroke-width="0.9"/>
 <line x1="236.0" y1="96.0" x2="236.0" y2="296.0" stroke="#ddd5c6" stroke-width="0.7"/>
 <line x1="580.0" y1="96.0" x2="580.0" y2="296.0" stroke="#ddd5c6" stroke-width="0.7"/>
-<text x="40.0" y="320.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="9.8" fill="#6f675c">the 5 writs are the same in both articles: habeas corpus, mandamus, prohibition, certiorari and quo warranto</text>
-<text x="40.0" y="340.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="9.8" fill="#6f675c">Article 32(3): Parliament may empower another court, and it did, which is why a tribunal sits under both articles; L. Chandra Kumar, 1997</text>
-<text x="40.0" y="360.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="9.8" fill="#6f675c">Article 32(4): the guarantee can be suspended only by an order under Article 359, and Article 359 cannot reach Articles 20 and 21 since 1978</text>
+<text x="40.0" y="320.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#6f675c">the 5 writs are the same in both articles: habeas corpus, mandamus, prohibition, certiorari and quo warranto</text>
+<text x="40.0" y="340.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#6f675c">Article 32(3): Parliament may empower another court, and it has never done so, so no district court issues writs; L. Chandra Kumar, 1997, is why a tribunal does not get the writ jurisdiction</text>
+<text x="40.0" y="360.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#6f675c">Article 32(4): the guarantee can be suspended only by an order under Article 359, and Article 359 cannot reach Articles 20 and 21 since 1978</text>
 <rect x="28" y="398" width="924" height="70" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
 <rect x="28" y="398" width="4" height="70" fill="#8b7434"/>
 <text x="46.0" y="418.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
 <text x="46.0" y="438.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">The difference a question tests is the second column of the second row: Article 32 reaches a fundamental right and</text>
 <text x="46.0" y="456.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">stops, and Article 226 keeps going.</text></svg><figcaption><span class="fignum">Fig 4</span><b>Two doors, one set of writs</b>. Article 32 against Article 226 on five questions, with the five writs and the suspension clause.</figcaption></figure>
 
-<p><b>How to read the table.</b> Read it by row. The row <i>which right</i> is where the two articles
+<p><b>The table by row.</b> Its rows are read in order. The row <i>which right</i> is where the two articles
 part company: Article 32 stops at a Part III right, and Article 226 keeps going into any other legal
 right. The row <i>may it be refused</i> is where they part in the other direction: the Supreme Court
 cannot refuse the petition on the ground that another remedy exists, and the High Court can. The two rows
@@ -756,18 +792,18 @@ whether it is granted. Everything else in the comparison follows from those two 
 
 <p><b>Why the tribunal cases sit on this station.</b> A tribunal is created under a statute, hears a
 matter that could have gone to a High Court, and its decisions are protected by an appeal to a Division
-Bench. The whole architecture presumes Article 226 as the parent jurisdiction, which is why L. Chandra
+Bench. The whole architecture presumes Article 226 as the parent jurisdiction, so L. Chandra
 Kumar, which protected Article 226 and Article 32 together, is the case that every tribunals Act has to
 live with.</p>
 
-<p><b>The trap pair.</b> Not "a petitioner who loses under Article 226 has lost the right". He has lost
+<p><b>The distinction.</b> Not "a petitioner who loses under Article 226 has lost the right". He has lost
 a discretionary remedy in one court, and Article 32 remains, subject to the limits of Article 32 itself.
 The two are not a ladder with a rung missing; they are two doors into different rooms.</p>
 
 <p><b>The prelims check, from this station.</b> (i) Five writs in both articles. (ii) Article 226 adds
 any other legal right. (iii) Article 226 may be refused where an alternative remedy exists.</p>
 
-<h2 id="s7a-13" data-station="s7a-13" data-num="8.12" data-nav="Six rights, one removed" data-group="Part 5 · Madhya Pradesh and the present"><span class="n">7A.13</span>The six rights, and the one that is not one any more</h2>
+<h2 id="s7a-13" data-station="s7a-13" data-num="7.12" data-nav="Six rights, one removed" data-group="Part 5 · Madhya Pradesh and the present"><span class="n">7.12</span>The six rights, and the one that is not one any more</h2>
 
 <p><b>The answer in twenty seconds.</b> The 1950 text carried <b>seven</b> fundamental rights. The
 <b>Constitution (Forty-fourth Amendment) Act, 1978</b> repealed <b>Article 19(1)(f)</b> and <b>Article
@@ -775,38 +811,39 @@ any other legal right. (iii) Article 226 may be refused where an alternative rem
 was demoted to a <b>constitutional right under Article 300A</b>, which is enforced under Article 226 and
 not under Article 32.<sup>‡</sup></p>
 
-<figure id="architecture-of-rights-fig-5" class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 580" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="board" role="img" aria-label="A board of seven tiles. Six are filled: equality at Articles 14 to 18 with Anwar Ali Sarkar in 1952, the six freedoms at Article 19 with Shreya Singhal in 2015, life and liberty at Articles 20 to 22 with Maneka Gandhi in 1978, exploitation at Articles 23 and 24 with the People’s Union for Democratic Rights in 1982, religion at Articles 25 to 28 with Shirur Mutt in 1954, and minorities at Articles 29 and 30 with the Kerala Education Bill of 1958. The seventh is drawn empty and labelled property: a fundamental right from 1950 to 1979 and Article 300A since 20 June 1979. Beside the board, the arithmetic: seven rights then, six families now, and Part III itself twenty four articles long."><defs><marker id="ar-5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="580" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17" fill="#23211e" font-weight="600">Six tiles, one empty slot, and the arithmetic behind them</text><desc>blocks F-012</desc>
-<text x="40.0" y="92.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.4" fill="#6f675c" font-weight="600">SEVEN RIGHTS IN 1950, SIX FAMILIES TODAY, AND THE SLOT THAT IS EMPTY</text>
+<figure id="architecture-of-rights-fig-5" class="fig" data-slug="ch07-six"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 580" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="board" role="img" aria-label="A board of seven tiles. Six are filled: equality at Articles 14 to 18 with Anwar Ali Sarkar in 1952, the six freedoms at Article 19 with Shreya Singhal in 2015, life and liberty at Articles 20 to 22 with Maneka Gandhi in 1978, exploitation at Articles 23 and 24 with the People’s Union for Democratic Rights in 1982, religion at Articles 25 to 28 with Shirur Mutt in 1954, and minorities at Articles 29 and 30 with the Kerala Education Bill of 1958. The seventh is drawn empty and labelled property: a fundamental right from 1950 to 1979 and Article 300A since 20 June 1979. Beside the board, the arithmetic: seven rights then, six families now, and Part III itself twenty four articles long."><defs><marker id="ar-5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="580" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Six tiles, one empty slot, and the arithmetic behind them</text><desc>blocks F-012</desc>
+<text x="40.0" y="92.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#6f675c" font-weight="600">SEVEN RIGHTS IN 1950, SIX FAMILIES TODAY, AND THE SLOT THAT IS EMPTY</text>
 <rect x="40.0" y="104.0" width="288.0" height="104.0" rx="6" fill="#eceef1" stroke="#33475b" stroke-width="1.2"/>
 <text x="49.0" y="121.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.0" fill="#33475b" font-weight="600">equality</text>
-<text x="49.0" y="139.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.0" fill="#23211e">Articles 14 to 18 Anwar Ali Sarkar, 1952</text>
+<text x="49.0" y="139.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">Articles 14 to 18 Anwar Ali Sarkar, 1952</text>
 <rect x="340.0" y="104.0" width="288.0" height="104.0" rx="6" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.2"/>
 <text x="349.0" y="121.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.0" fill="#3e5a4c" font-weight="600">the freedoms</text>
-<text x="349.0" y="139.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.0" fill="#23211e">Article 19, six of them since 1979 Shreya</text>
-<text x="349.0" y="153.3" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.0" fill="#23211e">Singhal, 2015</text>
+<text x="349.0" y="139.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">Article 19, six of them since 1979 Shreya</text>
+<text x="349.0" y="154.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">Singhal, 2015</text>
 <rect x="640.0" y="104.0" width="288.0" height="104.0" rx="6" fill="#f3e9e1" stroke="#96603f" stroke-width="1.2"/>
 <text x="649.0" y="121.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.0" fill="#96603f" font-weight="600">life and liberty</text>
-<text x="649.0" y="139.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.0" fill="#23211e">Articles 20 to 22 Maneka Gandhi, 1978</text>
+<text x="649.0" y="139.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">Articles 20 to 22 Maneka Gandhi, 1978</text>
 <rect x="40.0" y="220.0" width="288.0" height="104.0" rx="6" fill="#f1e5e5" stroke="#74383c" stroke-width="1.2"/>
 <text x="49.0" y="237.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.0" fill="#74383c" font-weight="600">exploitation</text>
-<text x="49.0" y="255.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.0" fill="#23211e">Articles 23 and 24 People’s Union for</text>
-<text x="49.0" y="269.3" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.0" fill="#23211e">Democratic Rights, 1982</text>
+<text x="49.0" y="255.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">Articles 23 and 24 People’s Union for</text>
+<text x="49.0" y="270.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">Democratic Rights, 1982</text>
 <rect x="340.0" y="220.0" width="288.0" height="104.0" rx="6" fill="#f2eddd" stroke="#8b7434" stroke-width="1.2"/>
 <text x="349.0" y="237.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.0" fill="#8b7434" font-weight="600">religion</text>
-<text x="349.0" y="255.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.0" fill="#23211e">Articles 25 to 28 Shirur Mutt, 1954</text>
+<text x="349.0" y="255.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">Articles 25 to 28 Shirur Mutt, 1954</text>
 <rect x="640.0" y="220.0" width="288.0" height="104.0" rx="6" fill="#edebe6" stroke="#5a544b" stroke-width="1.2"/>
 <text x="649.0" y="237.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.0" fill="#5a544b" font-weight="600">minorities</text>
-<text x="649.0" y="255.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.0" fill="#23211e">Articles 29 and 30 the Kerala Education Bill,</text>
-<text x="649.0" y="269.3" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.0" fill="#23211e">1958</text>
+<text x="649.0" y="255.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">Articles 29 and 30 the Kerala Education</text>
+<text x="649.0" y="270.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">Bill, 1958</text>
 <rect x="40.0" y="336.0" width="288.0" height="96.0" rx="7" fill="white" stroke="#74383c" stroke-width="1.2" stroke-dasharray="5 4"/>
 <text x="52.0" y="362.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.0" fill="#74383c" font-weight="600">property</text>
-<text x="52.0" y="382.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="9.8" fill="#23211e">a fundamental right from 1950 to 1979, and</text>
-<text x="52.0" y="395.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="9.8" fill="#23211e">Article 300A since 20 June 1979: a</text>
-<text x="52.0" y="408.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="9.8" fill="#23211e">constitutional right, not a fundamental one</text>
-<text x="352.0" y="352.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#74383c" font-weight="600">THE ARITHMETIC OF THE QUESTION</text>
-<text x="352.0" y="372.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#23211e">7 rights in the 1950 text, 6 families today, 1 removed in 1979</text>
-<text x="352.0" y="392.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#23211e">Part III itself runs from Article 12 to Article 35, which is 24 articles</text>
-<text x="352.0" y="412.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#23211e">and Articles 32, 33, 34 and 35 are the remedy and the power to restrict, not a right</text>
+<text x="52.0" y="382.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">a fundamental right from 1950 to 1979, and</text>
+<text x="52.0" y="396.9" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">Article 300A since 20 June 1979: a</text>
+<text x="52.0" y="411.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">constitutional right, not a fundamental</text>
+<text x="52.0" y="426.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">one</text>
+<text x="352.0" y="352.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#74383c" font-weight="600">THE ARITHMETIC OF THE QUESTION</text>
+<text x="352.0" y="372.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">7 rights in the 1950 text, 6 families today, 1 removed in 1979</text>
+<text x="352.0" y="392.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">Part III itself runs from Article 12 to Article 35, which is 24 articles</text>
+<text x="352.0" y="412.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">and Articles 32, 33, 34 and 35 are the remedy and the power to restrict, not a right</text>
 <rect x="28" y="474" width="924" height="70" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
 <rect x="28" y="474" width="4" height="70" fill="#8b7434"/>
 <text x="46.0" y="494.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
@@ -826,7 +863,7 @@ long Part III is wants <b>24 articles</b>, 12 to 35, and it does not change when
 because the article numbers were never reused. The third count, of the rights that belong to citizens
 alone, is <b>five</b>: Articles 15, 16, 19, 29 and 30.</p>
 
-<p><b>Trap pair.</b> Not "property was deleted from the Constitution in 1979". It was moved: Article
+<p><b>The distinction.</b> Not "property was deleted from the Constitution in 1979". It was moved: Article
 19(1)(f) and Article 31 went, Article 300A came, and the remedy changed from Article 32 to Article 226.
 The next file takes the property question in full at its own station.</p>
 

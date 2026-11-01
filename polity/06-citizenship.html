@@ -6,6 +6,31 @@
 <title>Citizenship | Polity Notes</title>
 <meta name="description" content="Part II, the Citizenship Act 1955, five ways to become a citizen and three ways to stop being one.">
 <link rel="stylesheet" href="assets/notes.css">
+<style>
+/* The handwriting face, per polity/research/FONT-DECISION-01.md section 5.1, pasted
+   and not rewritten except for one thing: the URL prefix is the token {{A}}, because
+   this file is read by two builds that stand in different directories. build_book.py
+   substitutes ../assets/ for the pages in polity/book/; build_polity.py substitutes
+   assets/ for the site pages beside assets/. tools/check_fonts.py resolves every
+   substituted URL against the page that carries it and fails the build on a miss.
+
+   Why this is a separate file and not a block of notes.css: the site build LINKS
+   notes.css rather than inlining it, and a url() inside a linked sheet resolves
+   against the sheet's own directory, so a token written there could not be
+   substituted by any build. A file that is only ever inlined has no such problem. */
+@font-face{
+  font-family:"Kalam";font-style:normal;font-weight:400;font-display:swap;
+  src:url(assets/fonts/kalam-latin-400-normal.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,
+    U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face{
+  font-family:"Kalam";font-style:normal;font-weight:400;font-display:swap;
+  src:url(assets/fonts/kalam-devanagari-400-normal.woff2) format("woff2");
+  unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,
+    U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;
+}
+</style>
 </head>
 <body>
 <div class="readbar"></div>
@@ -54,7 +79,7 @@
     <a class="figlink" href="#citizenship-fig-2" title="Part II, article by article . Four articles for 1950 and two for the future. The Constitut"><span>2</span> Part II, article by article . Four…</a>
     <a class="figlink" href="#citizenship-fig-3" title="One citizenship, not two . India chose one status for the whole Union. The United States k"><span>3</span> One citizenship, not two . India c…</a>
     <a class="figlink" href="#citizenship-fig-4" title="Five doors into citizenship . Two automatic, two on application, one for territory. The or"><span>4</span> Five doors into citizenship . Two …</a>
-    <a class="figlink" href="#citizenship-fig-5" title="The statute did all the work . Part II frozen, the Act amended five times. The dates to ca"><span>5</span> The statute did all the work . Par…</a>
+    <a class="figlink" href="#citizenship-fig-5" title="The statute did all the work . Part II frozen, and the Act amended five times: 1986, in fo"><span>5</span> The statute did all the work . Par…</a>
     <a class="figlink" href="#citizenship-fig-6" title="Renounce, terminate, be deprived . One act of the citizen, one act of another state, one o"><span>6</span> Renounce, terminate, be deprived .…</a>
     <a class="figlink" href="#citizenship-fig-7" title="What the OCI card is, and is not . Residence without the vote, work without office, proper"><span>7</span> What the OCI card is, and is not .…</a>
     <a class="figlink" href="#citizenship-fig-8" title="What the CAA changes, and what it leaves alone . A shorter wait for a named class, not a g"><span>8</span> What the CAA changes, and what it …</a>
@@ -105,16 +130,15 @@
     <a href="25-regulatory-quasi-judicial.html" class="chap"><span>25</span> Regulatory &amp; Quasi-Judicial Bodies</a>
     <a href="26-elections-rpa.html" class="chap"><span>26</span> Elections &amp; Electoral Reforms</a>
     <a href="27-administration-governance.html" class="chap"><span>27</span> Administration &amp; Governance</a>
-    <a href="28-elite-document.html" class="chap"><span>28</span> “An Elite Document”?</a>
-    <a href="29-mains-answer.html" class="chap"><span>29</span> Mains Answer Lab</a>
+    <a href="28-mains-answer.html" class="chap"><span>28</span> Mains Answer Lab</a>
     </div>
     </details>
     </aside>
 
   <main class="main">
     <div class="wrap">
-<div class="chapopen" data-chapter="6">
-<span class="chapno">Chapter 6</span>
+<div class="chapopen" data-chapter="5">
+<span class="chapno">Chapter 5</span>
 <h1>One Country,<br>One Citizenship</h1>
 <p class="dek">India has one citizenship and no state citizenship. That single choice explains why the
 Constitution has almost nothing to say about who a citizen is, why Part II is a settlement of one
@@ -126,13 +150,16 @@ ways in and the three ways out; what an OCI card is and is not; what the CAA 201
 do; the Assam cut off and the NRC; and the five dates that carry a prelims question.</div>
 </div>
 
-<h2 id="s5-0" data-num="6.0" data-nav="The question the text refuses" data-group="Part 1 · The settlement"><span class="n">5.0</span>The question the Constitution refuses to answer</h2>
+<h2 id="s5-0" data-num="5.0" data-nav="The question the text refuses" data-group="Part 1 · The settlement"><span class="n">5.0</span>The question the Constitution refuses to answer</h2>
 
 <p>Open Part II and look for a definition. There is none. Nowhere does the Constitution of India say
 what a citizen is. It says who <b>was</b> a citizen on <b>26 January 1950</b>, in seven articles,
 and it says in the last of them that Parliament may make law on how citizenship is acquired and
-how it ends. Everything since, the Act of 1955, the amendments of 1986, 2003 and 2019, the OCI card,
-the CAA, is statute made under that permission.</p>
+how it ends. Everything since is statute made under that permission: the <b>Act of 1955</b>, which is
+the law itself and not an amendment, and the <b>five amendments</b> to it, of <b>1986</b>, in force on
+<b>1 July 1987</b>, of <b>2003</b>, in force on <b>3 December 2004</b>, of <b>2005</b>, which created
+the <b>OCI</b> card, of <b>2015</b>, which merged the <b>PIO</b> scheme into it, and of <b>2019</b>,
+the <b>CAA</b>.</p>
 
 <p>The omission is not an oversight. A constituent assembly writing in 1948 and 1949 had in front
 of it a country in the middle of an exchange of populations. To define citizenship in the text would
@@ -141,8 +168,8 @@ The Assembly did the narrower thing that a good draftsman does: it settled the o
 had to be settled on the day the Constitution began, which was who was inside, and it handed the
 future to the body that could change its mind.</p>
 
-<figure id="citizenship-fig-1" class="fig"><svg data-story="1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 419" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="story" role="img" aria-label="Four numbered panels run from Partition to the Citizenship Act of 1955, showing that the Constitution settled only the day of commencement and left the future to Parliament."><defs><marker id="ar-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="419" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17" fill="#23211e" font-weight="600">From a divided country to a statute: how the citizenship settlement was built</text><g style="--step:0">
-<text x="28.0" y="62.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#6f675c" font-weight="600">STEP BY STEP</text>
+<figure id="citizenship-fig-1" class="fig" data-slug="ch06-settlement"><svg data-story="1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 419" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="story" role="img" aria-label="Four numbered panels run from Partition to the Citizenship Act of 1955, showing that the Constitution settled only the day of commencement and left the future to Parliament."><defs><marker id="ar-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="419" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">From a divided country to a statute: how the citizenship settlement was built</text><g style="--step:0">
+<text x="28.0" y="62.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#6f675c" font-weight="600">STEP BY STEP</text>
 </g>
 <g style="--step:1">
 <rect x="60.0" y="88.0" width="201.5" height="147.4" rx="9" fill="#f1e5e5" stroke="#74383c" stroke-width="1.3"/>
@@ -199,13 +226,13 @@ text, and the constitutional challenge to any citizenship law has to be made on 
 than a clause in Part II. The CAA petitions are argued on Article 14, not on Article 11, because
 Article 11 gave Parliament the power the petitioners are attacking the exercise of.</p>
 
-<h2 id="s5-1" data-num="6.1" data-nav="Part II, article by article" data-group="Part 1 · The settlement"><span class="n">5.1</span>Part II: the settlement of a single date</h2>
+<h2 id="s5-1" data-num="5.1" data-nav="Part II, article by article" data-group="Part 1 · The settlement"><span class="n">5.1</span>Part II: the settlement of a single date</h2>
 
 <p><b>Article 5</b> is the general rule, and it has two limbs that are joined by the word
 <i>and</i>. A person had to be domiciled in India on 26 January 1950 <b>and</b> satisfy one of three
 conditions: birth in India, or either parent born in India, or ordinary residence in India for five
 years before commencement. Domicile is the operative idea, and it is not the same as residence. It
-carries the notion of a home to which a person intends to return, and the article therefore speaks of domicile first and of detail afterwardswards.</p>
+carries the notion of a home to which a person intends to return, and the article therefore speaks of domicile first and of detail afterwards.</p>
 
 <p><b>Article 6</b> deals with the people who came from Pakistan, and its cut off is <b>19 July
 1948</b>. A person who migrated before that date was a citizen automatically, provided that he or
@@ -226,7 +253,7 @@ who voluntarily acquired the citizenship of a foreign state ceased to be a citiz
 gives Parliament the power to regulate acquisition, termination and everything incidental to
 them.</p>
 
-<figure id="citizenship-fig-2" class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 702" style="display:block;width:100%;height:auto" data-layout="stack" role="img" aria-label="Six stacked bands run through Articles 5 to 11, giving each article the test it applied in 1950 and marking where the Constitution stops and Parliament begins."><defs><marker id="ar-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="702" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17" fill="#23211e" font-weight="600">Part II in six bands: who was a citizen on 26 January 1950, and who decides afterwards</text><rect x="44.0" y="88.0" width="300.0" height="65.0" rx="6" fill="#eceef1" stroke="#33475b" stroke-width="1.2"/>
+<figure id="citizenship-fig-2" class="fig" data-slug="ch06-part2"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 702" style="display:block;width:100%;height:auto" data-layout="stack" role="img" aria-label="Six stacked bands run through Articles 5 to 11, giving each article the test it applied in 1950 and marking where the Constitution stops and Parliament begins."><defs><marker id="ar-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="702" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Part II in six bands: who was a citizen on 26 January 1950, and who decides afterwards</text><rect x="44.0" y="88.0" width="300.0" height="65.0" rx="6" fill="#eceef1" stroke="#33475b" stroke-width="1.2"/>
 <text x="58.0" y="108.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#33475b" font-weight="600">Article 5</text>
 <text x="58.0" y="125.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6f675c">domicile in India on 26 January 1950, plus</text>
 <text x="58.0" y="140.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6f675c">birth, parentage or five years residence</text>
@@ -265,7 +292,7 @@ creates is the citizenship of people whose lives had been cut in two by a line d
 second is that Article 11 is the largest grant of power in the Part, and it is the reason the
 Constitution has never needed to be amended on this subject.</p>
 
-<h2 id="s5-2" data-num="6.2" data-nav="Why one citizenship" data-group="Part 1 · The settlement"><span class="n">5.2</span>One citizenship, and what it rules out</h2>
+<h2 id="s5-2" data-num="5.2" data-nav="Why one citizenship" data-group="Part 1 · The settlement"><span class="n">5.2</span>One citizenship, and what it rules out</h2>
 
 <p>The American model offers two citizenships: a person is a citizen of the United States and of a
 state, and the state can define rights that the federal constitution does not. India rejected the
@@ -273,7 +300,7 @@ model, and the reason is Partition. A country that had just been divided on the 
 belonged could not give its own states the power to answer that question again. One citizenship,
 one franchise, one set of fundamental rights was the answer.</p>
 
-<figure id="citizenship-fig-3" class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 406" style="display:block;width:100%;height:auto" data-layout="delta" role="img" aria-label="Two panels compare the Indian single citizenship with the American double citizenship, separated by the year 1950 when the choice was made."><defs><marker id="ar-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="406" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17" fill="#23211e" font-weight="600">Single citizenship, and what it rules out</text><rect x="40.0" y="74.0" width="360.0" height="180.0" rx="8" fill="white" stroke="#8b7434" stroke-width="1.3"/>
+<figure id="citizenship-fig-3" class="fig" data-slug="ch06-single"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 406" style="display:block;width:100%;height:auto" data-layout="delta" role="img" aria-label="Two panels compare the Indian single citizenship with the American double citizenship, separated by the year 1950 when the choice was made."><defs><marker id="ar-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="406" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Single citizenship, and what it rules out</text><rect x="40.0" y="74.0" width="360.0" height="180.0" rx="8" fill="white" stroke="#8b7434" stroke-width="1.3"/>
 <text x="56.0" y="98.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#8b7434" font-weight="600">India: one status</text>
 <circle cx="62" cy="120" r="4" fill="#33475b"/>
 <text x="76.0" y="124.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211e">Citizen of India, and of nothing smaller</text>
@@ -313,31 +340,31 @@ the purpose of state quotas in education and employment. An OCI card is not a se
 either. It is a long term visa. The Constitution knows one status, and the statutes create two
 documents that look like statuses and are not.</p>
 
-<h2 id="s5-3" data-num="6.3" data-nav="Five ways in" data-group="Part 2 · The statute"><span class="n">5.3</span>Five ways in: the Act of 1955</h2>
+<h2 id="s5-3" data-num="5.3" data-nav="Five ways in" data-group="Part 2 · The statute"><span class="n">5.3</span>Five ways in: the Act of 1955</h2>
 
 <p>The Citizenship Act was passed in <b>1955</b>, five years after Article 11 had asked for it, and
 it has been amended repeatedly. Its first five operative sections are the five doors into
 citizenship, and they are worth learning in the order of the sections because the order is the
 logic.</p>
 
-<figure id="citizenship-fig-4" class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 304" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="flow" role="img" aria-label="Five boxes name the five statutory routes to citizenship, in the order of the sections, from birth to the incorporation of new territory."><defs><marker id="ar-4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="304" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17" fill="#23211e" font-weight="600">Five ways in: the Citizenship Act, sections 3 to 7</text><rect x="60.0" y="88.0" width="151.2" height="74.0" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.2"/>
-<text x="72.0" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">Birth, section 3</text>
+<figure id="citizenship-fig-4" class="fig" data-slug="ch06-modes"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 304" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="flow" role="img" aria-label="Five boxes name the five statutory routes to citizenship, in the order of the sections, from birth to the incorporation of new territory."><defs><marker id="ar-4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="304" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Five ways in: the Citizenship Act, sections 3 to 7</text><rect x="60.0" y="88.0" width="151.2" height="74.0" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.2"/>
+<text x="72.0" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.0" fill="#23211e">Birth, section 3</text>
 <line x1="211.2" y1="125.0" x2="233.2" y2="125.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-4)"/>
 <rect x="237.2" y="88.0" width="151.2" height="74.0" rx="8" fill="#f3e9e1" stroke="#96603f" stroke-width="1.2"/>
-<text x="249.2" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">Descent, section 4</text>
+<text x="249.2" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.0" fill="#23211e">Descent, section 4</text>
 <line x1="388.4" y1="125.0" x2="410.4" y2="125.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-4)"/>
 <rect x="414.4" y="88.0" width="151.2" height="74.0" rx="8" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.2"/>
-<text x="426.4" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">Registration,</text>
-<text x="426.4" y="130.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">section 5</text>
+<text x="426.4" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.0" fill="#23211e">Registration,</text>
+<text x="426.4" y="130.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.0" fill="#23211e">section 5</text>
 <line x1="565.6" y1="125.0" x2="587.6" y2="125.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-4)"/>
 <rect x="591.6" y="88.0" width="151.2" height="74.0" rx="8" fill="#f2eddd" stroke="#8b7434" stroke-width="1.2"/>
-<text x="603.6" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">Naturalisation,</text>
-<text x="603.6" y="130.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">section 6</text>
+<text x="603.6" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.0" fill="#23211e">Naturalisation,</text>
+<text x="603.6" y="130.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.0" fill="#23211e">section 6</text>
 <line x1="742.8" y1="125.0" x2="764.8" y2="125.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-4)"/>
 <rect x="768.8" y="88.0" width="151.2" height="74.0" rx="8" fill="#f1e5e5" stroke="#74383c" stroke-width="1.2"/>
-<text x="780.8" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">Incorporated</text>
-<text x="780.8" y="130.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">territory, section</text>
-<text x="780.8" y="146.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">7</text>
+<text x="780.8" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.0" fill="#23211e">Incorporated</text>
+<text x="780.8" y="130.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.0" fill="#23211e">territory, section</text>
+<text x="780.8" y="146.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.0" fill="#23211e">7</text>
 <rect x="28" y="180" width="924" height="88" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
 <rect x="28" y="180" width="4" height="88" fill="#8b7434"/>
 <text x="46.0" y="200.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
@@ -363,42 +390,57 @@ applicant takes an oath of allegiance.</p>
 <p><b>Section 6, naturalisation.</b> The applicant must have resided in India for the twelve months
 immediately before the application and for eleven of the fourteen years before that, must be of good
 character, must have adequate knowledge of a language in the Eighth Schedule, and must intend to
-reside in India. This is the section the CAA amended, and it is the reason the section number
-appears in every article about that Act.</p>
+reside in India. This is the section whose residence requirement the CAA of 2019 reduced, and it did
+so by amending the <b>Third Schedule</b> and by opening a new route in <b>section 6B</b>; the section
+number that appears in every article about that Act is therefore not the only one that matters, and
+5.6 sets out the four changes the Act makes.</p>
 
 <p><b>Section 7, incorporated territory.</b> When territory becomes part of India, the Central
 Government may specify by notification who becomes a citizen. Goa in 1961, Puducherry in 1962 and
 Sikkim in 1975 came in this way.</p>
 
-<figure id="citizenship-fig-5" class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 466" style="display:block;width:100%;height:auto" data-layout="timeline" role="img" aria-label="A vertical spine runs from 1950 to 2024, giving each amendment or statute and the single change it made to the law of citizenship."><defs><marker id="ar-5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="466" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17" fill="#23211e" font-weight="600">Five moments that changed Indian citizenship after the text was written</text><line x1="172.0" y1="68.0" x2="172.0" y2="307.0" stroke="#ddd5c6" stroke-width="1.6" marker-end="url(#ar-5)"/>
+<figure id="citizenship-fig-5" class="fig" data-slug="ch06-dates"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 582" style="display:block;width:100%;height:auto" data-layout="timeline" role="img" aria-label="A vertical spine runs from 1950 to 2024. The first beat is Part II in 1950, the second is the Act of 1955, which is the law and not an amendment, and then the five amendments, each with the year of its Act: 1986, in force on 1 July 1987, which tightened the birth rule to one citizen parent; 2003, in force on 3 December 2004, which took the birth rule to parentage; 2005, which created the OCI card; 2015, which merged the PIO scheme into it; and 2019, the CAA, whose rules were notified in 2024."><defs><marker id="ar-5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="582" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">The Act, and the five amendments that changed it</text><line x1="172.0" y1="68.0" x2="172.0" y2="423.0" stroke="#ddd5c6" stroke-width="1.6" marker-end="url(#ar-5)"/>
 <text x="58.0" y="92.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#33475b" font-weight="600">26 Jan 1950</text>
 <circle cx="172" cy="86" r="7" fill="#33475b" stroke="#fdfcf8" stroke-width="2"/>
 <text x="198.0" y="92.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211e">Part II comes into force and fixes citizenship at commencement only</text>
 <text x="58.0" y="150.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#96603f" font-weight="600">1955</text>
 <circle cx="172" cy="144" r="7" fill="#96603f" stroke="#fdfcf8" stroke-width="2"/>
-<text x="198.0" y="150.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211e">The Citizenship Act supplies the permanent law that Article 11 had</text>
-<text x="198.0" y="167.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211e">promised</text>
-<text x="58.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#3e5a4c" font-weight="600">1987 and 2003</text>
+<text x="198.0" y="150.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211e">The Citizenship Act, which is the law itself and not an amendment</text>
+<text x="58.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#3e5a4c" font-weight="600">1986</text>
 <circle cx="172" cy="202" r="7" fill="#3e5a4c" stroke="#fdfcf8" stroke-width="2"/>
-<text x="198.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211e">Birth-based citizenship is narrowed twice, towards parentage</text>
-<text x="58.0" y="266.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#8b7434" font-weight="600">2015</text>
-<circle cx="172" cy="260" r="7" fill="#8b7434" stroke="#fdfcf8" stroke-width="2"/>
-<text x="198.0" y="266.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211e">The PIO scheme is merged into the OCI card</text>
-<text x="58.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#74383c" font-weight="600">2019 and 2024</text>
-<circle cx="172" cy="318" r="7" fill="#74383c" stroke="#fdfcf8" stroke-width="2"/>
-<text x="198.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211e">The CAA is passed, and its rules are notified five years later</text>
-<rect x="28" y="342" width="924" height="88" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
-<rect x="28" y="342" width="4" height="88" fill="#8b7434"/>
-<text x="46.0" y="362.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
-<text x="46.0" y="382.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">The pattern is the point. The Constitution has not been amended on citizenship since 1950. Every change in this figure</text>
-<text x="46.0" y="400.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">was made by statute under Article 11, which is why a question that asks what the Constitution says about citizenship</text>
-<text x="46.0" y="418.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">has a short answer and a long footnote.</text></svg><figcaption><span class="fignum">Fig 5</span><b>The statute did all the work</b>. Part II frozen, the Act amended five times. The dates to carry are 1955, 1987, 2003, 2015 and 2019.</figcaption></figure>
+<text x="198.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211e">The birth rule tightens to one citizen parent, in force on 1 July 1987</text>
+<text x="58.0" y="266.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#33475b" font-weight="600">2003</text>
+<circle cx="172" cy="260" r="7" fill="#33475b" stroke="#fdfcf8" stroke-width="2"/>
+<text x="198.0" y="266.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211e">The birth rule tightens again, to parentage, in force on 3 December</text>
+<text x="198.0" y="283.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211e">2004</text>
+<text x="58.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#8b7434" font-weight="600">2005</text>
+<circle cx="172" cy="318" r="7" fill="#8b7434" stroke="#fdfcf8" stroke-width="2"/>
+<text x="198.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211e">The OCI card is created</text>
+<text x="58.0" y="382.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#8b7434" font-weight="600">2015</text>
+<circle cx="172" cy="376" r="7" fill="#8b7434" stroke="#fdfcf8" stroke-width="2"/>
+<text x="198.0" y="382.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211e">The PIO scheme is merged into the OCI card</text>
+<text x="58.0" y="440.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#74383c" font-weight="600">2019</text>
+<circle cx="172" cy="434" r="7" fill="#74383c" stroke="#fdfcf8" stroke-width="2"/>
+<text x="198.0" y="440.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211e">The CAA is passed, and its rules are notified in 2024</text>
+<rect x="28" y="458" width="924" height="88" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="458" width="4" height="88" fill="#8b7434"/>
+<text x="46.0" y="478.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="498.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">The pattern is the point. The Constitution has not been amended on citizenship since 1950. Every change in this figure</text>
+<text x="46.0" y="516.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">was made by statute under Article 11, which is why a question that asks what the Constitution says about citizenship</text>
+<text x="46.0" y="534.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">has a short answer and a long footnote.</text></svg><figcaption><span class="fignum">Fig 5</span><b>The statute did all the work</b>. Part II frozen, and the Act amended five times: 1986, in force 1 July 1987; 2003, in force 3 December 2004; 2005, the OCI card; 2015, the PIO merger; 2019, the CAA. 1955 is the Act and not an amendment.</figcaption></figure>
 
 <p>The figure above is the whole history in five lines, and it makes a point that a page of prose
 would take longer to make. The Constitution has not been amended on citizenship since 1950. Every
-change has been made by statute under Article 11, so that a question about citizenship by birth is a question about the Act of 1955 and its amendments.</p>
+change has been made by statute under Article 11, so that a question about citizenship by birth is a
+question about the Act of 1955 and its amendments. Those amendments are <b>five</b>, and each is worth
+knowing with the year of its Act and the year it came into force: <b>1986</b>, the birth rule
+tightened to one citizen parent, in force <b>1 July 1987</b>; <b>2003</b>, the parentage rule for
+births after <b>3 December 2004</b>; <b>2005</b>, which created the <b>OCI</b> card; <b>2015</b>,
+which merged the <b>PIO</b> scheme into the OCI card; and <b>2019</b>, the <b>CAA</b>. <b>1955 is the
+Act and not an amendment</b>, and a list that begins with 1955 is dating the statute and not counting
+its changes.</p>
 
-<h2 id="s5-4" data-num="6.4" data-nav="Three ways out" data-group="Part 2 · The statute"><span class="n">5.4</span>Three ways out, and one of them is automatic</h2>
+<h2 id="s5-4" data-num="5.4" data-nav="Three ways out" data-group="Part 2 · The statute"><span class="n">5.4</span>Three ways out, and one of them is automatic</h2>
 
 <p>Citizenship can be lost in three ways, and the test that separates them is who decides.
 <b>Renunciation</b> under section 8 is the citizen's own act: a declaration by a person of full age,
@@ -410,7 +452,7 @@ grounds are listed: fraud, false representation, disloyalty to the Constitution,
 during a war, imprisonment for two years within five years of naturalisation, or continuous
 residence abroad for seven years without registration.</p>
 
-<figure id="citizenship-fig-6" class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 442" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="tree" role="img" aria-label="A tree divides the loss of citizenship into renunciation, termination and deprivation, with the trigger for each written beside it."><defs><marker id="ar-6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="442" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17" fill="#23211e" font-weight="600">Three ways out, and only one of them is voluntary</text><rect x="44.0" y="82.0" width="206.0" height="62.0" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.4"/>
+<figure id="citizenship-fig-6" class="fig" data-slug="ch06-loss"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 442" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="tree" role="img" aria-label="A tree divides the loss of citizenship into renunciation, termination and deprivation, with the trigger for each written beside it."><defs><marker id="ar-6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="442" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Three ways out, and only one of them is voluntary</text><rect x="44.0" y="82.0" width="206.0" height="62.0" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.4"/>
 <text x="58.0" y="107.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211e" font-weight="600">Losing Indian</text>
 <text x="58.0" y="124.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211e" font-weight="600">citizenship</text>
 <line x1="250.0" y1="109.0" x2="284.0" y2="109.0" stroke="#33475b" stroke-width="1.5"/>
@@ -446,7 +488,7 @@ and it is the same choice as single citizenship seen from the other side. A pers
 American ceases to be Indian on the day the American citizenship is acquired, and no application is
 required to make it so.</p>
 
-<h2 id="s5-5" data-num="6.5" data-nav="The OCI card" data-group="Part 2 · The statute"><span class="n">5.5</span>The OCI card is not a citizenship</h2>
+<h2 id="s5-5" data-num="5.5" data-nav="The OCI card" data-group="Part 2 · The statute"><span class="n">5.5</span>The OCI card is not a citizenship</h2>
 
 <p>The Overseas Citizen of India card was created in <b>2005</b>, and the older Person of Indian
 Origin scheme was merged into it in <b>2015</b>. Its name has cost more marks than any other phrase
@@ -455,23 +497,23 @@ live and work in India indefinitely, to study, and to own residential and commer
 confers no vote, no constitutional office, no membership of a legislature, no agricultural land, and
 no access to the state quotas that a citizen enjoys.</p>
 
-<figure id="citizenship-fig-7" class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 560" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="matrix" role="img" aria-label="A four square matrix sets what a citizen may and may not do against what an Overseas Citizen of India may and may not do, so that the limit of the card is visible."><defs><marker id="ar-7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="560" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17" fill="#23211e" font-weight="600">The OCI card against citizenship: four squares, one line</text><rect x="96.0" y="66.0" width="780.0" height="300.0" rx="6" fill="white" stroke="#ddd5c6" stroke-width="1.2"/>
+<figure id="citizenship-fig-7" class="fig" data-slug="ch06-oci"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 560" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="matrix" role="img" aria-label="A four square matrix sets what a citizen may and may not do against what an Overseas Citizen of India may and may not do, so that the limit of the card is visible."><defs><marker id="ar-7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="560" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">The OCI card against citizenship: four squares, one line</text><rect x="96.0" y="66.0" width="780.0" height="300.0" rx="6" fill="white" stroke="#ddd5c6" stroke-width="1.2"/>
 <rect x="488.0" y="68.0" width="386.0" height="146.0" rx="0" fill="#e9eee9" stroke="none" stroke-width="0"/>
-<text x="508.0" y="100.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13" fill="#3e5a4c" font-weight="600">A citizen may</text>
+<text x="508.0" y="100.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.0" fill="#3e5a4c" font-weight="600">A citizen may</text>
 <text x="508.0" y="124.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211e">- vote and hold constitutional office</text>
 <text x="508.0" y="143.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211e">- buy agricultural land</text>
 <text x="508.0" y="162.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211e">- take any public employment</text>
 <rect x="98.0" y="68.0" width="386.0" height="146.0" rx="0" fill="#eceef1" stroke="none" stroke-width="0"/>
-<text x="118.0" y="100.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13" fill="#33475b" font-weight="600">An OCI may</text>
+<text x="118.0" y="100.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.0" fill="#33475b" font-weight="600">An OCI may</text>
 <text x="118.0" y="124.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211e">- live and work indefinitely</text>
 <text x="118.0" y="143.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211e">- buy residential property</text>
 <text x="118.0" y="162.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211e">- study, with state quotas closed</text>
 <rect x="488.0" y="218.0" width="386.0" height="146.0" rx="0" fill="#f3e9e1" stroke="none" stroke-width="0"/>
-<text x="508.0" y="250.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13" fill="#96603f" font-weight="600">A citizen may not</text>
+<text x="508.0" y="250.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.0" fill="#96603f" font-weight="600">A citizen may not</text>
 <text x="508.0" y="274.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211e">- hold foreign citizenship at the same time</text>
 <text x="508.0" y="293.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211e">- claim a second nationality</text>
 <rect x="98.0" y="218.0" width="386.0" height="146.0" rx="0" fill="#f1e5e5" stroke="none" stroke-width="0"/>
-<text x="118.0" y="250.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13" fill="#74383c" font-weight="600">An OCI may not</text>
+<text x="118.0" y="250.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.0" fill="#74383c" font-weight="600">An OCI may not</text>
 <text x="118.0" y="274.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211e">- vote or contest an election</text>
 <text x="118.0" y="293.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211e">- hold constitutional office</text>
 <text x="118.0" y="312.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211e">- buy agricultural land</text>
@@ -479,8 +521,8 @@ no access to the state quotas that a citizen enjoys.</p>
 <line x1="96.0" y1="216.0" x2="876.0" y2="216.0" stroke="#ddd5c6" stroke-width="1.6"/>
 <line x1="96.0" y1="406.0" x2="900.0" y2="406.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-7)"/>
 <line x1="56.0" y1="366.0" x2="56.0" y2="50.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-7)"/>
-<text x="876.0" y="394.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#6f675c" text-anchor="end" font-weight="600">what the status allows</text>
-<text x="44.0" y="384.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#6f675c" font-weight="600">who holds it</text>
+<text x="876.0" y="394.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.0" fill="#6f675c" text-anchor="end" font-weight="600">what the status allows</text>
+<text x="44.0" y="384.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.0" fill="#6f675c" font-weight="600">who holds it</text>
 <rect x="28" y="436" width="924" height="88" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
 <rect x="28" y="436" width="4" height="88" fill="#8b7434"/>
 <text x="46.0" y="456.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
@@ -494,31 +536,38 @@ the card. The Supreme Court has declined to treat the card as citizenship in sev
 the reason is textual: Article 9 forbids the status the card appears to offer, so the card cannot be
 that status.</p>
 
-<h2 id="s5-6" data-num="6.6" data-nav="The CAA 2019" data-group="Part 3 · The present"><span class="n">5.6</span>The Citizenship Amendment Act 2019, stated exactly</h2>
+<h2 id="s5-6" data-num="5.6" data-nav="The CAA 2019" data-group="Part 3 · The present"><span class="n">5.6</span>The Citizenship Amendment Act 2019, stated exactly</h2>
 
 <p>The Act received assent on <b>12 December 2019</b> and its rules were notified on <b>11 March
-2024</b>. It amends one proviso to section 6 of the Citizenship Act, and that single amendment is
-the whole of its legal content. For a defined class of persons it reduces the residence requirement
-for naturalisation from eleven years to five.</p>
+2024</b>. <b>Act 47 of 2019</b> makes <b>four</b> changes, in four different places in the Act, and an
+answer that names one has answered a quarter of the question. <b>One</b>, it inserts a
+proviso to <b>section 2(1)(b)</b>, the definition of an illegal migrant, so that the named class is
+not to be treated as an illegal migrant for the purposes of the Act. <b>Two</b>, it inserts a new
+<b>section 6B</b> after section 6A, under which the Central Government, or an authority specified by
+it, may grant a <b>certificate of registration or a certificate of naturalisation</b>, so the route
+the Act opens is not naturalisation alone. <b>Three</b>, it amends the <b>Third Schedule</b>, where
+the qualifications for naturalisation live, so that for that class the aggregate residence is read as
+<b>five years in place of eleven</b>. <b>Four</b>, it inserts clause <b>(eei)</b> in section 18(2),
+which is the power under which the rules of 2024 were made.</p>
 
-<figure id="citizenship-fig-8" class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 304" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="flow" role="img" aria-label="Four boxes set out the class the Citizenship Amendment Act 2019 covers, the cut off date, the exempted status required and the concession it gives, which is a shorter residence requirement and not a grant of citizenship."><defs><marker id="ar-8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="304" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17" fill="#23211e" font-weight="600">The CAA 2019 in four boxes, and the box it does not fill</text><rect x="60.0" y="88.0" width="195.5" height="74.0" rx="8" fill="#f3e9e1" stroke="#96603f" stroke-width="1.2"/>
-<text x="72.0" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">Six communities from</text>
-<text x="72.0" y="130.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">Afghanistan, Bangladesh</text>
-<text x="72.0" y="146.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">and Pakistan</text>
+<figure id="citizenship-fig-8" class="fig" data-slug="ch06-caa"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 304" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="flow" role="img" aria-label="Four boxes set out the class the Citizenship Amendment Act 2019 covers, the cut off date, the exempted status required and the concession it gives, which is a shorter residence requirement and not a grant of citizenship."><defs><marker id="ar-8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="304" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">The CAA 2019 in four boxes, and the box it does not fill</text><rect x="60.0" y="88.0" width="195.5" height="74.0" rx="8" fill="#f3e9e1" stroke="#96603f" stroke-width="1.2"/>
+<text x="72.0" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.0" fill="#23211e">Six communities from</text>
+<text x="72.0" y="130.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.0" fill="#23211e">Afghanistan, Bangladesh</text>
+<text x="72.0" y="146.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.0" fill="#23211e">and Pakistan</text>
 <line x1="255.5" y1="125.0" x2="277.5" y2="125.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-8)"/>
 <rect x="281.5" y="88.0" width="195.5" height="74.0" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.2"/>
-<text x="293.5" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">Entry on or before 31</text>
-<text x="293.5" y="130.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">December 2014</text>
+<text x="293.5" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.0" fill="#23211e">Entry on or before 31</text>
+<text x="293.5" y="130.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.0" fill="#23211e">December 2014</text>
 <line x1="477.0" y1="125.0" x2="499.0" y2="125.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-8)"/>
 <rect x="503.0" y="88.0" width="195.5" height="74.0" rx="8" fill="#f2eddd" stroke="#8b7434" stroke-width="1.2"/>
-<text x="515.0" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">Exempted class under the</text>
-<text x="515.0" y="130.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">Passport or Foreigners</text>
-<text x="515.0" y="146.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">Act</text>
+<text x="515.0" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.0" fill="#23211e">Exempted class under the</text>
+<text x="515.0" y="130.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.0" fill="#23211e">Passport or Foreigners</text>
+<text x="515.0" y="146.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.0" fill="#23211e">Act</text>
 <line x1="698.5" y1="125.0" x2="720.5" y2="125.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-8)"/>
 <rect x="724.5" y="88.0" width="195.5" height="74.0" rx="8" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.2"/>
-<text x="736.5" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">Residence for</text>
-<text x="736.5" y="130.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">naturalisation cut from</text>
-<text x="736.5" y="146.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">eleven years to five</text>
+<text x="736.5" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.0" fill="#23211e">Residence for</text>
+<text x="736.5" y="130.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.0" fill="#23211e">naturalisation cut from</text>
+<text x="736.5" y="146.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.0" fill="#23211e">eleven years to five</text>
 <rect x="28" y="180" width="924" height="88" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
 <rect x="28" y="180" width="4" height="88" fill="#8b7434"/>
 <text x="46.0" y="200.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
@@ -528,10 +577,18 @@ for naturalisation from eleven years to five.</p>
 
 <p>The class is defined by four conditions, all of which must be met: the person belongs to one of
 six communities, Hindu, Sikh, Buddhist, Jain, Parsi or Christian; he or she came from Afghanistan,
-Bangladesh or Pakistan; entry into India was on or before <b>31 December 2014</b>; and he or she was
+Bangladesh or Pakistan; entry into India was on or before <b>31 December 2014</b>, the date this edition prints as the text
+of the Act and not as a position confirmed for 2026, because whether any notification has changed it
+is <b>to verify</b> against the Gazette; and he or she was
 exempted from the Passport Act 1920 or the Foreigners Act 1946 by the Central Government, or
 belonged to a class so exempted. The Act excludes the tribal areas of Assam, Meghalaya, Mizoram and
 Tripura, and the states protected by the Inner Line Permit.</p>
+
+<p><b>One subsection acts before any certificate issues.</b> <b>Section 6B(3)</b> provides that
+proceedings pending against such a person, on the question of illegal migration, <b>abate</b> from the
+commencement of the Act, so the Act does something for a person who has applied for nothing. The
+subsection is given here in substance and not as a quotation, because the exact words of Act 47 of
+2019 are <b>to verify</b> against the gazette text before they are set in quotation marks.</p>
 
 <p>Three statements have to be kept apart, and most answers lose marks by merging them. What the Act
 <b>says</b> is a shorter wait for a named class. What its <b>effect</b> is, is that the class is
@@ -547,7 +604,7 @@ rules in 2024 moved the question from the desk to the court.<sup>‡</sup> The a
 lacked power, because Article 11 gave it the power, so they say that the exercise of the power
 classifies by religion and fails the test of reasonable classification under Article 14.</p>
 
-<h2 id="s5-7" data-num="6.7" data-nav="Assam and the NRC" data-group="Part 3 · The present"><span class="n">5.7</span>Assam, the Accord, and the register</h2>
+<h2 id="s5-7" data-num="5.7" data-nav="Assam and the NRC" data-group="Part 3 · The present"><span class="n">5.7</span>Assam, the Accord, and the register</h2>
 
 <p>Assam is the one state where the citizenship question is a question of fact about millions of
 people, and its law is older than the Act of 1955 in spirit. The <b>Assam Accord of 1985</b> fixed
@@ -568,7 +625,7 @@ decide citizenship. The CAA is an amendment to the naturalisation route, and it 
 country except the protected areas. A person excluded from the register is not thereby a foreigner
 in law, and a person covered by the CAA is not thereby a citizen. Both require a decision by an authority, so that the two debates, often spoken of as one, are legally separate.</p>
 
-<h2 id="s5-8" data-num="6.8" data-nav="The cases" data-group="Part 3 · The present"><span class="n">5.8</span>Four cases that settle the argument</h2>
+<h2 id="s5-8" data-num="5.8" data-nav="The cases" data-group="Part 3 · The present"><span class="n">5.8</span>Four cases that settle the argument</h2>
 
 <p><b>Izhar Ahmad Khan v Union of India</b> (1962) held that Parliament's power under Article 11 is
 wide enough to provide for the determination of citizenship and for rules of evidence on it,
@@ -582,15 +639,17 @@ duration of the stay. The case accounts for the purposeful construction of the a
 
 <p><b>Sarbananda Sonowal</b> (2005) is the strongest judicial statement on illegal migration. The
 Court held that the presence of a large number of illegal migrants from Bangladesh was an act of
-aggression on the state and that the tribunal Act had to go. Its second judgment in 2015 sustained
-the process that produced the register.</p>
+aggression on the state and that the tribunal Act had to go. The second judgment of the Sonowal line
+is a separate decision about a later order of the tribunals, and <b>its year and its holding are to
+verify</b> against the report before either is printed here, which is why this edition prints neither
+and says so.</p>
 
 <p><b>Assam Sanmilita Mahasangha</b> (2014) declined to disturb the 1971 cut off, and it is the case
 to cite when a question asks why Assam's register does not look for the 1951 census. The answer is
 that the state's citizenship facts were settled by a political agreement of 1985 which the Court
 declined to rewrite.</p>
 
-<h2 id="s5-9" data-num="6.9" data-nav="The exam lens" data-group="Part 4 · The examination"><span class="n">5.9</span>Examination relevance: five dates and one distinction</h2>
+<h2 id="s5-9" data-num="5.9" data-nav="The exam lens" data-group="Part 4 · The examination"><span class="n">5.9</span>Examination relevance: six dates and one distinction</h2>
 
 <p>Prelims sets this chapter as a date question, and the dates are these. <b>19 July 1948</b> is the
 line for migration from Pakistan, under Article 6. <b>1 March 1947</b> is the line for migration to
@@ -611,14 +670,18 @@ because it cannot be fought on Article 11.</p>
 territory and has moved towards parentage, and the only text that could have stopped the move, Part
 II, was written to allow it.</p>
 
-<h2 id="s5-10" data-num="6.10" data-nav="Madhya Pradesh" data-group="Part 5 · Madhya Pradesh and the present"><span class="n">5.10</span>Madhya Pradesh: domicile without a border</h2>
+<h2 id="s5-10" data-num="5.10" data-nav="Madhya Pradesh" data-group="Part 5 · Madhya Pradesh and the present"><span class="n">5.10</span>Madhya Pradesh: domicile without a border</h2>
 
 <div class="box mp"><span class="tag">Madhya Pradesh</span>
 <p><b>MP 1 · No border, no register.</b> Madhya Pradesh shares no international boundary, and the
 citizenship questions that dominate Assam do not arise here as questions of fact. There is no
 register of citizens in the state and no detection process. A question that asks which states have a
-border and which do not is easier than it looks: the seven states with a land border with Bangladesh
-or Pakistan carry the administrative load, and Madhya Pradesh is not one of them.</p>
+border and which do not is easier than it looks: the <b>eight</b> States with a land border with
+Pakistan or Bangladesh carry the administrative load, and Madhya Pradesh is not one of them.
+<b>Gujarat, Rajasthan and Punjab</b> are on the Pakistan side, and <b>West Bengal, Assam, Meghalaya,
+Tripura and Mizoram</b> are on the Bangladesh side; the two Union territories on the Pakistan side,
+<b>Jammu and Kashmir</b> and <b>Ladakh</b>, are territories and not States, which is why the count is
+eight and not ten.</p>
 
 <p><b>MP 2 · Domicile is not citizenship.</b> The state government requires a domicile certificate
 for residence based concessions in state services and in professional admissions. The certificate
@@ -643,7 +706,7 @@ question of foreign nationality arises in a court or a tribunal.</p>
 स्वेच्छा से अर्जन · अधिवास प्रमाण पत्र · राष्ट्रीय नागरिक पंजी</p>
 </div>
 
-<h2 id="s5-11" data-num="6.11" data-nav="Current affairs" data-group="Part 5 · Madhya Pradesh and the present"><span class="n">5.11</span>Current affairs: two windows</h2>
+<h2 id="s5-11" data-num="5.11" data-nav="Current affairs" data-group="Part 5 · Madhya Pradesh and the present"><span class="n">5.11</span>Current affairs: two windows</h2>
 
 <p><b>Window one, 2020 to 2024.</b> The Citizenship Amendment Act was passed in December 2019, and
 the four years that followed were the years of its rules. The Act could not operate without them,
@@ -665,7 +728,7 @@ the argument moves to whether Parliament can be told that a power granted withou
 Either way the chapter's central sentence survives: the Constitution wrote one date, and Parliament
 has written everything since.</p>
 
-<h2 id="s5-12" data-num="6.12" data-nav="The card" data-group="Part 5 · Madhya Pradesh and the present"><span class="n">5.12</span>The card</h2>
+<h2 id="s5-12" data-num="5.12" data-nav="The card" data-group="Part 5 · Madhya Pradesh and the present"><span class="n">5.12</span>The card</h2>
 
 <div class="box card" data-card="s5-12"><span class="tag">The card · Citizenship</span>
 <p><b>The omission.</b> The Constitution does not define a citizen. Part II fixes who was a citizen

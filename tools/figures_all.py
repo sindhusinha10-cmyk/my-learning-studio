@@ -803,6 +803,8 @@ def figure_html(name, number='', bare=False):
     if not fn:
         return f'<!-- missing figure {name} -->'
     title, svg, caption = fn()
+    # a drawing written on a wider grid keeps its canvas instead of being clipped
+    svg = F.fit_canvas(svg)
     plan = ' '.join(PLAN.get(name, []))
     attr = f' data-plan="{plan}"' if plan else ''
     if bare:

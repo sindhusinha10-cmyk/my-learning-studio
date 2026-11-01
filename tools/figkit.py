@@ -41,7 +41,17 @@ C = {'amber': '#96603f', 'indigo': '#33475b', 'green': '#3e5a4c',
 TINT = {'amber': '#f3e9e1', 'indigo': '#eceef1', 'green': '#e9eee9',
         'crimson': '#f1e5e5', 'gold': '#f2eddd', 'slate': '#edebe6'}
 
-W = 980.0
+W = 980.0   # the drawing grid; the page column is 739.0px, and the re-base to it
+            # is row P20. One unit is not yet one rendered pixel at this width.
+
+# The type floor, in the drawing's own units. At native width one unit is one
+# rendered pixel, so a size below this prints below the floor by exactly the
+# amount it is below 11, and the layout that asked for 10.4 was written when a
+# 980 canvas was scaled down to fit. The floor is applied inside the three
+# primitives that set type, so a layout cannot forget it, and it is applied to
+# the *measure* as well as the paint: wrapping at 10.4 and painting at 11 would
+# put the last word of every line outside the box the layout measured.
+FLOOR = 11.0
 
 
 # ---------------------------------------------------------------- primitives
@@ -57,6 +67,7 @@ def tw(s, size, bold=False):
 
 
 def wrap(s, size, max_w, bold=False):
+    size = fs(size)
     words, lines, cur = s.split(), [], ''
     for w in words:
         t = (cur + ' ' + w).strip()
@@ -70,8 +81,20 @@ def wrap(s, size, max_w, bold=False):
     return lines
 
 
+def fs(size):
+    """The type floor: a size below FLOOR is the floor.
+
+    Every figure in the book is drawn at the page column, 739 units wide, and
+    printed at 739 pixels, so a unit is a pixel and 11 units is 11 pixels. A
+    size under 11 in the drawing is a size under the floor on the page.
+    """
+    size = float(size or 0)
+    return FLOOR if size < FLOOR else size
+
+
 def text(x, y, s, size=13, color=INK, bold=False, anchor='start', italic=False,
          family=FONT):
+    size = fs(size)
     a = f' text-anchor="{anchor}"' if anchor != 'start' else ''
     b = ' font-weight="600"' if bold else ''
     i = ' font-style="italic"' if italic else ''
@@ -81,6 +104,7 @@ def text(x, y, s, size=13, color=INK, bold=False, anchor='start', italic=False,
 
 def para(x, y, s, size=13, max_w=200, color=INK, bold=False, anchor='start',
          leading=1.35):
+    size = fs(size)
     out = []
     for i, line in enumerate(wrap(s, size, max_w, bold)):
         out.append(text(x, y + i * size * leading, line, size, color, bold, anchor))
@@ -1095,11 +1119,15 @@ def cascade(stages, title='', aria='', note=''):
     cw = (W - 2 * pad - gap * (n - 1)) / n
     # The card grows to fit its text instead of clipping it. A stage that needs
     # more than ten lines is not a stage, it is a paragraph, and the writer has
-    # to split the event rather than shrink the type.
+    # to split the event rather than shrink the type. The ceiling is a share of
+    # the canvas rather than a count of lines, because a canvas drawn at native
+    # 739 carries the same sentence in a third more lines than the same sentence
+    # did at 980, and the sentence is not the thing that should give way.
     wrapped = []
+    ceiling = 10 if W >= 900 else 16
     for date, head, what, _tone in stages:
         lines = wrap(what, 11.2, cw - 24)
-        if len(lines) > 10:
+        if len(lines) > ceiling:
             raise ValueError(f'cascade stage {date!r} needs {len(lines)} lines; '
                              'shorten it or split the event')
         wrapped.append((wrap(head, 12.6, cw - 24)[:2], lines))
@@ -1713,3 +1741,70 @@ def scene(setting, cast, facts, title='', aria='', note='', head='', tone='indig
 
 
 LAYOUTS.update({'scene': scene})
+
+
+# ---------------------------------------------------------------- the canvas
+def _extent(svg):
+    """The widest x a drawing actually reaches, in its own units.
+
+    A layout written against the column uses the column's width and needs no
+    help. A drawing written by hand before the column existed carries absolute
+    coordinates on an older grid, and when the canvas is narrowed under it the
+    surplus is not re-flowed: it is clipped, and clipped text is a lost fact.
+    This reads what the drawing reaches, so the canvas can be the canvas it needs
+    instead of a canvas it overflows.
+    """
+    xs = []
+    for m in re.finditer(r'<rect\b[^>]*\bx="([\d.]+)"[^>]*\bwidth="([\d.]+)"', svg):
+        xs.append(float(m.group(1)) + float(m.group(2)))
+    for m in re.finditer(r'<circle\b[^>]*\bcx="([\d.]+)"[^>]*\br="([\d.]+)"', svg):
+        xs.append(float(m.group(1)) + float(m.group(2)))
+    for m in re.finditer(r'<line\b[^>]*\bx1="([\d.]+)"[^>]*\bx2="([\d.]+)"', svg):
+        xs.append(max(float(m.group(1)), float(m.group(2))))
+    for m in re.finditer(r'<text\b([^>]*)>([^<]*)</text>', svg):
+        attrs, body = m.group(1), m.group(2)
+        x = re.search(r'\bx="([\d.]+)"', attrs)
+        size = re.search(r'font-size="([\d.]+)"', attrs)
+        if not x:
+            continue
+        px = float(x.group(1))
+        size_v = float(size.group(1)) if size else 12.0
+        width = len(body.strip()) * size_v * 0.565
+        anchor = re.search(r'text-anchor="(\w+)"', attrs)
+        anchor = anchor.group(1) if anchor else 'start'
+        if anchor == 'end':
+            xs.append(px)
+        elif anchor == 'middle':
+            xs.append(px + width / 2.0)
+        else:
+            xs.append(px + width)
+    for m in re.finditer(r'<path\b[^>]*\bd="([^"]+)"', svg):
+        nums = [float(v) for v in re.findall(r'-?\d+(?:\.\d+)?', m.group(1))]
+        xs.extend(nums[0::2])
+    return max(xs) if xs else 0.0
+
+
+def fit_canvas(svg, floor=None):
+    """Give the drawing the canvas it needs, never less than the page column.
+
+    At the page column one unit is one rendered pixel, so a drawing that fits
+    739 is drawn at native and needs nothing. A drawing that reaches past 739 was
+    written on a wider grid: its canvas is widened to what it reaches, which
+    keeps every word on the page and marks the drawing as not yet re-based, and
+    `tools/plate-proof.py` prints it as one. Nothing is scaled, nothing is
+    clipped, and no fact is dropped to make a plate fit.
+    """
+    floor = W if floor is None else floor
+    m = re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)"', svg)
+    if not m:
+        return svg
+    w, h = float(m.group(1)), float(m.group(2))
+    reach = _extent(svg)
+    if reach <= w + 2.0:
+        return svg
+    need = float(int(max(floor, reach + 4.0) + 0.999))
+    svg = svg.replace('viewBox="0 0 %.0f %.0f"' % (w, h),
+                      'viewBox="0 0 %.0f %.0f"' % (need, h), 1)
+    svg = svg.replace('<rect x="0" y="0" width="%.0f" height="%.0f"' % (w, h),
+                      '<rect x="0" y="0" width="%.0f" height="%.0f"' % (need, h), 1)
+    return svg

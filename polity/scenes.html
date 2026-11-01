@@ -6,6 +6,31 @@
 <title>The scenes | Polity Notes</title>
 <meta name="description" content="Every illustrated event in the polity course">
 <link rel="stylesheet" href="assets/notes.css">
+<style>
+/* The handwriting face, per polity/research/FONT-DECISION-01.md section 5.1, pasted
+   and not rewritten except for one thing: the URL prefix is the token {{A}}, because
+   this file is read by two builds that stand in different directories. build_book.py
+   substitutes ../assets/ for the pages in polity/book/; build_polity.py substitutes
+   assets/ for the site pages beside assets/. tools/check_fonts.py resolves every
+   substituted URL against the page that carries it and fails the build on a miss.
+
+   Why this is a separate file and not a block of notes.css: the site build LINKS
+   notes.css rather than inlining it, and a url() inside a linked sheet resolves
+   against the sheet's own directory, so a token written there could not be
+   substituted by any build. A file that is only ever inlined has no such problem. */
+@font-face{
+  font-family:"Kalam";font-style:normal;font-weight:400;font-display:swap;
+  src:url(assets/fonts/kalam-latin-400-normal.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,
+    U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face{
+  font-family:"Kalam";font-style:normal;font-weight:400;font-display:swap;
+  src:url(assets/fonts/kalam-devanagari-400-normal.woff2) format("woff2");
+  unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,
+    U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;
+}
+</style>
 </head>
 <body>
 <div class="readbar"></div>
@@ -61,7 +86,7 @@
 <figure class="fig scene" id="01-p20-shankar-shah"><img src="assets/img/01-p20-shankar-shah.webp" alt="Shankar Shah and Raghunath Shah, 1857" loading="lazy"><figcaption><span class="fignum">01-P20-SHANKAR-SHAH</span><b>Shankar Shah and Raghunath Shah, 1857</b><span class="what">Shankar Shah, the Gond ruler of Jabalpur, and his son Raghunath Shah raised the standard in the Mahakoshal country in 1857 and were executed by being blown from guns. Their deaths are among the events that ended the Company's claim to govern. Reconstruction.</span></figcaption></figure>
 <figure class="fig scene" id="01-p21-communal-award-talks"><img src="assets/img/01-p21-communal-award-talks.webp" alt="The talks of 1932" loading="lazy"><figcaption><span class="fignum">01-P21-COMMUNAL-AWARD-TALKS</span><b>The talks of 1932</b><span class="what">Negotiations in 1932 over the Communal Award of 16 August, which gave separate electorates to the Depressed Classes. M. K. Gandhi, in the Yerwada jail, resisted it by fast, and the result was the Poona Pact. Reconstruction.</span></figcaption></figure>
 <figure class="fig scene" id="01-p22-indigo"><img src="assets/img/01-p22-indigo.webp" alt="The indigo refusal, 1859" loading="lazy"><figcaption><span class="fignum">01-P22-INDIGO</span><b>The indigo refusal, 1859</b><span class="what">Ryots in Nadia and elsewhere in Bengal decline to sow indigo at the planter's price in 1859. The refusal was organised village by village, the Indigo Commission reported in 1860, and no ryot could afterwards be compelled to grow it. Reconstruction.</span></figcaption></figure>
-<figure class="fig scene" id="01-p23-house-of-lords"><img src="assets/img/01-p23-house-of-lords.webp" alt="The Lords, December 1783" loading="lazy"><figcaption><span class="fignum">01-P23-HOUSE-OF-LORDS</span><b>The Lords, December 1783</b><span class="what">Peers in the House of Lords debate Fox's India Bill in December 1783. The bill, which would have transferred the Company's territories to seven Crown commissioners, was defeated on 17 December, and Pitt took office. Reconstruction.</span></figcaption></figure>
+<figure class="fig scene" id="01-p23-house-of-lords"><img src="assets/img/01-p23-house-of-lords.webp" alt="The Lords, December 1783" loading="lazy"><figcaption><span class="fignum">01-P23-HOUSE-OF-LORDS</span><b>The Lords, December 1783</b><span class="what">Peers in the House of Lords debate Fox's India Bill in December 1783. The bill, which would have transferred the Company's territories to seven Crown commissioners, was defeated on 17 December 1783 by 95 votes to 76, and the ministry was dismissed the next day, when Pitt took office. Reconstruction.</span></figcaption></figure>
 <figure class="fig scene" id="01-p24-cabinet-mission"><img src="assets/img/01-p24-cabinet-mission.webp" alt="The Cabinet Mission, 1946" loading="lazy"><figcaption><span class="fignum">01-P24-CABINET-MISSION</span><b>The Cabinet Mission, 1946</b><span class="what">The Cabinet Mission of 1946, with Lord Pethick-Lawrence, Secretary of State for India, Sir Stafford Cripps and A. V. Alexander at the table, negotiates with Indian leaders the plan that produced the Constituent Assembly. Reconstruction.</span></figcaption></figure>
 <figure class="fig scene" id="01-p25-poona-pact"><img src="assets/img/01-p25-poona-pact.webp" alt="The Poona Pact, 1932" loading="lazy"><figcaption><span class="fignum">01-P25-POONA-PACT</span><b>The Poona Pact, 1932</b><span class="what"><b>1932</b>: Separate electorates for Depressed Classes replaced by reserved seats: the origin of the reserved-constituency device</span></figcaption></figure>
 <figure class="fig scene" id="01-p26-north-1773"><img src="assets/img/01-p26-north-1773.webp" alt="Lord North, 1773" loading="lazy"><figcaption><span class="fignum">01-P26-NORTH-1773</span><b>Lord North, 1773</b><span class="what">Lord North, Prime Minister and First Lord of the Treasury, moves the Regulating Bill in the Commons on 18 May 1773. It carried the loan of 1.4 million pounds and the first statutory regulation of the Company's Indian government. Reconstruction.</span></figcaption></figure>

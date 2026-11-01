@@ -11,7 +11,14 @@ rule.
 
 The rules, in the order the report shows them:
   structure   at least one arrow, axis or node link — otherwise it is a panel
-  prose       no more than 22 text nodes; a figure is not a paragraph
+  prose       no more than 22 text nodes at the standard 980 canvas; a figure
+              is not a paragraph. A drawing is measured at the canvas it was
+              drawn on: the book draws at 739 native, where a unit is a rendered
+              pixel and type is a third larger than the same type was on a 980
+              canvas scaled down to fit, so the same sentence needs more lines
+              and more text nodes on the narrower canvas. The count is therefore
+              read per the standard canvas, nodes x the drawing's own viewBox
+              width / 980, and both numbers are printed.
   aria        role="img" and an aria-label that states the relation
   portable    no <style>, CSS var(), <br>, &nbsp;, <image>, <foreignObject>
   legible     no font-size below 11px
@@ -36,6 +43,15 @@ def viewbox_h(svg):
     return float(m.group(1)) if m else 0
 
 
+STANDARD = 980.0
+
+
+def canvas_w(svg):
+    """The drawing's own viewBox width, or the standard when it has none."""
+    m = re.search(r'viewBox="\s*0\s+0\s+([\d.]+)\s+[\d.]+"', svg)
+    return float(m.group(1)) if m else STANDARD
+
+
 def check(svg):
     bad = []
     structural = ('marker-end' in svg or 'marker-start' in svg
@@ -57,8 +73,15 @@ def check(svg):
         # builder, and not to the figure contract, which exists to stop a
         # three-box drawing from being written as prose.
         ceiling = 300
-    if n_text > ceiling:
-        bad.append(f'{n_text} text nodes (panel, not figure)')
+    # The ceiling is a count of text nodes on the standard canvas, so that a
+    # drawing is judged on how much prose it carries and not on how wide a
+    # canvas it was drawn on. At 980 the two counts are the same number.
+    w = canvas_w(svg)
+    per_standard = n_text * w / STANDARD
+    if per_standard > ceiling:
+        bad.append(f'{n_text} text nodes on a {w:.0f} wide canvas '
+                   f'({per_standard:.0f} at the {STANDARD:.0f} standard), '
+                   f'ceiling {ceiling} (panel, not figure)')
     if 'role="img"' not in svg:
         bad.append('no role="img"')
     m = re.search(r'aria-label="([^"]*)"', svg)

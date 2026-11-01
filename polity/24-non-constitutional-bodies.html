@@ -6,6 +6,31 @@
 <title>Non-Constitutional Bodies | Polity Notes</title>
 <meta name="description" content="NITI Aayog, NHRC, CIC, CVC, CBI and Lokpal ,  statutory and executive bodies that do the state’s work.">
 <link rel="stylesheet" href="assets/notes.css">
+<style>
+/* The handwriting face, per polity/research/FONT-DECISION-01.md section 5.1, pasted
+   and not rewritten except for one thing: the URL prefix is the token {{A}}, because
+   this file is read by two builds that stand in different directories. build_book.py
+   substitutes ../assets/ for the pages in polity/book/; build_polity.py substitutes
+   assets/ for the site pages beside assets/. tools/check_fonts.py resolves every
+   substituted URL against the page that carries it and fails the build on a miss.
+
+   Why this is a separate file and not a block of notes.css: the site build LINKS
+   notes.css rather than inlining it, and a url() inside a linked sheet resolves
+   against the sheet's own directory, so a token written there could not be
+   substituted by any build. A file that is only ever inlined has no such problem. */
+@font-face{
+  font-family:"Kalam";font-style:normal;font-weight:400;font-display:swap;
+  src:url(assets/fonts/kalam-latin-400-normal.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,
+    U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face{
+  font-family:"Kalam";font-style:normal;font-weight:400;font-display:swap;
+  src:url(assets/fonts/kalam-devanagari-400-normal.woff2) format("woff2");
+  unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,
+    U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;
+}
+</style>
 </head>
 <body>
 <div class="readbar"></div>
@@ -121,16 +146,15 @@
     <a href="25-regulatory-quasi-judicial.html" class="chap"><span>25</span> Regulatory &amp; Quasi-Judicial Bodies</a>
     <a href="26-elections-rpa.html" class="chap"><span>26</span> Elections &amp; Electoral Reforms</a>
     <a href="27-administration-governance.html" class="chap"><span>27</span> Administration &amp; Governance</a>
-    <a href="28-elite-document.html" class="chap"><span>28</span> “An Elite Document”?</a>
-    <a href="29-mains-answer.html" class="chap"><span>29</span> Mains Answer Lab</a>
+    <a href="28-mains-answer.html" class="chap"><span>28</span> Mains Answer Lab</a>
     </div>
     </details>
     </aside>
 
   <main class="main">
     <div class="wrap">
-<div class="chapopen" data-chapter="24">
-<span class="chapno">Chapter 24</span>
+<div class="chapopen" data-chapter="23">
+<span class="chapno">Chapter 23</span>
 <h1>The Non Constitutional Bodies,<br>and the Difference Between Advising and Stopping</h1>
 <p class="dek">Everything in this chapter was made by a statute, a resolution or an executive order, and
 not one of them was written into the Constitution. That single fact does not make them weak: the Bar
@@ -150,7 +174,7 @@ disqualify a person; the Law Commission; delimitation and why 2026 is not 2002; 
 five bodies, read as a ledger rather than as a list.</div>
 </div>
 
-<h2 id="s23-0" data-station="s23-0" data-num="24.0" data-nav="Three kinds of body" data-group="Part 1 · The triage"><span class="n">23.0</span>Three kinds of body, and the question that sorts them</h2>
+<h2 id="s23-0" data-station="s23-0" data-num="23.0" data-nav="Three kinds of body" data-group="Part 1 · The triage"><span class="n">23.0</span>Three kinds of body, and the question that sorts them</h2>
 
 <p><b>The answer in twenty seconds.</b> Ask one question of any institution in this chapter: <b>who made
 it, and can that maker unmake it?</b> A body written into the Constitution is unmade only by an amendment;
@@ -159,41 +183,42 @@ resolution of the government can be ended by another resolution on any working d
 tenure; this chapter's test is <b>the instrument</b>, and the two tests point the same way almost every
 time.</p>
 
-<figure id="non-constitutional-bodies-fig-1" class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 504" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="fork" role="img" aria-label="A fork with three prongs from a hub labelled three kinds of body. The first prong is constitutional: the Election Commission under Article 324, named by the Constitution, with a removal test that is a judge’s. The second is statutory: the National Human Rights Commission under the Act of 1993, named by a statute that the same majority can amend. The third is executive: NITI Aayog under the resolution of 1 January 2015, with neither a statute nor a tenure."><defs><marker id="ar-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="504" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17" fill="#23211e" font-weight="600">Three kinds of body, and the one test that separates them</text><rect x="58.0" y="160.0" width="124.0" height="80.0" rx="8" fill="#edebe6" stroke="#5a544b" stroke-width="1.4"/>
+<figure id="non-constitutional-bodies-fig-1" class="fig" data-slug="ch23-fork"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 504" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="fork" role="img" aria-label="A fork with three prongs from a hub labelled three kinds of body. The first prong is constitutional: the Election Commission under Article 324, named by the Constitution, with a removal test that is a judge’s. The second is statutory: the National Human Rights Commission under the Act of 1993, named by a statute that the same majority can amend. The third is executive: NITI Aayog under the resolution of 1 January 2015, with neither a statute nor a tenure."><defs><marker id="ar-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="504" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Three kinds of body, and the one test that separates them</text><rect x="58.0" y="160.0" width="124.0" height="80.0" rx="8" fill="#edebe6" stroke="#5a544b" stroke-width="1.4"/>
 <text x="68.0" y="182.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211e" font-weight="600">Three kinds of</text>
 <text x="68.0" y="197.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211e" font-weight="600">body</text>
 <line x1="182.0" y1="200.0" x2="224.0" y2="200.0" stroke="#5a544b" stroke-width="1.6"/>
 <line x1="224.0" y1="126.0" x2="224.0" y2="342.0" stroke="#5a544b" stroke-width="1.6"/>
 <line x1="224.0" y1="126.0" x2="258.0" y2="126.0" stroke="#33475b" stroke-width="1.6" marker-end="url(#ar-1)"/>
 <rect x="262.0" y="92.0" width="330.0" height="68.0" rx="7" fill="#eceef1" stroke="#33475b" stroke-width="1.3"/>
-<text x="274.0" y="112.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.4" fill="#33475b" font-weight="600">CONSTITUTIONAL</text>
-<text x="274.0" y="129.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#23211e">the Election Commission, Article 324</text>
+<text x="274.0" y="112.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#33475b" font-weight="600">CONSTITUTIONAL</text>
+<text x="274.0" y="129.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">the Election Commission, Article 324</text>
 <rect x="606.0" y="92.0" width="334.0" height="68.0" rx="7" fill="white" stroke="#ddd5c6" stroke-width="1.0"/>
-<text x="618.0" y="116.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#23211e">the Constitution names it and the removal test is</text>
-<text x="618.0" y="130.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#23211e">a judge’s</text>
+<text x="618.0" y="116.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">the Constitution names it and the removal test is</text>
+<text x="618.0" y="130.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">a judge’s</text>
 <line x1="224.0" y1="234.0" x2="258.0" y2="234.0" stroke="#96603f" stroke-width="1.6" marker-end="url(#ar-1)"/>
 <rect x="262.0" y="200.0" width="330.0" height="68.0" rx="7" fill="#f3e9e1" stroke="#96603f" stroke-width="1.3"/>
-<text x="274.0" y="220.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.4" fill="#96603f" font-weight="600">STATUTORY</text>
-<text x="274.0" y="237.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#23211e">the National Human Rights Commission, the 1993 Act</text>
+<text x="274.0" y="220.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#96603f" font-weight="600">STATUTORY</text>
+<text x="274.0" y="237.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">the National Human Rights Commission, the 1993</text>
+<text x="274.0" y="251.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">Act</text>
 <rect x="606.0" y="200.0" width="334.0" height="68.0" rx="7" fill="white" stroke="#ddd5c6" stroke-width="1.0"/>
-<text x="618.0" y="224.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#23211e">a statute names it, and the same majority can</text>
-<text x="618.0" y="238.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#23211e">amend the statute</text>
+<text x="618.0" y="224.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">a statute names it, and the same majority can</text>
+<text x="618.0" y="238.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">amend the statute</text>
 <line x1="224.0" y1="342.0" x2="258.0" y2="342.0" stroke="#74383c" stroke-width="1.6" marker-end="url(#ar-1)"/>
 <rect x="262.0" y="308.0" width="330.0" height="68.0" rx="7" fill="#f1e5e5" stroke="#74383c" stroke-width="1.3"/>
-<text x="274.0" y="328.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.4" fill="#74383c" font-weight="600">EXECUTIVE</text>
-<text x="274.0" y="345.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#23211e">NITI Aayog, the resolution of 1 January 2015</text>
+<text x="274.0" y="328.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#74383c" font-weight="600">EXECUTIVE</text>
+<text x="274.0" y="345.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">NITI Aayog, the resolution of 1 January 2015</text>
 <rect x="606.0" y="308.0" width="334.0" height="68.0" rx="7" fill="white" stroke="#ddd5c6" stroke-width="1.0"/>
-<text x="618.0" y="332.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#23211e">neither a statute nor a tenure, so a resolution</text>
-<text x="618.0" y="346.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#23211e">can end it</text>
-<text x="262.0" y="74.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#6f675c" font-weight="600">THE BODY</text>
-<text x="606.0" y="74.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#6f675c" font-weight="600">WHAT THAT DECIDES</text>
+<text x="618.0" y="332.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">neither a statute nor a tenure, so a resolution</text>
+<text x="618.0" y="346.9" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">can end it</text>
+<text x="262.0" y="74.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#6f675c" font-weight="600">THE BODY</text>
+<text x="606.0" y="74.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#6f675c" font-weight="600">WHAT THAT DECIDES</text>
 <rect x="28" y="398" width="924" height="70" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
 <rect x="28" y="398" width="4" height="70" fill="#8b7434"/>
 <text x="46.0" y="418.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
 <text x="46.0" y="438.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">The National Human Rights Commission sounds constitutional and is not: it is a creature of the 1993 Act, and</text>
 <text x="46.0" y="456.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">Parliament could repeal that Act by simple majority tomorrow.</text></svg><figcaption><span class="fignum">Fig 1</span><b>Three kinds of body, three kinds of power</b>. Constitutional, statutory and executive, with one example each and the consequence of the category.</figcaption></figure>
 
-<p><b>Why the fork and not a list.</b> A list invites the reader to memorise names, and the examination
+<p><b>Why the fork and not a list.</b> A list turns the chapter into a set of names, and the examination
 does not test names. It tests one prong against another: the National Human Rights Commission sounds
 constitutional and is statutory, the National Commission for Backward Classes sounds like it has always
 been there and became constitutional only in 2018, and NITI Aayog sounds like a commission and is a
@@ -210,9 +235,9 @@ jurisdiction, a term and a procedure, and Parliament can change all three. The <
 is chapter 22 and is named here only so that the reader can see what is missing: not one of the sixteen
 stations that follow is a constitutional body.</p>
 
-<p><b>The trap pair.</b> Not "a body created by a resolution does nothing, because it has no statute". NITI
+<p><b>A body without a statute.</b> A body created by a resolution can still do a great deal: NITI
 Aayog's Governing Council is the Chief Ministers of every State and its Vice Chairman sits in the
-government's most consequential room; the risk runs the other way, because a body with no statute can be
+government's most consequential room. The risk runs the other way, because a body with no statute can be
 wound up the day its work displeases the government that made it.</p>
 
 <p><b>The mains ingredient.</b> The fork is an argument about accountability, not a taxonomy. A statutory
@@ -220,7 +245,7 @@ body is accountable to Parliament, which can question it and amend its Act; a re
 accountable to the ministry that created it and to nobody else. That is why the demand in every commission
 report since 1966 has been for a <b>statute</b> rather than for a better resolution.</p>
 
-<h2 id="s23-1" data-station="s23-1" data-num="24.1" data-nav="Bodies made by resolution" data-group="Part 1 · The triage"><span class="n">23.1</span>Two desks with no statute behind them</h2>
+<h2 id="s23-1" data-station="s23-1" data-num="23.1" data-nav="Bodies made by resolution" data-group="Part 1 · The triage"><span class="n">23.1</span>Two desks with no statute behind them</h2>
 
 <p><b>The answer in twenty seconds.</b> <b>NITI Aayog</b> was created by a Government of India resolution
 of <b>1 January 2015</b> and has no statute. The <b>Law Commission</b> was constituted by a resolution in
@@ -229,32 +254,32 @@ neither has a tenure that a member can enforce: they exist for as long as the re
 allowed to stand. NITI Aayog replaced the <b>Planning Commission of 1950</b>, which was also made by a
 resolution, which is the cleanest proof that the instrument is a choice and not an accident.<sup>‡</sup></p>
 
-<figure id="non-constitutional-bodies-fig-2" class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 560" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="room" role="img" aria-label="A room with two desks and a wall board. The board carries one line: the Administrative Reforms Commissions of 1966 and 2005. At the first desk sits NITI Aayog, created by the resolution of 1 January 2015, with a paper on the desk reading Vice Chairman and a Governing Council of Chief Ministers. At the second sits the Law Commission, created by a resolution with a term of three years, with a stack reading more than 275 reports since 1955. Both desks carry the same red stamp: no statute, no tenure."><defs><marker id="ar-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="560" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17" fill="#23211e" font-weight="600">Two rooms where the work is done without a statute</text><rect x="40.0" y="82.0" width="888.0" height="358.0" rx="8" fill="#fbfaf6" stroke="#ddd5c6" stroke-width="1.1"/>
+<figure id="non-constitutional-bodies-fig-2" class="fig" data-slug="ch23-niti"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 560" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="room" role="img" aria-label="A room with two desks and a wall board. The board carries one line: the Administrative Reforms Commissions of 1966 and 2005. At the first desk sits NITI Aayog, created by the resolution of 1 January 2015, with a paper on the desk reading Vice Chairman and a Governing Council of Chief Ministers. At the second sits the Law Commission, created by a resolution with a term of three years, with a stack reading more than 275 reports since 1955. Both desks carry the same red stamp: no statute, no tenure."><defs><marker id="ar-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="560" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Two rooms where the work is done without a statute</text><rect x="40.0" y="82.0" width="888.0" height="358.0" rx="8" fill="#fbfaf6" stroke="#ddd5c6" stroke-width="1.1"/>
 <line x1="52.0" y1="426.0" x2="916.0" y2="426.0" stroke="#ddd5c6" stroke-width="1.6"/>
-<text x="60.0" y="104.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.4" fill="#6f675c" font-weight="600">TWO DESKS, NO STATUTE BEHIND EITHER</text>
+<text x="60.0" y="104.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#6f675c" font-weight="600">TWO DESKS, NO STATUTE BEHIND EITHER</text>
 <rect x="330.0" y="118.0" width="540.0" height="26.0" rx="4" fill="#f2eddd" stroke="#8b7434" stroke-width="1.0"/>
-<text x="344.0" y="136.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.4" fill="#8b7434" font-weight="600">the wall board: the Administrative Reforms Commissions of 1966 and 2005</text>
+<text x="344.0" y="136.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#8b7434" font-weight="600">the wall board: the Administrative Reforms Commissions of 1966 and 2005</text>
 <rect x="70.0" y="158.0" width="384.0" height="82.0" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.4"/>
 <text x="82.0" y="180.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#33475b" font-weight="600">NITI Aayog</text>
-<text x="82.0" y="202.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#23211e">resolution of 1 January 2015</text>
+<text x="82.0" y="202.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">resolution of 1 January 2015</text>
 <rect x="100.0" y="258.0" width="320.0" height="14.0" rx="3" fill="#e6e1d5" stroke="#ddd5c6" stroke-width="1.0"/>
 <line x1="122.0" y1="272.0" x2="122.0" y2="304.0" stroke="#33475b" stroke-width="4.0"/>
 <line x1="398.0" y1="272.0" x2="398.0" y2="304.0" stroke="#33475b" stroke-width="4.0"/>
 <rect x="114.0" y="304.0" width="292.0" height="40.0" rx="5" fill="white" stroke="#33475b" stroke-width="1.1" stroke-dasharray="5 4"/>
-<text x="124.0" y="322.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.4" fill="#23211e">Vice Chairman, and a Governing Council of</text>
-<text x="124.0" y="336.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.4" fill="#23211e">Chief Ministers</text>
+<text x="124.0" y="322.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">Vice Chairman, and a Governing Council of</text>
+<text x="124.0" y="336.9" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">Chief Ministers</text>
 <rect x="114.0" y="358.0" width="200.0" height="26.0" rx="4" fill="#f1e5e5" stroke="#74383c" stroke-width="1.2"/>
-<text x="126.0" y="376.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.4" fill="#74383c" font-weight="600">no statute, no tenure</text>
+<text x="126.0" y="376.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#74383c" font-weight="600">no statute, no tenure</text>
 <rect x="510.0" y="158.0" width="384.0" height="82.0" rx="8" fill="#f3e9e1" stroke="#96603f" stroke-width="1.4"/>
 <text x="522.0" y="180.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#96603f" font-weight="600">Law Commission</text>
-<text x="522.0" y="202.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#23211e">a resolution, and a term of 3 years</text>
+<text x="522.0" y="202.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">a resolution, and a term of 3 years</text>
 <rect x="540.0" y="258.0" width="320.0" height="14.0" rx="3" fill="#e6e1d5" stroke="#ddd5c6" stroke-width="1.0"/>
 <line x1="562.0" y1="272.0" x2="562.0" y2="304.0" stroke="#96603f" stroke-width="4.0"/>
 <line x1="838.0" y1="272.0" x2="838.0" y2="304.0" stroke="#96603f" stroke-width="4.0"/>
 <rect x="554.0" y="304.0" width="292.0" height="40.0" rx="5" fill="white" stroke="#96603f" stroke-width="1.1" stroke-dasharray="5 4"/>
-<text x="564.0" y="322.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.4" fill="#23211e">more than 275 reports since 1955</text>
+<text x="564.0" y="322.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">more than 275 reports since 1955</text>
 <rect x="554.0" y="358.0" width="200.0" height="26.0" rx="4" fill="#f1e5e5" stroke="#74383c" stroke-width="1.2"/>
-<text x="566.0" y="376.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.4" fill="#74383c" font-weight="600">no statute, no tenure</text>
+<text x="566.0" y="376.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#74383c" font-weight="600">no statute, no tenure</text>
 <rect x="28" y="454" width="924" height="70" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
 <rect x="28" y="454" width="4" height="70" fill="#8b7434"/>
 <text x="46.0" y="474.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
@@ -276,9 +301,9 @@ produced fifteen reports, among them the framework that became the <b>Right to I
 the Central Civil Services empanelment guidelines. Three commissions, three implemented outcomes, and not one
 of them created by a statute of its own.<sup>‡</sup></p>
 
-<p><b>The trap pair.</b> Not "the Law Commission is permanent, so it must be statutory". It has been
-constituted afresh for a fixed term since 1955, the present practice being a term of <b>three years</b>, and
-its permanence in the book is the permanence of a habit and not of a legal person.</p>
+<p><b>A Commission without a statute.</b> The Law Commission has been constituted afresh for a fixed
+term since 1955, the present practice being a term of <b>three years</b>, and its permanence in the book is
+the permanence of a habit and not of a legal person.</p>
 
 <p><b>The mains ingredient.</b> The honest answer about resolution bodies is that their influence is real
 and their position is fragile, and the two facts are connected: a body that owes nothing to a statute can be
@@ -290,7 +315,7 @@ behind it to keep asking.</p>
 2015 and has no statute. (ii) The Law Commission is constituted by a resolution and has produced more than
 275 reports since 1955. (iii) The Planning Commission of 1950 was also a resolution body.</p>
 
-<h2 id="s23-2" data-station="s23-2" data-num="24.2" data-nav="The National Human Rights Commission" data-group="Part 2 · The commissions that recommend"><span class="n">23.2</span>The National Human Rights Commission: what it can reach, and what it cannot do</h2>
+<h2 id="s23-2" data-station="s23-2" data-num="23.2" data-nav="The National Human Rights Commission" data-group="Part 2 · The commissions that recommend"><span class="n">23.2</span>The National Human Rights Commission: what it can reach, and what it cannot do</h2>
 
 <p><b>The answer in twenty seconds.</b> The Commission is constituted under <b>section 3 of the Protection
 of Human Rights Act, 1993</b>. Its chairperson is a person who has been the <b>Chief Justice of India or a
@@ -301,33 +326,33 @@ whom at least one is a woman; <b>seven chairpersons of other commissions</b> sit
 chairperson and members hold office for <b>three years or until the age of 70</b>, whichever is
 earlier.<sup>‡</sup></p>
 
-<figure id="non-constitutional-bodies-fig-3" class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 452" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="flow" role="img" aria-label="A flow of four boxes. A complaint of a violation of human rights by a public servant, made within one year. An inquiry with the powers of a civil court, summoning a witness and receiving evidence on affidavit. A finding reported to the government, with a memorandum where action is not taken. A recommendation of compensation or of the initiation of proceedings, which lands in an output tray stamped recommendation only, because the Act gives the commission no power to punish."><defs><marker id="ar-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="452" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17" fill="#23211e" font-weight="600">The commission’s reach, and the stamp at the end of it</text><rect x="40.0" y="96.0" width="200.0" height="96.0" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.3"/>
-<text x="51.0" y="118.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#33475b" font-weight="600">COMPLAINT</text>
-<text x="51.0" y="140.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.6" fill="#23211e">a violation of human rights</text>
-<text x="51.0" y="154.3" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.6" fill="#23211e">by a public servant, within</text>
-<text x="51.0" y="168.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.6" fill="#23211e">one year</text>
+<figure id="non-constitutional-bodies-fig-3" class="fig" data-slug="ch23-nhrc"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1022 452" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="flow" role="img" aria-label="A flow of four boxes. A complaint of a violation of human rights by a public servant, made within one year. An inquiry with the powers of a civil court, summoning a witness and receiving evidence on affidavit. A finding reported to the government, with a memorandum where action is not taken. A recommendation of compensation or of the initiation of proceedings, which lands in an output tray stamped recommendation only, because the Act gives the commission no power to punish."><defs><marker id="ar-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="1022" height="452" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">The commission’s reach, and the stamp at the end of it</text><rect x="40.0" y="96.0" width="200.0" height="96.0" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.3"/>
+<text x="51.0" y="118.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#33475b" font-weight="600">COMPLAINT</text>
+<text x="51.0" y="140.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">a violation of human rights</text>
+<text x="51.0" y="154.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">by a public servant, within</text>
+<text x="51.0" y="169.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">one year</text>
 <line x1="240.0" y1="144.0" x2="262.0" y2="144.0" stroke="#6f675c" stroke-width="1.6" marker-end="url(#ar-3)"/>
 <rect x="266.0" y="96.0" width="200.0" height="96.0" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.3"/>
-<text x="277.0" y="118.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#33475b" font-weight="600">INQUIRY</text>
-<text x="277.0" y="140.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.6" fill="#23211e">the powers of a civil court:</text>
-<text x="277.0" y="154.3" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.6" fill="#23211e">summoning a witness, evidence</text>
-<text x="277.0" y="168.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.6" fill="#23211e">on affidavit</text>
+<text x="277.0" y="118.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#33475b" font-weight="600">INQUIRY</text>
+<text x="277.0" y="140.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">the powers of a civil court:</text>
+<text x="277.0" y="154.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">summoning a witness,</text>
+<text x="277.0" y="169.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">evidence on affidavit</text>
 <line x1="466.0" y1="144.0" x2="488.0" y2="144.0" stroke="#6f675c" stroke-width="1.6" marker-end="url(#ar-3)"/>
 <rect x="492.0" y="96.0" width="200.0" height="96.0" rx="8" fill="#f3e9e1" stroke="#96603f" stroke-width="1.3"/>
-<text x="503.0" y="118.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#96603f" font-weight="600">FINDING</text>
-<text x="503.0" y="140.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.6" fill="#23211e">a report to the government,</text>
-<text x="503.0" y="154.3" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.6" fill="#23211e">and a memorandum where action</text>
-<text x="503.0" y="168.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.6" fill="#23211e">is not taken</text>
+<text x="503.0" y="118.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#96603f" font-weight="600">FINDING</text>
+<text x="503.0" y="140.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">a report to the government,</text>
+<text x="503.0" y="154.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">and a memorandum where</text>
+<text x="503.0" y="169.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">action is not taken</text>
 <line x1="692.0" y1="144.0" x2="714.0" y2="144.0" stroke="#6f675c" stroke-width="1.6" marker-end="url(#ar-3)"/>
 <rect x="718.0" y="96.0" width="200.0" height="96.0" rx="8" fill="#f3e9e1" stroke="#96603f" stroke-width="1.3"/>
-<text x="729.0" y="118.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#96603f" font-weight="600">RECOMMENDATION</text>
-<text x="729.0" y="140.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.6" fill="#23211e">compensation, or the</text>
-<text x="729.0" y="154.3" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.6" fill="#23211e">initiation of proceedings</text>
+<text x="729.0" y="118.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#96603f" font-weight="600">RECOMMENDATION</text>
+<text x="729.0" y="140.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">compensation, or the</text>
+<text x="729.0" y="154.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">initiation of proceedings</text>
 <line x1="1018.0" y1="192.0" x2="1018.0" y2="214.0" stroke="#6f675c" stroke-width="1.6" marker-end="url(#ar-3)"/>
 <rect x="540.0" y="214.0" width="400.0" height="52.0" rx="6" fill="#f1e5e5" stroke="#74383c" stroke-width="1.4"/>
 <text x="556.0" y="236.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#74383c" font-weight="600">RECOMMENDATION ONLY</text>
-<text x="556.0" y="254.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.6" fill="#23211e">the Act gives it no power to punish</text>
-<text x="40.0" y="306.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#6f675c">1993 Act, amended in 2019: term 3 years or 70, chair may be any Judge of the Supreme Court</text>
+<text x="556.0" y="254.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">the Act gives it no power to punish</text>
+<text x="40.0" y="306.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#6f675c">1993 Act, amended in 2019: term 3 years or 70, chair may be any Judge of the Supreme Court</text>
 <rect x="28" y="346" width="924" height="70" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
 <rect x="28" y="346" width="4" height="70" fill="#8b7434"/>
 <text x="46.0" y="366.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
@@ -361,10 +386,9 @@ the term became <b>three years</b> with eligibility for reappointment, and the a
 composition of the <b>selection committee</b> for the chairperson and members was changed. The three are
 often reported as one amendment and the answer is stronger when they are counted separately.</p>
 
-<p><b>The trap pair.</b> Not "the National Human Rights Commission is a constitutional body because its
-head is a former judge of the Supreme Court". It is a <b>statutory</b> body, its Act can be amended by a
-simple majority, and the 2019 amendment is the proof: Parliament changed the qualification of its
-chairperson without touching the Constitution at all.</p>
+<p><b>A statutory body that reads as constitutional.</b> The National Human Rights Commission is
+<b>statutory</b>, its Act can be amended by a simple majority, and the 2019 amendment is the proof:
+Parliament changed the qualification of its chairperson without touching the Constitution at all.</p>
 
 <p><b>The mains ingredient.</b> The Commission is the model for a whole family of watchdogs, and its design
 is deliberate about where power stops: it has the powers of a civil court while inquiring, which means it can
@@ -376,7 +400,7 @@ argument to make is that the mechanism works only when the report is public.</p>
 or a former Judge of the Supreme Court. (ii) The term is three years or 70 years of age, whichever is
 earlier. (iii) A complaint is barred one year after the violation, not one year after the complaint.</p>
 
-<h2 id="s23-3" data-station="s23-3" data-num="24.3" data-nav="The State commission" data-group="Part 2 · The commissions that recommend"><span class="n">23.3</span>The State commission, and the year that runs from the violation</h2>
+<h2 id="s23-3" data-station="s23-3" data-num="23.3" data-nav="The State commission" data-group="Part 2 · The commissions that recommend"><span class="n">23.3</span>The State commission, and the year that runs from the violation</h2>
 
 <p><b>The answer in twenty seconds.</b> <b>Section 21</b> of the 1993 Act requires every State to constitute
 a <b>State Human Rights Commission</b>, with a chairperson who, after the 2019 amendment, is or has been the
@@ -385,7 +409,7 @@ appoints them on the recommendation of a committee of the <b>Chief Minister, the
 Minister and the Leader of the Opposition</b>; the term is <b>three years or the age of 70</b>; and the
 jurisdiction reaches the State and stops at its border.<sup>‡</sup></p>
 
-<figure id="non-constitutional-bodies-fig-4" class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 592" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="ladder" role="img" aria-label="A ladder of five rungs. The first: the State commission under section 21 of the 1993 Act, the State’s copy of the national design. The second: the 2019 amendment, which allows any Judge of a High Court to chair it. The third: a term of three years or the age of 70, two members beside the chair, and a four member selection committee. The fourth: a one year clock, counted from the violation and not from the complaint. The fifth: section 21(5), which keeps out a matter outside the State or pending before another commission."><defs><marker id="ar-4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="592" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17" fill="#23211e" font-weight="600">Five rungs, and the clock at the foot of them</text><rect x="48.0" y="84.0" width="884.0" height="62.0" rx="7" fill="#eceef1" stroke="#33475b" stroke-width="1.2"/>
+<figure id="non-constitutional-bodies-fig-4" class="fig" data-slug="ch23-shrc"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 592" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="ladder" role="img" aria-label="A ladder of five rungs. The first: the State commission under section 21 of the 1993 Act, the State’s copy of the national design. The second: the 2019 amendment, which allows any Judge of a High Court to chair it. The third: a term of three years or the age of 70, two members beside the chair, and a four member selection committee. The fourth: a one year clock, counted from the violation and not from the complaint. The fifth: section 21(5), which keeps out a matter outside the State or pending before another commission."><defs><marker id="ar-4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="592" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Five rungs, and the clock at the foot of them</text><rect x="48.0" y="84.0" width="884.0" height="62.0" rx="7" fill="#eceef1" stroke="#33475b" stroke-width="1.2"/>
 <text x="62.0" y="110.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#33475b" font-weight="600">1993</text>
 <text x="145.9" y="110.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e" font-weight="600">The State commission</text>
 <text x="145.9" y="128.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#23211e">the State’s copy of the national design, under section 21</text>
@@ -439,9 +463,8 @@ the qualification the section required before the 2019 amendment widened it to i
 Court. The State commission is therefore the best illustration of the amendment in this book: the same
 office, the same Act, and a wider door since 2019.<sup>‡</sup></p>
 
-<p><b>The trap pair.</b> Not "the State commission is a smaller national commission, so it can look at
-anything the national one can". It cannot look at a central force, and a complaint about one must be filed
-before the national commission.</p>
+<p><b>The State commission's reach.</b> It cannot examine a central force, and a complaint about one must
+be filed before the national commission.</p>
 
 <p><b>The mains ingredient.</b> The State commission shows what federal design does to a watchdog: the
 jurisdiction is cut by the legislative list and not by the seriousness of the violation, so the same act of
@@ -454,7 +477,7 @@ be a former Judge of a High Court and not only a former Chief Justice. (ii) The 
 Governor on the recommendation of a four member committee. (iii) The commission cannot inquire into a
 complaint against a central armed police force.</p>
 
-<h2 id="s23-4" data-station="s23-4" data-num="24.4" data-nav="Three commissions on one matrix" data-group="Part 2 · The commissions that recommend"><span class="n">23.4</span>Three commissions, one remedy, and the 2018 correction</h2>
+<h2 id="s23-4" data-station="s23-4" data-num="23.4" data-nav="Three commissions on one matrix" data-group="Part 2 · The commissions that recommend"><span class="n">23.4</span>Three commissions, one remedy, and the 2018 correction</h2>
 
 <p><b>The answer in twenty seconds.</b> The <b>National Commission for Women</b> was constituted in
 <b>1992</b> under the National Commission for Women Act, <b>1990</b>; the <b>National Human Rights
@@ -464,40 +487,41 @@ Classes</b> became one only by the <b>102nd Amendment in 2018</b>. Put the three
 matrix and the row that answers the question is the <b>remedy</b> row: all of them recommend, and none of
 them punishes.<sup>‡</sup></p>
 
-<figure id="non-constitutional-bodies-fig-5" class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 442" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="matrix" role="img" aria-label="A grid of three commissions against four rows: the human rights commission under the Act of 1993, the women’s commission under the Act of 1990, and the backward classes commission under Article 338B inserted by the 102nd Amendment in 2018. The rows are the source, the head, the remedy and what it cannot do. The remedy row is the answer: all three recommend. The last row is the same for all three: none of them can punish."><defs><marker id="ar-5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="442" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17" fill="#23211e" font-weight="600">Three commissions, and one row that answers for all three</text><rect x="40.0" y="96.0" width="892.0" height="30.0" rx="5" fill="#edebe6" stroke="#ddd5c6" stroke-width="1.0"/>
-<text x="49.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#6f675c" font-weight="600">the question</text>
-<text x="167.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#6f675c" font-weight="600">Human rights commission</text>
-<text x="425.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#6f675c" font-weight="600">Women’s commission</text>
-<text x="683.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#6f675c" font-weight="600">Backward classes commission</text>
+<figure id="non-constitutional-bodies-fig-5" class="fig" data-slug="ch23-women"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 442" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="matrix" role="img" aria-label="A grid of three commissions against four rows: the human rights commission under the Act of 1993, the women’s commission under the Act of 1990, and the backward classes commission under Article 338B inserted by the 102nd Amendment in 2018. The rows are the source, the head, the remedy and what it cannot do. The remedy row is the answer: all three recommend. The last row is the same for all three: none of them can punish."><defs><marker id="ar-5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="442" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Three commissions, and one row that answers for all three</text><rect x="40.0" y="96.0" width="892.0" height="30.0" rx="5" fill="#edebe6" stroke="#ddd5c6" stroke-width="1.0"/>
+<text x="49.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#6f675c" font-weight="600">the question</text>
+<text x="167.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#6f675c" font-weight="600">Human rights commission</text>
+<text x="425.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#6f675c" font-weight="600">Women’s commission</text>
+<text x="683.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#6f675c" font-weight="600">Backward classes commission</text>
 <line x1="40.0" y1="126.0" x2="932.0" y2="126.0" stroke="#ddd5c6" stroke-width="0.9"/>
-<text x="49.0" y="142.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#23211e" font-weight="600">the source</text>
-<text x="167.0" y="142.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#23211e">Protection of Human Rights Act, 1993</text>
-<text x="425.0" y="142.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#23211e">National Commission for Women Act, 1990</text>
-<text x="683.0" y="142.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#23211e">Article 338B, inserted by the 102nd</text>
-<text x="683.0" y="155.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#23211e">Amendment, 2018</text>
+<text x="49.0" y="142.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e" font-weight="600">the source</text>
+<text x="167.0" y="142.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">Protection of Human Rights Act, 1993</text>
+<text x="425.0" y="142.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">National Commission for Women Act,</text>
+<text x="425.0" y="155.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">1990</text>
+<text x="683.0" y="142.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">Article 338B, inserted by the 102nd</text>
+<text x="683.0" y="155.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">Amendment, 2018</text>
 <line x1="40.0" y1="169.6" x2="932.0" y2="169.6" stroke="#ddd5c6" stroke-width="0.9"/>
-<text x="49.0" y="185.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#23211e" font-weight="600">the head</text>
-<text x="167.0" y="185.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#23211e">a Judge of the Supreme Court, after the</text>
-<text x="167.0" y="199.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#23211e">2019 amendment</text>
-<text x="425.0" y="185.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#23211e">a chairperson, a vice chairperson and 5</text>
-<text x="425.0" y="199.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#23211e">members</text>
-<text x="683.0" y="185.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#23211e">a chairperson, a vice chairperson and 3</text>
-<text x="683.0" y="199.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#23211e">members</text>
+<text x="49.0" y="185.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e" font-weight="600">the head</text>
+<text x="167.0" y="185.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">a Judge of the Supreme Court, after</text>
+<text x="167.0" y="199.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">the 2019 amendment</text>
+<text x="425.0" y="185.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">a chairperson, a vice chairperson and</text>
+<text x="425.0" y="199.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">5 members</text>
+<text x="683.0" y="185.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">a chairperson, a vice chairperson and</text>
+<text x="683.0" y="199.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">3 members</text>
 <rect x="40.0" y="213.2" width="892.0" height="43.6" rx="0" fill="#f2eddd" stroke="#ddd5c6" stroke-width="0.9"/>
 <line x1="40.0" y1="213.2" x2="932.0" y2="213.2" stroke="#ddd5c6" stroke-width="0.9"/>
-<text x="49.0" y="229.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#8b7434" font-weight="600">the remedy</text>
-<text x="167.0" y="229.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#23211e">it recommends compensation or</text>
-<text x="167.0" y="243.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#23211e">proceedings</text>
-<text x="425.0" y="229.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#23211e">it recommends remedial measures</text>
-<text x="683.0" y="229.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#23211e">it inquires and reports to the</text>
-<text x="683.0" y="243.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#23211e">President</text>
+<text x="49.0" y="229.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#8b7434" font-weight="600">the remedy</text>
+<text x="167.0" y="229.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">it recommends compensation or</text>
+<text x="167.0" y="243.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">proceedings</text>
+<text x="425.0" y="229.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">it recommends remedial measures</text>
+<text x="683.0" y="229.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">it inquires and reports to the</text>
+<text x="683.0" y="243.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">President</text>
 <rect x="40.0" y="256.8" width="892.0" height="43.6" rx="0" fill="#f1e5e5" stroke="#ddd5c6" stroke-width="0.9"/>
 <line x1="40.0" y1="256.8" x2="932.0" y2="256.8" stroke="#ddd5c6" stroke-width="0.9"/>
-<text x="49.0" y="272.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#74383c" font-weight="600">what it cannot</text>
-<text x="49.0" y="286.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#74383c" font-weight="600">do</text>
-<text x="167.0" y="272.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#23211e">punish</text>
-<text x="425.0" y="272.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#23211e">punish</text>
-<text x="683.0" y="272.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#23211e">punish</text>
+<text x="49.0" y="272.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#74383c" font-weight="600">what it cannot</text>
+<text x="49.0" y="286.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#74383c" font-weight="600">do</text>
+<text x="167.0" y="272.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">punish</text>
+<text x="425.0" y="272.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">punish</text>
+<text x="683.0" y="272.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">punish</text>
 <line x1="40.0" y1="300.4" x2="932.0" y2="300.4" stroke="#ddd5c6" stroke-width="0.9"/>
 <line x1="158.0" y1="96.0" x2="158.0" y2="300.4" stroke="#ddd5c6" stroke-width="0.7"/>
 <line x1="416.0" y1="96.0" x2="416.0" y2="300.4" stroke="#ddd5c6" stroke-width="0.7"/>
@@ -523,18 +547,18 @@ chapter prints them as <b>to verify</b> rather than as a name and a number.<sup>
 
 <p><b>The correction to carry, and it is the sharpest in the chapter.</b> The three commissions that sit on
 this matrix look alike and are not: two are statutory, one became constitutional in <b>1990</b> and another
-in <b>2018</b>. The line to memorise is this: the Scheduled Castes commission is the oldest of the three, made constitutional by the 65th Amendment; the Scheduled Tribes commission was carved out of it by
+in <b>2018</b>. The line that separates them is this: the Scheduled Castes commission is the oldest of the three, made constitutional by the 65th Amendment; the Scheduled Tribes commission was carved out of it by
 the <b>89th Amendment, 2003</b>, with effect from <b>19 February 2004</b>; and the Backward Classes
 commission came last, by the <b>102nd Amendment, 2018</b>, which added <b>Article 338B</b> and <b>Article
 342A</b>.</p>
 
-<p><b>The trap pair.</b> Not "all three listed commissions are constitutional bodies created in 1950". Two
-of them are, in effect, and the third became one in 2018; a page that lists the three with the same year is
-wrong on the only date the question is asking about.</p>
+<p><b>Three commissions, three dates.</b> Two of the three are constitutional in effect and the third
+became one in 2018; a page that lists the three with the same year is wrong on the only date the question is
+asking about.</p>
 
-<p><b>The second trap pair, on the remedy.</b> Not "the women's commission can order a husband or an
-employer to pay". It recommends, and a recommendation that is not acted on becomes a paragraph in the
-government's explanation, which is the same mechanism as the human rights commission and the same limit.</p>
+<p><b>A second distinction, on the remedy.</b> The women's commission recommends and cannot order a
+husband or an employer to pay. A recommendation that is not acted on becomes a paragraph in the government's
+explanation, which is the same mechanism as the human rights commission and the same limit.</p>
 
 <p><b>The mains ingredient.</b> The matrix is the argument. Three commissions address the same kind of harm
 through the same three stages, inquiry, finding and recommendation, and the Constitution makes one of them
@@ -547,7 +571,7 @@ addresses harms that are at least as widespread, was left on a statute.</p>
 commission with effect from 19 February 2004. (iii) The Backward Classes commission became constitutional by
 the 102nd Amendment in 2018.</p>
 
-<h2 id="s23-5" data-station="s23-5" data-num="24.5" data-nav="The information chain" data-group="Part 3 · The bodies that regulate"><span class="n">23.5</span>The right to information, four clocks and one penalty</h2>
+<h2 id="s23-5" data-station="s23-5" data-num="23.5" data-nav="The information chain" data-group="Part 3 · The bodies that regulate"><span class="n">23.5</span>The right to information, four clocks and one penalty</h2>
 
 <p><b>The answer in twenty seconds.</b> The Right to Information Act, <b>2005</b> requires every public
 authority to appoint a <b>Public Information Officer</b>, gives the applicant <b>30 days</b> for a reply and
@@ -557,7 +581,7 @@ penalty of <b>250 rupees a day up to 25,000 rupees</b> on an officer who refuses
 Four clocks, one penalty, and a commission that can fine an officer and cannot hand over the
 information.<sup>‡</sup></p>
 
-<figure id="non-constitutional-bodies-fig-6" class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 592" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="ladder" role="img" aria-label="A ladder of five rungs. The Public Information Officer must reply in 30 days, and in 48 hours where life or liberty is involved. The first appeal lies within 30 days to the senior officer in the same authority. The second appeal lies to the State or Central Information Commission under section 19. The Commission may impose a penalty of 250 rupees a day capped at 25,000. Above it stands the High Court, because the Act gives no further statutory appeal and the remedy is judicial review."><defs><marker id="ar-6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="592" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17" fill="#23211e" font-weight="600">From the officer to the Commission to the court, with the clocks on the rungs</text><rect x="48.0" y="84.0" width="884.0" height="62.0" rx="7" fill="#eceef1" stroke="#33475b" stroke-width="1.2"/>
+<figure id="non-constitutional-bodies-fig-6" class="fig" data-slug="ch23-cic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 592" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="ladder" role="img" aria-label="A ladder of five rungs. The Public Information Officer must reply in 30 days, and in 48 hours where life or liberty is involved. The first appeal lies within 30 days to the senior officer in the same authority. The second appeal lies to the State or Central Information Commission under section 19. The Commission may impose a penalty of 250 rupees a day capped at 25,000. Above it stands the High Court, because the Act gives no further statutory appeal and the remedy is judicial review."><defs><marker id="ar-6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="592" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">From the officer to the Commission to the court, with the clocks on the rungs</text><rect x="48.0" y="84.0" width="884.0" height="62.0" rx="7" fill="#eceef1" stroke="#33475b" stroke-width="1.2"/>
 <text x="62.0" y="110.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#33475b" font-weight="600">30 days</text>
 <text x="131.2" y="110.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e" font-weight="600">The Public Information Officer</text>
 <text x="131.2" y="128.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#23211e">a reply in 30 days, and 48 hours where life or liberty is involved</text>
@@ -591,7 +615,7 @@ information.<sup>‡</sup></p>
 Authority</b>, an officer senior to him in the same public authority, hears the first appeal; the <b>State
 Information Commission</b> or the <b>Central Information Commission</b> hears the second; and beyond it there
 is no statutory appeal, only the writ jurisdiction of a <b>High Court</b>. The ladder in the drawing carries
-the 30 day and 45 day clocks on its rungs, and the trap under it is the one to read twice: the Commission
+the 30 day and 45 day clocks on its rungs, and the point under it needs reading twice: the Commission
 can impose a penalty, and it does not award the information itself.</p>
 
 <p><b>The two powers, separated.</b> <b>Section 19(8)</b> allows the Commission to require the public
@@ -623,14 +647,13 @@ judicial review. There is one limit that is specific to a State commission and w
 a <b>central public authority</b>, because its jurisdiction runs to the public authorities of the
 State.<sup>‡</sup></p>
 
-<p><b>The trap pair.</b> Not "the Information Commission can award compensation for a wrong denial of
-information". It can require the information to be given and can penalise the officer, and the money that
-moves is the officer's penalty and not the applicant's compensation.</p>
+<p><b>The Information Commission's remedy.</b> It can require the information to be given and can
+penalise the officer; the money that moves is the officer's penalty and not the applicant's
+compensation.</p>
 
-<p><b>The second trap pair, on the clocks.</b> Not "the applicant has 30 days to file a first appeal". The 30
-days is the officer's time to reply and also the applicant's window for the first appeal, and the second
-appeal runs <b>90 days</b>, which is exactly the confusion a two column answer has to clear up in one
-sentence.</p>
+<p><b>A second distinction, on the clocks.</b> The 30 days is the officer's time to reply and also the
+applicant's window for the first appeal, and the second appeal runs <b>90 days</b>, which is exactly the
+confusion a two column answer has to clear up in one sentence.</p>
 
 <p><b>The mains ingredient.</b> The Act is the best example in the book of a right that is enforced by
 clock and penalty rather than by a court. The design assumes that most information will be given because the
@@ -641,7 +664,7 @@ depends on the Commission having members, and after 2019 the government controls
 liberty is involved. (ii) The second appeal goes to the Information Commission within 90 days. (iii) The
 penalty is 250 rupees a day up to 25,000 rupees, and the 2019 amendment removed the fixed five year term.</p>
 
-<h2 id="s23-6" data-station="s23-6" data-num="24.6" data-nav="The Central Vigilance Commission" data-group="Part 3 · The bodies that regulate"><span class="n">23.6</span>The Central Vigilance Commission, and how a resolution became an Act</h2>
+<h2 id="s23-6" data-station="s23-6" data-num="23.6" data-nav="The Central Vigilance Commission" data-group="Part 3 · The bodies that regulate"><span class="n">23.6</span>The Central Vigilance Commission, and how a resolution became an Act</h2>
 
 <p><b>The answer in twenty seconds.</b> The Commission was given statutory status by the <b>Central
 Vigilance Commission Act, 2003</b>, after the Court's directions in <b>Vineet Narain</b>; its <b>Central
@@ -651,33 +674,35 @@ Minister, the Home Minister and the Leader of the Opposition in the House of the
 chapter 22's grid and the office is a statutory one with a removal test that a committee of three
 politicians controls.<sup>‡</sup></p>
 
-<figure id="non-constitutional-bodies-fig-7" class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 546" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="room" role="img" aria-label="A room with three desks. The Central Vigilance Commission sits at the first, under the 2003 Act, with a term of four years or the age of 65, and its arrow points to the Central Bureau of Investigation and is labelled superintendence, not command. The CBI sits at the second, created by the resolution of 1 April 1963 with its police powers from the Delhi Special Police Establishment Act, 1946, and it must ask a State before it investigates there. The Lokpal sits at the third, under the 2013 Act with eight members, and it inquires and reports rather than trying."><defs><marker id="ar-7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="546" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17" fill="#23211e" font-weight="600">Three desks that watch, and the words on the arrow</text><rect x="40.0" y="82.0" width="888.0" height="330.0" rx="8" fill="#fbfaf6" stroke="#ddd5c6" stroke-width="1.1"/>
+<figure id="non-constitutional-bodies-fig-7" class="fig" data-slug="ch23-watch"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 546" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="room" role="img" aria-label="A room with three desks. The Central Vigilance Commission sits at the first, under the 2003 Act, with a term of four years or the age of 65, and its arrow points to the Central Bureau of Investigation and is labelled superintendence, not command. The CBI sits at the second, created by the resolution of 1 April 1963 with its police powers from the Delhi Special Police Establishment Act, 1946, and it must ask a State before it investigates there. The Lokpal sits at the third, under the 2013 Act with eight members, and it inquires and reports rather than trying."><defs><marker id="ar-7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="546" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Three desks that watch, and the words on the arrow</text><rect x="40.0" y="82.0" width="888.0" height="330.0" rx="8" fill="#fbfaf6" stroke="#ddd5c6" stroke-width="1.1"/>
 <line x1="52.0" y1="400.0" x2="916.0" y2="400.0" stroke="#ddd5c6" stroke-width="1.6"/>
-<text x="60.0" y="104.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.4" fill="#6f675c" font-weight="600">THREE THAT WATCH THE EXECUTIVE, AND WHAT EACH MAY DO</text>
+<text x="60.0" y="104.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#6f675c" font-weight="600">THREE THAT WATCH THE EXECUTIVE, AND WHAT EACH MAY DO</text>
 <rect x="62.0" y="130.0" width="260.0" height="92.0" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.4"/>
 <text x="74.0" y="152.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#33475b" font-weight="600">Central Vigilance Commission</text>
-<text x="74.0" y="196.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.4" fill="#23211e">2003 Act, 4 years or 65</text>
+<text x="74.0" y="196.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">2003 Act, 4 years or 65</text>
 <rect x="88.0" y="240.0" width="208.0" height="12.0" rx="3" fill="#e6e1d5" stroke="#ddd5c6" stroke-width="1.0"/>
 <line x1="106.0" y1="252.0" x2="106.0" y2="284.0" stroke="#33475b" stroke-width="3.6"/>
 <line x1="278.0" y1="252.0" x2="278.0" y2="284.0" stroke="#33475b" stroke-width="3.6"/>
-<text x="74.0" y="306.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.6" fill="#23211e">superintendence, and no case of its own</text>
+<text x="74.0" y="306.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">superintendence, and no case of its</text>
+<text x="74.0" y="320.9" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">own</text>
 <rect x="360.0" y="130.0" width="260.0" height="92.0" rx="8" fill="#f3e9e1" stroke="#96603f" stroke-width="1.4"/>
 <text x="372.0" y="152.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#96603f" font-weight="600">Central Bureau of Investigation</text>
-<text x="372.0" y="196.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.4" fill="#23211e">the resolution of 1 April 1963</text>
+<text x="372.0" y="196.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">the resolution of 1 April 1963</text>
 <rect x="386.0" y="240.0" width="208.0" height="12.0" rx="3" fill="#e6e1d5" stroke="#ddd5c6" stroke-width="1.0"/>
 <line x1="404.0" y1="252.0" x2="404.0" y2="284.0" stroke="#96603f" stroke-width="3.6"/>
 <line x1="576.0" y1="252.0" x2="576.0" y2="284.0" stroke="#96603f" stroke-width="3.6"/>
-<text x="372.0" y="306.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.6" fill="#23211e">investigates, and asks a State first</text>
+<text x="372.0" y="306.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">investigates, and asks a State first</text>
 <rect x="658.0" y="130.0" width="260.0" height="92.0" rx="8" fill="#f1e5e5" stroke="#74383c" stroke-width="1.4"/>
 <text x="670.0" y="152.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#74383c" font-weight="600">Lokpal</text>
-<text x="670.0" y="196.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.4" fill="#23211e">2013 Act, 8 members</text>
+<text x="670.0" y="196.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">2013 Act, 8 members</text>
 <rect x="684.0" y="240.0" width="208.0" height="12.0" rx="3" fill="#e6e1d5" stroke="#ddd5c6" stroke-width="1.0"/>
 <line x1="702.0" y1="252.0" x2="702.0" y2="284.0" stroke="#74383c" stroke-width="3.6"/>
 <line x1="874.0" y1="252.0" x2="874.0" y2="284.0" stroke="#74383c" stroke-width="3.6"/>
-<text x="670.0" y="306.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.6" fill="#23211e">inquires and reports, and does not try</text>
+<text x="670.0" y="306.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">inquires and reports, and does not</text>
+<text x="670.0" y="320.9" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">try</text>
 <line x1="322.0" y1="208.0" x2="358.0" y2="208.0" stroke="#33475b" stroke-width="1.7" marker-end="url(#ar-7)"/>
-<text x="62.0" y="372.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.4" fill="#6f675c">the arrow from the Commission to the Bureau is labelled superintendence and not command; the CBI draws its</text>
-<text x="62.0" y="390.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.4" fill="#6f675c">police powers from the Delhi Special Police Establishment Act, 1946</text>
+<text x="62.0" y="372.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#6f675c">the arrow from the Commission to the Bureau is labelled superintendence and not command; the CBI draws its</text>
+<text x="62.0" y="390.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#6f675c">police powers from the Delhi Special Police Establishment Act, 1946</text>
 <rect x="28" y="440" width="924" height="70" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
 <rect x="28" y="440" width="4" height="70" fill="#8b7434"/>
 <text x="46.0" y="460.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
@@ -711,9 +736,10 @@ government and not by a statute. Their officers hold no statutory tenure and the
 transferred at the will of the government, which is the third prong of the fork in practice: not a weaker
 statute, but no statute at all.<sup>‡</sup></p>
 
-<p><b>The trap pair.</b> Not "the Central Vigilance Commission can order the Central Bureau of Investigation
-to register a case". It superintends the Bureau's functioning; the case is registered by the Bureau, the
-prosecution is sanctioned by the government, and the Commission's output is a report and advice.</p>
+<p><b>The Vigilance Commission and the Bureau.</b> The Commission cannot order the Central Bureau of
+Investigation to register a case: it superintends the Bureau's functioning, the case is registered by the
+Bureau, the prosecution is sanctioned by the government, and the Commission's output is a report and
+advice.</p>
 
 <p><b>The mains ingredient.</b> The Commission's history is the best illustration in the book of a
 watchdog that was created twice: once by the executive, by a resolution, and once by Parliament in 2003, in obedience
@@ -725,7 +751,7 @@ constitutional officer cannot.</p>
 2003. (ii) The Commissioner holds office for four years or until 65. (iii) The removal is on the
 recommendation of a committee of the Prime Minister, the Home Minister and the Leader of the Opposition.</p>
 
-<h2 id="s23-7" data-station="s23-7" data-num="24.7" data-nav="The CBI and the consent door" data-group="Part 3 · The bodies that regulate"><span class="n">23.7</span>The Central Bureau of Investigation: an agency with no statute of its own</h2>
+<h2 id="s23-7" data-station="s23-7" data-num="23.7" data-nav="The CBI and the consent door" data-group="Part 3 · The bodies that regulate"><span class="n">23.7</span>The Central Bureau of Investigation: an agency with no statute of its own</h2>
 
 <p><b>The answer in twenty seconds.</b> The Central Bureau of Investigation has <b>no statute of its own</b>.
 It was created by a Home Ministry resolution of <b>1 April 1963</b>, and it draws its police powers from the
@@ -734,31 +760,31 @@ It was created by a Home Ministry resolution of <b>1 April 1963</b>, and it draw
 powers and jurisdiction in that State, and the consent may be <b>general or case specific</b>. A State that
 withdraws its general consent has not blocked the Bureau: it has made it ask each time.<sup>‡</sup></p>
 
-<figure id="non-constitutional-bodies-fig-8" class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 492" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="map" role="img" aria-label="Two panels. On the left the Central Bureau of Investigation reaches a State through a door marked section 6 of the Delhi Special Police Establishment Act, 1946, where consent may be general or case specific, and beneath the door a panel records that the number of States that have withdrawn general consent is to verify and needs its date. On the right the National Investigation Agency runs on a clear road under section 6 of the 2008 Act, whose officers hold the powers of a police officer throughout India for the case, with the Schedule of offences and the 2019 amendment that added four sets."><defs><marker id="ar-8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="492" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17" fill="#23211e" font-weight="600">Two routes into a State, and only one of them asks</text><rect x="40.0" y="90.0" width="380.0" height="300.0" rx="8" fill="#fbfaf6" stroke="#ddd5c6" stroke-width="1.1"/>
-<text x="58.0" y="112.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.4" fill="#33475b" font-weight="600">THE CBI’S DOOR INTO A STATE</text>
+<figure id="non-constitutional-bodies-fig-8" class="fig" data-slug="ch23-consent"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 492" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="map" role="img" aria-label="Two panels. On the left the Central Bureau of Investigation reaches a State through a door marked section 6 of the Delhi Special Police Establishment Act, 1946, where consent may be general or case specific, and beneath the door a panel records that the number of States that have withdrawn general consent is to verify and needs its date. On the right the National Investigation Agency runs on a clear road under section 6 of the 2008 Act, whose officers hold the powers of a police officer throughout India for the case, with the Schedule of offences and the 2019 amendment that added four sets."><defs><marker id="ar-8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="492" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Two routes into a State, and only one of them asks</text><rect x="40.0" y="90.0" width="380.0" height="300.0" rx="8" fill="#fbfaf6" stroke="#ddd5c6" stroke-width="1.1"/>
+<text x="58.0" y="112.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#33475b" font-weight="600">THE CBI’S DOOR INTO A STATE</text>
 <rect x="96.0" y="150.0" width="240.0" height="70.0" rx="5" fill="#eceef1" stroke="#33475b" stroke-width="1.5"/>
 <line x1="102.0" y1="214.0" x2="330.0" y2="214.0" stroke="#33475b" stroke-width="2.0"/>
 <circle cx="322.0" cy="185.0" r="3.0" fill="#33475b"/>
-<text x="105.0" y="170.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#23211e" font-weight="600">section 6 of the</text>
-<text x="105.0" y="185.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#23211e" font-weight="600">Delhi Special Police</text>
-<text x="105.0" y="200.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#23211e" font-weight="600">Establishment Act, 1946</text>
-<text x="96.0" y="250.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.6" fill="#23211e">consent, general or case by case</text>
+<text x="105.0" y="170.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e" font-weight="600">section 6 of the</text>
+<text x="105.0" y="185.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e" font-weight="600">Delhi Special Police</text>
+<text x="105.0" y="200.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e" font-weight="600">Establishment Act, 1946</text>
+<text x="96.0" y="250.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">consent, general or case by case</text>
 <rect x="96.0" y="268.0" width="240.0" height="82.0" rx="6" fill="#f3e9e1" stroke="#96603f" stroke-width="1.2" stroke-dasharray="5 4"/>
-<text x="108.0" y="290.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#96603f" font-weight="600">HOW MANY STATES HAVE</text>
-<text x="108.0" y="306.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#96603f" font-weight="600">WITHDRAWN GENERAL CONSENT</text>
-<text x="108.0" y="334.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.4" fill="#23211e">to verify, and the count needs its date</text>
+<text x="108.0" y="290.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#96603f" font-weight="600">HOW MANY STATES HAVE</text>
+<text x="108.0" y="306.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#96603f" font-weight="600">WITHDRAWN GENERAL CONSENT</text>
+<text x="108.0" y="334.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">to verify, and the count needs its date</text>
 <rect x="96.0" y="356.0" width="52.0" height="0.0" rx="0" fill="white" stroke="#ddd5c6" stroke-width="1.2"/>
 <rect x="158.0" y="356.0" width="52.0" height="0.0" rx="0" fill="white" stroke="#ddd5c6" stroke-width="1.2"/>
 <rect x="220.0" y="356.0" width="52.0" height="0.0" rx="0" fill="white" stroke="#ddd5c6" stroke-width="1.2"/>
 <rect x="282.0" y="356.0" width="52.0" height="0.0" rx="0" fill="white" stroke="#ddd5c6" stroke-width="1.2"/>
 <rect x="470.0" y="90.0" width="470.0" height="300.0" rx="8" fill="#fbfaf6" stroke="#ddd5c6" stroke-width="1.1"/>
-<text x="488.0" y="112.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.4" fill="#74383c" font-weight="600">THE NIA’S ROAD, WITH NO DOOR</text>
-<text x="500.0" y="194.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.6" fill="#23211e">section 6 of the 2008 Act: the Central Government may</text>
-<text x="500.0" y="212.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.6" fill="#23211e">direct the Agency, and its officers hold the powers of a</text>
-<text x="500.0" y="230.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.6" fill="#6f675c">police officer throughout India for that case</text>
+<text x="488.0" y="112.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#74383c" font-weight="600">THE NIA’S ROAD, WITH NO DOOR</text>
+<text x="500.0" y="194.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">section 6 of the 2008 Act: the Central Government may</text>
+<text x="500.0" y="212.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">direct the Agency, and its officers hold the powers of a</text>
+<text x="500.0" y="230.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#6f675c">police officer throughout India for that case</text>
 <line x1="500.0" y1="252.0" x2="906.0" y2="252.0" stroke="#3e5a4c" stroke-width="3.0" marker-end="url(#ar-8)"/>
-<text x="500.0" y="300.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.6" fill="#23211e">and the Schedule is what it may investigate:</text>
-<text x="500.0" y="320.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.6" fill="#23211e">the 2019 amendment added 4 sets of offences to it</text>
+<text x="500.0" y="300.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">and the Schedule is what it may investigate:</text>
+<text x="500.0" y="320.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">the 2019 amendment added 4 sets of offences to it</text>
 <rect x="28" y="404" width="924" height="52" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
 <rect x="28" y="404" width="4" height="52" fill="#8b7434"/>
 <text x="46.0" y="424.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
@@ -776,7 +802,7 @@ State to investigate an offence in that State, and a number of States have withd
 consent, which means the Bureau must seek consent case by case there. The <b>exact count of States that have
 withdrawn general consent is to verify</b> at proof, because it changes with each notification and both
 nine and ten appear in print. This chapter prints no figure for it, on purpose: a count that moves with a
-notification is a fact with a date on it and not a fact to memorise.<sup>‡</sup></p>
+notification is a fact with a date on it and not a figure to carry in the head.<sup>‡</sup></p>
 
 <p><b>The case that carried the directions.</b> In <b>Vineet Narain</b> the Court laid down a series of
 directions on the autonomy of the Bureau and of the Central Vigilance Commission, and later described the
@@ -784,14 +810,13 @@ Bureau as a <b>caged parrot</b>. Both halves belong in an answer: the direction,
 assessment of what became of it. The reason the two halves matter together is that the Bureau's only
 protection is judicial, and a judicial direction can be honoured in form and defeated in practice.</p>
 
-<p><b>The trap pair.</b> Not "the Central Bureau of Investigation is a statutory body because it works under
-the 1946 Act". It works under the 1946 Act for its <b>powers</b>; it was created by a resolution, and it has
-no Act of its own. A page that calls it statutory is wrong in the same way a page that calls NITI Aayog
-statutory is wrong, and for the same reason.</p>
+<p><b>The Bureau's Act.</b> The Central Bureau of Investigation works under the 1946 Act for its
+<b>powers</b>; it was created by a resolution and has no Act of its own. A page that calls it statutory is
+wrong in the same way a page that calls NITI Aayog statutory is wrong, and for the same reason.</p>
 
-<p><b>The second trap pair, on consent.</b> Not "a State that withdraws general consent shuts the Bureau
-out". The withdrawal moves the Bureau from a general permission to a case by case request, and the State can
-still grant each request; the door is closed to the key and not to the visitor.</p>
+<p><b>A second distinction, on consent.</b> A State that withdraws general consent does not shut the
+Bureau out: the withdrawal moves it from a general permission to a case by case request, and the State can
+still grant each request. The door is closed to the key and not to the visitor.</p>
 
 <p><b>The mains ingredient.</b> The Bureau is the sharpest illustration in the book of the difference between
 an organisation and a power. Parliament has never given it a statute, and every federal argument about it,
@@ -803,7 +828,7 @@ replace, and the answer is the consent door and the dependence on the government
 (ii) Its police powers come from the Delhi Special Police Establishment Act, 1946. (iii) Section 6 requires
 State consent, which may be general or case specific.</p>
 
-<h2 id="s23-8" data-station="s23-8" data-num="24.8" data-nav="The Lokpal" data-group="Part 3 · The bodies that regulate"><span class="n">23.8</span>The Lokpal: eight members, five clocks, one exception</h2>
+<h2 id="s23-8" data-station="s23-8" data-num="23.8" data-nav="The Lokpal" data-group="Part 3 · The bodies that regulate"><span class="n">23.8</span>The Lokpal: eight members, five clocks, one exception</h2>
 
 <p><b>The answer in twenty seconds.</b> <b>Section 3</b> of the Lokpal and Lokayuktas Act, <b>2013</b>
 provides a chairperson and a maximum of <b>eight members</b>, of whom <b>not less than 50 per cent</b> shall be
@@ -814,35 +839,35 @@ Prime Minister, a Minister, a member of Parliament and a Group A officer of the 
 investigate the Prime Minister on a matter of <b>national security, foreign relations or atomic
 energy</b>.<sup>‡</sup></p>
 
-<figure id="non-constitutional-bodies-fig-9" class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 418" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="flow" role="img" aria-label="A flow of five boxes. A complaint against the Prime Minister, a Minister, a member of Parliament or a Group A officer. A preliminary inquiry within 90 days. An investigation within six months. A report to the competent authority. Action by that authority and not by the Lokpal. A red band under the flow carries the exception: not the Prime Minister, on national security, foreign relations or atomic energy. Two lines below give section 3 and section 4, eight members of whom not less than half are judicial, and a selection committee of five."><defs><marker id="ar-9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="418" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17" fill="#23211e" font-weight="600">The Lokpal’s five clocks, and the one complaint it may not take</text><rect x="40.0" y="96.0" width="168.0" height="92.0" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.3"/>
-<text x="50.0" y="118.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#33475b" font-weight="600">COMPLAINT</text>
-<text x="50.0" y="140.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.4" fill="#23211e">against the Prime</text>
-<text x="50.0" y="154.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.4" fill="#23211e">Minister, a Minister, a</text>
-<text x="50.0" y="168.1" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.4" fill="#23211e">member of Parliament or a</text>
-<text x="50.0" y="182.1" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.4" fill="#23211e">Group A officer</text>
+<figure id="non-constitutional-bodies-fig-9" class="fig" data-slug="ch23-lokpal"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 418" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="flow" role="img" aria-label="A flow of five boxes. A complaint against the Prime Minister, a Minister, a member of Parliament or a Group A officer. A preliminary inquiry within 90 days. An investigation within six months. A report to the competent authority. Action by that authority and not by the Lokpal. A red band under the flow carries the exception: not the Prime Minister, on national security, foreign relations or atomic energy. Two lines below give section 3 and section 4, eight members of whom not less than half are judicial, and a selection committee of five."><defs><marker id="ar-9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="418" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">The Lokpal’s five clocks, and the one complaint it may not take</text><rect x="40.0" y="96.0" width="168.0" height="92.0" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.3"/>
+<text x="50.0" y="118.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#33475b" font-weight="600">COMPLAINT</text>
+<text x="50.0" y="140.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">against the Prime</text>
+<text x="50.0" y="154.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">Minister, a Minister, a</text>
+<text x="50.0" y="169.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">member of Parliament or</text>
+<text x="50.0" y="184.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">a Group A officer</text>
 <line x1="208.0" y1="142.0" x2="232.0" y2="142.0" stroke="#6f675c" stroke-width="1.6" marker-end="url(#ar-9)"/>
 <rect x="236.0" y="96.0" width="168.0" height="92.0" rx="8" fill="#f2eddd" stroke="#8b7434" stroke-width="1.3"/>
-<text x="246.0" y="118.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#8b7434" font-weight="600">PRELIMINARY INQUIRY</text>
-<text x="246.0" y="140.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.4" fill="#23211e">within 90 days</text>
+<text x="246.0" y="118.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#8b7434" font-weight="600">PRELIMINARY INQUIRY</text>
+<text x="246.0" y="140.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">within 90 days</text>
 <line x1="404.0" y1="142.0" x2="428.0" y2="142.0" stroke="#6f675c" stroke-width="1.6" marker-end="url(#ar-9)"/>
 <rect x="432.0" y="96.0" width="168.0" height="92.0" rx="8" fill="#f3e9e1" stroke="#96603f" stroke-width="1.3"/>
-<text x="442.0" y="118.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#96603f" font-weight="600">INVESTIGATION</text>
-<text x="442.0" y="140.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.4" fill="#23211e">within 6 months</text>
+<text x="442.0" y="118.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#96603f" font-weight="600">INVESTIGATION</text>
+<text x="442.0" y="140.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">within 6 months</text>
 <line x1="600.0" y1="142.0" x2="624.0" y2="142.0" stroke="#6f675c" stroke-width="1.6" marker-end="url(#ar-9)"/>
 <rect x="628.0" y="96.0" width="168.0" height="92.0" rx="8" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.3"/>
-<text x="638.0" y="118.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#3e5a4c" font-weight="600">REPORT</text>
-<text x="638.0" y="140.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.4" fill="#23211e">to the competent</text>
-<text x="638.0" y="154.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.4" fill="#23211e">authority</text>
+<text x="638.0" y="118.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#3e5a4c" font-weight="600">REPORT</text>
+<text x="638.0" y="140.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">to the competent</text>
+<text x="638.0" y="154.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">authority</text>
 <line x1="796.0" y1="142.0" x2="820.0" y2="142.0" stroke="#6f675c" stroke-width="1.6" marker-end="url(#ar-9)"/>
 <rect x="824.0" y="96.0" width="168.0" height="92.0" rx="8" fill="#f1e5e5" stroke="#74383c" stroke-width="1.3"/>
-<text x="834.0" y="118.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#74383c" font-weight="600">ACTION</text>
-<text x="834.0" y="140.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.4" fill="#23211e">by the authority, and not</text>
-<text x="834.0" y="154.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.4" fill="#23211e">by the Lokpal</text>
+<text x="834.0" y="118.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#74383c" font-weight="600">ACTION</text>
+<text x="834.0" y="140.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">by the authority, and</text>
+<text x="834.0" y="154.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">not by the Lokpal</text>
 <rect x="40.0" y="206.0" width="888.0" height="40.0" rx="5" fill="#f1e5e5" stroke="#74383c" stroke-width="1.2"/>
-<text x="54.0" y="230.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#74383c" font-weight="600">the exception: not the Prime Minister, on national security, foreign relations or atomic energy</text>
-<text x="40.0" y="274.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#23211e">section 3: a chairperson and a maximum of 8 members, not less than half of them judicial</text>
-<text x="40.0" y="296.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#23211e">section 4: a selection committee of five, the Prime Minister, the Speaker, the Leader of the Opposition,</text>
-<text x="40.0" y="316.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#23211e">the Chief Justice of India or his nominee, and one eminent jurist</text>
+<text x="54.0" y="230.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#74383c" font-weight="600">the exception: not the Prime Minister, on national security, foreign relations or atomic energy</text>
+<text x="40.0" y="274.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">section 3: a chairperson and a maximum of 8 members, not less than half of them judicial</text>
+<text x="40.0" y="296.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">section 4: a selection committee of five, the Prime Minister, the Speaker, the Leader of the Opposition,</text>
+<text x="40.0" y="316.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">the Chief Justice of India or his nominee, and one eminent jurist</text>
 <rect x="28" y="330" width="924" height="52" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
 <rect x="28" y="330" width="4" height="52" fill="#8b7434"/>
 <text x="46.0" y="350.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
@@ -875,9 +900,9 @@ three exclusions: a matter of <b>national security</b>, a matter of <b>foreign r
 <b>atomic energy</b>. That is the clause candidates misplace, because the common error is to say the Prime
 Minister is outside the Act altogether, and the Act says the opposite and carves out three subjects.</p>
 
-<p><b>The trap pair.</b> Not "the Lokpal can prosecute a Minister". It can inquire, investigate on a
-reference and report to the competent authority; the prosecution is conducted by the ordinary agencies and
-tried by a court, and the Act's timetable is the part that is enforceable against the Lokpal itself.</p>
+<p><b>The Lokpal's powers.</b> The Lokpal can inquire, can investigate on a reference and can report to
+the competent authority; the prosecution is conducted by the ordinary agencies and tried by a court, and the
+Act's timetable is the part that is enforceable against the Lokpal itself.</p>
 
 <p><b>The mains ingredient.</b> The Lokpal's design answers a question the earlier commissions did not: what
 happens when the person complained of is the one who would decide the complaint. The answer is a body with a
@@ -890,7 +915,7 @@ at least half must be judicial. (ii) A preliminary inquiry within 90 days and an
 months. (iii) The Prime Minister is within the Act, except on national security, foreign relations and atomic
 energy.</p>
 
-<h2 id="s23-9" data-station="s23-9" data-num="24.9" data-nav="The NIA" data-group="Part 3 · The bodies that regulate"><span class="n">23.9</span>The National Investigation Agency, and the door it does not need</h2>
+<h2 id="s23-9" data-station="s23-9" data-num="23.9" data-nav="The NIA" data-group="Part 3 · The bodies that regulate"><span class="n">23.9</span>The National Investigation Agency, and the door it does not need</h2>
 
 <p><b>The answer in twenty seconds.</b> The Agency was created by the <b>National Investigation Agency Act,
 2008</b>, after the attacks of <b>26 November 2008</b>. It investigates the offences listed in the
@@ -899,33 +924,33 @@ investigate an offence in any State, with its officers holding the powers of a p
 India for that case. There is therefore <b>no consent door</b>: no State may refuse the Agency, which is the
 sharpest contrast in this chapter and the one an answer should open with.<sup>‡</sup></p>
 
-<figure id="non-constitutional-bodies-fig-10" class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 510" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="map" role="img" aria-label="A drawing of one State boundary with two gates on it. Gate 1 is the Central Bureau of Investigation under section 6 of the Delhi Special Police Establishment Act, 1946, where consent is asked and a queue forms because it is asked again for every case. Gate 2 is the National Investigation Agency under section 6 of the 2008 Act, where no consent is asked and a clear road runs into the State. A line below gives the Schedule and the 2019 amendment that added four sets of offences, and the count of States behind gate 1 is marked to verify."><defs><marker id="ar-10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="510" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17" fill="#23211e" font-weight="600">Two gates at one border, and only one of them asks</text><rect x="40.0" y="88.0" width="888.0" height="350.0" rx="8" fill="#fbfaf6" stroke="#ddd5c6" stroke-width="1.1"/>
-<text x="58.0" y="110.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.4" fill="#6f675c" font-weight="600">THE SAME STATE BORDER, AND TWO GATES ON IT</text>
+<figure id="non-constitutional-bodies-fig-10" class="fig" data-slug="ch23-nia"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 510" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="map" role="img" aria-label="A drawing of one State boundary with two gates on it. Gate 1 is the Central Bureau of Investigation under section 6 of the Delhi Special Police Establishment Act, 1946, where consent is asked and a queue forms because it is asked again for every case. Gate 2 is the National Investigation Agency under section 6 of the 2008 Act, where no consent is asked and a clear road runs into the State. A line below gives the Schedule and the 2019 amendment that added four sets of offences, and the count of States behind gate 1 is marked to verify."><defs><marker id="ar-10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="510" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Two gates at one border, and only one of them asks</text><rect x="40.0" y="88.0" width="888.0" height="350.0" rx="8" fill="#fbfaf6" stroke="#ddd5c6" stroke-width="1.1"/>
+<text x="58.0" y="110.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#6f675c" font-weight="600">THE SAME STATE BORDER, AND TWO GATES ON IT</text>
 <line x1="58.0" y1="250.0" x2="922.0" y2="250.0" stroke="#74383c" stroke-width="2.6" stroke-dasharray="9 6"/>
-<text x="922.0" y="236.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#74383c" text-anchor="end" font-weight="600">the State boundary</text>
+<text x="922.0" y="236.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#74383c" text-anchor="end" font-weight="600">the State boundary</text>
 <rect x="84.0" y="128.0" width="210.0" height="232.0" rx="6" fill="#f3e9e1" stroke="#96603f" stroke-width="1.4"/>
-<text x="96.0" y="150.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.4" fill="#96603f" font-weight="600">GATE 1</text>
+<text x="96.0" y="150.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#96603f" font-weight="600">GATE 1</text>
 <text x="96.0" y="170.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e" font-weight="600">the CBI</text>
 <rect x="96.0" y="190.0" width="186.0" height="96.0" rx="5" fill="white" stroke="#96603f" stroke-width="1.2"/>
-<text x="106.0" y="210.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#23211e">section 6 of the Delhi</text>
-<text x="106.0" y="223.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#23211e">Special Police Establishment</text>
-<text x="106.0" y="237.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#23211e">Act, 1946</text>
-<text x="96.0" y="306.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#6f675c">a queue, because consent is</text>
-<text x="96.0" y="319.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#6f675c">asked again for every case</text>
+<text x="106.0" y="210.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">section 6 of the Delhi</text>
+<text x="106.0" y="224.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">Special Police</text>
+<text x="106.0" y="239.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">Establishment Act, 1946</text>
+<text x="96.0" y="306.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#6f675c">a queue, because consent is</text>
+<text x="96.0" y="320.9" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#6f675c">asked again for every case</text>
 <rect x="520.0" y="128.0" width="210.0" height="232.0" rx="6" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.4"/>
-<text x="532.0" y="150.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.4" fill="#3e5a4c" font-weight="600">GATE 2</text>
+<text x="532.0" y="150.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#3e5a4c" font-weight="600">GATE 2</text>
 <text x="532.0" y="170.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e" font-weight="600">the NIA</text>
 <rect x="532.0" y="190.0" width="186.0" height="96.0" rx="5" fill="white" stroke="#3e5a4c" stroke-width="1.2"/>
-<text x="542.0" y="210.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#23211e">section 6 of the 2008 Act</text>
-<text x="542.0" y="223.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#23211e">allows the Central</text>
-<text x="542.0" y="237.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#23211e">Government to direct the</text>
-<text x="542.0" y="251.3" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#23211e">Agency</text>
-<text x="532.0" y="306.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#6f675c">a clear road, and the powers of</text>
-<text x="532.0" y="319.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#6f675c">a police officer throughout</text>
-<text x="532.0" y="333.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#6f675c">India</text>
+<text x="542.0" y="210.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">section 6 of the 2008 Act</text>
+<text x="542.0" y="224.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">allows the Central</text>
+<text x="542.0" y="239.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">Government to direct the</text>
+<text x="542.0" y="254.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">Agency</text>
+<text x="532.0" y="306.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#6f675c">a clear road, and the powers</text>
+<text x="532.0" y="320.9" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#6f675c">of a police officer</text>
+<text x="532.0" y="335.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#6f675c">throughout India</text>
 <line x1="300.0" y1="238.0" x2="514.0" y2="238.0" stroke="#3e5a4c" stroke-width="3.0" marker-end="url(#ar-10)"/>
-<text x="58.0" y="372.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.6" fill="#23211e">2008 Act: the Schedule lists the offences, and the 2019 amendment added 4 sets</text>
-<text x="520.0" y="372.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.6" fill="#96603f" font-weight="600">the count of States behind gate 1 is to verify, and needs its date</text>
+<text x="58.0" y="372.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">2008 Act: the Schedule lists the offences, and the 2019 amendment added 4 sets</text>
+<text x="520.0" y="372.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#96603f" font-weight="600">the count of States behind gate 1 is to verify, and needs its date</text>
 <rect x="28" y="422" width="924" height="52" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
 <rect x="28" y="422" width="4" height="52" fill="#8b7434"/>
 <text x="46.0" y="442.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
@@ -948,13 +973,12 @@ question.</p>
 agencies, two statutes for their powers, and two different doors. The Bureau's jurisdiction depends on a
 State's consent under section 6 of the 1946 Act; the Agency's does not, because section 6 of the 2008 Act
 gives the Central Government a power to direct. The drawing puts the two gates side by side at the same
-border of the same State, one with a queue behind it and one with a clear road, and the trap under it is the
-one sentence to memorise: the two agencies look alike and do not share the consent rule.</p>
+border of the same State, one with a queue behind it and one with a clear road, and the point under it is the
+one sentence that separates them: the two agencies look alike and do not share the consent rule.</p>
 
-<p><b>The trap pair.</b> Not "the National Investigation Agency also needs the State's consent because it
-investigates in a State". It does not, and the reason is textual: section 6 of the 2008 Act directs, and
-section 6 of the 1946 Act requires consent. Two sections with the same number and opposite effects is the
-trap the examiner builds.</p>
+<p><b>Two sections numbered 6.</b> The National Investigation Agency does not need the State's consent,
+and the reason is textual: section 6 of the 2008 Act directs, and section 6 of the 1946 Act requires consent.
+Two sections with the same number and opposite effects are the whole of the difficulty.</p>
 
 <p><b>The mains ingredient.</b> The Agency is the counter example that makes chapter 22's argument about
 federalism precise. The Bureau's consent door is a State's power over a central agency, the Agency's clear
@@ -966,7 +990,7 @@ need consent" has missed one of the two.</p>
 attacks of 26 November 2008. (ii) Its jurisdiction is the Schedule to the Act, which the Central Government
 may amend by notification. (iii) It does not need a State's consent to investigate in a State.</p>
 
-<h2 id="s23-10" data-station="s23-10" data-num="24.10" data-nav="The disaster authorities" data-group="Part 4 · The regulators and the record"><span class="n">23.10</span>Three authorities, one force, and the sections that create them</h2>
+<h2 id="s23-10" data-station="s23-10" data-num="23.10" data-nav="The disaster authorities" data-group="Part 4 · The regulators and the record"><span class="n">23.10</span>Three authorities, one force, and the sections that create them</h2>
 
 <p><b>The answer in twenty seconds.</b> The <b>Disaster Management Act, 2005</b> created a three level
 architecture: a <b>National Disaster Management Authority</b> chaired by the <b>Prime Minister</b> under
@@ -975,7 +999,7 @@ and a <b>District Disaster Management Authority</b> chaired by the <b>District M
 with the <b>National Disaster Response Force</b> as the operational arm. Three authorities, one force, and
 none of the three is a command post over the other two.<sup>‡</sup></p>
 
-<figure id="non-constitutional-bodies-fig-11" class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 592" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="ladder" role="img" aria-label="A ladder of five rungs. The National Authority under section 3 of the Disaster Management Act, 2005, chaired by the Prime Minister. The State Authority under section 14, chaired by the Chief Minister. The District Authority under section 25, chaired by the District Magistrate. The National Disaster Response Force under section 44, the one operational body. The last rung states the architecture as three authorities, four plans and two support institutions."><defs><marker id="ar-11" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="592" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17" fill="#23211e" font-weight="600">Three authorities, one force, and the sections that create them</text><rect x="48.0" y="84.0" width="884.0" height="62.0" rx="7" fill="#eceef1" stroke="#33475b" stroke-width="1.2"/>
+<figure id="non-constitutional-bodies-fig-11" class="fig" data-slug="ch23-ndma"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 592" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="ladder" role="img" aria-label="A ladder of five rungs. The National Authority under section 3 of the Disaster Management Act, 2005, chaired by the Prime Minister. The State Authority under section 14, chaired by the Chief Minister. The District Authority under section 25, chaired by the District Magistrate. The National Disaster Response Force under section 44, the one operational body. The last rung states the architecture as three authorities, four plans and two support institutions."><defs><marker id="ar-11" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="592" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Three authorities, one force, and the sections that create them</text><rect x="48.0" y="84.0" width="884.0" height="62.0" rx="7" fill="#eceef1" stroke="#33475b" stroke-width="1.2"/>
 <text x="62.0" y="110.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#33475b" font-weight="600">3</text>
 <text x="120.0" y="110.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e" font-weight="600">The National Authority</text>
 <text x="120.0" y="128.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#23211e">section 3 of the 2005 Act, chaired by the Prime Minister</text>
@@ -1022,10 +1046,10 @@ Authority, <b>section 25</b> for the District Authority and <b>section 44</b> fo
 numbers are the answer to a question that asks which section creates which body, and they are the reason the
 drawing carries bare section numbers on its rungs rather than the full names of the authorities.</p>
 
-<p><b>The trap pair.</b> Not "the National Disaster Management Authority commands the National Disaster
-Response Force in an operation". The Force is the Act's operational body and it is deployed on a request; the
-Authority lays down policies and plans, and the command of a deployed battalion runs through the Force's own
-officers and the district administration it is assisting.</p>
+<p><b>The Authority and the Force.</b> The Authority does not command the National Disaster Response
+Force in an operation: the Force is the Act's operational body and it is deployed on a request, the Authority
+lays down policies and plans, and the command of a deployed battalion runs through the Force's own officers
+and the district administration it is assisting.</p>
 
 <p><b>The mains ingredient.</b> The Act is the best example in the book of the difference between an
 institution and a capacity. It created four authorities, four plans and two institutions in one statute, and
@@ -1037,7 +1061,7 @@ of them are in the same district.</p>
 the State Authority by the Chief Minister. (ii) The District Authority is chaired by the District Magistrate.
 (iii) Section 44 creates the National Disaster Response Force.</p>
 
-<h2 id="s23-11" data-station="s23-11" data-num="24.11" data-nav="Who may strike a person off" data-group="Part 4 · The regulators and the record"><span class="n">23.11</span>The two councils that can stop a person from working</h2>
+<h2 id="s23-11" data-station="s23-11" data-num="23.11" data-nav="Who may strike a person off" data-group="Part 4 · The regulators and the record"><span class="n">23.11</span>The two councils that can stop a person from working</h2>
 
 <p><b>The answer in twenty seconds.</b> The <b>Bar Council of India</b> is created by the <b>Advocates Act,
 1961</b> and regulates legal education and the profession; the <b>Medical Council of India</b> was replaced by
@@ -1045,31 +1069,31 @@ the <b>National Medical Commission</b> under the <b>National Medical Commission 
 statutory regulators with disciplinary powers over their members, and that is what makes them different from
 every advisory commission on this page: they can <b>disqualify a person from practising</b>.<sup>‡</sup></p>
 
-<figure id="non-constitutional-bodies-fig-12" class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 423" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="matrix" role="img" aria-label="A grid of two professional regulators against four questions. The Bar Council of India under the Advocates Act, 1961 may reprimand, suspend or remove an advocate from the roll under sections 35 and 36, with an appeal to the Council and then to the Supreme Court under section 38. The National Medical Commission under the Act of 2019 may take disciplinary action against a registered practitioner under sections 27 to 30."><defs><marker id="ar-12" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="423" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17" fill="#23211e" font-weight="600">The two bodies that can stop a person from working</text><rect x="40.0" y="96.0" width="900.0" height="30.0" rx="5" fill="#edebe6" stroke="#ddd5c6" stroke-width="1.0"/>
-<text x="50.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#6f675c" font-weight="600">the question</text>
-<text x="178.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#6f675c" font-weight="600">Bar Council of India</text>
-<text x="564.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#6f675c" font-weight="600">National Medical Commission</text>
+<figure id="non-constitutional-bodies-fig-12" class="fig" data-slug="ch23-professional"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 423" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="matrix" role="img" aria-label="A grid of two professional regulators against four questions. The Bar Council of India under the Advocates Act, 1961 may reprimand, suspend or remove an advocate from the roll under sections 35 and 36, with an appeal to the Council and then to the Supreme Court under section 38. The National Medical Commission under the Act of 2019 may take disciplinary action against a registered practitioner under sections 27 to 30."><defs><marker id="ar-12" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="423" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">The two bodies that can stop a person from working</text><rect x="40.0" y="96.0" width="900.0" height="30.0" rx="5" fill="#edebe6" stroke="#ddd5c6" stroke-width="1.0"/>
+<text x="50.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#6f675c" font-weight="600">the question</text>
+<text x="178.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#6f675c" font-weight="600">Bar Council of India</text>
+<text x="564.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#6f675c" font-weight="600">National Medical Commission</text>
 <line x1="40.0" y1="126.0" x2="940.0" y2="126.0" stroke="#ddd5c6" stroke-width="0.9"/>
-<text x="50.0" y="142.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#23211e" font-weight="600">the statute</text>
-<text x="178.0" y="142.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#23211e">Advocates Act, 1961, sections 4 and 7</text>
-<text x="564.0" y="142.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#23211e">National Medical Commission Act, 2019, section 3</text>
+<text x="50.0" y="142.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e" font-weight="600">the statute</text>
+<text x="178.0" y="142.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">Advocates Act, 1961, sections 4 and 7</text>
+<text x="564.0" y="142.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">National Medical Commission Act, 2019, section 3</text>
 <line x1="40.0" y1="160.0" x2="940.0" y2="160.0" stroke="#ddd5c6" stroke-width="0.9"/>
-<text x="50.0" y="176.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#23211e" font-weight="600">the head</text>
-<text x="178.0" y="176.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#23211e">an elected council, with a State council below it</text>
-<text x="564.0" y="176.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#23211e">a commission that replaced the Medical Council of India</text>
+<text x="50.0" y="176.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e" font-weight="600">the head</text>
+<text x="178.0" y="176.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">an elected council, with a State council below it</text>
+<text x="564.0" y="176.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">a commission that replaced the Medical Council of India</text>
 <rect x="40.0" y="194.0" width="900.0" height="43.6" rx="0" fill="#f2eddd" stroke="#ddd5c6" stroke-width="0.9"/>
 <line x1="40.0" y1="194.0" x2="940.0" y2="194.0" stroke="#ddd5c6" stroke-width="0.9"/>
-<text x="50.0" y="210.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#8b7434" font-weight="600">the power over a</text>
-<text x="50.0" y="223.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#8b7434" font-weight="600">member</text>
-<text x="178.0" y="210.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#23211e">it may reprimand, suspend or remove an advocate from the</text>
-<text x="178.0" y="223.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#23211e">roll, sections 35 and 36</text>
-<text x="564.0" y="210.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#23211e">it may take disciplinary action against a registered</text>
-<text x="564.0" y="223.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#23211e">practitioner, sections 27 to 30</text>
+<text x="50.0" y="210.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#8b7434" font-weight="600">the power over a</text>
+<text x="50.0" y="223.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#8b7434" font-weight="600">member</text>
+<text x="178.0" y="210.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">it may reprimand, suspend or remove an advocate from the</text>
+<text x="178.0" y="223.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">roll, sections 35 and 36</text>
+<text x="564.0" y="210.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">it may take disciplinary action against a registered</text>
+<text x="564.0" y="223.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">practitioner, sections 27 to 30</text>
 <line x1="40.0" y1="237.6" x2="940.0" y2="237.6" stroke="#ddd5c6" stroke-width="0.9"/>
-<text x="50.0" y="253.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#23211e" font-weight="600">the appeal</text>
-<text x="178.0" y="253.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#23211e">to the Bar Council of India and then to the Supreme Court,</text>
-<text x="178.0" y="267.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#23211e">section 38</text>
-<text x="564.0" y="253.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#23211e">to the Commission’s appellate authority under the 2019 Act</text>
+<text x="50.0" y="253.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e" font-weight="600">the appeal</text>
+<text x="178.0" y="253.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">to the Bar Council of India and then to the Supreme Court,</text>
+<text x="178.0" y="267.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">section 38</text>
+<text x="564.0" y="253.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">to the Commission’s appellate authority under the 2019 Act</text>
 <line x1="40.0" y1="281.2" x2="940.0" y2="281.2" stroke="#ddd5c6" stroke-width="0.9"/>
 <line x1="168.0" y1="96.0" x2="168.0" y2="281.2" stroke="#ddd5c6" stroke-width="0.7"/>
 <line x1="554.0" y1="96.0" x2="554.0" y2="281.2" stroke="#ddd5c6" stroke-width="0.7"/>
@@ -1092,13 +1116,13 @@ effect on the person: a suspended advocate cannot appear, and a derecognised doc
 same statute that creates them creates the procedure and the appeal, and the appeal goes to a court because
 the consequence is a livelihood.</p>
 
-<p><b>The trap pair.</b> Not "the professional councils are advisory bodies like the commissions, with an
-added power to recommend". They are <b>regulators</b>: the order binds the person without any government
-acting on it, and the only check on it is the statutory appeal.</p>
+<p><b>The professional councils.</b> They are <b>regulators</b> and not advisory bodies with an added
+power to recommend: the order binds the person without any government acting on it, and the only check on it
+is the statutory appeal.</p>
 
-<p><b>The second trap pair, on the succession.</b> Not "the Medical Council of India still regulates the
-profession". It was replaced by the National Medical Commission in <b>2019</b>, and a page that keeps the older
-name is describing the position before that Act.</p>
+<p><b>A second distinction, on the succession.</b> The Medical Council of India no longer regulates the
+profession: it was replaced by the National Medical Commission in <b>2019</b>, and a page that keeps the
+older name is describing the position before that Act.</p>
 
 <p><b>The mains ingredient.</b> The pair is the answer to a question that looks like a list: why are some
 bodies in the Constitution and others not? The Constitution names the offices that must not be captured by a
@@ -1110,33 +1134,36 @@ advice, regulation, or disqualification.</p>
 1961. (ii) A State Bar Council may remove an advocate from the roll, with an appeal to the Bar Council of
 India and then to the Supreme Court. (iii) The Medical Council of India was replaced in 2019.</p>
 
-<h2 id="s23-12" data-station="s23-12" data-num="24.12" data-nav="The Law Commission" data-group="Part 4 · The regulators and the record"><span class="n">23.12</span>The Law Commission: twenty two of them, and not one by statute</h2>
+<h2 id="s23-12" data-station="s23-12" data-num="23.12" data-nav="The Law Commission" data-group="Part 4 · The regulators and the record"><span class="n">23.12</span>The Law Commission: twenty three of them, and not one by statute</h2>
 
 <p><b>The answer in twenty seconds.</b> The <b>Law Commission of India</b> is constituted by a
 <b>Government of India resolution</b> and not by a statute; its chairman has usually been a retired judge; and
-it has produced <b>more than 275 reports since 1955</b>. It belongs with NITI Aayog in the executive category
+it has produced <b>more than 275 reports since 1955</b>, the count standing at <b>277 reports</b> when the
+twenty third Commission took office on <b>1 September 2024</b> and <b>to verify</b> against the Commission's
+own list, read on <b>30 October 2026</b>. It belongs with NITI Aayog in the executive category
 and not with the regulators, which is why the same note appears on both desks in this chapter: one category,
 and not two oddities.<sup>‡</sup></p>
 
-<figure id="non-constitutional-bodies-fig-13" class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 496" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="ruler" role="img" aria-label="A ruler from 1955 to today. The first Commission is marked at 1955, constituted by a resolution, and a new Commission follows each time a term ends, with no Act behind any of them; by 2024 the series had produced more than 275 reports, a count that carries its date. A line under the axis reads that the Commission is constituted by resolution and not by statute, and the resolution fixes the term. A panel below states the cost of the category: the work stops with the expiry of the term and resumes only when a new Commission is constituted."><defs><marker id="ar-13" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="496" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17" fill="#23211e" font-weight="600">The Law Commission on a ruler, and the price of a resolution</text><line x1="76.0" y1="170.0" x2="900.0" y2="170.0" stroke="#6f675c" stroke-width="1.8" marker-end="url(#ar-13)"/>
+<figure id="non-constitutional-bodies-fig-13" class="fig" data-slug="ch23-law"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 496" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="ruler" role="img" aria-label="A ruler from 1955 to today. The first Commission is marked at 1955, constituted by a resolution, and a new Commission follows each time a term ends, with no Act behind any of them; by 2024 the series had produced more than 275 reports, a count that carries its date. A line under the axis reads that the Commission is constituted by resolution and not by statute, and the resolution fixes the term. A panel below states the cost of the category: the work stops with the expiry of the term and resumes only when a new Commission is constituted."><defs><marker id="ar-13" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="496" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">The Law Commission on a ruler, and the price of a resolution</text><line x1="76.0" y1="170.0" x2="900.0" y2="170.0" stroke="#6f675c" stroke-width="1.8" marker-end="url(#ar-13)"/>
 <circle cx="100.0" cy="170.0" r="6.5" fill="#33475b" stroke="#fdfcf8" stroke-width="2.0"/>
 <text x="100.0" y="158.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#33475b" text-anchor="middle" font-weight="600">1955</text>
-<text x="30.0" y="194.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.4" fill="#23211e">the first Commission, by a resolution</text>
+<text x="30.0" y="194.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">the first Commission, by a resolution</text>
 <circle cx="360.0" cy="170.0" r="6.5" fill="#33475b" stroke="#fdfcf8" stroke-width="2.0"/>
 <text x="360.0" y="158.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#33475b" text-anchor="middle" font-weight="600">1975</text>
-<text x="243.0" y="194.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.4" fill="#23211e">a new Commission each time a term ends</text>
+<text x="243.0" y="194.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">a new Commission each time a term</text>
+<text x="243.0" y="208.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">ends</text>
 <circle cx="620.0" cy="170.0" r="6.5" fill="#33475b" stroke="#fdfcf8" stroke-width="2.0"/>
 <text x="620.0" y="158.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#33475b" text-anchor="middle" font-weight="600">2000</text>
-<text x="503.0" y="194.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.4" fill="#23211e">the reports pile up, and no Act</text>
-<text x="503.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.4" fill="#23211e">authorises any of them</text>
+<text x="503.0" y="194.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">the reports pile up, and no Act</text>
+<text x="503.0" y="208.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">authorises any of them</text>
 <circle cx="880.0" cy="170.0" r="6.5" fill="#33475b" stroke="#fdfcf8" stroke-width="2.0"/>
 <text x="880.0" y="158.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#33475b" text-anchor="middle" font-weight="600">2024</text>
-<text x="716.0" y="194.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.4" fill="#23211e">more than 275 reports, a count that</text>
-<text x="716.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.4" fill="#23211e">carries its date</text>
-<text x="76.0" y="244.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#74383c" font-weight="600">constituted by resolution, not by statute, and the resolution fixes the term</text>
+<text x="716.0" y="194.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">more than 275 reports, a count that</text>
+<text x="716.0" y="208.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">carries its date</text>
+<text x="76.0" y="244.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#74383c" font-weight="600">constituted by resolution, not by statute, and the resolution fixes the term</text>
 <rect x="100.0" y="300.0" width="780.0" height="56.0" rx="6" fill="#f3e9e1" stroke="#96603f" stroke-width="1.2"/>
 <text x="116.0" y="322.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#96603f" font-weight="600">THE COST OF THE CATEGORY</text>
-<text x="116.0" y="342.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#23211e">the work stops with the expiry of the term, and resumes only when a new Commission is constituted</text>
+<text x="116.0" y="342.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">the work stops with the expiry of the term, and resumes only when a new Commission is constituted</text>
 <rect x="28" y="390" width="924" height="70" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
 <rect x="28" y="390" width="4" height="70" fill="#8b7434"/>
 <text x="46.0" y="410.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
@@ -1149,14 +1176,16 @@ executive and not by a statute, a Commission's work can <b>stop with the expiry 
 only when a new one is constituted. That is the practical cost of the category: a reference that is half
 finished does not survive the term, and the next Commission begins with a fresh set of references.</p>
 
-<p><b>The ruler, and how to read it.</b> Twenty two Commissions since <b>1955</b>, each created by a
-resolution of its own, with the reports numbering above 275 across the whole series. Read the ruler as a
+<p><b>The ruler, and how to read it.</b> Twenty three Commissions since <b>1955</b>, each created by a
+resolution of its own, the twenty third constituted for three years with effect from <b>1 September
+2024</b> and running to <b>31 August 2027</b>, with the reports numbering above 275 across the whole
+series. Read the ruler as a
 series of separate bodies and not as one institution with a history: the continuity is in the office and the
 library, and there is no legal person that persists from one Commission to the next.</p>
 
-<p><b>The trap pair.</b> Not "the Law Commission is a statutory body because it has existed continuously since
-1955". Permanence in practice is not a statute, and a body created by a resolution can be ended by a
-resolution: the test is chapter 23's instrument and not chapter 22's tenure, and this body fails it.</p>
+<p><b>Permanence is not a statute.</b> A body created by a resolution can be ended by a resolution, and
+this body has existed continuously since 1955 without ever holding a statute of its own. The test is chapter
+23's instrument and not chapter 22's tenure, and this body fails it.</p>
 
 <p><b>The mains ingredient.</b> The Commission is the argument for a statutory law reform body, and the
 argument has been made by the Commission itself. A body that examines a statute, recommends a change, and is
@@ -1165,10 +1194,11 @@ resolution has no answer to a government that dislikes its direction. That is th
 about NITI Aayog, and it is why the two are drawn with the same note.</p>
 
 <p><b>The prelims check, from this station.</b> (i) The Law Commission is constituted by a resolution and not
-by an Act. (ii) It is constituted for a fixed term, now three years. (iii) It has produced more than 275
-reports since 1955.</p>
+by an Act. (ii) It is constituted for a fixed term, now three years, and the twenty third runs from 1 September
+2024 to 31 August 2027. (iii) It has produced more than 275 reports since 1955, 277 of them when the
+twenty third took office.</p>
 
-<h2 id="s23-13" data-station="s23-13" data-num="24.13" data-nav="Delimitation" data-group="Part 5 · The record and the state"><span class="n">23.13</span>Delimitation, and why 2026 is not 2002</h2>
+<h2 id="s23-13" data-station="s23-13" data-num="23.13" data-nav="Delimitation" data-group="Part 5 · The record and the state"><span class="n">23.13</span>Delimitation, and why 2026 is not 2002</h2>
 
 <p><b>The answer in twenty seconds.</b> <b>Article 82</b> requires Parliament to readjust the allocation of
 seats after every census <b>by law</b>, and the <b>Delimitation Act, 2002</b> governs the present exercise. The
@@ -1177,7 +1207,7 @@ then by the <b>Constitution (Eighty-fourth Amendment) Act, 2001</b> until the <b
 The distinction the question is built on: a delimitation after 2026 may change the <b>number</b> of seats,
 where the exercises since 1976 could change only the <b>boundaries</b>.<sup>‡</sup></p>
 
-<figure id="non-constitutional-bodies-fig-14" class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 506" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="ruler" role="img" aria-label="A ruler with 1951, 1961, 1971, 2001 and 2026 marked. A red band above the axis carries the freeze, by the Forty-second Amendment in 1976 and the Eighty-fourth in 2001, running to the first census after 2026. Two lines below give Article 82, Article 170 and the Delimitation Act, 2002, whose section 10(2) keeps its orders out of court. Two panels follow: between 2001 and 2026 the boundaries could move and the seat numbers could not, and 2026 is different because the freeze ends."><defs><marker id="ar-14" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="506" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17" fill="#23211e" font-weight="600">Delimitation: the census marks, and the freeze over them</text><line x1="76.0" y1="176.0" x2="900.0" y2="176.0" stroke="#6f675c" stroke-width="1.8" marker-end="url(#ar-14)"/>
+<figure id="non-constitutional-bodies-fig-14" class="fig" data-slug="ch23-delimitation"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 506" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="ruler" role="img" aria-label="A ruler with 1951, 1961, 1971, 2001 and 2026 marked. A red band above the axis carries the freeze, by the Forty-second Amendment in 1976 and the Eighty-fourth in 2001, running to the first census after 2026. Two lines below give Article 82, Article 170 and the Delimitation Act, 2002, whose section 10(2) keeps its orders out of court. Two panels follow: between 2001 and 2026 the boundaries could move and the seat numbers could not, and 2026 is different because the freeze ends."><defs><marker id="ar-14" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="506" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Delimitation: the census marks, and the freeze over them</text><line x1="76.0" y1="176.0" x2="900.0" y2="176.0" stroke="#6f675c" stroke-width="1.8" marker-end="url(#ar-14)"/>
 <circle cx="100.0" cy="176.0" r="6.5" fill="#33475b" stroke="#fdfcf8" stroke-width="2.0"/>
 <text x="100.0" y="164.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#33475b" text-anchor="middle" font-weight="600">1951</text>
 <circle cx="295.0" cy="176.0" r="6.5" fill="#33475b" stroke="#fdfcf8" stroke-width="2.0"/>
@@ -1189,18 +1219,18 @@ where the exercises since 1976 could change only the <b>boundaries</b>.<sup>‡<
 <circle cx="880.0" cy="176.0" r="6.5" fill="#33475b" stroke="#fdfcf8" stroke-width="2.0"/>
 <text x="880.0" y="164.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#33475b" text-anchor="middle" font-weight="600">2026</text>
 <rect x="100.0" y="122.0" width="780.0" height="22.0" rx="4" fill="#f1e5e5" stroke="#74383c" stroke-width="1.1"/>
-<text x="112.0" y="138.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.4" fill="#74383c" font-weight="600">the freeze: the Forty-second Amendment in 1976, and the Eighty-fourth in 2001, to the first census after 2026</text>
-<text x="76.0" y="204.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#23211e">Article 82 requires a readjustment after every census, and Article 170 the same for the States</text>
-<text x="76.0" y="224.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#23211e">the Delimitation Act, 2002 governs the present exercise, and section 10(2) keeps its orders out of court</text>
+<text x="112.0" y="138.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#74383c" font-weight="600">the freeze: the Forty-second Amendment in 1976, and the Eighty-fourth in 2001, to the first census after 2026</text>
+<text x="76.0" y="204.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">Article 82 requires a readjustment after every census, and Article 170 the same for the States</text>
+<text x="76.0" y="224.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">the Delimitation Act, 2002 governs the present exercise, and section 10(2) keeps its orders out of court</text>
 <rect x="100.0" y="300.0" width="380.0" height="88.0" rx="7" fill="#f2eddd" stroke="#8b7434" stroke-width="1.3"/>
-<text x="114.0" y="322.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#8b7434" font-weight="600">WHAT COULD MOVE AND WHAT COULD NOT</text>
-<text x="114.0" y="342.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#23211e">Between 2001 and 2026 the boundaries could move and the</text>
-<text x="114.0" y="356.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#23211e">numbers of seats could not.</text>
+<text x="114.0" y="322.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#8b7434" font-weight="600">WHAT COULD MOVE AND WHAT COULD NOT</text>
+<text x="114.0" y="342.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">Between 2001 and 2026 the boundaries could move and the</text>
+<text x="114.0" y="356.9" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">numbers of seats could not.</text>
 <rect x="500.0" y="300.0" width="380.0" height="88.0" rx="7" fill="#eceef1" stroke="#33475b" stroke-width="1.3"/>
 <text x="514.0" y="322.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#33475b" font-weight="600">WHY 2026 IS NOT 2002</text>
-<text x="514.0" y="342.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#23211e">The Eighty-fourth Amendment froze the numbers until the</text>
-<text x="514.0" y="356.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#23211e">first census after 2026, so the next exercise may change</text>
-<text x="514.0" y="371.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#23211e">what the last two could not.</text>
+<text x="514.0" y="342.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">The Eighty-fourth Amendment froze the numbers until the</text>
+<text x="514.0" y="356.9" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">first census after 2026, so the next exercise may change</text>
+<text x="514.0" y="371.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">what the last two could not.</text>
 <rect x="28" y="400" width="924" height="70" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
 <rect x="28" y="400" width="4" height="70" fill="#8b7434"/>
 <text x="46.0" y="420.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
@@ -1225,11 +1255,10 @@ would spend years in court and the election would be held under the previous bou
 order final by statute. The cost is that the one decision an election depends on cannot be examined by a
 judge, and the benefit is that the roll is settled before the returning officer prints it.</p>
 
-<p><b>The trap pair.</b> Not "delimitation has been frozen since 1976 and can be unfrozen at any time". The
-freeze of 1976 was extended by the 84th Amendment to the first census after <b>2026</b>, and the freeze of the
-1971 population applies to the allocation of seats <b>between the States</b> while the readjustment of
-constituencies <b>within</b> a State was permitted on the 2001 census. A page that says nothing has moved
-since 1976 has merged two different freezes.</p>
+<p><b>Two freezes.</b> The freeze of 1976 was extended by the 84th Amendment to the first census after
+<b>2026</b>, and the freeze of the 1971 population applies to the allocation of seats <b>between the
+States</b> while the readjustment of constituencies <b>within</b> a State was permitted on the 2001 census. A
+page that says nothing has moved since 1976 has merged two different freezes.</p>
 
 <p><b>The mains ingredient.</b> Delimitation is where federal arithmetic becomes federal politics. The
 84th Amendment bought twenty five years of stability by keeping the 1971 population and by allowing the State
@@ -1241,7 +1270,7 @@ delimitation as a technical readjustment has missed the reason the freeze was wr
 The 84th Amendment continued the 1971 population for the allocation of seats to the States. (iii) Section 10(2)
 of the 2002 Act gives the orders the force of law and bars a court from calling them in question.</p>
 
-<h2 id="s23-14" data-station="s23-14" data-num="24.14" data-nav="Madhya Pradesh's five bodies" data-group="Part 5 · The record and the state"><span class="n">23.14</span>Madhya Pradesh's own five bodies, as a ledger</h2>
+<h2 id="s23-14" data-station="s23-14" data-num="23.14" data-nav="Madhya Pradesh's five bodies" data-group="Part 5 · The record and the state"><span class="n">23.14</span>Madhya Pradesh's own five bodies, as a ledger</h2>
 
 <p><b>The answer in twenty seconds.</b> The State's bodies are read as the national ones in miniature and they
 are not: the <b>State Public Service Commission</b> is constitutional, the <b>State Human Rights
@@ -1249,61 +1278,63 @@ Commission</b>, the <b>State Information Commission</b> and the <b>State Commiss
 statutory, and the <b>vigilance establishment</b> and the <b>Economic Offences Wing</b> are executive. Five
 bodies, three instruments, and the column that separates them is <b>what each can order</b>.</p>
 
-<figure id="non-constitutional-bodies-fig-15" class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 500" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="ledger" role="img" aria-label="A ledger of five rows and five columns. The State Public Service Commission under Article 315, with the Governor appointing the chair and an annual report to the Governor. The State Human Rights Commission under the Act of 1993, chaired by a retired Chief Justice or a Judge of a High Court, which recommends and does not punish. The State Information Commission under the Act of 2005, which may require the information and fine the officer. The State Commission for Women under the Act of 1999, which may recommend and cannot punish. The vigilance establishment, an executive body with no statutory tenure, whose cadre figure is marked to verify."><defs><marker id="ar-15" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="500" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17" fill="#23211e" font-weight="600">Madhya Pradesh’s own five bodies, as a ledger</text><rect x="40.0" y="96.0" width="908.0" height="30.0" rx="5" fill="#edebe6" stroke="#ddd5c6" stroke-width="1.0"/>
-<text x="48.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#6f675c" font-weight="600">The body</text>
-<text x="234.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#6f675c" font-weight="600">Year</text>
-<text x="326.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#6f675c" font-weight="600">Who chairs it</text>
-<text x="536.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#6f675c" font-weight="600">What it can order</text>
-<text x="746.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#6f675c" font-weight="600">the State’s record</text>
+<figure id="non-constitutional-bodies-fig-15" class="fig" data-slug="ch23-ledger"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 500" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="ledger" role="img" aria-label="A ledger of five rows and five columns. The State Public Service Commission under Article 315, with the Governor appointing the chair and an annual report to the Governor. The State Human Rights Commission under the Act of 1993, chaired by a retired Chief Justice or a Judge of a High Court, which recommends and does not punish. The State Information Commission under the Act of 2005, which may require the information and fine the officer. The State Commission for Women under the Act of 1999, which may recommend and cannot punish. The vigilance establishment, an executive body with no statutory tenure, whose cadre figure is marked to verify."><defs><marker id="ar-15" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="500" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Madhya Pradesh’s own five bodies, as a ledger</text><rect x="40.0" y="96.0" width="908.0" height="30.0" rx="5" fill="#edebe6" stroke="#ddd5c6" stroke-width="1.0"/>
+<text x="48.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#6f675c" font-weight="600">The body</text>
+<text x="234.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#6f675c" font-weight="600">Year</text>
+<text x="326.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#6f675c" font-weight="600">Who chairs it</text>
+<text x="536.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#6f675c" font-weight="600">What it can order</text>
+<text x="746.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#6f675c" font-weight="600">the State’s record</text>
 <line x1="40.0" y1="126.0" x2="948.0" y2="126.0" stroke="#ddd5c6" stroke-width="0.9"/>
-<text x="48.0" y="142.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#23211e" font-weight="600">Madhya Pradesh Public</text>
-<text x="48.0" y="155.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#23211e" font-weight="600">Service Commission</text>
-<text x="234.0" y="142.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#23211e">Article 315</text>
-<text x="326.0" y="142.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#23211e">the Governor appoints the chair</text>
-<text x="536.0" y="142.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#23211e">nothing: it advises, and Article</text>
-<text x="536.0" y="155.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#23211e">320(4) makes the advice no bar</text>
-<text x="746.0" y="142.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#23211e">the annual report goes to the</text>
-<text x="746.0" y="155.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#23211e">Governor and then to the</text>
-<text x="746.0" y="169.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#23211e">legislature</text>
+<text x="48.0" y="142.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e" font-weight="600">Madhya Pradesh Public</text>
+<text x="48.0" y="155.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e" font-weight="600">Service Commission</text>
+<text x="234.0" y="142.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">Article 315</text>
+<text x="326.0" y="142.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">the Governor appoints the chair</text>
+<text x="536.0" y="142.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">nothing: it advises, and</text>
+<text x="536.0" y="155.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">Article 320(4) makes the advice</text>
+<text x="536.0" y="169.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">no bar</text>
+<text x="746.0" y="142.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">the annual report goes to the</text>
+<text x="746.0" y="155.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">Governor and then to the</text>
+<text x="746.0" y="169.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">legislature</text>
 <rect x="40.0" y="183.4" width="908.0" height="43.6" rx="0" fill="#f2eddd" stroke="#ddd5c6" stroke-width="0.9"/>
 <line x1="40.0" y1="183.4" x2="948.0" y2="183.4" stroke="#ddd5c6" stroke-width="0.9"/>
-<text x="48.0" y="199.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#8b7434" font-weight="600">Madhya Pradesh Human</text>
-<text x="48.0" y="213.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#8b7434" font-weight="600">Rights Commission</text>
-<text x="234.0" y="199.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#23211e">1993 Act</text>
-<text x="326.0" y="199.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#23211e">a retired Chief Justice or a</text>
-<text x="326.0" y="213.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#23211e">Judge of a High Court</text>
-<text x="536.0" y="199.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#23211e">compensation or proceedings, by</text>
-<text x="536.0" y="213.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#23211e">recommendation</text>
-<text x="746.0" y="199.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#23211e">a complaint after one year fails</text>
+<text x="48.0" y="199.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#8b7434" font-weight="600">Madhya Pradesh Human</text>
+<text x="48.0" y="213.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#8b7434" font-weight="600">Rights Commission</text>
+<text x="234.0" y="199.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">1993 Act</text>
+<text x="326.0" y="199.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">a retired Chief Justice or a</text>
+<text x="326.0" y="213.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">Judge of a High Court</text>
+<text x="536.0" y="199.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">compensation or proceedings, by</text>
+<text x="536.0" y="213.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">recommendation</text>
+<text x="746.0" y="199.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">a complaint after one year</text>
+<text x="746.0" y="213.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">fails</text>
 <line x1="40.0" y1="227.0" x2="948.0" y2="227.0" stroke="#ddd5c6" stroke-width="0.9"/>
-<text x="48.0" y="243.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#23211e" font-weight="600">Madhya Pradesh State</text>
-<text x="48.0" y="256.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#23211e" font-weight="600">Information Commission</text>
-<text x="234.0" y="243.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#23211e">2005 Act</text>
-<text x="326.0" y="243.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#23211e">the Governor appoints, on the</text>
-<text x="326.0" y="256.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#23211e">committee’s recommendation</text>
-<text x="536.0" y="243.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#23211e">it may require the information</text>
-<text x="536.0" y="256.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#23211e">and fine the officer</text>
-<text x="746.0" y="243.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#23211e">no statutory appeal above it, so</text>
-<text x="746.0" y="256.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#23211e">the remedy is a writ</text>
+<text x="48.0" y="243.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e" font-weight="600">Madhya Pradesh State</text>
+<text x="48.0" y="256.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e" font-weight="600">Information Commission</text>
+<text x="234.0" y="243.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">2005 Act</text>
+<text x="326.0" y="243.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">the Governor appoints, on the</text>
+<text x="326.0" y="256.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">committee’s recommendation</text>
+<text x="536.0" y="243.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">it may require the information</text>
+<text x="536.0" y="256.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">and fine the officer</text>
+<text x="746.0" y="243.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">no statutory appeal above it,</text>
+<text x="746.0" y="256.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">so the remedy is a writ</text>
 <line x1="40.0" y1="270.6" x2="948.0" y2="270.6" stroke="#ddd5c6" stroke-width="0.9"/>
-<text x="48.0" y="286.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#23211e" font-weight="600">Madhya Pradesh State</text>
-<text x="48.0" y="300.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#23211e" font-weight="600">Commission for Women</text>
-<text x="234.0" y="286.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#23211e">1999 Act</text>
-<text x="326.0" y="286.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#23211e">a chairperson, a vice chairperson</text>
-<text x="326.0" y="300.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#23211e">and members</text>
-<text x="536.0" y="286.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#23211e">it may recommend, and it cannot</text>
-<text x="536.0" y="300.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#23211e">punish</text>
-<text x="746.0" y="286.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#23211e">the powers of a civil court while</text>
-<text x="746.0" y="300.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#23211e">inquiring</text>
+<text x="48.0" y="286.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e" font-weight="600">Madhya Pradesh State</text>
+<text x="48.0" y="300.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e" font-weight="600">Commission for Women</text>
+<text x="234.0" y="286.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">1999 Act</text>
+<text x="326.0" y="286.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">a chairperson, a vice</text>
+<text x="326.0" y="300.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">chairperson and members</text>
+<text x="536.0" y="286.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">it may recommend, and it cannot</text>
+<text x="536.0" y="300.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">punish</text>
+<text x="746.0" y="286.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">the powers of a civil court</text>
+<text x="746.0" y="300.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">while inquiring</text>
 <rect x="40.0" y="314.2" width="908.0" height="43.6" rx="0" fill="#f1e5e5" stroke="#ddd5c6" stroke-width="0.9"/>
 <line x1="40.0" y1="314.2" x2="948.0" y2="314.2" stroke="#ddd5c6" stroke-width="0.9"/>
-<text x="48.0" y="330.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#74383c" font-weight="600">the vigilance establishment</text>
-<text x="234.0" y="330.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#23211e">executive</text>
-<text x="326.0" y="330.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#23211e">the State government</text>
-<text x="536.0" y="330.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#23211e">an investigation, and no</text>
-<text x="536.0" y="344.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#23211e">statutory tenure</text>
-<text x="746.0" y="330.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#23211e">the cadre figure for the All</text>
-<text x="746.0" y="344.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#23211e">India Services is to verify</text>
+<text x="48.0" y="330.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#74383c" font-weight="600">the vigilance establishment</text>
+<text x="234.0" y="330.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">executive</text>
+<text x="326.0" y="330.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">the State government</text>
+<text x="536.0" y="330.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">an investigation, and no</text>
+<text x="536.0" y="344.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">statutory tenure</text>
+<text x="746.0" y="330.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">the cadre figure for the All</text>
+<text x="746.0" y="344.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">India Services is to verify</text>
 <line x1="40.0" y1="357.8" x2="948.0" y2="357.8" stroke="#ddd5c6" stroke-width="0.9"/>
 <line x1="226.0" y1="96.0" x2="226.0" y2="357.8" stroke="#ddd5c6" stroke-width="0.7"/>
 <line x1="318.0" y1="96.0" x2="318.0" y2="357.8" stroke="#ddd5c6" stroke-width="0.7"/>
@@ -1338,10 +1369,10 @@ removing the power of appointment for that State. It is the one form of the comm
 about, and Madhya Pradesh has its own commission and has not gone into one, which is why the state's answer to
 "who appoints the chairman" is the Governor and not the President.<sup>‡</sup></p>
 
-<p><b>The trap pair.</b> Not "the State bodies are the national ones in miniature". The State commission
-cannot look at a central armed police force, the State information commission cannot fine a central public
-authority, and the State women's commission can only recommend. The reduction is in jurisdiction as well as in
-size, and each of the three has its own sentence for it.</p>
+<p><b>The State bodies.</b> They are not the national ones in miniature: the State commission cannot examine
+a central armed police force, the State information commission cannot fine a central public authority, and
+the State women's commission can only recommend. The reduction is in jurisdiction as well as in size, and
+each of the three has its own sentence for it.</p>
 
 <p><b>The mains ingredient.</b> The ledger is the argument about what a State can build. Every one of the five
 bodies is a creature of the State's own instrument, and the two that do the most visible work, the women's
@@ -1354,7 +1385,7 @@ Service on a special majority resolution of the Council of States. (ii) Three su
 service having come in 1966. (iii) A joint State Public Service Commission is created by resolution of each
 House of the States concerned, and the President appoints its members.</p>
 
-<h2 id="s23-15" data-station="s23-15" data-num="24.15" data-nav="Two windows" data-group="Part 6 · The present"><span class="n">23.15</span>Two windows over the same page</h2>
+<h2 id="s23-15" data-station="s23-15" data-num="23.15" data-nav="Two windows" data-group="Part 6 · The present"><span class="n">23.15</span>Two windows over the same page</h2>
 
 <p><b>Why a live station and not a news list.</b> The bodies in this chapter change in two ways: a
 <b>notification</b> moves a jurisdiction, and an <b>appointment</b> moves a watchdog. The plate sets the same
@@ -1364,31 +1395,31 @@ printed in the text as <b>to verify</b>, which is the rule the drawings in this 
 the reason several boxes below carry a gap instead of a number. This edition dates from <b>2026</b>, and the
 dated material it can rely on runs back to the 2019 amendments.</p>
 
-<figure id="non-constitutional-bodies-fig-16" class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 484" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="chart" role="img" aria-label="A chart of two horizontal bands. The six month band carries the consent notifications under section 6 of the 1946 Act, marked a State act and dated, and the vacancy in the two information commissions, marked to verify and needing its date. The twenty four month band carries the appointment of information commissioners at the two commissions, the Lokpal’s disposal record since its first chairperson, and the challenge to the 2023 Election Commission Act, each with the gap its source leaves."><defs><marker id="ar-16" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="484" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17" fill="#23211e" font-weight="600">Two windows over one page, and what each item is worth</text><text x="40.0" y="96.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.4" fill="#6f675c" font-weight="600">TWO WINDOWS OVER THE SAME PAGE, AND EVERY ITEM CARRIES ITS SOURCE</text>
+<figure id="non-constitutional-bodies-fig-16" class="fig" data-slug="ch23-windows"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 484" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="chart" role="img" aria-label="A chart of two horizontal bands. The six month band carries the consent notifications under section 6 of the 1946 Act, marked a State act and dated, and the vacancy in the two information commissions, marked to verify and needing its date. The twenty four month band carries the appointment of information commissioners at the two commissions, the Lokpal’s disposal record since its first chairperson, and the challenge to the 2023 Election Commission Act, each with the gap its source leaves."><defs><marker id="ar-16" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="484" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Two windows over one page, and what each item is worth</text><text x="40.0" y="96.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#6f675c" font-weight="600">TWO WINDOWS OVER THE SAME PAGE, AND EVERY ITEM CARRIES ITS SOURCE</text>
 <rect x="40.0" y="112.0" width="888.0" height="26.0" rx="5" fill="#f1e5e5" stroke="#74383c" stroke-width="1.2"/>
-<text x="54.0" y="130.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#74383c" font-weight="600">THE LAST SIX MONTHS</text>
+<text x="54.0" y="130.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#74383c" font-weight="600">THE LAST SIX MONTHS</text>
 <line x1="58.0" y1="164.0" x2="58.0" y2="165.0" stroke="#74383c" stroke-width="1.0"/>
 <circle cx="66.0" cy="160.0" r="3.4" fill="#74383c"/>
-<text x="82.0" y="164.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#23211e">the consent notifications under section 6 of the 1946 Act</text>
-<text x="928.0" y="164.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#6f675c" text-anchor="end">a State act, dated</text>
+<text x="82.0" y="164.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">the consent notifications under section 6 of the 1946 Act</text>
+<text x="928.0" y="164.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#6f675c" text-anchor="end">a State act, dated</text>
 <line x1="58.0" y1="194.0" x2="58.0" y2="195.0" stroke="#74383c" stroke-width="1.0"/>
 <circle cx="66.0" cy="190.0" r="3.4" fill="#74383c"/>
-<text x="82.0" y="194.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#23211e">the vacancy in the two information commissions</text>
-<text x="928.0" y="194.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#6f675c" text-anchor="end">to verify, and the count needs its date</text>
+<text x="82.0" y="194.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">the vacancy in the two information commissions</text>
+<text x="928.0" y="194.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#6f675c" text-anchor="end">to verify, and the count needs its date</text>
 <rect x="40.0" y="244.0" width="888.0" height="26.0" rx="5" fill="#eceef1" stroke="#33475b" stroke-width="1.2"/>
-<text x="54.0" y="262.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#33475b" font-weight="600">THE LAST TWENTY FOUR MONTHS</text>
+<text x="54.0" y="262.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#33475b" font-weight="600">THE LAST TWENTY FOUR MONTHS</text>
 <line x1="58.0" y1="296.0" x2="58.0" y2="297.0" stroke="#33475b" stroke-width="1.0"/>
 <circle cx="66.0" cy="292.0" r="3.4" fill="#33475b"/>
-<text x="82.0" y="296.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#23211e">the appointment of information commissioners at the two commissions</text>
-<text x="928.0" y="296.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#6f675c" text-anchor="end">to verify, no date</text>
+<text x="82.0" y="296.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">the appointment of information commissioners at the two commissions</text>
+<text x="928.0" y="296.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#6f675c" text-anchor="end">to verify, no date</text>
 <line x1="58.0" y1="326.0" x2="58.0" y2="327.0" stroke="#33475b" stroke-width="1.0"/>
 <circle cx="66.0" cy="322.0" r="3.4" fill="#33475b"/>
-<text x="82.0" y="326.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#23211e">the Lokpal’s disposal record since its first chairperson</text>
-<text x="928.0" y="326.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#6f675c" text-anchor="end">to verify, from the annual report</text>
+<text x="82.0" y="326.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">the Lokpal’s disposal record since its first chairperson</text>
+<text x="928.0" y="326.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#6f675c" text-anchor="end">to verify, from the annual report</text>
 <line x1="58.0" y1="356.0" x2="58.0" y2="357.0" stroke="#33475b" stroke-width="1.0"/>
 <circle cx="66.0" cy="352.0" r="3.4" fill="#33475b"/>
-<text x="82.0" y="356.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.8" fill="#23211e">the challenge to the 2023 Election Commission Act</text>
-<text x="928.0" y="356.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.2" fill="#6f675c" text-anchor="end">the status is to verify</text>
+<text x="82.0" y="356.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#23211e">the challenge to the 2023 Election Commission Act</text>
+<text x="928.0" y="356.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#6f675c" text-anchor="end">the status is to verify</text>
 <rect x="28" y="378" width="924" height="70" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
 <rect x="28" y="378" width="4" height="70" fill="#8b7434"/>
 <text x="46.0" y="398.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
@@ -1452,20 +1483,20 @@ committee, and the Prime Minister inside it except on national security, foreign
 and the National Medical Commission under the 2019 Act. They can stop a person from working.</p>
 </div>
 
-<h2 id="s23-16" data-station="s23-16" data-num="24.16" data-nav="Questions" data-group="Part 6 · The present"><span class="n">23.16</span>The questions, and where they are answered</h2>
+<h2 id="s23-16" data-station="s23-16" data-num="23.16" data-nav="Questions" data-group="Part 6 · The present"><span class="n">23.16</span>The questions, and where they are answered</h2>
 
 <p><b>Why the drill is not printed here.</b> The prelims drill for this chapter is built with the rest of the
-papers in <b>chapter 27</b>, because a question paper belongs to a year and not to a chapter. Every question
+papers in <b>the prelims question bank</b>, chapter 27 of this book, which is in preparation, because a question paper belongs to a year and not to a chapter. Every question
 below is indexed to the section that answers it, and the answer is in that section rather than in a key at the
 back.</p>
 
 <p><b>Six questions that this chapter answers.</b> (i) Which bodies on this page have no statute, and what
-follows from that? See <b>23.1</b> and <b>23.12</b>. (ii) What is the qualification of the chairperson of a
+follows from that? See <b>23.1</b>, and the ledger of the constitutional bodies in chapter 22. (ii) What is the qualification of the chairperson of a
 State Human Rights Commission after 2019, and what is the term? See <b>23.3</b>. (iii) Which three commissions
 recommend and cannot punish, and which two bodies on the same page can stop a person from working? See
-<b>23.4</b> and <b>23.11</b>. (iv) How long does an applicant have for a second appeal, and what is the maximum
+<b>23.4</b>, and the same comparison in the constitutional bodies of chapter 22. (iv) How long does an applicant have for a second appeal, and what is the maximum
 penalty? See <b>23.5</b>. (v) Which agency needs a State's consent and which does not, and which section of
-which Act says so? See <b>23.7</b> and <b>23.9</b>. (vi) What are the Lokpal's two clocks, and what is the
+which Act says so? See <b>23.7</b>, and the constitutional bodies of chapter 22. (vi) What are the Lokpal's two clocks, and what is the
 exception for the Prime Minister? See <b>23.8</b>.</p>
 
 <p><b>Three questions that this chapter refuses to answer with a number.</b> The count of States that have
@@ -1475,8 +1506,8 @@ of them appears here as a count. The reason is stated in <b>23.15</b> and it is 
 carry gaps: a number that moves with a notification is a number with a date on it, and a page that prints it
 without the date is a page that will be wrong in a month.</p>
 
-<p><b>How to revise this chapter in one sitting.</b> Read the fork at <b>23.0</b>, then the card at
-<b>23.15</b>, then the two traps that the examination actually sets: the human rights commission is statutory
+<p><b>The chapter in one sitting.</b> Read the fork at <b>23.0</b>, then the card at
+<b>23.15</b>, then the two confusions the examination rests on: the human rights commission is statutory
 although it sounds constitutional, and the two agencies that look alike do not share the consent rule. Then
 read the ledger at <b>23.14</b>, because a question about the State's own bodies is the question this book
 exists to answer.</p>

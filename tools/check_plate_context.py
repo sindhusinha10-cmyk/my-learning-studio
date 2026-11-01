@@ -173,19 +173,38 @@ def scan(book=BOOK):
 BASE = os.path.join(HERE, 'plate_undeclared.tsv')
 
 
-def _plate_hashes(page_html):
-    """The multiset of plate drawings on one page, as hashes of their svg.
+def plate_words(svg):
+    """The words the plate prints, in order, one string.
 
-    Two plates are the same drawing when the svg is the same, whatever the
-    caption's number says, so a figure renumbered by a build is not a plate the
-    round built.
+    A plate is a drawing of a set of words: its labels, its slots and its
+    numbers. Two plates print the same plate when they print the same words in
+    the same order, whatever canvas they were drawn on. That is the comparison
+    the slot declaration is about, because the declaration promises slots and
+    entries, and both are things the plate prints. A drawing re-based from a 980
+    canvas to 739 native, or re-laid out so a row grows instead of overflowing,
+    prints the same plate; a drawing that gained or lost a fact does not.
+    """
+    body = re.search(r'<svg\b[^>]*>(.*)</svg>', svg, re.S)
+    text = body.group(1) if body else svg
+    words = re.findall(r'<text\b[^>]*>(.*?)</text>', text, re.S)
+    flat = ' '.join(re.sub(r'<[^>]+>', ' ', w) for w in words)
+    return re.sub(r'\s+', ' ', flat).strip()
+
+
+def _plate_hashes(page_html):
+    """The multiset of plate drawings on one page, keyed by the words they print.
+
+    Two plates are the same drawing when they print the same words, whatever the
+    caption's number says and whatever canvas they were drawn on, so a figure
+    renumbered by a build or re-based to the page column is not a plate the round
+    built.
     """
     out = {}
     for m in SVG.finditer(page_html):
         attrs = m.group(1)
         if 'data-kind="plate"' not in attrs:
             continue
-        h = hashlib.sha1(m.group(0).encode('utf-8')).hexdigest()
+        h = hashlib.sha1(plate_words(m.group(0)).encode('utf-8')).hexdigest()
         out[h] = out.get(h, 0) + 1
     return out
 
@@ -211,7 +230,7 @@ def built_since(ref, pages, book=BOOK):
             attrs = m.group(1)
             if 'data-kind="plate"' not in attrs:
                 continue
-            h = hashlib.sha1(m.group(0).encode('utf-8')).hexdigest()
+            h = hashlib.sha1(plate_words(m.group(0)).encode('utf-8')).hexdigest()
             seen[h] = seen.get(h, 0) + 1
             if seen[h] <= old_hashes.get(h, 0):
                 continue  # this exact drawing was already there
@@ -333,7 +352,7 @@ def built_since_manifest(manifest, book=BOOK):
             attrs = m.group(1)
             if 'data-kind="plate"' not in attrs:
                 continue
-            h = hashlib.sha1(m.group(0).encode('utf-8')).hexdigest()
+            h = hashlib.sha1(plate_words(m.group(0)).encode('utf-8')).hexdigest()
             seen[h] = seen.get(h, 0) + 1
             if seen[h] <= old.get(h, 0):
                 continue

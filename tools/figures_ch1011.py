@@ -69,30 +69,49 @@ def _ruler(marks, axis=170.0, left=96.0, right=None, tick=12.4, lab=10.6,
 
 
 def _fork(hub, prongs, hub_w=150.0, row_h=98.0, y0=92.0):
-    """A fork: one hub, and prongs to the right, each with a title, a body and a note."""
+    """A fork: one hub, and prongs to the right, each with a title, a body and a note.
+
+    The row is measured, not assumed. A prong's two columns wrap their text at the
+    width the drawing gives them, and the row is the taller of the two plus its
+    padding, so a row drawn on a narrower canvas grows downward instead of writing
+    past the bottom of the plate. `row_h` is the floor, not the answer.
+    """
+    n = len(prongs)
+    route_w = 306.0
+    decide_w = W - 40 - 378 - 24
+    line = 1.35
+    heights = []
+    for _title, body, why, _tone in prongs:
+        nb = len(K.wrap(body, 10.8, route_w))
+        nw = len(K.wrap(why, 10.8, decide_w))
+        heights.append(max(row_h, 40 + (nb - 1) * 10.8 * line + 12,
+                           22 + (nw - 1) * 10.8 * line + 12))
+    hub_x, hub_y = 132.0, y0 + heights[0] / 2
     out = []
-    hub_x, hub_y = 132.0, y0 + row_h
     out.append(K.rect(hub_x - 68, hub_y - 44, 136, 88, TINT['slate'], C['slate'], 8, sw=1.4))
     p, _ = K.para(hub_x - 58, hub_y - 20, hub, 11.4, 116, INK, bold=True)
     out.append(p)
-    n = len(prongs)
     spine_x = hub_x + 96
-    tops = [y0 + i * (row_h + 10) for i in range(n)]
+    tops, y = [], y0
+    for h in heights:
+        tops.append(y)
+        y += h + 10
     out.append(K.line(hub_x + 68, hub_y, spine_x, hub_y, C['slate'], 1.6))
-    out.append(K.line(spine_x, tops[0] + row_h / 2, spine_x, tops[-1] + row_h / 2, C['slate'], 1.6))
+    out.append(K.line(spine_x, tops[0] + heights[0] / 2, spine_x,
+                      tops[-1] + heights[-1] / 2, C['slate'], 1.6))
     for i, (title, body, why, tone) in enumerate(prongs):
-        y = tops[i]
-        out.append(K.line(spine_x, y + row_h / 2, spine_x + 30, y + row_h / 2, C[tone], 1.6, arrow=True))
-        out.append(K.rect(spine_x + 34, y, 330, row_h, TINT[tone], C[tone], 7, sw=1.3))
+        y, rh = tops[i], heights[i]
+        out.append(K.line(spine_x, y + rh / 2, spine_x + 30, y + rh / 2, C[tone], 1.6, arrow=True))
+        out.append(K.rect(spine_x + 34, y, 330, rh, TINT[tone], C[tone], 7, sw=1.3))
         out.append(K.text(spine_x + 46, y + 22, title.upper(), 10.6, C[tone], True))
-        p, _ = K.para(spine_x + 46, y + 40, body, 10.8, 306, INK)
+        p, _ = K.para(spine_x + 46, y + 40, body, 10.8, route_w, INK)
         out.append(p)
-        out.append(K.rect(spine_x + 378, y, W - 40 - (spine_x + 378), row_h, 'white', RULE, 7, sw=1.0))
-        p2, _ = K.para(spine_x + 390, y + 22, why, 10.8, W - 40 - (spine_x + 378) - 24, INK)
+        out.append(K.rect(spine_x + 378, y, W - 40 - (spine_x + 378), rh, 'white', RULE, 7, sw=1.0))
+        p2, _ = K.para(spine_x + 390, y + 22, why, 10.8, decide_w, INK)
         out.append(p2)
     out.append(K.text(spine_x + 34, y0 - 14, 'THE ROUTE', 10.2, MUTE, True))
     out.append(K.text(spine_x + 378, y0 - 14, 'WHAT IT DECIDES', 10.2, MUTE, True))
-    return '\n'.join(out), tops[-1] + row_h + 26
+    return '\n'.join(out), tops[-1] + heights[-1] + 26
 
 
 # ---------------------------------------------------------------- chapter 10
