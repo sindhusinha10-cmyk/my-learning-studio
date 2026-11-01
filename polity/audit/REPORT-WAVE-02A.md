@@ -129,13 +129,13 @@ each drawing's own text nodes rather than by guesswork:
   never pass through either kit. Neither is repaired by wrapping a note.
 
 ```
-                       at 269dedf   after 20 notes
-check_render below-floor lines   2,983          2,683
-figures under the floor             73             63
-proof sheet floor clean        319/392        329/392
-text runs                       11,887         11,905
-words lost against 269dedf            0              0
-words gained against 269dedf         0              0
+                       at 269dedf   after the notes
+check_render below-floor lines   2,983           2,569
+figures under the floor             73              59
+proof sheet floor clean        319/392         333/392
+text runs                       11,887          11,913
+words lost against 269dedf            0               0
+words gained against 269dedf         0               0
 ```
 
 Zero lost and zero gained is the measurement that matters: the text nodes were
@@ -158,5 +158,12 @@ a whole sentence. The card case is the next pass, and its repair is not a
 substitution: the fragments have to be joined into one sentence, wrapped to the
 card's own width, and the card grown to hold the lines it needs.
 
-That is the state this report is written in: 63 figures under the floor, none of
+The card case then got its own primitive, `figkit.card()`, which takes the head and
+the sentences of a card, wraps each sentence to the card's own width, and returns
+the height the card needs. Two cards on chapter 7B were redrawn with it, and the
+note pass was re-run against the drawings that had been left alone, with a guard
+that refuses any site sitting inside a `K.rect`: 28 notes are wrapped in total, and
+two cards are measured.
+
+That is the state this report is written in: 59 figures under the floor, none of
 them made worse, and the remaining work named rather than counted as done.

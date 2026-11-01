@@ -914,10 +914,8 @@ def ch11_vp():
                    'and no charge of a violation of the Constitution is needed to remove him',
                    10.4, 222, INK)
     body.append(p2)
-    body.append(K.text(60, 330, 'Article 66: elected by the members of both Houses by proportional '
-                       'representation with a single transferable vote, for 5 years', 10.4, MUTE))
-    body.append(K.text(60, 352, 'Article 65(1): he acts as President and does not become one, and '
-                       'he draws the salary of his own office', 10.4, MUTE))
+    body.append(K.notes(60, 330, ['Article 66: elected by the members of both Houses by proportional representation with a single transferable vote, for 5 years'], 10.4, MUTE)[0])
+    body.append(K.notes(60, 352, ['Article 65(1): he acts as President and does not become one, and he draws the salary of his own office'], 10.4, MUTE)[0])
     h = 470
     svg = _PF(h, body, 'The Vice President, drawn small',
               'A room laid out as the Council of States. The Chairman chair is the Vice President '
@@ -975,10 +973,8 @@ def ch11_moments():
                    (1999, 'a government fell by one vote, and a caretaker ran the election'),
                    (2020, 'the floor test became the standard remedy, ordered by the Court')],
                   axis=150.0, right=W - 150.0, caption='')
-    body += '\n' + K.text(96, 262, 'the range an answer should quote: a government that lasted 13 days in '
-                          '1996, and one that fell by a single vote in 1999', 10.6, INK)
-    body += '\n' + K.text(96, 284, 'the 2018 no confidence motion was defeated by a large margin, which is '
-                          'the other end of the range', 10.6, INK)
+    body += '\n' + K.notes(96, 262, ['the range an answer should quote: a government that lasted 13 days in 1996, and one that fell by a single vote in 1999'], 10.6, INK)[0]
+    body += '\n' + K.notes(96, 284, ['the 2018 no confidence motion was defeated by a large margin, which is the other end of the range'], 10.6, INK)[0]
     body += '\n' + K.rect(96, 306, 780, 78, TINT['amber'], C['amber'], 7, sw=1.2)
     body += '\n' + K.text(110, 330, 'THE CARETAKER, WHICH IS A CONVENTION AND NOT AN OFFICE', 10.4,
                           C['amber'], True)

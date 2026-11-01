@@ -131,6 +131,34 @@ def para(x, y, s, size=13, max_w=200, color=INK, bold=False, anchor='start',
     return '\n'.join(out), len(wrap(s, size, max_w, bold))
 
 
+def card(x, y, w, head, lines, tone='indigo', pad=14.0, head_size=13.0,
+         body_size=12.6, min_h=0.0, head_lc=False):
+    """A tinted card whose height comes from the words it holds.
+
+    A card drawn at a fixed height has to be filled with fixed lines, and at the
+    floor those lines are wider than the card, so the card either overflows or the
+    canvas is widened to hold it. This card is measured: the head and each of the
+    sentences are wrapped to the card's own width and the card grows downward to
+    hold the lines they need. Height is free and width is not.
+
+    Returns (svg, height).
+    """
+    body, n = [], 0
+    yy = y + pad + fs(head_size) * 0.86
+    for ln in wrap(head, head_size, w - 2 * pad, True):
+        body.append(text(x + pad, yy, ln, head_size, C[tone], True))
+        yy += fs(head_size) * 1.3
+    yy += 2.0
+    for sentence in lines:
+        svg_para, n = para(x + pad, yy, sentence, body_size, w - 2 * pad,
+                           MUTE if head_lc else INK)
+        body.append(svg_para)
+        yy += n * fs(body_size) * 1.35 + 2.0
+    h = max(min_h, yy - y + pad - 2.0)
+    out = [rect(x, y, w, h, TINT[tone], C[tone], 7, sw=1.2)] + body
+    return '\n'.join(out), h
+
+
 def notes(x, y, sentences, size=12.6, color=None, width=None, gap=None):
     """Two or more sentences of prose, each wrapped to the column, stacked down.
 

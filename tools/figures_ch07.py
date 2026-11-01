@@ -317,12 +317,9 @@ def ch07_six():
                   '1979: a constitutional right, not a fundamental one', 9.8, 264, INK)
     body.append(p)
     body.append(K.text(352, 352, 'THE ARITHMETIC OF THE QUESTION', 10.2, C['crimson'], True))
-    body.append(K.text(352, 372, '7 rights in the 1950 text, 6 families today, 1 removed in 1979',
-                       10.2, INK))
-    body.append(K.text(352, 392, 'Part III itself runs from Article 12 to Article 35, which is 24 '
-                       'articles', 10.2, INK))
-    body.append(K.text(352, 412, 'and Articles 32, 33, 34 and 35 are the remedy and the power to '
-                       'restrict, not a right', 10.2, INK))
+    body.append(K.notes(352, 372, ['7 rights in the 1950 text, 6 families today, 1 removed in 1979'], 10.2, INK)[0])
+    body.append(K.notes(352, 392, ['Part III itself runs from Article 12 to Article 35, which is 24 articles'], 10.2, INK)[0])
+    body.append(K.notes(352, 412, ['and Articles 32, 33, 34 and 35 are the remedy and the power to restrict, not a right'], 10.2, INK)[0])
     h = 500
     svg = _PF(h, body, 'Six tiles, one empty slot, and the arithmetic behind them',
               'A board of seven tiles. Six are filled: equality at Articles 14 to 18 with Anwar '
@@ -550,22 +547,19 @@ def ch07b_arrest():
                        'middle'))
     body.append(K.notes(40, 268, ['the clock starts at the arrest and stops at production: it does not run to the filing of a charge sheet'], 9.8, MUTE)[0])
 
-    body.append(K.rect(40, 288, 440, 92, TINT['indigo'], C['indigo'], 7, sw=1.2))
-    body.append(K.text(52, 310, 'AN ORDINARY ARREST: 2 RIGHTS AND A COURT', 10.2, C['indigo'], True))
-    body.append(K.text(52, 330, 'to be told the grounds, and to consult a lawyer, under clause (1)',
-                       9.8, INK))
-    body.append(K.text(52, 348, 'to be produced within 24 hours, under clause (2)', 9.8, INK))
-    body.append(K.text(52, 366, 'and the journey to the court is excluded from the 24 hours', 9.8,
-                       MUTE))
-    body.append(K.rect(500, 288, 440, 92, TINT['crimson'], C['crimson'], 7, sw=1.2))
-    body.append(K.text(512, 310, 'PREVENTIVE DETENTION: 2 RIGHTS TAKEN AWAY', 10.2, C['crimson'],
-                       True))
-    body.append(K.text(512, 330, 'clause (3) withdraws clauses (1) and (2) from a preventive '
-                       'detainee', 9.8, INK))
-    body.append(K.text(512, 348, 'beyond 3 months, an advisory board of persons qualified to be High',
-                       9.8, INK))
-    body.append(K.text(512, 366, 'Court judges must report before the 3 months expire', 9.8, INK))
-    h = 430
+    left, h1 = K.card(40, 288, 440, 'AN ORDINARY ARREST: 2 RIGHTS AND A COURT',
+                      ['to be told the grounds, and to consult a lawyer, under clause (1)',
+                       'to be produced within 24 hours, under clause (2)',
+                       'and the journey to the court is excluded from the 24 hours'],
+                      tone='indigo')
+    right, h2 = K.card(500, 288, 440, 'PREVENTIVE DETENTION: 2 RIGHTS TAKEN AWAY',
+                       ['clause (3) withdraws clauses (1) and (2) from a preventive detainee',
+                        'beyond 3 months, an advisory board of persons qualified to be High Court '
+                        'judges must report before the 3 months expire'],
+                       tone='crimson')
+    body.append(left)
+    body.append(right)
+    h = 288 + max(h1, h2) + 24
     svg = _PF(h, body, 'Four rooms, one clock, and the regime that has no clock',
               'A flow of four rooms from the street where the arrest happens, to the police station '
               'where the lawyer is called and the detention is entered, to the vehicle where the '
