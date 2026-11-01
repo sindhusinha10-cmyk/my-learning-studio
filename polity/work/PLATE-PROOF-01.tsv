@@ -21,23 +21,23 @@ page	figure	station	kind	viewBox	measure	smallest	floor	native
 01b-company-rule	ch01-famine1770	1.4	plate	980	739.0	11.00	clean	no
 01b-company-rule	ch01-tea1773	1.4	plate	980	739.0	11.00	clean	no
 01b-company-rule	ch01-bh-1765	1.4	byhand	640	697.2	13.07	clean	no
-01b-company-rule	hand-1	1.5	page	1240	739.0	4.89	177 BELOW FLOOR	no
+01b-company-rule	hand-1	1.5	page	1667	1666.6	11.02	clean	yes
 01b-company-rule	ch01-bh-1773	1.5	byhand	640	697.2	13.07	clean	no
 01b-company-rule	ch01-burgoyne-room	1.5	plate	980	739.0	11.00	clean	no
 01b-company-rule	ch01-nandakumar-room	1.5	plate	980	739.0	11.00	clean	no
-01b-company-rule	hand-2	1.6	page	1240	739.0	4.89	167 BELOW FLOOR	no
+01b-company-rule	hand-2	1.6	page	1667	1666.6	11.02	clean	yes
 01b-company-rule	ch01-bh-pyramid	1.6	byhand	640	697.2	13.07	clean	no
 01b-company-rule	ch01-cossijurah-room	1.6	plate	980	739.0	11.00	clean	no
-01b-company-rule	hand-3	1.7	page	1240	739.0	4.89	154 BELOW FLOOR	no
+01b-company-rule	hand-3	1.7	page	1667	1666.6	11.02	clean	yes
 01b-company-rule	ch01-bh-1793	1.7	byhand	640	697.2	13.07	clean	no
 01b-company-rule	ch01-fox-lords-room	1.8	plate	980	739.0	11.00	clean	no
-01b-company-rule	hand-4	1.8	page	1240	739.0	4.89	153 BELOW FLOOR	no
+01b-company-rule	hand-4	1.8	page	1667	1666.6	11.02	clean	yes
 01b-company-rule	hand-5	1.8	byhand	640	697.2	13.07	clean	no
 01b-company-rule	ch01-seats-chart	1.9	fig	980	739.0	11.00	clean	no
 01b-company-rule	ch01-pillarheat	1.9	fig	980	739.0	11.00	clean	no
 01b-company-rule	ch01-legisize	1.9	fig	980	739.0	11.00	clean	no
 01b-company-rule	ch01-bh-categories	1.9	byhand	640	697.2	13.07	clean	no
-01b-company-rule	hand-6	1.10	page	1240	739.0	4.89	157 BELOW FLOOR	no
+01b-company-rule	hand-6	1.10	page	1667	1666.6	11.02	clean	yes
 01b-company-rule	ch01-bh-categories	1.10	byhand	640	697.2	13.07	clean	no
 01b-company-rule	ch01-room1833	1.11	plate	980	739.0	11.00	clean	no
 01b-company-rule	ch01-bh-1833	1.11	byhand	640	697.2	13.07	clean	no
@@ -67,12 +67,12 @@ page	figure	station	kind	viewBox	measure	smallest	floor	native
 01c-crown-and-transfer	ch01-bh-ladder	1.18	byhand	640	697.2	13.07	clean	no
 01c-crown-and-transfer	ch01-peasant	1.19	plate	980	739.0	11.00	clean	no
 01c-crown-and-transfer	ch01-movement	1.19	fig	980	739.0	11.00	clean	no
-01c-crown-and-transfer	ch01-sheet-champaran	1.19	plate	980	739.0	8.29	52 BELOW FLOOR	no
-01c-crown-and-transfer	ch01-sheet-kheda	1.19	plate	980	739.0	8.29	45 BELOW FLOOR	no
-01c-crown-and-transfer	ch01-sheet-bardoli	1.19	plate	980	739.0	8.29	41 BELOW FLOOR	no
-01c-crown-and-transfer	ch01-sheet-khilafat	1.19	plate	980	739.0	8.29	53 BELOW FLOOR	no
-01c-crown-and-transfer	ch01-sheet-chauri	1.19	plate	980	739.0	8.29	39 BELOW FLOOR	no
-01c-crown-and-transfer	ch01-sheet-moplah	1.19	plate	980	739.0	8.29	32 BELOW FLOOR	no
+01c-crown-and-transfer	ch01-sheet-champaran	1.19	plate	980	980.0	11.00	clean	yes
+01c-crown-and-transfer	ch01-sheet-kheda	1.19	plate	980	980.0	11.00	clean	yes
+01c-crown-and-transfer	ch01-sheet-bardoli	1.19	plate	980	980.0	11.00	clean	yes
+01c-crown-and-transfer	ch01-sheet-khilafat	1.19	plate	980	980.0	11.00	clean	yes
+01c-crown-and-transfer	ch01-sheet-chauri	1.19	plate	980	980.0	11.00	clean	yes
+01c-crown-and-transfer	ch01-sheet-moplah	1.19	plate	980	980.0	11.00	clean	yes
 01c-crown-and-transfer	ch01-bh-gate	1.19	byhand	640	697.2	13.07	clean	no
 01c-crown-and-transfer	ch01b-strategy	1.20	plate	980	739.0	11.00	clean	no
 01c-crown-and-transfer	ch01-bh-strategies	1.20	byhand	640	697.2	13.07	clean	no
@@ -99,10 +99,10 @@ page	figure	station	kind	viewBox	measure	smallest	floor	native
 01c-crown-and-transfer	ch01-simon	1.24	plate	980	739.0	11.00	clean	no
 01c-crown-and-transfer	ch01-bh-lahore	1.24	byhand	640	697.2	13.07	clean	no
 01c-crown-and-transfer	ch01-simon-hub	1.24	plate	980	739.0	11.00	clean	no
-01c-crown-and-transfer	hand-1	1.25	page	1240	739.0	4.89	171 BELOW FLOOR	no
+01c-crown-and-transfer	hand-1	1.25	page	1667	1666.6	11.02	clean	yes
 01c-crown-and-transfer	ch01-bh-pact	1.25	byhand	640	697.2	13.07	clean	no
 01c-crown-and-transfer	ch01-poona-room	1.25	plate	980	739.0	11.00	clean	no
-01c-crown-and-transfer	hand-2	1.26	page	1240	739.0	5.01	212 BELOW FLOOR	no
+01c-crown-and-transfer	hand-2	1.26	page	1627	1626.9	11.02	clean	yes
 01c-crown-and-transfer	ch01-room1935	1.26	plate	980	739.0	11.00	clean	no
 01c-crown-and-transfer	ch01-bh-1935	1.26	byhand	640	697.2	13.07	clean	no
 01c-crown-and-transfer	ch01-hoare-room	1.26	plate	980	739.0	11.00	clean	no
@@ -167,24 +167,24 @@ page	figure	station	kind	viewBox	measure	smallest	floor	native
 01c-crown-and-transfer	ch01-chain	1.42	fig	980	739.0	11.00	clean	no
 01c-crown-and-transfer	ch01-bh-spine	1.42	byhand	640	697.2	13.07	clean	no
 02-making-of-constitution	ch02-ladder	2.0	fig	980	739.0	11.00	clean	no
-02-making-of-constitution	hand-1	2.1	fig	980	739.0	7.84	63 BELOW FLOOR	no
+02-making-of-constitution	hand-1	2.1	fig	1039	1038.8	11.02	clean	yes
 02-making-of-constitution	ch02-seats1946	2.2	plate	980	739.0	11.00	clean	no
 02-making-of-constitution	ch02-elect	2.2	plate	980	739.0	11.00	clean	no
-02-making-of-constitution	hand-2	2.4	fig	980	739.0	7.84	33 BELOW FLOOR	no
+02-making-of-constitution	hand-2	2.4	fig	1039	1038.8	11.02	clean	yes
 02-making-of-constitution	ch02-objectives	2.5	fig	980	739.0	11.00	clean	no
 02-making-of-constitution	ch02-room1947	2.6	plate	980	739.0	11.00	clean	no
 02-making-of-constitution	ch02-partition	2.6	fig	980	739.0	11.00	clean	no
-02-making-of-constitution	hand-3	2.7	fig	980	739.0	7.92	33 BELOW FLOOR	no
+02-making-of-constitution	hand-3	2.7	fig	1029	1029.0	11.03	clean	yes
 02-making-of-constitution	ch02-draft	2.8	plate	980	739.0	11.00	clean	no
 02-making-of-constitution	ch02-readings	2.9	fig	1017	739.0	10.60	18 BELOW FLOOR	no
 02-making-of-constitution	ch02-signing	2.11	plate	980	739.0	11.00	clean	no
 03a-the-assembly	ch03-ladder	3.0	fig	980	739.0	11.00	clean	no
 03a-the-assembly	ch03-seats	3.1	fig	980	739.0	11.00	clean	no
 03a-the-assembly	ch03-chain	3.2	plate	980	739.0	11.00	clean	no
-03a-the-assembly	hand-1	3.3	fig	980	739.0	8.67	6 BELOW FLOOR	no
-03a-the-assembly	hand-2	3.3	fig	980	739.0	7.84	50 BELOW FLOOR	no
+03a-the-assembly	hand-1	3.3	fig	980	980.0	11.50	clean	yes
+03a-the-assembly	hand-2	3.3	fig	1039	1038.8	11.02	clean	yes
 03a-the-assembly	ch03-committees	3.4	plate	1007	739.0	10.71	19 BELOW FLOOR	no
-03a-the-assembly	hand-3	3.5	fig	980	739.0	8.67	20 BELOW FLOOR	no
+03a-the-assembly	hand-3	3.5	fig	980	980.0	11.50	clean	yes
 03a-the-assembly	ch03-drafting	3.6	plate	980	739.0	11.00	clean	no
 03a-the-assembly	ch03-absent	3.7	fig	980	739.0	11.00	clean	no
 03b-the-charges	ch03-charges	3.9	plate	980	739.0	11.00	clean	no

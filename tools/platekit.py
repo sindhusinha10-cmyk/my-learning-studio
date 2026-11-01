@@ -217,9 +217,19 @@ class Plate:
         problems = self.audit()
         if problems and strict:
             raise ValueError('plate refused:\n  ' + '\n  '.join(problems))
+        # A sheet is a facsimile of a document and is shown at its own size: at the
+        # page column a 980 unit sheet would print its labels at 8.3 pixels, and a
+        # facsimile that cannot be read is not a facsimile. Declaring the width puts
+        # the sheet in a frame that scrolls and lets one unit print as one pixel,
+        # which is what the floor is measured against for a drawing that declares it.
+        sizes = [float(x) for x in re.findall(r'font-size="([\d.]+)"', '\n'.join(self.parts))]
+        own = bool(sizes) and min(sizes) >= MIN_FONT - 0.005
+        style = ('display:block;width:%.0fpx;height:auto' % self.w) if own \
+            else 'display:block;width:100%;height:auto'
         head = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {self.w:.0f} {self.h:.0f}" '
                 f'role="img" aria-label="{_esc(self.aria or self.title)}" '
-                f'style="display:block;width:100%;height:auto">'
+                f'data-facsimile="{"own" if own else "column"}" '
+                f'style="{style}">'
                 f'<rect x="0" y="0" width="{self.w:.0f}" height="{self.h:.0f}" fill="{PAPER}"/>'
                 '<defs><marker id="parrow" viewBox="0 0 10 10" refX="8" refY="5" '
                 'markerWidth="7" markerHeight="7" orient="auto">'

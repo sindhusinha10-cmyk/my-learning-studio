@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fixture: a drawing shown at its own width is measured at its own width</title>
+</head>
+<!-- data-fixture="render-own-width". A facsimile of an A4 sheet declares the
+     width it is shown at, because it sits inside a frame that scrolls rather
+     than scaling the sheet into the column. Its twelve unit line prints at
+     twelve pixels at 1300 and at 6.82 in the column, so the declaration is the
+     difference between a pass and a failure. A second figure on the same page
+     declares nothing and is measured at the column, which proves the reading is
+     per drawing and not per page. -->
+<style>
+html{font-size:19px}
+.page{max-width:47rem;margin:0 auto;padding:4.5rem 3.4rem 6rem}
+figure.fig{margin:2.3rem 0;padding:0}
+figure.fig svg{width:100%;height:auto;display:block;padding:.6rem;border:1px solid #e0dbd0}
+figure.fig.page{overflow-x:auto}
+figure.fig.page svg{width:auto}
+</style>
+<body>
+<div class="page">
+<figure class="fig page" data-slug="fixture-own-width">
+<svg viewBox="0 0 1300 400" role="img" aria-label="fixture" style="display:block;width:1300px;height:auto">
+<text x="20" y="40" font-size="12">twelve units on a sheet shown at its own thirteen hundred</text>
+</svg>
+<figcaption><span class="fignum">Fig 1</span><b>Shown at its own size.</b> The sheet declares 1300px.</figcaption>
+</figure>
+<figure class="fig" data-slug="fixture-column-width">
+<svg viewBox="0 0 1300 400" role="img" aria-label="fixture">
+<text x="20" y="40" font-size="12">twelve units on a drawing measured at the column</text>
+</svg>
+<figcaption><span class="fignum">Fig 2</span><b>Measured at the column.</b> The same drawing with nothing declared.</figcaption>
+</figure>
+</div>
+</body>
+</html>

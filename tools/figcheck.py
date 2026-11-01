@@ -76,8 +76,19 @@ def check(svg):
     # The ceiling is a count of text nodes on the standard canvas, so that a
     # drawing is judged on how much prose it carries and not on how wide a
     # canvas it was drawn on. At 980 the two counts are the same number.
+    #
+    # A facsimile that declares its own width is the case the normalisation was
+    # never for. It is not squeezed into the column: it is shown at its own size
+    # in a frame that scrolls, so its canvas width is not a compression factor and
+    # multiplying by it would judge a document by how large it is printed. Such a
+    # drawing declares data-facsimile="own", which check_render.py reads as its
+    # display width, and it is counted as the page it is.
     w = canvas_w(svg)
-    per_standard = n_text * w / STANDARD
+    if 'data-facsimile="own"' in svg:
+        per_standard = n_text
+        ceiling = max(ceiling, 300)
+    else:
+        per_standard = n_text * w / STANDARD
     if per_standard > ceiling:
         bad.append(f'{n_text} text nodes on a {w:.0f} wide canvas '
                    f'({per_standard:.0f} at the {STANDARD:.0f} standard), '

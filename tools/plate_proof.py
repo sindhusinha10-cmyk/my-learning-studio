@@ -85,7 +85,10 @@ def rows_for(path):
                 continue
             w = float(vb.group(1))
             lay = R.layout(text)
-            display = lay['capped'] if (in_byhand and lay['capped']) else (lay['wide'] or R.DEFAULT_DISPLAY)
+            own = R._own_width(svg)
+            display = own if own else (
+                lay['capped'] if (in_byhand and lay['capped'])
+                else (lay['wide'] or R.DEFAULT_DISPLAY))
             runs, unmeasured = R.text_runs(svg, display)
             sizes = [size * display / vbw for _label, size, vbw, _d in runs]
             below = sum(1 for s in sizes if s < FLOOR - 0.005)
@@ -95,7 +98,7 @@ def rows_for(path):
                 smallest, floor = '-', 'UNMEASURED ' + unmeasured[0][1]
             out.append((name, slug, num or sid, kind_of(svg, in_byhand),
                         '%.0f' % w, '%.1f' % display, smallest, floor,
-                        'yes' if abs(w - NATIVE) < 0.5 else 'no'))
+                        'yes' if (abs(w - NATIVE) < 0.5 or own) else 'no'))
     return out
 
 

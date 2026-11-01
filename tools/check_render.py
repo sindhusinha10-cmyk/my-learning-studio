@@ -214,6 +214,49 @@ def _size_from(attrs):
     return None
 
 
+def _own_width(svg):
+    """The width in px a drawing declares for itself, or None.
+
+    A facsimile of a sheet or a page is not scaled into the column: it is shown at
+    its own size inside a frame that scrolls, because a document drawn to be read
+    at eleven pixels is a document whose type cannot shrink to a third of it. Such
+    a drawing declares `style="...width:1300px..."` and this reads that number,
+    which is then the display the floor is measured against. A drawing that says
+    nothing is measured at the page column, as before.
+    """
+    a = _attrs(re.search(r'^<svg\b[^>]*>', svg, re.S).group(0)) if re.match(r'<svg\b', svg) else {}
+    if not a:
+        return None
+    style = a.get('style', '')
+    m = re.search(r'width:\s*([\d.]+)px', style)
+    if m:
+        return float(m.group(1))
+    if a.get('width', '').endswith('px'):
+        m = re.match(r'([\d.]+)px', a['width'])
+        if m:
+            return float(m.group(1))
+    return None
+
+
+def _scale_from(attrs):
+    """The scale a transform applies to everything inside it, as one number.
+
+    `scale(k)` and `scale(k, k)` are the shapes this book uses, and a matrix with
+    equal x and y scale is read as the same thing. A translate or a rotate does
+    not change a type size and is ignored.
+    """
+    t = attrs.get('transform', '')
+    if not t:
+        return 1.0
+    k = 1.0
+    for m in re.finditer(r'scale\(\s*([\d.]+)(?:\s*,\s*([\d.]+))?\s*\)', t):
+        k *= float(m.group(1))
+    for m in re.finditer(r'matrix\(\s*([\d.-]+)\s*,\s*([\d.-]+)\s*,\s*([\d.-]+)\s*,'
+                         r'\s*([\d.-]+)\s*,', t):
+        k *= abs(float(m.group(1)))
+    return k
+
+
 def byhand_ranges(text):
     """[(start, end)] of every .byhand block on a page, by element nesting.
 
@@ -274,23 +317,24 @@ def text_runs(svg, display):
                 vb = float(w.group(1)) if w else None
             par = a.get('preserveAspectRatio', 'xMidYMid meet')
             if not selfclose:
-                stack.append(['svg', _size_from(a), vb, par, depth])
+                stack.append(['svg', _size_from(a), vb, par, depth, _scale_from(a)])
                 depth += 1
             continue
         if tag in ('defs', 'marker', 'symbol', 'clipPath'):
             # not drawn inline: the shapes inside are definitions, never a reader's text
             if not selfclose:
-                stack.append([tag, None, None, None, depth])
+                stack.append([tag, None, None, None, depth, 1.0])
             continue
         if tag == 'g':
             if not selfclose:
-                stack.append(['g', _size_from(a), None, None, depth])
+                stack.append(['g', _size_from(a), None, None, depth, _scale_from(a)])
             continue
         if tag in ('text', 'tspan'):
             size = _size_from(a)
             vb = None
             par = 'xMidYMid meet'
             inner = False
+            k = _scale_from(a)
             for frame in reversed(stack):
                 if frame[0] in ('defs', 'marker', 'symbol', 'clipPath'):
                     inner = True
@@ -300,6 +344,7 @@ def text_runs(svg, display):
                 if vb is None and frame[0] == 'svg':
                     vb = frame[2]
                     par = frame[3]
+                k *= frame[5] if len(frame) > 5 else 1.0
             if inner:
                 continue
             body = svg[m.end():svg.find('</', m.end())] if tag == 'text' else ''
@@ -310,7 +355,7 @@ def text_runs(svg, display):
             if par != 'xMidYMid meet':
                 unmeasured.append((label[:48], 'unscored: preserveAspectRatio'))
                 continue
-            out.append((label[:48], size, vb, len([f for f in stack if f[0] == 'svg']) - 1))
+            out.append((label[:48], size * k, vb, len([f for f in stack if f[0] == 'svg']) - 1))
     return out, unmeasured
 
 
@@ -324,7 +369,10 @@ def page_figures(text):
     lay = layout(text)
     out = []
     for slug, svg, in_byhand in figures(text):
-        if not lay['read']:
+        own = _own_width(svg)
+        if own:
+            disp = own
+        elif not lay['read']:
             disp = DEFAULT_DISPLAY
         elif in_byhand and lay['capped']:
             disp = lay['capped']
@@ -500,9 +548,41 @@ def selftest():
     ok2 = display is not None and abs(display - 739.0) < 0.1 and below == 1 and figs == 1
     print('SELFTEST leg two:', "the rem column is read as 739.0px and the 11 unit line that "
           "passes at 980 is caught" if ok2 else 'DOES NOT DISCRIMINATE: the rem was not converted')
+    grp = os.path.join(FIXTURES, 'render-scaled-group.html')
+    if not os.path.exists(grp):
+        print('check_render.py: the scale fixture is missing at %s' % grp)
+        return 2
+    got = _scan_one(grp)
+    if got is None:
+        return 2
+    rows, figs, runs, below, unmeasured, figs_below = got
+    print('SELFTEST scaled group: %d figure(s), %d text run(s), %d below the floor'
+          % (figs, runs, below))
+    for r in rows:
+        print('  %s  label="%s"  size=%s' % (r[6], r[2], r[3]))
+    ok3 = below == 1 and figs == 1 and 'outside the group' in (rows[0][2] if rows else '')
+    print('SELFTEST leg three:', 'the type inside scale two is measured at twice its size and the '
+          'line outside it is caught' if ok3 else 'DOES NOT READ THE TRANSFORM')
+
+    own = os.path.join(FIXTURES, 'render-own-width.html')
+    if not os.path.exists(own):
+        print('check_render.py: the own width fixture is missing at %s' % own)
+        return 2
+    got = _scan_one(own)
+    if got is None:
+        return 2
+    rows, figs, runs, below, unmeasured, figs_below = got
+    print('SELFTEST own width: %d figure(s), %d text run(s), %d below the floor'
+          % (figs, runs, below))
+    for r in rows:
+        print('  %s  label="%s"  size=%s  display=%s' % (r[6], r[2], r[3], r[4]))
+    ok4 = below == 1 and figs == 2 and 'at the column' in (rows[0][2] if rows else '')
+    print('SELFTEST leg four:', 'a drawing that declares its own width is measured at it, and the '
+          'one that declares nothing is measured at the column' if ok4
+          else 'DOES NOT READ THE DECLARED WIDTH')
     print('SELFTEST:', 'the floor measures the page as it is drawn, not a canvas it assumed'
-          if (ok1 and ok2) else 'THE GATE DOES NOT DISCRIMINATE')
-    return 0 if (ok1 and ok2) else 1
+          if (ok1 and ok2 and ok3 and ok4) else 'THE GATE DOES NOT DISCRIMINATE')
+    return 0 if (ok1 and ok2 and ok3 and ok4) else 1
 
 
 def main(argv=None):
