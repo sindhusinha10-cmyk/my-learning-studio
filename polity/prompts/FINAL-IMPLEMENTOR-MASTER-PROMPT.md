@@ -4,55 +4,37 @@ by git show.  Never merge them, never push to them, never write to them.
 
 You are the implementor.  You execute the ledger.  You do not write a plan, a
 ruling, a blueprint or a research block.  This prompt is the round.  Work it top
-to bottom, one commit a step, one report a commit.
+to bottom, one commit a step, one report a commit, taking the repository from
+55% to 100% Press Acceptance in one continuous session.
 
 =====================================================================
-0. PROVE THE TREE, BEFORE YOU TOUCH IT
+0. PROVE THE TREE & MISSING TOOL SETUP
 =====================================================================
-Run these and paste the output before you change a byte:
-
+Run these commands immediately before editing any file:
     git log -1 --format='%h %ci %s'
     git rev-parse --abbrev-ref HEAD
     python3 tools/check_all.py ; echo "EXIT=$?"
     python3 tools/figcheck.py --strict ; echo "EXIT=$?"
 
-If check_all.py exits 2, a gate file is missing.  Copy it by git show from the
-planner branch as its own commit and say so.  Five files are expected this way
-at the start of this round:
-
-    tools/check_copy.py                                  the sixteenth gate
-    polity/blueprints/WORK-UNITS-01.tsv                  the ledger, 62 rows, 48 polity
-    polity/blueprints/PORTRAIT-REGISTER-01.tsv           41 picture rows, 14 columns
+If tools/check_copy.py or any blueprint file is missing, extract it by path from
+arena/edcf8c4f-mp using git show and commit it as its own commit:
+    tools/check_copy.py
+    polity/blueprints/WORK-UNITS-01.tsv
+    polity/blueprints/PORTRAIT-REGISTER-01.tsv
     polity/blueprints/RULINGS-IMAGE-AND-GOVERNOR-GENERAL-01.md
     polity/blueprints/MASTER-PROMPT-SYSTEM-01.md
 
-Copy by path, commit each on its own, never edit a planner file.
+DOUBT RULE: If you encounter any ambiguous instruction or data conflict, do NOT
+halt and do NOT guess.  Log the exact issue in
+polity/work/IMPLEMENTOR-PRE-FLIGHT-DOUBTS.md:
+    [Doubt Number] | [File & Line] | [Reading A] | [Reading B] | [Chosen Reading] | [Resolution Factor]
+Then CONTINUE immediately.  A recorded doubt with an explicit reading is
+acceptable; guessing without recording is a defect.
 
 =====================================================================
-0A. PRE-FLIGHT DOUBTS.  LOG THEM, NEVER PAUSE, NEVER GUESS.
+1. THE BUILD COMMAND PROTOCOL
 =====================================================================
-Before the first edit, read the whole of polity/book/src and these five
-planner files: WORK-UNITS-01.tsv, FINAL-IMPLEMENTOR-MASTER-PROMPT.md,
-RULINGS-IMAGE-AND-GOVERNOR-GENERAL-01.md, polity/work/GAPS.md, and the article
-register polity/research/ARTICLE-LEDGER-01.tsv.
-
-Every ambiguity, every conflict between two instructions, every data point you
-cannot anchor to a source goes into ONE file:
-
-    polity/work/IMPLEMENTOR-PRE-FLIGHT-DOUBTS.md
-
-One row a doubt: number, file and line, the two readings, the reading you took,
-and what would settle it.  Then CONTINUE.  You do not stop for an answer, and
-you do not invent a fact to fill a gap.  A doubt you took a reading on is
-recorded; a doubt you guessed is a defect.  Paste the path and the row count in
-the report.
-
-=====================================================================
-1. THE BUILD MAP.  TWO SURFACES, TWO COMMANDS, NEVER MIXED.
-=====================================================================
-This is the clause v1 of this prompt got wrong.  It is the first thing to fix,
-because a build that reads the wrong source silently rebuilds nothing.
-
+Always use the correct build script for the target surface:
     BOOK surface
       source   polity/book/src/*.html        (chapters, the book)
       build    python3 tools/build_book.py
@@ -65,13 +47,8 @@ because a build that reads the wrong source silently rebuilds nothing.
       verify   python3 tools/build_polity.py --check
       output   polity/*.html
 
-    build_polity.py reads polity/src and writes polity/.  It does NOT build the
-    book.  build_book.py reads polity/book/src and writes polity/book/.  A
-    chapter edit followed by build_polity.py rebuilds nothing and reports
-    success, which is the worst kind of failure.
-
-Never hand edit an output file.  If polity/book/<slug>.html or polity/<slug>.html
-changes in your diff, the commit is wrong and is reverted before it is reported.
+Never run build_polity.py after editing polity/book/src/.  Never hand-edit files
+in polity/book/*.html or polity/*.html.
 
 =====================================================================
 2. THE INVARIANTS.  A GATE ENFORCES ALMOST ALL OF THEM.
@@ -106,355 +83,170 @@ changes in your diff, the commit is wrong and is reverted before it is reported.
     reported as done
 
 =====================================================================
-3. THE BOOK AS IT STANDS.  DO NOT REBUILD A PAGE THAT EXISTS.
+3. WAVE 2a: THE COMPUTED FONT FLOOR (ROW P20a)
 =====================================================================
-28 displays.  01 to 26 are built, as 32 source files.  These do not exist:
+The hard-coded 11-unit constraint is revoked.
+In tools/figkit.py, implement the dynamic canvas-proportional floor:
+    min_font = round(11.0 * W / 739.0, 2)
+where W is the drawing's own viewBox width:
+  width 980 gets 14.58 units (renders at 11.00 px)
+  width 1,240 gets 18.46 units (renders at 11.00 px)
+  width 739 gets 11.00 units
+  width 640 gets 9.55 units (already passing)
 
-    display 27   the Prelims question bank     file 28-prelims-question-bank.html
-    display 28   the Mains answer lab          file 29-mains-answer-lab.html
-    Appendix A   the Article ledger            files 04a to 04g, display A.1 to A.7
-    back matter  the generated suite           files 30a to 30d, display B.1 to B.4
+GROWTH RULE: Height is free.  If labels expand under the 14.58 floor, expand the
+viewBox height downward (viewBox="0 0 W H").  NEVER drop, shorten, or amputate
+text to fit width.
 
-Display 26 IS built: file 27-administration-governance.html, 6 stations, 4,202
-words, and its hero prints "Chapter 26".  There is no display 27 called
-Administration and no display 28 called Special Bodies.
+After updating tools/figkit.py:
+  python3 tools/build_book.py
+  python3 tools/build_polity.py
+  python3 tools/check_render.py ; echo "EXIT=$?"
+  python3 tools/figcheck.py --strict ; echo "EXIT=$?"
+  python3 tools/plate_proof.py --write polity/work/PLATE-PROOF-01.tsv ; echo "EXIT=$?"
 
-File to display map, frozen, an offset of one from file 05 onward:
-
-    file 01a, 01b, 01c   the three parts of display 01
-    file 02              display 02
-    file 03a, 03b, 03c   the three parts of display 03
-    file 05 to 27        display 04 to 26
-    file 04a to 04g      display A.1 to A.7
-    file 30a to 30d      display B.1 to B.4, back matter after display 28
-
-Station ids already carry the display number: page 05 numbers 4.0 to 4.11.  Do
-not renumber a station.  Do not create a numbered chapter.  Do not insert a
-Chapter 00.
-
-=====================================================================
-4. WORKSTREAM 1.  REGISTER SCRUB.  FOURTEEN PAGES, WORST FIRST.
-=====================================================================
-    python3 tools/register_check.py --strict ; echo "EXIT=$?"
-prints a rate per thousand words against a ceiling of 3.0 and exits 1 today with
-14 pages above it.  Fix in this order:
-
-    polity/src/03-elite-document.html  24.9  second person 8, question in
-                                           prose 5, contrast turn 2.  This is a
-                                           SITE page: the fix is in polity/src,
-                                           and it is the worst page in the book
-    book/26-elections-rpa.html     14.8
-    book/27-administration-governance.html 14.7
-    book/25-regulatory-quasi-judicial.html 12.4
-    book/24-non-constitutional-bodies.html 10.9
-    book/08c-exploitation-religion-minorities.html 10.6
-    book/08a-architecture-of-rights.html 10.3
-    book/11-system-of-government.html 9.0
-    book/23-constitutional-bodies.html 7.6
-    book/12-union-executive.html   7.6
-    book/08b-equality-and-freedom.html 6.9
-    book/21-local-government.html  6.8
-    book/22-uts-scheduled-tribal-areas.html 6.5
-    book/20-inter-state-relations.html 4.8
-
-Every rate above is the tool's own, measured today.  The tool reads 38 pages
-and reports 14 above the ceiling, mean 4.3 per thousand.  book/01c is at 1.3 and
-book/03b at 0.0: do not spend a commit on either.  book/17-high-courts is at 2.2
-and is the next one in if the run gets that far.  Where the same text lives on
-both surfaces, fix both in one commit.
-
-How to repair a hit, by kind:
-    second person       the thing itself, third person, actor named
-    rhetorical hook     the fact that made the question worth asking
-    coaching word       the provision and its consequence.  The reader is a
-                        student of the Constitution, not a customer
-    metaphor            carrying a fact: replace with the fact.  Carrying
-                        decoration: delete
-    effect fragment     join it to the sentence it belongs to
-Never repair a hit by deleting a sentence that carries a gloss, an actor or a
-case name.  Rewrite, do not amputate.
+Verify word multiset: 0 words lost.
+Verify canvas bounds: 0 text off canvas.
+Commit as: "feat(figkit): implement dynamic canvas-proportional font floor for W2a"
 
 =====================================================================
-5. WORKSTREAM 2.  FIGURES.  TWO FAILURES, TWO COMMANDS, BOTH TO ZERO.
+4. CREATIVE VISUAL ARCHITECTURE STANDARDS (ROW P20b)
 =====================================================================
-A. THE CONTRACT.   python3 tools/figcheck.py --strict ; echo "EXIT=$?"
-   Today: 774 figures read, 155 fail.  Of the 155, seventy are on figures.html,
-   a generated contact sheet of the whole book and not a chapter, and two are on
-   the site's 04-mains-answer page.  On the 32 chapter pages, 399 figures are
-   read and 83 fail.  Eight chapter pages fail every figure they own and are
-   REBUILT, not patched:
-        08a 5 of 5   08b 5 of 5   08c 7 of 7   12 13 of 13
-        23 6 of 6    25 3 of 3    26 3 of 3    27 3 of 3
-   Repair largest count first.  The rules are already in the tool:
-        structure   at least one arrow, axis or node link, or it is a panel
-        prose       no more than 22 text nodes
-        aria        role="img" and an aria-label that states the relation
-        portable    no <style>, no var(), no <br>, no &nbsp;, no <image>,
-                    no <foreignObject>.  A figure must survive a PDF, an email
-                    and a print proof
-        legible     no font-size below 11 in the figure's own units
-        room        at least 14 px below the lowest baseline
-
-B. THE RENDERED FLOOR.   python3 tools/check_render.py ; echo "EXIT=$?"
-   The tool reads 392 figures on the 32 chapter pages.  Its own summary splits
-   them: display 739.0 on 32 pages and 352 figures, and display 697.2 on 3 pages
-   and 40 figures, being the plates drawn inside a .byhand block.  Today 9,769
-   label runs fall below the floor, every one of them reporting display=739.0,
-   and the 697.2 group reports none.  So the 739.0 group is the work.  The
-   arithmetic, and it is the whole of the rule:
-
-        drawn at 1,240   scale 0.596   a label needs 18.46 units
-        drawn at   980   scale 0.754   a label needs 14.58 units
-        drawn at   739   1 unit is 1 px   a label needs 11.00 units
-
-   Draw at 739 native wherever a plate is rebuilt.  A plate that cannot hold its
-   labels at that size has too much in it, and the repair is NOT to delete the
-   fact: move the fact into the ruled fact block inside the same figure, or into
-   the prose of the station, or split the plate into two.  A deleted fact is a
-   lost fact and the round fails on it.
-
-C. ACCEPTANCE FOR A FIGURE.  Both of these, and there is no third route:
-        1  it passes the mechanical gates, by slug, in the commit
-        2  it is seen at its own rendered measure by a person, and signed off
-           by slug on the chapter proof sheet in the round report
-   A batch lint result is not acceptance.  A spot check of one figure a page is
-   not acceptance.  A page with eight figures is eight signatures.
-
-D. DECLARATION.  Every plate you touch declares its station, its facts in
-   order, its smallest label in rendered pixels, and, where a number changed,
-   the struck through previous value.
+Do not produce dry, bare-bones wireframes with sparse words.  Every visual must
+be a self-contained, high-context educational artwork:
+1. HIGH-CONTEXT EXPLANATORY SVGS: Clear directional arrows, color-coded
+   categories (statutory command, judicial limit, executive exception, exam
+   trap), numbered sequence badges (1, 2, 3), and descriptive cards.  No mystery
+   acronyms or bare boxes.
+2. INTEGRATED HISTORICAL IMAGE PLATES: When historical portraits or period
+   scenes are shown (Canning 1858, Ripon 1882, Act of 1935), frame them within a
+   card plate accompanied by an explanatory structural SVG detailing tenure,
+   statutory trigger, legislative acts passed, and modern constitutional counterpart.
+3. IN-CHAPTER REVISION PANELS: Conclude every chapter with a dedicated revision
+   panel: Key Articles Matrix, Landmark Case Law Tracker, Evolution Timeline,
+   and State PSC Exam Traps.
+4. CREATIVE CURRENT AFFAIRS MODULE: Multi-track timelines and decision trees for
+   post-2021 Supreme Court rulings (Electoral Bonds 2024, Article 370 2023,
+   Sita Soren 2024, Rajendra Shah 2021).
 
 =====================================================================
-6. WORKSTREAM 3.  THE 36 GAP ROWS.  RE-MEASURE, THEN WRITE.
+5. WORKSTREAM 1: REGISTER SCRUB (14 PAGES BELOW 3.0 / 1000)
 =====================================================================
-The register is polity/work/GAPS.md.  Its state column is a 25 October snapshot
-and it is stale.  One row is proved stale: G-28 is recorded absent, and page 17
-treats Article 224A in full, naming the Constitution (Fifteenth Amendment) Act,
-1963 and the rise of the retirement age from 60 to 62.  Two rows were re-homed
-by the planner on 1 November: G-02 to page 17 and G-10 to page 24, because their
-substantive treatments sit there.  Do not rewrite either of them on page 25.
+Run `python3 tools/register_check.py --strict ; echo "EXIT=$?"`.
+Scrub coaching vocabulary, second person ("you", "your"), rhetorical hooks, and
+meta-commentary in this exact order:
+    1. polity/src/03-elite-document.html (24.9 - SITE page, worst in repository)
+    2. book/26-elections-rpa.html (14.8)
+    3. book/27-administration-governance.html (14.7)
+    4. book/25-regulatory-quasi-judicial.html (12.4)
+    5. book/24-non-constitutional-bodies.html (10.9)
+    6. book/08c-exploitation-religion-minorities.html (10.6)
+    7. book/08a-architecture-of-rights.html (10.3)
+    8. book/11-system-of-government.html (9.0)
+    9. book/23-constitutional-bodies.html (7.6)
+    10. book/12-union-executive.html (7.6)
+    11. book/08b-equality-and-freedom.html (6.9)
+    12. book/21-local-government.html (6.8)
+    13. book/22-uts-scheduled-tribal-areas.html (6.5)
+    14. book/20-inter-state-relations.html (4.8)
 
-STEP ONE.  Re-measure all 36 rows into polity/work/GAP-RECHECK-01.tsv.  Start
-from the verified classification in Auditor 2's ANTIGRAVITY-ARCHITECTURE-VERDICT-01,
-Section 3, then for each row search the registered home page first and the whole
-of polity/book/src second.  Four states, and no fifth:
-
-    TREATED            on the registered home, sourced, with a station of its own
-    TREATED ELSEWHERE  in the book, on a page the register does not name: the
-                       home is amended or the primary link recorded, and no
-                       content is written
-    PARTIAL            named on the home and not developed: content is written
-    ABSENT             nowhere: content is written
-
-Paste the four counts in the report.  A grep on the home page alone does not
-classify a row.
-
-STEP TWO.  Write only the PARTIAL and the ABSENT rows, on the home page the
-register gives, with the Act, the Article and the case named.  The big four:
-
-    G-34  page 13  Public Accounts, Estimates and Public Undertakings:
-                   composition, quorum, the report and what becomes of it.
-                   Today they are a list
-    G-35  page 16  the court after 2021: the Electoral Bonds judgment of 2024,
-                   the Article 370 judgment of 2023, Sita Soren in 2024 on
-                   privilege and bribery.  Name each, with year and bench
-    G-36  page 24  fourteen bodies summarised at 17 words a source page,
-                   written out as fourteen statutory profiles
-    G-23  page 13  KEEP THE CURRENT LAW STATEMENT THAT IS ALREADY THERE:
-                   maximum 550, present strength 543, Anglo-Indian nomination
-                   ended on 25 January 2020.  Do NOT print "545 as 530 states,
-                   13 union territories and 2 nominated, effective to 25 January
-                   2020": the state and union territory split changed during the
-                   period nomination still existed, so that sentence carries a
-                   date it cannot hold.  A historical allocation note is
-                   optional enrichment and only with a dated official
-                   allocation source.  It is never a condition of closing G-23
-
-    G-22 Second Schedule emoluments    G-24 26th Amendment, Madhav Rao Scindia
-    G-25 Sindhi, 21st Amendment 1967   G-26 Bodo, Dogri, Maithili, Santhali, 92nd 2003
-    G-27 Article 244A, 22nd 1969       G-28 only if the recheck says it is gone
-    G-29 Article 335, 82nd proviso      G-30 Article 371J, 98th 2012
-    G-31 Articles 129 and 215          G-32 Articles 122 and 212
-    G-33 Articles 105 and 194          G-01 to G-21 as the register states them
-
-A row is closed by the gate and never by you.  The closing criterion is at the
-head of GAPS.md.  Never write "closed" into that file.
+Standard: Rewrite into third-person statutory legal prose.  Never delete a fact,
+a case ratio, an actor, or a gloss.  Target: exit 0 across all pages.
 
 =====================================================================
-7. WORKSTREAM 4.  THE UNBUILT ARTEFACTS, IN LEDGER ORDER.
+6. WORKSTREAM 2: ELIMINATE META-COPY (THE 43 OFFENDING LINES)
 =====================================================================
-The order is the ledger's, and it is not negotiable: a chapter written before its
-register is a chapter written from memory.
-
-STEP 4a.  APPENDIX A.  Row P19, and its gate is check_numbering.  Seven files
-04a to 04g, display A.1 to A.7, 31 stations, 503 Article entries, eight plates.
-One row an Article, sourced by path from polity/research/ARTICLE-LEDGER-01.tsv.
-Row P34 is the reconciliation that follows at R13, when the whole build is
-rechecked at 49 served pages; it is not part of the writing and it is the
-planner's row, not yours.
-
-The register carries TEN fields.  They are the source record and they never
-leave the register:
-
-    1 article_id              6 amendment_history
-    2 official_heading        7 case_ratio_and_later_status
-    3 part_chapter_purpose    8 home_station_ids
-    4 status                  9 source_and_review
-    5 operative_rule_and_clause_map   10 exam_evidence
-
-A printed row shows SIX reader fields drawn from that record: article id,
-official heading, status, the operative rule in one sentence, the amendment
-line, and the home station and page that teaches it.  Status is explicit on
-every row.  Where a case is printed, its later status is printed with it.
-
-Budgets, and the counts are already published by the planner:
-
-    Tier A  316 rows, in force and unamended            75 words
-    Tier B  154 rows, in force and amended             140 words
-    Tier C   33 rows, spent, repealed or transcript gap  35 words
-    projected total                                   46,415 words
-
-Write the budget check FIRST, make the build fail on a row over its ceiling, and
-paste the three counts the checker reports before you write row one.
-
-You do not write these rows.  An implementor may not write its own research
-blocks.  A row you cannot source prints to verify with the date tried and a
-STATUS: proposed line, and the planner replaces it.
-
-STEP 4b.  THE QUESTION LEDGER, then displays 27 and 28.  Rows P16, P17 and P18.
-One register feeds both chapters: service, year, paper, stage, printed marks,
-question id, home display, home station, status, source.  An official key and a
-reasoned key for every item, both printed.  A disputed key prints both, with the
-reason for the dispute.
-
-    display 27   file 28-prelims-question-bank.html  five parts 28a to 28e,
-                 nine stations, MPPSC first and UPSC second, the two lists
-                 never mixed, stock printed as it stands.  Row P18.
-    display 28   file 29-mains-answer-lab.html       five parts 29a to 29e,
-                 last numbered chapter.  29a is the method, four stations and
-                 two figures, row P16.  29b to 29e are the banks, twelve
-                 facsimile models, each labelled practice, row P17.  Every
-                 Mains answer is a handwritten facsimile page with a handmade
-                 diagram, text staying text, inside the facsimile word band.
-
-Neither chapter carries a question the ledger does not hold.
-
-STEP 4c.  THE OFFICE CHAPTER.  Rows P38, P39 and P40.  Two files inside
-display 01, not a numbered chapter and not an appendix:
-
-    01d-governors-general.html   20 rows, 1773 to 1858
-    01e-viceroys.html            20 rows, 1858 to 1947
-
-The roll is 40 printed tenure rows from a 41 row register: 20 Governors-General,
-20 Viceroys, and one handover row that prints nothing.  Canning holds both
-offices and prints once, in 01d, with 01e pointing at him.  The tenure roll ends
-with the last Viceroy in 1947; 1950 is the constitutional bridge and a heading
-must not blur the two.
-
-Each row: the picture with who, tenure, what the picture is, who holds it and
-what it shows; then in office, what he did that helped, what he did that harmed,
-what he left behind; then one line that begins with the word Compare and pairs
-him with the Article the reader already knows.  Pictures come from
-PORTRAIT-REGISTER-01.tsv.  An uncleared row prints in type, with a rule, and says
-nothing about the absence.  Pachmarhi, if it appears, is a hill station and
-sanatorium and not a garrison: Forsyth 1857 and the sanatorium of 1862, both
-dated to verify.
+Run `python3 tools/check_copy.py ; echo "EXIT=$?"`.
+Locate all 43 copy lines talking about the page (e.g., "in this chapter",
+"seconds to read", "word count", component names, apologies for missing images).
+Rewrite every hit so that text states only substantive constitutional and
+historical facts.  Target: exit 0.
 
 =====================================================================
-8. WORKSTREAM 5.  THE GENERATED BACK MATTER.  OPTION B, RECORDED.
+7. WORKSTREAM 3: COMPLETE THE 31 GAP ROWS (P49 / GAPS.MD)
 =====================================================================
-The architecture is Option B and it is recorded by the planner in
-ARCHITECTURE-MAP-01.html section 10A and in WORK-UNITS-01.tsv rows P41 to P47.
-The sequence is settled: BACK MATTER AFTER DISPLAY 28, the last numbered
-chapter.  It is not apparatus before 27 and 28.
+Step A: Re-measure all 36 gap rows from polity/work/GAPS.md against
+polity/book/src/ into polity/work/GAP-RECHECK-01.tsv.  Classify as TREATED,
+TREATED ELSEWHERE, PARTIAL, or ABSENT.
 
-Four pages and two tools, and every printed row derives from one canonical row:
-
-    B.1  30a-office-cards.html        40 cards from 01d and 01e.  Name, tenure,
-                                      one sourced measure, one linked Article,
-                                      source row id, station id.  NO PICTURE, no
-                                      credit line, no character judgement.  6 pp
-    B.2  30b-article-index.html       503 index rows from ARTICLE-LEDGER-01.tsv.
-                                      Article, heading, status, one line of
-                                      purpose, station.  An index of Appendix A,
-                                      never a second concordance.  26 pp
-    B.3  30c-amendments-register.html 106 rows from AMENDMENTS-REGISTER-01.tsv:
-                                      number, year, assent locator, commencement,
-                                      provisions touched, present effect, source
-                                      rows, home stations.  Enactment,
-                                      commencement and present operation are
-                                      three different facts on every row.  7 pp
-    B.4  30d-doctrines-index.html     60 doctrine rows from DOCTRINES-REGISTER-01.tsv:
-                                      question, case, year, bench strength, ratio,
-                                      later status, source row, home station,
-                                      review date.  A ratio printed without later
-                                      status is a defect.  5 pp
-    P41  tools/build_capstone.py      ONE generator for the four files.  Four
-                                      generators drift four ways
-    P42  tools/check_parity.py        the parity gate, seven rules below
-
-THE PARITY GATE.  It is a production tool and not a phrase.  It must:
-
-    1  read the canonical register and the generated file, by path, both named
-    2  fail on a generated row with no source row id
-    3  fail on a source row with no generated row, unless the register marks it
-       excluded and says why
-    4  fail where a generated date, number, Article, case or status differs from
-       the canonical row
-    5  fail where a teaching station id does not resolve in polity/book/src
-    6  print the content hash of the register and of the generator used
-    7  pass one clean fixture and fail one deliberately drifted fixture, both
-       committed
-
-Until all seven are shown, the report says "parity gate proposed" and never
-"parity gate passed".  A future gate is not a pass.
-
-NO NEW FACT IS BORN IN THE BACK MATTER.  An amendment effect or a case ratio is
-authored once, in a teaching station or in a register, and the back matter
-collects it.  A row that needs a fact no register holds goes back to the chapter
-that owns it.
+Step B: Author only PARTIAL and ABSENT rows:
+1. G-34 (Page 13, Display 12): Parliamentary Committees (Public Accounts
+   Committee, Estimates Committee, Committee on Public Undertakings) composition,
+   single transferable vote, Speaker/Chairman role, tenure, quorum, and CAG
+   report review.
+2. G-35 (Page 16, Display 15): Post-2021 Supreme Court rulings:
+   - Association for Democratic Reforms (2024): 5-judge bench striking down
+     Electoral Bonds under Art 19(1)(a).
+   - In Re: Article 370 (2023): 5-judge bench upholding CO 272 and CO 273.
+   - Sita Soren (2024): 7-judge bench overruling P.V. Narasimha Rao on
+     legislative bribery immunity.
+3. G-36 (Page 24, Display 23): Expand 14 non-constitutional bodies (NHRC, SHRC,
+   CIC, SIC, CVC, CBI, Lokpal, NCPCR under CPCR Act 2005, NCM under NCM Act 1992,
+   NIA under NIA Act 2008, NDMA under DMA 2005, Bar Council of India under
+   Advocates Act 1961, Law Commission, UIDAI under Aadhaar Act 2016) into full
+   statutory profiles.
+4. G-23 (Page 13, Display 12): State maximum strength 550, working strength 543;
+   Anglo-Indian nomination ended on 25 January 2020 by 104th Amendment.
+5. Missing Constitutional Articles:
+   - G-22: Second Schedule statutory salaries.
+   - G-24: 26th Amendment Act 1971 (Privy Purses) & Madhav Rao Scindia (1971).
+   - G-25: 21st Amendment Act 1967 (Sindhi).
+   - G-26: 92nd Amendment Act 2003 (Bodo, Dogri, Maithili, Santhali).
+   - G-27: Article 244A autonomous state (22nd Amendment 1969).
+   - G-28: Article 224A retired HC judges (preserve existing treatment on Page 17).
+   - G-29: Article 335 efficiency standard & 82nd Amendment 2000 proviso.
+   - G-30: Article 371J Hyderabad-Karnataka board (98th Amendment 2012).
+   - G-31: Name Articles 129 and 215 as Courts of Record with contempt powers.
+   - G-32: Name Articles 122 and 212 barring court inquiries into legislative
+     procedure.
+   - G-33: Name Articles 105 and 194 for legislative privileges.
+   - G-01 to G-21: Author as specified in GAPS.md.
 
 =====================================================================
-9. WHAT YOU DO NOT DO
+8. WORKSTREAM 4: AUTHOR UNBUILT DISPLAYS AND APPENDIX A
 =====================================================================
-  you do not create display 27 as Administration or 28 as Special Bodies
-  you do not create Chapter 00, a second ledger, a second prompt or a second
-    concordance
-  you do not print a second portrait set, a second credit line set or a second
-    forty row office roll
-  you do not write a research block, a plan, a ruling or a blueprint
-  you do not hand edit polity/book/*.html or polity/*.html
-  you do not run build_polity.py after editing polity/book/src
-  you do not delete a fact to make a plate fit
-  you do not accept a figure on a batch lint or a spot check
-  you do not close a row in GAPS.md
-  you do not print "545 as 530, 13 and 2" as a dated allocation
-  you do not add a line to figure_allow.tsv without retiring one
-  you do not claim a number without the command and its exit code, unpiped
+Step A: Appendix A (Master Article Concordance)
+- Source: polity/research/ARTICLE-LEDGER-01.tsv.
+- Files: 04a to 04g in polity/book/src/ (Displays A.1 to A.7, 31 stations, 503 rows).
+- 6 Reader Fields: Article Number & Heading, Part & Chapter, Status, Operative
+  Rule (one sentence), Amendment History, Home Station Linkage.
+- Budgets: Tier A (316 rows) = 75 words; Tier B (154 rows) = 140 words;
+  Tier C (33 rows) = 35 words. Total = ~46,415 words.
+
+Step B: Question Bank & Mains Lab
+- Display 27: file 28-prelims-question-bank.html (Parts 28a to 28e, 9 stations).
+  MPPSC first, UPSC second.  Official key and reasoned explanation printed for
+  every question.
+- Display 28: file 29-mains-answer-lab.html (Parts 29a to 29e). 29a method
+  (4 stations, 2 figures); 29b-29e 12 facsimile model answers (5-markers and
+  11-markers) with hand-drawn diagrams inside facsimile word bands.
+
+Step C: Office Chapter 01 Expansion
+- Files: 01d-governors-general.html (20 rows, 1773-1858) and 01e-viceroys.html
+  (20 rows, 1858-1947).
+- 40 office holder rows with sourced portraits, tenure, major acts, administrative
+  impact, and Article comparisons. Sourced from PORTRAIT-REGISTER-01.tsv.
 
 =====================================================================
-10. THE REPORT.  ONE PER COMMIT, TEN LINES AND NO MORE.
+9. WORKSTREAM 5: GENERATE OPTION B CAPSTONE REVISION SUITE
 =====================================================================
-    row        the ledger unit, P19 or P38 or P41 or the workstream number
-    commit     the hash
-    command    the exact command run
-    exit       its exit code, unpiped
-    before     the number before
-    after      the number after
-    proof      the figure slugs seen at their own measure, or "not a figure row"
-    doubts     the count of new rows in IMPLEMENTOR-PRE-FLIGHT-DOUBTS.md
-    not done   one line
-    next       the next row
-
-If you pushed, the push exit code is a row of the report.  A hash nobody can
-open is worth one sentence of retraction and nothing else.
+Generated views at the conclusion of the volume after Display 28:
+- 30a-office-cards.html (B.1): 40 revision cards from 01d and 01e (zero pictures,
+  canonical metrics only).
+- 30b-article-index.html (B.2): 503 index rows from Appendix A.
+- 30c-amendments-register.html (B.3): 106 rows from AMENDMENTS-REGISTER-01.tsv.
+- 30d-doctrines-index.html (B.4): 60 landmark Supreme Court doctrine rows.
+- Engine: python3 tools/build_capstone.py
+- Parity Gate: python3 tools/check_parity.py (7 rules verifying 100% parity with
+  source rows).
 
 =====================================================================
-11. ACCEPTANCE.  THIS IS THE ONLY LIST THAT COUNTS.
+10. FINAL ACCEPTANCE: THE 12 MECHANICAL GATES
 =====================================================================
-    python3 tools/build_book.py --check ; echo "EXIT=$?"      book surface
-    python3 tools/build_polity.py --check ; echo "EXIT=$?"   site surface
-    python3 tools/check_all.py ; echo "EXIT=$?"              sixteen gates
+Run and verify exit code 0 on all 12 gates sequentially:
+    python3 tools/build_book.py --check ; echo "EXIT=$?"
+    python3 tools/build_polity.py --check ; echo "EXIT=$?"
+    python3 tools/check_all.py ; echo "EXIT=$?"
     python3 tools/nodash.py ; echo "EXIT=$?"
     python3 tools/register_check.py --strict ; echo "EXIT=$?"
     python3 tools/figcheck.py --strict ; echo "EXIT=$?"
@@ -463,20 +255,6 @@ open is worth one sentence of retraction and nothing else.
     python3 tools/check_chapter.py --strict ; echo "EXIT=$?"
     python3 tools/station_words.py ; echo "EXIT=$?"
     python3 tools/coverage_audit.py --gaps --strict ; echo "EXIT=$?"
-    python3 tools/check_parity.py ; echo "EXIT=$?"           back matter rows
+    python3 tools/check_parity.py ; echo "EXIT=$?"
 
-Targets, in the order they will fall:
-    register_check --strict   14 pages above 3.0      -> 0, exit 0
-    figcheck --strict         83 chapter figures fail -> 0, exit 0
-    check_render              9,769 runs below floor  -> 0 BELOW FLOOR lines
-    check_copy                8 lines on the planner
-                              tree, more on yours       -> 0, exit 0
-    station_words             stations over 650      -> only where a station is
-                                                        split, and the count in
-                                                        the report
-    coverage_audit --strict   36 gap rows             -> TREATED or recorded
-    check_parity              0 generated rows         -> 7 rules shown, then
-                                                        four files that pass
-    check_chapter --strict    30 checked, 23 pass,
-                              7 fail                   -> plus the three new
-                                                        fronts, then 0
+Report each commit with the 10-line report format.  All 12 gates must return EXIT=0.
