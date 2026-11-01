@@ -517,7 +517,7 @@ open is worth one sentence of retraction and nothing else.
 
 Targets, in the order they will fall:
     register_check --strict   14 pages above 3.0      -> 0, exit 0
-    figcheck --strict         85 book figures fail    -> 0, exit 0
+    figcheck --strict         83 chapter figures fail -> 0, exit 0
     check_render              9,769 runs below floor  -> 0 BELOW FLOOR lines
     check_copy                8 lines on the planner
                               tree, more on yours       -> 0, exit 0
