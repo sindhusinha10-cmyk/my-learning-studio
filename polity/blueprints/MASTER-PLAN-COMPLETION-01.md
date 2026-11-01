@@ -79,10 +79,10 @@
 | Wave | Rows | What it delivers | Gate that proves it | Size | Blocked by |
 |---|---|---|---|---|---|
 | **W1** | `P48`, `P49`, `P47` | **the instruments.** the orphan page retired to a redirect, the gap gate rewritten to read the home page, the measurement set wired into every report | `build_polity --check` 0, `coverage_audit --gaps` 4 states over 36 rows, `check_all` | 3 commits, 3 tools touched | nothing |
-| **W2a** | `P20a`, `P21` | **the computed floor.** the smallest font in a drawing becomes 11 x W / 739 units from its own canvas, never the constant 11; the proof sheet landed at `82d33fc` | `check_render` falls below 326 of 392, 0 words lost, 0 text off canvas | 1 library line, 392 figures | nothing |
-| **W2b** | `P20b` | **the growth.** the 172 drawings whose labels must re-wrap and let the row, the card or the plate grow downward, worst page first | `check_render` falling page by page, `figcheck` no new failure | 172 drawings | W2a |
-| **W2c** | `P20c` | **the wide canvases.** 7 at 1,240, 19 at odd widths and 66 at 640 given a named canvas and its computed floor | `check_render` exit 0 | 26 plates | W2a |
-| **W3** | `P22`, `P23` | **the hand plates.** the 21 plates a re-base cannot save, redrawn at native or split, and the 13 moved to prose | `figcheck --strict` exit 0 on chapter pages | 34 plates, 71 figures | W2 |
+| **W2a** | `P20a`, `P21` | **done at `df6f15e`.** the computed floor, the proof sheet, 0 of 392 below the floor, 0 words lost | `check_render` **exit 0** | 392 figures | closed |
+| **W2b** | `P20b` | **done at `df6f15e`.** the layouts re-wrap and the frame grows to its lowest ink | `check_render` exit 0, 0 words lost | 172 drawings | closed |
+| **W2c** | `P20c` | **done at `df6f15e`.** the wide canvases and the facsimile shown at its own size | `check_render` exit 0 | 26 plates | closed |
+| **W3** | `P22a`, `P22b`, `P22c` | **the figure contract.** the ceiling to 26 and the grid test applied; then the 25 no-axis drawings settled by a real relation, a table or a card stack; then the 7 drawings over 26 nodes split or declared | `figcheck --strict` exit 0 on the chapter pages, which is AC 1.7 | 62 failing figures, of which 60 real | W2, closed |
 | **W4** | `P40`, `P39` | **the copy.** 43 lines replaced by lines that can be false, and the 41 portrait rows classified | `check_copy` exit 0 | 43 lines, 41 rows | nothing |
 | **W5** | `P07`, `P08`, `P09` | **current affairs.** a dated paragraph at the end of each of 98 stations, the register wired to 30 chapters, the 163 events placed | `check_current_affairs`, `station_words` | 98 stations, 163 events, 11,000 to 22,000 words | nothing |
 | **W6** | `P10`, `P11`, `P12`, `P13` | **the thin pages and the cross links.** 8 thin pages filled, 3 to 5 links per chapter with a reason sentence, the link matrix printed | `check_selfcontained`, `check_links` | 65 links, 30 chapters, 1 matrix | W5 |

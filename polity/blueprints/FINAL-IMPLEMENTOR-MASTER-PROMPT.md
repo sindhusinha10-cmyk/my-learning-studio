@@ -300,8 +300,15 @@ A. THE CONTRACT.   python3 tools/figcheck.py --strict ; echo "EXIT=$?"
         08a 5 of 5   08b 5 of 5   08c 7 of 7   12 13 of 13
         23 6 of 6    25 3 of 3    26 3 of 3    27 3 of 3
    Repair largest count first.  The rules are already in the tool:
-        structure   at least one arrow, axis or node link, or it is a panel
-        prose       no more than 22 text nodes
+        structure   at least one arrow, axis or node link, or it is a panel.
+                    A ruled grid of three vertical and three horizontal rules
+                    longer than a tick counts as axes ONLY when it carries at
+                    least four labels attached to it.  A drawing with no
+                    relation to state is not a figure: convert it to a table or
+                    a card stack, and it leaves the figure population honestly
+        prose       no more than 26 text nodes at the 980 standard canvas, a
+                    count and never a declaration, and the failure line prints
+                    the count against the ceiling
         aria        role="img" and an aria-label that states the relation
         portable    no <style>, no var(), no <br>, no &nbsp;, no <image>,
                     no <foreignObject>.  A figure must survive a PDF, an email

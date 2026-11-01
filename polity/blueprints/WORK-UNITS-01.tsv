@@ -19,12 +19,14 @@ polity	P16	R5	CP8	29a method	display 28 method half, four stations, two figures	
 polity	P17	R6	CP8	29b to 29e	display 28 banks, twelve facsimile models, each labelled practice	12	facsimile	P16	blocked
 polity	P18	R7	CP9	28a to 28e	display 27 the prelims bank, nine stations, stock printed as it is	9	check_keys	P08	blocked
 polity	P19	W7	CP9	04a to 04g	chapter 04, seven pages, 31 stations, 503 article entries, eight plates	503	check_numbering	P20, because eight of its plates are drawn on that layer; ARTICLE-LEDGER-01.tsv exists	blocked
-polity	P20a	W2a	R8F	tools/figkit.py fs()	the smallest font in a drawing is 11 x W / 739 units, computed from its own canvas, never the constant 11	392	render	none	ready
-polity	P20b	W2b	CP9	the 172 drawing(s)	every label raised to 11 x W / 739 wraps and grows: a row grows, a card grows, the plate grows downward, no label shortened and none dropped	172	render, figcheck	P20a	blocked
-polity	P20c	W2c	CP9	the 26 plate(s)	the 7 plates at 1,240, the 19 at an odd width and the 66 at 640 normalised to a named canvas with its computed floor	26	render	P20a	blocked
-polity	P21	R8F	R8F	figures	the 1.5 type scale on every figure still under the floor after the re-base	179	render	P20	blocked
-polity	P22	R8F	R8F	21 figure(s)	the hand fixes that a scale does not repair	21	render	P21	blocked
-polity	P23	R8F	R8F	13 plate(s)	the thirteen hand plates redrawn or moved to prose	13	render, plates	P22	blocked
+polity	P20a	W2	R8F	tools/figkit.py fs()	the computed floor 11 x W / 739 in figkit.fs(), check_render exit 0	392	render	none	done
+polity	P20b	W2	CP9	the 172 drawing(s)	the growth: layouts re-wrap and the frame grows to its lowest ink, 0 words lost	172	render, figcheck	P20a	done
+polity	P20c	W2	CP9	the 26 plate(s)	the wide canvases and the facsimile shown at its own size, check_render exit 0	26	render	P20a	done
+polity	P21	W2	R8F	polity/work/PLATE-PROOF-01.tsv	the proof sheet: 392 rows, clean 392, below floor 0, unmeasured 0	179	render	P20	done
+polity	P22a	W3	R8F	tools/figcheck.py	the ceiling moves 22 to 26 at the 980 standard, the grid counts as axes with four labels, the failure line prints the count against the ceiling	62	figcheck	none	ready
+polity	P22b	W3	CP3	the 25 no-axis drawing(s)	each settled one of three ways: draw the relation, convert to a table or card stack, or pass the grid test; the count that leaves the population is printed	25	figcheck	P22a	blocked
+polity	P22c	W3	CP3	the 7 drawing(s) over 26 nodes	32, 43, 69, 91, 102, 116 and 202 nodes: split into their parts or declared a plate and passed by check_plate_context	7	figcheck	P22a	blocked
+polity	P23	W2	R8F	13 plate(s)	done by supersession: the computed floor cleared all thirteen and none moved to prose	13	render, plates	P22	done
 polity	P24	R8	CP6	183 station(s)	the pattern backfill, every station carrying its context and its gloss	183	plate context strict	P23	blocked
 polity	P25	R8	CP6	7 flag(s)	the seven flags closed	7	annot	P24	blocked
 polity	P26	R8	CP6	plates	the names into plates, every person introduced before acting	234	plate context strict	P24	blocked
