@@ -132,7 +132,9 @@ finish a wave early, take the next READY row in the ledger, never the next
 workstream, and never a blocked row.
 
     W1   rows P48, P49, P47        the instruments      section 6A A and B
-    W2   rows P20, P21             the plate layer      section 5 B and C
+    W2a  row  P20a, P21            the computed floor   section 5 B, the constant
+    W2b  rows P20b, P21            the layout growth    section 5 B, the fit
+    W2c  rows P20c, P21            the wide canvases    section 5 B, 1,240 and odd
     W3   rows P22, P23             the hand plates      section 5 A and C
     W4   rows P40, P39             the copy             sections 2 and 4
     W5   rows P07, P08, P09        current affairs      section 6, dated paragraph
@@ -287,7 +289,7 @@ Never repair a hit by deleting a sentence that carries a gloss, an actor or a
 case name.  Rewrite, do not amputate.
 
 =====================================================================
-5. WORKSTREAM 2.  FIGURES.  WAVE 2 AND WAVE 3.  TWO COMMANDS, BOTH TO ZERO.
+5. WORKSTREAM 2.  FIGURES.  WAVE 2a TO 2c, THEN WAVE 3.  BOTH COMMANDS TO ZERO.
 =====================================================================
 A. THE CONTRACT.   python3 tools/figcheck.py --strict ; echo "EXIT=$?"
    Today: 774 figures read, 155 fail.  Of the 155, seventy are on figures.html,
@@ -304,7 +306,8 @@ A. THE CONTRACT.   python3 tools/figcheck.py --strict ; echo "EXIT=$?"
         portable    no <style>, no var(), no <br>, no &nbsp;, no <image>,
                     no <foreignObject>.  A figure must survive a PDF, an email
                     and a print proof
-        legible     no font-size below 11 in the figure's own units
+        legible     no font-size below 11 in the figure's own units, and the
+                    real test is the rendered floor in B, not this one
         room        at least 14 px below the lowest baseline
 
 B. THE RENDERED FLOOR.   python3 tools/check_render.py ; echo "EXIT=$?"
@@ -320,25 +323,42 @@ B. THE RENDERED FLOOR.   python3 tools/check_render.py ; echo "EXIT=$?"
         drawn at   980   scale 0.754   a label needs 14.58 units
         drawn at   739   1 unit is 1 px   a label needs 11.00 units
 
-   Draw at 739 native wherever a plate is rebuilt, and then the two gates are
-   one gate: at 739 the page column is 739.0 px, one drawing unit is one rendered
-   pixel, and a label of 11 units is 11 rendered px.  A plate drawn at 739 that
-   passes figcheck cannot fail the floor, and a plate drawn at 980 and scaled to
-   fit is not accepted, because its rendered size depends on a factor a later
-   edit can change.  Native or nothing.
+   THE RULE, corrected on 2 November.  An earlier version of this section said
+   draw at 739 native and nothing else.  That was wrong as a universal: it asks
+   every drawing in the book to be re-laid out before any of them can pass, and
+   326 drawings carry absolute coordinates on a 980 or 1,240 grid.  The rule that
+   actually follows from the arithmetic is one line, and it is a function of the
+   canvas the drawing uses:
 
-   A plate that cannot hold its labels at 739 has too much in it, and the repair
-   is NOT to delete the fact: move the fact into the ruled fact block inside the
-   same figure, or into the prose of the station, or split the plate into two.
-   A deleted fact is a lost fact and the round fails on it.
+        the smallest font in a drawing of width W  =  11 x W / 739  units
+        at W 980   14.58 units      at W 1,240   18.46     at W 739   11.00
+        at W 640    9.55 units, so a 640 drawing already passes and is left alone
 
-C. ACCEPTANCE FOR A FIGURE.  Both of these, and there is no third route:
-        1  it is drawn at 739 native and passes the mechanical gates, by slug,
-           in the commit
+   Put that in figkit.fs() as a computed floor, never as the constant 11, and
+   every library drawn plate satisfies the rendered floor by construction.  The
+   floor in rendered pixels does not move: it is still 11.00 px at the 739.0
+   column and 697.2 inside a byhand block, and nothing here assumes 980.
+
+   The text then has to FIT, and that is the real work: a label raised from 11 to
+   14.58 units needs a third more width, so a wrap re-wraps, a row grows, a card
+   grows.  Growth is downward and it is free.  Never shorten a label to make it
+   fit and never drop one: if a plate cannot hold its text at the new size, grow
+   the plate, move the fact into the ruled fact block inside the same figure, or
+   split the plate in two.  A lost word fails the round, and the proof that none
+   was lost is a word multiset of every figure against the previous commit, per
+   figure, which this office has already written once and will write again.
+
+C. ACCEPTANCE FOR A FIGURE.  All four, and there is no fifth route:
+        0  the canvas it is drawn on is named, and its computed floor is
+           11 x W / 739 units, applied through figkit.fs()
+        1  it passes the mechanical gates, by slug, in the commit
         2  its slug is on the proof sheet you publish with the report: page,
            station, viewBox, measure, smallest label in rendered px.  The sheet
            is generated by the tool and never typed, and the auditor signs it
            by slug
+        3  no word it printed before is missing, proved by a word multiset
+           against the previous commit, figure by figure, in the report
+        4  no text draws beyond its own viewBox
    A batch lint result on its own is not acceptance.  A spot check of one figure
    a page is not acceptance.  A page with eight figures is eight sheet rows.
    You are not asked to open a browser, and you may not claim that you did.

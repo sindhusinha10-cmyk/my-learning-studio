@@ -79,7 +79,9 @@
 | Wave | Rows | What it delivers | Gate that proves it | Size | Blocked by |
 |---|---|---|---|---|---|
 | **W1** | `P48`, `P49`, `P47` | **the instruments.** the orphan page retired to a redirect, the gap gate rewritten to read the home page, the measurement set wired into every report | `build_polity --check` 0, `coverage_audit --gaps` 4 states over 36 rows, `check_all` | 3 commits, 3 tools touched | nothing |
-| **W2** | `P20`, `P21` | **the plate layer re-based to 739 native.** every plate drawn at the column width, the scaling deleted, the proof sheet generated | `check_render` **exit 0, 0 BELOW FLOOR** | 32 pages, 392 figures, 1 library change and a re-render | nothing, **unblocked by section 3** |
+| **W2a** | `P20a`, `P21` | **the computed floor.** the smallest font in a drawing becomes 11 x W / 739 units from its own canvas, never the constant 11; the proof sheet landed at `82d33fc` | `check_render` falls below 326 of 392, 0 words lost, 0 text off canvas | 1 library line, 392 figures | nothing |
+| **W2b** | `P20b` | **the growth.** the 172 drawings whose labels must re-wrap and let the row, the card or the plate grow downward, worst page first | `check_render` falling page by page, `figcheck` no new failure | 172 drawings | W2a |
+| **W2c** | `P20c` | **the wide canvases.** 7 at 1,240, 19 at odd widths and 66 at 640 given a named canvas and its computed floor | `check_render` exit 0 | 26 plates | W2a |
 | **W3** | `P22`, `P23` | **the hand plates.** the 21 plates a re-base cannot save, redrawn at native or split, and the 13 moved to prose | `figcheck --strict` exit 0 on chapter pages | 34 plates, 71 figures | W2 |
 | **W4** | `P40`, `P39` | **the copy.** 43 lines replaced by lines that can be false, and the 41 portrait rows classified | `check_copy` exit 0 | 43 lines, 41 rows | nothing |
 | **W5** | `P07`, `P08`, `P09` | **current affairs.** a dated paragraph at the end of each of 98 stations, the register wired to 30 chapters, the 163 events placed | `check_current_affairs`, `station_words` | 98 stations, 163 events, 11,000 to 22,000 words | nothing |

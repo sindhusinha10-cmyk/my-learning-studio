@@ -19,7 +19,9 @@ polity	P16	R5	CP8	29a method	display 28 method half, four stations, two figures	
 polity	P17	R6	CP8	29b to 29e	display 28 banks, twelve facsimile models, each labelled practice	12	facsimile	P16	blocked
 polity	P18	R7	CP9	28a to 28e	display 27 the prelims bank, nine stations, stock printed as it is	9	check_keys	P08	blocked
 polity	P19	W7	CP9	04a to 04g	chapter 04, seven pages, 31 stations, 503 article entries, eight plates	503	check_numbering	P20, because eight of its plates are drawn on that layer; ARTICLE-LEDGER-01.tsv exists	blocked
-polity	P20	W2	R8F	32 page(s)	re-base the viewBox to the real 739.0 column, 392 figures	392	render	none, the plate layer is the first act that pays for itself	ready
+polity	P20a	W2a	R8F	tools/figkit.py fs()	the smallest font in a drawing is 11 x W / 739 units, computed from its own canvas, never the constant 11	392	render	none	ready
+polity	P20b	W2b	CP9	the 172 drawing(s)	every label raised to 11 x W / 739 wraps and grows: a row grows, a card grows, the plate grows downward, no label shortened and none dropped	172	render, figcheck	P20a	blocked
+polity	P20c	W2c	CP9	the 26 plate(s)	the 7 plates at 1,240, the 19 at an odd width and the 66 at 640 normalised to a named canvas with its computed floor	26	render	P20a	blocked
 polity	P21	R8F	R8F	figures	the 1.5 type scale on every figure still under the floor after the re-base	179	render	P20	blocked
 polity	P22	R8F	R8F	21 figure(s)	the hand fixes that a scale does not repair	21	render	P21	blocked
 polity	P23	R8F	R8F	13 plate(s)	the thirteen hand plates redrawn or moved to prose	13	render, plates	P22	blocked
