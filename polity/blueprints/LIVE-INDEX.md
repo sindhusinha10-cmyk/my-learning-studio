@@ -10,7 +10,7 @@
 
 | # | Document | What it decides | Supersedes |
 |---:|---|---|---|
-| **1** | `MASTER-PLAN-COMPLETION-01.md` | **the sequence**: eleven rounds, the four lanes, the eleven press gates, the publisher decisions | `PLAN-REMAINING-2026-10-29.md`, `MASTER-PLAN-GAPS-01.md` |
+| **1** | `MASTER-PLAN-COMPLETION-01.md` (version 2) | **the sequence**: eight waves, the implementor judged on countable triggers, the two dependency corrections that unblock the plate layer and Appendix A, the thirteen press gates, and this office's own three debts | `PLAN-REMAINING-2026-10-29.md`, `MASTER-PLAN-GAPS-01.md` |
 | **2** | `IMPLEMENTOR-PACK.md` | every round in detail, the fifteen standing rules, the address list, Auditor 2's sixteen decisions | the whole `PROMPT-0x` series |
 | **3** | `R3-IMPLEMENTATION-01.md` | **how R3 is built**, item by item, with selftests | every earlier R3 note in chat |
 | **4** | `R3-WORK-ORDER.md` | what R3's ten items are and why | `PROMPT-15-START-HERE-IMPLEMENTOR.md` |
@@ -25,7 +25,7 @@
 | **13** | `rounds/00-INDEX.md` | the six rules, the eight line report, the round files | none |
 | **14** | `PROMPT-SET-01.md` | **the prompts themselves**: P0 for the whole sequence, one per round, the researcher, the auditor, the question and the answer | none |
 | **15** | `PROMPT-FINAL-IMPLEMENTOR-01.md` | the fourteen item prompt, **now history**: superseded by row 16, kept because it is the evidence for how each item was ordered | the fourteen prompt series |
-| **16** | `FINAL-IMPLEMENTOR-MASTER-PROMPT.md` (version 2, the Audit 04 corrigendum), with `WORK-UNITS-01.tsv` and `tools/check_all.py` | **the whole remainder as one prompt: 62 packets in a checked in ledger, one gate per packet, one command that prints the verdict and the next row, two build surfaces kept apart, the pre-flight doubt log**. `MASTER-PROMPT-SYSTEM-01.md` is kept alongside it as the earlier wording, and version 2 governs where they differ | `PROMPT-FINAL-IMPLEMENTOR-01.md`, `PROMPT-SET-01.md` |
+| **16** | `FINAL-IMPLEMENTOR-MASTER-PROMPT.md` (version 3, the wave system: a cold start for any implementor, one wave a round, the 739 native figure rule), with `WORK-UNITS-01.tsv` and `tools/check_all.py` | **the whole remainder as one prompt: 62 packets in a checked in ledger, one gate per packet, one command that prints the verdict and the next row, two build surfaces kept apart, the pre-flight doubt log**. `MASTER-PROMPT-SYSTEM-01.md` is kept alongside it as the earlier wording, and version 3 governs where they differ | `PROMPT-FINAL-IMPLEMENTOR-01.md`, `PROMPT-SET-01.md` |
 | **17** | `RULINGS-PSC-MULTIBOOK-MASTER-SYSTEM-01.md` | **the multibook system ruled, 42 clauses, 13 accepted, 26 modified, 3 refused, with the one ledger, the eleven questions and the 27 file transfer list** | the auditor packet at `5630847` for anything not ruled here |
 | **18** | `RULINGS-IMAGE-AND-GOVERNOR-GENERAL-01.md` | **the copy rule and the picture rule**: no line about the page, a picture that reads with no context, the Governor-General chapter, and `PORTRAIT-REGISTER-01.tsv` as the only picture list | sections 3 and 4 of `polity/prompts/ch01-scene-system.md`, and the person rows of `REPORT-IMAGES-01.md` |
 

@@ -310,13 +310,14 @@ Every number below came from a command in this session, unpiped.
 
 ## 14. The exact planner files approved for transfer to fee
 
-**These 35 files, at the commit that carries this ruling, and every hash below was printed on that commit.** **Three of these hashes were reprinted at `86d747b`, when the ledger gained its `book` and `checkpoint` columns and the runner learned to count per book, and five were reprinted again on 1 November 2026 in the round that added the copy gate and the Governor-General chapter (items 2, 3, 4, 8 and the items 28 to 31). Item 3 and items 31 and 33 were reprinted at `4d9c427`, the Audit 04 corrigendum round, when the ledger gained P41 to P47, the map gained section 10A and the prompt went to version 2, and item 34 was added in that round; item 33 was reprinted again at `c346340` after one acceptance figure was corrected from 85 to 83, and again in the round that answered the twenty doubts, with items 3, 31 and 33 reprinted and item 35 added.** **If a hash differs from the file you are holding, the planner has changed that file since this ruling and the change is the newer instruction: reprint the list with `sha256sum` before the transfer.** Sha 256 is given to 12 characters here and each file's full hash is printed by `sha256sum` on the same list; the implementor verifies the hash before committing a row as `DONE`.** No other planner file is approved, and the implementor may not read anything else by `git show` for its content.
+**These 36 files, at the commit that carries this ruling, and every hash below was printed on that commit.** **Three of these hashes were reprinted at `86d747b`, when the ledger gained its `book` and `checkpoint` columns and the runner learned to count per book, and five were reprinted again on 1 November 2026 in the round that added the copy gate and the Governor-General chapter (items 2, 3, 4, 8 and the items 28 to 31). Item 3 and items 31 and 33 were reprinted at `4d9c427`, the Audit 04 corrigendum round, when the ledger gained P41 to P47, the map gained section 10A and the prompt went to version 2, and item 34 was added in that round; item 33 was reprinted again at `c346340` after one acceptance figure was corrected from 85 to 83, and again in the round that answered the twenty doubts, with items 3, 31 and 33 reprinted and item 35 added, and again in the wave plan round, with items 1a, 3, 16 and 33 reprinted.** **If a hash differs from the file you are holding, the planner has changed that file since this ruling and the change is the newer instruction: reprint the list with `sha256sum` before the transfer.** Sha 256 is given to 12 characters here and each file's full hash is printed by `sha256sum` on the same list; the implementor verifies the hash before committing a row as `DONE`.** No other planner file is approved, and the implementor may not read anything else by `git show` for its content.
 
 | # | File | Sha 256, first 12 | Bytes | Why it crosses |
 |---:|---|---|---:|---|
 | 1 | `polity/blueprints/RULINGS-PSC-MULTIBOOK-MASTER-SYSTEM-01.md` | its own hash and size are printed by the commit that carries it, since a file cannot hold its own | printed by the commit | the system and this ruling |
+| 1a | `polity/blueprints/MASTER-PLAN-COMPLETION-01.md` | 4b1ad34a29ac | 13377 | the plan, version 2: eight waves, the replacement triggers, the two dependency corrections, thirteen press gates |
 | 2 | `polity/blueprints/MASTER-PROMPT-SYSTEM-01.md` | dbfe616e4d38 | 21890 | the one paste prompt, reprinted on 1 November with the sixteenth gate and the copy rules |
-| 3 | `polity/blueprints/WORK-UNITS-01.tsv` | 3b4f2d198b38 | 10544 | the ledger, the only denominator, 65 rows and 51 of them polity after P48 to P50, the retirement, the gap gate and the 739 native figure pass |
+| 3 | `polity/blueprints/WORK-UNITS-01.tsv` | c87e3a2ca292 | 11371 | the ledger, the only denominator, 68 rows and 54 of them polity after P51 to P53, this office's three owed registers, with P50 retired and the plate layer unblocked |
 | 4 | `tools/check_all.py` | 2c566e06a81b | 6937 | the runner, sixteen gates, one verdict, and `--json` now exits 2 when a gate file is absent |
 | 5 | `polity/blueprints/RULINGS-HANDWRITTEN-RESOURCE-CURRENT-01.md` | 4e56993dfcf2 | 24125 | the 17 block fields, the 12 link fields |
 | 6 | `polity/blueprints/RULINGS-R4-01.md` | e07be0e52d93 | 8956 | R3 and R4 accepted, R8F added |
@@ -329,7 +330,7 @@ Every number below came from a command in this session, unpiped.
 | 13 | `polity/blueprints/R9-R11-WORK-ORDER.md` | a2784e7ac517 | 10081 | the current affairs and links order |
 | 14 | `polity/blueprints/BLUEPRINT-CH27-28-TAIL.md` | 6c31d1457910 | 14300 | the two tail chapters |
 | 15 | `polity/blueprints/chapters/28-handwritten-rule.md` | b3c147c19cbf | 3350 | the handwritten rule |
-| 16 | `polity/blueprints/LIVE-INDEX.md` | 953e5eae8b39 | 6536 | which document instructs |
+| 16 | `polity/blueprints/LIVE-INDEX.md` | 6d69fd3cfcc1 | 6909 | which document instructs |
 | 17 | `polity/blueprints/rounds/00-INDEX.md` | 615ad1b18c03 | 12480 | the round index |
 | 18 | `polity/research/FONT-DECISION-01.md` | 907428321f70 | 11001 | the four Kalam files and their hashes |
 | 19 | `polity/research/ARTICLE-LEDGER-01.tsv` | bb6df1846a35 | 79898 | the 503 Article rows |
@@ -346,7 +347,7 @@ Every number below came from a command in this session, unpiped.
 | 30 | `tools/check_copy.py` | 743b0cf10bd0 | 5660 | the copy gate, the sixteenth gate in the runner |
 | 31 | `polity/blueprints/ARCHITECTURE-MAP-01.html` | 8e9283f2e0d4 | 304240 | the architecture, the gaps, the office chapter and section 10A, Option B recorded, rendered for a reader |
 | 32 | `polity/blueprints/AUDIT-VERDICT-ANTIGRAVITY-SUBMISSION-01.md` | c4ed3ca65595 | 30876 | the verdict on the submission, the five rulings, the scorecard |
-| 33 | `polity/blueprints/FINAL-IMPLEMENTOR-MASTER-PROMPT.md` | d44d52bbcaf0 | 40580 | the turnkey prompt, version 2: the two surface build map, the four state gap recheck, the seven rule parity gate, the 46,415 word Article budget, the pre-flight doubt log |
+| 33 | `polity/blueprints/FINAL-IMPLEMENTOR-MASTER-PROMPT.md` | 0730747e864f | 43896 | the turnkey prompt, version 2: the two surface build map, the four state gap recheck, the seven rule parity gate, the 46,415 word Article budget, the pre-flight doubt log |
 | 34 | `polity/work/GAPS.md` | 56f3a3c87273 | 15502 | the 36 gap rows with the four state legend, G-02 re-homed to 17 and G-10 to 24, and the state column marked as the stale snapshot it is |
 | 35 | `polity/blueprints/RULING-ROUND-02-DOUBTS-01.md` | 26547a75f670 | 14596 | the twenty pre-flight doubts answered, the 326 retraction, the retirement of the elite document page, the 739 native figure rule, and the home page aware gap gate |
 

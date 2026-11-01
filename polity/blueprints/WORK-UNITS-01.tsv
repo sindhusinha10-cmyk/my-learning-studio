@@ -18,8 +18,8 @@ polity	P15	H3	CP3	13-union-legislature.html	Pilot B: the room plate, sixteen sta
 polity	P16	R5	CP8	29a method	display 28 method half, four stations, two figures	4	render	P14	blocked
 polity	P17	R6	CP8	29b to 29e	display 28 banks, twelve facsimile models, each labelled practice	12	facsimile	P16	blocked
 polity	P18	R7	CP9	28a to 28e	display 27 the prelims bank, nine stations, stock printed as it is	9	check_keys	P08	blocked
-polity	P19	R12	CP9	04a to 04g	chapter 04, seven pages, 31 stations, 503 article entries, eight plates	503	check_numbering	ARTICLE-LEDGER-01.tsv copied by path	ready
-polity	P20	R8F	R8F	32 page(s)	re-base the viewBox to the real 739.0 column, 392 figures	392	render	P19	blocked
+polity	P19	R12	CP9	04a to 04g	chapter 04, seven pages, 31 stations, 503 article entries, eight plates	503	check_numbering	P20, because eight of its plates are drawn on that layer; ARTICLE-LEDGER-01.tsv exists	ready
+polity	P20	R8F	R8F	32 page(s)	re-base the viewBox to the real 739.0 column, 392 figures	392	render	none, the plate layer is the first act that pays for itself	blocked
 polity	P21	R8F	R8F	figures	the 1.5 type scale on every figure still under the floor after the re-base	179	render	P20	blocked
 polity	P22	R8F	R8F	21 figure(s)	the hand fixes that a scale does not repair	21	render	P21	blocked
 polity	P23	R8F	R8F	13 plate(s)	the thirteen hand plates redrawn or moved to prose	13	render, plates	P22	blocked
@@ -63,4 +63,7 @@ polity	P46	R15	CP9	30d-doctrines-index.html (B.4)	doctrine rows with case, year,
 polity	P47	R14	CP9	the measurement set	station_words.py wired into every packet report, the home and station aware coverage audit, and the book and site build checks	4	check_all	P03	ready
 polity	P48	R16	CP9	polity/03-elite-document.html	retire the orphan page: the source to _retired, the served URL to the four line stub naming 03b-the-charges.html as its carrier	1	build_polity	RULING-ROUND-02-DOUBTS-01.md section 2.1	ready
 polity	P49	R16	CP8	tools/coverage_audit.py --gaps	the gap gate reads the registered home page first, prints the station ids, returns the four states and covers all 36 rows	36	coverage	RULING-ROUND-02-DOUBTS-01.md section 2.3	ready
-polity	P50	R17	CP9	the 739 native figure pass	326 of 392 figures rebuilt at 739 native units, each with a generated proof sheet row, signed by the auditor by slug	326	render	P49 and check_render	blocked
+polity	P50	R17	CP9	the 739 native figure pass	retired: duplicate of P20 to P23, which carry the same plate work under one lead	326	render	P49 and check_render	done
+polity	P51	W8	CP9	polity/research/AMENDMENTS-REGISTER-01.tsv	the 106 amendments in one register: number, year, assent locator, commencement, provisions touched, present effect, source, home station	106	planner	a source opened for every row; owed before W8	blocked
+polity	P52	W8	CP9	polity/research/DOCTRINES-REGISTER-01.tsv	the doctrine rows in one register: question, case, year, bench, ratio, later status, source, home station	60	planner	a source opened for every ratio; owed before W8	blocked
+polity	P53	W7	CP9	polity/research/QUESTION-LEDGER-01.tsv	one row a printed question: service, year, paper, stage, marks, id, home display, home station, official key, reasoned key, source	1	planner	MPPSC first and UPSC second, never mixed; owed before W7	blocked

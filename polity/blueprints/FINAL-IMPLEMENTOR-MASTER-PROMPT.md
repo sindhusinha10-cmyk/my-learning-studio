@@ -100,6 +100,56 @@ recorded; a doubt you guessed is a defect.  Paste the path and the row count in
 the report.
 
 =====================================================================
+0B. COLD START.  THIS SECTION IS FOR WHOEVER IS HOLDING THIS PROMPT.
+=====================================================================
+You may not be the agent that ran the last wave, and the sandbox may have
+reverted again.  Two rounds in a row began with a tree that had lost polity/ and
+tools/ and was sitting on c93f576.  Do this first, and it takes one minute:
+
+    git fetch origin 'refs/heads/*:refs/remotes/origin/*'
+    git log -1 --oneline origin/arena/fee670f7-mp
+    git checkout arena/fee670f7-mp
+    git reset --hard origin/arena/fee670f7-mp
+    git status --porcelain | wc -l
+
+The reset is safe: nothing on your branch is uncommitted, and anything you have
+not committed is not work.  Then read, in this order, and nothing else:
+
+    1  polity/work/REPORT-ROUND-<last>.md       what the last wave did
+    2  polity/work/IMPLEMENTOR-PRE-FLIGHT-DOUBTS.md   every reading already taken
+    3  polity/blueprints/WORK-UNITS-01.tsv      the rows, and their state
+    4  polity/blueprints/MASTER-PLAN-COMPLETION-01.md  which wave you are in
+
+You inherit every reading in the doubt file.  Do not re-litigate one unless a
+gate contradicts it.  You inherit no claim: a row marked done is checked by the
+gate, not by the report.
+
+=====================================================================
+0C. THE WAVE YOU ARE IN.  ONE WAVE A ROUND.
+=====================================================================
+This prompt is the whole system.  A round works ONE wave and reports.  If you
+finish a wave early, take the next READY row in the ledger, never the next
+workstream, and never a blocked row.
+
+    W1  R16  rows P48, P49, P47    the instruments        section 6A, A and B
+    W2  R17  rows P20, P21         the plate layer        section 5, B and C
+    W3  R18  rows P22, P23         the hand plates        section 5, A and C
+    W4  R19  rows P40, P39         the copy               sections 2 and 4
+    W5  R20  row  P19              Appendix A             section 7, step 4a
+    W6  R21  row  P38              the office             section 7, step 4c
+    W7  R22  rows P16, P17, P18    the tail               section 7, step 4b
+    W8  R23  rows P41 to P46       the back matter        section 8
+    W9  R24  rows P33, P34         the press audit        section 11
+
+    unless the wave on the line says otherwise, THIS ROUND IS W1.
+
+A wave is finished when its gate exits 0 and the report prints the command and
+the exit code.  A wave is not finished because you ran out of time, and it is not
+finished because the gate is "nearly" green.  If a row cannot be worked, mark it
+blocked in the ledger with the reason and the date, take the next ready row, and
+carry on: no wave stops for a question.
+
+=====================================================================
 1. THE BUILD MAP.  TWO SURFACES, TWO COMMANDS, NEVER MIXED.
 =====================================================================
 This is the clause v1 of this prompt got wrong.  It is the first thing to fix,
@@ -187,6 +237,7 @@ Chapter 00.
 
 =====================================================================
 4. WORKSTREAM 1.  REGISTER SCRUB.  CLOSED AT 7755b4f.  DO NOT REDO IT.
+   Read this section only to keep the gate green, not to work it.
 =====================================================================
     python3 tools/register_check.py --strict ; echo "EXIT=$?"
 now exits 0: 38 pages, mean 1.1 per thousand, 0 pages above the ceiling of 3.0.
@@ -231,7 +282,7 @@ Never repair a hit by deleting a sentence that carries a gloss, an actor or a
 case name.  Rewrite, do not amputate.
 
 =====================================================================
-5. WORKSTREAM 2.  FIGURES.  TWO FAILURES, TWO COMMANDS, BOTH TO ZERO.
+5. WORKSTREAM 2.  FIGURES.  WAVE 2 AND WAVE 3.  TWO COMMANDS, BOTH TO ZERO.
 =====================================================================
 A. THE CONTRACT.   python3 tools/figcheck.py --strict ; echo "EXIT=$?"
    Today: 774 figures read, 155 fail.  Of the 155, seventy are on figures.html,
@@ -293,6 +344,7 @@ D. DECLARATION.  Every plate you touch declares its station, its facts in
 
 =====================================================================
 6. WORKSTREAM 3.  THE 36 GAP ROWS.  RE-MEASURE, THEN WRITE.
+   The re-measure is W1, through the gate in 6A B.  The writing is W4 and after.
 =====================================================================
 The register is polity/work/GAPS.md.  Its state column is a 25 October snapshot
 and it is stale.  One row is proved stale: G-28 is recorded absent, and page 17
@@ -386,7 +438,7 @@ B. THE GAP GATE.  Row P49.  One commit, before any row is rechecked.
    on a corpus count.
 
 =====================================================================
-7. WORKSTREAM 4.  THE UNBUILT ARTEFACTS, IN LEDGER ORDER.
+7. WORKSTREAM 4.  THE UNBUILT ARTEFACTS, IN LEDGER ORDER.  WAVES 5 TO 7.
 =====================================================================
 The order is the ledger's, and it is not negotiable: a chapter written before its
 register is a chapter written from memory.
@@ -466,7 +518,7 @@ sanatorium and not a garrison: Forsyth 1857 and the sanatorium of 1862, both
 dated to verify.
 
 =====================================================================
-8. WORKSTREAM 5.  THE GENERATED BACK MATTER.  OPTION B, RECORDED.
+8. WORKSTREAM 5.  THE GENERATED BACK MATTER.  OPTION B, RECORDED.  WAVE 8.
 =====================================================================
 The architecture is Option B and it is recorded by the planner in
 ARCHITECTURE-MAP-01.html section 10A and in WORK-UNITS-01.tsv rows P41 to P47.
@@ -540,10 +592,14 @@ that owns it.
     retirement stub for a page that was never served is a deletion in disguise
   you do not close a gap row on a corpus phrase count, because the count cannot
     tell the home page from the rest of the book
+  you do not work a blocked row because it is next in the file, and you do not
+    work two waves in one round
+  you do not treat P50 as a row: it is retired, and P20 to P23 carry that work
 
 =====================================================================
 10. THE REPORT.  ONE PER COMMIT, TEN LINES AND NO MORE.
 =====================================================================
+    wave       the wave number, W1 to W9, and the ledger rows it worked
     row        the ledger unit, P19 or P38 or P41 or the workstream number
     commit     the hash
     command    the exact command run
@@ -574,7 +630,8 @@ open is worth one sentence of retraction and nothing else.
     python3 tools/coverage_audit.py --gaps --strict ; echo "EXIT=$?"
     python3 tools/check_parity.py ; echo "EXIT=$?"           back matter rows
 
-Targets, in the order they will fall:
+A wave prints only the gates its rows touch, plus check_all and nodash.  This
+is the whole order they fall in, wave by wave:
     register_check --strict   0 above, mean 1.1       -> hold it there
     build_polity --check      1 orphan page           -> 0, exit 0 (row P48)
     coverage_audit --gaps     21 corpus counts        -> 4 states, home first (P49)
