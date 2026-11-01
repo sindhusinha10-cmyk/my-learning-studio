@@ -61,3 +61,6 @@ polity	P44	R15	CP9	30b-article-index.html (B.2)	503 generated index rows from AR
 polity	P45	R15	CP9	30c-amendments-register.html (B.3)	106 amendment rows, each with assent locator, commencement, provisions touched and present effect	106	check_parity	P42	blocked
 polity	P46	R15	CP9	30d-doctrines-index.html (B.4)	doctrine rows with case, year, bench strength, ratio, later status and home station	60	check_parity	P42	blocked
 polity	P47	R14	CP9	the measurement set	station_words.py wired into every packet report, the home and station aware coverage audit, and the book and site build checks	4	check_all	P03	ready
+polity	P48	R16	CP9	polity/03-elite-document.html	retire the orphan page: the source to _retired, the served URL to the four line stub naming 03b-the-charges.html as its carrier	1	build_polity	RULING-ROUND-02-DOUBTS-01.md section 2.1	ready
+polity	P49	R16	CP8	tools/coverage_audit.py --gaps	the gap gate reads the registered home page first, prints the station ids, returns the four states and covers all 36 rows	36	coverage	RULING-ROUND-02-DOUBTS-01.md section 2.3	ready
+polity	P50	R17	CP9	the 739 native figure pass	326 of 392 figures rebuilt at 739 native units, each with a generated proof sheet row, signed by the auditor by slug	326	render	P49 and check_render	blocked

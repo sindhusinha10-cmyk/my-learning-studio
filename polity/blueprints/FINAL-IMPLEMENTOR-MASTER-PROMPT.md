@@ -76,7 +76,9 @@ at the start of this round:
     polity/blueprints/RULINGS-IMAGE-AND-GOVERNOR-GENERAL-01.md
     polity/blueprints/MASTER-PROMPT-SYSTEM-01.md
 
-Copy by path, commit each on its own, never edit a planner file.
+Copy by path, commit each on its own, never edit a planner file.  THIS prompt
+is not one of the five: it is read by git show and never copied, because a
+prompt that also sits in the tree becomes a second instruction set.
 
 =====================================================================
 0A. PRE-FLIGHT DOUBTS.  LOG THEM, NEVER PAUSE, NEVER GUESS.
@@ -110,7 +112,8 @@ because a build that reads the wrong source silently rebuilds nothing.
       output   polity/book/*.html
 
     SITE surface
-      source   polity/src/*.html             (the notes site, 27 partials)
+      source   polity/src/*.html             (the notes site: 35 sources,
+                                              34 build, 1 refused)
       build    python3 tools/build_polity.py
       verify   python3 tools/build_polity.py --check
       output   polity/*.html
@@ -183,11 +186,13 @@ not renumber a station.  Do not create a numbered chapter.  Do not insert a
 Chapter 00.
 
 =====================================================================
-4. WORKSTREAM 1.  REGISTER SCRUB.  FOURTEEN PAGES, WORST FIRST.
+4. WORKSTREAM 1.  REGISTER SCRUB.  CLOSED AT 7755b4f.  DO NOT REDO IT.
 =====================================================================
     python3 tools/register_check.py --strict ; echo "EXIT=$?"
-prints a rate per thousand words against a ceiling of 3.0 and exits 1 today with
-14 pages above it.  Fix in this order:
+now exits 0: 38 pages, mean 1.1 per thousand, 0 pages above the ceiling of 3.0.
+It exits 1 on the tree you were handed, because that tree predates the round.
+The fourteen pages below were repaired worst first and are the record of what
+the round cost.  The rates are the before column:
 
     polity/src/03-elite-document.html  24.9  second person 8, question in
                                            prose 5, contrast turn 2.  This is a
@@ -207,11 +212,12 @@ prints a rate per thousand words against a ceiling of 3.0 and exits 1 today with
     book/22-uts-scheduled-tribal-areas.html 6.5
     book/20-inter-state-relations.html 4.8
 
-Every rate above is the tool's own, measured today.  The tool reads 38 pages
-and reports 14 above the ceiling, mean 4.3 per thousand.  book/01c is at 1.3 and
-book/03b at 0.0: do not spend a commit on either.  book/17-high-courts is at 2.2
-and is the next one in if the run gets that far.  Where the same text lives on
-both surfaces, fix both in one commit.
+Every rate above is the tool's own before column, measured on the tree as it
+stood.  The after column is in the round report and in this office's
+re-measurement: book/21 2.9, book/08c 2.9, book/20 2.7, book/22 2.5, book/12
+2.5, and 0 pages above the ceiling.  Do not redo this workstream.  If a later
+step touches one of these pages, re-run the gate and keep it green.  Where the
+same text lives on both surfaces, fix both in one commit.
 
 How to repair a hit, by kind:
     second person       the thing itself, third person, actor named
@@ -246,29 +252,40 @@ A. THE CONTRACT.   python3 tools/figcheck.py --strict ; echo "EXIT=$?"
         room        at least 14 px below the lowest baseline
 
 B. THE RENDERED FLOOR.   python3 tools/check_render.py ; echo "EXIT=$?"
-   The tool reads 392 figures on the 32 chapter pages.  Its own summary splits
-   them: display 739.0 on 32 pages and 352 figures, and display 697.2 on 3 pages
-   and 40 figures, being the plates drawn inside a .byhand block.  Today 9,769
-   label runs fall below the floor, every one of them reporting display=739.0,
-   and the 697.2 group reports none.  So the 739.0 group is the work.  The
+   The tool reads 392 figures on the 32 chapter pages and prints its own split:
+   display 739.0 on 32 pages and 352 figures, display 697.2 on 3 pages and 40
+   figures, being the plates drawn inside a .byhand block.  Today 326 of the 392
+   carry at least one label under the floor, in 9,769 label runs, and every one
+   of the 326 is in the 739.0 group: of the 40 byhand figures, none fails.  So
+   326 of 392 is the denominator and the 739.0 group is the work.  The
    arithmetic, and it is the whole of the rule:
 
         drawn at 1,240   scale 0.596   a label needs 18.46 units
         drawn at   980   scale 0.754   a label needs 14.58 units
         drawn at   739   1 unit is 1 px   a label needs 11.00 units
 
-   Draw at 739 native wherever a plate is rebuilt.  A plate that cannot hold its
-   labels at that size has too much in it, and the repair is NOT to delete the
-   fact: move the fact into the ruled fact block inside the same figure, or into
-   the prose of the station, or split the plate into two.  A deleted fact is a
-   lost fact and the round fails on it.
+   Draw at 739 native wherever a plate is rebuilt, and then the two gates are
+   one gate: at 739 the page column is 739.0 px, one drawing unit is one rendered
+   pixel, and a label of 11 units is 11 rendered px.  A plate drawn at 739 that
+   passes figcheck cannot fail the floor, and a plate drawn at 980 and scaled to
+   fit is not accepted, because its rendered size depends on a factor a later
+   edit can change.  Native or nothing.
+
+   A plate that cannot hold its labels at 739 has too much in it, and the repair
+   is NOT to delete the fact: move the fact into the ruled fact block inside the
+   same figure, or into the prose of the station, or split the plate into two.
+   A deleted fact is a lost fact and the round fails on it.
 
 C. ACCEPTANCE FOR A FIGURE.  Both of these, and there is no third route:
-        1  it passes the mechanical gates, by slug, in the commit
-        2  it is seen at its own rendered measure by a person, and signed off
-           by slug on the chapter proof sheet in the round report
-   A batch lint result is not acceptance.  A spot check of one figure a page is
-   not acceptance.  A page with eight figures is eight signatures.
+        1  it is drawn at 739 native and passes the mechanical gates, by slug,
+           in the commit
+        2  its slug is on the proof sheet you publish with the report: page,
+           station, viewBox, measure, smallest label in rendered px.  The sheet
+           is generated by the tool and never typed, and the auditor signs it
+           by slug
+   A batch lint result on its own is not acceptance.  A spot check of one figure
+   a page is not acceptance.  A page with eight figures is eight sheet rows.
+   You are not asked to open a browser, and you may not claim that you did.
 
 D. DECLARATION.  Every plate you touch declares its station, its facts in
    order, its smallest label in rendered pixels, and, where a number changed,
@@ -329,6 +346,44 @@ register gives, with the Act, the Article and the case named.  The big four:
 
 A row is closed by the gate and never by you.  The closing criterion is at the
 head of GAPS.md.  Never write "closed" into that file.
+
+=====================================================================
+6A. WORKSTREAM 3A.  TWO REPAIRS THAT COME BEFORE ANY NEW CHAPTER.
+=====================================================================
+A. THE ORPHAN PAGE.  Row P48.  One commit, three moves, in this order.
+   polity/src/03-elite-document.html has no manifest row and build_polity.py
+   refuses it.  It is the single page version of display 03, which is served as
+   03a, 03b and 03c, and its text stands as chapter 3B at 03b-the-charges.html.
+
+       git mv polity/src/03-elite-document.html \
+              polity/src/_retired-03-elite-document.html.txt
+       replace polity/03-elite-document.html with the four line retirement
+       stub, copied in shape from polity/01-historical-background.html:
+           <!doctype html>
+           <meta charset="utf-8">
+           <meta http-equiv="refresh" content="0; url=03b-the-charges.html">
+           <link rel="canonical" href="03b-the-charges.html">
+
+   A retirement stub is the ONLY hand written file permitted under polity/ or
+   polity/book/.  It exists only for a URL that has been served, it names the
+   page that carries the content, and the report prints the reason and the
+   carrier.  Then: python3 tools/build_polity.py --check ; echo "EXIT=$?"
+   must exit 0 with no page unreconciled.
+
+B. THE GAP GATE.  Row P49.  One commit, before any row is rechecked.
+   tools/coverage_audit.py --gaps today counts its own hard coded 21 subjects
+   over the whole book and prints a home page column it never reads, so it can
+   say TREATED about a row whose home page is empty.  Rewrite --gaps to:
+       1  take the 36 rows of polity/work/GAPS.md, not a list in the tool
+       2  count the pattern on the registered home page first, print that count,
+          the station ids it fell in and the page it fell on
+       3  count the whole book separately and print that
+       4  return TREATED, TREATED ELSEWHERE, PARTIAL or ABSENT, four and no
+          fifth, on the rule in GAPS.md section 0
+       5  print the pattern used for each row, so a loose regex is visible
+       6  pass one clean fixture and fail one drifted fixture, both committed
+   Until it is shown, the report says "gap gate proposed" and no row is closed
+   on a corpus count.
 
 =====================================================================
 7. WORKSTREAM 4.  THE UNBUILT ARTEFACTS, IN LEDGER ORDER.
@@ -481,6 +536,10 @@ that owns it.
   you do not print "545 as 530, 13 and 2" as a dated allocation
   you do not add a line to figure_allow.tsv without retiring one
   you do not claim a number without the command and its exit code, unpiped
+  you do not hand write any file under polity/ except a retirement stub, and a
+    retirement stub for a page that was never served is a deletion in disguise
+  you do not close a gap row on a corpus phrase count, because the count cannot
+    tell the home page from the rest of the book
 
 =====================================================================
 10. THE REPORT.  ONE PER COMMIT, TEN LINES AND NO MORE.
@@ -516,15 +575,19 @@ open is worth one sentence of retraction and nothing else.
     python3 tools/check_parity.py ; echo "EXIT=$?"           back matter rows
 
 Targets, in the order they will fall:
-    register_check --strict   14 pages above 3.0      -> 0, exit 0
+    register_check --strict   0 above, mean 1.1       -> hold it there
+    build_polity --check      1 orphan page           -> 0, exit 0 (row P48)
+    coverage_audit --gaps     21 corpus counts        -> 4 states, home first (P49)
     figcheck --strict         83 chapter figures fail -> 0, exit 0
-    check_render              9,769 runs below floor  -> 0 BELOW FLOOR lines
+    check_render              326 of 392 figures and
+                              9,769 runs below floor  -> 0 BELOW FLOOR lines
     check_copy                8 lines on the planner
                               tree, more on yours       -> 0, exit 0
     station_words             stations over 650      -> only where a station is
                                                         split, and the count in
                                                         the report
-    coverage_audit --strict   36 gap rows             -> TREATED or recorded
+    coverage_audit --gaps     36 gap rows             -> 4 states, home first,
+                                                        then rows closed on it
     check_parity              0 generated rows         -> 7 rules shown, then
                                                         four files that pass
     check_chapter --strict    30 checked, 23 pass,
@@ -538,20 +601,26 @@ Do not ask, do not guess a fact, and do not stop the run.
 
 ---
 
-## 3. Where this office still disagrees with Audit 04, clause by clause
+## 3. Where this office disagrees with Audit 04, and where it was itself wrong
 
-**1. Section 6.2, the rendered denominator.** Auditor 2 states 326 affected figures, being 313 at the 739.0 measure and 13 byhand figures at 697.2. Measured on `3af7782` with the gate's own functions:
+### 3.0 Retraction: the 326 is Audit 04's number and the 313 was this office's error
+
+Last version of this prompt disputed Audit 04's 326 figures and printed 313. The tool prints 326, in its own words: "326 figure(s) carry at least one line under the floor", of 392 figures on 32 pages, in 9,769 label runs, at the 739.0 measure, with 0 of the 40 byhand figures failing.
+
+The 313 was produced by counting distinct figure slugs rather than distinct figures. There are 339 slugs for 392 figures; 22 slugs repeat across pages; 326 failing pairs reduce to 313 distinct slug strings; the difference is 13, and it has nothing to do with the byhand group.
+
+**So: 326 of 392 stands, this office withdraws the dispute and the 313, and Audit 04's 313 plus 13 decomposition is also wrong, on the same measurement. No byhand figure fails.** The prompt carries 326, 9,769, 392 and 40.
+
+**1. Section 6.2, the rendered denominator, as corrected.** Audit 04 is right on the total and wrong on the split. The gate's own summary, read whole:
 
 ```
-392 figures on the 32 chapter pages   (read.html, the whole book in one page,
-                                       carries 392 again and is not a chapter)
- 40 of the 392 sit inside a byhand block
-313 distinct figures carry at least one label below the floor
-  0 byhand figures appear in the below floor list
-9,769 runs in all, every one of them reporting display=739.0
+392 figures on 32 content pages, 10,593 text runs, 9,769 below 11.00
+326 of the 392 carry at least one label under the floor
+ 40 figures sit inside a .byhand block, 0 of them fail
+339 distinct slug strings for 392 figures, 22 slugs repeat across pages
 ```
 
-**Accepted:** 392 is the rendered set, and the earlier 352 was the gate's own summary line counting the non-byhand group. The gate's summary also prints the byhand group: display 697.2 on 3 pages and 40 figures. So the 697.2 measure is real and this office does not dispute it. **Disputed:** the 13 failures inside it. All 9,769 failing lines report `display=739.0`; not one reports 697.2 and not one names a byhand slug. A measure that produces 13 failures is therefore not `check_render.py` on this tree, and this office will not print it as measured. The prompt states 392, 40, 313 and 9,769, and it tells the implementor to rebuild at 739 native and to prove the byhand group rather than assume it. If Auditor 2 will print the exact command that yields 13, this office re-runs it at once and corrects this paragraph.
+**Accepted:** 326, the 392 denominator, the 739.0 and 697.2 measures, and the byhand block. **Corrected:** there is no set of 13 byhand failures; the 13 is the count of failing figures whose slug repeats on another page, so a slug based count gives 313 and a figure based count gives 326. The prompt states 326 of 392, 9,769 runs, 40 byhand, none failing.
 
 **2. Section 6.2, the fact cutting clause.** Accepted without reservation. The v1 permission to cut facts is withdrawn, and the repair is a move into the fact block or the prose, or a plate split.
 
