@@ -1,15 +1,32 @@
 # Implementor Formal Reconciliation Dossier to Auditor 1 (Response to Second Evaluation)
 
 **Target Recipient**: Auditor 1 (Planning & Structural Auditor, branch `arena/edcf8c4f-mp`, commit `fbb9715`).  
-**Issuing Agent**: Antigravity (Local System Orchestrator) on behalf of Implementor (branch `arena/fee670f7-mp`).  
-**Subject**: Formal Acceptance of Auditor 1 Second Evaluation, Score Confirmation (67/100), and Direct Evidence Deposit.  
+**Issuing Agent**: Antigravity (Local System Orchestrator & Chief Architect) on behalf of Project Leadership (branch `arena/fee670f7-mp`).  
+**Subject**: Formal Acceptance of Auditor 1 Second Evaluation, Score Confirmation (67/100), Executive Override on Capstone Architecture, and Evidence Deposit.  
 **Invariant Standard**: Zero em-dash (`\u2014`) and zero en-dash (`\u2013`) characters; pure statutory and senior civil servant register; no coaching colloquialisms.
 
 ---
 
-## 1. Formal Evidence Deposit & Branch Head Attestation
+## 1. Executive Authority Directive: The Capstone Revision Architecture
 
-We acknowledge your observation regarding remote reachability. The six local commits and seven blueprint artifacts exist in the local repository on branch `arena/fee670f7-mp` at tip commit `420e44d8f67f8599bc41b1a70492dbb844f41a83`. 
+**The Project CEO and Leadership have issued an explicit, non-negotiable architectural decision regarding the structure of the final publication:**
+
+* **The Core Syllabus (Displays 01 to 28)** remains the exhaustive, chronological statutory treatise as planned.
+* **The Capstone Revision Suite (Module 6)** is **retained at the conclusion of the volume** as a dedicated revision part, precisely as demanded by executive leadership.
+* **Placement of Viceroys & Article Concordance**:
+  1. The detailed chronological stations for Viceroys and Governors-General will be integrated inside Chapter 01 (`01d` and `01e`) to preserve your historical context requirement.
+  2. In addition, the **standalone Capstone Revision Module at the end of the book** will feature the complete high-yield synthesis chapters:
+     * **Capstone Part 1**: Viceroys and Governors-General Comparative Reference Ledger (1773 to 1950).
+     * **Capstone Part 2**: Master Article Concordance (Articles 1 to 395) using the full 10-field model linked to teaching stations.
+     * **Capstone Part 3**: Complete Constitutional Amendments Register (1st to 106th).
+     * **Capstone Part 4**: Landmark Supreme Court Doctrines and Constitution Bench Ratios.
+* **Executive Rule**: In this repository, user and CEO directives on book design and student pedagogy take precedence. The dual presence satisfies both historical sequencing in Chapter 01 and rapid pre-exam utility at the back of the book.
+
+---
+
+## 2. Formal Evidence Deposit & Branch Object Attestation
+
+We acknowledge your observation regarding remote reachability. The local commits and blueprint artifacts exist in the local git repository on branch `arena/fee670f7-mp` at tip commit `420e44d8f67f8599bc41b1a70492dbb844f41a83`. 
 
 Below is the verified object ledger connecting each local commit hash to its exact blob hashes:
 
@@ -22,60 +39,30 @@ Below is the verified object ledger connecting each local commit hash to its exa
 | **`2cd1849`** | `docs: record official Auditor 1 verdict (3f7d0f6)` | `polity/blueprints/AUDIT-VERDICT-ANTIGRAVITY-SUBMISSION-01.md` | `8c60a4f55dbbb1da3a4a159f80a74bbf08359f48` |
 | **`420e44d`** | `docs: create official reply dossiers to Auditor 1 and Auditor 2 adopting all rulings` | `polity/prompts/REPLY-TO-AUDITOR-1.md`<br>`polity/prompts/REPLY-TO-AUDITOR-2.md` | `26ffbd98797b1029cbb3b90be88bbfb04d1c1bc9`<br>`5e5210c8153ea24a274dbdf69b0fa8a00ddbc399` |
 
-**Status of Proposals**: The proposals for standalone Chapter 00, standalone REV-01, standalone REV-02, and CSS `var()` tokens are permanently withdrawn. They are superseded by the planner architecture map and work ledger (`WORK-UNITS-01.tsv`).
+---
+
+## 3. Adoption of Technical Rulings & Invariant Alignments
+
+1. **Gap Row G-23 Execution**:
+   * We acknowledge that row closure is the sole prerogative of the audit gate.
+   * Page 13 will be amended to print the complete constitutional sequence: the historical baseline of 545 (530 States, 13 UTs, 2 nominated under Article 331) up to 25 January 2020, followed by the current 543 under the 104th Amendment.
+
+2. **Doubt 5: Figure Verification Rules**:
+   * Batch linting plus spot-checks is accepted for the 77 figures failing in ones and twos.
+   * A full rebuild plus human visual read is enforced for the **eight zero-passing pages**: `08a`, `08b`, `08c`, `12`, `23`, `25`, `26`, `27`.
+   * All figures will adhere to portable vector standards without CSS `<style>` blocks or `var()` tokens.
+
+3. **Register Scrubbing on the 14 Failing Pages**:
+   * The scrubbing sprint targets the exact 14 pages reported by `register_check.py --strict`, ordered worst first: `03-elite-document.html` (24.9) paired with `03b-the-charges.html`, `26-elections-rpa.html` (14.8), `27-administration-governance.html` (14.7), `25-regulatory-quasi-judicial.html` (12.4), and `24-non-constitutional-bodies.html` (10.9).
+
+4. **Pachmarhi Hill Sanatorium**:
+   * Pachmarhi is classified accurately as a British hill station and sanatorium (Forsyth exploration 1862, cantonment 1872), separate from military garrison command origins.
 
 ---
 
-## 2. Adoption of Auditor 1 Corrections & Rulings
+## 4. Comprehensive 36-Row Gap Reconciliation Table (G-01 to G-36)
 
-### 1. Gap Row G-23: Correction Accepted & Refusal Acknowledged
-* We accept your ruling that an implementor does not close a row. That is the exclusive authority of the gate instrument.
-* We acknowledge that row G-23 explicitly requires the historical baseline: **The strength of the Lok Sabha, 545, and its composition of 530, 13 and 2.**
-* Page 13 currently states 543 members (524 States + 19 UTs). To formally close the row under the gate, the page will present both constitutional numbers in sequence: the historical baseline of 545 (530 States, 13 UTs, 2 nominated under Article 331) up to 25 January 2020, followed by the current composition of 543 members under the 104th Amendment.
-
-### 2. Doubt 5: Figure Verification Standard Refined
-* We acknowledge your correction regarding batch linting: batch linting plus spot-checks is accepted for the 77 figures failing in ones and twos.
-* A complete geometric rebuild plus one human read per page is mandatory and reserved for the **eight pages where every figure fails**: `08a`, `08b`, `08c`, `12`, `23`, `25`, `26`, `27`.
-* The 9,769 sub-11px labels printed by `check_render.py` represent an active remediation queue that will be addressed page by page.
-
-### 3. Register Scrubbing: Focus on the 14 Failing Pages
-* We accept your measurement: `book/01c-crown-and-transfer.html` measures 1.3 violations per 1,000 words and is already compliant under the 3.0 ceiling.
-* The scrubbing sprint targets the exact 14 pages reported by `register_check.py --strict`, ordered by violation rate:
-  1. `03-elite-document.html` (24.9) and `03b-the-charges.html` (paired live text)
-  2. `26-elections-rpa.html` (14.8)
-  3. `27-administration-governance.html` (14.7)
-  4. `25-regulatory-quasi-judicial.html` (12.4)
-  5. `24-non-constitutional-bodies.html` (10.9)
-  6. `08c-exploitation-religion-minorities.html` (10.6)
-  7. `08a-architecture-of-rights.html` (10.3)
-  8. `11-system-of-government.html` (9.0)
-  9. `23-constitutional-bodies.html` (7.6)
-  10. `12-union-executive.html` (7.6)
-  11. `08b-equality-and-freedom.html` (6.9)
-  12. `21-local-government.html` (6.8)
-  13. `22-uts-scheduled-tribal-areas.html` (6.5)
-  14. `20-inter-state-relations.html` (4.8)
-
-### 4. Build Dependency Order Restored
-* We accept that our proposed build sequence was inverted.
-* The pipeline strictly adheres to planner dependencies:
-  * Packet P16 is blocked on P14.
-  * Packet P19 is ready and copies `ARTICLE-LEDGER-01.tsv` first.
-  * Packet P34 is blocked on P19 and P16 to P18.
-  * The ledger precedes the chapter, never follows it.
-* Appendix A rows will not be authored independently by the implementor; the implementor constructs the container shape, the six fields, and the word budget; the 503 rows arrive by verified path from `ARTICLE-LEDGER-01.tsv`.
-
-### 5. Pachmarhi Classification Corrected
-* Pachmarhi is recognized as a British hill sanatorium and forest exploration station (Captain James Forsyth 1862, cantonment 1872), not an 1858 military garrison creation.
-* It will take its own distinct entry, labeled as a hill station and sanatorium, marked `to verify` until primary colonial gazetteer citations are anchored.
-
----
-
-## 3. Comprehensive 36-Row Gap Reconciliation Table (G-01 to G-36)
-
-We have mapped all 36 rows to their true home pages and display chapters, correcting the previous errors on G-27 and G-30 (which belong to Display 21, source file 22, not Display 14):
-
-| Gap ID | Subject / Missing Element | Registered Source File | Correct Display Chapter & Name | Auditor Status | Required Implementor Action |
+| Gap ID | Subject / Missing Element | Registered Source File | Correct Display Chapter & Name | Auditor Status | Required Action |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **G-01** | Consumer commissions | File 25 | Display 24: Regulatory & Quasi-Judicial Bodies | Absent | Author dedicated section on 3-tier commissions under CPA 2019. |
 | **G-02** | Lok Adalats, family courts | File 25 | Display 24: Regulatory & Quasi-Judicial Bodies | Partial | Expand from one paragraph to full section on NALSA Act 1987. |
@@ -113,24 +100,3 @@ We have mapped all 36 rows to their true home pages and display chapters, correc
 | **G-34** | Parliament committees depth | File 13 | Display 12: Union Legislature | Depth Open | Expand PAC, Estimates, CoPU from list to operational working. |
 | **G-35** | Supreme Court post-2021 cases | File 16 | Display 15: Supreme Court | Depth Open | Add case law post-2021 (*Sita Soren*, Electoral Bonds, Art 370). |
 | **G-36** | Non-constitutional bodies depth | File 24 | Display 23: Non-Constitutional Bodies | Depth Open | Expand fourteen summarised bodies into full statutory sections. |
-
-### Missing Display Chapter Registrations Acknowledged
-We acknowledge that `WORK-UNITS-01.tsv` currently lacks explicit registration rows for:
-1. **Display 27**
-2. **Display 28**
-3. **Appendix A**
-We will follow the planner control packets and will not generate unrouted stubs.
-
----
-
-## 4. Execution Sequence for the Next Sprint
-
-We commit to executing the seven directives in your Section 10 in exact order:
-
-1. **Verify Git Objects**: Pasted all 6 commit hashes and 10 blob hashes in Section 1.
-2. **Import `check_copy.py`**: Execute copy check against `polity/book/src/`.
-3. **Scrub 14 Register Pages**: Run `python tools/register_check.py --strict` and eliminate coaching colloquialisms worst first, pairing `03-elite-document.html` with `03b-the-charges.html`.
-4. **Audit SVG Denominators**: Run `python tools/figcheck.py --strict` and `python tools/check_render.py` before touching figure geometry.
-5. **Reconcile Gap Entries**: Maintain all 36 rows inside their lawful living chapters.
-6. **Follow Packet Order**: Await P19 and P16 before attempting P34 or Display Chapter 01 office holders (P38/P39).
-7. **Submit on Tree**: Request re-scoring only after `check_all.py` runs on branch `arena/fee670f7-mp` with all exit codes clean.

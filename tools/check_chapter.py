@@ -29,7 +29,7 @@ BAND = {'04-mains-answer': (1800, None), '03c-the-legacy': (2500, None)}
 
 
 def manifest():
-    src = open(os.path.join(HERE, 'build_polity.py')).read()
+    src = open(os.path.join(HERE, 'build_polity.py'), encoding='utf-8').read()
     return {f'{n}-{s}' for n, s in
             re.findall(r"\('(\d+[a-z]?)',\s*'([\w-]+)'", src)}
 
