@@ -42,7 +42,7 @@ def _plan_room(x, y, w, h, parts, tones=None):
         bw, bh = pw * w, ph * h
         out.append(F.rect(bx, by, bw, bh, F.TINT.get(tone, 'white'),
                           F.C.get(tone, F.MUTE), 3, sw=1.1))
-        lines = F.wrap(label, 11.0, bw - 6)[:2]
+        lines = F.wrap(label, 11.0, bw - 6)
         for j, ln in enumerate(lines):
             out.append(F.text(bx + bw / 2, by + bh / 2 + 4 + (j - (len(lines) - 1) / 2) * 11,
                               ln, 11.0, F.C.get(tone, F.INK), True, anchor='middle'))
@@ -79,8 +79,8 @@ def room_plate(spec):
     for card in spec['actors']:
         name, office, tone = (card[0], card[1], card[2]) if len(card) == 3 else (card[0], card[1] + '. ' + card[2], card[3])
         power = ''
-        nl = F.wrap(name, 11.4, bw - 18, bold=True)[:1]
-        ol = F.wrap((office + '. ' + power) if power else office, 11.0, bw - 18)[:2]
+        nl = F.wrap(name, 11.4, bw - 18, bold=True)
+        ol = F.wrap((office + '. ' + power) if power else office, 11.0, bw - 18)
         pl = []
         ch = 14 + len(nl) * 14 + len(ol) * 13 + 8
         body.append(F.rect(bx, ay, bw, ch, F.TINT.get(tone, 'white'), F.C.get(tone, F.MUTE), 5, sw=1.1))
@@ -131,7 +131,7 @@ def room_plate(spec):
     for i, label in enumerate(spec['footer']):
         bxx = pad + 2 + i * (bwid + gap)
         body.append(F.rect(bxx, fy, bwid, 40, 'white', F.C['indigo'], 5, sw=1.2))
-        lines = F.wrap(label, 11.0, bwid - 14, bold=True)[:2]
+        lines = F.wrap(label, 11.0, bwid - 14, bold=True)
         for j, ln in enumerate(lines):
             body.append(F.text(bxx + bwid / 2, fy + 24 + (j - (len(lines) - 1) / 2) * 12,
                                ln, 11.0, F.C['indigo'], True, anchor='middle'))
@@ -158,8 +158,8 @@ def hub_plate(spec):
     def spoke(x, y, head, rows, tone, width=col_w):
         out, lines = [], []
         for label, value in rows:
-            ll = F.wrap(label, 11.0, width - 18)[:2]
-            vl = F.wrap(value, 11.0, width - 18)[:4]
+            ll = F.wrap(label, 11.0, width - 18)
+            vl = F.wrap(value, 11.0, width - 18)
             lines.append((ll, vl))
         hh = 26 + sum(len(a) * 12.4 + len(b) * 13.4 + 6 for a, b in lines) + 8
         out.append(F.rect(x, y, width, hh, F.TINT.get(tone, 'white'), F.C.get(tone, F.MUTE), 6, sw=1.2))
@@ -183,9 +183,9 @@ def hub_plate(spec):
     body += inb + clkb + outb + aftb
     # the centre node
     name, article, lines, tone = spec['centre']
-    nl = F.wrap(name, 12.2, mw - 40, bold=True)[:4]
-    al = F.wrap(article, 11.0, mw - 24)[:3]
-    ll = [F.wrap(x, 11.0, mw - 24)[:5] for x in lines]
+    nl = F.wrap(name, 12.2, mw - 40, bold=True)
+    al = F.wrap(article, 11.0, mw - 24)
+    ll = [F.wrap(x, 11.0, mw - 24) for x in lines]
     ch = 24 + len(nl) * 15 + len(al) * 13 + sum(len(x) for x in ll) * 13 + 16
     cy = top + 26
     body.append(F.rect(mx, cy, mw, ch, F.TINT.get(tone, 'white'), F.C.get(tone, F.MUTE), 8, sw=1.6))

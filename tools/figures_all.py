@@ -574,7 +574,7 @@ def ch01_london():
 
     def label(y, text, tone, dash=None, x=30, w=200):
         out = [F.rect(x, y, w, 40, PAPER, R[tone], 5, sw=1, dash=dash)]
-        for i, ln in enumerate(F.wrap(text, 11, w - 16)[:2]):
+        for i, ln in enumerate(F.wrap(text, 11, w - 16)):
             out.append(F.text(x + 8, y + 16 + i * 13, ln, 11, R[tone], True))
         return out
 
@@ -854,8 +854,8 @@ def ch01_rungmap():
             F.text(706, top - 4, 'THE DATES IT HELD', 11, F.MUTE, True)]
     y = top + 10
     for i, (code, name, dates, test, price, tone) in enumerate(rungs):
-        nlines = F.wrap(name, 11.6, name_w, bold=True)[:2]
-        tlines = F.wrap(test, 11.3, test_w)[:3]
+        nlines = F.wrap(name, 11.6, name_w, bold=True)
+        tlines = F.wrap(test, 11.3, test_w)
         rowh = 20 + max(len(nlines) * 14, len(tlines) * 14.6) + 14
         body.append(F.rect(left, y, F.W - 92, rowh - 6, F.TINT[tone], F.C[tone], 6, sw=1.2))
         body.append(F.text(left + 10, y + 20, code, 14, F.C[tone], True))

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""figkit — draw diagrams as diagrams, not as paragraphs in a box.
+"""figkit: draw diagrams as diagrams, not as paragraphs in a box.
 
 Every figure is generated from a few words of data by a named layout, so the
 same layout always looks the same and the text can never overflow. Five
@@ -12,7 +12,7 @@ layouts cover the shapes a polity chapter actually needs:
     matrix    2x2 axes, plotted items       (a comparison that has a trade-off)
 
 Rules the renderer enforces, because five rounds of hand-drawn SVG broke them:
-  * a figure must contain a structural mark — an arrow, an axis, or a node link
+  * a figure must contain a structural mark: an arrow, an axis, or a node link
   * no <style>, no CSS variables, no <br>/&nbsp;, no JS, no <image>
   * text is measured and wrapped, never left to overrun its box
   * minimum font size 11px, minimum bottom padding 14px
@@ -44,14 +44,33 @@ TINT = {'amber': '#f3e9e1', 'indigo': '#eceef1', 'green': '#e9eee9',
 W = 980.0   # the drawing grid; the page column is 739.0px, and the re-base to it
             # is row P20. One unit is not yet one rendered pixel at this width.
 
-# The type floor, in the drawing's own units. At native width one unit is one
-# rendered pixel, so a size below this prints below the floor by exactly the
-# amount it is below 11, and the layout that asked for 10.4 was written when a
-# 980 canvas was scaled down to fit. The floor is applied inside the three
-# primitives that set type, so a layout cannot forget it, and it is applied to
-# the *measure* as well as the paint: wrapping at 10.4 and painting at 11 would
-# put the last word of every line outside the box the layout measured.
+# The type floor, computed from the canvas. A label renders at
+#
+#     size x display width / viewBox width
+#
+# so a drawing that is printed at 739.0 px needs a size of 11.0 x viewBox width /
+# 739.0 to print at 11.00 px, whatever grid it was drawn on. That is the floor,
+# and it is a function of the drawing's own width instead of a constant:
+#
+#     width  739 gets 11.00 units    one unit is one rendered pixel
+#     width  980 gets 14.59 units    renders at 11.00 px
+#     width 1,240 gets 18.46 units   renders at 11.00 px
+#     width  640 gets  9.53 units    renders above 11.00 px, and is already clear
+#
+# The floor is applied inside the three primitives that set type, wrap(), text()
+# and para(), so a layout cannot forget it, and it is applied to the *measure* as
+# well as the paint: wrapping a sentence at 10.4 and painting it at 14.59 would
+# put the last words of every line outside the box the layout measured. The
+# height of a drawing is free, so the answer to a label that no longer fits is a
+# taller drawing, never a shorter fact.
 FLOOR = 11.0
+FLOOR_AT = 739.0
+
+
+def floor_for(w=None):
+    """The smallest type this canvas may print, in the canvas's own units."""
+    w = W if w is None else float(w)
+    return round(FLOOR * w / FLOOR_AT, 2)
 
 
 # ---------------------------------------------------------------- primitives
@@ -81,15 +100,16 @@ def wrap(s, size, max_w, bold=False):
     return lines
 
 
-def fs(size):
-    """The type floor: a size below FLOOR is the floor.
+def fs(size, w=None):
+    """The type floor for this canvas: a size below floor_for(w) is the floor.
 
-    Every figure in the book is drawn at the page column, 739 units wide, and
-    printed at 739 pixels, so a unit is a pixel and 11 units is 11 pixels. A
-    size under 11 in the drawing is a size under the floor on the page.
+    A drawing is measured against its own width, because the label it prints is
+    scaled into the page column: at 980 a unit is 0.754 of a rendered pixel, so
+    10.4 units of type is 7.84 px on the page, and 14.59 units is 11.00 px.
     """
     size = float(size or 0)
-    return FLOOR if size < FLOOR else size
+    smallest = floor_for(w)
+    return smallest if size < smallest else size
 
 
 def text(x, y, s, size=13, color=INK, bold=False, anchor='start', italic=False,
@@ -392,7 +412,7 @@ def matrix(xlab, ylab, quads, title='', aria='', note=''):
     """quads = {(x, y): (heading, items, tone)} with x, y in {-1, +1}.
 
     Each quadrant is tinted and carries its own heading, because a label
-    floating near a corner is not a diagram — the reader has to see which
+    floating near a corner is not a diagram; the reader has to see which
     square it belongs to.
     """
     cx, cy, w, ht = 96, 66, 780, 300
@@ -532,16 +552,15 @@ def delta(before, after, act, title='', aria='', note=''):
     x1, x2 = 40, W - 40 - bw
     for (head, items), x, tone in ((before, x1, 'gold'), (after, x2, 'green')):
         body.append(rect(x, 74, bw, h - 110, 'white', C[tone], 8, sw=1.3))
-        for hl in wrap(head, 12.5, bw - 32, bold=True)[:2]:
-            body.append(text(x + 16, 98, hl, 12.5, C[tone], True))
-            break
+        for j, hl in enumerate(wrap(head, 12.5, bw - 32, bold=True)):
+            body.append(text(x + 16, 98 + j * 16, hl, 12.5, C[tone], True))
         for i, (item, t) in enumerate(items):
             t = t or tone
             y = 124 + i * 40
             body.append(f'<circle cx="{x + 22}" cy="{y - 4}" r="4" fill="{C[t]}"/>')
             # wrap the item inside its own panel: a long criterion is a line and
             # a half, not a line that runs off the page
-            for j, ln in enumerate(wrap(item, 11.4, bw - 46)[:2]):
+            for j, ln in enumerate(wrap(item, 11.4, bw - 46)):
                 body.append(text(x + 36, y + j * 15, ln, 11.4, INK))
     mx = (x1 + bw + x2) / 2
     gap_w = x2 - x1 - bw - 12
@@ -559,7 +578,7 @@ def delta(before, after, act, title='', aria='', note=''):
 def story(steps, title='', aria='', note=''):
     """A staged sequence: each beat appears in order when the figure is seen.
 
-    steps = [(label, detail, tone)] — drawn as one row of panels, wrapped into
+    steps = [(label, detail, tone)], drawn as one row of panels, wrapped into
     two rows if there are more than four. The <g class="s" style="--step:n">
     wrapper is what notes.js animates; with no JS every step is simply visible.
     """
@@ -997,7 +1016,11 @@ def stat(items, title='', aria='', note='', footer=''):
     gap = 20.0
     cw = (W - 92 - gap * (n - 1)) / n
     top = 92.0
-    ch = 132.0
+    # The card is measured from the sentence under the number, not fixed at a
+    # height that only holds three lines of smaller type: a meaning that needs a
+    # fourth line gets a taller card, because a cut line is a lost fact.
+    deepest = max(len(wrap(m, 11.4, cw - 32)) for _v, _u, m, _t in items)
+    ch = 78 + deepest * 16 + 16
     h = top + ch + 96
     body = []
     for i, (value, unit, meaning, tone) in enumerate(items):
@@ -1009,7 +1032,7 @@ def stat(items, title='', aria='', note='', footer=''):
         if unit:
             body.append(text(ux, top + 50, unit, 11.6, MUTE, True))
         lines = wrap(meaning, 11.4, cw - 32)
-        for j, ln in enumerate(lines[:3]):
+        for j, ln in enumerate(lines):
             body.append(text(x + 16, top + 78 + j * 16, ln, 11.4, INK))
     y_axis = top + ch + 26
     body.append(line(46, y_axis, W - 46, y_axis, MUTE, 1.4, arrow=True))
@@ -1124,13 +1147,16 @@ def cascade(stages, title='', aria='', note=''):
     # 739 carries the same sentence in a third more lines than the same sentence
     # did at 980, and the sentence is not the thing that should give way.
     wrapped = []
-    ceiling = 10 if W >= 900 else 16
+    # The ceiling is a share of the page, not a count of lines: the same block of
+    # text takes more lines when the type is larger, and the type is larger on a
+    # wider canvas because the floor is computed from the canvas.
+    ceiling = int(round(10 * floor_for(W) / FLOOR))
     for date, head, what, _tone in stages:
         lines = wrap(what, 11.2, cw - 24)
         if len(lines) > ceiling:
             raise ValueError(f'cascade stage {date!r} needs {len(lines)} lines; '
                              'shorten it or split the event')
-        wrapped.append((wrap(head, 12.6, cw - 24)[:2], lines))
+        wrapped.append((wrap(head, 12.6, cw - 24), lines))
     ch = 96 + max(len(l) for _h, l in wrapped) * 15.5 + 12
     body = []
     for i, (date, head, what, tone) in enumerate(stages):
@@ -1363,7 +1389,7 @@ def demand(rows, title, aria, note='', left_head='WHAT WAS ASKED', right_head='W
         body.append(pg)
         body.append(line(ax + 2, y + bh / 2 - 6, rx - 12, y + bh / 2 - 6, C['crimson'], 1.6,
                          arrow=True))
-        vlines = wrap(verdict, 11.2, cw - 18)[:2]
+        vlines = wrap(verdict, 11.2, cw - 18)
         ch = 16 + len(vlines) * 14
         cy = y + max(0, (bh - ch) / 2)
         body.append(rect(cx - 4, cy, cw, ch, TINT[tone], C[tone], 5, sw=1.1))

@@ -118,8 +118,8 @@ def acts_ladder():
     for (name, tone, rev, sov, court, leg) in ROWS:
         cells = []
         for txt in (rev, sov, court, leg):
-            cells.append(F.wrap(txt, 11.0, col_w - 16)[:3])
-        nl = F.wrap(name, 11.4, name_w - 16, bold=True)[:2]
+            cells.append(F.wrap(txt, 11.0, col_w - 16))
+        nl = F.wrap(name, 11.4, name_w - 16, bold=True)
         hh = max([len(nl)] + [len(c) for c in cells]) * 14.6 + 16
         body.append(F.rect(pad, y, name_w, hh, F.TINT[tone], F.C[tone], 4, sw=1.2))
         for i, ln in enumerate(nl):
