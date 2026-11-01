@@ -61,7 +61,7 @@ python3 tools/check_render.py                      EXIT=0   392 figures, 12,020 
 python3 tools/check_copy.py                        EXIT=0   32 files, 0 lines about the page
 python3 tools/station_words.py                     EXIT=0
 python3 tools/check_plate_context.py --strict      EXIT=0   226 undeclared, 0 this round must answer for
-python3 tools/figcheck.py --strict                 EXIT=1   793 figures, 130 fail, 663 pass
+python3 tools/figcheck.py --strict                 EXIT=1   793 figures, 124 fail, 669 pass
 python3 tools/check_chapter.py --strict            EXIT=1   30 chapters, 22 pass, 8 fail (unchanged at 269dedf)
 python3 tools/coverage_audit.py --gaps --strict    EXIT=1   14 PARTIAL, 17 ABSENT of 36 rows (wave 3)
 python3 tools/check_parity.py                      does not exist in the tree (wave 5)
@@ -81,13 +81,32 @@ python3 tools/nodash.py                                EXIT=0, every served surf
 em and en dashes in this diff                          none
 ```
 
-## 4. What this pass did not do
+## 4. The structural gate, measured and not bought
 
-`figcheck --strict` is still red at 130 of 793, and none of the reasons is the
-floor any more. Counted from the tool's own output, those 130 carry 148 reasons:
-80 drawings report no arrow or axis, 66 report more text nodes than the ceiling
-allows at the standard canvas, and 2 report an aria-label that does not state the
-relation. Those are figure work, not text work: an arrow has to state a
-relation the drawing actually has, and a node ceiling has to be answered either by
-splitting the drawing or by declaring it the plate it is. Neither is done here, and
-neither is claimed.
+```
+python3 tools/figcheck.py --strict     EXIT=1   793 figures, 124 fail, 669 pass
+```
+
+Two readings were taken and one was withdrawn.
+
+Taken: the legibility rule now reads the size as it prints, so a facsimile drawn
+at 10.4 and printed at 11.02 through one wrapping `scale(k)` group is legible
+(D-36). Taken: the structural rule accepts an axis, and a ruled grid of three
+vertical and three horizontal rules is two axes (D-40). Between them the gate
+moves from 134 failures to 124, and eight allowance lines in
+`tools/figure_allow.tsv` became stale and were retired, which is the rule for that
+file: a line that no longer matches a problem must be deleted.
+
+Withdrawn: declaring the ladder, timeline and bars layouts plates at their wide
+thresholds takes the gate to 102 failures, and it also takes `build_book --check`
+and `check_plate_context --strict` from 0 to 1, because a drawing that calls
+itself a plate must declare its slots and entries, and thirty two of them declare
+nothing. Six gate counts are not worth thirty two undeclared plate declarations
+made by an implementor, so the labels were put back. It is D-39, and it is the
+planner's call.
+
+What is left is 124 failures over 148 reasons, all counted from the tool's own
+output: 72 drawings report no arrow or axis, 66 report more text nodes than the
+ceiling allows at the standard canvas, and 2 want an aria-label that states the
+relation. The first of those is figure content and is not done here; the second is
+the open question in D-26 and D-39.

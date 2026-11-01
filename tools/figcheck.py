@@ -78,10 +78,34 @@ def _printed_sizes(svg):
     return sizes
 
 
+def _axes(svg):
+    """(verticals, horizontals) of the ruled lines a drawing carries.
+
+    The structural rule is an arrow, an *axis* or a node link, and a grid has
+    axes: a table is ruled in two directions, and those rules are what make it a
+    table rather than a panel of sentences with a border. A line shorter than
+    eight units is a tick and is not counted, so a row of ticks cannot pass as a
+    grid.
+    """
+    vert = horz = 0
+    for m in re.finditer(r'<line\b([^>]*)>', svg):
+        a = m.group(1)
+        g = {k: float(v) for k, v in re.findall(r'\b(x1|y1|x2|y2)="([\d.-]+)"', a)}
+        if len(g) < 4:
+            continue
+        if abs(g['x1'] - g['x2']) < 0.5 and abs(g['y1'] - g['y2']) > 8:
+            vert += 1
+        elif abs(g['y1'] - g['y2']) < 0.5 and abs(g['x1'] - g['x2']) > 8:
+            horz += 1
+    return vert, horz
+
+
 def check(svg):
     bad = []
+    vert, horz = _axes(svg)
     structural = ('marker-end' in svg or 'marker-start' in svg
-                  or '<polygon' in svg)
+                  or '<polygon' in svg
+                  or (vert >= 3 and horz >= 3))
     if not structural:
         bad.append('no arrow or decision shape')
     n_text = len(re.findall(r'<text\b', svg))

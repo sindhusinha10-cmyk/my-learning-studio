@@ -49,8 +49,13 @@ def score(name, s):
     mp = bool(re.search(r'\bMP[ -]?1\b', s))
     ca = bool(re.search(r'\b202[0-4]\b', s)) and bool(re.search(r'\b202[4-6]\b', s))
     src = bool(re.search(r'‡|Source|CAD |INSC', s))
-    # CSS custom properties in story figures look like '--step:1'; the rule is about prose
-    prose = re.sub(r'style="[^"]*"', '', s)
+    # CSS custom properties in story figures look like '--step:1', and the
+    # terminator of every HTML comment is two hyphens and a bracket; the rule is
+    # about prose, so both are taken out before it is applied. A comment is not
+    # served to a reader, and the dash gate that reads the served surface
+    # (tools/nodash.py) does not look inside one either.
+    prose = re.sub(r'<!--.*?-->', '', s, flags=re.S)
+    prose = re.sub(r'style="[^"]*"', '', prose)
     dash = re.search(r'—|\s–\s|(?<!-)--(?!-)', prose)
     lo, hi_w = BAND.get(name, (2500, None))
     rows = [
