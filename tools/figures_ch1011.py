@@ -164,12 +164,8 @@ def ch10_models():
          'the courts and the calendar', 'the President may dissolve the House'],
     ]
     body, end = _table(40, 96, [184, 244, 232, 240], head, rows, fs=10.6)
-    body += '\n' + K.text(40, end + 18,
-                          'the years the three were written: India 1950, the United States 1787, '
-                          'the French Fifth Republic 1958', 10.4, MUTE)
-    body += '\n' + K.text(40, end + 38,
-                          'a fourth answer is sometimes asked: Switzerland elects a collegial '
-                          'executive of 7 members, with no prime minister at all', 10.4, MUTE)
+    body += '\n' + K.notes(40, end + 18, ['the years the three were written: India 1950, the United States 1787, the French Fifth Republic 1958'], 10.4, MUTE)[0]
+    body += '\n' + K.notes(40, end + 38, ['a fourth answer is sometimes asked: Switzerland elects a collegial executive of 7 members, with no prime minister at all'], 10.4, MUTE)[0]
     body, h = K.decides(body, end + 104,
                         'Read down the four rows, the presidential column is the only one that '
                         'fixes the executive and the legislature against each other on purpose, '
@@ -286,13 +282,8 @@ def ch10_britain():
          'no: the House of Lords'],
     ]
     body, end = _table(40, 96, [212, 356, 300], head, rows, fs=10.6)
-    body += '\n' + K.text(40, end + 18,
-                          'the States are the same design in miniature: Articles 153 to 167 against '
-                          'Articles 52 to 78', 10.4, MUTE)
-    body += '\n' + K.text(40, end + 38,
-                          'with three differences: the Governor has a discretion written into '
-                          'Article 163, no emergency power except the report under Article 356, '
-                          'and a reservation for the President under Article 200', 10.4, MUTE)
+    body += '\n' + K.notes(40, end + 18, ['the States are the same design in miniature: Articles 153 to 167 against Articles 52 to 78'], 10.4, MUTE)[0]
+    body += '\n' + K.notes(40, end + 38, ['with three differences: the Governor has a discretion written into Article 163, no emergency power except the report under Article 356, and a reservation for the President under Article 200'], 10.4, MUTE)[0]
     body, h = K.decides(body, end + 60,
                         'All six rows differ, and they are not six of a kind: four are limits '
                         'written into a text, the constitution, the head of state, the division of '
@@ -367,9 +358,7 @@ def ch10_tests():
     body += '\n' + K.text(40, end + 22,
                           'the sixth row is the only test that runs to the executive, and it is '
                           'tinted for that reason', 10.4, C['crimson'], True)
-    body += '\n' + K.text(40, end + 42,
-                          'S.R. Bommai held that a majority is decided on the floor of the House, '
-                          'and Kuldip Nayar held that the parliamentary', 10.4, MUTE)
+    body += '\n' + K.notes(40, end + 42, ['S.R. Bommai held that a majority is decided on the floor of the House, and Kuldip Nayar held that the parliamentary'], 10.4, MUTE)[0]
     body += '\n' + K.text(40, end + 60,
                           'system is part of the basic structure', 10.4, MUTE)
     body, h = K.decides(body, end + 140,
@@ -564,10 +553,7 @@ def ch11_offices():
         body.append(K.text(x + w / 2, y + 22, label, 10.4, INK, True, 'middle'))
         x += w + 6
     y += 34
-    body.append(K.text(40, y + 24,
-                       'the Comptroller and Auditor General, appointed by the President by warrant '
-                       'under Article 148(1), with his tenure and duties in a statute, has his own '
-                       'map in chapter 22', 10.4, MUTE))
+    body.append(K.notes(40, y + 24, ['the Comptroller and Auditor General, appointed by the President by warrant under Article 148(1), with his tenure and duties in a statute, has his own map in chapter 22'], 10.4, MUTE)[0])
     h = y + 78
     svg = _PF(h, body, 'Five offices, their articles, and the order the articles run',
               'A board of five cards, one for each office of the Union executive: the President '
@@ -622,8 +608,7 @@ def ch11_college():
                    10.2, 152, INK)
     body.append(p2)
     body.append(K.line(742, 240, 748, 240, C['green'], 1.6, arrow=True))
-    body.append(K.text(40, 448, 'the Seventieth Amendment, 1992: the elected members of the '
-                       'Assemblies of Delhi and Puducherry were added to the college', 10.4, MUTE))
+    body.append(K.notes(40, 448, ['the Seventieth Amendment, 1992: the elected members of the Assemblies of Delhi and Puducherry were added to the college'], 10.4, MUTE)[0])
     h = 496
     svg = _PF(h, body, 'The college as four doors, two of them shut',
               'Four doors into one box. Two are open: the elected members of both Houses and the '
@@ -683,10 +668,8 @@ def ch11_values():
                   'census at 1971, so the ratio of an MLA vote to an MP vote stays the same '
                   'across States', 10.4, 402, INK)
     body += '\n' + p
-    body += '\n' + K.text(490, end + 24, 'the election itself: proportional representation by '
-                          'single transferable vote, secret ballot', 10.4, MUTE)
-    body += '\n' + K.text(490, end + 46, 'the 2022 election: 2,824 votes of a college value of '
-                          '10,86,431', 10.4, MUTE)
+    body += '\n' + K.notes(490, end + 24, ['the election itself: proportional representation by single transferable vote, secret ballot'], 10.4, MUTE)[0]
+    body += '\n' + K.notes(490, end + 46, ['the 2022 election: 2,824 votes of a college value of 10,86,431'], 10.4, MUTE)[0]
     h = end + 150
     svg = _PF(h, body, 'Two values, and the census that decides both',
               'A ladder of two rungs. The lower rung is the MLA: the population of the State on '
@@ -732,8 +715,7 @@ def ch11_term():
     p3, _ = K.para(726, gy + 40, 'not a trial in a court: it is a proceeding in Parliament, and no '
                    'President has ever been impeached', 10.2, 192, INK)
     body += '\n' + p3
-    body += '\n' + K.text(96, gy + 136, 'the salary is a charge on the Consolidated Fund under Article 112(3)(a) and '
-                          'cannot be reduced during the term, Article 59(3)', 10.4, MUTE)
+    body += '\n' + K.notes(96, gy + 136, ['the salary is a charge on the Consolidated Fund under Article 112(3)(a) and cannot be reduced during the term, Article 59(3)'], 10.4, MUTE)[0]
     h = gy + 212
     svg = _PF(h, body, 'Five years, three ways it can end, and one gate with two keys',
               'A ruler of the Presidential term with four marks: the ordinary five years under '
@@ -854,8 +836,7 @@ def ch11_ordinance():
     yy += 12
     body += '\n' + K.rect(96, yy, 788, 58, TINT['amber'], C['amber'], 7, sw=1.2)
     body += '\n' + K.text(110, yy + 22, 'WHAT AN ORDINANCE IS NOT', 10.4, C['amber'], True)
-    body += '\n' + K.text(110, yy + 42, 'it is not a permanent law and not a substitute for a bill: it has '
-                          'the force of an Act while it lives, and it dies on its clock', 10.6, INK)
+    body += '\n' + K.notes(110, yy + 42, ['it is not a permanent law and not a substitute for a bill: it has the force of an Act while it lives, and it dies on its clock'], 10.6, INK)[0]
     h = yy + 96
     svg = _PF(h, body, 'The ordinance on a clock, and the case that stopped the practice',
               'A ruler of the ordinance with four marks: promulgation under Article 123 when both '
@@ -887,13 +868,9 @@ def ch11_pardon():
     body += '\n' + K.text(40, end + 22, 'the three that Article 72 alone reaches, and that Article 161 does '
                           'not: a death sentence, a court martial, and an offence against a Union law',
                           10.6, C['crimson'], True)
-    body += '\n' + K.text(40, end + 44, 'Article 72 also covers a pardon, a reprieve, a respite and a remission, '
-                          'and the power to suspend, remit or commute, and it is exercised on the '
-                          'advice of the Council', 10.4, MUTE)
-    body += '\n' + K.text(40, end + 64, 'Kehar Singh: the President may examine the record and take a different '
-                          'view from the court, and the order is not a judicial order', 10.4, MUTE)
-    body += '\n' + K.text(40, end + 84, 'Epuru Sudhakar: the order is still open to judicial review on limited '
-                          'grounds, and the reasons must be relevant', 10.4, MUTE)
+    body += '\n' + K.notes(40, end + 44, ['Article 72 also covers a pardon, a reprieve, a respite and a remission, and the power to suspend, remit or commute, and it is exercised on the advice of the Council'], 10.4, MUTE)[0]
+    body += '\n' + K.notes(40, end + 64, ['Kehar Singh: the President may examine the record and take a different view from the court, and the order is not a judicial order'], 10.4, MUTE)[0]
+    body += '\n' + K.notes(40, end + 84, ['Epuru Sudhakar: the order is still open to judicial review on limited grounds, and the reasons must be relevant'], 10.4, MUTE)[0]
     h = end + 162
     svg = _PF(h, body, 'The pardon in two columns, and the three rows that differ',
               'A matrix of two columns, the President under Article 72 and the Governor under '
@@ -933,10 +910,8 @@ def ch11_vp():
                    'and no charge of a violation of the Constitution is needed to remove him',
                    10.4, 222, INK)
     body.append(p2)
-    body.append(K.text(60, 330, 'Article 66: elected by the members of both Houses by proportional '
-                       'representation with a single transferable vote, for 5 years', 10.4, MUTE))
-    body.append(K.text(60, 352, 'Article 65(1): he acts as President and does not become one, and '
-                       'he draws the salary of his own office', 10.4, MUTE))
+    body.append(K.notes(60, 330, ['Article 66: elected by the members of both Houses by proportional representation with a single transferable vote, for 5 years'], 10.4, MUTE)[0])
+    body.append(K.notes(60, 352, ['Article 65(1): he acts as President and does not become one, and he draws the salary of his own office'], 10.4, MUTE)[0])
     h = 470
     svg = _PF(h, body, 'The Vice President, drawn small',
               'A room laid out as the Council of States. The Chairman chair is the Vice President '
@@ -994,10 +969,8 @@ def ch11_moments():
                    (1999, 'a government fell by one vote, and a caretaker ran the election'),
                    (2020, 'the floor test became the standard remedy, ordered by the Court')],
                   axis=150.0, right=W - 150.0, caption='')
-    body += '\n' + K.text(96, 262, 'the range an answer should quote: a government that lasted 13 days in '
-                          '1996, and one that fell by a single vote in 1999', 10.6, INK)
-    body += '\n' + K.text(96, 284, 'the 2018 no confidence motion was defeated by a large margin, which is '
-                          'the other end of the range', 10.6, INK)
+    body += '\n' + K.notes(96, 262, ['the range an answer should quote: a government that lasted 13 days in 1996, and one that fell by a single vote in 1999'], 10.6, INK)[0]
+    body += '\n' + K.notes(96, 284, ['the 2018 no confidence motion was defeated by a large margin, which is the other end of the range'], 10.6, INK)[0]
     body += '\n' + K.rect(96, 306, 780, 78, TINT['amber'], C['amber'], 7, sw=1.2)
     body += '\n' + K.text(110, 330, 'THE CARETAKER, WHICH IS A CONVENTION AND NOT AN OFFICE', 10.4,
                           C['amber'], True)
@@ -1049,10 +1022,8 @@ def ch11_mpcollege():
     body.append(p4)
     body.append(K.line(872, 268, 900, 296, C['crimson'], 2.6))
     body.append(K.line(900, 268, 872, 296, C['crimson'], 2.6))
-    body.append(K.text(40, 378, 'the MLA value is State specific and the MP value is national, which is '
-                       'the asymmetry Article 55(2) creates on purpose', 10.4, MUTE))
-    body.append(K.text(40, 398, 'the exact MLA value for the State and its share of the college are '
-                       'to verify against the Election Commission notification', 10.4, MUTE))
+    body.append(K.notes(40, 378, ['the MLA value is State specific and the MP value is national, which is the asymmetry Article 55(2) creates on purpose'], 10.4, MUTE)[0])
+    body.append(K.notes(40, 398, ['the exact MLA value for the State and its share of the college are to verify against the Election Commission notification'], 10.4, MUTE)[0])
     h = 480
     svg = _PF(h, body, 'Two tiles into one box, and eleven names outside it',
               'A board of two tiles feeding a ballot box: 230 MLAs, each at the value the Article '

@@ -599,8 +599,7 @@ def ch23_nhrc():
     body.append(K.rect(540, 214, 400, 52, TINT['crimson'], C['crimson'], 6, sw=1.4))
     body.append(K.text(556, 236, 'RECOMMENDATION ONLY', 11.0, C['crimson'], True))
     body.append(K.text(556, 254, 'the Act gives it no power to punish', 10.6, INK))
-    body.append(K.text(40, 306, '1993 Act, amended in 2019: term 3 years or 70, chair may be any Judge of the Supreme Court',
-                       10.8, MUTE))
+    body.append(K.notes(40, 306, ['1993 Act, amended in 2019: term 3 years or 70, chair may be any Judge of the Supreme Court'], 10.8, MUTE)[0])
     h = 372
     svg = _PF(h, '\n'.join(body), 'The commission\u2019s reach, and the stamp at the end of it',
                   'A flow of four boxes. A complaint of a violation of human rights by a public servant, '
@@ -1052,8 +1051,7 @@ def ch23_nia():
                      ['section 6 of the 2008 Act allows the Central Government to direct the Agency'],
                      'a clear road, and the powers of a police officer throughout India'))
     body.append(K.line(300, 238, 514, 238, C['green'], 3.0, arrow=True))
-    body.append(K.text(58, 372, '2008 Act: the Schedule lists the offences, and the 2019 amendment added 4 sets',
-                       10.6, INK))
+    body.append(K.notes(58, 372, ['2008 Act: the Schedule lists the offences, and the 2019 amendment added 4 sets'], 10.6, INK)[0])
     body.append(K.text(520, 372, 'the count of States behind gate 1 is to verify, and needs its date',
                        10.6, C['amber'], True))
     h = 448

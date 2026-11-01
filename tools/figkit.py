@@ -131,6 +131,28 @@ def para(x, y, s, size=13, max_w=200, color=INK, bold=False, anchor='start',
     return '\n'.join(out), len(wrap(s, size, max_w, bold))
 
 
+def notes(x, y, sentences, size=12.6, color=None, width=None, gap=None):
+    """Two or more sentences of prose, each wrapped to the column, stacked down.
+
+    A note written with `text` is one line, so a sentence longer than the column
+    runs past the canvas, and the canvas is then widened to hold it, which lowers
+    every rendered pixel on the drawing. A note written with `notes` takes the
+    lines it needs and grows downward: height is free and width is not.
+
+    Returns (svg, next_y), where next_y is the baseline below the last line.
+    """
+    color = INK if color is None else color
+    width = (W - x - 40.0) if width is None else width
+    gap = (size * 0.55) if gap is None else gap
+    out = []
+    yy = y
+    for sentence in sentences:
+        body, n = para(x, yy, sentence, size, width, color)
+        out.append(body)
+        yy = yy + n * fs(size) * 1.35 + gap
+    return '\n'.join(out), yy - gap
+
+
 def rect(x, y, w, h, fill='white', stroke=RULE, r=8, dash=None, sw=1.2):
     d = f' stroke-dasharray="{dash}"' if dash else ''
     return (f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" '
