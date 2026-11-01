@@ -4,31 +4,46 @@
 
 A row is closed only when the subject has a section of its own in a page, sourced, of the length the home page carries elsewhere, and `python3 tools/coverage_audit.py --gaps --strict` reports `TREATED` for it. A passing mention does not close a row.
 
+## 0. The state of a row, and the four states a recheck may return
+
+**25 October rows are a snapshot and some of them are already stale.** One is proved: G-28 is recorded as absent and page 17 treats Article 224A in full, naming the Constitution (Fifteenth Amendment) Act, 1963 and the rise of the retirement age from 60 to 62. Two more were re-homed on 1 November, G-02 to page 17 and G-10 to page 24, because their substantive treatments sit there and the register had them on 25.
+
+So a row is no longer classified by a reading of the register. It is classified by a measurement, and the measurement returns one of four states:
+
+| State | What it means, and what follows |
+|---|---|
+| `TREATED` | present on the registered home page, sourced, with a station of its own. The row closes on the audit tool and not on a reading |
+| `TREATED ELSEWHERE` | present in the book, on a page the register does not name. **The register home is amended or the primary link is recorded before any production row is issued.** No content is written |
+| `PARTIAL` | named on the home page and not developed. Content is written |
+| `ABSENT` | not found on the home page and not found in the rest of `polity/book/src`. Content is written |
+
+The rule that follows from it: **search the registered home first and the whole source tree second**, never the home alone, and never trust this file's state column without re-measuring it. The recheck is written to `polity/work/GAP-RECHECK-01.tsv` and its three counts are printed in the round report.
+
 ## 1. Subjects with no treatment
 
-| ID | Subject | Home page | Source chapter and pages | Present state | Closes with |
+| ID | Subject | Home page | Source chapter and pages | State on 25 October, snapshot, re-measure before use | Closes with |
 |---|---|---|---|---|---|
-| G-01 | Consumer commissions | 25 | 37, 516–521 | passing mention | P-25 |
-| G-02 | Lok Adalats, family courts, permanent Lok Adalats | 25 | 38, 522–533 | one paragraph, page 17 | P-25 |
-| G-03 | Co-operative societies and Part IXB | 21 | 73, 750–755 | passing mention | P-21 |
-| G-04 | Indian Parliamentary Group | 13 | 25, 396–399 | absent | P-13 |
-| G-05 | State Human Rights Commission | 24 | 58, 669–672 | absent | P-24 |
-| G-06 | National Commission for Protection of Child Rights | 24 | 60, 679–686 | absent | P-24 |
-| G-07 | National Commission for Minorities | 24 | 61, 687–689 | absent | P-24 |
-| G-08 | National Investigation Agency | 24 | 67, 715–718 | absent | P-24 |
-| G-09 | National Disaster Management Authority | 24 | 68, 719–723 | absent | P-24 |
-| G-10 | Bar Council of India | 25 | 69, 724–730 | absent | P-25 |
-| G-11 | Law Commission of India | 24 | 70, 731–736 | absent | P-24 |
-| G-12 | National Commission to Review the Working of the Constitution | 27 | 90, 853–866 | absent | P-27 |
-| G-13 | Role of regional parties | 26 | 80, 796–798 | absent | P-26 |
-| G-14 | Pressure groups | 27 | 87, 835–839 | absent | P-27 |
-| G-15 | Voting behaviour | 26 | 84, 821–824 | absent | P-26 |
-| G-16 | National integration | 27 | 88, 840–844 | absent | P-27 |
-| G-17 | Official language, Part XVII | 27 | 74, 756–762 | passing mention | P-27 |
-| G-18 | Coalition government | 26 | 85, 825–829 | passing mention | P-26 |
-| G-19 | Corrupt practices under the Act of 1951 | 26 | 82, 807–810 | absent | P-26 |
-| G-20 | Special provisions, Articles 371A to 371J | 22 | 78, 782–789 | absent | P-22 |
-| G-21 | Contracts and suits, Articles 299 and 300 | 27 | 76, 771–776 | passing mention | P-27 |
+| G-01 | Consumer commissions | 25 | 37, 516-521 | passing mention | P-25 |
+| G-02 | Lok Adalats, family courts, permanent Lok Adalats | 17 | 38, 522-533 | treated on 17 at 16.14, absent on 25 | P-17, primary link recorded |
+| G-03 | Co-operative societies and Part IXB | 21 | 73, 750-755 | passing mention | P-21 |
+| G-04 | Indian Parliamentary Group | 13 | 25, 396-399 | absent | P-13 |
+| G-05 | State Human Rights Commission | 24 | 58, 669-672 | absent | P-24 |
+| G-06 | National Commission for Protection of Child Rights | 24 | 60, 679-686 | absent | P-24 |
+| G-07 | National Commission for Minorities | 24 | 61, 687-689 | absent | P-24 |
+| G-08 | National Investigation Agency | 24 | 67, 715-718 | absent | P-24 |
+| G-09 | National Disaster Management Authority | 24 | 68, 719-723 | absent | P-24 |
+| G-10 | Bar Council of India | 24 | 69, 724-730 | treated on 24 at 23.11, absent on 25 | P-24, primary link recorded |
+| G-11 | Law Commission of India | 24 | 70, 731-736 | absent | P-24 |
+| G-12 | National Commission to Review the Working of the Constitution | 27 | 90, 853-866 | absent | P-27 |
+| G-13 | Role of regional parties | 26 | 80, 796-798 | absent | P-26 |
+| G-14 | Pressure groups | 27 | 87, 835-839 | absent | P-27 |
+| G-15 | Voting behaviour | 26 | 84, 821-824 | absent | P-26 |
+| G-16 | National integration | 27 | 88, 840-844 | absent | P-27 |
+| G-17 | Official language, Part XVII | 27 | 74, 756-762 | passing mention | P-27 |
+| G-18 | Coalition government | 26 | 85, 825-829 | passing mention | P-26 |
+| G-19 | Corrupt practices under the Act of 1951 | 26 | 82, 807-810 | absent | P-26 |
+| G-20 | Special provisions, Articles 371A to 371J | 22 | 78, 782-789 | absent | P-22 |
+| G-21 | Contracts and suits, Articles 299 and 300 | 27 | 76, 771-776 | passing mention | P-27 |
 
 ## 2. Facts absent inside treated subjects
 
@@ -55,8 +70,8 @@ The register above measures names. Three areas were assigned to a page, are name
 
 | ID | Area | Home page | Source pages | Why it is open |
 |---|---|---|---|---|
-| G-34 | Parliament, at 55 words per source page | 13 | 23, 313–379 and 24, 380–395 | 67 pages of source were written in 4,797 words. The committees are listed; the working of each is not. |
-| G-35 | Supreme Court, at 63 words per source page | 16 | 26, 400–416 | the jurisdictions are complete; the case law of the court after 2021 is not. |
+| G-34 | Parliament, at 55 words per source page | 13 | 23, 313-379 and 24, 380-395 | 67 pages of source were written in 4,797 words. The committees are listed; the working of each is not. |
+| G-35 | Supreme Court, at 63 words per source page | 16 | 26, 400-416 | the jurisdictions are complete; the case law of the court after 2021 is not. |
 | G-36 | Non-constitutional bodies at 17 words per source page | 24 | 56 to 71 | the ratio alone shows that the fourteen chapters are summarised, not written. |
 
 ## 4. Deliberate exclusions
