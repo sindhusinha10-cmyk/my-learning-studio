@@ -92,6 +92,7 @@ hr.thin{border:0;border-top:1px solid var(--rule);margin:2.2rem 0}
 <a href="#s8">8. The office chapter: 20 Governors-General, 20 Viceroys</a>
 <a href="#s9">9. What was completed, and the proof of each</a>
 <a href="#s10">10. The order of work from here</a>
+<a href="#s10a">10A. Option B recorded: the back matter</a>
 <a href="#s11">11. What this file does not know</a>
 </div>
 <h2 id="s1">1. The book in numbers</h2>
@@ -1040,6 +1041,37 @@ hr.thin{border:0;border-top:1px solid var(--rule);margin:2.2rem 0}
 <tr><td><b>R21</b></td><td class="small">Appendix A, 04a to 04g, 503 Article rows</td><td class="small mono">P19, P34</td><td class="small">check_units and check_numbering on seven new files</td></tr>
 </table>
 <p>No round may start before the round above it closes, with one exception: R14 and R15 are independent and may run in either order, because copy is text and the floor is geometry.</p>
+<h2 id="s10a">10A. Option B recorded: the generated back matter, and its six artefacts</h2>
+<p>This section is the planner record Auditor 2 required before any back matter file may be created. The architecture direction is <b>Option B</b>: a generated revision part in which every printed row derives from one canonical source row, carries that row id and its teaching station id, introduces no new fact and no new picture, and passes an automated parity gate. It is recorded here and in <span class="mono">WORK-UNITS-01.tsv</span> as rows P41 to P47.</p>
+<h3>The sequence, answered in one line</h3>
+<p><b>The generated suite is back matter after Display Chapter 28, the last numbered chapter.</b> It is not apparatus before 27 and 28, and it does not move the question papers. Display 27, the Prelims bank, and display 28, the Mains lab, stay the last two numbered chapters, and the rule that question paper material stays last is untouched, because back matter is not a chapter and carries no question. The four back matter files take display ids <b>B.1 to B.4</b>, in the same manner as Appendix A takes A.1 to A.7.</p>
+<h3>The six artefacts, with everything an implementor needs</h3>
+<table><tr><th>Part</th><th>File and display id</th><th class="num">Pages, est.</th><th>Canonical source register</th><th>Ledger row</th></tr>
+<tr><td><b>Office revision cards</b></td><td class="mono small">30a-office-cards.html, <b>B.1</b></td><td class="num">6</td><td class="small">01d and 01e, and PORTRAIT-REGISTER-01.tsv for the tenures. No picture is printed: name, tenure, one sourced measure, one linked Article, the source row id and the station id</td><td class="small">P43, after P38</td></tr>
+<tr><td><b>Article revision index</b></td><td class="mono small">30b-article-index.html, <b>B.2</b></td><td class="num">26</td><td class="small">ARTICLE-LEDGER-01.tsv, 503 rows. A printed row shows article, heading, status, one line of purpose and the station. It is an index of Appendix A and never a second concordance</td><td class="small">P44, after P19</td></tr>
+<tr><td><b>Amendments register</b></td><td class="mono small">30c-amendments-register.html, <b>B.3</b></td><td class="num">7</td><td class="small">a new AMENDMENTS-REGISTER-01.tsv, 106 rows, one row an amendment: number, year, assent locator, commencement, provisions touched, present effect, source rows, home stations</td><td class="small">P45</td></tr>
+<tr><td><b>Doctrine and case index</b></td><td class="mono small">30d-doctrines-index.html, <b>B.4</b></td><td class="num">5</td><td class="small">a new DOCTRINES-REGISTER-01.tsv, one row a doctrine: question, case, year, bench strength, ratio, later status, source row, home station, review date</td><td class="small">P46</td></tr>
+<tr><td><b>The generator</b></td><td class="mono small">tools/build_capstone.py</td><td class="num">not a page</td><td class="small">it reads the four registers and writes the four files. One generator, because four generators would drift four ways</td><td class="small">P41</td></tr>
+<tr><td><b>The parity gate</b></td><td class="mono small">tools/check_parity.py</td><td class="num">not a page</td><td class="small">it reads a register and a generated file and fails on seven grounds, below</td><td class="small">P42</td></tr>
+</table>
+<h3>What the parity gate must do, or it is a word and not a gate</h3>
+<p>Seven rules, and a gate that cannot show all seven is reported as <b>parity gate proposed</b> and never as passed.</p>
+<table><tr><th class="num">#</th><th>Rule</th></tr>
+<tr><td class="num">1</td><td class="small">read the canonical register and the generated file, both by path, both named in the report</td></tr>
+<tr><td class="num">2</td><td class="small">fail on a generated row with no source row id</td></tr>
+<tr><td class="num">3</td><td class="small">fail on a source row with no generated row, unless the register marks it excluded and says why</td></tr>
+<tr><td class="num">4</td><td class="small">fail where a generated date, number, Article, case or status differs from the canonical row</td></tr>
+<tr><td class="num">5</td><td class="small">fail where a teaching station id does not resolve to an id in polity/book/src</td></tr>
+<tr><td class="num">6</td><td class="small">print the content hash of the register and of the generator used, so a file can be regenerated and compared</td></tr>
+<tr><td class="num">7</td><td class="small">pass one clean fixture and fail one deliberately drifted fixture, both committed</td></tr>
+</table>
+<h3>Two refusals that this record makes final</h3>
+<p><b>One: no second office roll and no second concordance.</b> B.1 prints no portrait, no credit line and no character judgement, and B.2 prints no prose of its own. The Appendix A register at 503 rows is the only concordance, and 01d with 01e is the only place a Governor-General is taught. The office roll is <b>40 printed tenure rows from a 41 row register</b>: twenty Governors-General, twenty Viceroys, and one handover row that prints nothing. The roll ends with the last Viceroy in 1947; the year 1950 is the constitutional bridge, and a card title must not confuse the two.</p>
+<p><b>Two: no new fact is born in the back matter.</b> An amendment effect or a case ratio is authored once, in a teaching station or in a register, and the back matter only collects it. A row that needs a fact the registers do not hold is a row that goes back to the chapter that owns it.</p>
+<h3>The Article budget, in three tiers, published before production</h3>
+<p>Auditor 2 refused a flat 60 to 90 words a row and set three ceilings. The counts below are read from the 503 row register by two rules: a row is Tier C where its status is not in force, and Tier B where it carries at least one amendment and is in force. The rest are Tier A.</p>
+<table><tr><th>Tier</th><th>Rule</th><th class="num">Rows</th><th class="num">Ceiling</th><th class="num">Words</th></tr><tr><td>A</td><td class="small">in force, unamended: heading, status, operative sentence, amendment line, home station</td><td class="num">316</td><td class="num">75</td><td class="num">23,700</td></tr><tr><td>B</td><td class="small">in force and amended: Tier A plus clause map, case ratio and later status</td><td class="num">154</td><td class="num">140</td><td class="num">21,560</td></tr><tr><td>C</td><td class="small">spent, repealed or a transcript gap: a line and a pointer, no teaching expansion</td><td class="num">33</td><td class="num">35</td><td class="num">1,155</td></tr><tr class="tot"><td>total</td><td class="small">503 rows</td><td class="num">503</td><td class="num"></td><td class="num">46,415</td></tr></table>
+<p class="small">The projected Appendix A total is <b>46,415 words</b>, about a third of the book as it stands. The ten source fields govern the register; a printed row may show six reader fields drawn from it, and status, later case status, source and review never leave the register. A row that breaches its ceiling fails the build, and the build check is written before the first row.</p>
 <h2 id="s11">11. What this file does not know</h2>
 <p>Every number here was read on 1 November 2026 from two commits. Three things it cannot tell you.</p>
 <p><b>The prose.</b> A gate can prove a label is 11 pixels. It cannot prove a paragraph is worth reading. 245,673 words have been measured and not one of them has been judged by a reader for this file, and that judgment is P33, a human read, with a named reader, whose findings go into the press report.</p>

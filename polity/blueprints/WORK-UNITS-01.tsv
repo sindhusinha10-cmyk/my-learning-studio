@@ -17,7 +17,7 @@ polity	P14	H2	CP3	25-regulatory-quasi-judicial.html	Pilot A: 5 stations to 7, th
 polity	P15	H3	CP3	13-union-legislature.html	Pilot B: the room plate, sixteen stations already in band	1	check_plates, render	the plate policy	ready
 polity	P16	R5	CP8	29a method	display 28 method half, four stations, two figures	4	render	P14	blocked
 polity	P17	R6	CP8	29b to 29e	display 28 banks, twelve facsimile models, each labelled practice	12	facsimile	P16	blocked
-polity	P18	R7	CP9	26a to 26e	display 27 the prelims bank, nine stations, stock printed as it is	9	check_keys	P08	blocked
+polity	P18	R7	CP9	28a to 28e	display 27 the prelims bank, nine stations, stock printed as it is	9	check_keys	P08	blocked
 polity	P19	R12	CP9	04a to 04g	chapter 04, seven pages, 31 stations, 503 article entries, eight plates	503	check_numbering	ARTICLE-LEDGER-01.tsv copied by path	ready
 polity	P20	R8F	R8F	32 page(s)	re-base the viewBox to the real 739.0 column, 392 figures	392	render	P19	blocked
 polity	P21	R8F	R8F	figures	the 1.5 type scale on every figure still under the floor after the re-base	179	render	P20	blocked
@@ -54,3 +54,10 @@ essayhi	CESSAYHI01	S0	S0	Essay and General Hindi charter	the book charter of Fil
 polity	P38	R14	CP6	01d-governors-general.html and 01e-viceroys.html	the forty portrait rows of the office, eight era openers, the closing plate and the question block	40	check_chapter	PORTRAIT-REGISTER-01.tsv	blocked
 polity	P39	R14	CP6	PORTRAIT-REGISTER-01.tsv	every tenure either cleared with a file, a holder, a licence and a credit line, or set to print in type	41	check_copy	RULINGS-IMAGE-AND-GOVERNOR-GENERAL-01.md	ready
 polity	P40	R14	CP6	the 280 lines	every reader facing line that talks about the page replaced with a line that can be false	280	check_copy	tools/check_copy.py	ready
+polity	P41	R15	CP9	tools/build_capstone.py	the one generator for the four generated back matter parts, reading one canonical register each	4	check_parity	P19 and P38	blocked
+polity	P42	R15	CP9	tools/check_parity.py	the parity gate: seven rules, a clean fixture that passes and a drifted fixture that fails	7	check_parity	P41	blocked
+polity	P43	R15	CP9	30a-office-cards.html (B.1)	40 generated office revision cards from 01d and 01e, no new fact and no picture	40	check_parity	P38 and P42	blocked
+polity	P44	R15	CP9	30b-article-index.html (B.2)	503 generated index rows from ARTICLE-LEDGER-01.tsv, article, heading, status, purpose, station	503	check_parity	P19 and P42	blocked
+polity	P45	R15	CP9	30c-amendments-register.html (B.3)	106 amendment rows, each with assent locator, commencement, provisions touched and present effect	106	check_parity	P42	blocked
+polity	P46	R15	CP9	30d-doctrines-index.html (B.4)	doctrine rows with case, year, bench strength, ratio, later status and home station	60	check_parity	P42	blocked
+polity	P47	R14	CP9	the measurement set	station_words.py wired into every packet report, the home and station aware coverage audit, and the book and site build checks	4	check_all	P03	ready
