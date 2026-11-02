@@ -42,6 +42,12 @@ TINT = {'amber': '#f3e9e1', 'indigo': '#eceef1', 'green': '#e9eee9',
         'crimson': '#f1e5e5', 'gold': '#f2eddd', 'slate': '#edebe6'}
 
 W = 980.0   # the drawing grid; the page column is 739.0px, and the re-base to it
+
+# The width past which a drawing is shown at its own size in a frame that
+# scrolls rather than squeezed into the column. It is one number in one place:
+# every emitter asks `frame_class()` instead of carrying the threshold itself.
+WIDE = 950.0
+
             # is row P20. One unit is not yet one rendered pixel at this width.
 
 # The type floor, computed from the canvas. A label renders at
@@ -2015,6 +2021,35 @@ def _extent(svg):
         nums = [float(v) for v in re.findall(r'-?\d+(?:\.\d+)?', m.group(1))]
         xs.extend(nums[0::2])
     return max(xs) if xs else 0.0
+
+
+def frame_class(markup, base='fig'):
+    """The figure class a drawing is shown in, from the width it declares.
+
+    A drawing on a grid wider than the page column has two ways to be shown. It
+    can be squeezed into the column, where its smallest label prints below the
+    type floor and print clips its right edge, or it can be shown at its own
+    width inside a frame that scrolls. `polity/assets/notes.css` is the frame
+    (`figure.fig.page` scrolls, its `svg` has a minimum width, and print drops
+    the minimum back to zero), so the only thing a page has to do is say which
+    drawing is in it.
+
+    The declared width is the signal and the viewBox is not: 980, 1029 and
+    1038.8 are the emitters' own canvases, while the width a drawing declares in
+    its style is what it is shown at. A drawing that declares nothing is shown
+    at the column, which needs no frame.
+
+    Idempotent by construction: a figure that already carries `page` keeps it.
+    """
+    head = re.search(r'<svg\b[^>]*>', markup)
+    if not head:
+        return base
+    own = re.search(r'width:\s*([\d.]+)px', head.group(0))
+    if not own or float(own.group(1)) <= WIDE:
+        return base
+    if 'page' in base.split():
+        return base
+    return base + ' page'
 
 
 def fit_canvas(svg, floor=None):

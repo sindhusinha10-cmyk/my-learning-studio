@@ -810,10 +810,12 @@ def figure_html(name, number='', bare=False):
     svg = F.fit_canvas(svg)
     plan = ' '.join(PLAN.get(name, []))
     attr = f' data-plan="{plan}"' if plan else ''
+    cls = F.frame_class(svg)
     if bare:
-        return f'<figure class="fig bare" data-slug="{name}"{attr}>' + svg + '</figure>'
+        return (f'<figure class="{cls} bare" data-slug="{name}"{attr}>'
+                + svg + '</figure>')
     num = f'<span class="fignum">{number}</span>' if number else ''
-    return (f'<figure class="fig" data-slug="{name}"{attr}>' + svg +
+    return (f'<figure class="{cls}" data-slug="{name}"{attr}>' + svg +
             f'<figcaption>{num}<b>{title}</b>. {caption}</figcaption></figure>')
 
 

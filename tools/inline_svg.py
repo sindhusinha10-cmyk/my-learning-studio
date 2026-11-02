@@ -187,13 +187,48 @@ def sized(svg):
     return head + sep + rest
 
 
+FIGURE_BLOCK = re.compile(r'<figure\b.*?</figure>', re.S)
+
+
+def frame_wide(html):
+    """Give a drawing shown past the page column the frame that scrolls it.
+
+    `figkit.frame_class()` decides, from the width the drawing declares, whether
+    its figure is a `fig` or a `fig page`; this walks the figures and applies it.
+    It runs in both builders, so a drawing is framed on the site surface, in the
+    book chapter and in the assembled book from one rule rather than three.
+
+    A figure whose class does not carry `fig` is left alone: a scene is a
+    photograph and is shown full width by its own stylesheet, and a class this
+    builder has never heard of is not this builder's to rewrite.
+    """
+    import figkit
+
+    def one(m):
+        block = m.group(0)
+        tag = re.match(r'<figure\b[^>]*>', block)
+        if not tag:
+            return block
+        cls = re.search(r'class="([^"]*)"', tag.group(0))
+        if not cls or 'fig' not in cls.group(1).split():
+            return block
+        want = figkit.frame_class(block, base=cls.group(1))
+        if want == cls.group(1):
+            return block
+        head = tag.group(0).replace('class="%s"' % cls.group(1),
+                                    'class="%s"' % want, 1)
+        return head + block[tag.end():]
+
+    return FIGURE_BLOCK.sub(one, html)
+
+
 def inline_all(html):
     counter = {'n': 0}
 
     def one(m):
         counter['n'] += 1
         return unique_ids(sized(inline_svg(m.group(0))), counter['n'])
-    return SVG_BLOCK.sub(one, html)
+    return frame_wide(SVG_BLOCK.sub(one, html))
 
 
 def anchor_figures(html, slug=''):
