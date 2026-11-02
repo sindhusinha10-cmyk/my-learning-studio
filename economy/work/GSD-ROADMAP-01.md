@@ -28,11 +28,17 @@ Issue 936 asset requests, 141 Omni decisions and 182 user stories.
 
 Extend the audit harness and add unit plus negative tests.
 
-**Exit:** `--allow-incomplete` exits 0 and seeded defects fail for the right reason.
+**Exit:** `--allow-incomplete` exits 0 as regression and seeded defects fail for the right reason.
+
+### Subphase 0.5 SpecKit unitization and carrier repair
+
+Issue Architecture 06 Amendment 02, 44 SpecKit unit files, 199 Kilo unit stories and the scoped strict unit checker. Repair number geography, census coverage, direct text exemption, review expiry, exact formula fields, fact source pages, current vintage fields, terminology and build provenance.
+
+**Exit:** Unit design mode passes for all 44 units, `SKU-CTRL-01` implementation mode passes, and Auditor 1 or the named independent reviewer reruns the seeded battery. Production units remain red until their evidence exists.
 
 ## Phase 1: Source and examination lock
 
-Execution baseline: `resource_intake.py` inventories and hashes deposits and samples PDF text layers. `research_result_check.py` validates and splits numbered returns. `number_census.py` prevents a served data value from bypassing `ECONOMY-NUMBER-LEDGER-01.tsv`. The tools do not close a deposit gate by themselves.
+Execution baseline: `resource_intake.py` inventories and hashes deposits and samples PDF text layers. `research_result_check.py` validates and splits numbered returns. `number_census.py` prevents a served data value from bypassing `ECONOMY-NUMBER-LEDGER-01.tsv`. `speckit_unit_check.py` gives `SKU-SRC-01`, `SKU-EXAM-01` and later units a scoped strict implementation command. Official data and examination files enter their separate inventories with hashes. The tools do not close a deposit gate by themselves.
 
 ### Subphase 1.1 WU-E0 books and briefs
 

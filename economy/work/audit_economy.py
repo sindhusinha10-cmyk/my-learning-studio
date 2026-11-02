@@ -21,6 +21,7 @@ import os
 import re
 import sys
 from collections import Counter
+from datetime import date
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
@@ -96,12 +97,13 @@ EXPECTED_MAINS_HEADERS = [
 EXPECTED_CURRENT_EVIDENCE_HEADERS = [
     "current_id", "stream", "window", "event_date", "title",
     "jurisdiction", "geography", "affected_variable_or_rule",
-    "old_position", "new_position", "why_it_matters", "display_no",
-    "station_id", "subtopic_ids", "data_table_locator",
-    "chart_or_visual_update", "scheme_id", "question_ids",
-    "official_source_title", "official_source_locator",
-    "source_opened_date", "verification_status", "next_review_date",
-    "freeze_status", "auditor_status", "notes",
+    "indicator_or_series", "base_year_or_price_basis", "series_vintage",
+    "release_status", "release_date", "old_position", "new_position",
+    "why_it_matters", "display_no", "station_id", "subtopic_ids",
+    "data_table_locator", "chart_or_visual_update", "scheme_id",
+    "question_ids", "official_source_title", "official_source_locator",
+    "source_page_or_table", "source_opened_date", "verification_status",
+    "next_review_date", "freeze_status", "auditor_status", "notes",
 ]
 
 EXPECTED_CURRENT_COVERAGE_HEADERS = [
@@ -124,9 +126,10 @@ EXPECTED_VISUAL_DENSITY_HEADERS = [
 
 EXPECTED_MATHEMATICS_HEADERS = [
     "station_id", "display_no", "station_title", "topic_data_form",
-    "math_class", "formula_family", "symbols_and_terms_to_define",
+    "math_class", "formula_family", "formula_text",
+    "symbols_and_terms_to_define", "symbol_table",
     "derivation_requirement", "worked_example_requirement",
-    "graph_or_table_link", "practical_use_requirement",
+    "unit_of_result", "graph_or_table_link", "practical_use_requirement",
     "common_error_to_test", "research_status", "auditor_status", "notes",
 ]
 
@@ -141,9 +144,10 @@ EXPECTED_FACT_COVERAGE_HEADERS = [
 EXPECTED_FACT_LEDGER_HEADERS = [
     "claim_id", "display_no", "station_id", "subtopic_ids", "claim_text",
     "claim_type", "verdict", "evidence_summary", "official_source_title",
-    "official_source_locator", "source_opened_date", "calculation_record",
-    "myth_or_trap_text", "correct_statement", "page_treatment",
-    "current_id", "question_ids", "reviewer", "auditor_status", "notes",
+    "official_source_locator", "source_page_or_table",
+    "source_opened_date", "calculation_record", "myth_or_trap_text",
+    "correct_statement", "page_treatment", "current_id", "question_ids",
+    "reviewer", "auditor_status", "notes",
 ]
 
 EXPECTED_REPRESENTATION_HEADERS = [
@@ -153,8 +157,43 @@ EXPECTED_REPRESENTATION_HEADERS = [
     "table_requirement", "categorized_bullet_requirement", "math_class",
     "math_requirement", "fact_check_requirement", "myth_candidate_rule",
     "image_or_scene_requirement", "svg_component_id", "page_home",
-    "evidence_needed_before_build", "build_status", "auditor_status",
-    "notes",
+    "evidence_needed_before_build", "subtopic_specific_difference",
+    "scene_override_reason", "d2_lock_status", "build_status",
+    "auditor_status", "notes",
+]
+
+EXPECTED_TERM_HEADERS = [
+    "term_id", "display_no", "station_id", "subtopic_ids", "term_en",
+    "term_hi_devanagari", "term_hi_transliteration", "hindi_term_status",
+    "devanagari_proof_status", "symbol_or_abbreviation", "definition_en",
+    "definition_hi", "false_friend_or_confusion", "formula_or_number_link",
+    "example_context", "source_title", "source_locator",
+    "source_page_or_table", "source_opened_date", "verification_status",
+    "auditor_status", "notes",
+]
+
+EXPECTED_BUILD_PROVENANCE_HEADERS = [
+    "build_id", "build_datetime_utc", "source_commit", "builder_name",
+    "builder_version_or_commit", "build_command", "exit_code",
+    "input_files_and_sha256", "output_path", "output_sha256", "display_no",
+    "station_ids", "story_ids", "unit_ids", "output_bytes",
+    "auditor_status", "notes",
+]
+
+EXPECTED_OFFICIAL_SOURCE_HEADERS = [
+    "source_id", "source_family", "title", "publisher", "jurisdiction",
+    "release_date", "series_or_base", "release_status", "official_locator",
+    "deposited_file_path", "file_sha256", "file_bytes", "page_count",
+    "source_opened_date", "primary_display_range", "station_ids",
+    "permitted_use", "verification_status", "auditor_status", "notes",
+]
+
+EXPECTED_EXAMINATION_SOURCE_HEADERS = [
+    "exam_source_id", "exam_track", "stage", "document_type", "exam_year",
+    "paper_or_notification", "title", "issuing_authority",
+    "official_locator", "deposited_file_path", "file_sha256", "file_bytes",
+    "page_count", "source_opened_date", "syllabus_or_pattern_status",
+    "key_status", "extraction_status", "auditor_status", "notes",
 ]
 
 EXPECTED_RESEARCH_REGISTER_HEADERS = [
@@ -238,6 +277,13 @@ def load_tsv(path):
     with open(path, encoding="utf-8", newline="") as handle:
         reader = csv.DictReader(handle, delimiter="\t")
         return reader.fieldnames or [], list(reader)
+
+
+def parse_iso_date(value):
+    try:
+        return date.fromisoformat((value or "").strip())
+    except ValueError:
+        return None
 
 
 def visible_text(fragment, remove_svg=True):
@@ -414,6 +460,10 @@ def main(argv=None):
     fact_ledger_path = root / "economy/research/FACT-CHECK-LEDGER-01.tsv"
     number_ledger_path = root / "economy/research/ECONOMY-NUMBER-LEDGER-01.tsv"
     representation_path = root / "economy/research/SUBTOPIC-REPRESENTATION-LEDGER-01.tsv"
+    term_ledger_path = root / "economy/research/TERM-AND-GLOSSARY-LEDGER-01.tsv"
+    build_provenance_path = root / "economy/research/BUILD-PROVENANCE-LEDGER-01.tsv"
+    official_source_path = root / "economy/research/OFFICIAL-SOURCE-INVENTORY-01.tsv"
+    examination_source_path = root / "economy/research/EXAMINATION-SOURCE-INVENTORY-01.tsv"
     research_register_path = root / "economy/research/RESEARCH-REGISTER-01.tsv"
     asset_ledger_path = root / "economy/assets/SVG-IMAGE-REQUEST-LEDGER-01.tsv"
     omni_queue_path = root / "economy/assets/OMNI-IMAGE-PROMPT-QUEUE-01.tsv"
@@ -423,8 +473,10 @@ def main(argv=None):
         subtopic_path, question_coverage_path, question_path, mains_path,
         current_evidence_path, current_coverage_path, visual_density_path,
         mathematics_path, fact_coverage_path, fact_ledger_path,
-        number_ledger_path, representation_path, research_register_path, asset_ledger_path,
-        omni_queue_path, story_ledger_path,
+        number_ledger_path, representation_path, term_ledger_path,
+        build_provenance_path, official_source_path, examination_source_path,
+        research_register_path, asset_ledger_path, omni_queue_path,
+        story_ledger_path,
     ]:
         if not path.exists():
             bad(f"missing required file: {path.relative_to(root)}")
@@ -666,12 +718,56 @@ def main(argv=None):
         if row.get("verification_status") == "VERIFIED":
             current_verified += 1
             for field in [
-                "event_date", "official_source_title",
-                "official_source_locator", "source_opened_date",
+                "event_date", "indicator_or_series",
+                "base_year_or_price_basis", "series_vintage",
+                "release_status", "release_date",
+                "official_source_title", "official_source_locator",
+                "source_page_or_table", "source_opened_date",
                 "next_review_date",
             ]:
                 if not row.get(field):
                     fail(f"{current_id}: VERIFIED current row lacks {field}")
+            not_applicable_fields = [
+                field for field in [
+                    "indicator_or_series", "base_year_or_price_basis",
+                    "series_vintage", "release_status", "release_date",
+                    "source_page_or_table",
+                ]
+                if row.get(field) == "NOT_APPLICABLE"
+            ]
+            if not_applicable_fields and not row.get("notes"):
+                fail(
+                    f"{current_id}: NOT_APPLICABLE current fields require an explanatory note: "
+                    + ", ".join(not_applicable_fields)
+                )
+            next_review = parse_iso_date(row.get("next_review_date"))
+            if next_review is None:
+                fail(f"{current_id}: VERIFIED current row has invalid next_review_date")
+            elif next_review < date.today():
+                fail(
+                    f"{current_id}: VERIFIED current row is past next_review_date "
+                    f"{row.get('next_review_date')}"
+                )
+    current_rows_by_id = {
+        row.get("current_id", ""): row
+        for row in current_evidence_rows
+        if row.get("current_id")
+    }
+    for row in question_rows:
+        if row.get("question_class") != "CURRENT_MODEL":
+            continue
+        question_id = row.get("question_id", "")
+        for current_id in split_ids(row.get("current_affairs_ids")):
+            linked = current_rows_by_id.get(current_id)
+            if linked is None:
+                fail(f"{question_id}: linked current row does not resolve: {current_id}")
+                continue
+            linked_review = parse_iso_date(linked.get("next_review_date"))
+            if linked_review is not None and linked_review < date.today():
+                fail(
+                    f"{question_id}: CURRENT_MODEL question is past linked current "
+                    f"review date {linked.get('next_review_date')}"
+                )
     if current_verified == 0:
         fail("current evidence ledger has zero VERIFIED rows")
 
@@ -718,6 +814,24 @@ def main(argv=None):
             ]:
                 if not row.get(field):
                     fail(f"{row.get('station_id')}: researched mathematics row lacks {field}")
+            if row.get("derivation_requirement") == "NO_DERIVATION_WITH_REASON":
+                if not (row.get("formula_text") or "").startswith("NO_FORMULA:"):
+                    fail(
+                        f"{row.get('station_id')}: no derivation mathematics row lacks "
+                        "a NO_FORMULA reason in formula_text"
+                    )
+                for field in ["symbol_table", "unit_of_result"]:
+                    if row.get(field) == "NOT_APPLICABLE" and not row.get("notes"):
+                        fail(
+                            f"{row.get('station_id')}: NOT_APPLICABLE mathematics field "
+                            f"{field} requires an explanatory note"
+                        )
+            else:
+                for field in ["formula_text", "symbol_table", "unit_of_result"]:
+                    if not row.get(field) or row.get(field) == "NOT_APPLICABLE":
+                        fail(
+                            f"{row.get('station_id')}: researched mathematics row lacks {field}"
+                        )
 
     fact_coverage_headers, fact_coverage_rows = load_tsv(fact_coverage_path)
     if fact_coverage_headers != EXPECTED_FACT_COVERAGE_HEADERS:
@@ -746,8 +860,8 @@ def main(argv=None):
         if row.get("verdict") not in {"", "UNVERIFIED"}:
             for field in [
                 "evidence_summary", "official_source_title",
-                "official_source_locator", "source_opened_date",
-                "correct_statement",
+                "official_source_locator", "source_page_or_table",
+                "source_opened_date", "correct_statement",
             ]:
                 if not row.get(field):
                     fail(f"{claim_id}: verified fact claim lacks {field}")
@@ -779,11 +893,12 @@ def main(argv=None):
         "series_break_status", "release_status", "source_title",
         "source_publisher", "source_locator", "source_page_or_table",
         "source_opened_date", "quoted_or_computed", "rounding_rule",
-        "page_home", "data_twin_locator",
+        "page_home", "data_twin_locator", "next_review_date",
     ]
     allowed_series_breaks = {
         "CURRENT_SERIES",
         "OFFICIAL_LINKED_BACK_SERIES",
+        "BACK_SERIES_PENDING_DECEMBER_2026",
         "SUPERSEDED_SERIES_HISTORICAL_ONLY",
         "NOT_APPLICABLE",
     }
@@ -824,6 +939,36 @@ def main(argv=None):
             for input_id in input_ids:
                 if input_id not in number_rows_by_id:
                     fail(f"{number_id}: computed input does not resolve: {input_id}")
+            input_geographies = {
+                number_rows_by_id[input_id].get("geography", "").strip()
+                for input_id in input_ids
+                if input_id in number_rows_by_id
+                and number_rows_by_id[input_id].get("geography", "").strip()
+            }
+            row_geography = (row.get("geography") or "").strip()
+            explicit_comparison_basis = bool(
+                row.get("comparison_group_id")
+                and row.get("comparability_note")
+                and row_geography
+                and all(
+                    geography.lower() in row_geography.lower()
+                    for geography in input_geographies
+                )
+            )
+            if len(input_geographies) > 1 and not explicit_comparison_basis:
+                fail(
+                    f"{number_id}: computed inputs disagree on geography without "
+                    "an explicit comparison basis"
+                )
+            if (
+                len(input_geographies) == 1
+                and row_geography
+                and row_geography not in input_geographies
+                and not explicit_comparison_basis
+            ):
+                fail(
+                    f"{number_id}: computed row geography does not match input geography"
+                )
         if row.get("verification_status") == "VERIFIED":
             number_verified += 1
             for field in number_required_verified:
@@ -851,9 +996,41 @@ def main(argv=None):
                 )
             if row.get("series_break_status") in {
                 "OFFICIAL_LINKED_BACK_SERIES",
+                "BACK_SERIES_PENDING_DECEMBER_2026",
                 "SUPERSEDED_SERIES_HISTORICAL_ONLY",
             } and not row.get("comparability_note"):
                 fail(f"{number_id}: linked or superseded series number lacks comparability_note")
+            next_review = parse_iso_date(row.get("next_review_date"))
+            if next_review is None:
+                fail(f"{number_id}: VERIFIED number has invalid next_review_date")
+            elif next_review < date.today():
+                fail(
+                    f"{number_id}: VERIFIED number is past next_review_date "
+                    f"{row.get('next_review_date')}"
+                )
+            national_accounts_text = (
+                f"{row.get('indicator_name', '')} "
+                f"{row.get('definition_or_series', '')} "
+                f"{row.get('series_vintage', '')}"
+            ).lower()
+            national_accounts_markers = (
+                "national accounts", "gdp", "gva", "gsdp", "nsdp",
+                "gross domestic product", "gross state domestic product",
+            )
+            if (
+                row.get("series_break_status") == "OFFICIAL_LINKED_BACK_SERIES"
+                and any(marker in national_accounts_text for marker in national_accounts_markers)
+            ):
+                opened = parse_iso_date(row.get("source_opened_date"))
+                if (
+                    "back series" not in (row.get("source_title") or "").lower()
+                    or opened is None
+                    or opened < date(2026, 12, 1)
+                ):
+                    fail(
+                        f"{number_id}: national accounts linked back series is not "
+                        "available before December 2026"
+                    )
     if number_verified == 0:
         fail("economy number ledger has zero VERIFIED data values")
 
@@ -891,14 +1068,53 @@ def main(argv=None):
     if [row.get("subtopic_id", "") for row in representation_rows] != expected_subtopic_ids:
         bad("subtopic representation ledger does not contain the 624 subtopics in order")
     representations_built = 0
+    locked_differences = {}
     for row in representation_rows:
         if row.get("svg_component_id") not in valid_assets:
             bad(
                 f"{row.get('subtopic_id')}: representation component does not resolve: "
                 f"{row.get('svg_component_id')}"
             )
+        d2_locked = row.get("d2_lock_status") in {"D2_LOCKED", "D2_AMENDED"}
+        if d2_locked or row.get("build_status") == "BUILT":
+            if not row.get("subtopic_specific_difference"):
+                fail(
+                    f"{row.get('subtopic_id')}: D2 locked representation lacks "
+                    "subtopic_specific_difference"
+                )
+            else:
+                locked_differences.setdefault(row.get("station_id"), []).append(
+                    row.get("subtopic_specific_difference")
+                )
+            representation_text = " ".join(
+                row.get(field, "")
+                for field in [
+                    "primary_representation", "secondary_representation",
+                    "smart_diagram_type",
+                ]
+            )
+            scene_requested = "SCENE" in row.get("image_or_scene_requirement", "")
+            account_stamp = any(
+                marker in representation_text
+                for marker in ["ACCOUNT_FLOW", "ACCOUNT_LEDGER_TABLE"]
+            )
+            if scene_requested and account_stamp and not row.get("scene_override_reason"):
+                fail(
+                    f"{row.get('subtopic_id')}: scene requirement uses an account "
+                    "carrier without scene_override_reason"
+                )
         if row.get("build_status") == "BUILT":
             representations_built += 1
+            if not d2_locked:
+                fail(
+                    f"{row.get('subtopic_id')}: built representation is not D2 locked"
+                )
+    for station_id, differences in locked_differences.items():
+        if len(differences) == 4 and len(set(differences)) < 4:
+            fail(
+                f"{station_id}: D2 locked subtopic representations do not state "
+                "four distinct subtopic differences"
+            )
     if representations_built == 0 and assets_built == 0:
         fail(
             "representation and asset build incomplete: representations built "
@@ -938,6 +1154,107 @@ def main(argv=None):
     if research_ingested == 0:
         fail("research ingestion incomplete: 0 of 42 numbered requests are COMPLETED")
 
+    term_headers, term_rows = load_tsv(term_ledger_path)
+    if term_headers != EXPECTED_TERM_HEADERS:
+        bad("term and glossary ledger headers do not match the frozen schema")
+    term_ids = [row.get("term_id", "") for row in term_rows]
+    if len(set(term_ids)) != len(term_ids):
+        bad("term and glossary ledger contains duplicate term_id values")
+    term_verified = 0
+    for row in term_rows:
+        term_id = row.get("term_id", "")
+        if row.get("station_id") not in valid_stations:
+            fail(f"{term_id}: term station does not resolve")
+        for subtopic_id in split_ids(row.get("subtopic_ids")):
+            if subtopic_id not in valid_subtopics:
+                fail(f"{term_id}: term subtopic does not resolve: {subtopic_id}")
+        if row.get("verification_status") == "VERIFIED":
+            term_verified += 1
+            for field in [
+                "term_en", "definition_en", "source_title", "source_locator",
+                "source_page_or_table", "source_opened_date",
+            ]:
+                if not row.get(field):
+                    fail(f"{term_id}: VERIFIED term lacks {field}")
+            if row.get("hindi_term_status") == "VERIFIED":
+                for field in [
+                    "term_hi_devanagari", "definition_hi",
+                    "devanagari_proof_status",
+                ]:
+                    if not row.get(field):
+                        fail(f"{term_id}: verified Hindi term lacks {field}")
+                if row.get("devanagari_proof_status") != "PASS":
+                    fail(f"{term_id}: verified Hindi term lacks Devanagari PASS")
+            elif row.get("hindi_term_status") != "NOT_APPLICABLE" or not row.get("notes"):
+                fail(
+                    f"{term_id}: VERIFIED term lacks a verified Hindi term or a "
+                    "reasoned NOT_APPLICABLE Hindi status"
+                )
+    if term_verified == 0:
+        fail("term and Hindi glossary has zero VERIFIED rows")
+
+    build_headers, build_rows = load_tsv(build_provenance_path)
+    if build_headers != EXPECTED_BUILD_PROVENANCE_HEADERS:
+        bad("build provenance ledger headers do not match the frozen schema")
+    build_ids = [row.get("build_id", "") for row in build_rows]
+    if len(set(build_ids)) != len(build_ids):
+        bad("build provenance ledger contains duplicate build_id values")
+    for row in build_rows:
+        build_id = row.get("build_id", "")
+        for field in [
+            "build_datetime_utc", "source_commit", "builder_name",
+            "build_command", "exit_code", "input_files_and_sha256",
+            "output_path", "output_sha256", "output_bytes",
+        ]:
+            if not row.get(field):
+                fail(f"{build_id}: build provenance row lacks {field}")
+        if row.get("exit_code") not in {"", "0"}:
+            fail(f"{build_id}: build provenance row records a failed build")
+
+    official_headers, official_rows = load_tsv(official_source_path)
+    if official_headers != EXPECTED_OFFICIAL_SOURCE_HEADERS:
+        bad("official source inventory headers do not match the frozen schema")
+    official_ids = [row.get("source_id", "") for row in official_rows]
+    if len(set(official_ids)) != len(official_ids):
+        bad("official source inventory contains duplicate source_id values")
+    official_verified = 0
+    for row in official_rows:
+        source_id = row.get("source_id", "")
+        for station_id in split_ids(row.get("station_ids")):
+            if station_id not in valid_stations:
+                fail(f"{source_id}: official source station does not resolve: {station_id}")
+        if row.get("verification_status") == "VERIFIED":
+            official_verified += 1
+            for field in [
+                "title", "publisher", "release_date", "official_locator",
+                "deposited_file_path", "file_sha256", "source_opened_date",
+                "permitted_use",
+            ]:
+                if not row.get(field):
+                    fail(f"{source_id}: VERIFIED official source lacks {field}")
+            deposited = root / row.get("deposited_file_path", "")
+            if not deposited.exists():
+                fail(f"{source_id}: verified official source file is absent")
+            elif sha256_file(deposited) != row.get("file_sha256"):
+                fail(f"{source_id}: verified official source SHA-256 does not match")
+
+    examination_headers, examination_rows = load_tsv(examination_source_path)
+    if examination_headers != EXPECTED_EXAMINATION_SOURCE_HEADERS:
+        bad("examination source inventory headers do not match the frozen schema")
+    examination_ids = [row.get("exam_source_id", "") for row in examination_rows]
+    if len(set(examination_ids)) != len(examination_ids):
+        bad("examination source inventory contains duplicate exam_source_id values")
+    examination_deposited = 0
+    for row in examination_rows:
+        exam_source_id = row.get("exam_source_id", "")
+        if row.get("deposited_file_path"):
+            examination_deposited += 1
+            deposited = root / row.get("deposited_file_path", "")
+            if not deposited.exists():
+                fail(f"{exam_source_id}: deposited examination source file is absent")
+            elif row.get("file_sha256") and sha256_file(deposited) != row.get("file_sha256"):
+                fail(f"{exam_source_id}: examination source SHA-256 does not match")
+
     story_headers, story_rows = load_tsv(story_ledger_path)
     if story_headers != EXPECTED_STORY_HEADERS:
         bad("user story ledger headers do not match the frozen schema")
@@ -950,6 +1267,21 @@ def main(argv=None):
     for row in story_rows:
         if not row.get("acceptance_criteria") or not row.get("negative_test"):
             bad(f"{row.get('story_id')}: story lacks acceptance criteria or negative test")
+        test_command = row.get("test_command", "")
+        if (
+            "speckit_unit_check.py" not in test_command
+            or "--mode implementation" not in test_command
+            or test_command.strip() == "python3 economy/work/audit_economy.py --allow-incomplete"
+        ):
+            bad(
+                f"{row.get('story_id')}: story acceptance command is not bound to "
+                "a scoped strict SpecKit implementation check"
+            )
+        if "must exit non zero" not in row.get("negative_test", ""):
+            bad(
+                f"{row.get('story_id')}: story negative test does not require a "
+                "non zero fixture exit"
+            )
         if row.get("level") == "STATION" and row.get("station_id") not in valid_stations:
             bad(f"{row.get('story_id')}: station story does not resolve")
     stories_accepted = sum(row.get("auditor_status") == "ACCEPTED" for row in story_rows)
@@ -1047,6 +1379,12 @@ def main(argv=None):
         f"fact_claim_rows={len(fact_rows)} verdicts={dict(fact_verdicts)}"
     )
     print(f"number_rows={len(number_rows)} verified={number_verified}")
+    print(
+        f"term_rows={len(term_rows)} verified={term_verified} "
+        f"official_source_rows={len(official_rows)} verified={official_verified} "
+        f"examination_source_rows={len(examination_rows)} deposited={examination_deposited} "
+        f"build_provenance_rows={len(build_rows)}"
+    )
     print(
         f"representation_rows={len(representation_rows)} built={representations_built} "
         f"asset_requests={len(asset_rows)} master={asset_master} hand={asset_hand} "

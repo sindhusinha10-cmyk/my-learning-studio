@@ -461,3 +461,70 @@ Kilo is authorised to start WU-E0 and WU-E0X only. Chapter prose, chapter assets
 Patch directives ECO-P16 to ECO-P21 require a reachable Kilo return commit, manifest reconciliation for the claim of 18 volumes against 14 rows, corrected ledger paths, the canonical chapter filename, compliance with the WU-E0 and Display 02 sequence and a complete unmasked command log.
 
 No resource, dossier, English shelf item or Chapter 01 station is accepted by this verification.
+
+## Auditor 2 Amendment 02: SpecKit unitization and carrier repair
+
+**Date:** 3 November 2026
+
+**Auditor base commit:** `545cd12fd257cc471fc2f212a8a648e29e5b7d89`
+
+**Independent review integrated:** Auditor 1 at planner commit `f965a8b760c2989e64af021e69fb1731e6539d0f`. The final fetch found planner `c51852b5f3bd1a441b30ba707fd422e6c4996e49`; the advance added Polity controls and no Economics resource deposit
+
+**Blueprint:** `economy/blueprints/ARCHITECTURE-06-AMENDMENT-02-SPECKIT-UNITS-AND-CARRIERS.md`
+
+**Formal response:** `economy/work/AUDITOR2-RESPONSE-AUDITOR1-ARCH06-PATCH-01.md`
+
+**Kilo startup instruction:** `economy/prompts/KILO-SPECKIT-UNIT-START-PROMPT-02.md`
+
+**Chief Architect update:** `economy/prompts/ANTIGRAVITY-CHIEF-ARCHITECT-UPDATE-02.md`
+
+**Auditor 1 rerun prompt:** `economy/prompts/AUDITOR1-AMENDMENT02-RERUN-PROMPT-03.md`
+
+### Fresh book scan
+
+The fetched principal branches still contain zero substantive files under `economy/resource/`. The planner advance contains the independent review only. No locally held Economics book is counted until Kilo pushes it under `SKU-SRC-01` with a matching manifest hash.
+
+### Unit system issued
+
+| Control | Count |
+|---|---:|
+| SpecKit units | 44 |
+| Kilo unit stories | 199 |
+| Product stories rebound to scoped strict commands | 182 |
+| Chapter unit files | 26 |
+| Platform and generated unit files | 18 |
+
+The catalogue is `economy/speckit/UNIT-INDEX-01.md`. Machine readable controls are `SPECKIT-UNIT-LEDGER-01.tsv`, `SPECKIT-UNIT-STORY-LEDGER-01.tsv` and `economy/work/speckit_unit_check.py`.
+
+### Carrier repairs
+
+1. Computed numbers refuse silent geography disagreement.
+2. Number ID coverage is counted and cannot blanket a table.
+3. Exemptions apply only to direct text.
+4. Small counts, number words and accessible attributes are scanned.
+5. Number, current and current model expiry uses date arithmetic.
+6. The vintage freeze includes WPI and PPI and records the pending national accounts back series.
+7. Mathematics requires exact formula text, symbol table and result unit.
+8. Fact verdicts require a source page or table.
+9. Current evidence requires series and release fields.
+10. Representation rows are seed only until D2 specific differences and scene decisions are locked.
+11. Term, official source, examination source and build provenance ledgers are issued.
+
+### Test result
+
+| Command | Exit | Result |
+|---|---:|---|
+| SpecKit design check | 0 | 44 units and 199 unit stories validate |
+| `SKU-CTRL-01` implementation | 0 | Control patch passes its scoped check |
+| `SKU-SRC-01` implementation | 1 | Deposited manifest rows remain 0 of 14 |
+| `SKU-CH02` implementation | 1 | Source, evidence, assets and stories remain absent |
+| All 44 implementation checks | Mixed | 1 control pass, 43 expected evidence failures and 0 structural or crash results |
+| Unit test suite | 0 | 31 tests pass |
+| Allow incomplete global audit | 0 | Structural regression only, with 13 substantive failures printed |
+| Strict global audit | 1 | 13 substantive production gates remain red |
+
+### Sequencing and decisions
+
+Kilo is authorised to start `SKU-SRC-01` and `SKU-EXAM-01` in parallel. Chapter prose remains held. The Chief Architect is requested to decide Architecture acceptance, countersigning reviewer, official pack status, books beyond 14, parallel D1 and D2 preparation, vintage confirmation and the future English workstream.
+
+English remains outside this return. No English directory, architecture or coverage ledger was created by the Economics unitization.

@@ -138,3 +138,11 @@ A station mathematics row closes only when:
 The 156 station rows begin with 32 accounting identities, 25 ratios and rates, 21 ratios or comparisons, 19 stock and flow balances, 14 derived formulae, 9 financial ratios or identities, 8 programme arithmetic rows, 7 threshold arithmetic only rows, 6 statistical methods, 5 growth and change rows, 5 index constructions, 4 model relations and 1 spatial ratio.
 
 RR-13 must verify or amend these classifications from deposited books and official methods before chapter drafting.
+
+## Amendment 01: Exact formula carrier
+
+The starting ledger classification is not a researched formula. `MATHEMATICS-COVERAGE-LEDGER-01.tsv` now carries `formula_text`, `symbol_table` and `unit_of_result` beside the formula family.
+
+A station may be marked `RESEARCHED` only when the exact formula, every symbol and the result unit are recorded. A `NO_DERIVATION_WITH_REASON` row must state `NO_FORMULA:` followed by the reason in `formula_text`. Threshold arithmetic remains worked where the station requires it.
+
+`SKU-MATH-01` owns the whole book mathematics closure. Each chapter unit closes its six scoped rows before D2.

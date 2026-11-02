@@ -44,3 +44,9 @@ The build report states source files read, reader files generated, figure count,
 ## 5. Hand edit prohibition
 
 Reader files are generated. A defect in reader output is fixed in chapter source, a canonical ledger, an asset or the builder, then regenerated.
+
+## 6. Build provenance
+
+Every reader output requires one row in `economy/research/BUILD-PROVENANCE-LEDGER-01.tsv`. The row records build time, source commit, builder identity and version, command, exit code, input file hashes, output path, output hash, display, station IDs, story IDs, unit IDs and output bytes.
+
+A reader file with no provenance row is an uncontrolled artefact. It must be regenerated or removed. `SKU-GEN27-01`, `SKU-GEN28-01`, `SKU-BACK-01` and `SKU-BUILD-01` bind their outputs to this rule.

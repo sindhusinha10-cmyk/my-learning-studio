@@ -195,3 +195,17 @@ Tables, category trees and Smart Diagrams carry structure. Long paragraphs are r
 The chapter story is `US-CH04`. Station stories `US-E04-S1` to `US-E04-S6` close only when evidence, representation, mathematics decision, fact decision, current duty, visual packet and examination bridge all pass.
 
 Kilo runs the failing acceptance check first, implements the story, reruns acceptance from the first criterion, then runs unit, regression, render, performance and accessibility checks. Any failed criterion returns the story to analysis and implementation. Kilo may report `DEV_DONE`; Auditor 2 alone records `ACCEPTED`.
+
+## Amendment 02: SpecKit unit binding
+
+**Implementation unit:** `SKU-CH04`
+
+**Unit specification:** `economy/speckit/units/SKU-CH04-04-poverty-work-human-development.md`
+
+**D1 request:** `RR-20`
+
+**Unit stories:** KUS-CH04-01; KUS-CH04-02; KUS-CH04-03; KUS-CH04-04; KUS-CH04-05
+
+D1 closes only from deposited book and official evidence mapped to the six stations and 24 subtopics. D2 closes only when exact formula or no formula decisions, fact source pages, current duties, question routes, term links and 24 distinct representation differences are recorded. The starting representation rows for this display are `SEED_NOT_LOCKED` and do not authorise a build.
+
+The scoped acceptance command is `python3 economy/work/speckit_unit_check.py --unit SKU-CH04 --mode implementation`. Kilo runs it before implementation, reworks every failure and retests from the first criterion. Station stories use the same command with the exact `--station` argument.

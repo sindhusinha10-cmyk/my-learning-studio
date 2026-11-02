@@ -184,3 +184,13 @@ Every component must name at least three station specific facts, values, actors,
 The 624 subtopic rows begin with 147 map plate components, 132 Smart process diagrams, 130 account ledger tables, 72 timeline over data charts, 59 equation and derivation blocks, 35 comparison matrices, 35 data charts with table twins, 11 structured concept card sets, 2 annotated scene plates and 1 category tree with authority cards.
 
 This is a planning distribution, not a production quota. D2 may change a row when the evidence form proves another representation clearer.
+
+## Amendment 01: Seed assignment and D2 difference rule
+
+Auditor 1 measured that the starting representation ledger stamps one identical representation triple across all four subtopics at 145 stations. Those rows are now explicitly `SEED_NOT_LOCKED`. They are search hypotheses, not visual design acceptance.
+
+The ledger now carries `subtopic_specific_difference`, `scene_override_reason` and `d2_lock_status`.
+
+At D2, every subtopic must state what its component does differently from the other three components at the station. Four locked rows with fewer than four distinct differences fail. A scene requirement that D2 assigns to `ACCOUNT_FLOW` or `ACCOUNT_LEDGER_TABLE` must state a scene override reason based on the evidence actually found.
+
+`SKU-VIS-01` owns visual system closure. Each chapter unit owns its 24 D2 rows and cannot mark a component built from a seed assignment alone.

@@ -57,6 +57,7 @@ A row may be marked `VERIFIED` only when the audit harness can see all of the fo
 7. Source title, publisher, locator, page or table and opened date.
 8. Quoted or computed status.
 9. Page home and data twin locator.
+10. A valid next review date that has not passed.
 
 `NOT_APPLICABLE` is permitted only when the notes explain why the field cannot apply. A blank field is never treated as not applicable.
 
@@ -64,15 +65,18 @@ A rate, ratio, share, index, percentage, per capita value or per population valu
 
 A computed value requires a formula and resolvable input number IDs. The calculation uses source precision. Rounding is a presentation rule, not a substitute for the calculation record.
 
+Computed input geographies must agree. A cross geography comparison is permitted only when the row carries a comparison group, a comparability note and a geography field naming every input geography. The denominator label alone does not create a comparison basis.
+
 ## 5. Series vintage freeze
 
-The following official locators were opened on 3 November 2026. They are locators, not deposited book sources. The files themselves enter the resource manifest only after deposit and hashing.
+The governing locators were reviewed again on 3 November 2026 after the Auditor 1 independent source check. They remain locators, not deposited book sources. `SKU-SRC-01` must deposit and hash the governing files before a current value is served.
 
-| Series | Required treatment | Official locator |
-|---|---|---|
-| National Accounts and GDP | Use the 2022-23 base series for current teaching. Treat 2011-12 values as superseded historical material unless an official linked back series is used and the break is stated. | PIB, Understanding the New Series of GDP, 27 February 2026: https://www.pib.gov.in/FaqDetails.aspx?NoteId=157582&ModuleId=4&reg=3&lang=1 |
-| CPI | Use base 2024 = 100 for the current CPI series and state the basket or weight change where comparison crosses the revision. | PIB Backgrounder, Counting What Counts, 28 January 2026: https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2219549&reg=3&lang=2 |
-| IIP | Use the 2022-23 base where the current IIP series is used. A row from the 2011-12 IIP series must be labelled as historical or officially linked. | PIB Backgrounder, Counting What Counts, 28 January 2026: https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2219549&reg=3&lang=2 |
+| Series | Current base or state | Release position | Required treatment | Governing locator |
+|---|---|---|---|---|
+| National Accounts and GDP | Base 2022-23; earlier base 2011-12 | Current estimates released 27 February 2026; official back series expected by December 2026 | Use the 2022-23 series for current teaching. Treat 2011-12 values as superseded historical material. Record a long comparison as pending until the official back series is deposited. | PIB, Understanding the New Series of GDP, 27 February 2026: https://www.pib.gov.in/FaqDetails.aspx?NoteId=157582&ModuleId=4&reg=3&lang=1 |
+| CPI | Base 2024 = 100; earlier base 2012 = 100 | New series position stated for 12 February 2026; deposit the governing press note, FAQ and annexure before served use | Use base 2024 for current CPI teaching. Label an older row as base 2012, not as part of the national accounts 2011-12 break. | PIB Backgrounder, Counting What Counts, 28 January 2026: https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2219549&reg=3&lang=2 |
+| IIP | Base 2022-23; earlier base 2011-12 | New series position dated 1 June 2026 in the Auditor 1 source review; deposit the MoSPI FAQ and release before served use | Use the 2022-23 base for the current IIP. A 2011-12 row is historical or officially linked only. The earlier planning date of 28 May 2026 is not the release date. | MoSPI IIP new series material to be deposited in `OFFICIAL-SOURCE-INVENTORY-01.tsv` |
+| WPI and PPI | Base 2022-23; earlier WPI base 2011-12 discontinued | New series released 15 June 2026 | Use the 2022-23 WPI and PPI position for current teaching. Do not cite the February 2026 GDP FAQ sentence on the existing WPI as though it survived the June release. Published linking factors may be recorded, with the compiler position that no linking method is prescribed. | PIB, Press Release on New Series of Wholesale Price Index and Producer Price Indices with Base Year 2022-23, PRID 2272872, 15 June 2026 |
 
 The freeze is a comparability rule, not a ban on history. An old value may be taught when the historical method itself is the subject. It must not be spliced into a current chart, growth calculation or ranking without an official link and a visible series break.
 
@@ -80,10 +84,11 @@ The freeze is a comparability rule, not a ban on history. An old value may be ta
 
 - `CURRENT_SERIES`
 - `OFFICIAL_LINKED_BACK_SERIES`
+- `BACK_SERIES_PENDING_DECEMBER_2026`
 - `SUPERSEDED_SERIES_HISTORICAL_ONLY`
 - `NOT_APPLICABLE`
 
-Linked and superseded rows require a comparability note.
+Linked, pending and superseded rows require a comparability note. A national accounts row may not use `OFFICIAL_LINKED_BACK_SERIES` until an opened back series source exists under the harness date and title rule.
 
 ## 6. HTML contract
 
@@ -93,25 +98,27 @@ An inline served value uses a number reference:
 <span data-number-id="NUM-E02-S1-001">4.5 percent</span>
 ```
 
-A table, figure or chart may carry several values:
+A table, figure or chart may carry several values only when the number of distinct declared IDs is at least the number of visible data values in the covered element:
 
 ```html
 <figure data-number-ids="NUM-E02-S1-001 NUM-E02-S1-002">
 ```
 
+In production, values should normally be tagged at cell, row, label or component level. A whole table should not use one ID as a blanket.
+
 A number that is not an economic data value, such as an examination mark from a notification pattern, may be exempted only with a reason:
 
 ```html
-<p data-number-exempt="Pattern value carried in the official notification inventory">
+<p data-number-exempt="Pattern value carried in the official notification inventory">200 marks</p>
 ```
 
-The exemption does not create evidence. It only tells the census why the token is outside the data value ledger.
+The exemption applies only to the direct text of that element. A descendant span, cell or figure requires its own number ID or exemption. The exemption does not create evidence. It only tells the census why the direct token is outside the data value ledger.
 
 ## 7. Census limits
 
-`number_census.py` is a floor, not a substitute for reading. It catches decimals, grouped numbers, percentages, currency values, large counts and numbers followed by common economic units when they lack a number ID ancestor. It also rejects unknown IDs, unverified IDs and referenced rows without a unit.
+`number_census.py` is a floor, not a substitute for reading. It catches decimals, grouped numbers, percentages, currency values, large counts, controlled small counts, controlled number words, accessible attribute values and numbers followed by common economic units. It rejects unknown IDs, unverified IDs, referenced rows without a unit and a covering element whose visible data values exceed its distinct declared IDs.
 
-The audit harness runs the same census on every present chapter draft. Human proof still checks small counts, number words, chart geometry and whether the printed value matches the ledger value.
+The audit harness runs the same census on every present chapter draft. Human proof remains responsible for values generated only at runtime, chart geometry that carries no accessible label, unusual number language outside the controlled list and whether the printed value matches the ledger value and source table.
 
 ## 8. Workflow
 

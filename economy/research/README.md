@@ -99,7 +99,7 @@ Result received
 -> D2 may lock only from accepted rows
 ```
 
-Canonical destinations include current evidence, book coverage, question, schemes, mathematics, fact check, number, representation and asset ledgers.
+Canonical destinations include current evidence, book coverage, official source inventory, examination source inventory, question, schemes, mathematics, fact check, number, term and glossary, representation, asset and build provenance ledgers. The owning SpecKit unit is recorded in the ingestion report.
 
 Before manual ingestion, run:
 
@@ -113,7 +113,7 @@ For a combined return, add `--split-to economy/research/research-result`. The ch
 
 Banking awareness is RR-01. Madhya Pradesh economy is RR-02. India structural and detailed current are RR-03 and RR-04. Data watch is RR-05. Schemes watch is RR-06.
 
-A current result row must state event date, stream, window, old position, new position, affected variable or rule, station and subtopic IDs, official locator and next review date.
+A current result row must state event date, stream, window, old position, new position, affected variable or rule, indicator or series, base or price basis, series vintage, release status and date, station and subtopic IDs, official locator, source page or table and next review date. A policy event may state `NOT_APPLICABLE` for a series field only with a note explaining why no series applies.
 
 ## 8. Status vocabulary
 

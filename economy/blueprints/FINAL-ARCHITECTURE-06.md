@@ -338,3 +338,13 @@ The next auditable work is Phase 1: WU-E0 for books and briefs, WU-E0X for offic
 Auditor 1 Round 47 identified a missing per number carrier. `NUMBER-AND-DATA-VALUE-SYSTEM-01.md` and `ECONOMY-NUMBER-LEDGER-01.tsv` now govern every served data value. A verified row must carry period, geography, unit, denominator where required, base or price basis, definition or series, series vintage, break status, release status, source and calculation record. Chapter HTML references values through number IDs and the audit harness runs the number census.
 
 `PHASE1-INTAKE-EXECUTION-01.md` adds tested resource inventory, PDF text triage and research result validation commands. The ledger contains zero invented values at amendment issue, and RR-07 is a negative inventory. The amendment closes a control defect. It does not close WU-E0 or authorise chapter production.
+
+## Amendment 02: SpecKit units and missing carriers
+
+Auditor 1 independently reviewed Architecture 06 at planner commit `f965a8b760c2989e64af021e69fb1731e6539d0f` and returned `PATCH REQUIRED`. The ID spine and schemas were not rejected. Eight mechanical repairs were required.
+
+`ARCHITECTURE-06-AMENDMENT-02-SPECKIT-UNITS-AND-CARRIERS.md` now divides all remaining work into 44 SpecKit units and 199 Kilo unit stories. It adds a scoped strict unit checker, rebinds all 182 product stories, repairs number geography, coverage, exemption and expiry controls, and completes formula, fact page, current vintage, terminology, source inventory and build provenance carriers.
+
+The representation ledger is explicitly a seed until each row receives a D2 specific difference. The vintage freeze includes WPI and PPI and records the pending national accounts back series honestly.
+
+Architecture 06 as amended still requires a Chief Architect acceptance instrument and a countersigning reviewer with no authorship of the architecture. Production remains at source and examination lock.

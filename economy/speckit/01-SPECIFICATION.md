@@ -33,11 +33,13 @@ A generated Economy book for UPSC and MPPSC candidates covering Indian economy, 
 | FR-13 | Search resolves terms, formulae, stations, schemes, current IDs and question IDs |
 | FR-14 | Every generated output can be regenerated from canonical files |
 
-## 4. User story system
+## 4. User story and SpecKit unit system
 
-`USER-STORY-AND-ACCEPTANCE-LEDGER-01.tsv` contains 182 stories: 26 chapter stories and 156 station stories.
+`USER-STORY-AND-ACCEPTANCE-LEDGER-01.tsv` contains 182 product stories: 26 chapter stories and 156 station stories.
 
-A story is the unit of implementation. A chapter return may close six station stories and its chapter story only when every acceptance criterion passes.
+`SPECKIT-UNIT-LEDGER-01.tsv` contains 44 implementation units. `SPECKIT-UNIT-STORY-LEDGER-01.tsv` contains 199 Kilo unit stories. Every unit has one file under `economy/speckit/units/` and one scoped strict checker command.
+
+A SpecKit unit is the unit of implementation and reporting. A chapter return may close six station stories and its chapter story only when its chapter unit implementation check and every acceptance criterion pass. Product story counts and unit story counts are separate controls and are never added together as evidence.
 
 ## 5. Acceptance language
 

@@ -398,7 +398,73 @@ Kilo Code replies by patch ID. A directive closes only when Auditor 2 reruns its
 
 **Required change:** Before drafting a numerical sentence, table, chart, formula example, current card or question solution, create the number rows from the opened source table. Tag served values with `data-number-id` or `data-number-ids`. Use the current official series vintage or mark linked and superseded values with a comparability note.
 
-**Acceptance test:** `audit_economy.py` validates the number schema and verified row fields. `number_census.py` reports zero findings on the submitted HTML. A verified rate, ratio, share or index without a denominator, or a computed value without formula and input IDs, fails.
+**Acceptance test:** `audit_economy.py` validates the number schema and verified row fields. `number_census.py` reports zero findings on the submitted HTML. A verified rate, ratio, share or index without a denominator, a computed value without formula and input IDs, mixed input geography without a comparison basis, an expired verified row, a table whose values exceed its declared IDs, or a descendant hidden under an exemption fails.
+
+### ECO-P16 to ECO-P21: Claimed deposit and Chapter 01 correction
+
+These directives were issued in `AUDITOR2-VERIFICATION-RESOURCES-CH01-01.md` at commit `545cd12fd257cc471fc2f212a8a648e29e5b7d89`. They require a reachable Kilo return, reconciliation of 18 claimed volumes against the 14 row manifest, corrected ledger paths, the canonical `01-economic-reasoning.html` filename, compliance with source and Display 02 sequencing, and complete unmasked command logs.
+
+**Acceptance test:** The branch tree and manifest at the named Kilo return commit prove every deposited file by path and hash. An unpushed local claim remains `NOT VERIFIED`.
+
+### ECO-P22: Execute through individual SpecKit units
+
+**Severity:** BLOCKER at work item acceptance
+
+**Evidence:** Auditor 1 found all 182 product stories bound to one allow incomplete command that exits zero on an empty book. Amendment 02 issues 44 units, 199 Kilo unit stories and `speckit_unit_check.py`.
+
+**Required change:** Kilo works and reports by `SKU` unit. Every story uses its scoped strict implementation command, a negative fixture that must exit non zero, and a test, rework and retest loop from the first failed criterion.
+
+**Acceptance test:** Design mode validates the catalogue. The submitted unit implementation mode exits zero. A story rebound to allow incomplete alone is a structural failure.
+
+### ECO-P23: Close exact mathematics, fact, current and term carriers by scoped slice
+
+**Severity:** BLOCKER at D2 and display submission
+
+**Evidence:** The starting mathematics ledger named formula families, fact verdicts lacked pages, current rows lacked series fields and no term carrier existed.
+
+**Required change:** For each display, populate exact `formula_text`, `symbol_table` and `unit_of_result` or a reasoned no formula state. Give every verdict a source page or table. Give current rows series and release fields. Link load bearing terms and Hindi equivalents in the term ledger.
+
+**Acceptance test:** Seeded missing formula, page, series and Hindi proof rows fail. The scoped chapter unit remains red until its six station slices close.
+
+### ECO-P24: Treat representation assignments as seed only until D2
+
+**Severity:** BLOCKER at visual build
+
+**Evidence:** Auditor 1 measured one identical representation triple across all four subtopics at 145 stations.
+
+**Required change:** At D2, state a distinct difference for every subtopic component. A scene requirement assigned to an account carrier requires a specific override reason. Change the seed carrier when D1 evidence supports a better representation.
+
+**Acceptance test:** A locked station has four distinct differences. A built component without a D2 lock fails. Auditor 2 proofs the rendered component against the stated difference.
+
+### ECO-P25: Deposit the amended official vintage pack
+
+**Severity:** BLOCKER for Display 02 D1 acceptance and current series teaching
+
+**Evidence:** The first vintage freeze omitted WPI and PPI, used a planning date for IIP, did not separate the earlier CPI base and allowed a national accounts linked series state before the expected back series exists.
+
+**Required change:** Deposit and hash governing National Accounts, ACNAS, CPI, IIP and WPI or PPI material in `OFFICIAL-SOURCE-INVENTORY-01.tsv`. Mark an undepositable item precisely. Use `BACK_SERIES_PENDING_DECEMBER_2026` where no official national accounts link exists.
+
+**Acceptance test:** Verified official inventory rows resolve to deposited files and hashes. A current row using a discontinued series without historical labelling fails source audit.
+
+### ECO-P26: Record generated output provenance
+
+**Severity:** BLOCKER at generated apparatus and reader submission
+
+**Evidence:** No carrier previously recorded which ledger state and builder produced a generated page.
+
+**Required change:** Record every Display 27, Display 28, register and reader output in `BUILD-PROVENANCE-LEDGER-01.tsv` with source commit, command, input hashes, output hash, story IDs and unit IDs.
+
+**Acceptance test:** Regeneration from the recorded source state reproduces the output hash. A reader file with no provenance row is removed or regenerated.
+
+### ECO-P27: Obtain independent Architecture acceptance
+
+**Severity:** BLOCKER for calling Architecture 06 accepted
+
+**Evidence:** Auditor 2 authored Architecture 06. Auditor 1 measured the system and returned a patch verdict but did not issue final independent acceptance. Kilo implements against the architecture.
+
+**Required change:** The Chief Architect issues the acceptance instrument and names a countersigning reviewer with no authorship of Architecture 06. The reviewer reruns the Amendment 02 seeded battery.
+
+**Acceptance test:** A written verdict names the exact commit, seeded results and reviewer. Until then the correct state is control patch issued for independent rerun.
 
 ## 10. Milestone reporting to the Chief Architect
 

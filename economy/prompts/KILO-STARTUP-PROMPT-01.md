@@ -131,3 +131,7 @@ Do not invent substitutes. Send a blocker update naming:
 Use `SUBMITTED FOR AUDIT` or `DEV_DONE` for completed work. Only Auditor 2 may record `ACCEPTED`.
 
 Begin with the startup update now.
+
+## Supersession note
+
+Startup Prompt 02 at `economy/prompts/KILO-SPECKIT-UNIT-START-PROMPT-02.md` supersedes the immediate queue in this prompt after Architecture 06 Amendment 02. `WU-E0` is executed as `SKU-SRC-01`. `WU-E0X` is executed as `SKU-EXAM-01`. The production hold and Display 02 sequence remain unchanged.

@@ -54,7 +54,14 @@ Open the current branch versions before writing anything.
 | `economy/assets/ASSET-GENERATION-SYSTEM-01.md` | SVG creation, Omni release, aspect ratio, typography, storage and human proof rules |
 | `economy/assets/SVG-IMAGE-REQUEST-LEDGER-01.tsv` | 936 asset requests: 156 master plates, 156 hand redraw specifications and 624 components |
 | `economy/assets/OMNI-IMAGE-PROMPT-QUEUE-01.tsv` and `OMNI-IMAGE-PROMPTS-01.md` | 141 scene decisions and the controlled prompt release file |
-| `economy/speckit/` | Constitution, specification, technical plan, tasks, tests, performance and 182 user stories |
+| `economy/speckit/` | Constitution, specification, technical plan, tasks, tests, performance, 182 product stories, 44 SpecKit units and 199 Kilo unit stories |
+| `economy/blueprints/ARCHITECTURE-06-AMENDMENT-02-SPECKIT-UNITS-AND-CARRIERS.md` | Auditor 1 patch integration, unit contract, repaired carriers and current execution sequence |
+| `economy/speckit/UNIT-INDEX-01.md` and `economy/speckit/units/` | One independently testable specification file for every Kilo unit |
+| `economy/work/speckit_unit_check.py` | Scoped strict design and implementation checker for each unit and station story |
+| `economy/research/TERM-AND-GLOSSARY-LEDGER-01.tsv` | Definitions, false friends, symbols, Hindi terms and Devanagari proof |
+| `economy/research/OFFICIAL-SOURCE-INVENTORY-01.tsv` | Deposited official data releases, hashes, series state and permitted use |
+| `economy/research/EXAMINATION-SOURCE-INVENTORY-01.tsv` | Official syllabus, notification, paper and key deposit inventory |
+| `economy/research/BUILD-PROVENANCE-LEDGER-01.tsv` | Source commit, builder, input hashes and output hashes for generated files |
 | `economy/work/GSD-ROADMAP-01.md` | Ten delivery phases, numbered 0 to 9, and 37 subphases |
 | `economy/book/BOOK-BUILD-CONTRACT-01.md` | Source to generated reader build contract |
 | `economy/prototypes/REPRESENTATION-GALLERY-01.html` | Non served modern HTML representation proof only |
@@ -94,12 +101,20 @@ Do not assume that earlier chat claims are present in Git.
 | Tier A handwritten answers completed | 0 |
 | Visual density rows designed | 156 |
 | Visual rows proofed on a built surface | 0 |
+| SpecKit units designed | 44 |
+| Kilo unit stories designed | 199 |
+| SpecKit units at scoped implementation pass | 1 control unit only |
+| Verified term rows | 0 |
+| Verified official source inventory rows | 0 |
+| Deposited examination inventory files | 0 |
 
 Commit prefix `a1c71ed` was not reachable from the fetched repository during the intake audit. You must locate and publish the claimed material, or report the blocker with exact evidence.
 
-## 3. Your first task: WU-E0 Source lock
+## 3. Your first tasks: `SKU-SRC-01` and `SKU-EXAM-01`
 
-Do this before chapter prose.
+The user facing startup instruction is `economy/prompts/KILO-SPECKIT-UNIT-START-PROMPT-02.md`. It supersedes the queue order in Startup Prompt 01. This master prompt remains the complete build authority.
+
+Do source and examination lock before chapter prose. Run the unit design check first, then record the failing source and examination implementation checks.
 
 1. Fetch `arena/861081c9-mp` and record the exact head.
 2. Search your local repository, reflogs, worktrees and object store for commit `a1c71ed`.
@@ -123,7 +138,7 @@ Run this inventory in parallel with WU-E0. Report it as `KC-E0X` when pushed.
 1. Locate the current UPSC and MPPSC syllabi and notifications.
 2. Locate official UPSC and MPPSC Prelims papers, Mains papers and answer keys where the commission publishes them.
 3. Place deposited examination files under `economy/resource/exam/` unless Auditor 2 approves another path in writing.
-4. Inventory commission, examination, year, paper, language, file path, SHA-256, page count, official key status and extraction state.
+4. Inventory every file in `economy/research/EXAMINATION-SOURCE-INVENTORY-01.tsv` with track, stage, document type, year, paper, authority, official locator, file path, SHA-256, bytes, page count, opened date, syllabus or pattern status, key status and extraction state.
 5. Separate deposited files, official online locators not yet deposited and missing years.
 6. Do not extract a PYQ claim from a solved paper book, coaching compilation or memory based register.
 7. If the official set is missing, send the exact blocker. Chapter source mapping may continue, but every question output remains MODEL design only and Displays 27 and 28 remain blocked as PYQ products.
@@ -863,3 +878,24 @@ Every display report now adds:
 - unit test count and unpiped regression exits;
 - phone, print, no script, keyboard and performance proof;
 - creative review changes accepted or rejected.
+
+## Amendment 02: SpecKit unit execution
+
+All work in this master prompt is executed through the 44 units in `economy/speckit/UNIT-INDEX-01.md`. The unit file is the immediate work contract. This master prompt supplies whole book law, lane ownership and quality rules.
+
+For every unit:
+
+1. Run design mode.
+2. Run implementation mode before coding and keep the red result as the failing test.
+3. Implement one story slice.
+4. Test.
+5. Rework the responsible layer on failure.
+6. Retest from the first criterion.
+7. Run the full unit test suite and global regression.
+8. Push one unit return and append the unit report.
+
+A product story command that uses only `--allow-incomplete` is invalid. The scoped unit implementation check is the story acceptance command. The strict global audit binds at `SKU-FREEZE-01`.
+
+Representation rows begin as `SEED_NOT_LOCKED`. Do not build from a seed choice without a D2 specific difference. A scene requirement assigned to an account carrier requires a reason.
+
+The amended number contract forbids silent geography mixing, blanket number ID coverage, descendant exemption and expired verified values. Formula rows require exact formula text, symbols and result unit. Fact verdicts require a page or table. Current rows require series and release fields. Hindi terms require the term ledger and Devanagari proof.

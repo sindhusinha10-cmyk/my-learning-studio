@@ -81,3 +81,22 @@ Every return reports:
 - Performance result where reader output changed.
 - Creative review changes.
 - Known gaps and next parallel tasks.
+
+## 7. Scoped SpecKit unit tests
+
+Design mode validates the catalogue:
+
+```text
+python3 economy/work/speckit_unit_check.py --mode design
+```
+
+Implementation mode is the positive command for one unit:
+
+```text
+python3 economy/work/speckit_unit_check.py --unit SKU-CH02 --mode implementation
+python3 economy/work/speckit_unit_check.py --unit SKU-CH02 --station E02-S1 --mode implementation
+```
+
+The minimum seeded battery now also includes a mixed geography computed ratio, a table whose values exceed its declared number IDs, a descendant value under an exempt element, expired number and current rows, a formula row without exact formula fields, a fact verdict without a source page and a product story rebound to the allow incomplete command alone.
+
+A negative fixture passes as a test only when the scoped checker exits non zero for the seeded reason and the clean completed unit exits zero.

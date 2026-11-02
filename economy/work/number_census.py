@@ -3,11 +3,16 @@
 
 The production contract is explicit. A numerical data value in chapter
 HTML must be inside an element carrying data-number-id or
-data-number-ids, unless the surrounding element carries a reasoned
-data-number-exempt attribute. Years, station labels and ordinary
-navigation counters are not data values and are ignored by this first
-census. Decimals, grouped numbers, percentages, currency values and
-numbers followed by common economic units are treated as data values.
+data-number-ids. The number of visible data values in that covered
+element may not exceed the number of distinct IDs declared on the
+covering element. A reasoned data-number-exempt attribute applies only
+to the direct text of the element carrying it, never to descendants.
+Years, station labels and ordinary navigation counters are not data
+values. Decimals, grouped numbers, percentages, currency values,
+small counts followed by controlled count nouns, number words followed
+by controlled units, and numbers followed by common economic units are
+treated as data values. Accessible attribute text in alt, aria-label,
+title, data-value and data-label is also scanned.
 
 This tool does not decide whether a value is true. The Economy audit
 harness validates the ledger fields, and Auditor 2 opens the source.
@@ -54,6 +59,33 @@ DATA_UNITS = {
     "million", "percent", "persons", "ratio", "rupee", "rupees",
     "times", "tonne", "tonnes", "trillion", "workers",
 }
+COUNT_NOUNS = {
+    "airports", "banks", "beneficiaries", "branches", "companies",
+    "crops", "districts", "enterprises", "factories", "farms",
+    "firms", "hospitals", "households", "markets", "persons",
+    "plants", "ports", "projects", "schemes", "schools", "seats",
+    "units", "villages", "workers", "zones",
+}
+NUMBER_WORD_TOKENS = (
+    "zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|"
+    "twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|"
+    "nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|"
+    "hundred|thousand|lakh|lakhs|crore|crores|million|billion|trillion"
+)
+NUMBER_WORD_RE = re.compile(
+    rf"\b(?P<words>(?:{NUMBER_WORD_TOKENS})(?:[-\s]+(?:{NUMBER_WORD_TOKENS}))* )"
+    r"(?P<unit>percent|per\s+cent|%|crore|crores|lakh|lakhs|million|"
+    r"billion|trillion|tonne|tonnes|hectare|hectares|kilogram|"
+    r"kilograms|kg|kilometre|kilometres|km|litre|litres|rupee|rupees|"
+    r"household|households|person|persons|worker|workers|village|"
+    r"villages|district|districts|school|schools|hospital|hospitals|"
+    r"bank|banks|branch|branches|seat|seats|zone|zones|crop|crops|"
+    r"factory|factories|enterprise|enterprises|firm|firms|company|"
+    r"companies|project|projects|scheme|schemes|beneficiary|"
+    r"beneficiaries|farm|farms|market|markets|port|ports|airport|"
+    r"airports|plant|plants|unit|units|times)?\b",
+    re.IGNORECASE,
+)
 NUMBER_RE = re.compile(
     r"(?P<prefix>₹|Rs\.?|USD|\$)?\s*"
     r"(?P<number>\d{1,3}(?:,\d{2,3})+(?:\.\d+)?|\d+\.\d+|\d+)"
@@ -95,6 +127,9 @@ class ElementFrame:
     tag: str
     number_ids: tuple[str, ...] = ()
     exempt_reason: str = ""
+    line: int = 0
+    data_value_count: int = 0
+    evaluated: bool = False
 
 
 def load_number_ledger(path: Path) -> dict[str, dict[str, str]]:
@@ -135,7 +170,7 @@ def _is_data_number(match: re.Match[str], text: str) -> bool:
         return True
     if suffix == "%" or suffix.startswith("per cent"):
         return True
-    if suffix in DATA_UNITS:
+    if suffix in DATA_UNITS or suffix in COUNT_NOUNS:
         return True
     if "," in number or "." in number:
         return True
@@ -146,6 +181,33 @@ def _is_data_number(match: re.Match[str], text: str) -> bool:
         if value >= 1000:
             return True
     return False
+
+
+def _find_data_values(text: str) -> list[str]:
+    values: list[tuple[int, str]] = []
+    digit_spans: list[tuple[int, int]] = []
+    for match in NUMBER_RE.finditer(text):
+        if _is_data_number(match, text):
+            values.append((match.start(), match.group(0).strip()))
+            digit_spans.append(match.span())
+    scale_words = {"lakh", "lakhs", "crore", "crores", "million", "billion", "trillion"}
+    for match in NUMBER_WORD_RE.finditer(text):
+        if any(start <= match.start() < end for start, end in digit_spans):
+            continue
+        before = text[max(0, match.start() - 24) : match.start()]
+        if REFERENCE_PREFIX_RE.search(before) or MONTH_RE.search(before):
+            continue
+        words = {
+            token.lower()
+            for token in re.split(r"[-\s]+", match.group("words"))
+            if token
+        }
+        unit = (match.group("unit") or "").strip().lower()
+        if unit or words.intersection(scale_words):
+            value = match.group(0).strip()
+            if value:
+                values.append((match.start(), value))
+    return [value for _start, value in sorted(values)]
 
 
 class NumberCensusParser(HTMLParser):
@@ -207,44 +269,49 @@ class NumberCensusParser(HTMLParser):
                     line,
                 )
             )
-        return ElementFrame(tag, ids, exempt)
+        return ElementFrame(tag, ids, exempt, line)
 
-    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
-        tag = tag.lower()
-        if tag in IGNORED_ELEMENTS:
-            self.ignored_depth += 1
+    def _evaluate_frame(self, frame: ElementFrame) -> None:
+        if frame.evaluated:
             return
-        if tag not in VOID_ELEMENTS:
-            self.stack.append(self._frame(tag, attrs))
-        else:
-            self._frame(tag, attrs)
+        frame.evaluated = True
+        distinct_ids = set(frame.number_ids)
+        if distinct_ids and frame.data_value_count > len(distinct_ids):
+            self.findings.append(
+                CensusFinding(
+                    "NUMBER_ID_COVERAGE_EXCEEDED",
+                    (
+                        f"element declares {len(distinct_ids)} distinct number IDs "
+                        f"for {frame.data_value_count} visible data values"
+                    ),
+                    frame.line,
+                    value=str(frame.data_value_count),
+                    number_id=sorted(distinct_ids)[0],
+                )
+            )
 
-    def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
-        if tag.lower() not in IGNORED_ELEMENTS:
-            self._frame(tag.lower(), attrs)
-
-    def handle_endtag(self, tag: str) -> None:
-        tag = tag.lower()
-        if tag in IGNORED_ELEMENTS:
-            self.ignored_depth = max(0, self.ignored_depth - 1)
+    def _process_text(
+        self,
+        data: str,
+        line: int,
+        stack: list[ElementFrame] | None = None,
+    ) -> None:
+        active_stack = self.stack if stack is None else stack
+        values = _find_data_values(data)
+        if not values:
             return
-        for index in range(len(self.stack) - 1, -1, -1):
-            if self.stack[index].tag == tag:
-                del self.stack[index:]
-                break
-
-    def handle_data(self, data: str) -> None:
-        if self.ignored_depth or not data.strip():
+        if active_stack:
+            top = active_stack[-1]
+            if top.exempt_reason and not top.number_ids:
+                return
+        covering = next(
+            (frame for frame in reversed(active_stack) if frame.number_ids),
+            None,
+        )
+        if covering is not None:
+            covering.data_value_count += len(values)
             return
-        covered = any(frame.number_ids for frame in self.stack)
-        exempt = any(frame.exempt_reason for frame in self.stack)
-        if covered or exempt:
-            return
-        line = self.getpos()[0]
-        for match in NUMBER_RE.finditer(data):
-            if not _is_data_number(match, data):
-                continue
-            value = match.group(0).strip()
+        for value in values:
             self.findings.append(
                 CensusFinding(
                     "UNREGISTERED_NUMBER",
@@ -253,6 +320,63 @@ class NumberCensusParser(HTMLParser):
                     value=value,
                 )
             )
+
+    def _process_attributes(
+        self,
+        frame: ElementFrame,
+        attrs: list[tuple[str, str | None]],
+        stack: list[ElementFrame],
+    ) -> None:
+        values = {name.lower(): value or "" for name, value in attrs}
+        for attribute in ["alt", "aria-label", "title", "data-value", "data-label"]:
+            text = values.get(attribute, "").strip()
+            if text:
+                self._process_text(text, frame.line, stack=stack)
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        tag = tag.lower()
+        if tag in IGNORED_ELEMENTS:
+            self.ignored_depth += 1
+            return
+        frame = self._frame(tag, attrs)
+        if tag not in VOID_ELEMENTS:
+            self.stack.append(frame)
+            self._process_attributes(frame, attrs, self.stack)
+        else:
+            self._process_attributes(frame, attrs, self.stack + [frame])
+            self._evaluate_frame(frame)
+
+    def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        tag = tag.lower()
+        if tag in IGNORED_ELEMENTS:
+            return
+        frame = self._frame(tag, attrs)
+        self._process_attributes(frame, attrs, self.stack + [frame])
+        self._evaluate_frame(frame)
+
+    def handle_endtag(self, tag: str) -> None:
+        tag = tag.lower()
+        if tag in IGNORED_ELEMENTS:
+            self.ignored_depth = max(0, self.ignored_depth - 1)
+            return
+        for index in range(len(self.stack) - 1, -1, -1):
+            if self.stack[index].tag == tag:
+                closing = self.stack[index:]
+                del self.stack[index:]
+                for frame in reversed(closing):
+                    self._evaluate_frame(frame)
+                break
+
+    def handle_data(self, data: str) -> None:
+        if self.ignored_depth or not data.strip():
+            return
+        self._process_text(data, self.getpos()[0])
+
+    def close(self) -> None:
+        super().close()
+        for frame in reversed(self.stack):
+            self._evaluate_frame(frame)
+        self.stack.clear()
 
 
 def census_html(

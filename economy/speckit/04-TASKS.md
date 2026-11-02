@@ -13,6 +13,8 @@ Each numbered task is one auditable work item or a small commit sequence. A task
 | T0.3 | Issue 182 user stories | Story ledger validates |
 | T0.4 | Extend audit harness and unit tests | Negative tests fail for seeded defects |
 | T0.5 | Build representation gallery prototype | Prototype proof only, not a chapter |
+| T0.6 | Integrate Auditor 1 Architecture 06 patch list | Number geography, coverage, exemption and expiry controls refuse seeded defects |
+| T0.7 | Divide production into 44 SpecKit units | 44 unit files, 199 Kilo unit stories and scoped checker design pass |
 
 ## Phase 1: Source and examination lock
 
@@ -71,3 +73,9 @@ Generate Display 28, B.1 to B.4, reader home, module index, search and print out
 ## Phase 9: Freeze
 
 Refresh current rows, expire stale questions, rerun full regression, produce final counts and request Auditor 2 final acceptance.
+
+## SpecKit unit execution rule
+
+The phase tasks are executed through `SPECKIT-UNIT-LEDGER-01.tsv`. A phase task may span several units, but a Kilo return names exactly one primary unit. Parallel preparation may be reported only as preparation, not as a second completed unit.
+
+The unit catalogue is `UNIT-INDEX-01.md`. Kilo begins with the design check, records a failing implementation check, implements, reworks and retests from the first failed criterion. The scoped implementation check is the unit acceptance command. The global allow incomplete audit is regression until `SKU-FREEZE-01`.

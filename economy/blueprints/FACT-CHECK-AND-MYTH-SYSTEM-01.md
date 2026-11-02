@@ -122,3 +122,9 @@ A station fact row closes only when:
 The audit harness and human review must prove that the system can fail.
 
 Required negative cases are a missing locator, a changed denominator, an outdated scheme status, a model question labelled as a PYQ, a revised estimate used as final, and a causal claim drawn only from a timeline.
+
+## Amendment 01: Page level verdict carrier
+
+`FACT-CHECK-LEDGER-01.tsv` now carries `source_page_or_table`. A verdict for a book, survey, report or official PDF must name the exact page, table, annexure or section that settles the claim. A document level locator alone is insufficient.
+
+`SKU-FACT-01` owns claim closure. Each chapter unit supplies its scoped load bearing claims before D2 and D3.

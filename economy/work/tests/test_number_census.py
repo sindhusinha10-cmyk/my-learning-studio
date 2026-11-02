@@ -67,6 +67,47 @@ class NumberCensusTests(unittest.TestCase):
         )
         self.assertIn("NUMBER_WITHOUT_UNIT", {finding.code for finding in findings})
 
+    def test_one_number_id_cannot_cover_a_table_of_values(self):
+        html = """
+        <table data-number-id="NUM-E02-S1-001">
+          <tr><td>9.7 percent</td><td>1,23,456 crore</td></tr>
+          <tr><td>8.1 percent</td><td>2,34,567 crore</td></tr>
+        </table>
+        """
+        findings, _ = census.census_html(
+            html, {"NUM-E02-S1-001": ledger_row()}
+        )
+        self.assertIn(
+            "NUMBER_ID_COVERAGE_EXCEEDED",
+            {finding.code for finding in findings},
+        )
+
+    def test_exemption_applies_only_to_direct_text(self):
+        html = """
+        <p data-number-exempt="Pattern count held in the notification inventory">
+          The paper has 5 zones.
+          <span>Output reached 9.7 percent.</span>
+        </p>
+        """
+        findings, _ = census.census_html(html, {})
+        self.assertEqual(
+            [finding.code for finding in findings], ["UNREGISTERED_NUMBER"]
+        )
+
+    def test_small_counts_number_words_and_attributes_are_visible(self):
+        cases = [
+            "<p>The district has 441 villages.</p>",
+            "<p>Output was twelve crore tonnes.</p>",
+            '<p><img alt="Production reached 9.7 percent"></p>',
+        ]
+        for html in cases:
+            with self.subTest(html=html):
+                findings, _ = census.census_html(html, {})
+                self.assertIn(
+                    "UNREGISTERED_NUMBER",
+                    {finding.code for finding in findings},
+                )
+
     def test_year_and_reasoned_exemption_do_not_fail(self):
         html = """
         <p>Display 02 begins with the base year 2022.</p>

@@ -110,3 +110,7 @@ Respond with:
 6. Exact next work item and owner.
 
 When a real design doubt would change pedagogy, source hierarchy, examination scope or asset policy, ask the user a bounded question instead of guessing.
+
+## Update 02
+
+For the current Economy decision state, use `ANTIGRAVITY-CHIEF-ARCHITECT-UPDATE-02.md`. It reports the Auditor 1 Architecture 06 patch integration, 44 SpecKit units, 199 Kilo unit stories, current test results and seven written decisions requested from the Chief Architect.
