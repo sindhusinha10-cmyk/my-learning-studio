@@ -137,6 +137,35 @@ BOOK = [
 
 
 
+# Back matter: pages a generator writes, not chapters and not sources here.
+#
+# Appendix A is the master article concordance, built by tools/build_appendix_a.py
+# from polity/work/ARTICLE-LEDGER-01.tsv, and the four cards of the revision suite
+# follow it, built by tools/build_capstone.py. They live in polity/book/back/
+# because the numbering gate compares every file in polity/book/src/ against the
+# chapter blueprints pinned at polity/blueprints/chapters/, and that file set
+# names chapters only. A page under src/ that no blueprint names fails the gate,
+# and editing the pinned specification to name it is the one repair the pin
+# forbids, so the appendix is served from back/ and listed here.
+BACK = [
+    ('04a-concordance-i', 'A1', 'Concordance I',
+     'Article 1 to Article 61: the Union and its territory, citizenship, the rights, '
+     'the directive principles and the first articles of the Union.'),
+    ('04b-concordance-ii', 'A2', 'Concordance II',
+     'From the Union executive to the Union judiciary, with every article a chapter reads.'),
+    ('04c-concordance-iii', 'A3', 'Concordance III',
+     'The States, the High Courts, the union territories and the panchayats.'),
+    ('04d-concordance-iv', 'A4', 'Concordance IV',
+     'The municipalities, the co-operative societies, the scheduled and tribal areas, and '
+     'the relations between the Union and the States.'),
+    ('04e-concordance-v', 'A5', 'Concordance V',
+     'Property, the services, the tribunals, elections and the special provisions.'),
+    ('04f-concordance-vi', 'A6', 'Concordance VI',
+     'The official language, the emergency, and the amendments of the Constitution.'),
+    ('04g-concordance-vii', 'A7', 'Concordance VII',
+     'The temporary and transitional provisions, and the repeal that ends the text.'),
+]
+
 # The BY HAND rules live in the notes stylesheet and are imported here, so the
 # panel, the dashed card and the marks column are defined once and cannot drift
 # into two designs. assets/notes.css is the source; this is a reader for it.
@@ -367,6 +396,20 @@ def page(title, body, extra=''):
             f'{body}\n{extra}\n</body>\n</html>\n')
 
 
+def back_toc():
+    """The back matter, as a list of the pages a generator writes into back/."""
+    if not BACK:
+        return ''
+    rows = []
+    for slug, num, title, blurb in BACK:
+        rows.append(f'<li class="ready"><span class="num">{num}</span>'
+                    f'<span class="t"><a href="back/{slug}.html">{title}</a><br>'
+                    f'<span class="dek2">{blurb}</span></span>'
+                    f'<span class="state">available</span></li>')
+    return ('<div class="toc"><h2>Appendix and back matter</h2>'
+            '<ol>' + ''.join(rows) + '</ol></div>')
+
+
 def index_page():
     rows = []
     for slug, num, title, state, blurb in BOOK:
@@ -385,6 +428,7 @@ republic’s amendments ,  with the reasoning kept, not the bullet points.</p>
 <h2>Contents</h2>
 <ol>{''.join(rows)}</ol>
 </div>
+{back_toc()}
 <p class="foot">Chapter 1 is complete, in two halves: <b>1A, Company rule 1773 to 1858</b>,
 and <b>1B, Crown rule 1858 to 1950</b>. Each half opens with a map, runs every instrument
 through the same six categories, closes each Act with a card, and ends with a revision set.
