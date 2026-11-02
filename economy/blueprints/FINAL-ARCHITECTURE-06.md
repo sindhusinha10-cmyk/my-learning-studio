@@ -332,3 +332,9 @@ Architecture 06 also locks these non functional duties:
 Architecture 06 closes the planning system. It does not close source intake.
 
 The next auditable work is Phase 1: WU-E0 for books and briefs, WU-E0X for official examination sources, and RR-01 to RR-16 cross cutting research in parallel. Display 02 work begins only after its D1 evidence and D2 design lock can be audited.
+
+## Amendment 01: Number carrier and intake execution
+
+Auditor 1 Round 47 identified a missing per number carrier. `NUMBER-AND-DATA-VALUE-SYSTEM-01.md` and `ECONOMY-NUMBER-LEDGER-01.tsv` now govern every served data value. A verified row must carry period, geography, unit, denominator where required, base or price basis, definition or series, series vintage, break status, release status, source and calculation record. Chapter HTML references values through number IDs and the audit harness runs the number census.
+
+`PHASE1-INTAKE-EXECUTION-01.md` adds tested resource inventory, PDF text triage and research result validation commands. The ledger contains zero invented values at amendment issue, and RR-07 is a negative inventory. The amendment closes a control defect. It does not close WU-E0 or authorise chapter production.

@@ -18,10 +18,12 @@ Each numbered task is one auditable work item or a small commit sequence. A task
 
 | Task | Work | Output |
 |---|---|---|
+| T1.0 | Build resource inventory, PDF text triage, research result validation and number census tools | Tested commands and negative fixtures pass without mutating canonical ledgers |
 | T1.1 | WU-E0 deposit briefs and economics books | Manifest and hashes verify |
 | T1.2 | OCR and table of contents mapping | Book coverage ledger rows |
 | T1.3 | WU-E0X official syllabus and examination inventory | Paper and key inventory |
 | T1.4 | RR-01 to RR-16 cross cutting research | Ingested evidence and named gaps |
+| T1.5 | Issue the per number carrier and series vintage gate | Number ledger schema validates and zero invented values are reported honestly |
 
 ## Phase 2: Research and D1
 

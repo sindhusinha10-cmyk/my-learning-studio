@@ -11,6 +11,7 @@
 | Research request | `request_id` | `economy/research/RESEARCH-REGISTER-01.tsv` |
 | Formula duty | `station_id` | `economy/research/MATHEMATICS-COVERAGE-LEDGER-01.tsv` |
 | Claim | `claim_id` | `economy/research/FACT-CHECK-LEDGER-01.tsv` |
+| Data value | `number_id` | `economy/research/ECONOMY-NUMBER-LEDGER-01.tsv` |
 | Representation | `subtopic_id` | `economy/research/SUBTOPIC-REPRESENTATION-LEDGER-01.tsv` |
 | Asset | `asset_id` | `economy/assets/SVG-IMAGE-REQUEST-LEDGER-01.tsv` |
 | Current item | `current_id` | `economy/research/CURRENT-EVIDENCE-LEDGER-01.tsv` |
@@ -31,6 +32,8 @@
 8. A current item used by a question must exist in the current evidence ledger.
 9. A question used by a Mains slot must exist in the question ledger.
 10. A fact verdict used on a page must exist in the fact ledger or station source record.
+11. A number ID has the form `NUM-E02-S1-001`, and the station inside the ID must match its station row.
+12. A served data value must resolve to a VERIFIED number row through `data-number-id` or `data-number-ids`.
 
 ## 3. Status contracts
 
@@ -41,6 +44,7 @@
 | Research request | Result received, ingested and source sampled |
 | Formula row | Researched, calculated and practical use verified |
 | Fact row | Verdict assigned from an opened source |
+| Number row | Period, geography, unit, denominator where required, base, series, release status, source and calculation fields verify |
 | Asset | Built, served, hashed and human proof passed |
 | Current row | Verified and inside its review window |
 | Prelims question | Provenance, key, solution and station link pass |

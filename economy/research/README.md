@@ -99,7 +99,15 @@ Result received
 -> D2 may lock only from accepted rows
 ```
 
-Canonical destinations include current evidence, book coverage, question, schemes, mathematics, fact check, representation and asset ledgers.
+Canonical destinations include current evidence, book coverage, question, schemes, mathematics, fact check, number, representation and asset ledgers.
+
+Before manual ingestion, run:
+
+```text
+python3 economy/work/research_result_check.py economy/research/research-result/RR-01-banking-awareness-current.md
+```
+
+For a combined return, add `--split-to economy/research/research-result`. The checker validates routing and section completeness. It does not verify a claim or mark ingestion complete. Numerical rows move to `ECONOMY-NUMBER-LEDGER-01.tsv` only after the source table and calculation are reopened.
 
 ## 7. Current research rule
 

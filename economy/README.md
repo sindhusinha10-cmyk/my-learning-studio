@@ -28,4 +28,4 @@
 
 ## Present state
 
-The planning and control system is issued. Economics books deposited: 0 of 14. Research results received: 0 of 42. Chapter drafts: 0 of 26. Production remains at Phase 1 source and examination lock.
+The planning and control system is issued. Economics books deposited: 0 of 14. Research returns received: 1 of 42, consisting of the RR-07 negative inventory. Research ingestions completed: 0 of 42. Verified number rows: 0. Chapter drafts: 0 of 26. Production remains at Phase 1 source and examination lock.

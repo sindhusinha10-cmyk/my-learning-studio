@@ -184,6 +184,7 @@ The ingestion report must map every row to `E08-S1` to `E08-S6` and to the 24 su
 | Representation | Confirm 24 rows in `SUBTOPIC-REPRESENTATION-LEDGER-01.tsv`. Use the carrier that fits the evidence form found at D1. |
 | Mathematics | Research 6 rows in `MATHEMATICS-COVERAGE-LEDGER-01.tsv`. A formula row needs symbols, derivation or a no-formula reason, worked use and common error. |
 | Fact and myth | Research 6 rows in `FACT-MYTH-COVERAGE-01.tsv`. Page claims enter `FACT-CHECK-LEDGER-01.tsv` before a verdict or myth card is served. |
+| Numbers | Every served data value resolves to a verified row in `ECONOMY-NUMBER-LEDGER-01.tsv` with period, geography, unit, denominator where required, base or price basis, series vintage, release status, source table and calculation record. The chapter HTML must pass `number_census.py`. |
 | Assets | Resolve 36 requests for this display: 6 master plates, 6 hand redraw specifications and 24 subtopic components. |
 | Omni | Scene candidates remain in the decision queue until D1 facts, route and aspect ratio are locked and a prompt is released. |
 

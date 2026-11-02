@@ -34,6 +34,7 @@ Volume 4 Economy is the test of the full system: data forms, books, OCR, researc
 10. Tier A Mains answers require genuine ink, hand diagrams, transcript and examiner detail.
 11. Banking awareness current and Madhya Pradesh current remain separate streams.
 12. Kilo Code implements and regression tests Economy. Auditor 2 alone accepts.
+13. Every served Economy data value requires a verified row in the number ledger with period, geography, unit, denominator where required, base or price basis, series vintage, release status, source and calculation record.
 
 ## 4. Your design duties
 
@@ -66,21 +67,36 @@ Use SpecKit for specification, technical plan, data model, contracts, tasks and 
 ## 5. Volume 4 reading order
 
 1. `economy/blueprints/FINAL-ARCHITECTURE-06.md`
-2. `economy/blueprints/REPRESENTATION-SYSTEM-01.md`
-3. `economy/blueprints/MATHEMATICS-AND-DERIVATION-SYSTEM-01.md`
-4. `economy/blueprints/FACT-CHECK-AND-MYTH-SYSTEM-01.md`
-5. `economy/blueprints/WHOLE-BOOK-ARCHITECTURE-04.md`
-6. `economy/blueprints/EXAMINATION-AND-CURRENT-ARCHITECTURE-05.md`
-7. `economy/speckit/00-CONSTITUTION.md` to `07-QUICKSTART.md`
-8. `economy/work/GSD-ROADMAP-01.md`
-9. `economy/work/AUDITOR-OVERSIGHT-PROTOCOL-01.md`
-10. `economy/work/PROGRESS-REPORT.md`
+2. `economy/blueprints/NUMBER-AND-DATA-VALUE-SYSTEM-01.md`
+3. `economy/work/AUDITOR2-RESPONSE-Q47-01.md`
+4. `economy/work/PHASE1-INTAKE-EXECUTION-01.md`
+5. `economy/blueprints/REPRESENTATION-SYSTEM-01.md`
+6. `economy/blueprints/MATHEMATICS-AND-DERIVATION-SYSTEM-01.md`
+7. `economy/blueprints/FACT-CHECK-AND-MYTH-SYSTEM-01.md`
+8. `economy/blueprints/WHOLE-BOOK-ARCHITECTURE-04.md`
+9. `economy/blueprints/EXAMINATION-AND-CURRENT-ARCHITECTURE-05.md`
+10. `economy/speckit/00-CONSTITUTION.md` to `07-QUICKSTART.md`
+11. `economy/work/GSD-ROADMAP-01.md`
+12. `economy/work/AUDITOR-OVERSIGHT-PROTOCOL-01.md`
+13. `economy/work/PROGRESS-REPORT.md`
 
 ## 6. Present Economy state
 
 The control system contains 7 modules, 26 displays, 156 stations, 624 subtopics, 42 research requests, 936 asset requests, 182 user stories, 156 current duties, 936 Prelims model targets, 156 Tier B slots and 104 Tier A slots.
 
 Production remains blocked at source and examination intake until economics books and official papers are deposited or precisely inventoried. Treat planning counts as controls, never as completed book content.
+
+## 6A. Immediate Q47 decisions
+
+Auditor 1 Round 47 at planner commit `b5b0f2f3515cf30535daa2c9401d42e52ca48f9a` raised three questions and one governance flag.
+
+Auditor 2 has implemented the number carrier and maintains the production hold. Decide expressly whether to confirm, amend or reverse that position:
+
+1. Should any chapter draft begin after only a priority official source pack, while the full 14 row manifest remains open?
+2. Should the full official source pack named in `AUDITOR2-RESPONSE-Q47-01.md` be deposited before Display 02 D1 review?
+3. Who independently reviews Architecture 06 and the number carrier amendment, given that Auditor 2 authored the architecture and will later certify Kilo chapter returns?
+
+Do not let silence become an accidental relaxation of the source gate.
 
 ## 7. Required response format
 

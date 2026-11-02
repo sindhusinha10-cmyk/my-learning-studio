@@ -21,7 +21,15 @@ import os
 import re
 import sys
 from collections import Counter
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
+
+try:
+    from number_census import NUMBER_LEDGER_HEADERS as EXPECTED_NUMBER_HEADERS
+    from number_census import census_html
+except ImportError:  # pragma: no cover: the tools are versioned together
+    EXPECTED_NUMBER_HEADERS = []
+    census_html = None
 
 EXPECTED_SCHEME_HEADERS = [
     "scheme_id", "slot_status", "generation_status", "exclusion_reason",
@@ -404,6 +412,7 @@ def main(argv=None):
     mathematics_path = root / "economy/research/MATHEMATICS-COVERAGE-LEDGER-01.tsv"
     fact_coverage_path = root / "economy/research/FACT-MYTH-COVERAGE-01.tsv"
     fact_ledger_path = root / "economy/research/FACT-CHECK-LEDGER-01.tsv"
+    number_ledger_path = root / "economy/research/ECONOMY-NUMBER-LEDGER-01.tsv"
     representation_path = root / "economy/research/SUBTOPIC-REPRESENTATION-LEDGER-01.tsv"
     research_register_path = root / "economy/research/RESEARCH-REGISTER-01.tsv"
     asset_ledger_path = root / "economy/assets/SVG-IMAGE-REQUEST-LEDGER-01.tsv"
@@ -414,7 +423,7 @@ def main(argv=None):
         subtopic_path, question_coverage_path, question_path, mains_path,
         current_evidence_path, current_coverage_path, visual_density_path,
         mathematics_path, fact_coverage_path, fact_ledger_path,
-        representation_path, research_register_path, asset_ledger_path,
+        number_ledger_path, representation_path, research_register_path, asset_ledger_path,
         omni_queue_path, story_ledger_path,
     ]:
         if not path.exists():
@@ -750,6 +759,104 @@ def main(argv=None):
             f"{mathematics_researched} of 156; fact claims {len(fact_rows)}"
         )
 
+    number_headers, number_rows = load_tsv(number_ledger_path)
+    if number_headers != EXPECTED_NUMBER_HEADERS:
+        bad("economy number ledger headers do not match the frozen schema")
+    number_ids = [row.get("number_id", "") for row in number_rows]
+    if len(set(number_ids)) != len(number_ids):
+        bad("economy number ledger contains duplicate number_id values")
+    number_rows_by_id = {
+        row.get("number_id", ""): row for row in number_rows if row.get("number_id")
+    }
+    valid_claim_ids = set(fact_claim_ids)
+    valid_current_ids = {
+        row.get("current_id", "") for row in current_evidence_rows if row.get("current_id")
+    }
+    number_verified = 0
+    number_required_verified = [
+        "indicator_name", "value_text", "period_label", "geography", "unit",
+        "base_year_or_price_basis", "definition_or_series", "series_vintage",
+        "series_break_status", "release_status", "source_title",
+        "source_publisher", "source_locator", "source_page_or_table",
+        "source_opened_date", "quoted_or_computed", "rounding_rule",
+        "page_home", "data_twin_locator",
+    ]
+    allowed_series_breaks = {
+        "CURRENT_SERIES",
+        "OFFICIAL_LINKED_BACK_SERIES",
+        "SUPERSEDED_SERIES_HISTORICAL_ONLY",
+        "NOT_APPLICABLE",
+    }
+    denominator_markers = (
+        "%", "percent", "per cent", "percentage", "ratio", "index", "rate",
+        "share", "per capita", "per 1000", "per lakh", "per 100000",
+    )
+    for row in number_rows:
+        number_id = row.get("number_id", "")
+        station_id = row.get("station_id", "")
+        id_match = re.fullmatch(r"NUM-(E\d{2}-S[1-6])-\d{3,}", number_id)
+        if not id_match:
+            bad(f"{number_id or 'BLANK'}: number_id does not follow NUM-STATION-NNN")
+        elif id_match.group(1) != station_id:
+            bad(f"{number_id}: number_id station does not match station_id {station_id}")
+        if station_id not in valid_stations:
+            fail(f"{number_id}: number station does not resolve")
+        for subtopic_id in split_ids(row.get("subtopic_ids")):
+            if subtopic_id not in valid_subtopics:
+                fail(f"{number_id}: number subtopic does not resolve: {subtopic_id}")
+        if row.get("claim_id") and row.get("claim_id") not in valid_claim_ids:
+            fail(f"{number_id}: linked fact claim does not resolve: {row.get('claim_id')}")
+        if row.get("current_id") and row.get("current_id") not in valid_current_ids:
+            fail(f"{number_id}: linked current row does not resolve: {row.get('current_id')}")
+        if not row.get("value_text") and not row.get("numeric_value"):
+            fail(f"{number_id}: number row has neither value_text nor numeric_value")
+        if row.get("numeric_value"):
+            try:
+                Decimal(row["numeric_value"].replace(",", ""))
+            except (InvalidOperation, ValueError):
+                bad(f"{number_id}: numeric_value is not machine parseable")
+        if row.get("quoted_or_computed") == "COMPUTED":
+            if not row.get("calculation_formula"):
+                fail(f"{number_id}: COMPUTED number lacks calculation_formula")
+            input_ids = split_ids(row.get("input_number_ids"))
+            if not input_ids:
+                fail(f"{number_id}: COMPUTED number lacks input_number_ids")
+            for input_id in input_ids:
+                if input_id not in number_rows_by_id:
+                    fail(f"{number_id}: computed input does not resolve: {input_id}")
+        if row.get("verification_status") == "VERIFIED":
+            number_verified += 1
+            for field in number_required_verified:
+                if not row.get(field):
+                    fail(f"{number_id}: VERIFIED number lacks {field}")
+            not_applicable_fields = [
+                field for field in number_required_verified
+                if row.get(field) == "NOT_APPLICABLE"
+            ]
+            if not_applicable_fields and not row.get("notes"):
+                fail(
+                    f"{number_id}: NOT_APPLICABLE number fields require an explanatory note: "
+                    + ", ".join(not_applicable_fields)
+                )
+            unit_and_indicator = (
+                f"{row.get('unit', '')} {row.get('indicator_name', '')}".lower()
+            )
+            if any(marker in unit_and_indicator for marker in denominator_markers):
+                if not row.get("denominator_label"):
+                    fail(f"{number_id}: rate, ratio, share or index number lacks denominator_label")
+            if row.get("series_break_status") not in allowed_series_breaks:
+                fail(
+                    f"{number_id}: unknown series_break_status "
+                    f"{row.get('series_break_status')!r}"
+                )
+            if row.get("series_break_status") in {
+                "OFFICIAL_LINKED_BACK_SERIES",
+                "SUPERSEDED_SERIES_HISTORICAL_ONLY",
+            } and not row.get("comparability_note"):
+                fail(f"{number_id}: linked or superseded series number lacks comparability_note")
+    if number_verified == 0:
+        fail("economy number ledger has zero VERIFIED data values")
+
     asset_headers, asset_rows = load_tsv(asset_ledger_path)
     if asset_headers != EXPECTED_ASSET_HEADERS:
         bad("SVG and image asset ledger headers do not match the frozen schema")
@@ -902,6 +1009,18 @@ def main(argv=None):
                 fail(f"{relative}: station {station_id} has {count} words, ceiling 650")
         font_failures, _text_count = svg_font_failures(path, args.width)
         failures.extend(font_failures)
+        if census_html is None:
+            bad("number census module is unavailable beside audit_economy.py")
+        else:
+            number_findings, _referenced_numbers = census_html(
+                source, number_rows_by_id, require_verified=True
+            )
+            for finding in number_findings:
+                detail = finding.number_id or finding.value
+                fail(
+                    f"{relative}: line {finding.line} {finding.code}: "
+                    f"{finding.message} [{detail}]"
+                )
 
     print(f"root={root}")
     print(f"architecture_stations={len(architecture)}")
@@ -927,6 +1046,7 @@ def main(argv=None):
         f"fact_coverage_rows={len(fact_coverage_rows)} researched={fact_coverage_researched} "
         f"fact_claim_rows={len(fact_rows)} verdicts={dict(fact_verdicts)}"
     )
+    print(f"number_rows={len(number_rows)} verified={number_verified}")
     print(
         f"representation_rows={len(representation_rows)} built={representations_built} "
         f"asset_requests={len(asset_rows)} master={asset_master} hand={asset_hand} "

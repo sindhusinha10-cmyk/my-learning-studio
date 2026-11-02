@@ -390,6 +390,16 @@ Kilo Code replies by patch ID. A directive closes only when Auditor 2 reruns its
 
 **Acceptance test:** `python3 -m unittest discover -s economy/work/tests -v` and the audit harness exits are reported without masking. A failed criterion returns the story to analysis and implementation; only Auditor 2 records `ACCEPTED`.
 
+### ECO-P15: Carry every served number in the Economy number ledger
+
+**Severity:** BLOCKER at display, current, question and generated apparatus submission
+
+**Evidence:** Auditor 1 Round 47 at planner commit `b5b0f2f3515cf30535daa2c9401d42e52ca48f9a` found the period, geography, unit, denominator and release status rule in prose but no one row per number carrier. `ECONOMY-NUMBER-LEDGER-01.tsv` now contains the frozen 43 field schema and zero values.
+
+**Required change:** Before drafting a numerical sentence, table, chart, formula example, current card or question solution, create the number rows from the opened source table. Tag served values with `data-number-id` or `data-number-ids`. Use the current official series vintage or mark linked and superseded values with a comparability note.
+
+**Acceptance test:** `audit_economy.py` validates the number schema and verified row fields. `number_census.py` reports zero findings on the submitted HTML. A verified rate, ratio, share or index without a denominator, or a computed value without formula and input IDs, fails.
+
 ## 10. Milestone reporting to the Chief Architect
 
 Auditor 2 reports only four states:

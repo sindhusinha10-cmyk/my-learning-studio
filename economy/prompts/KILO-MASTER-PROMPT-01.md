@@ -43,6 +43,10 @@ Open the current branch versions before writing anything.
 | `economy/blueprints/REPRESENTATION-SYSTEM-01.md` | Fit for purpose tables, categorized trees, formulae, charts, maps, Smart Diagrams, scenes, cards, examination and revision components |
 | `economy/blueprints/MATHEMATICS-AND-DERIVATION-SYSTEM-01.md` | Formula, derivation, worked example, graph link, practical use and common error duties |
 | `economy/blueprints/FACT-CHECK-AND-MYTH-SYSTEM-01.md` | Claim verdicts, fact cards, documented myths, calculation checks and correction workflow |
+| `economy/blueprints/NUMBER-AND-DATA-VALUE-SYSTEM-01.md` | One row per served number, vintage freeze, denominator and HTML number ID contract |
+| `economy/research/ECONOMY-NUMBER-LEDGER-01.tsv` | Frozen 43 field carrier for every served data value; zero invented values at issue |
+| `economy/work/PHASE1-INTAKE-EXECUTION-01.md` | Resource inventory, PDF text triage, research validation and number census commands |
+| `economy/work/AUDITOR2-RESPONSE-Q47-01.md` | Auditor 2 disposition of Auditor 1 Round 47 and the production hold |
 | `economy/research/MATHEMATICS-COVERAGE-LEDGER-01.tsv` | One mathematics duty for each of 156 stations |
 | `economy/research/FACT-MYTH-COVERAGE-01.tsv` and `FACT-CHECK-LEDGER-01.tsv` | Station fact duties and claim level verdicts |
 | `economy/research/SUBTOPIC-REPRESENTATION-LEDGER-01.tsv` | Primary and secondary representation for all 624 subtopics |
@@ -104,12 +108,13 @@ Do this before chapter prose.
 5. Do not reset the branch to an older commit.
 6. Do not overwrite the architecture, ledgers, protocol or harness.
 7. Place source files under `economy/resource/`.
-8. Complete all 14 rows in `RESOURCE-MANIFEST-01.tsv`.
-9. Record SHA-256, title, author, publisher, edition, year and page count for each resource.
-10. Record text layer state, OCR need or OCR completion, chapter map status and permitted use.
-11. Run the audit harness and verify that resource hashes match.
-12. Append the WU-E0 completion report to `PROGRESS-REPORT.md`.
-13. Push and send the completion update required by section 4.
+8. Run `resource_intake.py` with `--check-manifest --strict-pdf` from `PHASE1-INTAKE-EXECUTION-01.md`. Treat its report as candidate evidence only.
+9. Complete all 14 rows in `RESOURCE-MANIFEST-01.tsv` from opened title and copyright pages.
+10. Record SHA-256, title, author, publisher, edition, year and page count for each resource.
+11. Record text layer state, OCR need or OCR completion, chapter map status and permitted use.
+12. Run the audit harness and verify that resource hashes match.
+13. Append the WU-E0 completion report to `PROGRESS-REPORT.md`.
+14. Push and send the completion update required by section 4.
 
 ### 3A. Parallel WU-E0X: official examination source lock
 
@@ -808,13 +813,19 @@ Every push must produce a proper update. Every update must name the branch, comm
 
 Chapter work begins from its numbered RR request. Use the same base file name in `economy/research/research-result/`. When one return contains several results, preserve the level two RR headings and report how every row was mapped.
 
-Do not paste a research claim into a chapter. Ingest it into the correct current, question, mathematics, fact, schemes, book coverage, representation or asset ledger and retain the GAPS section.
+Run `research_result_check.py` before ingestion. Do not paste a research claim into a chapter. Ingest it into the correct current, question, mathematics, fact, number, schemes, book coverage, representation or asset ledger and retain the GAPS section.
 
 ### 17.2 Representation before paragraphs
 
 For every subtopic, open its row in `SUBTOPIC-REPRESENTATION-LEDGER-01.tsv`. Build the best carrier for the evidence: table, categorized tree, equation, derivation, worked calculation, comparison matrix, timeline, Smart Diagram, chart with data twin, map, flow, annotated scene, case file, current card, fact card or revision strip.
 
 Long paragraphs are the last carrier, not the default. A representation must carry the facts it replaces. Core facts remain readable without script, hover or image inspection.
+
+### 17.2A Numbers before prose or charts
+
+Open `NUMBER-AND-DATA-VALUE-SYSTEM-01.md` before using a data value. Write the number rows from the source table first. Every served value needs period, geography, unit, denominator where required, base or price basis, definition or series, vintage, release status, source page or table and calculation record.
+
+Tag inline values with `data-number-id` and tables or figures with `data-number-ids`. Run `number_census.py` on the chapter and preserve the unmasked exit. A verified number without a unit, a rate without a denominator or a computed value without input IDs is a failed story.
 
 ### 17.3 SVG and image duties
 
@@ -845,6 +856,7 @@ Every display report now adds:
 - RR request and ingestion result;
 - six mathematics row outcomes;
 - fact claims checked and myth decisions;
+- number rows created and verified, with the number census result;
 - 24 representation components built;
 - 36 asset IDs resolved, with source and built figure and raster counts;
 - story IDs, acceptance criteria and negative tests;

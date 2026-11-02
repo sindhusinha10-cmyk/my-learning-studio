@@ -32,6 +32,8 @@ Extend the audit harness and add unit plus negative tests.
 
 ## Phase 1: Source and examination lock
 
+Execution baseline: `resource_intake.py` inventories and hashes deposits and samples PDF text layers. `research_result_check.py` validates and splits numbered returns. `number_census.py` prevents a served data value from bypassing `ECONOMY-NUMBER-LEDGER-01.tsv`. The tools do not close a deposit gate by themselves.
+
 ### Subphase 1.1 WU-E0 books and briefs
 
 Deposit source files, verify hashes and complete the resource manifest.

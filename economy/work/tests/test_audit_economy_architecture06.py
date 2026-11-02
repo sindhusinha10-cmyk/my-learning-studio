@@ -95,6 +95,28 @@ class Architecture06AuditTests(unittest.TestCase):
         self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
         self.assertIn("result marked received but expected result file is absent", result.stdout)
 
+    def test_verified_number_without_unit_fails(self):
+        path = self.root / "economy/research/ECONOMY-NUMBER-LEDGER-01.tsv"
+        fieldnames, rows = read_rows(path)
+        row = {field: "" for field in fieldnames}
+        row.update(
+            {
+                "number_id": "NUM-E01-S1-001",
+                "display_no": "01",
+                "station_id": "E01-S1",
+                "subtopic_ids": "E01-S1.1",
+                "indicator_name": "Synthetic rate",
+                "value_text": "4.5",
+                "numeric_value": "4.5",
+                "verification_status": "VERIFIED",
+            }
+        )
+        rows.append(row)
+        write_rows(path, fieldnames, rows)
+        result = self.run_audit()
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("VERIFIED number lacks unit", result.stdout)
+
     def test_researched_formula_without_worked_example_fails(self):
         path = self.root / "economy/research/MATHEMATICS-COVERAGE-LEDGER-01.tsv"
         fieldnames, rows = read_rows(path)

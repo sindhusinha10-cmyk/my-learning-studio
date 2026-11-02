@@ -381,3 +381,44 @@ SpecKit now contains the constitution, specification, technical plan, data model
 The expanded audit harness validates mathematics, fact, representation, asset, research and story ledgers. The unit suite contains five Architecture 06 tests, including negative fixtures for an unresolved asset, an unsupported fact verdict, a missing received result and a formula marked researched without a worked example.
 
 Architecture 06 closes the pre production control design. It does not deposit a book, receive research, verify a current fact, author a question, build an asset or draft a chapter. Milestone 00 remains BLOCKED at WU-E0 and WU-E0X.
+
+## Auditor Phase 1 Intake Execution 01 and Q47 number carrier amendment
+
+**Date:** 3 November 2026
+
+**Base commit:** `8e4d700177369b8cbf9cdf99be60eb1898c7be81`
+
+**External review read:** Auditor 1 Round 47 at planner commit `b5b0f2f3515cf30535daa2c9401d42e52ca48f9a`
+
+**Auditor verdict:** **BLOCKED AT SOURCE AND EXAMINATION INTAKE**
+
+### Executable intake layer issued
+
+| Tool | Function | Present proof |
+|---|---|---|
+| `resource_intake.py` | Hashes deposits, compares the manifest and samples PDF text layers | Live scan found 0 actual Economy files and 14 manifest rows |
+| `research_result_check.py` | Validates numbered returns and splits combined results | RR-07 negative inventory passes with 0 errors and 0 warnings |
+| `number_census.py` | Finds served data values without a verified number row | Negative fixtures reject unregistered, unknown, unverified and unitless numbers |
+
+The PDF classifier was smoke tested on temporary copies of existing Polity shelf files and produced text native, mixed and image based classes. Those files were method tests only. They do not increase the Economy deposit count.
+
+### Q47 disposition
+
+Auditor 1 Part B is accepted. `ECONOMY-NUMBER-LEDGER-01.tsv` now provides one frozen 43 field carrier per served value. The audit harness rejects a verified number without period, geography, unit, base or price basis, series, release status, source or calculation fields. A rate, ratio, share or index also requires a denominator label.
+
+Auditor 2 holds chapter production, accepts the carrier and adopts the current series rule subject to depositing the official releases before served use. ECO-P15 is a blocker at display, current, question and generated apparatus submission.
+
+### Fresh deposit state
+
+All eight remote branch heads were fetched and scanned. Each principal branch contains 40 PDFs under `polity/resource/` and zero non placeholder files under `economy/resource/`.
+
+| Layer | State |
+|---|---:|
+| Economics books deposited | 0 of 14 |
+| RR-07 | Negative inventory received; mapping conflicts open |
+| Research ingestions completed | 0 of 42 |
+| Verified number rows | 0 |
+| Chapter drafts | 0 of 26 |
+| User stories accepted | 0 of 182 |
+
+The unit suite now contains 21 tests. The expanded strict audit remains red on substantive production gates, including the new zero verified number gate. Tooling closes an execution defect. It does not create a source deposit, a verified value or a chapter.
