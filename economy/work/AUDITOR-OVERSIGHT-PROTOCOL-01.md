@@ -32,6 +32,7 @@ Kilo Code implements. Auditor 2 reviews pushed work units, issues patch directiv
 | `economy/research/SCHEMES-LEDGER-01.tsv` | Canonical 58 column schemes source | Kilo Code researches rows; Auditor 2 verifies |
 | `economy/work/PROGRESS-REPORT.md` | Work unit reports and auditor verdicts | Kilo Code appends reports; Auditor 2 appends verdicts |
 | `economy/work/audit_economy.py` | Mechanical audit harness | Auditor 2 |
+| `economy/prompts/KILO-MASTER-PROMPT-01.md` | Parallel execution and per item reporting instruction for Kilo Code | Auditor 2 issues; Kilo Code follows |
 
 The architecture map remains the syllabus source. The station ledger is generated from it and must continue to match all 156 station titles.
 
@@ -59,30 +60,31 @@ Kilo Code and Auditor 2 work on one branch. The following discipline is compulso
 | `economy/work/AUDITOR-*` | No edit | Owns |
 | `economy/work/PROGRESS-REPORT.md` | Appends a dated work unit report | Appends a dated verdict |
 
-## 4. Work unit sequence
+## 4. Parallel work waves and reporting units
 
-| Work unit | Required output | Acceptance owner |
-|---|---|---|
-| WU-E0 Source lock | Assignment brief, official syllabus record and 14 resource files with manifest rows | Auditor 2 |
-| WU-E1 Reference display | Display 02 only, stations E02-S1 to E02-S6 | Auditor 2 |
-| WU-E2 Money and Budget references | Displays 05 and 07 after Display 02 passes | Auditor 2 |
-| WU-E3 Field references | Displays 11 and 18 after the money and Budget grammar passes | Auditor 2 |
-| WU-E4 National modules | Modules 1 to 4 in display order | Auditor 2 by display |
-| WU-E5 Madhya Pradesh modules | Modules 5 and 6 in display order | Auditor 2 by display |
-| WU-E6 Evidence and schemes | Module 7 and verified scheme batches | Auditor 2 by register batch |
-| WU-E7 Examination apparatus | Displays 27 and 28 from deposited official papers | Auditor 2 |
-| WU-E8 Generated back matter | B.1 to B.4 with clean and drifted parity fixtures | Auditor 2 |
+Kilo Code works in parallel lanes but lands one auditable work item at a time. The full lane instruction is `economy/prompts/KILO-MASTER-PROMPT-01.md`.
 
-Mass drafting across several displays is not accepted before WU-E1 passes. The first display proves source method, station length, figure grammar, register and rendered type.
+| Wave | Parallel work | Landing and report unit | Gate |
+|---|---|---|---|
+| Wave 0 | WU-E0 source lock; source maps for all lanes; official data map; scheme candidate audit; question paper inventory | `KC-E0` after the brief, resources and manifest are pushed | Source files and hashes verify |
+| Wave 1 | Display 02 calibration while other lanes finish source maps and figure specifications | `KC-E02` | Display 02 proves source method, station grammar, prose, figures and rendered type |
+| Wave 2 | Displays 01, 05, 09, 13, 17, 21 and 24 in seven module lanes | One `KC-E##` report per display | Each display passes its own six station gates |
+| Wave 3 | Remaining Displays 03, 04, 06 to 08, 10 to 12, 14 to 16, 18 to 20, 22, 23, 25 and 26 in their lanes | One `KC-E##` report per display | A patched lane repairs its own display before its next display |
+| Wave 4 | Scheme research throughout construction | One `KC-SCHB-##` report per ten rows | Official source and station gates pass for included rows |
+| Wave 5 | Displays 27 and 28; B.1 to B.4 | One report per display or suite | Official question sources and canonical registers are deposited |
+
+Only the integration owner lands parallel lane output to the branch. A lane owns one active display file at a time. Shared ledgers and the progress report are updated during landing, not concurrently by several lanes.
+
+Auditor review is asynchronous. An unaffected lane continues while another display is under review. A lane with a BLOCKER or MAJOR directive repairs that display before starting its next display.
 
 ## 5. Kilo Code work unit report contract
 
-Kilo Code appends one section to `economy/work/PROGRESS-REPORT.md` for every work unit.
+Kilo Code appends one section to `economy/work/PROGRESS-REPORT.md` for every completed work item. One teaching display is one work item. One ten row scheme batch is one work item. Kilo Code also sends the same structured completion update in chat immediately after the push.
 
 Each report must state:
 
 1. work unit ID and date;
-2. parent commit and return commit;
+2. base commit, content commit and report commit; the chat update also names the final pushed head;
 3. every authored source file changed;
 4. station IDs completed or changed;
 5. sources opened, with title, edition or release and locator;
@@ -95,6 +97,12 @@ Each report must state:
 12. known gaps, unresolved sources and requested decisions.
 
 A report without a pushed return commit is a progress note. It is not a milestone submission.
+
+Kilo Code uses a content commit followed by a report commit. The appended report names the base and content commits. The chat update names the final pushed head after both commits land.
+
+Every completion update includes a dashboard: resources deposited, draft files, station anchors, displays submitted, displays accepted, scheme rows included, scheme rows excluded with reason, and open directives by severity.
+
+Kilo Code sends an immediate blocker update when a lane cannot proceed. Kilo Code also sends a session close update when work remains local at the end of a session. Bulk reporting after several displays is a protocol breach.
 
 ## 6. Auditor review gates
 
@@ -197,15 +205,15 @@ Kilo Code replies by patch ID. A directive closes only when Auditor 2 reruns its
 
 **Acceptance test:** The audit harness reports 14 deposited rows and every recorded SHA-256 matches its file.
 
-### ECO-P03: Build Display 02 as the first reference work unit
+### ECO-P03: Start fast parallel work with Display 02 calibration
 
 **Severity:** MAJOR
 
 **Evidence:** Zero of 26 Economy chapter files and zero of 156 station anchors exist.
 
-**Required change:** After WU-E0 passes, build only `economy/book/src/02-national-income.html`, stations E02-S1 to E02-S6.
+**Required change:** During WU-E0, prepare source maps in all seven module lanes. After WU-E0 is submitted, build `economy/book/src/02-national-income.html`, stations E02-S1 to E02-S6, as the global calibration return. After Display 02 passes, launch Displays 01, 05, 09, 13, 17, 21 and 24 in parallel lanes. Land and report every display separately.
 
-**Acceptance test:** All six anchors resolve, every station is within length and sentence ceilings, figures pass the rendered floor, and the harness reports no Display 02 defect.
+**Acceptance test:** All six Display 02 anchors resolve, every station is within length and sentence ceilings, figures pass the rendered floor, and the harness reports no Display 02 defect. Later closure requires one pushed completion update per display and no bulk reporting.
 
 ### ECO-P04: Keep scheme slots excluded until source and teaching gates pass
 

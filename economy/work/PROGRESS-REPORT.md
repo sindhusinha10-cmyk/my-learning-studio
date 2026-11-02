@@ -72,7 +72,7 @@ The structure checks pass. The three failures are production state failures, not
 |---|---|---|---|
 | ECO-P01 | BLOCKER | Chief Architect or Kilo Code | Push the brief and 14 resource files in a reachable commit |
 | ECO-P02 | BLOCKER | Kilo Code | Complete all 14 manifest rows with file hashes and OCR status |
-| ECO-P03 | MAJOR | Kilo Code | Build Display 02 only after source lock |
+| ECO-P03 | MAJOR | Kilo Code | Prepare all lane source maps during source lock; submit Display 02 calibration; then launch seven module openers in parallel |
 | ECO-P04 | BLOCKER | Kilo Code | Keep every scheme excluded until official source and teaching gates pass |
 
 Full directive text is recorded in `AUDITOR-OVERSIGHT-PROTOCOL-01.md`, section 9.
@@ -101,8 +101,9 @@ Kilo Code is to complete this section in its own appended report. The template f
 | Field | Kilo Code entry required |
 |---|---|
 | Work unit | WU-E0 Source lock |
-| Parent commit | Full hash |
-| Return commit | Full hash |
+| Base commit | Full hash |
+| Content commit | Full hash |
+| Report commit | Named in the chat update with the final pushed head |
 | Brief path | Exact path |
 | Resource files | Count and paths |
 | Manifest rows completed | Count of 14 |
@@ -127,3 +128,29 @@ Kilo Code is to complete this section in its own appended report. The template f
 | Figure slugs | Raw font size, rendered size and human proof status |
 | Harness result | Full summary and exit |
 | Known gaps | Exact unresolved items |
+
+## Auditor Addendum 01: Fast parallel execution and per item updates
+
+**Date:** 2 November 2026
+
+**Instruction file:** `economy/prompts/KILO-MASTER-PROMPT-01.md`
+
+**Auditor direction:** Kilo Code is to work in parallel lanes and report every completed work item immediately after it is pushed.
+
+The reporting unit is now one source lock, one display, one ten row scheme batch, one examination display, one back matter suite or one patch return. Bulk reporting after several displays is not accepted.
+
+### Parallel queue after source lock
+
+| Stage | Required work | Reporting rule |
+|---|---|---|
+| Calibration | Display 02 | `KC-E02` immediately after push |
+| Module openers | Displays 01, 05, 09, 13, 17, 21 and 24 in parallel lanes | One `KC-E##` update per display |
+| Lane completion | Remaining displays in lane order | One `KC-E##` update per display |
+| Schemes | Ten row research batches | One `KC-SCHB-##` update per batch |
+| Examination and back matter | Displays 27 and 28; B.1 to B.4 | One update per display or suite |
+
+Only one integration owner lands shared files. A lane with a BLOCKER or MAJOR directive repairs its own display before its next display. Other lanes continue unless Auditor 2 declares a shared grammar stop.
+
+Every Kilo Code update must include the final pushed head and a dashboard. The dashboard states resources, draft files, station anchors, submitted displays, accepted displays, scheme rows and open directives.
+
+Milestone 00 remains BLOCKED until WU-E0 is reachable on the branch.
