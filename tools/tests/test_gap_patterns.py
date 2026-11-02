@@ -43,8 +43,8 @@ PAGE16 = os.path.join(BOOK, '16-supreme-court.html')
 
 def test_every_row_has_its_own_phrases():
     loose = []
-    for rid, subject, homes, _depth in gap_gate.register_rows(REGISTER):
-        pattern, source, is_loose, _head = gap_gate.pattern_of(subject)
+    for rid, subject, homes, _depth, phrases in gap_gate.register_rows(REGISTER):
+        pattern, source, is_loose, _head = gap_gate.pattern_of(subject, phrases)
         if pattern is None or is_loose:
             loose.append('%s: %s -> %s' % (rid, subject, source or 'no pattern'))
     assert not loose, loose
@@ -65,10 +65,17 @@ def test_phrases_column_is_read():
     open(reg, 'w', encoding='utf-8').write(text)
     rows = gap_gate.register_rows(reg)
     assert rows and rows[0][0] == 'G-99', rows
-    pattern, source, is_loose, head = gap_gate.pattern_of(rows[0][1])
+    assert rows[0][4], rows[0]
+    pattern, source, is_loose, head = gap_gate.pattern_of(rows[0][1], rows[0][4])
     assert not is_loose, source
-    assert 'Public Accounts Committee' in source, source
-    assert head == 'Public Accounts Committee', head
+    # `source` is a regex, so the phrase is checked where it is raw: the head,
+    # and the pattern's own ability to match the phrase it was built from.
+    # `head` is the compiled head pattern, and `phrases` is the raw text.
+    assert head.search('The Public Accounts Committee sat'), head.pattern
+    assert pattern.search('the Public Accounts Committee reported'), source
+    assert not pattern.search('a committee of the House'), source
+    assert rows[0][4] == ['Public Accounts Committee',
+                          'Departmentally Related Standing Committees'], rows[0][4]
 
 
 def test_the_report_has_no_loose_row():

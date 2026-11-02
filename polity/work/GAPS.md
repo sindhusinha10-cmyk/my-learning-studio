@@ -68,11 +68,11 @@ These are not missing subjects. They are facts that a page which does treat the 
 
 The register above measures names. Three areas were assigned to a page, are named there, and have not been checked sentence by sentence against the source. They are recorded so that the audit is not mistaken for a certificate.
 
-| ID | Area | Home page | Source pages | Why it is open |
-|---|---|---|---|---|
-| G-34 | Parliament, at 55 words per source page | 13 | 23, 313-379 and 24, 380-395 | 67 pages of source were written in 4,797 words. The committees are listed; the working of each is not. |
-| G-35 | Supreme Court, at 63 words per source page | 16 | 26, 400-416 | the jurisdictions are complete; the case law of the court after 2021 is not. |
-| G-36 | Non-constitutional bodies at 17 words per source page | 24 | 56 to 71 | the ratio alone shows that the fourteen chapters are summarised, not written. |
+| ID | Area | Home page | Source pages | Why it is open | Phrases the row is measured by |
+|---|---|---|---|---|---|
+| G-34 | Parliament, at 55 words per source page | 13 | 23, 313-379 and 24, 380-395 | 67 pages of source were written in 4,797 words. The committees are listed; the working of each is not. | phrases: Public Accounts Committee; Departmentally Related Standing Committees; Committee on Public Undertakings |
+| G-35 | Supreme Court, at 63 words per source page | 16 | 26, 400-416 | the jurisdictions are complete; the case law of the court after 2021 is not. | phrases: Electoral Bonds; Sita Soren; Article 370 |
+| G-36 | Non-constitutional bodies at 17 words per source page | 24 | 56 to 71 | the ratio alone shows that the fourteen chapters are summarised, not written. | phrases: Lokpal; National Human Rights Commission; Central Vigilance Commission |
 
 ## 4. Deliberate exclusions
 
