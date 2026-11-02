@@ -1,565 +1,326 @@
-# MASTER OPERATIONAL PROMPT COMPENDIUM: MAKING OF THE CONSTITUTION (1895 TO 1950)
-## Complete Multi-Image Cinematic Storyboard, Character Dossiers, and Scene Directives
-### Tailored for Omni Flow, Midjourney v6, and DALL-E 3 with Strict Zero-Dash Invariant
+# MASTER OMNI FLOW (GOOGLE FLOW) ULTRA-DETAILED PROMPT SPECIFICATION
+## The Making of the Indian Constitution (1895 to 1950)
+### Architecture: 100% Self-Contained, Exhaustive Scene Geography, Character Physical Biographies, Lighting & In-World Lettering
 
 ```
-========================================================================================
-TASK SPECIFICATION: CHAPTER 02 MONUMENTAL VISUAL ASSET SUITE (1895 TO 1950)
-TARGET SYLLABUS: UPSC CIVIL SERVICES (PRELIMS & MAINS GS-II) & MPPSC (PAPERS 1 & 2)
-AUTHORITATIVE SOURCES ONLY: CAD, Constitution of India, Austin, Basu, Pandey, Laxmikanth
-INVARIANTS: ZERO EM-DASHES, ZERO EN-DASHES (USE HYPHENS/COLONS/PARENTHESES ONLY)
-PROHIBITION: ZERO CITATION OR PHRASING FROM THIRD-PARTY COACHING/YOUTUBE HANDLES
-IMAGE ART STYLE: VINTAGE 19TH/20TH-CENTURY POLITICAL CARTOON ENGRAVING (PUNCH/NAST
-CROSS-HATCHED WOODCUT LINES) MERGED WITH MODERN ANIMATED DOCUMENTARY GRAPHIC NOVEL
-MULTI-IMAGE SCENE SUITE:
-  - SHOT 1: CHARACTER INTRODUCTION & DOSSIER PROFILE (ROLE, REGALIA, MOTIVE)
-  - SHOT 2: INSTITUTIONAL SETTING & ROOM MECHANICS (THE TABLE, OPPOSING CAMPS)
-  - SHOT 3: CLIMACTIC MOMENT / THE HISTORIC TURNING POINT
-========================================================================================
+====================================================================================================
+EXECUTION DIRECTIVE FOR GOOGLE FLOW (OMNI):
+This prompt file is completely autonomous. The generation engine (Google Flow / Imagen 3) has zero 
+access to GitHub, external repositories, or background chats. Therefore, every single prompt in this 
+document explicitly details:
+  1. EXACT HISTORICAL CONTEXT & SYMBOLIC PURPOSE (Why the scene matters for UPSC/MPPSC).
+  2. ARCHITECTURAL GEOGRAPHY & ROOM FURNITURE (Every desk, lamp, window, curtain, book, and prop).
+  3. EXHAUSTIVE CHARACTER PHYSICAL BIOGRAPHY (Age, facial structure, skin tone, eye intensity, exact 
+     mustache/beard shape, eyeglasses, clothing weave, turban folds, buttons, and footwear).
+  4. IN-WORLD VERBATIM TEXT INSCRIPTIONS (Every word to be drawn inside quotation marks).
+  5. CAMERA PERSPECTIVE, FOCAL LENGTH & LIGHTING DYNAMICS (Chiaroscuro, dust motes, candle flicker).
+  6. ARTISTIC MEDIUM & COLOR PALETTE (Vintage woodcut etching cross-hatching, watercolor wash, sepia).
+====================================================================================================
 ```
 
 ---
 
-## SECTION 1: VISUAL ELEMENTS AND FOUNDATIONAL REPOSITORY
-
-### 1. Master Character Registry (29 Framers & Key Historical Figures)
-1. **Bal Gangadhar Tilak**: Mid-fifties historical figure with thick mustache, traditional Maharashtrian pagri headwear, dark coat, stern resolute eyes.
-2. **Motilal Nehru**: Elder statesman in late sixties, refined appearance, wearing a crisp white kurta and shawl, sharp analytical expression.
-3. **Tej Bahadur Sapru**: Eminent lawyer in fifties, dark suit, round spectacles, distinguished legal posture.
-4. **Jawaharlal Nehru**: Dynamic political leader, wearing white achkan coat with a red rose pin, khadi cap, expressive resolute face.
-5. **Subhas Chandra Bose**: Fiery nationalist leader, military style khadi attire, round wire-rimmed spectacles, intense focused stance.
-6. **Dr. M.A. Ansari**: Dignified political figure in fifties, dark Achkan, traditional fez cap, reflective intellectual countenance.
-7. **Bhulabhai Desai**: Prominent advocate in sixties, formal Indian lawyer coat, sharp animated gestures.
-8. **Sir Stafford Cripps**: British diplomat, slender build, slicked grey hair, tailored British double-breasted suit, formal tense posture.
-9. **Mahatma Gandhi**: Venerated leader in simple white cotton loincloth shawl, round spectacles, calm serene smile, leaning on wooden walking stick.
-10. **Maulana Azad**: Scholarly national leader, sharp trimmed goatee beard, traditional dark Achkan and matching sherwani cap.
-11. **Lord Pethick-Lawrence**: Elder British official, white hair, formal three-piece suit, diplomatic composure.
-12. **Sardar Vallabhbhai Patel**: Formidable statesman, draped in heavy dhoti and khadi shawl, stoic iron-willed facial structure.
-13. **Muhammad Ali Jinnah**: Tall slender figure, immaculate monocle, tailored dark suit, sharp uncompromising posture.
-14. **Dr. Sachchidananda Sinha**: Elderly lawyer, silver hair, formal coat, gentle yet authoritative presence as interim president.
-15. **Frank Anthony**: Anglo-Indian leader, mid-forties, sleek western suit, eloquent courtroom stance.
-16. **Dr. Rajendra Prasad**: Dignified President of Assembly, simple Indian attire with dhoti and topi, serene steady posture.
-17. **Dr. B.R. Ambedkar**: Chief architect of Constitution, broad shoulders, iconic blue suit, tie, round horn-rimmed glasses, intense intellectual gaze.
-18. **Hansa Mehta**: Pioneering female delegate, draped in simple cotton saree, poised empowered demeanor.
-19. **Alladi Krishnaswami Ayyar**: Legal titan, traditional South Indian silk angavastram over coat, analytical sharp eyes.
-20. **K.M. Munshi**: Polymath and lawyer, dark-rimmed glasses, crisp formal Indian attire, animated posture.
-21. **B.N. Rau**: Constitutional Advisor, slim profile, immaculate Western suit, gentle scholarly composure.
-22. **S.N. Mukherjee**: Chief Draftsman, meticulous visual demeanor, dark suit, surrounded by piles of paper drafting tools.
-23. **N. Gopalaswamy Ayyangar**: Senior administrator, traditional coat and turban, calm diplomatic expression.
-24. **Seth Govind Das**: Hindi protagonist leader, traditional white kurta pajama, passionate expressive stance.
-25. **T.T. Krishnamachari**: Industrialist delegate, South Indian traditional formal attire, alert engaged eyes.
-26. **Dr. Hari Singh Gour**: Jurist and educator, formal academic suit, stern intellectual expression.
-27. **Prem Behari Narain Raizada**: Master calligrapher, young humble appearance, simple kurta, holding dip pen with extreme focus.
-28. **Beohar Rammanohar Sinha**: Artist from Jabalpur, paint-stained artist apron, fine brushwork focus, artistic intense eyes.
-29. **Nandalal Bose**: Master artist mentor, elder artist in simple Bengali kurta, watching over manuscript with gentle pride.
-
-### 2. Historical Locations (8 Key Sites)
-1. **Tilak Study Pune**: Dimly lit 1895 study room filled with wooden bookshelves, brass oil lamps, handwritten manuscript rolls.
-2. **Anand Bhawan Library**: Stately Allahabad library, high ceilings, dark mahogany tables, leather-bound law books.
-3. **Ranchi Hall**: 1934 political gathering hall with wooden podiums, banners, warm sunbeams cutting through high windows.
-4. **Delhi Negotiating Room**: Formal British administrative room, colonial ceiling fans, green baize table.
-5. **Simla Conference Room**: Cool hill-station estate hall, grand windows overlooking pine-covered Himalayan hills.
-6. **Constitution Hall Central**: Grand circular assembly chamber, dark wood paneling, green upholstered seats, majestic dome overhead.
-7. **Room 29 Parliament**: Engine room of drafting, large oval mahogany table overflowing with legal digests, blueprints, lamp light.
-8. **Kala Bhavan Studio**: Serene artist atelier, illuminated calligraphic paper rolls, gold leaf trays, natural skylight.
-
-### 3. Core Historical Props
-1. **Swaraj Bill Draft**: 1895 handwritten manuscript on aged parchment with dark ink.
-2. **Nehru Report Bound Document**: 1928 leather-bound report labeled "Fundamental Rights".
-3. **Cabinet Mission Plan Map**: Detailed geographical map of Indian provinces divided into groupings.
-4. **National Tricolor Flag**: First official hand-spun khadi tricolor flag with blue Ashoka Chakra in center.
-5. **Illuminated Constitution Manuscript**: Large calligraphically written constitution pages with intricate gold and red hand-painted borders.
-
-### 4. Global Visual Art Style & Execution Manifesto
-1. **Aesthetic Framework**: 
-   - A synthesis of **early 20th-century political cartoon engraving** (fine pen-and-ink linework, woodcut cross-hatching, textural etching reminiscent of *Punch* and David Low) combined with the dramatic color staging and cinematic framing of a **modern animated documentary graphic novel** (*bande-dessinee* realism).
-2. **Character Likenesses**: 
-   - Authentic, historically documented facial likenesses presented as expressive, dignified adult graphic-novel portraits (not photorealistic snapshots, not 3D CGI or Pixar style, not childlike cartooning).
-   - Historical costumes must be period-accurate as catalogued above.
-3. **Palette & Atmosphere**:
-   - Grounded in an aged parchment and vintage paper texture. Muted historical watercolors: warm antique ivory, rich walnut and mahogany, British racing green leather, raw khadi white, deep indigo, burnished brass, terracotta ochre, and subtle saffron highlights.
-4. **Text and Prop Inscriptions**:
-   - When text appears, it must be restricted to **legitimate in-world historical documents** (e.g., the calligraphed folio header "WE, THE PEOPLE OF INDIA", a committee door plate "ROOM 29", or an official document header "OBJECTIVES RESOLUTION"). Zero modern captions, floating subtitles, or synthetic digital watermarks.
-5. **Aspect Ratio Specifications**: 
-   - **16:9 widescreen panoramic composition** for all legislative chamber debates, committee rooms, and large historical scenes.
-   - **1:1 square or 4:5 portrait** for dedicated individual character introduction cards.
-
----
-
-## SECTION 2: THE 15 MONUMENTAL SCENES & MULTI-IMAGE SUITES
-
+# MODULE 1: THE 15 MONUMENTAL HISTORICAL SCENES & TABLEAUS (16:9 WIDESCREEN)
+*Engine Mode: Graphic Art / Historical Illustration · Aspect Ratio: 16:9 Landscape*
 
 ---
 
 ### SCENE 01: The First Indigenous Rights Draft (Bal Gangadhar Tilak & Swaraj Bill, 1895)
-
-#### 1. Pedagogical Architecture
-- **Catalyst / Crisis**: The Indian Councils Act 1892 offered only cosmetic discussion of budgets with no power to amend, and no fundamental rights. Tilak recognized that British administrative concessions would never recognize basic human liberties.
-- **Institutional Mechanism**: 110 articles formulating an indigenous constitution, guaranteeing free speech, equality before the law, security of home, and citizen-based state authority.
-- **Immediate Outcome**: Secret circulation among nationalist leaders; establishing the intellectual principle that India's constitution must be authored by Indians.
-- **Constitutional Lineage to 1950**: Direct intellectual ancestor of Articles 14, 19, and 21 in Part III of the 1950 Constitution.
-
-#### 2. Dramatis Personae (Character Dossiers)
-- **Bal Gangadhar Tilak (Age 39)**: Lean, intense, fiery nationalist editor. Dark piercing eyes, prominent Maratha horseshoe moustache, wearing a deep crimson Pune pagadi turban, white khadi kurta, and an unbleached cotton angavastram draped over his shoulder. Expression: resolute, defiant intellectual clarity.
-
-#### 3. Shot 1: Character Dossier Card (1:1 Portrait)
-- **Visual Description**: A tight, dignified graphic-novel woodcut portrait of Bal Gangadhar Tilak in 1895. He sits at an angled desk holding an ink-dipped wooden pen, looking directly at the viewer. Beside him rests a bound Sanskrit manuscript and a hand-written English draft folio.
-- **Image Generation Prompt**:
-  > *A 1:1 character portrait in vintage political cartoon woodcut engraving style. Bal Gangadhar Tilak in 1895, aged 39, with sharp piercing eyes, intense intellectual expression, and a prominent traditional Maratha moustache. He wears a distinctive crimson red Pune pagadi turban, an unbleached handspun cotton kurta, and a white angavastram shawl over his shoulder. He holds a vintage wooden dip pen over a manuscript folio. Fine cross-hatched pen and ink lines, sepia wash, aged parchment background, dignified historical portrait, no modern graphics.*
-
-#### 4. Shot 2: The Room & Pre-Event Setting (16:9 Widescreen)
-- **Visual Description**: Tilak's private study in Pune. Walls lined with dark teak bookshelves filled with Indian philosophy, British statutory reports, and legal treatises. A brass kerosene lamp casts warm amber light across a low wooden writing desk covered in hand-cut paper, inkwells, and draft sheets.
-- **Image Generation Prompt**:
-  > *A 16:9 widescreen atmospheric illustration in vintage woodcut etching and animated documentary realism. A scholar's private study in Pune during late 1895. Floor-to-ceiling dark teak bookcases are packed with heavy leather-bound law volumes and classical texts. On a low carved wooden desk sits an antique brass oil lamp casting long warm shadows over stacks of handwritten paper, brass inkpots, and rolled parchment folios. A woven bamboo blind hangs over a window looking out onto a quiet starlit courtyard. Rich walnut tones, deep charcoal shadows, sepia paper texture, contemplative scholarly atmosphere.*
-
-#### 5. Shot 3: The Climactic Scene / What Happened (16:9 Widescreen)
-- **Visual Description**: Tilak sits cross-legged at his writing desk late at night, pointing with his pen to a freshly written clause on fundamental rights. Two young nationalist disciples lean forward in earnest excitement, reading the words that challenge British parliamentary supremacy.
-- **Image Generation Prompt**:
-  > *A panoramic 16:9 historical graphic novel tableau in vintage political cartoon engraving style. Inside a candlelit study in Pune, Bal Gangadhar Tilak in his traditional red pagadi and white cotton robes sits at his desk carefully writing the clauses of the 1895 Swaraj Bill. Two young Indian nationalist associates lean forward with intense focus, one holding up a kerosene lantern to illuminate the paper. The handwritten page visibly shows the heading of an indigenous constitution. Warm golden lantern light, deep etched shadows, rich sepia and terracotta tones, historic gravitas, fine graphic novel linework.*
+- **Historical & Jurisprudential Context**: Late 1895, Pune. After the cosmetic Indian Councils Act 1892 refused Indian citizens any fundamental civil liberties, Bal Gangadhar Tilak authored the 110-clause Swaraj Bill (Constitution of India Bill 1895). This represents the first indigenous formulation of Fundamental Rights (free speech, privacy of home, equality before law), the direct intellectual ancestor of Articles 14, 19, and 21 of the 1950 Constitution.
+- **Architectural Setting & Props**: Tilak's private study late at night in Pune, Maharashtra. Dark, weathered teakwood bookshelves line the walls from floor to ceiling, crammed with antique leather-bound volumes of Sanskrit texts, British Hansard parliamentary debates, and legal reports. A low-slung, sturdy hand-carved rosewood writing desk sits in the center. On the desk are scattered sheets of heavy handmade parchment paper with deckled edges, a cut-glass inkstand with black Indian ink, two antique wooden dip pens with brass nibs, a brass magnifying glass, and a small stack of bound Sanskrit palm-leaf manuscripts tied with red thread. In the background, a shuttered wooden window with bamboo blinds slightly cracked open reveals a deep navy blue starlit midnight sky.
+- **Dramatis Personae (Character Visual Biographies)**:
+  - *Bal Gangadhar Tilak (Age 39)*: Lean, muscular, intensely intellectual Indian nationalist leader. Medium-brown complexion, sharp piercing dark brown eyes radiating defiance and legal precision, prominent cheekbones, and an iconic, dense traditional Maratha horseshoe mustache that curves down past the corners of his mouth. On his head sits a tightly wrapped, traditional Maharashtrian Pune pagadi turban made of deep crimson-red stiffened fabric with a subtle gold lace border. He wears an unbleached off-white handspun khadi cotton kurta with mother-of-pearl buttons, a white cotton dhoti, and a rich unbleached cotton angavastram (shawl) neatly draped over his left shoulder. Round thin wire-rimmed spectacles are perched on the bridge of his sharp nose.
+  - *Two Young Nationalist Disciples (Ages early 20s)*: Seated on low wooden stools beside the desk, leaning forward in quiet reverence. They wear simple white khadi dhotis and kurtas; one holds up an antique polished brass kerosene lantern with an amber flame to illuminate the writing desk.
+- **In-World Verbatim Lettering**: Across the top parchment folio under Tilak's pen nib, the bold handwritten heading is clearly inscribed: "THE CONSTITUTION OF INDIA BILL 1895" with an underlined sub-clause: "RIGHTS OF CITIZENS: FREEDOM OF SPEECH AND INVIOLABILITY OF DWELLING".
+- **Camera, Lighting & Aesthetic Style**: 16:9 panoramic frame, medium-close tracking shot. Atmospheric low-key chiaroscuro lighting. The warm, flickering amber glow of the kerosene lantern illuminates Tilak's determined facial features and the parchment, casting long, dramatic, etched cross-hatched shadows across the teak wall paneling. Art style: early 20th-century vintage political cartoon woodcut engraving (Punch / David Low linework) combined with graphic novel realism. Color palette of aged parchment ivory, walnut wood, raw cotton white, deep indigo shadows, and burnished brass.
+- **Exhaustive Omni Prompt**:
+> A 16:9 panoramic historical graphic novel tableau in vintage woodcut etching and animated documentary realism. Late at night inside a scholar's private study in Pune, India, 1895. Floor-to-ceiling dark teak bookcases packed with leather-bound legal folios and Sanskrit manuscripts frame the room. In the center, Bal Gangadhar Tilak, a 39-year-old Indian nationalist leader with sharp intense eyes, prominent cheekbones, and a dense traditional Maratha horseshoe mustache, sits at a heavy carved wooden desk. He wears a distinctive crimson red Maharashtrian Pune pagadi turban, round wire-rimmed spectacles, and an unbleached white handspun khadi kurta with an angavastram shawl draped over his shoulder. He holds a wooden dip pen, writing on a thick yellowed parchment document clearly titled at the top "THE CONSTITUTION OF INDIA BILL 1895" with a visible handwritten clause "RIGHTS OF CITIZENS: FREEDOM OF SPEECH". An antique brass kerosene lantern on the desk casts a warm amber chiaroscuro glow across his face, throwing deep cross-hatched shadows against the timber walls. Two young Indian nationalist disciples in white dhotis lean forward watching in earnest reverent focus. Rich sepia wash, walnut wood tones, terracotta ochre, and deep charcoal etching lines, authentic historical atmosphere, zero modern typography.
 
 ---
 
 ### SCENE 02: The Imperial Birkenhead Challenge Answered (Nehru Report, June 1928)
-
-#### 1. Pedagogical Architecture
-- **Catalyst / Crisis**: Lord Birkenhead (Secretary of State for India) taunted Indian leaders to produce a constitution that all communities could agree upon, believing Indian divisions would make consensus impossible.
-- **Institutional Mechanism**: The All Parties Conference appointed a committee under Motilal Nehru with Tej Bahadur Sapru, producing a full constitution with 19 Fundamental Rights, universal adult franchise, responsible government, and rejection of separate electorates.
-- **Immediate Outcome**: The Nehru Report of August 1928, the first complete indigenous constitutional framework in Indian history.
-- **Constitutional Lineage to 1950**: Directly transferred 19 fundamental rights, adult franchise, and Supreme Court architecture into the 1950 Constitution.
-
-#### 2. Dramatis Personae (Character Dossiers)
-1. **Pandit Motilal Nehru (Age 67)**: Sophisticated patrician leader, Allahabad High Court advocate. Silver hair, sharp Roman nose, wire-rimmed spectacles, tailored dark khadi sherwani. Expression: authoritative, master of procedure.
-2. **Sir Tej Bahadur Sapru (Age 52)**: Foremost constitutional jurist in British India. Rotund, impeccably groomed, wearing formal European three-piece wool suit with round spectacles. Expression: scholarly, analytical.
-3. **Jawaharlal Nehru (Age 38)** & **Subhas Chandra Bose (Age 31)**: Young radical secretaries of the committee. Clad in spotless white khadi kurtas, protesting the compromise of Dominion Status instead of full independence (*Purna Swaraj*).
-
-#### 3. Shot 1: Character Dossier Card (Dual Portrait 1:1)
-- **Visual Description**: Motilal Nehru and Tej Bahadur Sapru seated side by side examining a constitutional schedule. Motilal holds a red fountain pen; Sapru consults a leather volume of the Australian Commonwealth Constitution.
-- **Image Generation Prompt**:
-  > *A 1:1 dual character portrait in early 20th-century political cartoon woodcut engraving style. Pandit Motilal Nehru, a distinguished silver-haired Indian statesman in a tailored dark khadi bandhgala with wire spectacles, seated beside Sir Tej Bahadur Sapru, an eminent jurist in a 1920s three-piece suit with round glasses. Motilal holds a red fountain pen over a legal folio while Sapru reviews an open law volume. Meticulous pen cross-hatching, warm antique sepia wash, dignified intellectual authority, no modern graphics.*
-
-#### 4. Shot 2: The Setting & Opposing Camps (16:9 Widescreen)
-- **Visual Description**: The grand library of Anand Bhawan in Allahabad. Towering mahogany bookcases reach the high ceiling. An expansive conference table is covered with maps of British provinces, princely state treaties, and drafts of the nineteen fundamental rights.
-- **Image Generation Prompt**:
-  > *A 16:9 widescreen graphic novel illustration in vintage copperplate engraving style. The expansive private library at Anand Bhawan in Allahabad, June 1928. Soaring mahogany bookshelves filled with thousands of imperial legal reports frame the room. Across a large polished conference table, provincial demographic maps and legal drafts are laid out alongside silver tea sets and brass inkstands. Sunlight streams through tall French louvered doors, illuminating Persian carpets and leather armchairs.*
-
-#### 5. Shot 3: The Climactic Scene / What Happened (16:9 Widescreen)
-- **Visual Description**: Motilal Nehru firmly taps his index finger on the draft clause of 19 Fundamental Rights, silencing an argument. Beside him, Sapru nods in legal agreement. In the background, young Jawaharlal Nehru and Subhas Chandra Bose stand together, fiercely arguing for complete independence rather than Dominion Status.
-- **Image Generation Prompt**:
-  > *A panoramic 16:9 historical graphic novel scene. Inside the library of Anand Bhawan, Motilal Nehru presides firmly at the center of the table, tapping his fountain pen on the Nehru Report draft to settle a procedural dispute. Sir Tej Bahadur Sapru leans across with open constitutional folios. In the middle ground, young Jawaharlal Nehru and Subhas Chandra Bose, both in white khadi kurtas, stand engaged in passionate ideological debate, demanding complete independence instead of dominion compromise. Expressive historical caricatures, dynamic gestures, rich walnut and ivory tones, fine woodcut linework.*
+- **Historical & Jurisprudential Context**: June 1928, Anand Bhawan, Allahabad. Lord Birkenhead, British Secretary of State, taunted Indians that they could never draft a constitution acceptable to all factions. The All Parties Conference appointed a committee chaired by Motilal Nehru with Sir Tej Bahadur Sapru. This resulting Nehru Report of August 1928 was the first full indigenous constitutional draft in Indian history, creating the blueprint for 19 Fundamental Rights, adult franchise, and a Supreme Court.
+- **Architectural Setting & Props**: The grand, stately private library of Anand Bhawan in Allahabad. Soaring 20-foot ceilings framed by towering dark mahogany bookshelves filled with thousands of British law reports, Privy Council rulings, and international treaties. Tall colonial French windows with white louvered shutters allow brilliant morning sunlight to cut through, illuminating floating dust motes. A massive 12-seater polished teak conference table sits in the center, covered with demographic provincial maps of British India, rolled legal parchment folios, a silver tea service on a tray, a crystal inkwell, and multiple leather-bound draft volumes. A vintage three-blade brass ceiling fan turns slowly overhead.
+- **Dramatis Personae (Character Visual Biographies)**:
+  - *Pandit Motilal Nehru (Age 67)*: Senior Allahabad advocate, regal, patrician presence. Fair complexion, sharply defined aristocratic Roman nose, slicked back iron-grey hair, and commanding dark eyes. He is dressed in an impeccably tailored 1920s dark grey wool three-piece Western advocate suit, complete with a waistcoat, white wing-collared shirt, dark silk tie, and a gleaming gold pocket watch chain draped across his vest. Expression: absolute legal authority and procedural mastery.
+  - *Sir Tej Bahadur Sapru (Age 52)*: Foremost constitutional jurist of British India. Slightly rotund, dignified, clean-shaven, wearing round tortoiseshell spectacles, a crisp formal silk achkan bandhgala, carefully inspecting open constitutional schedules with a brass magnifying glass.
+  - *Young Jawaharlal Nehru (Age 38)*: Tall, slender, handsome charismatic leader. Clean-shaven, fair skin, passionate expressive eyes, wearing a pristine spotless white khadi kurta and churidar with a crisp folded white Gandhi cap.
+  - *Young Subhas Chandra Bose (Age 31)*: Dynamic, energetic radical nationalist leader. Broad face, neatly parted dark hair, round wire-rimmed glasses, wearing a high-collared military-cut olive-khadi tunic. Expression: passionate defiance.
+- **In-World Verbatim Lettering**: In the center of the mahogany table rests the thick bound document with a red ribbon spine, titled in embossed gold block letters: "ALL PARTIES REPORT 1928: DRAFT CONSTITUTION FOR FREE INDIA". A map pinned to an easel in the background reads: "PROVINCIAL JURISDICTIONS & PRINCELY STATES 1928".
+- **Camera, Lighting & Aesthetic Style**: Wide low-angle cinematic shot looking across the conference table toward the towering bookshelves. Brilliant golden morning sunlight streams diagonally through the tall windows, creating stark chiaroscuro beam lines. Vintage copperplate engraving combined with rich watercolor wash. Deep indigo, forest green, mahogany brown, and raw khadi white palette.
+- **Self-Contained Omni Prompt**:
+> A 16:9 panoramic historical graphic novel tableau in vintage copperplate engraving and watercolor wash. Inside the grand soaring library of Anand Bhawan in Allahabad, June 1928. Towering mahogany bookcases filled with legal treatises frame the stately room beneath tall colonial arched windows. In the center, senior advocate Pandit Motilal Nehru, an elderly distinguished statesman with sharp aristocratic features, slicked silver hair, wearing an impeccably tailored dark three-piece suit with a gold pocket watch chain, firmly places a leather-bound folio on the table labeled "ALL PARTIES REPORT 1928: DRAFT CONSTITUTION FOR FREE INDIA". Seated beside him, eminent jurist Sir Tej Bahadur Sapru with round tortoiseshell spectacles reviews constitutional schedules with a magnifying glass. In the foreground, young Jawaharlal Nehru in a spotless white khadi kurta and Gandhi cap debates passionately with young Subhas Chandra Bose in a high-collared khadi tunic, gesturing with ideological intensity. Bright morning sunlight beams through tall windows illuminating dust motes. Fine etched cross-hatching, rich walnut wood, raw khadi white, and deep indigo tones, archival realism.
 
 ---
 
 ### SCENE 03: The Sovereign Body Formally Claimed (M.N. Roy & Swaraj Party at Ranchi, May 1934)
-
-#### 1. Pedagogical Architecture
-- **Catalyst / Crisis**: The collapse of the Civil Disobedience Movement and the publication of the British White Paper of 1933, which promised a federal scheme dominated by unelected princely rulers and a powerful British Viceroy.
-- **Institutional Mechanism**: M.N. Roy proposed that an elected Constituent Assembly alone could exercise sovereign power. The Swaraj Party adopted this resolution at its Ranchi conference, followed by official Congress adoption at Patna in May 1934.
-- **Immediate Outcome**: Replaced vague demands for constitutional reform with the non-negotiable statutory demand for an elected Constituent Assembly.
-- **Constitutional Lineage to 1950**: The exact wording that forced the British to concede the Assembly in the August Offer 1940 and the Cabinet Mission Plan 1946.
-
-#### 2. Dramatis Personae (Character Dossiers)
-1. **M.N. Roy (Age 47)**: Former Communist International leader, tall, ascetic intellectual with high forehead, intense eyes, wearing simple western linen trousers and open-collar shirt.
-2. **Dr. M.A. Ansari (Age 53)**: President of the Swaraj Party, respected physician-statesman, dressed in an immaculate white khadi achkan and black velvet cap.
-3. **Bhulabhai Desai (Age 57)**: Foremost Bombay advocate, sharp legal strategist in gold-rimmed spectacles.
-
-#### 3. Shot 1: Character Dossier Card (1:1 Portrait)
-- **Visual Description**: M.N. Roy standing outdoors in thought, holding a handwritten manuscript on the Constituent Assembly.
-- **Image Generation Prompt**:
-  > *A 1:1 character graphic portrait in vintage editorial cartoon woodcut style. M.N. Roy in 1934, depicted as a tall, visionary intellectual with intense observant eyes, high forehead, and clean-shaven jaw, wearing an open-collar linen shirt. He holds a rolled manuscript dossier under his arm. Fine line cross-hatching, terracotta and sepia ink wash, archival paper grain, dignified political character design.*
-
-#### 4. Shot 2: The Setting & The Hall (16:9 Widescreen)
-- **Visual Description**: A colonial bungalow hall in Ranchi, May 1934. Rattan chairs arranged in curved rows, slowly spinning wooden ceiling fans, and hand-lettered agendas on wooden boards.
-- **Image Generation Prompt**:
-  > *A 16:9 widescreen historical graphic novel scene. Inside an airy colonial bungalow meeting hall in Ranchi during the warm summer of May 1934. Wooden ceiling fans turn lazily below a whitewashed ceiling. Rows of simple cane and teak chairs are occupied by Indian nationalist delegates in khadi kurtas and caps. Sunlight filters through woven green chick blinds, casting patterned shadows across the timber floorboards.*
-
-#### 5. Shot 3: The Climactic Scene / What Happened (16:9 Widescreen)
-- **Visual Description**: Dr. M.A. Ansari stands at the head table holding the Ranchi Resolution. Bhulabhai Desai reads aloud the operative words: "The right of framing the Constitution belongs solely to the people of India through a Constituent Assembly." Delegates raise hands in unanimous assent.
-- **Image Generation Prompt**:
-  > *A panoramic 16:9 historical graphic novel tableau. In the conference hall at Ranchi, Dr. M.A. Ansari in a white khadi achkan stands at the head table raising a gavel, while advocate Bhulabhai Desai reads aloud the historic resolution claiming a Constituent Assembly. Throughout the hall, Indian delegates raise their hands in enthusiastic, unanimous agreement. Warm golden afternoon sunlight, expressive faces of diverse provincial leaders, vintage newsprint textures, fine cross-hatched woodcut detail.*
+- **Historical & Jurisprudential Context**: May 1934, Ranchi. Following the collapse of the Civil Disobedience Movement, political theorist M.N. Roy first put forward the radical doctrine that only an elected Constituent Assembly could exercise authentic constituent sovereignty. The Swaraj Party adopted this resolution at its Ranchi conference, followed by official Indian National Congress adoption at Patna, fundamentally shifting the freedom struggle from asking for British administrative concessions to demanding an uncompromised sovereign constitution-making body.
+- **Architectural Setting & Props**: Colonial-era public assembly hall in Ranchi. High wooden-beamed ceilings, large brass ceiling fans turning overhead, tall shuttered louvered windows, wooden floorboards. The front stage features a dark oak speaker's rostrum draped in handspun khadi bunting in saffron, white, and green. Banners along the wall are pinned with calligraphed slogans. An audience of over two hundred Indian delegates fills the rows of curved wooden benches.
+- **Dramatis Personae (Character Visual Biographies)**:
+  - *Dr. M.A. Ansari (Age 53)*: President of the Swaraj Party, respected physician-statesman. Dignified, cultured facial expression, warm wheatish complexion, trimmed mustache, wearing an immaculate black velvet fez cap with a black tassel and an elegant tailored dark silk sherwani achkan with ornate buttons.
+  - *Bhulabhai Desai (Age 57)*: Eminent Bombay advocate, sharp legal strategist. Dressed in a formal advocate coat with white advocate neck bands, gold wire-rimmed spectacles, intense analytical gaze, seated at a table on the dais taking notes with a black fountain pen.
+  - *M.N. Roy (Age 47)*: Standing in the wings of the hall. Tall, lean, ascetic intellectual theorist with a high aristocratic forehead, slicked-back dark hair, piercing intellectual eyes, wearing a simple Western linen suit with an open collar.
+- **In-World Verbatim Lettering**: Dr. Ansari holds high in his right hand a typed white paper resolution with bold capital heading: "RESOLUTION PASSED AT RANCHI: WE DEMAND AN ELECTED CONSTITUENT ASSEMBLY 1934". A banner behind the stage reads: "SOVEREIGNTY BELONGS TO THE PEOPLE OF INDIA".
+- **Camera, Lighting & Aesthetic Style**: Medium low-angle shot from the audience aisle looking up toward Dr. Ansari at the rostrum, capturing the sea of standing delegates applauding in the background. Soft, diffused morning daylight filters through the high shuttered windows, casting warm golden illumination on the white khadi garments of the crowd. Editorial woodcut engraving linework with subtle watercolor tinting.
+- **Self-Contained Omni Prompt**:
+> A 16:9 historical graphic novel illustration in 1930s political cartoon etching style. Inside a spacious colonial assembly hall in Ranchi, May 1934. Large wooden ceiling fans spin beneath high vaulted wooden ceilings. At the center wooden rostrum stands Dr. M.A. Ansari, an eminent Indian nationalist leader in an immaculate dark sherwani and traditional black velvet fez cap, raising a paper document toward the hall. The paper is titled "RESOLUTION: WE DEMAND AN ELECTED CONSTITUENT ASSEMBLY 1934". Beside him at the dais sits advocate Bhulabhai Desai with wire spectacles taking notes with a fountain pen. In the background, rows of Indian delegates in white Gandhi caps and regional dhotis rise in a standing ovation. Warm golden daylight filters through shuttered louvered windows, creating long shadows and etched cross-hatched textures. Dignified, resolute historical realism, fine pen-and-ink linework, rich sepia and terracotta tones.
 
 ---
 
-### SCENE 04: The Imperial Bargain Rejected (The Cripps Mission, April 1942)
-
-#### 1. Pedagogical Architecture
-- **Catalyst / Crisis**: Japanese forces had captured Singapore, Malaya, and Rangoon. Rangoon fell on 8 March 1942; Japanese bombs fell on Ceylon and Visakhapatnam. US President Roosevelt pressured British Prime Minister Winston Churchill to secure Indian cooperation.
-- **Institutional Mechanism**: Sir Stafford Cripps offered a post-war constitution-making body of Indians only, Dominion Status, but introduced the fatal Section C clause: any province could refuse to accede to the Indian Union and form a separate constitution.
-- **Immediate Outcome**: Rejection by Congress (refusing balkanization) and by the Muslim League (demanding immediate Pakistan). Launch of the Quit India movement in August 1942.
-- **Constitutional Lineage to 1950**: Conceded for the first time the principle of an Indian-only constitution-making body, directly preparing the Cabinet Mission Plan.
-
-#### 2. Dramatis Personae (Character Dossiers)
-1. **Sir Stafford Cripps (Age 53)**: Socialist British War Cabinet Minister, brilliant barrister, tall, lean, slicked-back dark hair, round horn-rimmed spectacles, tailored pinstripe three-piece suit. Expression: persuasive, desperate to clinch an imperial deal.
-2. **Mahatma Gandhi (Age 73)**: Wearing signature handspun khadi loincloth and shawl, round steel spectacles, smiling with calm moral irony.
-3. **Maulana Abul Kalam Azad (Age 54)**: Congress President, Islamic scholar, wearing an ivory handwoven sherwani and astrakhan cap. Expression: uncompromising, sharp constitutional analysis.
-
-#### 3. Shot 1: Character Dossier Card (Dual Portrait 1:1)
-- **Visual Description**: Sir Stafford Cripps leaning forward with an official British White Paper, facing Maulana Abul Kalam Azad who gestures with polite, unyielding dissent.
-- **Image Generation Prompt**:
-  > *A 1:1 dual character portrait in vintage political cartoon engraving style. Sir Stafford Cripps, a lean British envoy in round spectacles and dark tailored pinstripe suit holding an imperial white paper, facing Maulana Abul Kalam Azad, dignified Congress President in an ivory khadi sherwani and cap, gesturing with firm diplomatic dissent. Dramatic cross-hatching, muted colonial sepia and British navy tones, expressive caricature.*
-
-#### 4. Shot 2: The Council Chamber Setting (16:9 Widescreen)
-- **Visual Description**: The air-cooled reception chamber of the Viceroy's Executive Council in New Delhi. On the wall hangs a large military map of the Indian Ocean showing Japanese naval advances. Heavy British leather armchairs circle a mahogany table.
-- **Image Generation Prompt**:
-  > *A 16:9 widescreen historical graphic novel interior. Inside an imposing imperial council chamber in New Delhi in April 1942. High arched windows with drawn velvet curtains protect the room from the sweltering Delhi heat. On the wood-paneled wall hangs a massive military map of Southeast Asia and the Bay of Bengal with naval routes marked in red. Leather-bound armchairs surround a green baize conference table strewn with official British treaty documents.*
-
-#### 5. Shot 3: The Climactic Scene / What Happened (16:9 Widescreen)
-- **Visual Description**: Cripps pushes the proposal forward on the table. Mahatma Gandhi smiles gently, holding up his hand to decline the offer, calling it "a post-dated cheque on a crashing bank." Behind Gandhi, Nehru and Azad examine the provincial opt-out clause with resolute rejection.
-- **Image Generation Prompt**:
-  > *A panoramic 16:9 historical graphic novel scene. Inside the New Delhi council room, Sir Stafford Cripps leans across the conference table pointing to an official treaty draft. Across from him, Mahatma Gandhi, wrapped in a simple white khadi shawl with wire spectacles, smiles with gentle but decisive rejection, holding up his hand in calm refusal. Flanking Gandhi, Jawaharlal Nehru and Maulana Azad inspect the documents with grave skepticism. Dramatic chiaroscuro lighting, deep etched shadows, rich vintage watercolor wash, high psychological tension.*
+### SCENE 04: The Imperial Bargain Rejected (Cripps Mission, April 1942)
+- **Historical & Jurisprudential Context**: April 1942, Viceregal Lodge, Simla/Delhi. With Imperial Japan advancing across Burma toward British India, British War Cabinet envoy Sir Stafford Cripps brought an offer granting post-war Dominion Status and provincial right to secede. Mahatma Gandhi decisively rejected it as a "post-dated cheque on a crashing bank," refusing to compromise India's territorial unity or accept a subordinate dominion constitution.
+- **Architectural Setting & Props**: Opulent negotiating salon in the Viceregal Lodge in Simla. Ornate dark English walnut wall paneling, carved stone fireplace with burning pine logs, heavy crimson velvet drapes, and high stone-mullioned Gothic windows showing mist rolling over Himalayan pine trees outside. A wide mahogany table draped in green baize cloth holds crystal decanters, British Foreign Office leather folios, and brass inkwells.
+- **Dramatis Personae (Character Visual Biographies)**:
+  - *Sir Stafford Cripps (Age 53)*: British socialist statesman and diplomat. Exceptionally tall, slender, angular posture, slicked-back dark grey hair, sharp hawk-like nose, wearing an immaculate bespoke British pinstriped double-breasted charcoal wool suit, white stiff collar, and silk tie. Expression: intense political urgency and strain.
+  - *Mahatma Gandhi (Age 73)*: Venerable national leader. Frail yet radiated spiritual power, bald head, round steel wire-rimmed spectacles, gentle serene smile. Clad only in a simple handspun unbleached white khadi cotton loincloth and a draped khadi shawl across his shoulders. He leans lightly on a polished bamboo walking stick.
+  - *Jawaharlal Nehru (Age 53)*: Standing beside Gandhi in a clean white khadi sherwani with a single red rose pinned to the third buttonhole.
+  - *Maulana Abul Kalam Azad (Age 54)*: Congress President, distinguished scholar with a sharp, neatly trimmed pointed white goatee beard, wearing an ivory achkan and black sherwani cap.
+- **Action & In-World Text**: Cripps points urgently to an open treaty document on the green cloth titled "DRAFT DECLARATION FOR DISCUSSION WITH INDIAN LEADERS 1942". Mahatma Gandhi calmly raises his open right palm in polite, tranquil, but uncompromising rejection.
+- **Lighting & Camera**: Eye-level profile two-shot balancing Cripps on the left against Gandhi, Nehru, and Azad on the right. Tense, dramatic chiaroscuro: cool grey mountain light from the window illuminates the left, while the warm firelight illuminates Gandhi's white shawl on the right.
+- **Self-Contained Omni Prompt**:
+> A dramatic 16:9 widescreen historical tableau in vintage woodcut engraving and animated documentary realism. Inside the opulent wood-paneled conference salon of the Viceregal Lodge in Simla, April 1942. Across a wide mahogany table covered in green baize cloth stands British diplomat Sir Stafford Cripps, a tall slender figure with slicked grey hair in a pinstriped double-breasted suit, leaning forward urgently while gesturing toward an open paper document titled "DRAFT DECLARATION 1942: POST-WAR DOMINION STATUS". On the opposing side, Mahatma Gandhi, clad in a humble white handspun khadi shawl with round wire spectacles, calmly raises his open palm in polite but unyielding refusal, leaning on a simple wooden stick. Standing steadfastly beside Gandhi are Jawaharlal Nehru in a white sherwani with a crimson rose and Maulana Abul Kalam Azad with his distinguished goatee in a traditional cap. Tense political confrontation, cool high-altitude light through stone arched windows, deep chiaroscuro, zero modern typography.
 
 ---
 
-### SCENE 05: The Blueprint of Managed Retreat (The Cabinet Mission, May 1946)
-
-#### 1. Pedagogical Architecture
-- **Catalyst / Crisis**: The Royal Indian Navy (RIN) Mutiny of February 1946 in Bombay and Karachi, combined with nationwide INA sympathy and post-war economic collapse, proved the British could no longer rely on Indian armed forces to suppress rebellion.
-- **Institutional Mechanism**: The Cabinet Mission Plan of 16 May 1946 rejected two separate constituent assemblies; created a single 389-seat Constituent Assembly; divided provincial seats into three Sections (A, B, C); allocated seats at one per million population; and mandated election by provincial assemblies through single transferable vote.
-- **Immediate Outcome**: The legal creation of the Constituent Assembly of India and the formation of the Interim Government.
-- **Constitutional Lineage to 1950**: The actual legal foundation under which the Constituent Assembly convened and functioned until 15 August 1947.
-
-#### 2. Dramatis Personae (Character Dossiers)
-1. **Lord Pethick-Lawrence (Age 75)**: Secretary of State for India, elderly aristocratic reformer, white hair, frock coat, desperate for a peaceful transfer of power.
-2. **Sir Stafford Cripps (Age 57)**: Mastermind of the compulsory grouping formula, energetic draftsman with round glasses.
-3. **A.V. Alexander (Age 61)**: First Lord of the Admiralty, sturdy, practical, focused on British military evacuation.
-4. **Lord Wavell (Age 63)**: Viceroy of India, stoic general with black eye-patch over left eye, wearing military uniform.
-
-#### 3. Shot 1: Character Dossier Card (Ensemble 16:9)
-- **Visual Description**: The three British ministers and Viceroy Wavell seated together around a table, reviewing demographic rosters and seat arithmetic.
-- **Image Generation Prompt**:
-  > *A 16:9 composite character portrait in vintage political engraving style. The three British Cabinet Mission ministers of 1946: Lord Pethick-Lawrence with silver hair in formal Victorian attire, Sir Stafford Cripps with round glasses holding drafting folios, and A.V. Alexander in dark coat, flanked by Viceroy Lord Wavell with his distinctive military eyepatch. Rich cross-hatched woodcut lines, muted sepia tones, dignified British official portraits.*
-
-#### 4. Shot 2: The Setting in Simla & Delhi (16:9 Widescreen)
-- **Visual Description**: The conference room at the Viceregal Lodge in Simla. Through arched French windows, pine-covered Himalayan ridges are visible. On the table are the 389-seat provincial charts and three-tier grouping maps.
-- **Image Generation Prompt**:
-  > *A 16:9 widescreen historical graphic novel scene. Inside the grand conference hall of the Viceregal Lodge in Simla during May 1946. Tall French windows reveal misty Himalayan pine forests outside. Inside, a long polished teak table is covered in complex provincial grouping charts, communal demographic census ledgers, and drafts of the May 16 Plan. Heavy brass chandeliers hang from beamed timber ceilings, casting warm light on leather blotters.*
-
-#### 5. Shot 3: The Climactic Scene / What Happened (16:9 Widescreen)
-- **Visual Description**: Cripps and Pethick-Lawrence formally present the printed 16 May Plan to Indian leaders. Nehru, Patel, and Maulana Azad examine the 389-seat breakdown, while Jinnah sits opposite with an unyielding, skeptical gaze.
-- **Image Generation Prompt**:
-  > *A panoramic 16:9 historical graphic novel tableau. In the Simla conference hall, Sir Stafford Cripps and Lord Pethick-Lawrence slide the printed Cabinet Mission Plan across the table. On one side, Jawaharlal Nehru and Sardar Vallabhbhai Patel lean forward inspecting the 389-seat formula and provincial grouping clauses. Across the table, Muhammad Ali Jinnah in a tailored karakul cap and monocle observes with cold, guarded scrutiny. Fine etched linework, rich mahogany and cream tones, profound political drama.*
+### SCENE 05: The Blueprint of Managed Retreat (Cabinet Mission, May 1946)
+- **Historical & Jurisprudential Context**: May 1946, Simla Conference Room. The British Cabinet Mission (Pethick-Lawrence, Cripps, Alexander) unveiled the 16 May Plan: a 389-seat Constituent Assembly based on indirect election by provincial assemblies, rejected an immediate sovereign Pakistan, and proposed a weak three-tier federation with compulsory provincial groupings (Sections A, B, C).
+- **Architectural Setting & Props**: Large conference room at the British Commander-in-Chief's lodge at Simla. High vaulted ceilings, dark English oak paneling, large bay windows overlooking pine forests. In the center is a massive oval mahogany conference table. Hung on wooden easels behind the table are large demographic maps of India showing provincial borders and princely states.
+- **Dramatis Personae (Character Visual Biographies)**:
+  - *Lord Pethick-Lawrence (Age 74)*: Secretary of State for India, elderly statesman with thick wavy white hair, ruddy complexion, wearing a conservative dark three-piece diplomat suit.
+  - *Muhammad Ali Jinnah (Age 70)*: President of the Muslim League. Extremely slender, sharp razor cheekbones, slicked silver hair, monocle dangling on a fine silver cord, wearing an immaculate Savile Row dark wool suit with a silk pocket square. Expression: stern, uncompromising focus.
+  - *Sardar Vallabhbhai Patel (Age 71)*: Congress strongman. Powerful broad shoulders, bald head, deeply lined stoic face with a resolute square jaw. He is wrapped in a heavy, coarse earthen-brown handspun khadi shawl over a white kurta. Expression: watchful, unyielding national resolve.
+  - *Jawaharlal Nehru*: Reviewing the paper with intense analytical scrutiny.
+- **Action & In-World Text**: Lord Pethick-Lawrence and Cripps unroll an official white paper map across the mahogany table. The title on the map reads: "CABINET MISSION PLAN 16 MAY 1946: SCHEME FOR 389 CONSTITUENT ASSEMBLY SEATS & PROVINCIAL GROUPINGS A, B, C". Patel and Jinnah stand on opposite sides of the table, their gazes locked onto the provincial borders.
+- **Lighting & Camera**: High-angle top-down bird's-eye perspective looking down onto the map, the conference folios, and the surrounding hands of British ministers and Indian framers. Cool high-altitude morning light streaming across the table.
+- **Self-Contained Omni Prompt**:
+> A 16:9 panoramic historical graphic novel scene in vintage copperplate engraving style. Inside the conference room at Simla during the Cabinet Mission, May 1946. A long mahogany conference table is covered with maps and blue-ribbon government documents. British minister Lord Pethick-Lawrence with white hair and Sir Stafford Cripps unroll a large map of India labeled "CABINET MISSION PLAN 16 MAY 1946: 389 SEATS AND PROVINCIAL GROUPINGS A, B, AND C". Sardar Vallabhbhai Patel, an iron-willed Indian statesman draped in a heavy brown khadi shawl with a resolute jaw, stands opposite Muhammad Ali Jinnah, a slender politician in an immaculate dark Western suit with a monocle, both examining the map with profound political gravity. Beside Patel, Jawaharlal Nehru in a white Gandhi cap leans forward. Crisp mountain daylight through large bay windows, fine copperplate etching linework, aged parchment and sepia color scheme.
 
 ---
 
-### SCENE 06: The Inaugural Assembly & The Conspicuous Void (9 December 1946)
-
-#### 1. Pedagogical Architecture
-- **Catalyst / Crisis**: Following communal rioting (Direct Action Day in Calcutta, August 1946) and disagreements over compulsory grouping, the Muslim League boycotted the opening session.
-- **Institutional Mechanism**: 207 members assembled in Constitution Hall. Dr. Sachchidananda Sinha took the chair as temporary President following French convention (oldest member). Frank Anthony of Jabalpur was nominated temporary Deputy Chairman.
-- **Immediate Outcome**: The Assembly established its independent procedural identity; the empty 73 benches signaled that a united federation was doomed and Partition was inevitable.
-- **Constitutional Lineage to 1950**: The absence of the League allowed the Assembly to abandon the weak three-tier confederation and build an indissoluble Union with a strong Centre.
-
-#### 2. Dramatis Personae (Character Dossiers)
-1. **Dr. Sachchidananda Sinha (Age 75)**: Eminent jurist from Bihar, fragile, dignified, white hair, wire-rimmed glasses, wearing a dark achkan and Kashmiri shawl. Presiding from the elevated chair.
-2. **Frank Anthony (Age 38)**: Anglo-Indian leader and criminal jurist from Jabalpur (Madhya Pradesh), sharp, charismatic, wearing an impeccably cut 1940s western double-breasted suit.
-3. **Acharya J.B. Kripalani (Age 58)**: Congress President, lean, ascetic, walking with a cane, escorting Dr. Sinha to the chair.
-4. **Sarojini Naidu, Hansa Mehta, Rajkumari Amrit Kaur**: Prominent women framers seated in the front circular row in elegant handspun sarees.
-
-#### 3. Shot 1: Character Dossier Card (Dual Portrait 1:1)
-- **Visual Description**: Dr. Sachchidananda Sinha in his achkan and shawl, alongside youthful Frank Anthony in his double-breasted tweed suit.
-- **Image Generation Prompt**:
-  > *A 1:1 dual character portrait in vintage political cartoon woodcut engraving style. Dr. Sachchidananda Sinha, an elderly distinguished Indian statesman with white hair and wire spectacles in an achkan and shawl, alongside a youthful Frank Anthony of Jabalpur in a crisp tailored 1940s western double-breasted suit. Atmospheric etched cross-hatching, warm sepia ink tones, judicial dignity.*
-
-#### 4. Shot 2: The Rotunda Setting (16:9 Widescreen)
-- **Visual Description**: The Constitution Hall (Central Hall of Parliament), New Delhi. A magnificent circular amphitheatre beneath a neoclassical dome with fluted wooden paneling, curved mahogany desks with individual reading lamps, and public galleries above.
-- **Image Generation Prompt**:
-  > *A 16:9 widescreen historical graphic novel interior. The vast circular Constitution Hall in New Delhi on the morning of 9 December 1946. A soaring coffered dome with clerestory windows filters soft morning sunlight down onto concentric rows of polished mahogany desks fitted with green reading lamps. The elevated wooden presidential dais stands flanked by heavy brass railings and dark wood wainscoting.*
-
-#### 5. Shot 3: The Climactic Scene / What Happened (16:9 Widescreen)
-- **Visual Description**: Dr. Sachchidananda Sinha delivers his inaugural address from the elevated dais with Frank Anthony seated beside him. In the circular hall, 207 members in white khadi dhotis and suits listen with solemn emotion. On the right side of the rotunda, an entire curved quadrant of forest-green leather benches sits completely vacant and empty.
-- **Image Generation Prompt**:
-  > *A panoramic 16:9 historical graphic novel tableau in vintage woodcut etching and animated documentary realism. Inside the circular Constitution Hall in New Delhi, Dr. Sachchidananda Sinha presides from an elevated carved wooden chair on the dais with young Frank Anthony beside him. Below in the amphitheatre, 207 diverse Indian statesmen and nine prominent women sit at curved mahogany desks. In stark dramatic contrast, an entire curved quadrant of forest green leather benches sits completely vacant and deserted. Soft shafts of golden winter sunlight cut across the chamber dust. Chiaroscuro lighting, rich wood and paper textures, historic solemnity.*
+### SCENE 06: The Inaugural Assembly & The Conspicuous Void (9 Dec 1946)
+- **Historical & Jurisprudential Context**: 11:00 AM, 9 December 1946, Constitution Hall, New Delhi. The Constituent Assembly met for the first time in history. 207 members attended, but the Muslim League boycotted, leaving 73 seats vacant. Dr. Sachchidananda Sinha was inducted as temporary Chairman following the French practice of appointing the oldest member.
+- **Architectural Setting & Props**: The grand, semicircular central chamber of Constitution Hall (now Central Hall of Parliament). Magnificent high vaulted dome with ornate colonial rosettes, circular clerestory windows, and giant brass chandeliers hanging by heavy chains. Tiered, curved amphitheater benches upholstered in rich dark green leather. The elevated presidential rostrum at the center features a high-backed carved wooden chair, wooden gavel on a baize pad, and vintage standing microphones.
+- **Dramatis Personae (Character Visual Biographies)**:
+  - *Dr. Sachchidananda Sinha (Age 75)*: Oldest member of the Assembly, distinguished jurist from Bihar. Frail posture, thin silver hair, kind erudite face, wearing round spectacles, an off-white silk formal bandhgala achkan, seated solemnly at the presiding dais with gavel in hand.
+  - *Frank Anthony (Age 38)*: Nominated Anglo-Indian delegate, sharp features, slicked dark hair, wearing a crisp dark double-breasted suit, seated in the front row.
+  - *Sarojini Naidu, Hansa Mehta, Acharya Kripalani, Nehru, Patel*: Seated in the front benches.
+- **Action & In-World Text**: 207 delegates in white Gandhi caps, turbans, dhotis, achkans, and sarees fill the center and right curved benches. Across the wide central red-carpeted aisle, an entire quadrant of 73 green leather benches sits completely empty and barren in stark silence. An official order of business folio on Dr. Sinha's desk reads: "CONSTITUENT ASSEMBLY OF INDIA: FIRST SITTING, 9 DECEMBER 1946".
+- **Lighting & Camera**: Grand wide-angle sweeping view from the empty benches toward the elevated presidential dais. Chandelier light bathes the 207 seated delegates in warm golden brilliance, while the boycotted empty benches sit in cold, somber shadow.
+- **Self-Contained Omni Prompt**:
+> A grand 16:9 panoramic historical graphic novel tableau in vintage woodcut engraving style. Opening session of the Constituent Assembly of India inside Constitution Hall, 9 December 1946. Beneath a soaring colonial domed ceiling, 207 Indian delegates in diverse regional attire, white Gandhi caps, and turbans fill the curved green upholstered parliamentary benches. On the elevated central wooden dais sits temporary Chairman Dr. Sachchidananda Sinha, an elderly frail scholar with silver hair and wire glasses, holding a ceremonial wooden gavel. Crucially, across the central aisle, an entire quadrant of green leather benches remains starkly and conspicuously vacant, empty of members. Overhead brass chandeliers cast warm golden light across the seated delegates, while the vacant benches recede into quiet cool shadow. Historic gravitas, fine cross-hatching, rich green, mahogany, and parchment white palette.
 
 ---
 
-### SCENE 07: The Birth of the Sovereign Creed (Objectives Resolution, 13 December 1946)
-
-#### 1. Pedagogical Architecture
-- **Catalyst / Crisis**: The Assembly was convened under imperial regulations and lacked sovereign recognition from the British Crown. An explicit foundational declaration of popular sovereignty was required before drafting committees could be created.
-- **Institutional Mechanism**: Nehru moved the Objectives Resolution with eight operative paragraphs declaring India an Independent Sovereign Republic, asserting that all power derives from the people, guaranteeing justice, equality, and freedom, and mandating minority safeguards.
-- **Immediate Outcome**: Debated over five days; adopted unanimously on 22 January 1947 after initial postponement to allow the Muslim League an opportunity to enter.
-- **Constitutional Lineage to 1950**: The direct, acknowledged parent of the Preamble of the Constitution of India and the philosophical spine of Parts III and IV.
-
-#### 2. Dramatis Personae (Character Dossiers)
-1. **Pandit Jawaharlal Nehru (Age 57)**: Standing at the lectern, charismatic, intense, wearing a cream khadi bandhgala sherwani with a single red rose bud pinned to his lapel, holding manuscript papers.
-2. **Dr. Rajendra Prasad (Age 62)**: Elected permanent President on 11 December 1946. White khadi dhoti, kurta, Gandhi cap, listening with serene, moral authority from the elevated chair.
-3. **Dr. B.R. Ambedkar (Age 55)**: Seated in the front benches in a navy suit, holding legal folios, preparing his historic maiden intervention of 17 December advising caution and unity.
-
-#### 3. Shot 1: Character Dossier Card (1:1 Portrait)
-- **Visual Description**: Jawaharlal Nehru speaking passionately at the wooden rostrum, holding his speech text with handwritten marginal corrections.
-- **Image Generation Prompt**:
-  > *A 1:1 expressive character portrait in early 20th-century political cartoon woodcut style. Jawaharlal Nehru on 13 December 1946, standing at a wooden rostrum with visionary intensity, wearing a tailored cream khadi bandhgala coat with a single dark red rose bud pinned to the collar, holding manuscript papers with handwritten edits. Expressive cross-hatched linework, warm amber and sepia wash, classic editorial illustration.*
-
-#### 4. Shot 2: The Hall & Packed Galleries (16:9 Widescreen)
-- **Visual Description**: The packed floor of Constitution Hall. Diplomatic observers, journalists from across the globe, and public spectators lean over the carved gallery railings as silence falls over the chamber.
-- **Image Generation Prompt**:
-  > *A 16:9 widescreen historical graphic novel illustration. Inside Constitution Hall on 13 December 1946. The elevated public galleries are filled with attentive spectators, foreign correspondents, and women observers in handloom sarees leaning over brass railings. Below, the floor of the House is filled with Indian leaders seated in curved rows, their faces turned toward the central lectern in rapt silence.*
-
-#### 5. Shot 3: The Climactic Scene / What Happened (16:9 Widescreen)
-- **Visual Description**: Nehru stands at the central podium, gesturing with his hand as he declares India an Independent Sovereign Republic. Behind him, Dr. Rajendra Prasad presides calmly. In the front row, Dr. Ambedkar and Sardar Patel listen intently. Golden morning sunlight floods through high dome arches, illuminating the hall.
-- **Image Generation Prompt**:
-  > *A panoramic 16:9 historical graphic novel tableau in vintage copperplate engraving and graphic documentary style. Inside the circular Constitution Hall, Jawaharlal Nehru stands commanding at the central wooden lectern, reading with passionate eloquence from paper folios. Behind him on the elevated presidential chair, Dr. Rajendra Prasad in white khadi listens with serene authority. In the front curved benches, Dr. B.R. Ambedkar in a dark three-piece suit and Sardar Vallabhbhai Patel wrapped in a handspun shawl listen with profound concentration. Beams of morning light flood through high dome arches, illuminating the attentive delegates. Rich warm mahogany, cream khadi, and deep leather tones, magnificent legislative grandeur.*
+### SCENE 07: The Birth of the Sovereign Creed (Objectives Resolution, 13 Dec 1946)
+- **Historical & Jurisprudential Context**: 13 December 1946, Constitution Hall. Jawaharlal Nehru moved the historic Objectives Resolution, establishing the fundamental philosophical framework: an Independent Sovereign Republic, social, economic, and political justice, equality, and fundamental freedoms. This resolution became the structural template for the Preamble of the 1950 Constitution.
+- **Architectural Setting & Props**: The central rostrum of Constitution Hall. Polished teak speaker's desk equipped with two cylindrical vintage microphones branded "ALL INDIA RADIO". The elevated presidential dais rises behind the rostrum with carved wood paneling.
+- **Dramatis Personae (Character Visual Biographies)**:
+  - *Jawaharlal Nehru (Age 57)*: Standing tall and erect behind the microphones. Clean-shaven, fair skin, charismatic commanding presence, wearing an ivory-colored handspun khadi sherwani with a single crimson red rose pinned to the third buttonhole, and a crisp white Gandhi cap. He holds multi-page typed speech folios in his left hand, his right hand gesturing forward with oratorical elegance.
+  - *Dr. Rajendra Prasad (Age 62)*: First permanent President of the Assembly, seated above in the Presidential Chair. Humble, serene, dark complexion, thick grey mustache, wearing a white khadi bandhgala and white topi.
+  - *Dr. B.R. Ambedkar (Age 55)*: Seated on the green benches in a tailored dark blue three-piece suit with a necktie and round glasses, listening intently with arms crossed.
+  - *Sardar Patel*: Seated in front row, listening with immovable stoic focus.
+- **In-World Verbatim Lettering**: The manuscript page resting on the speaker's podium reads clearly: "OBJECTIVES RESOLUTION: INDIA SHALL BE AN INDEPENDENT SOVEREIGN REPUBLIC WHEREIN ALL POWER AND AUTHORITY IS DERIVED FROM THE PEOPLE".
+- **Camera, Lighting & Aesthetic Style**: Heroic low-angle shot looking up at Nehru at the rostrum, framed by the grand architecture of the rotunda dome behind him. A luminous shaft of morning daylight streams through the high clerestory windows, creating a natural spotlight on Nehru.
+- **Self-Contained Omni Prompt**:
+> A heroic 16:9 widescreen historical graphic novel scene. Inside the circular Constitution Hall in New Delhi, 13 December 1946. At the central wooden speaker's rostrum stands Jawaharlal Nehru in an ivory handspun khadi sherwani with a crimson rose in his lapel and a white Gandhi cap, passionately delivering the Objectives Resolution to the nation. He holds a manuscript paper clearly titled "OBJECTIVES RESOLUTION: AN INDEPENDENT SOVEREIGN REPUBLIC". On the elevated presidential dais behind him, Dr. Rajendra Prasad in traditional white attire listens with serene dignity. On the surrounding green benches, Dr. B.R. Ambedkar in a sharp dark blue suit with round horn-rimmed glasses and Sardar Vallabhbhai Patel in a heavy shawl listen with intense focus. Overhead hall lights create a luminous spotlight on the speaker. Fine pen-and-ink linework, vintage editorial cartoon aesthetic, sepia wash with crimson and deep blue accents.
 
 ---
 
-### SCENE 08: Sovereignty and the Midnight Crucible (14 to 15 August 1947)
-
-#### 1. Pedagogical Architecture
-- **Catalyst / Crisis**: The Mountbatten Plan of 3 June 1947 and the Indian Independence Act 1947 partitioned the country. As Pakistan came into being, the Constituent Assembly assumed unfettered sovereign authority over independent India.
-- **Institutional Mechanism**: Bifurcation of powers under Section 6 and 8 of the 1947 Act: the Assembly became both a Constitution-making body and the Dominion Parliament of India. Membership was reduced from 389 to 299.
-- **Immediate Outcome**: At midnight, all members took the sovereign pledge of dedication to the service of India; Hansa Mehta presented the National Flag on behalf of the women of India.
-- **Constitutional Lineage to 1950**: Established the Assembly as an unfettered sovereign body capable of repealing all British statutes under Article 395.
-
-#### 2. Dramatis Personae (Character Dossiers)
-1. **Dr. Rajendra Prasad (Age 63)**: President of the sovereign Assembly, presiding over the midnight session with profound gravitas.
-2. **Jawaharlal Nehru (Age 57)**: First Prime Minister of independent India, delivering the "Tryst with Destiny" address.
-3. **Hansa Mehta (Age 50)**: Pioneer feminist, social reformer, and Constituent Assembly member, presenting the National Flag.
-4. **Chaudhry Khaliquzzaman & Begum Aizaz Rasul**: Nationalist Muslim leaders pledging allegiance to the sovereign Indian Union.
-
-#### 3. Shot 1: Character Dossier Card (Dual Portrait 1:1)
-- **Visual Description**: Hansa Mehta in an elegant silk saree presenting the folded silk tricolor flag with both hands to Dr. Rajendra Prasad.
-- **Image Generation Prompt**:
-  > *A 1:1 dual character portrait in vintage editorial woodcut engraving style. Hansa Mehta, an elegant Indian woman leader in an ornate handloom saree holding the silk National Flag of India with both hands, presenting it to Dr. Rajendra Prasad in white khadi dhoti and Gandhi cap, who receives it with solemn reverence. Rich cross-hatched lines, terracotta, saffron, and cream watercolor wash, historic gravitas.*
-
-#### 4. Shot 2: The Midnight Setting (16:9 Widescreen)
-- **Visual Description**: Constitution Hall illuminated brilliantly at midnight. Outside, thousands of citizens brave torrential monsoon rain, cheering around Parliament House. Inside, the Union Jack has been lowered; the hall is draped in saffron, white, and green khadi buntings.
-- **Image Generation Prompt**:
-  > *A 16:9 widescreen historical graphic novel scene. Outside Parliament House in New Delhi at midnight on 14-15 August 1947. Massive crowds of Indian citizens holding umbrellas and lanterns cheer in pouring monsoon rain against the illuminated circular colonnades. Through the high arched windows, brilliant warm light glows from within the sovereign Constitution Hall.*
-
-#### 5. Shot 3: The Climactic Scene / What Happened (16:9 Widescreen)
-- **Visual Description**: The clock strikes twelve. All members of the Constituent Assembly stand solemnly with right hands raised, taking the midnight oath of dedication. At the podium, Nehru and Prasad stand together as Hansa Mehta presents the National Flag. Chintamani conch shells sound from the gallery.
-- **Image Generation Prompt**:
-  > *A panoramic 16:9 historical graphic novel illustration in dramatic chiaroscuro and vintage engraving style. Inside the grand Constitution Hall at midnight on 14-15 August 1947, all members of the Constituent Assembly stand solemnly with raised right hands taking the sovereign oath of dedication to the nation. At the central podium, Jawaharlal Nehru and Dr. Rajendra Prasad stand together before the assembly. Hansa Mehta stands on the dais presenting the folded silk tricolor flag. Ornate chandeliers cast radiant golden light over hundreds of standing statesmen in khadi, turbans, and suits. Atmospheric drama, profound historical triumph, deep shadows and radiant highlights.*
+### SCENE 08: Sovereignty and the Midnight Crucible (14–15 August 1947)
+- **Historical & Jurisprudential Context**: Midnight, 14–15 August 1947, Constitution Hall. At the stroke of midnight, the Constituent Assembly assumed sovereign power over India under the Indian Independence Act 1947. Hansa Mehta presented the National Flag to Dr. Rajendra Prasad on behalf of the women of India, and all members took the solemn oath of dedication.
+- **Architectural Setting & Props**: Constitution Hall packed to capacity. The central rostrum is draped in floral garlands of marigolds and white jasmine. Clock on the chamber wall points exactly to 12:00.
+- **Dramatis Personae (Character Visual Biographies)**:
+  - *Hansa Mehta (Age 50)*: Eminent educationist and feminist framer. Graceful, dignified, wearing a rich handloom silk saree with an embroidered border. Her posture is proud and resolute.
+  - *Dr. Rajendra Prasad*: Standing behind the presidential table, accepting the folded flag with both hands outstretched in deep emotional reverence.
+  - *Jawaharlal Nehru*: Standing beside Dr. Prasad, gazing at the flag with profound emotion.
+  - *299 Assembly Delegates*: Rising from their benches across the hall with right hands raised, reciting the midnight pledge of sovereign service.
+- **In-World Verbatim Lettering**: The unfolded silk flag displays the deep saffron, white, and dark green bands with the central navy blue 24-spoke Ashoka Chakra. An official dispatch on the desk reads: "15 AUGUST 1947: ASSUMPTION OF SOVEREIGN POWER".
+- **Camera, Lighting & Aesthetic Style**: Medium close-up of the flag presentation. Nighttime indoor lighting with silver and gold highlights shimmering across the handspun silk flag. High-contrast graphic novel etching.
+- **Self-Contained Omni Prompt**:
+> A 16:9 panoramic historical graphic novel tableau capturing the midnight birth of Indian independence, 14-15 August 1947. Inside the packed, ornate circular chamber of Constitution Hall at midnight. At the central dais, prominent female framer Hansa Mehta, draped in an elegant handloom silk saree with a dignified posture, unfurls and presents the first official silk National Flag of India with deep saffron, white, and green stripes and the navy blue Ashoka Chakra in the center. First President Dr. Rajendra Prasad accepts the folded silk flag with both hands in deep reverence, with Jawaharlal Nehru standing beside him smiling with quiet emotion. In the background, rows of diverse Indian framers stand with hands raised taking the sovereign pledge of dedication. Dramatic indoor nighttime lighting with shimmering reflections on silk. Historic triumph, fine cross-hatched engraving, rich archival colors.
 
 ---
 
-### SCENE 09: The Engine Room of the Republic (The Drafting Committee in Room 29, 1947 to 1948)
-
-#### 1. Pedagogical Architecture
-- **Catalyst / Crisis**: Sprawling committee reports (Union Powers, Fundamental Rights, Provincial Constitution) needed to be reconciled, codified, and translated into rigorous statutory language.
-- **Institutional Mechanism**: Appointed on 29 August 1947, the 7-member Drafting Committee sat for 141 days under Dr. B.R. Ambedkar, examining Sir B.N. Rau's initial 243-article draft and synthesizing 60 international constitutions into 315 Articles and 8 Schedules.
-- **Immediate Outcome**: Publication of the First Draft in February 1948, released for nationwide public scrutiny.
-- **Constitutional Lineage to 1950**: The text that formed the basis of all three readings in the Constituent Assembly.
-
-#### 2. Dramatis Personae (Character Dossiers)
-1. **Dr. B.R. Ambedkar (Chairman, Age 56)**: Formidable jurist, Columbia and LSE doctorate. Navy-blue double-breasted suit, fountain pen, glasses resting on desk, dissecting statutory clauses.
-2. **Alladi Krishnaswami Ayyar (Age 64)**: Veteran Advocate-General of Madras, frail body, towering legal brain, thick round spectacles, bent over foreign precedents.
-3. **Dr. K.M. Munshi (Age 60)**: Bombay advocate, literary master, energetic bridge between Congress politicians and legal draftsmen.
-4. **Sir B.N. Rau (Constitutional Advisor, Age 60)**: Ascetic, brilliant ICS judge who prepared the 243-article working draft after global study missions.
-5. **S.N. Mukherjee (Chief Draftsman, Age 48)**: Legislative draftsman praised by Ambedkar for his miraculous ability to turn complex political intent into precise legal prose.
-
-#### 3. Shot 1: Character Dossier Card (1:1 Portrait)
-- **Visual Description**: Dr. B.R. Ambedkar in Room 29, seated at the head of the mahogany table, holding his pen over a draft clause, surrounded by open law treatises.
-- **Image Generation Prompt**:
-  > *A 1:1 character portrait in vintage political cartoon woodcut engraving style. Dr. B.R. Ambedkar in late 1947, seated at a mahogany committee desk holding a fountain pen over thick legal manuscript drafts. He wears a tailored navy-blue double-breasted suit and round spectacles, with an expression of formidable intellect, determination, and scholarly authority. Books of comparative constitutional law stacked beside him. Fine cross-hatching, rich indigo and warm sepia wash, classic editorial illustration.*
-
-#### 4. Shot 2: The Room 29 Setting (16:9 Widescreen)
-- **Visual Description**: Committee Room 29 of the Council House late at night. An oval mahogany conference table covered in green blotters, stacks of typed galley drafts, leather-bound constitutions of the United States, Ireland, Australia, and Weimar Germany. Green-glass banker lamps illuminate the work.
-- **Image Generation Prompt**:
-  > *A 16:9 widescreen historical graphic novel interior. Inside Committee Room 29 of the Council House in New Delhi, late autumn 1947. Heavy walnut bookshelves lined with legal statutes line the walls. Across an expansive oval mahogany table sit stacks of draft folios, leather-bound international constitutions, and brass inkwells under the warm glow of green-shaded banker desk lamps. Through the windows, the darkened gardens of New Delhi are visible.*
-
-#### 5. Shot 3: The Climactic Scene / What Happened (16:9 Widescreen)
-- **Visual Description**: Dr. Ambedkar presides at the head of the table late at night, crossing out a flawed clause and rewriting it with his fountain pen. Alladi Krishnaswami Ayyar peers through thick spectacles, debating a point of judicial review, while K.M. Munshi and B.N. Rau consult foreign constitutional articles. S.N. Mukherjee stands beside Ambedkar holding galley proofs.
-- **Image Generation Prompt**:
-  > *A panoramic 16:9 historical graphic novel tableau in vintage woodcut etching and documentary realism. Inside Committee Room 29 of the Council House late at night, Dr. B.R. Ambedkar sits at the head of a massive oval mahogany table covered in towering stacks of legal drafts and leather-bound foreign constitutions. Flanking him, Alladi Krishnaswami Ayyar, K.M. Munshi, and N. Gopalaswamy Ayyangar debate an amendment vigorously, while Constitutional Advisor Sir B.N. Rau and Chief Draftsman S.N. Mukherjee review folio sheets in the background. Green glass banker desk lamps cast warm pools of light across paper folios and rich wood grain in the shadowy, book-lined room. Classical chiaroscuro, rich archival textures, intellectual intensity.*
+### SCENE 09: The Engine Room of the Republic (Drafting Committee in Room 29, 1947–1948)
+- **Historical & Jurisprudential Context**: Winter 1947–1948, Committee Room 29, Parliament House. The 7-member Drafting Committee, chaired by Dr. B.R. Ambedkar, worked for 141 days scrutinizing Sir B.N. Rau's initial draft. This room was the institutional engine where political ideals were translated into 315 articles and 8 schedules of binding legal machinery.
+- **Architectural Setting & Props**: Room 29, Parliament House. A private, circular room lined with warm teak paneling, heavy dark green velvet window curtains, and a large central oval mahogany table. The table is buried under mountains of open legal digests, bound volumes of the US Constitution, Australian Commonwealth acts, and Irish Bunreacht na hÉireann, glass inkstands, red ink pens, ashtrays, and brass desk lamps.
+- **Dramatis Personae (Character Visual Biographies)**:
+  - *Dr. B.R. Ambedkar (Age 56)*: Chairman, chief architect. Broad-shouldered, commanding physical stature, dark wheatish complexion, round dark horn-rimmed glasses, dressed in an iconic crisp dark navy blue wool three-piece suit with a white shirt and necktie. He sits at the head of the oval table holding a red fountain pen over an open legal folio, pointing with authority to a draft article.
+  - *Sir B.N. Rau (Age 60)*: Constitutional Advisor. Slender, refined, grey hair, wire spectacles, wearing an understated grey western suit, reviewing a legal reference.
+  - *S.N. Mukherjee (Age 48)*: Chief Draftsman. Sharp focused eyes, sleeves rolled up, surrounded by inkpads and drafting rulers, meticulously writing down statutory clauses.
+  - *Alladi Krishnaswami Ayyar*: Elderly jurist with traditional silk angavastram draped over a dark coat.
+  - *K.M. Munshi*: Seated beside Ambedkar, reviewing constitutional clauses.
+- **In-World Verbatim Lettering**: A brass nameplate on the door in the background reads: "COMMITTEE ROOM 29: DRAFTING COMMITTEE". The parchment folio on the desk reads: "DRAFT CONSTITUTION OF INDIA: PART III - FUNDAMENTAL RIGHTS".
+- **Camera, Lighting & Aesthetic Style**: Dynamic medium tracking shot circling the discussion table. A green glass banker's desk lamp casts a warm, intense pool of golden amber light over the paper drafts, throwing deep, dramatic woodcut shadows across the faces of the framers.
+- **Self-Contained Omni Prompt**:
+> A 16:9 widescreen historical graphic novel interior in vintage copperplate etching style. Inside the circular wood-paneled Committee Room 29 of Parliament House, New Delhi, winter 1947. At the head of a large oval mahogany table sits Dr. B.R. Ambedkar, Chief Architect of the Constitution, wearing an iconic dark blue three-piece suit, tie, and round horn-rimmed glasses, holding a red fountain pen over a legal manuscript. The table is overflowing with piles of legal drafts, open foreign constitutional digests, brass inkstands, and paper folios. Surrounding him are Constitutional Advisor Sir B.N. Rau in a grey suit examining legal texts, Chief Draftsman S.N. Mukherjee taking precise notes, Alladi Krishnaswami Ayyar in a draped traditional silk shawl, and K.M. Munshi. A warm brass desk lamp illuminates the papers, casting rich etched shadows across the room. The intense intellectual engine room of the Republic, fine detailed linework, dignified realism.
 
 ---
 
-### SCENE 10: Faith in the Sovereign Citizen (Adult Franchise Debate, 1948)
-
-#### 1. Pedagogical Architecture
-- **Catalyst / Crisis**: India in 1948 had an adult literacy rate of approximately 15 percent. Colonial administrators claimed that mass adult suffrage in an illiterate society would lead to caste demagoguery, administrative collapse, and electoral disaster.
-- **Institutional Mechanism**: Debate on draft Article 289 (enacted as Article 326), establishing universal direct adult franchise without property, educational, or gender qualifications.
-- **Immediate Outcome**: Rejection of Maulana Azad's proposal for a 15-year deferral; unanimous adoption of universal adult suffrage.
-- **Constitutional Lineage to 1950**: Article 326: the foundational democratic bedrock enabling 18 general elections and the democratic empowerment of millions.
-
-#### 2. Dramatis Personae (Character Dossiers)
-1. **Maulana Abul Kalam Azad (Age 60)**: Minister of Education, speaking with scholarly caution from his bench, proposing a 15-year phased transition until literacy improves.
-2. **Dr. Rajendra Prasad & Jawaharlal Nehru**: Defending direct democracy, insisting that the common Indian peasant possesses innate wisdom and moral integrity.
-3. **Dr. B.R. Ambedkar (Age 57)**: Strongly advocating universal franchise as the non-negotiable weapon for the social emancipation of the Depressed Classes.
-
-#### 3. Shot 1: Character Dossier Card (Dual Portrait 1:1)
-- **Visual Description**: Maulana Abul Kalam Azad in his sherwani gesturing with caution, facing Jawaharlal Nehru who tilts his chin up with resolute democratic confidence.
-- **Image Generation Prompt**:
-  > *A 1:1 dual character portrait in early 20th-century political cartoon engraving style. Maulana Abul Kalam Azad in a formal dark sherwani and traditional cap speaking with measured persuasive hand gestures, facing Jawaharlal Nehru in an ivory khadi waistcoat with his chin tilted in resolute democratic conviction. Expressive cross-hatched linework, sepia and ivory ink wash, dignified parliamentary debate.*
-
-#### 4. Shot 2: The Chamber Floor During Second Reading (16:9 Widescreen)
-- **Visual Description**: Constitution Hall during the Second Reading. Provincial delegates from Madras, Bombay, Bengal, United Provinces, and Central India fill the concentric rows of desks, engaged in intense debate.
-- **Image Generation Prompt**:
-  > *A 16:9 widescreen historical graphic novel scene. Inside Constitution Hall during the clause-by-clause Second Reading in 1948. Curved tiers of mahogany desks are filled with diverse Indian representatives in dhotis, turbans, and suits, listening with deep concentration to the ideological debate on voting rights. Microphones stand between rows; papers and draft amendment books cover every desk.*
-
-#### 5. Shot 3: The Climactic Scene / What Happened (16:9 Widescreen)
-- **Visual Description**: Dr. Rajendra Prasad calls for the vote on universal adult franchise. Across the chamber, hundreds of hands rise in enthusiastic, unanimous assent. Maulana Azad smiles with dignified concession as Nehru, Patel, and Ambedkar witness the birth of the world's largest democracy.
-- **Image Generation Prompt**:
-  > *A panoramic 16:9 historical graphic novel scene. On the circular floor of Constitution Hall, diverse Indian delegates in regional turbans, white khadi dhotis, and tailored suits stand and raise their hands in passionate, unanimous assent for universal adult suffrage. From his bench, Maulana Azad listens with dignified acceptance as Jawaharlal Nehru and Dr. B.R. Ambedkar exchange smiles of historic breakthrough. Dr. Rajendra Prasad rings the chairman's bell from the elevated dais. Golden sunlight illuminates the vast timber rotunda, highlighting expressive, emotional faces of founders realizing a democratic miracle. Rich contrast, graphic documentary style.*
+### SCENE 10: Faith in the Sovereign Citizen (Adult Franchise Vote, 1948)
+- **Historical & Jurisprudential Context**: 1948, Constitution Hall. In a world where even western democracies had taken centuries to grant universal voting rights, the Indian Constituent Assembly took the audacious democratic leap of enacting Universal Adult Franchise (Article 326), granting every adult citizen equal voting power regardless of wealth, property, tax, or gender.
+- **Architectural Setting & Props**: Constitution Hall green amphitheater benches under the central dome.
+- **Dramatis Personae (Character Visual Biographies)**:
+  - *Dr. B.R. Ambedkar*: Standing at the committee bench holding the franchise clause, smiling with profound pride and vindication.
+  - *Maulana Abul Kalam Azad & Jawaharlal Nehru*: Raising their hands in the front row, looking around the hall with triumphant expressions.
+  - *Hundreds of Diverse Framers*: Princely representatives, Dalit delegates, tribal leaders, and female members all raising their hands together.
+- **In-World Verbatim Lettering**: The draft document in Ambedkar's hand reads: "ARTICLE 326: ELECTIONS TO THE HOUSE OF THE PEOPLE TO BE ON THE BASIS OF ADULT SUFFRAGE".
+- **Camera, Lighting & Aesthetic Style**: Wide vista high-angle shot capturing a sea of hundreds of raised hands across the curved benches. Bright, radiant golden ambient lighting filling the entire hall.
+- **Self-Contained Omni Prompt**:
+> A 16:9 panoramic historical graphic novel tableau in vintage political cartoon engraving style. Inside Constitution Hall in New Delhi, 1948. A historic moment as members of the Constituent Assembly unanimously vote to approve Universal Adult Franchise without property or literacy qualifications. A sea of hundreds of diverse Indian delegates in white khadi caps, turbans, dhotis, and suits raise their hands together across the curved green parliamentary benches. In the front row, Maulana Abul Kalam Azad and Jawaharlal Nehru smile with hands raised, while Dr. B.R. Ambedkar in his blue three-piece suit holds the draft clause labeled "ARTICLE 326: ADULT SUFFRAGE" with deep satisfaction. Radiant warm golden ambient light fills the hall. Fine cross-hatched woodcut lines, expressive adult portraiture, triumphant democratic atmosphere.
 
 ---
 
-### SCENE 11: The Linguistic Compromise (The Munshi-Ayyangar Formula, September 1949)
-
-#### 1. Pedagogical Architecture
-- **Catalyst / Crisis**: The language debate was the most divisive contest in the Assembly. Northern Hindi delegates demanded Hindi as the sole national language; non-Hindi southern and eastern delegates warned that linguistic imposition would split the newly formed Union.
-- **Institutional Mechanism**: The Munshi-Ayyangar compromise: Hindi in Devanagari script adopted as the **Official Language of the Union** (not National Language); international numerals adopted; English retained for all official Union purposes for an initial 15-year period (extendable by Parliament).
-- **Immediate Outcome**: Averted regional secession and breakdown of the Assembly; enacted as Part XVII (Articles 343 to 351).
-- **Constitutional Lineage to 1950**: Part XVII of the Constitution, leading to the Official Languages Act 1963 and the bilingual administrative framework of modern India.
-
-#### 2. Dramatis Personae (Character Dossiers)
-1. **Dr. K.M. Munshi & N. Gopalaswamy Ayyangar**: Co-authors of the compromise formula, standing at the lectern presenting the balanced statutory clauses.
-2. **Seth Govind Das (Age 53, Delegate from Jabalpur, MP)**: Fierce champion of Hindi, prominent cultural leader, speaking with passionate oratorical power in khadi robes.
-3. **T.T. Krishnamachari (Age 50, Madras Delegate)**: Sharp southern leader in a tailored suit, warning against northern linguistic hegemony.
-
-#### 3. Shot 1: Character Dossier Card (Dual Portrait 1:1)
-- **Visual Description**: Dr. K.M. Munshi holding the compromise text, facing Seth Govind Das of Jabalpur who speaks with intense cultural devotion.
-- **Image Generation Prompt**:
-  > *A 1:1 dual character portrait in vintage political cartoon woodcut engraving style. Dr. K.M. Munshi, a pragmatic constitutional lawyer in spectacles and suit holding a compromise text, facing Seth Govind Das of Jabalpur, a tall impassioned scholar in pure white khadi dhoti and kurta speaking with cultural fervor. Fine cross-hatched etching, warm parchment tones, dramatic contrast.*
-
-#### 4. Shot 2: The Tense Assembly Setting (16:9 Widescreen)
-- **Visual Description**: The Assembly floor during the heated September 1949 debate. Factions confer intensely in the aisles; Hindi champions and southern delegates hold opposing draft texts.
-- **Image Generation Prompt**:
-  > *A 16:9 widescreen historical graphic novel interior. Inside Constitution Hall in September 1949 during the tense language debate. Delegates gather in intense whispered conferences in the curved side aisles, holding competing amendment papers. On the elevated dais, Dr. Rajendra Prasad watches with grave concern, determined to prevent a division of the House.*
-
-#### 5. Shot 3: The Climactic Scene / What Happened (16:9 Widescreen)
-- **Visual Description**: Dr. K.M. Munshi and N. Gopalaswamy Ayyangar stand together at the central rostrum presenting the historic Munshi-Ayyangar compromise. Seth Govind Das and T.T. Krishnamachari nod in hard-won parliamentary consensus as the compromise passes without a formal rupture.
-- **Image Generation Prompt**:
-  > *A 16:9 widescreen historical graphic novel scene. Inside the crowded circular Constitution Hall, Dr. K.M. Munshi and N. Gopalaswamy Ayyangar stand together at the central lectern presenting the historic compromise text. In the curved benches, Seth Govind Das and Purushottam Das Tandon debate with intense emotion, while southern Indian delegates listen with vigilant focus. Dr. Rajendra Prasad leans forward from the presidential chair, guiding the assembly towards consensus. Dramatic overhead chandelier lighting, dynamic gestures, expressive facial caricature, rich wood and textile textures.*
+### SCENE 11: The Linguistic Compromise (Munshi-Ayyangar Formula, Sept 1949)
+- **Historical & Jurisprudential Context**: September 1949, Constitution Hall. The Assembly was deadlocked over the national language question between northern Hindi protagonists and southern/non-Hindi delegates. K.M. Munshi and N. Gopalaswamy Ayyangar authored the historic compromise: Hindi in Devanagari script as the Official Language of the Union, with English continuing for 15 years, and the international form of Indian numerals adopted.
+- **Architectural Setting & Props**: An ante-room adjoining the main assembly floor. A polished conference table with brass inkstands and open drafting schedules.
+- **Dramatis Personae (Character Visual Biographies)**:
+  - *Dr. K.M. Munshi (Age 62)*: Sharp lawyer, wire spectacles, wearing a traditional Indian bandhgala, gesturing persuasively with his hands.
+  - *N. Gopalaswamy Ayyangar (Age 67)*: Senior statesman with South Indian formal coat and traditional turban, holding the typed draft.
+  - *Seth Govind Das (Age 53)*: Passionate Hindi protagonist from Central Provinces (Jabalpur), wearing a white khadi kurta, listening with intense concentration.
+  - *T.T. Krishnamachari (Age 50)*: South Indian delegate in a formal white dhoti and coat, reviewing the transition clauses.
+- **In-World Verbatim Lettering**: The typed draft on the table reads: "ARTICLE 343: OFFICIAL LANGUAGE OF THE UNION - HINDI IN DEVANAGARI SCRIPT; ENGLISH CONTINUES FOR FIFTEEN YEARS".
+- **Camera, Lighting & Aesthetic Style**: Medium two-shot focused on the leaders conferring around the document. Soft morning daylight filtering through tall windows illuminating white cotton garments.
+- **Self-Contained Omni Prompt**:
+> A 16:9 widescreen historical graphic novel scene. In an ante-room of Constitution Hall, New Delhi, September 1949. A tense gathering of framers resolving the intense National Language Deadlock. Statesman N. Gopalaswamy Ayyangar in a traditional South Indian coat and turban holds a typed compromise document labeled "MUNSHI-AYYANGAR FORMULA: ARTICLE 343". Beside him, astute lawyer K.M. Munshi with wire spectacles gestures persuasively as he explains the compromise text to Seth Govind Das, a passionate Hindi leader from Central India in a white khadi kurta, and Southern delegate T.T. Krishnamachari in formal attire. Morning sunlight illuminates the white cotton garments and papers on the mahogany table. Fine copperplate linework, expressive gestures, muted archival sepia and ivory tones, zero modern logos.
 
 ---
 
-### SCENE 12: Central India's Constitutional Guardians (Frank Anthony & Dr. Hari Singh Gour, 1947 to 1949)
-
-#### 1. Pedagogical Architecture
-- **Catalyst / Crisis**: Central Provinces and Berar represented a vital composite territory uniting Hindi, Marathi, and tribal populations, as well as significant Anglo-Indian and minority communities.
-- **Institutional Mechanism**: Frank Anthony fought for minority educational protections under Article 30 and Anglo-Indian representation; Dr. Hari Singh Gour led the legal campaign to abolish appeals to the British Privy Council and establish an independent sovereign Supreme Court.
-- **Immediate Outcome**: Enactment of Article 30 (right of minorities to establish and administer educational institutions) and the Abolition of Privy Council Jurisdiction Act 1949.
-- **Constitutional Lineage to 1950**: Articles 30, 131-136 (Supreme Court appellate jurisdiction), and Articles 331/333.
-
-#### 2. Dramatis Personae (Character Dossiers)
-1. **Frank Anthony (Age 39, Jabalpur, MP)**: Eminent criminal lawyer, President of the All-India Anglo-Indian Association. Tall, handsome, eloquent, impeccably dressed in a dark 1940s western double-breasted suit.
-2. **Dr. Hari Singh Gour (Age 77, Sagar, MP)**: Senior jurist of international stature, founder of Dr. Harisingh Gour University in Sagar, wearing advocate robes and gold wire spectacles.
-3. **Pandit Ravi Shankar Shukla (Age 70)**: Premier of Central Provinces and Berar, venerable elder statesman in white khadi dhoti and shawl.
-
-#### 3. Shot 1: Character Dossier Card (Dual Portrait 1:1)
-- **Visual Description**: Frank Anthony in tailored double-breasted suit holding legal briefs, seated beside elderly Dr. Hari Singh Gour in legal robes reviewing colonial appeal statutes.
-- **Image Generation Prompt**:
-  > *A 1:1 dual character portrait in early 20th-century political cartoon engraving style. Frank Anthony of Jabalpur, a sharp, distinguished Anglo-Indian jurist in a 1940s tailored double-breasted suit, seated beside Dr. Hari Singh Gour of Sagar, an elderly scholarly legal authority in advocate robes and round spectacles reviewing legal treatises. Fine cross-hatching, rich sepia and slate tones, intellectual authority.*
-
-#### 4. Shot 2: The Central Provinces Delegation Benches (16:9 Widescreen)
-- **Visual Description**: The CP & Berar seating block in Constitution Hall. Pandit Ravi Shankar Shukla, Seth Govind Das, B.A. Mandloi, and Kazi Syed Karimuddin seated together with legal briefs and state integration papers.
-- **Image Generation Prompt**:
-  > *A 16:9 widescreen historical graphic novel scene. The Central Provinces and Berar delegation benches inside Constitution Hall. Senior regional leaders Pandit Ravi Shankar Shukla and Seth Govind Das sit in white khadi shawls alongside colleagues reviewing documents related to the integration of Central Indian princely states and minority safeguards.*
-
-#### 5. Shot 3: The Climactic Scene / What Happened (16:9 Widescreen)
-- **Visual Description**: Frank Anthony stands at his desk addressing the House with passionate eloquence on minority educational autonomy, while Dr. Hari Singh Gour rises to support the creation of a sovereign Supreme Court free from London's jurisdiction. Across the aisle, Ambedkar and Nehru listen with deep respect.
-- **Image Generation Prompt**:
-  > *A 16:9 panoramic historical graphic novel tableau. In the middle curved benches of Constitution Hall, Frank Anthony of Jabalpur stands speaking with sharp legal eloquence, gesturing towards the podium. Beside him, Dr. Hari Singh Gour consults a volume of imperial case law, while Pandit Ravi Shankar Shukla and Seth Govind Das listen approvingly. Across the aisle, Jawaharlal Nehru and Dr. Ambedkar look on with respect. Soft natural daylight floods the rotunda, highlighting fine woodwork and dignified statesmen. Archival graphic novel style, rich historic watercolor wash.*
+### SCENE 12: Central India's Constitutional Guardians (Frank Anthony & Gour, 1947–1949)
+- **Historical & Jurisprudential Context**: 1947–1949, Constitution Hall. Prominent delegates from Central Provinces & Berar (modern Madhya Pradesh) played decisive roles in shaping fundamental rights. Frank Anthony of Jabalpur championed minority educational institutions under Article 30, while Dr. Hari Singh Gour of Sagar argued for statutory judicial independence.
+- **Architectural Setting & Props**: The speaker's podium and delegate benches in Constitution Hall.
+- **Dramatis Personae (Character Visual Biographies)**:
+  - *Frank Anthony (Age 39)*: Nominated Anglo-Indian delegate from Jabalpur. Slicked dark hair, sharp European features, wearing a tailored dark three-piece suit, leaning into the podium microphone with passionate courtroom eloquence.
+  - *Dr. Hari Singh Gour (Age 77)*: Senior jurist from Sagar. White hair, wearing formal advocate robes and spectacles, reviewing legal papers with a fountain pen on the CP & Berar bench.
+  - *Pandit Ravi Shankar Shukla*: Premier of CP & Berar, watching from the provincial bench.
+- **In-World Verbatim Lettering**: Anthony's speech draft on the lectern reads: "AMENDMENT TO DRAFT ARTICLE 23: RIGHT OF MINORITIES TO ESTABLISH AND ADMINISTER EDUCATIONAL INSTITUTIONS (ARTICLE 30)".
+- **Camera, Lighting & Aesthetic Style**: Medium shot centered on Frank Anthony speaking at the podium with Dr. Gour seated nearby. High-contrast studio lighting highlighting the speaker against the green leather benches.
+- **Self-Contained Omni Prompt**:
+> A 16:9 historical graphic novel illustration in 1940s political cartoon etching style. Inside Constitution Hall in New Delhi. At the delegate podium stands Frank Anthony, an eloquent Anglo-Indian leader from Central Provinces (Jabalpur) in his late thirties, wearing a sharply tailored dark Western suit and tie, speaking with passionate conviction into the floor microphones. On his desk rests a speech draft titled "MINORITY EDUCATIONAL SAFEGUARDS: ARTICLE 30". Nearby on the Central Provinces bench sits Dr. Hari Singh Gour, an elderly distinguished jurist in formal legal robes with white hair, reviewing statutory papers with a fountain pen. Focused warm hall light illuminates the speaker against the curved green benches. Authentic historical likenesses, fine cross-hatching, rich wood and parchment tones.
 
 ---
 
-### SCENE 13: The Prophet of Constitutional Morality (Ambedkar's "Grammar of Anarchy", 25 November 1949)
-
-#### 1. Pedagogical Architecture
-- **Catalyst / Crisis**: As the Drafting Committee finished its three-year marathon, Ambedkar realized that while legal democracy was achieved, deep social and economic inequalities threatened the survival of the Republic.
-- **Institutional Mechanism**: Dr. Ambedkar's final address moving the adoption of the Constitution, introducing the doctrine of Constitutional Morality and warning against unconstitutional agitations and political hero-worship (*Bhakti*).
-- **Immediate Outcome**: The intellectual and moral climax of the Constituent Assembly; adopted unanimously the following day (26 November 1949).
-- **Constitutional Lineage to 1950**: The philosophical compass for constitutional interpretation, cited in landmark Supreme Court judgments (*Kesavananda Bharati*, *Manoj Narula*, *Navtej Johar*).
-
-#### 2. Dramatis Personae (Character Dossiers)
-- **Dr. B.R. Ambedkar (Age 58)**: Dressed in a dark navy-blue double-breasted suit, white shirt, and striped tie. Thick spectacles, resolute jaw, right hand raised in prophetic warning, face etched with deep wisdom, exhaustion, and moral clarity.
-
-#### 3. Shot 1: Character Dossier Card (1:1 Portrait)
-- **Visual Description**: Dr. B.R. Ambedkar at the podium on 25 November 1949, one hand resting on the lectern, right index finger raised in solemn admonition.
-- **Image Generation Prompt**:
-  > *A 1:1 dramatic character portrait in vintage political cartoon woodcut engraving style. Dr. B.R. Ambedkar on 25 November 1949, standing at the legislative lectern wearing his classic dark double-breasted suit and round glasses, with one hand raised in solemn prophetic warning. Intense intellectual power and moral urgency in his expression. Dramatic cross-hatched shadows, deep indigo wash, antique parchment background, profound historical gravitas.*
-
-#### 4. Shot 2: The Chamber in Pin-Drop Silence (16:9 Widescreen)
-- **Visual Description**: A wide view of Constitution Hall. Every single desk is occupied. Jawaharlal Nehru, Sardar Patel, Dr. Rajendra Prasad, and 280 members sit frozen in silent, spellbound absorption as Ambedkar speaks.
-- **Image Generation Prompt**:
-  > *A 16:9 widescreen historical graphic novel interior. Constitution Hall in the late afternoon of 25 November 1949. Every curved mahogany bench is occupied by Indian founders seated in complete, motionless silence. In the front row, Sardar Vallabhbhai Patel wrapped in his shawl and Jawaharlal Nehru sit with bowed heads, listening with total intellectual concentration.*
-
-#### 5. Shot 3: The Climactic Scene / What Happened (16:9 Widescreen)
-- **Visual Description**: Ambedkar stands commanding at the podium, warning: "On 26 January 1950, we are going to enter into a life of contradictions... In politics we will have equality, and in social and economic life we will have inequality." Late afternoon autumn sunlight cuts across the mahogany hall in dramatic shafts.
-- **Image Generation Prompt**:
-  > *A 16:9 widescreen historical graphic novel illustration in dramatic chiaroscuro and documentary realism. Inside the circular Constitution Hall, Dr. B.R. Ambedkar stands at the central wooden rostrum addressing a silent, spellbound assembly. Behind him on the presidential chair, Dr. Rajendra Prasad sits listening with bowed head and deep contemplation. In the front circular desks, Jawaharlal Nehru and Sardar Vallabhbhai Patel lean forward in quiet absorption. Late afternoon autumn sunlight slants through the high arched clerestory windows, cutting bright amber rays across the dark mahogany chamber. Grand architectural perspective, somber emotional resonance.*
+### SCENE 13: The Prophet of Constitutional Morality ("Grammar of Anarchy", 25 Nov 1949)
+- **Historical & Jurisprudential Context**: 25 November 1949, Constitution Hall. Dr. B.R. Ambedkar delivered his famous final address to the Assembly, warning the new republic that political democracy without social and economic democracy is built on sand, urging the abandonment of unconstitutional methods (the "Grammar of Anarchy") and hero-worship (*Bhakti* in politics).
+- **Architectural Setting & Props**: The central speaker's podium in Constitution Hall. Microphones of All India Radio surround the lectern.
+- **Dramatis Personae (Character Visual Biographies)**:
+  - *Dr. B.R. Ambedkar (Age 58)*: Broad-shouldered, towering presence, wearing his iconic dark blue three-piece suit, white shirt, and necktie, with round horn-rimmed glasses. He stands with right index finger raised in solemn philosophical admonition, his face grave with visionary foresight.
+  - *Assembly Members*: Nehru, Patel, Azad, Rajendra Prasad, and 299 delegates sitting in spellbound, motionless silence across the green benches.
+- **In-World Verbatim Lettering**: The typed speech on the podium reads: "25 NOVEMBER 1949: WE MUST ABANDON THE GRAMMAR OF ANARCHY AND MAINTAIN CONSTITUTIONAL MORALITY".
+- **Camera, Lighting & Aesthetic Style**: Low-angle dramatic hero shot of Ambedkar standing behind the microphones. Severe chiaroscuro: an intense overhead spotlight illuminates Ambedkar's face and blue suit while the background hall recedes into respectful deep shadow.
+- **Self-Contained Omni Prompt**:
+> A dramatic 16:9 widescreen historical graphic novel scene. Inside the silent, spellbound chamber of Constitution Hall in New Delhi, 25 November 1949. Dr. B.R. Ambedkar delivers his historic final address, warning the young nation against the grammar of anarchy and political hero-worship. Ambedkar, broad-shouldered in his iconic dark blue suit and round horn-rimmed glasses, stands commanding behind the podium microphones with a grave, visionary expression, his index finger raised with profound moral authority. On the podium papers, the headline reads "WE MUST HOLD FAST TO CONSTITUTIONAL METHODS". In the background, the entire assembly of Indian framers, including Nehru and Patel, sits in absolute reverent silence. High-contrast chiaroscuro spotlighting on Ambedkar's face, deep cross-hatched woodcut shadows, monumental historic power.
 
 ---
 
-### SCENE 14: The Living Art of the Republic (Calligraphy & Illumination, Late 1949)
-
-#### 1. Pedagogical Architecture
-- **Catalyst / Crisis**: The Constitution was not designed as an ordinary dry bureaucratic gazette; the framers wanted an enduring work of national heritage that united modern republicanism with 5,000 years of Indian civilization.
-- **Institutional Mechanism**: Prime Minister Nehru entrusted master artist Nandalal Bose (Kala Bhavan, Shantiniketan) and master calligrapher Prem Behari Narain Raizada to produce the handwritten and illuminated English and Hindi master copies.
-- **Immediate Outcome**: Production of the illuminated master volumes; young artist **Beohar Rammanohar Sinha of Jabalpur (Madhya Pradesh)** painted the iconic Preamble page.
-- **Constitutional Lineage to 1950**: The original illuminated copy preserved in helium-filled cases in the Parliament Library; the artistic basis of modern Indian heraldry.
-
-#### 2. Dramatis Personae (Character Dossiers)
-1. **Prem Behari Narain Raizada (Age 48)**: Delhi calligrapher, master of flowing cursive italic script. Wears simple cotton kurta, sitting cross-legged at an inclined desk with steel nib dip pens and India ink.
-2. **Beohar Rammanohar Sinha (Age 20, Jabalpur, MP)**: Brilliant student artist of Kala Bhavan, Shantiniketan, holding a fine horsehair brush, painting intricate gold leaf and tempera lotus borders.
-3. **Nandalal Bose (Age 67)**: Revered father of modern Indian art, wearing khadi dhoti and kurta, observing and gently advising his student.
-
-#### 3. Shot 1: Character Dossier Card (Dual Portrait 1:1)
-- **Visual Description**: Master calligrapher Prem Behari Raizada holding his dip pen, seated beside young painter Beohar Rammanohar Sinha of Jabalpur holding a gold leaf palette and brush.
-- **Image Generation Prompt**:
-  > *A 1:1 dual character portrait in early 20th-century political cartoon engraving style. Master calligrapher Prem Behari Narain Raizada with an ink dip pen, seated beside young painter Beohar Rammanohar Sinha of Jabalpur holding a delicate horsehair paint brush and palette of gold tempera. Fine cross-hatched line work, warm gold and terracotta watercolor wash, artistic brotherhood.*
-
-#### 4. Shot 2: The Shantiniketan & Delhi Studio Setting (16:9 Widescreen)
-- **Visual Description**: A tranquil, sunlit art atelier. Bamboo mats, ceramic bowls of natural pigments (vermilion, gold leaf, lapis lazuli), jars of ink, and wide sheets of heavy mill-cut parchment paper laid out to dry.
-- **Image Generation Prompt**:
-  > *A 16:9 widescreen historical graphic novel interior. Inside an airy sunlit art studio atelier in late 1949. Sunlight streams through woven bamboo blinds over wooden easels, ceramic bowls of gold leaf tempera, terracotta pigments, and glass ink jars. On large drafting tables, wide folios of heavy deckle-edged parchment paper are laid out with geometric border guidelines.*
-
-#### 5. Shot 3: The Climactic Scene / What Happened (16:9 Widescreen)
-- **Visual Description**: Raizada carefully writes the opening words of the English Constitution in flowing italic script, while beside him young Beohar Rammanohar Sinha paints the intricate golden lotus and Vedic animal borders framing the Preamble page. Nandalal Bose stands behind them, smiling with grandfatherly pride.
-- **Image Generation Prompt**:
-  > *A 16:9 panoramic historical graphic novel tableau in vintage copperplate engraving and animated documentary aesthetics. Inside a sunlit art studio with bamboo blinds, master calligrapher Prem Behari Narain Raizada sits at an angled wooden desk carefully penning flowing italic script onto handmade parchment. Beside him, young artist Beohar Rammanohar Sinha of Jabalpur delicately paints intricate golden, vermilion, and lapis lazuli floral borders around the famous Preamble folio. Master artist Nandalal Bose in simple white robes leans over, offering gentle artistic advice. Ceramic pigment bowls, inkwells, and illuminated parchment folios cover the room. Serene master craft atmosphere, rich golden light.*
+### SCENE 14: The Living Art of the Republic (Santiniketan & Delhi Atelier, Late 1949)
+- **Historical & Jurisprudential Context**: Late 1949, Santiniketan and Delhi Calligraphy Atelier. The Constitution of India was not typeset; it was calligraphed by hand in flowing italic script by master calligrapher Prem Behari Narain Raizada and illuminated with classical Indian borders and miniatures by master artists Nandalal Bose and Beohar Rammanohar Sinha (who illustrated the Preamble page).
+- **Architectural Setting & Props**: A sunlit artist atelier with sloped wooden drafting desks, gold leaf trays, ceramic pigment bowls containing vermilion and lapis lazuli, jars of black Indian ink, natural horsehair brushes, and rolls of handmade parchment paper measuring 16x22 inches.
+- **Dramatis Personae (Character Visual Biographies)**:
+  - *Prem Behari Narain Raizada (Age 48)*: Master calligrapher, young humble appearance, wearing a simple white khadi kurta with sleeves rolled up, holding a wooden dip pen fitted with a 303 nib, eyes intensely focused on the letters.
+  - *Beohar Rammanohar Sinha (Age 20)*: Gifted artist from Jabalpur (Central Provinces), wearing a cotton tunic and artist smock, holding delicate fine-tip brushes, painting gold leaf lotus borders around the Preamble text.
+  - *Nandalal Bose (Age 67)*: Legendary Santiniketan art master, white hair, simple Bengali cotton kurta, leaning over the table offering gentle artistic mentorship.
+- **In-World Verbatim Lettering**: The calligraphed cursive English text on the large parchment page clearly displays: "WE, THE PEOPLE OF INDIA, HAVING SOLEMNLY RESOLVED TO CONSTITUTE INDIA INTO A SOVEREIGN DEMOCRATIC REPUBLIC...".
+- **Camera, Lighting & Aesthetic Style**: Close-up macro tracking shot focusing on the pen nib gliding over parchment, opening to reveal the artists. Soft, warm natural daylight streaming through tall studio windows illuminating the gold leaf.
+- **Self-Contained Omni Prompt**:
+> A 16:9 panoramic historical graphic novel tableau in vintage woodcut etching and animated documentary realism. Inside a sunlit art studio atelier with bamboo blinds, late 1949. Master calligrapher Prem Behari Narain Raizada, wearing a simple white kurta with rolled-up sleeves, sits at a sloped wooden drafting table carefully calligraphing flowing English italic script onto a massive handmade parchment page. The calligraphed heading clearly reads "WE, THE PEOPLE OF INDIA". Beside him, young master artist Beohar Rammanohar Sinha of Jabalpur delicately paints exquisite golden lotus floral borders and classical Indian motifs around the page with a fine-tip paintbrush. Legendary art master Nandalal Bose in simple white Bengali robes observes with gentle pride. Ceramic pigment bowls, liquid gold paint trays, and inkwells cover the table. Serene atelier atmosphere, warm glowing natural light, archival elegance.
 
 ---
 
-### SCENE 15: The Final Signatures & The Republic Born (24 to 26 January 1950)
-
-#### 1. Pedagogical Architecture
-- **Catalyst / Crisis**: The Constitution was adopted on 26 November 1949, but full commencement was reserved for 26 January 1950 to honor the 20-year-old pledge of *Purna Swaraj* made on 26 January 1930 at Lahore.
-- **Institutional Mechanism**: Final sitting of the Constituent Assembly on 24 January 1950: 284 members signed the Hindi and English master copies; Dr. Rajendra Prasad was unanimously elected first President of India; *Jana Gana Mana* was adopted as National Anthem and *Vande Mataram* as National Song.
-- **Immediate Outcome**: Full commencement on 26 January 1950 under Article 394; Article 395 formally repealed the Government of India Act 1935 and Indian Independence Act 1947.
-- **Constitutional Lineage to 1950**: The formal birth of the sovereign democratic Republic of India.
-
-#### 2. Dramatis Personae (Character Dossiers)
-1. **Dr. Rajendra Prasad (Age 65)**: First President of the Republic of India. Dressed in white handspun khadi bandhgala and Gandhi cap, pen in hand, radiating moral serenity and humility.
-2. **Jawaharlal Nehru (Age 60) & Sardar Vallabhbhai Patel (Age 74)**: Standing together watching the signing, their life's political struggle fulfilled.
-3. **Rajkumari Amrit Kaur, Hansa Mehta, Sucheta Kripalani**: Women framers signing the historic master copy.
-
-#### 3. Shot 1: Character Dossier Card (1:1 Portrait)
-- **Visual Description**: Dr. Rajendra Prasad signing the master illuminated copy on 24 January 1950, surrounded by soft golden light.
-- **Image Generation Prompt**:
-  > *A 1:1 character portrait in vintage political cartoon woodcut engraving style. Dr. Rajendra Prasad on 24 January 1950, seated solemnly with a wooden dip pen signing the illuminated master volume of the Constitution of India. Wearing a simple handspun khadi bandhgala and Gandhi cap, his expression filled with moral serenity and national pride. Fine etched cross-hatching, warm golden-sepia tones.*
-
-#### 4. Shot 2: The Signing Table in Central Hall (16:9 Widescreen)
-- **Visual Description**: The historic signing table draped in forest-green baize cloth in Central Hall. On the table rest the three bound calligraphed master volumes (English calligraphed, English illuminated, and Hindi calligraphed) beside wooden dip pens and black inkstands.
-- **Image Generation Prompt**:
-  > *A 16:9 widescreen historical graphic novel interior. Inside Central Hall of Parliament on 24 January 1950. A long mahogany executive table draped in forest-green baize cloth holds three massive leather-bound illuminated master volumes of the Constitution of India, with vintage wooden dip pens and glass inkwells. The circular rotunda with polished teak paneling and high arches forms a solemn backdrop.*
-
-#### 5. Shot 3: The Climactic Scene / What Happened (16:9 Widescreen)
-- **Visual Description**: Dr. Rajendra Prasad signs his name into the bound illuminated volume. Behind him, Nehru, Patel, Azad, and Ambedkar watch with quiet, profound emotion. A queue of 284 framers in diverse regional attire stretches across the hall. The assembly erupts in celebration as India's fundamental law is sealed.
-- **Image Generation Prompt**:
-  > *A 16:9 widescreen historical graphic novel scene. Inside the Central Hall of Parliament beneath the grand colonial rotunda, Dr. Rajendra Prasad sits at a long mahogany table draped in dark green baize cloth, carefully appending his signature into a heavy leather-bound illuminated master manuscript. Standing behind him watching with solemn emotion are Jawaharlal Nehru, Sardar Vallabhbhai Patel, and Maulana Azad. A dignified queue of Indian framers in regional dhotis, turbans, and khadi attire stretches across the hall. Soft winter light filters through the high dome, illuminating a moment of profound national birth. Classical realism, rich archival textures, historic triumph.*
+### SCENE 15: The Final Signatures & The Republic Born (Central Hall, 24 January 1950)
+- **Historical & Jurisprudential Context**: 24 January 1950, Central Hall, Parliament House. The final sitting of the Constituent Assembly. 284 members signed the three illuminated master copies of the Constitution (English Calligraphed, English Printed, Hindi Calligraphed), Dr. Rajendra Prasad was elected first President of India, and the Assembly adjourned until 26 January 1950, when the Republic commenced.
+- **Architectural Setting & Props**: The Central Hall rotunda under the magnificent dome. A long mahogany executive table draped in green baize cloth sits on the platform holding the three leather-bound illuminated master volumes and wooden dip pens with black inkstands.
+- **Dramatis Personae (Character Visual Biographies)**:
+  - *Dr. Rajendra Prasad (Age 65)*: First President of India, serene and humble, wearing a white khadi bandhgala and Gandhi cap, holding a wooden dip pen, signing his name.
+  - *Jawaharlal Nehru (Age 60)*: Standing first in the queue beside the table, pen in hand, looking on with triumphant pride.
+  - *Sardar Vallabhbhai Patel (Age 74)*: Standing beside the President in his heavy draped khadi shawl.
+  - *A Queue of 284 Framers*: Indian men and women in regional turbans, dhotis, suits, and sarees stretching across the circular hall.
+- **In-World Verbatim Lettering**: Dr. Prasad signs below the text: "IN WITNESS WHEREOF WE HAVE ADOPTED, ENACTED AND GIVEN TO OURSELVES THIS CONSTITUTION".
+- **Camera, Lighting & Aesthetic Style**: Wide slow-tracking shot sweeping across the line of framers to the signing table. Glorious, triumphant morning sunlight beams down through the high dome.
+- **Self-Contained Omni Prompt**:
+> A glorious 16:9 panoramic historical graphic novel scene. Inside the grand rotunda of Central Hall, Parliament House, New Delhi, on 24 January 1950. Dr. Rajendra Prasad, first President of India, dressed in a humble white khadi bandhgala and cap, sits at a long mahogany table draped in dark green baize cloth, solemnly signing his name into a heavy leather-bound illuminated master manuscript of the Constitution of India. Standing beside him watching with profound emotion are Sardar Vallabhbhai Patel with a draped shawl and Jawaharlal Nehru standing first in line holding a fountain pen. Stretching across the curved circular hall is a dignified queue of 284 Indian framers in varied regional attire (turbans, dhotis, silk sarees, and western suits) waiting to sign. Triumphant winter morning sunlight streams through the high rotunda dome. Historic grandeur, fine copperplate etching linework, rich walnut, green, and golden ivory tones.
 
 ---
 
-## SECTION 3: SYSTEMATIC MAPPING & REPOSITORY ARCHITECTURE
+# MODULE 2: EXAM-PRACTICAL MAINS ANSWER-SHEET HANDWRITTEN SKETCHES (4:3 / 16:9)
+*Engine Mode: Photo / Macro Realistic · Aspect Ratio: 4:3 or 16:9 · Surface: Ruled Indian Civil Services Answer Paper*
 
-| Scene ID | Event & Historical Date | File Name (Scene Plate) | Character Card (Image A) | Panoramic Scene (Image B) |
-|---|---|---|---|---|
-| `02-P01` | Swaraj Bill (1895) | `02-p01-swaraj-bill-1895.webp` | `02-p01a-tilak.webp` | `02-p01b-tilak-study.webp` |
-| `02-P02` | Nehru Report (1928) | `02-p02-nehru-report-1928.webp` | `02-p02a-motilal-sapru.webp` | `02-p02b-anand-bhawan.webp` |
-| `02-P03` | Ranchi Resolution (1934) | `02-p03-ranchi-resolution-1934.webp` | `02-p03a-mn-roy.webp` | `02-p03b-ranchi-hall.webp` |
-| `02-P04` | Cripps Mission (1942) | `02-p04-cripps-mission-1942.webp` | `02-p04a-cripps-azad.webp` | `02-p04b-gandhi-rejection.webp` |
-| `02-P05` | Cabinet Mission (1946) | `02-p05-cabinet-mission-1946.webp` | `02-p05a-cabinet-ministers.webp` | `02-p05b-simla-conference.webp` |
-| `02-P06` | Inaugural Assembly (9 Dec 1946) | `02-p06-inaugural-assembly-1946.webp` | `02-p06a-sinha-anthony.webp` | `02-p06b-empty-benches.webp` |
-| `02-P07` | Objectives Resolution (13 Dec 1946) | `02-p07-objectives-resolution-1946.webp` | `02-p07a-nehru-rostrum.webp` | `02-p07b-assembly-creed.webp` |
-| `02-P08` | Midnight Sovereignty (14-15 Aug 1947) | `02-p08-midnight-sovereignty-1947.webp` | `02-p08a-hansa-mehta.webp` | `02-p08b-midnight-oath.webp` |
-| `02-P09` | Drafting Committee (Room 29, 1947) | `02-p09-drafting-room-29.webp` | `02-p09a-ambedkar-room29.webp` | `02-p09b-committee-working.webp` |
-| `02-P10` | Adult Franchise Vote (1948) | `02-p10-adult-franchise-1948.webp` | `02-p10a-azad-nehru.webp` | `02-p10b-unanimous-vote.webp` |
-| `02-P11` | Language Compromise (Sept 1949) | `02-p11-language-compromise-1949.webp` | `02-p11a-munshi-govind-das.webp` | `02-p11b-language-debate.webp` |
-| `02-P12` | Central India Voice (1947-1949) | `02-p12-central-india-delegates.webp` | `02-p12a-anthony-gour.webp` | `02-p12b-central-india-bench.webp` |
-| `02-P13` | Grammar of Anarchy (25 Nov 1949) | `02-p13-grammar-of-anarchy-1949.webp` | `02-p13a-ambedkar-podium.webp` | `02-p13b-silent-assembly.webp` |
-| `02-P14` | Calligraphy & Art (Late 1949) | `02-p14-calligraphy-illumination.webp` | `02-p14a-raizada-sinha.webp` | `02-p14b-shantiniketan-studio.webp` |
-| `02-P15` | Signing Ceremony (24 Jan 1950) | `02-p15-signing-ceremony-1950.webp` | `02-p15a-rajendra-prasad.webp` | `02-p15b-signing-queue.webp` |
+---
 
-All image assets are generated in 16:9 widescreen and 1:1 portrait formats, stored in `image repo/02 chapter/`, copied to `polity/assets/img/`, and embedded with full analytical captions into `polity/book/02-making-of-constitution.html` and `polity/scenes.html`.
+### SKETCH 01: S1. The Double Government Paradox (Pitt's India Act 1784)
+- **Exam Role**: 5-Marker / 11-Marker introduction diagram for "Administrative System under East India Company".
+- **Visual Description & Layout**: Authentic student answer sheet with faint grey horizontal lines and a standard red left margin. In the center is a neat conceptual flowchart drawn in classic royal blue ballpoint pen. Two top boxes side-by-side: left box clearly labeled "CROWN (BOARD OF CONTROL)" and right box clearly labeled "COURT OF DIRECTORS". Two clean downward arrows converge from these boxes into a single central lower box labeled "GOVERNOR-GENERAL IN COUNCIL". Beside the left arrow is handwritten annotation: "Political & Military Orders". Beside the right arrow is handwritten annotation: "Commercial & Revenue Accounts". Underneath the bottom box is an underlined summary note in neat cursive: "Two Masters: One Servant (Structural Impasse)".
+- **Self-Contained Omni Prompt**:
+> A high-resolution top-down macro photograph of an authentic Indian civil services exam answer sheet. Clean off-white paper with faint grey horizontal lines and a standard red left margin. In the center, a student has drawn a neat, professional conceptual diagram in classic royal blue ballpoint pen. At the top are two neat rectangular boxes side-by-side: left box clearly labeled "CROWN (BOARD OF CONTROL)" and right box clearly labeled "COURT OF DIRECTORS". Two bold, clean downward arrows converge from these boxes into a single central lower box labeled "GOVERNOR-GENERAL IN COUNCIL". Beside the left arrow is handwritten annotation: "Political & Military Orders". Beside the right arrow is handwritten annotation: "Commercial & Revenue Accounts". Directly underneath the bottom box is an underlined summary note in neat cursive: "Two Masters: One Servant (Structural Impasse)". High contrast, authentic student penmanship, sharp focus on paper grain and ink indentations, zero digital blur, perfectly readable.
+
+---
+
+### SKETCH 02: S2. The Legislative Representation Ladder (1861 to 1950)
+- **Exam Role**: 11-Marker visual spine for "Evolution of Representative Institutions in India".
+- **Visual Description & Layout**: An authentic UPSC Mains answer sheet with light blue ruling. Drawn vertically along the margin in crisp royal blue Reynolds ballpoint pen is a neat 5-rung ladder diagram illustrating constitutional evolution. From bottom to top, the five ladder rungs are clearly labeled in block letters: Rung 1 at bottom: "1861: NON-OFFICIAL VOICE"; Rung 2: "1892: BUDGET DISCUSSION"; Rung 3: "1909: SEPARATE ELECTORATES"; Rung 4: "1919: RESPONSIBLE MINISTERS"; Rung 5: "1935: PROVINCIAL AUTONOMY". At the top of the ladder is a double-bordered star box labeled "1950: SOVEREIGN REPUBLIC". Along the right side of the ladder is an upward arrow with the handwritten label: "Ascent of Indian Legislative Power".
+- **Self-Contained Omni Prompt**:
+> An authentic UPSC Mains exam answer booklet page with light blue horizontal ruled lines. Drawn vertically along the margin in crisp royal blue Reynolds ballpoint pen is a neat 5-rung ladder diagram illustrating constitutional evolution. From bottom to top, the five ladder rungs are clearly labeled in block letters: Rung 1 at bottom: "1861: NON-OFFICIAL VOICE"; Rung 2: "1892: BUDGET DISCUSSION"; Rung 3: "1909: SEPARATE ELECTORATES"; Rung 4: "1919: RESPONSIBLE MINISTERS"; Rung 5: "1935: PROVINCIAL AUTONOMY". At the top of the ladder is a double-bordered star box labeled "1950: SOVEREIGN REPUBLIC". Along the right side of the ladder is an upward arrow with the handwritten label: "Ascent of Indian Legislative Power". Clean civil services study notes aesthetic, sharp blue ink on paper, realistic paper texture, no digital clutter.
+
+---
+
+### SKETCH 03: S3. The Constitutional Graft (1935 Act vs 1950 Constitution)
+- **Exam Role**: 11-Marker analytical diagram resolving "Is the Indian Constitution a Mere Carbon Copy of the 1935 Act?".
+- **Visual Description & Layout**: A split-box comparison drawn across ruled student notebook paper. Two large distinct rectangular containers are drawn side-by-side: Left container with double border labeled "GOI ACT 1935 (Colonial Administrative Frame)"; Right container with bold border labeled "1950 CONSTITUTION (Sovereign Democratic Republic)". Connecting them are three distinct labeled flow arrows: Top blue arrow labeled "KEPT: Federal Lists, Judiciary, Civil Services"; Middle cross-hatched arrow labeled "REJECTED: Princely Veto, Separate Electorates, Crown Override"; and a dedicated callout box on the right margin labeled "TRANSFORMATIVE INVENTIONS: Part III Fundamental Rights, Part IV DPSP, Adult Franchise (Art 326)".
+- **Self-Contained Omni Prompt**:
+> A crisp, authentic student revision diagram drawn in blue and black micro-tip pen across a double-page exam notebook with light ruled lines. Two large distinct rectangular containers are drawn side-by-side: Left container with double border labeled "GOI ACT 1935 (Colonial Administrative Frame)"; Right container with bold border labeled "1950 CONSTITUTION (Sovereign Democratic Republic)". Connecting them are three distinct labeled flow arrows: Top blue arrow labeled "KEPT: Federal Lists, Judiciary, Civil Services"; Middle cross-hatched arrow labeled "REJECTED: Princely Veto, Separate Electorates, Crown Override"; and a dedicated callout box on the right margin labeled "TRANSFORMATIVE INVENTIONS: Part III Fundamental Rights, Part IV DPSP, Adult Franchise (Art 326)". Clear student handwriting, realistic ink bleed on paper, sharp and legible lettering throughout.
+
+---
+
+### SKETCH 04: S4. The Montagu-Chelmsford Dyarchy Fork (1919)
+- **Exam Role**: 5-Marker diagram explaining the failure of Dyarchy in the provinces.
+- **Visual Description & Layout**: A detailed handwritten study flowchart drawn in blue ballpoint pen on ruled student paper. At the top is a header box: "PROVINCIAL GOVERNMENT (1919 ACT)". Two bold branches fork downward: Left branch labeled "RESERVED SUBJECTS (Governor & Executive Council)" with handwritten bullet points: "Law & Order, Police, Land Revenue, Finance", accompanied by a small sketched money bag symbol labeled "Control of the Purse". Right branch labeled "TRANSFERRED SUBJECTS (Indian Ministers)" with bullet points: "Education, Public Health, Agriculture, Local Government" and a bracketed note below: "Starved of Revenue". Underneath the entire diagram is a concluding boxed note: "Core Flaw: Responsibility Divided from Financial Power".
+- **Self-Contained Omni Prompt**:
+> A detailed handwritten study flowchart drawn in blue ballpoint pen on ruled student paper. At the top is a header box: "PROVINCIAL GOVERNMENT (1919 ACT)". Two bold branches fork downward: Left branch labeled "RESERVED SUBJECTS (Governor & Executive Council)" with handwritten bullet points: "Law & Order, Police, Land Revenue, Finance", accompanied by a small sketched money bag symbol labeled "Control of the Purse". Right branch labeled "TRANSFERRED SUBJECTS (Indian Ministers)" with bullet points: "Education, Public Health, Agriculture, Local Government" and a bracketed note below: "Starved of Revenue". Underneath the entire diagram is a concluding boxed note: "Core Flaw: Responsibility Divided from Financial Power". Authentic handwritten exam notes, clear ink lines, realistic notebook texture.
+
+---
+
+### SKETCH 05: S5. The Emergency Power Trip-Switch (Articles 352, 356, 360)
+- **Exam Role**: 5-Marker margin diagram for Centre-State Relations and Emergency Powers.
+- **Visual Description & Layout**: An exam answer sheet margin diagram hand-drawn in dark blue ballpoint pen on lined paper. The drawing illustrates a constitutional circuit breaker: On the left is a rectangular box labeled "NORMAL FEDERAL EQUILIBRIUM (States Autonomous)". In the center is a drawn electrical toggle-switch lever labeled "CRISIS OVERRIDE" pointing to a large bold box: "UNITARY CONVERSION (Union Takes Control)". From this central box, three clean arrows branch outward: Top arrow to box labeled "Art 352: National (War / External / Rebellion)"; Middle arrow to box labeled "Art 356: State (Breakdown of Machinery)"; Bottom arrow to box labeled "Art 360: Financial (Credit / Stability Threat)".
+- **Self-Contained Omni Prompt**:
+> An exam answer sheet margin diagram hand-drawn in dark blue ballpoint pen on lined paper. The drawing illustrates a constitutional circuit breaker: On the left is a rectangular box labeled "NORMAL FEDERAL EQUILIBRIUM (States Autonomous)". In the center is a drawn electrical toggle-switch lever labeled "CRISIS OVERRIDE" pointing to a large bold box: "UNITARY CONVERSION (Union Takes Control)". From this central box, three clean arrows branch outward: Top arrow to box labeled "Art 352: National (War / External / Rebellion)"; Middle arrow to box labeled "Art 356: State (Breakdown of Machinery)"; Bottom arrow to box labeled "Art 360: Financial (Credit / Stability Threat)". Clean hand-lettered labels, realistic student answer sketch, sharp ballpoint ink on off-white paper.
+
+---
+
+### SKETCH 06: S6. Cabinet Mission 1946 Electoral Math (389 Seats)
+- **Exam Role**: Prelims and 5-Marker answer formula on Constituent Assembly composition.
+- **Visual Description & Layout**: A civil services study notes diagram drawn in blue ink on light-grid math notebook paper. At the top is a bold header: "CONSTITUENT ASSEMBLY 1946: 389 TOTAL SEATS". Directly below is a large horizontal bar cleanly segmented into two sections: Left section occupying 76% of the bar labeled "296 BRITISH INDIA (Elected by Provincial MLAs)"; Right section occupying 24% of the bar labeled "93 PRINCELY STATES (Nominated by Rulers)". Under the British India section, two brackets divide it into "292 Governors' Provinces" and "4 Chief Commissioner Provinces (Delhi, Ajmer-Merwara, Coorg, British Baluchistan)". Below the entire bar is a callout box with a star: "Formula: 1 Seat per 1 Million Population; 3 Communities: General, Muslim, Sikh".
+- **Self-Contained Omni Prompt**:
+> A civil services study notes diagram drawn in blue ink on light-grid math notebook paper. At the top is a bold header: "CONSTITUENT ASSEMBLY 1946: 389 TOTAL SEATS". Directly below is a large horizontal bar cleanly segmented into two sections: Left section occupying 76% of the bar labeled "296 BRITISH INDIA (Elected by Provincial MLAs)"; Right section occupying 24% of the bar labeled "93 PRINCELY STATES (Nominated by Rulers)". Under the British India section, two brackets divide it into "292 Governors' Provinces" and "4 Chief Commissioner Provinces (Delhi, Ajmer-Merwara, Coorg, British Baluchistan)". Below the entire bar is a callout box with a star: "Formula: 1 Seat per 1 Million Population; 3 Communities: General, Muslim, Sikh". Sharp, precise ballpoint handwriting, clear technical layout.
+
+---
+
+### SKETCH 07: S7. The Mountbatten Partition Arithmetic Drop (389 to 299)
+- **Exam Role**: Crucial analytical diagram for "Impact of Partition on Constituent Assembly".
+- **Visual Description & Layout**: A student handwritten analytical balance-sheet drawn in blue and red ballpoint pen on ruled paper. Title at top: "PARTITION ATTRITION: 3 JUNE 1947 PLAN". A two-column comparison table is neatly drawn: Left column header: "JUNE 1946 BASELINE (389 SEATS)"; Right column header: "DECEMBER 1947 REALITY (299 SEATS)". In the middle are downward red arrows showing reductions: Row 1: "British Indian Provinces: 296 dropping to 229 (-67 seats)"; Row 2: "Princely States: 93 dropping to 70 (-23 seats)". Underneath the table is a bracketed analytical takeaway: "Strategic Consequence: Purged of Muslim League obstruction and separate electorates; established undisputed sovereign constituent authority".
+- **Self-Contained Omni Prompt**:
+> A student handwritten analytical balance-sheet drawn in blue and red ballpoint pen on ruled paper. Title at top: "PARTITION ATTRITION: 3 JUNE 1947 PLAN". A two-column comparison table is neatly drawn: Left column header: "JUNE 1946 BASELINE (389 SEATS)"; Right column header: "DECEMBER 1947 REALITY (299 SEATS)". In the middle are downward red arrows showing reductions: Row 1: "British Indian Provinces: 296 dropping to 229 (-67 seats)"; Row 2: "Princely States: 93 dropping to 70 (-23 seats)". Underneath the table is a bracketed analytical takeaway: "Strategic Consequence: Purged of Muslim League obstruction and separate electorates; established undisputed sovereign constituent authority". Crisp student penmanship, authentic exam revision card style.
+
+---
+
+### SKETCH 08: S8. The Munshi-Ayyangar Language Compromise (Article 343)
+- **Exam Role**: 5-Marker diagram explaining the resolution of the Hindi vs English national language deadlock.
+- **Visual Description & Layout**: A clear student hand-drawn concept sketch in blue ballpoint pen on lined paper depicting a mechanical balance scale. Left pan of the scale represents "HINDI PROTAGONISTS (Seth Govind Das, Purushottam Das Tandon)" with note "Demand: Immediate Devanagari Hindi as Exclusive National Language". Right pan of the scale represents "NON-HINDI REGIONS (T.T. Krishnamachari, Southern Provinces)" with note "Demand: Indefinite Continuation of English". In the center fulcrum is a prominent hexagonal box labeled "ARTICLE 343 COMPROMISE". Below the fulcrum are three numbered resolution bullets: "1. Hindi in Devanagari script is Official Language of the Union", "2. English language continues for all official purposes for 15 years", "3. International form of Indian numerals adopted".
+- **Self-Contained Omni Prompt**:
+> A clear student hand-drawn concept sketch in blue ballpoint pen on lined paper depicting a mechanical balance scale. Left pan of the scale represents "HINDI PROTAGONISTS (Seth Govind Das, Purushottam Das Tandon)" with note "Demand: Immediate Devanagari Hindi as Exclusive National Language". Right pan of the scale represents "NON-HINDI REGIONS (T.T. Krishnamachari, Southern Provinces)" with note "Demand: Indefinite Continuation of English". In the center fulcrum is a prominent hexagonal box labeled "ARTICLE 343 COMPROMISE". Below the fulcrum are three numbered resolution bullets: "1. Hindi in Devanagari script is Official Language of the Union", "2. English language continues for all official purposes for 15 years", "3. International form of Indian numerals adopted". Clear, elegant handwriting on authentic answer paper.
+
+---
+
+### SKETCH 09: S9. Objectives Resolution to Preamble Lineage Stepper
+- **Exam Role**: 11-Marker diagram on the philosophical DNA of the Constitution.
+- **Visual Description & Layout**: Student handwritten study chart drawn in royal blue ink with red margin line on off-white ruled paper. A linear timeline stepper titled "LINEAGE: OBJECTIVES RESOLUTION TO PREAMBLE". Four sequential boxes linked by bold arrows: "13 Dec 1946: Moved by Nehru", "22 Jan 1947: Unanimously Adopted", "Room 29: Refined by Ambedkar & Rau", "26 Nov 1949: Sealed as The Preamble". Callout bubbles highlight the core constitutional pillars: "Justice (Social, Economic, Political)", "Liberty", "Equality", "Fraternity".
+- **Self-Contained Omni Prompt**:
+> Student handwritten study chart drawn in royal blue ink with red margin line on off-white ruled paper. A linear timeline stepper titled "LINEAGE: OBJECTIVES RESOLUTION TO PREAMBLE". Four sequential boxes linked by bold arrows: "13 Dec 1946: Moved by Nehru", "22 Jan 1947: Unanimously Adopted", "Room 29: Refined by Ambedkar & Rau", "26 Nov 1949: Sealed as The Preamble". Callout bubbles highlight the core constitutional pillars: "Justice (Social, Economic, Political)", "Liberty", "Equality", "Fraternity". Authentic civil services answer-writing penmanship, clean and sharp.
+
+---
+
+### SKETCH 10: S10. Room 29 Drafting Committee Workflow Mind-Map
+- **Exam Role**: 11-Marker diagram on how the Constitution was drafted, reviewed, and finalized.
+- **Visual Description & Layout**: A clear, elegant concept mind-map drawn in blue and black micro-tip pen on white exam paper. Center node titled "ROOM 29: DRAFTING COMMITTEE (Dr. B.R. Ambedkar, Chair)". Radial arrows connect to surrounding functional blocks: "B.N. Rau: Initial 243-Article Draft", "S.N. Mukherjee: Chief Draftsman & Statutory Syntax", "7 Framers: Clause-by-Clause Scrutiny", "Public Feedback: 8 Months Public Scrutiny (7,653 Amendments)", reaching the final output box "Final Draft: 395 Articles, 8 Schedules".
+- **Self-Contained Omni Prompt**:
+> A clear, elegant concept mind-map drawn in blue and black micro-tip pen on white exam paper. Center node titled "ROOM 29: DRAFTING COMMITTEE (Dr. B.R. Ambedkar, Chair)". Radial arrows connect to surrounding functional blocks: "B.N. Rau: Initial 243-Article Draft", "S.N. Mukherjee: Chief Draftsman & Statutory Syntax", "7 Framers: Clause-by-Clause Scrutiny", "Public Feedback: 8 Months Public Scrutiny (7,653 Amendments)", reaching the final output box "Final Draft: 395 Articles, 8 Schedules". Professional UPSC answer diagram format, authentic student handwriting on paper.
