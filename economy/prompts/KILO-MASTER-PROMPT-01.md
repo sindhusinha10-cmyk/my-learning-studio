@@ -25,8 +25,8 @@ Open the current branch versions before writing anything.
 | `economy/research/RESOURCE-MANIFEST-01.tsv` | Fourteen textbook intake rows |
 | `economy/research/SCHEMES-LEDGER-01.tsv` | Exact 58 column schema and 100 controlled scheme slots |
 | `economy/work/audit_economy.py` | Mechanical audit harness |
-| `economy/blueprints/CHAPTER-STORY-VISUAL-BLUEPRINT-02.md` | Simple chapter coverage, recurring cast, story frame, SVG families, actual data duties and separate current streams |
-| `economy/research/TOPIC-RESEARCH-PROMPTS-01.tsv` | One evidence packet task and one copyable researcher prompt for every one of the 156 stations |
+| `economy/blueprints/DATA-FIRST-EXPLANATION-BLUEPRINT-03.md` | Topic data inventory, explanation lock, graph choice and narrative decision system |
+| `economy/research/TOPIC-DATA-EXPLANATION-MATRIX-01.tsv` | One specific data form, evidence hunt, reader task, explanation sequence and visual candidate for each of the 156 stations |
 | `economy/research/CURRENT-AFFAIRS-LEDGER-01.tsv` | Separate India, banking awareness, Madhya Pradesh, data and schemes current queues |
 
 The oversight control commit is `160334cf28f2e0435a2fb1e74940620cc52c8482`. Fetch the branch before starting because Auditor 2 may append verdicts while you work.
@@ -45,8 +45,9 @@ Do not assume that earlier chat claims are present in Git.
 | Teaching draft files | 0 of 26 |
 | Station anchors found | 0 of 156 |
 | Kilo Code completion reports | 0 |
-| Topic research prompts designed | 156 |
-| Topic research packets returned | 0 of 156 |
+| Topic data plans designed | 156 |
+| Topic data discovery returns accepted | 0 of 156 |
+| Topic explanation locks approved | 0 of 156 |
 | Current collection queue cards | 9 |
 | Dated current evidence rows accepted | 0 |
 
@@ -466,25 +467,25 @@ Give more detailed treatment to 2024 to current developments. Keep important ear
 
 Display 26 is the current economy laboratory. It does not excuse stale evidence in Displays 01 to 25.
 
-### 8.7 Frame based story learning
+### 8.7 Data first explanation rule
 
-Follow `CHAPTER-STORY-VISUAL-BLUEPRINT-02.md` for every station.
+Follow `DATA-FIRST-EXPLANATION-BLUEPRINT-03.md` and the exact station row in `TOPIC-DATA-EXPLANATION-MATRIX-01.tsv`.
 
-Use the same ten frame order: human problem, picture story, simple meaning, mechanism, curve or table, actual data graph, real event, practical decision, Madhya Pradesh check and examination bridge.
+The withdrawn Blueprint 02 story frame is not an authority. Do not apply one cast, one comic structure or one graph duty across all topics.
 
-Adopt the teaching methods, not copied content or branding. Use pillar order, India centred examples and compact tables in the Mrunal manner. Use repeated visual frames, scenes and fixed subheads in the Bookstawa frame based manner. Do not print a coaching name or copied teaching content as authority on a book page.
+Plan each station in this order: topic question, evidence inventory, data form, reader calculation or comparison, explanation sequence, graph or SVG, and narrative only where actors and sequence are part of the evidence.
 
-Use the recurring cast from Blueprint 02. A hard station needs a four to six panel story. A simpler station may compress the story into one scene panel plus the remaining evidence frames.
+Use pillar order, India centred examples and clear repeated subheads as teaching methods. Do not copy content or branding. Do not print a coaching name as authority on a book page.
 
-Every display needs at least one connected story arc across its six stations. The story must teach actors, incentives, movement and result. It must never replace definitions, data or source checking.
+The matrix narrative field is binding at planning stage. `NO_STORY` means teach through the account, distribution, model, comparison or method. `PROCESS_STORY` and `EVENT_NARRATIVE` permit a storyboard. `CASE_NARRATIVE` requires one verified case after the evidence form is clear.
 
-### 8.8 Topic research packet gate
+### 8.8 Data discovery and explanation lock gate
 
-For each station, work from its exact row in `TOPIC-RESEARCH-PROMPTS-01.tsv`.
+Do not draft a station until its D1 and D2 fields are resolved.
 
-Do not draft a station from memory when its research packet is missing. The packet must supply concept atoms, textbook locators, story panels, a practical example, a real event, an actual data table, SVG directions, current evidence and examination outputs.
+D1 requires at least two candidate evidence objects, metadata, sample observations where numerical, definition breaks and exact locators. D2 locks the explanation sequence and visual from the evidence actually found.
 
-Mark missing or conflicting evidence as unresolved in the completion report. Never close a research gap with a plausible invented example or graph.
+If the preferred series does not exist, downgrade honestly to a legal, process, model, classification or case treatment. Mark the change for Auditor 2. Never invent a graph, event, district value or practical example to satisfy a template.
 
 ### 8.9 Separate current streams and future finance links
 
@@ -520,7 +521,7 @@ For every figure:
 11. For an actual data chart, preserve the raw table, source, period, geography, unit, base and release status.
 12. For a map, show class breaks, missing areas and the data date.
 13. Give every major display plate a hand redraw version with eight labels or fewer.
-14. Record the research packet row that supplied every figure claim.
+14. Record the data matrix row and D2 evidence object that supplied every figure claim.
 15. Keep comic treatment dignified for poverty, debt, work, gender, tribal life and distress.
 
 A master SVG story board may hold four to six panels. Each panel may be a vector scene or a clean text free raster image clipped inside the SVG. Panel numbers, speech text, labels, arrows, numbers and conclusions are SVG text or shapes.
@@ -595,8 +596,8 @@ A display is ready for audit only when all statements below are true:
 8. Technical terms are glossed at first use.
 9. Every number has period, geography, unit, release status and source.
 10. India and Madhya Pradesh evidence are distinguished.
-11. The six topic research packets are complete or their exact gaps are declared as blockers.
-12. The display story arc and each station learning frame follow Blueprint 02.
+11. The six D1 data discovery returns and six D2 explanation locks are complete or their exact gaps are declared as blockers.
+12. Each station explanation and narrative device follows Blueprint 03 and its matrix row.
 13. Every actual data graph has a raw data twin and an official source locator.
 14. Banking awareness and Madhya Pradesh current evidence remain tagged to separate streams.
 15. Required figures pass the rendered font floor.

@@ -33,8 +33,8 @@ Kilo Code implements. Auditor 2 reviews pushed work units, issues patch directiv
 | `economy/work/PROGRESS-REPORT.md` | Work unit reports and auditor verdicts | Kilo Code appends reports; Auditor 2 appends verdicts |
 | `economy/work/audit_economy.py` | Mechanical audit harness | Auditor 2 |
 | `economy/prompts/KILO-MASTER-PROMPT-01.md` | Parallel execution and per item reporting instruction for Kilo Code | Auditor 2 issues; Kilo Code follows |
-| `economy/blueprints/CHAPTER-STORY-VISUAL-BLUEPRINT-02.md` | Chapter question, cast, story frame, visual family and data duty for all 26 displays | Auditor 2 |
-| `economy/research/TOPIC-RESEARCH-PROMPTS-01.tsv` | One researcher evidence task for each of the 156 stations | Researcher returns evidence; Kilo Code uses accepted rows; Auditor 2 verifies |
+| `economy/blueprints/DATA-FIRST-EXPLANATION-BLUEPRINT-03.md` | Data form, evidence discovery, explanation lock and narrative decision system | Auditor 2 |
+| `economy/research/TOPIC-DATA-EXPLANATION-MATRIX-01.tsv` | Specific evidence hunt, reader task, explanation sequence and visual candidate for each of the 156 stations | Researcher returns D1 evidence; Auditor 2 locks D2; Kilo Code drafts after D2 |
 | `economy/research/CURRENT-AFFAIRS-LEDGER-01.tsv` | Separate India, banking awareness, MP, data and schemes current queues | Researcher and Kilo Code populate dated evidence; Auditor 2 verifies |
 
 The architecture map remains the syllabus source. The station ledger is generated from it and must continue to match all 156 station titles.
@@ -125,7 +125,7 @@ Every numerical claim needs a period, geography, unit, release status and source
 
 Textbook explanation may support a concept. It does not settle current data, scheme status or committee implementation.
 
-Every station must resolve to its row in `TOPIC-RESEARCH-PROMPTS-01.tsv`. The packet separates story design, practical example, real event, actual data and interpretation. A missing packet keeps the station open.
+Every station must resolve to its row in `TOPIC-DATA-EXPLANATION-MATRIX-01.tsv`. D1 proves what evidence exists. D2 locks the explanation and visual from that evidence. A station without D1 and D2 remains open, however polished a draft may appear.
 
 Current research remains tagged before chapter placement as India structural, India current, banking awareness, Madhya Pradesh economy, data watch or schemes watch. Banking awareness and MP economy evidence are never merged into an undated general current paragraph.
 
@@ -147,7 +147,7 @@ Current research remains tagged before chapter placement as India structural, In
 5. Every number inside an SVG also occurs in the HTML data twin.
 6. Every figure requires human proof by slug at desktop, print and phone sizes.
 7. A master SVG story board may contain four to six vector or text free raster panels. Panel labels, arrows, numerals and conclusions remain vector material.
-8. Every display carries one connected story arc and follows the ten frame learning order in Blueprint 02.
+8. Narrative follows the matrix decision. A comic or storyboard is permitted only where process, event, value chain or a verified case supplies actors and sequence.
 9. Every actual data chart carries a raw data twin, official locator, period, geography, unit and release status.
 10. A model curve is visually and verbally separated from measured data.
 
@@ -236,15 +236,15 @@ Kilo Code replies by patch ID. A directive closes only when Auditor 2 reruns its
 
 **Acceptance test:** Every included row passes the harness required field and station resolution checks.
 
-### ECO-P05: Use per topic research packets, stories and actual data before drafting
+### ECO-P05: Plan every station from its own data form before drafting
 
 **Severity:** BLOCKER at display submission
 
-**Evidence:** The architecture froze 156 stations. Blueprint 02 now supplies a chapter story and visual duty for every display, and the research TSV supplies one packet task per station.
+**Evidence:** Blueprint 02 wrongly applied a shared story frame to unlike topics. It has been withdrawn. Blueprint 03 and the data explanation matrix now give each of the 156 stations a specific data form, first evidence hunt, reader task and visual candidate.
 
-**Required change:** Kilo Code may draft a station only from a returned packet or from equivalent source evidence recorded under the same station ID. The packet must cover story panels, practical example, real event, actual data table, SVG design, current placement and examination output.
+**Required change:** Complete D1 data discovery and D2 explanation lock for every station before drafting. Change the visual or downgrade from graph to legal, process, model or case treatment when the preferred evidence does not exist.
 
-**Acceptance test:** The completion report names the six station packet rows, their source locators and their unresolved items. Draft stations match those packets without invented data or events.
+**Acceptance test:** The completion report names the D1 evidence objects, metadata, D2 choices and downgrade decisions for all six stations. No drafted graph, event, case or district claim lacks a D1 object.
 
 ### ECO-P06: Keep banking awareness and Madhya Pradesh current research separate
 

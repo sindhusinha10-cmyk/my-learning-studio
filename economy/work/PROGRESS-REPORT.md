@@ -155,7 +155,7 @@ Every Kilo Code update must include the final pushed head and a dashboard. The d
 
 Milestone 00 remains BLOCKED until WU-E0 is reachable on the branch.
 
-## Auditor Addendum 02: Chapter story, visual and current research system
+## Auditor Addendum 02: Chapter story, visual and current research system (SUPERSEDED BY CORRECTION 03)
 
 **Date:** 2 November 2026
 
@@ -193,3 +193,49 @@ Display 08 creates a foundation bridge to a future stock market book. It covers 
 | ECO-P06 | MAJOR | Keep banking awareness and MP current evidence in separate dated ledger streams |
 
 Production remains BLOCKED at WU-E0. Blueprint coverage is not chapter completion.
+
+## Auditor Correction 03: Blueprint 02 withdrawn and replaced by data first planning
+
+**Date:** 2 November 2026
+
+**Correction:** Addendum 02 is superseded. Its common cast, ten frame sequence and per topic story packet rule are withdrawn.
+
+**Replacement blueprint:** `economy/blueprints/DATA-FIRST-EXPLANATION-BLUEPRINT-03.md`
+
+**Replacement matrix:** `economy/research/TOPIC-DATA-EXPLANATION-MATRIX-01.tsv`
+
+### Reason
+
+Blueprint 02 planned the presentation before proving what evidence each topic contained. That forced unlike material into one learning frame.
+
+A Lorenz curve needs cumulative shares. A debt topic needs a stock and flow identity. A district topic needs spatial values and denominators. A Budget process needs documents and authority stages. They should not receive the same story structure.
+
+### Replacement counts
+
+| Item | Count |
+|---|---:|
+| Teaching displays retained | 26 |
+| Station IDs and titles retained | 156 |
+| Topic specific data plans | 156 |
+| Topics marked NO_STORY | 45 |
+| Topics using one verified case after evidence | 55 |
+| Process story topics | 18 |
+| Event narrative topics | 15 |
+| Decision lab topics | 9 |
+| Method case topics | 8 |
+| Micro scenario topics | 5 |
+| Household distribution case topics | 1 |
+| D1 data discovery returns accepted | 0 of 156 |
+| D2 explanation locks accepted | 0 of 156 |
+
+### New working order
+
+1. D0 states the reader task.
+2. D1 finds candidate evidence and metadata.
+3. D2 chooses explanation and visual from the data actually found.
+4. D3 drafts the station.
+5. D4 audits calculation, source, rendered visual and current placement.
+
+ECO-P05 is rewritten in the oversight protocol. ECO-P06 remains in force.
+
+Milestone 00 remains BLOCKED at WU-E0. Correction of the planning method is not chapter production.
