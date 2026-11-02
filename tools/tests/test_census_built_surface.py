@@ -152,6 +152,24 @@ def test_sv01_apparatus(tmp):
     return "card section left alone"
 
 
+@case("SV01 reads every station ID family the book uses")
+def test_families(tmp):
+    families = ["s2-1", "p3-s7", "s3a-0", "s3b-4", "s3c-11"]
+    parts = [CHAPTER.format(labels=labels(7), filler=FILLER).split("<h2")[0]]
+    for index, sid in enumerate(families):
+        # no figure on purpose: every family must come back as a finding
+        parts.append('<h2 id="%s" data-nav="A station %d">%d</h2>'
+                     '<p>%s</p>' % (sid, index, index, FILLER))
+    body = "".join(parts) + "</body></html>"
+    write_tree(tmp, chapter=body)
+    proc = run(tmp, ["--check", "SV01", "--json"])
+    checks = codes_from(proc)
+    seen = {f["station"] for f in checks["SV01"]["findings"]}
+    assert proc.returncode == 1, proc.returncode
+    assert seen == set(families), "SV01 saw %s" % sorted(seen)
+    return "all five families read"
+
+
 @case("DV01 refuses a station ID printed twice")
 def test_dv01(tmp):
     body = CHAPTER.format(labels=labels(7), filler=FILLER)

@@ -404,3 +404,17 @@ Every number below came from a command in this session, unpiped.
 | 62 | `polity/blueprints/CERTIFICATE-VOLUME-1-05.md` | 91803fe12ad8 | 10798 | 100 of 100 final at d3d5d79: twelve of twelve green, Appendix A at 506 rows and seven pages, back matter B.1 to B.4 served, and the open defects carried in section 5 |
 | 63 | `polity/blueprints/ORDER-TO-IMPLEMENTOR-50-01.md` | a23a386a2161 | 4351 | the work queue after certification: twenty counts with no base first, then the advisory census in order, and the one plate line as its own commit |
 | 64 | `polity/blueprints/PROMPT-CHIEF-ARCHITECT-REVIEW-01.md` | 5664f3692e06 | 12382 | the architecture review prompt: three volumes measured, eight defects with proofs, ten questions each with a default |
+| 65 | `polity/speckit/STORY-LEDGER-01.tsv` | 00034251fc62 | 281 stories, 2 DONE and 279 open, generated from the census and the parity run at `9ec1943`, fifteen frozen columns, every row carrying its own command and negative test |
+| 66 | `polity/speckit/00-CONSTITUTION.md` | 6d936d24c5f5 | twelve clauses C-01 to C-12, the definition of done, the scope exclusions and the amendment rule |
+| 67 | `polity/speckit/01-SPECIFICATION.md` | 22a53c37b163 | 17 requirements each with a command, 9 met and 8 open, and the six lines that reproduce every number in the kit |
+| 68 | `polity/speckit/02-TECHNICAL-PLAN.md` | 3f2a5467d183 | the toolchain in run order, the ownership table, the exit convention, the five station id families and the three known fragility points |
+| 69 | `polity/speckit/03-DATA-MODEL-AND-CONTRACTS.md` | 383bc0b8f215 | the fifteen column ledger schema, the three markup contracts, the display to page map, and the five things that may never be stored |
+| 70 | `polity/speckit/04-TASKS.md` | dd8c35974a7e | seven waves, the unit loop, the refill rule and the blocker rule that keeps a stuck unit from stopping the pass |
+| 71 | `polity/speckit/05-TEST-AND-REGRESSION-PLAN.md` | f04496713b8b | seven test layers with measured state, the negative fixture rule and the five return commands |
+| 72 | `polity/speckit/06-QUALITY-AND-HUMAN-REVIEW.md` | 467327c1bf6c | the four human reviews, the 11.00 px floor at 739.0 px, the reading rules and the refusals |
+| 73 | `polity/speckit/07-QUICKSTART.md` | cceaa7b65422 | the daily loop in six commands, three signals and what each one means, and where every file sits |
+| 74 | `polity/speckit/README.md` | 91f53ca8963d | the entry point: read order, today's numbers, the one habit, and the four exit codes that run the project |
+| 75 | `tools/build_polity_stories.py` | 58b125112404 | the generator: census findings and parity mismatches turned into 281 stories, with `--check` drift detection |
+| 76 | `tools/next_work.py` | 5f12ceaf9640 | the queue: 0 work exists, 2 unreadable ledger, 3 every story DONE, dependencies respected so a child is withheld until its parent closes |
+| 77 | `tools/blueprint_parity.py` | 916c2a6d86f9 | blueprint against served per display, 28 displays, 16 mismatches, and it refuses a missing index rather than reporting zero |
+| 78 | `tools/tests/test_story_framework.py` | ce85ad7d9fb8 | eight cases on the framework itself: schema, determinism, exit 0 and 3 and 2, dependency withholding, board counts, header refusal |

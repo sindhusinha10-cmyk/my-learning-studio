@@ -97,3 +97,8 @@ polity	P76	W9	CP6	the ruling answer and the Omni role correction	D-01 to D-06 an
 polity	P77	W9	CP6	the final certificate	100 of 100 at d3d5d79, twelve of twelve green, the two deliverables measured on the built surface, five open defects carried in the document	12	run_all_gates.sh + nodash	CERTIFICATE-VOLUME-1-05.md	done
 polity	P78	W9	CP6	the post certificate work queue	twenty counts with no base first, then 96 silent sections, 24 unlabelled items, 31 chapters without a fact card, the scene overlays, lists, facsimiles and reveals	9	census_built_surface	ORDER-TO-IMPLEMENTOR-50-01.md	ready
 polity	P79	W9	CP6	the chief architect review prompt	three volumes inventoried, eight economy defects with proofs, ten questions with defaults, commands to check every number	10	PROMPT-CHIEF-ARCHITECT-REVIEW-01	none	done
+polity	P80	W9	CP6	polity/speckit/STORY-LEDGER-01.tsv	281 stories derived from the census and the parity run, so the queue cannot be short of work	281	build_polity_stories.py	census + parity	done
+polity	P81	W9	CP6	polity/speckit/00-CONSTITUTION.md	twelve clauses binding every unit	12	read	none	done
+polity	P82	W9	CP6	polity/speckit/01 to 07 and README	the spec, the plan, the contracts, the waves, the tests, the human review, the quickstart, the entry point	9	read	none	done
+polity	P83	W9	CP6	tools/next_work.py	three exits that mean three things, and dependencies that withhold a child	3	test_story_framework	ledger	done
+polity	P84	W9	CP6	tools/tests/test_story_framework.py	eight cases on the framework, 0 failures	8	exit 0	none	done

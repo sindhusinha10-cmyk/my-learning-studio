@@ -42,8 +42,12 @@ NON_CHAPTER = {"index.html", "read.html"}
 # Pages that carry generated examination apparatus rather than teaching.
 BACK_MATTER = re.compile(r"^(28|29)")
 
-STATION_HEADING = re.compile(r'<h2 id="(s\d+-\d+)"[^>]*data-nav="([^"]*)"')
-STATION_AFTER_ID = re.compile(r'<h2 id="(s\d+-\d+)"')
+# A station heading is any h2 carrying data-nav. The book uses five ID
+# families: s2-1, p3-s7, s3a-0, s3b-4, s3c-11. Matching only the first family
+# skipped 110 stations on six chapters, which is the failure this tool exists
+# to catch, so the pattern is the heading's own anchor and nothing narrower.
+STATION_HEADING = re.compile(r'<h2 id="([^"]+)"[^>]*data-nav="([^"]*)"')
+STATION_AFTER_ID = re.compile(r'<h2 id="([^"]+)"[^>]*data-nav=')
 
 STYLE_OR_SCRIPT = re.compile(r"<style.*?</style>|<script.*?</script>", re.S | re.I)
 TAG = re.compile(r"<[^>]+>")
