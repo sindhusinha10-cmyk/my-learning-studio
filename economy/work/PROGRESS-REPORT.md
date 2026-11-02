@@ -422,3 +422,17 @@ All eight remote branch heads were fetched and scanned. Each principal branch co
 | User stories accepted | 0 of 182 |
 
 The unit suite now contains 21 tests. The expanded strict audit remains red on substantive production gates, including the new zero verified number gate. Tooling closes an execution defect. It does not create a source deposit, a verified value or a chapter.
+
+## Auditor prompt issue: Independent review and Kilo startup
+
+**Date:** 3 November 2026
+
+**Auditor 1 prompt:** `economy/prompts/AUDITOR1-INDEPENDENT-REVIEW-PROMPT-02.md`
+
+**Kilo startup prompt:** `economy/prompts/KILO-STARTUP-PROMPT-01.md`
+
+**Controlling Kilo build prompt:** `economy/prompts/KILO-MASTER-PROMPT-01.md`
+
+Auditor 1 is asked to rerun the tests, seed number carrier defects, verify the official series vintage, trace four stations through every ledger, rerun the Polity built surface at current heads and decide whether Architecture 06 is accepted as architecture.
+
+Kilo is authorised to start WU-E0 and WU-E0X only. Chapter prose, chapter assets and Omni prompt release remain on production hold until source lock and Display 02 D1 and D2 pass.
