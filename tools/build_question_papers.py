@@ -133,7 +133,7 @@ def grid_plate(title, cols, rows, aria, note, tone='green'):
     cell_w = (x1 - x0 - label_w) / len(cols)
     shown, rest = rows[:6], rows[6:]
     y = 96.0
-    body = [K.text(x0 + 10, y - 34, 'WHAT EACH CHAPTER ASKS', 10.5, K.MUTE, True)]
+    body = [K.text(x0 + 10, y - 34, 'WHAT THE CHAPTER ASKS', 10.5, K.MUTE, True)]
     for i, c in enumerate(cols):
         body.append(K.text(x0 + label_w + i * cell_w + cell_w / 2, y - 34,
                            'THE NUMBER, ' + c, 10.5, K.MUTE, True, anchor='middle'))
@@ -141,8 +141,8 @@ def grid_plate(title, cols, rows, aria, note, tone='green'):
     top = max([max(r[1]) for r in rows] + [1])
     for name, counts in shown:
         body.append(K.rect(x0, y, x1 - x0, 36, K.TINT[tone], K.C[tone], 6, sw=1.0))
-        p, _n = K.para(x0 + 12, y + 22, f'Chapter {name.split()[-1]}', 11.5, label_w - 24, K.INK,
-                       bold=True)
+        p, _n = K.para(x0 + 12, y + 22, f'what Chapter {name.split()[-1]} asks', 11.5,
+                       label_w - 24, K.INK, bold=True)
         body.append(p)
         for i, v in enumerate(counts):
             left = x0 + label_w + i * cell_w

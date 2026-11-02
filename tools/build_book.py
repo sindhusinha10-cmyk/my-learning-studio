@@ -30,6 +30,7 @@ import nodash          # noqa: E402  (punctuation guard)
 import reader          # noqa: E402
 import reader          # noqa: E402
 import figures_all     # noqa: E402
+import panels         # noqa: E402  (the revision panel every chapter closes with)
 import figcheck        # noqa: E402  (unchanged, reused for the SVG checks)
 import plates          # noqa: E402  (the scene plates of the pre-book surface)
 
@@ -524,6 +525,11 @@ def render_all():
         body = inline_svg.inline_all(body)
         n = int(re.search(r'data-chapter="(\d+)"', body).group(1)) if re.search(
             r'data-chapter="(\d+)"', body) else 0
+        # Every content chapter of displays 1 to 26 closes with the revision panel,
+        # which is a reading of the chapter and not a new page: D-52 records why it
+        # is appended here and not written into the source.
+        if 0 < n <= 26 and 'id="panel-' not in body:
+            body = body + '\n' + panels.panel(body, slug)
         idx = [i for i, b in enumerate(BOOK) if b[0] == slug]
         # The neighbours a reader can actually open. A planned row is not a page,
         # so a link to one is a dead link on a live page, and the row for chapter

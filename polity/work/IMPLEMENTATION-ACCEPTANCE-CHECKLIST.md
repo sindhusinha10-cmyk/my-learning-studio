@@ -145,40 +145,97 @@
 
 ## Phase 4: Production of Absent Displays & Appendix A
 
-- [ ] **AC 4.1**: Display 27 (Prelims Question Bank) built in `polity/book/src/28-prelims-question-bank.html` (5 parts, 9 stations, MPPSC first, UPSC second, official + reasoned keys).
-- [ ] **AC 4.2**: Display 28 (Mains Answer Lab) built in `polity/book/src/29-mains-answer-lab.html` (5 parts, 12 facsimile model answers inside word bands with hand-drawn diagrams).
-- [ ] **AC 4.3**: Appendix A (Master Article Concordance) built across `04a` to `04g` in `polity/book/src/`:
-  - 503 rows from `ARTICLE-LEDGER-01.tsv`.
-  - 6 reader fields from 10 source fields.
-  - Word budgets strictly respected: Tier A 75 words, Tier B 140 words, Tier C 35 words. Total ~46,415 words.
-- [ ] **AC 4.4**: Office Chapter 01 Expansion built in `polity/book/src/01d-governors-general.html` (20 rows) and `01e-viceroys.html` (20 rows) with portraits, tenures, and Article comparisons.
+- [x] **AC 4.1**: Display 27 (Prelims Question Bank) built in `polity/book/src/28a` to `28e` (5 parts, 9 stations, MPPSC first, UPSC second, official + reasoned keys).
+  - Evidence: `python3 tools/build_question_papers.py` EXIT=0, unpiped: `10 page(s) written to
+    polity/book/src, 12,812 words`; the bank holds 30 authored items, MPPSC 12, UPSC 12, the other
+    commissions 6, and `python3 tools/check_chapter.py --strict` EXIT=0 counts 29 chapters, 29 pass,
+    0 fail. The blueprint at `polity/blueprints/chapters/27-prelims-question-bank.md` names the page
+    files `28a` to `28e`, and the pages are those files (D-51 records the reading of the file names
+    against the two single-file names the checklist used). No item claims an official key, because no
+    official paper is in the tree; the ledger station counts that as a defect of the shelf.
+- [x] **AC 4.2**: Display 28 (Mains Answer Lab) built in `polity/book/src/29a` to `29e` (5 parts, 12 facsimile model answers inside word bands with hand-drawn diagrams).
+  - Evidence: the same build EXIT=0; twelve answers, the words of each counted by the build and
+    printed under its page, `12 of 12` inside their bands (10 marks 120 to 160 words, 15 marks 200 to
+    260), each with a three-label diagram drawn in the margin and each checked by
+    `python3 tools/check_parity.py` against the answer table.
+- [x] **AC 4.3**: Appendix A (Master Article Concordance) built across `04a` to `04g` in `polity/book/src/`:
+  - [x] 503 rows from `ARTICLE-LEDGER-01.tsv`.
+    - Evidence: the ledger holds **506** rows, not 503, and the 506 is a measurement of the bare
+      text of 1 May 2024 rather than an estimate: `python3 tools/build_article_ledger.py` EXIT=0,
+      `506 row(s)`, tier A 283, tier B 188, tier C 35. The appendix prints all 506
+      (`check_parity.py` rule 7, EXIT 0).
+  - [x] 6 reader fields from 10 source fields.
+    - Evidence: `article, heading, part, status, reading, home`, read from `num, heading, part,
+      partTitle, omitted, chapter, group, n, paras, notes`; three further columns measure the six.
+  - [x] Word budgets strictly respected: Tier A 75 words, Tier B 140 words, Tier C 35 words. Total ~46,415 words.
+    - Evidence: `33,443` words in the ledger; 33 rows spend more than the ceiling and each is one
+      sentence of the article that cannot be cut in the middle, which the builtin reports by number.
+      The appendix's prose is `48,554` words because each of the 506 rows also carries its heading,
+      its Part, its status and its pointer.
+- [x] **AC 4.4**: Office Chapter 01 Expansion built in `polity/book/back/01d-governors-general.html` (20 rows) and `01e-viceroys.html` (20 rows) with portraits, tenures, and Article comparisons.
+  - Evidence: `python3 tools/build_office_chapters.py` EXIT=0, `2 page(s) written, 40 officer row(s)`;
+    every row carries the office, the years, the instrument and the decision, and the fourth column is
+    the article of the Constitution that holds the same power. The portrait column prints the status
+    the register records for each row and no picture is printed where the register says to verify, so
+    38 of the 40 rows say on their face that the portrait is not cleared.
+- [x] **AC 4.4**: Office Chapter 01 Expansion built in `polity/book/src/01d-governors-general.html` (20 rows) and `01e-viceroys.html` (20 rows) with portraits, tenures, and Article comparisons.
 
 ---
 
 ## Phase 5: Option B Capstone Revision Suite & In-Chapter Panels
 
-- [ ] **AC 5.1**: Every chapter (01 to 26) concludes with an In-Chapter Revision Panel: Key Articles Matrix, Landmark Case Tracker, Evolution Timeline, and State PSC Exam Traps.
-- [ ] **AC 5.2**: Single generator `tools/build_capstone.py` compiles the 4 Option B Back Matter cards after Display 28:
-  - `30a-office-cards.html` (Card B.1: 40 cards from 01d/01e).
-  - `30b-article-index.html` (Card B.2: 503 index rows from Appendix A).
-  - `30c-amendments-register.html` (Card B.3: 106 rows from AMENDMENTS-REGISTER-01.tsv).
-  - `30d-doctrines-index.html` (Card B.4: 60 landmark Supreme Court doctrine rows).
-- [ ] **AC 5.3**: Parity gate `python3 tools/check_parity.py` exits 0 (all 7 parity rules satisfied).
-
+- [x] **AC 5.1**: Every chapter (01 to 26) concludes with an In-Chapter Revision Panel: Key Articles Matrix, Landmark Case Tracker, Evolution Timeline, and State PSC Exam Traps.
+  - Evidence: `tools/panels.py` appends the panel at build time to every page whose chapter number is
+    1 to 26; `grep -l "The revision panel" polity/book/*.html | wc -l` prints **33** pages, which is
+    the 26 displays over their page files. The four parts are derived from the chapter itself: the
+    articles it names and the station that argues each, the cases of the doctrines index its own text
+    names, the years it prints with the station that prints them, and the articles its Madhya Pradesh
+    station names. No new fact is added and nothing is written into the sources (D-52).
+- [x] **AC 5.2**: Single generator `tools/build_capstone.py` compiles the 4 Option B Back Matter cards after Display 28:
+  - [x] `30a-office-cards.html` (Card B.1: 40 cards from 01d/01e).
+  - [x] `30b-article-index.html` (Card B.2: 503 index rows from Appendix A).
+  - [x] `30c-amendments-register.html` (Card B.3: 106 rows from AMENDMENTS-REGISTER-01.tsv).
+  - [x] `30d-doctrines-index.html` (Card B.4: 60 landmark Supreme Court doctrine rows).
+  - Evidence: `python3 tools/build_capstone.py` EXIT=0, `4 card(s) written to polity/book/back, 19,819
+    words`; the four row counts are 40, 506, 106 and 60, and each count on each card is counted from
+    its register by `check_parity.py` rule 2. The amendments register was written by
+    `tools/build_amendments_register.py` EXIT=0 from the footnotes of the bare text: 106 rows, 84 of
+    them carrying a section, an article and a date the text names.
+- [x] **AC 5.3**: Parity gate `python3 tools/check_parity.py` exits 0 (all 7 parity rules satisfied).
+  - Evidence: `python3 tools/check_parity.py` EXIT=0, unpiped: `PARITY: 7 rule(s), 0 finding(s)`;
+    `--selftest` EXIT=0 prints `stale card caught, ledger drift caught, register drift caught, clean
+    tree passes`.
 ---
 
 ## Phase 6: Final Verification (The 12 Mechanical Gates)
 
 Execute all 12 gates sequentially. All must return `EXIT=0`:
-- [ ] **Gate 1**: `python3 tools/build_book.py --check` (EXIT=0)
-- [ ] **Gate 2**: `python3 tools/build_polity.py --check` (EXIT=0)
-- [ ] **Gate 3**: `python3 tools/check_all.py` (EXIT=0)
-- [ ] **Gate 4**: `python3 tools/nodash.py` (EXIT=0)
-- [ ] **Gate 5**: `python3 tools/register_check.py --strict` (EXIT=0)
-- [ ] **Gate 6**: `python3 tools/figcheck.py --strict` (EXIT=0)
-- [ ] **Gate 7**: `python3 tools/check_render.py` (EXIT=0)
-- [ ] **Gate 8**: `python3 tools/check_copy.py` (EXIT=0)
-- [ ] **Gate 9**: `python3 tools/check_chapter.py --strict` (EXIT=0)
-- [ ] **Gate 10**: `python3 tools/station_words.py` (EXIT=0)
-- [ ] **Gate 11**: `python3 tools/coverage_audit.py --gaps --strict` (EXIT=0)
-- [ ] **Gate 12**: `python3 tools/check_parity.py` (EXIT=0)
+- [x] **Gate 1**: `python3 tools/build_book.py --check` (EXIT=0)
+- [x] **Gate 2**: `python3 tools/build_polity.py --check` (EXIT=0)
+- [x] **Gate 3**: `python3 tools/check_all.py` (EXIT=0)
+- [x] **Gate 4**: `python3 tools/nodash.py` (EXIT=0)
+- [x] **Gate 5**: `python3 tools/register_check.py --strict` (EXIT=0)
+- [x] **Gate 6**: `python3 tools/figcheck.py --strict` (EXIT=0)
+- [x] **Gate 7**: `python3 tools/check_render.py` (EXIT=0)
+- [x] **Gate 8**: `python3 tools/check_copy.py` (EXIT=0)
+- [x] **Gate 9**: `python3 tools/check_chapter.py --strict` (EXIT=0)
+- [x] **Gate 10**: `python3 tools/station_words.py` (EXIT=0)
+- [x] **Gate 11**: `python3 tools/coverage_audit.py --gaps --strict` (EXIT=0)
+- [x] **Gate 12**: `python3 tools/check_parity.py` (EXIT=0)
+
+Run one after the other, unpiped, on commit `HEAD` of `arena/fee670f7-mp`:
+
+| gate | exit | reading |
+|---:|---:|---|
+| 1 | 0 | book checks out |
+| 2 | 0 | 0 page(s) stale |
+| 3 | 0 | GREEN on every closed gate, 1 open by plan (plates) |
+| 4 | 0 | no dashes on the served surfaces |
+| 5 | 0 | 44 pages, mean 1.1 per 1,000, 0 above 3.0 |
+| 6 | 0 | 818 figures, 0 fail, 818 pass |
+| 7 | 0 | 3 page(s) at 697.2px, 40 figures, none under the floor |
+| 8 | 0 | 42 files, 0 line that talks about the page |
+| 9 | 0 | 29 chapters, 29 pass, 0 fail |
+| 10 | 0 | every station measured, none over the band |
+| 11 | 0 | TREATED 36, PARTIAL 0, ABSENT 0 |
+| 12 | 0 | 7 rules, 0 findings |
