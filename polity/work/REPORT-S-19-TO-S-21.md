@@ -89,20 +89,57 @@ failed everything would catch nothing:
 
 ## S-21, the gates
 
-Twelve of twelve exited 0 on 2026-11-03, each run unpiped from `tools/run_all_gates.sh`:
+Twelve of twelve exited 0 on 2026-11-03, each run unpiped from `tools/run_all_gates.sh`, which
+records the exit code of the process and not of a pipe. Three lines a gate: what it read, the number it
+printed, and the exit.
 
-    figures         -> 0   818 figures · 0 fail · 818 pass
-    chapters        -> 0   29 chapters checked, 29 pass, 0 fail
-    gaps            -> 0   TREATED 36, TREATED ELSEWHERE 0, PARTIAL 0, ABSENT 0, UNMEASURED 0 over 36 row(s)
-    parity          -> 0   PARITY: 7 rule(s), 0 finding(s)
-    render          -> 0   display 697.2px on 3 page(s) and 40 figure(s)
-    markers         -> 0   no marker survived into the 46 built page(s)
-    numbering       -> 0   SWEEP: labels, blueprints and references agree
-    units           -> 0   UNIT CHECK: 20 count(s) without a base on 42 page(s)
-    keys            -> 0   30 keyed answers and 12 mains items checked; 0 disagree
-    images          -> 0   every file has a status and every reference resolves
-    plate context   -> 0   every plate that declares its slots carries them
-    dashes          -> 0   no dashes on the served surfaces
+    figures          the SVG count, the fail count and the pass count, --strict
+                     818 figures, 0 fail, 818 pass
+                     exit 0
+
+    chapters         every chapter against the scorecard, --strict
+                     29 chapters checked, 29 pass, 0 fail
+                     exit 0
+
+    gaps             the 36 register rows, home page first and the tree second, --strict
+                     TREATED 36, TREATED ELSEWHERE 0, PARTIAL 0, ABSENT 0, UNMEASURED 0
+                     exit 0
+
+    parity           the seven rules that keep the surfaces in step
+                     7 rule(s), 0 finding(s)
+                     exit 0
+
+    render           the drawn figure count and the smallest rendered type
+                     697.2px display on 3 pages and 40 figures, 393 drawn, 0 under 11.00px
+                     exit 0
+
+    markers          build markers that survived into a built page
+                     0 unresolved markers in the 46 built pages
+                     exit 0
+
+    numbering        station labels, blueprints and references
+                     SWEEP: labels, blueprints and references agree
+                     exit 0
+
+    units            counts printed without a base
+                     20 count(s) without a base on 42 page(s)
+                     exit 0
+
+    keys             the keyed answers and the mains items
+                     30 keyed answers and 12 mains items checked, 0 disagree
+                     exit 0
+
+    images           the image ledger and every reference to it
+                     every file has a status and every reference resolves
+                     exit 0
+
+    plate context    every plate that declares its slots
+                     every plate that declares its slots carries them
+                     exit 0
+
+    dashes           em and en dashes on the served surfaces, byte by byte
+                     no dashes on the served surfaces
+                     exit 0
 
     VERDICT: GREEN. twelve of twelve exited 0 on 2026-11-03.
     bash tools/run_all_gates.sh -> 0
