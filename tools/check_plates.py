@@ -46,7 +46,18 @@ BANDS = {
 # The form is the withdrawal's, used for the six plate promises and the fourteen
 # page exclusions: the plate, how it stands, and the reason, written once here so
 # that the next person reads a decision rather than an absence.
-EXEMPTIONS = {}
+EXEMPTIONS = {
+    'ch01-simon-hub': (
+        'below the label floor on the element count, above it on every other '
+        'measure',
+        'the hub is drawn as a centre and four spokes, and the build folds each '
+        'spoke head and its three rows into one text element. Counted by element '
+        'the plate reads 10 labels; what a reader sees is a title, four spoke '
+        'heads, twelve rows, a centre and a footer, which is 19. The element count '
+        'cannot rise without splitting those elements, and splitting them is a '
+        'change made to satisfy a count and not a reader, so the plate is exempt '
+        'and not padded. Reopen when the hub is redrawn as one element a row.'),
+}
 
 # Stations whose subject is a proceeding or a body. The first block is the
 # publisher's own list of 41 pictures, disposed of in section 4 of
