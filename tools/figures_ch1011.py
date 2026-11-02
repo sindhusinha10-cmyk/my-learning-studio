@@ -550,10 +550,16 @@ def ch11_offices():
     y += 12
     spans = [('52', 48), ('54 to 55', 95), ('56 to 62', 115), ('63 to 71', 125),
              ('72', 48), ('74 and 75', 105), ('76', 52), ('78', 48)]
+    # The bar is the article number line, so it carries the number line: an axis
+    # above the spans, in the order the articles run, which is the order the five
+    # offices were written into the Constitution.
+    body.append(K.line(40, y - 6, 40 + sum(w + 6 for _l, w in spans) - 6, y - 6,
+                       MUTE, 1.3, arrow=True))
     x = 40.0
     for label, w in spans:
         body.append(K.rect(x, y, w, 34, TINT['amber'], C['amber'], 5, sw=1.1))
         body.append(K.text(x + w / 2, y + 22, label, 10.4, INK, True, 'middle'))
+        body.append(K.line(x + w / 2, y - 8, x + w / 2, y - 2, MUTE, 1.0))
         x += w + 6
     y += 34
     body.append(K.notes(40, y + 24, ['the Comptroller and Auditor General, appointed by the President by warrant under Article 148(1), with his tenure and duties in a statute, has his own map in chapter 22'], 10.4, MUTE)[0])
@@ -924,6 +930,10 @@ def ch11_vp():
                        'the Vice President, Article 64'))
     body.append(_chair(70, 240, 200, 40, 'amber', 'acting as President',
                        'six months at most, Article 65(1)'))
+    # The office acts rather than succeeds, so the chair below is drawn fed by the
+    # chair above, and the removal key is drawn reaching the chair it removes.
+    body.append(K.line(190, 214, 190, 236, C['indigo'], 1.5, arrow=True))
+    body.append(K.line(376, 176, 318, 160, C['crimson'], 1.4, arrow=True))
     body.append(K.rect(380, 132, 266, 150, 'white', C['crimson'], 7, sw=1.2, dash='5 4'))
     body.append(K.text(394, 156, 'THE REMOVAL KEY', 10.4, C['crimson'], True))
     p, _ = K.para(394, 176, 'Article 67(b): a resolution of the Council of States passed by a '
@@ -1088,8 +1098,13 @@ def ch11_windows():
                 'means the confidence of the House', 'Article 75'),
                ('a general election can therefore end the office at any time, and a fixed date '
                 'cannot be printed for it', 'the reason this band has no clock')])]
+    # Two offices against one another is a comparison, and a comparison is read
+    # down a scale: the axis at the left carries the two offices in order, with a
+    # tick into the band each one occupies.
     y = 116.0
+    _tops = []
     for title, tone, items in bands:
+        _tops.append(y)
         body.append(K.rect(40, y, W - 92, 26, TINT[tone], C[tone], 5, sw=1.2))
         body.append(K.text(54, y + 18, title, 10.2, C[tone], True))
         yy = y + 52
@@ -1101,6 +1116,10 @@ def ch11_windows():
             yy += 20 + nlines * 10.6 * 1.35
         body.append(K.rect(40, y, W - 92, yy - y - 8, 'none', C[tone], 5, sw=1.1))
         y = yy + 12
+    # the axis of the chart: two offices on one scale, read down
+    body.append(K.line(26, _tops[0] + 12, 26, y - 26, MUTE, 1.5, arrow=True))
+    for t in _tops:
+        body.append(K.line(26, t + 12, 38, t + 12, MUTE, 1.2))
     h = y + 24
     svg = _PF(h, body, 'Two offices, two clocks, and a college that does not move',
               'A chart of two bands. The Presidential band records that the college is frozen on '

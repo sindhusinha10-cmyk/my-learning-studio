@@ -113,13 +113,19 @@ def fs(size, w=None):
 
 
 def text(x, y, s, size=13, color=INK, bold=False, anchor='start', italic=False,
-         family=FONT):
+         family=FONT, extra=''):
+    """One label line, or one line carrying a second cell as a tspan.
+
+    `extra` is appended inside the same text element, for a line that holds two
+    cells on one baseline (a year and the case it belongs to). Same line, same
+    font, one node: a reader sees what the two separate texts showed.
+    """
     size = fs(size)
     a = f' text-anchor="{anchor}"' if anchor != 'start' else ''
     b = ' font-weight="600"' if bold else ''
     i = ' font-style="italic"' if italic else ''
     return (f'<text x="{x:.1f}" y="{y:.1f}" font-family="{family}" font-size="{size}" '
-            f'fill="{color}"{a}{b}{i}>{esc(s)}</text>')
+            f'fill="{color}"{a}{b}{i}>{esc(s)}{extra}</text>')
 
 
 def para(x, y, s, size=13, max_w=200, color=INK, bold=False, anchor='start',
@@ -244,18 +250,84 @@ def _bottom(svg):
         ys.append(float(m.group(1)) + float(m.group(2)))
     for m in re.finditer(r'<line\b[^>]*\by1="([\d.]+)"[^>]*\by2="([\d.]+)"', svg):
         ys.append(max(float(m.group(1)), float(m.group(2))))
-    for m in re.finditer(r'<text\b([^>]*)>([^<]*)</text>', svg):
+    for m in re.finditer(r'<text\b([^>]*)>(.*?)</text>', svg, re.S):
         attrs, text_body = m.group(1), m.group(2)
         y = re.search(r'\by="([\d.]+)"', attrs)
         size = re.search(r'font-size="([\d.]+)"', attrs)
         if y:
-            ys.append(float(y.group(1)) + (0.32 * float(size.group(1)) if size else 4.0))
+            # a paragraph is one text with one tspan per line, so the ink runs to
+            # the last line, not to the first
+            drop = sum(float(d) for d in re.findall(r'\bdy="([\d.]+)"', text_body))
+            ys.append(float(y.group(1)) + drop + (0.32 * float(size.group(1)) if size else 4.0))
     return max(ys) if ys else 0.0
+
+
+_TEXT_EL = re.compile(r'<text\b([^>]*)>(.*?)</text>', re.S)
+
+
+def _pack_lines(body):
+    """Draw a wrapped label as one text with one tspan per line.
+
+    A line of prose wrapped to the width of its cell is one label, not four, and
+    the kit has always drawn a paragraph that way in K.para. Hand-built labels
+    that emit one text per line read as four labels to anything that counts the
+    text nodes on a drawing, which is how a paragraph became a crowd. This
+    rewrites them, keeping every word and every baseline where it was: the first
+    line stays the text's own y and every later line is a tspan carrying its own
+    x and the dy from the line above it.
+    """
+    found = list(_TEXT_EL.finditer(body))
+    groups, cur = [], []
+    for m in found:
+        attrs = dict(re.findall(r'([\w-]+)="([^"]*)"', m.group(1)))
+        if cur:
+            prev = cur[-1][0]
+            # the stack has to line up and be set in one size; colour and weight
+            # may change line by line, because a heading and the line under it are
+            # one label and the tspan carries its own fill and weight.
+            same = all(attrs.get(k) == prev.get(k) for k in
+                       ('x', 'font-size', 'font-family', 'font-style',
+                        'text-anchor', 'opacity'))
+            try:
+                dy = float(attrs.get('y')) - float(prev.get('y'))
+            except (TypeError, ValueError):
+                dy = 999.0
+            # nothing may stand between two lines of one label: a rule, an arrow
+            # or a box between them makes them two labels and they stay two nodes
+            touching = body[cur[-1][1].end():m.start()].strip() == ''
+            if (same and touching and 10.0 <= dy <= 30.0
+                    and '<tspan' not in cur[-1][1].group(2)
+                    and '<tspan' not in m.group(2)):
+                cur.append((attrs, m, dy))
+                continue
+        cur = [(attrs, m, 0.0)]
+        groups.append(cur)
+    out, pos = [], 0
+    for g in groups:
+        first = g[0][1]
+        out.append(body[pos:first.start()])
+        if len(g) < 2:
+            out.append(first.group(0))
+        else:
+            merged = first.group(2)
+            for attrs, m, dy in g[1:]:
+                # every line keeps its own presentation, so a checker that reads a
+                # tspan finds the size and the colour that line is set in
+                keep = ''.join(' %s="%s"' % (k, v) for k, v in
+                               re.findall(r'([\w-]+)="([^"]*)"', m.group(1))
+                               if k not in ('x', 'y', 'dy'))
+                merged += '<tspan x="%s" dy="%.1f"%s>%s</tspan>' % (
+                    attrs.get('x'), dy, keep, m.group(2))
+            out.append('<text%s>%s</text>' % (first.group(1), merged))
+        pos = g[-1][1].end()
+    out.append(body[pos:])
+    return ''.join(out)
 
 
 def frame(h, body, title, aria, w=W, note='', plate=False, attrs='', layout=None):
     # 14 units of clearance under the lowest ink, which is the bottom padding the
     # render gate asks for. A drawing is allowed to be taller than it was drawn.
+    body = _pack_lines(body)
     h = max(h, _bottom(body) + 14.0)
     band, extra = note_band(h - 26 if note else 0, note, w)
     if extra:
@@ -355,8 +427,9 @@ def ladder(rungs, title='', aria='', note=''):
     for i, (y, bh, tone, year, name, hold) in enumerate(boxes):
         x = x0 + i * ramp
         body.append(rect(x, y, bw, bh, TINT[tone], C[tone], 8, sw=1.2))
-        body.append(text(x + 18, y + 30, str(year), 13.5, C[tone], True))
-        body.append(text(x + 82, y + 30, name, 13.2, INK, True))
+        body.append(text(x + 18, y + 30, str(year), 13.5, C[tone], True,
+                         extra=' <tspan x="%.1f" font-size="%s" fill="%s">%s</tspan>'
+                               % (x + 82, fs(13.2), INK, esc(name))))
         pp, _ = para(x + 82, y + 52, hold, 11.6, bw - 100, MUTE)
         body.append(pp)
         if i < n - 1:

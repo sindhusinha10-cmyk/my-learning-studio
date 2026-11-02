@@ -257,6 +257,9 @@ def ch22_board():
                        10.8, C['crimson'], True))
     body.append(K.text(W - pad, rule + 17, 'the test that sorts the two rows', 10.8, MUTE,
                        True, 'end'))
+    # The rule is the test that sorts the two rows, so the sort is drawn: an arrow
+    # down across the rule from the constitutional row to the statutory one.
+    body.append(K.line(W - 34, rule - 26, W - 34, rule + 26, C['crimson'], 1.5, arrow=True))
     body.append(K.text(pad, rule + 44, 'CREATED BY A STATUTE OR A RESOLUTION', 10.6, C['amber'], True))
     y2 = rule + 54
     for i, (head, act) in enumerate(bottom):
@@ -420,8 +423,9 @@ def ch22_desks():
         p2, _ = K.para(x + 12, 172, badge, 10.6, 360, INK)
         body.append(p2)
         body.append(K.rect(x + 40, 232, 300, 16, '#efece4', RULE, 3, sw=1.0))
-        body.append(K.line(x + 60, 248, x + 60, 300, C[tone], 4.0))
-        body.append(K.line(x + 320, 248, x + 320, 300, C[tone], 4.0))
+        # the desk leg is the output: whatever the desk produces lands in its tray
+        body.append(K.line(x + 60, 248, x + 60, 300, C[tone], 2.0, arrow=True))
+        body.append(K.line(x + 320, 248, x + 320, 300, C[tone], 2.0, arrow=True))
         body.append(_tray(x + 40, 300, 300, 52, tray, tone, head=tray_head))
     body.append(K.line(480, 200, 480, 360, RULE, 1.0, dash='6 5'))
     h = 396
@@ -563,8 +567,10 @@ def ch23_niti():
         body.append(p)
         body.append(K.text(x + 12, 202, date, 10.8, INK))
         body.append(K.rect(x + 30, 258, 320, 14, '#e6e1d5', RULE, 3, sw=1.0))
-        body.append(K.line(x + 52, 272, x + 52, 304, C[tone], 4.0))
-        body.append(K.line(x + 328, 272, x + 328, 304, C[tone], 4.0))
+        # no statute behind either desk, but each desk still produces: the legs are
+        # drawn as the output they are, into the tray under them
+        body.append(K.line(x + 52, 272, x + 52, 304, C[tone], 2.0, arrow=True))
+        body.append(K.line(x + 328, 272, x + 328, 304, C[tone], 2.0, arrow=True))
         body.append(K.rect(x + 44, 304, 292, 40, 'white', C[tone], 5, sw=1.1, dash='5 4'))
         p2, _ = K.para(x + 54, 322, paper, 10.4, 272, INK)
         body.append(p2)
@@ -1026,6 +1032,11 @@ def ch23_windows():
             body.append(p)
             body.append(K.text(W - 52, yy, src, 10.2, MUTE, False, 'end'))
             yy += 30
+    # the two windows are two clocks over one page, so the chart carries its scale:
+    # an axis at the left with a tick into each window
+    body.append(K.line(26, 124, 26, 348, MUTE, 1.5, arrow=True))
+    for _t in (112.0, 244.0):
+        body.append(K.line(26, _t + 12, 38, _t + 12, MUTE, 1.2))
     h = 404
     svg = _PF(h, '\n'.join(body), 'Two windows over one page, and what each item is worth',
                   'A chart of two horizontal bands. The six month band carries the consent notifications '

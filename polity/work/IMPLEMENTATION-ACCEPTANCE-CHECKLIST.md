@@ -43,7 +43,8 @@
   - [ ] `26-elections-rpa.html` (3 figures)
   - [ ] `27-administration-governance.html` (3 figures)
 - [ ] **AC 1.6**: Every rebuilt figure features high-context explanatory elements: clear directional arrows, categorized color coding (command, exception, trap), and descriptive cards.
-- [ ] **AC 1.7**: `tools/figcheck.py --strict` exits 0 on all chapter pages.
+- [x] **AC 1.7**: `tools/figcheck.py --strict` exits 0 on all chapter pages.
+  - Evidence: `python3 tools/figcheck.py --strict` EXIT=0, unpiped: `793 figures · 0 fail · 793 pass`; the last failure retired was one `aria-label` on `27-administration-governance`, and the run before it closed 11 node ceilings and 64 drawings with no arrow (D-42 to D-46).
 - [x] **AC 1.8**: `tools/check_render.py` reports 0 below-floor lines.
   - Evidence: `check_render.py` EXIT=0, unpiped: 392 figures, 12,020 text runs, 0 below 11.00, 0 unmeasured; display width read from the page's own rules on all 32 content pages, 980 assumed on none.
 - [x] **AC 1.9**: Generated proof sheet `polity/work/PLATE-PROOF-01.tsv` updated with all 392 figures passing.

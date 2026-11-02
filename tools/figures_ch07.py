@@ -101,6 +101,15 @@ def ch07_room():
                        dashed=True))
     body.append(K.text(708 + 9, 250, 'no article stands here', 9.4, C['crimson']))
 
+    # Four parts, in the order a claim travels: the door names the defendant, the
+    # desk voids the law, the shelf holds the right that was broken, and the
+    # cabinet is where the remedy is issued. The arrows are that order and nothing
+    # else, so a reader who follows them reads the article sequence 12, 13, 14 to
+    # 30, 32.
+    body.append(K.line(135, 204, 135, 230, C['indigo'], 1.5, arrow=True))
+    body.append(K.line(216, 282, 248, 282, C['amber'], 1.5, arrow=True))
+    body.append(K.line(640, 336, 640, 306, C['green'], 1.5, arrow=True))
+
     # the key cabinet
     body.append(K.rect(560, 336, 290, 66, TINT['crimson'], C['crimson'], 8, sw=1.4))
     body.append(K.text(572, 358, 'ARTICLE 32', 11.0, C['crimson'], True))
@@ -311,6 +320,13 @@ def ch07_six():
         col, row = i % 3, i // 3
         body.append(_cell(40 + col * 300, 104 + row * 116, 288, 104, head, tail, tone, hs=12.0,
                           bs=10.0))
+    # The six tiles stand in article order, so the board carries the order: a rail
+    # at the left, a stop into every tile, and the arrow running down the pages of
+    # the article. The empty seventh is off the rail, because it has no article.
+    for i in range(len(tiles)):
+        row = i // 3
+        body.append(K.line(26, 156 + row * 116, 38, 156 + row * 116, C['slate'], 1.2))
+    body.append(K.line(26, 150, 26, 104 + 116 + 60, MUTE, 1.6, arrow=True))
     body.append(K.rect(40, 336, 288, 96, 'white', C['crimson'], 7, sw=1.2, dash='5 4'))
     body.append(K.text(52, 362, 'property', 12.0, C['crimson'], True))
     p, _ = K.para(52, 382, 'a fundamental right from 1950 to 1979, and Article 300A since 20 June '
@@ -432,6 +448,13 @@ def ch07b_newsroom():
     body.append(K.text(700, 328, 'section 66A struck down,', 9.4, INK))
     body.append(K.text(700, 344, 'Shreya Singhal, 2015', 9.4, INK))
 
+    # A sentence travels the room in one direction: the wall of grounds stops it or
+    # does not, the desk tests the proximity of the ground, the press prints it and
+    # the tray holds what is left. Three arrows, in that order.
+    body.append(K.line(208, 242, 208, 284, C['indigo'], 1.5, arrow=True))
+    body.append(K.line(358, 323, 368, 323, C['amber'], 1.5, arrow=True))
+    body.append(K.line(674, 323, 684, 323, C['slate'], 1.5, arrow=True))
+
     # the count, with the old value struck through
     body.append(K.text(60, 392, 'THE COUNT OF FREEDOMS:', 10.0, C['crimson'], True))
     body.append(K.text(240, 392, '7', 10.0, C['crimson'], True))
@@ -463,8 +486,14 @@ def _rungs(items, y0=96.0, step=42.0):
     The rung under the step is drawn at the same indent and not in a repeating
     one, two three, because a ladder that keeps stepping right runs out of canvas
     on its last rung. The step is 42 and the rung 38, so eight rungs fit.
+
+    A ladder is a sequence in time, and it is drawn with the time line the
+    sequence has: a spine at the left, a node on it for every rung, and an arrow
+    from the last node to the foot of the canvas, so the direction of travel is
+    shown and not only implied by the order the boxes are stacked in.
     """
     out = []
+    spine = 26.0
     for i, (year, case, added, tone, outline) in enumerate(items):
         y = y0 + i * step
         x = 40.0 + (i % 2) * 8.0
@@ -474,8 +503,12 @@ def _rungs(items, y0=96.0, step=42.0):
         out.append(K.text(x + 12, y + 15, str(year), 10.6, C[tone], True))
         out.append(K.text(x + 62, y + 15, case, 10.4, INK, True))
         out.append(K.text(x + 62, y + 29, added, 9.4, INK))
-        if i:
-            out.append(K.line(x + 16, y - 8, x + 16, y - 2, C[tone], 1.2))
+        out.append(K.line(spine, y + 17, x - 2, y + 17, C[tone], 1.2))
+    out.append(K.line(spine, y0 + 17, spine, y0 + (len(items) - 1) * step + 34,
+                      MUTE, 1.6, arrow=True))
+    for i in range(len(items)):
+        out.append('<circle cx="%.1f" cy="%.1f" r="4" fill="%s"/>'
+                   % (spine, y0 + i * step + 17, C[items[i][3]]))
     return out, y0 + len(items) * step
 
 
@@ -598,7 +631,13 @@ def ch07b_dissent():
         body.append(K.text(x + 8, 138, str(year), 10.4, C[tone], True))
         body.append(K.text(x + 8, 154, case, 9.6, INK, True))
         body.append(K.text(x + 8, 170, note, 8.4, MUTE))
-    body.append(K.notes(40, 206, ['4 of the 8 are drawn in outline, because the Court overruled itself or the reading has been questioned, and the first was the law for 28 years: 1950 to 1978'], 9.8, MUTE)[0])
+    # The eight stops are years, so the strip carries a time axis under it with a
+    # tick from every stop: the order of the boxes is the argument, and an axis
+    # says so in one mark.
+    body.append(K.line(48, 194, 940, 194, MUTE, 1.6, arrow=True))
+    for i in range(len(marks)):
+        body.append(K.line(40.0 + i * 112.0 + 8, 182, 40.0 + i * 112.0 + 8, 192, MUTE, 1.0))
+    body.append(K.notes(40, 214, ['4 of the 8 are drawn in outline, because the Court overruled itself or the reading has been questioned, and the first was the law for 28 years: 1950 to 1978'], 9.8, MUTE)[0])
 
     # Two measured panels. Each was drawn as three pre-split lines on a pitch of 18
     # units, and at the floor those lines are wider than the panel, so the canvas
@@ -724,6 +763,10 @@ def ch07c_workplace():
     body.append(K.text(712, 258, 'outside a family enterprise,', 9.4, INK))
     body.append(K.text(712, 274, 'and no hazardous work at 14', 9.4, INK))
 
+    # One employer, two articles: the arrow runs from the site to the factory floor,
+    # because Article 23 binds a private person and Article 24 binds the same person
+    # at the same gate.
+    body.append(K.line(484, 224, 497, 224, C['slate'], 1.6, arrow=True))
     body.append(K.text(60, 336, 'Article 23(2) permits compulsory service for public purposes, and '
                        'forbids discrimination in imposing it', 9.8, MUTE))
     h = 452
@@ -762,6 +805,12 @@ def ch07c_gate():
         body.append(K.rect(x, 208, 156, 40, 'white', C['crimson'], 6, sw=1.2, dash='5 4'))
         body.append(K.text(x + 12, 233, head, 10.2, C['crimson'], True))
     body.append(K.text(40, 233, 'three locks', 10.2, C['crimson'], True))
+    # The three locks stand outside the openings and are drawn shutting them: a short
+    # arrow up from each lock to the opening it locks, and one from the label to the
+    # three of them.
+    for x in (216.0, 392.0, 568.0):
+        body.append(K.line(x + 78, 206, x + 78, 200, C['crimson'], 1.4, arrow=True))
+    body.append(K.line(120, 228, 210, 228, C['crimson'], 1.4, arrow=True))
     body.append(K.notes(40, 270, ['and the fourth lock is the whole of Part III: the article is subject to the other provisions of this Part'], 9.8, MUTE)[0])
 
     body.append(K.rect(40, 288, 420, 96, TINT['amber'], C['amber'], 7, sw=1.2))
@@ -856,6 +905,10 @@ def ch07c_triangle():
         body.append(K.text(x + 12, 132, head, 11.4, C[tone], True))
         p, _ = K.para(x + 12, 152, tail, 9.6, 244, INK)
         body.append(p)
+    # The base is what the three corners stand on, so each corner is drawn standing
+    # on it: three arrows down into the band.
+    for x in (40.0, 356.0, 672.0):
+        body.append(K.line(x + 134, 228, x + 134, 254, C['slate'], 1.4, arrow=True))
     base_svg, bh = K.card(40, 256, 900,
                           'THE BASE: minority status is decided STATE WISE, D.A.V. College '
                           '1971, and Article 15(5) does not reach a minority institution, '
@@ -918,6 +971,11 @@ def ch07c_bench():
     # the bench
     body.append(_chair(620, 140, 240, 52, 'indigo', 'the bench',
                        'five judges, or seven, or nine'))
+    # The board asks, the exhibit is put in, and both arrive at the bench: two
+    # arrows, because that is the direction the case runs.
+    body.append(K.line(584, 168, 616, 164, C['indigo'], 1.5, arrow=True))
+    body.append(K.line(740, 248, 740, 196, C['amber'], 1.5, arrow=True))
+
     # the exhibit
     body.append(K.rect(620, 250, 240, 74, TINT['amber'], C['amber'], 6, sw=1.2))
     body.append(K.text(632, 272, 'THE EXHIBIT: A TEMPLE DOOR', 9.8, C['amber'], True))

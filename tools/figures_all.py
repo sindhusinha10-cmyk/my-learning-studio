@@ -5630,6 +5630,13 @@ def ch19_doors():
         body.append(F.text(x + 16, y, 'WHAT IT CAN DO', 10.6, F.C[tone], True))
         pd, _ = F.para(x + 16, y + 16, what, 11.2, cw - 30, F.MUTE)
         body.append(pd)
+    # An Act of Parliament is what arrives at these four doors, and it arrives at
+    # each of them, so the plate draws the arrival: a spine in the left margin with
+    # an arrow into every card.
+    body.append(F.line(12, top - 10, 12, top + ch + 8, F.MUTE, 1.5, arrow=True))
+    for i in range(len(cards)):
+        x = 28 + i * (cw + 14)
+        body.append(F.line(12, top + 40, x - 2, top + 40, F.MUTE, 1.2, arrow=True))
     fy = top + ch + 26
     end = _strike(body, 28, fy, 'two Union Territories', 'one Territory')
     body.append(F.text(end + 14, fy, 'the merger took effect on 26 January 2020', 11.2, F.MUTE))

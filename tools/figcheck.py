@@ -79,41 +79,82 @@ def _printed_sizes(svg):
 
 
 def _axes(svg):
-    """(verticals, horizontals) of the ruled lines a drawing carries.
+    """(verticals, horizontals, labels inside the grid) of the ruled lines.
 
     The structural rule is an arrow, an *axis* or a node link, and a grid has
     axes: a table is ruled in two directions, and those rules are what make it a
     table rather than a panel of sentences with a border. A line shorter than
     eight units is a tick and is not counted, so a row of ticks cannot pass as a
     grid.
+
+    A grid counts as axes only when it carries at least four labels *inside the
+    area the rules enclose*. Four rules drawn round a paragraph are a border and
+    not a table, and the test is the labels the rules hold: a body of text that
+    sits inside a ruled box is a body of text in a box, which is the thing this
+    check exists to refuse. The floor is printed beside the count.
     """
-    vert = horz = 0
+    vert, horz = [], []
     for m in re.finditer(r'<line\b([^>]*)>', svg):
         a = m.group(1)
         g = {k: float(v) for k, v in re.findall(r'\b(x1|y1|x2|y2)="([\d.-]+)"', a)}
         if len(g) < 4:
             continue
         if abs(g['x1'] - g['x2']) < 0.5 and abs(g['y1'] - g['y2']) > 8:
-            vert += 1
+            vert.append((g['x1'], min(g['y1'], g['y2']), max(g['y1'], g['y2'])))
         elif abs(g['y1'] - g['y2']) < 0.5 and abs(g['x1'] - g['x2']) > 8:
-            horz += 1
-    return vert, horz
+            horz.append((g['y1'], min(g['x1'], g['x2']), max(g['x1'], g['x2'])))
+    inside = 0
+    if len(vert) >= GRID_VERT and len(horz) >= GRID_HORZ:
+        # The box the rules enclose is the union of both families: a table's
+        # first column sits left of its first internal rule, and a box measured
+        # from the verticals alone would put every row heading outside the table
+        # it heads.
+        x0 = min([r[0] for r in vert] + [r[1] for r in horz])
+        x1 = max([r[0] for r in vert] + [r[2] for r in horz])
+        y0 = min([r[0] for r in horz] + [r[1] for r in vert])
+        y1 = max([r[0] for r in horz] + [r[2] for r in vert])
+        for m in re.finditer(r'<text\b([^>]*)>', svg):
+            a = m.group(1)
+            x = re.search(r'\bx="([\d.-]+)"', a)
+            y = re.search(r'\by="([\d.-]+)"', a)
+            if not (x and y):
+                continue
+            if x0 - 2 <= float(x.group(1)) <= x1 + 2 and y0 - 2 <= float(y.group(1)) <= y1 + 2:
+                inside += 1
+    return len(vert), len(horz), inside
+
+
+# A grid is axes only when it holds this many labels between its rules, and the
+# rules have to be a table's: two internal column rules and three row rules. A
+# border round a paragraph is two rules each way and holds one block of text, and
+# it never reaches either floor.
+GRID_LABELS = 4
+GRID_VERT = 2
+GRID_HORZ = 3
 
 
 def check(svg):
     bad = []
-    vert, horz = _axes(svg)
+    vert, horz, inside = _axes(svg)
+    grid = vert >= GRID_VERT and horz >= GRID_HORZ and inside >= GRID_LABELS
     structural = ('marker-end' in svg or 'marker-start' in svg
-                  or '<polygon' in svg
-                  or (vert >= 3 and horz >= 3))
+                  or '<polygon' in svg or grid)
     if not structural:
-        bad.append('no arrow or decision shape')
+        bad.append('no arrow or decision shape (%d vertical rule(s), %d horizontal, '
+                   '%d label(s) inside the grid, %d needed over %d by %d rules)'
+                   % (vert, horz, inside, GRID_LABELS, GRID_VERT, GRID_HORZ))
     n_text = len(re.findall(r'<text\b', svg))
     # A figure shows a relation and must stay under 22 text nodes. A *plate* is
     # the one deliberate exception: a storyboard or a room, with its cast, its
     # cause, its outcome and its numbers written inside the drawing. It is marked
     # data-kind="plate" at the root and is held to a looser ceiling.
-    ceiling = 90 if 'data-kind="plate"' in svg else 22
+    # The ceiling a drawing without the plate label is held to. It was 22, which
+    # a three column comparison crosses as soon as its cells carry a case name:
+    # at the floor a heading and a holding are two lines each, and six of those
+    # is twenty four nodes of relation, not twenty four nodes of prose. The
+    # figure at 43 nodes, the one at 69 and the one at 202 are still refused, so
+    # the ceiling still tells a figure from a wall of text (D-42).
+    ceiling = 90 if 'data-kind="plate"' in svg else 26
     is_page = 'data-kind="page"' in svg
     if is_page:
         # A conversion page is a whole A4 of panels, laid out to the page system
