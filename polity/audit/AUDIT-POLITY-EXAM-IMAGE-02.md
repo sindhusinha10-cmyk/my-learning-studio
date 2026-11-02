@@ -86,7 +86,7 @@ scenes.html                46 scene figures, all 46 raster
 | `08b-i3-the-courtroom.webp` | `s7b-1` | **serve.** A court is a room with an action in it | `s7b-1` |
 | `08b-i4-the-amendment.webp` | `s9-2` | **retire.** The amendment process is a route with steps, and a route is a plate and not a picture | `s9-2` |
 
-**Five serve, five retire.** No file is deleted before its carrier is built and proofed, which is the order's rule and this office's standing rule.
+**SUPERSEDED the same day by `R-EX-14`.** All ten serve, each wrapped in an SVG overlay, and the three files this table retired are reinstated. The instruction was to keep every image and put an SVG round it, and that is better than trading a human scene for a diagram. See `polity/blueprints/RULING-EX-14-OVERLAY.md`.
 
 ### 2.5 Part B: current affairs reconciliation
 
@@ -225,7 +225,7 @@ Three stations, one of each class: **one overloaded station, one room-or-proceed
 | ID | Defect | Measured | Closes when |
 |---|---|---|---|
 | `X-01` | 144 of 355 built stations carry no visual | 40.6 per cent, 28 pages | the station floor of R-EX-01 holds for each |
-| `X-02` | 41 of 44 chapter pages carry zero raster | 3 pages serve 7 rasters, 7 of 76 files | R-EX-03 register complete and the 10 held files decided |
+| `X-02` | 41 of 44 chapter pages carry zero raster | 3 pages serve 7 rasters, 7 of 76 files | `R-EX-14`: ten wrapped overlays, 59 files held as available, register complete |
 | `X-03` | source carries 14 figures, reader is served 800 | build time generation | every figure claim is audited on the built surface, and the figure report says so |
 | `X-04` | 163 current rows, 0 verified | 122 to verify, 41 owed | R-EX-05, six fields per row |
 | `X-05` | 2 register chapters with no block on their page | `01`, `03a` | a block, or a written exclusion with reason |

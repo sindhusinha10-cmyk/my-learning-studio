@@ -83,7 +83,7 @@ twin location and proof result filled for every row it touched
 
 **Value** every picture a reader sees is named, sourced and licensed, and nothing is deleted before its carrier exists.
 
-**The ten decisions are already made for you** in `AUDIT-POLITY-EXAM-IMAGE-02.md` section 2.4. **Five serve:** `01-s07-jallianwala-1919`, `01-s08-assembly-1946`, `01-s09-august-1947`, `01-s10-dandi-1930`, `08b-i3-the-courtroom`, plus `01-s02-commons-1772` and `08b-i1-constituent-assembly` if the station plate does not already carry the fact. **Three retire:** `01-s06-meerut-1857`, `08b-i2-the-queue`, `08b-i4-the-amendment`, each with its fact carrier named.
+**`R-EX-14` supersedes the retirement calls: all ten serve, each wrapped in an SVG overlay.** No file is discarded anywhere in this book, and **no file is deleted at all**: all 76 are on disk, 59 of them marked retired and now marked `available` as the reserve for the silent stations. The overlay contract is eight items and it is in `RULING-EX-14-OVERLAY.md`: text free raster, three station facts, image unit coordinates, shape markers not words, a dateline, an HTML legend as the accessible twin, 11.00 rendered px at the column, no label on a face, and a read at three widths.
 
 **Tasks**
 - `T-1` decide each of the ten and record the decision in `REPORT-IMAGES-01.md`
