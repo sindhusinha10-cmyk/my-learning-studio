@@ -59,6 +59,38 @@ CROSS = ('GS-I history', 'GS-I geography', 'GS-II polity', 'GS-III economy',
 DIGEST_HOMES = ('sA-0', 'sA-1', 'sA-2')
 LATER = ('followed', 'distinguished', 'overruled', 'unchanged')
 
+# The pages that carry no current-affairs block, and why. This is a withdrawal
+# list and not an exemption list: every page of the source tree either carries a
+# block or appears here with a reason a reader can check, and a page added
+# tomorrow is red until one of the two is true of it. The form is the one the
+# plate withdrawals take: the page, the reason, and where the subject is carried
+# instead when it is carried somewhere.
+EXCLUSIONS = {
+    '01a-trading-company':
+        'the live layer of this chapter is carried at 01c p3-s24, whose own '
+        'opening sentence says the chapter has no current-affairs layer of the '
+        'ordinary kind and that what it has is the decolonisation of the statute '
+        'book, which belongs to the page that reaches 1947',
+    '01b-company-rule':
+        'the same chapter and the same station: 01c p3-s24 carries the repeal of '
+        'the colonial codes, which is the live layer of the years this page covers',
+    '03a-the-assembly':
+        'the current-affairs station of chapter 03 is 03c s3c-4, which opens '
+        '"Chapter 03 is the one chapter in this course where current affairs are '
+        'not decoration" and places every item against the section it belongs to',
+    '03b-the-charges':
+        'the same chapter and the same station, 03c s3c-4, which carries the live '
+        'uses of the Assembly authority that this page states as six charges',
+}
+for _n in ('28a-prelims-how-and-method', '28b-prelims-upsc', '28c-prelims-mppsc',
+           '28d-prelims-mocks', '28e-prelims-ledger', '29a-mains-method',
+           '29b-mains-upsc-bank', '29c-mains-models', '29d-mains-mppsc',
+           '29e-mains-ledger'):
+    EXCLUSIONS[_n] = ('a question bank or a method page: the currency of an item '
+                      'is the syllabus it is set from and the article or judgment '
+                      'its key is reasoned from, not a dated event, and the bank '
+                      'is checked by check_keys.py')
+
 BLOCK = re.compile(r'<article\b[^>]*class="ca"[^>]*>(.*?)</article>', re.S)
 ATTR = re.compile(r'([\w-]+)\s*=\s*"([^"]*)"')
 H2 = re.compile(r'<h2\b[^>]*\bid="([^"]+)"')
@@ -246,10 +278,16 @@ def run(book=SRC, one=''):
     for path in files:
         page = os.path.basename(path)[:-5]
         here = stations(path)
+        found = 0
         for attrs, body in blocks_in(path):
             total += 1
+            found += 1
             for finding, detail in check_block(attrs, body, page, here, known):
                 rows.append((page, attrs.get('id', '?'), finding, detail))
+        if not one and not found and page not in EXCLUSIONS:
+            rows.append((page, '-', 'NO BLOCK',
+                         'the page carries no <article class="ca"> block and is '
+                         'not in the exclusion table with a reason'))
     return rows, total, len(files)
 
 
@@ -259,8 +297,9 @@ def report(rows, total, scanned, write=''):
         by_kind[finding] = by_kind.get(finding, 0) + 1
         print('FAIL  page=%s  block=%s  %s  %s' % (page, ident, finding, detail))
     print()
-    print('check_current_affairs.py: %d block(s) on %d page(s) scanned, %d failure line(s), exit %d'
-          % (total, scanned, len(rows), 1 if rows else 0))
+    print('check_current_affairs.py: %d block(s) on %d page(s) scanned, %d page(s) '
+          'excluded with a reason, %d failure line(s), exit %d'
+          % (total, scanned, len(EXCLUSIONS), len(rows), 1 if rows else 0))
     if by_kind:
         print('  by finding: ' + ', '.join('%s %d' % (k, v) for k, v in sorted(by_kind.items())))
     if write:
