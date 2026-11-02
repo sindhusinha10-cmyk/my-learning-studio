@@ -239,3 +239,45 @@ A Lorenz curve needs cumulative shares. A debt topic needs a stock and flow iden
 ECO-P05 is rewritten in the oversight protocol. ECO-P06 remains in force.
 
 Milestone 00 remains BLOCKED at WU-E0. Correction of the planning method is not chapter production.
+
+## Auditor Architecture 04: Whole book and chapter coverage system
+
+**Date:** 2 November 2026
+
+**Architecture:** `economy/blueprints/WHOLE-BOOK-ARCHITECTURE-04.md`
+
+**Chapter plans:** `economy/blueprints/chapters/*-COVERAGE-PLAN.md`
+
+**Subtopic blueprint:** `economy/research/SUBTOPIC-EXPLANATION-BLUEPRINT-01.tsv`
+
+**Book coverage ledger:** `economy/research/BOOK-TOC-COVERAGE-LEDGER-01.tsv`
+
+### Book inventory result
+
+All eight remote branch heads and 668 commits were checked. The branch contains 40 PDFs, all Polity resources. It contains zero economics books and zero files under `economy/resource/`.
+
+No economics book chapter mapping is therefore claimed. The book ledger contains 14 unassigned intake slots only.
+
+### Coverage system now issued
+
+| Layer | Designed | Accepted evidence |
+|---|---:|---:|
+| Modules | 7 | Architecture only |
+| Chapters | 26 | 0 drafted |
+| Topics | 156 | 0 D2 locked |
+| Subtopics | 624 | 0 D1 accepted |
+| Chapter coverage plans | 26 | Planning only |
+| Economics books mapped | 0 of 14 | Blocked |
+| Dated current evidence rows | 0 accepted | Blocked |
+
+Each chapter plan contains six topic data rows and 24 subtopics. Each subtopic has an evidence hunt, visual component, MP rule, current route and book search terms.
+
+### Next auditable work
+
+1. Deposit the economics books and complete the manifest.
+2. Extract every book table of contents into the book coverage ledger.
+3. Map every book chapter to display, station and subtopic IDs.
+4. Run D1 for the first approved chapter.
+5. Lock D2 only after actual evidence is inspected.
+
+Milestone 00 remains BLOCKED. Architecture and coverage planning are not chapter completion.

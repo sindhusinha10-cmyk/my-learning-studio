@@ -36,6 +36,10 @@ Kilo Code implements. Auditor 2 reviews pushed work units, issues patch directiv
 | `economy/blueprints/DATA-FIRST-EXPLANATION-BLUEPRINT-03.md` | Data form, evidence discovery, explanation lock and narrative decision system | Auditor 2 |
 | `economy/research/TOPIC-DATA-EXPLANATION-MATRIX-01.tsv` | Specific evidence hunt, reader task, explanation sequence and visual candidate for each of the 156 stations | Researcher returns D1 evidence; Auditor 2 locks D2; Kilo Code drafts after D2 |
 | `economy/research/CURRENT-AFFAIRS-LEDGER-01.tsv` | Separate India, banking awareness, MP, data and schemes current queues | Researcher and Kilo Code populate dated evidence; Auditor 2 verifies |
+| `economy/blueprints/WHOLE-BOOK-ARCHITECTURE-04.md` | Whole book hierarchy, module dependencies, book use method and visual families | Auditor 2 |
+| `economy/blueprints/chapters/*-COVERAGE-PLAN.md` | Twenty six chapter plans, each with six topics and 24 subtopics | Auditor 2 issues; Kilo Code follows after D2 |
+| `economy/research/SUBTOPIC-EXPLANATION-BLUEPRINT-01.tsv` | 624 provisional subtopics and visual components | Auditor 2 controls status |
+| `economy/research/BOOK-TOC-COVERAGE-LEDGER-01.tsv` | Internal chapter map for every deposited economics book | Kilo Code extracts; Auditor 2 verifies |
 
 The architecture map remains the syllabus source. The station ledger is generated from it and must continue to match all 156 station titles.
 
@@ -126,6 +130,8 @@ Every numerical claim needs a period, geography, unit, release status and source
 Textbook explanation may support a concept. It does not settle current data, scheme status or committee implementation.
 
 Every station must resolve to its row in `TOPIC-DATA-EXPLANATION-MATRIX-01.tsv`. D1 proves what evidence exists. D2 locks the explanation and visual from that evidence. A station without D1 and D2 remains open, however polished a draft may appear.
+
+Chapter closure also requires its 24 rows in `SUBTOPIC-EXPLANATION-BLUEPRINT-01.tsv`. Each subtopic needs an evidence object, official or book locator and one visible component in the station master visual. After deposit, every book chapter must enter `BOOK-TOC-COVERAGE-LEDGER-01.tsv` and be mapped or marked absent for the relevant subtopics.
 
 Current research remains tagged before chapter placement as India structural, India current, banking awareness, Madhya Pradesh economy, data watch or schemes watch. Banking awareness and MP economy evidence are never merged into an undated general current paragraph.
 
@@ -242,9 +248,9 @@ Kilo Code replies by patch ID. A directive closes only when Auditor 2 reruns its
 
 **Evidence:** Blueprint 02 wrongly applied a shared story frame to unlike topics. It has been withdrawn. Blueprint 03 and the data explanation matrix now give each of the 156 stations a specific data form, first evidence hunt, reader task and visual candidate.
 
-**Required change:** Complete D1 data discovery and D2 explanation lock for every station before drafting. Change the visual or downgrade from graph to legal, process, model or case treatment when the preferred evidence does not exist.
+**Required change:** Work from the chapter coverage plan. Complete D1 for all 24 subtopics and D2 for all six stations before drafting. Extract and map every deposited economics book table of contents. Change the visual or downgrade from graph to legal, process, model or case treatment when the preferred evidence does not exist.
 
-**Acceptance test:** The completion report names the D1 evidence objects, metadata, D2 choices and downgrade decisions for all six stations. No drafted graph, event, case or district claim lacks a D1 object.
+**Acceptance test:** The completion report gives 24 subtopic evidence rows, book chapter coverage results, metadata, D2 choices and downgrade decisions. No drafted graph, event, case or district claim lacks a D1 object.
 
 ### ECO-P06: Keep banking awareness and Madhya Pradesh current research separate
 

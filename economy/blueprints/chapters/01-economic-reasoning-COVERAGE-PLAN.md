@@ -1,0 +1,141 @@
+# Display 01: Economic Reasoning Coverage Plan
+
+**Chapter source file to be built later:** `economy/book/src/01-economic-reasoning.html`
+
+**Module:** `M1`
+
+**Status:** Planning only. No economics book is deposited on the reachable branch. No D1 data discovery or D2 explanation lock is complete.
+
+## 1. Chapter coverage contract
+
+| Coverage item | Count |
+|---|---:|
+| Topics or stations | 6 |
+| Provisional subtopics | 24 |
+| D1 data discovery returns accepted | 0 of 24 |
+| D2 explanation locks accepted | 0 of 6 stations |
+| Book table of contents mappings accepted | 0 |
+
+This plan does not claim that a named textbook contains a matching chapter. After deposit, every book table of contents and heading map must be searched against the 24 subtopic search terms in the subtopic blueprint.
+
+**Official evidence family for D1:** Canonical textbook shelf after lock; MOSPI and NSO for Indian structure; Economic Survey for dated context
+
+## 2. Topic data spine
+
+| Topic | Data form | First evidence | Reader task | Master visual | Narrative |
+|---|---|---|---|---|---|
+| `E01-S1` Scarcity, choice and opportunity cost | MODEL | Fixed income, two goods, prices and production possibility coordinates | Calculate the opportunity cost of moving between two bundles | PPF and budget line with slope callouts | MICRO_SCENARIO |
+| `E01-S2` Demand, supply and elasticity | MODEL + PRICE DATA | Price and quantity observations for one food item, with model demand and supply schedules | Calculate elasticity and separate curve movement from curve shift | Two panel model curves beside observed price quantity points | MICRO_SCENARIO |
+| `E01-S3` Market failure, public goods and externalities | MODEL + CLASSIFICATION | Private cost, external cost, rivalry and excludability attributes for selected goods | Classify each good and trace who bears the external effect | Externality wedge and two by two goods matrix | CASE_NARRATIVE |
+| `E01-S4` The circular flow: households, firms, state and world | ACCOUNTING FLOW | Household, firm, government and foreign receipts, spending, savings, taxes and transfers | Trace one rupee and reconcile leakages with injections | Circular flow Sankey with stock and flow labels | PROCESS_STORY |
+| `E01-S5` Features of the Indian economy | STRUCTURAL CROSS SECTION | Sector GVA, sector employment, income per person, informality and demographic indicators | Compare output shares with employment shares and levels with composition | Small multiple dashboard for matched indicators | NO_STORY |
+| `E01-S6` Growth against development and capability | COMPOSITE + DISTRIBUTION | Income per person with health, schooling, nutrition and multidimensional deprivation components | Compare income growth against capability gains and decompose each index | Income against outcomes scatter and component bars | CASE_NARRATIVE |
+
+## 3. Subtopic explanation blueprint
+
+### E01-S1: Scarcity, choice and opportunity cost
+
+**Explanation sequence after D2:** State variables and assumptions; work a small numerical example; calculate the opportunity cost of moving between two bundles; test where the model stops matching India.
+
+**Failure mode:** Illustrative numbers are not Indian market data
+
+| Subtopic | Evidence that must establish it | Visual component | Current route |
+|---|---|---|---|
+| `E01-S1.1` Scarcity and unlimited wants | Within the station evidence hunt (Fixed income, two goods, prices and production possibility coordinates), isolate the table, text, variable or case that directly establishes: Scarcity and unlimited wants. | separate series, break marker or phase band for Scarcity and unlimited wants | INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E01-S1.2` Budget and time constraints | Within the station evidence hunt (Fixed income, two goods, prices and production possibility coordinates), isolate the table, text, variable or case that directly establishes: Budget and time constraints. | separate series, break marker or phase band for Budget and time constraints | INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E01-S1.3` Opportunity cost calculation | Within the station evidence hunt (Fixed income, two goods, prices and production possibility coordinates), isolate the table, text, variable or case that directly establishes: Opportunity cost calculation. | separate series, break marker or phase band for Opportunity cost calculation | INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E01-S1.4` Production possibility frontier and efficiency | Within the station evidence hunt (Fixed income, two goods, prices and production possibility coordinates), isolate the table, text, variable or case that directly establishes: Production possibility frontier and efficiency. | separate series, break marker or phase band for Production possibility frontier and efficiency | INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+
+**MP rule:** CONDITIONAL MP COMPARATOR: add only where the same indicator, period and definition exist; otherwise record NO COMPARABLE MP CUT.
+
+### E01-S2: Demand, supply and elasticity
+
+**Explanation sequence after D2:** State variables and assumptions; work a small numerical example; calculate elasticity and separate curve movement from curve shift; test where the model stops matching India.
+
+**Failure mode:** Observed points do not identify a demand curve without controls
+
+| Subtopic | Evidence that must establish it | Visual component | Current route |
+|---|---|---|---|
+| `E01-S2.1` Demand schedule and law of demand | Within the station evidence hunt (Price and quantity observations for one food item, with model demand and supply schedules), isolate the table, text, variable or case that directly establishes: Demand schedule and law of demand. | separate stage node, price band or margin step for Demand schedule and law of demand | INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E01-S2.2` Supply schedule and market equilibrium | Within the station evidence hunt (Price and quantity observations for one food item, with model demand and supply schedules), isolate the table, text, variable or case that directly establishes: Supply schedule and market equilibrium. | separate stage node, price band or margin step for Supply schedule and market equilibrium | INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E01-S2.3` Movement along curves against shifts | Within the station evidence hunt (Price and quantity observations for one food item, with model demand and supply schedules), isolate the table, text, variable or case that directly establishes: Movement along curves against shifts. | separate stage node, price band or margin step for Movement along curves against shifts | INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E01-S2.4` Price income and cross elasticity | Within the station evidence hunt (Price and quantity observations for one food item, with model demand and supply schedules), isolate the table, text, variable or case that directly establishes: Price income and cross elasticity. | separate stage node, price band or margin step for Price income and cross elasticity | INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+
+**MP rule:** CONDITIONAL MP COMPARATOR: add only where the same indicator, period and definition exist; otherwise record NO COMPARABLE MP CUT.
+
+### E01-S3: Market failure, public goods and externalities
+
+**Explanation sequence after D2:** State variables and assumptions; work a small numerical example; classify each good and trace who bears the external effect; test where the model stops matching India.
+
+**Failure mode:** A public good is not simply every good supplied by government
+
+| Subtopic | Evidence that must establish it | Visual component | Current route |
+|---|---|---|---|
+| `E01-S3.1` Positive and negative externalities | Within the station evidence hunt (Private cost, external cost, rivalry and excludability attributes for selected goods), isolate the table, text, variable or case that directly establishes: Positive and negative externalities. | separate mandate matrix row or authority node for Positive and negative externalities | INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E01-S3.2` Public goods and free riding | Within the station evidence hunt (Private cost, external cost, rivalry and excludability attributes for selected goods), isolate the table, text, variable or case that directly establishes: Public goods and free riding. | separate mandate matrix row or authority node for Public goods and free riding | INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E01-S3.3` Common resources and information failure | Within the station evidence hunt (Private cost, external cost, rivalry and excludability attributes for selected goods), isolate the table, text, variable or case that directly establishes: Common resources and information failure. | separate mandate matrix row or authority node for Common resources and information failure | INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E01-S3.4` Tax subsidy regulation and property rights | Within the station evidence hunt (Private cost, external cost, rivalry and excludability attributes for selected goods), isolate the table, text, variable or case that directly establishes: Tax subsidy regulation and property rights. | separate mandate matrix row or authority node for Tax subsidy regulation and property rights | INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+
+**MP rule:** CONDITIONAL MP COMPARATOR: add only where the same indicator, period and definition exist; otherwise record NO COMPARABLE MP CUT.
+
+### E01-S4: The circular flow: households, firms, state and world
+
+**Explanation sequence after D2:** Open the account structure; define every stock and flow; trace one rupee and reconcile leakages with injections; reconcile the total; interpret only after the residual is visible.
+
+**Failure mode:** Transfer payments are not payment for current production
+
+| Subtopic | Evidence that must establish it | Visual component | Current route |
+|---|---|---|---|
+| `E01-S4.1` Household and firm real flows | Within the station evidence hunt (Household, firm, government and foreign receipts, spending, savings, taxes and transfers), isolate the table, text, variable or case that directly establishes: Household and firm real flows. | separate ledger row or waterfall step for Household and firm real flows | INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E01-S4.2` Income and expenditure money flows | Within the station evidence hunt (Household, firm, government and foreign receipts, spending, savings, taxes and transfers), isolate the table, text, variable or case that directly establishes: Income and expenditure money flows. | separate ledger row or waterfall step for Income and expenditure money flows | INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E01-S4.3` Government taxes transfers and spending | Within the station evidence hunt (Household, firm, government and foreign receipts, spending, savings, taxes and transfers), isolate the table, text, variable or case that directly establishes: Government taxes transfers and spending. | separate ledger row or waterfall step for Government taxes transfers and spending | INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E01-S4.4` Foreign sector leakages and injections | Within the station evidence hunt (Household, firm, government and foreign receipts, spending, savings, taxes and transfers), isolate the table, text, variable or case that directly establishes: Foreign sector leakages and injections. | separate ledger row or waterfall step for Foreign sector leakages and injections | INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+
+**MP rule:** CONDITIONAL MP COMPARATOR: add only where the same indicator, period and definition exist; otherwise record NO COMPARABLE MP CUT.
+
+### E01-S5: Features of the Indian economy
+
+**Explanation sequence after D2:** Put every unit on the same definition, period and denominator; rank before averaging; compare output shares with employment shares and levels with composition; inspect composition effects.
+
+**Failure mode:** Indicators come from different years and survey methods
+
+| Subtopic | Evidence that must establish it | Visual component | Current route |
+|---|---|---|---|
+| `E01-S5.1` Sector output and employment structure | Within the station evidence hunt (Sector GVA, sector employment, income per person, informality and demographic indicators), isolate the table, text, variable or case that directly establishes: Sector output and employment structure. | separate ranked bar or paired comparison row for Sector output and employment structure | INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E01-S5.2` Income level and demographic profile | Within the station evidence hunt (Sector GVA, sector employment, income per person, informality and demographic indicators), isolate the table, text, variable or case that directly establishes: Income level and demographic profile. | separate ranked bar or paired comparison row for Income level and demographic profile | INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E01-S5.3` Informality and productivity gaps | Within the station evidence hunt (Sector GVA, sector employment, income per person, informality and demographic indicators), isolate the table, text, variable or case that directly establishes: Informality and productivity gaps. | separate ranked bar or paired comparison row for Informality and productivity gaps | INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E01-S5.4` Regional and social diversity | Within the station evidence hunt (Sector GVA, sector employment, income per person, informality and demographic indicators), isolate the table, text, variable or case that directly establishes: Regional and social diversity. | separate ranked bar or paired comparison row for Regional and social diversity | INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+
+**MP rule:** CONDITIONAL MP COMPARATOR: add only where the same indicator, period and definition exist; otherwise record NO COMPARABLE MP CUT.
+
+### E01-S6: Growth against development and capability
+
+**Explanation sequence after D2:** Show the whole distribution before any average; compare income growth against capability gains and decompose each index; identify the groups the average hides; compare absolute and relative gaps.
+
+**Failure mode:** Composite ranks hide weights and distribution
+
+| Subtopic | Evidence that must establish it | Visual component | Current route |
+|---|---|---|---|
+| `E01-S6.1` Growth rates and income levels | Within the station evidence hunt (Income per person with health, schooling, nutrition and multidimensional deprivation components), isolate the table, text, variable or case that directly establishes: Growth rates and income levels. | separate distribution band, group bar or percentile row for Growth rates and income levels | INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E01-S6.2` Health education and living standards | Within the station evidence hunt (Income per person with health, schooling, nutrition and multidimensional deprivation components), isolate the table, text, variable or case that directly establishes: Health education and living standards. | separate distribution band, group bar or percentile row for Health education and living standards | INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E01-S6.3` Capability and functioning approach | Within the station evidence hunt (Income per person with health, schooling, nutrition and multidimensional deprivation components), isolate the table, text, variable or case that directly establishes: Capability and functioning approach. | separate distribution band, group bar or percentile row for Capability and functioning approach | INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E01-S6.4` Distribution sustainability and growth quality | Within the station evidence hunt (Income per person with health, schooling, nutrition and multidimensional deprivation components), isolate the table, text, variable or case that directly establishes: Distribution sustainability and growth quality. | separate distribution band, group bar or percentile row for Distribution sustainability and growth quality | INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+
+**MP rule:** CONDITIONAL MP COMPARATOR: add only where the same indicator, period and definition exist; otherwise record NO COMPARABLE MP CUT.
+
+## 4. Chapter visual production rule
+
+Build one master visual per station only when the D1 evidence supports it. Every subtopic must map to a visible series, row, layer, node, step, branch or evidence tile. A subtopic that exists only in a caption is not visual coverage.
+
+Raster scenes are optional and must be text free. All numbers, labels and conclusions remain SVG text with an HTML data twin.
+
+## 5. Chapter acceptance checklist
+
+1. All 24 subtopics have a D1 candidate evidence object or an approved downgrade.
+2. All six station reader tasks are recalculated from supplied values.
+3. Every deposited book table of contents has been searched against all 24 subtopics.
+4. Textbook disagreements are recorded and settled by official evidence where the issue is current or numerical.
+5. Every current claim updates a named variable, rule or outcome in this chapter.
+6. Every graph has period, geography, unit, denominator, release status and locator.
+7. Every master visual passes the rendered font floor and human proof by slug.
+8. No subtopic is closed by a generic story, stock image or summary sentence.

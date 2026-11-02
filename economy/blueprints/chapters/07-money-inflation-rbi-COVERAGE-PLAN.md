@@ -1,0 +1,141 @@
+# Display 07: Money, Inflation and the RBI Coverage Plan
+
+**Chapter source file to be built later:** `economy/book/src/07-money-inflation-rbi.html`
+
+**Module:** `M2`
+
+**Status:** Planning only. No economics book is deposited on the reachable branch. No D1 data discovery or D2 explanation lock is complete.
+
+## 1. Chapter coverage contract
+
+| Coverage item | Count |
+|---|---:|
+| Topics or stations | 6 |
+| Provisional subtopics | 24 |
+| D1 data discovery returns accepted | 0 of 24 |
+| D2 explanation locks accepted | 0 of 6 stations |
+| Book table of contents mappings accepted | 0 |
+
+This plan does not claim that a named textbook contains a matching chapter. After deposit, every book table of contents and heading map must be searched against the 24 subtopic search terms in the subtopic blueprint.
+
+**Official evidence family for D1:** RBI policy, minutes and databases; NSO CPI; DPIIT WPI; MOSPI national accounts
+
+## 2. Topic data spine
+
+| Topic | Data form | First evidence | Reader task | Master visual | Narrative |
+|---|---|---|---|---|---|
+| `E07-S1` Money functions and monetary aggregates | FINANCIAL CLASSIFICATION | Currency, deposits, reserve money and M1, M2 and M3 components | Classify assets by liquidity and build each aggregate | Nested monetary aggregate diagram | MICRO_SCENARIO |
+| `E07-S2` RBI mandate and Monetary Policy Committee room | INSTITUTIONAL PROCESS | MPC resolutions, votes, minutes, inflation, growth projections and policy rate | Trace evidence into a decision and compare projection with outcome | MPC room over inflation and policy rate chart | EVENT_NARRATIVE |
+| `E07-S3` Policy instruments and transmission | CAUSAL TIME SERIES | Repo rate, liquidity, deposit and lending rates, bond yields and credit growth | Compare timing and size of pass through across channels | Transmission chain with lag charts | EVENT_NARRATIVE |
+| `E07-S4` CPI, WPI, core inflation and deflator | INDEX METHOD | CPI and WPI baskets, item weights, core components and GDP deflator | Calculate group contributions to headline inflation | Basket composition and contribution bars | NO_STORY |
+| `E07-S5` Phillips curve, expectations and supply shocks | MODEL + REGIME DATA | Inflation, unemployment or labour slack, expectations and supply shock markers | Test whether one stable inflation unemployment relation fits all periods | Regime coloured scatter beside shifting model curves | EVENT_NARRATIVE |
+| `E07-S6` Cash, digital payments and the informal economy | PAYMENT ADMINISTRATIVE DATA | Currency with public, UPI and other payment counts and values, cash to GDP | Separate transaction count, value, users and income | Indexed payment lines and payment journey | PROCESS_STORY |
+
+## 3. Subtopic explanation blueprint
+
+### E07-S1: Money functions and monetary aggregates
+
+**Explanation sequence after D2:** Define the universe, frame and denominator; work a tiny classification example; classify assets by liquidity and build each aggregate; state uncertainty before using the headline.
+
+**Failure mode:** Monetary aggregates overlap and bank deposits are bank liabilities
+
+| Subtopic | Evidence that must establish it | Visual component | Current route |
+|---|---|---|---|
+| `E07-S1.1` Functions and forms of money | Within the station evidence hunt (Currency, deposits, reserve money and M1, M2 and M3 components), isolate the table, text, variable or case that directly establishes: Functions and forms of money. | separate decision branch, frame box or repaired chart element for Functions and forms of money | BANKING_AWARENESS; DATA_WATCH; INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E07-S1.2` Currency and deposit components | Within the station evidence hunt (Currency, deposits, reserve money and M1, M2 and M3 components), isolate the table, text, variable or case that directly establishes: Currency and deposit components. | separate decision branch, frame box or repaired chart element for Currency and deposit components | BANKING_AWARENESS; DATA_WATCH; INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E07-S1.3` Reserve money and broad money | Within the station evidence hunt (Currency, deposits, reserve money and M1, M2 and M3 components), isolate the table, text, variable or case that directly establishes: Reserve money and broad money. | separate decision branch, frame box or repaired chart element for Reserve money and broad money | BANKING_AWARENESS; DATA_WATCH; INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E07-S1.4` Money multiplier limits | Within the station evidence hunt (Currency, deposits, reserve money and M1, M2 and M3 components), isolate the table, text, variable or case that directly establishes: Money multiplier limits. | separate decision branch, frame box or repaired chart element for Money multiplier limits | BANKING_AWARENESS; DATA_WATCH; INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+
+**MP rule:** CONDITIONAL MP COMPARATOR: add only where the same indicator, period and definition exist; otherwise record NO COMPARABLE MP CUT.
+
+### E07-S2: RBI mandate and Monetary Policy Committee room
+
+**Explanation sequence after D2:** Trace the actor, document, money and physical unit in order; trace evidence into a decision and compare projection with outcome; name the delay or control point; verify the end outcome.
+
+**Failure mode:** A projection is conditional and is not an outcome
+
+| Subtopic | Evidence that must establish it | Visual component | Current route |
+|---|---|---|---|
+| `E07-S2.1` RBI objectives and accountability | Within the station evidence hunt (MPC resolutions, votes, minutes, inflation, growth projections and policy rate), isolate the table, text, variable or case that directly establishes: RBI objectives and accountability. | separate swimlane step or funnel transition for RBI objectives and accountability | BANKING_AWARENESS; DATA_WATCH; INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E07-S2.2` MPC membership and voting | Within the station evidence hunt (MPC resolutions, votes, minutes, inflation, growth projections and policy rate), isolate the table, text, variable or case that directly establishes: MPC membership and voting. | separate swimlane step or funnel transition for MPC membership and voting | BANKING_AWARENESS; DATA_WATCH; INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E07-S2.3` Inflation target and tolerance band | Within the station evidence hunt (MPC resolutions, votes, minutes, inflation, growth projections and policy rate), isolate the table, text, variable or case that directly establishes: Inflation target and tolerance band. | separate swimlane step or funnel transition for Inflation target and tolerance band | BANKING_AWARENESS; DATA_WATCH; INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E07-S2.4` Minutes projections and communication | Within the station evidence hunt (MPC resolutions, votes, minutes, inflation, growth projections and policy rate), isolate the table, text, variable or case that directly establishes: Minutes projections and communication. | separate swimlane step or funnel transition for Minutes projections and communication | BANKING_AWARENESS; DATA_WATCH; INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+
+**MP rule:** CONDITIONAL MP COMPARATOR: add only where the same indicator, period and definition exist; otherwise record NO COMPARABLE MP CUT.
+
+### E07-S3: Policy instruments and transmission
+
+**Explanation sequence after D2:** Plot the longest consistent series; mark method and event breaks; compare timing and size of pass through across channels; explain phases before assigning causes.
+
+**Failure mode:** Simultaneous fiscal, global and risk shocks weaken simple attribution
+
+| Subtopic | Evidence that must establish it | Visual component | Current route |
+|---|---|---|---|
+| `E07-S3.1` Repo corridor and liquidity operations | Within the station evidence hunt (Repo rate, liquidity, deposit and lending rates, bond yields and credit growth), isolate the table, text, variable or case that directly establishes: Repo corridor and liquidity operations. | separate series, break marker or phase band for Repo corridor and liquidity operations | BANKING_AWARENESS; DATA_WATCH; INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E07-S3.2` Reserve and market instruments | Within the station evidence hunt (Repo rate, liquidity, deposit and lending rates, bond yields and credit growth), isolate the table, text, variable or case that directly establishes: Reserve and market instruments. | separate series, break marker or phase band for Reserve and market instruments | BANKING_AWARENESS; DATA_WATCH; INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E07-S3.3` Bank lending and deposit transmission | Within the station evidence hunt (Repo rate, liquidity, deposit and lending rates, bond yields and credit growth), isolate the table, text, variable or case that directly establishes: Bank lending and deposit transmission. | separate series, break marker or phase band for Bank lending and deposit transmission | BANKING_AWARENESS; DATA_WATCH; INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E07-S3.4` Bond exchange and expectations channels | Within the station evidence hunt (Repo rate, liquidity, deposit and lending rates, bond yields and credit growth), isolate the table, text, variable or case that directly establishes: Bond exchange and expectations channels. | separate series, break marker or phase band for Bond exchange and expectations channels | BANKING_AWARENESS; DATA_WATCH; INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+
+**MP rule:** CONDITIONAL MP COMPARATOR: add only where the same indicator, period and definition exist; otherwise record NO COMPARABLE MP CUT.
+
+### E07-S4: CPI, WPI, core inflation and deflator
+
+**Explanation sequence after D2:** Define the universe, frame and denominator; work a tiny classification example; calculate group contributions to headline inflation; state uncertainty before using the headline.
+
+**Failure mode:** CPI, WPI and deflator cover different prices and populations
+
+| Subtopic | Evidence that must establish it | Visual component | Current route |
+|---|---|---|---|
+| `E07-S4.1` CPI basket and weights | Within the station evidence hunt (CPI and WPI baskets, item weights, core components and GDP deflator), isolate the table, text, variable or case that directly establishes: CPI basket and weights. | separate decision branch, frame box or repaired chart element for CPI basket and weights | BANKING_AWARENESS; DATA_WATCH; INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E07-S4.2` WPI basket and stage of processing | Within the station evidence hunt (CPI and WPI baskets, item weights, core components and GDP deflator), isolate the table, text, variable or case that directly establishes: WPI basket and stage of processing. | separate decision branch, frame box or repaired chart element for WPI basket and stage of processing | BANKING_AWARENESS; DATA_WATCH; INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E07-S4.3` Core and trimmed inflation | Within the station evidence hunt (CPI and WPI baskets, item weights, core components and GDP deflator), isolate the table, text, variable or case that directly establishes: Core and trimmed inflation. | separate decision branch, frame box or repaired chart element for Core and trimmed inflation | BANKING_AWARENESS; DATA_WATCH; INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E07-S4.4` Contributions and deflator differences | Within the station evidence hunt (CPI and WPI baskets, item weights, core components and GDP deflator), isolate the table, text, variable or case that directly establishes: Contributions and deflator differences. | separate decision branch, frame box or repaired chart element for Contributions and deflator differences | BANKING_AWARENESS; DATA_WATCH; INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+
+**MP rule:** CONDITIONAL MP COMPARATOR: add only where the same indicator, period and definition exist; otherwise record NO COMPARABLE MP CUT.
+
+### E07-S5: Phillips curve, expectations and supply shocks
+
+**Explanation sequence after D2:** State variables and assumptions; work a small numerical example; test whether one stable inflation unemployment relation fits all periods; test where the model stops matching India.
+
+**Failure mode:** Indian informal work makes unemployment a weak single slack measure
+
+| Subtopic | Evidence that must establish it | Visual component | Current route |
+|---|---|---|---|
+| `E07-S5.1` Short run Phillips relation | Within the station evidence hunt (Inflation, unemployment or labour slack, expectations and supply shock markers), isolate the table, text, variable or case that directly establishes: Short run Phillips relation. | separate labelled curve, cell or branch of the worked model for Short run Phillips relation | BANKING_AWARENESS; DATA_WATCH; INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E07-S5.2` Expectations and curve shifts | Within the station evidence hunt (Inflation, unemployment or labour slack, expectations and supply shock markers), isolate the table, text, variable or case that directly establishes: Expectations and curve shifts. | separate labelled curve, cell or branch of the worked model for Expectations and curve shifts | BANKING_AWARENESS; DATA_WATCH; INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E07-S5.3` Demand and supply shocks | Within the station evidence hunt (Inflation, unemployment or labour slack, expectations and supply shock markers), isolate the table, text, variable or case that directly establishes: Demand and supply shocks. | separate labelled curve, cell or branch of the worked model for Demand and supply shocks | BANKING_AWARENESS; DATA_WATCH; INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E07-S5.4` Indian labour slack measurement | Within the station evidence hunt (Inflation, unemployment or labour slack, expectations and supply shock markers), isolate the table, text, variable or case that directly establishes: Indian labour slack measurement. | separate labelled curve, cell or branch of the worked model for Indian labour slack measurement | BANKING_AWARENESS; DATA_WATCH; INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+
+**MP rule:** CONDITIONAL MP COMPARATOR: add only where the same indicator, period and definition exist; otherwise record NO COMPARABLE MP CUT.
+
+### E07-S6: Cash, digital payments and the informal economy
+
+**Explanation sequence after D2:** Build the eligible to served to outcome funnel; separate transaction count, value, users and income; locate delay, exclusion or capacity failure; keep output separate from outcome.
+
+**Failure mode:** Digital growth and cash growth can occur together
+
+| Subtopic | Evidence that must establish it | Visual component | Current route |
+|---|---|---|---|
+| `E07-S6.1` Cash demand and currency with public | Within the station evidence hunt (Currency with public, UPI and other payment counts and values, cash to GDP), isolate the table, text, variable or case that directly establishes: Cash demand and currency with public. | separate series, break marker or phase band for Cash demand and currency with public | BANKING_AWARENESS; DATA_WATCH; INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E07-S6.2` UPI and digital payment rails | Within the station evidence hunt (Currency with public, UPI and other payment counts and values, cash to GDP), isolate the table, text, variable or case that directly establishes: UPI and digital payment rails. | separate series, break marker or phase band for UPI and digital payment rails | BANKING_AWARENESS; DATA_WATCH; INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E07-S6.3` Informal transactions and traceability | Within the station evidence hunt (Currency with public, UPI and other payment counts and values, cash to GDP), isolate the table, text, variable or case that directly establishes: Informal transactions and traceability. | separate series, break marker or phase band for Informal transactions and traceability | BANKING_AWARENESS; DATA_WATCH; INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E07-S6.4` Access cost and payment resilience | Within the station evidence hunt (Currency with public, UPI and other payment counts and values, cash to GDP), isolate the table, text, variable or case that directly establishes: Access cost and payment resilience. | separate series, break marker or phase band for Access cost and payment resilience | BANKING_AWARENESS; DATA_WATCH; INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+
+**MP rule:** CONDITIONAL MP COMPARATOR: add only where the same indicator, period and definition exist; otherwise record NO COMPARABLE MP CUT.
+
+## 4. Chapter visual production rule
+
+Build one master visual per station only when the D1 evidence supports it. Every subtopic must map to a visible series, row, layer, node, step, branch or evidence tile. A subtopic that exists only in a caption is not visual coverage.
+
+Raster scenes are optional and must be text free. All numbers, labels and conclusions remain SVG text with an HTML data twin.
+
+## 5. Chapter acceptance checklist
+
+1. All 24 subtopics have a D1 candidate evidence object or an approved downgrade.
+2. All six station reader tasks are recalculated from supplied values.
+3. Every deposited book table of contents has been searched against all 24 subtopics.
+4. Textbook disagreements are recorded and settled by official evidence where the issue is current or numerical.
+5. Every current claim updates a named variable, rule or outcome in this chapter.
+6. Every graph has period, geography, unit, denominator, release status and locator.
+7. Every master visual passes the rendered font floor and human proof by slug.
+8. No subtopic is closed by a generic story, stock image or summary sentence.

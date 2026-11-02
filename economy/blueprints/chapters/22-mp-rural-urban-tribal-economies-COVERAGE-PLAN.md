@@ -1,0 +1,141 @@
+# Display 22: Madhya Pradesh Rural, Urban and Tribal Economies Coverage Plan
+
+**Chapter source file to be built later:** `economy/book/src/22-mp-rural-urban-tribal-economies.html`
+
+**Module:** `M6`
+
+**Status:** Planning only. No economics book is deposited on the reachable branch. No D1 data discovery or D2 explanation lock is complete.
+
+## 1. Chapter coverage contract
+
+| Coverage item | Count |
+|---|---:|
+| Topics or stations | 6 |
+| Provisional subtopics | 24 |
+| D1 data discovery returns accepted | 0 of 24 |
+| D2 explanation locks accepted | 0 of 6 stations |
+| Book table of contents mappings accepted | 0 |
+
+This plan does not claim that a named textbook contains a matching chapter. After deposit, every book table of contents and heading map must be searched against the 24 subtopic search terms in the subtopic blueprint.
+
+**Official evidence family for D1:** MP Rural Development, Urban Administration and Tribal Affairs records; Census; PLFS
+
+## 2. Topic data spine
+
+| Topic | Data form | First evidence | Reader task | Master visual | Narrative |
+|---|---|---|---|---|---|
+| `E22-S1` Rural transformation and migration | MIGRATION FLOW DATA | Census and survey migration streams, duration, reason, wages and remittance proxies | Map origin, destination and seasonal or permanent movement | Migration flow map | CASE_NARRATIVE |
+| `E22-S2` Urbanisation, municipal services and informal work | URBAN SERVICE ACCOUNT | Town population, municipal revenue, water, waste, housing and informal employment | Balance service demand against municipal finance and staff | Town service ledger and map | CASE_NARRATIVE |
+| `E22-S3` Tribal farming systems and land rights | TRIBAL LIVELIHOOD SYSTEM | Land holdings, forest rights, crop patterns, common resources and seasonal income sources | Build a seasonal livelihood calendar from field and official records | Seasonal livelihood board | CASE_NARRATIVE |
+| `E22-S4` Forest produce, haat bazaar and handicrafts | LOCAL MARKET VALUE CHAIN | Haat arrivals, prices, transport cost, craft inputs, trader margins and final sale prices | Trace one forest or craft product through the haat | Haat scene and price waterfall | CASE_NARRATIVE |
+| `E22-S5` Financial and social inclusion in remote regions | REMOTE INCLUSION DATA | Banking points, account use, DBT failures, connectivity, pensions and distance to services | Map the last mile cost in time, travel and failed transactions | Access distance map and inclusion funnel | CASE_NARRATIVE |
+| `E22-S6` Balanced regional development choices | REGIONAL DECISION DATA | District income proxies, infrastructure, social outcomes and public investment | Compare allocation rules under equity, need and growth criteria | Regional decision matrix and map | DECISION_LAB |
+
+## 3. Subtopic explanation blueprint
+
+### E22-S1: Rural transformation and migration
+
+**Explanation sequence after D2:** Define origin, destination, unit and period for every flow; map origin, destination and seasonal or permanent movement; separate gross movement from net balance.
+
+**Failure mode:** Place of birth and last residence migration have different meanings
+
+| Subtopic | Evidence that must establish it | Visual component | Current route |
+|---|---|---|---|
+| `E22-S1.1` Rural livelihood diversification | Within the station evidence hunt (Census and survey migration streams, duration, reason, wages and remittance proxies), isolate the table, text, variable or case that directly establishes: Rural livelihood diversification. | separate map layer or ranked district strip for Rural livelihood diversification | MP_ECONOMY |
+| `E22-S1.2` Seasonal and permanent migration | Within the station evidence hunt (Census and survey migration streams, duration, reason, wages and remittance proxies), isolate the table, text, variable or case that directly establishes: Seasonal and permanent migration. | separate map layer or ranked district strip for Seasonal and permanent migration | MP_ECONOMY |
+| `E22-S1.3` Remittances and household effects | Within the station evidence hunt (Census and survey migration streams, duration, reason, wages and remittance proxies), isolate the table, text, variable or case that directly establishes: Remittances and household effects. | separate map layer or ranked district strip for Remittances and household effects | MP_ECONOMY |
+| `E22-S1.4` Agricultural labour transitions | Within the station evidence hunt (Census and survey migration streams, duration, reason, wages and remittance proxies), isolate the table, text, variable or case that directly establishes: Agricultural labour transitions. | separate map layer or ranked district strip for Agricultural labour transitions | MP_ECONOMY |
+
+**MP rule:** PRIMARY MP EVIDENCE: use State first and district where official. India is only a matched benchmark.
+
+### E22-S2: Urbanisation, municipal services and informal work
+
+**Explanation sequence after D2:** Open the account structure; define every stock and flow; balance service demand against municipal finance and staff; reconcile the total; interpret only after the residual is visible.
+
+**Failure mode:** Statutory and census town boundaries do not always match lived urban areas
+
+| Subtopic | Evidence that must establish it | Visual component | Current route |
+|---|---|---|---|
+| `E22-S2.1` Town growth and census urbanisation | Within the station evidence hunt (Town population, municipal revenue, water, waste, housing and informal employment), isolate the table, text, variable or case that directly establishes: Town growth and census urbanisation. | separate map layer or ranked district strip for Town growth and census urbanisation | MP_ECONOMY |
+| `E22-S2.2` Municipal services and finance | Within the station evidence hunt (Town population, municipal revenue, water, waste, housing and informal employment), isolate the table, text, variable or case that directly establishes: Municipal services and finance. | separate map layer or ranked district strip for Municipal services and finance | MP_ECONOMY |
+| `E22-S2.3` Informal housing and work | Within the station evidence hunt (Town population, municipal revenue, water, waste, housing and informal employment), isolate the table, text, variable or case that directly establishes: Informal housing and work. | separate map layer or ranked district strip for Informal housing and work | MP_ECONOMY |
+| `E22-S2.4` Urban rural market linkages | Within the station evidence hunt (Town population, municipal revenue, water, waste, housing and informal employment), isolate the table, text, variable or case that directly establishes: Urban rural market linkages. | separate map layer or ranked district strip for Urban rural market linkages | MP_ECONOMY |
+
+**MP rule:** PRIMARY MP EVIDENCE: use State first and district where official. India is only a matched benchmark.
+
+### E22-S3: Tribal farming systems and land rights
+
+**Explanation sequence after D2:** Trace one physical or financial unit from origin to end; measure every stage; build a seasonal livelihood calendar from field and official records; locate loss, margin and bargaining power.
+
+**Failure mode:** Tribal communities and agro ecologies must not be homogenised
+
+| Subtopic | Evidence that must establish it | Visual component | Current route |
+|---|---|---|---|
+| `E22-S3.1` Tribal land and shifting cultivation context | Within the station evidence hunt (Land holdings, forest rights, crop patterns, common resources and seasonal income sources), isolate the table, text, variable or case that directly establishes: Tribal land and shifting cultivation context. | separate node, link or bottleneck callout for Tribal land and shifting cultivation context | MP_ECONOMY |
+| `E22-S3.2` Forest rights and commons | Within the station evidence hunt (Land holdings, forest rights, crop patterns, common resources and seasonal income sources), isolate the table, text, variable or case that directly establishes: Forest rights and commons. | separate node, link or bottleneck callout for Forest rights and commons | MP_ECONOMY |
+| `E22-S3.3` Crop livestock and forest livelihood mix | Within the station evidence hunt (Land holdings, forest rights, crop patterns, common resources and seasonal income sources), isolate the table, text, variable or case that directly establishes: Crop livestock and forest livelihood mix. | separate node, link or bottleneck callout for Crop livestock and forest livelihood mix | MP_ECONOMY |
+| `E22-S3.4` Customary institutions and State programmes | Within the station evidence hunt (Land holdings, forest rights, crop patterns, common resources and seasonal income sources), isolate the table, text, variable or case that directly establishes: Customary institutions and State programmes. | separate node, link or bottleneck callout for Customary institutions and State programmes | MP_ECONOMY |
+
+**MP rule:** PRIMARY MP EVIDENCE: use State first and district where official. India is only a matched benchmark.
+
+### E22-S4: Forest produce, haat bazaar and handicrafts
+
+**Explanation sequence after D2:** Place price and quantity together; trace one forest or craft product through the haat; trace margins and risk; keep observed points separate from behavioural curves.
+
+**Failure mode:** Informal haat quantities may require field observation rather than routine statistics
+
+| Subtopic | Evidence that must establish it | Visual component | Current route |
+|---|---|---|---|
+| `E22-S4.1` Haat bazaar functions | Within the station evidence hunt (Haat arrivals, prices, transport cost, craft inputs, trader margins and final sale prices), isolate the table, text, variable or case that directly establishes: Haat bazaar functions. | separate ledger row or waterfall step for Haat bazaar functions | MP_ECONOMY |
+| `E22-S4.2` Forest produce price formation | Within the station evidence hunt (Haat arrivals, prices, transport cost, craft inputs, trader margins and final sale prices), isolate the table, text, variable or case that directly establishes: Forest produce price formation. | separate ledger row or waterfall step for Forest produce price formation | MP_ECONOMY |
+| `E22-S4.3` Handicraft production and sale | Within the station evidence hunt (Haat arrivals, prices, transport cost, craft inputs, trader margins and final sale prices), isolate the table, text, variable or case that directly establishes: Handicraft production and sale. | separate ledger row or waterfall step for Handicraft production and sale | MP_ECONOMY |
+| `E22-S4.4` Transport trader and credit margins | Within the station evidence hunt (Haat arrivals, prices, transport cost, craft inputs, trader margins and final sale prices), isolate the table, text, variable or case that directly establishes: Transport trader and credit margins. | separate ledger row or waterfall step for Transport trader and credit margins | MP_ECONOMY |
+
+**MP rule:** PRIMARY MP EVIDENCE: use State first and district where official. India is only a matched benchmark.
+
+### E22-S5: Financial and social inclusion in remote regions
+
+**Explanation sequence after D2:** Build the eligible to served to outcome funnel; map the last mile cost in time, travel and failed transactions; locate delay, exclusion or capacity failure; keep output separate from outcome.
+
+**Failure mode:** Digital access does not prove successful benefit use
+
+| Subtopic | Evidence that must establish it | Visual component | Current route |
+|---|---|---|---|
+| `E22-S5.1` Banking access in remote areas | Within the station evidence hunt (Banking points, account use, DBT failures, connectivity, pensions and distance to services), isolate the table, text, variable or case that directly establishes: Banking access in remote areas. | separate map layer or ranked district strip for Banking access in remote areas | MP_ECONOMY |
+| `E22-S5.2` DBT and payment failures | Within the station evidence hunt (Banking points, account use, DBT failures, connectivity, pensions and distance to services), isolate the table, text, variable or case that directly establishes: DBT and payment failures. | separate map layer or ranked district strip for DBT and payment failures | MP_ECONOMY |
+| `E22-S5.3` Social pensions and insurance | Within the station evidence hunt (Banking points, account use, DBT failures, connectivity, pensions and distance to services), isolate the table, text, variable or case that directly establishes: Social pensions and insurance. | separate map layer or ranked district strip for Social pensions and insurance | MP_ECONOMY |
+| `E22-S5.4` Digital and physical last mile | Within the station evidence hunt (Banking points, account use, DBT failures, connectivity, pensions and distance to services), isolate the table, text, variable or case that directly establishes: Digital and physical last mile. | separate map layer or ranked district strip for Digital and physical last mile | MP_ECONOMY |
+
+**MP rule:** PRIMARY MP EVIDENCE: use State first and district where official. India is only a matched benchmark.
+
+### E22-S6: Balanced regional development choices
+
+**Explanation sequence after D2:** State the decision, budget and affected districts; compare allocation rules under equity, need and growth criteria; compare outcomes under each allocation rule.
+
+**Failure mode:** Equal spending per district is not the same as equal need met
+
+| Subtopic | Evidence that must establish it | Visual component | Current route |
+|---|---|---|---|
+| `E22-S6.1` Regional need indicators | Within the station evidence hunt (District income proxies, infrastructure, social outcomes and public investment), isolate the table, text, variable or case that directly establishes: Regional need indicators. | separate map layer or ranked district strip for Regional need indicators | MP_ECONOMY |
+| `E22-S6.2` Growth poles against balanced access | Within the station evidence hunt (District income proxies, infrastructure, social outcomes and public investment), isolate the table, text, variable or case that directly establishes: Growth poles against balanced access. | separate map layer or ranked district strip for Growth poles against balanced access | MP_ECONOMY |
+| `E22-S6.3` Public investment allocation rules | Within the station evidence hunt (District income proxies, infrastructure, social outcomes and public investment), isolate the table, text, variable or case that directly establishes: Public investment allocation rules. | separate map layer or ranked district strip for Public investment allocation rules | MP_ECONOMY |
+| `E22-S6.4` Place based policy tradeoffs | Within the station evidence hunt (District income proxies, infrastructure, social outcomes and public investment), isolate the table, text, variable or case that directly establishes: Place based policy tradeoffs. | separate map layer or ranked district strip for Place based policy tradeoffs | MP_ECONOMY |
+
+**MP rule:** PRIMARY MP EVIDENCE: use State first and district where official. India is only a matched benchmark.
+
+## 4. Chapter visual production rule
+
+Build one master visual per station only when the D1 evidence supports it. Every subtopic must map to a visible series, row, layer, node, step, branch or evidence tile. A subtopic that exists only in a caption is not visual coverage.
+
+Raster scenes are optional and must be text free. All numbers, labels and conclusions remain SVG text with an HTML data twin.
+
+## 5. Chapter acceptance checklist
+
+1. All 24 subtopics have a D1 candidate evidence object or an approved downgrade.
+2. All six station reader tasks are recalculated from supplied values.
+3. Every deposited book table of contents has been searched against all 24 subtopics.
+4. Textbook disagreements are recorded and settled by official evidence where the issue is current or numerical.
+5. Every current claim updates a named variable, rule or outcome in this chapter.
+6. Every graph has period, geography, unit, denominator, release status and locator.
+7. Every master visual passes the rendered font floor and human proof by slug.
+8. No subtopic is closed by a generic story, stock image or summary sentence.

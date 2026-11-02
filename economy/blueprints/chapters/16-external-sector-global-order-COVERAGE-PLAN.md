@@ -1,0 +1,141 @@
+# Display 16: External Sector and the Global Order Coverage Plan
+
+**Chapter source file to be built later:** `economy/book/src/16-external-sector-global-order.html`
+
+**Module:** `M4`
+
+**Status:** Planning only. No economics book is deposited on the reachable branch. No D1 data discovery or D2 explanation lock is complete.
+
+## 1. Chapter coverage contract
+
+| Coverage item | Count |
+|---|---:|
+| Topics or stations | 6 |
+| Provisional subtopics | 24 |
+| D1 data discovery returns accepted | 0 of 24 |
+| D2 explanation locks accepted | 0 of 6 stations |
+| Book table of contents mappings accepted | 0 |
+
+This plan does not claim that a named textbook contains a matching chapter. After deposit, every book table of contents and heading map must be searched against the 24 subtopic search terms in the subtopic blueprint.
+
+**Official evidence family for D1:** DGCI and S; RBI balance of payments; Commerce Ministry; IMF, World Bank, ADB and WTO primary records
+
+## 2. Topic data spine
+
+| Topic | Data form | First evidence | Reader task | Master visual | Narrative |
+|---|---|---|---|---|---|
+| `E16-S1` Trade value, composition and direction | TRADE DECOMPOSITION | Merchandise exports and imports by commodity, partner, quantity and unit value | Decompose value change into price, volume, product and partner effects | Trade treemap and indexed lines | NO_STORY |
+| `E16-S2` Balance of payments and current account | EXTERNAL ACCOUNTING | Trade balance, services, remittances, investment income, capital and financial flows | Reconcile the current account with financing and reserve change | Balance of payments ledger | PROCESS_STORY |
+| `E16-S3` Exchange rate, reserves and external debt | EXTERNAL RISK DASHBOARD | Nominal and real effective exchange rates, reserves, import cover and external debt by maturity and creditor | Separate currency price, reserve stock and repayment obligation | External vulnerability dashboard | EVENT_NARRATIVE |
+| `E16-S4` FDI, portfolio flows and global value chains | INVESTMENT FLOW DATA | FDI equity by sector and route, portfolio flows and imported input shares | Compare control, duration, volatility and production linkage | Investment Sankey and value chain network | CASE_NARRATIVE |
+| `E16-S5` Export promotion, import substitution and trade agreements | TRADE POLICY COMPARISON | Tariffs, FTA preferences, utilisation, partner trade and rules of origin | Compare eligible trade, preference used and post agreement change | Policy matrix and partner trade charts | EVENT_NARRATIVE |
+| `E16-S6` IMF, World Bank, ADB and WTO in Indian policy | INSTITUTIONAL MANDATE + CASE | IMF, World Bank, ADB and WTO instruments, Indian borrowing, commitments and disputes | Match each policy problem to the institution and legal instrument | Mandate matrix and case timeline | CASE_NARRATIVE |
+
+## 3. Subtopic explanation blueprint
+
+### E16-S1: Trade value, composition and direction
+
+**Explanation sequence after D2:** Place price and quantity together; decompose value change into price, volume, product and partner effects; trace margins and risk; keep observed points separate from behavioural curves.
+
+**Failure mode:** Customs value revisions and re exports affect comparisons
+
+| Subtopic | Evidence that must establish it | Visual component | Current route |
+|---|---|---|---|
+| `E16-S1.1` Commodity composition of trade | Within the station evidence hunt (Merchandise exports and imports by commodity, partner, quantity and unit value), isolate the table, text, variable or case that directly establishes: Commodity composition of trade. | separate map layer or ranked district strip for Commodity composition of trade | DATA_WATCH; INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E16-S1.2` Partner direction and concentration | Within the station evidence hunt (Merchandise exports and imports by commodity, partner, quantity and unit value), isolate the table, text, variable or case that directly establishes: Partner direction and concentration. | separate map layer or ranked district strip for Partner direction and concentration | DATA_WATCH; INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E16-S1.3` Price volume decomposition | Within the station evidence hunt (Merchandise exports and imports by commodity, partner, quantity and unit value), isolate the table, text, variable or case that directly establishes: Price volume decomposition. | separate map layer or ranked district strip for Price volume decomposition | DATA_WATCH; INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E16-S1.4` Trade deficit structure | Within the station evidence hunt (Merchandise exports and imports by commodity, partner, quantity and unit value), isolate the table, text, variable or case that directly establishes: Trade deficit structure. | separate map layer or ranked district strip for Trade deficit structure | DATA_WATCH; INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+
+**MP rule:** CONDITIONAL MP COMPARATOR: add only where the same indicator, period and definition exist; otherwise record NO COMPARABLE MP CUT.
+
+### E16-S2: Balance of payments and current account
+
+**Explanation sequence after D2:** Open the account structure; define every stock and flow; reconcile the current account with financing and reserve change; reconcile the total; interpret only after the residual is visible.
+
+**Failure mode:** Errors and omissions keep the accounting identity from proving accuracy
+
+| Subtopic | Evidence that must establish it | Visual component | Current route |
+|---|---|---|---|
+| `E16-S2.1` Goods and services balance | Within the station evidence hunt (Trade balance, services, remittances, investment income, capital and financial flows), isolate the table, text, variable or case that directly establishes: Goods and services balance. | separate ledger row or waterfall step for Goods and services balance | DATA_WATCH; INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E16-S2.2` Primary and secondary income | Within the station evidence hunt (Trade balance, services, remittances, investment income, capital and financial flows), isolate the table, text, variable or case that directly establishes: Primary and secondary income. | separate ledger row or waterfall step for Primary and secondary income | DATA_WATCH; INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E16-S2.3` Financial account financing | Within the station evidence hunt (Trade balance, services, remittances, investment income, capital and financial flows), isolate the table, text, variable or case that directly establishes: Financial account financing. | separate ledger row or waterfall step for Financial account financing | DATA_WATCH; INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E16-S2.4` Reserve change and errors omissions | Within the station evidence hunt (Trade balance, services, remittances, investment income, capital and financial flows), isolate the table, text, variable or case that directly establishes: Reserve change and errors omissions. | separate ledger row or waterfall step for Reserve change and errors omissions | DATA_WATCH; INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+
+**MP rule:** CONDITIONAL MP COMPARATOR: add only where the same indicator, period and definition exist; otherwise record NO COMPARABLE MP CUT.
+
+### E16-S3: Exchange rate, reserves and external debt
+
+**Explanation sequence after D2:** Separate exposure, probability, loss and protective buffer; separate currency price, reserve stock and repayment obligation; show who bears the residual loss.
+
+**Failure mode:** Reserve change includes valuation effects, not only intervention
+
+| Subtopic | Evidence that must establish it | Visual component | Current route |
+|---|---|---|---|
+| `E16-S3.1` Nominal bilateral and effective exchange rates | Within the station evidence hunt (Nominal and real effective exchange rates, reserves, import cover and external debt by maturity and creditor), isolate the table, text, variable or case that directly establishes: Nominal bilateral and effective exchange rates. | separate exposure, loss or buffer row for Nominal bilateral and effective exchange rates | DATA_WATCH; INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E16-S3.2` Reserve adequacy measures | Within the station evidence hunt (Nominal and real effective exchange rates, reserves, import cover and external debt by maturity and creditor), isolate the table, text, variable or case that directly establishes: Reserve adequacy measures. | separate exposure, loss or buffer row for Reserve adequacy measures | DATA_WATCH; INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E16-S3.3` External debt maturity and currency | Within the station evidence hunt (Nominal and real effective exchange rates, reserves, import cover and external debt by maturity and creditor), isolate the table, text, variable or case that directly establishes: External debt maturity and currency. | separate exposure, loss or buffer row for External debt maturity and currency | DATA_WATCH; INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E16-S3.4` Vulnerability and intervention limits | Within the station evidence hunt (Nominal and real effective exchange rates, reserves, import cover and external debt by maturity and creditor), isolate the table, text, variable or case that directly establishes: Vulnerability and intervention limits. | separate exposure, loss or buffer row for Vulnerability and intervention limits | DATA_WATCH; INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+
+**MP rule:** CONDITIONAL MP COMPARATOR: add only where the same indicator, period and definition exist; otherwise record NO COMPARABLE MP CUT.
+
+### E16-S4: FDI, portfolio flows and global value chains
+
+**Explanation sequence after D2:** Define origin, destination, unit and period for every flow; compare control, duration, volatility and production linkage; separate gross movement from net balance.
+
+**Failure mode:** Immediate investing country can hide ultimate ownership
+
+| Subtopic | Evidence that must establish it | Visual component | Current route |
+|---|---|---|---|
+| `E16-S4.1` FDI routes sectors and ownership | Within the station evidence hunt (FDI equity by sector and route, portfolio flows and imported input shares), isolate the table, text, variable or case that directly establishes: FDI routes sectors and ownership. | separate flow branch with source and destination for FDI routes sectors and ownership | DATA_WATCH; INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E16-S4.2` Portfolio debt and equity volatility | Within the station evidence hunt (FDI equity by sector and route, portfolio flows and imported input shares), isolate the table, text, variable or case that directly establishes: Portfolio debt and equity volatility. | separate flow branch with source and destination for Portfolio debt and equity volatility | DATA_WATCH; INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E16-S4.3` Global value chain input links | Within the station evidence hunt (FDI equity by sector and route, portfolio flows and imported input shares), isolate the table, text, variable or case that directly establishes: Global value chain input links. | separate flow branch with source and destination for Global value chain input links | DATA_WATCH; INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E16-S4.4` Technology and export spillovers | Within the station evidence hunt (FDI equity by sector and route, portfolio flows and imported input shares), isolate the table, text, variable or case that directly establishes: Technology and export spillovers. | separate flow branch with source and destination for Technology and export spillovers | DATA_WATCH; INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+
+**MP rule:** CONDITIONAL MP COMPARATOR: add only where the same indicator, period and definition exist; otherwise record NO COMPARABLE MP CUT.
+
+### E16-S5: Export promotion, import substitution and trade agreements
+
+**Explanation sequence after D2:** Place price and quantity together; compare eligible trade, preference used and post agreement change; trace margins and risk; keep observed points separate from behavioural curves.
+
+**Failure mode:** Post agreement trade growth is not automatic proof of agreement impact
+
+| Subtopic | Evidence that must establish it | Visual component | Current route |
+|---|---|---|---|
+| `E16-S5.1` Export promotion instruments | Within the station evidence hunt (Tariffs, FTA preferences, utilisation, partner trade and rules of origin), isolate the table, text, variable or case that directly establishes: Export promotion instruments. | separate mandate matrix row or authority node for Export promotion instruments | DATA_WATCH; INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E16-S5.2` Import substitution and tariffs | Within the station evidence hunt (Tariffs, FTA preferences, utilisation, partner trade and rules of origin), isolate the table, text, variable or case that directly establishes: Import substitution and tariffs. | separate mandate matrix row or authority node for Import substitution and tariffs | DATA_WATCH; INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E16-S5.3` FTA rules and utilisation | Within the station evidence hunt (Tariffs, FTA preferences, utilisation, partner trade and rules of origin), isolate the table, text, variable or case that directly establishes: FTA rules and utilisation. | separate mandate matrix row or authority node for FTA rules and utilisation | DATA_WATCH; INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E16-S5.4` Standards logistics and market access | Within the station evidence hunt (Tariffs, FTA preferences, utilisation, partner trade and rules of origin), isolate the table, text, variable or case that directly establishes: Standards logistics and market access. | separate mandate matrix row or authority node for Standards logistics and market access | DATA_WATCH; INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+
+**MP rule:** CONDITIONAL MP COMPARATOR: add only where the same indicator, period and definition exist; otherwise record NO COMPARABLE MP CUT.
+
+### E16-S6: IMF, World Bank, ADB and WTO in Indian policy
+
+**Explanation sequence after D2:** Read the mandate or legal text first; map authority, duty and remedy; match each policy problem to the institution and legal instrument; test the text against implementation evidence.
+
+**Failure mode:** Development lending, balance support and trade law are separate functions
+
+| Subtopic | Evidence that must establish it | Visual component | Current route |
+|---|---|---|---|
+| `E16-S6.1` IMF surveillance and lending | Within the station evidence hunt (IMF, World Bank, ADB and WTO instruments, Indian borrowing, commitments and disputes), isolate the table, text, variable or case that directly establishes: IMF surveillance and lending. | separate series, break marker or phase band for IMF surveillance and lending | DATA_WATCH; INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E16-S6.2` World Bank and ADB development finance | Within the station evidence hunt (IMF, World Bank, ADB and WTO instruments, Indian borrowing, commitments and disputes), isolate the table, text, variable or case that directly establishes: World Bank and ADB development finance. | separate series, break marker or phase band for World Bank and ADB development finance | DATA_WATCH; INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E16-S6.3` WTO agreements and disputes | Within the station evidence hunt (IMF, World Bank, ADB and WTO instruments, Indian borrowing, commitments and disputes), isolate the table, text, variable or case that directly establishes: WTO agreements and disputes. | separate series, break marker or phase band for WTO agreements and disputes | DATA_WATCH; INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E16-S6.4` India negotiating positions | Within the station evidence hunt (IMF, World Bank, ADB and WTO instruments, Indian borrowing, commitments and disputes), isolate the table, text, variable or case that directly establishes: India negotiating positions. | separate series, break marker or phase band for India negotiating positions | DATA_WATCH; INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+
+**MP rule:** CONDITIONAL MP COMPARATOR: add only where the same indicator, period and definition exist; otherwise record NO COMPARABLE MP CUT.
+
+## 4. Chapter visual production rule
+
+Build one master visual per station only when the D1 evidence supports it. Every subtopic must map to a visible series, row, layer, node, step, branch or evidence tile. A subtopic that exists only in a caption is not visual coverage.
+
+Raster scenes are optional and must be text free. All numbers, labels and conclusions remain SVG text with an HTML data twin.
+
+## 5. Chapter acceptance checklist
+
+1. All 24 subtopics have a D1 candidate evidence object or an approved downgrade.
+2. All six station reader tasks are recalculated from supplied values.
+3. Every deposited book table of contents has been searched against all 24 subtopics.
+4. Textbook disagreements are recorded and settled by official evidence where the issue is current or numerical.
+5. Every current claim updates a named variable, rule or outcome in this chapter.
+6. Every graph has period, geography, unit, denominator, release status and locator.
+7. Every master visual passes the rendered font floor and human proof by slug.
+8. No subtopic is closed by a generic story, stock image or summary sentence.

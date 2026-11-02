@@ -1,0 +1,141 @@
+# Display 17: Madhya Pradesh Macro Profile Coverage Plan
+
+**Chapter source file to be built later:** `economy/book/src/17-mp-macro-profile.html`
+
+**Module:** `M5`
+
+**Status:** Planning only. No economics book is deposited on the reachable branch. No D1 data discovery or D2 explanation lock is complete.
+
+## 1. Chapter coverage contract
+
+| Coverage item | Count |
+|---|---:|
+| Topics or stations | 6 |
+| Provisional subtopics | 24 |
+| D1 data discovery returns accepted | 0 of 24 |
+| D2 explanation locks accepted | 0 of 6 stations |
+| Book table of contents mappings accepted | 0 |
+
+This plan does not claim that a named textbook contains a matching chapter. After deposit, every book table of contents and heading map must be searched against the 24 subtopic search terms in the subtopic blueprint.
+
+**Official evidence family for D1:** MP Economic Survey; MP Directorate of Economics and Statistics; MOSPI State accounts
+
+## 2. Topic data spine
+
+| Topic | Data form | First evidence | Reader task | Master visual | Narrative |
+|---|---|---|---|---|---|
+| `E17-S1` GSDP and per capita income method | STATE ACCOUNTING METHOD | MP GSDP at current and constant prices, sector GVA and population | Derive growth, income per person and price effect | State accounting waterfall | NO_STORY |
+| `E17-S2` Sector shares and structural change | STATE STRUCTURAL TIME SERIES | MP sector GVA shares and sector employment shares | Compare output transition with worker transition | Paired stream charts | NO_STORY |
+| `E17-S3` Growth phases and data revisions | STATE DATA VINTAGE | Successive MP GSDP releases, base revisions and growth phases | Build a State revision ladder and mark method breaks | Growth line with vintage bands | EVENT_NARRATIVE |
+| `E17-S4` Regional and district imbalance | DISTRICT SPATIAL DATA | MP district income or proxy output, population and sector indicators | Test whether poorer districts grow faster and map clusters | District map and convergence scatter | NO_STORY |
+| `E17-S5` Aatmanirbhar Madhya Pradesh and Viksit Madhya Pradesh | STATE TARGET SCENARIO | Mission targets, baseline indicators, project milestones and outcome series | Separate target, sanctioned work, output and outcome | Target gap dashboard | NO_STORY |
+| `E17-S6` State against India: where the average misleads | BENCHMARK COMPARISON | MP and India income, sector, work and social indicators on matched definitions | Index MP against India at 100 and identify composition effects | Diverging benchmark bars | NO_STORY |
+
+## 3. Subtopic explanation blueprint
+
+### E17-S1: GSDP and per capita income method
+
+**Explanation sequence after D2:** Open the account structure; define every stock and flow; derive growth, income per person and price effect; reconcile the total; interpret only after the residual is visible.
+
+**Failure mode:** State and national estimates may use different data maturity
+
+| Subtopic | Evidence that must establish it | Visual component | Current route |
+|---|---|---|---|
+| `E17-S1.1` MP GSDP estimation sources | Within the station evidence hunt (MP GSDP at current and constant prices, sector GVA and population), isolate the table, text, variable or case that directly establishes: MP GSDP estimation sources. | separate ledger row or waterfall step for MP GSDP estimation sources | MP_ECONOMY; DATA_WATCH |
+| `E17-S1.2` Current and constant price series | Within the station evidence hunt (MP GSDP at current and constant prices, sector GVA and population), isolate the table, text, variable or case that directly establishes: Current and constant price series. | separate ledger row or waterfall step for Current and constant price series | MP_ECONOMY; DATA_WATCH |
+| `E17-S1.3` Per capita GSDP calculation | Within the station evidence hunt (MP GSDP at current and constant prices, sector GVA and population), isolate the table, text, variable or case that directly establishes: Per capita GSDP calculation. | separate ledger row or waterfall step for Per capita GSDP calculation | MP_ECONOMY; DATA_WATCH |
+| `E17-S1.4` Base revision and comparability | Within the station evidence hunt (MP GSDP at current and constant prices, sector GVA and population), isolate the table, text, variable or case that directly establishes: Base revision and comparability. | separate ledger row or waterfall step for Base revision and comparability | MP_ECONOMY; DATA_WATCH |
+
+**MP rule:** PRIMARY MP EVIDENCE: use State first and district where official. India is only a matched benchmark.
+
+### E17-S2: Sector shares and structural change
+
+**Explanation sequence after D2:** Plot the longest consistent series; mark method and event breaks; compare output transition with worker transition; explain phases before assigning causes.
+
+**Failure mode:** Sector share change can come from relative prices at current prices
+
+| Subtopic | Evidence that must establish it | Visual component | Current route |
+|---|---|---|---|
+| `E17-S2.1` Primary sector share change | Within the station evidence hunt (MP sector GVA shares and sector employment shares), isolate the table, text, variable or case that directly establishes: Primary sector share change. | separate series, break marker or phase band for Primary sector share change | MP_ECONOMY; DATA_WATCH |
+| `E17-S2.2` Secondary sector share change | Within the station evidence hunt (MP sector GVA shares and sector employment shares), isolate the table, text, variable or case that directly establishes: Secondary sector share change. | separate series, break marker or phase band for Secondary sector share change | MP_ECONOMY; DATA_WATCH |
+| `E17-S2.3` Tertiary sector share change | Within the station evidence hunt (MP sector GVA shares and sector employment shares), isolate the table, text, variable or case that directly establishes: Tertiary sector share change. | separate series, break marker or phase band for Tertiary sector share change | MP_ECONOMY; DATA_WATCH |
+| `E17-S2.4` Output and employment structural gap | Within the station evidence hunt (MP sector GVA shares and sector employment shares), isolate the table, text, variable or case that directly establishes: Output and employment structural gap. | separate series, break marker or phase band for Output and employment structural gap | MP_ECONOMY; DATA_WATCH |
+
+**MP rule:** PRIMARY MP EVIDENCE: use State first and district where official. India is only a matched benchmark.
+
+### E17-S3: Growth phases and data revisions
+
+**Explanation sequence after D2:** Freeze one reference period; list every release vintage in order; build a State revision ladder and mark method breaks; explain what new source data changed the estimate.
+
+**Failure mode:** Growth phase labels must not be read across a base break
+
+| Subtopic | Evidence that must establish it | Visual component | Current route |
+|---|---|---|---|
+| `E17-S3.1` Growth phases and turning points | Within the station evidence hunt (Successive MP GSDP releases, base revisions and growth phases), isolate the table, text, variable or case that directly establishes: Growth phases and turning points. | separate release rung and revision callout for Growth phases and turning points | MP_ECONOMY; DATA_WATCH |
+| `E17-S3.2` Release and revision calendar | Within the station evidence hunt (Successive MP GSDP releases, base revisions and growth phases), isolate the table, text, variable or case that directly establishes: Release and revision calendar. | separate release rung and revision callout for Release and revision calendar | MP_ECONOMY; DATA_WATCH |
+| `E17-S3.3` Base and method breaks | Within the station evidence hunt (Successive MP GSDP releases, base revisions and growth phases), isolate the table, text, variable or case that directly establishes: Base and method breaks. | separate release rung and revision callout for Base and method breaks | MP_ECONOMY; DATA_WATCH |
+| `E17-S3.4` High frequency State indicators | Within the station evidence hunt (Successive MP GSDP releases, base revisions and growth phases), isolate the table, text, variable or case that directly establishes: High frequency State indicators. | separate release rung and revision callout for High frequency State indicators | MP_ECONOMY; DATA_WATCH |
+
+**MP rule:** PRIMARY MP EVIDENCE: use State first and district where official. India is only a matched benchmark.
+
+### E17-S4: Regional and district imbalance
+
+**Explanation sequence after D2:** Map values before ranking them; inspect missing or changed boundaries; test whether poorer districts grow faster and map clusters; explain the place specific mechanism.
+
+**Failure mode:** District income proxies are weaker than State accounts
+
+| Subtopic | Evidence that must establish it | Visual component | Current route |
+|---|---|---|---|
+| `E17-S4.1` District income estimation | Within the station evidence hunt (MP district income or proxy output, population and sector indicators), isolate the table, text, variable or case that directly establishes: District income estimation. | separate map layer or ranked district strip for District income estimation | MP_ECONOMY; DATA_WATCH |
+| `E17-S4.2` Regional clusters and neighbours | Within the station evidence hunt (MP district income or proxy output, population and sector indicators), isolate the table, text, variable or case that directly establishes: Regional clusters and neighbours. | separate map layer or ranked district strip for Regional clusters and neighbours | MP_ECONOMY; DATA_WATCH |
+| `E17-S4.3` Convergence testing | Within the station evidence hunt (MP district income or proxy output, population and sector indicators), isolate the table, text, variable or case that directly establishes: Convergence testing. | separate map layer or ranked district strip for Convergence testing | MP_ECONOMY; DATA_WATCH |
+| `E17-S4.4` Infrastructure and social correlates | Within the station evidence hunt (MP district income or proxy output, population and sector indicators), isolate the table, text, variable or case that directly establishes: Infrastructure and social correlates. | separate map layer or ranked district strip for Infrastructure and social correlates | MP_ECONOMY; DATA_WATCH |
+
+**MP rule:** PRIMARY MP EVIDENCE: use State first and district where official. India is only a matched benchmark.
+
+### E17-S5: Aatmanirbhar Madhya Pradesh and Viksit Madhya Pradesh
+
+**Explanation sequence after D2:** Freeze the baseline and target date; separate target, sanctioned work, output and outcome; show the required path and missing resources; never call the target an achievement.
+
+**Failure mode:** Mission branding is not measured performance
+
+| Subtopic | Evidence that must establish it | Visual component | Current route |
+|---|---|---|---|
+| `E17-S5.1` Mission goals and target indicators | Within the station evidence hunt (Mission targets, baseline indicators, project milestones and outcome series), isolate the table, text, variable or case that directly establishes: Mission goals and target indicators. | separate baseline to target gap row for Mission goals and target indicators | MP_ECONOMY; DATA_WATCH |
+| `E17-S5.2` Department outputs and milestones | Within the station evidence hunt (Mission targets, baseline indicators, project milestones and outcome series), isolate the table, text, variable or case that directly establishes: Department outputs and milestones. | separate baseline to target gap row for Department outputs and milestones | MP_ECONOMY; DATA_WATCH |
+| `E17-S5.3` Investment and welfare claims | Within the station evidence hunt (Mission targets, baseline indicators, project milestones and outcome series), isolate the table, text, variable or case that directly establishes: Investment and welfare claims. | separate baseline to target gap row for Investment and welfare claims | MP_ECONOMY; DATA_WATCH |
+| `E17-S5.4` Independent outcome verification | Within the station evidence hunt (Mission targets, baseline indicators, project milestones and outcome series), isolate the table, text, variable or case that directly establishes: Independent outcome verification. | separate baseline to target gap row for Independent outcome verification | MP_ECONOMY; DATA_WATCH |
+
+**MP rule:** PRIMARY MP EVIDENCE: use State first and district where official. India is only a matched benchmark.
+
+### E17-S6: State against India: where the average misleads
+
+**Explanation sequence after D2:** Put every unit on the same definition, period and denominator; rank before averaging; index MP against India at 100 and identify composition effects; inspect composition effects.
+
+**Failure mode:** A State average can improve while district gaps widen
+
+| Subtopic | Evidence that must establish it | Visual component | Current route |
+|---|---|---|---|
+| `E17-S6.1` MP against India income levels | Within the station evidence hunt (MP and India income, sector, work and social indicators on matched definitions), isolate the table, text, variable or case that directly establishes: MP against India income levels. | separate ranked bar or paired comparison row for MP against India income levels | MP_ECONOMY; DATA_WATCH |
+| `E17-S6.2` Sector composition effects | Within the station evidence hunt (MP and India income, sector, work and social indicators on matched definitions), isolate the table, text, variable or case that directly establishes: Sector composition effects. | separate ranked bar or paired comparison row for Sector composition effects | MP_ECONOMY; DATA_WATCH |
+| `E17-S6.3` Work and social indicator gaps | Within the station evidence hunt (MP and India income, sector, work and social indicators on matched definitions), isolate the table, text, variable or case that directly establishes: Work and social indicator gaps. | separate ranked bar or paired comparison row for Work and social indicator gaps | MP_ECONOMY; DATA_WATCH |
+| `E17-S6.4` Distribution behind State averages | Within the station evidence hunt (MP and India income, sector, work and social indicators on matched definitions), isolate the table, text, variable or case that directly establishes: Distribution behind State averages. | separate ranked bar or paired comparison row for Distribution behind State averages | MP_ECONOMY; DATA_WATCH |
+
+**MP rule:** PRIMARY MP EVIDENCE: use State first and district where official. India is only a matched benchmark.
+
+## 4. Chapter visual production rule
+
+Build one master visual per station only when the D1 evidence supports it. Every subtopic must map to a visible series, row, layer, node, step, branch or evidence tile. A subtopic that exists only in a caption is not visual coverage.
+
+Raster scenes are optional and must be text free. All numbers, labels and conclusions remain SVG text with an HTML data twin.
+
+## 5. Chapter acceptance checklist
+
+1. All 24 subtopics have a D1 candidate evidence object or an approved downgrade.
+2. All six station reader tasks are recalculated from supplied values.
+3. Every deposited book table of contents has been searched against all 24 subtopics.
+4. Textbook disagreements are recorded and settled by official evidence where the issue is current or numerical.
+5. Every current claim updates a named variable, rule or outcome in this chapter.
+6. Every graph has period, geography, unit, denominator, release status and locator.
+7. Every master visual passes the rendered font floor and human proof by slug.
+8. No subtopic is closed by a generic story, stock image or summary sentence.

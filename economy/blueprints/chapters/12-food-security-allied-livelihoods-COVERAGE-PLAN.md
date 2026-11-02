@@ -1,0 +1,141 @@
+# Display 12: Food Security and Allied Livelihoods Coverage Plan
+
+**Chapter source file to be built later:** `economy/book/src/12-food-security-allied-livelihoods.html`
+
+**Module:** `M3`
+
+**Status:** Planning only. No economics book is deposited on the reachable branch. No D1 data discovery or D2 explanation lock is complete.
+
+## 1. Chapter coverage contract
+
+| Coverage item | Count |
+|---|---:|
+| Topics or stations | 6 |
+| Provisional subtopics | 24 |
+| D1 data discovery returns accepted | 0 of 24 |
+| D2 explanation locks accepted | 0 of 6 stations |
+| Book table of contents mappings accepted | 0 |
+
+This plan does not claim that a named textbook contains a matching chapter. After deposit, every book table of contents and heading map must be searched against the 24 subtopic search terms in the subtopic blueprint.
+
+**Official evidence family for D1:** Food and Public Distribution; FCI; Women and Child Development; Education; Animal Husbandry; MP food records
+
+## 2. Topic data spine
+
+| Topic | Data form | First evidence | Reader task | Master visual | Narrative |
+|---|---|---|---|---|---|
+| `E12-S1` Food security law and entitlement design | LEGAL ENTITLEMENT | NFSA eligible population, grain quantity, issue price and household categories | Calculate monthly entitlement and compare legal cover with identified beneficiaries | Entitlement account board | MICRO_SCENARIO |
+| `E12-S2` Procurement, buffer stock and FCI operations | STOCK FLOW ACCOUNTING | Procurement, central pool stocks, offtake, buffer norms and FCI economic cost | Reconcile opening stock, inflow, outflow and closing stock | Inventory Sankey and monthly stock chart | PROCESS_STORY |
+| `E12-S3` PDS leakage, portability and State delivery | DELIVERY FUNNEL | Allocation, lifting, fair price shop offtake, authentication and portability transactions | Locate loss between allocation and household receipt | Ration journey and delivery funnel | CASE_NARRATIVE |
+| `E12-S4` Nutrition, ICDS and school meals as economic policy | NUTRITION SERVICE DATA | ICDS and school meal coverage, menu cost, attendance and child anthropometry | Separate food supplied, food consumed, nutrition intake and growth outcome | Service to outcome funnel | CASE_NARRATIVE |
+| `E12-S5` Horticulture, livestock, dairy and fisheries | SECTOR PRODUCTION DATA | Horticulture area and production, livestock numbers, milk, egg, meat and fish output | Decompose output change by area, animal numbers and productivity | Allied sector small multiples and value chains | NO_STORY |
+| `E12-S6` Rural nonfarm work and public employment | LABOUR + PROGRAMME DATA | Rural nonfarm employment, MGNREGA demand, work provided, wages and assets | Compare work demanded, persondays generated and household employment duration | Seasonal demand lines and work route | CASE_NARRATIVE |
+
+## 3. Subtopic explanation blueprint
+
+### E12-S1: Food security law and entitlement design
+
+**Explanation sequence after D2:** Read the mandate or legal text first; map authority, duty and remedy; calculate monthly entitlement and compare legal cover with identified beneficiaries; test the text against implementation evidence.
+
+**Failure mode:** Legal entitlement, identification and actual receipt are separate
+
+| Subtopic | Evidence that must establish it | Visual component | Current route |
+|---|---|---|---|
+| `E12-S1.1` NFSA rights and coverage | Within the station evidence hunt (NFSA eligible population, grain quantity, issue price and household categories), isolate the table, text, variable or case that directly establishes: NFSA rights and coverage. | separate mandate matrix row or authority node for NFSA rights and coverage | INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E12-S1.2` Household categories and entitlement | Within the station evidence hunt (NFSA eligible population, grain quantity, issue price and household categories), isolate the table, text, variable or case that directly establishes: Household categories and entitlement. | separate mandate matrix row or authority node for Household categories and entitlement | INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E12-S1.3` Issue price and food subsidy | Within the station evidence hunt (NFSA eligible population, grain quantity, issue price and household categories), isolate the table, text, variable or case that directly establishes: Issue price and food subsidy. | separate mandate matrix row or authority node for Issue price and food subsidy | INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E12-S1.4` Identification and grievance rights | Within the station evidence hunt (NFSA eligible population, grain quantity, issue price and household categories), isolate the table, text, variable or case that directly establishes: Identification and grievance rights. | separate mandate matrix row or authority node for Identification and grievance rights | INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+
+**MP rule:** CONDITIONAL MP COMPARATOR: add only where the same indicator, period and definition exist; otherwise record NO COMPARABLE MP CUT.
+
+### E12-S2: Procurement, buffer stock and FCI operations
+
+**Explanation sequence after D2:** Open the account structure; define every stock and flow; reconcile opening stock, inflow, outflow and closing stock; reconcile the total; interpret only after the residual is visible.
+
+**Failure mode:** Buffer stock, operational stock and excess over norm are distinct
+
+| Subtopic | Evidence that must establish it | Visual component | Current route |
+|---|---|---|---|
+| `E12-S2.1` Procurement and central pool inflow | Within the station evidence hunt (Procurement, central pool stocks, offtake, buffer norms and FCI economic cost), isolate the table, text, variable or case that directly establishes: Procurement and central pool inflow. | separate ledger row or waterfall step for Procurement and central pool inflow | INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E12-S2.2` Buffer norms and stock management | Within the station evidence hunt (Procurement, central pool stocks, offtake, buffer norms and FCI economic cost), isolate the table, text, variable or case that directly establishes: Buffer norms and stock management. | separate ledger row or waterfall step for Buffer norms and stock management | INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E12-S2.3` FCI storage movement and cost | Within the station evidence hunt (Procurement, central pool stocks, offtake, buffer norms and FCI economic cost), isolate the table, text, variable or case that directly establishes: FCI storage movement and cost. | separate ledger row or waterfall step for FCI storage movement and cost | INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E12-S2.4` Open market and welfare offtake | Within the station evidence hunt (Procurement, central pool stocks, offtake, buffer norms and FCI economic cost), isolate the table, text, variable or case that directly establishes: Open market and welfare offtake. | separate ledger row or waterfall step for Open market and welfare offtake | INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+
+**MP rule:** CONDITIONAL MP COMPARATOR: add only where the same indicator, period and definition exist; otherwise record NO COMPARABLE MP CUT.
+
+### E12-S3: PDS leakage, portability and State delivery
+
+**Explanation sequence after D2:** Trace the actor, document, money and physical unit in order; locate loss between allocation and household receipt; name the delay or control point; verify the end outcome.
+
+**Failure mode:** An offtake gap alone does not measure household leakage
+
+| Subtopic | Evidence that must establish it | Visual component | Current route |
+|---|---|---|---|
+| `E12-S3.1` Allocation and State lifting | Within the station evidence hunt (Allocation, lifting, fair price shop offtake, authentication and portability transactions), isolate the table, text, variable or case that directly establishes: Allocation and State lifting. | separate swimlane step or funnel transition for Allocation and State lifting | INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E12-S3.2` Fair price shop automation | Within the station evidence hunt (Allocation, lifting, fair price shop offtake, authentication and portability transactions), isolate the table, text, variable or case that directly establishes: Fair price shop automation. | separate swimlane step or funnel transition for Fair price shop automation | INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E12-S3.3` Portability and authentication | Within the station evidence hunt (Allocation, lifting, fair price shop offtake, authentication and portability transactions), isolate the table, text, variable or case that directly establishes: Portability and authentication. | separate swimlane step or funnel transition for Portability and authentication | INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E12-S3.4` Leakage measurement and exclusion | Within the station evidence hunt (Allocation, lifting, fair price shop offtake, authentication and portability transactions), isolate the table, text, variable or case that directly establishes: Leakage measurement and exclusion. | separate swimlane step or funnel transition for Leakage measurement and exclusion | INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+
+**MP rule:** CONDITIONAL MP COMPARATOR: add only where the same indicator, period and definition exist; otherwise record NO COMPARABLE MP CUT.
+
+### E12-S4: Nutrition, ICDS and school meals as economic policy
+
+**Explanation sequence after D2:** Build the eligible to served to outcome funnel; separate food supplied, food consumed, nutrition intake and growth outcome; locate delay, exclusion or capacity failure; keep output separate from outcome.
+
+**Failure mode:** Meal coverage does not prove nutritional improvement
+
+| Subtopic | Evidence that must establish it | Visual component | Current route |
+|---|---|---|---|
+| `E12-S4.1` ICDS supplementary nutrition | Within the station evidence hunt (ICDS and school meal coverage, menu cost, attendance and child anthropometry), isolate the table, text, variable or case that directly establishes: ICDS supplementary nutrition. | separate stock, capacity, use or outcome row for ICDS supplementary nutrition | INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E12-S4.2` School meal inputs and uptake | Within the station evidence hunt (ICDS and school meal coverage, menu cost, attendance and child anthropometry), isolate the table, text, variable or case that directly establishes: School meal inputs and uptake. | separate stock, capacity, use or outcome row for School meal inputs and uptake | INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E12-S4.3` Diet quality and micronutrients | Within the station evidence hunt (ICDS and school meal coverage, menu cost, attendance and child anthropometry), isolate the table, text, variable or case that directly establishes: Diet quality and micronutrients. | separate stock, capacity, use or outcome row for Diet quality and micronutrients | INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E12-S4.4` Nutrition outcomes and convergence | Within the station evidence hunt (ICDS and school meal coverage, menu cost, attendance and child anthropometry), isolate the table, text, variable or case that directly establishes: Nutrition outcomes and convergence. | separate stock, capacity, use or outcome row for Nutrition outcomes and convergence | INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+
+**MP rule:** CONDITIONAL MP COMPARATOR: add only where the same indicator, period and definition exist; otherwise record NO COMPARABLE MP CUT.
+
+### E12-S5: Horticulture, livestock, dairy and fisheries
+
+**Explanation sequence after D2:** Decompose output into scale, composition and productivity parts; decompose output change by area, animal numbers and productivity; compare output with the people and inputs used.
+
+**Failure mode:** Production estimates use different methods across allied activities
+
+| Subtopic | Evidence that must establish it | Visual component | Current route |
+|---|---|---|---|
+| `E12-S5.1` Horticulture production systems | Within the station evidence hunt (Horticulture area and production, livestock numbers, milk, egg, meat and fish output), isolate the table, text, variable or case that directly establishes: Horticulture production systems. | separate output, input or productivity decomposition segment for Horticulture production systems | INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E12-S5.2` Livestock and dairy value chains | Within the station evidence hunt (Horticulture area and production, livestock numbers, milk, egg, meat and fish output), isolate the table, text, variable or case that directly establishes: Livestock and dairy value chains. | separate output, input or productivity decomposition segment for Livestock and dairy value chains | INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E12-S5.3` Poultry meat and egg systems | Within the station evidence hunt (Horticulture area and production, livestock numbers, milk, egg, meat and fish output), isolate the table, text, variable or case that directly establishes: Poultry meat and egg systems. | separate output, input or productivity decomposition segment for Poultry meat and egg systems | INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E12-S5.4` Fisheries and allied incomes | Within the station evidence hunt (Horticulture area and production, livestock numbers, milk, egg, meat and fish output), isolate the table, text, variable or case that directly establishes: Fisheries and allied incomes. | separate output, input or productivity decomposition segment for Fisheries and allied incomes | INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+
+**MP rule:** CONDITIONAL MP COMPARATOR: add only where the same indicator, period and definition exist; otherwise record NO COMPARABLE MP CUT.
+
+### E12-S6: Rural nonfarm work and public employment
+
+**Explanation sequence after D2:** Build the eligible to served to outcome funnel; compare work demanded, persondays generated and household employment duration; locate delay, exclusion or capacity failure; keep output separate from outcome.
+
+**Failure mode:** Persondays are not a count of employed persons
+
+| Subtopic | Evidence that must establish it | Visual component | Current route |
+|---|---|---|---|
+| `E12-S6.1` Rural nonfarm employment structure | Within the station evidence hunt (Rural nonfarm employment, MGNREGA demand, work provided, wages and assets), isolate the table, text, variable or case that directly establishes: Rural nonfarm employment structure. | separate series, break marker or phase band for Rural nonfarm employment structure | INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E12-S6.2` MGNREGA rights and work demand | Within the station evidence hunt (Rural nonfarm employment, MGNREGA demand, work provided, wages and assets), isolate the table, text, variable or case that directly establishes: MGNREGA rights and work demand. | separate series, break marker or phase band for MGNREGA rights and work demand | INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E12-S6.3` Wages assets and seasonal insurance | Within the station evidence hunt (Rural nonfarm employment, MGNREGA demand, work provided, wages and assets), isolate the table, text, variable or case that directly establishes: Wages assets and seasonal insurance. | separate series, break marker or phase band for Wages assets and seasonal insurance | INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E12-S6.4` Migration and local labour markets | Within the station evidence hunt (Rural nonfarm employment, MGNREGA demand, work provided, wages and assets), isolate the table, text, variable or case that directly establishes: Migration and local labour markets. | separate series, break marker or phase band for Migration and local labour markets | INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+
+**MP rule:** CONDITIONAL MP COMPARATOR: add only where the same indicator, period and definition exist; otherwise record NO COMPARABLE MP CUT.
+
+## 4. Chapter visual production rule
+
+Build one master visual per station only when the D1 evidence supports it. Every subtopic must map to a visible series, row, layer, node, step, branch or evidence tile. A subtopic that exists only in a caption is not visual coverage.
+
+Raster scenes are optional and must be text free. All numbers, labels and conclusions remain SVG text with an HTML data twin.
+
+## 5. Chapter acceptance checklist
+
+1. All 24 subtopics have a D1 candidate evidence object or an approved downgrade.
+2. All six station reader tasks are recalculated from supplied values.
+3. Every deposited book table of contents has been searched against all 24 subtopics.
+4. Textbook disagreements are recorded and settled by official evidence where the issue is current or numerical.
+5. Every current claim updates a named variable, rule or outcome in this chapter.
+6. Every graph has period, geography, unit, denominator, release status and locator.
+7. Every master visual passes the rendered font floor and human proof by slug.
+8. No subtopic is closed by a generic story, stock image or summary sentence.

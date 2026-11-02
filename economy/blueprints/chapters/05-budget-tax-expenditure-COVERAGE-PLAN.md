@@ -1,0 +1,141 @@
+# Display 05: Budget, Tax and Public Expenditure Coverage Plan
+
+**Chapter source file to be built later:** `economy/book/src/05-budget-tax-expenditure.html`
+
+**Module:** `M2`
+
+**Status:** Planning only. No economics book is deposited on the reachable branch. No D1 data discovery or D2 explanation lock is complete.
+
+## 1. Chapter coverage contract
+
+| Coverage item | Count |
+|---|---:|
+| Topics or stations | 6 |
+| Provisional subtopics | 24 |
+| D1 data discovery returns accepted | 0 of 24 |
+| D2 explanation locks accepted | 0 of 6 stations |
+| Book table of contents mappings accepted | 0 |
+
+This plan does not claim that a named textbook contains a matching chapter. After deposit, every book table of contents and heading map must be searched against the 24 subtopic search terms in the subtopic blueprint.
+
+**Official evidence family for D1:** Union and MP Budget documents; GST Council and CBIC; Finance Accounts and CAG where relevant
+
+## 2. Topic data spine
+
+| Topic | Data form | First evidence | Reader task | Master visual | Narrative |
+|---|---|---|---|---|---|
+| `E05-S1` Budget anatomy and constitutional route | CONSTITUTIONAL PROCESS | Budget documents, Demands for Grants, Appropriation and Finance Bill stages | Trace one demand from estimate to authorised spending | Swimlane process and document map | PROCESS_STORY |
+| `E05-S2` Direct tax, indirect tax and tax buoyancy | FISCAL TIME SERIES | Direct tax, indirect tax, total receipts and nominal GDP | Calculate tax ratios and tax buoyancy by component | Indexed lines and annual growth scatter | NO_STORY |
+| `E05-S3` GST design, Council and State compensation history | PROCESS + FISCAL DATA | GST rates, input tax credit, Council decisions, collections and compensation transfers | Trace tax through a supply chain and reconcile State compensation | GST chain flow and compensation timeline | PROCESS_STORY |
+| `E05-S4` Public expenditure, subsidy and capital outlay | FISCAL ACCOUNTING | Revenue expenditure, capital outlay, loans and major subsidies by function | Classify consumption, transfer and asset creating spending | Stacked bars and rupee out account | NO_STORY |
+| `E05-S5` Fiscal policy, multiplier and crowding out or in | MODEL + EVENT DATA | Government spending changes, private investment, interest rates and output in selected episodes | Calculate a simple multiplier and test its assumptions in each episode | Mechanism chain and event window charts | DECISION_LAB |
+| `E05-S6` Reading the Union and Madhya Pradesh Budgets together | COMPARATIVE ACCOUNTS | Union and MP receipts, spending, deficits and functions at BE, RE and Actual stages | Normalise both Budgets and align matching budget stages | Paired Sankeys and ratio bars | PROCESS_STORY |
+
+## 3. Subtopic explanation blueprint
+
+### E05-S1: Budget anatomy and constitutional route
+
+**Explanation sequence after D2:** Trace the actor, document, money and physical unit in order; trace one demand from estimate to authorised spending; name the delay or control point; verify the end outcome.
+
+**Failure mode:** Budget authorisation is not the same as actual expenditure
+
+| Subtopic | Evidence that must establish it | Visual component | Current route |
+|---|---|---|---|
+| `E05-S1.1` Annual Financial Statement structure | Within the station evidence hunt (Budget documents, Demands for Grants, Appropriation and Finance Bill stages), isolate the table, text, variable or case that directly establishes: Annual Financial Statement structure. | separate map layer or ranked district strip for Annual Financial Statement structure | INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E05-S1.2` Demands for Grants and voting | Within the station evidence hunt (Budget documents, Demands for Grants, Appropriation and Finance Bill stages), isolate the table, text, variable or case that directly establishes: Demands for Grants and voting. | separate map layer or ranked district strip for Demands for Grants and voting | INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E05-S1.3` Appropriation and Finance Acts | Within the station evidence hunt (Budget documents, Demands for Grants, Appropriation and Finance Bill stages), isolate the table, text, variable or case that directly establishes: Appropriation and Finance Acts. | separate map layer or ranked district strip for Appropriation and Finance Acts | INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E05-S1.4` Charged and voted expenditure | Within the station evidence hunt (Budget documents, Demands for Grants, Appropriation and Finance Bill stages), isolate the table, text, variable or case that directly establishes: Charged and voted expenditure. | separate map layer or ranked district strip for Charged and voted expenditure | INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+
+**MP rule:** CONDITIONAL MP COMPARATOR: add only where the same indicator, period and definition exist; otherwise record NO COMPARABLE MP CUT.
+
+### E05-S2: Direct tax, indirect tax and tax buoyancy
+
+**Explanation sequence after D2:** Plot the longest consistent series; mark method and event breaks; calculate tax ratios and tax buoyancy by component; explain phases before assigning causes.
+
+**Failure mode:** Buoyancy includes discretionary rate and base changes
+
+| Subtopic | Evidence that must establish it | Visual component | Current route |
+|---|---|---|---|
+| `E05-S2.1` Direct tax bases and incidence | Within the station evidence hunt (Direct tax, indirect tax, total receipts and nominal GDP), isolate the table, text, variable or case that directly establishes: Direct tax bases and incidence. | separate series, break marker or phase band for Direct tax bases and incidence | INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E05-S2.2` Indirect tax bases and cascading | Within the station evidence hunt (Direct tax, indirect tax, total receipts and nominal GDP), isolate the table, text, variable or case that directly establishes: Indirect tax bases and cascading. | separate series, break marker or phase band for Indirect tax bases and cascading | INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E05-S2.3` Tax to GDP composition | Within the station evidence hunt (Direct tax, indirect tax, total receipts and nominal GDP), isolate the table, text, variable or case that directly establishes: Tax to GDP composition. | separate series, break marker or phase band for Tax to GDP composition | INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E05-S2.4` Buoyancy against elasticity | Within the station evidence hunt (Direct tax, indirect tax, total receipts and nominal GDP), isolate the table, text, variable or case that directly establishes: Buoyancy against elasticity. | separate series, break marker or phase band for Buoyancy against elasticity | INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+
+**MP rule:** CONDITIONAL MP COMPARATOR: add only where the same indicator, period and definition exist; otherwise record NO COMPARABLE MP CUT.
+
+### E05-S3: GST design, Council and State compensation history
+
+**Explanation sequence after D2:** Trace the actor, document, money and physical unit in order; trace tax through a supply chain and reconcile State compensation; name the delay or control point; verify the end outcome.
+
+**Failure mode:** Gross GST collection is not State own revenue
+
+| Subtopic | Evidence that must establish it | Visual component | Current route |
+|---|---|---|---|
+| `E05-S3.1` GST destination and input credit chain | Within the station evidence hunt (GST rates, input tax credit, Council decisions, collections and compensation transfers), isolate the table, text, variable or case that directly establishes: GST destination and input credit chain. | separate swimlane step or funnel transition for GST destination and input credit chain | INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E05-S3.2` GST Council decisions and rate structure | Within the station evidence hunt (GST rates, input tax credit, Council decisions, collections and compensation transfers), isolate the table, text, variable or case that directly establishes: GST Council decisions and rate structure. | separate swimlane step or funnel transition for GST Council decisions and rate structure | INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E05-S3.3` Compensation design and history | Within the station evidence hunt (GST rates, input tax credit, Council decisions, collections and compensation transfers), isolate the table, text, variable or case that directly establishes: Compensation design and history. | separate swimlane step or funnel transition for Compensation design and history | INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E05-S3.4` Compliance invoice matching and evasion | Within the station evidence hunt (GST rates, input tax credit, Council decisions, collections and compensation transfers), isolate the table, text, variable or case that directly establishes: Compliance invoice matching and evasion. | separate swimlane step or funnel transition for Compliance invoice matching and evasion | INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+
+**MP rule:** CONDITIONAL MP COMPARATOR: add only where the same indicator, period and definition exist; otherwise record NO COMPARABLE MP CUT.
+
+### E05-S4: Public expenditure, subsidy and capital outlay
+
+**Explanation sequence after D2:** Open the account structure; define every stock and flow; classify consumption, transfer and asset creating spending; reconcile the total; interpret only after the residual is visible.
+
+**Failure mode:** Capital expenditure can include loans and does not prove asset quality
+
+| Subtopic | Evidence that must establish it | Visual component | Current route |
+|---|---|---|---|
+| `E05-S4.1` Revenue and capital expenditure | Within the station evidence hunt (Revenue expenditure, capital outlay, loans and major subsidies by function), isolate the table, text, variable or case that directly establishes: Revenue and capital expenditure. | separate ledger row or waterfall step for Revenue and capital expenditure | INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E05-S4.2` Subsidy design and fiscal cost | Within the station evidence hunt (Revenue expenditure, capital outlay, loans and major subsidies by function), isolate the table, text, variable or case that directly establishes: Subsidy design and fiscal cost. | separate ledger row or waterfall step for Subsidy design and fiscal cost | INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E05-S4.3` Capital outlay and asset quality | Within the station evidence hunt (Revenue expenditure, capital outlay, loans and major subsidies by function), isolate the table, text, variable or case that directly establishes: Capital outlay and asset quality. | separate ledger row or waterfall step for Capital outlay and asset quality | INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E05-S4.4` Functional and economic classification | Within the station evidence hunt (Revenue expenditure, capital outlay, loans and major subsidies by function), isolate the table, text, variable or case that directly establishes: Functional and economic classification. | separate ledger row or waterfall step for Functional and economic classification | INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+
+**MP rule:** CONDITIONAL MP COMPARATOR: add only where the same indicator, period and definition exist; otherwise record NO COMPARABLE MP CUT.
+
+### E05-S5: Fiscal policy, multiplier and crowding out or in
+
+**Explanation sequence after D2:** State variables and assumptions; work a small numerical example; calculate a simple multiplier and test its assumptions in each episode; test where the model stops matching India.
+
+**Failure mode:** Crowding out or crowding in depends on slack, finance and monetary response
+
+| Subtopic | Evidence that must establish it | Visual component | Current route |
+|---|---|---|---|
+| `E05-S5.1` Multiplier mechanism and leakages | Within the station evidence hunt (Government spending changes, private investment, interest rates and output in selected episodes), isolate the table, text, variable or case that directly establishes: Multiplier mechanism and leakages. | separate dated timeline marker tied to the data series for Multiplier mechanism and leakages | INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E05-S5.2` Automatic stabilisers and discretionary policy | Within the station evidence hunt (Government spending changes, private investment, interest rates and output in selected episodes), isolate the table, text, variable or case that directly establishes: Automatic stabilisers and discretionary policy. | separate dated timeline marker tied to the data series for Automatic stabilisers and discretionary policy | INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E05-S5.3` Crowding out through interest and resources | Within the station evidence hunt (Government spending changes, private investment, interest rates and output in selected episodes), isolate the table, text, variable or case that directly establishes: Crowding out through interest and resources. | separate dated timeline marker tied to the data series for Crowding out through interest and resources | INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+| `E05-S5.4` Crowding in through demand and infrastructure | Within the station evidence hunt (Government spending changes, private investment, interest rates and output in selected episodes), isolate the table, text, variable or case that directly establishes: Crowding in through demand and infrastructure. | separate dated timeline marker tied to the data series for Crowding in through demand and infrastructure | INDIA_STRUCTURAL_2020_2024 + INDIA_CURRENT_2024_FREEZE |
+
+**MP rule:** CONDITIONAL MP COMPARATOR: add only where the same indicator, period and definition exist; otherwise record NO COMPARABLE MP CUT.
+
+### E05-S6: Reading the Union and Madhya Pradesh Budgets together
+
+**Explanation sequence after D2:** Open the account structure; define every stock and flow; normalise both Budgets and align matching budget stages; reconcile the total; interpret only after the residual is visible.
+
+**Failure mode:** Union and State functions and denominators differ
+
+| Subtopic | Evidence that must establish it | Visual component | Current route |
+|---|---|---|---|
+| `E05-S6.1` Matching Union and MP Budget heads | Within the station evidence hunt (Union and MP receipts, spending, deficits and functions at BE, RE and Actual stages), isolate the table, text, variable or case that directly establishes: Matching Union and MP Budget heads. | separate flow branch with source and destination for Matching Union and MP Budget heads | MP_ECONOMY |
+| `E05-S6.2` BE RE and Actual alignment | Within the station evidence hunt (Union and MP receipts, spending, deficits and functions at BE, RE and Actual stages), isolate the table, text, variable or case that directly establishes: BE RE and Actual alignment. | separate flow branch with source and destination for BE RE and Actual alignment | MP_ECONOMY |
+| `E05-S6.3` Own revenue and transfers | Within the station evidence hunt (Union and MP receipts, spending, deficits and functions at BE, RE and Actual stages), isolate the table, text, variable or case that directly establishes: Own revenue and transfers. | separate flow branch with source and destination for Own revenue and transfers | MP_ECONOMY |
+| `E05-S6.4` Functional spending comparison | Within the station evidence hunt (Union and MP receipts, spending, deficits and functions at BE, RE and Actual stages), isolate the table, text, variable or case that directly establishes: Functional spending comparison. | separate flow branch with source and destination for Functional spending comparison | MP_ECONOMY |
+
+**MP rule:** EXPLICIT MP CUT REQUIRED: use the named MP source and align period, unit and definition with India.
+
+## 4. Chapter visual production rule
+
+Build one master visual per station only when the D1 evidence supports it. Every subtopic must map to a visible series, row, layer, node, step, branch or evidence tile. A subtopic that exists only in a caption is not visual coverage.
+
+Raster scenes are optional and must be text free. All numbers, labels and conclusions remain SVG text with an HTML data twin.
+
+## 5. Chapter acceptance checklist
+
+1. All 24 subtopics have a D1 candidate evidence object or an approved downgrade.
+2. All six station reader tasks are recalculated from supplied values.
+3. Every deposited book table of contents has been searched against all 24 subtopics.
+4. Textbook disagreements are recorded and settled by official evidence where the issue is current or numerical.
+5. Every current claim updates a named variable, rule or outcome in this chapter.
+6. Every graph has period, geography, unit, denominator, release status and locator.
+7. Every master visual passes the rendered font floor and human proof by slug.
+8. No subtopic is closed by a generic story, stock image or summary sentence.

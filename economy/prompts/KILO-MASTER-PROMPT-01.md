@@ -28,6 +28,10 @@ Open the current branch versions before writing anything.
 | `economy/blueprints/DATA-FIRST-EXPLANATION-BLUEPRINT-03.md` | Topic data inventory, explanation lock, graph choice and narrative decision system |
 | `economy/research/TOPIC-DATA-EXPLANATION-MATRIX-01.tsv` | One specific data form, evidence hunt, reader task, explanation sequence and visual candidate for each of the 156 stations |
 | `economy/research/CURRENT-AFFAIRS-LEDGER-01.tsv` | Separate India, banking awareness, Madhya Pradesh, data and schemes current queues |
+| `economy/blueprints/WHOLE-BOOK-ARCHITECTURE-04.md` | Whole book hierarchy, module logic, book use method and chapter coverage index |
+| `economy/blueprints/chapters/*-COVERAGE-PLAN.md` | One governing plan per chapter, each with six topics and 24 subtopics |
+| `economy/research/SUBTOPIC-EXPLANATION-BLUEPRINT-01.tsv` | 624 provisional subtopics with evidence, visual component, MP rule and current route |
+| `economy/research/BOOK-TOC-COVERAGE-LEDGER-01.tsv` | One row per deposited book chapter after economics books are deposited and mapped |
 
 The oversight control commit is `160334cf28f2e0435a2fb1e74940620cc52c8482`. Fetch the branch before starting because Auditor 2 may append verdicts while you work.
 
@@ -46,7 +50,11 @@ Do not assume that earlier chat claims are present in Git.
 | Station anchors found | 0 of 156 |
 | Kilo Code completion reports | 0 |
 | Topic data plans designed | 156 |
-| Topic data discovery returns accepted | 0 of 156 |
+| Chapter coverage plans designed | 26 |
+| Provisional subtopic blueprints designed | 624 |
+| Economics books deposited | 0 of 14 |
+| Book chapter mappings accepted | 0 |
+| Subtopic data discovery returns accepted | 0 of 624 |
 | Topic explanation locks approved | 0 of 156 |
 | Current collection queue cards | 9 |
 | Dated current evidence rows accepted | 0 |
@@ -485,6 +493,10 @@ Do not draft a station until its D1 and D2 fields are resolved.
 
 D1 requires at least two candidate evidence objects, metadata, sample observations where numerical, definition breaks and exact locators. D2 locks the explanation sequence and visual from the evidence actually found.
 
+Work chapter by chapter from its `*-COVERAGE-PLAN.md`. A displayed chapter has 24 provisional subtopics. Each subtopic needs its own D1 evidence object or an approved downgrade, and each must map to a visible component of the station master visual.
+
+After economics books are deposited, extract every table of contents into `BOOK-TOC-COVERAGE-LEDGER-01.tsv`. Search every book against the 24 chapter subtopics. Record primary, secondary, data, MP, question or absent coverage. Do not state that a book covers a subtopic until a book chapter and page locator are recorded.
+
 If the preferred series does not exist, downgrade honestly to a legal, process, model, classification or case treatment. Mark the change for Auditor 2. Never invent a graph, event, district value or practical example to satisfy a template.
 
 ### 8.9 Separate current streams and future finance links
@@ -596,7 +608,7 @@ A display is ready for audit only when all statements below are true:
 8. Technical terms are glossed at first use.
 9. Every number has period, geography, unit, release status and source.
 10. India and Madhya Pradesh evidence are distinguished.
-11. The six D1 data discovery returns and six D2 explanation locks are complete or their exact gaps are declared as blockers.
+11. The 24 subtopic D1 returns, six station D2 locks and all deposited book coverage searches are complete or their exact gaps are declared as blockers.
 12. Each station explanation and narrative device follows Blueprint 03 and its matrix row.
 13. Every actual data graph has a raw data twin and an official source locator.
 14. Banking awareness and Madhya Pradesh current evidence remain tagged to separate streams.
