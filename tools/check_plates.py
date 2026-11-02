@@ -33,7 +33,20 @@ import figures_plates_ch01  # noqa: E402
 
 PLATE_KEYS = sorted(set(figures_plates_ch01.PLATES))
 
-MIN_LABELS, MIN_NUMERALS = 24, 6
+# The standard, as `PLATE-STANDARD-INFO.md` states it: section 2.1 for a Room,
+# 2.2 for a Hub. A Room carries 24 to 40 labels and at least 6 numerals; a Hub
+# carries 18 to 30 labels and at least 8. Both bands have a ceiling, and a plate
+# above the ceiling has stopped being a plate and become a page of prose.
+BANDS = {
+    'room': {'min_labels': 24, 'max_labels': 40, 'min_numerals': 6},
+    'hub': {'min_labels': 18, 'max_labels': 30, 'min_numerals': 8},
+}
+
+# A plate that stands outside its band and is not to be drawn again this round.
+# The form is the withdrawal's, used for the six plate promises and the fourteen
+# page exclusions: the plate, how it stands, and the reason, written once here so
+# that the next person reads a decision rather than an absence.
+EXEMPTIONS = {}
 
 # Stations whose subject is a proceeding or a body. The first block is the
 # publisher's own list of 41 pictures, disposed of in section 4 of
@@ -127,19 +140,49 @@ RESOLVED = {
 }
 
 
-def text_measure(svg):
-    """Labels and numerals as a reader sees them, and not as the markup nests.
+def kind_of(svg):
+    """The band this drawing is held to: `room` or `hub`, from its own layout."""
+    m = re.search(r'data-layout="([a-z_]+)"', svg)
+    layout = m.group(1) if m else ''
+    return 'hub' if layout.startswith('hub') else 'room'
 
-    The build folds a drawing's labels into the `tspan` children of one `text`
-    element, so counting `text` elements counted the cards and missed every
-    label inside them, and the numerals were read out of the tail of the element
-    alone. A label is a run of text between two tags, the reader sees the runs,
-    and the plate standard is about what the reader sees.
+
+def text_measure(svg):
+    """(labels, numerals): one label per `text` element, numerals from all runs.
+
+    The numeral half reads every run between two tags, because a numeral set
+    inside `tspan` is a numeral a reader sees: the plate that carries seven was
+    being failed at five by a ruler that read the tail of the element alone.
+
+    The label half counts `text` elements and joins each element's `tspan`
+    children into the one label they are. Counting tag delimited runs counted a
+    label's line breaks: a card reading "The Baldwin government, on 8 November
+    1927, two years early" wraps into three runs and is one label on one card,
+    and a ruler that counts three would report 55 to 62 labels for plates that
+    carry 28 to 29, pass them all, and let a plate with ten real labels through
+    a floor of eighteen.
     """
+    labels = len(re.findall(r'<text\b', svg))
     runs = [c.strip() for c in re.findall(r'>([^<]+)<', svg)]
-    words = [c for c in runs if c and not re.fullmatch(r'[\d\s.,%+\-]+', c)]
     numerals = set(re.findall(r'\d+', ' '.join(runs)))
-    return len(set(words)), len(numerals)
+    return labels, len(numerals)
+
+
+def band_fails(svg):
+    """(labels, numerals, kind, [reasons]) for one drawing, the band applied."""
+    labels, numerals = text_measure(svg)
+    kind = kind_of(svg)
+    band = BANDS[kind]
+    why = []
+    if labels < band['min_labels']:
+        why.append('labels %d below the floor of %d' % (labels, band['min_labels']))
+    if labels > band['max_labels']:
+        why.append('labels %d above the ceiling of %d' % (labels, band['max_labels']))
+    if numerals < band['min_numerals']:
+        why.append('numerals %d below the floor of %d' % (numerals, band['min_numerals']))
+    if '<image' in svg:
+        why.append('a raster, and no text may hide inside one')
+    return labels, numerals, kind, why
 
 
 def _page(path):
@@ -150,27 +193,42 @@ def _page(path):
 def plate_gate(verbose=True):
     bad = 0
     unused = []
+    exempt = 0
     used = set()
     for page in glob.glob(os.path.join(ROOT, 'polity', 'book', 'src', '*.html')):
         used |= set(re.findall(r'<!--FIG:([a-z0-9-]+)-->', open(page).read()))
     if verbose:
         print('THE PLATE GATE')
         print()
-        print('| plate | labels | numerals | raster |')
-        print('|---|---|---|---|')
+        print('| plate | kind | labels | band | numerals | floor | raster | stands |')
+        print('|---|---|---|---|---|---|---|---|')
     for key in PLATE_KEYS:
         title, svg, _cap = figures_all.FIGS[key]()
-        labels, numerals = text_measure(svg)
-        raster = '<image' in svg
-        ok = labels >= MIN_LABELS and numerals >= MIN_NUMERALS and not raster
-        bad += 0 if ok else 1
+        labels, numerals, kind, why = band_fails(svg)
+        band = BANDS[kind]
+        if key in EXEMPTIONS:
+            why = []
+            stands = 'exempt'
+        else:
+            stands = 'ok' if not why else 'FAIL'
+        bad += 0 if not why else 1
         if key not in used:
             unused.append(key)
         if verbose:
-            print('| `%s` | %d | %d | %s |' % (key, labels, numerals, 'yes' if raster else 'none'))
+            print('| `%s` | %s | %d | %d to %d | %d | %d | %s | %s |'
+                  % (key, kind, labels, band['min_labels'], band['max_labels'],
+                     numerals, band['min_numerals'], 'yes' if '<image' in svg else 'none',
+                     stands))
+            for reason in why:
+                print('   %s: %s' % (key, reason))
     if verbose:
         print()
-        print('%d plate(s) below the budget, %d drawn but used on no page.' % (bad, len(unused)))
+        for key, (how, reason) in sorted(EXEMPTIONS.items()):
+            print('   exempt %s  (%s)' % (key, how))
+            print('       %s' % reason)
+        print()
+        print('%d plate(s) outside the budget, %d drew an exemption, %d drawn but '
+              'used on no page.' % (bad, len(EXEMPTIONS), len(unused)))
         for k in unused:
             print('   unused: %s' % k)
     return bad, unused
@@ -248,46 +306,59 @@ def budget_fails(svg):
 
 
 def selftest():
-    """The good case first, then four seeded defects, and the gate must see each.
+    """The good case first, then the seeded defects, and the ruler must see each.
 
     A control that passes is what makes the seeds mean anything: a ruler that
     failed everything would report every seed as caught and catch nothing.
     """
     ok = True
-    bad = [k for k in PLATE_KEYS if any(budget_fails(figures_all.FIGS[k]()[1]))]
-    print('CONTROL: %d plate(s) checked, %d below the budget%s' %
+    bad = [k for k in PLATE_KEYS
+           if k not in EXEMPTIONS and band_fails(figures_all.FIGS[k]()[1])[3]]
+    print('CONTROL: %d plate(s) checked, %d outside its band%s' %
           (len(PLATE_KEYS), len(bad), '' if not bad else ' ' + ', '.join(bad)))
     if bad:
         print('CONTROL FAILED: the ruler refuses plates that the round accepts, so a '
               'seeded defect below would say nothing')
         return 1
+
     base = figures_all.FIGS['ch01-poona-room']()[1]
-    # every text run after the twentieth label is blanked, which is the drawing a
-    # plate becomes if somebody keeps the frame and drops the words
-    pieces, count = re.split(r'(>)([^<]*)(<)', base), 0
-    for i in range(1, len(pieces), 4):
-        body = pieces[i + 1]
-        if body.strip() and not re.fullmatch(r'[\d\s.,%+\-]+', body.strip()):
-            count += 1
-            if count > 20:
-                pieces[i + 1] = ''
-    twenty = ''.join(pieces)
-    no_digits = re.sub(r'(>)([^<]*)(<)', lambda m: m.group(1) + re.sub(r'\d+', '', m.group(2)) + m.group(3), base)
+    texts = list(re.finditer(r'<text\b.*?</text>', base, re.S))
+    twenty = base[:texts[20].start()] + base[texts[-1].end():]
+    no_digits = re.sub(r'(>)([^<]*)(<)',
+                       lambda m: m.group(1) + re.sub(r'\d+', '', m.group(2)) + m.group(3),
+                       base)
     raster = base.replace('</svg>', '<image href="x.png" width="10" height="10"/></svg>')
 
+    # The case the certificate names: ten labels, each wrapped across three
+    # lines. A ruler that counts lines reads thirty labels and passes it; a ruler
+    # that counts labels reads ten and fails it against a floor of twenty four.
+    body = ''
+    for i in range(10):
+        rows = ''.join('<tspan x="60" dy="13">label %d, line %d of three</tspan>' % (i, j)
+                       for j in (1, 2, 3))
+        body += ('<text x="60" y="%d" font-size="12" fill="#23211e">%s</text>'
+                 % (70 + i * 40, rows))
+    wrapped = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 520" '
+               'data-kind="plate" data-layout="room_plate" role="img" '
+               'aria-label="A seeded plate of ten labels, each wrapped over three lines.">'
+               '<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" '
+               'markerHeight="7" orient="auto-start-reverse">'
+               '<path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs>'
+               + body + '</svg>')
+
     seeds = [
-        ('a plate whose labels stop at the twentieth', twenty, 0),
-        ('a plate with its numerals removed', no_digits, 1),
-        ('a plate with one raster in it', raster, 2),
+        ('a room plate cut to twenty labels', twenty, 'below the floor'),
+        ('ten labels, each wrapped across three lines', wrapped, 'below the floor'),
+        ('a plate with its numerals removed', no_digits, 'numerals 0 below the floor'),
+        ('a plate with one raster in it', raster, 'a raster'),
     ]
-    for name, svg, which in seeds:
-        fails = budget_fails(svg)
-        labels, numerals = text_measure(svg)
-        caught = fails[which]
+    for name, svg, want in seeds:
+        labels, numerals, kind, why = band_fails(svg)
+        runs = len(re.findall(r'>([^<]+)<', svg))
+        caught = any(want in reason for reason in why)
         ok = ok and caught
-        print('%s: %s  (%d labels, %d numerals, raster %s)' %
-              ('CAUGHT' if caught else 'MISSED', name, labels, numerals,
-               'yes' if fails[2] else 'none'))
+        print('%s: %s  (%d labels over %d text run(s), %d numerals)' %
+              ('CAUGHT' if caught else 'MISSED', name, labels, runs, numerals))
     rows = resolutions([('x.html', 's1', 'a station', 'no plate')], {})
     caught = len([r for r in rows if not r[7]]) == 1
     ok = ok and caught
