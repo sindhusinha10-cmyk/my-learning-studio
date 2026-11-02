@@ -96,8 +96,33 @@ def text_of(fragment):
     return ' '.join(fragment.split())
 
 
+PROSE = re.compile(r'<(p|li|figcaption|h3|h4)\b[^>]*>(.*?)</\1>', re.S)
+
+
+def prose_blocks(inner):
+    """The prose of a station, one block at a time.
+
+    A sentence runs inside a paragraph, a list item or a caption. It does not
+    run across a table, because a table is a grid of labels and reading it as
+    one sentence measured the cells end to end and called a nine row table a
+    seventy word sentence.
+    """
+    return [text_of(m.group(2)) for m in PROSE.finditer(inner)]
+
+
 def sentences_of(text):
     return [s.strip() for s in re.split(r'(?<=[.!?])\s+', text) if s.strip()]
+
+
+def longest_sentence(inner):
+    """(words, first words) of the longest sentence in the station's prose."""
+    best = (0, '')
+    for block in prose_blocks(inner):
+        for sentence in sentences_of(block):
+            n = len(sentence.split())
+            if n > best[0]:
+                best = (n, sentence)
+    return best
 
 
 def stations_of(html):
@@ -177,10 +202,10 @@ def check_station(name, tid, inner):
     if count > WORD_CEILING:
         out.append((tid, 'WORDS', '%d words against a ceiling of %d' % (count, WORD_CEILING)))
 
-    for sentence in sentences_of(words):
-        n = len(sentence.split())
-        if n > SENTENCE_CEILING:
-            out.append((tid, 'SENTENCE', '%d words: %s' % (n, ' '.join(sentence.split()[:8]) + ' ...')))
+    n_long, long_sentence = longest_sentence(inner)
+    if n_long > SENTENCE_CEILING:
+        out.append((tid, 'SENTENCE', '%d words: %s ...'
+                    % (n_long, ' '.join(long_sentence.split()[:8]))))
 
     seen = re.findall(r'data-part="([a-z]+)"', inner)
     for part in PARTS:
@@ -212,12 +237,12 @@ def check_page(path):
         out.append((name, 'NO STATION', 'the page carries no section class="station"'))
         return out, stations, raw
     for attrs, inner in stations:
-        tid = attrs.get('station', '')
+        tid = attrs.get('data-station', '')
         if not re.fullmatch(r'G\d{2}', tid):
             out.append((name, 'STATION ID', '%r is not Gnn' % tid))
         if not attrs.get('id'):
             out.append((name, 'STATION ID', 'the station %s carries no id' % (tid or '?')))
-        if not attrs.get('num'):
+        if not attrs.get('data-num'):
             out.append((name, 'STATION ID', 'the station %s carries no data-num' % (tid or '?')))
         out += check_station(name, tid or '?', inner)
     ids = [a.get('id', '') for a, _i in stations]
@@ -237,12 +262,11 @@ def run(book=BOOK, one=''):
         for f in found:
             rows.append((os.path.basename(path),) + f if len(f) == 3 else f)
         for attrs, inner in stations:
-            tid = attrs.get('station', '?')
+            tid = attrs.get('data-station', '?')
             seen.setdefault(tid, []).append(os.path.basename(path))
             words = text_of(inner)
-            longest = max([len(s.split()) for s in sentences_of(words)] or [0])
-            table.append((os.path.basename(path), attrs.get('num', '-'), tid,
-                          len(words.split()), longest))
+            table.append((os.path.basename(path), attrs.get('data-num', '-'), tid,
+                          len(words.split()), longest_sentence(inner)[0]))
     for tid, where in seen.items():
         if len(where) > 1:
             rows.append((where[0], tid, 'STATION ID',
@@ -388,7 +412,7 @@ def check_page_text(raw, name):
         out.append((name, 'NO STATION', 'no station'))
         return out, stations, raw
     for attrs, inner in stations:
-        out += check_station(name, attrs.get('station', '?'), inner)
+        out += check_station(name, attrs.get('data-station', '?'), inner)
     return out, stations, raw
 
 
