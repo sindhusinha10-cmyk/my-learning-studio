@@ -8,6 +8,7 @@ rule.
 
     python3 tools/figcheck.py            # report, exit 0
     python3 tools/figcheck.py --strict   # exit 1 if anything fails
+    python3 tools/figcheck.py --selftest # exit 1 unless four seeded defects fail
 
 The rules, in the order the report shows them:
   structure   at least one arrow, axis or node link — otherwise it is a panel
@@ -23,6 +24,13 @@ The rules, in the order the report shows them:
   portable    no <style>, CSS var(), <br>, &nbsp;, <image>, <foreignObject>
   legible     no font-size below 11px
   room        at least 14px of space below the lowest text baseline
+
+`--selftest` is the negative test for the rules above. It draws one figure that
+shows a relation and four that break exactly one rule each, and it exits 0 only
+when the good one passes and all four bad ones are refused: a gate that has only
+ever been seen saying green has not been shown able to say anything else.
+tools/tests/test_figcheck.py seeds the same four independently, so the rules are
+measured twice by two hands.
 """
 import os
 import re
@@ -203,7 +211,91 @@ def check(svg):
     return bad
 
 
+# --------------------------------------------------------------------------
+# The negative test. Four defects are drawn here rather than found in the tree,
+# because a defect that only exists once cannot be run again tomorrow.
+
+SELFTEST_ARIA = (
+    'aria-label="A box on the left leads by an arrow to a box on the right, which '
+    'holds the outcome of the first and the number that follows it."'
+)
+SELFTEST_DEFS = (
+    '<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="3" '
+    'orient="auto"><path d="M0,0 L6,3 L0,6 z"/></marker></defs>'
+)
+
+
+def _selftest_figure(nodes=3, arrow=True, rules=(), lines=('one', 'two', 'three')):
+    """One drawing at the standard canvas, with the pieces a defect removes passed in.
+
+    A figure is a relation drawn in a box: the shape below is the smallest one
+    that has all six of the things this tool asks for, so that each defect can be
+    made by taking exactly one of them away.
+    """
+    body = []
+    for (x1, y1, x2, y2) in rules:
+        body.append('<line x1="%s" y1="%s" x2="%s" y2="%s" stroke="#000"/>'
+                    % (x1, y1, x2, y2))
+    if arrow:
+        body.append('<line x1="220" y1="80" x2="420" y2="80" stroke="#000" '
+                    'marker-end="url(#a)"/>')
+    labels = list(lines) + ['node %d' % i for i in range(nodes - len(lines))]
+    for i, label in enumerate(labels):
+        body.append('<text x="40" y="%d" font-size="12">%s</text>' % (40 + i * 5, label))
+    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 220" role="img" '
+            + SELFTEST_ARIA + '>' + (SELFTEST_DEFS if arrow else '') + ''.join(body)
+            + '</svg>')
+
+
+def _selftest_cases():
+    """(name, drawing, the reason this tool has to give for refusing it)."""
+    box = ((20, 20, 20, 200), (300, 20, 300, 200),
+           (20, 20, 300, 20), (20, 200, 300, 200))
+    grid = ((100, 20, 100, 200), (200, 20, 200, 200),
+            (20, 20, 300, 20), (20, 100, 300, 100), (20, 200, 300, 200))
+    return [
+        ('no arrow', _selftest_figure(arrow=False), 'no arrow or decision shape'),
+        ('border', _selftest_figure(arrow=False, rules=box,
+                                    lines=('a sentence that fills the box',
+                                           'and another')), 'no arrow or decision shape'),
+        ('prose', _selftest_figure(nodes=27), 'ceiling 26'),
+        ('grid', _selftest_figure(arrow=False, rules=grid), 'no arrow or decision shape'),
+    ]
+
+
+def selftest():
+    """Draw the five cases and exit 0 only when the gate grades them correctly.
+
+    The control is the whole point of the exercise: a tool that refuses both the
+    good drawing and the bad ones has not been tested, it has been broken, and
+    the four refusals below would look like a pass. So the good one has to pass
+    first, and a control that does not is reported as a fault in the selftest
+    rather than as a fault in the tree.
+    """
+    control = _selftest_figure()
+    problems = check(control)
+    if problems:
+        print('SELFTEST: the control figure is refused: ' + '; '.join(problems))
+        return 2
+    print('CONTROL  a figure that shows a relation passes')
+    cases = _selftest_cases()
+    missed = 0
+    for name, svg, want in cases:
+        problems = check(svg)
+        seen = [p for p in problems if want in p]
+        if seen:
+            print('SEEDED   %-8s refused: %s' % (name, seen[0]))
+        else:
+            missed += 1
+            print('MISSED   %-8s passed, reported: %s'
+                  % (name, '; '.join(problems) or 'nothing'))
+    print('SELFTEST: %d of %d seeded defects refused' % (len(cases) - missed, len(cases)))
+    return 0 if not missed else 1
+
+
 def main(argv):
+    if '--selftest' in argv:
+        raise SystemExit(selftest())
     strict = '--strict' in argv
     total = fail = 0
     rows = []
