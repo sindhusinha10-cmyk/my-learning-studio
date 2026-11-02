@@ -318,6 +318,7 @@ figure.fig svg{width:100%;height:auto;display:block;background:#fff;
   border:1px solid var(--rule);border-radius:3px;padding:.6rem}
 figure.fig.scene img{width:100%;height:auto;display:block;border-radius:3px;
   border:1px solid var(--rule)}
+figure.fig.scene .source{display:block;margin-top:.3rem;color:var(--mute)}
 figcaption{font-family:var(--sans);font-size:.78rem;line-height:1.5;color:var(--soft);
   margin-top:.7rem;padding-left:.2rem;border-left:2px solid var(--saffron);
   padding-left:.8rem}

@@ -727,6 +727,36 @@ def clause(kind='generated', **kw):
     return CLAUSE[kind].format(**kw) if kw else CLAUSE[kind]
 
 
+# Where the facts in a scene caption are carried. A reconstruction is not a
+# source: the drawing was made for the page, so every date, name and number the
+# caption states has to be checkable somewhere else, and this is that line. A
+# scene with no entry prints no source line, which is what a picture still in
+# the ledger as `held` looks like.
+SCENE_SOURCE = {
+    '01-P04-BUXAR':
+        'Source: the commanders, the date of 22 October 1764 and the numbers are '
+        'carried at station 1.1 of this chapter, and the diwani of 1765 at station 1.3.',
+    '01-P32-REVENUE-AND-FAMINE':
+        'Source: the revenue demand and the famine of 1769 and 1770 are carried at '
+        'station 1.2 of this chapter.',
+    '01-I9':
+        'Source: the settlement of 1765, the parties to it and the farman of 12 August '
+        '1765 are carried at station 1.3 of this chapter.',
+    '01-P10-ALLAHABAD-1765':
+        'Source: the farman of 12 August 1765, the parties and the nizamat are carried '
+        'at station 1.3 of this chapter.',
+    '01-P08-SIMLA-DEPUTATION':
+        'Source: the delegation of 1 October 1906, its leader and its demand are carried '
+        'at station 1.22 of this chapter.',
+    '01-P31-JALLIANWALA':
+        'Source: the gathering of 13 April 1919 and the firing are carried at station '
+        '1.23 of this chapter.',
+    '01-P07-ASSEMBLY-ADOPTION':
+        'Source: the adoption of 26 November 1949 and the coming into force on 26 January '
+        '1950 are carried at station 1.27 of this chapter.',
+}
+
+
 def _img_attrs(path, prefix):
     """src, alt placeholder, width, height and lazy loading for one image file."""
     import imgdim
@@ -756,11 +786,14 @@ def scene_html(sid, number='', prefix='assets/'):
     # the kind of picture, in the clause the brief fixes word for word; a generated scene is
     # atmosphere and says so, so that no reader takes it for a photograph of the event
     kind = SCENE_KIND.get(sid.upper(), 'generated')
+    src = SCENE_SOURCE.get(sid.upper(), '')
+    src = f'<span class="source">{src}</span>' if src else ''
     return (f'<figure class="fig scene" data-slug="scene-{sid.lower()}">'
             f'<img {_img_attrs(hits[0], prefix)} alt="{esc(title)}">'
             f'<figcaption>{num}<b>{esc(title)}</b>'
             f'<span class="what">{fact}</span>'
-            f'<span class="kind">{clause(kind)}</span></figcaption></figure>')
+            f'<span class="kind">{clause(kind)}</span>'
+            f'{src}</figcaption></figure>')
 
 
 def _plate(svg):
