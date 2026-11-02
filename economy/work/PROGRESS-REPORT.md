@@ -281,3 +281,65 @@ Each chapter plan contains six topic data rows and 24 subtopics. Each subtopic h
 5. Lock D2 only after actual evidence is inspected.
 
 Milestone 00 remains BLOCKED. Architecture and coverage planning are not chapter completion.
+
+## Auditor Architecture 05: Current affairs, PYQs, model questions and handwritten Mains system
+
+**Date:** 3 November 2026
+
+**Architecture:** `economy/blueprints/EXAMINATION-AND-CURRENT-ARCHITECTURE-05.md`
+
+**Polity instruction:** `polity/audit/AUDITOR1-POLITY-EXAM-IMAGE-REMEDIATION-01.md`
+
+**Auditor verdict:** **BLOCKED AT SOURCE AND EXAMINATION INTAKE**
+
+### Polity evidence used for the correction
+
+| Polity item | Measured result |
+|---|---:|
+| Raster image files in `polity/assets/img` | 76 |
+| Raster image files served in the built book | 7 |
+| Raster image files held | 10 |
+| Raster image files retired or scheduled | 59 |
+| Planner current register rows | 163 |
+| Planner current rows marked `to verify` | 122 |
+| Planner current rows marked `owed` | 41 |
+| Implementor current card IDs in source | 28 |
+| Polity Prelims authored items | 30 |
+| Polity Prelims items with an official source | 0 |
+| Polity facsimile style Mains answers | 12 |
+| Polity Mains answers with Devanagari | 0 |
+| SVG diagrams per Polity Mains answer | 1 |
+| Text labels per Polity Mains SVG | 4 |
+
+The 12 Polity Mains spines do not show examination year, paper or question number. The model blocks contain zero struck words, zero insertions, zero margin notes and zero seven mark data attributes. The selectable Kalam text remains useful for access, but Economy Tier A requires genuine ink plus transcript.
+
+### Economy system now designed
+
+| Layer | Designed | Accepted production |
+|---|---:|---:|
+| Current station duties | 156 | 0 closed |
+| Verified current evidence rows | Schema issued | 0 |
+| Question coverage subtopics | 624 | 0 searched against official papers |
+| Prelims model targets | 936 | 0 authored |
+| Actual question ledger rows | Schema issued | 0 |
+| Tier B Mains blueprint slots | 156 | 0 authored |
+| Tier A handwritten slots | 104 | 0 produced |
+| Hindi Tier A slots | 26 | 0 produced |
+| Visual density station rows | 156 | 0 proofed |
+
+Each display now closes six current rows, PYQ searches for 24 subtopics, 36 Prelims model blueprints, six Tier B Mains blueprints and four Tier A question, data and diagram plans.
+
+### New directives
+
+| ID | Severity | Required result |
+|---|---|---|
+| ECO-P07 | BLOCKER for Displays 27 and 28 | Deposit and inventory official syllabi, notifications, papers and keys |
+| ECO-P08 | BLOCKER at display submission | Close current coverage station by station through verified rows |
+| ECO-P09 | BLOCKER at examination submission | Prevent PYQ mislabelling and close authored question floors |
+| ECO-P10 | BLOCKER at Display 28 | Produce genuine handwritten answers and proof image load on the built surface |
+
+### Harness extension
+
+`audit_economy.py` now validates the 624 question coverage rows, 936 Prelims model targets, 260 Mains slots, 156 current duties and 156 visual density rows. It enforces the question provenance schema and the genuine ink completion states.
+
+Milestone 00 remains BLOCKED. Architecture 05 closes the design gap. It does not create a current fact, a PYQ, a model answer or a chapter draft.

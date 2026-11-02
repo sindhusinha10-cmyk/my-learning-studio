@@ -139,3 +139,32 @@ Raster scenes are optional and must be text free. All numbers, labels and conclu
 6. Every graph has period, geography, unit, denominator, release status and locator.
 7. Every master visual passes the rendered font floor and human proof by slug.
 8. No subtopic is closed by a generic story, stock image or summary sentence.
+
+## 6. Examination, current and visual closure under Architecture 05
+
+This chapter closes under `economy/blueprints/EXAMINATION-AND-CURRENT-ARCHITECTURE-05.md`. Teaching prose alone does not close the chapter.
+
+| Closure duty | Chapter requirement | Canonical record |
+|---|---|---|
+| Current coverage | Six station rows closed across streams: INDIA_CURRENT_2024_FREEZE | `CURRENT-COVERAGE-MATRIX-01.tsv` and `CURRENT-EVIDENCE-LEDGER-01.tsv` |
+| Official PYQ search | All 24 subtopics searched in UPSC Prelims, MPPSC Prelims, UPSC Mains and MPPSC Mains deposited papers | `QUESTION-COVERAGE-LEDGER-01.tsv` and `QUESTION-LEDGER-01.tsv` |
+| Prelims model floor | 36 blueprints: 18 UPSC pattern and 18 MPPSC pattern | `QUESTION-COVERAGE-LEDGER-01.tsv` |
+| Tier B Mains blueprints | `EMA-E11-S1-B`, `EMA-E11-S2-B`, `EMA-E11-S3-B`, `EMA-E11-S4-B`, `EMA-E11-S5-B`, `EMA-E11-S6-B` | `MAINS-ANSWER-LEDGER-01.tsv` |
+| Visual density | Six station rows proofed on the built surface. Scene classes: VECTOR_SCENE_OR_CLEARED_RASTER_REQUIRED: 6 | `VISUAL-DENSITY-LEDGER-01.tsv` |
+
+### Tier A handwritten answer slots
+
+| Slot | Primary station | Track and language | Pen visual duty |
+|---|---|---|---|
+| `EMA-D11-A1` | `E11-S1` MSP, procurement and price deficiency choices | UPSC; ENGLISH; marks pattern 15 | Two pen visual devices: one main diagram and one map, flow, account or mini chart: pen reduction of the station master visual with eight labels or fewer: Price band chart and policy decision matrix |
+| `EMA-D11-A2` | `E11-S3` Storage, warehousing and negotiable receipts | UPSC; ENGLISH; marks pattern 10 | At least one pen diagram placed where the argument turns: pen reduction of the station master visual with eight labels or fewer: Warehouse cutaway and seasonal price line |
+| `EMA-D11-A3` | `E11-S5` Agri exports, quality and logistics | MPPSC; ENGLISH_OR_HINDI; marks pattern LOCK_FROM_MPPSC_NOTIFICATION | At least one pen diagram placed where the argument turns: pen reduction of the station master visual with eight labels or fewer: Trade bars and port quality route |
+| `EMA-D11-A4` | `E11-S6` Madhya Pradesh mandis and One District One Product links | MPPSC; HINDI_REQUIRED; marks pattern LOCK_FROM_MPPSC_NOTIFICATION | At least one pen diagram placed where the argument turns: outline map with three labelled zones, one route and one legend box |
+
+### Chapter examination acceptance additions
+
+1. A question receives the PYQ label only after the official paper is deposited, opened and mapped to station and subtopic IDs.
+2. Every model question carries a visible MODEL label and a recorded trend, syllabus, book, data or current basis.
+3. Every current claim in the chapter resolves to a verified current evidence row with a review date.
+4. Every Tier A slot locks its question, evidence, script data and pen diagram during chapter production, even when ink production is batched later.
+5. Figure and image counts are reported from the built reader surface, with source counts shown separately.

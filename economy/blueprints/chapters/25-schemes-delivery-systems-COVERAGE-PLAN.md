@@ -139,3 +139,32 @@ Raster scenes are optional and must be text free. All numbers, labels and conclu
 6. Every graph has period, geography, unit, denominator, release status and locator.
 7. Every master visual passes the rendered font floor and human proof by slug.
 8. No subtopic is closed by a generic story, stock image or summary sentence.
+
+## 6. Examination, current and visual closure under Architecture 05
+
+This chapter closes under `economy/blueprints/EXAMINATION-AND-CURRENT-ARCHITECTURE-05.md`. Teaching prose alone does not close the chapter.
+
+| Closure duty | Chapter requirement | Canonical record |
+|---|---|---|
+| Current coverage | Six station rows closed across streams: SCHEMES_WATCH | `CURRENT-COVERAGE-MATRIX-01.tsv` and `CURRENT-EVIDENCE-LEDGER-01.tsv` |
+| Official PYQ search | All 24 subtopics searched in UPSC Prelims, MPPSC Prelims, UPSC Mains and MPPSC Mains deposited papers | `QUESTION-COVERAGE-LEDGER-01.tsv` and `QUESTION-LEDGER-01.tsv` |
+| Prelims model floor | 36 blueprints: 18 UPSC pattern and 18 MPPSC pattern | `QUESTION-COVERAGE-LEDGER-01.tsv` |
+| Tier B Mains blueprints | `EMA-E25-S1-B`, `EMA-E25-S2-B`, `EMA-E25-S3-B`, `EMA-E25-S4-B`, `EMA-E25-S5-B`, `EMA-E25-S6-B` | `MAINS-ANSWER-LEDGER-01.tsv` |
+| Visual density | Six station rows proofed on the built surface. Scene classes: VECTOR_SCENE_OR_CLEARED_RASTER_REQUIRED: 6 | `VISUAL-DENSITY-LEDGER-01.tsv` |
+
+### Tier A handwritten answer slots
+
+| Slot | Primary station | Track and language | Pen visual duty |
+|---|---|---|---|
+| `EMA-D25-A1` | `E25-S1` Scheme anatomy: objective, beneficiary and legal basis | UPSC; ENGLISH; marks pattern 15 | Two pen visual devices: one main diagram and one map, flow, account or mini chart: authority timeline with condition boxes and the decision maker at each step |
+| `EMA-D25-A2` | `E25-S3` Central, centrally sponsored and State finance | UPSC; ENGLISH; marks pattern 10 | At least one pen diagram placed where the argument turns: five step flow with one decision gate, one leakage point and one result box |
+| `EMA-D25-A3` | `E25-S5` Output, outcome, evaluation and sunset | MPPSC; ENGLISH_OR_HINDI; marks pattern LOCK_FROM_MPPSC_NOTIFICATION | At least one pen diagram placed where the argument turns: pen reduction of the station master visual with eight labels or fewer: Results chain and evaluation design matrix |
+| `EMA-D25-A4` | `E25-S6` Case laboratories from the B.1 canonical ledger | MPPSC; HINDI_REQUIRED; marks pattern LOCK_FROM_MPPSC_NOTIFICATION | At least one pen diagram placed where the argument turns: two column account with inflow, outflow, stock change and balancing check |
+
+### Chapter examination acceptance additions
+
+1. A question receives the PYQ label only after the official paper is deposited, opened and mapped to station and subtopic IDs.
+2. Every model question carries a visible MODEL label and a recorded trend, syllabus, book, data or current basis.
+3. Every current claim in the chapter resolves to a verified current evidence row with a review date.
+4. Every Tier A slot locks its question, evidence, script data and pen diagram during chapter production, even when ink production is batched later.
+5. Figure and image counts are reported from the built reader surface, with source counts shown separately.

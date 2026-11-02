@@ -28,9 +28,9 @@ The 40 PDFs are Polity resources. Therefore this architecture does not claim a c
 | L2 Topic data planning | `TOPIC-DATA-EXPLANATION-MATRIX-01.tsv` | 156 | What evidence and reader task drive each topic |
 | L3 Subtopic blueprint | `SUBTOPIC-EXPLANATION-BLUEPRINT-01.tsv` | 624 provisional subtopics | Which atoms must be found in books and official evidence |
 | L4 Chapter coverage | `economy/blueprints/chapters/` | 26 plans | How one chapter closes its six topics and 24 subtopics |
-| L5 Current and data registers | `CURRENT-AFFAIRS-LEDGER-01.tsv` plus future indicator and scheme generators | Dated rows | Which current evidence may enter which station |
-| L6 Production | `economy/book/src/` after D2 | 26 teaching files | How approved evidence becomes HTML and SVG |
-| L7 Examination and revision | Displays 27 and 28 plus B.1 to B.4 | Generated outputs | How learning becomes Prelims, Mains and revision use |
+| L5 Current and data registers | Architecture 05, `CURRENT-COVERAGE-MATRIX-01.tsv` and `CURRENT-EVIDENCE-LEDGER-01.tsv` | 156 station duties and dated evidence rows | Which current evidence may enter which station |
+| L6 Production | `economy/book/src/` after D2 and `VISUAL-DENSITY-LEDGER-01.tsv` | 26 teaching files and 156 visual rows | How approved evidence becomes HTML, SVG and served images |
+| L7 Examination and revision | Architecture 05, question ledgers, Mains answer ledger, Displays 27 and 28 plus B.1 to B.4 | 624 coverage rows, 936 Prelims model targets and 260 Mains slots | How learning becomes PYQs, model questions, handwritten Mains answers and revision use |
 
 ## 2A. Module logic and dependencies
 
@@ -93,6 +93,8 @@ Every chapter plan contains a six topic data spine, 24 subtopics, the evidence t
 
 A chapter cannot close by station headings alone. It closes only when all 24 subtopics have an evidence object or approved downgrade, all six reader tasks have been recalculated, and every deposited book has been searched for coverage or a recorded gap.
 
+Architecture 05 adds the examination and current closure for every chapter: six current coverage rows, official PYQ searches across four service and stage tracks, 36 Prelims model blueprints, six Tier B Mains blueprints and four Tier A handwritten slots with question, data and diagram plans.
+
 ## 6. SVG, chart and infographic families
 
 | Family | Use when | Volume 4 examples |
@@ -134,19 +136,32 @@ The chart follows the data form. A map needs a denominator and rank strip. A mod
 
 Raster images carry zero typography. SVG text carries panel numbers, terms, dates, values and conclusions. Phone views restack panels instead of shrinking words below the 11 px rendered floor.
 
+Visual acceptance is measured on the built reader surface through `VISUAL-DENSITY-LEDGER-01.tsv`. Every station requires one master explanatory plate, four visible subtopic components, one data twin and one hand redraw version. An unused asset or source token is not a served image.
+
 ## 8. Current research architecture
 
 India structural, India current, banking awareness, MP economy, data watch and schemes watch stay in separate ledger streams. A current item enters a chapter only when it updates the same variable, rule, stock, flow or outcome already specified for a subtopic.
 
 Banking awareness and MP economy remain separate generated revision briefs. They are views of verified ledger rows, not separately authored news summaries.
 
-## 9. Production sequence
+The structural window runs from 2020 to 2024. The detailed current window runs from 2024 to the freeze date. Each station has one row in `CURRENT-COVERAGE-MATRIX-01.tsv`, and each accepted update requires a row in `CURRENT-EVIDENCE-LEDGER-01.tsv`.
 
-1. Deposit and map all economics books.
-2. Run D1 data discovery for one chapter at a time, in parallel by module.
-3. Lock D2 explanation and visual treatment station by station.
-4. Close the 24 subtopic coverage rows for that chapter.
+## 9. Examination architecture
+
+`EXAMINATION-AND-CURRENT-ARCHITECTURE-05.md` governs previous year questions, model questions, Display 27 and Display 28.
+
+Only a deposited and opened official paper can create a `PYQ_OFFICIAL` row. Model and current model questions remain visibly labelled. The authored bank floor is 936 Prelims model targets. The Mains floor is 156 Tier B blueprints, 104 Tier A handwritten answers and 624 subtopic value additions.
+
+A Tier A handwritten answer requires a genuine ink layer, hand drawn visual devices, a complete typed transcript and a separate examiner detail layer. A handwriting font alone remains a mockup.
+
+## 10. Production sequence
+
+1. Deposit and map all economics books, official examination papers, syllabi and notifications.
+2. Extract and classify official questions while D1 data discovery proceeds by module.
+3. Lock D2 explanation, visual density, current route and examination bridge station by station.
+4. Close the 24 subtopic, question, current and visual rows for that chapter.
 5. Draft, audit and report one chapter at a time.
-6. Generate examination and back matter only from verified registers.
+6. Generate Display 27, the Mains Answer Lab and back matter only from verified registers.
+7. Produce Tier A handwritten answers after their questions, scripts, data and pen diagrams pass audit.
 
-At present, economics books deposited equal zero, D1 returns equal zero, D2 locks equal zero and chapter drafts equal zero. The architecture is ready for source lock, not a completion claim.
+At present, economics books deposited equal zero, official question rows equal zero, verified current rows equal zero, D1 returns equal zero, D2 locks equal zero and chapter drafts equal zero. The architecture is ready for source lock, not a completion claim.

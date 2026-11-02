@@ -32,6 +32,13 @@ Open the current branch versions before writing anything.
 | `economy/blueprints/chapters/*-COVERAGE-PLAN.md` | One governing plan per chapter, each with six topics and 24 subtopics |
 | `economy/research/SUBTOPIC-EXPLANATION-BLUEPRINT-01.tsv` | 624 provisional subtopics with evidence, visual component, MP rule and current route |
 | `economy/research/BOOK-TOC-COVERAGE-LEDGER-01.tsv` | One row per deposited book chapter after economics books are deposited and mapped |
+| `economy/blueprints/EXAMINATION-AND-CURRENT-ARCHITECTURE-05.md` | Governing system for current affairs, official PYQs, model questions, Display 27, handwritten Display 28 and image density |
+| `economy/research/CURRENT-COVERAGE-MATRIX-01.tsv` | One current closure duty for each of the 156 stations |
+| `economy/research/CURRENT-EVIDENCE-LEDGER-01.tsv` | Strict schema for accepted dated current facts. It contains zero invented rows at issue |
+| `economy/research/QUESTION-COVERAGE-LEDGER-01.tsv` | Four track PYQ search duty, 936 Prelims model targets and Mains role for all 624 subtopics |
+| `economy/research/QUESTION-LEDGER-01.tsv` | Strict provenance schema for actual questions. It contains zero invented rows at issue |
+| `economy/research/MAINS-ANSWER-LEDGER-01.tsv` | 104 Tier A handwritten slots and 156 Tier B answer blueprint slots |
+| `economy/research/VISUAL-DENSITY-LEDGER-01.tsv` | Master visual, scene, raster, data twin, hand redraw and built surface proof for all 156 stations |
 
 The oversight control commit is `160334cf28f2e0435a2fb1e74940620cc52c8482`. Fetch the branch before starting because Auditor 2 may append verdicts while you work.
 
@@ -57,7 +64,17 @@ Do not assume that earlier chat claims are present in Git.
 | Subtopic data discovery returns accepted | 0 of 624 |
 | Topic explanation locks approved | 0 of 156 |
 | Current collection queue cards | 9 |
+| Current station duties designed | 156 |
 | Dated current evidence rows accepted | 0 |
+| Question coverage rows designed | 624 |
+| Actual question ledger rows | 0 |
+| Prelims model targets designed | 936 |
+| Tier B Mains blueprint slots designed | 156 |
+| Tier A handwritten slots designed | 104 |
+| Hindi Tier A slots designed | 26 |
+| Tier A handwritten answers completed | 0 |
+| Visual density rows designed | 156 |
+| Visual rows proofed on a built surface | 0 |
 
 Commit prefix `a1c71ed` was not reachable from the fetched repository during the intake audit. You must locate and publish the claimed material, or report the blocker with exact evidence.
 
@@ -79,6 +96,18 @@ Do this before chapter prose.
 12. Append the WU-E0 completion report to `PROGRESS-REPORT.md`.
 13. Push and send the completion update required by section 4.
 
+### 3A. Parallel WU-E0X: official examination source lock
+
+Run this inventory in parallel with WU-E0. Report it as `KC-E0X` when pushed.
+
+1. Locate the current UPSC and MPPSC syllabi and notifications.
+2. Locate official UPSC and MPPSC Prelims papers, Mains papers and answer keys where the commission publishes them.
+3. Place deposited examination files under `economy/resource/exam/` unless Auditor 2 approves another path in writing.
+4. Inventory commission, examination, year, paper, language, file path, SHA-256, page count, official key status and extraction state.
+5. Separate deposited files, official online locators not yet deposited and missing years.
+6. Do not extract a PYQ claim from a solved paper book, coaching compilation or memory based register.
+7. If the official set is missing, send the exact blocker. Chapter source mapping may continue, but every question output remains MODEL design only and Displays 27 and 28 remain blocked as PYQ products.
+
 If the files are not present locally, stop the drafting queue. Send a blocker update naming the paths searched, the Git commands used and the exact missing material. Do not invent substitutes and do not call local knowledge a source deposit.
 
 ## 4. Update law: report every completed work item
@@ -88,12 +117,15 @@ If the files are not present locally, stop the drafting queue. Send a blocker up
 Send an update immediately after each of these events:
 
 1. WU-E0 source lock is pushed.
-2. One teaching display is pushed.
-3. One ten row scheme research batch is pushed.
-4. Display 27, Display 28 or one back matter suite is pushed.
-5. A patch directive is fixed and pushed.
-6. A lane becomes blocked.
-7. A work session ends with work still in progress.
+2. WU-E0X official examination inventory is pushed.
+3. One teaching display is pushed.
+4. One ten row scheme research batch is pushed.
+5. One question extraction or model blueprint batch is pushed.
+6. One Tier A handwritten answer batch is pushed.
+7. Display 27, Display 28 or one back matter suite is pushed.
+8. A patch directive is fixed and pushed.
+9. A lane becomes blocked.
+10. A work session ends with work still in progress.
 
 Do not silently accumulate three or four displays and report them together. Parallel work does not permit bulk reporting.
 
@@ -113,9 +145,12 @@ Use IDs in this pattern:
 | Work | Report ID |
 |---|---|
 | Source lock | `KC-E0` |
+| Official examination inventory | `KC-E0X` |
 | Display 02 | `KC-E02` |
 | Display 17 | `KC-E17` |
 | Scheme batch 3 | `KC-SCHB-03` |
+| Question batch 3 | `KC-QB-03` |
+| Tier A handwritten batch 2 | `KC-MAINS-A02` |
 | Display 27 | `KC-E27` |
 | Display 28 | `KC-E28` |
 | Back matter suite B.1 | `KC-B1` |
@@ -154,7 +189,12 @@ Station IDs completed:
 Sources opened:
 Data vintages:
 Figures completed:
+Source and built figure and raster counts:
 Scheme rows changed:
+Current evidence IDs and review dates:
+PYQ searches and question rows by class:
+Prelims model and Mains slots changed:
+Tier A ink, diagram, transcript and examiner states:
 Validation commands and exit codes:
 Station word counts:
 Longest sentence by station:
@@ -182,6 +222,17 @@ Displays submitted: x of 28
 Displays auditor accepted: x of 28
 Scheme rows included: x of 100
 Scheme rows excluded with reason: x of 100
+Verified current evidence rows: x
+Current station duties closed: x of 156
+Questions PYQ_OFFICIAL: x
+Questions PYQ_REGISTER_ONLY: x
+Questions MODEL: x
+Questions CURRENT_MODEL: x
+Prelims model blueprints completed: x of 936
+Tier B Mains blueprints completed: x of 156
+Tier A handwritten answers completed: x of 104
+Hindi Tier A answers completed: x of 26
+Visual rows proofed on built surface: x of 156
 Open BLOCKER directives: x
 Open MAJOR directives: x
 ```
@@ -222,7 +273,9 @@ Divide work by lane when your environment supports parallel execution or subagen
 | Lane | Responsibility |
 |---|---|
 | INT | Integration owner. Fetches, lands commits, updates shared ledgers, appends reports and pushes. |
-| SRC | Resource intake, bibliography, OCR, official data map, scheme research and official question paper inventory |
+| SRC | Resource intake, bibliography, OCR, official data map, current evidence and scheme research |
+| EXAM | Official syllabus, notification, question paper and key inventory; PYQ extraction; model question blueprinting; Display 27 generation inputs |
+| MAINS | Tier B skeletons, Tier A script audit, pen diagram plans, genuine ink production records, transcripts and examiner layers |
 | L1 | Module 1: Displays 01 to 04 |
 | L2 | Module 2: Displays 05 to 08 |
 | L3 | Module 3: Displays 09 to 12 |
@@ -261,7 +314,11 @@ INT alone updates these files during landing:
 2. `economy/work/STATION-COVERAGE-LEDGER-01.tsv` draft fields
 3. `economy/research/SCHEMES-LEDGER-01.tsv`
 4. `economy/research/RESOURCE-MANIFEST-01.tsv` after WU-E0 corrections
-5. Shared CSS, templates or build files, if they are created later
+5. `economy/research/CURRENT-EVIDENCE-LEDGER-01.tsv` status fields
+6. `economy/research/QUESTION-LEDGER-01.tsv` during batch landing
+7. `economy/research/MAINS-ANSWER-LEDGER-01.tsv` production fields
+8. `economy/research/VISUAL-DENSITY-LEDGER-01.tsv` built count and proof fields
+9. Shared CSS, templates or build files, if they are created later
 
 Never edit the `auditor_status` field. That field belongs to Auditor 2.
 
@@ -287,7 +344,7 @@ Run these tasks in parallel:
 3. L1 to L7 prepare station source maps from the station ledger.
 4. SRC prepares the official data source map for all 26 displays.
 5. SRC begins the scheme candidate audit from official sources.
-6. SRC inventories official UPSC and MPPSC question material if it is deposited.
+6. EXAM completes WU-E0X for official UPSC and MPPSC syllabi, notifications, papers and keys.
 
 A source map is preparation only. It is not a completed display.
 
@@ -331,25 +388,31 @@ After its opener is submitted, each lane proceeds in display order.
 
 A slow lane does not block a ready lane. A patched lane fixes its own defect before its next display.
 
-### Wave 4: Schemes in parallel batches
+### Wave 4: Schemes, questions and current evidence in parallel batches
 
 SRC researches schemes in ten row batches while teaching lanes proceed.
 
-Each batch is a separate landed update. Do not wait for all 100 rows.
+EXAM extracts official questions and authors model blueprints in auditable batches. MAINS locks Tier B skeletons and Tier A scripts and diagram plans as each display closes.
+
+Each batch is a separate landed update. Do not wait for all 100 scheme rows, all 936 model targets or all 260 Mains slots.
 
 Display 25 and B.1 must use the same canonical ledger. Do not create a second scheme list.
 
-### Wave 5: Examination apparatus and back matter
+Display 27 and Display 28 must use `QUESTION-LEDGER-01.tsv`. Do not create a second question list.
 
-Build Display 27 only from deposited official Prelims material.
+### Wave 5: Examination apparatus, handwritten production and back matter
 
-Build Display 28 only from deposited official Mains material.
+Generate Display 27 from the question ledger with UPSC and MPPSC tracks separated and PYQ classes visible before every question.
+
+Generate Display 28 from the question and Mains answer ledgers. Complete all Tier B blueprints before mass Tier A ink production.
+
+Produce Tier A in batches after question, script, data and diagram audits pass. The first batch contains one gold answer from each of four different data forms.
 
 Prelims and Mains remain separate. UPSC and MPPSC tracks remain separate inside each apparatus.
 
 Generate B.1 to B.4 from canonical registers. Do not author a disconnected copy.
 
-Each of E27, E28, B.1, B.2, B.3 and B.4 receives its own completion update.
+Each question batch, Tier A batch, E27, E28, B.1, B.2, B.3 and B.4 receives its own completion update.
 
 ## 7. Landing and Git discipline
 
@@ -447,9 +510,12 @@ Before drafting a display, prepare one row per station:
 | Data period | Exact year, quarter or date |
 | Geography | India, Madhya Pradesh, district or other unit |
 | Release status | Advance, provisional, revised or final |
-| Figure needed | Slug and type |
+| Figure needed | Slug, type, scene class and hand redraw duty from `VISUAL-DENSITY-LEDGER-01.tsv` |
 | Scheme link | Scheme row ID where relevant |
-| Exam link | Prelims fact or Mains frame where relevant |
+| Current link | Current evidence ID or dated no material change finding |
+| PYQ search | Result for UPSC Prelims, MPPSC Prelims, UPSC Mains and MPPSC Mains by subtopic |
+| Model question link | Prelims blueprint IDs and question ledger rows |
+| Mains link | Tier B slot, Tier A slot where assigned, pen diagram and value addition |
 
 Place the finished source map in the completion report.
 
@@ -471,7 +537,9 @@ Do not copy textbook prose. Synthesise, explain and cite the locator in the repo
 
 Place developments from 2020 to the current frozen exam date in their subject stations.
 
-Give more detailed treatment to 2024 to current developments. Keep important earlier turning points where they explain the present system.
+Treat 2020 to 2024 as the structural record. Treat 2024 to the freeze date as the detailed current record. Keep important earlier turning points where they explain the present system.
+
+Close the station row in `CURRENT-COVERAGE-MATRIX-01.tsv`. Add accepted facts only to `CURRENT-EVIDENCE-LEDGER-01.tsv` with event date, old position, new position, official locator, opened date and next review date.
 
 Display 26 is the current economy laboratory. It does not excuse stale evidence in Displays 01 to 25.
 
@@ -510,9 +578,32 @@ Keep these research streams separate before placing evidence in chapter homes:
 5. Data watch for release methods, base years and revisions.
 6. Schemes watch for design, finance, status and outcome changes.
 
-Displays 07 and 08 draw current banking evidence from `CURRENT-AFFAIRS-LEDGER-01.tsv`. Displays 17 to 23 draw Madhya Pradesh current evidence from the MP stream. Display 26 presents the separate revision briefs and then points back to their chapter homes.
+Displays 07 and 08 draw current banking evidence from verified rows in `CURRENT-EVIDENCE-LEDGER-01.tsv`. Displays 17 to 23 draw Madhya Pradesh current evidence from the MP stream. Display 26 presents the separate revision briefs and then points back to their chapter homes.
 
 Tag Display 08 market concepts for the future stock market book. Teach banks, primary and secondary markets, depositories, clearing, disclosure and investor protection as foundations. Do not add trading tips, price prediction or personal investment advice.
+
+### 8.10 PYQs, model questions and handwritten Mains answers
+
+Follow Architecture 05 for every display. Do not postpone all examination work until Displays 27 and 28.
+
+For each display, close these rows during chapter production:
+
+1. Search the deposited official papers for all 24 subtopics across UPSC Prelims, MPPSC Prelims, UPSC Mains and MPPSC Mains.
+2. Record found, searched with none found, or not searched because the official set is incomplete.
+3. Add every actual question to `QUESTION-LEDGER-01.tsv` with its provenance class.
+4. Complete 36 Prelims model blueprints: 18 UPSC pattern and 18 MPPSC pattern.
+5. Complete six Tier B Mains blueprints, one per station.
+6. Lock four Tier A slots with question ID, script evidence, dated data, MP rule and pen diagram plan.
+7. Lock the one Hindi Tier A slot assigned to the display.
+8. Add one Mains value addition atom for every subtopic.
+
+Only an opened official paper creates `PYQ_OFFICIAL`. A register or solved book creates at most `PYQ_REGISTER_ONLY`, which remains unpublished as a question card. Authored questions are `MODEL` or `CURRENT_MODEL`, use MOD in the question ID and carry a visible model label.
+
+A Prelims item must give options, key, reason for the key, reason each distractor fails, trap type, data vintage and exact station link. A current Prelims item also gives current ID, event date and review date.
+
+A Tier A answer is not a typed paragraph and not a handwriting font page. It requires a genuine ink layer from a human written page or retained digital pen strokes. It also requires hand drawn visual devices, a complete typed transcript and a separate examiner detail block.
+
+Use one pen diagram in a 10 mark pattern answer. Use two pen visual devices in a 15 mark pattern answer. Place them where the argument turns. Record `GENUINE_INK_VERIFIED` only after the production source is inspected. Record PASS separately for diagram, transcript and examiner review.
 
 ## 9. Figure and visual contract
 
@@ -535,6 +626,10 @@ For every figure:
 13. Give every major display plate a hand redraw version with eight labels or fewer.
 14. Record the data matrix row and D2 evidence object that supplied every figure claim.
 15. Keep comic treatment dignified for poverty, debt, work, gender, tribal life and distress.
+16. Close the station row in `VISUAL-DENSITY-LEDGER-01.tsv` with source and built figure counts kept separate.
+17. Count a raster or scene as served only when it appears on the built reader surface at the named station.
+18. Register every raster or scene asset with fact carried, source or creation record, licence, caption, alt text and zero typography proof.
+19. Reject a generic repeated carrier that carries no station fact, however clean its geometry appears.
 
 A master SVG story board may hold four to six panels. Each panel may be a vector scene or a clean text free raster image clipped inside the SVG. Panel numbers, speech text, labels, arrows, numbers and conclusions are SVG text or shapes.
 
@@ -616,9 +711,14 @@ A display is ready for audit only when all statements below are true:
 16. Required figures have human proof recorded by slug.
 17. Relevant schemes resolve to ledger rows.
 18. The station ledger draft fields are updated.
-19. The completion report is appended.
-20. Content and report commits are pushed.
-21. The chat update gives the final pushed head.
+19. Six current station duties are closed through verified rows or dated no material change findings.
+20. Official PYQ searches are recorded for all 24 subtopics across four service and stage tracks.
+21. Thirty six Prelims model blueprints, six Tier B Mains blueprints and 24 Mains value additions are recorded.
+22. Four Tier A slots have question, evidence, script data and pen diagram plans locked.
+23. Six visual density rows carry built surface counts and human proof results.
+24. The completion report is appended.
+25. Content and report commits are pushed.
+26. The chat update gives the final pushed head.
 
 If one item fails, submit only as a patch needed progress note or fix it before claiming display completion.
 
@@ -628,16 +728,19 @@ Begin now in this order:
 
 1. Send a startup update with the fetched branch head and the result of the `a1c71ed` local search.
 2. Complete and push WU-E0, or send the blocker update.
-3. Append the `KC-E0` report and send the completion update.
-4. Build Display 02 as `KC-E02`.
-5. While Display 02 is audited, finish all Wave 2 source maps.
-6. After Display 02 passes, launch Displays 01, 05, 09, 13, 17, 21 and 24 in parallel lanes.
-7. Land and report each finished display immediately.
-8. Continue each lane through Wave 3 without waiting for slower lanes.
-9. Land one scheme batch after each ten researched rows.
-10. Build Displays 27 and 28 only from deposited official question sources.
-11. Generate B.1 to B.4 only from canonical registers.
-12. Request Auditor 2 review after every landed item.
+3. Complete and push WU-E0X in parallel, or send its exact examination source blocker.
+4. Append the `KC-E0` and `KC-E0X` reports and send their completion updates.
+5. Build Display 02 as `KC-E02`, including its current, question, Mains planning and visual density rows.
+6. While Display 02 is audited, finish all Wave 2 source maps and begin official question extraction where papers are deposited.
+7. After Display 02 passes, launch Displays 01, 05, 09, 13, 17, 21 and 24 in parallel lanes.
+8. Land and report each finished display immediately.
+9. Continue each lane through Wave 3 without waiting for slower lanes.
+10. Land one scheme batch after each ten researched rows.
+11. Land question extraction and model blueprint batches as they close. Do not hold them for Display 27.
+12. Lock Tier B and Tier A plans display by display. Produce Tier A gold answers before mass ink production.
+13. Generate Displays 27 and 28 only from the canonical question and Mains ledgers.
+14. Generate B.1 to B.4 only from canonical registers.
+15. Request Auditor 2 review after every landed item.
 
 ## 14. Startup update to send before drafting
 
@@ -651,6 +754,8 @@ Authority files opened:
 Local search for a1c71ed:
 Assignment brief found:
 Resource files found:
+Official syllabi and notifications found:
+Official question papers and keys found:
 Parallel lanes activated:
 First work item:
 First completion update will follow:
@@ -671,6 +776,10 @@ The startup update is not a completion claim.
 8. Do not merge Prelims and Mains apparatus.
 9. Do not report local work as a branch milestone.
 10. Do not wait until all 26 displays are drafted before reporting.
+11. Do not label a model, register or coaching question as a previous year question.
+12. Do not close a Tier A Mains slot with a handwriting font alone.
+13. Do not count an unused image asset, gallery entry or source token as a served image.
+14. Do not publish a current Prelims item after its review date without renewed verification.
 
 ## 16. Operating principle
 

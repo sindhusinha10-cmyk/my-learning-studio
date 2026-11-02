@@ -7,7 +7,8 @@ Run from the repository root:
     python3 economy/work/audit_economy.py --allow-incomplete
 
 The harness checks the resource manifest, the 156 station ledger, the
-58 column schemes ledger and any authored HTML under economy/book/src.
+58 column schemes ledger, the current, question, Mains answer and
+visual density ledgers, and any authored HTML under economy/book/src.
 
 Exit codes: 0 pass, 1 audit gate failure, 2 structural input error.
 """
@@ -48,6 +49,69 @@ EXPECTED_RESOURCE_HEADERS = [
     "page_count", "ocr_status", "ocr_sample_pages", "chapter_map_status",
     "permitted_use", "primary_display_range", "source_class", "reviewer",
     "last_verified", "notes",
+]
+
+EXPECTED_QUESTION_COVERAGE_HEADERS = [
+    "subtopic_id", "display_no", "station_id", "station_title",
+    "subtopic_title", "topic_data_form", "upsc_prelims_pyq_search",
+    "mppsc_prelims_pyq_search", "upsc_mains_pyq_search",
+    "mppsc_mains_pyq_search", "upsc_prelims_model_target",
+    "mppsc_prelims_model_target", "prelims_item_form",
+    "mains_value_addition_target", "mains_role", "tier_a_candidate",
+    "hand_diagram_candidate", "current_route", "official_paper_status",
+    "question_coverage_status", "auditor_status", "notes",
+]
+
+EXPECTED_QUESTION_HEADERS = [
+    "question_id", "question_class", "exam_track", "stage", "exam_year",
+    "paper", "question_no", "marks", "word_limit", "language",
+    "question_text_or_locator", "options_text", "official_key",
+    "key_source_locator", "source_paper_path_or_url", "source_page",
+    "source_opened_date", "syllabus_unit", "display_no", "station_id",
+    "subtopic_ids", "demand_limbs", "answer_status",
+    "prelims_solution_status", "mains_tier", "handwriting_status",
+    "diagram_status", "transcript_status", "examiner_review_status",
+    "current_affairs_ids", "trend_basis", "auditor_status", "notes",
+]
+
+EXPECTED_MAINS_HEADERS = [
+    "answer_slot_id", "tier", "display_no", "primary_station_id",
+    "primary_station_title", "linked_subtopic_ids", "exam_track",
+    "marks_pattern", "word_band_rule", "language_requirement",
+    "question_id", "question_class_rule", "demand_focus",
+    "required_hand_diagram", "required_data_or_case", "mp_angle_rule",
+    "handwriting_mode", "transcript_requirement",
+    "examiner_rubric_requirement", "production_status", "auditor_status",
+    "notes",
+]
+
+EXPECTED_CURRENT_EVIDENCE_HEADERS = [
+    "current_id", "stream", "window", "event_date", "title",
+    "jurisdiction", "geography", "affected_variable_or_rule",
+    "old_position", "new_position", "why_it_matters", "display_no",
+    "station_id", "subtopic_ids", "data_table_locator",
+    "chart_or_visual_update", "scheme_id", "question_ids",
+    "official_source_title", "official_source_locator",
+    "source_opened_date", "verification_status", "next_review_date",
+    "freeze_status", "auditor_status", "notes",
+]
+
+EXPECTED_CURRENT_COVERAGE_HEADERS = [
+    "station_id", "display_no", "station_title", "primary_stream",
+    "secondary_streams", "structural_2020_2024_requirement",
+    "current_2024_freeze_requirement", "official_release_watch",
+    "update_trigger", "station_home", "display_26_output", "prelims_use",
+    "mains_use", "coverage_status", "auditor_status", "notes",
+]
+
+EXPECTED_VISUAL_DENSITY_HEADERS = [
+    "station_id", "display_no", "station_title",
+    "master_visual_from_matrix", "minimum_visual_load",
+    "scene_requirement", "raster_requirement", "data_twin_requirement",
+    "hand_redraw_requirement", "image_register_requirement",
+    "source_surface_figure_count", "built_surface_figure_count",
+    "built_surface_raster_count", "human_proof_status", "visual_status",
+    "auditor_status", "notes",
 ]
 
 REGISTER_MARKERS = [
@@ -263,7 +327,18 @@ def main(argv=None):
     station_path = root / "economy/work/STATION-COVERAGE-LEDGER-01.tsv"
     schemes_path = root / "economy/research/SCHEMES-LEDGER-01.tsv"
     resource_path = root / "economy/research/RESOURCE-MANIFEST-01.tsv"
-    for path in [architecture_path, station_path, schemes_path, resource_path]:
+    subtopic_path = root / "economy/research/SUBTOPIC-EXPLANATION-BLUEPRINT-01.tsv"
+    question_coverage_path = root / "economy/research/QUESTION-COVERAGE-LEDGER-01.tsv"
+    question_path = root / "economy/research/QUESTION-LEDGER-01.tsv"
+    mains_path = root / "economy/research/MAINS-ANSWER-LEDGER-01.tsv"
+    current_evidence_path = root / "economy/research/CURRENT-EVIDENCE-LEDGER-01.tsv"
+    current_coverage_path = root / "economy/research/CURRENT-COVERAGE-MATRIX-01.tsv"
+    visual_density_path = root / "economy/research/VISUAL-DENSITY-LEDGER-01.tsv"
+    for path in [
+        architecture_path, station_path, schemes_path, resource_path,
+        subtopic_path, question_coverage_path, question_path, mains_path,
+        current_evidence_path, current_coverage_path, visual_density_path,
+    ]:
         if not path.exists():
             bad(f"missing required file: {path.relative_to(root)}")
     if structural:
@@ -360,6 +435,187 @@ def main(argv=None):
     if included == 0:
         fail("schemes ledger has zero included rows; B.1 cannot generate")
 
+    _subtopic_headers, subtopic_rows = load_tsv(subtopic_path)
+    expected_subtopic_ids = []
+    for station_id in architecture:
+        expected_subtopic_ids.extend(
+            f"{station_id}.{number}" for number in range(1, 5)
+        )
+    subtopic_ids = [row.get("subtopic_id", "") for row in subtopic_rows]
+    if subtopic_ids != expected_subtopic_ids:
+        bad("subtopic blueprint IDs are not the 624 station subtopics in order")
+    valid_subtopics = set(expected_subtopic_ids)
+
+    def split_ids(value):
+        return [
+            item.strip() for item in re.split(r"[;,]", value or "")
+            if item.strip()
+        ]
+
+    question_coverage_headers, question_coverage_rows = load_tsv(
+        question_coverage_path
+    )
+    if question_coverage_headers != EXPECTED_QUESTION_COVERAGE_HEADERS:
+        bad("question coverage ledger headers do not match the frozen schema")
+    if [row.get("subtopic_id", "") for row in question_coverage_rows] != expected_subtopic_ids:
+        bad("question coverage ledger does not contain the 624 subtopics in order")
+    prelims_model_targets = 0
+    tier_a_candidates = 0
+    tier_b_primary = 0
+    for row in question_coverage_rows:
+        for field in ["upsc_prelims_model_target", "mppsc_prelims_model_target"]:
+            try:
+                prelims_model_targets += int(row.get(field) or 0)
+            except ValueError:
+                bad(f"{row.get('subtopic_id')}: non integer {field}")
+        if row.get("tier_a_candidate") == "YES":
+            tier_a_candidates += 1
+        if row.get("mains_role") == "TIER_B_BLUEPRINT_PRIMARY":
+            tier_b_primary += 1
+        if row.get("station_id") not in valid_stations:
+            bad(f"{row.get('subtopic_id')}: question coverage station does not resolve")
+    if prelims_model_targets != 936:
+        bad(f"question coverage Prelims model targets total {prelims_model_targets}, expected 936")
+    if tier_a_candidates != 104:
+        bad(f"question coverage Tier A candidates total {tier_a_candidates}, expected 104")
+    if tier_b_primary != 156:
+        bad(f"question coverage Tier B primary rows total {tier_b_primary}, expected 156")
+
+    question_headers, question_rows = load_tsv(question_path)
+    if question_headers != EXPECTED_QUESTION_HEADERS:
+        bad("question ledger headers do not match the frozen schema")
+    question_ids = [row.get("question_id", "") for row in question_rows]
+    if len(set(question_ids)) != len(question_ids):
+        bad("question ledger contains duplicate question_id values")
+    question_classes = Counter()
+    allowed_classes = {"PYQ_OFFICIAL", "PYQ_REGISTER_ONLY", "MODEL", "CURRENT_MODEL"}
+    for row in question_rows:
+        question_id = row.get("question_id", "")
+        question_class = row.get("question_class", "")
+        question_classes[question_class] += 1
+        if question_class not in allowed_classes:
+            bad(f"{question_id}: unknown question_class {question_class!r}")
+            continue
+        if row.get("station_id") not in valid_stations:
+            fail(f"{question_id}: station does not resolve")
+        for subtopic_id in split_ids(row.get("subtopic_ids")):
+            if subtopic_id not in valid_subtopics:
+                fail(f"{question_id}: subtopic does not resolve: {subtopic_id}")
+        if question_class == "PYQ_OFFICIAL":
+            for field in [
+                "exam_year", "paper", "question_text_or_locator",
+                "source_paper_path_or_url", "source_opened_date",
+            ]:
+                if not row.get(field):
+                    fail(f"{question_id}: PYQ_OFFICIAL row lacks {field}")
+            if row.get("stage") == "PRELIMS":
+                if not row.get("options_text"):
+                    fail(f"{question_id}: PYQ_OFFICIAL Prelims row lacks options_text")
+                if not row.get("key_source_locator") and "NO_OFFICIAL_KEY_PUBLISHED" not in row.get("notes", ""):
+                    fail(f"{question_id}: PYQ_OFFICIAL Prelims row lacks an official key locator")
+        if question_class == "PYQ_REGISTER_ONLY" and row.get("answer_status") == "PUBLISHED":
+            fail(f"{question_id}: PYQ_REGISTER_ONLY row is marked PUBLISHED")
+        if question_class in {"MODEL", "CURRENT_MODEL"}:
+            if "MOD" not in question_id:
+                fail(f"{question_id}: model question ID does not contain MOD")
+            if not row.get("trend_basis"):
+                fail(f"{question_id}: model question lacks trend_basis")
+            if question_class == "CURRENT_MODEL" and not row.get("current_affairs_ids"):
+                fail(f"{question_id}: CURRENT_MODEL row lacks current_affairs_ids")
+        if row.get("mains_tier") == "TIER_A_HANDWRITTEN" and row.get("answer_status") in {"COMPLETED", "PUBLISHED"}:
+            if row.get("handwriting_status") != "GENUINE_INK_VERIFIED":
+                fail(f"{question_id}: completed Tier A answer lacks GENUINE_INK_VERIFIED")
+            for field in ["diagram_status", "transcript_status", "examiner_review_status"]:
+                if not row.get(field, "").startswith("PASS"):
+                    fail(f"{question_id}: completed Tier A answer lacks PASS in {field}")
+    if not question_rows:
+        fail("question ledger has zero actual question rows; Displays 27 and 28 cannot generate")
+
+    mains_headers, mains_rows = load_tsv(mains_path)
+    if mains_headers != EXPECTED_MAINS_HEADERS:
+        bad("Mains answer ledger headers do not match the frozen schema")
+    mains_ids = [row.get("answer_slot_id", "") for row in mains_rows]
+    if len(set(mains_ids)) != len(mains_ids):
+        bad("Mains answer ledger contains duplicate answer_slot_id values")
+    mains_tiers = Counter(row.get("tier", "") for row in mains_rows)
+    if mains_tiers != Counter({"TIER_A_HANDWRITTEN": 104, "TIER_B_BLUEPRINT": 156}):
+        bad(f"Mains answer tier counts differ from Architecture 05: {dict(mains_tiers)}")
+    hindi_tier_a = 0
+    tier_a_completed = 0
+    for row in mains_rows:
+        slot_id = row.get("answer_slot_id", "")
+        if row.get("primary_station_id") not in valid_stations:
+            bad(f"{slot_id}: primary station does not resolve")
+        for subtopic_id in split_ids(row.get("linked_subtopic_ids")):
+            if subtopic_id not in valid_subtopics:
+                bad(f"{slot_id}: linked subtopic does not resolve: {subtopic_id}")
+        if row.get("tier") == "TIER_A_HANDWRITTEN":
+            if row.get("language_requirement") == "HINDI_REQUIRED":
+                hindi_tier_a += 1
+            if row.get("production_status") == "COMPLETED":
+                tier_a_completed += 1
+                if row.get("handwriting_mode") != "GENUINE_INK_LAYER_PLUS_TYPED_TRANSCRIPT":
+                    fail(f"{slot_id}: completed Tier A slot does not use the genuine ink standard")
+                if not row.get("question_id"):
+                    fail(f"{slot_id}: completed Tier A slot lacks question_id")
+    if hindi_tier_a != 26:
+        bad(f"Mains answer ledger Hindi Tier A slots total {hindi_tier_a}, expected 26")
+    if tier_a_completed == 0:
+        fail("Mains Tier A production incomplete: 0 of 104 handwritten slots are COMPLETED")
+
+    current_evidence_headers, current_evidence_rows = load_tsv(
+        current_evidence_path
+    )
+    if current_evidence_headers != EXPECTED_CURRENT_EVIDENCE_HEADERS:
+        bad("current evidence ledger headers do not match the frozen schema")
+    current_verified = 0
+    for row in current_evidence_rows:
+        current_id = row.get("current_id", "")
+        if row.get("station_id") not in valid_stations:
+            fail(f"{current_id}: station does not resolve")
+        for subtopic_id in split_ids(row.get("subtopic_ids")):
+            if subtopic_id not in valid_subtopics:
+                fail(f"{current_id}: subtopic does not resolve: {subtopic_id}")
+        if row.get("verification_status") == "VERIFIED":
+            current_verified += 1
+            for field in [
+                "event_date", "official_source_title",
+                "official_source_locator", "source_opened_date",
+                "next_review_date",
+            ]:
+                if not row.get(field):
+                    fail(f"{current_id}: VERIFIED current row lacks {field}")
+    if current_verified == 0:
+        fail("current evidence ledger has zero VERIFIED rows")
+
+    current_coverage_headers, current_coverage_rows = load_tsv(
+        current_coverage_path
+    )
+    if current_coverage_headers != EXPECTED_CURRENT_COVERAGE_HEADERS:
+        bad("current coverage matrix headers do not match the frozen schema")
+    if [row.get("station_id", "") for row in current_coverage_rows] != list(architecture):
+        bad("current coverage matrix does not contain the 156 stations in order")
+    current_closed = sum(
+        row.get("coverage_status") == "CLOSED" for row in current_coverage_rows
+    )
+
+    visual_headers, visual_rows = load_tsv(visual_density_path)
+    if visual_headers != EXPECTED_VISUAL_DENSITY_HEADERS:
+        bad("visual density ledger headers do not match the frozen schema")
+    if [row.get("station_id", "") for row in visual_rows] != list(architecture):
+        bad("visual density ledger does not contain the 156 stations in order")
+    visual_proofed = 0
+    for row in visual_rows:
+        if row.get("human_proof_status") == "PASS":
+            visual_proofed += 1
+            for field in ["built_surface_figure_count", "built_surface_raster_count"]:
+                try:
+                    int(row.get(field) or "")
+                except ValueError:
+                    fail(f"{row.get('station_id')}: proofed visual row lacks integer {field}")
+    if visual_proofed == 0:
+        fail("visual density ledger has zero stations proofed on the built surface")
+
     draft_dir = root / "economy/book/src"
     expected_slugs = []
     seen = set()
@@ -418,6 +674,21 @@ def main(argv=None):
     print(f"architecture_stations={len(architecture)}")
     print(f"resource_rows={len(resource_rows)} deposited={deposited}")
     print(f"scheme_rows={len(scheme_rows)} included={included} quota={dict(quota)}")
+    print(
+        f"question_coverage_rows={len(question_coverage_rows)} "
+        f"prelims_model_targets={prelims_model_targets}"
+    )
+    print(f"question_rows={len(question_rows)} by_class={dict(question_classes)}")
+    print(
+        f"mains_slots={len(mains_rows)} tier_a={mains_tiers.get('TIER_A_HANDWRITTEN', 0)} "
+        f"tier_b={mains_tiers.get('TIER_B_BLUEPRINT', 0)} "
+        f"tier_a_completed={tier_a_completed} hindi_tier_a={hindi_tier_a}"
+    )
+    print(
+        f"current_coverage_rows={len(current_coverage_rows)} closed={current_closed} "
+        f"current_evidence_rows={len(current_evidence_rows)} verified={current_verified}"
+    )
+    print(f"visual_density_rows={len(visual_rows)} proofed={visual_proofed}")
     print(f"draft_files_present={len(present_drafts)} of {len(expected_slugs)}")
     print(f"station_anchors_found={station_found} of 156")
     for message in structural:
