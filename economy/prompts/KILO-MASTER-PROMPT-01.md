@@ -25,6 +25,9 @@ Open the current branch versions before writing anything.
 | `economy/research/RESOURCE-MANIFEST-01.tsv` | Fourteen textbook intake rows |
 | `economy/research/SCHEMES-LEDGER-01.tsv` | Exact 58 column schema and 100 controlled scheme slots |
 | `economy/work/audit_economy.py` | Mechanical audit harness |
+| `economy/blueprints/CHAPTER-STORY-VISUAL-BLUEPRINT-02.md` | Simple chapter coverage, recurring cast, story frame, SVG families, actual data duties and separate current streams |
+| `economy/research/TOPIC-RESEARCH-PROMPTS-01.tsv` | One evidence packet task and one copyable researcher prompt for every one of the 156 stations |
+| `economy/research/CURRENT-AFFAIRS-LEDGER-01.tsv` | Separate India, banking awareness, Madhya Pradesh, data and schemes current queues |
 
 The oversight control commit is `160334cf28f2e0435a2fb1e74940620cc52c8482`. Fetch the branch before starting because Auditor 2 may append verdicts while you work.
 
@@ -42,6 +45,10 @@ Do not assume that earlier chat claims are present in Git.
 | Teaching draft files | 0 of 26 |
 | Station anchors found | 0 of 156 |
 | Kilo Code completion reports | 0 |
+| Topic research prompts designed | 156 |
+| Topic research packets returned | 0 of 156 |
+| Current collection queue cards | 9 |
+| Dated current evidence rows accepted | 0 |
 
 Commit prefix `a1c71ed` was not reachable from the fetched repository during the intake audit. You must locate and publish the claimed material, or report the blocker with exact evidence.
 
@@ -459,6 +466,41 @@ Give more detailed treatment to 2024 to current developments. Keep important ear
 
 Display 26 is the current economy laboratory. It does not excuse stale evidence in Displays 01 to 25.
 
+### 8.7 Frame based story learning
+
+Follow `CHAPTER-STORY-VISUAL-BLUEPRINT-02.md` for every station.
+
+Use the same ten frame order: human problem, picture story, simple meaning, mechanism, curve or table, actual data graph, real event, practical decision, Madhya Pradesh check and examination bridge.
+
+Adopt the teaching methods, not copied content or branding. Use pillar order, India centred examples and compact tables in the Mrunal manner. Use repeated visual frames, scenes and fixed subheads in the Bookstawa frame based manner. Do not print a coaching name or copied teaching content as authority on a book page.
+
+Use the recurring cast from Blueprint 02. A hard station needs a four to six panel story. A simpler station may compress the story into one scene panel plus the remaining evidence frames.
+
+Every display needs at least one connected story arc across its six stations. The story must teach actors, incentives, movement and result. It must never replace definitions, data or source checking.
+
+### 8.8 Topic research packet gate
+
+For each station, work from its exact row in `TOPIC-RESEARCH-PROMPTS-01.tsv`.
+
+Do not draft a station from memory when its research packet is missing. The packet must supply concept atoms, textbook locators, story panels, a practical example, a real event, an actual data table, SVG directions, current evidence and examination outputs.
+
+Mark missing or conflicting evidence as unresolved in the completion report. Never close a research gap with a plausible invented example or graph.
+
+### 8.9 Separate current streams and future finance links
+
+Keep these research streams separate before placing evidence in chapter homes:
+
+1. India structural change from 2020 to 2024.
+2. India current economy from 2024 to the freeze date.
+3. Banking awareness for RBI, banks, payments, capital market safeguards and financial regulators.
+4. Madhya Pradesh economy for State and district evidence.
+5. Data watch for release methods, base years and revisions.
+6. Schemes watch for design, finance, status and outcome changes.
+
+Displays 07 and 08 draw current banking evidence from `CURRENT-AFFAIRS-LEDGER-01.tsv`. Displays 17 to 23 draw Madhya Pradesh current evidence from the MP stream. Display 26 presents the separate revision briefs and then points back to their chapter homes.
+
+Tag Display 08 market concepts for the future stock market book. Teach banks, primary and secondary markets, depositories, clearing, disclosure and investor protection as foundations. Do not add trading tips, price prediction or personal investment advice.
+
 ## 9. Figure and visual contract
 
 Diagrams must teach the economics. They are not decoration.
@@ -475,6 +517,15 @@ For every figure:
 8. Record human proof by figure slug at desktop, print and phone sizes.
 9. Label axes, units, years and direction of change.
 10. Distinguish a model curve from measured evidence.
+11. For an actual data chart, preserve the raw table, source, period, geography, unit, base and release status.
+12. For a map, show class breaks, missing areas and the data date.
+13. Give every major display plate a hand redraw version with eight labels or fewer.
+14. Record the research packet row that supplied every figure claim.
+15. Keep comic treatment dignified for poverty, debt, work, gender, tribal life and distress.
+
+A master SVG story board may hold four to six panels. Each panel may be a vector scene or a clean text free raster image clipped inside the SVG. Panel numbers, speech text, labels, arrows, numbers and conclusions are SVG text or shapes.
+
+Reserve the evidence panel for an actual data chart, a balancing ledger or the final human result. On phone screens, restack the same panels. Never shrink the whole board below readable size.
 
 When the subject is a room, office, mandi, factory, market or delivery institution, use a proper SVG scene or cutaway showing what happens there.
 
@@ -544,13 +595,17 @@ A display is ready for audit only when all statements below are true:
 8. Technical terms are glossed at first use.
 9. Every number has period, geography, unit, release status and source.
 10. India and Madhya Pradesh evidence are distinguished.
-11. Required figures pass the rendered font floor.
-12. Required figures have human proof recorded by slug.
-13. Relevant schemes resolve to ledger rows.
-14. The station ledger draft fields are updated.
-15. The completion report is appended.
-16. Content and report commits are pushed.
-17. The chat update gives the final pushed head.
+11. The six topic research packets are complete or their exact gaps are declared as blockers.
+12. The display story arc and each station learning frame follow Blueprint 02.
+13. Every actual data graph has a raw data twin and an official source locator.
+14. Banking awareness and Madhya Pradesh current evidence remain tagged to separate streams.
+15. Required figures pass the rendered font floor.
+16. Required figures have human proof recorded by slug.
+17. Relevant schemes resolve to ledger rows.
+18. The station ledger draft fields are updated.
+19. The completion report is appended.
+20. Content and report commits are pushed.
+21. The chat update gives the final pushed head.
 
 If one item fails, submit only as a patch needed progress note or fix it before claiming display completion.
 

@@ -33,6 +33,9 @@ Kilo Code implements. Auditor 2 reviews pushed work units, issues patch directiv
 | `economy/work/PROGRESS-REPORT.md` | Work unit reports and auditor verdicts | Kilo Code appends reports; Auditor 2 appends verdicts |
 | `economy/work/audit_economy.py` | Mechanical audit harness | Auditor 2 |
 | `economy/prompts/KILO-MASTER-PROMPT-01.md` | Parallel execution and per item reporting instruction for Kilo Code | Auditor 2 issues; Kilo Code follows |
+| `economy/blueprints/CHAPTER-STORY-VISUAL-BLUEPRINT-02.md` | Chapter question, cast, story frame, visual family and data duty for all 26 displays | Auditor 2 |
+| `economy/research/TOPIC-RESEARCH-PROMPTS-01.tsv` | One researcher evidence task for each of the 156 stations | Researcher returns evidence; Kilo Code uses accepted rows; Auditor 2 verifies |
+| `economy/research/CURRENT-AFFAIRS-LEDGER-01.tsv` | Separate India, banking awareness, MP, data and schemes current queues | Researcher and Kilo Code populate dated evidence; Auditor 2 verifies |
 
 The architecture map remains the syllabus source. The station ledger is generated from it and must continue to match all 156 station titles.
 
@@ -122,6 +125,10 @@ Every numerical claim needs a period, geography, unit, release status and source
 
 Textbook explanation may support a concept. It does not settle current data, scheme status or committee implementation.
 
+Every station must resolve to its row in `TOPIC-RESEARCH-PROMPTS-01.tsv`. The packet separates story design, practical example, real event, actual data and interpretation. A missing packet keeps the station open.
+
+Current research remains tagged before chapter placement as India structural, India current, banking awareness, Madhya Pradesh economy, data watch or schemes watch. Banking awareness and MP economy evidence are never merged into an undated general current paragraph.
+
 ### Gate D: Prose discipline
 
 1. Station length: 650 words or less.
@@ -139,6 +146,10 @@ Textbook explanation may support a concept. It does not settle current data, sch
 4. Raster images carry zero typography in pixels.
 5. Every number inside an SVG also occurs in the HTML data twin.
 6. Every figure requires human proof by slug at desktop, print and phone sizes.
+7. A master SVG story board may contain four to six vector or text free raster panels. Panel labels, arrows, numerals and conclusions remain vector material.
+8. Every display carries one connected story arc and follows the ten frame learning order in Blueprint 02.
+9. Every actual data chart carries a raw data twin, official locator, period, geography, unit and release status.
+10. A model curve is visually and verbally separated from measured data.
 
 ### Gate F: Schemes schema
 
@@ -224,6 +235,26 @@ Kilo Code replies by patch ID. A directive closes only when Auditor 2 reruns its
 **Required change:** Do not mark a scheme included from a textbook list alone. Open the official guideline or release and link the row to an existing teaching station.
 
 **Acceptance test:** Every included row passes the harness required field and station resolution checks.
+
+### ECO-P05: Use per topic research packets, stories and actual data before drafting
+
+**Severity:** BLOCKER at display submission
+
+**Evidence:** The architecture froze 156 stations. Blueprint 02 now supplies a chapter story and visual duty for every display, and the research TSV supplies one packet task per station.
+
+**Required change:** Kilo Code may draft a station only from a returned packet or from equivalent source evidence recorded under the same station ID. The packet must cover story panels, practical example, real event, actual data table, SVG design, current placement and examination output.
+
+**Acceptance test:** The completion report names the six station packet rows, their source locators and their unresolved items. Draft stations match those packets without invented data or events.
+
+### ECO-P06: Keep banking awareness and Madhya Pradesh current research separate
+
+**Severity:** MAJOR
+
+**Evidence:** Displays 07 and 08 need continuous financial regulation and data watch, while Displays 17 to 23 need State and district currency. A general current section would hide both duties.
+
+**Required change:** Maintain separate dated rows and tags in `CURRENT-AFFAIRS-LEDGER-01.tsv`. Generate a Banking Awareness Current Brief and an MP Economy Current Brief as revision outputs from the same verified ledger.
+
+**Acceptance test:** Every current claim in Displays 07, 08, 17 to 23 and 26 resolves to its stream, home station, source date and official locator.
 
 ## 10. Milestone reporting to the Chief Architect
 

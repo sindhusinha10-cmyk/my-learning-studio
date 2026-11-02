@@ -154,3 +154,42 @@ Only one integration owner lands shared files. A lane with a BLOCKER or MAJOR di
 Every Kilo Code update must include the final pushed head and a dashboard. The dashboard states resources, draft files, station anchors, submitted displays, accepted displays, scheme rows and open directives.
 
 Milestone 00 remains BLOCKED until WU-E0 is reachable on the branch.
+
+## Auditor Addendum 02: Chapter story, visual and current research system
+
+**Date:** 2 November 2026
+
+**Blueprint:** `economy/blueprints/CHAPTER-STORY-VISUAL-BLUEPRINT-02.md`
+
+**Research packet file:** `economy/research/TOPIC-RESEARCH-PROMPTS-01.tsv`
+
+**Current queue file:** `economy/research/CURRENT-AFFAIRS-LEDGER-01.tsv`
+
+### What is now specified
+
+| Layer | Coverage | Rule |
+|---|---:|---|
+| Chapter questions | 26 | One simple question opens every display |
+| Fixed topics | 156 | Exact station IDs and titles remain frozen |
+| Research prompts | 156 | One copyable evidence packet task per station |
+| Recurring cast | 6 learning roles | Same people return across connected chapters |
+| Visual families | 12 | Comic SVG, room cutaway, journey, Sankey, curve lab, data chart, map, ledger, timeline, decision tree, before and after board, and hand redraw |
+| Current streams | 6 | India structural, India current, banking awareness, MP economy, data watch and schemes watch |
+| Current queue cards | 9 | Collection duties only, not current facts |
+
+Every station now follows the ten frame order in Blueprint 02. The order is human problem, picture story, simple meaning, mechanism, curve or table, actual data graph, real event, practical decision, Madhya Pradesh check and examination bridge.
+
+A master SVG story board may combine four to six scene panels, an evidence chart and a result panel. Typography stays in SVG text. Raster panels carry zero letters or numbers.
+
+Banking awareness and Madhya Pradesh economy research remain separate dated streams. Display 26 will generate separate revision briefs from the verified current ledger and place detailed material back into chapter homes.
+
+Display 08 creates a foundation bridge to a future stock market book. It covers banks, primary and secondary markets, depositories, clearing, disclosure and investor protection. It does not provide trading advice.
+
+### New directives
+
+| ID | Severity | Required result |
+|---|---|---|
+| ECO-P05 | BLOCKER at display submission | Draft only from the per station packet covering story, example, event, actual data, SVG and current evidence |
+| ECO-P06 | MAJOR | Keep banking awareness and MP current evidence in separate dated ledger streams |
+
+Production remains BLOCKED at WU-E0. Blueprint coverage is not chapter completion.
