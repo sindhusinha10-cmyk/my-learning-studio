@@ -375,6 +375,140 @@ def plate_pairs(path, verbose=True):
     return out
 
 
+BANK_TABLE = re.compile(r'<table\b.*?</table>', re.S)
+BANK_ROW = re.compile(r'<tr\b.*?</tr>', re.S)
+BANK_TH = re.compile(r'<th\b[^>]*>(.*?)</th>', re.S)
+BANK_TD = re.compile(r'<td\b[^>]*>(.*?)</td>', re.S)
+OPTION = re.compile(r'\((\d)\)')
+
+# A reason carries the authority for its key, and the authority is one of four
+# things: an article of the Constitution, a section or an Act, a Schedule, or a
+# case. A case is named in prose ("stated in Kesavananda Bharati in 1973") and
+# not always with a `v.`, so a pair of capitalised words counts, and a maxim
+# counts because a maxim is the name of a doctrine in this book.
+SOURCE_IN_REASON = re.compile(
+    r'Article\s+\d+|\bSection\s+\d+|\bAct\b|\bSchedule\b|'
+    r'\b[A-Z][a-zA-Z]+\s+[A-Z][a-zA-Z]+\b|\bquo warranto\b|\bmandamus\b|'
+    r'\bcertiorari\b|\bhabeas corpus\b', re.I)
+
+
+def _plain(cell):
+    return ' '.join(re.sub(r'<[^>]+>', ' ', cell).split())
+
+
+def bank_rows(src):
+    """[dict] for every row of every printed table that carries an item.
+
+    The question bank is a table and not a drill list: the tool read only
+    `<ol class="drill">`, found none on the pages that print the bank, and
+    reported zero keyed answers while the items sat in a table on the same page.
+    A gate that reads one of the two forms and calls the other absent is
+    reporting its own reading and not the book.
+
+    Two shapes are printed. A UPSC or MPPSC row carries the question with its
+    four options, the key and the reason in one row. A mock row is split: one
+    table of questions and one table of keys, joined by the item id. Both are
+    read here, and neither is guessed at.
+    """
+    out = []
+    for table in BANK_TABLE.findall(src):
+        heads = [_plain(h).lower() for h in BANK_TH.findall(table)]
+        if not heads:
+            continue
+        col = {}
+        for i, h in enumerate(heads):
+            for name in ('item', 'chapter', 'key', 'why', 'question', 'marks'):
+                if name in h and name not in col:
+                    col[name] = i
+        if 'question' not in col:
+            continue
+        for row in BANK_ROW.findall(table):
+            cells = BANK_TD.findall(row)
+            if len(cells) <= col['question']:
+                continue
+            get = lambda k: cells[col[k]] if k in col and col[k] < len(cells) else ''
+            item = _plain(get('item'))
+            question = _plain(get('question'))
+            if not item:
+                # a mains row prints its id at the head of the question, as
+                # "M-01 · The doctrine ...", because the table has no item column
+                head = re.match(r'([A-Z]{1,2}-\d+)\s*·', question)
+                if head:
+                    item = head.group(1)
+                    question = question[head.end():].strip()
+            out.append({
+                'item': item,
+                'chapter': _plain(get('chapter')),
+                'question': question,
+                'key': _plain(get('key')),
+                'reason': _plain(get('why')),
+                'marks': _plain(get('marks')),
+            })
+    return out
+
+
+def check_bank(paths, pages):
+    """(keyed, mains, failures) over the printed question bank."""
+    tp = tm = 0
+    bad = []
+    seen_mains = set()
+    for p in paths:
+        if not os.path.exists(p):
+            continue
+        rows = bank_rows(open(p, encoding='utf-8').read())
+        by_item = {}
+        for r in rows:
+            if r['item']:
+                by_item.setdefault(r['item'], []).append(r)
+        page = os.path.basename(p)
+        for item, group in by_item.items():
+            where = '%s %s' % (page, item)
+            keyed = [r for r in group if r['key']]
+            questions = [r for r in group if not r['key']]
+            if not keyed:
+                continue
+            for r in keyed:
+                tp += 1
+                letter = re.search(r'\((\d)\)', r['key'])
+                if not letter:
+                    bad.append((where, 'no key is printed'))
+                    continue
+                options = OPTION.findall(r['question'])
+                if not options:
+                    # a mock: the question is printed on one table and the key on
+                    # another, so the four options are not in the row to compare
+                    # against; the key still has to be one of four
+                    if letter.group(1) not in ('1', '2', '3', '4'):
+                        bad.append((where, 'key %s is not one of four options'
+                                    % letter.group(1)))
+                    if not questions and len(r['question'].split()) < 8:
+                        bad.append((where, 'the mock item has no question of its own'))
+                    continue
+                if letter.group(1) not in options:
+                    bad.append((where, 'key %s is not one of the options (%s)'
+                                % (letter.group(1), ','.join(options))))
+                if r['chapter'] and r['chapter'] not in pages:
+                    bad.append((where, 'chapter %s is not a page of the book'
+                                % r['chapter']))
+                if len(r['reason'].split()) < 12:
+                    bad.append((where, 'the reason for the key is under twelve words'))
+                elif not SOURCE_IN_REASON.search(r['reason']):
+                    bad.append((where, 'the reason names no article, case, Act or Schedule'))
+        for r in rows:
+            if not r['marks'] or r['key'] or not r['item']:
+                continue
+            if r['item'] in seen_mains:
+                continue
+            seen_mains.add(r['item'])
+            tm += 1
+            where = '%s %s' % (page, r['item'] or 'mains')
+            if len(r['question'].split()) < 8:
+                bad.append((where, 'the mains question is under eight words'))
+            if r['chapter'] and r['chapter'] not in pages:
+                bad.append((where, 'chapter %s is not a page of the book' % r['chapter']))
+    return tp, tm, bad
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument('page', nargs='?')
@@ -409,12 +543,35 @@ def main(argv=None):
         tp += pairs
         tm += mains
         allbad += [(os.path.basename(p),) + b for b in bad]
+    if not a.plates:
+        pages = set()
+        for q in sorted(glob.glob(os.path.join(SRC, '[0-9]*.html'))):
+            num = re.match(r'(\d+[a-z]?)', os.path.basename(q)).group(1)
+            pages.add(num)
+            pages.add(re.sub(r'^0', '', num))
+            bare = re.match(r'(\d+)', num)
+            if bare:
+                pages.add(bare.group(1))
+                pages.add(bare.group(1).zfill(2))
+                pages.add(str(int(bare.group(1))))
+        bank_tp, bank_tm, bank_bad = check_bank(paths, pages)
+        tp += bank_tp
+        tm += bank_tm
+        allbad += [(os.path.basename(p), '', '', '', '') for p in []]
+        allbad += [(b[0], '', '', '', b[1]) for b in bank_bad]
     print('\nSUMMARY: %d keyed answers and %d mains items checked; %d disagree.' %
           (tp, tm, len(allbad)))
     for row in allbad:
         page, sid, n, letter, chosen, why = (list(row) + [''] * 6)[:6]
-        print('   %s · %s item %s %s: %s' % (page, sid, n, letter, why))
-    return 0
+        if sid or n:
+            print('   %s · %s item %s %s: %s' % (page, sid, n, letter, why))
+        else:
+            print('   %s · %s: %s' % (page, chosen, why))
+    if not tp and not tm:
+        print('KEYS: no keyed answer and no mains item anywhere in the source tree, so '
+              'nothing was checked')
+        return 1
+    return 1 if allbad else 0
 
 
 if __name__ == '__main__':

@@ -280,8 +280,9 @@ def report(rows, total, scanned, write=''):
         return 1
     if not total:
         print('LINKS: no link block in the source tree, so nothing was checked '
-              '(the placement of the blocks is R10)')
-        return 0
+              '(the placement of the blocks is R10), and a gate that checked nothing '
+              'has not passed: exit 1')
+        return 1
     print('LINKS: every block carries twelve fields, a reason in the band and a target that '
           'resolves')
     return 0

@@ -42,19 +42,45 @@ GATES = [
     ("fonts", "check_fonts.py", "green"),
     ("self contained", "check_selfcontained.py", "green"),
     ("facsimile", "check_facsimile.py", "green"),
-    ("current affairs", "check_current_affairs.py", "green"),
-    ("links", "check_links.py", "green"),
+    # Two gates are open by plan and are named as open here rather than left out
+    # of the run. Neither instrument has a single block in the tree to check: the
+    # placement of the current affairs blocks is R9 and of the link blocks is R10,
+    # and both tools now exit 1 on an empty tree instead of passing on nothing.
+    # An open gate is printed with its exit like every other, and the verdict says
+    # how many are open.
+    ("current affairs", "check_current_affairs.py", "open"),
+    ("links", "check_links.py", "open"),
     ("by hand", "byhand_check.py", "green"),
+    # The seven the report carried and this runner did not run. A summary that
+    # omits the gates which fail is a summary of nothing.
+    ("figures", "figcheck.py", "open"),
+    ("chapters", "check_chapter.py", "open"),
+    ("gaps", "coverage_audit.py", "open"),
+    ("parity", "check_parity.py", "green"),
+    ("station words", "station_words.py", "open"),
+    ("register", "register_check.py", "open"),
+    ("dashes", "nodash.py", "green"),
 ]
 
 WORK = "polity/blueprints/WORK-UNITS-01.tsv"
+
+
+# A checker that has a strict mode is run in it: the lenient mode reports and
+# exits 0, and a runner that asks for the report and calls it a pass is the
+# defect this runner exists to fix.
+FLAGS = {
+    "figcheck.py": ["--strict"],
+    "check_chapter.py": ["--strict"],
+    "coverage_audit.py": ["--gaps", "--strict"],
+}
 
 
 def run(script):
     path = os.path.join("tools", script)
     if not os.path.exists(path):
         return None, "tool absent"
-    p = subprocess.run([sys.executable, path], capture_output=True, text=True)
+    p = subprocess.run([sys.executable, path] + FLAGS.get(script, []),
+                       capture_output=True, text=True)
     tail = (p.stdout or p.stderr or "").strip().splitlines()
     return p.returncode, (tail[-1][:110] if tail else "")
 

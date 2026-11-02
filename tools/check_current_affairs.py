@@ -276,8 +276,9 @@ def report(rows, total, scanned, write=''):
         # A gate that has never had a subject is silent, not satisfied. Printing
         # "passes" over an empty corpus is the one lie a checker must not tell.
         print('CURRENT AFFAIRS: no block in the source tree, so nothing was checked'
-              ' (the placement of the blocks is R9)')
-        return 0
+              ' (the placement of the blocks is R9), and a gate that checked nothing'
+              ' has not passed: exit 1')
+        return 1
     print('CURRENT AFFAIRS: every block carries seventeen fields, a derived window and '
           'a live review date')
     return 0
