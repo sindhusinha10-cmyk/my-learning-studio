@@ -120,6 +120,21 @@ def main(argv):
                 bad.append(f'{f} has no site stub')
         fails[key] = bad
 
+    # A page in polity/ that no manifest entry carries is a page no reader is
+    # meant to reach and no gate grades. Three of them were served for a month
+    # while this tool printed 29 of 29, because it only ever looked at the pages
+    # it had been told about. The four surfaces that are not chapters are named
+    # here, and every other page has to be in the manifest or be reported.
+    surfaces = {'index', 'figures', 'scenes', 'read'}
+    outside = [f for f in sorted(os.listdir(POL))
+               if f.endswith('.html') and f[:-5] not in man
+               and f[:-5] not in surfaces]
+    for f in outside:
+        fails.setdefault('orphan', []).append(f'{f} is served and not in the manifest')
+    if outside:
+        print('ORPHANS: ' + ', '.join(f[:-5] for f in outside)
+              + ' are pages of polity/ that the manifest does not carry')
+
     print()
     bad = {k: v for k, v in fails.items() if v}
     print(f'{len(groups)} chapters checked, {len(groups) - len(bad)} pass, {len(bad)} fail')
