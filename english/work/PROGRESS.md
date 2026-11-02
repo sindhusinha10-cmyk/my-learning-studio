@@ -1,0 +1,91 @@
+# General English: progress
+
+A working log for the General English volume, written so that any claim in it can be reproduced by the
+command printed beside it. The module serves the MPPSC Mains language paper and the State Public
+Service Commissions.
+
+## 1. What exists
+
+| Path | What it is |
+|---|---|
+| `english/book/src/01-grammar-foundations.html` | Chapter 01, stations G01 to G04, one self-contained page |
+| `english/work/PROGRESS.md` | this log |
+| `english/work/IMPLEMENTOR-PRE-FLIGHT-DOUBTS.md` | six doubts, each with the reading applied |
+| `tools/check_english.py` | the module's gate, seven rules, one control and ten seeds |
+| `english/resource/` | **not present.** See section 4 |
+
+## 2. State of the fifteen stations
+
+| Station | Subject | Where | Words | Longest sentence | State |
+|---|---|---|---:|---:|---|
+| G01 | Tenses, sequence of tenses, conditionals | `01-grammar-foundations.html` | 547 | 27 | drafted |
+| G02 | Subject and verb agreement, collective nouns | `01-grammar-foundations.html` | 488 | 28 | drafted |
+| G03 | Active and passive voice | `01-grammar-foundations.html` | 498 | 28 | drafted |
+| G04 | Direct and indirect speech | `01-grammar-foundations.html` | 457 | 25 | drafted |
+| G05 | Prepositions and phrasal verbs | pending | | | not started |
+| G06 | Articles, determiners, modifiers | pending | | | not started |
+| G07 | Spotting errors | pending | | | not started |
+| G08 | Transformation of sentences | pending | | | not started |
+| G09 | Conjunctions and parallelism | pending | | | not started |
+| G10 | Synonyms and antonyms in context | pending | | | not started |
+| G11 | One word substitutions | pending | | | not started |
+| G12 | Idioms and phrases | pending | | | not started |
+| G13 | Confusing words and homophones | pending | | | not started |
+| G14 | Comprehension and precis | pending | | | not started |
+| G15 | Translation, English and Hindi | pending | | | not started |
+
+Four of fifteen drafted. The four are the whole of Pillar 1 except G05 and G06.
+
+## 3. The instrument
+
+Every rule below is mechanical, and `python3 tools/check_english.py` is the only authority for it:
+
+1. no em dash and no en dash, counted in the bytes;
+2. every station is a `section class="station"` carrying an id, a `Gnn` station id and a number, and
+   no station id appears twice;
+3. 650 words a station, headings counted, the style block and SVG labels not;
+4. 45 words a sentence, measured inside paragraphs, list items and captions, and not across a table,
+   because a table is a grid of labels and reading it end to end measured a nine row table as one
+   seventy word sentence;
+5. the three parts, `rule`, `trap`, `application`, present and in that order;
+6. a blacklist of coaching vocabulary refused by name;
+7. every SVG text element declares a font-size of 11 or more;
+8. a table in every station.
+
+    python3 tools/check_english.py            ->  0    one page, four stations, no finding
+    python3 tools/check_english.py --selftest ->  0    the control, then ten seeds, one rule each
+
+The gate is not allowed to pass on an empty book: with no page in `english/book/src` it exits 2, and
+with a page carrying no station it exits 1.
+
+## 4. What is blocked, and what was done about it
+
+**The four reference texts are not in the tree.** The assignment names `english/resource/sp bakshi
+english.pdf`, `sc gupta english.pdf`, `Kiran's_SSC_English_Language_.pdf` and `DISHA SSC ENGLISH .pdf`.
+Measured:
+
+    ls english/resource                  ->  No such file or directory
+    find . -iname "*.pdf" (excluding .git) ->  every hit is under polity/resource/
+
+So the chapter was written from the standard grammar that all four texts carry, every example was
+written for this chapter from administrative draft, and the footer of the page states exactly that. No
+page citation is claimed for a passage that has not been opened, and no previous year question is
+reproduced or attributed. When the copies arrive, each station gains a source line with the chapter and
+the page.
+
+## 5. Next three moves
+
+1. G05 and G06 into `02-grammar-usage.html`, closing Pillar 1: fixed prepositions, phrasal verbs, the
+   confused pairs, articles, determiners and misplaced modifiers.
+2. G07 to G09 into `03-sentence-correction.html`, Pillar 2: the ten error archetypes, the three
+   sentence types and their transformations, parallelism.
+3. An `english/index.html` once there are two chapters, with the station map, so the volume can be read
+   from one place.
+
+## 6. How to check a claim in this file
+
+    python3 tools/check_english.py                 the eight rules, and the station table with words
+    python3 tools/check_english.py --selftest      the gate is a gate and not a green number
+    python3 -c "b=open('english/book/src/01-grammar-foundations.html','rb').read(); print(b.count(b'\xe2\x80\x94'), b.count(b'\xe2\x80\x93'))"
+
+The last prints two zeros or the file is wrong.
