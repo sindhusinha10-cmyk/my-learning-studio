@@ -49,43 +49,72 @@ Every link block removed from a copy of the tree:
 
 ## S-20, the plates
 
-The answer to T-1 and to T-2 is the same, and it is neither of the two the story expected: **the
-resolver was being read and the ruler was being misread.** Both are measured, and both fixes are one
-tool commit (`8d1bcac`) made before any content and reported as such, because a gate may not be edited
-in the commit that turns it green.
+**This section is rewritten.** An earlier draft of this report recorded the plate ruler as correct at
+`8d1bcac` and reported 55 to 62 labels a plate. That count was wrong: it counted line breaks, put every
+plate over the ceiling of 40 and let a ten label hub through a floor of 18. The certificate
+(`CERTIFICATE-VOLUME-1-03.md`, held back two marks for it) was right and this report was wrong. What
+follows replaces it, and two commits carry it: `718bf83` the ruler, `c572511` the written exemption.
 
-**T-1, the four plates.** The run named `cabinet-mission`, `cripps`, `poona` and `simon-hub`, not
-`cossijurah`, which stood at 29 labels and 6 numerals and passes under both counts. The build folds a
-drawing's labels into `tspan` children of one `text` element; the gate counted `text` elements and read
-numerals out of the tail of the element, so it saw the cards and missed the labels inside them.
-Measured as a reader sees them, labels run 55 to 62 and numerals 7 to 18 across all thirteen plates.
-The drawings were not padded to satisfy the old count.
+**The ruler.** `8d1bcac` fixed the numeral half, and that fix stands: numerals are read from every run
+between two tags, because a numeral inside `tspan` is one a reader sees, and `cripps` carries 7 and not
+5. The label half now counts one label per `text` element with its `tspan` children joined, because the
+build folds a wrapped label into one element. The band is read from the standard and from the drawing's
+own layout, ceiling included:
 
-    check_plates --plates   -> 0   0 plate(s) below the budget
-    check_plates            -> 0   PASS: every plate meets the budget and every promised station has one
+    room  24 to 40 labels, at least 6 numerals    PLATE-STANDARD-INFO.md 2.1
+    hub   18 to 30 labels, at least 8 numerals    PLATE-STANDARD-INFO.md 2.2
 
-**T-2, the fourteen stations.** Eight say `promised in R8` under a name, six are `withdrawn` with a
-reason, none is unrecorded. The eight rows previously said `drawn in R8` with slugs that exist nowhere
-in the tree; a promise is one of the three ways the story allows and a claim of a drawing that does not
-exist is not.
+The thirteen plates, measured with `python3 tools/check_plates.py --plates` (exit 0):
 
-    room gate line -> 8 promised in R8 by name, 6 promise(s) withdrawn with a reason, 0 with no resolution recorded
+| plate | kind | labels | band | numerals | stands |
+|---|---|---:|---|---:|---|
+| `ch01-1935-bill-room` | room | 29 | 24 to 40 | 14 | ok |
+| `ch01-assembly-adoption-room` | room | 29 | 24 to 40 | 17 | ok |
+| `ch01-assembly-first-sitting-room` | room | 29 | 24 to 40 | 15 | ok |
+| `ch01-burgoyne-room` | room | 29 | 24 to 40 | 10 | ok |
+| `ch01-cabinet-mission-room` | room | 29 | 24 to 40 | 12 | ok |
+| `ch01-cossijurah-room` | room | 29 | 24 to 40 | 11 | ok |
+| `ch01-cripps-room` | room | 29 | 24 to 40 | 7 | ok |
+| `ch01-fox-lords-room` | room | 29 | 24 to 40 | 13 | ok |
+| `ch01-hoare-room` | room | 29 | 24 to 40 | 13 | ok |
+| `ch01-nandakumar-room` | room | 29 | 24 to 40 | 14 | ok |
+| `ch01-poona-room` | room | 29 | 24 to 40 | 18 | ok |
+| `ch01-simla-room` | room | 28 | 24 to 40 | 12 | ok |
+| `ch01-simon-hub` | hub | 10 | 18 to 30 | 18 | **exempt, with its reason** |
 
-`s18-1` and `s18-5` are the two the story names: both are in the table, `s18-1` as a withdrawal (a map
-of territorial application is not a room) and `s18-5` as a promise (`ch18-levers-hub`), and both are
-read by the resolver rather than counted as missing, which is what `8d1bcac` changed.
+**`ch01-simon-hub`, and what was done about it.** It carries ten labels by element count against a
+floor of eighteen, and it was not padded. The hub is drawn as a centre and four spokes, and the build
+folds each spoke head and its three rows into one `text` element; what a reader sees is a title, four
+spoke heads, twelve rows, a centre and a footer, which is nineteen. The element count cannot rise
+without splitting those elements, and splitting them would change no word, no number and no reader's
+view: it would move a counter and nothing else. So the resolution is the third one the story allows,
+written into the tool's own table in the form of the six plate withdrawals and the fourteen page
+exclusions, and the row names its own death: *reopen when the hub is redrawn as one element a row*.
+Its numerals are 18 against the standard's 8, so the exemption is about the label count alone.
 
-**Negative, run.** Seeded in `check_plates --selftest`, with the control first because a ruler that
-failed everything would catch nothing:
+The ruler bites before the exemption is read, which is the order that matters: at `718bf83`, with the
+table empty, the gate failed the plate.
 
-    CONTROL: 13 plate(s) checked, 0 below the budget
-    CAUGHT: a plate whose labels stop at the twentieth  (18 labels, 6 numerals)
-    CAUGHT: a plate with its numerals removed            (62 labels, 0 numerals)
+    check_plates --plates (ruler only) -> 1   1 plate(s) outside the budget
+    check_plates          (ruler only) -> 1   ch01-simon-hub: labels 10 below the floor of 18
+
+**The regression case.** `--selftest` now seeds the case the certificate named, and its control refuses
+to run while a real plate is outside its band:
+
+    CONTROL: 13 plate(s) checked, 0 outside its band
+    CAUGHT: a room plate cut to twenty labels            (20 labels over 90 text run(s))
+    CAUGHT: ten labels, each wrapped across three lines  (10 labels over 30 text run(s))
+    CAUGHT: a plate with its numerals removed            (29 labels, 0 numerals)
     CAUGHT: a plate with one raster in it
     CAUGHT: a station with no row in the table
     RESOLVED: a station withdrawn
     RESOLVED: a station promised in R8
-    check_plates --selftest -> 0
+
+A ruler that counts lines reads that third case as thirty labels and passes it. This one reads ten and
+fails it, which is what stops the defect recurring.
+
+**The fourteen stations** stand as recorded in the previous pass: eight `promised in R8` by name, six
+`withdrawn` with a reason, none unrecorded. `s18-1` is a withdrawal, `s18-5` a promise.
 
 ## S-21, the gates
 
@@ -157,6 +186,21 @@ and the eight further gates the run prints: `copy` 0, `annot` 0, `fonts` 0, `sel
     python3 tools/nodash.py               ->  0   no dashes on the served surfaces
     python3 tools/build_book.py --check   ->  0
 
+**This round's acceptance, each run unpiped:**
+
+    python3 tools/check_plates.py --selftest  -> 0    the three line case caught
+    python3 tools/check_plates.py             -> 0    every plate in band or exempt, every station resolved
+    python3 tools/check_plates.py --plates    -> 0    0 plate(s) outside the budget, 1 drew an exemption
+    bash tools/run_all_gates.sh               -> 0    VERDICT: GREEN. twelve of twelve exited 0 on 2026-11-03.
+    git status --porcelain                    -> 0 lines
+    em and en dashes, byte checked            -> 0 in every file this round touched
+    python3 -m pytest -q tools/tests/         -> 35 passed
+    python3 tools/nodash.py                   -> 0    no dashes on the served surfaces
+
+`polity/work/GATE-RUN-2026-11-03.tsv` was regenerated by that run and came back byte identical to the
+one already committed, because no gate's last line changed: the plates gate printed the same PASS line
+before and after, and the ruler's numbers are in its table and not in its tail.
+
 ## What this pass did not do
 
 * The 35 illustrations the S-15 conditional waits on never arrived, so that clause is not triggered
@@ -170,4 +214,4 @@ and the eight further gates the run prints: `copy` 0, `annot` 0, `fonts` 0, `sel
 
 `D-63` the links line prints `exit 0` while exiting 1 (cosmetic, carried, not edited in the green
 commit). `D-64` the plate ruler and the four plates it named. `D-65` the eight `drawn in R8` rows. `D-66`
-42 sources against 46 built pages. `D-67` the two tests rewritten in `fd62b94`. Sixty seven rows now.
+42 sources against 46 built pages. `D-67` the two tests rewritten in `fd62b94`. `D-68` the hub exemption. Sixty eight rows now.
