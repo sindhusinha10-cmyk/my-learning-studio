@@ -54,7 +54,10 @@ POLITY = os.path.join(HERE, '..', 'polity')
 BOOK = os.path.join(POLITY, 'book', 'src')
 REGISTER = os.path.join(POLITY, 'work', 'GAPS.md')
 
-STATES = ('TREATED', 'TREATED ELSEWHERE', 'PARTIAL', 'ABSENT')
+# UNMEASURED is not a fifth shade of treatment: it is the gate refusing to grade
+# a row it cannot measure. A row whose pattern is one word matches the whole
+# book and certifies itself, so the run says so and the row stays open.
+STATES = ('TREATED', 'TREATED ELSEWHERE', 'PARTIAL', 'ABSENT', 'UNMEASURED')
 
 # A station is the row's own if the pattern stands inside this many words.
 OPENING = 40
@@ -114,8 +117,17 @@ def register_rows(path=REGISTER):
         if m:
             depth = ' '.join(m.group(0).strip(' ,').split())
             subject = subject[:m.start()]
+        # A row may carry the phrases it is measured by, in any cell, written
+        # `phrases: one; two; three`. The register is prose and a prose subject
+        # is cut by the tool's own guesses; a row that says its phrases says them
+        # once, here, and the tool reads them rather than guessing.
+        phrases = []
+        for cell in cells:
+            if cell.lower().startswith('phrases:'):
+                phrases = [p.strip() for p in cell.split(':', 1)[1].split(';')
+                           if p.strip()]
         rows.append((rid, subject, [int(n) for n in re.findall(r'\d+', home)],
-                     depth))
+                     depth, phrases))
     return rows
 
 
@@ -198,14 +210,14 @@ def _regex(phrases):
     return re.compile(source, re.I), source
 
 
-def pattern_of(subject):
+def pattern_of(subject, phrases=None):
     """(regex, source text, loose flag, head regex) for one subject line.
 
     A phrase ending in `s` matches with or without it, because a book writes
     "Lok Adalat" in a heading and "Lok Adalats" in the register, and the same
     subject in the singular and the plural is the same subject.
     """
-    phrases = phrases_of(subject)
+    phrases = list(phrases or []) or phrases_of(subject)
     if not phrases:
         return None, '', True, None
     pattern, source = _regex(phrases)
@@ -267,15 +279,28 @@ def measure_page(path, pattern, head):
     return hits, rows
 
 
-def classify(subject, homes, book=BOOK):
-    """One row measured. A dict carrying the state and what produced it."""
-    pattern, source, loose, head = pattern_of(subject)
+def classify(subject, homes, book=BOOK, phrases=None):
+    """One row measured. A dict carrying the state and what produced it.
+
+    A loose pattern is refused before the pages are opened. One word is every
+    sentence that contains it, so the count says nothing about the row: the
+    word Parliament is on page 13 thirty three times and the register's own
+    sentence says the working of the committees is not there. The row is called
+    UNMEASURED, and UNMEASURED is content, so the gate stays red until the row
+    carries phrases that can tell a treatment from a mention.
+    """
+    pattern, source, loose, head = pattern_of(subject, phrases)
+    names = list(phrases or []) or phrases_of(subject)
     result = {'subject': subject, 'pattern': source, 'loose': loose,
-              'head': phrases_of(subject)[0] if source else '',
+              'phrases': names,
+              'head': names[0] if names else '',
               'home_files': [os.path.basename(p) for p in homes],
               'home_hits': 0, 'home_stations': [], 'book_hits': 0,
               'book_pages': 0, 'state': 'ABSENT', 'where': ''}
     if pattern is None:
+        return result
+    if loose:
+        result['state'] = 'UNMEASURED'
         return result
 
     for path in homes:
@@ -314,9 +339,10 @@ def classify(subject, homes, book=BOOK):
 def measure_all(register=REGISTER, book=BOOK):
     """[(rid, subject, homes, depth, result)] for every row of the register."""
     out = []
-    for rid, subject, homes, depth in register_rows(register):
+    for rid, subject, homes, depth, phrases in register_rows(register):
         paths = home_pages_for(book, homes)
-        out.append((rid, subject, homes, depth, classify(subject, paths, book)))
+        out.append((rid, subject, homes, depth,
+                    classify(subject, paths, book, phrases=phrases)))
     return out
 
 
@@ -353,7 +379,10 @@ def audit(register=REGISTER, book=BOOK, strict=False, out=print):
         out('      subject  %s' % subject)
         out('      pattern  %s   head %s%s'
             % (got['pattern'] or 'none', got['head'],
-               '   LOOSE, a single word' if got['loose'] else ''))
+               '   LOOSE, a single word, and a single word cannot certify a row'
+               if got['loose'] else ''))
+        if got.get('phrases') and not got['loose']:
+            out('      phrases  %s' % '; '.join(got['phrases']))
         if depth:
             out('      depth    target %s; this gate counts coverage, and '
                 'station_words.py counts words' % depth)
@@ -368,13 +397,13 @@ def audit(register=REGISTER, book=BOOK, strict=False, out=print):
         out('GAP GATE: a state outside the four was returned for %s'
             % ', '.join(strange))
         return 1
-    content = counts['PARTIAL'] + counts['ABSENT']
+    content = counts['PARTIAL'] + counts['ABSENT'] + counts['UNMEASURED']
     if content:
-        out('GAP GATE: %d row(s) carry content to write, %d PARTIAL and %d ABSENT, '
-            'and %d row(s) need the register amended, the ELSEWHERE rows; the '
-            'register is polity/work/GAPS.md'
+        out('GAP GATE: %d row(s) carry content to write, %d PARTIAL, %d ABSENT '
+            'and %d UNMEASURED, and %d row(s) need the register amended, the '
+            'ELSEWHERE rows; the register is polity/work/GAPS.md'
             % (content, counts['PARTIAL'], counts['ABSENT'],
-               counts['TREATED ELSEWHERE']))
+               counts['UNMEASURED'], counts['TREATED ELSEWHERE']))
     if strict and content:
         return 1
     return 0

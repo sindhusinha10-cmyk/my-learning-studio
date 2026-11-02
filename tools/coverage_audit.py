@@ -357,9 +357,38 @@ def gap_selftest():
         if not same:
             for line in heard:
                 print('    ' + line)
+    # The fifth state, seeded. The clean fixture's first row is rewritten to a
+    # one word subject, which is the defect G-34 carried: one word matches every
+    # sentence that contains it, so the row has to stop being gradeable rather
+    # than turn green on the word.
+    import shutil
+    import tempfile
+    tmp = tempfile.mkdtemp()
+    loose_root = os.path.join(tmp, 'gaps-loose')
+    shutil.copytree(os.path.join(fix, 'gaps-clean'), loose_root)
+    register = os.path.join(loose_root, 'GAPS.md')
+    lines = open(register, encoding='utf-8').read().splitlines(True)
+    lines = [l.replace('| Consumer commissions |', '| Commissions |', 1)
+             if l.startswith('| G-01') else l for l in lines]
+    open(register, 'w', encoding='utf-8').write(''.join(lines))
+    heard = []
+    got_exit = gap_gate.audit(register, os.path.join(loose_root, 'book'),
+                              strict=True, out=heard.append)
+    rows = gap_gate.measure_all(register, os.path.join(loose_root, 'book'))
+    states = [got['state'] for _r, _s, _h, _d, got in rows]
+    same = got_exit == 1 and states.count('UNMEASURED') == 1
+    ok = ok and same
+    print('SELFTEST %-13s %-7s %d row(s) %s, exit %d, expected UNMEASURED 1 and '
+          'exit 1: %s' % ('gaps-loose', 'strict', len(rows), ', '.join(states),
+                          got_exit, 'PASS' if same else 'FAIL'))
+    if not same:
+        for line in heard:
+            print('    ' + line)
+    shutil.rmtree(tmp, ignore_errors=True)
     print('SELFTEST: %s'
           % ('the four states are returned over the clean fixture, the drifted '
-             'fixture is refused, and the deleted page is the reason it is refused'
+             'fixture is refused, the deleted page is the reason it is refused, '
+             'and a one word subject is refused a grade'
              if ok else 'THE GATE DOES NOT DISCRIMINATE'))
     return 0 if ok else 1
 
