@@ -168,3 +168,29 @@ This chapter closes under `economy/blueprints/EXAMINATION-AND-CURRENT-ARCHITECTU
 3. Every current claim in the chapter resolves to a verified current evidence row with a review date.
 4. Every Tier A slot locks its question, evidence, script data and pen diagram during chapter production, even when ink production is batched later.
 5. Figure and image counts are reported from the built reader surface, with source counts shown separately.
+
+## 7. Final System closure under Architecture 06
+
+### 7.1 Research and evidence entry
+
+Chapter research begins with `RR-32`, issued at `economy/research/requests/RR-32-ch16-d1-research.md`. The returned result belongs at `economy/research/research-result/RR-32-ch16-d1-research.md`. A combined return is accepted only when it begins this chapter result with `## RR-32`.
+
+The ingestion report must map every row to `E16-S1` to `E16-S6` and to the 24 subtopic IDs. Unmapped claims remain in the result conflicts section and do not enter chapter copy.
+
+### 7.2 Representation, mathematics and fact closure
+
+| Control | Chapter duty |
+|---|---|
+| Representation | Confirm 24 rows in `SUBTOPIC-REPRESENTATION-LEDGER-01.tsv`. Use the carrier that fits the evidence form found at D1. |
+| Mathematics | Research 6 rows in `MATHEMATICS-COVERAGE-LEDGER-01.tsv`. A formula row needs symbols, derivation or a no-formula reason, worked use and common error. |
+| Fact and myth | Research 6 rows in `FACT-MYTH-COVERAGE-01.tsv`. Page claims enter `FACT-CHECK-LEDGER-01.tsv` before a verdict or myth card is served. |
+| Assets | Resolve 36 requests for this display: 6 master plates, 6 hand redraw specifications and 24 subtopic components. |
+| Omni | Scene candidates remain in the decision queue until D1 facts, route and aspect ratio are locked and a prompt is released. |
+
+Tables, category trees and Smart Diagrams carry structure. Long paragraphs are reserved for reasoning that cannot be represented more clearly without losing a fact.
+
+### 7.3 User stories and test loop
+
+The chapter story is `US-CH16`. Station stories `US-E16-S1` to `US-E16-S6` close only when evidence, representation, mathematics decision, fact decision, current duty, visual packet and examination bridge all pass.
+
+Kilo runs the failing acceptance check first, implements the story, reruns acceptance from the first criterion, then runs unit, regression, render, performance and accessibility checks. Any failed criterion returns the story to analysis and implementation. Kilo may report `DEV_DONE`; Auditor 2 alone records `ACCEPTED`.

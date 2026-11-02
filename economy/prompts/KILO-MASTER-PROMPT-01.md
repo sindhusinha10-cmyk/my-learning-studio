@@ -39,6 +39,21 @@ Open the current branch versions before writing anything.
 | `economy/research/QUESTION-LEDGER-01.tsv` | Strict provenance schema for actual questions. It contains zero invented rows at issue |
 | `economy/research/MAINS-ANSWER-LEDGER-01.tsv` | 104 Tier A handwritten slots and 156 Tier B answer blueprint slots |
 | `economy/research/VISUAL-DENSITY-LEDGER-01.tsv` | Master visual, scene, raster, data twin, hand redraw and built surface proof for all 156 stations |
+| `economy/blueprints/FINAL-ARCHITECTURE-06.md` | Controlling final architecture joining Architecture 04, Architecture 05, representation, mathematics, fact checks, assets, research, SpecKit, GSD and the generated book |
+| `economy/blueprints/REPRESENTATION-SYSTEM-01.md` | Fit for purpose tables, categorized trees, formulae, charts, maps, Smart Diagrams, scenes, cards, examination and revision components |
+| `economy/blueprints/MATHEMATICS-AND-DERIVATION-SYSTEM-01.md` | Formula, derivation, worked example, graph link, practical use and common error duties |
+| `economy/blueprints/FACT-CHECK-AND-MYTH-SYSTEM-01.md` | Claim verdicts, fact cards, documented myths, calculation checks and correction workflow |
+| `economy/research/MATHEMATICS-COVERAGE-LEDGER-01.tsv` | One mathematics duty for each of 156 stations |
+| `economy/research/FACT-MYTH-COVERAGE-01.tsv` and `FACT-CHECK-LEDGER-01.tsv` | Station fact duties and claim level verdicts |
+| `economy/research/SUBTOPIC-REPRESENTATION-LEDGER-01.tsv` | Primary and secondary representation for all 624 subtopics |
+| `economy/research/README.md`, `RESEARCH-REGISTER-01.tsv` and `requests/` | 42 numbered research requests and matching `research-result/` intake contracts |
+| `economy/assets/ASSET-GENERATION-SYSTEM-01.md` | SVG creation, Omni release, aspect ratio, typography, storage and human proof rules |
+| `economy/assets/SVG-IMAGE-REQUEST-LEDGER-01.tsv` | 936 asset requests: 156 master plates, 156 hand redraw specifications and 624 components |
+| `economy/assets/OMNI-IMAGE-PROMPT-QUEUE-01.tsv` and `OMNI-IMAGE-PROMPTS-01.md` | 141 scene decisions and the controlled prompt release file |
+| `economy/speckit/` | Constitution, specification, technical plan, tasks, tests, performance and 182 user stories |
+| `economy/work/GSD-ROADMAP-01.md` | Ten delivery phases, numbered 0 to 9, and 37 subphases |
+| `economy/book/BOOK-BUILD-CONTRACT-01.md` | Source to generated reader build contract |
+| `economy/prototypes/REPRESENTATION-GALLERY-01.html` | Non served modern HTML representation proof only |
 
 The oversight control commit is `160334cf28f2e0435a2fb1e74940620cc52c8482`. Fetch the branch before starting because Auditor 2 may append verdicts while you work.
 
@@ -786,3 +801,53 @@ The startup update is not a completion claim.
 Move fast by working in parallel lanes. Stay auditable by landing one work item at a time.
 
 Every push must produce a proper update. Every update must name the branch, commits, files, stations, sources, validation, counts and next parallel tasks.
+
+## 17. Architecture 06 execution overlay
+
+### 17.1 Research before drafting
+
+Chapter work begins from its numbered RR request. Use the same base file name in `economy/research/research-result/`. When one return contains several results, preserve the level two RR headings and report how every row was mapped.
+
+Do not paste a research claim into a chapter. Ingest it into the correct current, question, mathematics, fact, schemes, book coverage, representation or asset ledger and retain the GAPS section.
+
+### 17.2 Representation before paragraphs
+
+For every subtopic, open its row in `SUBTOPIC-REPRESENTATION-LEDGER-01.tsv`. Build the best carrier for the evidence: table, categorized tree, equation, derivation, worked calculation, comparison matrix, timeline, Smart Diagram, chart with data twin, map, flow, annotated scene, case file, current card, fact card or revision strip.
+
+Long paragraphs are the last carrier, not the default. A representation must carry the facts it replaces. Core facts remain readable without script, hover or image inspection.
+
+### 17.3 SVG and image duties
+
+You create Kilo vector SVG assets from locked specifications. Every display resolves 36 asset requests. Do not create an unregistered figure inside chapter HTML.
+
+Omni or Google Flow work begins only from a released prompt in `OMNI-IMAGE-PROMPTS-01.md`. State aspect ratio, dimensions, prohibited details, licence or creation record, output hash and overlay plan. Raster output contains no letters, numbers, signs, logos, watermark or pseudo writing.
+
+### 17.4 Story loop and regression ownership
+
+Implement by user story. For each story:
+
+1. Record the acceptance criteria and a negative test.
+2. Run the test and preserve the failing result.
+3. Implement the smallest source, ledger, asset or build change that satisfies the story.
+4. Run unit tests: `python3 -m unittest discover -s economy/work/tests -v`.
+5. Rerun every acceptance criterion from the beginning.
+6. Run `python3 economy/work/audit_economy.py --allow-incomplete` during construction.
+7. Run render, no script, keyboard, phone, print, accessibility and performance checks where reader output changed.
+8. Complete creative review against a generic carrier.
+9. Push and report `DEV_DONE` or `SUBMITTED FOR AUDIT`.
+
+If any criterion fails, analyse the cause, repair the responsible layer and repeat the loop. Do not weaken a gate in the return that turns it green.
+
+### 17.5 Additional completion report fields
+
+Every display report now adds:
+
+- RR request and ingestion result;
+- six mathematics row outcomes;
+- fact claims checked and myth decisions;
+- 24 representation components built;
+- 36 asset IDs resolved, with source and built figure and raster counts;
+- story IDs, acceptance criteria and negative tests;
+- unit test count and unpiped regression exits;
+- phone, print, no script, keyboard and performance proof;
+- creative review changes accepted or rejected.

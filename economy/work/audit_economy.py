@@ -114,6 +114,73 @@ EXPECTED_VISUAL_DENSITY_HEADERS = [
     "auditor_status", "notes",
 ]
 
+EXPECTED_MATHEMATICS_HEADERS = [
+    "station_id", "display_no", "station_title", "topic_data_form",
+    "math_class", "formula_family", "symbols_and_terms_to_define",
+    "derivation_requirement", "worked_example_requirement",
+    "graph_or_table_link", "practical_use_requirement",
+    "common_error_to_test", "research_status", "auditor_status", "notes",
+]
+
+EXPECTED_FACT_COVERAGE_HEADERS = [
+    "station_id", "display_no", "station_title",
+    "claim_classes_to_verify", "candidate_myth_or_trap",
+    "fact_check_card_requirement", "myth_section_requirement",
+    "calculation_check", "source_rule", "coverage_status",
+    "auditor_status", "notes",
+]
+
+EXPECTED_FACT_LEDGER_HEADERS = [
+    "claim_id", "display_no", "station_id", "subtopic_ids", "claim_text",
+    "claim_type", "verdict", "evidence_summary", "official_source_title",
+    "official_source_locator", "source_opened_date", "calculation_record",
+    "myth_or_trap_text", "correct_statement", "page_treatment",
+    "current_id", "question_ids", "reviewer", "auditor_status", "notes",
+]
+
+EXPECTED_REPRESENTATION_HEADERS = [
+    "subtopic_id", "display_no", "station_id", "station_title",
+    "subtopic_title", "topic_data_form", "primary_representation",
+    "secondary_representation", "smart_diagram_type",
+    "table_requirement", "categorized_bullet_requirement", "math_class",
+    "math_requirement", "fact_check_requirement", "myth_candidate_rule",
+    "image_or_scene_requirement", "svg_component_id", "page_home",
+    "evidence_needed_before_build", "build_status", "auditor_status",
+    "notes",
+]
+
+EXPECTED_RESEARCH_REGISTER_HEADERS = [
+    "request_id", "title", "request_file", "expected_result_file",
+    "scope_ids", "suggested_owner", "priority", "dependencies",
+    "request_status", "result_status", "ingestion_status",
+    "auditor_status", "notes",
+]
+
+EXPECTED_ASSET_HEADERS = [
+    "asset_id", "display_no", "station_id", "subtopic_id", "chapter_file",
+    "station_anchor", "asset_title", "representation", "creation_route",
+    "aspect_ratio", "canvas_or_pixel_target", "facts_must_carry",
+    "prompt_or_spec_status", "source_status",
+    "licence_or_ownership_status", "typography_rule", "alt_text_status",
+    "build_status", "auditor_status", "chief_architect_amendment",
+    "auditor2_amendment", "notes",
+]
+
+EXPECTED_OMNI_QUEUE_HEADERS = [
+    "omni_queue_id", "asset_id", "display_no", "station_id",
+    "subtopic_id", "chapter_file", "station_anchor", "subject_seed",
+    "representation", "aspect_ratio", "required_dimensions",
+    "decision_required", "facts_to_lock_before_prompt",
+    "prohibited_content", "prompt_status", "auditor_status", "notes",
+]
+
+EXPECTED_STORY_HEADERS = [
+    "story_id", "level", "display_no", "station_id", "scope", "persona",
+    "user_story", "benefit", "acceptance_criteria", "negative_test",
+    "test_command", "dependencies", "dev_status", "auditor_status",
+    "notes",
+]
+
 REGISTER_MARKERS = [
     ("em dash", 2.0, r"[\u2014\u2013]"),
     ("second person", 3.0, r"\b(?:you|your|yours|yourself|we|our|ours|us|let us)\b"),
@@ -334,10 +401,21 @@ def main(argv=None):
     current_evidence_path = root / "economy/research/CURRENT-EVIDENCE-LEDGER-01.tsv"
     current_coverage_path = root / "economy/research/CURRENT-COVERAGE-MATRIX-01.tsv"
     visual_density_path = root / "economy/research/VISUAL-DENSITY-LEDGER-01.tsv"
+    mathematics_path = root / "economy/research/MATHEMATICS-COVERAGE-LEDGER-01.tsv"
+    fact_coverage_path = root / "economy/research/FACT-MYTH-COVERAGE-01.tsv"
+    fact_ledger_path = root / "economy/research/FACT-CHECK-LEDGER-01.tsv"
+    representation_path = root / "economy/research/SUBTOPIC-REPRESENTATION-LEDGER-01.tsv"
+    research_register_path = root / "economy/research/RESEARCH-REGISTER-01.tsv"
+    asset_ledger_path = root / "economy/assets/SVG-IMAGE-REQUEST-LEDGER-01.tsv"
+    omni_queue_path = root / "economy/assets/OMNI-IMAGE-PROMPT-QUEUE-01.tsv"
+    story_ledger_path = root / "economy/speckit/USER-STORY-AND-ACCEPTANCE-LEDGER-01.tsv"
     for path in [
         architecture_path, station_path, schemes_path, resource_path,
         subtopic_path, question_coverage_path, question_path, mains_path,
         current_evidence_path, current_coverage_path, visual_density_path,
+        mathematics_path, fact_coverage_path, fact_ledger_path,
+        representation_path, research_register_path, asset_ledger_path,
+        omni_queue_path, story_ledger_path,
     ]:
         if not path.exists():
             bad(f"missing required file: {path.relative_to(root)}")
@@ -616,6 +694,161 @@ def main(argv=None):
     if visual_proofed == 0:
         fail("visual density ledger has zero stations proofed on the built surface")
 
+    mathematics_headers, mathematics_rows = load_tsv(mathematics_path)
+    if mathematics_headers != EXPECTED_MATHEMATICS_HEADERS:
+        bad("mathematics coverage ledger headers do not match the frozen schema")
+    if [row.get("station_id", "") for row in mathematics_rows] != list(architecture):
+        bad("mathematics coverage ledger does not contain the 156 stations in order")
+    mathematics_researched = 0
+    for row in mathematics_rows:
+        if row.get("research_status") == "RESEARCHED":
+            mathematics_researched += 1
+            for field in [
+                "formula_family", "symbols_and_terms_to_define",
+                "worked_example_requirement", "practical_use_requirement",
+            ]:
+                if not row.get(field):
+                    fail(f"{row.get('station_id')}: researched mathematics row lacks {field}")
+
+    fact_coverage_headers, fact_coverage_rows = load_tsv(fact_coverage_path)
+    if fact_coverage_headers != EXPECTED_FACT_COVERAGE_HEADERS:
+        bad("fact and myth coverage ledger headers do not match the frozen schema")
+    if [row.get("station_id", "") for row in fact_coverage_rows] != list(architecture):
+        bad("fact and myth coverage ledger does not contain the 156 stations in order")
+    fact_coverage_researched = sum(
+        row.get("coverage_status") == "RESEARCHED" for row in fact_coverage_rows
+    )
+
+    fact_headers, fact_rows = load_tsv(fact_ledger_path)
+    if fact_headers != EXPECTED_FACT_LEDGER_HEADERS:
+        bad("fact check ledger headers do not match the frozen schema")
+    fact_claim_ids = [row.get("claim_id", "") for row in fact_rows]
+    if len(set(fact_claim_ids)) != len(fact_claim_ids):
+        bad("fact check ledger contains duplicate claim_id values")
+    fact_verdicts = Counter()
+    for row in fact_rows:
+        claim_id = row.get("claim_id", "")
+        fact_verdicts[row.get("verdict", "")] += 1
+        if row.get("station_id") not in valid_stations:
+            fail(f"{claim_id}: fact claim station does not resolve")
+        for subtopic_id in split_ids(row.get("subtopic_ids")):
+            if subtopic_id not in valid_subtopics:
+                fail(f"{claim_id}: fact claim subtopic does not resolve: {subtopic_id}")
+        if row.get("verdict") not in {"", "UNVERIFIED"}:
+            for field in [
+                "evidence_summary", "official_source_title",
+                "official_source_locator", "source_opened_date",
+                "correct_statement",
+            ]:
+                if not row.get(field):
+                    fail(f"{claim_id}: verified fact claim lacks {field}")
+        if row.get("page_treatment") == "MYTH_CARD" and not row.get("myth_or_trap_text"):
+            fail(f"{claim_id}: MYTH_CARD row lacks documented myth_or_trap_text")
+    if mathematics_researched == 0 and not fact_rows:
+        fail(
+            "mathematics and fact research incomplete: mathematics researched "
+            f"{mathematics_researched} of 156; fact claims {len(fact_rows)}"
+        )
+
+    asset_headers, asset_rows = load_tsv(asset_ledger_path)
+    if asset_headers != EXPECTED_ASSET_HEADERS:
+        bad("SVG and image asset ledger headers do not match the frozen schema")
+    asset_ids = [row.get("asset_id", "") for row in asset_rows]
+    if len(asset_rows) != 936 or len(set(asset_ids)) != 936:
+        bad(f"asset ledger has {len(asset_rows)} rows and {len(set(asset_ids))} unique IDs, expected 936")
+    asset_master = sum(asset_id.endswith("-MASTER") for asset_id in asset_ids)
+    asset_hand = sum(asset_id.endswith("-HAND") for asset_id in asset_ids)
+    asset_components = sum(asset_id.endswith("-COMP") for asset_id in asset_ids)
+    if (asset_master, asset_hand, asset_components) != (156, 156, 624):
+        bad(
+            "asset ledger composition differs from Architecture 06: "
+            f"master={asset_master} hand={asset_hand} components={asset_components}"
+        )
+    valid_assets = set(asset_ids)
+    assets_built = 0
+    for row in asset_rows:
+        asset_id = row.get("asset_id", "")
+        if row.get("station_id") not in valid_stations:
+            bad(f"{asset_id}: asset station does not resolve")
+        subtopic_id = row.get("subtopic_id", "")
+        if subtopic_id not in {"STATION_LEVEL", "ALL_FOUR"} and subtopic_id not in valid_subtopics:
+            bad(f"{asset_id}: asset subtopic does not resolve: {subtopic_id}")
+        if row.get("build_status") in {"BUILT", "SERVED"}:
+            assets_built += 1
+            if row.get("alt_text_status") == "NOT_WRITTEN":
+                fail(f"{asset_id}: built asset lacks alt text")
+
+    representation_headers, representation_rows = load_tsv(representation_path)
+    if representation_headers != EXPECTED_REPRESENTATION_HEADERS:
+        bad("subtopic representation ledger headers do not match the frozen schema")
+    if [row.get("subtopic_id", "") for row in representation_rows] != expected_subtopic_ids:
+        bad("subtopic representation ledger does not contain the 624 subtopics in order")
+    representations_built = 0
+    for row in representation_rows:
+        if row.get("svg_component_id") not in valid_assets:
+            bad(
+                f"{row.get('subtopic_id')}: representation component does not resolve: "
+                f"{row.get('svg_component_id')}"
+            )
+        if row.get("build_status") == "BUILT":
+            representations_built += 1
+    if representations_built == 0 and assets_built == 0:
+        fail(
+            "representation and asset build incomplete: representations built "
+            f"{representations_built} of 624; assets built {assets_built} of 936"
+        )
+
+    omni_headers, omni_rows = load_tsv(omni_queue_path)
+    if omni_headers != EXPECTED_OMNI_QUEUE_HEADERS:
+        bad("Omni image prompt queue headers do not match the frozen schema")
+    for row in omni_rows:
+        if row.get("asset_id") not in valid_assets:
+            bad(f"{row.get('omni_queue_id')}: Omni asset does not resolve")
+    omni_released = sum(row.get("prompt_status") == "RELEASED" for row in omni_rows)
+
+    research_headers, research_rows = load_tsv(research_register_path)
+    if research_headers != EXPECTED_RESEARCH_REGISTER_HEADERS:
+        bad("research register headers do not match the frozen schema")
+    expected_request_ids = [f"RR-{number:02d}" for number in range(1, 43)]
+    if [row.get("request_id", "") for row in research_rows] != expected_request_ids:
+        bad("research register does not contain RR-01 to RR-42 in order")
+    research_results_received = 0
+    research_ingested = 0
+    for row in research_rows:
+        request_id = row.get("request_id", "")
+        request_file = root / row.get("request_file", "")
+        expected_result = root / row.get("expected_result_file", "")
+        if not request_file.exists():
+            bad(f"{request_id}: request file does not exist: {row.get('request_file')}")
+        if request_file.name != expected_result.name:
+            bad(f"{request_id}: request and expected result base names differ")
+        if row.get("result_status") != "NOT_RECEIVED":
+            research_results_received += 1
+            if not expected_result.exists() and row.get("result_status") != "RECEIVED_COMBINED_FILE":
+                fail(f"{request_id}: result marked received but expected result file is absent")
+        if row.get("ingestion_status") == "COMPLETED":
+            research_ingested += 1
+    if research_ingested == 0:
+        fail("research ingestion incomplete: 0 of 42 numbered requests are COMPLETED")
+
+    story_headers, story_rows = load_tsv(story_ledger_path)
+    if story_headers != EXPECTED_STORY_HEADERS:
+        bad("user story ledger headers do not match the frozen schema")
+    story_ids = [row.get("story_id", "") for row in story_rows]
+    if len(story_rows) != 182 or len(set(story_ids)) != 182:
+        bad(f"user story ledger has {len(story_rows)} rows and {len(set(story_ids))} unique IDs, expected 182")
+    story_levels = Counter(row.get("level", "") for row in story_rows)
+    if story_levels != Counter({"CHAPTER": 26, "STATION": 156}):
+        bad(f"user story level counts differ from Architecture 06: {dict(story_levels)}")
+    for row in story_rows:
+        if not row.get("acceptance_criteria") or not row.get("negative_test"):
+            bad(f"{row.get('story_id')}: story lacks acceptance criteria or negative test")
+        if row.get("level") == "STATION" and row.get("station_id") not in valid_stations:
+            bad(f"{row.get('story_id')}: station story does not resolve")
+    stories_accepted = sum(row.get("auditor_status") == "ACCEPTED" for row in story_rows)
+    if stories_accepted == 0:
+        fail("user story acceptance incomplete: 0 of 182 stories are ACCEPTED")
+
     draft_dir = root / "economy/book/src"
     expected_slugs = []
     seen = set()
@@ -689,6 +922,22 @@ def main(argv=None):
         f"current_evidence_rows={len(current_evidence_rows)} verified={current_verified}"
     )
     print(f"visual_density_rows={len(visual_rows)} proofed={visual_proofed}")
+    print(
+        f"mathematics_rows={len(mathematics_rows)} researched={mathematics_researched} "
+        f"fact_coverage_rows={len(fact_coverage_rows)} researched={fact_coverage_researched} "
+        f"fact_claim_rows={len(fact_rows)} verdicts={dict(fact_verdicts)}"
+    )
+    print(
+        f"representation_rows={len(representation_rows)} built={representations_built} "
+        f"asset_requests={len(asset_rows)} master={asset_master} hand={asset_hand} "
+        f"components={asset_components} assets_built={assets_built} "
+        f"omni_queue={len(omni_rows)} omni_released={omni_released}"
+    )
+    print(
+        f"research_requests={len(research_rows)} results_received={research_results_received} "
+        f"ingested={research_ingested} user_stories={len(story_rows)} "
+        f"stories_accepted={stories_accepted}"
+    )
     print(f"draft_files_present={len(present_drafts)} of {len(expected_slugs)}")
     print(f"station_anchors_found={station_found} of 156")
     for message in structural:

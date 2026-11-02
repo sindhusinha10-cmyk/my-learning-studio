@@ -343,3 +343,41 @@ Each display now closes six current rows, PYQ searches for 24 subtopics, 36 Prel
 `audit_economy.py` now validates the 624 question coverage rows, 936 Prelims model targets, 260 Mains slots, 156 current duties and 156 visual density rows. It enforces the question provenance schema and the genuine ink completion states.
 
 Milestone 00 remains BLOCKED. Architecture 05 closes the design gap. It does not create a current fact, a PYQ, a model answer or a chapter draft.
+
+## Auditor Architecture 06: Final representation, research, asset, SpecKit and book system
+
+**Date:** 3 November 2026
+
+**Architecture:** `economy/blueprints/FINAL-ARCHITECTURE-06.md`
+
+**Auditor verdict:** **BLOCKED AT SOURCE AND EXAMINATION INTAKE**
+
+### Final control system issued
+
+| Layer | Designed | Accepted production |
+|---|---:|---:|
+| Mathematics station duties | 156 | 0 researched |
+| Fact and myth station duties | 156 | 0 researched |
+| Actual fact claim rows | Schema issued | 0 |
+| Subtopic representation rows | 624 | 0 built |
+| Numbered research requests | 42 | 0 results ingested |
+| SVG and image asset requests | 936 | 0 built |
+| Omni scene decisions | 141 | 0 prompts released |
+| User stories | 182 | 0 accepted |
+| Chapter plans with Architecture 06 closure | 26 | 0 chapter drafts |
+
+The new system adds native HTML tables, category trees, equations, derivations, worked calculations, Smart Diagrams, charts with data twins, maps, flows, scenes, case files, fact cards, current cards, question routes and hand redraws to the Architecture 04 and Architecture 05 controls.
+
+### Research and source state
+
+A fresh all ref search again found zero files under `economy/resource/`. The 40 PDFs reachable on the principal branches are Polity resources, not deposited economics books. Economics book OCR, table of contents extraction and chapter mapping therefore remain specified intake work, not completed work.
+
+RR-01 covers banking awareness current. RR-02 covers Madhya Pradesh current. RR-03 to RR-06 cover India structure, India current, data watch and schemes watch. RR-07 covers books and OCR. RR-08 to RR-12 cover syllabi and official papers. RR-13 to RR-16 cover mathematics, facts, images and representation quality. RR-17 to RR-42 issue chapter D1 requests.
+
+### Delivery and test state
+
+SpecKit now contains the constitution, specification, technical plan, data model, tasks, test plan, performance and accessibility review, quickstart and 182 stories. GSD divides work into ten phases, numbered 0 to 9, and 37 subphases.
+
+The expanded audit harness validates mathematics, fact, representation, asset, research and story ledgers. The unit suite contains five Architecture 06 tests, including negative fixtures for an unresolved asset, an unsupported fact verdict, a missing received result and a formula marked researched without a worked example.
+
+Architecture 06 closes the pre production control design. It does not deposit a book, receive research, verify a current fact, author a question, build an asset or draft a chapter. Milestone 00 remains BLOCKED at WU-E0 and WU-E0X.

@@ -350,6 +350,46 @@ Kilo Code replies by patch ID. A directive closes only when Auditor 2 reruns its
 
 **Acceptance test:** Each completed Tier A row carries `GENUINE_INK_VERIFIED` and PASS diagram, transcript and examiner states. Each accepted station visual row carries built counts, data twin, hand redraw and human PASS proof.
 
+### ECO-P11: Close representation, mathematics and fact systems before chapter acceptance
+
+**Severity:** BLOCKER at display submission
+
+**Evidence:** Architecture 06 issues 624 representation rows, 156 mathematics rows and 156 fact coverage rows. Researched mathematics rows total 0, researched fact rows total 0 and actual fact claims total 0.
+
+**Required change:** For every submitted display, confirm 24 representation components from the evidence forms found at D1. Research six mathematics rows and six fact coverage rows. Enter page claims in `FACT-CHECK-LEDGER-01.tsv` before assigning a reader facing verdict or myth treatment.
+
+**Acceptance test:** The harness validates all 624, 156 and 156 row sets. Display counts show 24 built components, six researched mathematics decisions and six fact decisions, with every formula or myth treatment traceable to an opened source.
+
+### ECO-P12: Use numbered research and preserve unmapped uncertainty
+
+**Severity:** BLOCKER for D1 closure
+
+**Evidence:** `RESEARCH-REGISTER-01.tsv` issues 42 requests. Results received total 0 and completed ingestions total 0.
+
+**Required change:** Return research under the matching RR base name in `economy/research/research-result/`, or in a combined file with level two RR headings. Map each row to display, station and subtopic IDs. Preserve conflicts, doubts and GAPS.
+
+**Acceptance test:** The harness resolves RR-01 to RR-42 to request and expected result names. A received row fails when its expected result file is absent unless the combined file route is recorded.
+
+### ECO-P13: Register every SVG and image before generation
+
+**Severity:** BLOCKER at visual submission
+
+**Evidence:** The asset ledger contains 936 requests and the Omni decision queue contains 141 rows. Built assets total 0 and released Omni prompts total 0.
+
+**Required change:** Resolve every visual through an asset ID showing chapter, station, subtopic, page anchor, representation, creation route, aspect ratio, facts, source or licence and typography rule. Release Omni prompts only after D1 facts and D2 route locks.
+
+**Acceptance test:** Built counts reconcile by asset ID on the reader surface. Raster outputs show zero readable or pseudo typography, and every asset has alt text and human proof.
+
+### ECO-P14: Deliver by user story with repeated acceptance and regression
+
+**Severity:** BLOCKER at work item acceptance
+
+**Evidence:** The story ledger contains 26 chapter stories and 156 station stories. Auditor accepted stories total 0.
+
+**Required change:** Kilo starts from failing acceptance and negative tests, implements, runs unit tests, repeats acceptance from the first criterion, runs regression, render, performance, accessibility and creative review, then pushes a `DEV_DONE` report. Auditor 2 reruns on the pushed code.
+
+**Acceptance test:** `python3 -m unittest discover -s economy/work/tests -v` and the audit harness exits are reported without masking. A failed criterion returns the story to analysis and implementation; only Auditor 2 records `ACCEPTED`.
+
 ## 10. Milestone reporting to the Chief Architect
 
 Auditor 2 reports only four states:
