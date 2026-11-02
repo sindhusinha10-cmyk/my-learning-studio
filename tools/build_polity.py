@@ -20,6 +20,7 @@ import inline_svg  # noqa: E402  (local module, next to this file)
 import nodash  # noqa: E402  (punctuation guard; see tools/nodash.py)
 import plates
 import figures_all  # noqa: E402
+import panels  # noqa: E402  (the revision panel every content chapter closes with)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FIGS = {}
@@ -491,6 +492,11 @@ def build(check=False):
 
         # every figure carries its own appearance, an id, and a visible label
         body = inline_svg.inline_all(body)
+        # the same revision panel the book closes each content chapter with, so the
+        # two surfaces of a chapter are one text and not two (D-52)
+        _ch = re.search(r'data-chapter="(\d+)"', body)
+        if _ch and 0 < int(_ch.group(1)) <= 26 and 'id="panel-' not in body:
+            body = body + '\n' + panels.panel(body, slug)
         body, figs = inline_svg.anchor_figures(body, slug)
         body = inline_svg.number_figures(body)
         FIGS[slug] = figs
