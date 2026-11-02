@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Viceroys, 1858 to 1947</title>
+<style>
+:root{
+  --ink:#14161b; --soft:#3f4551; --mute:#6d7480; --rule:#e0dbd0;
+  --ink-soft:#3f4551; --ink-mute:#6d7480; --rule-strong:#c9c2b2;
+  --font-sans:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --font-mono:ui-monospace,Consolas,Menlo,monospace;
+  --paper:#fffdf9; --panel:#fbf8f1; --saffron:#b3491a; --indigo:#33397f;
+  --green:#14604a; --crimson:#9c1c2b; --gold:#7d6218;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{font-size:19px}
+body{margin:0;background:#efece4;color:var(--ink);font-family:var(--serif);
+     line-height:1.62;-webkit-font-smoothing:antialiased}
+.page{max-width:47rem;margin:0 auto;background:var(--paper);
+      padding:4.5rem 3.4rem 6rem;box-shadow:0 1px 24px rgba(0,0,0,.08)}
+a{color:var(--indigo);text-decoration:none;border-bottom:1px solid rgba(51,57,127,.3)}
+a:hover{border-bottom-color:var(--indigo)}
+
+/* ---------- running head and plates ---------- */
+.runhead{font-family:var(--sans);font-size:.66rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--mute);display:flex;justify-content:space-between;
+  border-bottom:1px solid var(--rule);padding-bottom:.5rem;margin-bottom:3rem}
+.chapopen{margin:0 0 3rem;border-bottom:3px double var(--rule);padding-bottom:2rem}
+.chapno{font-family:var(--sans);font-size:.72rem;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--saffron)}
+.chapopen h1{font-size:2.5rem;line-height:1.13;margin:.7rem 0 1rem;font-weight:600;
+  letter-spacing:-.01em}
+.dek{font-size:1.12rem;color:var(--soft);font-style:italic;margin:0 0 1.4rem;max-width:38rem}
+.settles{font-family:var(--sans);font-size:.86rem;line-height:1.55;color:var(--soft);
+  background:var(--panel);border-left:3px solid var(--gold);padding:.9rem 1.1rem}
+.settles b{color:var(--ink)}
+
+/* ---------- text ---------- */
+h2{font-size:1.36rem;margin:3.2rem 0 .9rem;font-weight:600;line-height:1.28;
+   letter-spacing:-.005em}
+h2 .n{font-family:var(--sans);font-size:.78rem;color:var(--saffron);
+  letter-spacing:.1em;display:block;margin-bottom:.35rem}
+h3{font-size:1.04rem;margin:2rem 0 .5rem;font-weight:600;font-family:var(--sans)}
+p{margin:0 0 1.05rem}
+p.lead{font-size:1.06rem;color:var(--soft)}
+p.lead::first-letter{float:left;font-size:3.1rem;line-height:.86;padding:.18rem .5rem 0 0;
+  color:var(--saffron);font-weight:600}
+em{font-style:italic}
+/* Hindi gloss line on a card: a sentence of terms, not a sentence of prose */
+p.hi{font-family:var(--sans);font-size:.82rem;color:var(--soft);
+  border-left:3px solid rgba(125,98,24,.45);padding:.1rem 0 .1rem .7rem;margin:.7rem 0 0}
+p.hi b{color:var(--ink);font-weight:600}
+.hi{font-family:var(--sans);font-size:.92em;color:var(--soft);
+    background:rgba(125,98,24,.10);padding:0 .18em;border-radius:2px}
+strong{font-weight:600}
+blockquote{margin:1.6rem 0;padding:.2rem 0 .2rem 1.3rem;border-left:3px solid var(--rule);
+  font-style:italic;color:var(--soft)}
+ul,ol{margin:0 0 1.1rem;padding-left:1.4rem}
+li{margin:.3rem 0}
+
+/* ---------- figures: one idea, one figure, one place ---------- */
+figure.fig{margin:2.3rem 0;padding:0;break-inside:avoid;page-break-inside:avoid}
+figure.fig svg{width:100%;height:auto;display:block;background:#fff;
+  border:1px solid var(--rule);border-radius:3px;padding:.6rem}
+figure.fig.scene img{width:100%;height:auto;display:block;border-radius:3px;
+  border:1px solid var(--rule)}
+figcaption{font-family:var(--sans);font-size:.78rem;line-height:1.5;color:var(--soft);
+  margin-top:.7rem;padding-left:.2rem;border-left:2px solid var(--saffron);
+  padding-left:.8rem}
+figcaption b{color:var(--ink);font-weight:600}
+figcaption .fignum{display:block;font-size:.66rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--mute);margin-bottom:.2rem}
+figcaption .what{display:block;margin-top:.35rem;color:var(--mute);font-size:.96em}
+/* a scene plate: the picture, its numbered pins, and the three facts under it */
+figure.fig.sceneplate .plate-img{position:relative;line-height:0}
+figure.fig.sceneplate img{width:100%;height:auto;display:block;border-radius:3px;
+  border:1px solid var(--rule)}
+figure.fig.sceneplate .pin{position:absolute;transform:translate(-50%,-50%);
+  width:1.6rem;height:1.6rem;border-radius:50%;background:var(--paper);
+  border:1px solid var(--ink);color:var(--ink);text-align:center;
+  font-family:var(--sans);font-size:.66rem;line-height:1.5rem;font-weight:600}
+figure.fig.sceneplate .kind{display:block;margin-top:.3rem;color:var(--mute);
+  font-size:.92em}
+figure.fig.sceneplate .pinlegend{font-family:var(--sans);font-size:.74rem;
+  color:var(--soft);margin:.45rem 0 0;padding-left:1.2rem}
+figure.fig.sceneplate .factstrip{display:grid;grid-template-columns:repeat(3,1fr);
+  gap:.6rem;margin-top:.75rem}
+figure.fig.sceneplate .factstrip .fc{font-family:var(--sans);font-size:.74rem;
+  line-height:1.45;color:var(--soft);border-top:2px solid var(--rule);padding-top:.4rem}
+figure.fig.sceneplate .factstrip .fh{display:block;font-size:.6rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--mute)}
+figure.fig.sceneplate .factstrip p{margin:.15rem 0 0}
+
+/* ---------- boxes ---------- */
+.box{font-family:var(--sans);font-size:.87rem;line-height:1.55;margin:1.9rem 0;
+  padding:1.1rem 1.2rem;background:var(--panel);border:1px solid var(--rule);
+  border-top:3px solid var(--indigo);break-inside:avoid}
+.box .tag{display:block;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--indigo);margin-bottom:.45rem}
+.box.trap{border-top-color:var(--crimson)}.box.trap .tag{color:var(--crimson)}
+.box.mp{border-top-color:var(--green)}.box.mp .tag{color:var(--green)}
+.box.arg{border-top-color:var(--gold)}.box.arg .tag{color:var(--gold)}
+.box.def{border-top-color:var(--saffron)}.box.def .tag{color:var(--saffron)}
+.box.card{border-top-color:var(--indigo);background:var(--panel)}
+.box.card .tag{color:var(--indigo)}
+.box.card p{margin:.45rem 0}
+.box.card b{font-family:var(--sans);font-size:.72rem;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--mute)}
+
+
+/* imported: the BY HAND block from assets/notes.css */
+/* ---- BY HAND: the margin sketch, the note card, and the order of the answer ----
+   One block closes every station. It is the part a candidate carries into the
+   hall, so it is set apart from the prose and reads the same in print: a panel
+   with an indigo edge, the sketch at full measure, the card on a dashed box, and
+   the marks in their own column. */
+.byhand{margin:2.4rem 0 2rem;padding:1.1rem 1.25rem 1.25rem;
+  border:1px solid var(--rule-strong);border-left:3px solid var(--indigo);
+  border-radius:6px;background:var(--panel)}
+.byhand h3{margin:0 0 .55rem;font-size:1.02rem;font-weight:600;line-height:1.35;
+  color:var(--ink)}
+.byhand .bh-tag{display:inline-block;margin-right:.5rem;padding:.1rem .42rem;
+  font-family:var(--font-mono);font-size:.66rem;font-weight:700;letter-spacing:.14em;
+  color:var(--panel);background:var(--indigo);border-radius:3px;vertical-align:.08em}
+.byhand .bh-q{margin:0 0 .45rem;font-size:.96rem;line-height:1.5;color:var(--ink)}
+.byhand .bh-q b{font-family:var(--font-mono);font-size:.82rem;letter-spacing:.06em;
+  color:var(--indigo)}
+.byhand .bh-say{margin:0 0 1rem;font-size:.85rem;line-height:1.5;color:var(--ink-mute)}
+.byhand figure.fig{margin:.4rem 0 1.3rem}
+.byhand figure.fig svg{max-width:38rem}
+.byhand .bh-card{margin:0 0 1.1rem;padding:.85rem 1rem .9rem;
+  border:1px dashed var(--rule-strong);border-radius:5px;background:var(--paper)}
+.byhand .bh-cap{margin:0 0 .55rem;font-family:var(--font-mono);font-size:.68rem;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--ink-mute)}
+.byhand .bh-list{margin:0;padding:0;list-style:none;counter-reset:bh;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.32rem 1.6rem;
+  font-size:.9rem;line-height:1.45;color:var(--ink-soft)}
+.byhand .bh-list li{counter-increment:bh;position:relative;padding-left:1.45rem;margin:0}
+.byhand .bh-list li::before{content:counter(bh);position:absolute;left:0;top:.02rem;
+  font-family:var(--font-mono);font-size:.74rem;font-weight:700;color:var(--indigo)}
+.byhand table.bh-order{margin:0;font-size:.88rem}
+.byhand table.bh-order th{font-family:var(--font-mono);font-size:.66rem;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--ink-mute);font-weight:700}
+.byhand table.bh-order td{vertical-align:top;line-height:1.45}
+.byhand table.bh-order td:first-child{white-space:nowrap;font-weight:600;
+  color:var(--ink)}
+.byhand table.bh-order td.n{text-align:right;font-family:var(--font-mono);
+  font-size:.8rem;white-space:nowrap;color:var(--ink-soft)}
+.byhand table.bh-order tr.bh-tot td{border-top:1.5px solid var(--rule-strong);
+  font-weight:700;color:var(--ink)}
+.byhand table.bh-order tr.bh-tot td.n{color:var(--indigo)}
+@media (max-width:720px){.byhand .bh-list{grid-template-columns:1fr}}
+@media print{
+  .byhand{break-inside:auto}
+  .byhand .bh-card,.byhand table.bh-order{break-inside:avoid}
+  .byhand h3,.byhand .bh-q,.byhand .bh-say{break-after:avoid}
+}
+/* imported: the rail block from assets/notes.css */
+ul.rail { list-style: none; margin: 0.1rem 0 0; padding: 0; display: grid; gap: 0.22rem; }
+ul.rail > li { position: relative; margin: 0; padding-left: 0.8rem; line-height: 1.45; }
+ul.rail > li::before { content: ""; position: absolute; left: 0; top: 0.55em;
+  width: 0.3rem; height: 0.3rem; border-radius: 50%; background: var(--saffron); }
+/* imported: the facsimile block from assets/notes.css */
+.facsimile{position:relative;margin:2.3rem 0;padding:34px 150px 40px 96px;
+  background-color:#fbf8f1;color:#1c2b4a;
+  background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 25px,
+    #d9e2ea 25px,#d9e2ea 26px);
+  background-position:0 34px;
+  border:1px solid #d9e2ea;border-radius:2px;
+  font-family:"Kalam","Segoe Print","Bradley Hand",cursive;
+  font-size:18px;line-height:26px;letter-spacing:.005em}
+.facsimile .marginline{position:absolute;left:64px;top:0;bottom:0;width:1px;background:#e0a0a0}
+.facsimile .spine{position:relative;z-index:1;border-bottom:1px dashed #d9e2ea;
+  padding-bottom:6px;margin-bottom:14px;font-size:16px;color:#4a5b7a}
+.facsimile .spine b{color:#1c2b4a;font-weight:400;text-decoration:underline}
+.facsimile .body{position:relative;z-index:1}
+.facsimile .body p{margin:0 0 26px}
+.facsimile .strike{text-decoration:line-through;text-decoration-thickness:1px}
+.facsimile .ins{color:#7a2b2b}
+.facsimile .marginnote{position:absolute;right:14px;top:120px;width:118px;z-index:1;
+  font-size:16px;line-height:26px;color:#4a5b7a}
+.facsimile .corner{position:absolute;right:14px;bottom:10px;font-size:13px;color:#6d7480;
+  z-index:1;text-align:right}
+.facsimile .pagenum{position:absolute;left:14px;bottom:10px;font-size:13px;color:#6d7480;z-index:1}
+.facsimile svg{display:block;margin:6px 0 24px;position:relative;z-index:1}
+.facsimile svg text{font-family:"Kalam","Segoe Print","Bradley Hand",cursive;fill:#1c2b4a}
+.facsimile figcaption{font-family:var(--sans,"Segoe UI",Roboto,sans-serif);font-size:.78rem;
+  line-height:1.5;color:#3f4551;margin-top:.7rem;padding-left:.8rem;border-left:2px solid #b3491a}
+
+.markmap{font-family:var(--sans,"Segoe UI",Roboto,sans-serif);font-size:.8rem;
+  line-height:1.45;border:1px solid #e0dbd0;background:#fffdf9;padding:.8rem 1rem;
+  margin:2.3rem 0;border-radius:2px}
+.markmap h3{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#b3491a;
+  margin:0 0 .5rem}
+.markmap ol{margin:0;padding-left:1.2rem}
+.markmap li{margin:.15rem 0}
+.markmap code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.72rem;color:#33397f}
+@media (max-width:420px){
+  .facsimile{padding:26px 20px 34px 76px;font-size:16px;line-height:26px}
+  .facsimile .marginnote{position:static;width:auto;margin:0 0 26px;font-size:16px}
+  .facsimile .marginline{left:58px}
+}
+/* imported: the two faces from assets/fonts.css */
+/* The handwriting face, per polity/research/FONT-DECISION-01.md section 5.1, pasted
+   and not rewritten except for one thing: the URL prefix is the token {{A}}, because
+   this file is read by two builds that stand in different directories. build_book.py
+   substitutes ../assets/ for the pages in polity/book/; build_polity.py substitutes
+   assets/ for the site pages beside assets/. tools/check_fonts.py resolves every
+   substituted URL against the page that carries it and fails the build on a miss.
+
+   Why this is a separate file and not a block of notes.css: the site build LINKS
+   notes.css rather than inlining it, and a url() inside a linked sheet resolves
+   against the sheet's own directory, so a token written there could not be
+   substituted by any build. A file that is only ever inlined has no such problem. */
+@font-face{
+  font-family:"Kalam";font-style:normal;font-weight:400;font-display:swap;
+  src:url(../assets/fonts/kalam-latin-400-normal.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,
+    U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face{
+  font-family:"Kalam";font-style:normal;font-weight:400;font-display:swap;
+  src:url(../assets/fonts/kalam-devanagari-400-normal.woff2) format("woff2");
+  unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,
+    U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;
+}
+</style>
+</head>
+<body>
+<div class="page"><div class="bookpage"><div class="bookbody"><div class="runhead"><span>The Constitution and How It Was Made</span><span>The Viceroys, 1858 to 1947</span></div><div class="chapopen">
+<span class="chapno">Chapter 1 · the office</span>
+<h1>The Viceroys, 1858 to 1947</h1>
+<p class="dek">Twenty officers of the Crown in India, and the instrument each one served under. The office that ends the list is the office the Constitution replaced with a President.</p>
+<div class="settles"><b>What this supplement settles.</b> Who held the office and for how long; which Act of Parliament the office existed under at each appointment; what was decided in the tenure that a paper can still ask about; and which article of the Constitution now holds the same power. The last of these is the reason the list belongs in a book about the Constitution: every power these officers exercised is exercised today by an office the Constitution names.</div>
+</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 1698" data-kind="plate" data-slots="NAME, YEARS, INSTRUMENT, DECISION" data-entries="20" style="display:block;width:100%;height:auto" data-layout="flow" role="img" aria-label="20 rows, one per officer, each giving the name, the years, the instrument the officer served under and the one decision of the tenure. The chain runs down the page in order of appointment, and the closing line states the rule the page is built to show: an office exists only in the words of the Act that created it."><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="1698" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">The Viceroys, 1858 to 1947: the office, the officer and the instrument</text><text x="32.0" y="78.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" font-weight="600">THE INSTRUMENTS, AND THE OFFICERS WHO SERVED UNDER THEM</text>
+<rect x="28.0" y="88.0" width="924.0" height="61.2" rx="7" fill="#eceef1" stroke="#33475b" stroke-width="1.1"/>
+<text x="40.0" y="107.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">1</text>
+<text x="68.0" y="105.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Viscount Canning · 1858 to 1862<tspan x="68.0" dy="15.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">The Government of India Act, 1858, and the royal proclamation read at Allahabad</tspan></text>
+<line x1="52.0" y1="94.0" x2="52.0" y2="143.2" stroke="#6f675c" stroke-width="1.2" marker-end="url(#ar)"/>
+<rect x="28.0" y="155.2" width="924.0" height="61.2" rx="7" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.1"/>
+<text x="40.0" y="174.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">2</text>
+<text x="68.0" y="172.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Earl of Elgin · 1862 to 1863<tspan x="68.0" dy="15.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">The Indian Councils Act, 1861</tspan></text>
+<rect x="28.0" y="222.4" width="924.0" height="61.2" rx="7" fill="#eceef1" stroke="#33475b" stroke-width="1.1"/>
+<text x="40.0" y="241.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">3</text>
+<text x="68.0" y="239.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Sir John Lawrence · 1864 to 1869<tspan x="68.0" dy="15.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">The Indian Councils Act, 1861</tspan></text>
+<rect x="28.0" y="289.6" width="924.0" height="61.2" rx="7" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.1"/>
+<text x="40.0" y="308.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">4</text>
+<text x="68.0" y="306.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Earl of Mayo · 1869 to 1872<tspan x="68.0" dy="15.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">The Indian Councils Act, 1861, and the Duke of Argyll despatch on decentralisation</tspan></text>
+<rect x="28.0" y="356.8" width="924.0" height="61.2" rx="7" fill="#eceef1" stroke="#33475b" stroke-width="1.1"/>
+<text x="40.0" y="375.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">5</text>
+<text x="68.0" y="373.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Baron Northbrook · 1872 to 1876<tspan x="68.0" dy="15.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">The Indian Councils Act, 1861</tspan></text>
+<rect x="28.0" y="424.0" width="924.0" height="61.2" rx="7" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.1"/>
+<text x="40.0" y="443.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">6</text>
+<text x="68.0" y="441.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Baron Lytton · 1876 to 1880<tspan x="68.0" dy="15.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">The Royal Titles Act of 1876, which made the Crown Empress of India</tspan></text>
+<rect x="28.0" y="491.2" width="924.0" height="61.2" rx="7" fill="#eceef1" stroke="#33475b" stroke-width="1.1"/>
+<text x="40.0" y="510.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">7</text>
+<text x="68.0" y="508.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Marquess of Ripon · 1880 to 1884<tspan x="68.0" dy="15.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">The Indian Councils Act, 1861</tspan></text>
+<rect x="28.0" y="558.4" width="924.0" height="61.2" rx="7" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.1"/>
+<text x="40.0" y="577.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">8</text>
+<text x="68.0" y="575.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Marquess of Dufferin · 1884 to 1888<tspan x="68.0" dy="15.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">The Indian Councils Act, 1861</tspan></text>
+<rect x="28.0" y="625.6" width="924.0" height="61.2" rx="7" fill="#eceef1" stroke="#33475b" stroke-width="1.1"/>
+<text x="40.0" y="644.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">9</text>
+<text x="68.0" y="642.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Marquess of Lansdowne · 1888 to 1894<tspan x="68.0" dy="15.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">The Indian Councils Act, 1892, which added the indirect election of some members</tspan></text>
+<rect x="28.0" y="692.8" width="924.0" height="61.2" rx="7" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.1"/>
+<text x="40.0" y="711.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">10</text>
+<text x="68.0" y="709.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Earl of Elgin · 1894 to 1899<tspan x="68.0" dy="15.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">The Indian Councils Act, 1892</tspan></text>
+<rect x="28.0" y="760.0" width="924.0" height="61.2" rx="7" fill="#eceef1" stroke="#33475b" stroke-width="1.1"/>
+<text x="40.0" y="779.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">11</text>
+<text x="68.0" y="777.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Marquess Curzon · 1899 to 1905<tspan x="68.0" dy="15.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">The Indian Councils Act, 1892, and the Universities Commission of 1902</tspan></text>
+<rect x="28.0" y="827.2" width="924.0" height="61.2" rx="7" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.1"/>
+<text x="40.0" y="846.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">12</text>
+<text x="68.0" y="844.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Earl of Minto · 1905 to 1910<tspan x="68.0" dy="15.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">The Indian Councils Act, 1909, which introduced separate electorates</tspan></text>
+<rect x="28.0" y="894.4" width="924.0" height="61.2" rx="7" fill="#eceef1" stroke="#33475b" stroke-width="1.1"/>
+<text x="40.0" y="913.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">13</text>
+<text x="68.0" y="911.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Baron Hardinge of Penshurst · 1910 to 1916<tspan x="68.0" dy="15.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">The Indian Councils Act, 1909</tspan></text>
+<rect x="28.0" y="961.6" width="924.0" height="61.2" rx="7" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.1"/>
+<text x="40.0" y="980.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">14</text>
+<text x="68.0" y="978.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Viscount Chelmsford · 1916 to 1921<tspan x="68.0" dy="15.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">The Government of India Act, 1919, which introduced dyarchy in the provinces</tspan></text>
+<rect x="28.0" y="1028.8" width="924.0" height="61.2" rx="7" fill="#eceef1" stroke="#33475b" stroke-width="1.1"/>
+<text x="40.0" y="1047.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">15</text>
+<text x="68.0" y="1045.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Marquess of Reading · 1921 to 1926<tspan x="68.0" dy="15.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">The Government of India Act, 1919</tspan></text>
+<rect x="28.0" y="1096.0" width="924.0" height="61.2" rx="7" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.1"/>
+<text x="40.0" y="1115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">16</text>
+<text x="68.0" y="1113.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Baron Irwin · 1926 to 1931<tspan x="68.0" dy="15.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">The Government of India Act, 1919, and the Simon Commission appointed in 1927</tspan></text>
+<rect x="28.0" y="1163.2" width="924.0" height="61.2" rx="7" fill="#eceef1" stroke="#33475b" stroke-width="1.1"/>
+<text x="40.0" y="1182.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">17</text>
+<text x="68.0" y="1180.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Earl of Willingdon · 1931 to 1936<tspan x="68.0" dy="15.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">The Government of India Act, 1919, until the Act of 1935 came into force</tspan></text>
+<rect x="28.0" y="1230.4" width="924.0" height="76.8" rx="7" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.1"/>
+<text x="40.0" y="1249.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">18</text>
+<text x="68.0" y="1247.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Marquess of Linlithgow · 1936 to 1943<tspan x="68.0" dy="15.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">The Government of India Act, 1935, which gave the provinces autonomy and the centre a federation that</tspan><tspan x="68.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">never formed</tspan></text>
+<rect x="28.0" y="1313.2" width="924.0" height="61.2" rx="7" fill="#eceef1" stroke="#33475b" stroke-width="1.1"/>
+<text x="40.0" y="1332.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">19</text>
+<text x="68.0" y="1330.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Earl Wavell · 1943 to 1947<tspan x="68.0" dy="15.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">The Government of India Act, 1935, and the Cabinet Mission of 1946</tspan></text>
+<rect x="28.0" y="1380.4" width="924.0" height="61.2" rx="7" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.1"/>
+<text x="40.0" y="1399.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">20</text>
+<text x="68.0" y="1397.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Earl Mountbatten of Burma · 1947<tspan x="68.0" dy="15.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">The Indian Independence Act, 1947, which ended the office with the dominions</tspan></text>
+<line x1="490.0" y1="1443.6" x2="490.0" y2="1459.6" stroke="#33475b" stroke-width="1.8" marker-end="url(#ar)"/>
+<rect x="40.0" y="1465.6" width="900.0" height="58.0" rx="6" fill="#eceef1" stroke="#33475b" stroke-width="1.3"/>
+<text x="56.0" y="1489.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">20 officers between 1858 and 1947, and 4 instruments: the office is lawful only in the words of<tspan x="56.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">the Act that made it.</tspan></text>
+<rect x="28" y="1538" width="924" height="124" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="1538" width="4" height="124" fill="#8b7434"/>
+<text x="46.0" y="1557.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="1577.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The instrument column is the reason for the chapter. The Regulating Act of 1773 created the office</text>
+<text x="46.0" y="1595.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">and put a council above it; the Act of 1786 let the officer override the council; the Charter Act of</text>
+<text x="46.0" y="1613.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">1833 made the office Governor-General of India and added a law member; the Government of India Act</text>
+<text x="46.0" y="1631.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">of 1858 abolished the Company and made the office a Viceroy under the Crown; and the Indian</text>
+<text x="46.0" y="1649.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Independence Act of 1947 ended the office with the dominions.</text></svg><div class="box card"><span class="tag">How to read the list</span><p><b>The office before the person.</b> A Governor-General is lawful in the words of the Act that created the office, so the instrument is printed before the decision.</p><p><b>The decision, not the reputation.</b> One row carries one decision, because an examination asks what an officer did that changed the law or the map.</p><p><b>The article now.</b> Every row ends at the article of the Constitution that holds the same power, which is what makes twenty historical rows a constitutional lesson and not an anecdote.</p></div><table><thead><tr><th>Officer</th><th>Office</th><th>Years</th><th>The instrument, and what was decided under it</th><th>The article that holds the power now</th></tr></thead><tbody>
+<tr><td><b>Viscount Canning</b><p class="hi">no picture is printed for this row: the register records the portrait as to verify, and a row is not a gallery entry</p></td><td>Viceroy of India</td><td>1858 to 1862</td><td>The Government of India Act, 1858, and the royal proclamation read at Allahabad. The Indian Councils Act, 1861, which put a few nominated Indians into the law making council and began representation without election</td><td>Article 80, which now provides for the Council of States and its nominated members</td></tr>
+<tr><td><b>Earl of Elgin</b><p class="hi">no picture is printed for this row: the register records the portrait as to verify, and a row is not a gallery entry</p></td><td>Viceroy of India</td><td>1862 to 1863</td><td>The Indian Councils Act, 1861. The High Courts Act of 1861 and the establishment of the High Courts at Calcutta, Bombay and Madras in 1862, which the Constitution continued in Article 214</td><td>Article 214 and Article 225, which continue the jurisdiction of the High Courts that existed before the Constitution</td></tr>
+<tr><td><b>Sir John Lawrence</b><p class="hi">no picture is printed for this row: the register records the portrait as to verify, and a row is not a gallery entry</p></td><td>Viceroy of India</td><td>1864 to 1869</td><td>The Indian Councils Act, 1861. The policy of masterly inactivity on the frontier, and the transfer of the Andaman settlement to the Crown</td><td>Article 3, read with Article 240, for a Union territory such as the Andamans</td></tr>
+<tr><td><b>Earl of Mayo</b><p class="hi">no picture is printed for this row: the register records the portrait as to verify, and a row is not a gallery entry</p></td><td>Viceroy of India</td><td>1869 to 1872</td><td>The Indian Councils Act, 1861, and the Duke of Argyll despatch on decentralisation. The assassination at Port Blair in 1872, and the beginning of financial decentralisation that gave the provinces their own revenues</td><td>Article 268 to Article 270, which now divide the taxes between the Union and the States</td></tr>
+<tr><td><b>Baron Northbrook</b><p class="hi">no picture is printed for this row: the register records the portrait as to verify, and a row is not a gallery entry</p></td><td>Viceroy of India</td><td>1872 to 1876</td><td>The Indian Councils Act, 1861. The famine of 1874 in Bihar and the inquiry that followed it, and the refusal to remove the tariff on imported cotton cloth</td><td>Article 21, which the Supreme Court has read to include the right to live with dignity and to food</td></tr>
+<tr><td><b>Baron Lytton</b><p class="hi">no picture is printed for this row: the register records the portrait as to verify, and a row is not a gallery entry</p></td><td>Viceroy of India</td><td>1876 to 1880</td><td>The Royal Titles Act of 1876, which made the Crown Empress of India. The Delhi Durbar of 1877, the Vernacular Press Act of 1878, and the Second Anglo-Afghan War</td><td>Article 19(1)(a) and Article 19(2), which between them answer what the Vernacular Press Act did by licence</td></tr>
+<tr><td><b>Marquess of Ripon</b><p class="hi">no picture is printed for this row: the register records the portrait as to verify, and a row is not a gallery entry</p></td><td>Viceroy of India</td><td>1880 to 1884</td><td>The Indian Councils Act, 1861. The repeal of the Vernacular Press Act in 1882, and the Resolution on Local Self-Government of 1882, which created the municipal boards the Constitution later made constitutional</td><td>Part IXA and Article 243R, which now give a municipality its elected body</td></tr>
+<tr><td><b>Marquess of Dufferin</b><p class="hi">no picture is printed for this row: the register records the portrait as to verify, and a row is not a gallery entry</p></td><td>Viceroy of India</td><td>1884 to 1888</td><td>The Indian Councils Act, 1861. The founding of the Indian National Congress in 1885, and the Third Anglo-Burmese War of the same year</td><td>Article 19(1)(c), which protects the right to form an association, the right the Congress exercised</td></tr>
+<tr><td><b>Marquess of Lansdowne</b><p class="hi">no picture is printed for this row: the register records the portrait as to verify, and a row is not a gallery entry</p></td><td>Viceroy of India</td><td>1888 to 1894</td><td>The Indian Councils Act, 1892, which added the indirect election of some members. The Indian Councils Act of 1892 and the expansion of the legislative councils by nomination, the first time the word representation was used of an Indian council</td><td>Article 81 and Article 170, which now provide for direct election to the two legislatures</td></tr>
+<tr><td><b>Earl of Elgin</b><p class="hi">no picture is printed for this row: the register records the portrait as to verify, and a row is not a gallery entry</p></td><td>Viceroy of India</td><td>1894 to 1899</td><td>The Indian Councils Act, 1892. The plague of 1896 and the Epidemic Diseases Act of 1897, and the frontier rising of 1897 that fixed the Durand Line</td><td>Article 47, which directs the State to prohibit intoxicating drink and to improve public health</td></tr>
+<tr><td><b>Marquess Curzon</b><p class="hi">no picture is printed for this row: the register records the portrait as to verify, and a row is not a gallery entry</p></td><td>Viceroy of India</td><td>1899 to 1905</td><td>The Indian Councils Act, 1892, and the Universities Commission of 1902. The partition of Bengal in 1905, the Universities Act of 1904, and the preservation of monuments under the Ancient Monuments Act of 1904</td><td>Article 49, which makes it a duty of the State to protect every monument of national importance</td></tr>
+<tr><td><b>Earl of Minto</b><p class="hi">no picture is printed for this row: the register records the portrait as to verify, and a row is not a gallery entry</p></td><td>Viceroy of India</td><td>1905 to 1910</td><td>The Indian Councils Act, 1909, which introduced separate electorates. The Morley-Minto reforms of 1909, with separate electorates for Muslims, and the annulment of the partition of Bengal in 1911</td><td>Article 325, which now provides one general electoral roll and forbids a separate electorate on the ground of religion</td></tr>
+<tr><td><b>Baron Hardinge of Penshurst</b><p class="hi">no picture is printed for this row: the register records the portrait as to verify, and a row is not a gallery entry</p></td><td>Viceroy of India</td><td>1910 to 1916</td><td>The Indian Councils Act, 1909. The transfer of the capital from Calcutta to Delhi in 1911, the Delhi Durbar of the same year, and the Defence of India Act of 1915</td><td>Article 3, and the Government of India Act, 1919, which created the province in which Delhi sat</td></tr>
+<tr><td><b>Viscount Chelmsford</b><p class="hi">no picture is printed for this row: the register records the portrait as to verify, and a row is not a gallery entry</p></td><td>Viceroy of India</td><td>1916 to 1921</td><td>The Government of India Act, 1919, which introduced dyarchy in the provinces. The Montagu-Chelmsford Report of 1918, the Act of 1919, the Rowlatt Act of 1919 and the Jallianwala Bagh massacre of 13 April 1919</td><td>Articles 13 and 32, which are the answer the Constitution gives to a law such as the Rowlatt Act</td></tr>
+<tr><td><b>Marquess of Reading</b><p class="hi">no picture is printed for this row: the register records the portrait as to verify, and a row is not a gallery entry</p></td><td>Viceroy of India</td><td>1921 to 1926</td><td>The Government of India Act, 1919. The non-cooperation movement and its withdrawal, the Moplah rebellion of 1921, and the first Indian member of the Viceroy executive council in 1922</td><td>Article 75, which now requires the Council of Ministers to be responsible to the House of the People</td></tr>
+<tr><td><b>Baron Irwin</b><p class="hi">no picture is printed for this row: the register records the portrait as to verify, and a row is not a gallery entry</p></td><td>Viceroy of India</td><td>1926 to 1931</td><td>The Government of India Act, 1919, and the Simon Commission appointed in 1927. The Simon Commission of 1928, the Lahore session and the demand for complete independence in 1929, the Dandi march of 1930 and the Gandhi-Irwin Pact of 1931</td><td>Article 395 and the repeal of the Acts of Parliament by which the Constitution replaced them</td></tr>
+<tr><td><b>Earl of Willingdon</b><p class="hi">no picture is printed for this row: the register records the portrait as to verify, and a row is not a gallery entry</p></td><td>Viceroy of India</td><td>1931 to 1936</td><td>The Government of India Act, 1919, until the Act of 1935 came into force. The Second Round Table Conference, the Communal Award of 1932 and the Poona Pact of the same year, and the Government of India Act, 1935</td><td>Articles 330 and 332, which reserve seats for the Scheduled Castes in the legislatures the Poona Pact made electable</td></tr>
+<tr><td><b>Marquess of Linlithgow</b><p class="hi">no picture is printed for this row: the register records the portrait as to verify, and a row is not a gallery entry</p></td><td>Viceroy of India</td><td>1936 to 1943</td><td>The Government of India Act, 1935, which gave the provinces autonomy and the centre a federation that never formed. The resignation of the Congress ministries in 1939, the August Offer of 1940, the Cripps Mission of 1942 and the Quit India movement, and the Bengal famine of 1943</td><td>Article 356, which is the emergency power the Act of 1935 gave the Governor under section 93 and the Constitution gave the President</td></tr>
+<tr><td><b>Earl Wavell</b><p class="hi">no picture is printed for this row: the register records the portrait as to verify, and a row is not a gallery entry</p></td><td>Viceroy of India</td><td>1943 to 1947</td><td>The Government of India Act, 1935, and the Cabinet Mission of 1946. The Simla Conference of 1945, the Wavell Plan, the elections of 1945 and 1946, the Cabinet Mission Plan and the Constituent Assembly that met on 9 December 1946</td><td>Article 393, which is the short title and commencement the Assembly wrote</td></tr>
+<tr><td><b>Earl Mountbatten of Burma</b><p class="hi">no picture is printed for this row: the register records the portrait as to verify, and a row is not a gallery entry</p></td><td>Viceroy of India</td><td>1947</td><td>The Indian Independence Act, 1947, which ended the office with the dominions. The plan of 3 June 1947, the partition, the Radcliffe award, and the transfer of power on 15 August 1947 that made the Assembly a sovereign body</td><td>Article 394, which brought Articles 5, 6, 7, 8, 9, 60, 324, 366, 367, 379 to 391 and 394 into force on 26 November 1949</td></tr>
+</tbody></table><h2 id="office-close">What the office leaves behind</h2><p>The office ends, and the machinery does not. The councils of the Acts of 1861, 1892, 1909 and 1919 became the two Houses of Article 79; the provincial autonomy of 1935 became the States of Article 1; the emergency power of section 93 of the Act of 1935 became Article 356; and the office of the Viceroy became the office of the President under Article 53, exercised on the aid and advice of a Council of Ministers under Article 74. A row that stops at the name has learned nothing a paper can use.</p><p><b>Sources.</b> The Acts of Parliament from 1773 to 1947 as printed in the statute book; the transfer of power documents of 1947; and the articles of the Constitution named in each row. The portraits and their shelfmarks are in polity/blueprints/PORTRAIT-REGISTER-01.tsv, which records each one status.</p></div></div></div>
+<nav class="booknav"><a href="04g-concordance-vii.html">← Concordance VII</a><span class="sep">·</span><a href="index.html">Contents</a><span class="sep">·</span><a href="index.html">Contents →</a></nav>
+</body>
+</html>

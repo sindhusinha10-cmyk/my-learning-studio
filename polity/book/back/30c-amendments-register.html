@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Amendments Register: every Act, and what it did</title>
+<style>
+:root{
+  --ink:#14161b; --soft:#3f4551; --mute:#6d7480; --rule:#e0dbd0;
+  --ink-soft:#3f4551; --ink-mute:#6d7480; --rule-strong:#c9c2b2;
+  --font-sans:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --font-mono:ui-monospace,Consolas,Menlo,monospace;
+  --paper:#fffdf9; --panel:#fbf8f1; --saffron:#b3491a; --indigo:#33397f;
+  --green:#14604a; --crimson:#9c1c2b; --gold:#7d6218;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{font-size:19px}
+body{margin:0;background:#efece4;color:var(--ink);font-family:var(--serif);
+     line-height:1.62;-webkit-font-smoothing:antialiased}
+.page{max-width:47rem;margin:0 auto;background:var(--paper);
+      padding:4.5rem 3.4rem 6rem;box-shadow:0 1px 24px rgba(0,0,0,.08)}
+a{color:var(--indigo);text-decoration:none;border-bottom:1px solid rgba(51,57,127,.3)}
+a:hover{border-bottom-color:var(--indigo)}
+
+/* ---------- running head and plates ---------- */
+.runhead{font-family:var(--sans);font-size:.66rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--mute);display:flex;justify-content:space-between;
+  border-bottom:1px solid var(--rule);padding-bottom:.5rem;margin-bottom:3rem}
+.chapopen{margin:0 0 3rem;border-bottom:3px double var(--rule);padding-bottom:2rem}
+.chapno{font-family:var(--sans);font-size:.72rem;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--saffron)}
+.chapopen h1{font-size:2.5rem;line-height:1.13;margin:.7rem 0 1rem;font-weight:600;
+  letter-spacing:-.01em}
+.dek{font-size:1.12rem;color:var(--soft);font-style:italic;margin:0 0 1.4rem;max-width:38rem}
+.settles{font-family:var(--sans);font-size:.86rem;line-height:1.55;color:var(--soft);
+  background:var(--panel);border-left:3px solid var(--gold);padding:.9rem 1.1rem}
+.settles b{color:var(--ink)}
+
+/* ---------- text ---------- */
+h2{font-size:1.36rem;margin:3.2rem 0 .9rem;font-weight:600;line-height:1.28;
+   letter-spacing:-.005em}
+h2 .n{font-family:var(--sans);font-size:.78rem;color:var(--saffron);
+  letter-spacing:.1em;display:block;margin-bottom:.35rem}
+h3{font-size:1.04rem;margin:2rem 0 .5rem;font-weight:600;font-family:var(--sans)}
+p{margin:0 0 1.05rem}
+p.lead{font-size:1.06rem;color:var(--soft)}
+p.lead::first-letter{float:left;font-size:3.1rem;line-height:.86;padding:.18rem .5rem 0 0;
+  color:var(--saffron);font-weight:600}
+em{font-style:italic}
+/* Hindi gloss line on a card: a sentence of terms, not a sentence of prose */
+p.hi{font-family:var(--sans);font-size:.82rem;color:var(--soft);
+  border-left:3px solid rgba(125,98,24,.45);padding:.1rem 0 .1rem .7rem;margin:.7rem 0 0}
+p.hi b{color:var(--ink);font-weight:600}
+.hi{font-family:var(--sans);font-size:.92em;color:var(--soft);
+    background:rgba(125,98,24,.10);padding:0 .18em;border-radius:2px}
+strong{font-weight:600}
+blockquote{margin:1.6rem 0;padding:.2rem 0 .2rem 1.3rem;border-left:3px solid var(--rule);
+  font-style:italic;color:var(--soft)}
+ul,ol{margin:0 0 1.1rem;padding-left:1.4rem}
+li{margin:.3rem 0}
+
+/* ---------- figures: one idea, one figure, one place ---------- */
+figure.fig{margin:2.3rem 0;padding:0;break-inside:avoid;page-break-inside:avoid}
+figure.fig svg{width:100%;height:auto;display:block;background:#fff;
+  border:1px solid var(--rule);border-radius:3px;padding:.6rem}
+figure.fig.scene img{width:100%;height:auto;display:block;border-radius:3px;
+  border:1px solid var(--rule)}
+figcaption{font-family:var(--sans);font-size:.78rem;line-height:1.5;color:var(--soft);
+  margin-top:.7rem;padding-left:.2rem;border-left:2px solid var(--saffron);
+  padding-left:.8rem}
+figcaption b{color:var(--ink);font-weight:600}
+figcaption .fignum{display:block;font-size:.66rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--mute);margin-bottom:.2rem}
+figcaption .what{display:block;margin-top:.35rem;color:var(--mute);font-size:.96em}
+/* a scene plate: the picture, its numbered pins, and the three facts under it */
+figure.fig.sceneplate .plate-img{position:relative;line-height:0}
+figure.fig.sceneplate img{width:100%;height:auto;display:block;border-radius:3px;
+  border:1px solid var(--rule)}
+figure.fig.sceneplate .pin{position:absolute;transform:translate(-50%,-50%);
+  width:1.6rem;height:1.6rem;border-radius:50%;background:var(--paper);
+  border:1px solid var(--ink);color:var(--ink);text-align:center;
+  font-family:var(--sans);font-size:.66rem;line-height:1.5rem;font-weight:600}
+figure.fig.sceneplate .kind{display:block;margin-top:.3rem;color:var(--mute);
+  font-size:.92em}
+figure.fig.sceneplate .pinlegend{font-family:var(--sans);font-size:.74rem;
+  color:var(--soft);margin:.45rem 0 0;padding-left:1.2rem}
+figure.fig.sceneplate .factstrip{display:grid;grid-template-columns:repeat(3,1fr);
+  gap:.6rem;margin-top:.75rem}
+figure.fig.sceneplate .factstrip .fc{font-family:var(--sans);font-size:.74rem;
+  line-height:1.45;color:var(--soft);border-top:2px solid var(--rule);padding-top:.4rem}
+figure.fig.sceneplate .factstrip .fh{display:block;font-size:.6rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--mute)}
+figure.fig.sceneplate .factstrip p{margin:.15rem 0 0}
+
+/* ---------- boxes ---------- */
+.box{font-family:var(--sans);font-size:.87rem;line-height:1.55;margin:1.9rem 0;
+  padding:1.1rem 1.2rem;background:var(--panel);border:1px solid var(--rule);
+  border-top:3px solid var(--indigo);break-inside:avoid}
+.box .tag{display:block;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--indigo);margin-bottom:.45rem}
+.box.trap{border-top-color:var(--crimson)}.box.trap .tag{color:var(--crimson)}
+.box.mp{border-top-color:var(--green)}.box.mp .tag{color:var(--green)}
+.box.arg{border-top-color:var(--gold)}.box.arg .tag{color:var(--gold)}
+.box.def{border-top-color:var(--saffron)}.box.def .tag{color:var(--saffron)}
+.box.card{border-top-color:var(--indigo);background:var(--panel)}
+.box.card .tag{color:var(--indigo)}
+.box.card p{margin:.45rem 0}
+.box.card b{font-family:var(--sans);font-size:.72rem;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--mute)}
+
+
+/* imported: the BY HAND block from assets/notes.css */
+/* ---- BY HAND: the margin sketch, the note card, and the order of the answer ----
+   One block closes every station. It is the part a candidate carries into the
+   hall, so it is set apart from the prose and reads the same in print: a panel
+   with an indigo edge, the sketch at full measure, the card on a dashed box, and
+   the marks in their own column. */
+.byhand{margin:2.4rem 0 2rem;padding:1.1rem 1.25rem 1.25rem;
+  border:1px solid var(--rule-strong);border-left:3px solid var(--indigo);
+  border-radius:6px;background:var(--panel)}
+.byhand h3{margin:0 0 .55rem;font-size:1.02rem;font-weight:600;line-height:1.35;
+  color:var(--ink)}
+.byhand .bh-tag{display:inline-block;margin-right:.5rem;padding:.1rem .42rem;
+  font-family:var(--font-mono);font-size:.66rem;font-weight:700;letter-spacing:.14em;
+  color:var(--panel);background:var(--indigo);border-radius:3px;vertical-align:.08em}
+.byhand .bh-q{margin:0 0 .45rem;font-size:.96rem;line-height:1.5;color:var(--ink)}
+.byhand .bh-q b{font-family:var(--font-mono);font-size:.82rem;letter-spacing:.06em;
+  color:var(--indigo)}
+.byhand .bh-say{margin:0 0 1rem;font-size:.85rem;line-height:1.5;color:var(--ink-mute)}
+.byhand figure.fig{margin:.4rem 0 1.3rem}
+.byhand figure.fig svg{max-width:38rem}
+.byhand .bh-card{margin:0 0 1.1rem;padding:.85rem 1rem .9rem;
+  border:1px dashed var(--rule-strong);border-radius:5px;background:var(--paper)}
+.byhand .bh-cap{margin:0 0 .55rem;font-family:var(--font-mono);font-size:.68rem;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--ink-mute)}
+.byhand .bh-list{margin:0;padding:0;list-style:none;counter-reset:bh;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.32rem 1.6rem;
+  font-size:.9rem;line-height:1.45;color:var(--ink-soft)}
+.byhand .bh-list li{counter-increment:bh;position:relative;padding-left:1.45rem;margin:0}
+.byhand .bh-list li::before{content:counter(bh);position:absolute;left:0;top:.02rem;
+  font-family:var(--font-mono);font-size:.74rem;font-weight:700;color:var(--indigo)}
+.byhand table.bh-order{margin:0;font-size:.88rem}
+.byhand table.bh-order th{font-family:var(--font-mono);font-size:.66rem;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--ink-mute);font-weight:700}
+.byhand table.bh-order td{vertical-align:top;line-height:1.45}
+.byhand table.bh-order td:first-child{white-space:nowrap;font-weight:600;
+  color:var(--ink)}
+.byhand table.bh-order td.n{text-align:right;font-family:var(--font-mono);
+  font-size:.8rem;white-space:nowrap;color:var(--ink-soft)}
+.byhand table.bh-order tr.bh-tot td{border-top:1.5px solid var(--rule-strong);
+  font-weight:700;color:var(--ink)}
+.byhand table.bh-order tr.bh-tot td.n{color:var(--indigo)}
+@media (max-width:720px){.byhand .bh-list{grid-template-columns:1fr}}
+@media print{
+  .byhand{break-inside:auto}
+  .byhand .bh-card,.byhand table.bh-order{break-inside:avoid}
+  .byhand h3,.byhand .bh-q,.byhand .bh-say{break-after:avoid}
+}
+/* imported: the rail block from assets/notes.css */
+ul.rail { list-style: none; margin: 0.1rem 0 0; padding: 0; display: grid; gap: 0.22rem; }
+ul.rail > li { position: relative; margin: 0; padding-left: 0.8rem; line-height: 1.45; }
+ul.rail > li::before { content: ""; position: absolute; left: 0; top: 0.55em;
+  width: 0.3rem; height: 0.3rem; border-radius: 50%; background: var(--saffron); }
+/* imported: the facsimile block from assets/notes.css */
+.facsimile{position:relative;margin:2.3rem 0;padding:34px 150px 40px 96px;
+  background-color:#fbf8f1;color:#1c2b4a;
+  background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 25px,
+    #d9e2ea 25px,#d9e2ea 26px);
+  background-position:0 34px;
+  border:1px solid #d9e2ea;border-radius:2px;
+  font-family:"Kalam","Segoe Print","Bradley Hand",cursive;
+  font-size:18px;line-height:26px;letter-spacing:.005em}
+.facsimile .marginline{position:absolute;left:64px;top:0;bottom:0;width:1px;background:#e0a0a0}
+.facsimile .spine{position:relative;z-index:1;border-bottom:1px dashed #d9e2ea;
+  padding-bottom:6px;margin-bottom:14px;font-size:16px;color:#4a5b7a}
+.facsimile .spine b{color:#1c2b4a;font-weight:400;text-decoration:underline}
+.facsimile .body{position:relative;z-index:1}
+.facsimile .body p{margin:0 0 26px}
+.facsimile .strike{text-decoration:line-through;text-decoration-thickness:1px}
+.facsimile .ins{color:#7a2b2b}
+.facsimile .marginnote{position:absolute;right:14px;top:120px;width:118px;z-index:1;
+  font-size:16px;line-height:26px;color:#4a5b7a}
+.facsimile .corner{position:absolute;right:14px;bottom:10px;font-size:13px;color:#6d7480;
+  z-index:1;text-align:right}
+.facsimile .pagenum{position:absolute;left:14px;bottom:10px;font-size:13px;color:#6d7480;z-index:1}
+.facsimile svg{display:block;margin:6px 0 24px;position:relative;z-index:1}
+.facsimile svg text{font-family:"Kalam","Segoe Print","Bradley Hand",cursive;fill:#1c2b4a}
+.facsimile figcaption{font-family:var(--sans,"Segoe UI",Roboto,sans-serif);font-size:.78rem;
+  line-height:1.5;color:#3f4551;margin-top:.7rem;padding-left:.8rem;border-left:2px solid #b3491a}
+
+.markmap{font-family:var(--sans,"Segoe UI",Roboto,sans-serif);font-size:.8rem;
+  line-height:1.45;border:1px solid #e0dbd0;background:#fffdf9;padding:.8rem 1rem;
+  margin:2.3rem 0;border-radius:2px}
+.markmap h3{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#b3491a;
+  margin:0 0 .5rem}
+.markmap ol{margin:0;padding-left:1.2rem}
+.markmap li{margin:.15rem 0}
+.markmap code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.72rem;color:#33397f}
+@media (max-width:420px){
+  .facsimile{padding:26px 20px 34px 76px;font-size:16px;line-height:26px}
+  .facsimile .marginnote{position:static;width:auto;margin:0 0 26px;font-size:16px}
+  .facsimile .marginline{left:58px}
+}
+/* imported: the two faces from assets/fonts.css */
+/* The handwriting face, per polity/research/FONT-DECISION-01.md section 5.1, pasted
+   and not rewritten except for one thing: the URL prefix is the token {{A}}, because
+   this file is read by two builds that stand in different directories. build_book.py
+   substitutes ../assets/ for the pages in polity/book/; build_polity.py substitutes
+   assets/ for the site pages beside assets/. tools/check_fonts.py resolves every
+   substituted URL against the page that carries it and fails the build on a miss.
+
+   Why this is a separate file and not a block of notes.css: the site build LINKS
+   notes.css rather than inlining it, and a url() inside a linked sheet resolves
+   against the sheet's own directory, so a token written there could not be
+   substituted by any build. A file that is only ever inlined has no such problem. */
+@font-face{
+  font-family:"Kalam";font-style:normal;font-weight:400;font-display:swap;
+  src:url(../assets/fonts/kalam-latin-400-normal.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,
+    U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face{
+  font-family:"Kalam";font-style:normal;font-weight:400;font-display:swap;
+  src:url(../assets/fonts/kalam-devanagari-400-normal.woff2) format("woff2");
+  unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,
+    U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;
+}
+</style>
+</head>
+<body>
+<div class="page"><div class="bookpage"><div class="bookbody"><div class="runhead"><span>The Constitution and How It Was Made</span><span>Card B.3 · back matter</span></div><div class="chapopen">
+<span class="chapno">Card B.3 · back matter</span>
+<h1>The Amendments Register: every Act, and what it did</h1>
+<p class="dek">106 Constitution Amendment Acts, from the First in 1951 to the Hundred and Sixth in 2023, each with what it did and where the text records it.</p>
+<div class="settles"><b>What this card is.</b> The register a question about an amendment is answered from: the number, the year, the subject, the sections and articles the text names, the date it came into force, and the effect that is still law.</div>
+</div><h2 id="b3-list" data-num="B.3.0">The register, in number order</h2><p>One row per Constitution Amendment Act. The locator is the section of the amending Act that the footnotes of the Constitution name, the provisions are the articles those footnotes attach to, and the commencement is the date the text records. An Act whose changes sit in a Schedule, or in a provision that carries no footnote, says so in its own row.</p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 666" data-kind="plate" data-slots="CLASS, COUNT, CAPTION" data-entries="8" style="display:block;width:100%;height:auto" data-layout="bars" role="img" aria-label="One bar per decade, and the number of Acts of Parliament in it. The busiest decade is the one that contains the Forty-second Amendment."><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="666" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">The Acts, by the decade that passed them</text><text x="32.0" y="74.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" font-weight="600">CLASS</text>
+<text x="256.0" y="74.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" font-weight="600">COUNT</text>
+<text x="548.0" y="74.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" font-weight="600">WHAT THE COUNT IS</text>
+<text x="32.0" y="98.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">1950 to 1959</text>
+<text x="296.0" y="98.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" text-anchor="end" font-weight="600">8</text>
+<rect x="334.0" y="90.0" width="68.6" height="16.0" rx="3" fill="#f3e9e1" stroke="#96603f" stroke-width="1.0"/>
+<text x="548.0" y="98.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Amendments of the Constitution assented to in<tspan x="548.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">the decade</tspan></text>
+<text x="32.0" y="145.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">1960 to 1969</text>
+<text x="296.0" y="145.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" text-anchor="end" font-weight="600">15</text>
+<rect x="334.0" y="137.2" width="128.6" height="16.0" rx="3" fill="#f3e9e1" stroke="#96603f" stroke-width="1.0"/>
+<text x="548.0" y="145.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Amendments of the Constitution assented to in<tspan x="548.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">the decade</tspan></text>
+<text x="32.0" y="192.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">1970 to 1979</text>
+<text x="296.0" y="192.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" text-anchor="end" font-weight="600">21</text>
+<rect x="334.0" y="184.4" width="180.0" height="16.0" rx="3" fill="#f3e9e1" stroke="#96603f" stroke-width="1.0"/>
+<text x="548.0" y="192.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Amendments of the Constitution assented to in<tspan x="548.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">the decade</tspan></text>
+<text x="32.0" y="239.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">1980 to 1989</text>
+<text x="296.0" y="239.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" text-anchor="end" font-weight="600">19</text>
+<rect x="334.0" y="231.6" width="162.9" height="16.0" rx="3" fill="#f3e9e1" stroke="#96603f" stroke-width="1.0"/>
+<text x="548.0" y="239.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Amendments of the Constitution assented to in<tspan x="548.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">the decade</tspan></text>
+<text x="32.0" y="286.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">1990 to 1999</text>
+<text x="296.0" y="286.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" text-anchor="end" font-weight="600">16</text>
+<rect x="334.0" y="278.8" width="137.1" height="16.0" rx="3" fill="#f3e9e1" stroke="#96603f" stroke-width="1.0"/>
+<text x="548.0" y="286.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Amendments of the Constitution assented to in<tspan x="548.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">the decade</tspan></text>
+<text x="32.0" y="334.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">2000 to 2009</text>
+<text x="296.0" y="334.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" text-anchor="end" font-weight="600">16</text>
+<rect x="334.0" y="326.0" width="137.1" height="16.0" rx="3" fill="#f3e9e1" stroke="#96603f" stroke-width="1.0"/>
+<text x="548.0" y="334.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Amendments of the Constitution assented to in<tspan x="548.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">the decade</tspan></text>
+<text x="32.0" y="381.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">2010 to 2019</text>
+<text x="296.0" y="381.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" text-anchor="end" font-weight="600">9</text>
+<rect x="334.0" y="373.2" width="77.1" height="16.0" rx="3" fill="#f3e9e1" stroke="#96603f" stroke-width="1.0"/>
+<text x="548.0" y="381.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Amendments of the Constitution assented to in<tspan x="548.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">the decade</tspan></text>
+<text x="32.0" y="428.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">2020 to 2029</text>
+<text x="296.0" y="428.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" text-anchor="end" font-weight="600">2</text>
+<rect x="334.0" y="420.4" width="17.1" height="16.0" rx="3" fill="#f3e9e1" stroke="#96603f" stroke-width="1.0"/>
+<text x="548.0" y="428.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Amendments of the Constitution assented to in<tspan x="548.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">the decade</tspan></text>
+<line x1="490.0" y1="447.6" x2="490.0" y2="463.6" stroke="#96603f" stroke-width="1.8" marker-end="url(#ar)"/>
+<rect x="40.0" y="469.6" width="900.0" height="58.0" rx="6" fill="#f3e9e1" stroke="#96603f" stroke-width="1.3"/>
+<text x="56.0" y="493.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">106 Acts, and 84 of them recorded in the footnotes of the Constitution with a section, an article<tspan x="56.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">and a date.</tspan></text>
+<rect x="28" y="542" width="924" height="88" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="542" width="4" height="88" fill="#8b7434"/>
+<text x="46.0" y="561.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="581.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Every row of this card is a row of a register that the build reads: the office chapter for the</text>
+<text x="46.0" y="599.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">officers, the article ledger for the articles, the amendments register for the Acts and the doctrine</text>
+<text x="46.0" y="617.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">table for the cases. The plate counts the same rows the card prints.</text></svg><div class="tablewrap"><table><thead><tr><th>no.</th><th>year</th><th>subject</th><th>assent locator</th><th>provisions touched</th><th>commencement</th><th>present effect</th></tr></thead><tbody>
+<tr><td><b>1</b></td><td>1951</td><td>Land reform and free speech</td><td>s. 2, s. 3, s. 4, s. 5, and 7 more section(s)</td><td>15, 19, 31A, 31B, 85, 87, and 5 more article(s)</td><td>18 June 1951, and 1 later date(s)</td><td>Added the Ninth Schedule and Articles 31A and 31B so that a land reform law could not be struck down for taking property, and added the three grounds on which the freedom of speech in Article 19(1)(a) may reasonably be restricted.</td></tr>
+<tr><td><b>2</b></td><td>1952</td><td>Representation in the House of the People</td><td>the text of the Constitution records no section of this Act</td><td>recorded in the Schedules, or in a provision that carries no footnote</td><td>not stated in the text</td><td>Replaced the original scale of representation in Article 81, which had been fixed to a ceiling of 500 members, with one member for a stated population, and removed the requirement that every State have at least one member for every half million.</td></tr>
+<tr><td><b>3</b></td><td>1954</td><td>Concurrent power over trade and industry</td><td>the text of the Constitution records no section of this Act</td><td>recorded in the Schedules, or in a provision that carries no footnote</td><td>not stated in the text</td><td>Moved the control of trade and industry in the public interest from the State List to the Concurrent List, so that Parliament could legislate on it as well as a State.</td></tr>
+<tr><td><b>4</b></td><td>1955</td><td>Property, trade and the Ninth Schedule</td><td>s. 3, s. 4</td><td>31A, 305</td><td>27 April 1955</td><td>Extended Article 31A to a wider class of estate, made Article 305 subject to Article 303, and put more land reform statutes into the Ninth Schedule.</td></tr>
+<tr><td><b>5</b></td><td>1955</td><td>Formation of new States</td><td>s. 2</td><td>3</td><td>24 December 1955</td><td>Required the President to obtain the opinion of the State legislature before a Bill under Article 3 altered its area or name, and allowed the time limit for that opinion to be fixed by the President.</td></tr>
+<tr><td><b>6</b></td><td>1956</td><td>Inter-State sales tax</td><td>s. 3, s. 4</td><td>269, 286</td><td>11 September 1956</td><td>Gave Parliament the power to tax the sale of goods in the course of inter-State trade, added Article 269 and Article 286, and moved the taxes on railway fares and freights into the Union List.</td></tr>
+<tr><td><b>7</b></td><td>1956</td><td>Reorganisation of the States</td><td>s. 2, s. 29, s. 27, s. 3, and 16 more section(s)</td><td>1, 3, 16, 49, 58, 66, and 50 more article(s)</td><td>1 November 1956, and 2 later date(s)</td><td>Abolished the four categories of State and the Part B States, restructured the Union and the States under Articles 1 and 3, and provided for the reorganisation of the States on the recommendation of the States Reorganisation Commission.</td></tr>
+<tr><td><b>8</b></td><td>1959</td><td>Reservation of seats extended</td><td>the text of the Constitution records no section of this Act</td><td>recorded in the Schedules, or in a provision that carries no footnote</td><td>not stated in the text</td><td>Extended the reservation of seats for the Scheduled Castes and the Scheduled Tribes in Article 334 from ten years to twenty, and continued the nomination of Anglo-Indians.</td></tr>
+<tr><td><b>9</b></td><td>1960</td><td>Cession of territory</td><td>the text of the Constitution records no section of this Act</td><td>recorded in the Schedules, or in a provision that carries no footnote</td><td>not stated in the text</td><td>Gave effect to the agreement with Pakistan on the Berubari Union and other territories, and made the cession lawful without an amendment of Article 1 for each transfer.</td></tr>
+<tr><td><b>10</b></td><td>1961</td><td>Dadra and Nagar Haveli</td><td>s. 3</td><td>240</td><td>11 August 1961, and 1 later date(s)</td><td>Acquired Dadra and Nagar Haveli as a Union territory by adding it to Article 240, after the territory had been liberated from Portuguese administration.</td></tr>
+<tr><td><b>11</b></td><td>1961</td><td>Election of the Vice-President</td><td>s. 2</td><td>66</td><td>19 December 1961</td><td>Replaced the joint sitting of the two Houses with an electoral college for the election of the Vice-President, so that the House of the People could not outvote the Council of States on its own.</td></tr>
+<tr><td><b>12</b></td><td>1962</td><td>Goa, Daman and Diu</td><td>the text of the Constitution records no section of this Act</td><td>recorded in the Schedules, or in a provision that carries no footnote</td><td>not stated in the text</td><td>Added Goa, Daman and Diu to Article 240 as a Union territory after their liberation.</td></tr>
+<tr><td><b>13</b></td><td>1962</td><td>Nagaland</td><td>s. 2</td><td>371A</td><td>1 December 1963</td><td>Inserted Article 371A, which gives the Nagaland legislature a veto over any Act of Parliament on Naga customary law, land and resources, and on the administration of justice according to Naga custom.</td></tr>
+<tr><td><b>14</b></td><td>1962</td><td>Pondicherry</td><td>s. 4, s. 5</td><td>239A, 240</td><td>16 August 1962, and 1 later date(s)</td><td>Added Pondicherry to Article 240 and to the First Schedule as a Union territory, and gave the legislature created for it the powers of a State legislature.</td></tr>
+<tr><td><b>15</b></td><td>1963</td><td>Retirement age of High Court judges</td><td>s. 2, s. 3, s. 4(a), s. 4(b), and 5 more section(s)</td><td>124, 128, 217, 222, 224, 311, and 1 more article(s)</td><td>1 November 1956, and 2 later date(s)</td><td>Raised the retirement age of a High Court judge from 60 to 62, and gave the judge a pension charged on the Consolidated Fund of India rather than of the State.</td></tr>
+<tr><td><b>16</b></td><td>1963</td><td>Oaths, and sovereignty over elections</td><td>s. 2, s. 3, s. 4</td><td>19, 84, 173</td><td>5 October 1963</td><td>Added to the oath of a candidate for Parliament or a State legislature the affirmation that sovereignty and integrity of India would be upheld, and added the same words to Article 19(2) as a ground of restriction.</td></tr>
+<tr><td><b>17</b></td><td>1964</td><td>Land acquisition</td><td>s. 2(i)</td><td>31A</td><td>20 June 1964</td><td>Put the acquisition of land in the Ninth Schedule and widened Article 31A, so that a compulsory acquisition for a public purpose could not be challenged for inadequate compensation.</td></tr>
+<tr><td><b>18</b></td><td>1966</td><td>Reorganisation of Punjab</td><td>s. 2</td><td>3</td><td>27 August 1966</td><td>Created Punjab and Haryana and the Union territory of Chandigarh, and adjusted Article 371 by omitting the reference to the Punjab.</td></tr>
+<tr><td><b>19</b></td><td>1966</td><td>Election petitions</td><td>s. 2</td><td>324</td><td>11 December 1966</td><td>Took the decision of an election petition away from an election tribunal and gave it to the High Court, with an appeal to the Supreme Court under Article 136.</td></tr>
+<tr><td><b>20</b></td><td>1966</td><td>Removal of a Public Service Commission member</td><td>s. 2</td><td>233A</td><td>22 December 1966</td><td>Made the removal of a member of a Public Service Commission require the same procedure as the removal of a judge, with a report of the Supreme Court on a reference by the President.</td></tr>
+<tr><td><b>21</b></td><td>1967</td><td>Sindhi</td><td>the text of the Constitution records no section of this Act</td><td>recorded in the Schedules, or in a provision that carries no footnote</td><td>not stated in the text</td><td>Added Sindhi to the Eighth Schedule as the fifteenth language, in recognition of the language of the Sindhi speakers who came to India at Partition.</td></tr>
+<tr><td><b>22</b></td><td>1969</td><td>Autonomous State of Meghalaya</td><td>s. 2, s. 3, s. 4</td><td>244A, 275, 371B</td><td>25 September 1969</td><td>Inserted Article 244A, which allows Parliament to create an autonomous State within Assam and to give it a legislature or a Council of Ministers of its own.</td></tr>
+<tr><td><b>23</b></td><td>1969</td><td>Reservation in Nagaland</td><td>s. 4</td><td>333</td><td>23 January 1970</td><td>Suspended the reservation of seats for the Scheduled Tribes in the Nagaland Assembly, and allowed the Governor to nominate the members who were to represent the tribes until the suspension ended.</td></tr>
+<tr><td><b>24</b></td><td>1971</td><td>Amendment of the Constitution</td><td>s. 2, s. 3</td><td>13, 368</td><td>5 November 1971</td><td>Made the amendment of the Constitution an express power of Parliament by adding Article 13(4) and recasting Article 368, so that a constitutional amendment was said to be made under Article 368 and not under Article 13.</td></tr>
+<tr><td><b>25</b></td><td>1971</td><td>Property, and the balance with the directive principles</td><td>s. 3</td><td>31C</td><td>20 April 1972</td><td>Inserted Article 31C, which protects a law giving effect to Articles 39(b) and 39(c) from a challenge under Articles 14 and 19, and allowed the acquisition of property to be challenged only for inadequacy of the amount.</td></tr>
+<tr><td><b>26</b></td><td>1971</td><td>Privy purses</td><td>s. 3, s. 4</td><td>363A, 366</td><td>28 December 1971</td><td>Abolished the privy purses and the privileges of the former rulers, derecognised their titles, and deleted Articles 291 and 362 and the entries in the Fifth Schedule that gave them their income.</td></tr>
+<tr><td><b>27</b></td><td>1971</td><td>Reorganisation of the north east</td><td>s. 3, s. 4, s. 5</td><td>239B, 240, 371C</td><td>30 December 1971, and 1 later date(s)</td><td>Made the existing laws of the north eastern territories continue after reorganisation, and gave the Governor of Assam and the administrators of the Union territories the powers the reorganisation required.</td></tr>
+<tr><td><b>28</b></td><td>1972</td><td>Service conditions of the old Indian Civil Service</td><td>s. 2</td><td>312A</td><td>29 August 1972</td><td>Inserted Article 312A, which allowed Parliament to vary or repeal a condition of service of an officer of the Indian Civil Service appointed before 15 August 1947.</td></tr>
+<tr><td><b>29</b></td><td>1972</td><td>Kerala land reforms</td><td>the text of the Constitution records no section of this Act</td><td>recorded in the Schedules, or in a provision that carries no footnote</td><td>not stated in the text</td><td>Added two Kerala land reform Acts to the Ninth Schedule, after the Supreme Court had struck them down in the earlier rounds of the case.</td></tr>
+<tr><td><b>30</b></td><td>1974</td><td>Valuation of property in appeals</td><td>s. 2</td><td>133</td><td>27 February 1973</td><td>Changed the value by which an appeal reaches the Supreme Court in a civil case, so that the amount of the subject matter rather than the value of the property decided the forum.</td></tr>
+<tr><td><b>31</b></td><td>1973</td><td>Size of the House of the People</td><td>s. 2, s. 3</td><td>81, 330</td><td>17 October 1973</td><td>Raised the ceiling in Article 81 from 500 to 545 and adjusted the representation of the States, in a decade in which the population had outgrown the first allocation of seats.</td></tr>
+<tr><td><b>32</b></td><td>1973</td><td>Andhra Pradesh</td><td>s. 2, s. 3</td><td>371, 371D</td><td>1 July 1974</td><td>Inserted Article 371D and 371E, which created an administrative tribunal for Andhra Pradesh and provided for admission to the educational institutions of the State on a local basis.</td></tr>
+<tr><td><b>33</b></td><td>1974</td><td>Resignation of a member</td><td>s. 2, s. 3</td><td>101, 190</td><td>19 May 1974, and 1 later date(s)</td><td>Required the resignation of a member of Parliament or of a State legislature to be in writing in the member own hand, and allowed the presiding officer to inquire whether it was genuine.</td></tr>
+<tr><td><b>34</b></td><td>1974</td><td>Land reform statutes</td><td>the text of the Constitution records no section of this Act</td><td>recorded in the Schedules, or in a provision that carries no footnote</td><td>not stated in the text</td><td>Added a set of State land reform laws to the Ninth Schedule and made the amendment of those entries subject to the same protection.</td></tr>
+<tr><td><b>35</b></td><td>1974</td><td>Sikkim</td><td>s. 2, s. 3, s. 4</td><td>2A, 80, 81</td><td>1 March 1975</td><td>Made Sikkim an associate State of the Union under a new Article 2A and a Tenth Schedule, on the terms of the treaty of 1973.</td></tr>
+<tr><td><b>36</b></td><td>1975</td><td>Sikkim a State</td><td>s. 5, s. 3</td><td>80, 81, 371F</td><td>26 April 1975</td><td>Made Sikkim the twenty second State of the Union, repealed Article 2A and the Tenth Schedule, and gave the new State one seat in the Council of States and one in the House of the People.</td></tr>
+<tr><td><b>37</b></td><td>1975</td><td>Arunachal Pradesh</td><td>the text of the Constitution records no section of this Act</td><td>recorded in the Schedules, or in a provision that carries no footnote</td><td>not stated in the text</td><td>Gave Arunachal Pradesh a legislature and a Council of Ministers of its own under Article 239A, as a Union territory with a House of 30 members.</td></tr>
+<tr><td><b>38</b></td><td>1975</td><td>Ordinances</td><td>s. 5, s. 6, s. 7, s. 8</td><td>352, 356, 359, 360</td><td>20 June 1979</td><td>Made the promulgation of an ordinance by the President, Governor or administrator a power exercisable on the aid and advice of the Council of Ministers, and made an ordinance promulgated while a House was dissolved subject to the new House.</td></tr>
+<tr><td><b>39</b></td><td>1975</td><td>Election disputes</td><td>s. 2, s. 3</td><td>71, 329</td><td>10 August 1975, and 1 later date(s)</td><td>Made an election petition pass to the High Court alone, removed the election tribunal, and put the decision of the petition beyond challenge in the House concerned.</td></tr>
+<tr><td><b>40</b></td><td>1976</td><td>Land reform statutes</td><td>s. 2</td><td>297</td><td>27 May 1976</td><td>Added a further group of State land reform laws to the Ninth Schedule, in the round of amendments that followed the Twenty-ninth.</td></tr>
+<tr><td><b>41</b></td><td>1976</td><td>Retirement age of a Public Service Commission member</td><td>s. 2</td><td>316</td><td>7 September 1976</td><td>Raised the retirement age of a member of a State Public Service Commission from 60 to 62 and made the removal of a member follow the procedure of Article 317.</td></tr>
+<tr><td><b>42</b></td><td>1976</td><td>The amendment the newspapers called the mini Constitution</td><td>s. 3, s. 4, s. 7, s. 10, and 40 more section(s)</td><td>31, 31C, 39, 48A, 55, 74, and 38 more article(s)</td><td>3 January 1977, and 6 later date(s)</td><td>Added the words socialist, secular and integrity of the nation to the Preamble, moved education, forests, weights and measures and the protection of wild animals to the Concurrent List, added Part IVA and the ten fundamental duties, and cut the power of the courts under Articles 131, 226 and 368.</td></tr>
+<tr><td><b>43</b></td><td>1977</td><td>Repeal of the Forty-second</td><td>s. 6, s. 7, s. 9, s. 11</td><td>145, 226, 228, 366</td><td>1 February 1977, and 1 later date(s)</td><td>Repealed the provisions of the Forty-second Amendment that had put a law giving effect to the directive principles beyond the courts, and restored the jurisdiction the earlier amendment had cut.</td></tr>
+<tr><td><b>44</b></td><td>1978</td><td>Property, emergency and the courts</td><td>s. 2, s. 4, s. 7, s. 8, and 26 more section(s)</td><td>19, 30, 31A, 31C, 38, 71, and 27 more article(s)</td><td>3 January 1977, and 5 later date(s)</td><td>Removed the right to property from Part III by deleting Articles 19(1)(f) and 31, made Article 300A the guarantee against deprivation without authority of law, and rewrote Articles 352, 356 and 359 so that an emergency could not be declared on internal disturbance and a proclamation had to be approved by a special majority.</td></tr>
+<tr><td><b>45</b></td><td>1980</td><td>Reservation of seats extended</td><td>s. 2</td><td>334</td><td>25 January 1980, and 4 later date(s)</td><td>Extended the reservation of seats for the Scheduled Castes and the Scheduled Tribes in Article 334 to 1990, and allowed the reservation in the Assemblies of the States that had not yet been covered.</td></tr>
+<tr><td><b>46</b></td><td>1982</td><td>Land reform statutes</td><td>s. 2, s. 4</td><td>269, 366</td><td>2 February 1983</td><td>Added land reform laws of more States to the Ninth Schedule, continuing the practice begun with the First Amendment.</td></tr>
+<tr><td><b>47</b></td><td>1984</td><td>Land reform statutes</td><td>the text of the Constitution records no section of this Act</td><td>recorded in the Schedules, or in a provision that carries no footnote</td><td>not stated in the text</td><td>Added further State land reform laws to the Ninth Schedule, among them the laws of States that had passed them after the earlier amendment.</td></tr>
+<tr><td><b>48</b></td><td>1984</td><td>President rule in Punjab</td><td>the text of the Constitution records no section of this Act</td><td>recorded in the Schedules, or in a provision that carries no footnote</td><td>not stated in the text</td><td>Made the proclamation of President rule in Punjab of 1983 continue beyond one year by amending Article 356(5), because the conditions of Article 356(4) could not be met on the floor of the House.</td></tr>
+<tr><td><b>49</b></td><td>1984</td><td>Tripura</td><td>s. 2</td><td>244</td><td>1 April 1985</td><td>Gave the Tripura Tribal Areas District Council the protection of the Sixth Schedule, so that its law on land and custom could not be displaced by the State legislature.</td></tr>
+<tr><td><b>50</b></td><td>1984</td><td>Service conditions of Public Service Commission staff</td><td>s. 2</td><td>33</td><td>11 September 1984</td><td>Made the conditions of service of the staff of the Union and State Public Service Commissions a matter for the President and the Governor, and required the approval of Parliament or the legislature for a change.</td></tr>
+<tr><td><b>51</b></td><td>1984</td><td>Reservation in the north east</td><td>s. 2, s. 3</td><td>330, 332</td><td>16 June 1986</td><td>Provided for the reservation of seats for the Scheduled Tribes in the Assemblies of Nagaland, Meghalaya and Arunachal Pradesh, and for the nomination of members in Nagaland until the reservation could be made.</td></tr>
+<tr><td><b>52</b></td><td>1985</td><td>The Tenth Schedule, and the anti-defection law</td><td>s. 2, s. 3, s. 4, s. 5</td><td>101, 102, 190, 191</td><td>19 May 1974, and 1 later date(s)</td><td>Inserted the Tenth Schedule, which disqualifies a member who voluntarily gives up the membership of the party on whose ticket the member was elected, and made the decision of the presiding officer final.</td></tr>
+<tr><td><b>53</b></td><td>1986</td><td>Mizoram</td><td>s. 2</td><td>371G</td><td>20 February 1987</td><td>Gave Mizoram a legislature and a Council of Ministers of its own under Article 239A, in the step that led to statehood four years later.</td></tr>
+<tr><td><b>54</b></td><td>1986</td><td>Salary and pension of High Court judges</td><td>s. 2, s. 3</td><td>125, 221</td><td>1 April 1986</td><td>Raised the salary of a High Court judge and the pension of a judge who had served in the High Court and the Supreme Court, and charged them on the Consolidated Fund of India.</td></tr>
+<tr><td><b>55</b></td><td>1986</td><td>Arunachal Pradesh</td><td>s. 2</td><td>371H</td><td>20 February 1987</td><td>Provided for a State legislature for Arunachal Pradesh in place of the House it had as a Union territory, on the way to statehood.</td></tr>
+<tr><td><b>56</b></td><td>1987</td><td>Goa</td><td>s. 2</td><td>371-I</td><td>30 May 1987</td><td>Made Goa a State and gave the new State a Legislative Assembly, on the day the Union territory of Goa, Daman and Diu was divided.</td></tr>
+<tr><td><b>57</b></td><td>1987</td><td>Nagaland and Mizoram</td><td>s. 2</td><td>332</td><td>21 September 1987</td><td>Reserved seats for the Scheduled Tribes in the Assemblies of Nagaland and Mizoram and adjusted the number of seats in the Assemblies of the States that had been given statehood.</td></tr>
+<tr><td><b>58</b></td><td>1987</td><td>Mizoram</td><td>the text of the Constitution records no section of this Act</td><td>recorded in the Schedules, or in a provision that carries no footnote</td><td>not stated in the text</td><td>Gave effect to the agreement with the Mizo National Front on the terms of statehood, and provided for the provisional legislative assembly of the new State.</td></tr>
+<tr><td><b>59</b></td><td>1988</td><td>Emergency in Punjab</td><td>the text of the Constitution records no section of this Act</td><td>recorded in the Schedules, or in a provision that carries no footnote</td><td>not stated in the text</td><td>Amended Article 356 and Article 359 to allow the proclamation of emergency in Punjab to continue, and to suspend Articles 21 and 22 during it.</td></tr>
+<tr><td><b>60</b></td><td>1988</td><td>Tax on professions and callings</td><td>s. 2</td><td>276</td><td>20 December 1988</td><td>Widened the ceiling on a tax on professions, trades, callings and employments in Article 276 from 250 rupees to 2,500 rupees a person in a year.</td></tr>
+<tr><td><b>61</b></td><td>1988</td><td>The voting age</td><td>s. 2</td><td>326</td><td>28 March 1989</td><td>Reduced the voting age for the House of the People and the Legislative Assemblies from 21 to 18 by amending Article 326, without altering the rest of the qualification.</td></tr>
+<tr><td><b>62</b></td><td>1989</td><td>Reservation of seats extended</td><td>s. 2</td><td>334</td><td>25 January 1980, and 4 later date(s)</td><td>Extended the reservation of seats for the Scheduled Castes and the Scheduled Tribes in the House of the People and the Assemblies to 2000, and continued the nomination of Anglo-Indians to the same year.</td></tr>
+<tr><td><b>63</b></td><td>1989</td><td>Repeal of the Punjab amendment</td><td>s. 2</td><td>356</td><td>6 January 1990, and 1 later date(s)</td><td>Repealed the Fifty-ninth Amendment, so that the emergency in Punjab came to an end and the Article 359 suspension of Articles 21 and 22 fell with it.</td></tr>
+<tr><td><b>64</b></td><td>1990</td><td>Punjab and the panchayats</td><td>s. 2</td><td>356</td><td>6 January 1990, and 1 later date(s)</td><td>Extended President rule in Punjab by six months under Article 356(5) and amended Article 326 read with the Punjab situation, in the period just before the seventy-third amendment.</td></tr>
+<tr><td><b>65</b></td><td>1990</td><td>National Commission for the Scheduled Castes and Tribes</td><td>s. 2</td><td>338</td><td>12 March 1992</td><td>Gave the Commission in Article 338 a constitutional basis of its own, with a duty to investigate the safeguards of the Scheduled Castes and the Scheduled Tribes.</td></tr>
+<tr><td><b>66</b></td><td>1990</td><td>Land reform statutes</td><td>the text of the Constitution records no section of this Act</td><td>recorded in the Schedules, or in a provision that carries no footnote</td><td>not stated in the text</td><td>Added land reform laws of the States to the Ninth Schedule, in the round that followed the forty-fourth amendment.</td></tr>
+<tr><td><b>67</b></td><td>1990</td><td>Punjab</td><td>s. 2</td><td>356</td><td>4 October 1990, and 1 later date(s)</td><td>Extended President rule in Punjab to four years and six months, by amending Article 356(4) so that the requirement of a fresh approval every six months could be met.</td></tr>
+<tr><td><b>68</b></td><td>1991</td><td>Punjab</td><td>s. 2</td><td>356</td><td>4 October 1990, and 1 later date(s)</td><td>Extended President rule in Punjab for a further year, and continued the suspension the earlier amendments had provided for.</td></tr>
+<tr><td><b>69</b></td><td>1991</td><td>Delhi</td><td>s. 2</td><td>239AA</td><td>1 February 1992</td><td>Gave Delhi a Legislative Assembly and a Council of Ministers under a new Article 239AA, while keeping the Union territories and public order, police and land with the Union.</td></tr>
+<tr><td><b>70</b></td><td>1992</td><td>National Capital Territory</td><td>s. 2, s. 3</td><td>54, 239AA</td><td>21 December 1991, and 2 later date(s)</td><td>Made the Union territory of Delhi the National Capital Territory, with the Assembly and the Council of Ministers the sixty-ninth amendment had created, and gave its members the power to legislate on the State List and the Concurrent List entries in Article 239AA.</td></tr>
+<tr><td><b>71</b></td><td>1992</td><td>Konkani, Manipuri and Nepali</td><td>the text of the Constitution records no section of this Act</td><td>recorded in the Schedules, or in a provision that carries no footnote</td><td>not stated in the text</td><td>Added Konkani, Manipuri and Nepali to the Eighth Schedule, which took the list of languages to eighteen.</td></tr>
+<tr><td><b>72</b></td><td>1992</td><td>Tripura</td><td>the text of the Constitution records no section of this Act</td><td>recorded in the Schedules, or in a provision that carries no footnote</td><td>not stated in the text</td><td>Raised the number of seats reserved for the Scheduled Tribes in the Tripura Assembly, so that the share followed the population the 1971 census had recorded.</td></tr>
+<tr><td><b>73</b></td><td>1992</td><td>Panchayats</td><td>s. 3</td><td>280</td><td>24 April 1993</td><td>Inserted Part IX and the Eleventh Schedule, giving a three tier panchayat structure, elections within six months of dissolution, a State Election Commission and a State Finance Commission, and reserving seats by population.</td></tr>
+<tr><td><b>74</b></td><td>1992</td><td>Municipalities</td><td>s. 3</td><td>280</td><td>1 June 1993</td><td>Inserted Part IXA and the Twelfth Schedule, with three kinds of urban local body, ward committees, a District Planning Committee and a Metropolitan Planning Committee.</td></tr>
+<tr><td><b>75</b></td><td>1994</td><td>Rent control</td><td>s. 2</td><td>323B</td><td>15 May 1994</td><td>Amended Article 323B to allow a tribunal to hear a rent and tenancy dispute, in the round of amendments that followed the Supreme Court judgment on rent control.</td></tr>
+<tr><td><b>76</b></td><td>1994</td><td>Reservation in Tamil Nadu</td><td>the text of the Constitution records no section of this Act</td><td>recorded in the Schedules, or in a provision that carries no footnote</td><td>not stated in the text</td><td>Put the Tamil Nadu reservation law in the Ninth Schedule, so that the reservation beyond fifty per cent could not be struck down for that reason in that State.</td></tr>
+<tr><td><b>77</b></td><td>1995</td><td>Reservation in promotion</td><td>s. 2</td><td>16</td><td>17 June 1995</td><td>Inserted Article 16(4A), which allows a reservation in promotion for the Scheduled Castes and the Scheduled Tribes, and protected a consequential seniority from challenge.</td></tr>
+<tr><td><b>78</b></td><td>1995</td><td>Land reform statutes</td><td>the text of the Constitution records no section of this Act</td><td>recorded in the Schedules, or in a provision that carries no footnote</td><td>not stated in the text</td><td>Added further State land reform laws to the Ninth Schedule, among them the laws of States that had passed them since the sixty-sixth amendment.</td></tr>
+<tr><td><b>79</b></td><td>1999</td><td>Reservation of seats extended</td><td>s. 2</td><td>334</td><td>25 January 1980, and 4 later date(s)</td><td>Extended the reservation of seats for the Scheduled Castes and the Scheduled Tribes, and the nomination of Anglo-Indians, from 2000 to 2010.</td></tr>
+<tr><td><b>80</b></td><td>2000</td><td>Finance Commission</td><td>s. 2, s. 3</td><td>269, 270</td><td>1 April 1996, and 1 later date(s)</td><td>Amended Articles 269 and 270 and the Union and State Lists so that the recommendations of the Finance Commission could be given effect by an order of the President rather than by an amendment, in the transition to the goods and services tax.</td></tr>
+<tr><td><b>81</b></td><td>2000</td><td>Backlog vacancies</td><td>s. 2</td><td>16</td><td>9 June 2000</td><td>Inserted Article 16(4B), which allows a vacancy reserved for a year and not filled to be carried forward and treated as a separate class, so that the fifty per cent ceiling of that year does not apply to it.</td></tr>
+<tr><td><b>82</b></td><td>2000</td><td>Article 335</td><td>s. 2</td><td>335</td><td>8 September 2000</td><td>Added a proviso to Article 335, which allows the relaxation of the qualifying marks for the Scheduled Castes and the Scheduled Tribes in a promotion, on the ground that the efficiency of administration is to be read with the claims of the backward classes.</td></tr>
+<tr><td><b>83</b></td><td>2000</td><td>Reservation in Arunachal Pradesh</td><td>s. 2</td><td>243M</td><td>8 September 2000</td><td>Removed the requirement that a reservation for the Scheduled Tribes in Arunachal Pradesh must be accompanied by a reservation in a service, so that the seats could be reserved without that condition.</td></tr>
+<tr><td><b>84</b></td><td>2001</td><td>Delimitation</td><td>the text of the Constitution records no section of this Act</td><td>recorded in the Schedules, or in a provision that carries no footnote</td><td>not stated in the text</td><td>Extended the freeze on the allocation of seats to the States under Article 81 and Article 170 to the census after 2026, while allowing the readjustment of the boundaries of a constituency within a State on the census of 2001.</td></tr>
+<tr><td><b>85</b></td><td>2001</td><td>Consequential seniority</td><td>s. 2</td><td>16</td><td>17 June 1995</td><td>Amended Article 16(4A) so that a reservation in promotion could carry a consequential seniority, with retrospective effect from 17 June 1995.</td></tr>
+<tr><td><b>86</b></td><td>2002</td><td>Education a fundamental right</td><td>s. 2, s. 3, s. 4</td><td>19, 45, 51A</td><td>18 June 1951, and 1 later date(s)</td><td>Inserted Article 21A, which makes free and compulsory education a fundamental right for a child between six and fourteen, and recast Article 45 as a directive for early childhood care.</td></tr>
+<tr><td><b>87</b></td><td>2003</td><td>Delimitation on the census of 2001</td><td>s. 2, s. 3, s. 4, s. 5</td><td>81, 82, 170, 330</td><td>21 February 2002, and 1 later date(s)</td><td>Allowed the delimitation of constituencies to be carried out on the census of 2001 rather than on the census on which the seats were allocated.</td></tr>
+<tr><td><b>88</b></td><td>2003</td><td>Service tax</td><td>s. 3</td><td>270</td><td>16 September 2016</td><td>Inserted Article 268A, which allows a tax on services to be levied by the Union and collected and appropriated as Parliament provides, and amended Article 270.</td></tr>
+<tr><td><b>89</b></td><td>2003</td><td>Arunachal Pradesh</td><td>s. 2, s. 3</td><td>338, 338A</td><td>19 February 2004</td><td>Separated the Commission for the Scheduled Tribes in Arunachal Pradesh from the Commission for the Scheduled Castes and the Scheduled Tribes, so that each had the body the article named.</td></tr>
+<tr><td><b>90</b></td><td>2003</td><td>Assam</td><td>s. 2</td><td>332</td><td>28 September 2003</td><td>Provided for the representation of the Scheduled Tribes and the Scheduled Castes of Assam in the Assembly, through the readjustment of the seats reserved for them.</td></tr>
+<tr><td><b>91</b></td><td>2003</td><td>Size of the Council of Ministers</td><td>s. 2, s. 3, s. 4</td><td>75, 164, 361B</td><td>1 January 2004</td><td>Put a ceiling on the Council of Ministers: fifteen per cent of the members of the House of the People for the Union, and fifteen per cent of the members of the Assembly, with a floor of twelve, for a State.</td></tr>
+<tr><td><b>92</b></td><td>2003</td><td>Bodo, Dogri, Maithili and Santhali</td><td>the text of the Constitution records no section of this Act</td><td>recorded in the Schedules, or in a provision that carries no footnote</td><td>not stated in the text</td><td>Added Bodo, Dogri, Maithili and Santhali to the Eighth Schedule, which took the list of languages to twenty two.</td></tr>
+<tr><td><b>93</b></td><td>2005</td><td>Reservation in private educational institutions</td><td>s. 2</td><td>15</td><td>20 January 2006</td><td>Inserted Article 15(5), which allows a State to make a reservation for the backward classes in a private educational institution, other than a minority institution, and amended Article 15 for that purpose.</td></tr>
+<tr><td><b>94</b></td><td>2006</td><td>Ministers in the Scheduled Areas</td><td>s. 2</td><td>164</td><td>12 June 2006</td><td>Amended Article 164 to allow a State with a large Scheduled Tribe population to have a Minister for tribal welfare, and repealed the provision that had required a Minister for the Scheduled Castes and the Scheduled Tribes in Bihar and Madhya Pradesh.</td></tr>
+<tr><td><b>95</b></td><td>2009</td><td>Reservation of seats extended</td><td>s. 2</td><td>334</td><td>25 January 1980, and 4 later date(s)</td><td>Extended the reservation of seats for the Scheduled Castes and the Scheduled Tribes, and the nomination of Anglo-Indians, from 2010 to 2020.</td></tr>
+<tr><td><b>96</b></td><td>2011</td><td>Odia</td><td>the text of the Constitution records no section of this Act</td><td>recorded in the Schedules, or in a provision that carries no footnote</td><td>not stated in the text</td><td>Substituted the name Odia for Oriya in the Eighth Schedule, on the spelling the State itself had adopted.</td></tr>
+<tr><td><b>97</b></td><td>2012</td><td>Co-operative societies</td><td>s. 3</td><td>43B</td><td>15 February 2012</td><td>Inserted Part IXB and Article 43B, giving a co-operative society a constitutional structure: a board, a term of five years, elections by the members, and audit by an authority the State provides.</td></tr>
+<tr><td><b>98</b></td><td>2012</td><td>Karnataka</td><td>s. 2</td><td>371J</td><td>1 October 2013</td><td>Inserted Article 371J, which allows the Governor of Karnataka to give special responsibility for the development of the Hyderabad-Karnataka region, with a board and a reservation in education and employment there.</td></tr>
+<tr><td><b>99</b></td><td>2014</td><td>National Judicial Appointments Commission</td><td>s. 2, s. 3, s. 4, s. 6, and 3 more section(s)</td><td>124, 124A, 127, 217, 222, 224</td><td>5 October 1963, and 1 later date(s)</td><td>Replaced the collegium with a National Judicial Appointments Commission under new Articles 124A to 124C, and made the appointment of a Supreme Court or High Court judge subject to its recommendation.</td></tr>
+<tr><td><b>100</b></td><td>2015</td><td>Land boundary with Bangladesh</td><td>the text of the Constitution records no section of this Act</td><td>recorded in the Schedules, or in a provision that carries no footnote</td><td>not stated in the text</td><td>Gave effect to the agreement with Bangladesh on the exchange of enclaves, by amending Article 3 and the First Schedule so that the exchange did not require a further amendment for each parcel.</td></tr>
+<tr><td><b>101</b></td><td>2016</td><td>Goods and services tax</td><td>s. 2, s. 3, s. 5, s. 6, and 10 more section(s)</td><td>246A, 248, 250, 268, 269, 269A, and 6 more article(s)</td><td>12 September 2016, and 1 later date(s)</td><td>Added Article 246A, Article 269A and Article 279A, which give the Union and the States a concurrent power to tax goods and services and create a GST Council, and removed the earlier indirect taxes from the Union and the State Lists.</td></tr>
+<tr><td><b>102</b></td><td>2018</td><td>National Commission for Backward Classes</td><td>s. 2, s. 3, s. 4, s. 5</td><td>338, 338B, 342A, 366</td><td>14 August 2018, and 2 later date(s)</td><td>Gave the National Commission for Backward Classes a constitutional basis by inserting Article 338B, and amended Article 342A to allow the President to specify the socially and educationally backward classes for each State.</td></tr>
+<tr><td><b>103</b></td><td>2019</td><td>Reservation for economically weaker sections</td><td>s. 2, s. 3</td><td>15, 16</td><td>14 January 2019</td><td>Inserted Article 15(6) and Article 16(6), which allow a reservation of up to ten per cent for the economically weaker sections of the citizens, other than the backward classes already provided for.</td></tr>
+<tr><td><b>104</b></td><td>2019</td><td>Reservation of seats, and the Anglo-Indian nomination</td><td>s. 2</td><td>334</td><td>25 January 1980, and 4 later date(s)</td><td>Extended the reservation of seats for the Scheduled Castes and the Scheduled Tribes from 2020 to 2030, and ended the nomination of two Anglo-Indians to the House of the People, which ceased on 25 January 2020.</td></tr>
+<tr><td><b>105</b></td><td>2021</td><td>Identification of the socially and educationally backward classes</td><td>s. 2, s. 3, s. 4</td><td>338B, 342A, 366</td><td>14 August 2018, and 1 later date(s)</td><td>Amended Article 342A and Article 366(26C) so that the States, and not only the Union, could identify the socially and educationally backward classes for the purposes of the Constitution.</td></tr>
+<tr><td><b>106</b></td><td>2023</td><td>Reservation of seats for women</td><td>s. 2, s. 3, s. 4, s. 5</td><td>239AA, 330A, 332A, 334A</td><td>not stated in the text</td><td>Inserted Articles 330A, 332A and 334A, which reserve one third of the seats in the House of the People, in every State Assembly and in the Assembly of the National Capital Territory for women, to take effect after the delimitation that follows the first census after the amendment.</td></tr>
+</tbody></table></div></div></div></div>
+<nav class="booknav"><a href="30b-article-index.html">← Card B.2</a><span class="sep">·</span><a href="index.html">Contents</a><span class="sep">·</span><a href="30d-doctrines-index.html">Card B.4 →</a></nav>
+</body>
+</html>

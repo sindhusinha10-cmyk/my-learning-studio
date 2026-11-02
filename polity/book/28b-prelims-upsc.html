@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The UPSC Track</title>
+<style>
+:root{
+  --ink:#14161b; --soft:#3f4551; --mute:#6d7480; --rule:#e0dbd0;
+  --ink-soft:#3f4551; --ink-mute:#6d7480; --rule-strong:#c9c2b2;
+  --font-sans:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --font-mono:ui-monospace,Consolas,Menlo,monospace;
+  --paper:#fffdf9; --panel:#fbf8f1; --saffron:#b3491a; --indigo:#33397f;
+  --green:#14604a; --crimson:#9c1c2b; --gold:#7d6218;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{font-size:19px}
+body{margin:0;background:#efece4;color:var(--ink);font-family:var(--serif);
+     line-height:1.62;-webkit-font-smoothing:antialiased}
+.page{max-width:47rem;margin:0 auto;background:var(--paper);
+      padding:4.5rem 3.4rem 6rem;box-shadow:0 1px 24px rgba(0,0,0,.08)}
+a{color:var(--indigo);text-decoration:none;border-bottom:1px solid rgba(51,57,127,.3)}
+a:hover{border-bottom-color:var(--indigo)}
+
+/* ---------- running head and plates ---------- */
+.runhead{font-family:var(--sans);font-size:.66rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--mute);display:flex;justify-content:space-between;
+  border-bottom:1px solid var(--rule);padding-bottom:.5rem;margin-bottom:3rem}
+.chapopen{margin:0 0 3rem;border-bottom:3px double var(--rule);padding-bottom:2rem}
+.chapno{font-family:var(--sans);font-size:.72rem;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--saffron)}
+.chapopen h1{font-size:2.5rem;line-height:1.13;margin:.7rem 0 1rem;font-weight:600;
+  letter-spacing:-.01em}
+.dek{font-size:1.12rem;color:var(--soft);font-style:italic;margin:0 0 1.4rem;max-width:38rem}
+.settles{font-family:var(--sans);font-size:.86rem;line-height:1.55;color:var(--soft);
+  background:var(--panel);border-left:3px solid var(--gold);padding:.9rem 1.1rem}
+.settles b{color:var(--ink)}
+
+/* ---------- text ---------- */
+h2{font-size:1.36rem;margin:3.2rem 0 .9rem;font-weight:600;line-height:1.28;
+   letter-spacing:-.005em}
+h2 .n{font-family:var(--sans);font-size:.78rem;color:var(--saffron);
+  letter-spacing:.1em;display:block;margin-bottom:.35rem}
+h3{font-size:1.04rem;margin:2rem 0 .5rem;font-weight:600;font-family:var(--sans)}
+p{margin:0 0 1.05rem}
+p.lead{font-size:1.06rem;color:var(--soft)}
+p.lead::first-letter{float:left;font-size:3.1rem;line-height:.86;padding:.18rem .5rem 0 0;
+  color:var(--saffron);font-weight:600}
+em{font-style:italic}
+/* Hindi gloss line on a card: a sentence of terms, not a sentence of prose */
+p.hi{font-family:var(--sans);font-size:.82rem;color:var(--soft);
+  border-left:3px solid rgba(125,98,24,.45);padding:.1rem 0 .1rem .7rem;margin:.7rem 0 0}
+p.hi b{color:var(--ink);font-weight:600}
+.hi{font-family:var(--sans);font-size:.92em;color:var(--soft);
+    background:rgba(125,98,24,.10);padding:0 .18em;border-radius:2px}
+strong{font-weight:600}
+blockquote{margin:1.6rem 0;padding:.2rem 0 .2rem 1.3rem;border-left:3px solid var(--rule);
+  font-style:italic;color:var(--soft)}
+ul,ol{margin:0 0 1.1rem;padding-left:1.4rem}
+li{margin:.3rem 0}
+
+/* ---------- figures: one idea, one figure, one place ---------- */
+figure.fig{margin:2.3rem 0;padding:0;break-inside:avoid;page-break-inside:avoid}
+figure.fig svg{width:100%;height:auto;display:block;background:#fff;
+  border:1px solid var(--rule);border-radius:3px;padding:.6rem}
+figure.fig.scene img{width:100%;height:auto;display:block;border-radius:3px;
+  border:1px solid var(--rule)}
+figcaption{font-family:var(--sans);font-size:.78rem;line-height:1.5;color:var(--soft);
+  margin-top:.7rem;padding-left:.2rem;border-left:2px solid var(--saffron);
+  padding-left:.8rem}
+figcaption b{color:var(--ink);font-weight:600}
+figcaption .fignum{display:block;font-size:.66rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--mute);margin-bottom:.2rem}
+figcaption .what{display:block;margin-top:.35rem;color:var(--mute);font-size:.96em}
+/* a scene plate: the picture, its numbered pins, and the three facts under it */
+figure.fig.sceneplate .plate-img{position:relative;line-height:0}
+figure.fig.sceneplate img{width:100%;height:auto;display:block;border-radius:3px;
+  border:1px solid var(--rule)}
+figure.fig.sceneplate .pin{position:absolute;transform:translate(-50%,-50%);
+  width:1.6rem;height:1.6rem;border-radius:50%;background:var(--paper);
+  border:1px solid var(--ink);color:var(--ink);text-align:center;
+  font-family:var(--sans);font-size:.66rem;line-height:1.5rem;font-weight:600}
+figure.fig.sceneplate .kind{display:block;margin-top:.3rem;color:var(--mute);
+  font-size:.92em}
+figure.fig.sceneplate .pinlegend{font-family:var(--sans);font-size:.74rem;
+  color:var(--soft);margin:.45rem 0 0;padding-left:1.2rem}
+figure.fig.sceneplate .factstrip{display:grid;grid-template-columns:repeat(3,1fr);
+  gap:.6rem;margin-top:.75rem}
+figure.fig.sceneplate .factstrip .fc{font-family:var(--sans);font-size:.74rem;
+  line-height:1.45;color:var(--soft);border-top:2px solid var(--rule);padding-top:.4rem}
+figure.fig.sceneplate .factstrip .fh{display:block;font-size:.6rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--mute)}
+figure.fig.sceneplate .factstrip p{margin:.15rem 0 0}
+
+/* ---------- boxes ---------- */
+.box{font-family:var(--sans);font-size:.87rem;line-height:1.55;margin:1.9rem 0;
+  padding:1.1rem 1.2rem;background:var(--panel);border:1px solid var(--rule);
+  border-top:3px solid var(--indigo);break-inside:avoid}
+.box .tag{display:block;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--indigo);margin-bottom:.45rem}
+.box.trap{border-top-color:var(--crimson)}.box.trap .tag{color:var(--crimson)}
+.box.mp{border-top-color:var(--green)}.box.mp .tag{color:var(--green)}
+.box.arg{border-top-color:var(--gold)}.box.arg .tag{color:var(--gold)}
+.box.def{border-top-color:var(--saffron)}.box.def .tag{color:var(--saffron)}
+.box.card{border-top-color:var(--indigo);background:var(--panel)}
+.box.card .tag{color:var(--indigo)}
+.box.card p{margin:.45rem 0}
+.box.card b{font-family:var(--sans);font-size:.72rem;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--mute)}
+
+
+/* imported: the BY HAND block from assets/notes.css */
+/* ---- BY HAND: the margin sketch, the note card, and the order of the answer ----
+   One block closes every station. It is the part a candidate carries into the
+   hall, so it is set apart from the prose and reads the same in print: a panel
+   with an indigo edge, the sketch at full measure, the card on a dashed box, and
+   the marks in their own column. */
+.byhand{margin:2.4rem 0 2rem;padding:1.1rem 1.25rem 1.25rem;
+  border:1px solid var(--rule-strong);border-left:3px solid var(--indigo);
+  border-radius:6px;background:var(--panel)}
+.byhand h3{margin:0 0 .55rem;font-size:1.02rem;font-weight:600;line-height:1.35;
+  color:var(--ink)}
+.byhand .bh-tag{display:inline-block;margin-right:.5rem;padding:.1rem .42rem;
+  font-family:var(--font-mono);font-size:.66rem;font-weight:700;letter-spacing:.14em;
+  color:var(--panel);background:var(--indigo);border-radius:3px;vertical-align:.08em}
+.byhand .bh-q{margin:0 0 .45rem;font-size:.96rem;line-height:1.5;color:var(--ink)}
+.byhand .bh-q b{font-family:var(--font-mono);font-size:.82rem;letter-spacing:.06em;
+  color:var(--indigo)}
+.byhand .bh-say{margin:0 0 1rem;font-size:.85rem;line-height:1.5;color:var(--ink-mute)}
+.byhand figure.fig{margin:.4rem 0 1.3rem}
+.byhand figure.fig svg{max-width:38rem}
+.byhand .bh-card{margin:0 0 1.1rem;padding:.85rem 1rem .9rem;
+  border:1px dashed var(--rule-strong);border-radius:5px;background:var(--paper)}
+.byhand .bh-cap{margin:0 0 .55rem;font-family:var(--font-mono);font-size:.68rem;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--ink-mute)}
+.byhand .bh-list{margin:0;padding:0;list-style:none;counter-reset:bh;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.32rem 1.6rem;
+  font-size:.9rem;line-height:1.45;color:var(--ink-soft)}
+.byhand .bh-list li{counter-increment:bh;position:relative;padding-left:1.45rem;margin:0}
+.byhand .bh-list li::before{content:counter(bh);position:absolute;left:0;top:.02rem;
+  font-family:var(--font-mono);font-size:.74rem;font-weight:700;color:var(--indigo)}
+.byhand table.bh-order{margin:0;font-size:.88rem}
+.byhand table.bh-order th{font-family:var(--font-mono);font-size:.66rem;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--ink-mute);font-weight:700}
+.byhand table.bh-order td{vertical-align:top;line-height:1.45}
+.byhand table.bh-order td:first-child{white-space:nowrap;font-weight:600;
+  color:var(--ink)}
+.byhand table.bh-order td.n{text-align:right;font-family:var(--font-mono);
+  font-size:.8rem;white-space:nowrap;color:var(--ink-soft)}
+.byhand table.bh-order tr.bh-tot td{border-top:1.5px solid var(--rule-strong);
+  font-weight:700;color:var(--ink)}
+.byhand table.bh-order tr.bh-tot td.n{color:var(--indigo)}
+@media (max-width:720px){.byhand .bh-list{grid-template-columns:1fr}}
+@media print{
+  .byhand{break-inside:auto}
+  .byhand .bh-card,.byhand table.bh-order{break-inside:avoid}
+  .byhand h3,.byhand .bh-q,.byhand .bh-say{break-after:avoid}
+}
+/* imported: the rail block from assets/notes.css */
+ul.rail { list-style: none; margin: 0.1rem 0 0; padding: 0; display: grid; gap: 0.22rem; }
+ul.rail > li { position: relative; margin: 0; padding-left: 0.8rem; line-height: 1.45; }
+ul.rail > li::before { content: ""; position: absolute; left: 0; top: 0.55em;
+  width: 0.3rem; height: 0.3rem; border-radius: 50%; background: var(--saffron); }
+/* imported: the facsimile block from assets/notes.css */
+.facsimile{position:relative;margin:2.3rem 0;padding:34px 150px 40px 96px;
+  background-color:#fbf8f1;color:#1c2b4a;
+  background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 25px,
+    #d9e2ea 25px,#d9e2ea 26px);
+  background-position:0 34px;
+  border:1px solid #d9e2ea;border-radius:2px;
+  font-family:"Kalam","Segoe Print","Bradley Hand",cursive;
+  font-size:18px;line-height:26px;letter-spacing:.005em}
+.facsimile .marginline{position:absolute;left:64px;top:0;bottom:0;width:1px;background:#e0a0a0}
+.facsimile .spine{position:relative;z-index:1;border-bottom:1px dashed #d9e2ea;
+  padding-bottom:6px;margin-bottom:14px;font-size:16px;color:#4a5b7a}
+.facsimile .spine b{color:#1c2b4a;font-weight:400;text-decoration:underline}
+.facsimile .body{position:relative;z-index:1}
+.facsimile .body p{margin:0 0 26px}
+.facsimile .strike{text-decoration:line-through;text-decoration-thickness:1px}
+.facsimile .ins{color:#7a2b2b}
+.facsimile .marginnote{position:absolute;right:14px;top:120px;width:118px;z-index:1;
+  font-size:16px;line-height:26px;color:#4a5b7a}
+.facsimile .corner{position:absolute;right:14px;bottom:10px;font-size:13px;color:#6d7480;
+  z-index:1;text-align:right}
+.facsimile .pagenum{position:absolute;left:14px;bottom:10px;font-size:13px;color:#6d7480;z-index:1}
+.facsimile svg{display:block;margin:6px 0 24px;position:relative;z-index:1}
+.facsimile svg text{font-family:"Kalam","Segoe Print","Bradley Hand",cursive;fill:#1c2b4a}
+.facsimile figcaption{font-family:var(--sans,"Segoe UI",Roboto,sans-serif);font-size:.78rem;
+  line-height:1.5;color:#3f4551;margin-top:.7rem;padding-left:.8rem;border-left:2px solid #b3491a}
+
+.markmap{font-family:var(--sans,"Segoe UI",Roboto,sans-serif);font-size:.8rem;
+  line-height:1.45;border:1px solid #e0dbd0;background:#fffdf9;padding:.8rem 1rem;
+  margin:2.3rem 0;border-radius:2px}
+.markmap h3{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#b3491a;
+  margin:0 0 .5rem}
+.markmap ol{margin:0;padding-left:1.2rem}
+.markmap li{margin:.15rem 0}
+.markmap code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.72rem;color:#33397f}
+@media (max-width:420px){
+  .facsimile{padding:26px 20px 34px 76px;font-size:16px;line-height:26px}
+  .facsimile .marginnote{position:static;width:auto;margin:0 0 26px;font-size:16px}
+  .facsimile .marginline{left:58px}
+}
+/* imported: the two faces from assets/fonts.css */
+/* The handwriting face, per polity/research/FONT-DECISION-01.md section 5.1, pasted
+   and not rewritten except for one thing: the URL prefix is the token {{A}}, because
+   this file is read by two builds that stand in different directories. build_book.py
+   substitutes ../assets/ for the pages in polity/book/; build_polity.py substitutes
+   assets/ for the site pages beside assets/. tools/check_fonts.py resolves every
+   substituted URL against the page that carries it and fails the build on a miss.
+
+   Why this is a separate file and not a block of notes.css: the site build LINKS
+   notes.css rather than inlining it, and a url() inside a linked sheet resolves
+   against the sheet's own directory, so a token written there could not be
+   substituted by any build. A file that is only ever inlined has no such problem. */
+@font-face{
+  font-family:"Kalam";font-style:normal;font-weight:400;font-display:swap;
+  src:url(../assets/fonts/kalam-latin-400-normal.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,
+    U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face{
+  font-family:"Kalam";font-style:normal;font-weight:400;font-display:swap;
+  src:url(../assets/fonts/kalam-devanagari-400-normal.woff2) format("woff2");
+  unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,
+    U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;
+}
+</style>
+</head>
+<body>
+<div class="page"><div class="bookpage"><nav class="booktoc"><h2>On this page</h2><div class="grp">Part 2 · The Union paper</div><a href="#s27-2"><b>27.2</b>The UPSC track</a><div class="grp">Part 2 · The Union paper</div><a href="#s27-3"><b>27.3</b>How a solution is written</a></nav><div class="bookbody"><div class="runhead"><span>The Constitution and How It Was Made</span><span>Chapter 27</span></div><div class="chapopen" data-chapter="27">
+<span class="chapno">Display 27 · part 2 of 5</span>
+<h1>The UPSC Track: the Union paper, item by item</h1>
+<p class="dek">Twelve items, each with its key, its reason and the wrong option a prepared candidate chooses.</p>
+<div class="settles"><b>What this chapter settles.</b> Where the Union items come from, how a row is read, and the four line form every solution in the bank is written in.</div>
+</div>
+<h2 id="s27-2" data-station="s27-2" data-num="27.2" data-nav="The UPSC track" data-group="Part 2 · The Union paper"><span class="n">27.2</span>The UPSC track: the Civil Services Preliminary, General Studies Paper I, item by item</h2>
+<p><b>What the Union paper asks.</b> The polity items of General Studies Paper I turn on the words of an article, the holding of a judgment, or a count in the Constitution. A stem that names an article wants the clause; a stem that names a case wants the doctrine; a stem that names a number wants the count.</p><p><b>How to read a row.</b> The key is the option, the reason names the article or the judgment, and the last column names the wrong option a prepared candidate chooses. That column is printed because it is the item: a candidate who knows why the wrong option fails has learnt the provision twice.</p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 529" data-kind="plate" data-slots="WHAT, NUMBER" data-entries="6" style="display:block;width:100%;height:auto" data-layout="chart" role="img" aria-label="One row per chapter and one column per track, with the number of items in each cell. A chapter with no item is a chapter the bank has not reached, and the cell says so in silence rather than in a sentence."><defs><marker id="ar-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="529" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">The bank by chapter and by track</text><text x="38.0" y="62.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" font-weight="600">WHAT EACH CHAPTER ASKS</text>
+<text x="385.3" y="62.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" text-anchor="middle" font-weight="600">THE NUMBER, MPPSC</text>
+<text x="612.0" y="62.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" text-anchor="middle" font-weight="600">THE NUMBER, UPSC</text>
+<text x="838.7" y="62.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" text-anchor="middle" font-weight="600">THE NUMBER, State</text>
+<rect x="28.0" y="88.0" width="924.0" height="36.0" rx="6" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.0"/>
+<text x="40.0" y="110.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Chapter 6</text>
+<text x="482.7" y="112.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" text-anchor="end" font-weight="600">0</text>
+<rect x="512.7" y="99.0" width="48.0" height="14.0" rx="3" fill="#3e5a4c" stroke="#3e5a4c" stroke-width="0.8"/>
+<text x="709.3" y="112.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" text-anchor="end" font-weight="600">1</text>
+<text x="936.0" y="112.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" text-anchor="end" font-weight="600">0</text>
+<rect x="28.0" y="128.0" width="924.0" height="36.0" rx="6" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.0"/>
+<text x="40.0" y="150.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Chapter 7</text>
+<text x="482.7" y="152.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" text-anchor="end" font-weight="600">0</text>
+<rect x="512.7" y="139.0" width="48.0" height="14.0" rx="3" fill="#3e5a4c" stroke="#3e5a4c" stroke-width="0.8"/>
+<text x="709.3" y="152.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" text-anchor="end" font-weight="600">1</text>
+<text x="936.0" y="152.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" text-anchor="end" font-weight="600">0</text>
+<rect x="28.0" y="168.0" width="924.0" height="36.0" rx="6" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.0"/>
+<text x="40.0" y="190.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Chapter 8</text>
+<text x="482.7" y="192.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" text-anchor="end" font-weight="600">0</text>
+<rect x="512.7" y="179.0" width="48.0" height="14.0" rx="3" fill="#3e5a4c" stroke="#3e5a4c" stroke-width="0.8"/>
+<text x="709.3" y="192.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" text-anchor="end" font-weight="600">1</text>
+<text x="936.0" y="192.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" text-anchor="end" font-weight="600">0</text>
+<rect x="28.0" y="208.0" width="924.0" height="36.0" rx="6" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.0"/>
+<text x="40.0" y="230.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Chapter 9</text>
+<rect x="286.0" y="219.0" width="48.0" height="14.0" rx="3" fill="#3e5a4c" stroke="#3e5a4c" stroke-width="0.8"/>
+<text x="482.7" y="232.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" text-anchor="end" font-weight="600">1</text>
+<text x="709.3" y="232.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" text-anchor="end" font-weight="600">0</text>
+<text x="936.0" y="232.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" text-anchor="end" font-weight="600">0</text>
+<rect x="28.0" y="248.0" width="924.0" height="36.0" rx="6" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.0"/>
+<text x="40.0" y="270.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Chapter 10</text>
+<text x="482.7" y="272.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" text-anchor="end" font-weight="600">0</text>
+<rect x="512.7" y="259.0" width="48.0" height="14.0" rx="3" fill="#3e5a4c" stroke="#3e5a4c" stroke-width="0.8"/>
+<text x="709.3" y="272.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" text-anchor="end" font-weight="600">1</text>
+<text x="936.0" y="272.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" text-anchor="end" font-weight="600">0</text>
+<rect x="28.0" y="288.0" width="924.0" height="36.0" rx="6" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.0"/>
+<text x="40.0" y="310.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Chapter 11</text>
+<text x="482.7" y="312.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" text-anchor="end" font-weight="600">0</text>
+<rect x="512.7" y="299.0" width="48.0" height="14.0" rx="3" fill="#3e5a4c" stroke="#3e5a4c" stroke-width="0.8"/>
+<text x="709.3" y="312.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" text-anchor="end" font-weight="600">1</text>
+<text x="936.0" y="312.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" text-anchor="end" font-weight="600">0</text>
+<text x="40.0" y="346.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" font-weight="600">and 16 more chapter(s) of the book, 24 item(s) between them, not drawn</text>
+<line x1="490.0" y1="348.0" x2="490.0" y2="364.0" stroke="#3e5a4c" stroke-width="1.8" marker-end="url(#ar-1)"/>
+<rect x="40.0" y="370.0" width="900.0" height="39.0" rx="6" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.3"/>
+<text x="56.0" y="394.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">The items follow the chapters, so the bank is read with the book and not before it.</text>
+<rect x="28" y="423" width="924" height="70" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="423" width="4" height="70" fill="#8b7434"/>
+<text x="46.0" y="443.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="463.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">A row is a chapter of this book and a column is a track of the bank, so the empty cells are as</text>
+<text x="46.0" y="481.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">useful as the full ones.</text></svg><div class="tablewrap"><table>
+<thead><tr><th>item</th><th>chapter</th><th>Question, with its four options</th><th>key</th><th>why the key is right</th><th>the wrong option, and why it fails</th></tr></thead><tbody>
+<tr><td><b>P-U-001</b></td><td>8</td><td>Which of the following is not a restriction permitted on the freedom of speech and expression by Article 19(2) as it stands today?<br>(1) The security of the State<br>(2) Public order<br>(3) The friendly relations with foreign States<br>(4) The reputation of a public officer</td><td><b>(4)</b></td><td>Article 19(2) names sovereignty and integrity, security of the State, friendly relations with foreign States, public order, decency and morality, contempt of court, defamation and incitement to an offence; the reputation of a public officer is not a ground in itself.</td><td>Option 3 is chosen because friendly relations and foreign States seem political rather than legal; the ground was added by the First Amendment in 1951.</td></tr>
+<tr><td><b>P-U-002</b></td><td>10</td><td>Consider the following statements about Article 368 and the basic structure. 1. An amendment that damages the basic structure is void. 2. The doctrine was stated for the first time in Golak Nath. Which is correct?<br>(1) 1 only<br>(2) 2 only<br>(3) Both 1 and 2<br>(4) Neither 1 nor 2</td><td><b>(1)</b></td><td>The doctrine of the basic structure was stated in Kesavananda Bharati in 1973; Golak Nath in 1967 held only that a fundamental right could not be amended, which is a different and narrower proposition.</td><td>Option 3 is chosen by readers who take Golak Nath as the first limit on the amending power, which it is, and the doctrine of a structure that survives amendment, which it is not.</td></tr>
+<tr><td><b>P-U-003</b></td><td>15</td><td>The writ of quo warranto differs from the other constitutional writs in that<br>(1) it is available only against a judicial officer<br>(2) it does not seek to quash an order but to question the holding of an office<br>(3) it is issued only by the Supreme Court<br>(4) it lies only where a fundamental right is violated</td><td><b>(2)</b></td><td>Quo warranto calls on a person holding a public office of a substantive character to show the authority by which the office is held, and it does not reach an order passed by the office.</td><td>Option 4 is chosen because the writs of Article 32 are collected under fundamental rights; each writ has its own object and quo warranto is about the office, not about a right.</td></tr>
+<tr><td><b>P-U-004</b></td><td>18</td><td>Which of the following is true of a proclamation of financial emergency under Article 360?<br>(1) It has been proclaimed once, in 1991<br>(2) It may be revoked by the President only on a resolution of the House of the People<br>(3) It has never been proclaimed<br>(4) It may be proclaimed only during a national emergency</td><td><b>(3)</b></td><td>No proclamation under Article 360 has ever been issued; the two occasions on which it was considered, in 1991 and in 2020, did not lead to a proclamation.</td><td>Option 1 is chosen because 1991 is the year of the balance of payments crisis, in which a proclamation was prepared and not issued.</td></tr>
+<tr><td><b>P-U-005</b></td><td>11</td><td>The pleasure doctrine in Article 310 is<br>(1) absolute, and Article 311 is only a procedural direction<br>(2) subject to Article 311, which requires an inquiry before a dismissal<br>(3) inapplicable to a member of an All India Service<br>(4) a rule of the Union alone, and not of the States</td><td><b>(2)</b></td><td>Article 310 holds office during the pleasure of the President or Governor, and Article 311 reads the pleasure down by requiring an inquiry and a reasonable opportunity in the cases it names.</td><td>Option 1 is chosen because 310 is unqualified in its own words; the qualification is in the next article and in the doctrine of Tulsiram Patel.</td></tr>
+<tr><td><b>P-U-006</b></td><td>24</td><td>Which of the following is not a statutory body?<br>(1) The National Human Rights Commission<br>(2) The Central Vigilance Commission<br>(3) The Reserve Bank of India<br>(4) The Comptroller and Auditor General</td><td><b>(4)</b></td><td>The Comptroller and Auditor General is a constitutional office under Article 148, created by the Constitution itself; the other three are created by an Act of Parliament, the Protection of Human Rights Act of 1993, the CVC Act of 2003 and the Reserve Bank of India Act of 1934.</td><td>Option 3 is chosen because the Reserve Bank is older than independence; it is a company incorporated by a statute of 1934 and taken over by the State in 1949, and an old statute is still a statute.</td></tr>
+<tr><td><b>P-U-007</b></td><td>20</td><td>The Governor of a State may reserve a bill for the consideration of the President under Article 200 when<br>(1) the bill is a money bill in every case<br>(2) the bill derogates from the powers of the High Court, or is against the Constitution, or in the opinion of the Governor is opposed to a directive principle<br>(3) the bill has been rejected once by the Council<br>(4) the bill is a bill of the State List only</td><td><b>(2)</b></td><td>Article 200 read with Article 201 gives the Governor a discretion to reserve a bill, and the cases the courts have accepted are the bill that endangers the position of the High Court, the bill against the Constitution or a directive principle, and a bill of grave national importance.</td><td>Option 4 is chosen because a State List bill is the ordinary kind; the reservation is an exception to the ordinary assent and not a rule of subject matter.</td></tr>
+<tr><td><b>P-U-008</b></td><td>14</td><td>Which of the following powers does the Council of Ministers of a State not exercise?<br>(1) The framing of rules for the transaction of the business of the government<br>(2) The removal of a judge of the High Court of the State<br>(3) The appointment of the Advocate General of the State<br>(4) The preparation of the annual budget of the State</td><td><b>(2)</b></td><td>A judge of a High Court is removed by the President on an address of Parliament under Article 218 read with Article 124, and no State government takes part in it.</td><td>Option 3 is chosen because the Advocate General is appointed by the Governor, which is to say on the advice of the Council; the removal of a judge is removed from that advice altogether.</td></tr>
+<tr><td><b>P-U-009</b></td><td>25</td><td>The appellate tribunal under Article 323A is<br>(1) a tribunal for service matters, which may be created by Parliament alone<br>(2) a tribunal for revenue matters, which a State may create<br>(3) a tribunal for election matters, which the Supreme Court supervises<br>(4) a tribunal for land matters, which the Governor may create</td><td><b>(1)</b></td><td>Article 323A allows Parliament, and only Parliament, to establish an administrative tribunal for the adjudication of disputes on recruitment and conditions of service of public servants.</td><td>Option 2 is chosen because 323B is the article on tribunals for other matters, and it names land reforms and revenue among them; the two articles are one digit apart and read alike.</td></tr>
+<tr><td><b>P-U-010</b></td><td>6</td><td>Which of the following statements about the acquisition of citizenship by birth in India is correct as the law stands?<br>(1) A person born in India on or after 3 December 2004 is a citizen by birth<br>(2) A person born in India is a citizen by birth unless a parent is a foreign diplomat<br>(3) A person born in India on or after 1 July 1987 is a citizen by birth whatever the parents<br>(4) A person born in India after 3 December 2004 is a citizen only if both parents are citizens, or one is a citizen and the other is not an illegal migrant</td><td><b>(4)</b></td><td>The Citizenship Act as amended in 2003 requires, for a birth on or after 3 December 2004, that both parents be citizens or one be a citizen and the other not an illegal migrant.</td><td>Option 3 is chosen because the amendment of 1987 does make birth a ground without any condition of the parents; the condition arrived with the amendment of 2003.</td></tr>
+<tr><td><b>P-U-011</b></td><td>7</td><td>The Ninth Schedule<br>(1) gives a law placed in it immunity from any challenge whatever<br>(2) gives a law placed in it immunity from a challenge under Part III, and since 2007 a law placed in it after 24 April 1973 may be tested against the basic structure<br>(3) has been struck down by the Supreme Court in I. R. Coelho<br>(4) protects only a land reform law, and no other kind of law</td><td><b>(2)</b></td><td>Article 31B protects a law in the Ninth Schedule from a challenge under Part III, and the court in I. R. Coelho in 2007 held that an entry made after Kesavananda does not escape a challenge on the ground of the basic structure.</td><td>Option 1 is chosen because the article says the law shall not be deemed void on the ground of a Part III right, which is not the same as no challenge at all.</td></tr>
+<tr><td><b>P-U-012</b></td><td>13</td><td>Which of the following is not a function of the Public Accounts Committee of Parliament?<br>(1) The examination of the appropriation accounts and the report of the Comptroller<br>(2) The examination of the accounts of a public undertaking<br>(3) The examination of the expenditure of a ministry on a policy decision of the Cabinet<br>(4) The examination of the report of the Comptroller on the accounts of a State</td><td><b>(3)</b></td><td>The committee examines the accounts and the report of the Comptroller and the accounts of public undertakings, and it does not sit in judgment on a policy decision, which is the line the Estimates Committee also keeps.</td><td>Option 4 is the trap of jurisdiction: the Comptroller reports on the accounts of the States too, and the committee of Parliament does not examine a State account as a State matter.</td></tr>
+</tbody></table></div><h2 id="s27-3" data-station="s27-3" data-num="27.3" data-nav="How a solution is written" data-group="Part 2 · The Union paper"><span class="n">27.3</span>The solution: the answer in one line, the reason in two, the wrong option in one, and the page</h2>
+<p><b>The four line form.</b> Every item carries the same four lines: the answer, the reason, the wrong option and the chapter. The form is fixed because the use is fixed: a candidate reads the key, reads the reason, notes the wrong option in the margin and opens the chapter. A solution that is a paragraph on the history of the article is not a solution.</p><p><b>Why the wrong option is a line of its own.</b> Most lost marks are not lost on an unknown provision; they are lost on a known provision read in the wrong direction. That line names the wrong option and the reason it attracts a prepared reader, which is the only note worth carrying into the hall.</p><p><b>Where the chapter column points.</b> To the station of this book that carries the provision at length, so that the item and the argument are one act of reading and not two.</p><p class="hi">संक्षेप में: हर प्रश्न का हल चार पंक्तियों में है, उत्तर, कारण, जाल और अध्याय; जाल की पंक्ति ही असली टिप्पणी है।</p><p><b>Sources.</b> The Constitution of India and the judgments named in the reason of each row; the pattern of the paper from the notification of the Union commission.</p></div></div></div>
+<nav class="booknav"><a href="28a-prelims-how-and-method.html">← Ch. 27A</a><span class="sep">·</span><a href="index.html">Contents</a><span class="sep">·</span><a href="28c-prelims-mppsc.html">Ch. 27C →</a></nav>
+</body>
+</html>

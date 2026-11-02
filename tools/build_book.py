@@ -128,6 +128,35 @@ BOOK = [
     ('27-administration-governance', '26', 'Administration and Governance', 'written',
      'The three layers of administration, Article 312 and the three All India Services, the reform '
      'commissions, the pleasure read down, and the State Act that gives a service a clock.'),
+    ('28a-prelims-how-and-method', '27A', 'The Prelims Bank: How It Works', 'written',
+     'Three tracks, the negative marking arithmetic and the elimination method that decides when '
+     'a guess is worth taking.'),
+    ('28b-prelims-upsc', '27B', 'The UPSC Track', 'written',
+     'The Union paper item by item, with the key, the reason and the trap a prepared candidate '
+     'falls into.'),
+    ('28c-prelims-mppsc', '27C', 'The State Tracks', 'written',
+     'The Madhya Pradesh paper in the State vocabulary, and a column for the commissions whose '
+     'names are not the names of the Constitution.'),
+    ('28d-prelims-mocks', '27D', 'Two Timed Mocks', 'written',
+     'One mock in each pattern, with the clock, the marking and the key withheld.'),
+    ('28e-prelims-ledger', '27E', 'The Ledger of the Bank', 'written',
+     'The disputed keys, the count of items by track, and the defect the ledger names on its '
+     'face.'),
+    ('29a-mains-method', '28A', 'The Mains Lab: Form and Budget', 'written',
+     'The facsimile page, the word band of fifteen words a mark, and the four parts of an '
+     'answer.'),
+    ('29b-mains-upsc-bank', '28B', 'The Union Lab', 'written',
+     'Four instruction words, the limbs of a question, and the Union questions placed on the '
+     'chapters that answer them.'),
+    ('29c-mains-models', '28C', 'Twelve Handwritten Answers', 'written',
+     'Twelve model answers in facsimile, each inside the band of its marks, each with a diagram '
+     'in the margin.'),
+    ('29d-mains-mppsc', '28D', 'The State Lab', 'written',
+     'What the State paper asks that the Union paper does not, and where the State material sits '
+     'in this book.'),
+    ('29e-mains-ledger', '28E', 'The Ledger of the Lab', 'written',
+     'Twelve answers measured against their bands, and the six questions to ask of a page before '
+     'it is written.'),
     # A planned row used to sit here holding display 28 for a chapter that has no
     # page. Its content is chapter 3B, Six Charges and What Survives Them, and the
     # elite document already prints at display 03. A planned row that owns a
@@ -148,6 +177,23 @@ BOOK = [
 # and editing the pinned specification to name it is the one repair the pin
 # forbids, so the appendix is served from back/ and listed here.
 BACK = [
+    ('01d-governors-general', '1D', 'The Governors-General, 1773 to 1858',
+     'Twenty officers of the Company that had become a government, the Act each served '
+     'under, what was decided in the tenure, and the article that holds the power now.'),
+    ('01e-viceroys', '1E', 'The Viceroys, 1858 to 1947',
+     'Twenty officers of the Crown in India, from the Act of 1858 to the transfer of power, '
+     'each row ending at the article of the Constitution that replaced the office.'),
+    ('30a-office-cards', 'B1', 'Card B.1 · Office Cards',
+     'Forty cards, one per officer of Chapter 1, with the office, the years, the instrument '
+     'and the decision of the tenure.'),
+    ('30b-article-index', 'B2', 'Card B.2 · The Article Index',
+     'Every article of the Constitution in number order, with its Part, its status and the '
+     'chapter that reads it.'),
+    ('30c-amendments-register', 'B3', 'Card B.3 · The Amendments Register',
+     'Every Constitution Amendment Act from the First to the Hundred and Sixth, with what it '
+     'did and where the text records it.'),
+    ('30d-doctrines-index', 'B4', 'Card B.4 · The Doctrines Index',
+     'Sixty doctrines, the case each one comes from, and the chapter that treats it.'),
     ('04a-concordance-i', 'A1', 'Concordance I',
      'Article 1 to Article 61: the Union and its territory, citizenship, the rights, '
      'the directive principles and the first articles of the Union.'),

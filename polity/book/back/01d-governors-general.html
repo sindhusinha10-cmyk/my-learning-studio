@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Governors-General, 1773 to 1858</title>
+<style>
+:root{
+  --ink:#14161b; --soft:#3f4551; --mute:#6d7480; --rule:#e0dbd0;
+  --ink-soft:#3f4551; --ink-mute:#6d7480; --rule-strong:#c9c2b2;
+  --font-sans:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --font-mono:ui-monospace,Consolas,Menlo,monospace;
+  --paper:#fffdf9; --panel:#fbf8f1; --saffron:#b3491a; --indigo:#33397f;
+  --green:#14604a; --crimson:#9c1c2b; --gold:#7d6218;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{font-size:19px}
+body{margin:0;background:#efece4;color:var(--ink);font-family:var(--serif);
+     line-height:1.62;-webkit-font-smoothing:antialiased}
+.page{max-width:47rem;margin:0 auto;background:var(--paper);
+      padding:4.5rem 3.4rem 6rem;box-shadow:0 1px 24px rgba(0,0,0,.08)}
+a{color:var(--indigo);text-decoration:none;border-bottom:1px solid rgba(51,57,127,.3)}
+a:hover{border-bottom-color:var(--indigo)}
+
+/* ---------- running head and plates ---------- */
+.runhead{font-family:var(--sans);font-size:.66rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--mute);display:flex;justify-content:space-between;
+  border-bottom:1px solid var(--rule);padding-bottom:.5rem;margin-bottom:3rem}
+.chapopen{margin:0 0 3rem;border-bottom:3px double var(--rule);padding-bottom:2rem}
+.chapno{font-family:var(--sans);font-size:.72rem;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--saffron)}
+.chapopen h1{font-size:2.5rem;line-height:1.13;margin:.7rem 0 1rem;font-weight:600;
+  letter-spacing:-.01em}
+.dek{font-size:1.12rem;color:var(--soft);font-style:italic;margin:0 0 1.4rem;max-width:38rem}
+.settles{font-family:var(--sans);font-size:.86rem;line-height:1.55;color:var(--soft);
+  background:var(--panel);border-left:3px solid var(--gold);padding:.9rem 1.1rem}
+.settles b{color:var(--ink)}
+
+/* ---------- text ---------- */
+h2{font-size:1.36rem;margin:3.2rem 0 .9rem;font-weight:600;line-height:1.28;
+   letter-spacing:-.005em}
+h2 .n{font-family:var(--sans);font-size:.78rem;color:var(--saffron);
+  letter-spacing:.1em;display:block;margin-bottom:.35rem}
+h3{font-size:1.04rem;margin:2rem 0 .5rem;font-weight:600;font-family:var(--sans)}
+p{margin:0 0 1.05rem}
+p.lead{font-size:1.06rem;color:var(--soft)}
+p.lead::first-letter{float:left;font-size:3.1rem;line-height:.86;padding:.18rem .5rem 0 0;
+  color:var(--saffron);font-weight:600}
+em{font-style:italic}
+/* Hindi gloss line on a card: a sentence of terms, not a sentence of prose */
+p.hi{font-family:var(--sans);font-size:.82rem;color:var(--soft);
+  border-left:3px solid rgba(125,98,24,.45);padding:.1rem 0 .1rem .7rem;margin:.7rem 0 0}
+p.hi b{color:var(--ink);font-weight:600}
+.hi{font-family:var(--sans);font-size:.92em;color:var(--soft);
+    background:rgba(125,98,24,.10);padding:0 .18em;border-radius:2px}
+strong{font-weight:600}
+blockquote{margin:1.6rem 0;padding:.2rem 0 .2rem 1.3rem;border-left:3px solid var(--rule);
+  font-style:italic;color:var(--soft)}
+ul,ol{margin:0 0 1.1rem;padding-left:1.4rem}
+li{margin:.3rem 0}
+
+/* ---------- figures: one idea, one figure, one place ---------- */
+figure.fig{margin:2.3rem 0;padding:0;break-inside:avoid;page-break-inside:avoid}
+figure.fig svg{width:100%;height:auto;display:block;background:#fff;
+  border:1px solid var(--rule);border-radius:3px;padding:.6rem}
+figure.fig.scene img{width:100%;height:auto;display:block;border-radius:3px;
+  border:1px solid var(--rule)}
+figcaption{font-family:var(--sans);font-size:.78rem;line-height:1.5;color:var(--soft);
+  margin-top:.7rem;padding-left:.2rem;border-left:2px solid var(--saffron);
+  padding-left:.8rem}
+figcaption b{color:var(--ink);font-weight:600}
+figcaption .fignum{display:block;font-size:.66rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--mute);margin-bottom:.2rem}
+figcaption .what{display:block;margin-top:.35rem;color:var(--mute);font-size:.96em}
+/* a scene plate: the picture, its numbered pins, and the three facts under it */
+figure.fig.sceneplate .plate-img{position:relative;line-height:0}
+figure.fig.sceneplate img{width:100%;height:auto;display:block;border-radius:3px;
+  border:1px solid var(--rule)}
+figure.fig.sceneplate .pin{position:absolute;transform:translate(-50%,-50%);
+  width:1.6rem;height:1.6rem;border-radius:50%;background:var(--paper);
+  border:1px solid var(--ink);color:var(--ink);text-align:center;
+  font-family:var(--sans);font-size:.66rem;line-height:1.5rem;font-weight:600}
+figure.fig.sceneplate .kind{display:block;margin-top:.3rem;color:var(--mute);
+  font-size:.92em}
+figure.fig.sceneplate .pinlegend{font-family:var(--sans);font-size:.74rem;
+  color:var(--soft);margin:.45rem 0 0;padding-left:1.2rem}
+figure.fig.sceneplate .factstrip{display:grid;grid-template-columns:repeat(3,1fr);
+  gap:.6rem;margin-top:.75rem}
+figure.fig.sceneplate .factstrip .fc{font-family:var(--sans);font-size:.74rem;
+  line-height:1.45;color:var(--soft);border-top:2px solid var(--rule);padding-top:.4rem}
+figure.fig.sceneplate .factstrip .fh{display:block;font-size:.6rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--mute)}
+figure.fig.sceneplate .factstrip p{margin:.15rem 0 0}
+
+/* ---------- boxes ---------- */
+.box{font-family:var(--sans);font-size:.87rem;line-height:1.55;margin:1.9rem 0;
+  padding:1.1rem 1.2rem;background:var(--panel);border:1px solid var(--rule);
+  border-top:3px solid var(--indigo);break-inside:avoid}
+.box .tag{display:block;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--indigo);margin-bottom:.45rem}
+.box.trap{border-top-color:var(--crimson)}.box.trap .tag{color:var(--crimson)}
+.box.mp{border-top-color:var(--green)}.box.mp .tag{color:var(--green)}
+.box.arg{border-top-color:var(--gold)}.box.arg .tag{color:var(--gold)}
+.box.def{border-top-color:var(--saffron)}.box.def .tag{color:var(--saffron)}
+.box.card{border-top-color:var(--indigo);background:var(--panel)}
+.box.card .tag{color:var(--indigo)}
+.box.card p{margin:.45rem 0}
+.box.card b{font-family:var(--sans);font-size:.72rem;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--mute)}
+
+
+/* imported: the BY HAND block from assets/notes.css */
+/* ---- BY HAND: the margin sketch, the note card, and the order of the answer ----
+   One block closes every station. It is the part a candidate carries into the
+   hall, so it is set apart from the prose and reads the same in print: a panel
+   with an indigo edge, the sketch at full measure, the card on a dashed box, and
+   the marks in their own column. */
+.byhand{margin:2.4rem 0 2rem;padding:1.1rem 1.25rem 1.25rem;
+  border:1px solid var(--rule-strong);border-left:3px solid var(--indigo);
+  border-radius:6px;background:var(--panel)}
+.byhand h3{margin:0 0 .55rem;font-size:1.02rem;font-weight:600;line-height:1.35;
+  color:var(--ink)}
+.byhand .bh-tag{display:inline-block;margin-right:.5rem;padding:.1rem .42rem;
+  font-family:var(--font-mono);font-size:.66rem;font-weight:700;letter-spacing:.14em;
+  color:var(--panel);background:var(--indigo);border-radius:3px;vertical-align:.08em}
+.byhand .bh-q{margin:0 0 .45rem;font-size:.96rem;line-height:1.5;color:var(--ink)}
+.byhand .bh-q b{font-family:var(--font-mono);font-size:.82rem;letter-spacing:.06em;
+  color:var(--indigo)}
+.byhand .bh-say{margin:0 0 1rem;font-size:.85rem;line-height:1.5;color:var(--ink-mute)}
+.byhand figure.fig{margin:.4rem 0 1.3rem}
+.byhand figure.fig svg{max-width:38rem}
+.byhand .bh-card{margin:0 0 1.1rem;padding:.85rem 1rem .9rem;
+  border:1px dashed var(--rule-strong);border-radius:5px;background:var(--paper)}
+.byhand .bh-cap{margin:0 0 .55rem;font-family:var(--font-mono);font-size:.68rem;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--ink-mute)}
+.byhand .bh-list{margin:0;padding:0;list-style:none;counter-reset:bh;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.32rem 1.6rem;
+  font-size:.9rem;line-height:1.45;color:var(--ink-soft)}
+.byhand .bh-list li{counter-increment:bh;position:relative;padding-left:1.45rem;margin:0}
+.byhand .bh-list li::before{content:counter(bh);position:absolute;left:0;top:.02rem;
+  font-family:var(--font-mono);font-size:.74rem;font-weight:700;color:var(--indigo)}
+.byhand table.bh-order{margin:0;font-size:.88rem}
+.byhand table.bh-order th{font-family:var(--font-mono);font-size:.66rem;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--ink-mute);font-weight:700}
+.byhand table.bh-order td{vertical-align:top;line-height:1.45}
+.byhand table.bh-order td:first-child{white-space:nowrap;font-weight:600;
+  color:var(--ink)}
+.byhand table.bh-order td.n{text-align:right;font-family:var(--font-mono);
+  font-size:.8rem;white-space:nowrap;color:var(--ink-soft)}
+.byhand table.bh-order tr.bh-tot td{border-top:1.5px solid var(--rule-strong);
+  font-weight:700;color:var(--ink)}
+.byhand table.bh-order tr.bh-tot td.n{color:var(--indigo)}
+@media (max-width:720px){.byhand .bh-list{grid-template-columns:1fr}}
+@media print{
+  .byhand{break-inside:auto}
+  .byhand .bh-card,.byhand table.bh-order{break-inside:avoid}
+  .byhand h3,.byhand .bh-q,.byhand .bh-say{break-after:avoid}
+}
+/* imported: the rail block from assets/notes.css */
+ul.rail { list-style: none; margin: 0.1rem 0 0; padding: 0; display: grid; gap: 0.22rem; }
+ul.rail > li { position: relative; margin: 0; padding-left: 0.8rem; line-height: 1.45; }
+ul.rail > li::before { content: ""; position: absolute; left: 0; top: 0.55em;
+  width: 0.3rem; height: 0.3rem; border-radius: 50%; background: var(--saffron); }
+/* imported: the facsimile block from assets/notes.css */
+.facsimile{position:relative;margin:2.3rem 0;padding:34px 150px 40px 96px;
+  background-color:#fbf8f1;color:#1c2b4a;
+  background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 25px,
+    #d9e2ea 25px,#d9e2ea 26px);
+  background-position:0 34px;
+  border:1px solid #d9e2ea;border-radius:2px;
+  font-family:"Kalam","Segoe Print","Bradley Hand",cursive;
+  font-size:18px;line-height:26px;letter-spacing:.005em}
+.facsimile .marginline{position:absolute;left:64px;top:0;bottom:0;width:1px;background:#e0a0a0}
+.facsimile .spine{position:relative;z-index:1;border-bottom:1px dashed #d9e2ea;
+  padding-bottom:6px;margin-bottom:14px;font-size:16px;color:#4a5b7a}
+.facsimile .spine b{color:#1c2b4a;font-weight:400;text-decoration:underline}
+.facsimile .body{position:relative;z-index:1}
+.facsimile .body p{margin:0 0 26px}
+.facsimile .strike{text-decoration:line-through;text-decoration-thickness:1px}
+.facsimile .ins{color:#7a2b2b}
+.facsimile .marginnote{position:absolute;right:14px;top:120px;width:118px;z-index:1;
+  font-size:16px;line-height:26px;color:#4a5b7a}
+.facsimile .corner{position:absolute;right:14px;bottom:10px;font-size:13px;color:#6d7480;
+  z-index:1;text-align:right}
+.facsimile .pagenum{position:absolute;left:14px;bottom:10px;font-size:13px;color:#6d7480;z-index:1}
+.facsimile svg{display:block;margin:6px 0 24px;position:relative;z-index:1}
+.facsimile svg text{font-family:"Kalam","Segoe Print","Bradley Hand",cursive;fill:#1c2b4a}
+.facsimile figcaption{font-family:var(--sans,"Segoe UI",Roboto,sans-serif);font-size:.78rem;
+  line-height:1.5;color:#3f4551;margin-top:.7rem;padding-left:.8rem;border-left:2px solid #b3491a}
+
+.markmap{font-family:var(--sans,"Segoe UI",Roboto,sans-serif);font-size:.8rem;
+  line-height:1.45;border:1px solid #e0dbd0;background:#fffdf9;padding:.8rem 1rem;
+  margin:2.3rem 0;border-radius:2px}
+.markmap h3{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#b3491a;
+  margin:0 0 .5rem}
+.markmap ol{margin:0;padding-left:1.2rem}
+.markmap li{margin:.15rem 0}
+.markmap code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.72rem;color:#33397f}
+@media (max-width:420px){
+  .facsimile{padding:26px 20px 34px 76px;font-size:16px;line-height:26px}
+  .facsimile .marginnote{position:static;width:auto;margin:0 0 26px;font-size:16px}
+  .facsimile .marginline{left:58px}
+}
+/* imported: the two faces from assets/fonts.css */
+/* The handwriting face, per polity/research/FONT-DECISION-01.md section 5.1, pasted
+   and not rewritten except for one thing: the URL prefix is the token {{A}}, because
+   this file is read by two builds that stand in different directories. build_book.py
+   substitutes ../assets/ for the pages in polity/book/; build_polity.py substitutes
+   assets/ for the site pages beside assets/. tools/check_fonts.py resolves every
+   substituted URL against the page that carries it and fails the build on a miss.
+
+   Why this is a separate file and not a block of notes.css: the site build LINKS
+   notes.css rather than inlining it, and a url() inside a linked sheet resolves
+   against the sheet's own directory, so a token written there could not be
+   substituted by any build. A file that is only ever inlined has no such problem. */
+@font-face{
+  font-family:"Kalam";font-style:normal;font-weight:400;font-display:swap;
+  src:url(../assets/fonts/kalam-latin-400-normal.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,
+    U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face{
+  font-family:"Kalam";font-style:normal;font-weight:400;font-display:swap;
+  src:url(../assets/fonts/kalam-devanagari-400-normal.woff2) format("woff2");
+  unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,
+    U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;
+}
+</style>
+</head>
+<body>
+<div class="page"><div class="bookpage"><div class="bookbody"><div class="runhead"><span>The Constitution and How It Was Made</span><span>The Governors-General, 1773 to 1858</span></div><div class="chapopen">
+<span class="chapno">Chapter 1 · the office</span>
+<h1>The Governors-General, 1773 to 1858</h1>
+<p class="dek">Twenty officers of a company that had become a government, and the instrument each one served under. The office is called Governor-General of Bengal until 1833 and Governor-General of India after it.</p>
+<div class="settles"><b>What this supplement settles.</b> Who held the office and for how long; which Act of Parliament the office existed under at each appointment; what was decided in the tenure that a paper can still ask about; and which article of the Constitution now holds the same power. The last of these is the reason the list belongs in a book about the Constitution: every power these officers exercised is exercised today by an office the Constitution names.</div>
+</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 1713" data-kind="plate" data-slots="NAME, YEARS, INSTRUMENT, DECISION" data-entries="20" style="display:block;width:100%;height:auto" data-layout="flow" role="img" aria-label="20 rows, one per officer, each giving the name, the years, the instrument the officer served under and the one decision of the tenure. The chain runs down the page in order of appointment, and the closing line states the rule the page is built to show: an office exists only in the words of the Act that created it."><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="1713" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">The Governors-General, 1773 to 1858: the office, the officer and the instrument</text><text x="32.0" y="78.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" font-weight="600">THE INSTRUMENTS, AND THE OFFICERS WHO SERVED UNDER THEM</text>
+<rect x="28.0" y="88.0" width="924.0" height="61.2" rx="7" fill="#eceef1" stroke="#33475b" stroke-width="1.1"/>
+<text x="40.0" y="107.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">1</text>
+<text x="68.0" y="105.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Warren Hastings · 1773 to 1785<tspan x="68.0" dy="15.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">The Regulating Act, 1773, which created the office and put a council of four above it</tspan></text>
+<line x1="52.0" y1="94.0" x2="52.0" y2="143.2" stroke="#6f675c" stroke-width="1.2" marker-end="url(#ar)"/>
+<rect x="28.0" y="155.2" width="924.0" height="61.2" rx="7" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.1"/>
+<text x="40.0" y="174.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">2</text>
+<text x="68.0" y="172.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Sir John Macpherson · 1785 to 1786<tspan x="68.0" dy="15.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">The Regulating Act, 1773, on the resignation of Hastings</tspan></text>
+<rect x="28.0" y="222.4" width="924.0" height="61.2" rx="7" fill="#eceef1" stroke="#33475b" stroke-width="1.1"/>
+<text x="40.0" y="241.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">3</text>
+<text x="68.0" y="239.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Charles Cornwallis, Marquess Cornwallis · 1786 to 1793 and again 1805<tspan x="68.0" dy="15.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">The East India Company Act, 1786, which gave the Governor-General a power to override his council</tspan></text>
+<rect x="28.0" y="289.6" width="924.0" height="61.2" rx="7" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.1"/>
+<text x="40.0" y="308.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">4</text>
+<text x="68.0" y="306.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Sir John Shore · 1793 to 1798<tspan x="68.0" dy="15.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">The Charter Act, 1793, which extended the Company charter for twenty years</tspan></text>
+<rect x="28.0" y="356.8" width="924.0" height="61.2" rx="7" fill="#eceef1" stroke="#33475b" stroke-width="1.1"/>
+<text x="40.0" y="375.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">5</text>
+<text x="68.0" y="373.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Sir Alured Clarke · 1798<tspan x="68.0" dy="15.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">The Charter Act, 1793, between the departure of Shore and the arrival of Wellesley</tspan></text>
+<rect x="28.0" y="424.0" width="924.0" height="61.2" rx="7" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.1"/>
+<text x="40.0" y="443.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">6</text>
+<text x="68.0" y="441.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Richard Wellesley, Marquess Wellesley · 1798 to 1805<tspan x="68.0" dy="15.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">The Charter Act, 1793, and the subsidy system the Company invented for its allies</tspan></text>
+<rect x="28.0" y="491.2" width="924.0" height="61.2" rx="7" fill="#eceef1" stroke="#33475b" stroke-width="1.1"/>
+<text x="40.0" y="510.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">7</text>
+<text x="68.0" y="508.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Sir George Barlow · 1805 to 1807<tspan x="68.0" dy="15.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">The Charter Act, 1793, on the recall of Wellesley</tspan></text>
+<rect x="28.0" y="558.4" width="924.0" height="61.2" rx="7" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.1"/>
+<text x="40.0" y="577.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">8</text>
+<text x="68.0" y="575.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Gilbert Elliot, Lord Minto · 1807 to 1813<tspan x="68.0" dy="15.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">The Charter Act, 1793, whose twenty years ran out under him</tspan></text>
+<rect x="28.0" y="625.6" width="924.0" height="61.2" rx="7" fill="#eceef1" stroke="#33475b" stroke-width="1.1"/>
+<text x="40.0" y="644.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">9</text>
+<text x="68.0" y="642.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Francis Rawdon-Hastings, Marquess of Hastings · 1813 to 1823<tspan x="68.0" dy="15.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">The Charter Act, 1813, which ended the Company trade monopoly and opened India to missionaries</tspan></text>
+<rect x="28.0" y="692.8" width="924.0" height="61.2" rx="7" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.1"/>
+<text x="40.0" y="711.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">10</text>
+<text x="68.0" y="709.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">John Adam · 1823<tspan x="68.0" dy="15.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">The Charter Act, 1813, between Hastings and Amherst</tspan></text>
+<rect x="28.0" y="760.0" width="924.0" height="61.2" rx="7" fill="#eceef1" stroke="#33475b" stroke-width="1.1"/>
+<text x="40.0" y="779.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">11</text>
+<text x="68.0" y="777.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Jeffrey Amherst, Lord Amherst · 1823 to 1828<tspan x="68.0" dy="15.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">The Charter Act, 1813</tspan></text>
+<rect x="28.0" y="827.2" width="924.0" height="61.2" rx="7" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.1"/>
+<text x="40.0" y="846.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">12</text>
+<text x="68.0" y="844.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">William Butterworth Bayley · 1828<tspan x="68.0" dy="15.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">The Charter Act, 1813, between Amherst and Bentinck</tspan></text>
+<rect x="28.0" y="894.4" width="924.0" height="76.8" rx="7" fill="#eceef1" stroke="#33475b" stroke-width="1.1"/>
+<text x="40.0" y="913.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">13</text>
+<text x="68.0" y="911.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Lord William Bentinck · 1828 to 1835<tspan x="68.0" dy="15.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">The Charter Act, 1833, which made the office Governor-General of India and added a law member to the</tspan><tspan x="68.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">council</tspan></text>
+<rect x="28.0" y="977.2" width="924.0" height="61.2" rx="7" fill="#f3e9e1" stroke="#96603f" stroke-width="1.1"/>
+<text x="40.0" y="996.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">14</text>
+<text x="68.0" y="994.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Sir Charles Metcalfe · 1835 to 1836<tspan x="68.0" dy="15.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">The Charter Act, 1833</tspan></text>
+<rect x="28.0" y="1044.4" width="924.0" height="61.2" rx="7" fill="#f3e9e1" stroke="#96603f" stroke-width="1.1"/>
+<text x="40.0" y="1063.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">15</text>
+<text x="68.0" y="1061.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">George Eden, Lord Auckland · 1836 to 1842<tspan x="68.0" dy="15.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">The Charter Act, 1833</tspan></text>
+<rect x="28.0" y="1111.6" width="924.0" height="61.2" rx="7" fill="#f3e9e1" stroke="#96603f" stroke-width="1.1"/>
+<text x="40.0" y="1130.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">16</text>
+<text x="68.0" y="1128.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Edward Law, Lord Ellenborough · 1842 to 1844<tspan x="68.0" dy="15.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">The Charter Act, 1833</tspan></text>
+<rect x="28.0" y="1178.8" width="924.0" height="61.2" rx="7" fill="#f3e9e1" stroke="#96603f" stroke-width="1.1"/>
+<text x="40.0" y="1197.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">17</text>
+<text x="68.0" y="1195.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">William Wilberforce Bird · 1844<tspan x="68.0" dy="15.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">The Charter Act, 1833, between Ellenborough and Hardinge</tspan></text>
+<rect x="28.0" y="1246.0" width="924.0" height="61.2" rx="7" fill="#f3e9e1" stroke="#96603f" stroke-width="1.1"/>
+<text x="40.0" y="1265.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">18</text>
+<text x="68.0" y="1263.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Sir Henry Hardinge · 1844 to 1848<tspan x="68.0" dy="15.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">The Charter Act, 1833</tspan></text>
+<rect x="28.0" y="1313.2" width="924.0" height="61.2" rx="7" fill="#f3e9e1" stroke="#96603f" stroke-width="1.1"/>
+<text x="40.0" y="1332.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">19</text>
+<text x="68.0" y="1330.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">James Broun-Ramsay, Marquess of Dalhousie · 1848 to 1856<tspan x="68.0" dy="15.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">The Charter Act, 1833, and the doctrine of lapse the Company applied in it</tspan></text>
+<rect x="28.0" y="1380.4" width="924.0" height="76.8" rx="7" fill="#f3e9e1" stroke="#96603f" stroke-width="1.1"/>
+<text x="40.0" y="1399.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">20</text>
+<text x="68.0" y="1397.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Charles Canning, Viscount Canning · 1856 to 1862<tspan x="68.0" dy="15.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">The Government of India Act, 1858, which abolished the Company and made the office a servant of the</tspan><tspan x="68.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Crown</tspan></text>
+<line x1="490.0" y1="1459.2" x2="490.0" y2="1475.2" stroke="#33475b" stroke-width="1.8" marker-end="url(#ar)"/>
+<rect x="40.0" y="1481.2" width="900.0" height="58.0" rx="6" fill="#eceef1" stroke="#33475b" stroke-width="1.3"/>
+<text x="56.0" y="1505.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">20 officers between 1773 and 1862, and 5 instruments: the office is lawful only in the words of<tspan x="56.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">the Act that made it.</tspan></text>
+<rect x="28" y="1553" width="924" height="124" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="1553" width="4" height="124" fill="#8b7434"/>
+<text x="46.0" y="1573.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="1593.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The instrument column is the reason for the chapter. The Regulating Act of 1773 created the office</text>
+<text x="46.0" y="1611.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">and put a council above it; the Act of 1786 let the officer override the council; the Charter Act of</text>
+<text x="46.0" y="1629.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">1833 made the office Governor-General of India and added a law member; the Government of India Act</text>
+<text x="46.0" y="1647.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">of 1858 abolished the Company and made the office a Viceroy under the Crown; and the Indian</text>
+<text x="46.0" y="1665.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Independence Act of 1947 ended the office with the dominions.</text></svg><div class="box card"><span class="tag">How to read the list</span><p><b>The office before the person.</b> A Governor-General is lawful in the words of the Act that created the office, so the instrument is printed before the decision.</p><p><b>The decision, not the reputation.</b> One row carries one decision, because an examination asks what an officer did that changed the law or the map.</p><p><b>The article now.</b> Every row ends at the article of the Constitution that holds the same power, which is what makes twenty historical rows a constitutional lesson and not an anecdote.</p></div><table><thead><tr><th>Officer</th><th>Office</th><th>Years</th><th>The instrument, and what was decided under it</th><th>The article that holds the power now</th></tr></thead><tbody>
+<tr><td><b>Warren Hastings</b><p class="hi">the picture is cleared: verified, catalogue page read, National Portrait Gallery, London</p></td><td>Governor-General of Bengal</td><td>1773 to 1785</td><td>The Regulating Act, 1773, which created the office and put a council of four above it. The council outvoted him for years, and the Supreme Court at Calcutta held that the Company had no authority over the country it collected revenue in</td><td>Articles 245 and 246, which give a legislature the power to make law for a territory</td></tr>
+<tr><td><b>Sir John Macpherson</b><p class="hi">no picture is printed for this row: the register records the portrait as to verify, and a row is not a gallery entry</p></td><td>Governor-General of Bengal, acting</td><td>1785 to 1786</td><td>The Regulating Act, 1773, on the resignation of Hastings. An acting appointment, made by the council and not by Parliament, which is how the office ran until the Act of 1786 allowed the Crown to fill it</td><td>Article 65, which says that the President exercises the executive power of the Union</td></tr>
+<tr><td><b>Charles Cornwallis, Marquess Cornwallis</b><p class="hi">no picture is printed for this row: the register records the portrait as to verify, and a row is not a gallery entry</p></td><td>Governor-General of Bengal</td><td>1786 to 1793 and again 1805</td><td>The East India Company Act, 1786, which gave the Governor-General a power to override his council. The Permanent Settlement of 1793, which fixed the revenue of Bengal in perpetuity with a class of landowners the Company had created</td><td>Entry 18 of the State List, which leaves land and the relation of landlord and tenant to a State</td></tr>
+<tr><td><b>Sir John Shore</b><p class="hi">no picture is printed for this row: the register records the portrait as to verify, and a row is not a gallery entry</p></td><td>Governor-General of Bengal</td><td>1793 to 1798</td><td>The Charter Act, 1793, which extended the Company charter for twenty years. The policy of non-intervention, and the battle of Kharda in 1795, at which the Company did not fight and the Maratha confederacy broke</td><td>Article 51, which requires the State to maintain just relations between nations</td></tr>
+<tr><td><b>Sir Alured Clarke</b><p class="hi">no picture is printed for this row: the register records the portrait as to verify, and a row is not a gallery entry</p></td><td>Governor-General of Bengal, acting</td><td>1798</td><td>The Charter Act, 1793, between the departure of Shore and the arrival of Wellesley. A short acting tenure, and a reminder that the office was an office and not a person: the government continued while the room was empty</td><td>Article 70, which provides for the discharge of the President functions in a vacancy</td></tr>
+<tr><td><b>Richard Wellesley, Marquess Wellesley</b><p class="hi">the picture is cleared: verified, catalogue pages read, National Portrait Gallery, London</p></td><td>Governor-General of Bengal</td><td>1798 to 1805</td><td>The Charter Act, 1793, and the subsidy system the Company invented for its allies. The Fourth Anglo-Mysore War of 1799 and the Treaty of Bassein of 1802, which made the Company the arbiter of a subsidiary alliance across India</td><td>Article 3, which now governs how a territory is admitted, and which the Company did without any such provision</td></tr>
+<tr><td><b>Sir George Barlow</b><p class="hi">no picture is printed for this row: the register records the portrait as to verify, and a row is not a gallery entry</p></td><td>Governor-General of Bengal, acting</td><td>1805 to 1807</td><td>The Charter Act, 1793, on the recall of Wellesley. The retreat from the forward policy, and the Vellore mutiny of 1806, which followed a change of dress regulations in the Company army</td><td>Article 33, which lets Parliament restrict the fundamental rights of the armed forces</td></tr>
+<tr><td><b>Gilbert Elliot, Lord Minto</b><p class="hi">no picture is printed for this row: the register records the portrait as to verify, and a row is not a gallery entry</p></td><td>Governor-General of Bengal</td><td>1807 to 1813</td><td>The Charter Act, 1793, whose twenty years ran out under him. The Treaty of Amritsar of 1809, which fixed the Sutlej as the boundary with the Sikh empire and kept it there for thirty years</td><td>Article 3, on the alteration of boundaries, which no Company treaty observed</td></tr>
+<tr><td><b>Francis Rawdon-Hastings, Marquess of Hastings</b><p class="hi">no picture is printed for this row: the register records the portrait as to verify, and a row is not a gallery entry</p></td><td>Governor-General of Bengal</td><td>1813 to 1823</td><td>The Charter Act, 1813, which ended the Company trade monopoly and opened India to missionaries. The Third Maratha War of 1817 and 1818, after which the Peshwa was deposed and the Company held the Deccan</td><td>Article 1, which names the Union of States those annexations became</td></tr>
+<tr><td><b>John Adam</b><p class="hi">no picture is printed for this row: the register records the portrait as to verify, and a row is not a gallery entry</p></td><td>Governor-General of Bengal, acting</td><td>1823</td><td>The Charter Act, 1813, between Hastings and Amherst. The press regulations of 1823, which required a licence to publish and which Bentinck repealed in 1835</td><td>Article 19(1)(a), which now protects the freedom of speech the regulations took</td></tr>
+<tr><td><b>Jeffrey Amherst, Lord Amherst</b><p class="hi">no picture is printed for this row: the register records the portrait as to verify, and a row is not a gallery entry</p></td><td>Governor-General of Bengal</td><td>1823 to 1828</td><td>The Charter Act, 1813. The First Anglo-Burmese War of 1824 to 1826 and the Treaty of Yandabo, which took Assam and the coast of Burma into the Company</td><td>Article 3, and the reorganisation of 1956 which gave Assam its present boundaries</td></tr>
+<tr><td><b>William Butterworth Bayley</b><p class="hi">no picture is printed for this row: the register records the portrait as to verify, and a row is not a gallery entry</p></td><td>Governor-General of Bengal, acting</td><td>1828</td><td>The Charter Act, 1813, between Amherst and Bentinck. An acting tenure of some months, in which the office changed nothing and the administration of a revenue system carried on</td><td>Article 77, which requires rules for the transaction of the business of government</td></tr>
+<tr><td><b>Lord William Bentinck</b><p class="hi">no picture is printed for this row: the register records the portrait as to verify, and a row is not a gallery entry</p></td><td>Governor-General of Bengal to 1833, then of India</td><td>1828 to 1835</td><td>The Charter Act, 1833, which made the office Governor-General of India and added a law member to the council. The abolition of sati by regulation in 1829, and the first law commission under Macaulay, which began the codification of Indian law</td><td>Article 44, which directs a uniform civil code, and Article 25, which protects the freedom of religion</td></tr>
+<tr><td><b>Sir Charles Metcalfe</b><p class="hi">no picture is printed for this row: the register records the portrait as to verify, and a row is not a gallery entry</p></td><td>Governor-General of India, acting</td><td>1835 to 1836</td><td>The Charter Act, 1833. The Press Act of 1835, which removed the licence and left a registration requirement, and the settlement of the princely states on the terms that lasted to 1947</td><td>Article 19(2), which allows a restriction on speech by law and not by licence</td></tr>
+<tr><td><b>George Eden, Lord Auckland</b><p class="hi">no picture is printed for this row: the register records the portrait as to verify, and a row is not a gallery entry</p></td><td>Governor-General of India</td><td>1836 to 1842</td><td>The Charter Act, 1833. The First Anglo-Afghan War of 1839 to 1842, whose retreat from Kabul is the cost of a forward policy decided in Calcutta and London</td><td>Article 51, on the maintenance of just relations between nations</td></tr>
+<tr><td><b>Edward Law, Lord Ellenborough</b><p class="hi">no picture is printed for this row: the register records the portrait as to verify, and a row is not a gallery entry</p></td><td>Governor-General of India</td><td>1842 to 1844</td><td>The Charter Act, 1833. The withdrawal from Afghanistan and the annexation of Sind in 1843, which the Court of Directors disowned and a later settlement kept</td><td>Article 3, on the admission and the alteration of territory</td></tr>
+<tr><td><b>William Wilberforce Bird</b><p class="hi">no picture is printed for this row: the register records the portrait as to verify, and a row is not a gallery entry</p></td><td>Governor-General of India, acting</td><td>1844</td><td>The Charter Act, 1833, between Ellenborough and Hardinge. An acting tenure, and the Gwalior campaign that was decided in it and fought after it</td><td>Article 77, on the rules of business, which is the office continuing through a vacancy</td></tr>
+<tr><td><b>Sir Henry Hardinge</b><p class="hi">no picture is printed for this row: the register records the portrait as to verify, and a row is not a gallery entry</p></td><td>Governor-General of India</td><td>1844 to 1848</td><td>The Charter Act, 1833. The First Anglo-Sikh War of 1845 and 1846 and the Treaty of Lahore, which left a British resident at the Sikh court</td><td>Article 3, and the States Reorganisation Act that erased the provinces of 1849</td></tr>
+<tr><td><b>James Broun-Ramsay, Marquess of Dalhousie</b><p class="hi">no picture is printed for this row: the register records the portrait as to verify, and a row is not a gallery entry</p></td><td>Governor-General of India</td><td>1848 to 1856</td><td>The Charter Act, 1833, and the doctrine of lapse the Company applied in it. The annexation of the Punjab in 1849 and of Awadh in 1856, the first railway in 1853 and the first telegraph line, and the Wood Despatch of 1854 on education</td><td>Article 3, and the Fifth and Sixth Schedules, which are the constitution of the areas the annexations made</td></tr>
+<tr><td><b>Charles Canning, Viscount Canning</b><p class="hi">no picture is printed for this row: the register records the portrait as to verify, and a row is not a gallery entry</p></td><td>Governor-General of India to 1858, then the first Viceroy</td><td>1856 to 1862</td><td>The Government of India Act, 1858, which abolished the Company and made the office a servant of the Crown. The rebellion of 1857, the transfer of India to the Crown on 2 August 1858, and the proclamation of 1 November 1858 that promised religious neutrality</td><td>Article 25, which is the neutrality the proclamation promised, and Article 300A, which replaced the Company guarantee of property</td></tr>
+</tbody></table><h2 id="office-close">What the office leaves behind</h2><p>The office ends, and the machinery does not. The councils of the Acts of 1861, 1892, 1909 and 1919 became the two Houses of Article 79; the provincial autonomy of 1935 became the States of Article 1; the emergency power of section 93 of the Act of 1935 became Article 356; and the office of the Viceroy became the office of the President under Article 53, exercised on the aid and advice of a Council of Ministers under Article 74. A row that stops at the name has learned nothing a paper can use.</p><p><b>Sources.</b> The Acts of Parliament from 1773 to 1947 as printed in the statute book; the transfer of power documents of 1947; and the articles of the Constitution named in each row. The portraits and their shelfmarks are in polity/blueprints/PORTRAIT-REGISTER-01.tsv, which records each one status.</p></div></div></div>
+<nav class="booknav"><a href="04g-concordance-vii.html">← Concordance VII</a><span class="sep">·</span><a href="index.html">Contents</a><span class="sep">·</span><a href="index.html">Contents →</a></nav>
+</body>
+</html>
