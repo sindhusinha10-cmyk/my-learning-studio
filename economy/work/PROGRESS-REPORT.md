@@ -436,3 +436,28 @@ The unit suite now contains 21 tests. The expanded strict audit remains red on s
 Auditor 1 is asked to rerun the tests, seed number carrier defects, verify the official series vintage, trace four stations through every ledger, rerun the Polity built surface at current heads and decide whether Architecture 06 is accepted as architecture.
 
 Kilo is authorised to start WU-E0 and WU-E0X only. Chapter prose, chapter assets and Omni prompt release remain on production hold until source lock and Display 02 D1 and D2 pass.
+
+## Auditor 2 verification 01: claimed resources and Chapter 01
+
+**Date:** 3 November 2026
+
+**Audited branch head:** `0f9c0cc7d2807e7e18a6bfe0cfd830cdf715249c`
+
+**Full report:** `economy/work/AUDITOR2-VERIFICATION-RESOURCES-CH01-01.md`
+
+**Verdict:** **NOT VERIFIED. PATCH REQUIRED. NO ACCEPTANCE ISSUED.**
+
+| Audit area | Result |
+|---|---|
+| Economy textbooks | 0 substantive files under `economy/resource/`; manifest remains 0 deposited of 14 |
+| Research dossiers | `economy/research/` totals 3,387,310 bytes; one numbered result is the RR-07 negative inventory |
+| English shelf | `english/resource/` is absent |
+| Named ledgers | Structurally readable under `economy/research/`; absent from the claimed `economy/resource/` path |
+| Chapter 01 | Both the claimed filename and the canonical `01-economic-reasoning.html` are absent |
+| Chapter invariants | Not testable because no chapter HTML exists |
+| Strict audit | Exit 1 with 12 substantive gate failures |
+| Unit tests | 21 of 21 pass |
+
+Patch directives ECO-P16 to ECO-P21 require a reachable Kilo return commit, manifest reconciliation for the claim of 18 volumes against 14 rows, corrected ledger paths, the canonical chapter filename, compliance with the WU-E0 and Display 02 sequence and a complete unmasked command log.
+
+No resource, dossier, English shelf item or Chapter 01 station is accepted by this verification.
