@@ -82,6 +82,15 @@ def main(argv):
     for f in sorted(os.listdir(POL)):
         if not f.endswith('.html') or f[:-5] in EXEMPT:
             continue
+        # The scorecard is about chapters, and a chapter is a page the manifest
+        # serves. Four pages under polity/ are neither: 01-historical-background,
+        # 01b-crown-rule, 03-elite-document and 04-mains-answer are earlier or
+        # supplementary pages the manifest does not carry, and scoring them
+        # against a chapter contract the manifest does not give them was the
+        # false FAIL D-13 recorded. They were named in the report as unserved and
+        # are not scored here, which is what "every chapter" means (D-47).
+        if f[:-5] not in man:
+            continue
         if want and not any(f.startswith(p) for p in want):
             continue
         html = open(os.path.join(POL, f), encoding='utf-8').read()

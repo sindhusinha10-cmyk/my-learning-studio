@@ -258,4 +258,45 @@ def ch25_state():
             'difference between the two commissions closed with a line.')
 
 
-FIGS.update({"ch25-steps": ch25_steps, "ch25-state": ch25_state})
+def ch25_acts():
+    """The two Acts, and the instrument drawn between them.
+
+    The Act of 1950 builds the roll and the Act of 1951 builds the contest, and a
+    reader who keeps one date for both loses the division the chapter rests on.
+    The drawing is a before and after with the second Act in the gap, because
+    that is the relation the two statutes carry.
+    """
+    before = ('THE ACT OF 1950: THE ROLL', [
+        ('the roll is prepared and revised for every constituency, and the '
+         'qualification of a voter is fixed by the Act', 'indigo'),
+        ('the electoral registration officer, the district magistrate and the '
+         'chief electoral officer are named', 'indigo'),
+        ('no ground on which a candidate is disqualified, and no offence at '
+         'the poll', 'crimson')])
+    after = ('THE ACT OF 1951: THE CONTEST', [
+        ('notification, nomination, scrutiny, withdrawal, the poll and the '
+         'return of the election', 'green'),
+        ('the corrupt practices in section 123, and the election petition in '
+         'section 80 with its forty five day clock', 'green'),
+        ('the disqualification in section 8, and the deposit that is forfeited '
+         'when a candidate loses it', 'green')])
+    act = ('The Representation of the People Act', '1951', 'gold')
+    svg, h = K.delta(before, after, act,
+                     'The two Acts of 1950 and 1951, and what each one built',
+                     'The Act of 1950 builds the electoral roll and names the officers who keep it, '
+                     'and it carries no ground of disqualification and no offence at the poll. The '
+                     'Act of 1951 is drawn between the panels because it builds the contest: '
+                     'notification, nomination, scrutiny, withdrawal, the poll and the return of the '
+                     'election, the corrupt practices in section 123 with the election petition in '
+                     'section 80, and the disqualification in section 8 with the forfeiture of the '
+                     'deposit.',
+                     note='The division of labour is the answer to a question that asks which Act '
+                          'does what: a question about the roll is a question about 1950, and a '
+                          'question about a candidate is a question about 1951.')
+    return ('The two Acts of 1950 and 1951', svg,
+            'The roll on the left, the contest on the right, and the Act of 1951 in the gap '
+            'between them, with the corrupt practices and the disqualification it added.')
+
+
+FIGS.update({"ch25-steps": ch25_steps, "ch25-state": ch25_state,
+            "ch25-acts": ch25_acts})

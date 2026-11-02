@@ -413,7 +413,10 @@ def build(check=False):
                     'local-government': '21-local-government.html',
                     'uts-scheduled-tribal-areas': '22-uts-scheduled-tribal-areas.html',
                     'constitutional-bodies': '23-constitutional-bodies.html',
-                    'non-constitutional-bodies': '24-non-constitutional-bodies.html'}.get(slug, '')
+                    'non-constitutional-bodies': '24-non-constitutional-bodies.html',
+                    'regulatory-quasi-judicial': '25-regulatory-quasi-judicial.html',
+                    'elections-rpa': '26-elections-rpa.html',
+                    'administration-governance': '27-administration-governance.html'}.get(slug, '')
         if BOOK_SRC:
             BOOK_SRC = os.path.join(ROOT, 'book', 'src', BOOK_SRC)
         if BOOK_SRC and os.path.exists(BOOK_SRC):
