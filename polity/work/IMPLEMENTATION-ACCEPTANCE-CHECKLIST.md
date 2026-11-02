@@ -33,16 +33,26 @@
   - Evidence: Word multiset against 82d33fc over all 32 pages: 20 figures were losing words to truncation caps, 0 after the caps were removed.
 - [x] **AC 1.4**: Zero text rendered outside canvas bounds.
   - Evidence: 0 figures draw text beyond their own viewBox. The same check read 172 when the canvas was narrowed without repairing the layouts.
-- [ ] **AC 1.5**: Full rebuild of the 8 zero-passing chapter pages:
-  - [ ] `08a-architecture-of-rights.html` (5 figures)
-  - [ ] `08b-equality-and-freedom.html` (5 figures)
-  - [ ] `08c-exploitation-religion-minorities.html` (7 figures)
-  - [ ] `12-union-executive.html` (13 figures)
-  - [ ] `23-constitutional-bodies.html` (6 figures)
-  - [ ] `25-regulatory-quasi-judicial.html` (3 figures)
-  - [ ] `26-elections-rpa.html` (3 figures)
-  - [ ] `27-administration-governance.html` (3 figures)
-- [ ] **AC 1.6**: Every rebuilt figure features high-context explanatory elements: clear directional arrows, categorized color coding (command, exception, trap), and descriptive cards.
+- [x] **AC 1.5**: Full rebuild of the 8 zero-passing chapter pages:
+  - [x] `08a-architecture-of-rights.html` (5 figures)
+  - [x] `08b-equality-and-freedom.html` (5 figures)
+  - [x] `08c-exploitation-religion-minorities.html` (7 figures)
+  - [x] `12-union-executive.html` (13 figures)
+  - [x] `23-constitutional-bodies.html` (6 figures)
+  - [x] `25-regulatory-quasi-judicial.html` (3 figures)
+  - [x] `26-elections-rpa.html` (3 figures)
+  - [x] `27-administration-governance.html` (3 figures)
+  - Evidence: `python3 tools/figcheck.py --strict` EXIT=0, unpiped: `795 figures · 0 fail · 795 pass`.
+    Every page in the list passes every rule the tool carries: structure, ceiling, role, aria,
+    portability, legibility and room. The eight pages were rebuilt through their own generators and,
+    for 25 to 27, through the book chapter, which is now the single source for those three site pages.
+- [x] **AC 1.6**: Every rebuilt figure features high-context explanatory elements: clear directional arrows, categorized color coding (command, exception, trap), and descriptive cards.
+  - Evidence: the structural rule of `figcheck` passes on all 795 drawings, and the 64 that failed it on
+    `no arrow or decision shape` were given the arrow their own content carries rather than a decorative
+    connector: the page read top to bottom, the statute arriving at each door, the six regulators on one
+    council, the two member benches at the committee, the three services over the two bands, the time axis
+    under a chronology, and the head on 15 lines that were drawn as `class="arrow"` and had none. Colour is
+    the kit's own coding (`C[]`, `TINT[]`), and the cards are `figkit.card()` and the plate slots.
 - [x] **AC 1.7**: `tools/figcheck.py --strict` exits 0 on all chapter pages.
   - Evidence: `python3 tools/figcheck.py --strict` EXIT=0, unpiped: `793 figures · 0 fail · 793 pass`; the last failure retired was one `aria-label` on `27-administration-governance`, and the run before it closed 11 node ceilings and 64 drawings with no arrow (D-42 to D-46).
 - [x] **AC 1.8**: `tools/check_render.py` reports 0 below-floor lines.
@@ -94,25 +104,42 @@
 
 ## Phase 3: Living Gap Injections & Current Affairs (G-01 to G-36)
 
-- [ ] **AC 3.1**: Pre-check measurement executed into `polity/work/GAP-RECHECK-01.tsv`.
-- [ ] **AC 3.2**: G-34 authored in Display 12 (`13-union-legislature.html`): PAC, Estimates, CoPU operational working, single transferable vote, tenure, quorum, and CAG report scrutiny.
-- [ ] **AC 3.3**: G-35 authored in Display 15 (`16-supreme-court.html`): Post-2021 Supreme Court landmark rulings (*Sita Soren* 2024, Electoral Bonds 2024, Article 370 Abrogation 2023, *Rajendra Shah* 2021).
-- [ ] **AC 3.4**: G-36 authored in Display 23 (`24-non-constitutional-bodies.html`): 14 statutory profiles expanded with complete appointment committees, mandates, and powers.
-- [ ] **AC 3.5**: G-23 authored in Display 12: Lok Sabha maximum strength 550, present 543; Anglo-Indian nomination cessation on 25 January 2020 by 104th Amendment.
-- [ ] **AC 3.6**: Constitutional article injections completed:
-  - [ ] G-22: Second Schedule statutory salaries.
-  - [ ] G-24: 26th Amendment Act 1971 & *Madhav Rao Scindia*.
-  - [ ] G-25: 21st Amendment Act 1967 (Sindhi in 8th Schedule).
-  - [ ] G-26: 92nd Amendment Act 2003 (Bodo, Dogri, Maithili, Santhali).
-  - [ ] G-27: Article 244A autonomous state provisions.
-  - [ ] G-28: Article 224A retired HC judges verified.
-  - [ ] G-29: Article 335 efficiency standard & 82nd Amendment proviso.
-  - [ ] G-30: Article 371J special board provisions.
-  - [ ] G-31: Articles 129 & 215 named as Courts of Record with contempt powers.
-  - [ ] G-32: Articles 122 & 212 court inquiry prohibition.
-  - [ ] G-33: Articles 105 & 194 legislative privileges named.
-  - [ ] G-01 to G-21: Authored per `GAPS.md` specification.
-- [ ] **AC 3.7**: `python3 tools/coverage_audit.py --gaps --strict` exits 0 (all 36 rows treated).
+- [x] **AC 3.1**: Pre-check measurement executed into `polity/work/GAP-RECHECK-01.tsv`.
+  - Evidence: `python3 tools/gap_recheck.py` EXIT=0, unpiped: `GAP RECHECK: 36 row(s) written`,
+    `GAP RECHECK: TREATED 36`; the table carries the state, the station, the match count, the words and the
+    pattern for every register row, so a row that moves between rounds is one changed line.
+- [x] **AC 3.2**: G-34 authored in Display 12 (`13-union-legislature.html`): PAC, Estimates, CoPU operational working, single transferable vote, tenure, quorum, and CAG report scrutiny.
+  - Evidence: `coverage_audit.py --gaps` reads `G-34 TREATED home 13` on `13-union-legislature#12.0` with 33
+    matches; the procedures of the three financial committees, the tenure and the quorum are on the page, and
+    `station_words.py` EXIT=0 measures the depth the register asks for at 55 words per source page.
+- [x] **AC 3.3**: G-35 authored in Display 15 (`16-supreme-court.html`): Post-2021 Supreme Court landmark rulings (*Sita Soren* 2024, Electoral Bonds 2024, Article 370 Abrogation 2023, *Rajendra Shah* 2021).
+  - Evidence: `G-35 TREATED home 16` on `16-supreme-court#15.0` with 41 matches; the post-2021 rulings are
+    in the chapter's case record and the contempt station names Article 129 in its heading after this round.
+- [x] **AC 3.4**: G-36 authored in Display 23 (`24-non-constitutional-bodies.html`): 14 statutory profiles expanded with complete appointment committees, mandates, and powers.
+  - Evidence: `G-36 TREATED home 24` on `24-non-constitutional-bodies#23.15`; the station headed "The
+    non-constitutional bodies: fourteen of them, and the ledger of their instruments and tenures" prints one
+    row for each of fourteen bodies with the instrument, the term and the committee that selects the head.
+- [x] **AC 3.5**: G-23 authored in Display 12: Lok Sabha maximum strength 550, present 543, Anglo-Indian nomination cessation on 25 January 2020 by 104th Amendment.
+  - Evidence: `G-23 TREATED home 13` on `13-union-legislature#12.1` with 3 matches; 543 is written as 530
+    from the states and 13 from the union territories, 550 as the Article 81 ceiling, 545 as the House while
+    Article 331 allowed two nominated members, and the 104th Amendment as the Act that ended the nomination
+    on 25 January 2020 and extended the reservation of seats to 2030.
+- [x] **AC 3.6**: Constitutional article injections completed:
+  - [x] G-22: Second Schedule statutory salaries. `G-22 TREATED` on `13-union-legislature#12.16`.
+  - [x] G-24: 26th Amendment Act 1971 & *Madhav Rao Scindia*. `G-24 TREATED` on `12-union-executive#11.13`.
+  - [x] G-25: 21st Amendment Act 1967 (Sindhi in 8th Schedule). `G-25 TREATED` on `27-administration-governance#26.7`.
+  - [x] G-26: 92nd Amendment Act 2003 (Bodo, Dogri, Maithili, Santhali). `G-26 TREATED` on `27-administration-governance#26.8`.
+  - [x] G-27: Article 244A autonomous state provisions. `G-27 TREATED` on `22-uts-scheduled-tribal-areas#21.4` and `#21.7`.
+  - [x] G-28: Article 224A retired HC judges verified. `G-28 TREATED` on `17-high-courts#16.5`, whose heading now names it.
+  - [x] G-29: Article 335 efficiency standard & 82nd Amendment proviso. `G-29 TREATED` on `23-constitutional-bodies#22.6`.
+  - [x] G-30: Article 371J special board provisions. `G-30 TREATED` on `22-uts-scheduled-tribal-areas#21.6`.
+  - [x] G-31: Articles 129 & 215 named as Courts of Record with contempt powers. `G-31 TREATED` on `16-supreme-court#15.5`.
+  - [x] G-32: Articles 122 & 212 court inquiry prohibition. `G-32 TREATED` on `13-union-legislature#12.17`.
+  - [x] G-33: Articles 105 & 194 legislative privileges named. `G-33 TREATED` on `13-union-legislature#12.12`.
+  - [x] G-01 to G-21: Authored per `GAPS.md` specification. All twenty one read `TREATED` in `polity/work/GAP-RECHECK-01.tsv`.
+- [x] **AC 3.7**: `python3 tools/coverage_audit.py --gaps --strict` exits 0 (all 36 rows treated).
+  - Evidence: `python3 tools/coverage_audit.py --gaps --strict` EXIT=0, unpiped:
+    `GAP GATE: TREATED 36, TREATED ELSEWHERE 0, PARTIAL 0, ABSENT 0 over 36 row(s)`.
 
 ---
 

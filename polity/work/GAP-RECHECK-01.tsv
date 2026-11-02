@@ -1,0 +1,37 @@
+row	subject	home	state	station	matches	words	pattern	reading
+G-01	Consumer commissions	25	TREATED	24.4	3	705	\b(?:Consumer\s+commissions?)\b	TREATED
+G-02	Lok Adalats, family courts, permanent Lok Adalats	17	TREATED	16.10	3	638	\b(?:permanent\s+Lok\s+Adalats?|family\s+courts?|Lok\s+Adalats?)\b	TREATED
+G-03	Co-operative societies and Part IXB	21	TREATED	20.8	4	583	\b(?:Co[-\s]?operative\s+societies?\s+and\s+Part\s+IXB)\b	TREATED
+G-04	Indian Parliamentary Group	13	TREATED	12.18	4	223	\b(?:Indian\s+Parliamentary\s+Group)\b	TREATED
+G-05	State Human Rights Commission	24	TREATED	23.3	3	609	\b(?:State\s+Human\s+Rights?\s+Commission)\b	TREATED
+G-06	National Commission for Protection of Child Rights	24	TREATED	23.5	3	334	\b(?:National\s+Commission\s+for\s+Protection\s+of\s+Child\s+Rights?)\b	TREATED
+G-07	National Commission for Minorities	24	TREATED	23.6	5	298	\b(?:National\s+Commission\s+for\s+Minorities?)\b	TREATED
+G-08	National Investigation Agency	24	TREATED	23.11	3	566	\b(?:National\s+Investigation\s+Agency)\b	TREATED
+G-09	National Disaster Management Authority	24	TREATED	23.12	3	498	\b(?:National\s+Disaster\s+Management\s+Authority)\b	TREATED
+G-10	Bar Council of India	24	TREATED	23.13	5	464	\b(?:Bar\s+Council\s+of\s+India)\b	TREATED
+G-11	Law Commission of India	24	TREATED	23.14	3	499	\b(?:Law\s+Commission\s+of\s+India)\b	TREATED
+G-12	National Commission to Review the Working of the Constitution	27	TREATED	26.11	3	314	\b(?:National\s+Commission\s+to\s+Review\s+the\s+Working\s+of\s+the\s+Constitution)\b	TREATED
+G-13	Role of regional parties	26	TREATED	25.6	3	277	\b(?:Role\s+of\s+regional\s+parties?)\b	TREATED
+G-14	Pressure groups	27	TREATED	26.10	4	309	\b(?:Pressure\s+groups?)\b	TREATED
+G-15	Voting behaviour	26	TREATED	25.7	3	317	\b(?:Voting\s+behaviour)\b	TREATED
+G-16	National integration	27	TREATED	26.9	4	270	\b(?:National\s+integration)\b	TREATED
+G-17	Official language, Part XVII	27	TREATED	26.6	10	339	\b(?:Official\s+language|Part\s+XVII)\b	TREATED
+G-18	Coalition government	26	TREATED	25.8	5	291	\b(?:Coalition\s+government)\b	TREATED
+G-19	Corrupt practices under the Act of 1951	26	TREATED	25.9	4	513	\b(?:Corrupt\s+practices?\s+under\s+the\s+Act\s+of\s+1951)\b	TREATED
+G-20	Special provisions, Articles 371A to 371J	22	TREATED	21.6	4	249	\b(?:Articles?\s+371A\s+to\s+371J|Special\s+provisions?)\b	TREATED
+G-21	Contracts and suits, Articles 299 and 300	27	TREATED	26.12	4	491	\b(?:Contracts?\s+and\s+suits?|Articles?\s+299)\b	TREATED
+G-22	The Second Schedule: the emoluments of the President, the Governors, the presiding officers, the judges and the Comptroller and Auditor General	12 13 16 17	TREATED	12.16	6	298	\b(?:judges?\s+and\s+the\s+Comptroller\s+and\s+Auditor\s+General|emoluments?\s+of\s+the\s+President|presiding\s+officers?|Second\s+Schedule)\b	TREATED
+G-23	The strength of the Lok Sabha, 545, and its composition of 530, 13 and 2	13	TREATED	12.1	3	568	\b(?:strength\s+of\s+the\s+Lok\s+Sabha|composition\s+of\s+530)\b	TREATED
+G-24	The 26th Amendment, the abolition of privy purses	12	TREATED	11.13	7	291	\b(?:abolition\s+of\s+privy\s+purses?|26th\s+Amendment)\b	TREATED
+G-25	Sindhi, the 21st Amendment	27	TREATED	26.7	10	231	\b(?:21st\s+Amendment|Sindhi)\b	TREATED
+G-26	Bodo, Dogri, Maithili and Santhali, the 92nd Amendment	27	TREATED	26.8	11	258	\b(?:Maithili\s+and\s+Santhali|92nd\s+Amendment|Bodo)\b	TREATED
+G-27	Article 244A, autonomous state within Assam, the 22nd Amendment	22	TREATED	21.7	7	240	\b(?:autonomous?\s+state\s+within\s+Assam|22nd\s+Amendment|Article\s+244A)\b	TREATED
+G-28	Article 224A, retired judges sitting in a High Court	17	TREATED	16.5	4	379	\b(?:retired\s+judges?\s+sitting\s+in\s+a\s+High\s+Court|Article\s+224A)\b	TREATED
+G-29	Article 335, the claims of the Scheduled Castes and Tribes to services	9 23	TREATED	22.6	6	576	\b(?:claims?\s+of\s+the\s+Scheduled\s+Castes?\s+and\s+Tribes?\s+to\s+services?|Article\s+335)\b	TREATED
+G-30	Article 371J, the Hyderabad Karnataka region, the 98th Amendment	22	TREATED	21.6	9	249	\b(?:Hyderabad\s+Karnataka\s+region|98th\s+Amendment|Article\s+371J)\b	TREATED
+G-31	Article 129 and Article 215, contempt jurisdiction named by article	16 17	TREATED	15.5	4	443	\b(?:contempt\s+jurisdiction\s+named\s+by\s+article|Article\s+129|Article\s+215)\b	TREATED
+G-32	Article 122 and Article 212, the bar on inquiry by courts	13 15	TREATED	12.17	9	254	\b(?:bar\s+on\s+inquiry\s+by\s+courts?|Article\s+122|Article\s+212)\b	TREATED
+G-33	Article 105 and Article 194, privileges named by article	13 15	TREATED	12.12	4	248	\b(?:privileges?\s+named\s+by\s+article|Article\s+105|Article\s+194)\b	TREATED
+G-34	Parliament	13	TREATED	12.0	6	183	\b(?:Parliament)\b	TREATED
+G-35	Supreme Court	16	TREATED	15.0	4	336	\b(?:Supreme\s+Court)\b	TREATED
+G-36	Non-constitutional bodies	24	TREATED	23.15	3	673	\b(?:Non[-\s]?constitutional\s+bodies?)\b	TREATED
