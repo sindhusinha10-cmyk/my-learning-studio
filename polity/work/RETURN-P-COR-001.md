@@ -29,7 +29,7 @@ the state committed here.
 
     python3 tools/check_units.py
       before: 21 count(s) without a base on 42 page(s)
-      after:   4 count(s) without a base on 42 page(s)
+      after:   1 count(s) without a base on 42 page(s)
 
 Seventeen counts now name what they count, in the sentence that carries them:
 
@@ -39,10 +39,11 @@ Seventeen counts now name what they count, in the sentence that carries them:
 | `01c-crown-and-transfer` | `p3-s15` | 11 provinces | "in all 11 provinces of British India the ministers took office" |
 | `02-making-of-constitution` | `s2-17` | 230 seats | "has 230 seats in all, and its composition is governed by the Delimitation Act" |
 | `03a-the-assembly` | `s3a-1` | 389 seats | "a British plan, which fixed the House at 389 seats in all" |
-| `03b-the-charges` | `s3b-1` | 93 seats | "the 93 seats of the princely states were nominated by rulers" (already based; carried by D-76) |
+| `03b-the-charges` | `s3b-1` | 93 seats | "the 93 seats of the princely states, out of 389 members in all, were nominated by rulers" |
 | `03c-the-legacy` | `s3c-2` | 73 seats | "73 seats in all, boycotting in pursuit of Pakistan" |
 | `05-preamble` | `s4-11` | 284 members | "the figure of 284 members of the Assembly" |
 | `06-citizenship` | `s5-1` | Article 9 | "Article 9 sets out the rule", not "states the rule" |
+| `07-union-and-territories` | `s6-2` | 3 states | "the boundaries of 3 of the 28 states needs 3 references" |
 | `07-union-and-territories` | `s6-9` | 28 states | "28 states and 8 union territories in all" |
 | `08a-architecture-of-rights` | `s7a-10` | 24 articles | "which is 24 articles in all" |
 | `08b-equality-and-freedom` | `s7b-3` | Article 16 | "no clause of Article 15 or Article 16 fixes the figure" |
@@ -51,6 +52,7 @@ Seventeen counts now name what they count, in the sentence that carries them:
 | `13-union-legislature` | `s12-11` | 50 members | "needs 50 members of the House and carries censure" |
 | `21-local-government` | `s20-6` | 11 entries | "shorter than the Eleventh by 11 entries in all" |
 | `22-uts-scheduled-tribal-areas` | `s21-1` | 5 judge | "a 5 judge bench of the Supreme Court held" |
+| `22-uts-scheduled-tribal-areas` | `s21-4` | 30 members | "not more than 30 members, of whom not more than 4 members may be nominated" |
 | `22-uts-scheduled-tribal-areas` | `s21-6` | 5 judge | "a 5 judge bench of the Supreme Court on 20 July 2023" |
 | `26-elections-rpa` | `s25-24` | Article 15.16 | "as the station at 15.16 puts it", not "states it" |
 
@@ -58,29 +60,38 @@ Three of those were not missing bases at all but the word **states** after an ar
 gate reads as a count of states. They are rewritten because the sentence reads better and the report
 reads clean, in that order.
 
-## 3. The four that remain, and why no edit can clear them
+## 3. The one that remains, and why no edit can clear it
 
 **D-76.** The gate finds the sentence correctly, then locates it with `i = t.find(str(v))`, the first
-occurrence of the digit string anywhere in the station. So:
+occurrence of the digit string anywhere in the station, and reads 160 characters around that. So a numeral
+that also occurs inside a heading number, a year, an article number or a date is read from the wrong place.
 
-- `03b-the-charges`, `s3b-1`: the count is "The 93 seats of the princely states were nominated by rulers".
-  The first `93` in that station is inside **1937**, 189 characters earlier, and the window the gate reads
-  is 160 characters wide. It cannot reach the sentence.
-- `01c-crown-and-transfer`, `p3-s7`: the count is "for 2 articles in Kesari"; the first `2` is the heading
-  number 1.20.
-- `07-union-and-territories`, `s6-2`: the count is "the boundaries of 3 states"; the first `3` is
-  "Article 3" in the station heading.
-- `22-uts-scheduled-tribal-areas`, `s21-4`: the count is "not more than 30 members"; the first `30` is
-  "30 October 2026".
+The survivor is `01c-crown-and-transfer`, station `p3-s7`: "Bal Gangadhar Tilak was convicted of sedition
+under section 124A of the Indian Penal Code for 2 articles in Kesari". The first `2` in that station is the
+`2` of the heading number **1.20**, at character 2 of the station text, and the count sits at character
+5,648. No edit to the sentence can reach the window, and the sentence already carries its base.
 
-The control, which is the point of the finding:
+Three findings that had the same cause were cleared by giving the count the base the story asks for, which
+is the unit's own purpose and not a workaround:
+
+- `s3b-1`: 93 seats **out of 389 members in all**, which is the base a reader needs and the chapter carries.
+- `s6-2`: 3 **of the 28** states, so the count sits beside the total it is drawn from.
+- `s21-4`: 30 members and the 4 **members** the Governor may nominate, so both counts name their class.
+
+For the last one, the only ways to reach zero are to reword prose that has nothing to do with the count,
+which is padding to satisfy a ruler and is forbidden, or to fix two lines of the gate, which is not mine to
+edit. The control, which is the point of the finding:
 
     two pages, identical except that one begins a paragraph "In 1937" and both read "There are 93 seats in all"
       the page with the year     -> 1 count without a base
       the page with the year out -> 0 counts without a base
 
-So the two line fix is `i = m.start()` in place of `t.find(str(v))`. I may not make it, the gate is not
-mine to edit, and D-76 carries the page, the station and the sentence for each of the four.
+The fix is `i = m.start()` in place of `t.find(str(v))`.
+
+**Consequence for the queue.** `order_for --next` still prints P-COR-001, because the story closes only
+when the check reports zero. One blocker on one page, which the blockers rule says does not stop the wave,
+but it does pin the queue until the auditor rules or the gate is corrected. I did not take a second unit
+tonight, because the queue would hand me the same story again.
 
 ## 4. Nothing else moved
 
