@@ -89,3 +89,27 @@ the page.
     python3 -c "b=open('english/book/src/01-grammar-foundations.html','rb').read(); print(b.count(b'\xe2\x80\x94'), b.count(b'\xe2\x80\x93'))"
 
 The last prints two zeros or the file is wrong.
+
+## 7. Auditor 2 implementor support package, 3 November 2026
+
+The historical statement in section 4 belongs to the pre consolidation implementor tree. On the canonical branch the four reference PDFs are now present under `language/english/resource/`, with hashes recorded in `language/english/CONSOLIDATION-01.md`.
+
+Auditor 2 has issued:
+
+| Support file | Purpose |
+|---|---|
+| `language/english/work/IMPLEMENTOR-SUPPORT-PLAN-01.md` | Five chapter architecture, station designs for G01 to G15, assessment system and return sequence |
+| `language/english/work/SOURCE-REGISTER-01.tsv` | Four deposited PDFs with hashes, page counts, bookmark counts, sampling result and permitted use |
+| `language/english/work/STATION-SOURCE-MAP-01.tsv` | Candidate chapter and page locators for G01 to G15, expressly marked not opened |
+| `language/english/prompts/IMPLEMENTOR-MASTER-PROMPT-01.md` | Copy ready implementor prompt for returns ENG-R0 to ENG-R8 |
+
+Verified before issue:
+
+```text
+python3 tools/check_english.py -> exit 0; 1 page; 4 stations; 0 findings
+python3 tools/check_english.py --selftest -> exit 0
+```
+
+The next accountable sequence is ENG-R0 canonical sync, ENG-R1 source mapping, ENG-R2 Chapter 01 source retrofit and ENG-R3 Chapter 02 for G05 to G06. No external raster image is requested for General English.
+
+**Auditor verdict:** **G01 TO G04 REMAIN DRAFTED AND MECHANICALLY CLEAN. G05 TO G15 REMAIN UNBUILT. NO ENGLISH STATION IS ACCEPTED AS FINAL.**

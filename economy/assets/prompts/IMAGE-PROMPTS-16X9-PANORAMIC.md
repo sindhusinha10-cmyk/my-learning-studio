@@ -6,7 +6,7 @@
 
 **Controlled assets:** `economy/assets/SVG-IMAGE-REQUEST-LEDGER-01.tsv`. Prompt IDs in this pack are production layer IDs. They do not replace controlled asset IDs.
 
-**Candidate storage:** Store accepted source candidates under `economy/assets/source/` only when the production return records the file. Store compressed served copies under `economy/assets/served/` only after served release. Do not place an unreviewed batch output in `economy/book/src/` by hand.
+**Candidate storage:** Store accepted source candidates under `economy/assets/source/panoramic/` only through `economy/assets/source/IMAGE-CANDIDATE-INTAKE-01.md` and `economy/assets/source/IMAGE-CANDIDATE-MANIFEST-01.tsv`. Store compressed served copies under `economy/assets/served/` only after served release. Do not place an unreviewed batch output in `economy/book/src/` by hand.
 
 **Auditor 2 SVG prototype route update, 3 November 2026:** Twelve station master SVG prototypes and two supporting panoramic component prototypes are issued under `economy/assets/generated/prototypes/panoramic/`. This pack remains the external image request list for twelve text free panoramic scene candidates. A scene is an optional background layer and is not a blocker to Kilo Code adapting the SVG master geometry. See `economy/assets/SVG-PROTOTYPE-REVIEW-D01-D02-01.md`.
 

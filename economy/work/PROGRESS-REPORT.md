@@ -1075,3 +1075,48 @@ A prototype link in an asset row does not change the build status or auditor sta
 6. Do not mark any asset `BUILT` or `SERVED` from prototype existence alone.
 
 **Verdict:** **THIRTY EIGHT SPRINT 1 SVG PROTOTYPES PASS FOR IMPLEMENTOR PROTOTYPE USE. TWELVE PANORAMIC SCENES REMAIN THE ONLY EXPLICIT EXTERNAL IMAGE REQUEST LIST. NO ASSET IS BUILT OR SERVED BY THIS RETURN. NO ECONOMY DISPLAY IS READY, ACCEPTED OR FINAL.**
+
+
+## Auditor 2 Sprint 1 Implementor Support Package: Displays 01 and 02
+
+**Date:** 3 November 2026
+
+**Branch:** `arena/861081c9-mp`
+
+**Minimum SVG ancestry:** `68b3412653fa852702e8b6c283da52d71e77a8c8`
+
+**Authority:** User instruction to plan and design implementor support while the twelve panoramic images are generated.
+
+### Support files issued
+
+| File | Function |
+|---|---|
+| `economy/work/IMPLEMENTOR-SUPPORT-PLAN-01.md` | Sprint 1 return sequence, parallel lanes, station work packets and production gates |
+| `economy/prompts/KILO-SPRINT1-MASTER-PROMPT-04.md` | Copy ready Kilo Code prompt for ECO-R0 to ECO-R8 and ECO-IMG-01 |
+| `economy/assets/source/IMAGE-CANDIDATE-INTAKE-01.md` | Intake, rejection, D2 and served release contract for user generated scenes |
+| `economy/assets/source/IMAGE-CANDIDATE-MANIFEST-01.tsv` | Twelve controlled image rows at `AWAITING_USER_GENERATION` |
+
+Prompt 04 supersedes the Sprint 1 work order in earlier startup prompts where the resource baseline, official storage root, display order or visual route differs. The earlier prompts now carry a status note to that effect.
+
+### Work that proceeds while images are generated
+
+Kilo Code is directed to begin ECO-R0 baseline and duplicate removal, ECO-R1 book shelf and OCR closure, ECO-R2 official statistical deposits and ECO-R3 examination source lock without waiting for panoramic files.
+
+ECO-IMG-01 begins when the user supplies image files. It records originals, dimensions, hashes, creation records and candidate decisions. Candidate intake does not authorise chapter insertion or served status.
+
+### Position preserved
+
+| Surface | Position |
+|---|---:|
+| Reviewed SVG prototypes | 38 |
+| Controlled assets | 936 |
+| Built assets | 0 |
+| Omni queue rows | 141 |
+| Prompts released for served use | 0 |
+| Panoramic candidates deposited | 0 |
+| Verified number rows | 0 |
+| Question ledger rows | 0 |
+
+No production HTML was edited in this support return. No asset or display status was advanced.
+
+**Verdict:** **SPRINT 1 NOW HAS A CURRENT IMPLEMENTOR SUPPORT PLAN, A COPY READY KILO PROMPT AND A CONTROLLED IMAGE INTAKE ROUTE. SOURCE AND EVIDENCE WORK MUST PROCEED IN PARALLEL WITH IMAGE GENERATION. NO ECONOMY DISPLAY IS READY, ACCEPTED OR FINAL.**

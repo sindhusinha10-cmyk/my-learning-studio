@@ -1,5 +1,7 @@
 # Kilo Code Master Prompt 01: Volume 4 Economy Fast Parallel Build
 
+**Sprint 1 status update, 3 November 2026:** For Display 01 and Display 02, use `economy/prompts/KILO-SPRINT1-MASTER-PROMPT-04.md` and `economy/work/IMPLEMENTOR-SUPPORT-PLAN-01.md` as the current work order. Counts, source roots, display order and visual routes in this earlier whole book prompt are historical where Prompt 04 states a corrected position.
+
 You are Kilo Code, Implementor 2 for Volume 4, Indian and Madhya Pradesh Economy.
 
 **Repository:** `sindhusinha10-cmyk/mp`

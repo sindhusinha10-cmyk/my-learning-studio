@@ -18,6 +18,10 @@
 
 **Prototype review:** `economy/assets/SVG-PROTOTYPE-REVIEW-D01-D02-01.md`
 
+**Panoramic candidate intake:** `economy/assets/source/IMAGE-CANDIDATE-INTAKE-01.md`
+
+**Panoramic candidate manifest:** `economy/assets/source/IMAGE-CANDIDATE-MANIFEST-01.tsv`
+
 ## 1. Purpose
 
 Every visual begins as a controlled asset request. No chapter builder invents a picture inside HTML and reports it later as a planned asset.
@@ -123,6 +127,8 @@ Auditor 2 has issued 38 reviewed SVG prototypes for Sprint 1: 14 panoramic plate
 
 The 4:3 and 1:1 prompt packs are optional design references for Sprint 1. No external raster image is requested for those prototype routes. The 12 panoramic physical scenes remain candidate image requests, but they are not blockers to Kilo Code adapting the SVG master geometry. A prototype does not change `built_evidence_status` and does not authorise copying a file into `economy/assets/served/`.
 
+The twelve panoramic rows in `economy/assets/source/IMAGE-CANDIDATE-MANIFEST-01.tsv` begin at `AWAITING_USER_GENERATION`. Kilo Code must complete the intake contract in `economy/assets/source/IMAGE-CANDIDATE-INTAKE-01.md` before any candidate enters a chapter figure.
+
 ## 8. Amendment rights
 
 The Chief Architect may amend subject, composition, aspect ratio, route or priority. Auditor 2 may amend facts, labels, source requirements, prohibited details and acceptance tests.
@@ -137,6 +143,8 @@ economy/assets/
     aspect ratio prompt specification packs
   source/
     original licensed files, Omni candidate outputs and production scans
+    panoramic/
+      untouched Sprint 1 panoramic source candidates after intake
   generated/
     SVG sources and intermediate generated files
     prototypes/
