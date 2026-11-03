@@ -166,3 +166,15 @@ The blueprint recommends P00 Sentence anatomy before G01, an ordinary annotated 
 A readable workspace copy of the 292 page notes remains required for the page group log and scan based chapter map. The copy is for private workspace analysis and must not be committed. No implementor prompt amendment has been issued in this step.
 
 **Auditor verdict:** **USER DIRECTION RECORDED AND ADOPTION BLUEPRINT ISSUED FOR DISCUSSION. NO PRODUCTION HTML HAS BEEN EDITED. NO IMPLEMENTOR AMENDMENT HAS BEEN ISSUED. NO ENGLISH STATION IS ACCEPTED AS FINAL.**
+
+## 11. P00 sentence anatomy SVG prototype, 4 November 2026
+
+Following the instruction to continue, Auditor 2 advanced the next independent design item while the readable 292 page notes copy remains outstanding. The new editable SVG is `language/english/assets/prototypes/P00-sentence-anatomy-prototype.svg`. Its formal review and required text twin are recorded in `language/english/work/P00-PROTOTYPE-REVIEW-01.md`.
+
+The prototype uses one fresh sentence, `The young clerk is reading a letter in the library.`, to teach finite verb phrase, subject phrase and head, verb object, preposition object, phrase and clause, and the distinction between form and job. Four ordered tests carry the recognition routine: tense, subject, object and relation. A closing panel states the limit of the doer test.
+
+The first desktop render found two labels crossing or touching their card borders. Both were shortened and the file was rerendered at 1440 by 960 px, at 390 by 260 px and in grayscale. XML parsing passes; the file has 51 text elements, a minimum declared source font of 12, unique internal IDs, and zero scripts, raster image elements, external href references, em dashes and en dashes. The phone proof remains geometrically intact but is not approved as a final phone layout. Production must split the strip, tests and distinctions into three stacked panels as specified in the P00 review.
+
+This is an SVG prototype authored and reviewed directly by Auditor 2. No raster image generation is required. P00 itself still requires adoption, an opened ENG-R1 source row and the official scope lock before production use.
+
+**Auditor verdict:** **P00 SENTENCE STRIP PASSES DESIGN REVIEW FOR DISCUSSION AND CONDITIONAL IMPLEMENTOR USE. THE NOTES COPY AND ALL PAGE LOG REMAIN OUTSTANDING. NO PRODUCTION HTML HAS BEEN EDITED. NO ENGLISH STATION IS ACCEPTED AS FINAL.**

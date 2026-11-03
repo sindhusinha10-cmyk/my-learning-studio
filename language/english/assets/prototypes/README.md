@@ -4,6 +4,8 @@
 
 **Formal review:** `language/english/work/SVG-PROTOTYPE-REVIEW-01.md`
 
+**P00 addendum review:** `language/english/work/P00-PROTOTYPE-REVIEW-01.md`
+
 **Station designs:** `language/english/work/IMPLEMENTOR-SUPPORT-PLAN-01.md`
 
 ## How the implementor must use these files
@@ -16,11 +18,13 @@
 6. For G03, choose either the existing compact production diagram or this expanded prototype during ENG-R2. Do not place both without a distinct teaching purpose.
 7. For G15, set the Hindi sentence in Devanagari during production and proof it by human reading. The prototype uses transliteration only to make the structure reviewable in the audit environment.
 8. Remove or replace `data-prototype-status` only when the figure is actually placed, captioned and proofed in the production chapter.
+9. For P00, do not place the primer figure unless P00 is adopted and its ENG-R1 source row has been opened. Preserve the text twin and rebuild the figure as three stacked panels at phone width, as specified in the P00 review.
 
 ## Prototype index
 
 | Station | Prototype | Mechanism carried |
 |---|---|---|
+| P00 primer discussion | `P00-sentence-anatomy-prototype.svg` | Finite verb, subject head, verb object, preposition object, phrase, clause and form against job |
 | G01 | `G01-tense-time-and-aspect-prototype.svg` | Three times crossed with four aspects |
 | G02 | `G02-agreement-true-subject-prototype.svg` | Head noun isolation and agreement checks |
 | G03 | `G03-voice-transformation-prototype.svg` | Active to passive object movement |

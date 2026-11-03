@@ -71,3 +71,7 @@ The phone render is not a final layout instruction. During production, the imple
 The fifteen files are **PASS FOR IMPLEMENTOR PROTOTYPE USE**.
 
 No English station becomes accepted through this review.
+
+## 7. Addendum, 4 November 2026
+
+A sixteenth prototype file has since been added for the proposed primer only: `P00-sentence-anatomy-prototype.svg`. It is reviewed separately in `language/english/work/P00-PROTOTYPE-REVIEW-01.md`. The addendum does not change the fifteen station prototype count or verdicts in this review. P00 remains subject to user adoption, an opened ENG-R1 source row and the phone split specified in its own review.
