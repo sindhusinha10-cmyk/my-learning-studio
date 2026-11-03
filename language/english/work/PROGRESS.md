@@ -113,3 +113,21 @@ python3 tools/check_english.py --selftest -> exit 0
 The next accountable sequence is ENG-R0 canonical sync, ENG-R1 source mapping, ENG-R2 Chapter 01 source retrofit and ENG-R3 Chapter 02 for G05 to G06. No external raster image is requested for General English.
 
 **Auditor verdict:** **G01 TO G04 REMAIN DRAFTED AND MECHANICALLY CLEAN. G05 TO G15 REMAIN UNBUILT. NO ENGLISH STATION IS ACCEPTED AS FINAL.**
+
+## 8. Auditor 2 SVG prototype completion, 3 November 2026
+
+Auditor 2 has created and reviewed fifteen standalone SVG prototypes, one for each station G01 to G15, under `language/english/assets/prototypes/`.
+
+| Item | Result |
+|---|---:|
+| SVG prototypes | 15 |
+| XML validation | 15 of 15 pass |
+| Minimum source font in the 720 unit viewBox | 12 |
+| Scripts, raster images and external links | 0 |
+| Full, phone and grayscale renders | Completed |
+
+The formal review is `language/english/work/SVG-PROTOTYPE-REVIEW-01.md`. The implementor index is `language/english/assets/prototypes/README.md`.
+
+The first render found clipped G01 row labels, crowded G07 step labels, an overflowing G08 example, a G12 shape over text and a G14 heading overlap. All five defects were corrected and rerendered before issue.
+
+**Auditor verdict:** **THE ENGLISH VISUAL DESIGN LAYER IS COMPLETE AT PROTOTYPE LEVEL. SOURCE MAPPING AND PRODUCTION REMAIN OPEN. NO ENGLISH STATION IS ACCEPTED AS FINAL.**

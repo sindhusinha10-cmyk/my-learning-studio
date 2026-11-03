@@ -1120,3 +1120,42 @@ ECO-IMG-01 begins when the user supplies image files. It records originals, dime
 No production HTML was edited in this support return. No asset or display status was advanced.
 
 **Verdict:** **SPRINT 1 NOW HAS A CURRENT IMPLEMENTOR SUPPORT PLAN, A COPY READY KILO PROMPT AND A CONTROLLED IMAGE INTAKE ROUTE. SOURCE AND EVIDENCE WORK MUST PROCEED IN PARALLEL WITH IMAGE GENERATION. NO ECONOMY DISPLAY IS READY, ACCEPTED OR FINAL.**
+
+
+## Auditor 2 Sprint 1 D1 Evidence and Data Twin Specification
+
+**Date:** 3 November 2026
+
+**Branch:** `arena/861081c9-mp`
+
+**Scope:** Display 01 National Income Aggregates and Display 02 Price Indices and Macro Stability
+
+### Specification issued
+
+| File | Function |
+|---|---|
+| `economy/work/SPRINT1-D1-DATA-TWIN-SPEC-01.md` | D1 packet, derivation register, HTML twin rule, SVG encoding rule and quality checks |
+| `economy/research/SPRINT1-DATA-TWIN-SPEC-01.tsv` | Twenty four machine readable evidence specifications, two for each Sprint 1 station |
+
+Each TSV row states the evidence object to deposit, publisher family, canonical directory, geography, period, variables, unit, denominator, base or vintage rule, required locator, derivation, HTML twin columns, SVG encoding, number ledger transfer, quality checks and fallback.
+
+### Validation
+
+| Check | Result |
+|---|---:|
+| Specification rows | 24 |
+| Stations covered | 12 of 12 |
+| Evidence slots per station | 2 |
+| Rows marked deposited | 0 |
+| Rows at `SPEC_ONLY_NOT_DEPOSITED` | 24 |
+| Forbidden em or en dashes | 0 |
+
+One malformed TSV row was found during validation because the monetary transmission row lacked its base or vintage field. The field was restored and the register was reparsed successfully.
+
+### Direction to Kilo Code
+
+Execute the primary and secondary row for each station during ECO-R2, ECO-R4 and ECO-R5. A row may leave `SPEC_ONLY_NOT_DEPOSITED` only after the official file exists at the canonical path, its SHA 256 matches the inventory, the exact locator is opened and the transformation recalculates.
+
+This specification is not a parallel number ledger. Verified values must still enter the official source inventory, RR-17 or RR-18, the Economy number ledger and the HTML data twin.
+
+**Verdict:** **THE SPRINT 1 D1 AND DATA TWIN DESIGN IS COMPLETE. OFFICIAL DEPOSITS, VERIFIED NUMBERS AND BUILT ASSETS REMAIN AT ZERO. NO ECONOMY DISPLAY IS READY, ACCEPTED OR FINAL.**

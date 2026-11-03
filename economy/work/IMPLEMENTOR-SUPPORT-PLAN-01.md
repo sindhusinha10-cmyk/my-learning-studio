@@ -16,6 +16,10 @@
 
 **SVG prototype index:** `economy/assets/generated/prototypes/README.md`
 
+**D1 and data twin specification:** `economy/work/SPRINT1-D1-DATA-TWIN-SPEC-01.md`
+
+**Machine readable evidence register:** `economy/research/SPRINT1-DATA-TWIN-SPEC-01.tsv`
+
 **Production boundary:** Auditor 2 supplies architecture, evidence rules, designs, prototypes and acceptance gates. Kilo Code deposits sources, writes research results, builds production HTML and completes served figures.
 
 ## 1. Verified starting position
@@ -68,7 +72,8 @@ Kilo Code does not need to redesign the Sprint 1 architecture. The following des
 5. Three aspect partitioned image prompt packs with 36 entries.
 6. Thirty eight reviewed SVG prototypes.
 7. Twelve panoramic image manifest rows at `AWAITING_USER_GENERATION`.
-8. Asset, number, fact, current, question and source ledgers.
+8. Twenty four Sprint 1 D1 evidence and data twin specifications, two for each station.
+9. Asset, number, fact, current, question and source ledgers.
 
 The missing work is evidence deposit, explanation lock, production writing, data registration, figure assembly and human proof. Planning counts must not be reported as built content.
 

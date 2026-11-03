@@ -49,10 +49,12 @@ Open these files from the canonical head before implementation:
 2. `language/english/CONSOLIDATION-01.md`
 3. `language/english/work/SOURCE-REGISTER-01.tsv`
 4. `language/english/work/STATION-SOURCE-MAP-01.tsv`
-5. `language/english/work/PROGRESS.md`
-6. `language/english/work/IMPLEMENTOR-PRE-FLIGHT-DOUBTS.md`
-7. `language/english/book/src/01-grammar-foundations.html`
-8. `tools/check_english.py`
+5. `language/english/assets/prototypes/README.md`
+6. `language/english/work/SVG-PROTOTYPE-REVIEW-01.md`
+7. `language/english/work/PROGRESS.md`
+8. `language/english/work/IMPLEMENTOR-PRE-FLIGHT-DOUBTS.md`
+9. `language/english/book/src/01-grammar-foundations.html`
+10. `tools/check_english.py`
 
 Send a startup update before editing. State the canonical head, your production branch and head, the sync requirement, the files opened, baseline exits and the first return you will execute.
 
@@ -65,6 +67,7 @@ Send a startup update before editing. State the canonical head, your production 
 | Checker | `python3 tools/check_english.py` exits 0 |
 | Self test | `python3 tools/check_english.py --selftest` exits 0 |
 | Reference PDFs | Four files are present under `language/english/resource/` |
+| SVG prototypes | Fifteen reviewed files are present under `language/english/assets/prototypes/` |
 | Source locators in HTML | Not closed |
 | Official MPPSC lock | Not closed |
 | External images | None requested |

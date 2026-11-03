@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="480" viewBox="0 0 720 480" role="img" aria-labelledby="g04-title g04-desc" data-station="G04" data-prototype-status="AUDITOR2_REVIEWED_NOT_SERVED">
+  <title id="g04-title">Reported Speech: Three Shifts</title>
+  <desc id="g04-desc">A direct statement changes into reported speech through pronoun, tense and time word lanes.</desc>
+  <defs>
+    <marker id="arrow-g04" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6F675C"/></marker>
+  </defs>
+  <rect x="0" y="0" width="720" height="480" fill="#FDFCF8"/>
+  <rect x="24" y="18" width="54" height="26" rx="6" fill="#33475B" stroke="#33475B" stroke-width="1"/>
+  <text x="51.0" y="35.0" font-family="DejaVu Sans,Verdana,sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">G04</text>
+  <text x="92" y="38" font-family="Georgia,DejaVu Serif,serif" font-size="20" font-weight="700" fill="#23211E" text-anchor="start">Reported Speech: Three Shifts</text>
+  <text x="92" y="61" font-family="Georgia,DejaVu Serif,serif" font-size="12" font-weight="400" fill="#6F675C" text-anchor="start" font-style="italic">Pronoun, tense and time word move together.</text>
+  <line x1="24" y1="76" x2="696" y2="76" stroke="#D9D3C7" stroke-width="1.2"/>
+  <rect x="48" y="104" width="250" height="88" rx="7" fill="#FFFFFF" stroke="#74383C" stroke-width="1.3"/>
+  <text x="173.0" y="128" font-family="DejaVu Sans,Verdana,sans-serif" font-size="12" font-weight="700" fill="#23211E" text-anchor="middle">DIRECT</text>
+  <text x="173.0" y="150" font-family="DejaVu Sans,Verdana,sans-serif" font-size="12" font-weight="400" fill="#6F675C" text-anchor="middle">She said,</text>
+  <text x="173.0" y="168" font-family="DejaVu Sans,Verdana,sans-serif" font-size="12" font-weight="400" fill="#6F675C" text-anchor="middle">"I will submit it tomorrow."</text>
+  <rect x="422" y="104" width="250" height="88" rx="7" fill="#E7EBEF" stroke="#33475B" stroke-width="1.3"/>
+  <text x="547.0" y="128" font-family="DejaVu Sans,Verdana,sans-serif" font-size="12" font-weight="700" fill="#23211E" text-anchor="middle">REPORTED</text>
+  <text x="547.0" y="150" font-family="DejaVu Sans,Verdana,sans-serif" font-size="12" font-weight="400" fill="#6F675C" text-anchor="middle">She said that she would</text>
+  <text x="547.0" y="168" font-family="DejaVu Sans,Verdana,sans-serif" font-size="12" font-weight="400" fill="#6F675C" text-anchor="middle">submit it the next day.</text>
+  <rect x="58" y="228" width="150" height="42" rx="7" fill="#F3EFE6" stroke="#74383C" stroke-width="1.3"/>
+  <text x="133.0" y="253.0" font-family="DejaVu Sans,Verdana,sans-serif" font-size="12" font-weight="700" fill="#23211E" text-anchor="middle">PRONOUN</text>
+  <line x1="214" y1="249" x2="322" y2="249" stroke="#6F675C" stroke-width="1.5" marker-end="url(#arrow-g04)"/>
+  <rect x="330" y="228" width="272" height="42" rx="7" fill="#FFFFFF" stroke="#33475B" stroke-width="1.3"/>
+  <text x="466.0" y="253.0" font-family="DejaVu Sans,Verdana,sans-serif" font-size="12" font-weight="700" fill="#23211E" text-anchor="middle">I -&gt; she</text>
+  <rect x="58" y="284" width="150" height="42" rx="7" fill="#F3EFE6" stroke="#74383C" stroke-width="1.3"/>
+  <text x="133.0" y="309.0" font-family="DejaVu Sans,Verdana,sans-serif" font-size="12" font-weight="700" fill="#23211E" text-anchor="middle">TENSE</text>
+  <line x1="214" y1="305" x2="322" y2="305" stroke="#6F675C" stroke-width="1.5" marker-end="url(#arrow-g04)"/>
+  <rect x="330" y="284" width="272" height="42" rx="7" fill="#FFFFFF" stroke="#33475B" stroke-width="1.3"/>
+  <text x="466.0" y="309.0" font-family="DejaVu Sans,Verdana,sans-serif" font-size="12" font-weight="700" fill="#23211E" text-anchor="middle">will -&gt; would</text>
+  <rect x="58" y="340" width="150" height="42" rx="7" fill="#F3EFE6" stroke="#74383C" stroke-width="1.3"/>
+  <text x="133.0" y="365.0" font-family="DejaVu Sans,Verdana,sans-serif" font-size="12" font-weight="700" fill="#23211E" text-anchor="middle">TIME WORD</text>
+  <line x1="214" y1="361" x2="322" y2="361" stroke="#6F675C" stroke-width="1.5" marker-end="url(#arrow-g04)"/>
+  <rect x="330" y="340" width="272" height="42" rx="7" fill="#FFFFFF" stroke="#33475B" stroke-width="1.3"/>
+  <text x="466.0" y="365.0" font-family="DejaVu Sans,Verdana,sans-serif" font-size="12" font-weight="700" fill="#23211E" text-anchor="middle">tomorrow -&gt; next day</text>
+  <text x="360" y="408" font-family="DejaVu Sans,Verdana,sans-serif" font-size="13" font-weight="700" fill="#74383C" text-anchor="middle">Make all three shifts together.</text>
+  <line x1="24" y1="438" x2="696" y2="438" stroke="#D9D3C7" stroke-width="1.2"/>
+  <text x="360" y="463" font-family="DejaVu Sans,Verdana,sans-serif" font-size="12" font-weight="700" fill="#74383C" text-anchor="middle">Two shifts out of three is still an error.</text>
+</svg>

@@ -12,6 +12,10 @@
 
 **Seeded station source map:** `language/english/work/STATION-SOURCE-MAP-01.tsv`
 
+**Reviewed SVG prototypes:** `language/english/assets/prototypes/`
+
+**SVG prototype review:** `language/english/work/SVG-PROTOTYPE-REVIEW-01.md`
+
 **Production boundary:** Auditor 2 supplies the audit, architecture, source route, station designs and acceptance gates. The English implementor writes and corrects production HTML.
 
 ## 1. Verified current state
@@ -336,6 +340,8 @@ The implementor may run ENG-R7 research in parallel after ENG-R1. It must not de
 No external raster image generation is requested for General English.
 
 English mechanisms are better carried by tables, native HTML structures and editable inline SVG. A raster scene cannot teach agreement, reference, parallelism or translation more reliably than a labelled transformation diagram. The implementor should author SVG directly inside the chapter and keep every word as SVG or HTML text.
+
+Auditor 2 has now issued fifteen reviewed standalone SVG prototypes, one for each station, under `language/english/assets/prototypes/`. The implementor should start from the matched prototype and preserve its reading order, accessible title and description during inline adaptation.
 
 An optional text free scene may be considered later only where it carries a comprehension setting without supplying the answer. It is not part of the present production queue.
 

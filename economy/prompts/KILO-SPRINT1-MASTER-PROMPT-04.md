@@ -51,7 +51,9 @@ Open the fetched branch versions in this order:
 15. `economy/research/OFFICIAL-SOURCE-INVENTORY-01.tsv`
 16. `economy/research/EXAMINATION-SOURCE-INVENTORY-01.tsv`
 17. `economy/research/ECONOMY-NUMBER-LEDGER-01.tsv`
-18. `economy/work/PROGRESS-REPORT.md`
+18. `economy/work/SPRINT1-D1-DATA-TWIN-SPEC-01.md`
+19. `economy/research/SPRINT1-DATA-TWIN-SPEC-01.tsv`
+20. `economy/work/PROGRESS-REPORT.md`
 
 Send a startup update before implementation. State the fetched head, parent, ancestry result, clean tree state, baseline exits and the returns you will run in parallel.
 
@@ -173,6 +175,8 @@ Do not extract or label a `PYQ_OFFICIAL` question in this return. Extraction bel
 
 Complete RR-17 for Display 01 and RR-18 for Display 02 in the established research result system.
 
+Execute the 24 rows in `economy/research/SPRINT1-DATA-TWIN-SPEC-01.tsv`. Each station has one primary and one secondary evidence object. Do not change a row from `SPEC_ONLY_NOT_DEPOSITED` until the official file is deposited, hashed, opened and located.
+
 For every station:
 
 1. Return at least two candidate evidence objects where the data form permits it.
@@ -186,7 +190,7 @@ For every station:
 9. Record Madhya Pradesh evidence only where the same concept, period and definition permit comparison.
 10. Preserve conflicts and unresolved items.
 
-Use the station work packets in the support plan. Do not start final chapter prose before the relevant station D2 lock. A marker such as `[DATA: FY24-25 PENDING]` may preserve a draft slot but cannot support an accepted figure or answer key.
+Use the station work packets in the support plan and the exact variables, transformations, HTML twin columns and quality checks in the data twin specification. Do not start final chapter prose before the relevant station D2 lock. A marker such as `[DATA: FY24-25 PENDING]` may preserve a draft slot but cannot support an accepted figure or answer key.
 
 Validate each research result with:
 
