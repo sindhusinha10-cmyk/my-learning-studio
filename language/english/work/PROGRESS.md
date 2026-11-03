@@ -154,3 +154,15 @@ The proposed adaptation for discussion is:
 The Aman notes remain a teaching method lead only. They are not a source for book rules, examples, exercises or examination claims. A complete all page study still requires a readable workspace copy of the 292 page PDF and a page group log.
 
 **Auditor verdict:** **INTERIM METHOD STUDY ISSUED FOR USER DISCUSSION. NO STATION DESIGN HAS BEEN AMENDED. NO PRODUCTION HTML HAS BEEN EDITED. NO ENGLISH STATION IS ACCEPTED AS FINAL.**
+
+## 10. User direction and adoption blueprint, 4 November 2026
+
+The user has directed that the Aman Vashishth explanation way and system be followed as the English teaching spine, that a copy of the notes be kept as the organising reference if required, and that the other books be arranged into that system with examples. The stated aim is understanding by logic, not rote memorisation.
+
+Auditor 2 has recorded the adoption model in `language/english/work/EXPLANATION-SYSTEM-ADOPTION-01.md`. The blueprint makes the official MPPSC lock the scope authority, the Aman system the explanation authority at method level, `ENG-SRC-02` the primary verification quarry, `ENG-SRC-01` the second check, and `ENG-SRC-03` with `ENG-SRC-04` question form references only. It maps P00 and G01 to G15 by recognition, discrimination and transformation gears.
+
+The blueprint recommends P00 Sentence anatomy before G01, an ordinary annotated sentence at the opening of G01 to G09, bounded tests with printed limits, administrative transfer after the mechanism, and an ENG-R1 coverage crosswalk before any station retitle, split or addition. It allows Hindi outside G15 only as short proofed Devanagari test lines in P00 and at first use of a test.
+
+A readable workspace copy of the 292 page notes remains required for the page group log and scan based chapter map. The copy is for private workspace analysis and must not be committed. No implementor prompt amendment has been issued in this step.
+
+**Auditor verdict:** **USER DIRECTION RECORDED AND ADOPTION BLUEPRINT ISSUED FOR DISCUSSION. NO PRODUCTION HTML HAS BEEN EDITED. NO IMPLEMENTOR AMENDMENT HAS BEEN ISSUED. NO ENGLISH STATION IS ACCEPTED AS FINAL.**
