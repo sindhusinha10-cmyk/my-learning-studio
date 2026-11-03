@@ -178,3 +178,40 @@ The first desktop render found two labels crossing or touching their card border
 This is an SVG prototype authored and reviewed directly by Auditor 2. No raster image generation is required. P00 itself still requires adoption, an opened ENG-R1 source row and the official scope lock before production use.
 
 **Auditor verdict:** **P00 SENTENCE STRIP PASSES DESIGN REVIEW FOR DISCUSSION AND CONDITIONAL IMPLEMENTOR USE. THE NOTES COPY AND ALL PAGE LOG REMAIN OUTSTANDING. NO PRODUCTION HTML HAS BEEN EDITED. NO ENGLISH STATION IS ACCEPTED AS FINAL.**
+
+## 12. Integrated Cline, Kilo, BMAD and SpecKit programme, 4 November 2026
+
+The user directed that English be completed by Cline in two parts and through both of its working ways. Kilo will complete the remaining Economics. Auditor 2 and the user will carry image prompt and supporting work. The Chief will be notified. English and Economics will proceed under one plan, design, implementation and validation programme using BMAD and SpecKit.
+
+Auditor 2 treats the two Cline ways as **Plan Mode before Act Mode**. An uncommitted draft that assigned English to Kilo has been superseded before publication. Kilo is removed from English implementation and assigned the whole remaining Economics programme.
+
+### English division issued
+
+| Lane | Scope | First action |
+|---|---|---|
+| Cline A | Four book openings, P00 and G01 to G09, Chapters 01 to 03 | `CLINE-A-PLAN-PROMPT-01.md` in Plan Mode |
+| Cline B | G10 to G15, official lock, Chapters 04 and 05, diagnostic, question register, index and shell | `CLINE-B-PLAN-PROMPT-01.md` in Plan Mode |
+| Auditor 2 | BMAD and SpecKit control, source and official gates, SVG and prompt support, human proof and acceptance | Reconcile the two Plan returns |
+
+The controlling division is `language/english/work/COMPLETION-DIVISION-01.md`. The machine readable board is `language/english/work/COMPLETION-BOARD-01.tsv`. Separate reports are seeded at `CLINE-A-PROGRESS-01.md` and `CLINE-B-PROGRESS-01.md`.
+
+### English SpecKit pack issued
+
+| Artefact | Function |
+|---|---|
+| `language/english/speckit/00-CONSTITUTION.md` | Product, evidence, station, visual and status law |
+| `language/english/speckit/01-SPECIFICATION.md` | Users, scope, station outcomes and non functional standards |
+| `language/english/speckit/02-TECHNICAL-PLAN.md` | File ownership, source intake, HTML and visual architecture |
+| `language/english/speckit/03-TASKS.md` | Twenty accountable tasks in six waves |
+| `language/english/speckit/04-TEST-AND-REGRESSION-PLAN.md` | Unit, acceptance, negative, visual, print and regression tests |
+| `language/english/speckit/USER-STORY-AND-ACCEPTANCE-LEDGER-01.tsv` | Twenty nine stories with owners, criteria, negative tests and dependencies |
+| `language/english/work/speckit_ledger_check.py` | Machine checker and selftest for stories, board and crosswalk |
+| `language/english/work/COVERAGE-CROSSWALK-01.tsv` | Fifteen seeded operating units awaiting opened evidence |
+
+### Planning verdict
+
+English planning is **execution ready, not complete**. Architecture, Aman method adoption, prototypes, source routes and the new story system are ready. Source opening, crosswalk evidence, official deposits, the Aman all page log, production Chapters 02 to 05, assessment, index and print proof remain open. G15 remains separately blocked until an official bilingual basis is deposited.
+
+No production HTML was edited in this programme return. No Cline work has yet been received.
+
+**Auditor verdict:** **CLINE LANE A AND LANE B ARE ISSUED. PLAN MODE COMES BEFORE ACT MODE. BMAD AND SPECKIT GOVERN EVERY RETURN. KILO IS REMOVED FROM ENGLISH. NO ENGLISH STATION IS ACCEPTED.**

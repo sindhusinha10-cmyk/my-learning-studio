@@ -1159,3 +1159,37 @@ Execute the primary and secondary row for each station during ECO-R2, ECO-R4 and
 This specification is not a parallel number ledger. Verified values must still enter the official source inventory, RR-17 or RR-18, the Economy number ledger and the HTML data twin.
 
 **Verdict:** **THE SPRINT 1 D1 AND DATA TWIN DESIGN IS COMPLETE. OFFICIAL DEPOSITS, VERIFIED NUMBERS AND BUILT ASSETS REMAIN AT ZERO. NO ECONOMY DISPLAY IS READY, ACCEPTED OR FINAL.**
+
+## Auditor 2 Integrated English and Economy Programme 01
+
+**Date:** 4 November 2026
+
+**Branch:** `arena/861081c9-mp`
+
+**Planning base:** `e3ecaedf04db3bf936c05791836fae0837fb2155`
+
+**Branch integration head:** `b04ccb3b7420bb964db8db55623fb5c1e8f1087a`, preserved beneath this programme package and not accepted by it.
+
+**Scope:** Economics implementation allocation and sequencing only. No production HTML, source deposit, data row or asset state was changed by this programme entry.
+
+### Direction recorded
+
+The user directed that English move to Cline in two Plan Mode then Act Mode lanes. Kilo Code will handle the remaining Economics. Auditor 2 and the user will support image prompts and other programme work. The Chief will be notified. English and Economics will be completed through one BMAD and SpecKit programme.
+
+### Kilo programme prompt issued
+
+| File | Function |
+|---|---|
+| `economy/prompts/KILO-COMPLETE-ECONOMY-MASTER-PROMPT-05.md` | New programme master for baseline reconciliation, source and examination locks, Sprint 1, all remaining units and displays, Prelims, schemes, visuals, genuine Mains, generated surfaces and freeze |
+| `economy/prompts/KILO-SPRINT1-MASTER-PROMPT-04.md` | Retained detailed Sprint 1 station annex under Prompt 05 |
+| `book/ENGLISH-ECONOMY-COMPLETION-PROGRAMME-01.md` | Integrated BMAD and SpecKit programme, waves, role division and completion definition |
+| `book/AUDITOR2-WORK-QUEUE-ENGLISH-ECONOMY-01.tsv` | Auditor source, data, SVG, prompt, candidate and display gate queue |
+| `book/CHIEF-NOTIFICATION-ENGLISH-ECONOMY-01.md` | Copy ready Chief notification and decisions requested |
+
+Prompt 05 requires Kilo to verify the PMF duplicate deletion recorded at `b04ccb3`, reconcile that head's test and structural audit regressions, and reopen its number ledger claims against the undeposited D1 evidence. It also requires an inventory of the legacy `01-macro-foundations.html` without silently deleting it or counting it as canonical. Display 02 remains the Sprint 1 gold production return after K0 reconciliation, before Display 01 lessons are applied.
+
+### Planning position
+
+Economy planning is execution ready, not complete. The 44 unit SpecKit system, 199 unit stories, 182 product stories, Sprint 1 blueprints, 24 D1 specification rows and 38 prototypes are ready. Official deposits, verified numbers, D2 closure, built assets and display acceptance remain open. At the planning base the strict audit reports 25 substantive failures, and built assets remain 0 of 936 controlled requests.
+
+**Verdict:** **KILO PROMPT 05 IS ISSUED FOR ALL REMAINING ECONOMICS. KILO DOES NOT IMPLEMENT ENGLISH. SPRINT 1 PROMPT 04 REMAINS THE STATION ANNEX. NO ECONOMY DISPLAY IS READY, ACCEPTED OR FINAL.**

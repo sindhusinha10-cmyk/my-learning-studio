@@ -6,7 +6,11 @@
 
 **Canonical planning branch:** `arena/861081c9-mp`
 
-**Implementor prompt:** `language/english/prompts/IMPLEMENTOR-MASTER-PROMPT-01.md`
+**Current implementor division:** Cline Lane A and Cline Lane B under `language/english/work/COMPLETION-DIVISION-01.md`. Lane A starts with `language/english/prompts/CLINE-A-PLAN-PROMPT-01.md`; Lane B starts with `language/english/prompts/CLINE-B-PLAN-PROMPT-01.md`. Act Mode follows plan reconciliation.
+
+**SpecKit pack:** `language/english/speckit/00-CONSTITUTION.md` to `04-TEST-AND-REGRESSION-PLAN.md`, with `USER-STORY-AND-ACCEPTANCE-LEDGER-01.tsv`.
+
+**Production annex:** `language/english/prompts/IMPLEMENTOR-MASTER-PROMPT-01.md` remains useful station law and is subordinate to the current Cline lane prompts.
 
 **Seeded source register:** `language/english/work/SOURCE-REGISTER-01.tsv`
 
