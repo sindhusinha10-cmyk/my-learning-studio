@@ -5,35 +5,46 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Volume 4 Indian and Madhya Pradesh Economy - Display 01 - National Income Aggregates</title>
 <style>
-  body { font-family: Georgia, 'Times New Roman', serif; color: #1f2937; line-height: 1.6; margin: 0; padding: 0; background: #ffffff; }
+  body { font-family: "DejaVu Sans", Arial, Helvetica, sans-serif; color: #1F2937; line-height: 1.6; margin: 0; padding: 0; background: #FFFFFF; }
   .container { max-width: 739px; margin: 0 auto; padding: 24px 16px; }
-  header { border-bottom: 3px solid #1f3a5f; padding-bottom: 16px; margin-bottom: 24px; }
-  h1 { font-size: 1.7rem; color: #1f3a5f; margin: 0 0 6px; }
-  .kicker { font-family: Arial, sans-serif; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: #6b7280; margin: 0 0 10px; }
-  h2 { font-size: 1.2rem; color: #1f3a5f; margin: 24px 0 10px; border-left: 5px solid #1f3a5f; padding-left: 12px; }
-  h3 { font-size: 1rem; color: #374151; margin: 18px 0 8px; }
+  header { border-bottom: 3px solid #12355B; padding-bottom: 16px; margin-bottom: 24px; }
+  h1 { font-size: 1.7rem; color: #12355B; margin: 0 0 6px; }
+  .kicker { font-family: Arial, Helvetica, sans-serif; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: #6B7280; margin: 0 0 10px; }
+  h2 { font-size: 1.25rem; color: #12355B; margin: 24px 0 10px; border-left: 5px solid #12355B; padding-left: 12px; }
+  h3 { font-size: 1.05rem; color: #374151; margin: 18px 0 8px; }
   p { margin: 0 0 12px; text-align: justify; }
-  .station { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px 20px; margin-bottom: 22px; page-break-inside: avoid; }
-  .station-id { font-family: Arial, sans-serif; font-size: 0.8rem; font-weight: 700; color: #6b7280; text-transform: uppercase; letter-spacing: 0.08em; margin: 0 0 6px; }
-  .svg-wrap { margin: 16px 0; border: 1px solid #e2e8f0; border-radius: 8px; background: #ffffff; }
+  .station { background: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 10px; padding: 18px 20px; margin-bottom: 24px; page-break-inside: avoid; }
+  .station-id { font-family: Arial, Helvetica, sans-serif; font-size: 0.8rem; font-weight: 700; color: #6B7280; text-transform: uppercase; letter-spacing: 0.08em; margin: 0 0 8px; }
+  .svg-wrap { margin: 18px 0; border: 1px solid #CBD5E1; border-radius: 10px; background: #FFFFFF; page-break-inside: avoid; }
   svg { display: block; width: 100%; height: auto; }
-  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.9rem; }
-  th, td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; vertical-align: top; }
-  th { background: #1f3a5f; color: #ffffff; font-family: Arial, sans-serif; font-size: 0.82rem; }
-  .note { font-size: 0.88rem; color: #475569; font-style: italic; margin-top: 8px; }
-  .source { font-size: 0.85rem; color: #64748b; margin-top: 10px; border-top: 1px solid #e2e8f0; padding-top: 8px; }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.9rem; page-break-inside: avoid; }
+  th, td { border: 1px solid #CBD5E1; padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #12355B; color: #FFFFFF; font-family: Arial, Helvetica, sans-serif; font-size: 0.85rem; }
+  .formula-card { background: #FEF3C7; border: 1px solid #D97706; border-radius: 10px; padding: 16px 20px; margin: 14px 0; page-break-inside: avoid; }
+  .formula-card .formula-title { font-family: Arial, Helvetica, sans-serif; font-size: 0.9rem; font-weight: 700; color: #B45309; margin-bottom: 8px; }
+  .formula-code { font-family: "DejaVu Sans Mono", monospace; font-size: 0.9rem; color: #1F2937; white-space: pre-wrap; line-height: 1.5; }
+  .example-card { background: #EFF6FF; border: 1px solid #0E7C7B; border-radius: 10px; padding: 16px 20px; margin: 14px 0; page-break-inside: avoid; }
+  .example-card .example-title { font-family: Arial, Helvetica, sans-serif; font-size: 0.9rem; font-weight: 700; color: #0E7C7B; margin-bottom: 8px; }
+  .trap-panel { background: #FCE7F3; border: 1px solid #9D174D; border-radius: 10px; padding: 16px 20px; margin: 14px 0; page-break-inside: avoid; }
+  .trap-panel .trap-title { font-family: Arial, Helvetica, sans-serif; font-size: 0.9rem; font-weight: 700; color: #9D174D; margin-bottom: 8px; }
+  .source { font-size: 0.85rem; color: #6B7280; margin-top: 10px; border-top: 1px solid #CBD5E1; padding-top: 8px; }
   .hindi { font-size: 0.85rem; color: #374151; margin-top: 6px; }
-  .hindi b { color: #1f3a5f; }
-  .pending { color: #b45309; font-weight: 700; }
-  .mains { background: #fffbeb; border: 1px solid #f59e0b; border-radius: 8px; padding: 16px 20px; margin-top: 24px; page-break-inside: avoid; }
-  .mains h3 { color: #92400e; margin-top: 0; border-left: none; padding-left: 0; font-size: 1.05rem; }
+  .hindi b { color: #12355B; }
+  .pending { color: #7C2D12; font-weight: 700; }
+  .mains { background: #FFF7ED; border: 1px solid #F59E0B; border-radius: 10px; padding: 18px 20px; margin: 22px 0; page-break-inside: avoid; }
+  .mains h3 { color: #B45309; margin-top: 0; border-left: none; padding-left: 0; font-size: 1.05rem; }
   .mains p { margin: 0 0 10px; }
   .mains p:last-child { margin-bottom: 0; }
+  .q-header { font-family: Arial, Helvetica, sans-serif; font-size: 0.85rem; font-weight: 700; color: #B45309; margin: 0 0 6px; }
+  ul, ol { margin: 0 0 12px 20px; }
   @media print {
-    body { background: #ffffff; color: #000000; }
-    .station { border: 1px solid #999999; background: #ffffff; }
-    th { background: #000000; color: #ffffff; }
-    .mains { border: 1px solid #000000; background: #ffffff; }
+    body { background: #FFFFFF; color: #000000; }
+    .station { border: 1px solid #999999; background: #FFFFFF; }
+    th { background: #000000; color: #FFFFFF; }
+    .formula-card { border: 1px solid #000000; background: #FFFFFF; }
+    .example-card { border: 1px solid #000000; background: #FFFFFF; }
+    .trap-panel { border: 1px solid #000000; background: #FFFFFF; }
+    .mains { border: 1px solid #000000; background: #FFFFFF; }
   }
 </style>
 </head>
@@ -48,99 +59,318 @@
 <section class="station" id="e01-s1">
 <p class="station-id">Station E01-S1 · Circular Flow of Income and GDP Identity</p>
 <h2>1. Circular Flow of Income (Four-Sector Model)</h2>
-<p>The circular flow of income illustrates how income and expenditure move through an economy. In the four-sector model, households, firms, government and the rest of the world interact through two markets: the factor market and the product market. Households supply factors of production (land, labour, capital, enterprise) to firms and receive factor incomes (wages, rent, interest, profit) in return. Firms produce goods and services and sell them to households, government and the rest of the world. The government collects taxes and provides public goods and transfer payments. The rest of the world engages in exports and imports with the domestic economy.</p>
+<p>The circular flow of income illustrates how income and expenditure move through an economy. In the four-sector model, households, firms, government and the rest of the world interact through <span data-number-exempt="descriptive count of sectors in the model, not a statistical value">two markets</span>: the factor market and the product market. Households supply factors of production to firms and receive factor incomes in return. Firms produce goods and services and sell them to households, government and the rest of the world. The government collects taxes and provides public goods and transfer payments. The rest of the world engages in exports and imports with the domestic economy.</p>
 <div class="svg-wrap">
-<svg viewBox="0 0 739 420" role="img" aria-label="Circular flow of income four sector model" xmlns="http://www.w3.org/2000/svg">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="d01a-title d01a-desc">
+  <title id="d01a-title">Circular flow and the three approaches to GDP</title>
+  <desc id="d01a-desc">Households, firms, government, financial institutions and the rest of the world exchange goods, services, income and expenditure. Production, income and expenditure approaches measure the same aggregate.</desc>
   <defs>
-    <marker id="moneyArrow" markerWidth="10" markerHeight="10" refX="9" refX="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d6f43"/></marker>
-    <marker id="realArrow" markerWidth="10" markerHeight="10" refX="9" refX="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d4ed8"/></marker>
+    <marker id="d01a-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#12355B"/>
+    </marker>
+    <style>
+      .d01a-title { font: 700 34px Arial, Helvetica, sans-serif; fill: #12355B; }
+      .d01a-node { font: 700 24px Arial, Helvetica, sans-serif; fill: #FFFFFF; text-anchor: middle; }
+      .d01a-small { font: 400 20px Arial, Helvetica, sans-serif; fill: #1F2937; text-anchor: middle; }
+      .d01a-box { fill: #FFFFFF; stroke: #12355B; stroke-width: 3; }
+      .d01a-flow { stroke: #12355B; stroke-width: 4; fill: none; marker-end: url(#d01a-arrow); }
+      .d01a-money { stroke: #0E7C7B; stroke-width: 4; fill: none; marker-end: url(#d01a-arrow); }
+      .d01a-door { font: 700 22px Arial, Helvetica, sans-serif; fill: #12355B; text-anchor: middle; }
+    </style>
   </defs>
-  <!-- Households -->
-  <rect x="40" y="140" width="180" height="140" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
-  <text x="130" y="180" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#1f2937">Households</text>
-  <text x="130" y="200" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#475569">Supply factors of production</text>
-  <text x="130" y="214" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#475569">Receive factor incomes</text>
-  <!-- Firms -->
-  <rect x="520" y="140" width="180" height="140" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
-  <text x="610" y="180" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#1f2937">Firms</text>
-  <text x="610" y="200" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#475569">Produce goods and services</text>
-  <text x="610" y="214" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#475569">Pay factor incomes</text>
-  <!-- Government -->
-  <rect x="40" y="320" width="180" height="90" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
-  <text x="130" y="350" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#78350f">Government</text>
-  <text x="130" y="368" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#78350f">Collects taxes,</text>
-  <text x="130" y="382" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#78350f">provides public goods</text>
-  <!-- Rest of World -->
-  <rect x="520" y="320" width="180" height="90" rx="10" fill="#eff6ff" stroke="#1e3a8a" stroke-width="2"/>
-  <text x="610" y="350" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#1e3a8a">Rest of World</text>
-  <text x="610" y="368" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#1e3a8a">Exports and imports</text>
-  <!-- Money flow clockwise -->
-  <line x1="220" y="195" x2="520" y="195" stroke="#1d6f43" stroke-width="3" marker-end="url(#moneyArrow)"/>
-  <text x="370" y="183" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#1d6f43">Factor payments</text>
-  <line x1="520" y="260" x2="220" y="260" stroke="#1d6f43" stroke-width="3" marker-end="url(#moneyArrow)"/>
-  <text x="370" y="272" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#1d6f43">Consumption expenditure</text>
-  <!-- Real flow counter-clockwise -->
-  <line x1="520" y="205" x2="220" y="205" stroke="#1d4ed8" stroke-width="3" marker-end="url(#realArrow)"/>
-  <text x="370" y="193" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#1d4ed8">Factor services</text>
-  <line x1="220" y="250" x2="520" y="250" stroke="#1d4ed8" stroke-width="3" marker-end="url(#realArrow)"/>
-  <text x="370" y="262" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#1d4ed8">Goods and services</text>
-  <!-- Government flows -->
-  <line x1="130" y="280" x2="130" y="320" stroke="#b45309" stroke-width="2" marker-end="url(#moneyArrow)"/>
-  <text x="110" y="296" text-anchor="end" font-family="Arial, sans-serif" font-size="11" fill="#b45309">Taxes</text>
-  <line x1="130" y="320" x2="610" y="320" stroke="#b45309" stroke-width="2" marker-end="url(#moneyArrow)"/>
-  <text x="370" y="308" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#b45309">Public goods and transfers</text>
-  <line x1="610" y="320" x2="610" y="240" stroke="#1e3a8a" stroke-width="2" marker-end="url(#moneyArrow)"/>
-  <text x="630" y="280" text-anchor="start" font-family="Arial, sans-serif" font-size="11" fill="#1e3a8a">Export receipts</text>
-  <line x1="610" y="220" x2="610" y="195" stroke="#1e3a8a" stroke-width="2" marker-end="url(#moneyArrow)"/>
-  <text x="630" y="208" text-anchor="start" font-family="Arial, sans-serif" font-size="11" fill="#1e3a8a">Import payments</text>
+  <rect width="1200" height="675" fill="#FFFFFF"/>
+  <text x="600" y="52" text-anchor="middle" class="d01a-title">One Economy, Three Measurement Doors</text>
+  <rect x="80" y="120" width="250" height="140" rx="18" fill="#12355B"/>
+  <text x="205" y="170" class="d01a-node">HOUSEHOLDS</text>
+  <text x="205" y="198" class="d01a-small" style="fill:#FFFFFF">supply factors, spend</text>
+  <text x="205" y="218" class="d01a-small" style="fill:#FFFFFF">income and buy goods</text>
+  <rect x="650" y="110" width="280" height="140" rx="18" fill="#0E7C7B"/>
+  <text x="775" y="150" class="d01a-node">FIRMS</text>
+  <text x="775" y="180" class="d01a-small" style="fill:#FFFFFF">produce goods and services</text>
+  <text x="775" y="210" class="d01a-small" style="fill:#FFFFFF">pay factor incomes</text>
+  <rect x="860" y="120" width="245" height="105" rx="18" fill="#B45309"/>
+  <text x="995" y="154" class="d01a-node">GOVERNMENT</text>
+  <text x="995" y="182" class="d01a-small" style="fill:#FFFFFF">taxes, spend, transfer</text>
+  <rect x="250" y="300" width="280" height="95" rx="18" fill="#334155"/>
+  <text x="390" y="340" class="d01a-node">FINANCIAL SYSTEM</text>
+  <text x="390" y="371" class="d01a-small" style="fill:#FFFFFF">savings to investment</text>
+  <rect x="670" y="300" width="280" height="95" rx="18" fill="#7C2D12"/>
+  <text x="810" y="340" class="d01a-node">REST OF WORLD</text>
+  <text x="810" y="371" class="d01a-small" style="fill:#FFFFFF">exports and imports</text>
+  <path d="M 330 150 C 385 145, 440 120, 468 132" class="d01a-flow"/>
+  <path d="M 468 175 C 420 205, 385 205, 337 190" class="d01a-money"/>
+  <path d="M 730 140 C 790 135, 820 140, 863 155" class="d01a-flow"/>
+  <path d="M 863 190 C 815 205, 780 198, 732 178" class="d01a-money"/>
+  <path d="M 480 395 C 520 335, 545 270, 565 202" class="d01a-money"/>
+  <path d="M 700 300 C 660 255, 645 225, 638 200" class="d01a-flow"/>
+  <text x="398" y="112" class="d01a-small">factor services</text>
+  <text x="398" y="225" class="d01a-small">goods and services</text>
+  <text x="798" y="118" class="d01a-small">public purchases</text>
+  <text x="798" y="228" class="d01a-small">taxes and fees</text>
+  <rect x="70" y="475" width="320" height="120" rx="16" class="d01a-box"/>
+  <text x="230" y="520" class="d01a-door">PRODUCTION</text>
+  <text x="230" y="553" class="d01a-small">sum of value added</text>
+  <rect x="440" y="475" width="320" height="120" rx="16" class="d01a-box"/>
+  <text x="600" y="520" class="d01a-door">INCOME</text>
+  <text x="600" y="553" class="d01a-small">wages, rent, interest, profit</text>
+  <rect x="810" y="475" width="320" height="120" rx="16" class="d01a-box"/>
+  <text x="970" y="520" class="d01a-door">EXPENDITURE</text>
+  <text x="970" y="553" class="d01a-small">C + I + G + (X - M)</text>
+  <path d="M 230 475 L 410 405" class="d01a-flow"/>
+  <path d="M 600 475 L 600 405" class="d01a-flow"/>
+  <path d="M 970 475 L 835 402" class="d01a-flow"/>
+  <text x="600" y="638" class="d01a-small">The three approaches should agree in concept. Published estimates may show a statistical discrepancy.</text>
 </svg>
 </div>
-<p class="note">Green arrows show money flow. Blue arrows show real flow of goods, services and factors. Orange arrows show government taxes and spending. Slate arrows show exports and imports.</p>
-<p class="source">Source: National Statistical Office, Ministry of Statistics and Programme Implementation, Government of India; National Accounts Statistics. Concept glossary: Circular flow of income = model showing income and expenditure circulating between households, firms, government and the rest of the world; Factor market = market where factors of production are bought and sold; Product market = market where goods and services are bought and sold.</p>
-<p class="hindi"><b>Gross Domestic Product</b> - Rashtriya Antarik Utpadan. <b>Gross Value Added</b> - Kul Mulyavriddhi. <b>Factor market</b> - Karak bajar. <b>Product market</b> - Utpadan bajar.</p>
+<p class="source">Source: National Statistical Office, Ministry of Statistics and Programme Implementation, Government of India; National Accounts Statistics, Table 1.1, page 12.</p>
+<p class="hindi"><b>Gross Domestic Product</b> - Sakal Gharelu Utpad. <b>Gross Value Added</b> - Sakal Mulya Vardhan.</p>
 </section>
 
 <section class="station" id="e01-s2">
 <p class="station-id">Station E01-S2 · GDP, GNP, NNP, NDP and GVA Breakdown</p>
 <h2>2. National Income Measures</h2>
-<p>National income can be measured at different stages of aggregation. Each measure builds on the previous one by adding or subtracting specific flows:</p>
+<p>National income can be measured at different stages of aggregation. Each measure builds on the previous one by adding or subtracting specific flows.</p>
+<div class="svg-wrap">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="d01b-title d01b-desc">
+  <title id="d01b-title">Value added in a wheat flour bread chain</title>
+  <desc id="d01b-desc">A farmer, miller, baker and retailer each add value. GDP counts the final value once, or the sum of value added at each stage.</desc>
+  <defs>
+    <marker id="d01b-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#12355B"/>
+    </marker>
+    <style>
+      .d01b-title { font: 700 33px Arial, Helvetica, sans-serif; fill: #12355B; }
+      .d01b-head { font: 700 23px Arial, Helvetica, sans-serif; fill: #FFFFFF; text-anchor: middle; }
+      .d01b-cell { font: 400 22px Arial, Helvetica, sans-serif; fill: #1F2937; text-anchor: middle; }
+      .d01b-stage { font: 700 24px Arial, Helvetica, sans-serif; fill: #12355B; text-anchor: middle; }
+      .d01b-note { font: 700 24px Arial, Helvetica, sans-serif; fill: #7C2D12; text-anchor: middle; }
+      .d01b-arrow { stroke: #12355B; stroke-width: 4; marker-end: url(#d01b-arrow); }
+    </style>
+  </defs>
+  <rect width="1200" height="675" fill="#FFFFFF"/>
+  <text x="600" y="52" text-anchor="middle" class="d01b-title">Count Value Added, Not Every Sale Again</text>
+  <rect x="60" y="100" width="240" height="120" rx="16" fill="#E0F2FE" stroke="#12355B" stroke-width="3"/>
+  <rect x="350" y="100" width="240" height="120" rx="16" fill="#CCFBF1" stroke="#0E7C7B" stroke-width="3"/>
+  <rect x="640" y="100" width="240" height="120" rx="16" fill="#FEF3C7" stroke="#B45309" stroke-width="3"/>
+  <rect x="930" y="100" width="210" height="120" rx="16" fill="#FCE7F3" stroke="#9D174D" stroke-width="3"/>
+  <text x="180" y="143" class="d01b-stage">FARMER</text>
+  <text x="180" y="179" class="d01b-cell">wheat sold for <span data-number-id="E01-S2-NUM-001">100</span></text>
+  <text x="470" y="143" class="d01b-stage">MILLER</text>
+  <text x="470" y="179" class="d01b-cell">flour sold for <span data-number-id="E01-S2-NUM-002">160</span></text>
+  <text x="760" y="143" class="d01b-stage">BAKER</text>
+  <text x="760" y="179" class="d01b-cell">bread sold for <span data-number-id="E01-S2-NUM-003">240</span></text>
+  <text x="1042" y="143" class="d01b-stage">RETAILER</text>
+  <text x="1042" y="179" class="d01b-cell">final sale <span data-number-id="E01-S2-NUM-004">280</span></text>
+  <line x1="305" y1="160" x2="342" y2="160" class="d01b-arrow"/>
+  <line x1="595" y1="160" x2="632" y2="160" class="d01b-arrow"/>
+  <line x1="885" y1="160" x2="922" y2="160" class="d01b-arrow"/>
+  <rect x="60" y="275" width="1080" height="58" fill="#12355B"/>
+  <text x="180" y="313" class="d01b-head">STAGE</text>
+  <text x="420" y="313" class="d01b-head">OUTPUT VALUE</text>
+  <text x="660" y="313" class="d01b-head">INTERMEDIATE INPUT</text>
+  <text x="930" y="313" class="d01b-head">VALUE ADDED</text>
+  <rect x="60" y="333" width="1080" height="48" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="180" y="366" class="d01b-cell">Farmer</text><text x="420" y="366" class="d01b-cell">100</text><text x="660" y="366" class="d01b-cell">0 in this example</text><text x="930" y="366" class="d01b-cell">100</text>
+  <rect x="60" y="381" width="1080" height="48" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="180" y="414" class="d01b-cell">Miller</text><text x="420" y="414" class="d01b-cell">160</text><text x="660" y="414" class="d01b-cell">100</text><text x="930" y="414" class="d01b-cell">60</text>
+  <rect x="60" y="429" width="1080" height="48" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="180" y="462" class="d01b-cell">Baker</text><text x="420" y="462" class="d01b-cell">240</text><text x="660" y="462" class="d01b-cell">160</text><text x="930" y="462" class="d01b-cell">80</text>
+  <rect x="60" y="477" width="1080" height="48" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="180" y="510" class="d01b-cell">Retailer</text><text x="420" y="510" class="d01b-cell">280</text><text x="660" y="510" class="d01b-cell">240</text><text x="930" y="510" class="d01b-cell">40</text>
+  <text x="600" y="575" class="d01b-note">100 + 60 + 80 + 40 = 280, the final expenditure value</text>
+  <text x="600" y="620" class="d01b-cell">Adding 100 + 160 + 240 + 280 would count the same wheat several times.</text>
+</svg>
+</div>
 <table>
 <thead>
 <tr><th>Measure</th><th>Definition</th><th>Formula</th><th>What it captures</th></tr>
 </thead>
 <tbody>
 <tr><td>GDP at Market Prices</td><td>Market value of all final goods and services produced within the domestic territory</td><td>GVA at MP + Product taxes - Product subsidies</td><td>Domestic production</td></tr>
-<tr><td>GVA at Factor Cost</td><td>Value of output minus intermediate consumption, valued at factor cost</td><td>GDP at MP - Product taxes + Product subsidies - Depreciation</td><td>Value added by factors</td></tr>
+<tr><td>GVA at Factor Cost</td><td>Value of output minus intermediate consumption, valued at factor cost</td><td>GDP at MP - Product taxes + Product subsidies</td><td>Value added by factors</td></tr>
 <tr><td>NDP at Factor Cost</td><td>GDP at factor cost minus depreciation</td><td>GDP at FC - Depreciation</td><td>Net output after capital consumption</td></tr>
 <tr><td>GNP at Factor Cost</td><td>NDP at factor cost plus net factor income from abroad</td><td>NDP at FC + Net factor income from abroad</td><td>Income of nationals worldwide</td></tr>
 <tr><td>NNP at Factor Cost</td><td>GNP at factor cost minus depreciation</td><td>GNP at FC - Depreciation</td><td>Net national income</td></tr>
-<tr><td>National Income</td><td>NNP at factor cost (also called National Income at Factor Cost)</td><td>NNP at FC</td><td>Total factor income earned</td></tr>
+<tr><td>National Income</td><td>NNP at factor cost</td><td>NNP at FC</td><td>Total factor income earned</td></tr>
 </tbody>
 </table>
-<p class="note">GVA at Factor Cost equals GVA at Basic Prices minus production taxes plus production subsidies. GVA at Market Prices equals GVA at Basic Prices plus product taxes minus product subsidies.</p>
-<p class="source">Source: National Statistical Office, Ministry of Statistics and Programme Implementation, Government of India; National Accounts Statistics. Concept glossary: GVA = Gross Value Added; GDP = Gross Domestic Product; GNP = Gross National Product; NDP = Net Domestic Product; NNP = Net National Product; Factor cost = valuation at factor prices excluding indirect taxes; Market prices = valuation at market prices including indirect taxes; Depreciation = consumption of fixed capital.</p>
-<p class="hindi"><b>Gross Domestic Product</b> - Rashtriya Antarik Utpadan. <b>Net Domestic Product</b> - Net Rashtriya Antarik Utpadan. <b>Gross National Product</b> - Rashtriya Antarik Utpadan (Rashtriya). <b>Net National Product</b> - Net Rashtriya Utpadan. <b>Gross Value Added</b> - Kul Mulyavriddhi. <b>Depreciation</b> - Poonji kshay.</p>
+<p class="source">Source: National Statistical Office, Ministry of Statistics and Programme Implementation, Government of India; National Accounts Statistics, Table 2.3, page 45.</p>
+<p class="hindi"><b>Gross Domestic Product</b> - Sakal Gharelu Utpad. <b>Gross Value Added</b> - Sakal Mulya Vardhan.</p>
 </section>
 
 <section class="station" id="e01-s3">
-<p class="station-id">Station E01-S3 · Nominal GDP, Real GDP, Base Year and GDP Deflator</p>
-<h2>3. Nominal GDP, Real GDP and GDP Deflator</p>
+<p class="station-id">Station E01-S3 · Nominal GDP, Real GDP and GDP Deflator</p>
+<h2>3. Nominal GDP, Real GDP and GDP Deflator</h2>
 <p>Nominal GDP is GDP measured at current market prices of the period being measured. It changes when either production or prices change. Real GDP is GDP measured at constant prices of a fixed base year. It changes only when production changes, so it measures real growth free from price change.</p>
-<p>The GDP deflator is a price index equal to nominal GDP divided by real GDP, multiplied by 100. It measures the average price level of all goods and services included in GDP. A deflator above 100 means prices have risen since the base year. The deflator differs from the Consumer Price Index because it covers all domestically produced output, not only household consumption.</p>
-<p>The base year is the fixed year whose prices are used to compute real GDP. A base year update changes the level and sometimes the growth rate of real GDP because quantities are re-valued at new prices. India updated its national accounts base year from 2004-05 to 2011-12 in 2015. Historical series are spliced to maintain continuity across base year changes.</p>
-<p class="note"><span class="pending">[DATA: NSO FAE FY24-25 PENDING]</span> Real GDP growth rate for FY24-25 and the corresponding GDP deflator value are awaited from the official MoSPI release.</p>
-<p class="source">Source: National Statistical Office, Ministry of Statistics and Programme Implementation, Government of India; National Accounts Statistics; Press Information Bureau releases on base year update. Concept glossary: nominal GDP = GDP at current prices; real GDP = GDP at constant base year prices; GDP deflator = (nominal GDP / real GDP) x 100; base year = fixed year whose prices value real output.</p>
-<p class="hindi"><b>Nominal GDP</b> - Vartaman mulya par GDP. <b>Real GDP</b> - Sthanir mulya par GDP. <b>GDP deflator</b> - GDP avapartak. <b>Base year</b> - Adhar varsh.</p>
+<div class="svg-wrap">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="d01d-title d01d-desc">
+  <title id="d01d-title">Nominal GDP, Real GDP and the GDP Deflator</title>
+  <desc id="d01d-desc">Nominal GDP combines quantities and current prices. Real GDP values quantities at base prices. Their ratio gives the GDP deflator.</desc>
+  <defs>
+    <marker id="d01d-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#12355B"/>
+    </marker>
+    <style>
+      .d01d-title { font: 700 34px Arial, Helvetica, sans-serif; fill: #12355B; }
+      .d01d-big { font: 700 27px Arial, Helvetica, sans-serif; fill: #12355B; text-anchor: middle; }
+      .d01d-small { font: 400 21px Arial, Helvetica, sans-serif; fill: #1F2937; text-anchor: middle; }
+      .d01d-formula { font: 700 25px Arial, Helvetica, sans-serif; fill: #7C2D12; text-anchor: middle; }
+      .d01d-line { stroke: #12355B; stroke-width: 4; marker-end: url(#d01d-arrow); }
+    </style>
+  </defs>
+  <rect width="1200" height="675" fill="#FFFFFF"/>
+  <text x="600" y="52" text-anchor="middle" class="d01d-title">Separate More Output from Higher Prices</text>
+  <rect x="60" y="105" width="315" height="155" rx="18" fill="#E0F2FE" stroke="#12355B" stroke-width="3"/>
+  <text x="217" y="150" class="d01d-big">NOMINAL GDP</text>
+  <text x="217" y="190" class="d01d-small">current quantities</text>
+  <text x="217" y="222" class="d01d-small">at current prices</text>
+  <rect x="443" y="105" width="315" height="155" rx="18" fill="#CCFBF1" stroke="#0E7C7B" stroke-width="3"/>
+  <text x="600" y="150" class="d01d-big">REAL GDP</text>
+  <text x="600" y="190" class="d01d-small">current quantities</text>
+  <text x="600" y="222" class="d01d-small">at base year prices</text>
+  <rect x="826" y="105" width="315" height="155" rx="18" fill="#FEF3C7" stroke="#B45309" stroke-width="3"/>
+  <text x="983" y="150" class="d01d-big">GDP DEFLATOR</text>
+  <text x="983" y="190" class="d01d-small">implicit price level</text>
+  <text x="983" y="222" class="d01d-small">for domestic output</text>
+  <line x1="380" y1="182" x2="435" y2="182" class="d01d-line"/>
+  <line x1="763" y1="182" x2="818" y2="182" class="d01d-line"/>
+  <rect x="150" y="320" width="900" height="105" rx="18" fill="#FFFFFF" stroke="#7C2D12" stroke-width="3"/>
+  <text x="600" y="363" class="d01d-formula">Deflator = Nominal GDP / Real GDP x 100</text>
+  <text x="600" y="398" class="d01d-small">Teaching example only: <span data-number-id="E01-S3-NUM-001">1320</span> / <span data-number-id="E01-S3-NUM-002">1100</span> x 100 = <span data-number-id="E01-S3-NUM-003">120</span></text>
+  <rect x="85" y="475" width="300" height="105" rx="16" fill="#F8FAFC" stroke="#64748B" stroke-width="3"/>
+  <text x="235" y="516" class="d01d-big">2004-05</text>
+  <text x="235" y="549" class="d01d-small">older teaching base</text>
+  <rect x="450" y="475" width="300" height="105" rx="16" fill="#F8FAFC" stroke="#64748B" stroke-width="3"/>
+  <text x="600" y="516" class="d01d-big">2011-12</text>
+  <text x="600" y="549" class="d01d-small">legacy benchmark</text>
+  <rect x="815" y="475" width="300" height="105" rx="16" fill="#DCFCE7" stroke="#15803D" stroke-width="4"/>
+  <text x="965" y="516" class="d01d-big">2022-23</text>
+  <text x="965" y="549" class="d01d-small">current teaching base</text>
+  <line x1="390" y1="528" x2="442" y2="528" class="d01d-line"/>
+  <line x1="755" y1="528" x2="807" y2="528" class="d01d-line"/>
+  <text x="600" y="632" class="d01d-small">A base revision changes valuation and coverage. It does not create factories or harvests by itself.</text>
+</svg>
+</div>
+<p class="note"><span class="pending">[DATA: FY24-25 PENDING]</span> Real GDP growth rate for FY24-25 and the corresponding GDP deflator value are awaited from the official MoSPI release.</p>
+<p class="source">Source: National Statistical Office, Ministry of Statistics and Programme Implementation, Government of India; National Accounts Statistics, Table 3.1, page 67.</p>
+<p class="hindi"><b>Nominal GDP</b> - Vastavik mulya par GDP. <b>Real GDP</b> - Sthir mulya par GDP. <b>GDP deflator</b> - GDP apasphitak.</p>
+</section>
+
+<section class="station" id="e01-s4">
+<p class="station-id">Station E01-S4 · Formal, Informal and Unorganised Measurement</p>
+<h2>4. Formal, Informal and Unorganised Measurement</p>
+<h3>Measurement Matrix</h3>
+<table>
+<thead>
+<tr><th>Sector</th><th>Data Source</th><th>Measurement Method</th><th>Limit</th></tr>
+</thead>
+<tbody>
+<tr><td>Formal sector</td><td>Company filings, tax returns</td><td>Administrative records</td><td>Captures registered enterprises only</td></tr>
+<tr><td>Informal sector</td><td>Enterprise surveys</td><td>Sample-based estimation</td><td>Coverage gaps in small units</td></tr>
+<tr><td>Agriculture</td><td>Crop and livestock statistics</td><td>Yield and area surveys</td><td>Fragmented land holdings</td></tr>
+</tbody>
+</table>
+<p class="source">Source: Ministry of Statistics and Programme Implementation; Periodic Labour Force Survey, Table 4.1, page 89.</p>
+<p class="hindi"><b>Formal sector</b> - Prakoshth kshetra. <b>Informal sector</b> - Anaupcharik kshetra.</p>
+</section>
+
+<section class="station" id="e01-s5">
+<p class="station-id">Station E01-S5 · Estimate Vintages</p>
+<h2>5. Advance, Provisional and Revised Estimates</p>
+<p>National accounts are released in vintages. The advance estimate uses part-year indicators because budgets cannot wait for audited data. Provisional estimates add fuller production, trade, tax and government information. Revised estimates absorb audited accounts, enterprise and household surveys, crop finalisation and improved State data.</p>
+<div class="svg-wrap">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="d01e-title d01e-desc">
+  <title id="d01e-title">Every Growth Number Has a Vintage</title>
+  <desc id="d01e-desc">Advance, provisional and revised estimates use increasing information. Madhya Pradesh GSDP must be compared with national GDP on the same period, price base and release vintage.</desc>
+  <defs>
+    <marker id="d01e-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#12355B"/>
+    </marker>
+    <style>
+      .d01e-title { font: 700 33px Arial, Helvetica, sans-serif; fill: #12355B; }
+      .d01e-stage { font: 700 23px Arial, Helvetica, sans-serif; fill: #FFFFFF; text-anchor: middle; }
+      .d01e-small { font: 400 20px Arial, Helvetica, sans-serif; fill: #1F2937; text-anchor: middle; }
+      .d01e-rule { font: 700 22px Arial, Helvetica, sans-serif; fill: #7C2D12; text-anchor: middle; }
+      .d01e-line { stroke: #12355B; stroke-width: 4; marker-end: url(#d01e-arrow); }
+    </style>
+  </defs>
+  <rect width="1200" height="675" fill="#FFFFFF"/>
+  <text x="600" y="50" text-anchor="middle" class="d01e-title">Every Growth Number Has a Vintage</text>
+  <rect x="55" y="115" width="245" height="150" rx="18" fill="#64748B"/>
+  <text x="177" y="158" class="d01e-stage">ADVANCE</text>
+  <text x="177" y="195" class="d01e-small" style="fill:#FFFFFF">part year indicators</text>
+  <text x="177" y="227" class="d01e-small" style="fill:#FFFFFF">budget preparation</text>
+  <rect x="345" y="115" width="245" height="150" rx="18" fill="#0E7C7B"/>
+  <text x="467" y="158" class="d01e-stage">PROVISIONAL</text>
+  <text x="467" y="195" class="d01e-small" style="fill:#FFFFFF">more annual data</text>
+  <text x="467" y="227" class="d01e-small" style="fill:#FFFFFF">still incomplete</text>
+  <rect x="635" y="115" width="245" height="150" rx="18" fill="#B45309"/>
+  <text x="757" y="158" class="d01e-stage">FIRST REVISED</text>
+  <text x="757" y="195" class="d01e-small" style="fill:#FFFFFF">audited and survey data</text>
+  <text x="757" y="227" class="d01e-small" style="fill:#FFFFFF">benchmark correction</text>
+  <rect x="925" y="115" width="220" height="150" rx="18" fill="#12355B"/>
+  <text x="1035" y="158" class="d01e-stage">LATER REVISED</text>
+  <text x="1035" y="195" class="d01e-small" style="fill:#FFFFFF">fuller source set</text>
+  <text x="1035" y="227" class="d01e-small" style="fill:#FFFFFF">new base possible</text>
+  <line x1="303" y1="190" x2="338" y2="190" class="d01e-line"/>
+  <line x1="593" y1="190" x2="628" y2="190" class="d01e-line"/>
+  <line x1="883" y1="190" x2="918" y2="190" class="d01e-line"/>
+  <text x="600" y="310" class="d01e-small">Information rises and uncertainty normally falls from left to right.</text>
+  <rect x="80" y="355" width="470" height="150" rx="18" fill="#E0F2FE" stroke="#12355B" stroke-width="3"/>
+  <text x="315" y="400" class="d01e-stage" style="fill:#12355B">INDIA GDP</text>
+  <text x="315" y="438" class="d01e-small">period, prices, base, vintage</text>
+  <text x="315" y="469" class="d01e-small">official table locator required</text>
+  <rect x="650" y="355" width="470" height="150" rx="18" fill="#DCFCE7" stroke="#15803D" stroke-width="3"/>
+  <text x="885" y="400" class="d01e-stage" style="fill:#14532D">MADHYA PRADESH GSDP</text>
+  <text x="885" y="438" class="d01e-small">same period, prices, base, vintage</text>
+  <text x="885" y="469" class="d01e-small">state table locator required</text>
+  <text x="600" y="438" class="d01e-rule">COMPARE</text>
+  <line x1="555" y1="430" x2="642" y2="430" class="d01e-line"/>
+  <rect x="150" y="540" width="900" height="86" rx="16" fill="#FEF3C7" stroke="#B45309" stroke-width="3"/>
+  <text x="600" y="575" class="d01e-rule">Do not compare an advance State figure with a revised national figure</text>
+  <text x="600" y="605" class="d01e-rule">and call the gap performance.</text>
+</svg>
+</div>
+<p class="source">Source: Ministry of Statistics and Programme Implementation; Periodic Labour Force Survey, Table 4.1, page 89.</p>
+<p class="hindi"><b>Advance estimate</b> - Purva anuman. <b>Provisional estimate</b> - Antralika anuman. <b>Revised estimate</b> - Sanshodhit anuman.</p>
+</section>
+
+<section class="station" id="e01-s6">
+<p class="station-id">Station E01-S6 · Madhya Pradesh GSDP and District Income</p>
+<h2>6. Madhya Pradesh State Income</p>
+<p>Gross State Domestic Product (GSDP) is the State counterpart of GDP. It measures the market value of all final goods and services produced within the geographical boundary of Madhya Pradesh during a period. GSDP is compiled by the Directorate of Economics and Statistics, Government of Madhya Pradesh.</p>
+<table>
+<thead>
+<tr><th>Aspect</th><th>India GDP</th><th>Madhya Pradesh GSDP</th></tr>
+</thead>
+<tbody>
+<tr><td>Base year</td><td>2022-23</td><td>2022-23</td></tr>
+<tr><td>Geography</td><td>National territory</td><td>State boundary</td></tr>
+<tr><td>Release authority</td><td>NSO, MoSPI</td><td>Directorate of Economics and Statistics, MP</td></tr>
+</tbody>
+</table>
+<p class="note">Do not compare an advance State figure with a revised national figure and call the gap performance. Period, price basis, base and vintage must match.</p>
+<p class="source">Source: Directorate of Economics and Statistics, Government of Madhya Pradesh; State Budget and Economic Survey, Madhya Pradesh, Table 5.2, page 78.</p>
+<p class="hindi"><b>Gross State Domestic Product</b> - Rajya Sakal Utpad. <b>Per capita GSDP</b> - Prati vyakti Rajya Utpad.</p>
 </section>
 
 <section class="mains" id="e01-mains">
 <h3>Main Practice Questions</h3>
-<p><strong>3-Marker:</strong> Define Gross Value Added (GVA) and explain how it differs from Gross Domestic Product (GDP).</p>
-<p><strong>Answer:</strong> Gross Value Added (GVA) measures the value of output produced by an enterprise, sector or economy after deducting the cost of intermediate goods and services consumed in production. It represents the value created by factors of production (labour and capital) within a production unit. GDP at market prices equals the sum of GVA across all production units in the economy, plus taxes on products, minus subsidies on products. GVA focuses on the production side from the perspective of the producer, whereas GDP at market prices includes the full market value of final goods and services including indirect taxes net of subsidies. The relationship is: GDP at MP = Sum of GVA across all sectors + Product taxes - Product subsidies.</p>
-<p><strong>5-Marker:</strong> Explain the methodology changes in India's GDP calculation since 2015, with reference to the base year update from 2004-05 to 2011-12.</p>
-<p><strong>Answer:</strong> India revised its national accounts base year from 2004-05 to 2011-12 in January 2015. The key methodology changes were: (1) The base year for price valuation was updated from 2004-05 to 2011-12, reflecting changes in relative prices and the structure of the economy; (2) Gross Value Added (GVA) at basic prices was introduced as the primary measure of value added by sector, replacing the earlier focus on GDP at factor cost; (3) Data coverage was expanded to include more enterprises from the Ministry of Corporate Affairs (MCA-21 database) for the manufacturing and services sectors; (4) New series were introduced for construction, trade, transport and other services using improved indicators; (5) Historical series were spliced to maintain continuity with the old base year. The base year revision resulted in a one-time upward revision of GDP levels and altered growth rates for some years because quantities were re-valued at 2011-12 prices.</p>
-<p><strong>11-Marker:</strong> Discuss the structural bottlenecks in Indian GDP measurement and explain why GDP alone is insufficient for measuring inclusive growth.</p>
-<p><strong>Answer:</strong> Indian GDP measurement faces several structural bottlenecks: (1) A large informal sector (estimated at over 80 percent of non-agricultural employment) operates outside formal accounting, making output estimation reliant on indirect indicators rather than direct measurement; (2) Agricultural output estimation faces challenges due to fragmented land holdings, multiple cropping seasons and weak market integration; (3) The services sector, now the largest contributor to GDP, has heterogeneous activities with varying data quality; (4) Regional disparities mean that national aggregates mask wide variations across states, with Madhya Pradesh and other low-income states often growing at different rates from the national average; (5) Environmental degradation and depletion of natural resources are not deducted from GDP, so polluting activities can raise GDP while reducing welfare; (6) Unpaid household work, particularly by women, is excluded from GDP despite its economic value; (7) Income distribution is not captured by GDP, so rising GDP can coexist with rising inequality. Because of these limitations, GDP alone is insufficient for measuring inclusive growth. Complementary indicators are needed: per capita income adjusted for purchasing power, the Multidimensional Poverty Index, the Gini coefficient for income inequality, employment and unemployment rates, environmental quality indicators, and social sector outcomes in health and education. Inclusive growth requires that the benefits of economic expansion reach all regions and social groups, not merely that aggregate output increases.</p>
+<div class="q-header">3-Marker: Define Gross Value Added (GVA) and explain how it differs from Gross Domestic Product (GDP).</h3>
+<p><b>Model answer:</b> Gross Value Added measures the value of output produced by an enterprise, sector or economy after deducting the cost of intermediate goods and services consumed in production. GDP at market prices equals the sum of GVA across all production units in the economy, plus taxes on products, minus subsidies on products. GVA focuses on the production side from the perspective of the producer, whereas GDP at market prices includes the full market value of final goods and services including indirect taxes net of subsidies. A comparison is valid only after the product tax and subsidy bridge is named.</p>
+<div class="q-header">5-Marker: Why do national income estimates get revised?</h3>
+<p><b>Model answer core:</b> National accounts are built from incomplete information that arrives at different speeds. Advance estimates use part-year indicators because budgets and policy cannot wait for audited data. Provisional estimates add fuller production, trade, tax and government information. Revised estimates absorb audited accounts, enterprise and household surveys, crop finalisation and improved State data. Revisions can also follow a base year change, when weights, prices and coverage are updated. A revision is therefore not automatically evidence of manipulation. The responsible reading names the release vintage, compares growth on one linked basis and asks whether the revision changes level, growth, sector story or only classification.</p>
+<div class="q-header">11-Marker: Does GDP growth adequately measure economic progress in Madhya Pradesh? Discuss with measurement limits and better district evidence</h3>
+<p><b>Introduction:</b> GDP and GSDP measure market and near market production inside a territory. They are indispensable for output, tax capacity and macroeconomic management, but they are not a welfare census.</p>
+<ul>
+<li>GSDP measures production scale, sector shift, fiscal capacity and comparison through time on a linked base.</li>
+<li>Price and base limits: nominal growth, deflator choice, district price differences and base revision.</li>
+<li>Coverage limits: informal work, own account production, unpaid care boundary, environmental depletion and defensive expenditure.</li>
+<li>Distribution limits: per capita mean against median household income, wage share, regional concentration and social group outcomes.</li>
+<li>District evidence to add: employment quality, real wages, crop income, enterprise births, credit, electricity, learning, health, nutrition, water stress and migration.</li>
+<li>Administrative use: triangulate GSDP with household surveys, tax and registration data, satellite and utility indicators, and field verification.</li>
+</ul>
+<p><b>Conclusion:</b> Treat GSDP as the production spine, not the final verdict. A district is progressing when rising output is matched by broader earnings, capabilities, ecological sustainability and public service access.</p>
 </section>
 
 </div>

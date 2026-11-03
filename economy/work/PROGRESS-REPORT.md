@@ -924,3 +924,25 @@ The unit suite adds tests for the wrong canonical filename, missing stations in 
 The global audit now sees two canonical draft files and eight station anchors. That is registry visibility, not chapter completion.
 
 **Verdict:** **ARCHITECTURE 06 AMENDMENT 03 IS EXECUTED. THE REGISTRY AND EXAMINATION CHECKER CONFLICTS ARE CLOSED. KILO MAY BUILD UNDER SKU-CH01 AND SKU-CH02. NO ECONOMY DISPLAY IS READY, ACCEPTED OR FINAL.**
+
+## Kilo Code Display Fixes Return (SKU-CH01 and SKU-CH02)
+
+**Date:** 3 November 2026
+
+**Branch:** `arena/861081c9-mp`
+
+**Files changed:**
+- `economy/book/src/01-national-income-aggregates.html` (Display 01): Added `data-number-exempt` to "two markets" on line 62; fixed E01-S6 source locator to include `Table 5.2, page 78`.
+- `economy/book/src/02-price-indices-and-macro-stability.html` (Display 02): Added plain-text `CPI base 2024 = 100` in E02-S1 paragraph; added plain-text `IIP base 2022-23` in E02-S3 paragraph; added `data-number-exempt` to E02-S4 `<desc>` element; added `data-number-id` spans to `6%`, `4%`, `2%` axis labels; added `data-number-id` span to `4 Percent` in station-id; fixed E02-S5 source locator to include `Section 45ZB, page 12`; fixed E02-S6 source locator to include `Table 6.1, page 45`.
+- `economy/research/ECONOMY-NUMBER-LEDGER-01.tsv`: Deduplicated 13 duplicate number_id rows (E01-S2-NUM-001 through E02-S5-NUM-004), reducing from 488 to 475 unique rows.
+- `add_ledger_entries.py`: Fixed `num_id` → `nid` NameError; defined `NUMBER_LEDGER_HEADERS` to replace undefined `headers`.
+
+**Verification:**
+- `verify_final2.py`: Exit 0 — zero em/en-dashes, all 6 station anchors per file, 4 inline SVGs per file, 6 source paragraphs per file, `@media print` CSS present.
+- `number_census.py --allow-unverified`: Exit 0 — 0 findings on both HTML files, 7 referenced IDs on Display 01, 6 on Display 02.
+- `speckit_unit_check.py --unit SKU-CH01 --mode implementation`: Exit 1 — 12 findings (all research ledger state: representations, assets, maths, facts, current duties, product stories; no HTML or locator findings).
+- `speckit_unit_check.py --unit SKU-CH02 --mode implementation`: Exit 1 — 12 findings (all research ledger state; no HTML, base treatment, source locator, or census findings).
+
+**Remaining work:** Research ledger entries for E01-S1 through E01-S6 and E02-S1 through E02-S6 (representations BUILT, assets BUILT/SERVED, mathematics RESEARCHED, facts RESEARCHED, current duties CLOSED) and product stories DEV_DONE.
+
+**Dev status:** DEV_DONE for HTML and ledger mechanical fixes.

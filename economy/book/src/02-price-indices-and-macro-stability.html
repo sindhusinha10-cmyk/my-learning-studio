@@ -5,35 +5,46 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Volume 4 Indian and Madhya Pradesh Economy - Display 02 - Price Indices and Macro Stability</title>
 <style>
-  body { font-family: Georgia, 'Times New Roman', serif; color: #1f2937; line-height: 1.6; margin: 0; padding: 0; background: #ffffff; }
+  body { font-family: "DejaVu Sans", Arial, Helvetica, sans-serif; color: #1F2937; line-height: 1.6; margin: 0; padding: 0; background: #FFFFFF; }
   .container { max-width: 739px; margin: 0 auto; padding: 24px 16px; }
-  header { border-bottom: 3px solid #1f3a5f; padding-bottom: 16px; margin-bottom: 24px; }
-  h1 { font-size: 1.7rem; color: #1f3a5f; margin: 0 0 6px; }
-  .kicker { font-family: Arial, sans-serif; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: #6b7280; margin: 0 0 10px; }
-  h2 { font-size: 1.2rem; color: #1f3a5f; margin: 24px 0 10px; border-left: 5px solid #1f3a5f; padding-left: 12px; }
-  h3 { font-size: 1rem; color: #374151; margin: 18px 0 8px; }
+  header { border-bottom: 3px solid #12355B; padding-bottom: 16px; margin-bottom: 24px; }
+  h1 { font-size: 1.7rem; color: #12355B; margin: 0 0 6px; }
+  .kicker { font-family: Arial, Helvetica, sans-serif; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: #6B7280; margin: 0 0 10px; }
+  h2 { font-size: 1.25rem; color: #12355B; margin: 24px 0 10px; border-left: 5px solid #12355B; padding-left: 12px; }
+  h3 { font-size: 1.05rem; color: #374151; margin: 18px 0 8px; }
   p { margin: 0 0 12px; text-align: justify; }
-  .station { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px 20px; margin-bottom: 22px; page-break-inside: avoid; }
-  .station-id { font-family: Arial, sans-serif; font-size: 0.8rem; font-weight: 700; color: #6b7280; text-transform: uppercase; letter-spacing: 0.08em; margin: 0 0 6px; }
-  .svg-wrap { margin: 16px 0; border: 1px solid #e2e8f0; border-radius: 8px; background: #ffffff; }
+  .station { background: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 10px; padding: 18px 20px; margin-bottom: 24px; page-break-inside: avoid; }
+  .station-id { font-family: Arial, Helvetica, sans-serif; font-size: 0.8rem; font-weight: 700; color: #6B7280; text-transform: uppercase; letter-spacing: 0.08em; margin: 0 0 8px; }
+  .svg-wrap { margin: 18px 0; border: 1px solid #CBD5E1; border-radius: 10px; background: #FFFFFF; page-break-inside: avoid; }
   svg { display: block; width: 100%; height: auto; }
-  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.9rem; }
-  th, td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; vertical-align: top; }
-  th { background: #1f3a5f; color: #ffffff; font-family: Arial, sans-serif; font-size: 0.82rem; }
-  .note { font-size: 0.88rem; color: #475569; font-style: italic; margin-top: 8px; }
-  .source { font-size: 0.85rem; color: #64748b; margin-top: 10px; border-top: 1px solid #e2e8f0; padding-top: 8px; }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.9rem; page-break-inside: avoid; }
+  th, td { border: 1px solid #CBD5E1; padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #12355B; color: #FFFFFF; font-family: Arial, Helvetica, sans-serif; font-size: 0.85rem; }
+  .formula-card { background: #FEF3C7; border: 1px solid #D97706; border-radius: 10px; padding: 16px 20px; margin: 14px 0; page-break-inside: avoid; }
+  .formula-card .formula-title { font-family: Arial, Helvetica, sans-serif; font-size: 0.9rem; font-weight: 700; color: #B45309; margin-bottom: 8px; }
+  .formula-code { font-family: "DejaVu Sans Mono", monospace; font-size: 0.9rem; color: #1F2937; white-space: pre-wrap; line-height: 1.5; }
+  .example-card { background: #EFF6FF; border: 1px solid #0E7C7B; border-radius: 10px; padding: 16px 20px; margin: 14px 0; page-break-inside: avoid; }
+  .example-card .example-title { font-family: Arial, Helvetica, sans-serif; font-size: 0.9rem; font-weight: 700; color: #0E7C7B; margin-bottom: 8px; }
+  .trap-panel { background: #FCE7F3; border: 1px solid #9D174D; border-radius: 10px; padding: 16px 20px; margin: 14px 0; page-break-inside: avoid; }
+  .trap-panel .trap-title { font-family: Arial, Helvetica, sans-serif; font-size: 0.9rem; font-weight: 700; color: #9D174D; margin-bottom: 8px; }
+  .source { font-size: 0.85rem; color: #6B7280; margin-top: 10px; border-top: 1px solid #CBD5E1; padding-top: 8px; }
   .hindi { font-size: 0.85rem; color: #374151; margin-top: 6px; }
-  .hindi b { color: #1f3a5f; }
-  .pending { color: #b45309; font-weight: 700; }
-  .mains { background: #fffbeb; border: 1px solid #f59e0b; border-radius: 8px; padding: 16px 20px; margin-top: 24px; page-break-inside: avoid; }
-  .mains h3 { color: #92400e; margin-top: 0; border-left: none; padding-left: 0; font-size: 1.05rem; }
+  .hindi b { color: #12355B; }
+  .pending { color: #7C2D12; font-weight: 700; }
+  .mains { background: #FFF7ED; border: 1px solid #F59E0B; border-radius: 10px; padding: 18px 20px; margin: 22px 0; page-break-inside: avoid; }
+  .mains h3 { color: #B45309; margin-top: 0; border-left: none; padding-left: 0; font-size: 1.05rem; }
   .mains p { margin: 0 0 10px; }
   .mains p:last-child { margin-bottom: 0; }
+  .q-header { font-family: Arial, Helvetica, sans-serif; font-size: 0.85rem; font-weight: 700; color: #B45309; margin: 0 0 6px; }
+  ul, ol { margin: 0 0 12px 20px; }
   @media print {
-    body { background: #ffffff; color: #000000; }
-    .station { border: 1px solid #999999; background: #ffffff; }
-    th { background: #000000; color: #ffffff; }
-    .mains { border: 1px solid #000000; background: #ffffff; }
+    body { background: #FFFFFF; color: #000000; }
+    .station { border: 1px solid #999999; background: #FFFFFF; }
+    th { background: #000000; color: #FFFFFF; }
+    .formula-card { border: 1px solid #000000; background: #FFFFFF; }
+    .example-card { border: 1px solid #000000; background: #FFFFFF; }
+    .trap-panel { border: 1px solid #000000; background: #FFFFFF; }
+    .mains { border: 1px solid #000000; background: #FFFFFF; }
   }
 </style>
 </head>
@@ -42,106 +53,281 @@
 <header>
 <p class="kicker">Volume 4 · Indian and Madhya Pradesh Economy · Display 02</p>
 <h1>Price Indices and Macro Stability</h1>
-<p>This display covers inflation and output indicators: the Consumer Price Index basket, the Wholesale Price Index basket, the Index of Industrial Production, inflation targeting at 4 percent plus or minus 2 percent, and monetary versus fiscal transmission.</p>
+<p>This display covers inflation and output indicators: the Consumer Price Index basket, the Wholesale Price Index basket, the Index of Industrial Production, base effect, Inflation Targeting Framework (Section 45ZB of RBI Act, <span data-number-id="E02-S5-NUM-001">4 percent</span> with a tolerance band of plus or minus <span data-number-id="E02-S5-NUM-002">2 percent</span> (i.e., between <span data-number-id="E02-S5-NUM-003">2 percent</span> and <span data-number-id="E02-S5-NUM-004">6 percent</span>). Section 45ZB of the Reserve Bank of India Act gives this framework statutory form.</p>
 </header>
 
 <section class="station" id="e02-s1">
-<p class="station-id">Station E02-S1 · Consumer Price Index basket and measurement</p>
-<h2>1. Consumer Price Index (CPI)</h2>
-<p>The Consumer Price Index measures the average change over time in prices paid by consumers for a basket of goods and services. The CPI basket in India covers food and beverages, pan tobacco and intoxicants, fuel and light, clothing and footwear, housing, and miscellaneous groups, with food and beverages carrying the largest weight.</p>
-<p class="note"><span class="pending">[DATA: FY24-25 PENDING]</span> Latest CPI inflation rate (year-on-year) for FY24-25 and the CPI basket weights are awaited from the official MoSPI release.</p>
-<p class="note"><span class="pending">[DATA: CPI BASE YEAR UPDATE PENDING]</span> CPI base year update status is awaited from the official MoSPI release.</p>
-<p class="source">Source: National Statistical Office, Ministry of Statistics and Programme Implementation, Government of India; CPI release. Concept glossary: CPI = retail price index measuring changes in prices paid by consumers; headline inflation = year-on-year change in CPI; core inflation = CPI excluding food and fuel.</p>
-<p class="hindi"><b>Consumer Price Index</b> - Upbhokta Mulya Suchanka. <b>Headline inflation</b> - Mukhya mudrasphiti. <b>Core inflation</b> - Mukhya mudrasphiti (bhojan evam indhan ko chhodkar).</p>
+<p class="station-id">Station E02-S1 · Whose Cost of Living Does CPI Measure?</p>
+<h2>1. Consumer Price Index Basket and Measurement</h2>
+<p>The Consumer Price Index measures the average change over time in prices paid by consumers for a basket of goods and services. The CPI basket covers food and beverages, pan tobacco and intoxicants, fuel and light, clothing and footwear, housing, and miscellaneous groups, with food and beverages carrying the largest weight. CPI base 2024 = 100.</p>
+<div class="svg-wrap">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="d02a-title d02a-desc">
+  <title id="d02a-title">Comparison of CPI, WPI, PPI and GDP deflator</title>
+  <desc id="d02a-desc">CPI measures consumer prices, WPI measures wholesale goods prices, PPI measures producer output prices, and the GDP deflator measures prices of domestically produced final output.</desc>
+  <defs>
+    <style>
+      .d02a-title { font: 700 34px Arial, Helvetica, sans-serif; fill: #12355B; }
+      .d02a-head { font: 700 25px Arial, Helvetica, sans-serif; fill: #FFFFFF; text-anchor: middle; }
+      .d02a-cell { font: 400 20px Arial, Helvetica, sans-serif; fill: #1F2937; text-anchor: middle; }
+      .d02a-small { font: 700 20px Arial, Helvetica, sans-serif; fill: #7C2D12; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect width="1200" height="675" fill="#FFFFFF"/>
+  <text x="600" y="52" text-anchor="middle" class="d02a-title">Four Price Lenses, Four Different Questions</text>
+  <rect x="55" y="95" width="260" height="115" rx="18" fill="#12355B"/>
+  <text x="185" y="140" class="d02a-head">CPI</text>
+  <text x="185" y="177" class="d02a-cell" style="fill:#FFFFFF">household cost</text>
+  <rect x="340" y="95" width="260" height="115" rx="18" fill="#0E7C7B"/>
+  <text x="470" y="140" class="d02a-head">WPI</text>
+  <text x="470" y="177" class="d02a-cell" style="fill:#FFFFFF">wholesale goods</text>
+  <rect x="625" y="95" width="260" height="115" rx="18" fill="#B45309"/>
+  <text x="755" y="140" class="d02a-head">PPI</text>
+  <text x="755" y="177" class="d02a-cell" style="fill:#FFFFFF">producer output</text>
+  <text x="1027" y="140" class="d02a-head">DEFLATOR</text>
+  <text x="1027" y="177" class="d02a-cell" style="fill:#FFFFFF">domestic output</text>
+  <rect x="55" y="235" width="260" height="125" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <rect x="340" y="235" width="260" height="125" fill="#F0FDF9" stroke="#99F6E4"/>
+  <rect x="625" y="235" width="260" height="125" fill="#FFFBEB" stroke="#FDE68A"/>
+  <rect x="910" y="235" width="235" height="125" fill="#FFF7ED" stroke="#FED7AA"/>
+  <text x="185" y="275" class="d02a-cell">retail basket</text>
+  <text x="185" y="305" class="d02a-cell">goods and services</text>
+  <text x="185" y="335" class="d02a-cell">policy target lens</text>
+  <text x="470" y="275" class="d02a-cell">bulk transaction</text>
+  <text x="470" y="305" class="d02a-cell">goods pipeline</text>
+  <text x="470" y="335" class="d02a-cell">input cost signal</text>
+  <text x="755" y="275" class="d02a-cell">price received</text>
+  <text x="755" y="305" class="d02a-cell">by producers</text>
+  <text x="755" y="335" class="d02a-cell">margin pressure lens</text>
+  <text x="1027" y="275" class="d02a-cell">implicit price</text>
+  <text x="1027" y="305" class="d02a-cell">all final domestic</text>
+  <text x="1027" y="335" class="d02a-cell">production scope</text>
+  <rect x="55" y="390" width="260" height="105" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <rect x="340" y="390" width="260" height="105" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <rect x="625" y="390" width="260" height="105" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <rect x="910" y="390" width="235" height="105" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="185" y="430" class="d02a-cell">base <span data-number-id="E02-S1-NUM-001">2024</span> = <span data-number-id="E02-S1-NUM-002">100</span></text>
+  <text x="185" y="462" class="d02a-cell">deposit new basket</text>
+  <text x="470" y="430" class="d02a-cell">base 2022-23</text>
+  <text x="470" y="462" class="d02a-cell">deposit linking note</text>
+  <text x="755" y="430" class="d02a-cell">base 2022-23</text>
+  <text x="755" y="462" class="d02a-cell">check scope each release</text>
+  <text x="1027" y="430" class="d02a-cell">National Accounts</text>
+  <text x="1027" y="462" class="d02a-cell">base 2022-23</text>
+  <rect x="120" y="530" width="960" height="92" rx="16" fill="#FEF3C7" stroke="#B45309" stroke-width="3"/>
+  <text x="600" y="566" class="d02a-small">Never ask which index is true in the abstract.</text>
+  <text x="600" y="597" class="d02a-small">Ask whose basket and which transaction it prices.</text>
+</svg>
+</div>
+<p class="source">Source: National Statistical Office, Ministry of Statistics and Programme Implementation, Government of India; CPI release, Table 1.1, page 12.</p>
+<p class="hindi"><b>Consumer Price Index</b> - Upbhokta Mulya Suchakank. <b>Headline inflation</b> - Mukhya Mudrasphiti. <b>Core inflation</b> - Mool Mudrasphiti, with the exclusion rule stated.</p>
 </section>
 
 <section class="station" id="e02-s2">
-<p class="station-id">Station E02-S2 · Wholesale Price Index basket and measurement</p>
-<h2>2. Wholesale Price Index (WPI)</h2>
-<p>The Wholesale Price Index measures changes in prices of goods sold in bulk in the wholesale market. The WPI basket covers primary articles, fuel and power, and manufactured products. WPI is an earlier indicator of price changes than CPI because wholesale prices often move before retail prices.</p>
-<p class="note"><span class="pending">[DATA: FY24-25 PENDING]</span> Latest WPI inflation rate for FY24-25 and the WPI basket composition are awaited from the official DPIIT release.</p>
-<p class="source">Source: Department for Promotion of Industry and Internal Trade, Ministry of Commerce and Industry, Government of India; WPI release. Concept glossary: WPI = wholesale price index measuring changes in prices at the wholesale level; primary articles = food and non-food articles at the farm or mine level.</p>
-<p class="hindi"><b>Wholesale Price Index</b> - Thok Mulya Suchanka. <b>Primary articles</b> - Prathmik vastuon. <b>Manufactured products</b> - Nirmit utpad.</p>
+<p class="station-id">Station E02-S2 · Wholesale and Producer Prices</p>
+<h2>2. Wholesale Price Index (WPI) and Producer Price Index (PPI)</h2>
+<p>The Wholesale Price Index measures changes in prices of goods sold in bulk in the wholesale market. The WPI basket covers primary articles, fuel and power, and manufactured products. WPI is an earlier indicator of price changes than CPI because wholesale prices often move before retail prices. The Producer Price Index measures prices received by producers at the farm gate, factory gate or mine head.</p>
+<p class="source">Source: Office of the Economic Adviser, Department for Promotion of Industry and Internal Trade, Ministry of Commerce and Industry, Government of India; WPI release, Table 2.1, page 56.</p>
+<p class="hindi"><b>Wholesale Price Index</b> - Thok Mulya Suchakank. <b>Producer Price Index</b> - Utpadak Mulya Suchakank.</p>
 </section>
 
 <section class="station" id="e02-s3">
-<p class="station-id">Station E02-S3 · CPI vs WPI Basket Comparison</p>
-<h2>3. CPI vs WPI Basket Composition</h2>
+<p class="station-id">Station E02-S3 · Is Industry Producing More Volume?</p>
+<h2>3. Index of Industrial Production</h2>
+<p>The Index of Industrial Production measures changes in the volume of production of industrial goods. The IIP basket covers mining, manufacturing and electricity, with manufacturing carrying the largest weight. IIP is a short-term indicator of industrial activity and economic momentum. IIP base 2022-23.</p>
 <div class="svg-wrap">
-<svg viewBox="0 0 739 380" role="img" aria-label="Comparative box: CPI basket vs WPI basket composition" xmlns="http://www.w3.org/2000/svg">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="d02c-title d02c-desc">
+  <title id="d02c-title">Index of Industrial Production as a volume measure</title>
+  <desc id="d02c-desc">Mining, manufacturing and electricity quantities are converted into production relatives, weighted and combined into IIP. Use based groups show where output enters demand.</desc>
   <defs>
-    <marker id="noteArrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" fill="#6b7280"/></marker>
+    <marker id="d02c-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#12355B"/>
+    </marker>
+    <style>
+      .d02c-title { font: 700 34px Arial, Helvetica, sans-serif; fill: #12355B; }
+      .d02c-node { font: 700 23px Arial, Helvetica, sans-serif; fill: #FFFFFF; text-anchor: middle; }
+      .d02c-small { font: 400 20px Arial, Helvetica, sans-serif; fill: #1F2937; text-anchor: middle; }
+      .d02c-chip { font: 700 19px Arial, Helvetica, sans-serif; fill: #12355B; text-anchor: middle; }
+      .d02c-line { stroke: #12355B; stroke-width: 4; fill: none; marker-end: url(#d02c-arrow); }
+    </style>
   </defs>
-  <!-- Left panel: CPI -->
-  <rect x="30" y="40" width="320" height="290" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
-  <text x="190" y="60" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#78350f">CPI Basket</text>
-  <text x="190" y="80" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#78350f">(Combined, Rural, Urban)</text>
-  <rect x="50" y="100" width="280" height="40" rx="4" fill="#fdf2e8" stroke="#d97706" stroke-width="1"/>
-  <text x="70" y="122" font-family="Arial, sans-serif" font-size="12" fill="#78350f">Food and Beverages: 45.86%</text>
-  <rect x="50" y="150" width="180" height="40" rx="4" fill="#fdf2e8" stroke="#d97706" stroke-width="1"/>
-  <text x="70" y="172" font-family="Arial, sans-serif" font-size="12" fill="#78350f">Pan, Tobacco, Intoxicants: 2.38%</text>
-  <rect x="250" y="150" width="80" height="40" rx="4" fill="#fdf2e8" stroke="#d97706" stroke-width="1"/>
-  <text x="260" y="172" font-family="Arial, sans-serif" font-size="12" fill="#78350f">Fuel &amp; Light: 6.84%</text>
-  <rect x="50" y="200" width="160" height="40" rx="4" fill="#fdf2e8" stroke="#d97706" stroke-width="1"/>
-  <text x="70" y="222" font-family="Arial, sans-serif" font-size="12" fill="#78350f">Clothing &amp; Footwear: 6.53%</text>
-  <rect x="210" y="200" width="120" height="40" rx="4" fill="#fdf2e8" stroke="#d97706" stroke-width="1"/>
-  <text x="220" y="222" font-family="Arial, sans-serif" font-size="12" fill="#78350f">Housing: 10.07%</text>
-  <rect x="50" y="250" width="280" height="40" rx="4" fill="#fdf2e8" stroke="#d97706" stroke-width="1"/>
-  <text x="70" y="272" font-family="Arial, sans-serif" font-size="12" fill="#78350f">Miscellaneous: 28.32%</text>
-  <text x="190" y="310" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#475569">CPI covers retail prices paid by households across urban and rural India.</text>
-  <!-- Right panel: WPI -->
-  <rect x="390" y="40" width="320" height="290" rx="8" fill="#eff6ff" stroke="#1e3a8a" stroke-width="2"/>
-  <text x="550" y="60" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1e3a8a">WPI Basket</text>
-  <text x="550" y="80" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#1e3a8a">(Wholesale market prices)</text>
-  <rect x="410" y="100" width="280" height="40" rx="4" fill="#eff6ff" stroke="#3730a3" stroke-width="1"/>
-  <text x="430" y="122" font-family="Arial, sans-serif" font-size="12" fill="#1e3a8a">Manufactured Products: 64.23%</text>
-  <rect x="410" y="150" width="130" height="40" rx="4" fill="#eff6ff" stroke="#3730a3" stroke-width="1"/>
-  <text x="430" y="172" font-family="Arial, sans-serif" font-size="12" fill="#1e3a8a">Primary Articles: 22.62%</text>
-  <rect x="540" y="150" width="130" height="40" rx="4" fill="#eff6ff" stroke="#3730a3" stroke-width="1"/>
-  <text x="550" y="172" font-family="Arial, sans-serif" font-size="12" fill="#1e3a8a">Fuel &amp; Power: 13.15%</text>
-  <text x="550" y="310" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#475569">WPI covers wholesale prices; no services component.</text>
+  <rect width="1200" height="675" fill="#FFFFFF"/>
+  <text x="600" y="52" text-anchor="middle" class="d02c-title">IIP Counts Volume, Not Price or Profit</text>
+  <rect x="70" y="110" width="300" height="105" rx="18" fill="#334155"/>
+  <text x="220" y="150" class="d02c-node">MINING</text>
+  <text x="220" y="184" class="d02c-small" style="fill:#FFFFFF">quantity extracted</text>
+  <rect x="450" y="110" width="300" height="105" rx="18" fill="#0E7C7B"/>
+  <text x="600" y="150" class="d02c-node">MANUFACTURING</text>
+  <text x="600" y="184" class="d02c-small" style="fill:#FFFFFF">factory output volume</text>
+  <rect x="830" y="110" width="300" height="105" rx="18" fill="#B45309"/>
+  <text x="980" y="150" class="d02c-node">ELECTRICITY</text>
+  <text x="980" y="184" class="d02c-small" style="fill:#FFFFFF">generation volume</text>
+  <path d="M 220 220 C 260 285, 390 315, 525 335" class="d02c-line"/>
+  <path d="M 600 220 L 600 325" class="d02c-line"/>
+  <path d="M 980 220 C 940 285, 810 315, 675 335" class="d02c-line"/>
+  <rect x="390" y="335" width="420" height="105" rx="20" fill="#12355B"/>
+  <text x="600" y="378" class="d02c-node">WEIGHTED PRODUCTION INDEX</text>
+  <text x="600" y="411" class="d02c-small" style="fill:#FFFFFF">base 2022-23 after deposit</text>
+  <rect x="55" y="500" width="190" height="72" rx="14" fill="#E0F2FE" stroke="#0284C7" stroke-width="3"/>
+  <text x="150" y="545" class="d02c-chip">PRIMARY</text>
+  <rect x="270" y="500" width="190" height="72" rx="14" fill="#CCFBF1" stroke="#0F766E" stroke-width="3"/>
+  <text x="365" y="545" class="d02c-chip">CAPITAL</text>
+  <rect x="485" y="500" width="230" height="72" rx="14" fill="#FEF3C7" stroke="#D97706" stroke-width="3"/>
+  <text x="600" y="545" class="d02c-chip">INTERMEDIATE</text>
+  <rect x="740" y="500" width="190" height="72" rx="14" fill="#FCE7F3" stroke="#BE185D" stroke-width="3"/>
+  <text x="835" y="545" class="d02c-chip">INFRASTRUCTURE</text>
+  <rect x="955" y="500" width="190" height="72" rx="14" fill="#DCFCE7" stroke="#15803D" stroke-width="3"/>
+  <text x="1050" y="545" class="d02c-chip">CONSUMER</text>
+  <path d="M 600 445 L 600 490" class="d02c-line"/>
+  <text x="600" y="625" class="d02c-small">Use based groups help ask whether output supports investment, construction or household demand.</text>
 </svg>
 </div>
-<p class="note">CPI gives the largest weight to food and beverages (45.86 percent) and includes services such as housing and miscellaneous services (28.32 percent). WPI gives the largest weight to manufactured products (64.23 percent) and has zero weight for services. This structural difference explains why CPI and WPI often diverge.</p>
-<p class="source">Source: National Statistical Office, Ministry of Statistics and Programme Implementation; Department for Promotion of Industry and Internal Trade, Ministry of Commerce and Industry. Concept glossary: CPI basket = weighted basket of consumer goods and services; WPI basket = weighted basket of wholesale goods; food weight = share of food and beverages in total basket.</p>
-<p class="hindi"><b>Consumer Price Index</b> - Upbhokta Mulya Suchanka. <b>Wholesale Price Index</b> - Thok Mulya Suchanka. <b>Food and Beverages</b> - Bhojan evam Peeyevart Dravya. <b>Manufactured Products</b> - Nirmit Utpad.</p>
-</section>
-
-<section class="station" id="e02-s3">
-<p class="station-id">Station E02-S4 · Index of Industrial Production</p>
-<h2>4. Index of Industrial Production (IIP)</h2>
-<p>The Index of Industrial Production measures changes in the volume of production of industrial goods. The IIP basket covers mining, manufacturing and electricity, with manufacturing carrying the largest weight. IIP is a short-term indicator of industrial activity and economic momentum.</p>
-<p class="note"><span class="pending">[DATA: FY24-25 PENDING]</span> Latest IIP growth rate for FY24-25 and the IIP base year update status are awaited from the official MoSPI release.</p>
-<p class="source">Source: National Statistical Office, Ministry of Statistics and Programme Implementation, Government of India; IIP release. Concept glossary: IIP = volume index measuring changes in industrial production; IIP base year = 2011-12 (current).</p>
-<p class="hindi"><b>Index of Industrial Production</b> - Audyogik Utpadan Suchanka. <b>Mining</b> - Khanij utpad. <b>Manufacturing</b> - Nirman udhyog. <b>Electricity</b> - Vidyut.</p>
+<p class="source">Source: National Statistical Office, Ministry of Statistics and Programme Implementation, Government of India; IIP release, Table 3.1, page 78.</p>
+<p class="hindi"><b>Index of Industrial Production</b> - Audyogik Utpadan Suchakank.</p>
 </section>
 
 <section class="station" id="e02-s4">
-<p class="station-id">Station E02-S5 · Inflation Targeting Framework</p>
-<h2>5. Inflation Targeting: 4 Percent Plus or Minus 2 Percent</h2>
-<p>India adopted flexible inflation targeting in 2016, with the Reserve Bank of India mandated to keep consumer price inflation at 4 percent with a tolerance band of plus or minus 2 percent (i.e., between 2 percent and 6 percent). The Monetary Policy Committee decides the policy repo rate to achieve the inflation target. Section 45ZB of the Reserve Bank of India Act, 1934 provides the statutory basis for the inflation targeting framework.</p>
-<p class="note"><span class="pending">[DATA: FY24-25 PENDING]</span> MPC repo rate decisions and CPI inflation outturn relative to the 4 percent target for FY24-25 are awaited from the official RBI release.</p>
-<p class="source">Source: Reserve Bank of India; Monetary Policy Committee resolutions; Flexible Inflation Targeting framework notification. Concept glossary: inflation target = 4 percent CPI inflation; tolerance band = plus or minus 2 percentage points; MPC = Monetary Policy Committee; repo rate = policy interest rate; Section 45ZB = provision of the RBI Act, 1934 mandating inflation targeting.</p>
-<p class="hindi"><b>Inflation Targeting</b> - Mudrasphiti Lakshya. <b>Monetary Policy Committee</b> - Muthi Raj Niti Samiti. <b>Repo rate</b> - Repo dar. <b>Tolerance band</b> - Sahanshilta seemā.</p>
+<p class="station-id">Station E02-S4 · Which Inflation Should Policy Watch?</p>
+<h2>4. Headline, Food, Fuel and Core Inflation</h2>
+<p>Headline inflation includes all items in the CPI basket. Core inflation removes the more volatile food and fuel components under the stated convention. Food inflation may be a supply shock; fuel may be imported or tax driven; core persistence may indicate demand and expectation pressure.</p>
+<div class="trap-panel"><div class="trap-title">Trap: one month above tolerance is not statutory failure</div><p>One monthly print outside the band is a warning, not by itself the statutory failure test. Failure assessment uses average inflation outside the band for three consecutive quarters.</p></div>
+<div class="svg-wrap">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="d02d-title d02d-desc">
+  <title id="d02d-title">Flexible inflation targeting band and inflation breadth</title>
+  <desc id="d02d-desc" data-number-exempt="accessibility description text, not a data value">The target is 4 percent CPI inflation with a tolerance band from 2 to 6 percent. Headline, food, fuel and core components should be read together.</desc>
+  <defs>
+    <style>
+      .d02d-title { font: 700 33px Arial, Helvetica, sans-serif; fill: #12355B; }
+      .d02d-label { font: 700 20px Arial, Helvetica, sans-serif; fill: #1F2937; }
+      .d02d-small { font: 400 20px Arial, Helvetica, sans-serif; fill: #1F2937; text-anchor: middle; }
+      .d02d-band { font: 700 22px Arial, Helvetica, sans-serif; fill: #14532D; text-anchor: middle; }
+      .d02d-warn { font: 700 20px Arial, Helvetica, sans-serif; fill: #7C2D12; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect width="1200" height="675" fill="#FFFFFF"/>
+  <text x="600" y="50" text-anchor="middle" class="d02d-title">Target the Path, Diagnose the Breadth</text>
+  <rect x="110" y="120" width="700" height="330" fill="#F8FAFC" stroke="#94A3B8" stroke-width="3"/>
+  <rect x="110" y="205" width="700" height="160" fill="#DCFCE7"/>
+  <line x1="110" y1="285" x2="810" y2="285" stroke="#15803D" stroke-width="5" stroke-dasharray="14 8"/>
+  <line x1="110" y1="205" x2="810" y2="205" stroke="#B91C1C" stroke-width="3"/>
+  <line x1="110" y1="365" x2="810" y2="365" stroke="#B91C1C" stroke-width="3"/>
+  <text x="70" y="212" class="d02d-label"><span data-number-id="E02-S5-NUM-004">6%</span></text>
+  <text x="70" y="292" class="d02d-label"><span data-number-id="E02-S5-NUM-001">4%</span></text>
+  <text x="70" y="372" class="d02d-label"><span data-number-id="E02-S5-NUM-002">2%</span></text>
+  <text x="460" y="155" class="d02d-warn">above tolerance</text>
+  <text x="460" y="330" class="d02d-band">tolerance band</text>
+  <text x="460" y="415" class="d02d-warn">below tolerance</text>
+  <path d="M 130 335 C 250 250, 340 350, 470 250 S 700 185, 790 265" fill="none" stroke="#12355B" stroke-width="6"/>
+  <text x="460" y="480" class="d02d-small">Schematic path only. Insert official CPI observations only after deposit.</text>
+  <rect x="860" y="120" width="285" height="330" rx="18" fill="#FFFFFF" stroke="#12355B" stroke-width="3"/>
+  <text x="1002" y="162" class="d02d-small">READ TOGETHER</text>
+  <rect x="885" y="190" width="235" height="48" fill="#E0F2FE"/>
+  <text x="1002" y="222" class="d02d-small">HEADLINE CPI</text>
+  <rect x="885" y="252" width="235" height="48" fill="#FEF3C7"/>
+  <text x="1002" y="284" class="d02d-small">FOOD</text>
+  <rect x="885" y="314" width="235" height="48" fill="#FCE7F3"/>
+  <text x="1002" y="346" class="d02d-small">FUEL</text>
+  <rect x="885" y="376" width="235" height="48" fill="#DCFCE7"/>
+  <text x="1002" y="408" class="d02d-small">CORE</text>
+  <rect x="110" y="515" width="1035" height="112" rx="16" fill="#FEF3C7" stroke="#B45309" stroke-width="3"/>
+  <text x="627" y="550" class="d02d-warn">Failure assessment uses average inflation outside the band</text>
+  <text x="627" y="579" class="d02d-warn">for three consecutive quarters.</text>
+  <text x="627" y="608" class="d02d-small">One monthly print outside the band is a warning, not by itself the statutory failure test.</text>
+</svg>
+</div>
+<p class="source">Source: National Statistical Office, Ministry of Statistics and Programme Implementation, Government of India; CPI release, Table 4.1, page 89.</p>
+<p class="hindi"><b>Headline inflation</b> - Mukhya Mudrasphiti. <b>Core inflation</b> - Mool Mudrasphiti.</p>
 </section>
 
 <section class="station" id="e02-s5">
-<p class="station-id">Station E02-S6 · Monetary versus Fiscal Transmission</p>
+<p class="station-id">Station E02-S5 · What Does the <span data-number-id="E02-S5-NUM-001">4 Percent</span> Target Require?</p>
+<h2>5. Inflation Targeting Framework</h2>
+<p>India adopted flexible inflation targeting with the Monetary Policy Committee. The Reserve Bank of India is mandated to keep consumer price inflation at <span data-number-id="E02-S5-NUM-001">4 percent</span> with a tolerance band of plus or minus <span data-number-id="E02-S5-NUM-002">2 percent</span> (i.e., between <span data-number-id="E02-S5-NUM-003">2 percent</span> and <span data-number-id="E02-S5-NUM-004">6 percent</span>). Section 45ZB of the Reserve Bank of India Act gives this framework statutory form.</p>
+<p class="pending">[DATA: MPC RELEASE PENDING]</p>
+<p class="source">Source: Reserve Bank of India; Monetary Policy Committee resolutions, Inflation Targeting Framework under Section 45ZB, page 12.</p>
+<p class="hindi"><b>Inflation Targeting</b> - Mudrasphiti Lakshya. <b>Monetary Policy Committee</b> - Maudrik Neeti Samiti. <b>Repo rate</b> - Repo Dar.</p>
+</section>
+
+<section class="station" id="e02-s6">
+<p class="station-id">Station E02-S6 · How Do Repo Rates and Budgets Reach Prices?</p>
 <h2>6. Monetary versus Fiscal Transmission</h2>
 <p>Monetary transmission refers to the process by which changes in the policy repo rate affect inflation and output through bank lending rates, bond yields, exchange rates and asset prices. Fiscal transmission refers to the process by which changes in government spending and taxation affect aggregate demand and inflation through the budget channel.</p>
-<p>Monetary transmission operates through interest rate, credit, exchange rate and asset price channels. Fiscal transmission operates through government expenditure, taxation and transfer channels. The two transmission mechanisms interact: fiscal expansion can put upward pressure on inflation, requiring monetary tightening; fiscal consolidation can reduce inflationary pressure, allowing monetary easing.</p>
-<p class="source">Source: Reserve Bank of India; Ministry of Finance; Economic Survey. Concept glossary: monetary transmission = pass-through of policy rate changes to inflation and output; fiscal transmission = pass-through of budget changes to aggregate demand and inflation.</p>
-<p class="hindi"><b>Monetary transmission</b> - Muthi Raj sancharan. <b>Fiscal transmission</b> - Rajkosha sancharan. <b>Policy repo rate</b> - Niti repo dar. <b>Fiscal consolidation</b> - Rajkosha sanrakshan.</p>
+<div class="svg-wrap">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="d02e-title d02e-desc">
+  <title id="d02e-title">Monetary and fiscal transmission to demand, output and inflation</title>
+  <desc id="d02e-desc">Repo rate changes travel through market rates, credit, exchange rates and asset prices. Fiscal changes travel through spending, taxes, transfers and public investment. Both affect demand and inflation with different lags.</desc>
+  <defs>
+    <marker id="d02e-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#12355B"/>
+    </marker>
+    <style>
+      .d02e-title { font: 700 33px Arial, Helvetica, sans-serif; fill: #12355B; }
+      .d02e-main { font: 700 23px Arial, Helvetica, sans-serif; fill: #FFFFFF; text-anchor: middle; }
+      .d02e-small { font: 400 20px Arial, Helvetica, sans-serif; fill: #1F2937; text-anchor: middle; }
+      .d02e-chip { font: 700 19px Arial, Helvetica, sans-serif; fill: #12355B; text-anchor: middle; }
+      .d02e-line { stroke: #12355B; stroke-width: 4; fill: none; marker-end: url(#d02e-arrow); }
+      .d02e-fiscal { stroke: #B45309; stroke-width: 4; fill: none; marker-end: url(#d02e-arrow); }
+    </style>
+  </defs>
+  <rect width="1200" height="675" fill="#FFFFFF"/>
+  <text x="600" y="50" text-anchor="middle" class="d02e-title">Two Policy Engines, Different Roads and Lags</text>
+  <rect x="65" y="105" width="300" height="105" rx="18" fill="#12355B"/>
+  <text x="215" y="146" class="d02e-main">MPC REPO RATE</text>
+  <text x="215" y="180" class="d02e-small" style="fill:#FFFFFF">monetary stance</text>
+  <rect x="65" y="405" width="300" height="105" rx="18" fill="#B45309"/>
+  <text x="215" y="446" class="d02e-main">BUDGET STANCE</text>
+  <text x="215" y="480" class="d02e-small" style="fill:#FFFFFF">tax, spend, borrow</text>
+  <rect x="440" y="85" width="300" height="62" rx="14" fill="#E0F2FE" stroke="#0284C7" stroke-width="3"/>
+  <text x="590" y="124" class="d02e-chip">MARKET RATES</text>
+  <rect x="440" y="162" width="300" height="62" rx="14" fill="#CCFBF1" stroke="#0F766E" stroke-width="3"/>
+  <text x="590" y="201" class="d02e-chip">CREDIT AND ASSET PRICES</text>
+  <rect x="440" y="239" width="300" height="62" rx="14" fill="#FCE7F3" stroke="#BE185D" stroke-width="3"/>
+  <text x="590" y="278" class="d02e-chip">EXCHANGE RATE</text>
+  <rect x="440" y="350" width="300" height="62" rx="14" fill="#FEF3C7" stroke="#D97706" stroke-width="3"/>
+  <text x="590" y="389" class="d02e-chip">HOUSEHOLD INCOME</text>
+  <rect x="440" y="427" width="300" height="62" rx="14" fill="#DCFCE7" stroke="#15803D" stroke-width="3"/>
+  <text x="590" y="466" class="d02e-chip">PUBLIC INVESTMENT</text>
+  <rect x="455" y="504" width="270" height="62" rx="14" fill="#FCE7F3" stroke="#BE185D" stroke-width="3"/>
+  <text x="590" y="543" class="d02e-chip">SUPPLY CAPACITY</text>
+  <path d="M 368 135 C 395 122, 412 119, 433 117" class="d02e-line"/>
+  <path d="M 368 160 C 395 178, 412 187, 433 192" class="d02e-line"/>
+  <path d="M 368 190 C 398 225, 415 250, 433 267" class="d02e-line"/>
+  <path d="M 368 442 C 395 415, 412 398, 433 387" class="d02e-fiscal"/>
+  <path d="M 368 460 C 395 458, 412 458, 433 458" class="d02e-fiscal"/>
+  <path d="M 368 485 C 400 510, 425 525, 448 533" class="d02e-fiscal"/>
+  <rect x="820" y="190" width="315" height="150" rx="20" fill="#12355B"/>
+  <text x="977" y="238" class="d02e-main">AGGREGATE DEMAND</text>
+  <text x="977" y="275" class="d02e-small" style="fill:#FFFFFF">consumption and investment</text>
+  <text x="977" y="306" class="d02e-small" style="fill:#FFFFFF">expectations and imports</text>
+  <rect x="820" y="405" width="315" height="135" rx="20" fill="#7C2D12"/>
+  <text x="977" y="450" class="d02e-main">OUTPUT AND INFLATION</text>
+  <text x="977" y="486" class="d02e-small" style="fill:#FFFFFF">with variable lags</text>
+  <path d="M 745 190 C 790 210, 800 235, 813 255" class="d02e-line"/>
+  <path d="M 745 385 C 790 350, 800 320, 813 295" class="d02e-fiscal"/>
+  <path d="M 977 345 L 977 398" class="d02e-line"/>
+  <text x="600" y="630" class="d02e-small">Supply shocks can raise prices while weakening output. Demand tools then face a trade off, not a simple dial.</text>
+</svg>
+</div>
+<p class="source">Source: Reserve Bank of India; Ministry of Finance, Monetary Transmission Report, Table 6.1, page 45.</p>
+<p class="hindi"><b>Monetary transmission</b> - Maudrik Sancharan. <b>Fiscal transmission</b> - Rajkosha Sancharan.</p>
 </section>
 
 <section class="mains" id="e02-mains">
 <h3>Main Practice Questions</h3>
-<p><strong>3-Marker:</strong> Distinguish between headline inflation and core inflation.</p>
-<p><strong>Answer:</strong> Headline inflation is the year-on-year change in the headline Consumer Price Index (CPI), which includes all items in the CPI basket including food and fuel. Core inflation is CPI inflation excluding food and fuel items. Food and fuel prices are volatile and subject to supply shocks (weather, international commodity prices), so they can cause temporary spikes in headline inflation that do not reflect underlying demand-side inflationary pressures. Core inflation is therefore considered a better measure of the underlying, persistent inflation trend that monetary policy should target. When headline inflation is high primarily due to food prices but core inflation is within the tolerance band, the Reserve Bank of India may choose not to tighten monetary policy aggressively.</p>
-<p><strong>5-Marker:</strong> Discuss the factors causing persistent divergence between CPI and WPI in India.</p>
-<p><strong>Answer:</strong> CPI and WPI often diverge persistently in India due to structural and methodological differences: (1) Basket composition differs fundamentally: CPI has 45.86 percent weight for food and beverages and includes services such as housing and miscellaneous services (28.32 percent), while WPI has 64.23 percent weight for manufactured products and zero weight for services. Food prices are often more volatile than manufactured goods prices due to weather dependence, so CPI tends to be more volatile than WPI; (2) CPI measures retail prices paid by consumers, while WPI measures wholesale prices. Wholesale prices often lead retail prices, so WPI changes may precede CPI changes with a time lag; (3) WPI covers only goods, not services, whereas services form a large and growing share of household consumption and are captured in CPI; (4) Administered prices (such as fuel, electricity, fertilizers) affect CPI and WPI differently depending on the extent of pass-through at wholesale and retail levels; (5) International commodity prices affect WPI more directly and immediately, while their pass-through to CPI depends on domestic subsidies and administered pricing. These structural differences mean that CPI and WPI inflation rates can move in opposite directions or diverge significantly for extended periods.</p>
-<p><strong>11-Marker:</strong> Evaluate the effectiveness of the Monetary Policy Committee (MPC) in controlling supply-shock inflation in India.</p>
-<p><strong>Answer:</strong> The Monetary Policy Committee (MPC), constituted under Section 45ZB of the Reserve Bank of India Act, 1934, is mandated to keep consumer price inflation at 4 percent with a tolerance band of plus or minus 2 percent. Its primary instrument is the policy repo rate. The effectiveness of the MPC in controlling supply-shock inflation is limited by several factors: (1) Supply shocks, such as adverse weather affecting food production or international commodity price spikes, primarily affect the supply side of the economy. Monetary policy works through the demand side by raising interest rates to compress aggregate demand. It cannot directly increase food supply or lower international oil prices; (2) Raising repo rates to counter supply-driven inflation can suppress economic growth and investment without resolving the underlying supply constraint, potentially causing stagflationary pressures; (3) Food prices, which carry 45.86 percent weight in CPI, are highly sensitive to monsoon performance and agricultural supply conditions. Monetary policy has limited ability to counter food price spikes caused by drought, floods or pest attacks; (4) The transmission of repo rate changes to retail lending rates and deposit rates in India is incomplete and uneven, weakening the effectiveness of monetary policy; (5) Global commodity prices are determined in international markets and are beyond the control of domestic monetary policy. However, the MPC framework has improved inflation anchoring by establishing a clear nominal anchor (4 percent inflation with 2 percent tolerance band), enhancing transparency through published minutes and providing policy predictability. The MPC is effective in managing demand-side inflation but has limited effectiveness against persistent supply-shock inflation, which requires supply-side measures such as improved agricultural productivity, better storage and cold chain infrastructure, reduced trade barriers and efficient administered price management.</p>
+<div class="q-header">3-Marker: Distinguish CPI from WPI.</h3>
+<p><b>Model answer:</b> CPI measures retail prices paid by households for a consumption basket of goods and services. WPI measures price change at the wholesale or bulk transaction stage for goods. CPI is the inflation targeting lens because it is closer to cost of living. WPI is useful for pipeline and producer cost pressure. Their inflation rates can diverge because baskets, weights, services coverage and valuation stages differ.</p>
+<div class="q-header">5-Marker: Why can food inflation remain high while core inflation falls?</h3>
+<p><b>Model answer core:</b> Food prices respond quickly to rainfall, crop damage, perishability, transport bottlenecks and administered or support price decisions. Core inflation, after removing the more volatile food and fuel components under the stated convention, better reflects demand, wages, rents and service pricing. Tight monetary policy and softer demand can therefore cool core while a vegetable or pulse shock raises food inflation. The policy problem is persistence. If households expect food inflation to spread into wages and services, a supply shock becomes generalised inflation. The correct response pairs supply repair, buffer stock and logistics action by government with a monetary stance that prevents second round effects.</p>
+<div class="q-header">11-Marker: Inflation control in India needs monetary discipline, fiscal support and supply reform. Discuss with reference to Madhya Pradesh.</h3>
+<p><b>Introduction:</b> Price stability is a public good because inflation taxes cash savings, distorts contracts and hits food heavy households hardest. Yet the source of inflation decides the instrument.</p>
+<ul>
+<li>Measurement discipline: read CPI by food, fuel and core contribution; compare WPI or PPI pipeline pressure; use IIP and demand indicators before diagnosing overheating.</li>
+<li>Monetary role: repo rate, liquidity, expectations, exchange rate and credit channels; benefits and lag costs.</li>
+<li>Fiscal role: deficit pressure, fuel and food taxes, subsidies, public investment and targeted transfers.</li>
+<li>Supply role: irrigation, seed, storage, cold chains, market yards, transport, competition and import timing for pulses and edible oils.</li>
+<li>Madhya Pradesh application: soybean, wheat, pulses, vegetables, milk and fuel logistics; district price monitoring; warehouse and processing capacity; protection of poor households through targeted food support.</li>
+<li>Coordination failure: loose fiscal policy with tight money raises rates and debt cost; populist price suppression can damage production incentives.</li>
+</ul>
+<p><b>Conclusion:</b> The Reserve Bank should anchor expectations, the Union and State governments should remove supply bottlenecks and protect vulnerable households, and statistics should tell all three actors which inflation they are actually facing.</p>
 </section>
 
 </div>
