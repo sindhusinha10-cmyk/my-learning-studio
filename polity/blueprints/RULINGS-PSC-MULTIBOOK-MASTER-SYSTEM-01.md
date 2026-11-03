@@ -427,3 +427,4 @@ Every number below came from a command in this session, unpiped.
 | 85 | `tools/build_math_duty.py` | fc4c69356958 | 9251 | the station level mathematics duty register, generated from the book, with the reason recorded where no countable rule exists |
 | 86 | `tools/tests/test_representation_audit.py` | ab5b26ff7951 | 8941 | ten cases, 0 failures, including the 44 and 46 word ceiling edge, a copied figure, a rule with and without a sum, and three tools exiting 2 |
 | 87 | `polity/work/stories/00-INDEX-AUDITOR-1.md` | 3f08c188d560 | 1238 | eight stories A1-S-01 to A1-S-08 with persona, need, benefit, command acceptance criteria and negative tests, DEV_DONE and ACCEPTED kept apart |
+| 88 | `polity/blueprints/PROMPT-IMPLEMENTOR-52-01.md` | 078c4c2b572b | 12872 | the implementor order for the nine instruments: the nine assets by path, the code meanings, P84 to P92 in order, the unit loop, ten forbidden acts and the four commands the auditor checks first |
