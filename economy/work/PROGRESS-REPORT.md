@@ -1160,125 +1160,58 @@ This specification is not a parallel number ledger. Verified values must still e
 
 **Verdict:** **THE SPRINT 1 D1 AND DATA TWIN DESIGN IS COMPLETE. OFFICIAL DEPOSITS, VERIFIED NUMBERS AND BUILT ASSETS REMAIN AT ZERO. NO ECONOMY DISPLAY IS READY, ACCEPTED OR FINAL.**
 
-## Kilo Code Lane K - K0 Baseline Reconciliation
+## Auditor 2 Integrated English and Economy Programme 01
 
-**Date:** 3 November 2026
-
-**Lane:** K - Economics technical integrator and first moving implementor
+**Date:** 4 November 2026
 
 **Branch:** `arena/861081c9-mp`
 
-**Local HEAD:** `b04ccb3b7420bb964db8db55623fb5c1e8f1087a`
+**Planning base:** `e3ecaedf04db3bf936c05791836fae0837fb2155`
 
-**Remote HEAD:** `9f5633cce88d2b969a585a8911e40daf9018caa4` (1 commit ahead of local)
+**Branch integration head:** `b04ccb3b7420bb964db8db55623fb5c1e8f1087a`, preserved beneath this programme package and not accepted by it.
 
-**Launch parent:** `ec24e62eec09fa0d0372d9ac5bdb45b2aeadfba1` (already contains `b04ccb3` in history)
+**Scope:** Economics implementation allocation and sequencing only. No production HTML, source deposit, data row or asset state was changed by this programme entry.
 
-**Working tree:** Clean - all K0 diagnostic changes committed
+### Direction recorded
 
-### K0.1: Design and scoped implementation checks
+The user directed that English move to Cline in two Plan Mode then Act Mode lanes. Kilo Code will handle the remaining Economics. Auditor 2 and the user will support image prompts and other programme work. The Chief will be notified. English and Economics will be completed through one BMAD and SpecKit programme.
 
-| Check | Command | Exit | Findings |
-|---|---|---|---|
-| Design | `speckit_unit_check.py --mode design` | 0 | 44 units, 199 unit stories, 0 findings |
-| SKU-SRC-01 | `speckit_unit_check.py --unit SKU-SRC-01 --mode implementation` | 0 | 0 findings |
-| SKU-EXAM-01 | `speckit_unit_check.py --unit SKU-EXAM-01 --mode implementation` | 1 | 11 findings: zero counted official deposits, all 10 minimum categories missing |
-| SKU-CH01 | `speckit_unit_check.py --unit SKU-CH01 --mode implementation` | 1 | 12 findings: representations 0/24, assets 0/36, maths 0/6, facts 0/6, current 0/6, 7 product stories not DEV_DONE |
-| SKU-CH02 | `speckit_unit_check.py --unit SKU-CH02 --mode implementation` | 1 | 12 findings: representations 0/24, assets 0/36, maths 0/6, facts 0/6, current 0/6, 7 product stories not DEV_DONE |
-| SKU-VIS-01 | `speckit_unit_check.py --unit SKU-VIS-01 --mode implementation` | 1 | 2 findings: representations 0/624, assets 0/936 |
+### Kilo programme prompt issued
 
-### K0.2: Unit tests
+| File | Function |
+|---|---|
+| `economy/prompts/KILO-COMPLETE-ECONOMY-MASTER-PROMPT-05.md` | New programme master for baseline reconciliation, source and examination locks, Sprint 1, all remaining units and displays, Prelims, schemes, visuals, genuine Mains, generated surfaces and freeze |
+| `economy/prompts/KILO-SPRINT1-MASTER-PROMPT-04.md` | Retained detailed Sprint 1 station annex under Prompt 05 |
+| `book/ENGLISH-ECONOMY-COMPLETION-PROGRAMME-01.md` | Integrated BMAD and SpecKit programme, waves, role division and completion definition |
+| `book/AUDITOR2-WORK-QUEUE-ENGLISH-ECONOMY-01.tsv` | Auditor source, data, SVG, prompt, candidate and display gate queue |
+| `book/CHIEF-NOTIFICATION-ENGLISH-ECONOMY-01.md` | Copy ready Chief notification and decisions requested |
 
-| Command | Result | Failures |
-|---|---|---|
-| `python -m unittest discover -s economy/work/tests` | 9 of 37 fail | 9 failures |
+Prompt 05 requires Kilo to verify the PMF duplicate deletion recorded at `b04ccb3`, reconcile that head's test and structural audit regressions, and reopen its number ledger claims against the undeposited D1 evidence. It also requires an inventory of the legacy `01-macro-foundations.html` without silently deleting it or counting it as canonical. Display 02 remains the Sprint 1 gold production return after K0 reconciliation, before Display 01 lessons are applied.
 
-**Failure family:** `test_amended_chapter_drafts_fail_for_the_right_reasons` expects `missing station anchor e01-s4` in SKU-CH01 output, but current output shows representation/asset/maths/fact/current/story findings instead. The station anchors are present; the failure family shifted because Display 01 now has all 6 station anchors (verified) but lacks built research evidence.
+### Planning position
 
-### K0.3: Global audit
+Economy planning is execution ready, not complete. The 44 unit SpecKit system, 199 unit stories, 182 product stories, Sprint 1 blueprints, 24 D1 specification rows and 38 prototypes are ready. Official deposits, verified numbers, D2 closure, built assets and display acceptance remain open. At the planning base the strict audit reports 25 substantive failures, and built assets remain 0 of 936 controlled requests.
 
-| Command | Exit | Structural failures |
-|---|---|---|
-| `audit_economy.py --allow-incomplete` | 2 | 488 |
-| `audit_economy.py` (strict) | 2 | 488 |
+**Verdict:** **KILO PROMPT 05 IS ISSUED FOR ALL REMAINING ECONOMICS. KILO DOES NOT IMPLEMENT ENGLISH. SPRINT 1 PROMPT 04 REMAINS THE STATION ANNEX. NO ECONOMY DISPLAY IS READY, ACCEPTED OR FINAL.**
 
-### K0.4: nodash
+## Auditor 2 Active Support, Chief Reactivation and Panoramic Annex 01
 
-| Command | Exit | Dash codepoints |
-|---|---|---|
-| `tools/nodash.py` on both Display HTML files | 0 | 0 |
+**Date:** 4 November 2026
 
-### K0.5: Failure families diagnosed
+**Branch:** `arena/861081c9-mp`
 
-**Family 1 - Number ledger VERIFIED rows lack required fields:**
-- E01-S2-NUM-001 through E01-S3-NUM-003, E02-S1-NUM-001/002, E02-S5-NUM-001 through E02-S5-NUM-004
-- Missing: `definition_or_series`, `series_break_status`, `source_page_or_table`, `rounding_rule`, `page_home`, `data_twin_locator`
-- `series_break_status` is `''` (empty/unknown)
-- E02-S5-NUM rows additionally lack `denominator_label` (rate/ratio/share/index requirement)
+**Scope:** Support protocol, Chief Architect prompt and append-only image prompt amendment. No production HTML, asset candidate, data row or display status was changed.
 
-**Family 2 - E02-S0-NUM rows: station does not resolve:**
-- E02-S0-NUM-201 through E02-S0-NUM-228: `station_id` does not resolve to a valid station
-- Same missing fields as Family 1 plus `denominator_label` for rate/ratio/index rows
+### Files issued or amended
 
-**Family 3 - SVG text font size not resolvable:**
-- All SVG `<text>` elements in both Display 01 and Display 02 report "no resolvable font size"
-- Font sizes are defined in SVG `<style>` CSS classes; the audit cannot resolve class-based font sizes
-- Affects all 4 SVGs per display (8 total SVGs)
+| File | Function |
+|---|---|
+| `book/AUDITOR2-ACTIVE-SUPPORT-PROTOCOL-01.md` | Active help for Cline and Kilo, image studio workflow, Chief escalation and Omni Flow fallback |
+| `book/CHIEF-ARCHITECT-REACTIVATION-AND-SUPPORT-PROMPT-04.md` | Detailed Chief role, branch, Polity, prior guidance, current state, support and decision prompt |
+| `economy/assets/prompts/IMAGE-PROMPTS-16X9-PANORAMIC.md` | Original twelve Sprint 1 prompts preserved; draft annex added for Displays 03 to 26 and six English context scenes |
 
-**Family 4 - Register rate:**
-- Display 01: 9.58 per 1000, hits: coaching vocabulary 3, question in prose 2
-- Display 02: 11.18 per 1000, hits: coaching vocabulary 1, question in prose 6, filler 1
+The panoramic amendment is append-only against the prior file. The twelve controlled Sprint 1 `ASSET ID` entries remain twelve. Thirty annex entries use draft annex IDs and are not controlled releases, generated candidates, built assets or served images.
 
-**Family 5 - Sentence length:**
-- Display 02: sentence has 52 words (limit appears to be 45): "This display covers inflation and output indicators: the Consumer Price Index basket, the ..."
+Kilo may request Auditor help under the active support protocol during K0 and later unit work. The Chief may create or patch candidates. If those routes do not produce a proper raster candidate, Auditor 2 will give the Project Lead one exact Omni Flow prompt and review the returned candidate through controlled intake.
 
-**Family 6 - Representation and asset build incomplete:**
-- Representations built: 0 of 624
-- Assets built: 0 of 936
-
-**Family 7 - Research ingestion incomplete:**
-- 0 of 42 numbered requests are COMPLETED
-
-**Family 8 - Term and Hindi glossary:**
-- Zero VERIFIED rows
-
-**Family 9 - User story acceptance:**
-- 0 of 182 stories are ACCEPTED
-
-### K0.6: Resource inventory verification
-
-- 18 manifest rows in `RESOURCE-MANIFEST-01.tsv`, all DEPOSITED, all paths canonicalised to forward slashes
-- SHA-256 hashes verified for all 18 deposited PDFs
-- PMF IAS duplicate (en-dash variant) removed; hyphen canonical form retained
-- 17 remaining PDFs: 2 IMAGE_BASED_NEEDS_OCR (ER-01 Drishti, ER-04 NCERT Class X), 16 TEXT_LAYER
-- `chapter_map_status` remains IN_PROGRESS for all 18 rows
-- Official source inventory: OSR-001 to OSR-004 all PENDING (no official GDP/CPI/IIP/WPI-PPI packs deposited)
-- Examination source inventory: EXAM-001 to EXAM-003 (MPPSC syllabus + 2 coaching compilations, pattern reference only)
-- Zero counted official examination deposits
-
-### K0.7: HTML file inventory
-
-`economy/book/src/` contains:
-- `01-national-income-aggregates.html` - Canonical Display 01, 6 stations E01-S1 to E01-S6, 4 SVGs
-- `02-price-indices-and-macro-stability.html` - Canonical Display 02, 6 stations E02-S1 to E02-S6, 4 SVGs
-- `01-macro-foundations.html` - Legacy returned prototype, NOT canonical, must not be deleted without Auditor 2 disposition
-
-### K0.8: K0 baseline restoration status
-
-**The test baseline is NOT restored.** The 9 unit test failures and 488 structural failures are pre-existing conditions present at the K0 launch head. Lane K's prior work (ledger deduplication, source locator fixes, data-number-id additions) improved Display 01/02 mechanical compliance but did not resolve the research ledger, representation, asset, term glossary, or user story acceptance gaps.
-
-**Remaining failure families and next owners:**
-1. Number ledger VERIFIED row completion - Lane K (`SKU-DATA-01` number integration)
-2. E02-S0-NUM station resolution - Lane K (ledger repair)
-3. SVG font size resolution - Lane K (SVG/HTML production)
-4. Register rate and sentence length - Lane K (Display prose editing)
-5. Representation and asset build - Lane K (`SKU-VIS-01`, `SKU-CH01`, `SKU-CH02` D2)
-6. Research ingestion (0/42 COMPLETED) - Lane K (`SKU-RES-01`)
-7. Term/Hindi glossary VERIFIED rows - Lane K (`SKU-TERM-01`)
-8. User story acceptance (0/182) - Lane K (product stories)
-9. Official examination deposits (0 counted) - Lane K (`SKU-EXAM-01`)
-10. Official source packs (0 deposited) - Lane K (`SKU-SRC-01`)
-
-**K0 status:** BLOCKED. SUBMITTED FOR AUDITOR DIRECTION.
-
-The K0 reconciliation is complete. The baseline at `b04ccb3` is documented. Lane K is ready to proceed with `SKU-SRC-01` once official source pack availability is confirmed, or with `SKU-CH01`/`SKU-CH02` D1/D2 research ledger completion if source packs remain unavailable.
+**Verdict:** **ACTIVE KILO SUPPORT, CHIEF IMAGE HELP AND OMNI FLOW FALLBACK ARE ISSUED. THE SPRINT 1 PROMPT SET IS PRESERVED. NO ASSET OR ECONOMY DISPLAY IS READY, ACCEPTED OR FINAL.**

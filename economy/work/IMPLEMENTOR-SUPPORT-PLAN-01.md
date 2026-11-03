@@ -8,7 +8,11 @@
 
 **Implementor:** Kilo Code
 
-**Current prompt:** `economy/prompts/KILO-SPRINT1-MASTER-PROMPT-04.md`
+**Current programme prompt:** `economy/prompts/KILO-COMPLETE-ECONOMY-MASTER-PROMPT-05.md` governs all remaining Economics work.
+
+**Sprint 1 annex:** `economy/prompts/KILO-SPRINT1-MASTER-PROMPT-04.md` remains the detailed Display 01 and Display 02 station packet and is read under Prompt 05.
+
+**Active Auditor support:** `book/AUDITOR2-ACTIVE-SUPPORT-PROTOCOL-01.md` and `book/CHIEF-ARCHITECT-REACTIVATION-AND-SUPPORT-PROMPT-04.md`.
 
 **Image intake:** `economy/assets/source/IMAGE-CANDIDATE-INTAKE-01.md`
 

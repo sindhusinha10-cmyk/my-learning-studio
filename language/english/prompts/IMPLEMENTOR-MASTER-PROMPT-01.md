@@ -1,6 +1,8 @@
 # General English Implementor Master Prompt 01
 
-Copy everything below the line to the English implementor.
+**Status:** Retained as the station production annex. Role allocation and launch order are superseded by the Cline two lane programme in `language/english/work/COMPLETION-DIVISION-01.md`. Do not use this file alone to launch English work. Cline Lane A starts with `CLINE-A-PLAN-PROMPT-01.md`; Cline Lane B starts with `CLINE-B-PLAN-PROMPT-01.md`. Kilo does not implement English under the integrated programme.
+
+Copy everything below the line only when the current Cline lane prompt expressly calls for this annex.
 
 ---
 
