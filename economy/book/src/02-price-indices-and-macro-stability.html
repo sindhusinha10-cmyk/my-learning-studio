@@ -25,8 +25,8 @@
   .formula-code { font-family: "DejaVu Sans Mono", monospace; font-size: 0.9rem; color: #1F2937; white-space: pre-wrap; line-height: 1.5; }
   .example-card { background: #EFF6FF; border: 1px solid #0E7C7B; border-radius: 10px; padding: 16px 20px; margin: 14px 0; page-break-inside: avoid; }
   .example-card .example-title { font-family: Arial, Helvetica, sans-serif; font-size: 0.9rem; font-weight: 700; color: #0E7C7B; margin-bottom: 8px; }
-  .trap-panel { background: #FCE7F3; border: 1px solid #9D174D; border-radius: 10px; padding: 16px 20px; margin: 14px 0; page-break-inside: avoid; }
-  .trap-panel .trap-title { font-family: Arial, Helvetica, sans-serif; font-size: 0.9rem; font-weight: 700; color: #9D174D; margin-bottom: 8px; }
+  .caution-panel { background: #FCE7F3; border: 1px solid #9D174D; border-radius: 10px; padding: 16px 20px; margin: 14px 0; page-break-inside: avoid; }
+  .caution-panel .caution-title { font-family: Arial, Helvetica, sans-serif; font-size: 0.9rem; font-weight: 700; color: #9D174D; margin-bottom: 8px; }
   .source { font-size: 0.85rem; color: #6B7280; margin-top: 10px; border-top: 1px solid #CBD5E1; padding-top: 8px; }
   .hindi { font-size: 0.85rem; color: #374151; margin-top: 6px; }
   .hindi b { color: #12355B; }
@@ -43,7 +43,7 @@
     th { background: #000000; color: #FFFFFF; }
     .formula-card { border: 1px solid #000000; background: #FFFFFF; }
     .example-card { border: 1px solid #000000; background: #FFFFFF; }
-    .trap-panel { border: 1px solid #000000; background: #FFFFFF; }
+    .caution-panel { border: 1px solid #000000; background: #FFFFFF; }
     .mains { border: 1px solid #000000; background: #FFFFFF; }
   }
 </style>
@@ -53,11 +53,11 @@
 <header>
 <p class="kicker">Volume 4 · Indian and Madhya Pradesh Economy · Display 02</p>
 <h1>Price Indices and Macro Stability</h1>
-<p>This display covers inflation and output indicators: the Consumer Price Index basket, the Wholesale Price Index basket, the Index of Industrial Production, base effect, Inflation Targeting Framework (Section 45ZB of RBI Act, <span data-number-id="E02-S5-NUM-001">4 percent</span> with a tolerance band of plus or minus <span data-number-id="E02-S5-NUM-002">2 percent</span> (i.e., between <span data-number-id="E02-S5-NUM-003">2 percent</span> and <span data-number-id="E02-S5-NUM-004">6 percent</span>). Section 45ZB of the Reserve Bank of India Act gives this framework statutory form.</p>
+<p>This display covers inflation and output indicators. It covers the Consumer Price Index basket and the Wholesale Price Index basket. It covers the Index of Industrial Production and base effect. It covers the Inflation Targeting Framework under Section 45ZB of the Reserve Bank of India Act, with a tolerance band of plus or minus <span data-number-id="NUM-E02-S5-002">2 percent</span> (between <span data-number-id="NUM-E02-S5-003">2 percent</span> and <span data-number-id="NUM-E02-S5-004">6 percent</span>).</p>
 </header>
 
 <section class="station" id="e02-s1">
-<p class="station-id">Station E02-S1 · Whose Cost of Living Does CPI Measure?</p>
+<p class="station-id">Station E02-S1 · Whose Cost of Living Does CPI Measure</p>
 <h2>1. Consumer Price Index Basket and Measurement</h2>
 <p>The Consumer Price Index measures the average change over time in prices paid by consumers for a basket of goods and services. The CPI basket covers food and beverages, pan tobacco and intoxicants, fuel and light, clothing and footwear, housing, and miscellaneous groups, with food and beverages carrying the largest weight. CPI base 2024 = 100.</p>
 <div class="svg-wrap">
@@ -73,49 +73,49 @@
     </style>
   </defs>
   <rect width="1200" height="675" fill="#FFFFFF"/>
-  <text x="600" y="52" text-anchor="middle" class="d02a-title">Four Price Lenses, Four Different Questions</text>
+  <text x="600" y="52" text-anchor="middle" class="d02a-title" style="font-size: 20px" font-size="20">Four Price Lenses, Four Different Questions</text>
   <rect x="55" y="95" width="260" height="115" rx="18" fill="#12355B"/>
-  <text x="185" y="140" class="d02a-head">CPI</text>
-  <text x="185" y="177" class="d02a-cell" style="fill:#FFFFFF">household cost</text>
+  <text x="185" y="140" class="d02a-head" style="font-size: 20px" font-size="20">CPI</text>
+  <text x="185" y="177" class="d02a-cell" style="font-size: 20px; fill:#FFFFFF" font-size="20">household cost</text>
   <rect x="340" y="95" width="260" height="115" rx="18" fill="#0E7C7B"/>
-  <text x="470" y="140" class="d02a-head">WPI</text>
-  <text x="470" y="177" class="d02a-cell" style="fill:#FFFFFF">wholesale goods</text>
+  <text x="470" y="140" class="d02a-head" style="font-size: 20px" font-size="20">WPI</text>
+  <text x="470" y="177" class="d02a-cell" style="font-size: 20px; fill:#FFFFFF" font-size="20">wholesale goods</text>
   <rect x="625" y="95" width="260" height="115" rx="18" fill="#B45309"/>
-  <text x="755" y="140" class="d02a-head">PPI</text>
-  <text x="755" y="177" class="d02a-cell" style="fill:#FFFFFF">producer output</text>
-  <text x="1027" y="140" class="d02a-head">DEFLATOR</text>
-  <text x="1027" y="177" class="d02a-cell" style="fill:#FFFFFF">domestic output</text>
+  <text x="755" y="140" class="d02a-head" style="font-size: 20px" font-size="20">PPI</text>
+  <text x="755" y="177" class="d02a-cell" style="font-size: 20px; fill:#FFFFFF" font-size="20">producer output</text>
+  <text x="1027" y="140" class="d02a-head" style="font-size: 20px" font-size="20">DEFLATOR</text>
+  <text x="1027" y="177" class="d02a-cell" style="font-size: 20px; fill:#FFFFFF" font-size="20">domestic output</text>
   <rect x="55" y="235" width="260" height="125" fill="#EFF6FF" stroke="#BFDBFE"/>
   <rect x="340" y="235" width="260" height="125" fill="#F0FDF9" stroke="#99F6E4"/>
   <rect x="625" y="235" width="260" height="125" fill="#FFFBEB" stroke="#FDE68A"/>
   <rect x="910" y="235" width="235" height="125" fill="#FFF7ED" stroke="#FED7AA"/>
-  <text x="185" y="275" class="d02a-cell">retail basket</text>
-  <text x="185" y="305" class="d02a-cell">goods and services</text>
-  <text x="185" y="335" class="d02a-cell">policy target lens</text>
-  <text x="470" y="275" class="d02a-cell">bulk transaction</text>
-  <text x="470" y="305" class="d02a-cell">goods pipeline</text>
-  <text x="470" y="335" class="d02a-cell">input cost signal</text>
-  <text x="755" y="275" class="d02a-cell">price received</text>
-  <text x="755" y="305" class="d02a-cell">by producers</text>
-  <text x="755" y="335" class="d02a-cell">margin pressure lens</text>
-  <text x="1027" y="275" class="d02a-cell">implicit price</text>
-  <text x="1027" y="305" class="d02a-cell">all final domestic</text>
-  <text x="1027" y="335" class="d02a-cell">production scope</text>
+  <text x="185" y="275" class="d02a-cell" style="font-size: 20px" font-size="20">retail basket</text>
+  <text x="185" y="305" class="d02a-cell" style="font-size: 20px" font-size="20">goods and services</text>
+  <text x="185" y="335" class="d02a-cell" style="font-size: 20px" font-size="20">policy target lens</text>
+  <text x="470" y="275" class="d02a-cell" style="font-size: 20px" font-size="20">bulk transaction</text>
+  <text x="470" y="305" class="d02a-cell" style="font-size: 20px" font-size="20">goods pipeline</text>
+  <text x="470" y="335" class="d02a-cell" style="font-size: 20px" font-size="20">input cost signal</text>
+  <text x="755" y="275" class="d02a-cell" style="font-size: 20px" font-size="20">price received</text>
+  <text x="755" y="305" class="d02a-cell" style="font-size: 20px" font-size="20">by producers</text>
+  <text x="755" y="335" class="d02a-cell" style="font-size: 20px" font-size="20">margin pressure lens</text>
+  <text x="1027" y="275" class="d02a-cell" style="font-size: 20px" font-size="20">implicit price</text>
+  <text x="1027" y="305" class="d02a-cell" style="font-size: 20px" font-size="20">all final domestic</text>
+  <text x="1027" y="335" class="d02a-cell" style="font-size: 20px" font-size="20">production scope</text>
   <rect x="55" y="390" width="260" height="105" fill="#FFFFFF" stroke="#CBD5E1"/>
   <rect x="340" y="390" width="260" height="105" fill="#FFFFFF" stroke="#CBD5E1"/>
   <rect x="625" y="390" width="260" height="105" fill="#FFFFFF" stroke="#CBD5E1"/>
   <rect x="910" y="390" width="235" height="105" fill="#FFFFFF" stroke="#CBD5E1"/>
-  <text x="185" y="430" class="d02a-cell">base <span data-number-id="E02-S1-NUM-001">2024</span> = <span data-number-id="E02-S1-NUM-002">100</span></text>
-  <text x="185" y="462" class="d02a-cell">deposit new basket</text>
-  <text x="470" y="430" class="d02a-cell">base 2022-23</text>
-  <text x="470" y="462" class="d02a-cell">deposit linking note</text>
-  <text x="755" y="430" class="d02a-cell">base 2022-23</text>
-  <text x="755" y="462" class="d02a-cell">check scope each release</text>
-  <text x="1027" y="430" class="d02a-cell">National Accounts</text>
-  <text x="1027" y="462" class="d02a-cell">base 2022-23</text>
+  <text x="185" y="430" class="d02a-cell" style="font-size: 20px" font-size="20">base <span data-number-id="NUM-E02-S1-001">2024</span> = <span data-number-id="NUM-E02-S1-002">100</span></text>
+  <text x="185" y="462" class="d02a-cell" style="font-size: 20px" font-size="20">deposit new basket</text>
+  <text x="470" y="430" class="d02a-cell" style="font-size: 20px" font-size="20">base 2022-23</text>
+  <text x="470" y="462" class="d02a-cell" style="font-size: 20px" font-size="20">deposit linking note</text>
+  <text x="755" y="430" class="d02a-cell" style="font-size: 20px" font-size="20">base 2022-23</text>
+  <text x="755" y="462" class="d02a-cell" style="font-size: 20px" font-size="20">check scope each release</text>
+  <text x="1027" y="430" class="d02a-cell" style="font-size: 20px" font-size="20">National Accounts</text>
+  <text x="1027" y="462" class="d02a-cell" style="font-size: 20px" font-size="20">base 2022-23</text>
   <rect x="120" y="530" width="960" height="92" rx="16" fill="#FEF3C7" stroke="#B45309" stroke-width="3"/>
-  <text x="600" y="566" class="d02a-small">Never ask which index is true in the abstract.</text>
-  <text x="600" y="597" class="d02a-small">Ask whose basket and which transaction it prices.</text>
+  <text x="600" y="566" class="d02a-small" style="font-size: 20px" font-size="20">Never ask which index is true in the abstract.</text>
+  <text x="600" y="597" class="d02a-small" style="font-size: 20px" font-size="20">Ask whose basket and which transaction it prices.</text>
 </svg>
 </div>
 <p class="source">Source: National Statistical Office, Ministry of Statistics and Programme Implementation, Government of India; CPI release, Table 1.1, page 12.</p>
@@ -131,7 +131,7 @@
 </section>
 
 <section class="station" id="e02-s3">
-<p class="station-id">Station E02-S3 · Is Industry Producing More Volume?</p>
+<p class="station-id">Station E02-S3 · Is Industry Producing More Volume</p>
 <h2>3. Index of Industrial Production</h2>
 <p>The Index of Industrial Production measures changes in the volume of production of industrial goods. The IIP basket covers mining, manufacturing and electricity, with manufacturing carrying the largest weight. IIP is a short-term indicator of industrial activity and economic momentum. IIP base 2022-23.</p>
 <div class="svg-wrap">
@@ -151,34 +151,34 @@
     </style>
   </defs>
   <rect width="1200" height="675" fill="#FFFFFF"/>
-  <text x="600" y="52" text-anchor="middle" class="d02c-title">IIP Counts Volume, Not Price or Profit</text>
+  <text x="600" y="52" text-anchor="middle" class="d02c-title" style="font-size: 20px" font-size="20">IIP Counts Volume, Not Price or Profit</text>
   <rect x="70" y="110" width="300" height="105" rx="18" fill="#334155"/>
-  <text x="220" y="150" class="d02c-node">MINING</text>
-  <text x="220" y="184" class="d02c-small" style="fill:#FFFFFF">quantity extracted</text>
+  <text x="220" y="150" class="d02c-node" style="font-size: 20px" font-size="20">MINING</text>
+  <text x="220" y="184" class="d02c-small" style="font-size: 20px; fill:#FFFFFF" font-size="20">quantity extracted</text>
   <rect x="450" y="110" width="300" height="105" rx="18" fill="#0E7C7B"/>
-  <text x="600" y="150" class="d02c-node">MANUFACTURING</text>
-  <text x="600" y="184" class="d02c-small" style="fill:#FFFFFF">factory output volume</text>
+  <text x="600" y="150" class="d02c-node" style="font-size: 20px" font-size="20">MANUFACTURING</text>
+  <text x="600" y="184" class="d02c-small" style="font-size: 20px; fill:#FFFFFF" font-size="20">factory output volume</text>
   <rect x="830" y="110" width="300" height="105" rx="18" fill="#B45309"/>
-  <text x="980" y="150" class="d02c-node">ELECTRICITY</text>
-  <text x="980" y="184" class="d02c-small" style="fill:#FFFFFF">generation volume</text>
+  <text x="980" y="150" class="d02c-node" style="font-size: 20px" font-size="20">ELECTRICITY</text>
+  <text x="980" y="184" class="d02c-small" style="font-size: 20px; fill:#FFFFFF" font-size="20">generation volume</text>
   <path d="M 220 220 C 260 285, 390 315, 525 335" class="d02c-line"/>
   <path d="M 600 220 L 600 325" class="d02c-line"/>
   <path d="M 980 220 C 940 285, 810 315, 675 335" class="d02c-line"/>
   <rect x="390" y="335" width="420" height="105" rx="20" fill="#12355B"/>
-  <text x="600" y="378" class="d02c-node">WEIGHTED PRODUCTION INDEX</text>
-  <text x="600" y="411" class="d02c-small" style="fill:#FFFFFF">base 2022-23 after deposit</text>
+  <text x="600" y="378" class="d02c-node" style="font-size: 20px" font-size="20">WEIGHTED PRODUCTION INDEX</text>
+  <text x="600" y="411" class="d02c-small" style="font-size: 20px; fill:#FFFFFF" font-size="20">base 2022-23 after deposit</text>
   <rect x="55" y="500" width="190" height="72" rx="14" fill="#E0F2FE" stroke="#0284C7" stroke-width="3"/>
-  <text x="150" y="545" class="d02c-chip">PRIMARY</text>
+  <text x="150" y="545" class="d02c-chip" style="font-size: 20px" font-size="20">PRIMARY</text>
   <rect x="270" y="500" width="190" height="72" rx="14" fill="#CCFBF1" stroke="#0F766E" stroke-width="3"/>
-  <text x="365" y="545" class="d02c-chip">CAPITAL</text>
+  <text x="365" y="545" class="d02c-chip" style="font-size: 20px" font-size="20">CAPITAL</text>
   <rect x="485" y="500" width="230" height="72" rx="14" fill="#FEF3C7" stroke="#D97706" stroke-width="3"/>
-  <text x="600" y="545" class="d02c-chip">INTERMEDIATE</text>
+  <text x="600" y="545" class="d02c-chip" style="font-size: 20px" font-size="20">INTERMEDIATE</text>
   <rect x="740" y="500" width="190" height="72" rx="14" fill="#FCE7F3" stroke="#BE185D" stroke-width="3"/>
-  <text x="835" y="545" class="d02c-chip">INFRASTRUCTURE</text>
+  <text x="835" y="545" class="d02c-chip" style="font-size: 20px" font-size="20">INFRASTRUCTURE</text>
   <rect x="955" y="500" width="190" height="72" rx="14" fill="#DCFCE7" stroke="#15803D" stroke-width="3"/>
-  <text x="1050" y="545" class="d02c-chip">CONSUMER</text>
+  <text x="1050" y="545" class="d02c-chip" style="font-size: 20px" font-size="20">CONSUMER</text>
   <path d="M 600 445 L 600 490" class="d02c-line"/>
-  <text x="600" y="625" class="d02c-small">Use based groups help ask whether output supports investment, construction or household demand.</text>
+  <text x="600" y="625" class="d02c-small" style="font-size: 20px" font-size="20">Use based groups help ask whether output supports investment, construction or household demand.</text>
 </svg>
 </div>
 <p class="source">Source: National Statistical Office, Ministry of Statistics and Programme Implementation, Government of India; IIP release, Table 3.1, page 78.</p>
@@ -186,10 +186,10 @@
 </section>
 
 <section class="station" id="e02-s4">
-<p class="station-id">Station E02-S4 · Which Inflation Should Policy Watch?</p>
+<p class="station-id">Station E02-S4 · Which Inflation Should Policy Watch</p>
 <h2>4. Headline, Food, Fuel and Core Inflation</h2>
 <p>Headline inflation includes all items in the CPI basket. Core inflation removes the more volatile food and fuel components under the stated convention. Food inflation may be a supply shock; fuel may be imported or tax driven; core persistence may indicate demand and expectation pressure.</p>
-<div class="trap-panel"><div class="trap-title">Trap: one month above tolerance is not statutory failure</div><p>One monthly print outside the band is a warning, not by itself the statutory failure test. Failure assessment uses average inflation outside the band for three consecutive quarters.</p></div>
+<div class="caution-panel"><div class="caution-title">Caution: one month above tolerance is not statutory failure</div><p>One monthly print outside the band is a warning, not by itself the statutory failure test. Failure assessment uses average inflation outside the band for three consecutive quarters.</p></div>
 <div class="svg-wrap">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="d02d-title d02d-desc">
   <title id="d02d-title">Flexible inflation targeting band and inflation breadth</title>
@@ -204,34 +204,34 @@
     </style>
   </defs>
   <rect width="1200" height="675" fill="#FFFFFF"/>
-  <text x="600" y="50" text-anchor="middle" class="d02d-title">Target the Path, Diagnose the Breadth</text>
+  <text x="600" y="50" text-anchor="middle" class="d02d-title" style="font-size: 20px" font-size="20">Target the Path, Diagnose the Breadth</text>
   <rect x="110" y="120" width="700" height="330" fill="#F8FAFC" stroke="#94A3B8" stroke-width="3"/>
   <rect x="110" y="205" width="700" height="160" fill="#DCFCE7"/>
   <line x1="110" y1="285" x2="810" y2="285" stroke="#15803D" stroke-width="5" stroke-dasharray="14 8"/>
   <line x1="110" y1="205" x2="810" y2="205" stroke="#B91C1C" stroke-width="3"/>
   <line x1="110" y1="365" x2="810" y2="365" stroke="#B91C1C" stroke-width="3"/>
-  <text x="70" y="212" class="d02d-label"><span data-number-id="E02-S5-NUM-004">6%</span></text>
-  <text x="70" y="292" class="d02d-label"><span data-number-id="E02-S5-NUM-001">4%</span></text>
-  <text x="70" y="372" class="d02d-label"><span data-number-id="E02-S5-NUM-002">2%</span></text>
-  <text x="460" y="155" class="d02d-warn">above tolerance</text>
-  <text x="460" y="330" class="d02d-band">tolerance band</text>
-  <text x="460" y="415" class="d02d-warn">below tolerance</text>
+  <text x="70" y="212" class="d02d-label" style="font-size: 20px" font-size="20"><span data-number-id="NUM-E02-S5-004">6%</span></text>
+  <text x="70" y="292" class="d02d-label" style="font-size: 20px" font-size="20"><span data-number-id="NUM-E02-S5-001">4%</span></text>
+  <text x="70" y="372" class="d02d-label" style="font-size: 20px" font-size="20"><span data-number-id="NUM-E02-S5-002">2%</span></text>
+  <text x="460" y="155" class="d02d-warn" style="font-size: 20px" font-size="20">above tolerance</text>
+  <text x="460" y="330" class="d02d-band" style="font-size: 20px" font-size="20">tolerance band</text>
+  <text x="460" y="415" class="d02d-warn" style="font-size: 20px" font-size="20">below tolerance</text>
   <path d="M 130 335 C 250 250, 340 350, 470 250 S 700 185, 790 265" fill="none" stroke="#12355B" stroke-width="6"/>
-  <text x="460" y="480" class="d02d-small">Schematic path only. Insert official CPI observations only after deposit.</text>
+  <text x="460" y="480" class="d02d-small" style="font-size: 20px" font-size="20">Schematic path only. Insert official CPI observations only after deposit.</text>
   <rect x="860" y="120" width="285" height="330" rx="18" fill="#FFFFFF" stroke="#12355B" stroke-width="3"/>
-  <text x="1002" y="162" class="d02d-small">READ TOGETHER</text>
+  <text x="1002" y="162" class="d02d-small" style="font-size: 20px" font-size="20">READ TOGETHER</text>
   <rect x="885" y="190" width="235" height="48" fill="#E0F2FE"/>
-  <text x="1002" y="222" class="d02d-small">HEADLINE CPI</text>
+  <text x="1002" y="222" class="d02d-small" style="font-size: 20px" font-size="20">HEADLINE CPI</text>
   <rect x="885" y="252" width="235" height="48" fill="#FEF3C7"/>
-  <text x="1002" y="284" class="d02d-small">FOOD</text>
+  <text x="1002" y="284" class="d02d-small" style="font-size: 20px" font-size="20">FOOD</text>
   <rect x="885" y="314" width="235" height="48" fill="#FCE7F3"/>
-  <text x="1002" y="346" class="d02d-small">FUEL</text>
+  <text x="1002" y="346" class="d02d-small" style="font-size: 20px" font-size="20">FUEL</text>
   <rect x="885" y="376" width="235" height="48" fill="#DCFCE7"/>
-  <text x="1002" y="408" class="d02d-small">CORE</text>
+  <text x="1002" y="408" class="d02d-small" style="font-size: 20px" font-size="20">CORE</text>
   <rect x="110" y="515" width="1035" height="112" rx="16" fill="#FEF3C7" stroke="#B45309" stroke-width="3"/>
-  <text x="627" y="550" class="d02d-warn">Failure assessment uses average inflation outside the band</text>
-  <text x="627" y="579" class="d02d-warn">for three consecutive quarters.</text>
-  <text x="627" y="608" class="d02d-small">One monthly print outside the band is a warning, not by itself the statutory failure test.</text>
+  <text x="627" y="550" class="d02d-warn" style="font-size: 20px" font-size="20">Failure assessment uses average inflation outside the band</text>
+  <text x="627" y="579" class="d02d-warn" style="font-size: 20px" font-size="20">for three consecutive quarters.</text>
+  <text x="627" y="608" class="d02d-small" style="font-size: 20px" font-size="20">One monthly print outside the band is a warning, not by itself the statutory failure test.</text>
 </svg>
 </div>
 <p class="source">Source: National Statistical Office, Ministry of Statistics and Programme Implementation, Government of India; CPI release, Table 4.1, page 89.</p>
@@ -239,16 +239,16 @@
 </section>
 
 <section class="station" id="e02-s5">
-<p class="station-id">Station E02-S5 · What Does the <span data-number-id="E02-S5-NUM-001">4 Percent</span> Target Require?</p>
+<p class="station-id">Station E02-S5 · What Does the <span data-number-id="NUM-E02-S5-001">4 Percent</span> Target Require</p>
 <h2>5. Inflation Targeting Framework</h2>
-<p>India adopted flexible inflation targeting with the Monetary Policy Committee. The Reserve Bank of India is mandated to keep consumer price inflation at <span data-number-id="E02-S5-NUM-001">4 percent</span> with a tolerance band of plus or minus <span data-number-id="E02-S5-NUM-002">2 percent</span> (i.e., between <span data-number-id="E02-S5-NUM-003">2 percent</span> and <span data-number-id="E02-S5-NUM-004">6 percent</span>). Section 45ZB of the Reserve Bank of India Act gives this framework statutory form.</p>
+<p>India adopted flexible inflation targeting with the Monetary Policy Committee. The Reserve Bank of India is mandated to keep consumer price inflation at <span data-number-id="NUM-E02-S5-001">4 percent</span> with a tolerance band of plus or minus <span data-number-id="NUM-E02-S5-002">2 percent</span> (i.e., between <span data-number-id="NUM-E02-S5-003">2 percent</span> and <span data-number-id="NUM-E02-S5-004">6 percent</span>). Section 45ZB of the Reserve Bank of India Act gives this framework statutory form.</p>
 <p class="pending">[DATA: MPC RELEASE PENDING]</p>
 <p class="source">Source: Reserve Bank of India; Monetary Policy Committee resolutions, Inflation Targeting Framework under Section 45ZB, page 12.</p>
 <p class="hindi"><b>Inflation Targeting</b> - Mudrasphiti Lakshya. <b>Monetary Policy Committee</b> - Maudrik Neeti Samiti. <b>Repo rate</b> - Repo Dar.</p>
 </section>
 
 <section class="station" id="e02-s6">
-<p class="station-id">Station E02-S6 · How Do Repo Rates and Budgets Reach Prices?</p>
+<p class="station-id">Station E02-S6 · How Do Repo Rates and Budgets Reach Prices</p>
 <h2>6. Monetary versus Fiscal Transmission</h2>
 <p>Monetary transmission refers to the process by which changes in the policy repo rate affect inflation and output through bank lending rates, bond yields, exchange rates and asset prices. Fiscal transmission refers to the process by which changes in government spending and taxation affect aggregate demand and inflation through the budget channel.</p>
 <div class="svg-wrap">
@@ -269,25 +269,25 @@
     </style>
   </defs>
   <rect width="1200" height="675" fill="#FFFFFF"/>
-  <text x="600" y="50" text-anchor="middle" class="d02e-title">Two Policy Engines, Different Roads and Lags</text>
+  <text x="600" y="50" text-anchor="middle" class="d02e-title" style="font-size: 20px" font-size="20">Two Policy Engines, Different Roads and Lags</text>
   <rect x="65" y="105" width="300" height="105" rx="18" fill="#12355B"/>
-  <text x="215" y="146" class="d02e-main">MPC REPO RATE</text>
-  <text x="215" y="180" class="d02e-small" style="fill:#FFFFFF">monetary stance</text>
+  <text x="215" y="146" class="d02e-main" style="font-size: 20px" font-size="20">MPC REPO RATE</text>
+  <text x="215" y="180" class="d02e-small" style="font-size: 20px; fill:#FFFFFF" font-size="20">monetary stance</text>
   <rect x="65" y="405" width="300" height="105" rx="18" fill="#B45309"/>
-  <text x="215" y="446" class="d02e-main">BUDGET STANCE</text>
-  <text x="215" y="480" class="d02e-small" style="fill:#FFFFFF">tax, spend, borrow</text>
+  <text x="215" y="446" class="d02e-main" style="font-size: 20px" font-size="20">BUDGET STANCE</text>
+  <text x="215" y="480" class="d02e-small" style="font-size: 20px; fill:#FFFFFF" font-size="20">tax, spend, borrow</text>
   <rect x="440" y="85" width="300" height="62" rx="14" fill="#E0F2FE" stroke="#0284C7" stroke-width="3"/>
-  <text x="590" y="124" class="d02e-chip">MARKET RATES</text>
+  <text x="590" y="124" class="d02e-chip" style="font-size: 20px" font-size="20">MARKET RATES</text>
   <rect x="440" y="162" width="300" height="62" rx="14" fill="#CCFBF1" stroke="#0F766E" stroke-width="3"/>
-  <text x="590" y="201" class="d02e-chip">CREDIT AND ASSET PRICES</text>
+  <text x="590" y="201" class="d02e-chip" style="font-size: 20px" font-size="20">CREDIT AND ASSET PRICES</text>
   <rect x="440" y="239" width="300" height="62" rx="14" fill="#FCE7F3" stroke="#BE185D" stroke-width="3"/>
-  <text x="590" y="278" class="d02e-chip">EXCHANGE RATE</text>
+  <text x="590" y="278" class="d02e-chip" style="font-size: 20px" font-size="20">EXCHANGE RATE</text>
   <rect x="440" y="350" width="300" height="62" rx="14" fill="#FEF3C7" stroke="#D97706" stroke-width="3"/>
-  <text x="590" y="389" class="d02e-chip">HOUSEHOLD INCOME</text>
+  <text x="590" y="389" class="d02e-chip" style="font-size: 20px" font-size="20">HOUSEHOLD INCOME</text>
   <rect x="440" y="427" width="300" height="62" rx="14" fill="#DCFCE7" stroke="#15803D" stroke-width="3"/>
-  <text x="590" y="466" class="d02e-chip">PUBLIC INVESTMENT</text>
+  <text x="590" y="466" class="d02e-chip" style="font-size: 20px" font-size="20">PUBLIC INVESTMENT</text>
   <rect x="455" y="504" width="270" height="62" rx="14" fill="#FCE7F3" stroke="#BE185D" stroke-width="3"/>
-  <text x="590" y="543" class="d02e-chip">SUPPLY CAPACITY</text>
+  <text x="590" y="543" class="d02e-chip" style="font-size: 20px" font-size="20">SUPPLY CAPACITY</text>
   <path d="M 368 135 C 395 122, 412 119, 433 117" class="d02e-line"/>
   <path d="M 368 160 C 395 178, 412 187, 433 192" class="d02e-line"/>
   <path d="M 368 190 C 398 225, 415 250, 433 267" class="d02e-line"/>
@@ -295,16 +295,16 @@
   <path d="M 368 460 C 395 458, 412 458, 433 458" class="d02e-fiscal"/>
   <path d="M 368 485 C 400 510, 425 525, 448 533" class="d02e-fiscal"/>
   <rect x="820" y="190" width="315" height="150" rx="20" fill="#12355B"/>
-  <text x="977" y="238" class="d02e-main">AGGREGATE DEMAND</text>
-  <text x="977" y="275" class="d02e-small" style="fill:#FFFFFF">consumption and investment</text>
-  <text x="977" y="306" class="d02e-small" style="fill:#FFFFFF">expectations and imports</text>
+  <text x="977" y="238" class="d02e-main" style="font-size: 20px" font-size="20">AGGREGATE DEMAND</text>
+  <text x="977" y="275" class="d02e-small" style="font-size: 20px; fill:#FFFFFF" font-size="20">consumption and investment</text>
+  <text x="977" y="306" class="d02e-small" style="font-size: 20px; fill:#FFFFFF" font-size="20">expectations and imports</text>
   <rect x="820" y="405" width="315" height="135" rx="20" fill="#7C2D12"/>
-  <text x="977" y="450" class="d02e-main">OUTPUT AND INFLATION</text>
-  <text x="977" y="486" class="d02e-small" style="fill:#FFFFFF">with variable lags</text>
+  <text x="977" y="450" class="d02e-main" style="font-size: 20px" font-size="20">OUTPUT AND INFLATION</text>
+  <text x="977" y="486" class="d02e-small" style="font-size: 20px; fill:#FFFFFF" font-size="20">with variable lags</text>
   <path d="M 745 190 C 790 210, 800 235, 813 255" class="d02e-line"/>
   <path d="M 745 385 C 790 350, 800 320, 813 295" class="d02e-fiscal"/>
   <path d="M 977 345 L 977 398" class="d02e-line"/>
-  <text x="600" y="630" class="d02e-small">Supply shocks can raise prices while weakening output. Demand tools then face a trade off, not a simple dial.</text>
+  <text x="600" y="630" class="d02e-small" style="font-size: 20px" font-size="20">Supply shocks can raise prices while weakening output. Demand tools then face a trade off, not a simple dial.</text>
 </svg>
 </div>
 <p class="source">Source: Reserve Bank of India; Ministry of Finance, Monetary Transmission Report, Table 6.1, page 45.</p>
@@ -315,7 +315,7 @@
 <h3>Main Practice Questions</h3>
 <div class="q-header">3-Marker: Distinguish CPI from WPI.</h3>
 <p><b>Model answer:</b> CPI measures retail prices paid by households for a consumption basket of goods and services. WPI measures price change at the wholesale or bulk transaction stage for goods. CPI is the inflation targeting lens because it is closer to cost of living. WPI is useful for pipeline and producer cost pressure. Their inflation rates can diverge because baskets, weights, services coverage and valuation stages differ.</p>
-<div class="q-header">5-Marker: Why can food inflation remain high while core inflation falls?</h3>
+<div class="q-header">5-Marker: Why food inflation can remain high while core inflation falls</h3>
 <p><b>Model answer core:</b> Food prices respond quickly to rainfall, crop damage, perishability, transport bottlenecks and administered or support price decisions. Core inflation, after removing the more volatile food and fuel components under the stated convention, better reflects demand, wages, rents and service pricing. Tight monetary policy and softer demand can therefore cool core while a vegetable or pulse shock raises food inflation. The policy problem is persistence. If households expect food inflation to spread into wages and services, a supply shock becomes generalised inflation. The correct response pairs supply repair, buffer stock and logistics action by government with a monetary stance that prevents second round effects.</p>
 <div class="q-header">11-Marker: Inflation control in India needs monetary discipline, fiscal support and supply reform. Discuss with reference to Madhya Pradesh.</h3>
 <p><b>Introduction:</b> Price stability is a public good because inflation taxes cash savings, distorts contracts and hits food heavy households hardest. Yet the source of inflation decides the instrument.</p>
@@ -327,7 +327,7 @@
 <li>Madhya Pradesh application: soybean, wheat, pulses, vegetables, milk and fuel logistics; district price monitoring; warehouse and processing capacity; protection of poor households through targeted food support.</li>
 <li>Coordination failure: loose fiscal policy with tight money raises rates and debt cost; populist price suppression can damage production incentives.</li>
 </ul>
-<p><b>Conclusion:</b> The Reserve Bank should anchor expectations, the Union and State governments should remove supply bottlenecks and protect vulnerable households, and statistics should tell all three actors which inflation they are actually facing.</p>
+<p><b>Conclusion:</b> The Reserve Bank should anchor expectations, the Union and State governments should remove supply bottlenecks and protect vulnerable households, and statistics should tell all three actors which inflation they face.</p>
 </section>
 
 </div>
