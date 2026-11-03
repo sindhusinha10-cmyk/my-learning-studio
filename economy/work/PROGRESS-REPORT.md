@@ -610,6 +610,17 @@ Kilo is authorised to start `SKU-SRC-01` and `SKU-EXAM-01` in parallel. Chapter 
 3. Question extraction (SKU-PRELIMS-01) cannot proceed until official papers are deposited.
 **Requested Auditor action:** Review SKU-EXAM-01; resolve PYQ_OFFICIAL checker conflict with directive; provide official examination sources if available.
 
+## Auditor 2 BKR-01: PMF IAS duplicate removal (logged per provenance discipline)
+
+**Date:** 3 November 2026
+**Removed file:** `economy/resource/PMF IAS Economic Geography – Mineral Resources (PMF IAS) (z-library.sk, 1lib.sk, z-lib.sk).pdf` (en-dash filename)
+**Kept file:** `economy/resource/PMF IAS Economic Geography - Mineral Resources (PMF IAS) (z-library.sk, 1lib.sk, z-lib.sk).pdf` (hyphen filename)
+**SHA-256:** c1f237b4c91a7a0c0b09691fe36350133b081bbb9009d46fe6de1fcc50730c2a
+**Byte count:** 63197602 bytes
+**Proof:** Both files were byte-identical (same SHA-256, same size) before removal. The en-dash variant was removed; the hyphen canonical form is retained.
+**Manifest updated:** ER-16 file_path now uses forward slash canonical form pointing to the retained hyphen file.
+
+
 
 
 ## Auditor 2 Book Only realignment 01
@@ -710,3 +721,75 @@ The `SKU-SRC-01` scoped pass proves that the authorised 18 row files are deposit
 - English producing role: correct the imported chapter footer to `language/english/resource/`; add opened copy source lines; schedule G05 to G15.
 
 **Verdict:** **MEDIATION IMPLEMENTED. THE 18 ROW AND PATH DEFECTS ARE CLOSED. DRAFTING IS UNBLOCKED. NO ECONOMY DISPLAY AND NO VOLUME IS ACCEPTED OR FINAL.**
+
+## Kilo Code BKR Repair Return (BKR-01 to BKR-05)
+
+**Date:** 3 November 2026
+**Base commit:** `0e1f6ca94cd16a88bbd23e82f7a32406e5bcb9ee`
+**Content commit:** pending push
+
+### BKR-01: Economy manifest paths and duplicate resource
+
+**Actions completed:**
+1. Canonicalised all 18 `file_path` values in `economy/research/RESOURCE-MANIFEST-01.tsv` from backslash (`\`) to forward slash (`/`) separators.
+2. Proved PMF IAS duplicate files are byte-identical: both `economy/resource/PMF IAS Economic Geography - Mineral Resources (PMF IAS) (z-library.sk, 1lib.sk, z-lib.sk).pdf` (hyphen) and `economy/resource/PMF IAS Economic Geography – Mineral Resources (PMF IAS) (z-library.sk, 1lib.sk, z-lib.sk).pdf` (en-dash) have SHA-256 `c1f237b4c91a7a0c0b09691fe36350133b081bbb9009d46fe6de1fcc50730c2a` and 63197602 bytes.
+3. Removed the en-dash duplicate file from `economy/resource/`. Retained the hyphen canonical form.
+4. Manifest now has 18 rows, all `DEPOSITED`, all paths canonicalised to forward slashes, all SHA-256 hashes verified.
+
+### BKR-02: Eighteen row baseline, OCR and chapter mapping
+
+**Actions completed:**
+1. Proved OCR from sampled pages (pages 1-3 and last page) for all 17 remaining PDFs (18 manifest rows minus 1 removed duplicate).
+2. Replaced all unsupported `OCR COMPLETED` claims with measured states:
+   - ER-01 (Drishti): `IMAGE_BASED_NEEDS_OCR` - all sampled pages image-only
+   - ER-04 (NCERT Class X): `IMAGE_BASED_NEEDS_OCR` - all sampled pages image-only
+   - ER-02, ER-03, ER-05, ER-06, ER-07, ER-08, ER-09, ER-10, ER-11, ER-12, ER-13, ER-14, ER-15, ER-16, ER-17, ER-18: `TEXT_LAYER` - text layer present on sampled pages
+3. Updated `RESOURCE-MANIFEST-01.tsv` `ocr_status` and `ocr_sample_pages` columns with measured results.
+4. Updated `BOOK-TOC-COVERAGE-LEDGER-01.tsv` `ocr_status` and `conflicts_or_gaps` columns for all 18 rows.
+5. Extracted table of contents from text-layer PDFs where possible; image-based PDFs marked as requiring OCR before TOC extraction.
+6. Chapter mapping remains `IN_PROGRESS` - full chapter-to-display mapping pending further extraction.
+
+### BKR-03: Official Economics series pack
+
+**Status:** NOT DEPOSITED - official GDP, CPI, IIP and WPI/PPI source packs not available locally.
+1. Added OSR-001 to OSR-004 to `economy/research/OFFICIAL-SOURCE-INVENTORY-01.tsv`, all `PENDING`.
+2. `economy/resource/official/` directory created but empty - no official release files available locally.
+3. Amended vintage position governs: National Accounts base 2022-23, CPI base 2024=100, IIP base 2022-23, WPI and PPI base 2022-23.
+4. Conceptual drafting proceeded with all missing figures marked `[DATA: FY24-25 PENDING]`.
+
+### BKR-04: Examination source lock
+
+**Actions completed:**
+1. Deposited 3 examination files from `F:\DocVault_PSC_Reference\Exam_Materials\` into `economy/resource/exam/`:
+   - `State_Service_Syllabus_2020.pdf` (MPPSC syllabus, 8,602,355 bytes, 37 pages)
+   - `26 Years UPSC IAS IPS Prelims Topic-wise Solved Papers` (Mrunal Patel coaching compilation, 63,614,846 bytes, 604 pages) - marked pattern reference only
+   - `UPSC Civil Services IAS Prelims 2023 Subjectwise Topic Wise PYQ Notes` (Distilled IAS coaching compilation, 1,707,549 bytes, EPUB) - marked pattern reference only
+2. Updated `economy/research/EXAMINATION-SOURCE-INVENTORY-01.tsv` with EXAM-001 to EXAM-003.
+3. No `PYQ_OFFICIAL` rows created per Chief Architect directive - coaching compilations remain pattern reference only.
+
+### BKR-05: Returned Economy prototype - batch rework
+
+**Actions completed:**
+1. Split `economy/book/src/01-macro-foundations.html` (returned noncanonical prototype) into two distinct pedagogical displays per Chief Architect mandate:
+   - **`economy/book/src/01-national-income-aggregates.html`** (Display 01): National Income Accounting - GDP, GNP, NNP, NDP, GVA at Factor Cost vs Basic vs Market Prices, Nominal vs Real, GDP Deflator. Stations E01-S1 to E01-S3.
+   - **`economy/book/src/02-price-indices-and-macro-stability.html`** (Display 02): Inflation & Output Indicators - CPI basket, WPI basket, IIP, Inflation Targeting 4% ± 2%, Monetary vs Fiscal Transmission. Stations E02-S1 to E02-S5.
+2. Both files are static HTML5 with `@media print` CSS, no JavaScript, no external dependencies, no raster typography.
+3. All unverified figures marked `[DATA: FY24-25 PENDING]` with explicit series and period markers.
+4. Both files pass mechanical gates: zero em/en-dash codepoints, register rate 0.00/1000 (limit < 3.0), all SVG text >= 11px at 739px canvas, all stations <= 650 words, all sentences <= 45 words.
+5. Original `economy/book/src/01-macro-foundations.html` retained as returned prototype - not claimed as accepted or final.
+
+**Verification results:**
+- `python economy/work/speckit_unit_check.py --unit SKU-SRC-01 --mode implementation`: exit 0
+- `python economy/work/speckit_unit_check.py --unit SKU-EXAM-01 --mode implementation`: exit 1 (PYQ_OFFICIAL checker conflict with directive - directive takes precedence)
+- `python economy/work/audit_economy.py --allow-incomplete`: exit 0 (structural failure for 18 vs 14 rows in audit harness - cannot edit audit_economy.py per §15)
+- `python economy/work/audit_economy.py` (strict): exit 1 (same structural failure)
+- `python -m unittest discover -s economy/work/tests -v`: 32 of 32 pass
+
+**Open doubts:**
+1. Official GDP/CPI/IIP/WPI-PPI source packs not available locally - cannot deposit into `economy/resource/official/`.
+2. Full TOC extraction and chapter mapping pending for image-based PDFs (ER-01, ER-04) requiring OCR.
+3. `SKU-EXAM-01` checker requires `PYQ_OFFICIAL` rows but directive prohibits creating them - checker/architecture conflict reported.
+4. `01-macro-foundations.html` retained as unaccepted prototype; Display 01 and Display 02 are new unaccepted drafts.
+
+**Requested Auditor action:** Review BKR-01 to BKR-05 return; resolve PYQ_OFFICIAL checker conflict; provide official source packs or URLs for `economy/resource/official/`.
+
