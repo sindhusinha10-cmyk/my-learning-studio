@@ -36,13 +36,14 @@ Do not present a model question as a PYQ. Do not present a candidate myth as ver
 
 ## Station evidence hunts
 
-- `E02-S1` GDP and GVA by production, income and expenditure: find Sector GVA, taxes less subsidies, income components and expenditure components.
-- `E02-S2` NDP, NNP and per capita income: find GDP, consumption of fixed capital, net factor income from abroad and population.
-- `E02-S3` Nominal, real, base year and deflator: find GDP at current prices, GDP at constant prices, base year and implicit deflator.
-- `E02-S4` Formal, informal and unorganised measurement: find Unincorporated enterprise data, PLFS work status and national accounts benchmark sources.
-- `E02-S5` Advance, provisional and revised estimates: find Advance, provisional and successive revised estimates for the same reference year.
-- `E02-S6` GSDP and district income in Madhya Pradesh: find MP GSDP, sector GVA, population and official district income where released.
+- `E02-S1` Consumer Price Index basket and measurement: find NSO CPI item basket, consumption weights, price quotations, index levels and base 2024 method tables.
+- `E02-S2` Wholesale Price Index, Producer Price Index and pipeline pressure: find DPIIT WPI and PPI commodity or service scope, weights, price quotations and base 2022-23 method tables.
+- `E02-S3` Index of Industrial Production and industrial volume: find NSO IIP production quantities, item weights, sector and use based indices, quick estimates and revision tables on base 2022-23.
+- `E02-S4` Headline, food, fuel and core inflation: find NSO CPI component indices, weights, inflation rates, contribution tables and item distribution evidence; RBI analysis where official.
+- `E02-S5` Flexible inflation targeting and the Monetary Policy Committee: find RBI Act provisions, Government target notifications, MPC resolutions, minutes, votes, forecasts and accountability reports.
+- `E02-S6` Monetary and fiscal transmission: find RBI policy rates, money and bond market rates, bank lending and deposit rates, credit, exchange rate, Budget and State fiscal data for one dated episode.
 
+Controlling chapter blueprint: `economy/blueprints/BLUEPRINT-V04-D02-PRICE-INDICES.md`. Architecture 06 Amendment 03 governs station identity, canonical filename and station scope.
 ## Chapter specific return duties
 
 For every station, return at least two candidate evidence objects where the data form permits. State the reader calculation, formula or no-formula reason, candidate myth or trap, current route, MP comparability, master visual support and one hand redraw possibility.

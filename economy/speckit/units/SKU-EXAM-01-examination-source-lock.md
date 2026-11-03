@@ -17,7 +17,7 @@
 
 ## 1. Purpose
 
-Lock the official examination evidence before question extraction. Search leads and coaching reproductions never become PYQ authority.
+Lock the official examination evidence before question extraction. Search leads and coaching reproductions never become PYQ authority. Architecture 06 Amendment 03 limits this unit to the source lock: deposited official syllabi, notifications, papers and keys, with file existence, official locator, opened date and SHA 256 proved for every counted row. This unit does not create, count or require PYQ_OFFICIAL question rows. Question extraction and every later PYQ_OFFICIAL label belong to SKU-PRELIMS-01.
 
 
 ## 2. Scope and IDs
@@ -27,12 +27,15 @@ Lock the official examination evidence before question extraction. Search leads 
 | Tracks | UPSC and MPPSC |
 | Stages | Prelims and Mains |
 | Documents | Syllabus, notification, paper and key |
+| Minimum lock | For each track, one counted official syllabus and one counted official notification; for each track and stage, one counted official paper; for each Prelims track, one counted official key |
+| Year set | The production year set is fixed from opened official notifications. Every absent document in that set is reported by track, year, stage and document type. The checker names every missing minimum lock category exactly. |
+| Deposit root | New official deposits use `economy/reference/official/examinations/`. Files already registered under `economy/resource/exam/` remain at their hashed paths until a recorded migration preserves the same SHA 256. |
 
 
 ## 3. Inputs
 
 - `economy/research/EXAMINATION-SOURCE-INVENTORY-01.tsv`
-- `economy/research/QUESTION-COVERAGE-LEDGER-01.tsv`
+- `economy/reference/official/README.md`
 - `economy/research/requests/RR-08-syllabus-notification-pattern-lock.md`
 
 Research requests: `RR-08`, `RR-09`, `RR-10`, `RR-11`, `RR-12`.
@@ -40,7 +43,8 @@ Research requests: `RR-08`, `RR-09`, `RR-10`, `RR-11`, `RR-12`.
 
 ## 4. Outputs
 
-- `economy/resource/exam`
+- `economy/reference/official/examinations` for new official deposits
+- existing hashed deposits already registered under `economy/resource/exam`
 - `economy/research/EXAMINATION-SOURCE-INVENTORY-01.tsv`
 
 
@@ -51,7 +55,7 @@ Research requests: `RR-08`, `RR-09`, `RR-10`, `RR-11`, `RR-12`.
 | `KUS-EXAM-01-01` | Examination researcher | As an examination researcher, I can identify the governing UPSC and MPPSC syllabus and notification for each production year. Chapter scope follows official demand rather than coaching summaries. | Syllabus and notification rows carry authority, year, locator, deposited path, hash, opened date and pattern status. |
 | `KUS-EXAM-01-02` | Question extractor | As a question extractor, I can distinguish deposited official Prelims papers and keys from missing years. No item can be labelled PYQ_OFFICIAL without an opened paper. | Each in scope Prelims year is deposited with key status or listed as an exact missing file blocker. |
 | `KUS-EXAM-01-03` | Mains designer | As a Mains designer, I can inventory official Mains papers by service, year, paper and marks pattern. Tier A and Tier B work follows real demand. | Each in scope Mains paper is deposited and hashed or named missing; paper and marks pattern are machine readable. |
-| `KUS-EXAM-01-04` | Auditor | As an auditor, I can trace every later question row to one examination source inventory row. Provenance survives extraction. | Question source paths resolve to inventory rows and hashes; register only material remains unpublished. |
+| `KUS-EXAM-01-04` | Auditor | As an auditor, I can verify every counted source lock row at its deposited path and see every missing minimum category by name. Source lock evidence is complete before extraction begins. | Every counted row has an official authority, official locator, existing deposited file, matching SHA 256 and opened date. Coaching rows count zero. Missing track, stage and document categories are named exactly. Later question provenance is enforced by SKU-PRELIMS-01. |
 
 
 ## 6. Implementation tasks
@@ -70,7 +74,7 @@ Research requests: `RR-08`, `RR-09`, `RR-10`, `RR-11`, `RR-12`.
 - `KUS-EXAM-01-01`: Syllabus and notification rows carry authority, year, locator, deposited path, hash, opened date and pattern status.
 - `KUS-EXAM-01-02`: Each in scope Prelims year is deposited with key status or listed as an exact missing file blocker.
 - `KUS-EXAM-01-03`: Each in scope Mains paper is deposited and hashed or named missing; paper and marks pattern are machine readable.
-- `KUS-EXAM-01-04`: Question source paths resolve to inventory rows and hashes; register only material remains unpublished.
+- `KUS-EXAM-01-04`: Every counted row has an official authority, official locator, existing deposited file, matching SHA 256 and opened date. Coaching rows count zero. Missing track, stage and document categories are named exactly. Later question provenance is enforced by SKU-PRELIMS-01.
 - Scoped positive command exits zero: `python3 economy/work/speckit_unit_check.py --unit SKU-EXAM-01 --mode implementation && python3 economy/work/audit_economy.py --allow-incomplete`.
 - Exit gate: Official examination files are deposited and hashed, or the absent service, year, stage and document type list is exact.
 
@@ -93,7 +97,7 @@ Research requests: `RR-08`, `RR-09`, `RR-10`, `RR-11`, `RR-12`.
 1. Use a coaching summary as the only syllabus locator.
 2. Label a remembered item PYQ_OFFICIAL without a deposited paper.
 3. Use a typed model paper as an official Mains source.
-4. Point one question to a file absent from the inventory.
+4. Present a coaching compendium, solved paper book or PYQ notes file as an official paper, syllabus or key.
 
 Each fixture is run in a copied temporary tree. The scoped checker must exit non zero for the stated reason, and the clean completed unit must exit zero.
 

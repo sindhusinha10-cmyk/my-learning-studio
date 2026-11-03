@@ -53,6 +53,32 @@ PRODUCT_STORY_HEADERS = [
 # Mediation ruling, Book Only Update 03: 18 is the controlled source shelf.
 EXPECTED_RESOURCE_ROWS = 18
 
+# Architecture 06 Amendment 03 ratified homes for the first two displays.
+CANONICAL_CHAPTER_HOMES = {
+    "01": "economy/book/src/01-national-income-aggregates.html",
+    "02": "economy/book/src/02-price-indices-and-macro-stability.html",
+}
+
+OFFICIAL_EXAM_AUTHORITIES = {
+    "UPSC": {"upsc", "union public service commission"},
+    "MPPSC": {"mppsc", "madhya pradesh public service commission"},
+}
+
+OFFICIAL_EXAM_DOMAINS = {
+    "UPSC": {"upsc.gov.in", "upsconline.nic.in"},
+    "MPPSC": {"mppsc.mp.gov.in"},
+}
+
+COACHING_EXAM_MARKERS = (
+    "coaching",
+    "z-library",
+    "mrunal",
+    "distilled ias",
+    "pattern_reference_only",
+    "solved_papers",
+    "pyq_notes",
+)
+
 REQUIRED_HEADINGS = [
     "## 1. Purpose",
     "## 2. Scope and IDs",
@@ -105,6 +131,228 @@ def parse_date(value: str | None) -> date | None:
         return date.fromisoformat((value or "").strip())
     except ValueError:
         return None
+
+
+def exam_document_kind(row: dict[str, str]) -> str:
+    document_type = (row.get("document_type") or "").strip().lower()
+    if "syllabus" in document_type:
+        return "syllabus"
+    if "notification" in document_type or "advertisement" in document_type:
+        return "notification"
+    if "key" in document_type:
+        return "key"
+    if "paper" in document_type:
+        return "paper"
+    return "other"
+
+
+def official_exam_row_issues(root: Path, row: dict[str, str]) -> list[str]:
+    issues: list[str] = []
+    track = (row.get("exam_track") or "").strip().upper()
+    if track not in OFFICIAL_EXAM_AUTHORITIES:
+        issues.append("exam track is not UPSC or MPPSC")
+        return issues
+    authority = " ".join(
+        re.findall(r"[a-z]+", (row.get("issuing_authority") or "").lower())
+    )
+    authority_tokens = set(authority.split())
+    authority_allowed = any(
+        allowed in authority_tokens
+        if " " not in allowed
+        else allowed in authority
+        for allowed in OFFICIAL_EXAM_AUTHORITIES[track]
+    )
+    if not authority_allowed:
+        issues.append("issuing authority is not the official commission")
+    combined = " ".join(
+        (row.get(field) or "")
+        for field in [
+            "document_type", "paper_or_notification", "title",
+            "issuing_authority", "syllabus_or_pattern_status", "notes",
+        ]
+    ).lower()
+    if any(marker in combined for marker in COACHING_EXAM_MARKERS):
+        issues.append("coaching or pattern reference material cannot count as official")
+    locator = (row.get("official_locator") or "").strip().lower()
+    if not any(domain in locator for domain in OFFICIAL_EXAM_DOMAINS[track]):
+        issues.append("official locator is absent or is not on the commission domain")
+    deposited = (row.get("deposited_file_path") or "").strip()
+    if not deposited:
+        issues.append("deposited file path is absent")
+    else:
+        path = repo_path(root, deposited)
+        if not path.exists():
+            issues.append("deposited file is absent")
+        else:
+            digest = (row.get("file_sha256") or "").strip().lower()
+            if not re.fullmatch(r"[0-9a-f]{64}", digest):
+                issues.append("SHA-256 is absent or malformed")
+            elif sha256_file(path) != digest:
+                issues.append("SHA-256 does not match the deposited file")
+    if parse_date(row.get("source_opened_date")) is None:
+        issues.append("source opened date is absent or invalid")
+    if not re.fullmatch(r"\d{4}", (row.get("exam_year") or "").strip()):
+        issues.append("exact four digit exam year is absent")
+    if not (row.get("paper_or_notification") or "").strip() or not (
+        row.get("title") or ""
+    ).strip():
+        issues.append("document title is absent")
+    kind = exam_document_kind(row)
+    if kind in {"paper", "key"} and (row.get("stage") or "").strip().lower() not in {
+        "prelims",
+        "mains",
+    }:
+        issues.append("examination stage is absent or invalid")
+    if deposited:
+        path = repo_path(root, deposited)
+        recorded_bytes = (row.get("file_bytes") or "").strip()
+        if recorded_bytes.isdigit() and path.exists():
+            if int(recorded_bytes) != path.stat().st_size:
+                issues.append("recorded file bytes do not match the deposited file")
+    return issues
+
+
+def counted_official_exam_rows(
+    root: Path, rows: list[dict[str, str]]
+) -> list[dict[str, str]]:
+    counted = []
+    for row in rows:
+        if exam_document_kind(row) == "other":
+            continue
+        if official_exam_row_issues(root, row):
+            continue
+        counted.append(row)
+    return counted
+
+
+def required_exam_lock_categories() -> list[tuple[str, str, str, str]]:
+    categories: list[tuple[str, str, str, str]] = []
+    for track in ["UPSC", "MPPSC"]:
+        categories.extend(
+            [
+                (track, "", "syllabus", f"{track} syllabus"),
+                (track, "", "notification", f"{track} notification"),
+                (track, "Prelims", "paper", f"{track} Prelims paper"),
+                (track, "Mains", "paper", f"{track} Mains paper"),
+                (track, "Prelims", "key", f"{track} Prelims answer key"),
+            ]
+        )
+    return categories
+
+
+def missing_exam_lock_categories(
+    root: Path, rows: list[dict[str, str]]
+) -> list[str]:
+    counted = counted_official_exam_rows(root, rows)
+    missing = []
+    for track, stage, kind, label in required_exam_lock_categories():
+        found = any(
+            (row.get("exam_track") or "").strip().upper() == track
+            and exam_document_kind(row) == kind
+            and (not stage or (row.get("stage") or "").strip().lower() == stage.lower())
+            for row in counted
+        )
+        if not found:
+            missing.append(label)
+    return missing
+
+
+def station_source_sections(
+    source: str, station_ids: list[str]
+) -> dict[str, str]:
+    located: list[tuple[int, str]] = []
+    for station_id in station_ids:
+        position = source.find(f'id="{station_id.lower()}"')
+        if position >= 0:
+            located.append((position, station_id))
+    located.sort()
+    sections: dict[str, str] = {}
+    for index, (position, station_id) in enumerate(located):
+        end = located[index + 1][0] if index + 1 < len(located) else len(source)
+        sections[station_id] = source[position:end]
+    return sections
+
+
+def source_locator_findings(
+    display: str, source: str, station_ids: list[str]
+) -> list[str]:
+    if display not in CANONICAL_CHAPTER_HOMES:
+        return []
+    locator_pattern = re.compile(
+        r"\bTable\s+[A-Za-z0-9]|\bpage\s+\d|\bpp\.\s*\d|\bparagraph\s+\d|"
+        r"\bSection\s+\d|\bAnnex(?:ure)?\s+[A-Za-z0-9]|\bPRID\s*\d|"
+        r"\bRelease\s+(?:dated|ID|No\.?)\b|\bResolution\s+dated\b|"
+        r"\bAct\b[^\n<]{0,80}\bsection\s+\d",
+        re.IGNORECASE,
+    )
+    findings = []
+    sections = station_source_sections(source, station_ids)
+    for station_id in station_ids:
+        section = sections.get(station_id)
+        if section is None:
+            continue
+        notes = re.findall(
+            r"<p[^>]*class=[\"'][^\"']*\bsource\b[^\"']*[\"'][^>]*>(.*?)</p>",
+            section,
+            flags=re.IGNORECASE | re.DOTALL,
+        )
+        plain_notes = [
+            re.sub(r"<[^>]+>", " ", note) for note in notes
+        ]
+        if not any(locator_pattern.search(note) for note in plain_notes):
+            findings.append(
+                f"Display {display} station {station_id}: source locator is generic or missing"
+            )
+    return findings
+
+
+def stale_base_findings(display: str, source: str) -> list[str]:
+    findings = []
+    lowered = source.lower()
+    if display == "01":
+        if "2022-23" not in source:
+            findings.append(
+                "Display 01: current National Accounts base 2022-23 is absent"
+            )
+        if re.search(
+            r"2011-12\s*\(current\)|current[^\n<]{0,80}2011-12|"
+            r"base\s+year\s*(?:=|is)\s*2011-12",
+            lowered,
+        ):
+            findings.append(
+                "Display 01: stale base year claim presents 2011-12 as current"
+            )
+    if display == "02":
+        if not re.search(
+            r"\bCPI\b[^<]{0,160}2024\s*=\s*100|CPI\s+base\s+2024",
+            source,
+            flags=re.IGNORECASE,
+        ):
+            findings.append("Display 02: current CPI base 2024 = 100 is absent")
+        if not re.search(
+            r"\b(?:IIP|WPI|PPI)\b[^<]{0,180}2022-23|2022-23[^<]{0,180}\b(?:IIP|WPI|PPI)\b",
+            source,
+            flags=re.IGNORECASE,
+        ):
+            findings.append(
+                "Display 02: current IIP, WPI and PPI base 2022-23 treatment is absent"
+            )
+        stale_patterns = [
+            (
+                r"\b(?:IIP|WPI|PPI)\b[^<]{0,120}2011-12\s*\(current\)|"
+                r"\b(?:IIP|WPI|PPI)\b[^<]{0,80}base\s+year\s*=\s*2011-12",
+                "Display 02: stale base year claim presents 2011-12 as current for IIP, WPI or PPI",
+            ),
+            (
+                r"\bCPI\b[^<]{0,100}2012\s*=\s*100\s*\(current\)|"
+                r"\bCPI\b[^<]{0,80}base\s+year\s*=\s*2012\b",
+                "Display 02: stale base year claim presents CPI 2012 as current",
+            ),
+        ]
+        for pattern, message in stale_patterns:
+            if re.search(pattern, source, flags=re.IGNORECASE):
+                findings.append(message)
+    return findings
 
 
 class Checker:
@@ -218,15 +466,28 @@ class Checker:
         self.require_counts(f"Display {display} scoped stations", len(stations), expected_stations)
         if not stations:
             return
-        source_path = self.root / stations[0].get("required_home", "")
+        canonical_home = CANONICAL_CHAPTER_HOMES.get(display)
+        required_homes = {row.get("required_home", "") for row in stations}
+        if canonical_home and required_homes != {canonical_home}:
+            found = ", ".join(sorted(required_homes)) or "none"
+            self.fail(
+                f"Display {display}: canonical chapter home mismatch: "
+                f"expected {canonical_home}, found {found}"
+            )
+        source_home = canonical_home or stations[0].get("required_home", "")
+        source_path = self.root / source_home
         if not source_path.exists():
-            self.fail(f"Display {display}: chapter source is absent: {stations[0].get('required_home')}")
+            self.fail(f"Display {display}: chapter source is absent: {source_home}")
             source = ""
         else:
             source = source_path.read_text(encoding="utf-8")
             for current_station in station_ids:
                 if f'id="{current_station.lower()}"' not in source:
                     self.fail(f"Display {display}: missing station anchor {current_station.lower()}")
+            for message in stale_base_findings(display, source):
+                self.fail(message)
+            for message in source_locator_findings(display, source, station_ids):
+                self.fail(message)
             if census_html is None or load_number_ledger is None:
                 self.bad("number census module is unavailable beside speckit_unit_check.py")
             else:
@@ -368,12 +629,13 @@ class Checker:
             return
         if unit_id == "SKU-EXAM-01":
             rows = self.rows("economy/research/EXAMINATION-SOURCE-INVENTORY-01.tsv")
-            deposited = sum(bool(row.get("deposited_file_path")) for row in rows)
-            if deposited == 0:
-                self.fail("examination source inventory has zero deposited files")
-            questions = self.rows("economy/research/QUESTION-LEDGER-01.tsv")
-            if not any(row.get("question_class") == "PYQ_OFFICIAL" for row in questions):
-                self.fail("question ledger has zero PYQ_OFFICIAL rows")
+            counted = counted_official_exam_rows(self.root, rows)
+            if not counted:
+                self.fail(
+                    "official examination source lock has zero counted official deposits"
+                )
+            for label in missing_exam_lock_categories(self.root, rows):
+                self.fail(f"official examination source missing: {label}")
             return
         if unit_id == "SKU-RES-01":
             wanted = set(split_ids(unit.get("research_request_ids")))
@@ -466,6 +728,56 @@ class Checker:
             return
         if unit_id == "SKU-PRELIMS-01":
             questions = self.rows("economy/research/QUESTION-LEDGER-01.tsv")
+            exam_rows = self.rows(
+                "economy/research/EXAMINATION-SOURCE-INVENTORY-01.tsv"
+            )
+            counted_papers = {
+                (row.get("deposited_file_path") or "").replace("\\", "/"): row
+                for row in counted_official_exam_rows(self.root, exam_rows)
+                if exam_document_kind(row) == "paper"
+            }
+            for row in questions:
+                if row.get("question_class") != "PYQ_OFFICIAL":
+                    continue
+                question_id = row.get("question_id") or "unnamed question"
+                source_path = (
+                    row.get("source_paper_path_or_url") or ""
+                ).replace("\\", "/")
+                paper = counted_papers.get(source_path)
+                if paper is None:
+                    self.fail(
+                        f"{question_id}: PYQ_OFFICIAL source does not resolve "
+                        "to a counted official paper deposit"
+                    )
+                else:
+                    if (
+                        (row.get("exam_track") or "").strip().upper()
+                        != (paper.get("exam_track") or "").strip().upper()
+                    ):
+                        self.fail(
+                            f"{question_id}: PYQ_OFFICIAL track does not match its paper"
+                        )
+                    if (
+                        (row.get("stage") or "").strip().lower()
+                        != (paper.get("stage") or "").strip().lower()
+                    ):
+                        self.fail(
+                            f"{question_id}: PYQ_OFFICIAL stage does not match its paper"
+                        )
+                if not row.get("question_text_or_locator") or not row.get("source_page"):
+                    self.fail(
+                        f"{question_id}: PYQ_OFFICIAL question locator is incomplete"
+                    )
+                if (row.get("stage") or "").strip().upper() == "PRELIMS" and (
+                    not row.get("official_key") or not row.get("key_source_locator")
+                ):
+                    self.fail(
+                        f"{question_id}: PYQ_OFFICIAL key locator is incomplete"
+                    )
+                if parse_date(row.get("source_opened_date")) is None:
+                    self.fail(
+                        f"{question_id}: PYQ_OFFICIAL source opened date is invalid"
+                    )
             models = sum(
                 row.get("question_class") in {"MODEL", "CURRENT_MODEL"}
                 and row.get("stage") == "PRELIMS"

@@ -1,4 +1,4 @@
-# SKU-CH01: Display 01: Economic Reasoning
+# SKU-CH01: Display 01: National Income Aggregates
 
 **Unit class:** `CHAPTER`
 
@@ -6,9 +6,9 @@
 
 **Owner lane:** L1
 
-**Dependencies:** SKU-CTRL-01; SKU-SRC-01; SKU-EXAM-01; SKU-RES-01; SKU-DATA-01; SKU-MATH-01; SKU-FACT-01; SKU-CURR-01; SKU-CH02
+**Dependencies:** SKU-CTRL-01; SKU-SRC-01; SKU-EXAM-01; SKU-RES-01; SKU-DATA-01; SKU-MATH-01; SKU-FACT-01; SKU-CURR-01
 
-**Parallel safe with:** SKU-CH05; SKU-CH09; SKU-CH13; SKU-CH17; SKU-CH21; SKU-CH24
+**Parallel safe with:** SKU-CH02; SKU-CH05; SKU-CH09; SKU-CH13; SKU-CH17; SKU-CH21; SKU-CH24
 
 **Unit ledger:** `economy/speckit/SPECKIT-UNIT-LEDGER-01.tsv`
 
@@ -17,29 +17,34 @@
 
 ## 1. Purpose
 
-Deliver Display 01, Economic Reasoning, as one independently testable SpecKit unit covering D1 evidence, D2 design lock, D3 source and asset build, and D4 audit. The unit does not authorise D3 before the source lock and the Display 02 calibration sequence in the controlling prompts.
+Architecture 06 Amendment 03 moves the former Display 02 national income scope into this unit. Conceptual drafting may use [DATA: FY24-25 PENDING], but no value is accepted until the official National Accounts and Madhya Pradesh source packs are deposited under economy/reference/official/ and opened at exact table locators.
+
+Deliver Display 01 as one independently testable SpecKit unit covering D1 evidence, D2 design lock, D3 source and asset build, and D4 audit. The unit does not authorise an accepted data claim before the scoped source lock is opened and recorded.
 
 
 ## 2. Scope and IDs
 
 | Station | Subtopics | Data form | First evidence to find | Reader task | Seed master visual | Failure mode |
 |---|---|---|---|---|---|---|
-| `E01-S1` Scarcity, choice and opportunity cost | `E01-S1.1` Scarcity and unlimited wants<br>`E01-S1.2` Budget and time constraints<br>`E01-S1.3` Opportunity cost calculation<br>`E01-S1.4` Production possibility frontier and efficiency | MODEL | Fixed income, two goods, prices and production possibility coordinates | Calculate the opportunity cost of moving between two bundles | PPF and budget line with slope callouts | Illustrative numbers are not Indian market data |
-| `E01-S2` Demand, supply and elasticity | `E01-S2.1` Demand schedule and law of demand<br>`E01-S2.2` Supply schedule and market equilibrium<br>`E01-S2.3` Movement along curves against shifts<br>`E01-S2.4` Price income and cross elasticity | MODEL + PRICE DATA | Price and quantity observations for one food item, with model demand and supply schedules | Calculate elasticity and separate curve movement from curve shift | Two panel model curves beside observed price quantity points | Observed points do not identify a demand curve without controls |
-| `E01-S3` Market failure, public goods and externalities | `E01-S3.1` Positive and negative externalities<br>`E01-S3.2` Public goods and free riding<br>`E01-S3.3` Common resources and information failure<br>`E01-S3.4` Tax subsidy regulation and property rights | MODEL + CLASSIFICATION | Private cost, external cost, rivalry and excludability attributes for selected goods | Classify each good and trace who bears the external effect | Externality wedge and two by two goods matrix | A public good is not simply every good supplied by government |
-| `E01-S4` The circular flow: households, firms, state and world | `E01-S4.1` Household and firm real flows<br>`E01-S4.2` Income and expenditure money flows<br>`E01-S4.3` Government taxes transfers and spending<br>`E01-S4.4` Foreign sector leakages and injections | ACCOUNTING FLOW | Household, firm, government and foreign receipts, spending, savings, taxes and transfers | Trace one rupee and reconcile leakages with injections | Circular flow Sankey with stock and flow labels | Transfer payments are not payment for current production |
-| `E01-S5` Features of the Indian economy | `E01-S5.1` Sector output and employment structure<br>`E01-S5.2` Income level and demographic profile<br>`E01-S5.3` Informality and productivity gaps<br>`E01-S5.4` Regional and social diversity | STRUCTURAL CROSS SECTION | Sector GVA, sector employment, income per person, informality and demographic indicators | Compare output shares with employment shares and levels with composition | Small multiple dashboard for matched indicators | Indicators come from different years and survey methods |
-| `E01-S6` Growth against development and capability | `E01-S6.1` Growth rates and income levels<br>`E01-S6.2` Health education and living standards<br>`E01-S6.3` Capability and functioning approach<br>`E01-S6.4` Distribution sustainability and growth quality | COMPOSITE + DISTRIBUTION | Income per person with health, schooling, nutrition and multidimensional deprivation components | Compare income growth against capability gains and decompose each index | Income against outcomes scatter and component bars | Composite ranks hide weights and distribution |
+| `E01-S1` GDP and GVA by production, income and expenditure | `E01-S1.1` Production approach and value added<br>`E01-S1.2` Income approach components<br>`E01-S1.3` Expenditure approach components<br>`E01-S1.4` Taxes subsidies discrepancy and reconciliation | ACCOUNTING IDENTITY | Sector GVA, taxes less subsidies, income components and expenditure components | Reconcile production, income and expenditure totals and locate discrepancy | National accounts Sankey and component stacked bars | The three approaches are reconciled accounts, not three independent economies |
+| `E01-S2` NDP, NNP and per capita income | `E01-S2.1` Depreciation and GDP to NDP<br>`E01-S2.2` Net factor income and NNP<br>`E01-S2.3` Market price and factor cost<br>`E01-S2.4` Population and per capita income | ACCOUNTING IDENTITY | GDP, consumption of fixed capital, net factor income from abroad and population | Build GDP to NDP, NNP and income per person step by step | Accounting waterfall | Income per person hides distribution and household size |
+| `E01-S3` Nominal, real, base year and deflator | `E01-S3.1` Nominal values and current prices<br>`E01-S3.2` Real values and constant prices<br>`E01-S3.3` Base year and index construction<br>`E01-S3.4` Implicit deflator against CPI | TIME SERIES + METHOD | GDP at current prices, GDP at constant prices, base year and implicit deflator | Derive real growth and the deflator from nominal values | Indexed nominal and real lines with base change markers | GDP deflator and consumer inflation measure different baskets |
+| `E01-S4` Formal, informal and unorganised measurement | `E01-S4.1` Formal and informal sector boundaries<br>`E01-S4.2` Unorganised enterprise estimation<br>`E01-S4.3` Household and own account production<br>`E01-S4.4` Benchmark extrapolation and survey frames | SURVEY METHOD | Unincorporated enterprise data, PLFS work status and national accounts benchmark sources | Compare enterprise coverage, job status and production estimation frames | Coverage frame diagram and composition bars | Informal sector, informal job and unorganised enterprise are not synonyms |
+| `E01-S5` Advance, provisional and revised estimates | `E01-S5.1` Advance estimate method<br>`E01-S5.2` Provisional estimate update<br>`E01-S5.3` Revision sources and calendar<br>`E01-S5.4` Revision triangle and user caution | DATA VINTAGE | Advance, provisional and successive revised estimates for the same reference year | Build a revision triangle and calculate each revision | Vintage ladder and revision bars | Do not splice estimates from different vintages into one growth claim |
+| `E01-S6` GSDP and district income in Madhya Pradesh | `E01-S6.1` MP GSDP compilation<br>`E01-S6.2` Sector and district allocation<br>`E01-S6.3` District per capita income<br>`E01-S6.4` Revision and boundary limitations | SPATIAL ACCOUNTING | MP GSDP, sector GVA, population and official district income where released | Calculate district income per person and compare sector composition | District choropleth with rank strip | District income may be modelled and district boundaries may change |
 
-Chapter plan: `economy/blueprints/chapters/01-economic-reasoning-COVERAGE-PLAN.md`
-Chapter source after D2 and sequencing approval: `economy/book/src/01-economic-reasoning.html`
+Controlling blueprint: `economy/blueprints/BLUEPRINT-V04-D01-NATIONAL-INCOME.md`
+Amendment crosswalk: `economy/speckit/ARCHITECTURE-06-AMENDMENT-03-CROSSWALK-01.tsv`
+Chapter source after D2 and sequencing approval: `economy/book/src/01-national-income-aggregates.html`
 Research request: `RR-17`
 Product stories: `US-CH01`, `US-E01-S1`, `US-E01-S2`, `US-E01-S3`, `US-E01-S4`, `US-E01-S5`, `US-E01-S6`
 
 
 ## 3. Inputs
 
-- `economy/blueprints/chapters/01-economic-reasoning-COVERAGE-PLAN.md`
+- `economy/blueprints/BLUEPRINT-V04-D01-NATIONAL-INCOME.md`
+- `economy/speckit/ARCHITECTURE-06-AMENDMENT-03-CROSSWALK-01.tsv`
+- `economy/reference/official/README.md`
 - `economy/research/TOPIC-DATA-EXPLANATION-MATRIX-01.tsv`
 - `economy/research/SUBTOPIC-EXPLANATION-BLUEPRINT-01.tsv`
 - `economy/research/SUBTOPIC-REPRESENTATION-LEDGER-01.tsv`
@@ -51,7 +56,7 @@ Scoped canonical ledgers: station, mathematics, fact coverage and claims, curren
 ## 4. Outputs
 
 - `economy/research/research-result/RR-17-ch01-d1-research.md`
-- `economy/book/src/01-economic-reasoning.html`
+- `economy/book/src/01-national-income-aggregates.html`
 - scoped canonical ledger rows
 - scoped built assets
 
@@ -64,7 +69,7 @@ The D1 result is an evidence return. It is not chapter copy. Reader files are ge
 |---|---|---|---|
 | `KUS-CH01-01` | Kilo researcher | As Kilo, I can return RR-17 evidence for all 24 Display 01 subtopics with book searches and official evidence homes. D1 decides the teachable evidence before prose or visual form. | RR-17 result validates; 24 subtopics have D1 evidence or an approved downgrade; book coverage is no longer BLOCKED_NO_ECONOMICS_BOOK_DEPOSITED for searched rows. |
 | `KUS-CH01-02` | Kilo designer | As Kilo, I can lock Display 01 explanations, formulae, facts, current duties, questions and representations from D1 evidence. D2 removes design invention from the build stage. | 24 representation rows are D2 locked with distinct differences; six mathematics rows and six fact duties are decision complete; scene overrides are reasoned. |
-| `KUS-CH01-03` | UPSC and MPPSC candidate | As a candidate, I can study Display 01 as six complete stations with structured components and verified data. The chapter teaches through evidence, calculation and representation rather than long undifferentiated prose. | Source exists; six anchors resolve; each station is 650 words or fewer; all served numbers pass census; 24 representations and 36 assets are built. |
+| `KUS-CH01-03` | UPSC and MPPSC candidate | As a candidate, I can study Display 01 as six complete stations with structured components and verified data. The chapter teaches through evidence, calculation and representation rather than long undifferentiated prose. | Canonical source economy/book/src/01-national-income-aggregates.html exists; six anchors resolve; each station is 650 words or fewer; all served numbers pass census; 24 representations and 36 assets are built. |
 | `KUS-CH01-04` | UPSC and MPPSC candidate | As a candidate, I can use Display 01 current, Prelims and Mains bridges without confusing official and model material. Chapter study converts directly into examination practice. | Six current duties close; question coverage carries 36 Prelims model targets; 6 Tier B and 4 Tier A plans resolve to the Mains unit. |
 | `KUS-CH01-05` | Kilo implementor | As Kilo, I can prove Display 01 through a scoped strict check, rework every failure and retest from the first criterion. The return is auditable as one display rather than a bulk claim. | Scoped implementation check exits zero; product stories are DEV_DONE; regression has no structural failure; human source, calculation and visual proof are recorded. |
 
@@ -89,7 +94,7 @@ The D1 result is an evidence return. It is not chapter copy. Reader files are ge
 
 - `KUS-CH01-01`: RR-17 result validates; 24 subtopics have D1 evidence or an approved downgrade; book coverage is no longer BLOCKED_NO_ECONOMICS_BOOK_DEPOSITED for searched rows.
 - `KUS-CH01-02`: 24 representation rows are D2 locked with distinct differences; six mathematics rows and six fact duties are decision complete; scene overrides are reasoned.
-- `KUS-CH01-03`: Source exists; six anchors resolve; each station is 650 words or fewer; all served numbers pass census; 24 representations and 36 assets are built.
+- `KUS-CH01-03`: Canonical source economy/book/src/01-national-income-aggregates.html exists; six anchors resolve; each station is 650 words or fewer; all served numbers pass census; 24 representations and 36 assets are built.
 - `KUS-CH01-04`: Six current duties close; question coverage carries 36 Prelims model targets; 6 Tier B and 4 Tier A plans resolve to the Mains unit.
 - `KUS-CH01-05`: Scoped implementation check exits zero; product stories are DEV_DONE; regression has no structural failure; human source, calculation and visual proof are recorded.
 - Prelims model target total for this display: 36. Tier B plans: 6. Tier A plans: 4.
@@ -114,11 +119,14 @@ The D1 result is an evidence return. It is not chapter copy. Reader files are ge
 ## 9. Negative fixtures
 
 1. Remove the e01-s1 anchor.
-2. Lock one Display 01 representation without a distinct difference.
-3. Place two visible data values under one number ID.
-4. Expire one linked current row and retain a live current model.
-5. Label one model question as PYQ_OFFICIAL.
-6. Mark a product story DEV_DONE before its scoped rows close.
+2. Build the display under a noncanonical filename while the canonical 01-national-income-aggregates.html file is absent.
+3. Present 2011-12 as the current National Accounts base, or omit the 2022-23 current base and 2011-12 legacy bridge.
+4. Cite NSO, MoSPI or the Madhya Pradesh Directorate without a release, table, page or paragraph locator.
+5. Lock one Display 01 representation without a distinct difference.
+6. Place two visible data values under one number ID.
+7. Expire one linked current row and retain a live current model.
+8. Label one model question as PYQ_OFFICIAL.
+9. Mark a product story DEV_DONE before its scoped rows close.
 
 Each fixture is run in a copied temporary tree. The scoped checker must exit non zero for the stated reason, and the clean completed unit must exit zero.
 
