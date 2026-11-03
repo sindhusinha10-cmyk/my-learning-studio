@@ -11,9 +11,9 @@ was edited, no ledger row was edited, and nothing was pushed to `arena/edcf8c4f-
 ## 1. The four lines first
 
     representation_audit --root <tree>
-      exit 1   RP01 1721  RP02 29  RP03 1  RP04 27  RP05 93  RP06 16  RP07 39  RP08 40  RP09 40
+      exit 1   RP01 1721  RP02 29  RP03 1  RP04 27  RP05 91  RP06 15  RP07 39  RP08 38  RP09 40
       before:  RP01 2032  RP02 29  RP03 1  RP04 27  RP05 98  RP06 17  RP07 39  RP08 42  RP09 40
-      moved:   RP01 -311, RP05 -5, RP06 -1, RP08 -2. No check moved upward.
+      moved:   RP01 -311, RP05 -7, RP06 -2, RP08 -4. No check moved upward.
 
     build_math_duty --root <tree> --check polity/audit/MATH-DUTY-01.tsv
       exit 0   register is current
@@ -46,6 +46,13 @@ runs, and D-71 records the difference.
 | P86 | MATH-DUTY `OPEN` | `19-centre-state-relations.html` | `s18-12` | same | 0 | OPEN | DEV_DONE |
 | P88 | RP08 | `28b-prelims-upsc.html` | `s27-2` | `representation_audit --check RP08 --page 28b-...` | 0 | 1 display | 0 |
 | P88 | RP08 | `28c-prelims-mppsc.html` | `s27-5` | `representation_audit --check RP08 --page 28c-...` | 0 | 1 display | 0 |
+| P88 | RP08 | `28d-prelims-mocks.html` | `s27-6` | `representation_audit --check RP08 --page 28d-...` | 0 | 1 display | 0 |
+| P88 | RP08 | `29c-mains-models.html` | `s28-4` to `s28-6` | `representation_audit --check RP08 --page 29c-...` | 0 | 1 display | 0, 12 details |
+| P91 | labels | `28b-prelims-upsc.html` | `s27-2` | `grep -c ">MODEL<" polity/book/src/28b-prelims-upsc.html` | 0 | 0 | 13 |
+| P91 | labels | `28c-prelims-mppsc.html` | `s27-5` | `grep -c ">MODEL<" polity/book/src/28c-prelims-mppsc.html` | 0 | 0 | 13 |
+| P86 | MATH-DUTY `OPEN` | `18-emergency.html` | `s17-6` | `build_math_duty --root <tree> --out /tmp/md2.tsv` | 0 | OPEN | DEV_DONE |
+| P86 | MATH-DUTY `OPEN` | `13-union-legislature.html` | `s12-4` | same | 0 | OPEN | DEV_DONE |
+| P89 | RP06 | `05-preamble.html` | `s4-8` | `representation_audit --check RP06 --page 05-preamble.html` | 0 | 1 display | 0, four pairs |
 
 Register totals after the work, all three regenerated from this tree and committed at the paths the
 checks read:
@@ -86,13 +93,18 @@ of them stopped the pass.
   article, two numerals with their base, the actors, the caption and the alt text, and eighteen of the
   findings are a label set reused verbatim across `01a` and `01c`. Writing one replacement is a unit in
   itself and a wrong one would be worse than the finding.
-- **P89, the traps, 16 findings.** Not started. A trap needs a ledger row with a source locator and the
-  date the source was opened, and the six facts I would reach for are already spent on rows F-001 to
-  F-012. Inventing a locator is the one thing this office cannot do.
+- **P89, the traps, 15 findings remain.** One page is done, `05-preamble.html`, four pairs, each sourced
+  to an article, a case or an amendment the page already cites. The remaining pages need the same
+  treatment one at a time. The order also asks for a fact ledger row per trap, and `FACT-LEDGER-01.tsv`
+  is one of the nine instruments: I may run it and may not edit it. The traps therefore carry their
+  sources in the page, in the page's own Sources line, and D-72 asks the auditor to open the ledger rows.
 - **P90, the rasters, 39 findings.** Not started, and it cannot be: the register lists 21 stock files
   with licence UNKNOWN and 48 generated files unserved. NO LICENCE, NO SERVE leaves nothing servable.
-- **P91, the examination labels.** Not started. The 30 items already carry authored keys and no official
-  provenance; labelling them MODEL is a one line change per row and is the first unit of the next pass.
+- **P91, the examination labels, done on the two keyed banks.** 24 rows labelled MODEL, a label column
+  beside the item, and a note under each bank saying what MODEL means. The eight MPPSC mock items on 28d
+  print no key and are left unlabelled until a row can say what they are; none is labelled PYQ, because
+  none is one. The twelve facsimile answers are described in their summary line as transcribed and
+  typeset, never as original handwritten answers.
 - **P92, the research intake and the current affairs reconciliation.** Not started. The planner's
   current affairs register is not in this tree, so there is nothing to diff against yet.
 - **P86, the remaining 93 open duties.** Five were filled this pass. The other 93 keep their rows and
