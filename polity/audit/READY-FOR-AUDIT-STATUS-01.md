@@ -65,3 +65,26 @@ EXIT 0
 ## Decision boundary
 
 `READY FOR AUDIT` means the required gate scripts pass. It does not mean the 121 visual findings, open story rows, licence blocks or editorial sign-offs have disappeared. `PUBLICATION CERTIFIED` remains unavailable for the volume while blocker stories remain open. No production HTML was edited for this round.
+
+## Four-batch publication review under the Chief Architect ultimatum
+
+**Review disposition:** no batch is marked `ACCEPTED FOR PUBLICATION`. The 12-script gate suite passes, so the volume remains `READY FOR AUDIT`. The publication sign-off is withheld because the current measured tree does not contain the claimed D-1 or D-2 evidence, and every batch has missing W2 station visuals. This is a batch-level decision, not a row-by-row audit. No ledger row was force-closed and no new ledger was made.
+
+**Measured tree:** implementor branch `arena/fee670f7-mp` at `b489ce671ff042dc01de71a06f3b9f0ce18df570`, read without switching to or pushing that branch.
+
+### Evidence that contradicts the claimed closures
+
+1. **D-1 is not evidenced as complete.** The planner workspace contains 76 provenance rows, 0 with complete provenance fields and 0 with signature fields. The measured implementor tree has no `polity/reference/` directory. The current ledger still reports 31 licence-blocked stories. The statement that the annexure is signed cannot be used to clear those blockers without the signed artifact.
+2. **D-2 is not evidenced as complete.** The planner workspace has only `polity/reference/pyq/README.md`, with no paper files. The measured implementor tree has no `polity/reference/pyq/` directory. The README says the folder is empty of papers and specifies static files plus official source and digest fields. No paper was fabricated or taken from a live call.
+3. **D-3 sign-off is absent.** The audit folder has three plate-render probe files, but no per-slug human sign-off record for the 818 figures counted by the mechanical gate. Mechanical syntax passing is not an editorial acceptance.
+4. **SV01 remains open.** The separate census exits 1 with 121 station sections that have no figure, table or image. These are not among the twelve gate scripts that just passed. The 121 design specifications in `STATIC-VISUAL-BLUEPRINTS-121-01.md` are not rendered plates.
+5. **Scope labels in the ultimatum do not match the current display index.** Numeric ranges are used as the batch authority. Display 03 is the Assembly and Display 07 is Fundamental Rights, both in Batch 1. Display 08 is DPSP and Fundamental Duties, Display 09 is Amendment, Displays 15 and 16 are the courts, Display 20 is Local Government, and Displays 27 and 28 are the prelims and mains question books. The supplied topic summaries place several of these subjects in other batches.
+
+### Batch dispositions and exact repair deltas
+
+1. **Batch 1, Displays 01 to 07: NOT ACCEPTED FOR PUBLICATION.** The current visual census has 39 missing station visuals in this range. Twelve licence-blocked stories map here, including two legacy asset rows assigned to Display 01 by their chapter prefix. **Required delta:** render the 39 station-specific static SVGs identified under Displays 01 to 07 in `STATIC-VISUAL-BLUEPRINTS-121-01.md`, add each plate to its matching station, and provide the publisher-completed provenance fields and signatures for the 12 blocked assets. Do not change chapter prose without a logged event.
+2. **Batch 2, Displays 08 to 14: NOT ACCEPTED FOR PUBLICATION.** The current visual census has 22 missing station visuals. Seven licence-blocked stories map here. **Required delta:** render and place the 22 matching SVGs from the blueprint register, and provide completed provenance and publisher signatures for the seven blocked assets.
+3. **Batch 3, Displays 15 to 21: NOT ACCEPTED FOR PUBLICATION.** The current visual census has 25 missing station visuals. Seven licence-blocked stories map here. **Required delta:** render and place the 25 matching SVGs, and provide completed provenance and publisher signatures for the seven blocked assets.
+4. **Batch 4, Displays 22 to 28: NOT ACCEPTED FOR PUBLICATION.** The current visual census has 35 missing station visuals. Five licence-blocked stories map here. The required static UPSC and MPPSC papers are also absent. **Required delta:** render and place the 35 matching SVGs, provide provenance and publisher signatures for the five blocked assets, and add the official paper files named by the existing `polity/reference/pyq/README.md` with its required metadata, key status and digest. Do not create questions from memory or use live calls.
+
+The four batches account for all 121 SV01 findings and all 31 licence-blocked stories. Batch 4 has the additional D-2 gap. The precise station IDs and source excerpts for every visual are already enumerated in the existing blueprint register. No truthful provenance value, signature, official paper or per-slug art approval can be supplied by an auditor without the underlying evidence. Until those exact artifact deltas are present and reviewed, the batches remain not accepted for publication.
