@@ -1,0 +1,172 @@
+# Return, order 53. Implementor 1, branch `arena/fee670f7-mp`
+
+Audit basis: the built book at `898f1c4`. Instruments and registers read out of the committed tree at
+`055ada2` on `arena/edcf8c4f-mp`, extracted to `/tmp/instruments`, run against this tree with `--root`.
+No instrument was edited, no gate was edited, and nothing was pushed to `arena/edcf8c4f-mp`.
+
+    git fetch origin 'refs/heads/*:refs/remotes/origin/*'  ->  9 refs
+    git archive 055ada2 | tar -x -C /tmp/instruments      ->  tools/representation_audit.py, RP11 present
+    python3 /tmp/instruments/tools/representation_audit.py --help   ->  five flags, RP11 in the list
+
+## 1. The six lines first, on a fresh clone of the pushed tip
+
+    representation_audit --root <tree>
+      exit 1   RP01 1451  RP02 29  RP03 1  RP04 27  RP05 85  RP06 11  RP07 39  RP08 38  RP09 40  RP11 0
+      order 53's line:  RP01 1721  RP02 29  RP03 1  RP04 27  RP05 91  RP06 15  RP07 39  RP08 38  RP09 40  RP11 4
+      moved: RP01 -270, RP05 -6, RP06 -4, RP11 -4. Nothing rose.
+
+    build_math_duty --root <tree> --check polity/audit/MATH-DUTY-01.tsv        exit 0  register is current
+    asset_register --root <tree> --check polity/audit/ASSET-REGISTER-01.tsv    exit 0  register is current
+    build_polity_stories --root <tree> --check                                 exit 0  ledger is current, 471 rows
+    next_work --status                                                         exit 0  471 stories, 2 done, 469 open
+    census_built_surface --root <tree>/polity/book --check QP01                exit 0  0 findings, items_seen 48,
+                                                                                       unique_items 24
+
+## 2. The units
+
+| Unit | Page | Station | Command | Exit | Before | After |
+|---|---|---|---|---|---|---|
+| P93 | `29c-mains-models.html` | `s28-4` to `s28-6` | `representation_audit --check RP11 --page 29c-mains-models.html` | 0 | 12 closed | 0 closed, 12 open |
+| P93 | `28b-prelims-upsc.html` | `s27-2` | `... --check RP11 --page 28b-prelims-upsc.html` | 0 | 24 closed | 0 closed, 24 open |
+| P93 | `28c-prelims-mppsc.html` | `s27-5` | `... --check RP11 --page 28c-prelims-mppsc.html` | 0 | 24 closed | 0 closed, 24 open |
+| P93 | `28d-prelims-mocks.html` | `s27-6` | `... --check RP11 --page 28d-prelims-mocks.html` | 0 | 1 closed, undeclared | 1 declared withheld, sentence beside it |
+| P93 | whole book | - | `representation_audit --check RP11` | 0 | 4 pages | 0 |
+| P93 | paper | - | `print_probe --book polity/book` | 0 | 61 disclosures shut, answers lost | 0 lost, 26 words withheld by declaration on 28d |
+| P94 | `28d-prelims-mocks.html` | `s27-6` | `census_built_surface --root polity/book --check QP01` | 0 | 24 findings | 0 findings, 24 rows labelled MODEL |
+| P95 | `01c-crown-and-transfer.html` | `p3-s23` | `representation_audit --check RP01 --page 01c-crown-and-transfer.html` | 1 | 41 in station | 0 |
+| P95 | `01c-crown-and-transfer.html` | `p3-s8` | same | 1 | 27 | 0 |
+| P95 | `01c-crown-and-transfer.html` | `p3-s6` | same | 1 | 25 | 0 |
+| P95 | `01c-crown-and-transfer.html` | `p3-s11` | same | 1 | 19 | 0 |
+| P95 | `01c-crown-and-transfer.html` | `p3-s10` | same | 1 | 19 | 0 |
+| P95 | `01c-crown-and-transfer.html` | `p3-s20` | same | 1 | 18 | 0 |
+| P95 | `01c-crown-and-transfer.html` | `p3-s7` | same | 1 | 17 | 0 |
+| P95 | `01c-crown-and-transfer.html` | `p3-s14` | same | 1 | 16 | 0 |
+| P95 | `01c-crown-and-transfer.html` | 21 remaining stations | same | 0 | 88 | 0 |
+| P95 | `01c-crown-and-transfer.html` | whole page | same | 0 | 270 findings | 0 findings |
+| P96 | `24-non-constitutional-bodies.html` | `s23-0` | `build_math_duty --root <tree> --out /tmp/md.tsv` | 0 | OPEN | DEV_DONE |
+| P96 | `15-state-legislature.html` | `s14-10` | same | 0 | OPEN | DEV_DONE |
+| P96 | `01c-crown-and-transfer.html` | `p3-s12` | same | 0 | OPEN | DEV_DONE |
+| P96 | `19-centre-state-relations.html` | `s18-9` | same | 0 | OPEN | DEV_DONE |
+| P96 | `07-union-and-territories.html` | `s6-2` | same | 0 | OPEN | DEV_DONE |
+| P96 | `25-regulatory-quasi-judicial.html` | `s24-1` | same | 0 | OPEN | DEV_DONE |
+| P97 | `polity/audit/FACT-LEDGER-IMPLEMENTOR-01.tsv` | 14 rows | `python3 -c "import csv; ..."` columns checked | 0 | file absent | 10 columns, 14 rows |
+| P98 | `16-supreme-court.html` | `s15-1` | `representation_audit --check RP06 --page 16-supreme-court.html` | 0 | 1 display | 0, five pairs |
+| P98 | `12-union-executive.html` | `s11-3` | `representation_audit --check RP06 --page 12-union-executive.html` | 0 | 1 display | 0, four pairs |
+
+The register totals after the work, all regenerated from this tree:
+
+    MATH-DUTY-01.tsv       436 stations, 85 open duties, 27 with a worked sum, 324 not applicable
+    ASSET-REGISTER-01.tsv   76 source assets, 7 served, unchanged
+    STORY-LEDGER-01.tsv    471 stories, 2 done, 469 open
+
+## 3. P93, which was returned, and what changed
+
+The two banks and the Mains page now print their answers. 12 elements on `29c`, 24 on `28b`, 24 on `28c`,
+every one carrying `open`, the summary kept so a reader on screen can collapse a row.
+
+`28d` is the one exemption and it holds only the key. Its disclosure carries `data-print="withheld"`, its
+summary reads "The key, withheld on the printed page", and the paragraph beside it says why in the page's
+own voice:
+
+> The key is withheld from the printed page on purpose. A printed key turns a timed paper into a reading
+> exercise, which is the one thing this station exists to prevent.
+
+> Open it on the screen to mark, and mark to the rule stated below the key: two marks for a correct
+> answer, and two thirds off for a wrong one.
+
+`data-print` appears once in the tree, on that element, and nowhere else.
+
+On the paper check: this container has no browser, so "print preview by eye" is not a thing I can run, and
+I will not report it as run. What I ran instead is `tools/print_probe.py`, committed on its own before the
+content, which reads the built page and applies the rule a browser applies:
+
+    29c  3,104 words on screen, 3,104 on paper, 0 lost
+    28b  2,389 / 2,389 / 0
+    28c  3,008 / 3,008 / 0
+    28d    766 /   740 / 0 lost, 26 words in a withheld column that the element declares
+    whole book: no page loses text to a closed disclosure
+
+Its control: a fixture with a plain closed disclosure and no declaration exits 1 and names the three words
+it would lose. The probe is a markup and stylesheet reading, not a rendering, and the preview by eye stays
+for the auditor.
+
+## 4. P94, and the count that was wrong in my last return
+
+`28d` prints a paper and a key, and each carries the same twelve items: P-M-001 to P-M-006 and P-U-001 to
+P-U-006. The census counts 24 rows because each item appears twice. My last return said eight MPPSC items;
+it is six, and the order is right.
+
+Every row carrying an id, in both tables, now has a label cell reading MODEL, under a label column, with a
+note under each table saying the items are authored for this book and are not previous year questions.
+`census_built_surface --check QP01` 24 findings before, 0 after; `PYQ_OFFICIAL` and `PYQ` both 0 uses.
+
+## 5. P95, the largest page in the book
+
+`01c-crown-and-transfer.html`, 270 paragraphs over the ceiling to 0, one station per commit, in the order
+the order sets. The eight named stations hold 182 of them and the other 21 hold 88.
+
+Nothing was restructured. The page still carries **92 ul, 34 ol, 78 tables and 116 figures**, checked on
+the built page before and after, and its tables still hold 782 rows. The word count went from 76,112 to
+76,113, the single word being the "It" below.
+
+Every station holds its word count exactly, list for list and word for word, with one exception that is
+declared: at `p3-s14` one sentence of 67 words listed five things the Act of 1947 did, and no clause or
+quotation boundary could carry a split. It is now two sentences, the second opening with "It", which is
+the Act the first sentence names. Nothing the Act did was cut, and the station gains one word.
+
+Two sentences in the station had their paragraph broken at a quotation, so a conditional ends with the
+quoted proviso and its consequence opens the next paragraph. That is a judgement, it is at `p3-s20`, and
+it is named here rather than left for the reader to find.
+
+The page measured before and after, with the command:
+
+    representation_audit --check RP01 --page 01c-crown-and-transfer.html   exit 1  270 findings
+    representation_audit --check RP01 --page 01c-crown-and-transfer.html   exit 0  0 findings
+
+## 6. P96, the arithmetic
+
+Six duties written to the seven limbs, on five of the six pages the order names. The numbers are the
+page's own numbers and the derivation is shown:
+
+- `s23-0` 201 for a statutory body against 272 for a constitutional one, on 543 with 400 voting.
+- `s14-10` 230 less 35 less 47 is 148 general seats; 116 on the floor, 96 on 190 voting.
+- `p3-s12` 148 seats against 71 is 77 more, 1.08 of the Award's figure; the 18 per cent is central.
+- `s18-9` 2 Union members and 31 others is 33; quorum 17; the weights 33.33 and 66.67 make 75.
+- `s6-2` 201 on 400 voting; 3 states affected means 3 references, and the opinion is not binding.
+- `s24-1` 1 subject under 323A, 8 under 323B; 1 legislature against 2; 4 of the 8 need a State.
+
+RP05 91 before, 85 after. **85 duties remain open** and the register says so; the largest remaining
+concentrations are `24-non-constitutional-bodies` (8), `19-centre-state-relations` (6) and
+`15-state-legislature` (5).
+
+## 7. P97 and P98
+
+`polity/audit/FACT-LEDGER-IMPLEMENTOR-01.tsv`, ten columns, 14 rows: the four traps of `05-preamble` from
+last round, the correction at `s9-1`, the five traps of `16-supreme-court`, and the four of
+`12-union-executive`. **Ten rows are UNVERIFIED and four are VERIFIED BY DERIVATION.** No source was
+opened this round, no `source_date` is filled, and each UNVERIFIED row names the route that would settle
+it. That is the honest state and the ruling anticipates it.
+
+P98 took two of the three pages by weight: `16-supreme-court` (five pairs) and `12-union-executive` (four
+pairs). `08a-architecture-of-rights` is not done. RP06 15 before, 11 after, and two of the four fall are
+incidental: the P96 paragraphs name the common error in the page's own words.
+
+## 8. Not done, and why
+
+- **P98, `08a` and the other twelve pages on the list.** Not started. One page at a time, and the two the
+  order ranked first are done.
+- **P96, the other 85 open duties.** Six filled. The queue continues.
+- **P87, the 27 drawings; P90, the 39 rasters.** Still blocked as in R52: no licence, no serve, and a
+  replacement drawing is a unit in itself. D-70 stands.
+- **P92, the research intake.** The planner's current affairs register is not in this tree, so there is
+  nothing to diff against.
+
+## 9. Gates at the tip
+
+    bash tools/run_all_gates.sh --no-write   ->  0   twelve of twelve exited 0 on 2026-11-03
+    python3 tools/nodash.py                  ->  0
+    python3 tools/check_keys.py --quiet      ->  0   30 keyed answers and 12 mains items, 0 disagree
+    python3 tools/print_probe.py --book polity/book  ->  0
+    git status --porcelain                   ->  0 lines
+
+No gate and no instrument was edited in any commit of this pass.
