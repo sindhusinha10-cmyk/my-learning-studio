@@ -1,3 +1,9 @@
+# Standing document, not generated
+
+**Why this file lives outside `chapters/`:** every file in `polity/blueprints/chapters/` is written by `build_chapter_blueprints.py` and is overwritten on each run. This one is a rule, not a measurement, so it was moved out of the generated folder on 3 November 2026 after the regeneration left it orphaned with no index row.
+
+---
+
 # The handwritten rule for chapter 28
 
 Every model answer in chapter 28 is presented as the object a candidate actually has to produce in the hall: a written page, not a printed one. This is a fixed rule of the book and not a style preference, so it is stated here in one place and the blueprint points at it.

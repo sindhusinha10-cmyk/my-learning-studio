@@ -53,7 +53,8 @@ def display_for(page):
 def served_counts(root):
     book = os.path.join(root, "polity", "book")
     if not os.path.isdir(book):
-        raise SystemExit("parity error: no polity/book under %s" % root)
+        print("parity error: no polity/book under %s" % root, file=sys.stderr)
+        sys.exit(2)
     counts = {}
     pages = {}
     for name in sorted(os.listdir(book)):
@@ -74,7 +75,8 @@ def served_counts(root):
 
 def blueprint_counts(index_path):
     if not os.path.isfile(index_path):
-        raise SystemExit("parity error: no chapter index at %s" % index_path)
+        print("parity error: no chapter index at %s" % index_path, file=sys.stderr)
+        sys.exit(2)
     with open(index_path, encoding="utf-8") as handle:
         text = handle.read()
     wanted = {}
@@ -82,7 +84,8 @@ def blueprint_counts(index_path):
         wanted[display] = {"blueprint": link, "title": title.strip(),
                            "stations": int(stations)}
     if not wanted:
-        raise SystemExit("parity error: the index table could not be read")
+        print("parity error: the index table could not be read", file=sys.stderr)
+        sys.exit(2)
     return wanted
 
 

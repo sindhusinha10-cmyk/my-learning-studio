@@ -869,6 +869,13 @@ def measure(root, filenames):
                 continue
             sid, attrs = m.group(1), m.group(2)
             nav = re.search(r'data-nav="([^"]*)"', attrs)
+            if not nav:
+                # A station is an h2 carrying data-nav, which is the definition
+                # every other tool in this repo uses. Page furniture such as the
+                # panel heading (id="panel-12-union-executive") is not a station,
+                # and counting it put every display one station over its served
+                # count in the parity run of 3 November 2026.
+                continue
             num = re.search(r'data-num="([^"]*)"', attrs)
             txt = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", p)))
             sts.append({"id": sid,
@@ -892,7 +899,7 @@ def write_chapter(n, d, rows):
     total_f = sum(r["figures"] for r in rows if not r["missing"])
     where = ("the implementor tree at `%s`" % LIVE_REF) if LIVE_REF else "this branch"
     parts.append("**Measured today.** %d stations, %d words, %d figures, counted from %s by "
-                 "`polity/blueprints/build_chapter_blueprints.py`; an `h2` with an id is the station unit.\n"
+                 "`polity/blueprints/build_chapter_blueprints.py`; an `h2` carrying `data-nav` is the station unit.\n"
                  % (total_s, total_w, total_f, where))
     parts.append("## 1. The promise\n\n%s\n" % d["promise"])
     parts.append("## 2. What exists today\n\n%s\n" % d["state"])
