@@ -106,11 +106,14 @@ note under each table saying the items are authored for this book and are not pr
 the order sets. The eight named stations hold 182 of them and the other 21 hold 88.
 
 Nothing was restructured. The page still carries **92 ul, 34 ol, 78 tables and 116 figures**, checked on
-the built page before and after, and its tables still hold 782 rows. The word count went from 76,112 to
-76,113, the single word being the "It" below.
+the built page before and after, and its tables still hold 782 rows. At the end of P95 the built page read
+76,113 words against 76,112 before it, the single word being the "It" below. It reads 76,263 at the tip,
+because P96 later put a worked sum at `p3-s12` on the same page, which is a different unit and is counted
+in section 6. The source fragment went 54,773 words to 54,924, and 150 of those 151 belong to that sum.
 
-Every station holds its word count exactly, list for list and word for word, with one exception that is
-declared: at `p3-s14` one sentence of 67 words listed five things the Act of 1947 did, and no clause or
+Comparing station by station against `898f1c4`, **28 of the 29 stations changed and every one of them kept
+its word count, its lists, its tables and its figures**, except two that are declared: `p3-s12` gained 150
+words in P96, and `p3-s14` gained one, here. The single exception inside P95 is `p3-s14`: at `p3-s14` one sentence of 67 words listed five things the Act of 1947 did, and no clause or
 quotation boundary could carry a split. It is now two sentences, the second opening with "It", which is
 the Act the first sentence names. Nothing the Act did was cut, and the station gains one word.
 
@@ -136,16 +139,16 @@ page's own numbers and the derivation is shown:
 - `s24-1` 1 subject under 323A, 8 under 323B; 1 legislature against 2; 4 of the 8 need a State.
 
 RP05 91 before, 85 after. **85 duties remain open** and the register says so; the largest remaining
-concentrations are `24-non-constitutional-bodies` (8), `19-centre-state-relations` (6) and
-`15-state-legislature` (5).
+concentrations are `24-non-constitutional-bodies` (8), `19-centre-state-relations` (6), and then
+`01c-crown-and-transfer` and `15-state-legislature` at 5 each.
 
 ## 7. P97 and P98
 
 `polity/audit/FACT-LEDGER-IMPLEMENTOR-01.tsv`, ten columns, 14 rows: the four traps of `05-preamble` from
 last round, the correction at `s9-1`, the five traps of `16-supreme-court`, and the four of
-`12-union-executive`. **Ten rows are UNVERIFIED and four are VERIFIED BY DERIVATION.** No source was
-opened this round, no `source_date` is filled, and each UNVERIFIED row names the route that would settle
-it. That is the honest state and the ruling anticipates it.
+`12-union-executive`. **Eleven rows are UNVERIFIED and three are VERIFIED BY DERIVATION.** No source was
+opened this round, no `source_date` is filled in any row, and each UNVERIFIED row names the route that
+would settle it. That is the honest state and the ruling anticipates it.
 
 P98 took two of the three pages by weight: `16-supreme-court` (five pairs) and `12-union-executive` (four
 pairs). `08a-architecture-of-rights` is not done. RP06 15 before, 11 after, and two of the four fall are
@@ -170,3 +173,41 @@ incidental: the P96 paragraphs name the common error in the page's own words.
     git status --porcelain                   ->  0 lines
 
 No gate and no instrument was edited in any commit of this pass.
+
+## 10. Checked against the repository, not recalled
+
+Every figure above was re-run on the pushed tree, and two claims in the first draft of this return were
+wrong and are corrected here rather than left standing.
+
+    grep -c "<details open" polity/book/src/29c-mains-models.html      -> 12   (28b 24, 28c 24, 28d 0)
+    grep -rl 'data-print' polity/book/src                              -> 28d-prelims-mocks.html, one file
+    representation_audit --check RP11 --page 28d-prelims-mocks.html    -> 0
+    print_probe --book polity/book                                      -> 0, 0 words lost, 26 withheld on 28d
+    census_built_surface --check QP01                                   -> 0, 48 seen, 24 unique
+    grep -o '<td>MODEL</td>' polity/book/src/28d-prelims-mocks.html | wc -l -> 24
+    representation_audit --check RP01 --page 01c-crown-and-transfer.html -> 0
+    lists, tables and figures on the built page 01c                    -> 92, 34, 78, 116 (rows 782)
+    station by station against 898f1c4                                  -> 28 of 29 changed, none lost a
+                                                                           list, a table or a figure
+    csv over MATH-DUTY-01.tsv   436 rows: 85 OPEN, 27 DEV_DONE, 324 NOT APPLICABLE
+    csv over FACT-LEDGER-IMPLEMENTOR-01.tsv   10 columns, 14 rows, 11 UNVERIFIED, 3 derived
+    grep -c "^| D-" polity/work/IMPLEMENTOR-PRE-FLIGHT-DOUBTS.md         -> 75 rows, D-01 to D-75
+    run_all_gates.sh --no-write                                          -> 0, twelve of twelve
+
+Two corrections made after this return was first written:
+
+1. **A sentence I invented.** At `s24-1` the draft said "the share of the subjects that need a State
+   legislature to act is half the total, which is 4 of the 8". Article 323B does not divide its list
+   four and four, and I had no source for the split. The sentence is gone. What stands is what the
+   article says: clause (1) lets Parliament legislate for any of the 8 matters, clause (3) lets a State
+   legislature legislate for those within its own competence, and the difference is a question of
+   legislative lists and not of arithmetic. The worked sum the paragraph was there for is untouched:
+   "8 against 1, which is 7 more and 8 times".
+
+2. **A number I asserted.** The trap at `16-supreme-court` said flatly "Not 34 judges. The Court is of
+   38." The 38 is the station's own figure, and its row in my ledger is UNVERIFIED, so the trap now says
+   what can be checked: the Constitution fixes no number, Article 124 leaves it to Parliament, section 2
+   of the Act of 1956 carries it, and the 38 the station prints comes from Act 14 of 2026.
+
+Neither correction moved a count: RP01 1451, RP05 85, RP06 11 before and after, and the registers
+regenerate to the same shas.
