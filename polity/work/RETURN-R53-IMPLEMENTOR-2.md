@@ -110,7 +110,8 @@ Not one of those figures rose. Tables went 226 to 278, which is the whole of the
 
 ## 4. What the queue now hands over, and what it keeps handing over
 
-    73 of the 74 remaining W2 station visual stories are still open
+    W2 hands over 73 open station visual stories, which is the 73 SV01 findings the census
+      still prints, 12 of them on the back matter pages 28 and 29
     W1 has 3 open, one of them P-COR-001, which reprints until D-76 is fixed on the side that owns
       the locator
     W3 16, W4 32, W5 3 open and 31 blocked on licence, W6 27, W7 40, W8 604
