@@ -1,0 +1,6 @@
+# Lane C Scheme Proposals (proposal staging — not canonical)
+
+Columns: display, station, scheme_name, status_claim, official_source, release_date, review_date, conflict_notes
+
+display	station	scheme_name	status_claim	official_source	release_date	review_date	conflict_notes
+(no rows yet — staged during D1 work; Display 25 integration handles cross-display scheme rows)

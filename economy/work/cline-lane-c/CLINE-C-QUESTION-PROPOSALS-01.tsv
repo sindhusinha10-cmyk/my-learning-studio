@@ -1,0 +1,6 @@
+# Lane C Question Proposals (proposal staging — not canonical)
+
+Columns: display, station, question_id, question_text, claimed_type, paper_deposit, key_deposit, provenance_status, notes
+
+display	station	question_id	question_text	claimed_type	paper_deposit	key_deposit	provenance_status	notes
+(no rows yet — staged during D1 work; no unofficial question may be labelled official)

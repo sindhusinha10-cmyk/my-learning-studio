@@ -1,0 +1,6 @@
+# Lane C Number Proposals (proposal staging — not canonical)
+
+Columns: display, station, number_id, concept, value, unit, period, geography, series, base_or_vintage, source_deposit, locator, review_date, status
+
+display	station	number_id	concept	value	unit	period	geography	series	base_or_vintage	source_deposit	locator	review_date	status
+(no rows yet — staged during C1 onward)

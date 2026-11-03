@@ -1,0 +1,6 @@
+# Lane C Term and Fact Proposals (proposal staging — not canonical)
+
+Columns: display, station, term_or_fact, definition_or_claim, source_deposit, locator, status
+
+display	station	term_or_fact	definition_or_claim	source_deposit	locator	status
+(no rows yet — staged during D1 work)
