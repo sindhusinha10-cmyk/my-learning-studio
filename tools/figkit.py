@@ -441,8 +441,11 @@ def ladder(rungs, title='', aria='', note=''):
         if i < n - 1:
             body.append(line(x + 30, y + bh, x + 30 + ramp, y + bh + 22,
                              MUTE, 1.2, arrow=True))
-    body.append(path(f'M 40 {top - 8} L {40 + (n - 1) * ramp} {h - 26}', RULE, 1.2, dash='5 5'))
-    body.append(text(36, h - 10, 'earlier', 11, MUTE))
+    # The note band begins 26 units above the drawing's bottom, so the closing
+    # label is placed above that line: it used to be drawn at h - 10, which put
+    # it inside the band on every ladder of five rungs or more that carried a note.
+    body.append(path(f'M 40 {top - 8} L {40 + (n - 1) * ramp} {h - 52}', RULE, 1.2, dash='5 5'))
+    body.append(text(36, h - 34, 'earlier', 11, MUTE))
     return frame(h, '\n'.join(body), title, aria, note=note), h
 
 

@@ -8096,3 +8096,72 @@ FIGS.update(_PLATES01)
 
 from figures_acts_ladder import FIGS as _ACTS  # noqa: E402
 FIGS.update(_ACTS)
+
+
+
+# ------------------------------------------------- chapter 09, the ladder of cases
+def ch10_caseladder():
+    svg, _ = F.ladder([
+        ('1951', 'Shankari Prasad', 'Article 368 is unlimited', 'indigo'),
+        ('1965', 'Sajjan Singh', 'the same, with two doubts', 'indigo'),
+        ('1967', 'Golaknath', 'no right may be amended', 'crimson'),
+        ('1973', 'Kesavananda', 'wide, but not unlimited', 'green'),
+        ('1975', 'Indira Gandhi', 'elections are basic', 'amber'),
+        ('1980', 'Minerva Mills', 'a limited power is basic', 'green'),
+        ('1981', 'Waman Rao', 'the line is 24 April 1973', 'indigo'),
+        ('2007', 'Coelho', 'the Ninth Schedule is open', 'amber'),
+        ('2015', 'The NJAC case', 'the 99th Amendment falls', 'crimson'),
+        ('2024', 'The Preamble case', 'the words stand', 'green'),
+    ], 'Ten decisions, 1951 to 2024',
+        'Ten rungs climb from Shankari Prasad in 1951, which read Article 368 as unlimited, through '
+        'Kesavananda in 1973, which read it as wide but not unlimited, to the NJAC case in 2015 and '
+        'the Preamble case in 2024.',
+        note='Read the rungs as one question asked ten times: how much may a majority change without '
+             'ceasing to be a majority under this Constitution. Shankari Prasad answered "everything", '
+             'Golaknath answered "not the rights", and Kesavananda answered "not the structure". '
+             'Waman Rao fixed 24 April 1973 as the date before which an amendment is safe, Coelho '
+             'carried that date into the Ninth Schedule, and the 2024 judgment carried it into the '
+             'Preamble. Two of the ten struck an amendment down: 1975 and 2015.')
+    return ('Ten decisions, 1951 to 2024', svg,
+            'The cases in order, and the answer each gave to the same question.')
+
+
+def ch10_fork():
+    svg, _ = F.tree(
+        ('An amendment under Article 368', 'indigo'),
+        [
+            ('Simple majority: not Article 368 at all, and no state is consulted', [
+                'A new state, a legislative council, the Schedules under Article 4, scheduled '
+                'areas, the official language, delimitation and the caste lists'],
+             'green'),
+            ('Special majority: a majority of the total membership and two thirds of those '
+             'present and voting, in each House separately', [
+                'Reaches the rights, the directives, the courts and the machinery of government'],
+             'amber'),
+            ('Special majority and the states: not less than half the legislatures, each by '
+             'simple majority, and no state has a veto', [
+                'Reaches the federal provisions, Article 368 among them'],
+             'crimson'),
+        ], 'One power, three depths of consent',
+        'A fork from Article 368 into three routes: the simple majority that is not Article 368 at '
+        'all, the special majority inside Parliament, and the special majority with half the states.')
+    return ('One power, three depths of consent', svg,
+            'The three routes, and the subject each one is allowed to reach.')
+
+def _register_new(mapping):
+    """Add figures that no other module has claimed.
+
+    `FIGS.update` is silent, and this file merges nine other figure modules
+    before it reaches the lines below, so a name that is already registered is
+    overwritten without a word. That happened: a fork drawn for chapter 9 was
+    registered as `ch10-fork`, which `figures_ch1011` already owned, and the
+    system-of-government page began printing chapter 9's drawing. The audit
+    caught it as a reused label set; this makes the next one a failed build.
+    """
+    clash = sorted(set(mapping) & set(FIGS))
+    if clash:
+        raise SystemExit('figures_all: already registered elsewhere: %s' % ', '.join(clash))
+    FIGS.update(mapping)
+
+
+_register_new({'ch09-cases': ch10_caseladder, 'ch09-routes-fork': ch10_fork})
