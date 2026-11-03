@@ -204,9 +204,22 @@ def audit(root):
         }
         displays.append(display)
 
-        for para in long_paras:
-            findings["RP01"].append({"page": name, "words": words(para),
-                                     "sample": para[:150]})
+        if long_paras:
+            # a long paragraph belongs to a station, and the unit of work is the
+            # station, so every RP01 finding names the station it sits under. A
+            # page with no station markup keeps one page level finding per para.
+            if not any(mark[0] for mark in segs):
+                for para in long_paras:
+                    findings["RP01"].append({"page": name, "station": "", "words": words(para),
+                                             "sample": para[:150]})
+            for station, title, html in segs:
+                for match in re.finditer(r"<p\b.*?</p>", html, re.S):
+                    para = strip(match.group(0))
+                    if words(para) > CEILING:
+                        findings["RP01"].append({"page": name, "station": station,
+                                                 "station_title": title,
+                                                 "words": words(para),
+                                                 "sample": para[:150]})
         if display["words"] >= 800 and lists + ollists < 2:
             findings["RP02"].append({"page": name, "paragraphs": display["paragraphs"],
                                      "lists": lists + ollists,
@@ -287,16 +300,22 @@ def main(argv=None):
     totals = {code: len(items) for code, items in sorted(findings.items())}
 
     if args.station:
-        hits = [f for items in findings.values() for f in items
-                if f.get("station") == args.station]
+        codes = [args.check] if args.check else sorted(findings)
+        hits = [(code, item) for code in codes for item in findings.get(code, [])
+                if item.get("station") == args.station]
         if args.as_json:
-            print(json.dumps(hits, indent=2, sort_keys=True))
+            print(json.dumps([dict(item, check=code) for code, item in hits],
+                             indent=2, sort_keys=True))
         else:
             print("representation_audit: %d finding(s) on %s"
                   % (len(hits), args.station))
-            for hit in hits:
-                print("  %s %s" % (hit.get("page"), {k: v for k, v in hit.items()
-                                                     if k not in ("page", "station")}))
+            for code, item in hits[:args.sample * 4]:
+                head = "  %-5s %s" % (code, item.get("page", ""))
+                for key in ("words", "labels", "digits"):
+                    if key in item:
+                        head += "  %s=%s" % (key, item[key])
+                tail = item.get("sample") or item.get("evidence") or ""
+                print("%s  %s" % (head, str(tail)[:100]))
         return 1 if hits else 0
 
     if args.check:
@@ -309,8 +328,17 @@ def main(argv=None):
         else:
             print("representation_audit: %s, %d finding(s)" % (args.check, len(items)))
             for item in items[:args.sample]:
-                width = 2000 if args.page else 220
-                print("  %s" % json.dumps(item, sort_keys=True)[:width])
+                if args.page:
+                    print("  %s" % json.dumps(item, sort_keys=True)[:2000])
+                    continue
+                head = "  %s" % item.get("page", "")
+                if item.get("station"):
+                    head += " %s" % item["station"]
+                for key in ("words", "over_ceiling", "closed_details", "labels", "digits"):
+                    if key in item:
+                        head += "  %s=%s" % (key, item[key])
+                tail = (item.get("sample") or item.get("evidence") or item.get("title") or "")
+                print("%s  %s" % (head, str(tail)[:110]))
         return 1 if items else 0
 
     if args.as_json:

@@ -30,7 +30,7 @@ BUILDER = os.path.join(TOOLS, "build_polity_stories.py")
 HEADERS = [
     "story_id", "wave", "priority", "depends_on", "kind", "display",
     "page", "station", "carrier", "facts", "acceptance_criteria",
-    "negative_test", "test_command", "status", "evidence",
+    "negative_test", "test_command", "status", "evidence", "blocked_by",
 ]
 
 ROW = {
@@ -38,6 +38,7 @@ ROW = {
     "display": "", "page": "a.html", "station": "", "carrier": "x", "facts": "y",
     "acceptance_criteria": "z", "negative_test": "w",
     "test_command": "python3 tools/nodash.py", "status": "TODO", "evidence": "e",
+    "blocked_by": "",
 }
 
 CASES = []
@@ -133,7 +134,7 @@ def test_dependency(tmp):
     return "withheld, then offered"
 
 
-@case("the board counts done and open, and nothing else")
+@case("the board counts accepted and open, and nothing else")
 def test_board(tmp):
     path = os.path.join(tmp, "ledger.tsv")
     rows = []
@@ -144,8 +145,8 @@ def test_board(tmp):
     write_ledger(path, rows)
     proc = run(["--ledger", path, "--status"])
     assert proc.returncode == 0
-    assert "1 done" in proc.stdout and "2 open" in proc.stdout, proc.stdout
-    return "1 done, 2 open"
+    assert "1 accepted" in proc.stdout and "2 open" in proc.stdout, proc.stdout
+    return "1 accepted, 2 open"
 
 
 @case("a ledger with the wrong header is refused")
@@ -186,6 +187,79 @@ def test_deterministic(tmp):
     assert check.returncode == 0, "the ledger drifted against its own tree"
     assert "s2-1" in one, "the silent station was not turned into a story"
     return "two runs byte identical, and --check agrees"
+
+
+@case("a blocked story is never handed out, and the board says why")
+def test_blocked(tmp):
+    path = os.path.join(tmp, "ledger.tsv")
+    row = dict(ROW)
+    row.update({"story_id": "P-001", "wave": "W5",
+                "blocked_by": "licence: no asset licence recorded"})
+    write_ledger(path, [row])
+
+    proc = run(["--ledger", path])
+    assert proc.returncode == 4, "expected exit 4 for a blocked queue, got %d" % proc.returncode
+    assert "licence" in proc.stderr, proc.stderr
+
+    proc = run(["--ledger", path, "--status"])
+    assert proc.returncode == 0
+    assert "1 blocked" in proc.stdout, proc.stdout
+    return "exit 4 with the reason, and the board counts it"
+
+
+@case("a DEV_DONE story is not offered again, and is not counted as accepted")
+def test_dev_done(tmp):
+    path = os.path.join(tmp, "ledger.tsv")
+    done = dict(ROW)
+    done.update({"story_id": "P-001", "wave": "W1", "status": "DEV_DONE"})
+    wait = dict(ROW)
+    wait.update({"story_id": "P-002", "wave": "W1"})
+    write_ledger(path, [done, wait])
+
+    proc = run(["--ledger", path, "--count", "5"])
+    assert "P-001" not in proc.stdout, "a built story was handed out again"
+    assert "P-002" in proc.stdout, "the open story was withheld"
+
+    board = run(["--ledger", path, "--status"])
+    assert "1 dev done" in board.stdout and "0 accepted" in board.stdout, board.stdout
+    return "withheld, and the two states stay apart"
+
+
+@case("a full queue exits 3 only when nothing is open and nothing is blocked")
+def test_all_accepted(tmp):
+    path = os.path.join(tmp, "ledger.tsv")
+    rows = []
+    for index, status in enumerate(["ACCEPTED", "DONE"], start=1):
+        row = dict(ROW)
+        row.update({"story_id": "P-%03d" % index, "wave": "W1", "status": status})
+        rows.append(row)
+    write_ledger(path, rows)
+    proc = run(["--ledger", path])
+    assert proc.returncode == 3, "expected 3, got %d" % proc.returncode
+    return "exit 3, so the ledger is rebuilt"
+
+
+@case("the order generator prints the story, its command and its do-not list")
+def test_order_for(tmp):
+    path = os.path.join(tmp, "ledger.tsv")
+    row = dict(ROW)
+    row.update({"story_id": "P-RP01-x-p1-s1", "wave": "W8", "page": "x.html",
+                "station": "p1-s1", "carrier": "paragraphs cut to the ceiling",
+                "test_command": "python3 tools/representation_audit.py --root <tree> --check RP01 --page x.html --station p1-s1"})
+    write_ledger(path, [row])
+    order = subprocess.run([sys.executable, os.path.join(TOOLS, "order_for.py"),
+                            "--ledger", path, "--story", "P-RP01-x-p1-s1", "--root", "/nonexistent"],
+                           capture_output=True, text=True)
+    assert order.returncode == 0, order.returncode
+    assert "P-RP01-x-p1-s1" in order.stdout
+    assert "--station p1-s1" in order.stdout
+    assert "ACCEPTED" in order.stdout and "DEV_DONE" in order.stdout
+    assert "no asset is served whose licence is unknown" in order.stdout
+    missing = subprocess.run([sys.executable, os.path.join(TOOLS, "order_for.py"),
+                              "--ledger", path, "--story", "P-NOPE"],
+                             capture_output=True, text=True)
+    assert missing.returncode == 5, "a missing story must exit 5, got %d" % missing.returncode
+    return "an order is generated, and a missing story exits 5"
 
 
 def main():

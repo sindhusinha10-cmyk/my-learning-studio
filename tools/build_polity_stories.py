@@ -29,7 +29,13 @@ HEADERS = [
     "story_id", "wave", "priority", "depends_on", "kind",
     "display", "page", "station", "carrier", "facts",
     "acceptance_criteria", "negative_test", "test_command", "status", "evidence",
+    "blocked_by",
 ]
+
+# amendment A-01: the unit of work is the station where a finding has one, and a
+# story carries a delivery state apart from its defect state. See
+# polity/speckit/08-AMENDMENT-01-STORY-AS-UNIT.md
+STATION_LEVEL = ("RP01", "RP05", "RP04", "RP09")
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CENSUS = os.path.join(HERE, "census_built_surface.py")
@@ -201,23 +207,41 @@ def build(root, index_path):
                         "--root", root, "--json"])[0]["findings"]
     except (SystemExit, KeyError):
         rep = {}
+    # a raster without a licence cannot be served, and the licence is not ours to
+    # invent, so those rows are declared blocked instead of being handed out
+    blockers = {"RP07": "licence: no asset licence recorded in the tree",
+                "RP09": "figure spec: the redraw needs a specification in words first"}
     for code, (wave, priority, kind, carrier, facts, negative) in spec.items():
-        per_page = {}
+        units = {}
         for finding in rep.get(code, []):
             page = finding.get("page")
-            if page:
-                per_page[page] = per_page.get(page, 0) + 1
-        for page, count in sorted(per_page.items()):
+            station = finding.get("station") if code in STATION_LEVEL else ""
+            if not page:
+                continue
+            key = (page, station or "")
+            entry = units.setdefault(key, {"count": 0, "stations": set(), "title": ""})
+            entry["count"] += 1
+            if station:
+                entry["stations"].add(station)
+                entry["title"] = entry["title"] or finding.get("station_title", "")
+        for (page, station), entry in sorted(units.items()):
+            count = entry["count"]
+            blocker = blockers.get(code, "")
             rows.append({
-                "story_id": "P-%s-%s" % (code, slug(page)[:24]),
+                "story_id": "P-%s-%s%s" % (code, slug(page)[:22],
+                                            ("-" + slug(station)[:14]) if station else ""),
                 "wave": wave, "priority": priority, "depends_on": "",
-                "kind": kind, "display": "", "page": page, "station": "",
+                "kind": kind, "display": "", "page": page, "station": station,
                 "carrier": carrier, "facts": facts,
-                "acceptance_criteria": "the page returns no %s finding, and no other page gained one" % code,
+                "acceptance_criteria": ("the %s returns no %s finding, and no other unit gained one"
+                                        % ("station" if station else "page", code)),
                 "negative_test": negative,
-                "test_command": "python3 tools/representation_audit.py --root <tree> --check %s --page %s" % (code, page),
+                "test_command": "python3 tools/representation_audit.py --root <tree> --check %s --page %s%s"
+                                % (code, page, (" --station %s" % station) if station else ""),
                 "status": "TODO",
-                "evidence": "%d %s finding(s) on this page" % (count, code),
+                "evidence": "%d %s finding(s) on this %s%s"
+                            % (count, code, "station" if station else "page",
+                               (": " + entry["title"]) if entry["title"] else ""),
             })
 
     for index, finding in enumerate(census_findings(root, "FC01"), start=1):
@@ -290,6 +314,8 @@ def build(root, index_path):
                 "negative_test": negative,
                 "test_command": "python3 tools/census_built_surface.py --check %s" % code,
                 "status": "TODO", "evidence": "%d finding(s): %s" % (count, evidence),
+                "blocked_by": ("licence: no asset licence recorded in the tree"
+                               if code == "RF01" else ""),
             })
 
     return rows
@@ -305,6 +331,8 @@ def main(argv=None):
     args = parser.parse_args(argv)
 
     rows = build(args.root, args.index)
+    for row in rows:
+        row.setdefault("blocked_by", "")
     rows.sort(key=lambda row: (row["wave"], row["priority"], row["story_id"]))
 
     body = io_lines(rows)

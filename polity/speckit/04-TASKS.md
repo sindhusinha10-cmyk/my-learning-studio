@@ -17,6 +17,15 @@
 
 ## 2. The loop, one unit at a time
 
+**From amendment A-01 the order is generated, never typed:**
+
+```text
+python3 tools/order_for.py --next --root <tree>        the next unit, as a full order
+python3 tools/order_for.py --story <id> --root <tree>  one named story
+```
+
+and the loop it prints is:
+
 ```text
 python3 tools/next_work.py --count 1        take the next unit
    read the carrier, the facts, the acceptance, the negative test
@@ -35,7 +44,7 @@ The ledger is derived from the book. So:
 
 1. **A fixed defect cannot leave a stale row**, because regeneration reads the surface and the finding is gone.
 2. **A new defect cannot go missing**, because regeneration reads the surface and the finding appears.
-3. **The queue cannot run dry while work remains**, because `next_work.py` exits 3 only when the ledger holds no `TODO` at all.
+3. **The queue cannot run dry while work remains**, because `next_work.py` exits 3 only when nothing is open and nothing is blocked, and exits **4** when the only units left are blocked, which is a request for a ruling rather than a finish.
 
 ```text
 every wave, after the push:

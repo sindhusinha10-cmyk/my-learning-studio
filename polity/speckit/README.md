@@ -16,14 +16,15 @@ This folder holds the whole plan for Volume 1 and the machinery that keeps the p
 | `05-TEST-AND-REGRESSION-PLAN.md` | seven test layers and the negative fixture rule |
 | `06-QUALITY-AND-HUMAN-REVIEW.md` | what a machine cannot certify |
 | `07-QUICKSTART.md` | six commands a morning, one unit at a time |
-| `STORY-LEDGER-01.tsv` | **281 stories**, generated, never hand edited |
+| `STORY-LEDGER-01.tsv` | **878 stories**, generated, never hand edited |
+| `08-AMENDMENT-01-STORY-AS-UNIT.md` | the unit is the station, four states, blockers, and a generated order |
 
 ## 2. The numbers today
 
 ```text
 served pages            44 chapters and back matter, plus 2 redirect stubs
 stations                436 across five id families
-stories                 281, of which 2 DONE and 279 open
+stories                 878, of which 845 open, 2 accepted and 31 blocked
 blueprints              29 files, 16 displays out of parity
 requirements met         9 of 17
 gates                    12 of 12 green on the implementor branch
@@ -32,10 +33,10 @@ gates                    12 of 12 green on the implementor branch
 ## 3. The one habit
 
 ```text
-python3 tools/next_work.py --count 1
+python3 tools/order_for.py --next --root <tree>
 ```
 
-Take the unit it names. Run the command it prints. Commit. Regenerate the ledger. Repeat. **The queue is derived from the book, so it cannot run out while the book is unfinished.**
+Take the unit it names, in the order it prints. Run the command it prints. Commit. Regenerate the ledger. Repeat. **The queue is derived from the book, so it cannot run out while the book is unfinished.**
 
 ## 4. The four exit codes that run this project
 
@@ -43,7 +44,8 @@ Take the unit it names. Run the command it prints. Commit. Regenerate the ledger
 |---:|---|---|
 | 0 | `next_work.py` | work exists today |
 | 2 | `next_work.py` | the ledger cannot be read, so nothing may be claimed |
-| 3 | `next_work.py` | every story is DONE, so regenerate and re-measure |
+| 3 | `next_work.py` | every story is accepted, so regenerate and re-measure |
+| 4 | `next_work.py` | nothing open and some blocked, so escalate: building cannot clear it |
 | 1 | `census_built_surface.py`, `blueprint_parity.py` | findings exist, which is the normal state until the last wave |
 
 **Nothing in this kit is signed off on a feeling. Every claim carries a command, an exit code and the tree it ran against.**

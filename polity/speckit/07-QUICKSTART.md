@@ -16,7 +16,7 @@ You now know how many units exist, how many are done, and which five are next.
 ## 2. One unit
 
 ```text
-python3 tools/next_work.py --count 1
+python3 tools/order_for.py --next --root <tree>      the order, generated from the ledger
    build what the row's carrier says, in the page it names
    run the row's test_command                       exit as the acceptance says
    python3 tools/census_built_surface.py --root /tmp/p/polity/book
@@ -42,6 +42,7 @@ python3 tools/next_work.py --count 1
 | `next_work.py` exit 0 | work exists today | take the units |
 | `next_work.py` exit 3 | every story is DONE | regenerate; if still empty, the volume is finished and a certificate is due |
 | `next_work.py` exit 2 | no ledger | run the story builder |
+| `next_work.py` exit 4 | nothing open, some blocked | escalate; building cannot clear it |
 
 ## 5. What never happens
 
