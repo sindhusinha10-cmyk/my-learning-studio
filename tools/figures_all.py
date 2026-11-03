@@ -3181,7 +3181,7 @@ FIGS.update({'ch09-map': ch09_map, 'ch09-37': ch09_37, 'ch09-matrix': ch09_matri
 def ch10_routes():
     svg, _ = F.stack([
         ('Simple majority', 'outside Article 368: new states, names, councils, schedules five and six', 'green'),
-        ('Special majority', 'Article 368(2): a majority of the House and two thirds of those voting', 'indigo'),
+        ('Special majority', 'Article 368(2): a majority of the total membership of the House and two thirds of the members present and voting', 'indigo'),
         ('Special majority and ratification', 'half the states, for the federal provisions', 'crimson'),
     ], 'Three routes to a change, and what each one can reach',
         'Three stacked bands set out the simple majority route, the special majority route and the '
