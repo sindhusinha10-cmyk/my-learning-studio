@@ -52,6 +52,7 @@ Read and obey:
 - `language/english/speckit/04-TEST-AND-REGRESSION-PLAN.md`
 - `language/english/speckit/USER-STORY-AND-ACCEPTANCE-LEDGER-01.tsv`
 - `language/english/work/COMPLETION-DIVISION-01.md`
+- `book/AUDITOR2-ACTIVE-SUPPORT-PROTOCOL-01.md`
 - `language/english/work/COMPLETION-BOARD-01.tsv`
 - `language/english/work/IMPLEMENTOR-SUPPORT-PLAN-01.md`
 - `language/english/prompts/IMPLEMENTOR-MASTER-PROMPT-01.md`

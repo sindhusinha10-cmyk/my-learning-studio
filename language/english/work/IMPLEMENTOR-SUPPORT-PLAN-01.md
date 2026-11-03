@@ -12,6 +12,8 @@
 
 **Production annex:** `language/english/prompts/IMPLEMENTOR-MASTER-PROMPT-01.md` remains useful station law and is subordinate to the current Cline lane prompts.
 
+**Active Auditor support:** `book/AUDITOR2-ACTIVE-SUPPORT-PROTOCOL-01.md` and `book/CHIEF-ARCHITECT-REACTIVATION-AND-SUPPORT-PROMPT-04.md`.
+
 **Seeded source register:** `language/english/work/SOURCE-REGISTER-01.tsv`
 
 **Seeded station source map:** `language/english/work/STATION-SOURCE-MAP-01.tsv`

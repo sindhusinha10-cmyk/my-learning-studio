@@ -71,7 +71,7 @@ Read in this order:
 19. `language/english/work/CLINE-A-PROGRESS-01.md`
 20. `tools/check_english.py`
 
-Inspect the four deposited PDFs under `language/english/resource/` sufficiently to plan the opening method. Do not mark any source opened from a filename, title page alone or contents page alone.
+Also read `book/AUDITOR2-ACTIVE-SUPPORT-PROTOCOL-01.md` so that your plan names the Auditor help, prototype, prompt or Chief escalation needed for each blocker. Inspect the four deposited PDFs under `language/english/resource/` sufficiently to plan the opening method. Do not mark any source opened from a filename, title page alone or contents page alone.
 
 ## 5. Current observed baseline to verify
 

@@ -70,7 +70,7 @@ Read in this order:
 18. `language/english/work/CLINE-B-PROGRESS-01.md`
 19. `tools/check_english.py`
 
-Inspect G10 to G15 candidate routes in the four deposited PDFs. Inspect the repository for official English material without assuming that an Economics examination file proves the English scope.
+Also read `book/AUDITOR2-ACTIVE-SUPPORT-PROTOCOL-01.md` so that your plan names the Auditor help, official evidence help, prototype, prompt or Chief escalation needed for each blocker. Inspect G10 to G15 candidate routes in the four deposited PDFs. Inspect the repository for official English material without assuming that an Economics examination file proves the English scope.
 
 ## 5. Current observed baseline to verify
 

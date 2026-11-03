@@ -64,6 +64,8 @@ Read before implementation:
 
 Prompt 04 remains the detailed Sprint 1 station annex. This Prompt 05 controls programme order and all work beyond Sprint 1. If Prompt 04 and Prompt 05 differ on sequence, Prompt 05 controls. If either prompt conflicts with the constitution or a later Auditor verdict, the constitution and later verdict control.
 
+Also read `book/AUDITOR2-ACTIVE-SUPPORT-PROTOCOL-01.md`. Auditor 2 will help during implementation with failure triage, D1 and D2 specifications, SVG prototypes, image prompts, candidate review and Chief or user escalations. Use the Kilo help request format in that protocol instead of silently working around a blocker.
+
 ## 5. Observed starting baseline to verify
 
 At the planning base the repository reports:

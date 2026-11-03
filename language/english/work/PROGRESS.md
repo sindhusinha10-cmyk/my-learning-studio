@@ -215,3 +215,15 @@ English planning is **execution ready, not complete**. Architecture, Aman method
 No production HTML was edited in this programme return. No Cline work has yet been received.
 
 **Auditor verdict:** **CLINE LANE A AND LANE B ARE ISSUED. PLAN MODE COMES BEFORE ACT MODE. BMAD AND SPECKIT GOVERN EVERY RETURN. KILO IS REMOVED FROM ENGLISH. NO ENGLISH STATION IS ACCEPTED.**
+
+## 13. Active Auditor support and Chief Architect reactivation, 4 November 2026
+
+The Project Lead directed Auditor 2 to help Cline and Kilo during implementation, to seek Chief Architect help where authority-side material or image creation is needed, and to remind the Chief of the original Chief and Polity role in full detail.
+
+Auditor 2 has issued `book/AUDITOR2-ACTIVE-SUPPORT-PROTOCOL-01.md`. It authorises source decisions, official gate decisions, sentence strip help, visual patches, test fixtures and patch directives while Cline works. It preserves the boundary that Auditor 2 does not directly edit production chapter HTML.
+
+Auditor 2 has also issued `book/CHIEF-ARCHITECT-REACTIVATION-AND-SUPPORT-PROMPT-04.md`. The prompt asks the Chief to identify authority-side English and bilingual deposits, audit the Aman evidence route, confirm the Cline allocation and help with any genuinely needed context image. The detailed prompt does not revive the stale `english/` root.
+
+Six optional English context scenes were added as draft preparation in the amended 16:9 prompt annex. They are not controlled English assets and do not replace the sixteen SVG prototypes. G15 remains blocked until the official bilingual gate closes.
+
+**Auditor verdict:** **ACTIVE CLINE SUPPORT AND CHIEF ESCALATION ARE ISSUED. NO ENGLISH IMAGE, STATION OR OFFICIAL CLAIM IS ADVANCED BY THIS SUPPORT RETURN. NO ENGLISH STATION IS ACCEPTED.**

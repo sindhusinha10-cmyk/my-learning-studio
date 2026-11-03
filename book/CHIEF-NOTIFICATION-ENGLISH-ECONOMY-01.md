@@ -1,6 +1,8 @@
 # Chief Notification 01: English and Economy Way of Working
 
-Copy the fenced message below to the Chief Architect after this programme commit is pushed. It notifies the Chief, records the new operating model and asks only for the decisions or deposits that are genuinely above Auditor 2 level.
+**Status:** Short notification summary. For the Chief Architect role reactivation requested by the Project Lead, send `book/CHIEF-ARCHITECT-REACTIVATION-AND-SUPPORT-PROMPT-04.md`. That detailed prompt restates the Chief office, Polity custodianship, branch map, prior guidance, current state, image support and authority-side help requested.
+
+Copy the fenced message below only when a short notification is sufficient. It records the English and Economy operating model and asks for the decisions or deposits above Auditor 2 level.
 
 ```text
 CHIEF ARCHITECT NOTIFICATION: ENGLISH AND ECONOMY INTEGRATED COMPLETION PROGRAMME

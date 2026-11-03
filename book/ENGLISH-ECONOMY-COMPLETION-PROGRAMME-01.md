@@ -13,8 +13,9 @@
 | Method | BMAD roles and phases with SpecKit constitution, specification, plan, tasks, implementation and validation |
 | English implementor | Cline Lane A and Cline Lane B |
 | Economy implementor | Kilo Code |
-| Programme, visual and audit owner | Auditor 2 with user supplied deposits and image generation support |
-| Chief oversight | Chief Architect on the authority line, notified through the separate copy ready message |
+| Programme, visual and audit owner | Auditor 2, actively supporting Cline and Kilo during implementation |
+| Chief oversight and support | Chief Architect on `arena/fee-master`, reactivated through `book/CHIEF-ARCHITECT-REACTIVATION-AND-SUPPORT-PROMPT-04.md` |
+| Auditor support contract | `book/AUDITOR2-ACTIVE-SUPPORT-PROTOCOL-01.md` |
 | Current verdict | `PROGRAMME ISSUED. EXECUTION READY. NO ENGLISH STATION OR ECONOMY DISPLAY IS ACCEPTED.` |
 
 ## 1. Decision
@@ -194,9 +195,9 @@ Lane A lands the shared source register first. Lane B uses `CLINE-B-SOURCE-EVIDE
 - Visual rule: Auditor prompts and prototypes are inputs. Kilo builds production inline SVG and integrates approved assets.
 - Mains rule: typed answers or handwriting fonts do not satisfy the genuine ink requirement.
 
-## 7. Auditor 2 and user work
+## 7. Auditor 2, Chief Architect and user work
 
-The Auditor lane is active production support, not passive review.
+The Auditor lane is active production support, not passive review. The operating contract is `book/AUDITOR2-ACTIVE-SUPPORT-PROTOCOL-01.md`. Auditor 2 helps Cline and Kilo before, during and after each return. The Chief Architect is requested to support Polity, authority-side deposits and images through `book/CHIEF-ARCHITECT-REACTIVATION-AND-SUPPORT-PROMPT-04.md`. If Auditor 2 and the Chief cannot produce a proper raster candidate, Auditor 2 gives the user the exact prompt for Omni Flow and reviews the returned candidate.
 
 | Work | Output |
 |---|---|
@@ -210,9 +211,11 @@ The Auditor lane is active production support, not passive review.
 | Official verification | MPPSC and statistical deposit authentication and vintage control |
 | Integration | Cross lane sequencing, patch directives and conflict resolution |
 | Validation | Unit rerun, scoped checks, human reading, render proof, PDF proof and acceptance ledger |
-| Chief reporting | Programme notification, milestone reports and decisions requested |
+| Chief reporting | Detailed reactivation prompt, programme notification, milestone reports and decisions requested |
+| Chief authority support | Polity reconciliation, authority-side deposits and assets, image creation or patching, and transfer packets |
+| Implementor help desk | Bounded source, visual, test and evidence help for Cline and Kilo while implementation is in progress |
 
-The user supplies local books or official files that agents cannot authenticate from the repository, generates approved raster images, and confirms deposits. User generated images enter only through the controlled manifest and Auditor review. They are never treated as built or served merely because a file exists.
+The user supplies local books or official files that agents cannot authenticate from the repository, generates approved raster images when Auditor 2 issues an Omni Flow prompt, and confirms deposits. User generated images enter only through the controlled manifest and Auditor review. They are never treated as built or served merely because a file exists.
 
 ## 8. Integrated waves
 
@@ -233,9 +236,9 @@ Waves overlap only where file ownership and evidence gates make overlap safe. A 
 
 1. Auditor 2 identifies whether tables, native HTML, SVG or raster context best carries the teaching object.
 2. Auditor 2 creates or reviews the SVG prototype for each mechanism that reaches gold standard.
-3. Auditor 2 writes complete image prompts using the existing 16:9, 4:3 and 1:1 packs. Every prompt specifies subject, factual locks, people or objects, action, result, style, dimensions and zero writing.
-4. The user or the approved generation route produces candidates into the controlled source area.
-5. Auditor 2 reviews candidate images and records accept, patch or reject.
+3. Auditor 2 writes complete image prompts using the existing 16:9, 4:3 and 1:1 packs. Every prompt specifies subject, factual locks, people or objects, action, result, style, dimensions and zero writing. The 16:9 Economy pack now also carries a preserved Sprint 1 set plus draft annex preparation for Displays 03 to 26 and six optional English context scenes.
+4. Auditor 2 or the Chief Architect may create or patch the first candidate where that route is practical. If the candidate is not proper, Auditor 2 gives the user the exact final prompt for Omni Flow.
+5. Auditor 2 reviews candidate images and records accept, patch or reject. The Chief may patch authority-side candidates, but the candidate remains unserved until controlled intake and print proof.
 6. Cline or Kilo integrates only approved assets under the relevant story or unit.
 7. Kilo builds production Economy SVG. Cline adapts English prototypes into inline SVG or HTML.
 8. No label, number, formula, map name or grammar term is baked into raster pixels.
@@ -266,7 +269,7 @@ Planning artefacts, prototypes, prompts or checker passes alone do not complete 
 
 ## 12. Immediate launch sequence
 
-1. Send the Chief notification in `book/CHIEF-NOTIFICATION-ENGLISH-ECONOMY-01.md`.
+1. Send the detailed Chief reactivation prompt in `book/CHIEF-ARCHITECT-REACTIVATION-AND-SUPPORT-PROMPT-04.md`. The shorter `book/CHIEF-NOTIFICATION-ENGLISH-ECONOMY-01.md` may accompany it as a summary.
 2. Run Cline Lane A and Lane B Plan prompts in separate Cline sessions or worktrees.
 3. Return both Plan outputs to Auditor 2 for reconciliation.
 4. Give Kilo `KILO-COMPLETE-ECONOMY-MASTER-PROMPT-05.md`; Kilo can begin baseline reconciliation in parallel because it does not touch English files.

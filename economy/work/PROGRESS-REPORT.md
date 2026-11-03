@@ -1193,3 +1193,25 @@ Prompt 05 requires Kilo to verify the PMF duplicate deletion recorded at `b04ccb
 Economy planning is execution ready, not complete. The 44 unit SpecKit system, 199 unit stories, 182 product stories, Sprint 1 blueprints, 24 D1 specification rows and 38 prototypes are ready. Official deposits, verified numbers, D2 closure, built assets and display acceptance remain open. At the planning base the strict audit reports 25 substantive failures, and built assets remain 0 of 936 controlled requests.
 
 **Verdict:** **KILO PROMPT 05 IS ISSUED FOR ALL REMAINING ECONOMICS. KILO DOES NOT IMPLEMENT ENGLISH. SPRINT 1 PROMPT 04 REMAINS THE STATION ANNEX. NO ECONOMY DISPLAY IS READY, ACCEPTED OR FINAL.**
+
+## Auditor 2 Active Support, Chief Reactivation and Panoramic Annex 01
+
+**Date:** 4 November 2026
+
+**Branch:** `arena/861081c9-mp`
+
+**Scope:** Support protocol, Chief Architect prompt and append-only image prompt amendment. No production HTML, asset candidate, data row or display status was changed.
+
+### Files issued or amended
+
+| File | Function |
+|---|---|
+| `book/AUDITOR2-ACTIVE-SUPPORT-PROTOCOL-01.md` | Active help for Cline and Kilo, image studio workflow, Chief escalation and Omni Flow fallback |
+| `book/CHIEF-ARCHITECT-REACTIVATION-AND-SUPPORT-PROMPT-04.md` | Detailed Chief role, branch, Polity, prior guidance, current state, support and decision prompt |
+| `economy/assets/prompts/IMAGE-PROMPTS-16X9-PANORAMIC.md` | Original twelve Sprint 1 prompts preserved; draft annex added for Displays 03 to 26 and six English context scenes |
+
+The panoramic amendment is append-only against the prior file. The twelve controlled Sprint 1 `ASSET ID` entries remain twelve. Thirty annex entries use draft annex IDs and are not controlled releases, generated candidates, built assets or served images.
+
+Kilo may request Auditor help under the active support protocol during K0 and later unit work. The Chief may create or patch candidates. If those routes do not produce a proper raster candidate, Auditor 2 will give the Project Lead one exact Omni Flow prompt and review the returned candidate through controlled intake.
+
+**Verdict:** **ACTIVE KILO SUPPORT, CHIEF IMAGE HELP AND OMNI FLOW FALLBACK ARE ISSUED. THE SPRINT 1 PROMPT SET IS PRESERVED. NO ASSET OR ECONOMY DISPLAY IS READY, ACCEPTED OR FINAL.**
