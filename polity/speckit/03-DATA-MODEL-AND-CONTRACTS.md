@@ -9,7 +9,7 @@
 | # | Column | Meaning |
 |---:|---|---|
 | 1 | `story_id` | unique, generated, stable across regeneration for the same defect |
-| 2 | `wave` | W0 gate, W1 correctness, W2 station visual, W3 blueprint, W4 provenance, W5 raster and scene, W6 structure, W7 interaction |
+| 2 | `wave` | W0 gate, W1 correctness, W2 station visual, W3 blueprint, W4 provenance, W5 raster and scene, W6 structure, W8 representation and arithmetic. W7 is retired from the authorised Book Only queue; its 40 historical rows are recorded separately. |
 | 3 | `priority` | 0 gate, 1 correctness, 2 reader facing, 3 enhancement |
 | 4 | `depends_on` | space or comma separated story ids that must be DONE first |
 | 5 | `kind` | the carrier class, one of eleven |

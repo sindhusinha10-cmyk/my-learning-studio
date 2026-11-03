@@ -19,6 +19,7 @@ Exit 0 printed, 2 no ledger, 5 no such story.
 import argparse
 import json
 import os
+import re
 import subprocess
 import sys
 
@@ -81,11 +82,93 @@ def render(cell, root):
     return "\n".join(lines)
 
 
+def chapter_milestone(chapter_number):
+    """Map a generated chapter blueprint to its built source pages."""
+    prefix = "%02d-" % chapter_number
+    directory = os.path.join(os.path.dirname(HERE), "polity", "blueprints", "chapters")
+    matches = [name for name in os.listdir(directory)
+               if name.startswith(prefix) and name.endswith(".md")]
+    if len(matches) != 1:
+        raise ValueError("expected one blueprint for display %02d, found %d"
+                         % (chapter_number, len(matches)))
+    path = os.path.join(directory, matches[0])
+    with open(path, encoding="utf-8") as handle:
+        text = handle.read()
+    title_match = re.search(r"^# Chapter \d+ [·|] (.+)$", text, re.M)
+    files_match = re.search(r"^\*\*Files\.\*\*([^\n]*)", text, re.M)
+    if not title_match or not files_match:
+        raise ValueError("chapter blueprint lacks its title or Files line: %s" % path)
+    pages = set(re.findall(r"`([^`]+\.html)`", files_match.group(1)))
+    if not pages:
+        raise ValueError("chapter blueprint lists no built HTML pages: %s" % path)
+    return title_match.group(1).strip(), sorted(pages)
+
+
+def render_milestone(chapter_number, title, pages, ready_rows, blocked_rows, root):
+    page_set = set(pages)
+    selected = [row for row in ready_rows if row["page"] in page_set]
+    blocked = [row for row in blocked_rows if row["page"] in page_set]
+    volume_wide = [row for row in ready_rows
+                   if row["page"] in ("all", "tools/check_plates.py")]
+    if not selected:
+        return "", 3
+    lines = [
+        "MILESTONE %02d | %s" % (chapter_number, title),
+        "PAGES    %s" % "; ".join(pages),
+        "SCOPE    chapter-level batch; the story rows below are station and defect evidence, not separate approvals",
+        "QUEUE    %d ready row(s), %d blocked row(s) held outside the batch" % (len(selected), len(blocked)),
+        "",
+        "ACCEPTANCE",
+        "Submit this chapter as one batch. Every listed unblocked row must meet its own acceptance criteria. "
+        "Keep its station rows as the evidence checklist. Run the listed commands, then the full board and print regression.",
+        "",
+        "EVIDENCE FROM THE GENERATED LEDGER",
+        "| Story | Wave | Kind | Station | Today | Carrier | Accept | Command | Negative |",
+        "|---|---|---|---|---|---|---|---|---|",
+    ]
+    for row in selected:
+        station = row["station"] or "page"
+        command = row["test_command"].replace("<tree>", root or "<tree>")
+        cells = [row["story_id"], row["wave"], row["kind"], station,
+                 row["evidence"], row["carrier"], row["acceptance_criteria"], command,
+                 row["negative_test"]]
+        lines.append("| " + " | ".join(str(cell).replace("|", "\\|").replace("\n", " ")
+                                          for cell in cells) + " |")
+    if blocked:
+        lines += ["", "BLOCKED AND NOT ASSIGNED"]
+        for row in blocked:
+            lines.append("- %s: %s; held because %s" %
+                         (row["story_id"], row["page"], row["blocked_by"]))
+    if volume_wide:
+        lines += ["", "VOLUME-WIDE QUEUE ROWS NOT DROPPED OR INCLUDED IN THIS CHAPTER BATCH"]
+        for row in volume_wide:
+            lines.append("- %s: %s; %s" %
+                         (row["story_id"], row["carrier"], row["evidence"]))
+    lines += [
+        "",
+        "CHAPTER REGRESSION",
+        "`python3 tools/next_work.py --status`",
+        "`bash tools/run_all_gates.sh --no-write`",
+        "`python3 tools/print_probe.py --book polity/book`",
+        "",
+        "BOOK ONLY",
+        "Static content only. A former W7 teaching need may return only as a static sidebar, an Exam Trap comparison table, or a 4:3 Mains diagram sketch. No interaction or runtime content.",
+        "",
+        "DO NOT",
+        DO_NOT,
+        "",
+        "STATE     implementor reports DEV_DONE for the batch; only Auditor 1 records ACCEPTED.",
+    ]
+    return "\n".join(lines), 0
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--ledger", default=next_work.DEFAULT_LEDGER)
     parser.add_argument("--story", default=None)
+    parser.add_argument("--milestone", type=int, default=None,
+                        help="generate one chapter batch from the ledger using its blueprint file map")
     parser.add_argument("--wave", default=None)
     parser.add_argument("--next", action="store_true", dest="take_next")
     parser.add_argument("--count", type=int, default=1)
@@ -94,6 +177,33 @@ def main(argv=None):
     args = parser.parse_args(argv)
 
     rows = next_work.load(args.ledger)
+    if args.milestone is not None:
+        if args.story or args.wave:
+            print("order_for: --milestone cannot be combined with --story or --wave", file=sys.stderr)
+            return 2
+        try:
+            title, pages = chapter_milestone(args.milestone)
+        except (OSError, ValueError) as error:
+            print("order_for: %s" % error, file=sys.stderr)
+            return 2
+        ready_rows = next_work.ready(rows)
+        blocked_rows = [row for row in rows
+                        if row["status"] == next_work.OPEN and row.get("blocked_by")]
+        text, code = render_milestone(args.milestone, title, pages,
+                                      ready_rows, blocked_rows, args.root)
+        if code:
+            print("order_for: no ready story in chapter %02d" % args.milestone,
+                  file=sys.stderr)
+            return code
+        if args.as_json:
+            print(json.dumps({"chapter": args.milestone, "title": title,
+                              "pages": pages,
+                              "stories": [row for row in ready_rows if row["page"] in pages],
+                              "blocked": [row for row in blocked_rows if row["page"] in pages]},
+                             indent=2, sort_keys=True))
+        else:
+            print(text)
+        return 0
     if args.story:
         picked = [row for row in rows if row["story_id"] == args.story]
         if not picked:

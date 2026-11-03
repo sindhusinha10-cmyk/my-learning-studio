@@ -11,9 +11,9 @@
 | W4 | provenance | 35 | 24 unlabelled items, 12 thin diagrams, 31 chapters with no fact card | an examiner and a candidate both rely on it |
 | W5 | raster and scene | 34 | 31 chapters with no photograph, 7 scenes with no overlay | needs the ingestion route working first |
 | W6 | structure | 26 | long pages with no list | reading comfort, not correctness |
-| W7 | interaction | 44 | no reveal anywhere | lowest: the book reads without it, print twin first |
+| W7 | interaction | 0 authorised | all 40 historical interaction rows excluded under Book Only Update 03; IX01 remains diagnostic only | no interaction work may be issued; any proven teaching need returns only as an approved static carrier |
 
-**281 stories at the day this kit was written. 862 today, 829 open, 2 accepted, 31 blocked, and W3 closed.**
+**281 stories at the day this kit was written. The pre-mediation ledger had 862. The authorised Book Only queue is 822 today: 789 open, 2 accepted, 31 licence blocked, W3 closed and W7 interaction work excluded by ruling.**
 
 ## 2. The loop, one unit at a time
 

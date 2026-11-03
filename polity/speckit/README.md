@@ -16,7 +16,7 @@ This folder holds the whole plan for Volume 1 and the machinery that keeps the p
 | `05-TEST-AND-REGRESSION-PLAN.md` | seven test layers and the negative fixture rule |
 | `06-QUALITY-AND-HUMAN-REVIEW.md` | what a machine cannot certify |
 | `07-QUICKSTART.md` | six commands a morning, one unit at a time |
-| `STORY-LEDGER-01.tsv` | **862 stories**, generated, never hand edited |
+| `STORY-LEDGER-01.tsv` | **822 authorised stories**, generated, never hand edited; 40 historical W7 interaction rows are preserved in `W7-INTERACTION-EXCLUSION-01.tsv` and excluded under the Book Only mediation |
 | `08-AMENDMENT-01-STORY-AS-UNIT.md` | the unit is the station, four states, blockers, and a generated order |
 
 ## 2. The numbers today
@@ -24,7 +24,7 @@ This folder holds the whole plan for Volume 1 and the machinery that keeps the p
 ```text
 served pages            44 chapters and back matter, plus 2 redirect stubs
 stations                436 across five id families
-stories                 862, of which 829 open, 2 accepted and 31 blocked
+stories                 822 authorised, 789 open, 2 accepted and 31 blocked; W7 interaction work excluded
 blueprints              29 files, 28 of 28 displays in parity, plan checks clean
 requirements met         9 of 17
 gates                    12 of 12 green on the implementor branch

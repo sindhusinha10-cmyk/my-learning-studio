@@ -186,7 +186,10 @@ def test_deterministic(tmp):
     check = subprocess.run(base + ["--check"], capture_output=True, text=True)
     assert check.returncode == 0, "the ledger drifted against its own tree"
     assert "s2-1" in one, "the silent station was not turned into a story"
-    return "two runs byte identical, and --check agrees"
+    generated = list(csv.DictReader(one.splitlines(), delimiter="\t"))
+    assert not [row for row in generated if row["wave"] == "W7"], \
+        "a generic interaction row re-entered the book queue"
+    return "two runs byte identical, --check agrees, and no W7 row is generated"
 
 
 @case("a blocked story is never handed out, and the board says why")
@@ -260,6 +263,42 @@ def test_order_for(tmp):
                              capture_output=True, text=True)
     assert missing.returncode == 5, "a missing story must exit 5, got %d" % missing.returncode
     return "an order is generated, and a missing story exits 5"
+
+
+@case("the Book Only W7 exclusion is auditable and exactly forty rows")
+def test_w7_exclusion_record(tmp):
+    record_path = os.path.join(os.path.dirname(TOOLS), "polity", "speckit",
+                               "W7-INTERACTION-EXCLUSION-01.tsv")
+    with open(record_path, encoding="utf-8", newline="") as handle:
+        rows = list(csv.DictReader(handle, delimiter="\t"))
+    assert len(rows) == 40, "expected 40 excluded rows, got %d" % len(rows)
+    assert len({row["story_id"] for row in rows}) == 40, "duplicate exclusion id"
+    assert all(row["wave"] == "W7" and row["kind"] == "interaction" for row in rows)
+    assert len({row["source_ledger_sha256"] for row in rows}) == 1
+    assert all("Central Mediation Book Only Update 03" in row["exclusion_basis"] for row in rows)
+    return "40 unique W7 interaction rows, pinned to source ledger and ruling"
+
+
+@case("chapter milestone order batches evidence rows and isolates its blocked story")
+def test_chapter_milestone(tmp):
+    path = os.path.join(tmp, "ledger.tsv")
+    ready = dict(ROW)
+    ready.update({"story_id": "P-MILESTONE-001", "wave": "W2",
+                  "page": "24-non-constitutional-bodies.html", "station": "s23-17"})
+    blocked = dict(ROW)
+    blocked.update({"story_id": "P-MILESTONE-BLOCKED", "wave": "W5",
+                    "page": "24-non-constitutional-bodies.html",
+                    "blocked_by": "licence required"})
+    write_ledger(path, [ready, blocked])
+    order = subprocess.run([sys.executable, os.path.join(TOOLS, "order_for.py"),
+                            "--ledger", path, "--milestone", "23", "--root", tmp],
+                           capture_output=True, text=True)
+    assert order.returncode == 0, order.stdout + order.stderr
+    assert "MILESTONE 23 | Non-Constitutional Bodies" in order.stdout
+    assert "P-MILESTONE-001" in order.stdout and "s23-17" in order.stdout
+    assert "BLOCKED AND NOT ASSIGNED" in order.stdout
+    assert "P-MILESTONE-BLOCKED" in order.stdout
+    return "chapter scope generated from the blueprint; station evidence kept; licence block isolated"
 
 
 def main():

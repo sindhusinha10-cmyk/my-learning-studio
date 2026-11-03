@@ -40,6 +40,8 @@ STATION_LEVEL = ("RP01", "RP05", "RP04", "RP09")
 HERE = os.path.dirname(os.path.abspath(__file__))
 CENSUS = os.path.join(HERE, "census_built_surface.py")
 PARITY = os.path.join(HERE, "blueprint_parity.py")
+W7_EXCLUSION = os.path.join(os.path.dirname(HERE), "polity", "speckit",
+                            "W7-INTERACTION-EXCLUSION-01.tsv")
 
 
 def run_json(command):
@@ -122,7 +124,7 @@ def build(root, index_path):
         "acceptance_criteria": "the units check reports zero counts without a base",
         "negative_test": "a count with no base in the same sentence must be reported",
         "test_command": "python3 tools/check_units.py",
-        "status": "TODO", "evidence": "20 counts without a base on 42 pages, gate exits 0 anyway",
+        "status": "TODO", "evidence": "21 counts without a base on 42 pages, gate exits 0 anyway",
     })
     rows.append({
         "story_id": "P-COR-002", "wave": "W1", "priority": "1", "depends_on": "",
@@ -289,13 +291,14 @@ def build(root, index_path):
                 "evidence": "%d finding(s): %s" % (count, evidence),
             })
 
+    # Central Mediation Book Only Update 03 retires the generic IX01 reveal
+    # requirement from the authorised book queue. The census still reports IX01
+    # for forensic use, but a missing interaction is not a book defect. The exact
+    # forty historical rows are preserved in W7-INTERACTION-EXCLUSION-01.tsv.
     for code, wave, kind, carrier, facts, negative, evidence in [
         ("LS01", "W6", "structure", "a real list where the paragraph already enumerates",
          "the categories the sentence already names", "a page over the floor with no list must fail",
          "page over 4000 words with no list"),
-        ("IX01", "W7", "interaction", "one reveal with a print twin",
-         "a second view of a fact already printed", "a page with no reveal must fail",
-         "no interactive element"),
         ("RF01", "W5", "raster", "a served raster under the overlay contract",
          "three station facts", "a chapter serving no raster must fail",
          "chapter page serves no raster"),
@@ -321,6 +324,27 @@ def build(root, index_path):
     return rows
 
 
+def validate_w7_exclusion(rows):
+    """Refuse to recreate the forty mediated W7 rows as book work."""
+    if not os.path.isfile(W7_EXCLUSION):
+        raise SystemExit("story builder: missing W7 exclusion record at %s" % W7_EXCLUSION)
+    with open(W7_EXCLUSION, encoding="utf-8", newline="") as handle:
+        record = list(csv.DictReader(handle, delimiter="\t"))
+    ids = [row.get("story_id", "") for row in record]
+    if len(record) != 40 or len(set(ids)) != 40:
+        raise SystemExit("story builder: W7 exclusion record must contain 40 unique rows")
+    if any(row.get("wave") != "W7" or row.get("kind") != "interaction"
+           for row in record):
+        raise SystemExit("story builder: exclusion record contains a non-W7 interaction row")
+    if any(not row.get("source_commit") or not row.get("source_ledger_sha256")
+           or not row.get("exclusion_basis") for row in record):
+        raise SystemExit("story builder: W7 exclusion record lacks its source or ruling")
+    current = {row["story_id"] for row in rows}
+    if current.intersection(ids) or any(row["wave"] == "W7" for row in rows):
+        raise SystemExit("story builder: a mediated W7 interaction re-entered the authorized queue")
+    return len(record)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -331,6 +355,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
 
     rows = build(args.root, args.index)
+    w7_excluded = validate_w7_exclusion(rows)
     for row in rows:
         row.setdefault("blocked_by", "")
     rows.sort(key=lambda row: (row["wave"], row["priority"], row["story_id"]))
@@ -343,7 +368,8 @@ def main(argv=None):
         with open(args.out, encoding="utf-8") as handle:
             current = handle.read()
         if current == body:
-            print("story builder: ledger is current, %d rows" % len(rows))
+            print("story builder: ledger is current, %d rows; %d historical W7 interaction rows excluded"
+              % (len(rows), w7_excluded))
             return 0
         print("story builder: ledger has DRIFTED from the book", file=sys.stderr)
         print("story builder: regenerate with --out %s" % args.out, file=sys.stderr)
@@ -356,6 +382,8 @@ def main(argv=None):
     for row in rows:
         counts[row["wave"]] = counts.get(row["wave"], 0) + 1
     print("story builder: wrote %d rows to %s" % (len(rows), args.out))
+    print("   excluded %d historical W7 interaction rows under %s"
+          % (w7_excluded, os.path.relpath(W7_EXCLUSION, os.path.dirname(HERE))))
     for wave in sorted(counts):
         print("   %-3s %3d" % (wave, counts[wave]))
     print("   sha %s" % hashlib.sha256(body.encode()).hexdigest()[:12])
