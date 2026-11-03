@@ -12,6 +12,12 @@
 - `economy/assets/prompts/IMAGE-PROMPTS-4X3-MAINS-BOXES.md`
 - `economy/assets/prompts/IMAGE-PROMPTS-1X1-SQUARE-BADGES.md`
 
+**Sprint 1 Auditor 2 SVG prototypes:** `economy/assets/generated/prototypes/`
+
+**Prototype index:** `economy/assets/generated/prototypes/README.md`
+
+**Prototype review:** `economy/assets/SVG-PROTOTYPE-REVIEW-D01-D02-01.md`
+
 ## 1. Purpose
 
 Every visual begins as a controlled asset request. No chapter builder invents a picture inside HTML and reports it later as a planned asset.
@@ -111,6 +117,12 @@ The three Sprint 1 packs under `economy/assets/prompts/` separate prompt specifi
 
 Kilo Code assembles a retained candidate through an SVG `image` element on the lowest layer. Vector charts, arrows, callout cards, labels, values and conclusions remain editable SVG or HTML above it. The candidate layer does not change a controlled asset creation route until the D2 decision is recorded in the asset ledger. A square motif is a subsidiary layer inside its linked master asset and is never an official emblem or a separate asset request.
 
+### Auditor 2 SVG prototype route update, 3 November 2026
+
+Auditor 2 has issued 38 reviewed SVG prototypes for Sprint 1: 14 panoramic plates, 12 hand routes and 12 square motifs. The controlling index is `economy/assets/generated/prototypes/README.md`, and the formal review is `economy/assets/SVG-PROTOTYPE-REVIEW-D01-D02-01.md`.
+
+The 4:3 and 1:1 prompt packs are optional design references for Sprint 1. No external raster image is requested for those prototype routes. The 12 panoramic physical scenes remain candidate image requests, but they are not blockers to Kilo Code adapting the SVG master geometry. A prototype does not change `built_evidence_status` and does not authorise copying a file into `economy/assets/served/`.
+
 ## 8. Amendment rights
 
 The Chief Architect may amend subject, composition, aspect ratio, route or priority. Auditor 2 may amend facts, labels, source requirements, prohibited details and acceptance tests.
@@ -127,6 +139,8 @@ economy/assets/
     original licensed files, Omni candidate outputs and production scans
   generated/
     SVG sources and intermediate generated files
+    prototypes/
+      Auditor 2 reviewed SVG prototypes, not served assets
   served/
     compressed files copied or generated for the reader build
 ```

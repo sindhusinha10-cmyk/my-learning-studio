@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-labelledby="e02s5-title e02s5-desc" data-prototype-status="AUDITOR2_REVIEWED_NOT_SERVED" data-controlled-asset="AST-E02-S5-HAND">
+  <title id="e02s5-title">Target, Decide, Explain</title>
+  <desc id="e02s5-desc">The inflation path is compared with the tolerance band before an MPC decision and accountability step.</desc>
+  <defs>
+    <marker id="e02s5-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#12355B"/>
+    </marker>
+    <style>
+      .e02s5-title { font: 700 31px Arial, Helvetica, sans-serif; fill: #12355B; text-anchor: middle; }
+      .e02s5-node { font: 700 20px Arial, Helvetica, sans-serif; fill: #FFFFFF; text-anchor: middle; }
+      .e02s5-rule { font: 700 20px Arial, Helvetica, sans-serif; fill: #7C2D12; text-anchor: middle; }
+      .e02s5-line { stroke: #12355B; stroke-width: 4; fill: none; marker-end: url(#e02s5-arrow); }
+    </style>
+  </defs>
+  <rect width="800" height="600" fill="#FFFFFF"/>
+  <text x="400" y="52" class="e02s5-title">Target, Decide, Explain</text>
+  <rect x="220" y="92" width="360" height="58" rx="14" fill="#12355B"/>
+  <text x="400" y="129" class="e02s5-node">CPI PATH</text>
+  <path d="M 400 153 L 400 164" class="e02s5-line"/>
+  <rect x="220" y="168" width="360" height="58" rx="14" fill="#0E7C7B"/>
+  <text x="400" y="205" class="e02s5-node">COMPARE WITH BAND</text>
+  <path d="M 400 229 L 400 240" class="e02s5-line"/>
+  <rect x="220" y="244" width="360" height="58" rx="14" fill="#B45309"/>
+  <text x="400" y="281" class="e02s5-node">MPC DECISION</text>
+  <path d="M 400 305 L 400 316" class="e02s5-line"/>
+  <rect x="220" y="320" width="360" height="58" rx="14" fill="#6D28D9"/>
+  <text x="400" y="357" class="e02s5-node">PUBLISH REASONS</text>
+  <path d="M 400 381 L 400 392" class="e02s5-line"/>
+  <rect x="220" y="396" width="360" height="58" rx="14" fill="#7C2D12"/>
+  <text x="400" y="433" class="e02s5-node">ACCOUNTABILITY</text>
+  <rect x="90" y="500" width="620" height="58" rx="16" fill="#FEF3C7" stroke="#B45309" stroke-width="3"/>
+  <text x="400" y="537" class="e02s5-rule">Average and duration matter.</text>
+</svg>

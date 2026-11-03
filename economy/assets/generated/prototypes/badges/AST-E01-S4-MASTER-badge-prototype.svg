@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-labelledby="badge-e01-s4-title badge-e01-s4-desc" data-prototype-status="AUDITOR2_REVIEWED_NOT_SERVED" data-controlled-asset="AST-E01-S4-MASTER">
+  <title id="badge-e01-s4-title">Generic educational motif for E01-S4: Survey Frame</title>
+  <desc id="badge-e01-s4-desc">A generic educational station motif. It is not an official emblem and carries no data value.</desc>
+  <defs>
+    <marker id="badge-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#12355B"/>
+    </marker>
+    <style>
+      .badge-code { font: 700 30px Arial, Helvetica, sans-serif; fill: #12355B; text-anchor: middle; }
+      .badge-label { font: 700 24px Arial, Helvetica, sans-serif; fill: #334155; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect width="600" height="600" fill="#FFFFFF"/>
+  <circle cx="300" cy="285" r="215" fill="#FFF9E8" stroke="#12355B" stroke-width="9"/>
+  <circle cx="300" cy="285" r="188" fill="none" stroke="#0E7C7B" stroke-width="4"/>
+  <path d="M 205 315 L 270 260 L 335 315" fill="none" stroke="#12355B" stroke-width="12"/><rect x="228" y="315" width="84" height="68" fill="#0E7C7B"/><circle cx="350" cy="285" r="72" fill="none" stroke="#B45309" stroke-width="14"/><line x1="400" y1="338" x2="455" y2="393" stroke="#B45309" stroke-width="18" stroke-linecap="round"/>
+  <text x="300" y="545" class="badge-code">E01-S4</text>
+  <text x="300" y="578" class="badge-label">Survey Frame</text>
+</svg>

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" data-prototype-status="AUDITOR2_REVIEWED_NOT_SERVED" data-controlled-asset="AST-E01-S2-MASTER" role="img" aria-labelledby="d01c-title d01c-desc">
+  <title id="d01c-title">Bridge between GDP, GVA, national income and per capita income</title>
+  <desc id="d01c-desc">GDP at market prices converts to GVA at basic prices and factor cost, then through depreciation and net factor income from abroad to national and per capita measures.</desc>
+  <defs>
+    <marker id="d01c-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#12355B"/>
+    </marker>
+    <style>
+      .d01c-title { font: 700 33px Arial, Helvetica, sans-serif; fill: #12355B; }
+      .d01c-main { font: 700 24px Arial, Helvetica, sans-serif; fill: #FFFFFF; text-anchor: middle; }
+      .d01c-op { font: 700 20px Arial, Helvetica, sans-serif; fill: #7C2D12; text-anchor: middle; }
+      .d01c-small { font: 400 20px Arial, Helvetica, sans-serif; fill: #1F2937; text-anchor: middle; }
+      .d01c-line { stroke: #12355B; stroke-width: 4; marker-end: url(#d01c-arrow); }
+    </style>
+  </defs>
+  <rect width="1200" height="675" fill="#FFFFFF"/>
+  <text x="600" y="50" text-anchor="middle" class="d01c-title">The Aggregate Bridge: Price, Capital, Residence, People</text>
+  <rect x="55" y="115" width="235" height="110" rx="16" fill="#12355B"/>
+  <text x="172" y="158" class="d01c-main">GDP</text>
+  <text x="172" y="191" class="d01c-small" style="fill:#FFFFFF">market prices</text>
+  <rect x="355" y="115" width="235" height="110" rx="16" fill="#0E7C7B"/>
+  <text x="472" y="158" class="d01c-main">GVA</text>
+  <text x="472" y="191" class="d01c-small" style="fill:#FFFFFF">basic prices</text>
+  <rect x="655" y="115" width="235" height="110" rx="16" fill="#B45309"/>
+  <text x="772" y="158" class="d01c-main">GVA</text>
+  <text x="772" y="191" class="d01c-small" style="fill:#FFFFFF">factor cost, legacy</text>
+  <rect x="940" y="115" width="205" height="110" rx="16" fill="#334155"/>
+  <text x="1042" y="158" class="d01c-main">CHECK</text>
+  <text x="1042" y="191" class="d01c-small" style="fill:#FFFFFF">same valuation</text>
+  <line x1="292" y1="170" x2="348" y2="170" class="d01c-line"/>
+  <line x1="592" y1="170" x2="648" y2="170" class="d01c-line"/>
+  <text x="320" y="250" class="d01c-op">less product taxes</text>
+  <text x="320" y="280" class="d01c-op">plus product subsidies</text>
+  <text x="630" y="250" class="d01c-op">less other production taxes</text>
+  <text x="630" y="280" class="d01c-op">plus other production subsidies</text>
+  <rect x="55" y="330" width="235" height="110" rx="16" fill="#12355B"/>
+  <text x="172" y="373" class="d01c-main">GDP</text>
+  <text x="172" y="406" class="d01c-small" style="fill:#FFFFFF">chosen price basis</text>
+  <rect x="355" y="330" width="235" height="110" rx="16" fill="#0E7C7B"/>
+  <text x="472" y="373" class="d01c-main">NDP</text>
+  <text x="472" y="406" class="d01c-small" style="fill:#FFFFFF">after depreciation</text>
+  <rect x="655" y="330" width="235" height="110" rx="16" fill="#B45309"/>
+  <text x="772" y="373" class="d01c-main">NNP</text>
+  <text x="772" y="406" class="d01c-small" style="fill:#FFFFFF">resident concept</text>
+  <rect x="940" y="330" width="205" height="110" rx="16" fill="#7C2D12"/>
+  <text x="1042" y="362" class="d01c-main">PER CAPITA</text>
+  <text x="1042" y="394" class="d01c-small" style="fill:#FFFFFF">divide by</text>
+  <text x="1042" y="422" class="d01c-small" style="fill:#FFFFFF">population</text>
+  <line x1="292" y1="385" x2="348" y2="385" class="d01c-line"/>
+  <line x1="592" y1="385" x2="648" y2="385" class="d01c-line"/>
+  <line x1="892" y1="385" x2="933" y2="385" class="d01c-line"/>
+  <text x="320" y="318" class="d01c-op">minus depreciation</text>
+  <text x="620" y="318" class="d01c-op">plus net factor income</text>
+  <text x="920" y="318" class="d01c-op">average only</text>
+  <rect x="105" y="510" width="990" height="92" rx="16" fill="#FEF3C7" stroke="#B45309" stroke-width="3"/>
+  <text x="600" y="548" class="d01c-op">Trap: never change price basis, territory and population in one silent step.</text>
+  <text x="600" y="580" class="d01c-small">Name each bridge item before comparing two published aggregates.</text>
+</svg>

@@ -8,6 +8,8 @@
 
 **Candidate storage:** Store accepted source candidates under `economy/assets/source/` only when the production return records the file. Store compressed served copies under `economy/assets/served/` only after served release. Do not place an unreviewed batch output in `economy/book/src/` by hand.
 
+**Auditor 2 SVG prototype route update, 3 November 2026:** Twelve pure SVG hand prototypes are issued under `economy/assets/generated/prototypes/hand/`. No external image is requested for the Sprint 1 hand assets. This pack is retained as an optional design reference and should not be sent for raster generation merely to satisfy the reviewed SVG route. See `economy/assets/SVG-PROTOTYPE-REVIEW-D01-D02-01.md`.
+
 **Universal rejection rule:** Reject the candidate when it contains readable or pseudo typography, numerals, an official looking emblem, a logo, a legible brand, an invented map boundary, a named person likeness, a currency denomination, a wrong process or a generic scene that could serve several stations without change.
 
 ## Pack purpose

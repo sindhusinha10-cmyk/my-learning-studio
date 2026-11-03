@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" data-prototype-status="AUDITOR2_REVIEWED_NOT_SERVED" data-controlled-asset="AST-E02-S2.4-COMP" role="img" aria-labelledby="d02a-title d02a-desc">
+  <title id="d02a-title">Comparison of CPI, WPI, PPI and GDP deflator</title>
+  <desc id="d02a-desc">CPI measures consumer prices, WPI measures wholesale goods prices, PPI measures producer output prices, and the GDP deflator measures prices of domestically produced final output.</desc>
+  <defs>
+    <style>
+      .d02a-title { font: 700 34px Arial, Helvetica, sans-serif; fill: #12355B; }
+      .d02a-head { font: 700 25px Arial, Helvetica, sans-serif; fill: #FFFFFF; text-anchor: middle; }
+      .d02a-cell { font: 400 20px Arial, Helvetica, sans-serif; fill: #1F2937; text-anchor: middle; }
+      .d02a-small { font: 700 20px Arial, Helvetica, sans-serif; fill: #7C2D12; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect width="1200" height="675" fill="#FFFFFF"/>
+  <text x="600" y="52" text-anchor="middle" class="d02a-title">Four Price Lenses, Four Different Questions</text>
+  <rect x="55" y="95" width="260" height="115" rx="18" fill="#12355B"/>
+  <rect x="340" y="95" width="260" height="115" rx="18" fill="#0E7C7B"/>
+  <rect x="625" y="95" width="260" height="115" rx="18" fill="#B45309"/>
+  <rect x="910" y="95" width="235" height="115" rx="18" fill="#7C2D12"/>
+  <text x="185" y="140" class="d02a-head">CPI</text>
+  <text x="185" y="177" class="d02a-cell" style="fill:#FFFFFF">household cost</text>
+  <text x="470" y="140" class="d02a-head">WPI</text>
+  <text x="470" y="177" class="d02a-cell" style="fill:#FFFFFF">wholesale goods</text>
+  <text x="755" y="140" class="d02a-head">PPI</text>
+  <text x="755" y="177" class="d02a-cell" style="fill:#FFFFFF">producer output</text>
+  <text x="1027" y="140" class="d02a-head">DEFLATOR</text>
+  <text x="1027" y="177" class="d02a-cell" style="fill:#FFFFFF">domestic output</text>
+  <rect x="55" y="235" width="260" height="125" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <rect x="340" y="235" width="260" height="125" fill="#F0FDF9" stroke="#99F6E4"/>
+  <rect x="625" y="235" width="260" height="125" fill="#FFFBEB" stroke="#FDE68A"/>
+  <rect x="910" y="235" width="235" height="125" fill="#FFF7ED" stroke="#FED7AA"/>
+  <text x="185" y="275" class="d02a-cell">retail basket</text>
+  <text x="185" y="305" class="d02a-cell">goods and services</text>
+  <text x="185" y="335" class="d02a-cell">policy target lens</text>
+  <text x="470" y="275" class="d02a-cell">bulk transaction</text>
+  <text x="470" y="305" class="d02a-cell">goods pipeline</text>
+  <text x="470" y="335" class="d02a-cell">input cost signal</text>
+  <text x="755" y="275" class="d02a-cell">price received</text>
+  <text x="755" y="305" class="d02a-cell">by producers</text>
+  <text x="755" y="335" class="d02a-cell">margin pressure lens</text>
+  <text x="1027" y="275" class="d02a-cell">implicit price</text>
+  <text x="1027" y="305" class="d02a-cell">all final domestic</text>
+  <text x="1027" y="335" class="d02a-cell">production scope</text>
+  <rect x="55" y="390" width="260" height="105" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <rect x="340" y="390" width="260" height="105" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <rect x="625" y="390" width="260" height="105" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <rect x="910" y="390" width="235" height="105" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="185" y="430" class="d02a-cell">base 2024 = 100</text>
+  <text x="185" y="462" class="d02a-cell">deposit new basket</text>
+  <text x="470" y="430" class="d02a-cell">base 2022-23</text>
+  <text x="470" y="462" class="d02a-cell">deposit linking note</text>
+  <text x="755" y="430" class="d02a-cell">base 2022-23</text>
+  <text x="755" y="462" class="d02a-cell">check scope each release</text>
+  <text x="1027" y="430" class="d02a-cell">National Accounts</text>
+  <text x="1027" y="462" class="d02a-cell">base 2022-23</text>
+  <rect x="120" y="530" width="960" height="92" rx="16" fill="#FEF3C7" stroke="#B45309" stroke-width="3"/>
+  <text x="600" y="566" class="d02a-small">Never ask which index is true in the abstract.</text>
+  <text x="600" y="597" class="d02a-small">Ask whose basket and which transaction it prices.</text>
+</svg>

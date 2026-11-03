@@ -996,3 +996,82 @@ One validation cycle corrected the exact subtopic title `Weights, base 2024 and 
 4. Displays 03 to 26 enter the same aspect partitioned system only through their station D1 evidence and D2 asset route decisions. This return does not create speculative prompts for unresearched stations.
 
 **Verdict:** **SPRINT 1 HYBRID IMAGE PROMPT PACKS ARE ISSUED FOR DISPLAYS 01 AND 02. THIRTY SIX CANDIDATE SPECIFICATIONS ARE CONTROLLED. NO IMAGE IS GENERATED, RELEASED FOR SERVED USE OR BUILT. NO ECONOMY DISPLAY IS READY, ACCEPTED OR FINAL.**
+
+
+## Auditor 2 SVG Prototype Build and Review: Displays 01 and 02
+
+**Date:** 3 November 2026
+
+**Branch:** `arena/861081c9-mp`
+
+**Base:** `eb4f2f30d8bf029d2c3a52e9c832ae03df151d8d`
+
+**Authority:** User instruction that Auditor 2 should create and review proper SVG files and state the raster image list explicitly.
+
+**Scope:** Display 01 National Income Aggregates and Display 02 Price Indices and Macro Stability; stations `E01-S1` to `E01-S6` and `E02-S1` to `E02-S6`.
+
+### SVG files issued
+
+| Family | Count | Location | Review verdict |
+|---|---:|---|---|
+| Panoramic masters and components | 14 | `economy/assets/generated/prototypes/panoramic/` | PASS FOR IMPLEMENTOR PROTOTYPE USE |
+| Hand routes | 12 | `economy/assets/generated/prototypes/hand/` | PASS AS VECTOR PEN ROUTE PROTOTYPE |
+| Square motifs | 12 | `economy/assets/generated/prototypes/badges/` | PASS AS SUBSIDIARY VECTOR MOTIF |
+| Prototype index | 1 | `economy/assets/generated/prototypes/README.md` | Controlling implementor index |
+| Formal review | 1 | `economy/assets/SVG-PROTOTYPE-REVIEW-D01-D02-01.md` | Defects, proofs, data limits and image route |
+
+The ten existing blueprint plates were extracted into standalone files. D01-A, D01-B, D01-C and D01-E received geometry corrections after labelled rendering. Auditor 2 created the missing panoramic masters for `E01-S4`, `E01-S6`, `E02-S2` and `E02-S4`, then created all twelve hand prototypes and all twelve badge motifs.
+
+### Route disposition given to the user
+
+No external image is requested for the Sprint 1 hand assets or badge motifs because pure SVG prototypes are now available.
+
+The twelve 16:9 panoramic physical scenes remain the explicit external image request list in `economy/assets/prompts/IMAGE-PROMPTS-16X9-PANORAMIC.md`. They are optional background candidates and do not block Kilo Code from adapting the SVG master geometry.
+
+The three prompt packs and `economy/assets/ASSET-GENERATION-SYSTEM-01.md` now record this route update. The Display 01 and Display 02 blueprints direct Kilo to the standalone reviewed files rather than the fenced design blocks.
+
+### Ledger position
+
+| Item | Before | After |
+|---|---:|---:|
+| Standalone Sprint 1 SVG prototypes | 0 | 38 |
+| Controlled asset requests | 936 | 936 |
+| Master, hand and component rows linked to prototypes | 0 | 26 |
+| Omni queue rows | 141 | 141 |
+| Queue prompts released | 0 | 0 |
+| Assets marked built or served | 0 | 0 |
+
+A prototype link in an asset row does not change the build status or auditor status.
+
+### Review proof
+
+| Check | Result |
+|---|---|
+| XML parse | 38 of 38 pass |
+| ViewBox and dimensions | 1200 by 675, 800 by 600 and 600 by 600 match the assigned routes |
+| Controlled asset identity | Every prototype resolves to the 936 row asset ledger |
+| Accessibility metadata | One title, one description, `role="img"` and a title reference in every file |
+| External dependency | Zero scripts, raster image elements and external links |
+| Full render | Every file rendered at source size with DejaVu Sans regular and bold |
+| Phone render | Every file rendered at 390 px wide, or 300 px for badges, as a defect finding proof |
+| Grayscale | Panoramic, hand and badge contact sheets remained readable without colour alone |
+| Prompt pack validation | Pass: 3 packs, 36 entries, 12 stations, 48 panoramic subtopics, 936 assets, 141 queue rows, 0 released and 0 built |
+| `speckit_unit_check.py --mode design` | Exit 0; 44 units and 199 unit stories |
+| `SKU-VIS-01` implementation | Exit 1; built representations 0 of 624 and built assets 0 of 936 |
+| `SKU-CH01` implementation | Exit 1; 19 substantive findings unchanged |
+| `SKU-CH02` implementation | Exit 1; 31 substantive findings unchanged |
+| Economy unit tests | 37 of 37 pass |
+| `audit_economy.py --allow-incomplete` | Exit 0; 25 substantive incomplete gates reported |
+| `audit_economy.py` strict | Exit 1; 25 substantive incomplete gates |
+| `git diff --check` | Exit 0 |
+
+### Directions to Kilo Code
+
+1. Start D3 visual adaptation from the prototype matched to the controlled asset ID.
+2. Preserve accessible titles, descriptions, reading order and arrow direction unless a documented D1 fact requires a change.
+3. Replace teaching or schematic values only from deposited and located sources, with number registration and a table or text data twin.
+4. Restack or split panoramic masters for the phone layout. Do not rely on a miniature 1200 px plate without an accessible data twin.
+5. Treat the hand SVG as a pen route specification. Genuine Mains ink remains a separate production duty.
+6. Do not mark any asset `BUILT` or `SERVED` from prototype existence alone.
+
+**Verdict:** **THIRTY EIGHT SPRINT 1 SVG PROTOTYPES PASS FOR IMPLEMENTOR PROTOTYPE USE. TWELVE PANORAMIC SCENES REMAIN THE ONLY EXPLICIT EXTERNAL IMAGE REQUEST LIST. NO ASSET IS BUILT OR SERVED BY THIS RETURN. NO ECONOMY DISPLAY IS READY, ACCEPTED OR FINAL.**

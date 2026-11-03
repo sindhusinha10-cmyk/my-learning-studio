@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-labelledby="badge-e02-s4-title badge-e02-s4-desc" data-prototype-status="AUDITOR2_REVIEWED_NOT_SERVED" data-controlled-asset="AST-E02-S4-MASTER">
+  <title id="badge-e02-s4-title">Generic educational motif for E02-S4: Inflation Prism</title>
+  <desc id="badge-e02-s4-desc">A generic educational station motif. It is not an official emblem and carries no data value.</desc>
+  <defs>
+    <marker id="badge-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#12355B"/>
+    </marker>
+    <style>
+      .badge-code { font: 700 30px Arial, Helvetica, sans-serif; fill: #12355B; text-anchor: middle; }
+      .badge-label { font: 700 24px Arial, Helvetica, sans-serif; fill: #334155; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect width="600" height="600" fill="#FFFFFF"/>
+  <circle cx="300" cy="285" r="215" fill="#FFF9E8" stroke="#12355B" stroke-width="9"/>
+  <circle cx="300" cy="285" r="188" fill="none" stroke="#0E7C7B" stroke-width="4"/>
+  <path d="M 270 215 L 365 365 L 175 365 z" fill="#DBEAFE" stroke="#12355B" stroke-width="8"/><line x1="365" y1="270" x2="455" y2="230" stroke="#DC2626" stroke-width="13"/><line x1="365" y1="300" x2="460" y2="300" stroke="#F59E0B" stroke-width="13"/><line x1="355" y1="335" x2="445" y2="375" stroke="#0E7C7B" stroke-width="13"/><path d="M 145 290 L 238 290" stroke="#12355B" stroke-width="10" marker-end="url(#badge-arrow)"/>
+  <text x="300" y="545" class="badge-code">E02-S4</text>
+  <text x="300" y="578" class="badge-label">Inflation Prism</text>
+</svg>
