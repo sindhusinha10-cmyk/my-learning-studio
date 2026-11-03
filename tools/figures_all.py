@@ -3758,6 +3758,7 @@ def ch13_money():
 
 def ch13_lapsing():
     svg, _ = F.stack([
+        ('Five situations', '3 survive a dissolution and 2 lapse', 'indigo'),
         ('Pending in the Lok Sabha', 'lapses on dissolution', 'crimson'),
         ('Passed below, held above', 'lapses', 'crimson'),
         ('Pending in the Rajya Sabha only', 'survives, because that House is not dissolved',
@@ -3800,10 +3801,11 @@ def ch13_committees():
 
 
 def ch13_sessions():
-    svg, _ = F.flow([
-        ('Adjournment', 'indigo'),
-        ('Prorogation', 'amber'),
-        ('Dissolution', 'crimson'),
+    svg, _ = F.stack([
+        ('Adjournment', 'ends the sitting, for a specified time', 'indigo'),
+        ('Prorogation', 'ends the session; pending bills survive', 'amber'),
+        ('Dissolution', 'ends the House, and only the Lok Sabha', 'crimson'),
+        ('At most 6 months', 'between the start of one session and the next, so 2 sittings a year at least', 'green'),
     ], 'Three ways a sitting ends',
         'Three boxes distinguish adjournment, which ends a sitting, prorogation, which ends a '
         'session, and dissolution, which ends the life of the House.',

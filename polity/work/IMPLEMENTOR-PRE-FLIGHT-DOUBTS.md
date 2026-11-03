@@ -93,28 +93,25 @@ lines to zero.
 
 ## Resolutions
 
-**D-77 is resolved, at `13-union-legislature.html`, in favour of the card.** The two readings were
-543 = 530 states + 13 union territories in s12-1, and 543 = 524 states + 19 union territories in the
-s12-15 card. The second is the present composition and the first is the position before the Jammu and
-Kashmir Reorganisation Act 2019 moved six state seats into the union territory column: the Lok Sabha
-is now 524 members from 28 states and 19 from 8 union territories, and the 19 are Delhi 7, Jammu and
-Kashmir 5, Dadra and Nagar Haveli and Daman and Diu 2, and one each for Chandigarh, Ladakh,
-Lakshadweep, Puducherry and the Andaman and Nicobar Islands. s12-1 now reads 524 and 19 in the prose,
-in the plate, in the caption and in the transcript, so the page agrees with itself. Two sources:
-the statewise table at `en.wikipedia.org/wiki/Lok Sabha` ("up to 524 members representing the people
-of 28 states and 19 members representing people of 8 Union Territories", as of 26 January 2020) and
-the composition section of `nextias.com/upsc/lok-sabha` ("At present, the Lok Sabha comprises 543
-members, of which 524 members are representatives of the States"). The ceiling sentence keeps its
-530 and 20, which is the Article 81 allocation for a House of 550, a different number answering a
-different question and correct as written.
+**D-77 is resolved, at `13-union-legislature.html`, in favour of the card, on the official text.**
+The two readings were 543 = 530 states + 13 union territories in s12-1, and 543 = 524 states + 19
+union territories in the s12-15 card. The second is the present composition and the first is the
+position before the Jammu and Kashmir Reorganisation Act 2019 moved six state seats into the union
+territory column. s12-1 now reads 524 and 19 in the prose, in the plate, in the caption and in the
+transcript, so the page agrees with itself. The ceiling sentence keeps 530 and 20, which is the
+Article 81 allocation inside a House of 550, a different question.
+
+The 524 figure is also what the First Schedule prints: its union territory rows total 19 under the
+2008 delimitation columns, and its States rows total 524, against 543 in the total column. That
+section of the Schedule was opened directly (see the locator recorded in
+`polity/work/RETURN-CH13-FINAL.md`). The coaching and encyclopaedia references used in an earlier
+draft of this row have been removed at the auditor's direction; they were a convenience, not a source.
 
 **The Rajya Sabha union territory split, 3 + 1 + 4, is now in the book, and it has a source.** Delhi 3,
 Puducherry 1 and Jammu and Kashmir 4, which is the whole of the 8 the station already carried, and
-Jammu and Kashmir kept its 4 seats when it became a union territory. Sources: the union territory
-answer at `testbook.com` ("Delhi is allotted 3 seats, Puducherry has 1 seat, and Jammu and Kashmir is
-allotted 4 seats", citing the Fourth Schedule and the 2019 Act) and the seat table at
-`vajiramandravi.com/current-affairs/rajya-sabha`, which lists Jammu and Kashmir (UT) 4, NCT of Delhi
-3, Puducherry 1. One caveat for the record, not printed on the page: those 4 Jammu and Kashmir seats
+Jammu and Kashmir kept its 4 seats when it became a union territory. The locator for the 8 is recorded in
+`polity/work/RETURN-CH13-FINAL.md`; the earlier coaching citations have been removed at the auditor's
+direction. One caveat for the record, not printed on the page: those 4 Jammu and Kashmir seats
 have stood vacant since the 2019 reorganisation because the union territory has no electoral college,
 so 245 is the sanctioned strength rather than the number of sitting members. The station says
 "presently has 245 members", which was already its wording before this change; if the publisher wants
