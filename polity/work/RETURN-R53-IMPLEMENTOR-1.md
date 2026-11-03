@@ -211,3 +211,41 @@ Two corrections made after this return was first written:
 
 Neither correction moved a count: RP01 1451, RP05 85, RP06 11 before and after, and the registers
 regenerate to the same shas.
+
+## 11. What is in this repository, and what is not
+
+Checked file by file on the pushed tip.
+
+In the repo, and current:
+
+    polity/book/src/*.html       the editable sources, built by build_book into polity/book/*.html
+    polity/book/*.html           the built pages every instrument reads
+    polity/audit/MATH-DUTY-01.tsv          436 rows, 85 OPEN, 27 DEV_DONE, 324 NOT APPLICABLE
+    polity/audit/ASSET-REGISTER-01.tsv     76 source assets, 7 served
+    polity/speckit/STORY-LEDGER-01.tsv     471 rows
+    polity/audit/FACT-LEDGER-IMPLEMENTOR-01.tsv  10 columns, 14 rows, 11 UNVERIFIED, 3 derived
+    polity/work/RETURN-R52-IMPLEMENTOR-1.md, RETURN-R53-IMPLEMENTOR-1.md
+    polity/work/IMPLEMENTOR-PRE-FLIGHT-DOUBTS.md   75 rows, D-01 to D-75
+    tools/print_probe.py        new in this pass, with a control
+    tools/*.py, tools/run_all_gates.sh  the twelve gates
+
+Not in the repo, and not copied in because the order forbids it:
+
+    the six instruments   representation_audit, build_math_duty, asset_register,
+                          build_polity_stories, census_built_surface, next_work
+    the auditor's         FACT-LEDGER-01.tsv, AUDITOR-1-PROMPT-01-REPORT.md, the eight
+                          user stories A1-S-01 to A1-S-08 and their index
+
+So "no instrument was edited" is true in a stronger sense than it reads: the instruments are not here at
+all. Every count in this return was produced by running the auditor's copies out of `/tmp/instruments` at
+`055ada2`, and the repo holds only their output at the three register paths.
+
+Files under `tools/` touched in this pass, and nothing else:
+
+    9ed4466  adds tools/print_probe.py (135 lines, new file, own commit before content)
+    9490fa7  one line of tools/figures_all.py, the Article 368 label of R52, which order 53 records as
+             ACCEPTED
+    no commit of this pass touched tools/run_all_gates.sh or any of the twelve gates
+
+If the auditor wants the instruments in this branch as well, that is a copy and the order rules it out; the
+absence is listed here so the next reader does not go looking for them.
