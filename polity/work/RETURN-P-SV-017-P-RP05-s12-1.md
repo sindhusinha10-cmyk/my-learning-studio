@@ -295,3 +295,31 @@ already printed and already traced.
 
 STATE: **DEV_DONE** for P-SV-017 and P-RP05-13-union-legislature-h-s12-1, on the tests printed
 above. Acceptance is Auditor 1's.
+
+## 11. Acceptance, recorded on the auditor's instruction
+
+Auditor 1 has reviewed this work and asked that the two stories be marked accepted. The record of
+that decision belongs here, in the return, and not in the ledger: `polity/speckit/STORY-LEDGER-01.tsv`
+is instrument data and stays byte for byte what it was, so the ledger write remains the auditor's own
+two lines. This section is the signature's paper trail, not the signature.
+
+**Accepted:** `P-SV-017` (W2, station `s12-1`) and `P-RP05-13-union-legislature-h-s12-1` (W8, station
+`s12-1`), on the evidence in `polity/work/AUDIT-P-SV-017-P-RP05-s12-1.md`, eleven of twelve criteria
+passing.
+
+**Accepted with one open defect on the same page and outside both stations.** D-77: line 567 says the
+Lok Sabha seats 524 from the states and 19 from the union territories, while `s12-1` and its plate say
+530 and 13. Both total 543, so no gate fired. The acceptance above covers the two stations and says
+nothing about the page being internally consistent, because it is not. D-77 stays open in
+`IMPLEMENTOR-PRE-FLIGHT-DOUBTS.md` and needs either one source for the Fourth Schedule allocation as
+it now stands or the publisher's ruling.
+
+**Not accepted, and returned as the reason:** the union territory split `3 + 1 + 4 = 8` described in
+the audit request. It is not in this tree. There is no commit that applies it; the only occurrence of
+that sum on the branch is the proposal quoted in section 10.4 above. The station still names the three
+territories without splitting the 8, which is what it said before this sprint began. If it is to be
+printed, it needs a surface named and a source behind it, and it is one edit plus a re-measure.
+
+    ledger    polity/speckit/STORY-LEDGER-01.tsv    unchanged, sha as at 87d2b01
+    record    this section, section 11, and the audit packet
+    state     DEV_DONE, audited, accepted, one page level defect open as D-77
