@@ -22,14 +22,14 @@ was edited, no ledger row was edited, and nothing was pushed to `arena/edcf8c4f-
       exit 0   register is current
 
     build_polity_stories --root <tree> --check
-      exit 0   ledger is current, 484 rows
+      exit 0   ledger is current, 477 rows
 
 The fourth command as the order prints it, `--check polity/speckit/STORY-LEDGER-01.tsv`, exits 2:
 `unrecognized arguments`. That builder's `--check` takes no path. The command above is the one that
 runs, and D-71 records the difference.
 
     next_work --ledger polity/speckit/STORY-LEDGER-01.tsv --status
-      484 stories, 2 done, 482 open
+      477 stories, 2 done, 475 open
 
 ## 2. The units
 
@@ -59,7 +59,7 @@ checks read:
 
     MATH-DUTY-01.tsv       436 stations, 93 open duties, 18 with a worked sum, 325 not applicable
     ASSET-REGISTER-01.tsv   76 source assets, 7 served
-    STORY-LEDGER-01.tsv    484 stories, 2 done, 482 open
+    STORY-LEDGER-01.tsv    477 stories, 2 done, 475 open
 
 ## 3. What each unit did to the text
 
