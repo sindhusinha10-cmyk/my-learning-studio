@@ -685,8 +685,8 @@ A calm wide view inside an Indian district library and study room: a young clerk
 ================================================================================
 
 ================================================================================
-ANNEX PROMPT ID: ENG-CTX-G03-PANORAMA-DRAFT
-DISPLAY OR CONTEXT: G03 Tenses and Aspect
+ANNEX PROMPT ID: ENG-CTX-G01-PANORAMA-DRAFT
+DISPLAY OR CONTEXT: G01 Tenses, Sequence and Conditionals
 TOPIC: One office file through a working day
 STATUS: Draft prompt preparation only. Controlled asset registration, source gate, D2 approval, overlay and Auditor proof remain pending.
 TARGET ASPECT RATIO: 16:9
@@ -703,32 +703,32 @@ A wide district office panorama progressing through soft morning, noon and eveni
 
 ================================================================================
 ANNEX PROMPT ID: ENG-CTX-G08-PANORAMA-DRAFT
-DISPLAY OR CONTEXT: G08 Clauses, Phrases and Sentence Assembly
+DISPLAY OR CONTEXT: G08 Transformation of Sentences
 TOPIC: A long public process with one main route and supporting rooms
 STATUS: Draft prompt preparation only. Controlled asset registration, source gate, D2 approval, overlay and Auditor proof remain pending.
 TARGET ASPECT RATIO: 16:9
 INTENDED CONTAINER: Optional HTML chapter context layer at 16:9; editable SVG or native HTML mechanism remains the teaching surface; minimum raster output 2400 x 1350 px if a registered English asset is later approved
 ART STYLE: Academic textbook editorial plate, detailed semi flat lithographic linework, natural Indian settings and proportions, muted navy, teal, amber and green palette, high contrast focal plane, clean off white parchment negative space, print publication quality at 300 DPI.
-FOCAL SUBJECT: A wide cutaway of a public office building with one clear central corridor and smaller connected rooms for records, inspection, accounts and dispatch. A citizen file carried by a clerk follows the central route while side rooms add checks. All doors, files and boards are blank. Leave the roofline pale for clause structure overlay.
-SVG OR HTML OVERLAY PACKAGE: Use only as a context metaphor if Cline and Auditor review find it helpful. Main clause and support labels remain in editable SVG and HTML.
-DATA AND FACT GATE: Architecture cannot prove clause type or punctuation. The text twin and sentence evidence control the teaching.
+FOCAL SUBJECT: A wide cutaway of a public office building with one clear central corridor and smaller connected rooms for records, inspection, accounts and dispatch. A citizen file carried by a clerk follows the central route while side rooms add checks. All doors, files and boards are blank. Leave the roofline pale for a transformation route overlay.
+SVG OR HTML OVERLAY PACKAGE: Use only as a context metaphor if Cline and Auditor review find it helpful. Input form, output form and meaning check labels remain in editable SVG and HTML.
+DATA AND FACT GATE: Architecture cannot prove that a transformation preserves meaning. The text twin and sentence evidence control the teaching.
 CREATION ROUTE: Auditor 2 prepares the SVG geometry and factual script first. The Chief Architect may create or patch the raster candidate. If neither route produces a proper candidate, Auditor 2 issues this exact prompt to the user for Omni Flow generation. The returned file remains a candidate until controlled intake and review.
 CRITICAL RESTRICTION: STRICTLY ZERO TEXT, ZERO LETTERS, ZERO NUMBERS, ZERO READABLE SIGNAGE. Zero pseudo writing, zero logos, zero watermarks and zero official looking emblems. All typography, values, arrows, labels and conclusions will be overlaid by SVG vector elements or supplied in HTML.
 COPY-READY OMNI FLOW / IMAGE PROMPT:
-A wide cutaway of a public office building with one clear central corridor and smaller connected rooms for records, inspection, accounts and dispatch. A citizen file carried by a clerk follows the central route while side rooms add checks. All doors, files and boards are blank. Leave the roofline pale for clause structure overlay. editorial academic textbook illustration, detailed semi flat lithographic linework, natural proportions, cinematic natural lighting, muted architectural colours, clean parchment negative space, high contrast focal plane, no text, no words, no letters, no numbers, no logos, no watermark, no readable signage, print publication quality --ar 16:9 --style raw --v 6.0
+A wide cutaway of a public office building with one clear central corridor and smaller connected rooms for records, inspection, accounts and dispatch. A citizen file carried by a clerk follows the central route while side rooms add checks. All doors, files and boards are blank. Leave the roofline pale for a transformation route overlay. editorial academic textbook illustration, detailed semi flat lithographic linework, natural proportions, cinematic natural lighting, muted architectural colours, clean parchment negative space, high contrast focal plane, no text, no words, no letters, no numbers, no logos, no watermark, no readable signage, print publication quality --ar 16:9 --style raw --v 6.0
 ================================================================================
 
 ================================================================================
-ANNEX PROMPT ID: ENG-CTX-G13-PANORAMA-DRAFT
-DISPLAY OR CONTEXT: G13 Cloze Procedure
+ANNEX PROMPT ID: ENG-CTX-G14-PASSAGE-DRAFT
+DISPLAY OR CONTEXT: G14 Comprehension and Precis
 TOPIC: Repairing a town water supply after a breakdown
 STATUS: Draft prompt preparation only. Controlled asset registration, source gate, D2 approval, overlay and Auditor proof remain pending.
 TARGET ASPECT RATIO: 16:9
 INTENDED CONTAINER: Optional HTML chapter context layer at 16:9; editable SVG or native HTML mechanism remains the teaching surface; minimum raster output 2400 x 1350 px if a registered English asset is later approved
 ART STYLE: Academic textbook editorial plate, detailed semi flat lithographic linework, natural Indian settings and proportions, muted navy, teal, amber and green palette, high contrast focal plane, clean off white parchment negative space, print publication quality at 300 DPI.
 FOCAL SUBJECT: A wide small town water repair scene: workers inspect an exposed pipe, a supervisor checks a valve, residents wait with vessels at a temporary tanker, and a repaired standpost begins to serve a queue. Vehicles, boards and uniforms carry no writing. Leave the sky calm for an optional context caption.
-SVG OR HTML OVERLAY PACKAGE: Use only to set an original administrative passage scene. Every blank, option and key remains original text reviewed by Auditor 2.
-DATA AND FACT GATE: The image cannot supply passage facts, answer a blank or imply a real scheme, place or date.
+SVG OR HTML OVERLAY PACKAGE: Use only to set an original administrative passage scene. Every passage question, precis and key remains original text reviewed by Auditor 2.
+DATA AND FACT GATE: The image cannot supply passage facts, answer a question or imply a real scheme, place or date.
 CREATION ROUTE: Auditor 2 prepares the SVG geometry and factual script first. The Chief Architect may create or patch the raster candidate. If neither route produces a proper candidate, Auditor 2 issues this exact prompt to the user for Omni Flow generation. The returned file remains a candidate until controlled intake and review.
 CRITICAL RESTRICTION: STRICTLY ZERO TEXT, ZERO LETTERS, ZERO NUMBERS, ZERO READABLE SIGNAGE. Zero pseudo writing, zero logos, zero watermarks and zero official looking emblems. All typography, values, arrows, labels and conclusions will be overlaid by SVG vector elements or supplied in HTML.
 COPY-READY OMNI FLOW / IMAGE PROMPT:
@@ -737,14 +737,14 @@ A wide small town water repair scene: workers inspect an exposed pipe, a supervi
 
 ================================================================================
 ANNEX PROMPT ID: ENG-CTX-G14-PANORAMA-DRAFT
-DISPLAY OR CONTEXT: G14 Reading Comprehension and Para Jumbles
+DISPLAY OR CONTEXT: G14 Comprehension and Precis
 TOPIC: Reading a public record with care
 STATUS: Draft prompt preparation only. Controlled asset registration, source gate, D2 approval, overlay and Auditor proof remain pending.
 TARGET ASPECT RATIO: 16:9
 INTENDED CONTAINER: Optional HTML chapter context layer at 16:9; editable SVG or native HTML mechanism remains the teaching surface; minimum raster output 2400 x 1350 px if a registered English asset is later approved
 ART STYLE: Academic textbook editorial plate, detailed semi flat lithographic linework, natural Indian settings and proportions, muted navy, teal, amber and green palette, high contrast focal plane, clean off white parchment negative space, print publication quality at 300 DPI.
 FOCAL SUBJECT: A wide public library reading room with candidates studying thick blank reports, a librarian helping a reader find a volume, and a long table where one reader compares several open blank pages. Book spines, pages, posters and screens contain no readable or pseudo writing. Leave a pale wall for a reading route overlay.
-SVG OR HTML OVERLAY PACKAGE: Use only as a chapter context layer. Passage claims, inference limits and paragraph links remain in the served text and editable overlays.
+SVG OR HTML OVERLAY PACKAGE: Use only as a chapter context layer. Passage claims, inference limits, paragraph functions and compression choices remain in the served text and editable overlays.
 DATA AND FACT GATE: No answer may be derived from the scene. Every comprehension answer must be anchored in the passage.
 CREATION ROUTE: Auditor 2 prepares the SVG geometry and factual script first. The Chief Architect may create or patch the raster candidate. If neither route produces a proper candidate, Auditor 2 issues this exact prompt to the user for Omni Flow generation. The returned file remains a candidate until controlled intake and review.
 CRITICAL RESTRICTION: STRICTLY ZERO TEXT, ZERO LETTERS, ZERO NUMBERS, ZERO READABLE SIGNAGE. Zero pseudo writing, zero logos, zero watermarks and zero official looking emblems. All typography, values, arrows, labels and conclusions will be overlaid by SVG vector elements or supplied in HTML.

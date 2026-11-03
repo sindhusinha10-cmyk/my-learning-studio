@@ -12,11 +12,13 @@
 | English implementor | Cline, divided into Lane A and Lane B |
 | Economy implementor | Kilo Code, under the separate Economy master prompt |
 | Auditor and user role | Programme control, Aman and source arbitration, SVG prototypes, image prompts, visual review, integration gates and final acceptance |
-| Current verdict | `CLINE DIVISION ISSUED. PLAN MODE FIRST. NO ENGLISH STATION IS ACCEPTED.` |
+| Current verdict | `CANONICAL CLINE DIVISION PRESERVED. PRESENT ENGLISH LAUNCH HELD FOR AMAN SPIRAL SYNTHESIS. NO ENGLISH STATION IS ACCEPTED.` |
 
 ## Supersession
 
-The uncommitted draft that assigned English to Kilo is withdrawn by this file before publication. Kilo now owns Economics only. The earlier `IMPLEMENTOR-MASTER-PROMPT-01.md` remains a useful station production annex, but the four Cline prompts issued with this programme are the current launch files.
+The uncommitted draft that assigned English to Kilo is withdrawn by this file before publication. Kilo now owns Economics only. The earlier `IMPLEMENTOR-MASTER-PROMPT-01.md` remains a useful station production annex, and the four Cline prompts issued with this programme preserve the corrected future English division.
+
+**Launch amendment, 4 November 2026:** For the present launch, Cline is assigned to Economics Lane C under `economy/work/ECONOMY-TWO-LANE-ALLOCATION-01.md`. Auditor 1 is performing the 292 page Aman spiral forensic analysis and Auditor 2 is performing the parallel synthesis. Do not run the English Cline prompts until Auditor 2 releases them after that synthesis and the source and official gates are reset.
 
 ## Planning state
 
@@ -68,8 +70,8 @@ Lane A owns:
 3. Grammar evidence for `COVERAGE-CROSSWALK-01.tsv`.
 4. P00 Sentence Anatomy Primer.
 5. Chapter 01 retrofit: G01 to G04.
-6. Chapter 02 production: G05 to G07.
-7. Chapter 03 production: G08 and G09.
+6. Chapter 02 production: G05 and G06.
+7. Chapter 03 production: G07 to G09.
 
 Lane A file ownership:
 
@@ -78,8 +80,8 @@ Lane A file ownership:
 - Grammar rows in `language/english/work/COVERAGE-CROSSWALK-01.tsv`, after Lane B evidence is available
 - `language/english/book/src/00-sentence-anatomy-primer.html`
 - `language/english/book/src/01-grammar-foundations.html`
-- `language/english/book/src/02-voice-narration-prepositions.html`
-- `language/english/book/src/03-sentence-assembly-correction.html`
+- `language/english/book/src/02-grammar-usage.html`
+- `language/english/book/src/03-sentence-correction.html`
 - `language/english/work/CLINE-A-PROGRESS-01.md`
 
 ## Lane B: Words, Reading, Translation, Official Lock and Book Completion
@@ -93,8 +95,8 @@ Lane B owns:
 
 1. G10 to G15 source evidence, first in a lane evidence file if Lane A has not landed the shared source baseline.
 2. Official MPPSC inventory, deposits and scope classification.
-3. Chapter 04 production: G10 to G12.
-4. Chapter 05 production: G13 to G15, with G15 held at the official bilingual gate.
+3. Chapter 04 production: G10 to G13.
+4. Chapter 05 production: G14 and G15, with G15 held at the official bilingual gate.
 5. Thirty question original diagnostic.
 6. `QUESTION-REGISTER-01.tsv`.
 7. Reader index and narrow shared shell integration after chapter files exist.
@@ -105,8 +107,8 @@ Lane B file ownership:
 - G10 to G15 rows in `language/english/work/STATION-SOURCE-MAP-01.tsv`, only after fetching the landed Lane A source commit
 - `language/english/reference/official/`
 - `language/english/work/OFFICIAL-SOURCE-INVENTORY-01.tsv`
-- `language/english/book/src/04-words-in-use.html`
-- `language/english/book/src/05-reading-and-translation.html`
+- `language/english/book/src/04-vocabulary-in-use.html`
+- `language/english/book/src/05-reading-precis-translation.html`
 - `language/english/work/QUESTION-REGISTER-01.tsv`
 - `language/english/book/src/index.html`
 - `language/english/work/CLINE-B-PROGRESS-01.md`
@@ -149,7 +151,7 @@ The user may supply the readable Aman copy, generate approved images from Audito
 | ENG-A3 | Cline A | Chapter 02 | Station audit |
 | ENG-A4 | Cline A | Chapter 03 | Station audit |
 | ENG-B3 | Cline B | Chapter 04 | Station audit |
-| ENG-B4 | Cline B | G13 and G14 | Station audit |
+| ENG-B4 | Cline B | G14 comprehension and precis | Station audit |
 | ENG-B5 | Cline B | G15, only after official closure | Bilingual audit |
 | ENG-B6 | Cline B | Diagnostic and question register | Assessment audit |
 | ENG-B7 | Cline B | Index and shared shell | Full book proof |
@@ -173,6 +175,6 @@ A return is not done until all applicable items pass:
 
 ## Current launch instruction
 
-Run both Plan prompts first, preferably in two separate Cline sessions or worktrees. Review the two Plan returns together because Lane B depends on Lane A for the shared source register. Then switch each session to Act Mode with its Act prompt. Do not run Kilo on English. Do not start production prose for any station whose source or official gate is still red.
+HOLD for the present launch. Do not run these English Plan or Act prompts yet. First complete the Auditor 1 and Auditor 2 Aman spiral synthesis, then Auditor 2 will issue a dated release note confirming whether this division remains unchanged. Do not run Kilo on English. Do not start production prose for any station whose source or official gate is still red.
 
-**Verdict:** **CLINE LANE A AND LANE B ARE ISSUED. PLAN MODE PRECEDES ACT MODE. BMAD AND SPECKIT GOVERN EVERY RETURN. ENGLISH PLANNING IS EXECUTION READY, NOT COMPLETE. NO STATION IS ACCEPTED.**
+**Verdict:** **THE CORRECTED CANONICAL DIVISION IS PRESERVED, BUT THE ENGLISH LAUNCH IS HELD FOR AMAN SPIRAL SYNTHESIS. BMAD AND SPECKIT WILL GOVERN THE RELEASED RETURNS. NO STATION IS ACCEPTED.**

@@ -1227,92 +1227,92 @@ P00: Sentence Anatomy Primer
 - Chief support requested: confirm scope and identify any authority-side official or source deposit.
 - Exit record: evidence supplied, evidence not held, or exact blocker.
 
-G01: Parts of Speech as Word Jobs
-- Reader outcome: Name the job a word performs in the actual sentence.
+G01: Tenses, Sequence and Conditionals
+- Reader outcome: Locate an event by speech time, reference time and aspect, then audit sequence and conditional time relations.
 - Auditor 2 support: source arbitration, prototype review, application review and station verdict.
 - Chief support requested: confirm scope and identify any authority-side official or source deposit.
 - Exit record: evidence supplied, evidence not held, or exact blocker.
 
-G02: Articles and Determiners
-- Reader outcome: Choose reference form by sound, countability and identification.
+G02: Subject and Verb Agreement and Collective Nouns
+- Reader outcome: Find the finite verb, bracket inserted material and join the verb to the true subject head; test collectives by unit or member meaning.
 - Auditor 2 support: source arbitration, prototype review, application review and station verdict.
 - Chief support requested: confirm scope and identify any authority-side official or source deposit.
 - Exit record: evidence supplied, evidence not held, or exact blocker.
 
-G03: Tenses and Aspect
-- Reader outcome: Place an event by time point, completion, continuation and present result.
+G03: Active and Passive Voice
+- Reader outcome: Identify the object that can move, let be carry tense and modality, keep the past participle, then restore the active sentence to check meaning.
 - Auditor 2 support: source arbitration, prototype review, application review and station verdict.
 - Chief support requested: confirm scope and identify any authority-side official or source deposit.
 - Exit record: evidence supplied, evidence not held, or exact blocker.
 
-G04: Subject Verb Agreement
-- Reader outcome: Join the true subject head to the finite verb across inserted material.
+G04: Direct and Indirect Speech
+- Reader outcome: Change person, tense and time or place words from the new speech situation, then check the reported sentence back against the original.
 - Auditor 2 support: source arbitration, prototype review, application review and station verdict.
 - Chief support requested: confirm scope and identify any authority-side official or source deposit.
 - Exit record: evidence supplied, evidence not held, or exact blocker.
 
-G05: Voice
-- Reader outcome: Transform voice while retaining tense, aspect, modality and negation.
+G05: Prepositions and Phrasal Verbs
+- Reader outcome: Name the relation before choosing a preposition, then treat a phrasal verb as one meaning unit and test fixed partnerships separately.
 - Auditor 2 support: source arbitration, prototype review, application review and station verdict.
 - Chief support requested: confirm scope and identify any authority-side official or source deposit.
 - Exit record: evidence supplied, evidence not held, or exact blocker.
 
-G06: Narration
-- Reader outcome: Report speech while auditing person, clause type and time or place shift.
+G06: Articles, Determiners and Modifiers
+- Reader outcome: Decide reference, sound and countability before choosing an article or determiner, then point every modifier to the noun phrase it controls.
 - Auditor 2 support: source arbitration, prototype review, application review and station verdict.
 - Chief support requested: confirm scope and identify any authority-side official or source deposit.
 - Exit record: evidence supplied, evidence not held, or exact blocker.
 
-G07: Prepositions and Collocation
-- Reader outcome: Test relation first and verified word partnership second.
+G07: Spotting Errors
+- Reader outcome: Scan finite verb, subject head, connectors, parallel form, reference and word partnership in order, then defend one correction.
 - Auditor 2 support: source arbitration, prototype review, application review and station verdict.
 - Chief support requested: confirm scope and identify any authority-side official or source deposit.
 - Exit record: evidence supplied, evidence not held, or exact blocker.
 
-G08: Clauses, Phrases and Sentence Assembly
-- Reader outcome: Separate the main claim from supporting structures.
+G08: Transformation of Sentences
+- Reader outcome: Change sentence form while preserving actor, action, time, polarity, condition and core meaning; state any change in emphasis.
 - Auditor 2 support: source arbitration, prototype review, application review and station verdict.
 - Chief support requested: confirm scope and identify any authority-side official or source deposit.
 - Exit record: evidence supplied, evidence not held, or exact blocker.
 
-G09: Error Diagnosis Method
-- Reader outcome: Scan subsystems in a fixed order and defend one error.
+G09: Conjunctions and Parallelism
+- Reader outcome: Name the logical relation between clauses, choose the connector by weight and meaning, and keep joined limbs in matching grammatical shape.
 - Auditor 2 support: source arbitration, prototype review, application review and station verdict.
 - Chief support requested: confirm scope and identify any authority-side official or source deposit.
 - Exit record: evidence supplied, evidence not held, or exact blocker.
 
-G10: Word Formation and Roots
-- Reader outcome: Build meaning from prefix, root, suffix and context.
+G10: Synonyms and Antonyms in Context
+- Reader outcome: Fix the sense used in the sentence, then separate near and opposite words by intensity, register, partnership and opposite type.
 - Auditor 2 support: source arbitration, prototype review, application review and station verdict.
 - Chief support requested: confirm scope and identify any authority-side official or source deposit.
 - Exit record: evidence supplied, evidence not held, or exact blocker.
 
-G11: Synonyms, Antonyms and One Word Substitution
-- Reader outcome: Separate near words by degree, register and sentence fit.
+G11: One Word Substitutions
+- Reader outcome: Break a definition into its required parts, select one word that satisfies every part, and test that word in a fresh sentence.
 - Auditor 2 support: source arbitration, prototype review, application review and station verdict.
 - Chief support requested: confirm scope and identify any authority-side official or source deposit.
 - Exit record: evidence supplied, evidence not held, or exact blocker.
 
-G12: Idioms, Phrases and Confusable Words
-- Reader outcome: Read fixed phrases as units and separate confusable roles.
+G12: Idioms and Phrases
+- Reader outcome: Read an idiom as one fixed unit, separate literal image from plain meaning and register, and rewrite the meaning in plain administrative prose.
 - Auditor 2 support: source arbitration, prototype review, application review and station verdict.
 - Chief support requested: confirm scope and identify any authority-side official or source deposit.
 - Exit record: evidence supplied, evidence not held, or exact blocker.
 
-G13: Cloze Procedure
-- Reader outcome: Predict the missing job and meaning from the whole passage.
+G13: Confusing Words and Homophones
+- Reader outcome: Separate easily confused words by sound, spelling, sentence job, meaning and partner words before choosing one.
 - Auditor 2 support: source arbitration, prototype review, application review and station verdict.
 - Chief support requested: confirm scope and identify any authority-side official or source deposit.
 - Exit record: evidence supplied, evidence not held, or exact blocker.
 
-G14: Reading Comprehension and Para Jumbles
-- Reader outcome: Retrieve passage evidence and rebuild paragraph order from links.
+G14: Comprehension and Precis
+- Reader outcome: Map each paragraph job, answer only from passage evidence, then compress the passage through a visible compression ledger.
 - Auditor 2 support: source arbitration, prototype review, application review and station verdict.
 - Chief support requested: confirm scope and identify any authority-side official or source deposit.
 - Exit record: evidence supplied, evidence not held, or exact blocker.
 
-G15: Translation Between Hindi and English
-- Reader outcome: Preserve actor, action, time, condition and official register.
+G15: Translation Between English and Hindi
+- Reader outcome: Preserve actor, action, time, condition, modality, negation and official register between English and Hindi.
 - Auditor 2 support: source arbitration, prototype review, application review and station verdict.
 - Chief support requested: confirm scope and identify any authority-side official or source deposit.
 - Exit record: evidence supplied, evidence not held, or exact blocker.

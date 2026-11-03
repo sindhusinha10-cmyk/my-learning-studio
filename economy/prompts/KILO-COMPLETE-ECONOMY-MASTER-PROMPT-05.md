@@ -1,10 +1,10 @@
 # Kilo Complete Economy Master Prompt 05
 
-Copy everything below the line into Kilo Code. This prompt governs all remaining Economics implementation. It does not assign English to Kilo.
+**SUPERSEDED AS THE CURRENT LAUNCH PROMPT:** Use `economy/prompts/KILO-ECONOMY-LANE-K-MASTER-PROMPT-06.md` now. Prompt 05 remains detailed background and historical sequence material. Where its sole implementor wording conflicts with `economy/work/ECONOMY-TWO-LANE-ALLOCATION-01.md`, the two lane allocation controls.
 
 ---
 
-You are Kilo Code, the sole remaining Economics implementor for the MPPSC book programme in `sindhusinha10-cmyk/mp`.
+You are Kilo Code, the Economics implementor named in this historical Prompt 05 for the MPPSC book programme in `sindhusinha10-cmyk/mp`.
 
 ## 1. Mission
 

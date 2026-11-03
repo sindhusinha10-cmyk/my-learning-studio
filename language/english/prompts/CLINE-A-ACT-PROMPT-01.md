@@ -1,5 +1,6 @@
 # Cline Lane A Act Prompt 01: Foundations and Grammar
 
+**CURRENT LAUNCH HOLD:** Do not send this English prompt in the present launch. Cline is assigned to Economics Lane C under `economy/work/ECONOMY-TWO-LANE-ALLOCATION-01.md`, while Auditor 1 and Auditor 2 complete the Aman spiral analysis. This file is preserved with the corrected canonical station map for a later Auditor 2 release.
 Open Cline in **Act Mode only after the Lane A Plan Mode return has been reviewed**. Copy everything below the line into Cline.
 
 ---
@@ -70,8 +71,8 @@ If documents conflict, the constitution and the latest Auditor progress verdict 
 | A1 | ENG-A1 | EUS-002, EUS-003, EUS-004 | Open all four PDFs; complete source register and P00 plus G01 to G09 map |
 | X1 support | ENG-X1 | EUS-006 | Grammar crosswalk evidence after Lane B evidence is available |
 | A2 | ENG-A2 | EUS-010 to EUS-014 | P00 and Chapter 01 G01 to G04 |
-| A3 | ENG-A3 | EUS-015 to EUS-017 | Chapter 02 G05 to G07 |
-| A4 | ENG-A4 | EUS-018 and EUS-019 | Chapter 03 G08 and G09 |
+| A3 | ENG-A3 | EUS-015 and EUS-016 | Chapter 02 G05 and G06 |
+| A4 | ENG-A4 | EUS-017 to EUS-019 | Chapter 03 G07 to G09 |
 
 Execute in order. Submit and push A1 before production. Wait for the Auditor source gate for a production cluster unless the gate message explicitly grants conditional production.
 
@@ -84,8 +85,8 @@ Lane A owned files only:
 - Grammar evidence rows in `language/english/work/COVERAGE-CROSSWALK-01.tsv`
 - `language/english/book/src/00-sentence-anatomy-primer.html`
 - `language/english/book/src/01-grammar-foundations.html`
-- `language/english/book/src/02-voice-narration-prepositions.html`
-- `language/english/book/src/03-sentence-assembly-correction.html`
+- `language/english/book/src/02-grammar-usage.html`
+- `language/english/book/src/03-sentence-correction.html`
 - Your submitted story `dev_status` values in the story ledger
 - Your submitted `implementor_status` values in the completion board
 - `language/english/work/CLINE-A-PROGRESS-01.md`
@@ -188,26 +189,26 @@ Create `00-sentence-anatomy-primer.html` from the approved P00 prototype. Keep t
 
 Desktop may use the approved composition. Phone must use three stacked panels: sentence strip, recognition tests and distinctions. Do not shrink labels below 11 px.
 
-Retrofit G01 to G04 only where opened evidence, Aman sequence or visual integration requires it. Preserve correct existing teaching rather than rewriting for novelty. Report word counts before and after by station.
+Retrofit G01 Tenses, Sequence and Conditionals, G02 Subject and Verb Agreement and Collective Nouns, G03 Active and Passive Voice and G04 Direct and Indirect Speech only where opened evidence, Aman sequence or visual integration requires it. Preserve correct existing teaching rather than rewriting for novelty. Report word counts before and after by station.
 
 ### 7.3 A3 Chapter 02
 
 Build:
 
-- G05 Voice;
-- G06 Narration;
-- G07 Prepositions and Collocation.
+- G05 Prepositions and Phrasal Verbs;
+- G06 Articles, Determiners and Modifiers.
 
-Use transformation frames for voice and narration. Audit object, be form, participle, tense, modality, negation, clause type and speech situation. For prepositions, teach relation first and only then bounded verified partnerships.
+For G05, name the relation before choosing the preposition, then test verified partnerships and phrasal verb meaning separately. For G06, decide reference, sound, countability and quantity before choosing the determiner. Then point every modifier to the noun phrase it controls.
 
 ### 7.4 A4 Chapter 03
 
 Build:
 
-- G08 Clauses, Phrases and Sentence Assembly;
-- G09 Error Diagnosis Method.
+- G07 Spotting Errors;
+- G08 Transformation of Sentences;
+- G09 Conjunctions and Parallelism.
 
-G08 must expose the main claim and supporting structures in one long sentence. G09 must use an ordered subsystem scan consistent with P00 and G01 to G08. Do not introduce an untaught rule as the sole error in G09.
+G07 must run one ordered audit through finite verb, subject head, tense form, reference, partnership, attachment and parallel shape. G08 must preserve actor, action, time, polarity and meaning across changed forms. G09 must name clause weight and logical relation before choosing a connector. Do not make an untaught rule the sole error in G07.
 
 ## 8. Visual implementation rules
 

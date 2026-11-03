@@ -1,5 +1,6 @@
 # Cline Lane B Plan Prompt 01: Words, Reading, Official Lock and Completion
 
+**CURRENT LAUNCH HOLD:** Do not send this English prompt in the present launch. Cline is assigned to Economics Lane C under `economy/work/ECONOMY-TWO-LANE-ALLOCATION-01.md`, while Auditor 1 and Auditor 2 complete the Aman spiral analysis. This file is preserved with the corrected canonical station map for a later Auditor 2 release.
 Open Cline in **Plan Mode**. Copy everything below the line into Cline. Do not switch to Act Mode during this return.
 
 ---
@@ -29,8 +30,8 @@ You own planning for:
 
 1. Source evidence for G10 to G15.
 2. Official MPPSC deposits, inventory and station scope classification.
-3. Chapter 04 G10 to G12.
-4. Chapter 05 G13 to G15.
+3. Chapter 04 G10 to G13.
+4. Chapter 05 G14 and G15.
 5. Thirty question original diagnostic.
 6. Question register.
 7. Reader index and narrow shared static shell integration.
@@ -100,8 +101,8 @@ Answer these questions in the plan:
 7. How will you avoid editing canonical source TSV files while Lane A completes ENG-A1?
 8. What should `CLINE-B-SOURCE-EVIDENCE-01.md` contain so that later TSV integration is mechanical and auditable?
 9. What columns are required in `OFFICIAL-SOURCE-INVENTORY-01.tsv` and `QUESTION-REGISTER-01.tsv`?
-10. How will the word inventories in G10 to G12 stay bounded, contextual and source verified?
-11. How will original cloze and reading passages be checked for ambiguity, answer uniqueness and copying?
+10. How will the word inventories in G10 to G13 stay bounded, contextual and source verified?
+11. How will the original G14 passage and precis be checked for ambiguity, answer uniqueness and copying?
 12. What is the safest station and assessment order after source and official gates?
 13. How will the index and shared shell be introduced without overwriting Lane A chapter styles?
 14. Which tests run before implementation, per return and before `DEV_DONE`?

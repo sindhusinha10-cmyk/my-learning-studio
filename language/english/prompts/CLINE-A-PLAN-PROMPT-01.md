@@ -1,5 +1,6 @@
 # Cline Lane A Plan Prompt 01: Foundations and Grammar
 
+**CURRENT LAUNCH HOLD:** Do not send this English prompt in the present launch. Cline is assigned to Economics Lane C under `economy/work/ECONOMY-TWO-LANE-ALLOCATION-01.md`, while Auditor 1 and Auditor 2 complete the Aman spiral analysis. This file is preserved with the corrected canonical station map for a later Auditor 2 release.
 Open Cline in **Plan Mode**. Copy everything below the line into Cline. Do not switch to Act Mode during this return.
 
 ---
@@ -32,8 +33,8 @@ You own planning for:
 3. Grammar evidence for the coverage crosswalk.
 4. P00 Sentence Anatomy Primer.
 5. Chapter 01 G01 to G04.
-6. Chapter 02 G05 to G07.
-7. Chapter 03 G08 and G09.
+6. Chapter 02 G05 and G06.
+7. Chapter 03 G07 to G09.
 
 Stories in your lane:
 

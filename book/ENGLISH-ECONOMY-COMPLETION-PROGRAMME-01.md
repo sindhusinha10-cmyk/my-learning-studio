@@ -2,6 +2,8 @@
 
 **BOOK ONLY.** Both books complete as static HTML, print CSS, accessible tables, inline SVG or native HTML mechanisms, controlled text free raster context where justified, and PDF proof. No WebGL, interactive visualizer, video first pipeline or script carried teaching content is permitted.
 
+**Launch amendment, 4 November 2026:** The immediate execution allocation is now governed by `economy/work/ECONOMY-TWO-LANE-ALLOCATION-01.md`. Kilo starts Economics Lane K, Cline starts Economics Lane C in Plan Mode, and Auditor 1 plus Auditor 2 complete the Aman spiral analysis before English production is released. This amendment supersedes the immediate launch sequence below where ownership differs.
+
 | Field | Value |
 |---|---|
 | Repository | `sindhusinha10-cmyk/mp` |
@@ -188,7 +190,9 @@ Lane A lands the shared source register first. Lane B uses `CLINE-B-SOURCE-EVIDE
 
 ## 6. Economy execution lane
 
-- Programme master prompt: `economy/prompts/KILO-COMPLETE-ECONOMY-MASTER-PROMPT-05.md`
+- Current Kilo Lane K prompt: `economy/prompts/KILO-ECONOMY-LANE-K-MASTER-PROMPT-06.md`
+- Current Cline Lane C prompts: `economy/prompts/CLINE-ECONOMY-LANE-C-PLAN-PROMPT-01.md` and `economy/prompts/CLINE-ECONOMY-LANE-C-ACT-PROMPT-01.md`
+- Historical Kilo master prompt retained for background: `economy/prompts/KILO-COMPLETE-ECONOMY-MASTER-PROMPT-05.md`
 - Sprint 1 annex: `economy/prompts/KILO-SPRINT1-MASTER-PROMPT-04.md`
 - Scope: baseline reconciliation, SKU-SRC-01, SKU-EXAM-01, Sprint 1 ECO-R0 to ECO-R8 and ECO-IMG-01, then all remaining units and displays through freeze.
 - Production rule: D1 and D2 evidence before chapter completion claims.
@@ -225,7 +229,7 @@ The user supplies local books or official files that agents cannot authenticate 
 | 1 | Source openings and official inventory | Source reconciliation, SRC and EXAM | Reopen evidence and issue cluster gates |
 | 2 | P00 and Chapter 01 | Sprint 1 D1, D2 and image intake | Sentence strip proof; Economy data and visual audit |
 | 3 | Chapters 02 and 03 | Display 02 gold, then Display 01 | Station audits and gold standard decisions |
-| 4 | Chapters 04 and G13 to G14 | First display of each remaining module | Prompt packs and SVG prototypes ahead of Kilo need |
+| 4 | Chapter 04 G10 to G13 and Chapter 05 G14 | First display of each remaining module | Prompt packs and SVG prototypes ahead of Kilo need |
 | 5 | G15 if official gate closes; diagnostic and register | Remaining displays in module order | Bilingual audit, question audit and display audits |
 | 6 | Index, shell and full proof | Prelims, schemes, visuals and genuine Mains inputs | Cross book consistency and print review |
 | 7 | Final English acceptance | Generated reader, back matter and freeze | Final forensic audit and Chief completion report |
@@ -269,11 +273,11 @@ Planning artefacts, prototypes, prompts or checker passes alone do not complete 
 
 ## 12. Immediate launch sequence
 
-1. Send the detailed Chief reactivation prompt in `book/CHIEF-ARCHITECT-REACTIVATION-AND-SUPPORT-PROMPT-04.md`. The shorter `book/CHIEF-NOTIFICATION-ENGLISH-ECONOMY-01.md` may accompany it as a summary.
-2. Run Cline Lane A and Lane B Plan prompts in separate Cline sessions or worktrees.
-3. Return both Plan outputs to Auditor 2 for reconciliation.
-4. Give Kilo `KILO-COMPLETE-ECONOMY-MASTER-PROMPT-05.md`; Kilo can begin baseline reconciliation in parallel because it does not touch English files.
-5. Approve Cline Act starts only after their Plan returns are reconciled.
-6. Begin Auditor image and prototype queue items that unblock Sprint 1 and P00 without waiting for production prose.
+1. Give Kilo `economy/prompts/KILO-ECONOMY-LANE-K-MASTER-PROMPT-06.md`; Kilo begins K0 baseline reconciliation immediately.
+2. Give Cline `economy/prompts/CLINE-ECONOMY-LANE-C-PLAN-PROMPT-01.md` in Plan Mode. Return the Plan output to Auditor 2 before using the Lane C Act prompt.
+3. Give Auditor 1 `language/english/prompts/AUDITOR1-AMAN-SPIRAL-FORENSIC-ANALYSIS-PROMPT-01.md` for work on `arena/edcf8c4f-mp`.
+4. Hold the English Cline Lane A and B prompts until Auditor 2 releases English production after the Aman spiral synthesis.
+5. Send the detailed Chief reactivation prompt in `book/CHIEF-ARCHITECT-REACTIVATION-AND-SUPPORT-PROMPT-04.md`. The shorter `book/CHIEF-NOTIFICATION-ENGLISH-ECONOMY-01.md` may accompany it as a summary.
+6. Begin Auditor image and prototype queue items that unblock Sprint 1 and English analysis without waiting for production prose.
 
 **Verdict:** **ONE INTEGRATED PROGRAMME IS ISSUED. CLINE OWNS ENGLISH IN TWO PLAN THEN ACT LANES. KILO OWNS REMAINING ECONOMY. AUDITOR 2 OWNS CONTROL, VISUAL SUPPORT AND ACCEPTANCE. PLANNING IS EXECUTION READY, NOT COMPLETE. NO STATION OR DISPLAY IS ACCEPTED.**

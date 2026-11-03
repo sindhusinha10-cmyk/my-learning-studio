@@ -36,16 +36,16 @@ Work the tasks in wave order. A task is a submitted return, not a vague intentio
 
 | Task | Owner | Stories | Output | Exit |
 |---|---|---|---|---|
-| ET-301 | Cline A | EUS-015 to EUS-017 | Chapter 02 G05 to G07 | Source, checker, key and visual proof pass |
-| ET-302 | Cline A | EUS-018 and EUS-019 | Chapter 03 G08 and G09 | Structural key and diagnostic proof pass |
+| ET-301 | Cline A | EUS-015 and EUS-016 | Chapter 02 G05 and G06 | Source, checker, key and visual proof pass |
+| ET-302 | Cline A | EUS-017 to EUS-019 | Chapter 03 G07 to G09 | Structural key and diagnostic proof pass |
 | ET-303 | Auditor 2 | EUS-029 | Chapter 02 and 03 forensic audit | Exact commit verdict issued |
 
 ## Wave 4: Words and reading
 
 | Task | Owner | Stories | Output | Exit |
 |---|---|---|---|---|
-| ET-401 | Cline B | EUS-020 to EUS-022 | Chapter 04 G10 to G12 | Context and source proof pass |
-| ET-402 | Cline B | EUS-023 and EUS-024 | Chapter 05 G13 and G14 | Passage and key proof pass |
+| ET-401 | Cline B | EUS-020 to EUS-023 | Chapter 04 G10 to G13 | Context and source proof pass |
+| ET-402 | Cline B | EUS-024 | Chapter 05 G14 | Passage, precis and key proof pass |
 | ET-403 | Cline B | EUS-025 | G15 only after official gate closes | Bilingual proof pass or blocker remains explicit |
 | ET-404 | Auditor 2 | EUS-029 | Chapter 04 and 05 forensic audit | Exact commit verdict issued |
 

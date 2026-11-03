@@ -1,5 +1,6 @@
 # Cline Lane B Act Prompt 01: Words, Reading, Official Lock and Completion
 
+**CURRENT LAUNCH HOLD:** Do not send this English prompt in the present launch. Cline is assigned to Economics Lane C under `economy/work/ECONOMY-TWO-LANE-ALLOCATION-01.md`, while Auditor 1 and Auditor 2 complete the Aman spiral analysis. This file is preserved with the corrected canonical station map for a later Auditor 2 release.
 Open Cline in **Act Mode only after the Lane B Plan Mode return has been reviewed**. Copy everything below the line into Cline.
 
 ---
@@ -68,8 +69,8 @@ If documents conflict, the constitution and latest Auditor verdict control. Reco
 |---|---|---|---|
 | B1 | ENG-B1 | EUS-005 | G10 to G15 source evidence, then canonical G10 to G15 rows after Lane A lands |
 | B2 | ENG-B2 | EUS-007 | Official deposits, inventory and scope classification |
-| B3 | ENG-B3 | EUS-020 to EUS-022 | Chapter 04 G10 to G12 |
-| B4 | ENG-B4 | EUS-023 and EUS-024 | Chapter 05 G13 and G14 |
+| B3 | ENG-B3 | EUS-020 to EUS-023 | Chapter 04 G10 to G13 |
+| B4 | ENG-B4 | EUS-024 | Chapter 05 G14 |
 | B5 | ENG-B5 | EUS-025 | G15 only after the official bilingual gate closes |
 | B6 | ENG-B6 | EUS-026 and EUS-027 | Diagnostic and question register |
 | B7 | ENG-B7 | EUS-028 | Reader index, shared shell and print integration |
@@ -84,8 +85,8 @@ Lane B owned files only:
 - G10 to G15 rows in `language/english/work/STATION-SOURCE-MAP-01.tsv`, only after fetching landed Lane A ENG-A1
 - `language/english/reference/official/` deposits
 - `language/english/work/OFFICIAL-SOURCE-INVENTORY-01.tsv`
-- `language/english/book/src/04-words-in-use.html`
-- `language/english/book/src/05-reading-and-translation.html`
+- `language/english/book/src/04-vocabulary-in-use.html`
+- `language/english/book/src/05-reading-precis-translation.html`
 - `language/english/work/QUESTION-REGISTER-01.tsv`
 - `language/english/book/src/index.html`
 - Narrow shared shell changes expressly required by EUS-028 after all chapter files exist
@@ -147,7 +148,7 @@ B2 may truthfully conclude that G15 remains blocked. That is a valid evidence re
 Every station follows the constitution:
 
 1. short sentence or passage first;
-2. visible word structure, context, phrase unit, blank job or passage claim;
+2. visible word sense, definition parts, phrase unit, confusable pair or passage claim;
 3. bounded discrimination test;
 4. smallest reliable rule or reading procedure;
 5. one change contrast;
@@ -163,24 +164,24 @@ All served words in context, passages, stems, options and keys are original. Sou
 
 ### 8.1 B3 Chapter 04
 
-- **G10 Word Formation and Roots:** decompose prefix, root and suffix; test assembled meaning in an administrative sentence; mark false friend limits.
-- **G11 Synonyms, Antonyms and One Word Substitution:** separate near words by intensity, register, partner and context; do not serve a bulk memorization list.
-- **G12 Idioms, Phrases and Confusable Words:** test idioms as whole units; separate confusable pairs by sentence job, spelling and partnership.
+- **G10 Synonyms and Antonyms in Context:** fix the sense used in the sentence, then separate near and opposite choices by intensity, register, partnership and opposite type.
+- **G11 One Word Substitutions:** split a freshly written definition into testable parts, select one word satisfying every part and test it in a new sentence.
+- **G12 Idioms and Phrases:** treat every idiom as a fixed unit, separate literal image from plain meaning and register, and rewrite it in plain prose.
+- **G13 Confusing Words and Homophones:** separate each pair by sound, spelling, sentence job, meaning and partner words through minimal original sentences.
 
 Keep the selected inventory bounded. Every item needs source verification and an original context sentence. A Hindi gloss may support recognition but cannot replace English usage evidence.
 
-### 8.2 B4 G13 and G14
+### 8.2 B4 G14
 
-- **G13 Cloze Procedure:** read the whole passage, predict the missing job and meaning, then test grammar, collocation and forward reference.
-- **G14 Reading Comprehension and Para Jumbles:** distinguish stated detail, bounded inference, title, vocabulary in context and structural links.
+- **G14 Comprehension and Precis:** map paragraph jobs, distinguish stated detail from bounded inference, anchor every answer in the passage and compress through a visible ledger.
 
-Write original passages on plausible administrative subjects. Independently solve every question before reading your draft key. Reject any blank or question with two defensible answers.
+Write the passage and model precis originally on a plausible administrative subject. Independently solve every question before reading your draft key. Reject any question with two defensible answers.
 
 ### 8.3 B5 G15
 
 Start B5 only after Auditor 2 confirms that B2 closed the official bilingual requirement. Teach transfer by actor, action, time, condition, modality and register. Use deposited official material as the scope basis. Distinguish acceptable variants from meaning changing errors. A human bilingual review is required in the report.
 
-If the gate remains red, leave G15 production untouched and report the exact missing deposit. G13, G14, the diagnostic blueprint and index planning may proceed only where their completion language does not falsely imply G15 is built.
+If the gate remains red, leave G15 production untouched and report the exact missing deposit. G14, the diagnostic blueprint and index planning may proceed only where their completion language does not falsely imply G15 is built.
 
 ## 9. Return B6: diagnostic and question register
 

@@ -19,21 +19,21 @@ Build one complete English book containing P00, Chapters 01 to 05, stations G01 
 | Unit | Reader outcome | Teaching gear |
 |---|---|---|
 | P00 | Find subject, finite verb, object, qualifier and setting; separate form from job | Recognition |
-| G01 | Name the job a word performs in the actual sentence | Recognition |
-| G02 | Choose article or determiner from sound, countability and identification | Recognition |
-| G03 | Place events by time point, completion, continuation and present result | Recognition and transformation |
-| G04 | Join the true subject head to the finite verb across inserted material | Recognition |
-| G05 | Change voice while retaining tense, aspect, modality and negation | Transformation |
-| G06 | Report speech while auditing person, clause type and time place shift | Transformation |
-| G07 | Select a preposition by relation, then by verified word partnership | Discrimination |
-| G08 | Separate main claim from supporting phrases and clauses | Transformation |
-| G09 | Diagnose a sentence error through an ordered subsystem scan | Discrimination |
-| G10 | Build and test word meaning from prefix, root, suffix and context | Discrimination |
-| G11 | Separate near words by degree, register and sentence partnership | Discrimination |
-| G12 | Read idioms as whole phrase units and separate confusable words by role | Discrimination |
-| G13 | Predict a missing word from grammar, partnership and passage direction | Discrimination |
-| G14 | Retrieve stated evidence, make bounded inference and rebuild paragraph order | Discrimination |
-| G15 | Preserve actor, action, time, condition and register between Hindi and English | Transformation |
+| G01 | Locate an event by speech time, reference time and aspect, then audit sequence and conditional time relations. | Recognition then transformation |
+| G02 | Find the finite verb, bracket inserted material and join the verb to the true subject head; test collectives by unit or member meaning. | Recognition |
+| G03 | Identify the object that can move, let be carry tense and modality, keep the past participle, then restore the active sentence to check meaning. | Transformation |
+| G04 | Change person, tense and time or place words from the new speech situation, then check the reported sentence back against the original. | Transformation |
+| G05 | Name the relation before choosing a preposition, then treat a phrasal verb as one meaning unit and test fixed partnerships separately. | Discrimination |
+| G06 | Decide reference, sound and countability before choosing an article or determiner, then point every modifier to the noun phrase it controls. | Recognition and discrimination |
+| G07 | Scan finite verb, subject head, connectors, parallel form, reference and word partnership in order, then defend one correction. | Discrimination |
+| G08 | Change sentence form while preserving actor, action, time, polarity, condition and core meaning; state any change in emphasis. | Transformation |
+| G09 | Name the logical relation between clauses, choose the connector by weight and meaning, and keep joined limbs in matching grammatical shape. | Recognition then transformation |
+| G10 | Fix the sense used in the sentence, then separate near and opposite words by intensity, register, partnership and opposite type. | Discrimination in context |
+| G11 | Break a definition into its required parts, select one word that satisfies every part, and test that word in a fresh sentence. | Discrimination in context |
+| G12 | Read an idiom as one fixed unit, separate literal image from plain meaning and register, and rewrite the meaning in plain administrative prose. | Discrimination in context |
+| G13 | Separate easily confused words by sound, spelling, sentence job, meaning and partner words before choosing one. | Discrimination |
+| G14 | Map each paragraph job, answer only from passage evidence, then compress the passage through a visible compression ledger. | Bounded worked example discipline |
+| G15 | Preserve actor, action, time, condition, modality, negation and official register between English and Hindi. | Bounded worked example discipline |
 | Diagnostic | Attempt thirty original questions and return to the repairing station | Transfer |
 
 ## 4. Story system
