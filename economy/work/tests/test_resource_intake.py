@@ -108,7 +108,7 @@ class ResourceIntakeTests(unittest.TestCase):
                 manifest_row(
                     resource_id="ER-01",
                     deposit_status="DEPOSITED",
-                    file_path="economy/resource/registered.pdf",
+                    file_path="economy/resource\\registered.pdf",
                     file_sha256="0" * 64,
                     page_count="20",
                 ),

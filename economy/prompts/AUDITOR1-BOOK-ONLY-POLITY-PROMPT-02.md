@@ -17,11 +17,13 @@ The Project Lead has frozen all 3D, mascot, rig, animation, video, WebGL, intera
 
 Do not treat an interactive feature as a book requirement. A static page that loses teaching content when printed or read without JavaScript fails the Book Only gate.
 
+The Central Mediation on Book Only Update 03 is now controlling. Static HTML with `@media print` CSS and PDF proof is the approved canonical digital book surface. All 40 Wave W7 interaction rows are removed from the authorised book queue as interaction work. Do not classify them for possible interaction retention. A surviving teaching need may be reopened only as a static sidebar, an Exam Trap comparison table or a 4:3 Mains diagram sketch. Approve remediation in chapter level milestone batches; the story ledger is the queue and evidence map, not a separate ceremonial approval for every micro row.
+
 ## Surfaces to fetch and pin
 
 | Surface | Branch | Required evidence |
 |---|---|---|
-| Planner and Auditor 1 instruments | `arena/edcf8c4f-mp` | Current head, Round 52 attestation, Round 53 order, representation audit and story tools |
+| Planner and Auditor 1 instruments | `arena/edcf8c4f-mp` | Current head, Attestations 53 and 54, Architect Decisions 01, representation audit and story tools |
 | Built Polity book | `arena/fee670f7-mp` | Current head, built pages, source pages, back matter, asset and fact registers |
 | Book Only control and Economy | `arena/861081c9-mp` | Current head, Book Only directive and chapter inventory |
 | Project authority | `arena/fee-master` | Current head and any ruling that changes the publication definition |
@@ -30,7 +32,7 @@ Record every full commit hash in the return. Do not audit a stale extracted tree
 
 ## Auditor 2 baseline already measured
 
-At implementor `0511aed98a20c973391c3912ee3e7cbc453992ec` and planner `59c5547a26fd4443b42a9d05502158443da5e236`, Auditor 2 directly measured:
+At implementor `0511aed98a20c973391c3912ee3e7cbc453992ec` and planner `f3c022eba0d3cdea07721cdffefaf163ba1995e1`, Auditor 2 directly measured or read from the pushed Auditor 1 record:
 
 - No model, animation or video file in the MPPSC Book branches.
 - No Three.js, WebGL, GLTF loader or character rig reference in readable text surfaces.
@@ -39,10 +41,11 @@ At implementor `0511aed98a20c973391c3912ee3e7cbc453992ec` and planner `59c5547a2
 - Planner `representation_audit.py` on the implementor tree: exit 1.
 - Representation board: RP01 1451, RP02 29, RP03 1, RP04 27, RP05 85, RP06 11, RP07 39, RP08 38, RP09 40 and RP11 0.
 - Your Attestation 53 at the earlier implementor head accepted P93, P94, P95, P97 and two P98 pages, accepted six P96 duties in part and returned nothing.
+- Your Attestation 54 at implementor `0511aed` closes blueprint parity at 28 of 28 displays and removes the 16 Wave W3 rows. It does not by itself state that every Attestation 53 verdict stands.
 - The two later implementor correction commits did not move the representation counts in the Auditor 2 rerun.
 - The implementor branch copy still contains 471 story rows. Your Amendment A-01 records that it is no longer the right queue ruler.
-- The planner station level ledger contains 878 rows. `next_work.py --status` reports 845 open, 0 `DEV_DONE`, 2 accepted and 31 blocked on asset licence.
-- Wave W7 labels 40 rows as interactions, which now require Book Only translation.
+- The regenerated planner station level ledger contains 862 rows. `next_work.py --status` reports 829 open, 0 `DEV_DONE`, 2 accepted and 31 blocked on asset licence.
+- Wave W7 labels 40 rows as interactions in the pre mediation ledger. The mediation removes all 40 from the authorised queue as interaction work.
 - Mathematics duty register check: exit 0 as current, with open duties still recorded.
 - Asset register check: exit 0 as current, with served asset gaps still recorded.
 
@@ -62,15 +65,17 @@ Open the corrected pages and claims. If a correction changes a verdict, name the
 
 ### 3. Story ledger and interaction translation
 
-Regenerate or verify the 878 row station level ledger against a fresh unpack of the current implementor head. State the exact command, row count, status counts and blocked count. The 471 row implementor copy is historical output, not the canonical queue.
+Regenerate or verify the 862 row station level ledger against a fresh unpack of the current implementor head, preserving the Attestation 54 result that Wave W3 has closed. State the exact command, row count, status counts and blocked count. The 471 row implementor copy is historical output, not the canonical queue.
 
-Then classify every Wave W7 interaction row under the Book Only directive:
+Regenerate the authorised queue with all 40 Wave W7 interaction rows removed. Report the row count before and after regeneration and keep the removed IDs in an exclusion record so that the change is auditable.
 
-1. Static and print complete as written;
-2. Convertible to a named static table, list, timeline, flow, figure or open disclosure;
-3. Out of scope because it requires script dependent interaction.
+Do not hand any former W7 row to Implementor 1 as interaction work. If the underlying teaching need survives, create a new static story only for one of these carriers:
 
-No category 3 row may be handed to Implementor 1 as book work. A category 2 row needs the static carrier, facts and print acceptance command stated in the generated order.
+1. A static sidebar;
+2. An Exam Trap comparison table;
+3. A 4:3 Mains diagram sketch.
+
+Each replacement story needs the static carrier, facts and print acceptance command stated in the generated order.
 
 ### 4. Static chapter quality
 
@@ -111,7 +116,7 @@ Do not use the certificate score as a chapter completion percentage.
 
 ## Required next order
 
-Generate the next bounded implementor order from the station level ledger with `tools/order_for.py`. Do not hand type a new P number. Use this priority sequence unless your fresh measurement proves a more serious reader facing defect:
+Generate the next bounded implementor order from the regenerated station level ledger with `tools/order_for.py`. Do not hand type a new P number. Batch the order by chapter milestone: the chapter is the approval unit, while its station rows remain the evidence checklist inside that milestone. Use this priority sequence unless your fresh measurement proves a more serious reader facing defect:
 
 1. Static print completeness and any content lost outside the screen reading.
 2. Fact, article, amendment and case corrections.
@@ -132,7 +137,7 @@ Return:
 1. Branch heads and commands.
 2. Book Only scope scan.
 3. Post attestation verdict on the two correction commits.
-4. Ledger regeneration result and Wave W7 Book Only classification.
+4. Ledger regeneration result, the W7 exclusion record and any newly specified static replacement stories.
 5. Chapter status corrections to `CHAPTER-INVENTORY-01.tsv`, stated as proposed row changes for Auditor 2 to enter.
 6. Fact and authority defect list.
 7. Next implementor order.

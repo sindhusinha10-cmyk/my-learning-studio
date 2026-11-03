@@ -3,6 +3,7 @@
 ## 0. Book Only Scope Invariant
 - The MPPSC Book is a static publication project governed by `book/BOOK-ONLY-REALIGNMENT-01.md` and inventoried in `book/CHAPTER-INVENTORY-01.tsv`.
 - Never create or extend Three.js, WebGL, GLB, GLTF, FBX, OBJ, Blend, mascot, character rig, skeletal rig, animation, video, interaction visualizer or application engine work for the book.
+- The canonical digital book surface is static HTML with `@media print` CSS and a PDF proof. No JavaScript runtime logic or dynamic DOM interaction may carry teaching content.
 - Every teaching visual must be a static table, list, timeline, flowchart, mind map, graph, SVG figure or print safe illustration. Every teaching page must remain complete with JavaScript disabled and must carry its content to print.
 - This section supersedes any older instruction that calls for an interactive visual component.
 

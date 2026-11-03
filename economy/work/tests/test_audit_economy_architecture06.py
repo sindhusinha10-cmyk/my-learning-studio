@@ -87,6 +87,7 @@ class Architecture06AuditTests(unittest.TestCase):
     def test_current_control_ledgers_are_structurally_valid(self):
         result = self.run_audit("--allow-incomplete")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("resource_rows=18 deposited=18", result.stdout)
         self.assertIn("asset_requests=936", result.stdout)
         self.assertIn("research_requests=42", result.stdout)
         self.assertIn("user_stories=182", result.stdout)

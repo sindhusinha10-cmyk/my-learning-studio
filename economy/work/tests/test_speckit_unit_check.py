@@ -25,6 +25,15 @@ def run_main(*args):
 
 
 class SpecKitUnitCheckTests(unittest.TestCase):
+    def test_repo_path_normalises_windows_separators(self):
+        path = unit_check.repo_path(
+            REPO_ROOT, "economy/resource\\synthetic-economics.pdf"
+        )
+        self.assertEqual(
+            path, REPO_ROOT / "economy/resource/synthetic-economics.pdf"
+        )
+        self.assertEqual(unit_check.EXPECTED_RESOURCE_ROWS, 18)
+
     def test_design_package_passes(self):
         code, output = run_main("--mode", "design")
         self.assertEqual(code, 0, output)

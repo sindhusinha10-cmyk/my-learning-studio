@@ -28,16 +28,19 @@ Fetch the branch and report the full remote head, local head and parent before y
 
 ## Current measured baseline
 
-At the Auditor 2 inspection head `91c6072a848c492730e9cafdf71b188ec2390638`:
+At the Auditor 2 Book Only package `4da1fe9ac71e0707f93dbc08e11e44bef366ff1b`, as amended by the mediation commit carrying this prompt:
 
 1. No 3D model, animation or video file was found in the MPPSC Book branches.
 2. Economy has 0 accepted displays and 0 canonical chapter files.
 3. `economy/book/src/01-macro-foundations.html` is a returned noncanonical prototype, not Chapter 01.
-4. The 18 manifest linked Economy PDFs exist and Auditor 2 matched their hashes after path normalization for inspection.
-5. The pushed manifest still fails on Linux path separators, an unresolved 18 row baseline, unsupported OCR completion claims and incomplete chapter mapping.
-6. The official GDP, CPI, IIP and WPI or PPI source pack remains pending.
+4. The controlled Economy source shelf is now 18 rows. The 18 manifest linked PDFs exist and their hashes match.
+5. The audit tools now normalise backslash separators at read time. The manifest itself still uses backslashes, the duplicate PMF IAS file remains, OCR completion is unsupported and chapter mapping is incomplete.
+6. The official GDP, CPI, IIP and WPI or PPI source pack remains pending. This no longer blocks conceptual drafting, but it does block verified data acceptance.
 7. The examination inventory does not yet lock the official paper and key set.
 8. Product stories remain 0 `DEV_DONE` and 0 accepted.
+9. Auditor 2 mediation test baseline: the global audit reports `resource_rows=18 deposited=18`; strict mode exits 1 for 12 substantive incomplete book gates; `--allow-incomplete` exits 0; `SKU-SRC-01` scoped implementation exits 0 for deposited file and hash evidence; the unit suite passes 32 of 32. `SKU-EXAM-01`, `SKU-CH01` and `SKU-CH02` remain red.
+
+Static HTML with `@media print` CSS and PDF proof is the approved canonical digital book surface. Do not add JavaScript runtime logic or dynamic DOM interaction to carry teaching content.
 
 Rerun and report these commands without masking exits:
 
@@ -72,7 +75,7 @@ Complete BKR-01 and the evidence parts of BKR-02 and BKR-03.
 9. Complete the four supplementary rows in `BOOK-TOC-COVERAGE-LEDGER-01.tsv`; blank audit and OCR fields are not permitted.
 10. Deposit the governing official National Accounts, CPI, IIP and WPI or PPI releases and method material. Use the amended vintage position in `book/BOOK-ONLY-REALIGNMENT-01.md` section BKR-03.
 
-The pushed manifest has 18 rows while the Auditor 2 audit still encodes 14. Do not edit `audit_economy.py` in this content return. Submit the source evidence and state the exact baseline decision you need. Auditor 2 will handle a separate control amendment after the 18 row baseline is authorised.
+The 18 row baseline is authorised and both audit tools now enforce it. Do not edit `audit_economy.py` or `speckit_unit_check.py` in this content return. Canonicalise the manifest data, remove the duplicate and submit the OCR, table of contents and chapter mapping evidence. Do not ask again for a baseline decision.
 
 ### Task 2: repair `SKU-EXAM-01` official source evidence
 
@@ -86,22 +89,30 @@ Complete BKR-04.
 6. Do not create `PYQ_OFFICIAL` question rows in the source lock unit.
 7. If the scoped checker still requires a `PYQ_OFFICIAL` row, report that as a checker and architecture conflict for Auditor 2. Do not fabricate the row and do not edit the checker in the same return.
 
-### Task 3: quarantine the returned prototype
+### Task 3: batch draft the returned macro foundations file
 
-`economy/book/src/01-macro-foundations.html` must not be reported as Chapter 01, Display 01 or a completed draft.
+The mediation unblocks chapter drafting. You may batch rework
+`economy/book/src/01-macro-foundations.html` now as clean static print ready
+HTML. Do not wait for the secondary IIP or PPI deposit before drafting
+conceptual prose.
 
-Do not spend prose effort polishing it. Preserve it only as prototype evidence until Auditor 2 directs whether it should be removed or retained outside the canonical chapter count. Its subject sequence belongs to Display 02, and its base year passage is stale.
+1. State in the return whether the material is being prepared for Architecture 06 Display 01, Display 02, or a split between them. Do not silently rename or count it as an accepted display.
+2. Correct the base year treatment to the amended vintage position and identify every period, base, geography and release status.
+3. Where an exact figure is not yet evidenced, use `[DATA: FY24-25 PENDING]` or an equally explicit marker naming the missing series and period. Do not invent a value.
+4. Keep every claimed number tied to an opened official table or a clearly located source page. A placeholder cannot support a conclusion, ranking, trend claim or answer key.
+5. Use static 16:9 macro concept carriers and 4:3 Mains structures only where the data form supports those ratios.
+6. Report the file as an unaccepted draft slice. `DEV_DONE` requires the scoped chapter evidence; Auditor 2 acceptance remains separate.
 
-### Task 4: Display 02 evidence preparation only
+### Task 4: Display 02 evidence preparation in parallel
 
-After Tasks 1 and 2 are submitted, you may prepare the D1 evidence slice for `SKU-CH02` from deposited sources:
+Prepare the D1 evidence slice for `SKU-CH02` from deposited sources:
 
 1. Return `economy/research/research-result/RR-18-ch02-d1-research.md` in the registered result format.
 2. Map all 24 Display 02 subtopics to opened book chapters and official evidence.
 3. Create candidate number rows only from opened official tables or clearly located source pages.
 4. Research exact formulae, symbols, result units, worked examples and limits for the six stations.
 5. Propose static figure forms only: accounting flow, waterfall, indexed line, coverage frame, revision ladder and district comparison where the evidence supports them.
-6. Do not draft canonical chapter prose and do not build chapter assets until Auditor 2 accepts the D1 and D2 slice.
+6. Drafting may proceed in parallel under Task 3, but do not claim the chapter unit complete until the D1 evidence, D2 design, representation rows, asset specifications and scoped checks close together.
 
 ## Static chapter standard for later units
 
@@ -127,7 +138,7 @@ For every story:
 Stop the affected slice and ask Auditor 2 when:
 
 1. A book identity, edition, licence or permitted use is unclear.
-2. The 18 row baseline needs authority beyond your lane.
+2. The returned macro foundations material cannot be mapped cleanly to Display 01 or Display 02 without changing Architecture 06.
 3. An official release conflicts on base, period, geography, denominator or release status.
 4. An official paper or key cannot be found for an in scope year.
 5. A checker requires evidence that the governing unit forbids you to create.
@@ -143,4 +154,4 @@ Report base and content commits, story IDs, files changed, hashes before and aft
 
 Use `DEV_DONE`, `SUBMITTED FOR AUDIT` or `BLOCKED WITH EXACT MISSING ITEMS`. Never use `ACCEPTED` or `FINAL` for your own return.
 
-Begin with Task 1 and Task 2. Chapter prose remains held.
+Begin with Task 1 and Task 2. Run the Task 3 static draft and Task 4 evidence slice in parallel after the manifest path repair is staged. Chapter acceptance remains held; chapter drafting does not.

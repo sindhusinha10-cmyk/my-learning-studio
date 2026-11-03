@@ -60,6 +60,10 @@ EXPECTED_RESOURCE_HEADERS = [
     "last_verified", "notes",
 ]
 
+# Mediation ruling, Book Only Update 03: the controlled Economy source
+# shelf is the 18 row manifest, not the superseded 14 row planning shelf.
+EXPECTED_RESOURCE_ROWS = 18
+
 EXPECTED_QUESTION_COVERAGE_HEADERS = [
     "subtopic_id", "display_no", "station_id", "station_title",
     "subtopic_title", "topic_data_form", "upsc_prelims_pyq_search",
@@ -271,6 +275,21 @@ def sha256_file(path):
         for chunk in iter(lambda: handle.read(1024 * 1024), b""):
             digest.update(chunk)
     return digest.hexdigest()
+
+
+def repo_path(root, value):
+    """Resolve a ledger path on POSIX and Windows authored trees.
+
+    Ledger authors may have written a backslash separator on Windows. The
+    audit normalises separators at read time so the same pushed tree gives
+    the same result in Linux CI and on a Windows workstation. Canonical
+    ledgers should still store forward slashes.
+    """
+    cleaned = (value or "").strip().replace("\\", "/")
+    if not cleaned:
+        return Path(root) / "__missing_path__"
+    candidate = Path(cleaned)
+    return candidate if candidate.is_absolute() else Path(root) / candidate
 
 
 def load_tsv(path):
@@ -507,14 +526,17 @@ def main(argv=None):
     resource_headers, resource_rows = load_tsv(resource_path)
     if resource_headers != EXPECTED_RESOURCE_HEADERS:
         bad("resource manifest headers do not match the frozen schema")
-    if len(resource_rows) != 14:
-        bad(f"resource manifest has {len(resource_rows)} rows, expected 14")
+    if len(resource_rows) != EXPECTED_RESOURCE_ROWS:
+        bad(
+            f"resource manifest has {len(resource_rows)} rows, "
+            f"expected {EXPECTED_RESOURCE_ROWS}"
+        )
     deposited = 0
     for row in resource_rows:
         if row.get("deposit_status") == "DEPOSITED":
             deposited += 1
             relative = row.get("file_path", "")
-            resource_file = root / relative if relative else None
+            resource_file = repo_path(root, relative)
             if not relative or not resource_file.exists():
                 fail(f"{row.get('resource_id')}: deposited file does not exist: {relative}")
                 continue
@@ -523,8 +545,11 @@ def main(argv=None):
             for field in ["title", "author", "edition", "source_class", "permitted_use"]:
                 if not row.get(field):
                     fail(f"{row.get('resource_id')}: deposited row lacks {field}")
-    if deposited != 14:
-        fail(f"resource intake incomplete: {deposited} of 14 rows are DEPOSITED")
+    if deposited != EXPECTED_RESOURCE_ROWS:
+        fail(
+            f"resource intake incomplete: {deposited} of "
+            f"{EXPECTED_RESOURCE_ROWS} rows are DEPOSITED"
+        )
 
     scheme_headers, scheme_rows = load_tsv(schemes_path)
     if scheme_headers != EXPECTED_SCHEME_HEADERS:
@@ -1139,8 +1164,8 @@ def main(argv=None):
     research_ingested = 0
     for row in research_rows:
         request_id = row.get("request_id", "")
-        request_file = root / row.get("request_file", "")
-        expected_result = root / row.get("expected_result_file", "")
+        request_file = repo_path(root, row.get("request_file", ""))
+        expected_result = repo_path(root, row.get("expected_result_file", ""))
         if not request_file.exists():
             bad(f"{request_id}: request file does not exist: {row.get('request_file')}")
         if request_file.name != expected_result.name:
@@ -1232,10 +1257,10 @@ def main(argv=None):
             ]:
                 if not row.get(field):
                     fail(f"{source_id}: VERIFIED official source lacks {field}")
-            deposited = root / row.get("deposited_file_path", "")
-            if not deposited.exists():
+            official_file = repo_path(root, row.get("deposited_file_path", ""))
+            if not official_file.exists():
                 fail(f"{source_id}: verified official source file is absent")
-            elif sha256_file(deposited) != row.get("file_sha256"):
+            elif sha256_file(official_file) != row.get("file_sha256"):
                 fail(f"{source_id}: verified official source SHA-256 does not match")
 
     examination_headers, examination_rows = load_tsv(examination_source_path)
@@ -1249,10 +1274,10 @@ def main(argv=None):
         exam_source_id = row.get("exam_source_id", "")
         if row.get("deposited_file_path"):
             examination_deposited += 1
-            deposited = root / row.get("deposited_file_path", "")
-            if not deposited.exists():
+            examination_file = repo_path(root, row.get("deposited_file_path", ""))
+            if not examination_file.exists():
                 fail(f"{exam_source_id}: deposited examination source file is absent")
-            elif row.get("file_sha256") and sha256_file(deposited) != row.get("file_sha256"):
+            elif row.get("file_sha256") and sha256_file(examination_file) != row.get("file_sha256"):
                 fail(f"{exam_source_id}: examination source SHA-256 does not match")
 
     story_headers, story_rows = load_tsv(story_ledger_path)

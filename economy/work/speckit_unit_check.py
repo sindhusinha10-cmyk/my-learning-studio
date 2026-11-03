@@ -50,6 +50,9 @@ PRODUCT_STORY_HEADERS = [
     "notes",
 ]
 
+# Mediation ruling, Book Only Update 03: 18 is the controlled source shelf.
+EXPECTED_RESOURCE_ROWS = 18
+
 REQUIRED_HEADINGS = [
     "## 1. Purpose",
     "## 2. Scope and IDs",
@@ -86,6 +89,15 @@ def sha256_file(path: Path) -> str:
         for chunk in iter(lambda: handle.read(1024 * 1024), b""):
             digest.update(chunk)
     return digest.hexdigest()
+
+
+def repo_path(root: Path, value: str | None) -> Path:
+    """Resolve a ledger path written with POSIX or Windows separators."""
+    cleaned = (value or "").strip().replace("\\", "/")
+    if not cleaned:
+        return root / "__missing_path__"
+    candidate = Path(cleaned)
+    return candidate if candidate.is_absolute() else root / candidate
 
 
 def parse_date(value: str | None) -> date | None:
@@ -331,12 +343,17 @@ class Checker:
             return
         if unit_id == "SKU-SRC-01":
             rows = self.rows("economy/research/RESOURCE-MANIFEST-01.tsv")
+            if len(rows) != EXPECTED_RESOURCE_ROWS:
+                self.fail(
+                    f"resource manifest rows: {len(rows)} of "
+                    f"{EXPECTED_RESOURCE_ROWS} authorised baseline"
+                )
             deposited = 0
             for row in rows:
                 if row.get("deposit_status") != "DEPOSITED":
                     continue
                 deposited += 1
-                path = self.root / row.get("file_path", "")
+                path = repo_path(self.root, row.get("file_path", ""))
                 if not path.exists():
                     self.fail(f"{row.get('resource_id')}: deposited file is absent")
                 elif sha256_file(path) != row.get("file_sha256"):
@@ -345,7 +362,9 @@ class Checker:
                     self.fail(f"{row.get('resource_id')}: OCR status is not assessed")
                 if row.get("chapter_map_status") in {"", "NOT_STARTED"}:
                     self.fail(f"{row.get('resource_id')}: chapter map is not started")
-            self.require_counts("deposited resource manifest rows", deposited, len(rows))
+            self.require_counts(
+                "deposited resource manifest rows", deposited, EXPECTED_RESOURCE_ROWS
+            )
             return
         if unit_id == "SKU-EXAM-01":
             rows = self.rows("economy/research/EXAMINATION-SOURCE-INVENTORY-01.tsv")

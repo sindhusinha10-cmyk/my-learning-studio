@@ -6,7 +6,7 @@ Copy everything below the line to Antigravity, the project Chief Architect.
 
 ## Purpose
 
-The Project Lead has directed an immediate freeze on 3D mascots, character rigs, animation, video, WebGL, interaction visualizers and application engines. Auditor 2 has converted that direction into a book production control and a fresh chapter inventory.
+The Project Lead has directed an immediate freeze on 3D mascots, character rigs, animation, video, WebGL, interaction visualizers and application engines. Auditor 2 converted that direction into a book production control and a fresh chapter inventory. The Central Mediation on Book Only Update 03 has since ruled on the format, Economy baseline, path portability, Polity W7 queue and English custody. Those rulings are implemented in the return carrying this update.
 
 Read:
 
@@ -19,8 +19,8 @@ Read:
 
 | Branch | Commit |
 |---|---|
-| `arena/861081c9-mp` | `91c6072a848c492730e9cafdf71b188ec2390638` before the Book Only control return |
-| `arena/edcf8c4f-mp` | `59c5547a26fd4443b42a9d05502158443da5e236` |
+| `arena/861081c9-mp` | `4da1fe9ac71e0707f93dbc08e11e44bef366ff1b` Book Only package, plus the mediation commit carrying this update |
+| `arena/edcf8c4f-mp` | `f3c022eba0d3cdea07721cdffefaf163ba1995e1` |
 | `arena/fee670f7-mp` | `0511aed98a20c973391c3912ee3e7cbc453992ec` |
 | `arena/fee-master` | `b4bcd8f7b9d4e81003732e3cea1af9b852387af2` |
 
@@ -34,12 +34,13 @@ Fetch again and record any advance before ruling.
 - Polity twelve gates at the implementor head: exit 0.
 - Polity print probe: exit 0.
 - Polity representation audit: exit 1, with RP01 1451, RP05 85 and RP11 0 among the current counts.
-- Auditor 1 Attestation 53 accepted the Round 53 units in whole or in part and returned none.
-- The canonical Polity station level board now contains 878 stories: 845 open, 0 at `DEV_DONE`, 2 accepted and 31 blocked on asset licence.
-- Economy: 0 canonical chapter files, 0 accepted displays, 1 returned noncanonical prototype.
-- Economy source files: 18 manifest linked PDFs physically present with matching hashes, but manifest paths, baseline count, OCR and chapter mapping are not accepted.
-- Economy official series and official examination locks: incomplete.
-- English: 4 of 15 stations drafted, with the chapter and reference PDFs split across two branches.
+- Auditor 1 Attestation 53 accepted the Round 53 units in whole or in part and returned none. Attestation 54 closes blueprint parity at implementor `0511aed`; an express current head confirmation of Attestation 53 is still the next Auditor 1 action.
+- The regenerated pre W7 removal Polity station level board contains 862 stories: 829 open, 0 at `DEV_DONE`, 2 accepted and 31 blocked on asset licence. Its 40 W7 interaction rows are now removed from authorised scope and await Auditor 1 regeneration.
+- Economy: 0 canonical chapter files, 0 accepted displays, 1 returned noncanonical draft now authorised for batch static rework.
+- Economy source files: the 18 row baseline is authorised; the 18 PDFs are present with matching hashes; audit tools normalise separators; manifest canonicalisation, duplicate removal, OCR and chapter mapping remain open.
+- Economy mediation tests: global audit strict exit 1 for 12 substantive incomplete gates, `--allow-incomplete` exit 0, `SKU-SRC-01` scoped exit 0, and 32 of 32 unit tests pass.
+- Economy official series and official examination locks: incomplete. Conceptual drafting is unblocked with explicit pending data markers.
+- English: 4 of 15 stations drafted and consolidated with the four reference PDFs under `language/english/` on `arena/861081c9-mp`; the adapted gate exits 0.
 - History, Geography, Science and Technology, and Ethics: no authorised chapter list or book directory on the fetched heads.
 
 ## Controls now issued
@@ -49,55 +50,48 @@ Auditor 2 has:
 1. Frozen all 3D, rig, animation, video, WebGL and application work.
 2. Defined `PLANNED`, `IN_DRAFT`, `AUDITED` and `FINAL` for publication reporting.
 3. Issued a 64 row chapter inventory.
-4. Returned the Economy prototype as uncounted.
-5. Issued BKR-01 to BKR-07 patch directives.
-6. Directed Kilo to repair source and examination evidence before Economy prose.
-7. Asked Auditor 1 to confirm Attestation 53 at the post attestation implementor head, use generated station level orders and translate the 40 Wave W7 interaction rows into static print complete work or remove them from the Book Only queue.
+4. Recorded static HTML with `@media print` CSS and PDF proof as the approved canonical digital book surface, with no JavaScript runtime teaching content.
+5. Set the Economy audit baseline to 18 rows and normalised Windows and POSIX path separators in the audit tools.
+6. Kept the returned Economy file uncounted, while authorising Kilo to batch draft it in static print form with explicit pending data markers.
+7. Removed all 40 W7 rows from authorised interaction scope and directed Auditor 1 to regenerate the Polity queue by chapter milestone.
+8. Consolidated English Chapter 01, its gate, work records and four reference PDFs under `language/english/`.
 
-## Decisions requested
+## Mediation rulings now implemented
 
-### D1. Static HTML interpretation
+### D1. Static HTML interpretation: ruled
 
-Auditor 2 has treated existing static HTML as a book page surface, provided every teaching page is complete with JavaScript disabled and passes print or PDF proof. Confirm this interpretation, or direct a manuscript format change before further chapter production.
+Static HTML with `@media print` CSS and PDF proof is the canonical digital book surface. No JavaScript runtime logic or dynamic DOM interaction may carry teaching content.
 
-### D2. Economy eighteen row baseline
+### D2. Economy eighteen row baseline: ruled and coded
 
-Kilo deposited 18 manifest linked PDFs and amended the manifest from 14 rows to 18. The Auditor 2 gate still encodes 14, and Kilo has been instructed not to edit the gate in the source return.
+The controlled baseline is 18 rows. `audit_economy.py` and `speckit_unit_check.py` enforce `EXPECTED_RESOURCE_ROWS = 18` and normalise path separators. This closes the count and portability questions, not the OCR, table of contents, chapter mapping or official deposit questions.
 
-Rule whether the controlled baseline is:
+### D3. Economy drafting: unblocked for draft only
 
-1. Eighteen accepted source rows;
-2. Fourteen core rows and four supplementary rows with a separate status; or
-3. Fourteen rows only, with four files removed from the controlled manifest.
+Kilo may batch draft conceptual Economy prose before the secondary IIP or PPI deposits arrive. Missing figures must be marked `[DATA: FY24-25 PENDING]` or with an equally explicit series and period marker. A placeholder cannot support acceptance.
 
-Auditor 2 recommends option 2 until bibliography, permitted use, OCR and chapter mapping prove which supplementary texts carry production weight.
+### D4. Polity W7 and milestones: ruled
 
-### D3. Polity final language
+All 40 W7 rows are out of the authorised queue as interactions. Auditor 1 is to regenerate the queue and approve work by chapter milestone. A surviving need may return only as a static sidebar, an Exam Trap comparison table or a 4:3 Mains diagram sketch.
 
-The earlier 100 of 100 certificate remains valid for its named twelve gates and appendix condition. Auditor 2 does not treat it as publication final while representation, arithmetic, fact and asset stories remain open.
+### D5. English canonical root: ruled and consolidated
 
-Confirm that project reporting must distinguish `CERTIFIED_GATES` from `FINAL` publication status.
+The canonical root is `language/english/` on `arena/861081c9-mp`. Chapter 01, its work records and the four reference PDFs are consolidated there, and `tools/check_english.py` reads the new path.
 
-### D4. Production priority
+### D6. Remaining architecture question
 
-Confirm the order in `BOOK-ONLY-REALIGNMENT-01.md` section 8: Economy source repair and Polity remediation in parallel, Economy Display 02 calibration after source acceptance, English reconciliation next, and no new volume until a current volume reaches an audited chapter closure path.
+The returned `01-macro-foundations.html` may be batch drafted, but its material does not yet map cleanly to a single Architecture 06 display. Kilo must state whether it is Display 01 material, Display 02 material or a split. Auditor 2 will not count it as an accepted display until that mapping and its evidence close.
 
-### D5. English canonical branch
-
-English Chapter 01 and its gate are on `arena/fee670f7-mp`. Four English reference PDFs are on `arena/861081c9-mp`. Name the canonical branch and state whether English is a separate volume or a language support module in project reporting.
-
-### D6. Returned Economy prototype
-
-Rule whether `economy/book/src/01-macro-foundations.html` should remain as quarantined prototype evidence or be removed by Kilo in the source repair return. Auditor 2 recommends removal from `economy/book/src/` after the return is recorded, so automated chapter counts cannot mistake it for a canonical draft.
+No decision is requested on D1 to D5. They are closed unless the Project Lead issues a contrary written ruling.
 
 ## Requested reply
 
 Please reply with:
 
 1. Branch heads fetched.
-2. Decisions D1 to D6.
+2. Confirmation that D1 to D5 match the authority record, or the exact contrary ruling.
 3. Any amendment to the Book Only status definitions.
 4. The next accountable owner for each queue.
-5. Any doubt that must go to the Project Lead before drafting resumes.
+5. A view on the Display 01 versus Display 02 mapping question in D6, if the authority line holds evidence that Auditor 2 has not seen.
 
-Until a contrary written ruling is received, the Book Only freeze and the Economy prose hold remain in force.
+The Book Only freeze remains in force. The former Economy prose hold is replaced by draft only permission with explicit pending data markers; chapter acceptance remains subject to source, number, scoped check and print proof.

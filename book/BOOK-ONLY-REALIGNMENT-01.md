@@ -12,6 +12,8 @@
 
 The MPPSC Book is a static publication project. It is not a 3D project, an animation project, a video project or an interactive application project.
 
+Under the Central Mediation ruling on Book Only Update 03, static HTML with `@media print` CSS and a PDF proof is the approved canonical digital book surface. It is not a provisional skin awaiting another renderer. No JavaScript runtime logic or dynamic DOM interaction may carry teaching content.
+
 All production capacity is redirected to syllabus mapped manuscripts, static figures, tables, timelines, flowcharts, mind maps, bilingual concept treatment, Prelims precision material, Mains answer architecture, source verification and print proofing.
 
 Any external 3D mascot, animation, model or video repository is outside the MPPSC Book production line. It must not be integrated, extended or reported as book progress.
@@ -20,12 +22,26 @@ Any external 3D mascot, animation, model or video repository is outside the MPPS
 
 | Surface | Branch | Commit inspected | Role in this inventory |
 |---|---|---|---|
-| Auditor 2 and Economy | `arena/861081c9-mp` | `91c6072a848c492730e9cafdf71b188ec2390638` | Economy architecture, source deposits, Kilo returns and the returned prototype |
-| Planner and Auditor 1 | `arena/edcf8c4f-mp` | `59c5547a26fd4443b42a9d05502158443da5e236` | Polity instruments, Round 53 order, Attestation 53 and station level story Amendment A-01 |
+| Auditor 2 and Economy | `arena/861081c9-mp` | `4da1fe9ac71e0707f93dbc08e11e44bef366ff1b`, plus the mediation commit carrying this amendment | Economy architecture, source deposits, Kilo returns, the returned prototype and consolidated English |
+| Planner and Auditor 1 | `arena/edcf8c4f-mp` | `f3c022eba0d3cdea07721cdffefaf163ba1995e1` | Polity instruments, Attestations 53 and 54, Architect Decisions 01 and the regenerated station level ledger |
 | Polity and English implementor | `arena/fee670f7-mp` | `0511aed98a20c973391c3912ee3e7cbc453992ec` | Latest built Polity book, post attestation corrections and English Chapter 01 |
 | Project authority | `arena/fee-master` | `b4bcd8f7b9d4e81003732e3cea1af9b852387af2` | Authority line and static illustration deposits |
 
 A file counts only when it is reachable at a named commit. A local claim is not inventory evidence.
+
+### 2.1 Central Mediation implementation record
+
+The Project Lead mediation on Book Only Update 03 rules as follows, and this section records the Auditor 2 implementation:
+
+1. **Canonical format:** Static HTML with `@media print` CSS and PDF proof is approved as the digital book surface. Visual work is limited to static figures, tables, lists, timelines, flows, hierarchies, sidebars and print complete diagrams.
+2. **Economy source baseline:** The controlled Economy source shelf is 18 rows. `economy/work/audit_economy.py` and `economy/work/speckit_unit_check.py` now use `EXPECTED_RESOURCE_ROWS = 18`.
+3. **Cross platform paths:** The global Economy audit and the scoped SpecKit checker now normalise backslash separators at read time. `economy/work/resource_intake.py` already performed this normalisation and its regression test now uses a backslash path. Ledger authors must still write forward slashes as the canonical form.
+4. **Drafting unblocked:** Conceptual Economy drafting is no longer held for the secondary IIP or PPI deposits. A figure that is not yet evidenced must carry the visible marker `[DATA: FY24-25 PENDING]`, or an equally explicit marker naming the missing series and period. A placeholder is a draft flag, not evidence, and cannot support an accepted chapter, a conclusion, a ranking, a trend claim or an answer key.
+5. **Polity W7:** All 40 Wave W7 items are removed from the authorised book queue as interaction work. A surviving teaching need may return only as a static sidebar, an Exam Trap comparison table or a 4:3 Mains diagram sketch.
+6. **English:** The canonical English root on `arena/861081c9-mp` is `language/english/`. Chapter 01, the implementor work records, the English gate and the four reference PDFs are now held together under `language/english/CONSOLIDATION-01.md`.
+7. **Batch milestones:** Polity remediation proceeds by chapter level milestones. Story ledgers remain the work queue and evidence map; they are not separate ceremonial approvals for every micro row.
+
+The mediation does not certify any chapter final. It removes three specific ambiguities: the digital format, the Economy source count and the operating system path defect. Source accuracy, OCR proof, chapter mapping, official data deposits, examination provenance and print proof remain audit duties.
 
 ## 3. Scope freeze
 
@@ -108,7 +124,7 @@ The full 64 row inventory is `book/CHAPTER-INVENTORY-01.tsv`.
 |---|---:|---:|---:|---:|---|
 | Volume 1 Polity | 0 | 28 displays | 1 appendix and back matter group | 0 | Most advanced volume; all 28 displays have built source pages, but remediation remains open |
 | Volume 4 Economy | 28 inventory rows | 1 returned prototype row | 0 | 0 | Architecture and source preparation exist; no chapter is accepted |
-| Language Support English | 1 station group | 1 chapter | 0 | 0 | Four of fifteen stations are drafted on the implementor branch |
+| Language Support English | 1 station group | 1 chapter | 0 | 0 | Four of fifteen stations are drafted and consolidated on the Auditor 2 branch |
 | Volume 2 History | 1 volume row | 0 | 0 | 0 | No authorised chapter list or book directory is present |
 | Volume 3 Geography | 1 volume row | 0 | 0 | 0 | No authorised chapter list or book directory is present |
 | Volume 5 Science and Technology | 1 volume row | 0 | 0 | 0 | No authorised chapter list or book directory is present |
@@ -126,14 +142,15 @@ The canonical built surface is the implementor branch at `0511aed98a20c973391c39
 - Representation board: RP01 1451, RP02 29, RP03 1, RP04 27, RP05 85, RP06 11, RP07 39, RP08 38, RP09 40 and RP11 0.
 - Auditor 1 Attestation 53 accepted P93, P94, P95, P97 and the two completed P98 pages, and accepted the six P96 duties in part. Nothing in that return was sent back.
 - The implementor branch still carries the older 471 row story ledger. Auditor 1 Amendment A-01 supersedes it as the queue ruler.
-- The planner station level story ledger contains 878 rows. `next_work.py --status` reports 845 open, 0 `DEV_DONE`, 2 accepted and 31 blocked on asset licence.
-- Wave W7 still labels 40 rows as interactions. Under this directive those rows may close only as static, print complete carriers; no script dependent interaction may be built to satisfy them.
+- Attestation 54 at planner `f3c022e` closes blueprint parity at implementor `0511aed`: 28 of 28 displays match and Wave W3 drops from 16 rows to none.
+- The regenerated planner station level story ledger contains 862 rows. `next_work.py --status` reports 829 open, 0 `DEV_DONE`, 2 accepted and 31 blocked on asset licence.
+- Wave W7 still labels 40 rows as interactions in the planner ledger. The mediation removes all 40 from the authorised book queue as interaction work. Auditor 1 must regenerate the board so that they no longer appear as buildable interaction rows; a surviving teaching need may be reopened only as a static sidebar, an Exam Trap comparison table or a 4:3 Mains diagram sketch.
 
 The older Volume 1 certificate of 100 of 100 covers its twelve named certifying gates and the appendix condition. It does not convert the volume to `FINAL` under this Book Only publication definition while content representation, arithmetic, fact and visual stories remain open.
 
 ### 6.2 Volume 4 Economy
 
-The canonical control and source branch is `arena/861081c9-mp` at `91c6072a848c492730e9cafdf71b188ec2390638`.
+The canonical control and source branch is `arena/861081c9-mp`. The Book Only package is at `4da1fe9ac71e0707f93dbc08e11e44bef366ff1b`; the mediation repair is carried by the commit containing this amendment.
 
 - Teaching displays planned: 26.
 - Generated Prelims, Mains and back matter rows planned: 3.
@@ -153,37 +170,40 @@ The canonical control and source branch is `arena/861081c9-mp` at `91c6072a848c4
 - Question rows: 0.
 - Mains Tier A completed: 0 of 104.
 
+After the mediation repair, the global Economy audit reports `resource_rows=18 deposited=18`. Its strict mode exits 1 for 12 substantive incomplete book gates and its `--allow-incomplete` regression mode exits 0. The former structural exit 2 is closed. The scoped `SKU-SRC-01` implementation check exits 0 on the deposited 18 row file and hash evidence. The unit test suite passes 32 of 32 tests. These results close the baseline and separator defects; they do not accept OCR, chapter mapping, official data or any chapter.
+
 Auditor 2 independently matched the SHA 256 values for the 18 manifest linked Economy PDFs after normalizing the path separator for inspection. This proves file presence only. It does not accept bibliography, licence, OCR, table of contents extraction or chapter mapping.
 
 ### 6.3 Language Support English
 
-- Chapter 01 on the implementor branch contains stations G01 to G04.
-- Auditor 2 rerun of `tools/check_english.py`: exit 0.
+- Chapter 01 contains stations G01 to G04 and is now held at `language/english/book/src/01-grammar-foundations.html` on `arena/861081c9-mp`.
+- The four resource PDFs are held at `language/english/resource/` on the same branch.
+- `tools/check_english.py` now reads `language/english/book/src/` by default.
+- Auditor 2 rerun of the English gate after consolidation: exit 0, 1 page, 4 stations and 0 findings.
 - Auditor 2 rerun of `tools/check_english.py --selftest`: exit 0.
 - Stations G05 to G15 remain not started.
-- Four English resource PDFs are present on `arena/861081c9-mp`, while the drafted chapter is present on `arena/fee670f7-mp`.
 
-The split must be reconciled before source page claims are added. English remains a language support workstream and must not displace the Polity and Economy publication queues.
+The split custody defect is closed. The imported chapter still contains a pre consolidation textual reference to `english/resource/`; the producing role must correct that footer in its next English return. English remains a language support workstream and must not displace the Polity and Economy publication queues.
 
 ## 7. Immediate patch directives
 
 ### BKR-01: Economy manifest paths and duplicate resource
 
-**Evidence:** All 18 `file_path` values in `economy/research/RESOURCE-MANIFEST-01.tsv` use a backslash after `economy/resource`. The Linux audit therefore reports every deposited file absent even though the files exist. The same 63,197,602 byte PMF IAS PDF also exists twice under two filenames with the same SHA 256.
+**Evidence:** All 18 `file_path` values in `economy/research/RESOURCE-MANIFEST-01.tsv` use a backslash after `economy/resource`. The audit tools now normalise that separator at read time, so the former Linux false absence is closed. The same 63,197,602 byte PMF IAS PDF still exists twice under two filenames with the same SHA 256.
 
-**Required patch:** Kilo must canonicalize repository paths to forward slashes, identify one canonical PMF IAS path and remove the exact duplicate in a source only return. Kilo must not edit the audit gate in that return.
+**Required patch:** Kilo must canonicalize the manifest values to forward slashes, identify one canonical PMF IAS path and remove the exact duplicate in a source only return. Kilo must not edit the audit gate in that return. Read time normalisation is a portability safeguard, not permission to keep noncanonical ledger paths.
 
 ### BKR-02: Eighteen row baseline, OCR and chapter mapping
 
-**Evidence:** The manifest now has 18 rows while `audit_economy.py` still structurally expects 14. Every manifest row says OCR `COMPLETED`, while every `ocr_sample_pages` value says `NOT_ASSESSED`. The table of contents ledger records OCR `NOT_ASSESSED` for 14 rows and blank audit fields for the 4 supplementary rows. Chapter mapping remains `IN_PROGRESS` for all 18 rows.
+**Evidence:** The mediation has confirmed the 18 row source baseline and both Economy audit tools now enforce it. Every manifest row still says OCR `COMPLETED`, while every `ocr_sample_pages` value says `NOT_ASSESSED`. The table of contents ledger records OCR `NOT_ASSESSED` for 14 rows and blank audit fields for the 4 supplementary rows. Chapter mapping remains `IN_PROGRESS` for all 18 rows.
 
-**Required patch:** The Chief Architect or Project Lead must confirm the 18 row source baseline in writing. Kilo must then produce sampled text layer evidence, complete table of contents extraction and chapter mapping. A separate Auditor 2 control return may update the frozen count only after that confirmation and evidence are present.
+**Required patch:** Kilo must produce sampled text layer evidence, complete table of contents extraction and chapter mapping. The baseline count question is closed; the OCR and mapping evidence question is not. `SKU-SRC-01` scoped exit 0 proves deposited files and hashes only and is not Auditor 2 acceptance of the source research unit.
 
 ### BKR-03: Official Economics series pack
 
 **Evidence:** `OFFICIAL-SOURCE-INVENTORY-01.tsv` contains four `PENDING` rows, no deposited file, no official locator and superseded base labels for National Accounts, CPI, IIP and WPI.
 
-**Required patch:** Kilo must deposit the governing official releases and record title, publisher, release date, series or base, release status, official locator, deposited path, hash, page count and station use. The amended vintage position governs: National Accounts base 2022-23, CPI base 2024 = 100, IIP base 2022-23 and WPI and PPI base 2022-23. A pending row is not a source lock.
+**Required patch:** Kilo must deposit the governing official releases and record title, publisher, release date, series or base, release status, official locator, deposited path, hash, page count and station use. The amended vintage position governs: National Accounts base 2022-23, CPI base 2024 = 100, IIP base 2022-23 and WPI and PPI base 2022-23. Conceptual drafting may proceed before the secondary IIP or PPI deposit, but every missing figure must be visibly marked `[DATA: FY24-25 PENDING]` or with an equally explicit series and period marker. A pending row or placeholder is not a source lock and cannot support acceptance.
 
 ### BKR-04: Examination source lock
 
@@ -195,31 +215,31 @@ The split must be reconciled before source page claims are added. English remain
 
 **Evidence:** `economy/book/src/01-macro-foundations.html` is not the canonical Display 01 path. Its station labels use E01 while its subject sequence is the Display 02 national income sequence. Its base year passage stops at the 2011-12 update and its sources have no page or table locators. The scoped Display 01 and Display 02 checks each exit 1 with 13 findings.
 
-**Required patch:** Treat the file as an uncounted prototype. Do not rename it into acceptance and do not report it as Chapter 01. Display 02 may be rebuilt at `economy/book/src/02-national-income.html` only after accepted D1 evidence, D2 static design, verified number rows and asset specifications exist.
+**Required patch:** Kilo may batch rework the returned file now as clean static print ready HTML; conceptual drafting is unblocked. It remains an uncounted draft until the Display 01 versus Display 02 mapping, the current base year treatment, source locators, number evidence and scoped chapter checks are resolved. Do not rename it into acceptance and do not report `DEV_DONE` as Auditor 2 acceptance. Use 16:9 macro concept carriers and 4:3 Mains structures only where their data forms support those ratios.
 
 ### BKR-06: Polity publication queue
 
-**Evidence:** The twelve implementor gates and print probe pass, while the representation audit exits 1. Auditor 1 has attested the Round 53 units at the earlier implementor head and the two later correction commits did not move the representation counts. The canonical station level board now reports 845 open stories and 31 licence blocked stories.
+**Evidence:** The twelve implementor gates and print probe pass, while the representation audit exits 1. Auditor 1 has attested the Round 53 units at the earlier implementor head and the two later correction commits did not move the representation counts. Attestation 54 closes blueprint parity at the current implementor head, and the regenerated station level board now reports 829 open stories and 31 licence blocked stories.
 
-**Required patch:** Auditor 1 must first confirm that Attestation 53 remains valid at the current implementor head, then generate station level orders from the amended ledger rather than hand typed unit numbers. Static completeness, claim accuracy, worked arithmetic, fact panels, list and table structure, figure quality and print proof have priority. Wave W7 interaction rows must be translated into static print complete carriers or formally removed from the Book Only queue. Licence blocked asset rows remain separate and must not be bypassed.
+**Required patch:** Auditor 1 must first confirm that Attestation 53 remains valid at the current implementor head, then regenerate the station queue without the 40 W7 rows as interaction work and issue `order_for.py` station orders by chapter milestone. Static completeness, claim accuracy, worked arithmetic, fact panels, list and table structure, figure quality and print proof have priority. A former W7 need may be reopened only as a static sidebar, an Exam Trap comparison table or a 4:3 Mains diagram sketch. Licence blocked asset rows remain separate and must not be bypassed.
 
 ### BKR-07: English branch reconciliation
 
-**Evidence:** English Chapter 01 and its gate are on the implementor branch. The four English reference PDFs are on the Auditor 2 branch.
+**Evidence:** The mediation has closed the split custody defect. English Chapter 01, the work records and the four reference PDFs are now consolidated under `language/english/` on `arena/861081c9-mp`, and the adapted gate exits 0.
 
-**Required patch:** The Chief Architect must name the canonical English branch and volume status. The implementor must then add source chapter and page lines only from opened copies. No further English chapter should be counted until the architecture and syllabus lock are recorded.
+**Required patch:** The producing role must correct the imported chapter footer from `english/resource/` to `language/english/resource/`, add source chapter and page lines only from opened copies, and record the architecture and syllabus lock before G05 to G15 are counted as drafted.
 
 ## 8. Production priority
 
 | Priority | Work | Owner | Exit evidence |
 |---:|---|---|---|
 | 0 | Enforce the Book Only freeze in every return | Auditor 2 and Auditor 1 | Scope scan returns 0 forbidden artefacts |
-| 1 | Repair Economy source paths, duplicate file, OCR, tables of contents and official series deposits | Kilo Code | `SKU-SRC-01` scoped check and Auditor 2 source proof |
+| 1 | Canonicalise Economy manifest paths, remove the duplicate file, prove OCR, complete tables of contents and chapter mapping, and deposit official series packs | Kilo Code | `SKU-SRC-01` scoped check plus Auditor 2 sampled source proof |
 | 2 | Lock official examination documents and exact missing years | Kilo Code | `SKU-EXAM-01` scoped check after the official source definition is satisfied |
-| 3 | Close Polity static representation, arithmetic and fact stories in Auditor 1 order | Implementor 1 | Page scoped commands, whole board without a rising count and print proof |
-| 4 | Produce Economy Display 02 D1 evidence and D2 static design | Kilo Code research and design lanes | RR-18 validation, verified numbers, locked representation rows and asset specifications |
-| 5 | Calibrate one complete Economy display as a static book chapter | Kilo Code | `SKU-CH02` scoped check, human source and print proof, Auditor 2 verdict |
-| 6 | Reconcile English sources and architecture | Implementor 1 with Chief Architect branch decision | One canonical branch, source lines and English gate |
+| 3 | Close Polity static representation, arithmetic and fact stories by chapter milestone, with W7 removed as interaction work | Implementor 1 under Auditor 1 | Page scoped commands, regenerated board without a rising count and print proof |
+| 4 | Batch draft the returned Economy macro foundations file in static print form while D1 evidence and D2 design are completed | Kilo Code | Print readable draft, pending data markers, verified numbers where claimed, locked representation rows and asset specifications |
+| 5 | Calibrate one complete Economy display as a static book chapter | Kilo Code | Scoped chapter check, human source and print proof, Auditor 2 verdict |
+| 6 | Complete English source lines and schedule G05 to G15 from the consolidated root | English producing role | Corrected footer, opened copy locators and English gate |
 | 7 | Open another volume | Project Lead and Chief Architect | Syllabus map and chapter architecture approved before drafting |
 
 No new volume drafting is authorised by this directive.
@@ -241,4 +261,4 @@ Auditor 2 will return a submission without a content score when it:
 
 **REALIGNMENT ACCEPTED AND ENFORCED. BOOK PRODUCTION REMAINS IN DRAFT AND PLANNED STATES AS INVENTORIED. NO VOLUME IS CERTIFIED FINAL UNDER THE BOOK ONLY PUBLICATION DEFINITION.**
 
-The next accountable actions are BKR-01 to BKR-04 by Kilo Code, BKR-06 by Implementor 1 under Auditor 1, and the baseline and English branch decisions requested from the Chief Architect.
+The mediation has supplied the format, baseline, W7 and English custody decisions. The next accountable actions are BKR-01 to BKR-05 by Kilo Code, BKR-06 by Implementor 1 under Auditor 1, and the G05 to G15 schedule from the consolidated English root.

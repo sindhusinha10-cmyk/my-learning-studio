@@ -665,3 +665,48 @@ BKR-01 to BKR-07 are issued in `book/BOOK-ONLY-REALIGNMENT-01.md`.
 - Chief Architect update: `economy/prompts/ANTIGRAVITY-CHIEF-ARCHITECT-UPDATE-03.md`
 
 **Verdict:** **BOOK ONLY REALIGNMENT ENFORCED. PATCH REQUIRED. NO VOLUME IS FINAL UNDER THE PUBLICATION DEFINITION.**
+
+## Auditor 2 mediation implementation 01
+
+**Date:** 3 November 2026
+
+**Authority:** Central Mediation and Chief Architect directive on Book Only Update 03
+
+**Parent package:** `4da1fe9ac71e0707f93dbc08e11e44bef366ff1b`
+
+### Rulings implemented
+
+1. Static HTML with `@media print` CSS and PDF proof is recorded as the approved canonical digital book surface. No JavaScript runtime logic or dynamic DOM interaction may carry teaching content.
+2. The Economy source baseline is 18 rows. `economy/work/audit_economy.py` and `economy/work/speckit_unit_check.py` now use `EXPECTED_RESOURCE_ROWS = 18`.
+3. Both audit tools now resolve ledger paths written with Windows or POSIX separators. `resource_intake.py` already normalised separators; its regression fixture now uses a backslash path.
+4. Conceptual Economy drafting is unblocked. Kilo may batch rework `economy/book/src/01-macro-foundations.html` in static print form. A missing figure must carry `[DATA: FY24-25 PENDING]` or an equally explicit series and period marker.
+5. All 40 Polity Wave W7 rows are removed from authorised interaction scope. Auditor 1 must regenerate the queue and may reopen a surviving need only as a static sidebar, an Exam Trap comparison table or a 4:3 Mains diagram sketch.
+6. English is consolidated on this branch under `language/english/`, with provenance recorded in `language/english/CONSOLIDATION-01.md`.
+
+### Direct reruns after repair
+
+| Command or surface | Result |
+| --- | --- |
+| Global Economy audit | `resource_rows=18 deposited=18`; 12 substantive incomplete book gates |
+| Global Economy audit, strict | Exit 1 |
+| Global Economy audit, `--allow-incomplete` | Exit 0 |
+| `SKU-CTRL-01` implementation | Exit 0 |
+| `SKU-SRC-01` implementation | Exit 0 for deposited file and hash evidence |
+| `SKU-EXAM-01` implementation | Exit 1; question ledger has 0 `PYQ_OFFICIAL` rows |
+| `SKU-CH01` and `SKU-CH02` implementation | Exit 1 each; 13 findings each |
+| Economy unit tests | 32 of 32 pass |
+| Resource intake, strict | Exit 1 for 4 unregistered files; 18 manifest files matched; 0 missing; 0 hash mismatches |
+| Planner blueprint parity at `f3c022e` on implementor `0511aed` | Exit 0; 28 of 28 displays match |
+| Planner story builder and `next_work.py --status` | Exit 0; 862 stories, 829 open, 0 `DEV_DONE`, 2 accepted, 31 blocked; W7 still carries 40 rows awaiting mediation regeneration |
+| English gate at `language/english/book/src/` | Exit 0; 1 page, 4 stations, 0 findings |
+| English self test | Exit 0 |
+
+The `SKU-SRC-01` scoped pass proves that the authorised 18 row files are deposited and hash matched. It is not Auditor 2 acceptance of bibliography, OCR, table of contents extraction, chapter mapping or official data packs, because those fields still contain unsupported or incomplete claims.
+
+### Remaining accountable work
+
+- Kilo: canonicalise the manifest paths to forward slashes; remove the exact PMF IAS duplicate; prove OCR from sampled pages; complete tables of contents and chapter mapping; deposit the official GDP, CPI, IIP and WPI or PPI packs; lock official examination papers and keys; batch draft the returned macro foundations file without claiming acceptance.
+- Auditor 1 and Implementor 1: Attestation 54 at planner `f3c022e` closes blueprint parity at `0511aed` and reports 862 stories, 829 open and 31 blocked. Auditor 1 must still state expressly whether Attestation 53 stands at `0511aed`, then regenerate the Polity queue without W7 interaction scope and proceed by chapter milestones with print proof.
+- English producing role: correct the imported chapter footer to `language/english/resource/`; add opened copy source lines; schedule G05 to G15.
+
+**Verdict:** **MEDIATION IMPLEMENTED. THE 18 ROW AND PATH DEFECTS ARE CLOSED. DRAFTING IS UNBLOCKED. NO ECONOMY DISPLAY AND NO VOLUME IS ACCEPTED OR FINAL.**
