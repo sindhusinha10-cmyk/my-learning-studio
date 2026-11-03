@@ -22,7 +22,7 @@ Any external 3D mascot, animation, model or video repository is outside the MPPS
 
 | Surface | Branch | Commit inspected | Role in this inventory |
 |---|---|---|---|
-| Auditor 2 and Economy | `arena/861081c9-mp` | `4da1fe9ac71e0707f93dbc08e11e44bef366ff1b`, plus the mediation commit carrying this amendment | Economy architecture, source deposits, Kilo returns, the returned prototype and consolidated English |
+| Auditor 2 and Economy | `arena/861081c9-mp` | `c03b93e20dc969a8e979b72320db93b320ca93e9`, plus the Auditor 2 blueprint commit carrying this amendment | Economy architecture, source deposits, Kilo returns, D01 and D02 blueprints and consolidated English |
 | Planner and Auditor 1 | `arena/edcf8c4f-mp` | `f3c022eba0d3cdea07721cdffefaf163ba1995e1` | Polity instruments, Attestations 53 and 54, Architect Decisions 01 and the regenerated station level ledger |
 | Polity and English implementor | `arena/fee670f7-mp` | `0511aed98a20c973391c3912ee3e7cbc453992ec` | Latest built Polity book, post attestation corrections and English Chapter 01 |
 | Project authority | `arena/fee-master` | `b4bcd8f7b9d4e81003732e3cea1af9b852387af2` | Authority line and static illustration deposits |
@@ -123,7 +123,7 @@ The full 64 row inventory is `book/CHAPTER-INVENTORY-01.tsv`.
 | Volume | Planned | In Draft | Audited | Final | Auditor 2 position |
 |---|---:|---:|---:|---:|---|
 | Volume 1 Polity | 0 | 28 displays | 1 appendix and back matter group | 0 | Most advanced volume; all 28 displays have built source pages, but remediation remains open |
-| Volume 4 Economy | 28 inventory rows | 1 returned prototype row | 0 | 0 | Architecture and source preparation exist; no chapter is accepted |
+| Volume 4 Economy | 27 inventory rows | 2 returned Chief sprint display rows | 0 | 0 | Architecture, source preparation and Auditor 2 D01 and D02 blueprints exist; no chapter is accepted and the Architecture 06 registry remap is pending |
 | Language Support English | 1 station group | 1 chapter | 0 | 0 | Four of fifteen stations are drafted and consolidated on the Auditor 2 branch |
 | Volume 2 History | 1 volume row | 0 | 0 | 0 | No authorised chapter list or book directory is present |
 | Volume 3 Geography | 1 volume row | 0 | 0 | 0 | No authorised chapter list or book directory is present |
@@ -156,6 +156,8 @@ The canonical control and source branch is `arena/861081c9-mp`. The Book Only pa
 - Generated Prelims, Mains and back matter rows planned: 3.
 - Canonical chapter files present: 0 of 26.
 - Noncanonical prototype present: `economy/book/src/01-macro-foundations.html`.
+- Chief sprint drafts at Kilo `c03b93e20dc969a8e979b72320db93b320ca93e9`: `01-national-income-aggregates.html` with 3 stations and `02-price-indices-and-macro-stability.html` with 5 stations. Both contain 0 SVG elements and 0 tables and are returned, not ready.
+- Auditor 2 blueprints issued: `economy/blueprints/BLUEPRINT-V04-D01-NATIONAL-INCOME.md` and `economy/blueprints/BLUEPRINT-V04-D02-PRICE-INDICES.md`, each with six stations, five executable SVG blocks, four image prompt blocks, worked mathematics, a Mains suite and 10 model Prelims traps.
 - Accepted chapter displays: 0.
 - SpecKit units: 44.
 - Kilo unit stories: 199, with 4 control stories at `DEV_DONE` and 195 not started.
@@ -213,9 +215,9 @@ The split custody defect is closed. The imported chapter still contains a pre co
 
 ### BKR-05: Returned Economy prototype
 
-**Evidence:** `economy/book/src/01-macro-foundations.html` is not the canonical Display 01 path. Its station labels use E01 while its subject sequence is the Display 02 national income sequence. Its base year passage stops at the 2011-12 update and its sources have no page or table locators. The scoped Display 01 and Display 02 checks each exit 1 with 13 findings.
+**Evidence:** Kilo `c03b93e` added `01-national-income-aggregates.html` and `02-price-indices-and-macro-stability.html` while retaining `01-macro-foundations.html`. The new drafts have 3 and 5 stations, no SVG elements, no tables and no page or table source locators. Display 01 stops its base year story at 2011-12. Display 02 calls IIP base 2011-12 current. The scoped Display 01 and Display 02 checks each exit 1 with 13 findings because the live Architecture 06 registry still expects the older canonical filenames and evidence rows.
 
-**Required patch:** Kilo may batch rework the returned file now as clean static print ready HTML; conceptual drafting is unblocked. It remains an uncounted draft until the Display 01 versus Display 02 mapping, the current base year treatment, source locators, number evidence and scoped chapter checks are resolved. Do not rename it into acceptance and do not report `DEV_DONE` as Auditor 2 acceptance. Use 16:9 macro concept carriers and 4:3 Mains structures only where their data forms support those ratios.
+**Required patch:** Kilo must rebuild both Chief sprint displays from `BLUEPRINT-V04-D01-NATIONAL-INCOME.md` and `BLUEPRINT-V04-D02-PRICE-INDICES.md` to six stations each, with deposited official evidence, corrected bases, executable SVG, tables, worked mathematics, examination suites and print proof. Auditor 2 owes the Architecture 06 registry remap, including a formal home for displaced Economic Reasoning material, before either sprint file can validly claim SKU closure. Do not report `DEV_DONE`, a scoped mechanical pass or a bounded display readiness request as Auditor 2 acceptance or as Volume 4 readiness.
 
 ### BKR-06: Polity publication queue
 
@@ -261,4 +263,4 @@ Auditor 2 will return a submission without a content score when it:
 
 **REALIGNMENT ACCEPTED AND ENFORCED. BOOK PRODUCTION REMAINS IN DRAFT AND PLANNED STATES AS INVENTORIED. NO VOLUME IS CERTIFIED FINAL UNDER THE BOOK ONLY PUBLICATION DEFINITION.**
 
-The mediation has supplied the format, baseline, W7 and English custody decisions. The next accountable actions are BKR-01 to BKR-05 by Kilo Code, BKR-06 by Implementor 1 under Auditor 1, and the G05 to G15 schedule from the consolidated English root.
+The mediation has supplied the format, baseline, W7 and English custody decisions. Kilo `c03b93e` is audited as a partial BKR repair, and the two Economy blueprint files are now the production design for the Chief sprint displays. The next accountable actions are the BKR source completion and blueprint builds by Kilo Code, the Architecture 06 registry remap by Auditor 2, BKR-06 by Implementor 1 under Auditor 1, and the G05 to G15 schedule from the consolidated English root.

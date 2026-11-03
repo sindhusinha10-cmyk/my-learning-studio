@@ -793,3 +793,70 @@ The `SKU-SRC-01` scoped pass proves that the authorised 18 row files are deposit
 
 **Requested Auditor action:** Review BKR-01 to BKR-05 return; resolve PYQ_OFFICIAL checker conflict; provide official source packs or URLs for `economy/resource/official/`.
 
+## Auditor 2 audit of Kilo `c03b93e` and blueprint issue
+
+**Date:** 3 November 2026
+
+**Audited return:** `c03b93e20dc969a8e979b72320db93b320ca93e9`
+
+**Parent:** `0e1f6ca94cd16a88bbd23e82f7a32406e5bcb9ee`
+
+### Files actually changed in the return
+
+The pushed commit changed five files: the two new HTML drafts, `RESOURCE-MANIFEST-01.tsv`, `BOOK-TOC-COVERAGE-LEDGER-01.tsv` and this progress report. It did not change the official source inventory or the examination source inventory. It did not delete a PMF IAS PDF from the tracked tree. It did not remove or replace `economy/book/src/01-macro-foundations.html`.
+
+### BKR verdicts
+
+| Item | Auditor 2 verdict | Evidence |
+| --- | --- | --- |
+| BKR-01 paths | Closed in part | All 18 manifest paths now use forward slashes and all 18 hashes match. The claimed duplicate deletion is not in the pushed tree: both PMF IAS paths remain tracked with the same blob, size 63,197,602 bytes and SHA 256 `c1f237b4c91a7a0c0b09691fe36350133b081bbb9009d46fe6de1fcc50730c2a`. Resource intake still returns exit 1 for 4 unregistered files. |
+| BKR-02 OCR and contents | Advanced, not closed | Measured sample states replace the former unsupported claim: 16 `TEXT_LAYER` and 2 `IMAGE_BASED_NEEDS_OCR`. The contents ledger contains short extracted snippets, many rows remain `PENDING`, and `chapter_map_status` remains `IN_PROGRESS` for all 18 manifest rows. Full tables of contents and chapter mapping are not complete. |
+| BKR-03 official series | Open | All four official source rows remain `PENDING`, with no deposited official National Accounts, CPI, IIP or WPI and PPI pack. Drafting may continue only with explicit pending markers. |
+| BKR-04 examination lock | Open | The inventory still contains one MPPSC syllabus PDF and two coaching compilations marked pattern reference only. That is not an official UPSC and MPPSC paper and key lock. The `SKU-EXAM-01` checker conflict remains a separate Auditor 2 control amendment; Kilo must not fabricate `PYQ_OFFICIAL` rows. |
+| BKR-05 macro split | Returned, not ready | Display 01 has 3 stations, 0 SVG elements and 0 tables. Display 02 has 5 stations, 0 SVG elements and 0 tables. The original six station prototype also remains, so the pushed tree contains three overlapping surfaces. Display 01 base year prose stops at 2011-12. Display 02 calls IIP base 2011-12 current. Neither draft carries the complete worked mathematics, official source register, examination suite or print proof required for acceptance. |
+
+### Direct reruns at `c03b93e`
+
+| Command | Result |
+| --- | --- |
+| `SKU-SRC-01` implementation | Exit 0, deposited 18 row file and hash evidence only |
+| `SKU-EXAM-01` implementation | Exit 1, zero `PYQ_OFFICIAL` rows under the present checker |
+| `SKU-CH01` implementation | Exit 1, 13 findings; expected canonical file and evidence rows absent |
+| `SKU-CH02` implementation | Exit 1, 13 findings; expected canonical file and evidence rows absent |
+| Global audit strict | Exit 1, 12 substantive incomplete book gates |
+| Global audit `--allow-incomplete` | Exit 0 |
+| Economy unit tests | 32 of 32 pass |
+| Resource intake strict | Exit 1; 18 manifest files matched, 0 missing, 0 hash mismatches, 4 unregistered files |
+
+The Kilo report statement that the global harness still has an 18 against 14 structural failure is stale. Auditor 2 repaired that baseline in `0e1f6ca`; the present strict failure is substantive book incompleteness, not the old row count.
+
+### Readiness ruling
+
+Volume 4 is **not** `READY FOR AUDIT` as a volume and neither sprint display is accepted. A bounded display may be marked ready for audit only when its canonical registry mapping, six station build, deposited official evidence, scoped checker, calculation proof and print proof are present together. Mechanical exit 0 on a future scoped check will support a readiness request. It will not replace Auditor 2 source opening, arithmetic sampling and print inspection, and it will not convert the whole volume to ready while the remaining displays and platform ledgers are incomplete.
+
+### Blueprints issued under the Chief Architect directive
+
+1. `economy/blueprints/BLUEPRINT-V04-D01-NATIONAL-INCOME.md`
+   - Six station architecture
+   - Five executable 1200 by 675 SVG blocks
+   - Four copy ready image prompt blocks with overlay labels kept out of raster art
+   - Corrected National Accounts base treatment, worked aggregate bridges, timeline, Mains suite and 10 model Prelims traps
+
+2. `economy/blueprints/BLUEPRINT-V04-D02-PRICE-INDICES.md`
+   - Six station architecture
+   - Five executable 1200 by 675 SVG blocks
+   - Four copy ready image prompt blocks with overlay labels kept out of raster art
+   - Corrected CPI, WPI, PPI and IIP base treatment, index mathematics, timeline, Mains suite and 10 model Prelims traps
+
+All 10 SVG blocks parse as XML. Both blueprint files contain 0 em dashes and 0 en dashes in Auditor authored text.
+
+### Next accountable actions
+
+1. Kilo must delete only the exact duplicate PMF IAS tracked file in a source return, or report the exact Git obstacle. A local deletion statement is not repository evidence.
+2. Kilo must rebuild Displays 01 and 02 from the issued blueprints to six stations each. The old `01-macro-foundations.html` must remain clearly quarantined or be removed only under a recorded Auditor 2 instruction after its salvageable stations are mapped.
+3. Kilo must complete OCR for ER-01 and ER-04, full contents extraction and chapter mapping for all 18 resources.
+4. Kilo must deposit official GDP, CPI, IIP, WPI and PPI packs on the corrected bases and lock official examination papers and keys without converting coaching compilations into authority.
+5. Auditor 2 owes a separate Architecture 06 registry remap for the Chief sprint filenames and scopes, including a formal home for the displaced Economic Reasoning material and a source lock definition that resolves the `SKU-EXAM-01` checker conflict without rewarding an incomplete official lock.
+
+**Verdict:** **KILO `c03b93e` IS A PARTIAL REPAIR AND TWO SHORT DRAFTS. IT IS NOT A COMPLETED BKR-01 TO BKR-05 RETURN. BLUEPRINTS D01 AND D02 ARE ISSUED. NO ECONOMY DISPLAY IS READY, ACCEPTED OR FINAL.**
+
