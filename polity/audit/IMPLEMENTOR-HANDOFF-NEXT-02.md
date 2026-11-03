@@ -35,6 +35,12 @@ Branch `arena/fee670f7-mp` at **`2a3d2b8`**. Everything in this section was run 
 ledger. The ledger is the auditor's pen, so it lags the station by design. Its `TODO` is not evidence
 that nothing was done: read the station, the audit packet and the two instruments.
 
+**What the signature waits on.** Auditor 1 has ruled that `s12-1` is complete and that the pair is
+done, and has also said that `f59d3b5` and its checks are to be verified before the ledger is signed.
+Both are already run and printed in `polity/work/AUDIT-P-SV-017-P-RP05-s12-1.md` and in sections 12
+and 13 of the return. The verification is a re-run, not new work, and the ledger line is still the
+auditor's to write.
+
 ## 2. What the first pair now says, so the second does not undo it
 
 This is the state the next implementor inherits and must not regress.
@@ -57,10 +63,11 @@ and `nextias.com/upsc/lok-sabha`. D-77, which had the page contradicting itself,
 `IMPLEMENTOR-PRE-FLIGHT-DOUBTS.md`. The ceiling sentence keeps 530 and 20, which is the Article 81
 allocation inside a House of 550, a different number answering a different question.
 
-**One clause of the first handoff could not be satisfied, and remains a proposal.** The work order
+**One clause of the first handoff could not be satisfied, and has now been declined.** The work order
 asked for a row on powers; station `s12-1` contains the word "power" zero times. The plate draws
-representation. If any later message asks for that row, the answer is still the same: it needs
-material from `s12-6`, `s12-2`, `s12-12` or `s12-17`, and this handoff forbids the import.
+representation. Auditor 1 has ruled that `s12-1` is complete as it stands: no powers row, no import
+from `s12-6`, `s12-2`, `s12-12` or `s12-17`, and no vacancy caveat about the Jammu and Kashmir seats.
+If a later message asks for either, that ruling is the answer.
 
 ## 3. The pair assigned now
 
@@ -143,7 +150,7 @@ already exists, and nowhere else that is redundant.
 | ACCEPTED marks | auditor's pen | implementor never writes one |
 | `polity/work/quarantine/`, 3 drafts, 1855 lines | D-78, awaiting a publisher decision | do not build, reference or delete |
 | Asset provenance, official PYQs | publisher dependency | not claimed, not to be fabricated |
-| The `withheld` block on `28d-prelims-mocks.html` | a mock answer key deliberately excluded from paper, `data-print="withheld"` | **do not "fix" it.** It is the only source of withheld units in the book. Page 13 withholds 0. A global `@media print { display: block !important }` would print that answer key and is forbidden |
+| The `withheld` block on `28d-prelims-mocks.html` | a mock answer key deliberately excluded from paper, `data-print="withheld"` | **do not "fix" it**, and do not open a doubt row about it. Auditor 1 has ruled: the 61 units stay withheld by design, page 13 already prints with 0 withheld and 0 lost, and no global `@media print` rule is to be added. That page is not to be changed |
 | The powers row on `s12-1` | a proposal, section 2 above | do not import material to build it |
 | D-76 | pre-existing `check_units.py` locator artefact on `01c`, station `p3-s7` | not this pair's, leave it |
 
