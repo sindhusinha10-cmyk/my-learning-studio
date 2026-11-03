@@ -218,8 +218,15 @@ def plate_gate(verbose=True):
         labels, numerals, kind, why = band_fails(svg)
         band = BANDS[kind]
         if key in EXEMPTIONS:
-            why = []
-            stands = 'exempt'
+            # An exemption clears the reason it names and nothing else. The one
+            # exemption in this table names the element count as short of the
+            # label floor, so a plate that is short of that floor stands, and a
+            # plate that is short of numerals, or that carries a raster, does not:
+            # neither of those is what the exemption is about, and a waiver that
+            # cleared them would let a picture of a table pass as a plate.
+            why = [r for r in why if not r.startswith('labels ')
+                   or 'below the floor' not in r]
+            stands = 'exempt' if not why else 'FAIL'
         else:
             stands = 'ok' if not why else 'FAIL'
         bad += 0 if not why else 1
