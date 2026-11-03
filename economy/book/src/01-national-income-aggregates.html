@@ -25,10 +25,15 @@
   .hindi { font-size: 0.85rem; color: #374151; margin-top: 6px; }
   .hindi b { color: #1f3a5f; }
   .pending { color: #b45309; font-weight: 700; }
+  .mains { background: #fffbeb; border: 1px solid #f59e0b; border-radius: 8px; padding: 16px 20px; margin-top: 24px; page-break-inside: avoid; }
+  .mains h3 { color: #92400e; margin-top: 0; border-left: none; padding-left: 0; font-size: 1.05rem; }
+  .mains p { margin: 0 0 10px; }
+  .mains p:last-child { margin-bottom: 0; }
   @media print {
     body { background: #ffffff; color: #000000; }
     .station { border: 1px solid #999999; background: #ffffff; }
     th { background: #000000; color: #ffffff; }
+    .mains { border: 1px solid #000000; background: #ffffff; }
   }
 </style>
 </head>
@@ -41,33 +46,101 @@
 </header>
 
 <section class="station" id="e01-s1">
-<p class="station-id">Station E01-S1 · GDP and GVA by production, income and expenditure</p>
-<h2>1. Gross Domestic Product and Gross Value Added</h2>
-<p>Gross Domestic Product (GDP) is the market value of all final goods and services produced within the domestic territory of a country during a given period, normally one year or one quarter. Gross Value Added (GVA) measures the value of output produced by an enterprise, sector or economy after deducting the cost of intermediate goods and services consumed in production. GDP at market prices equals the sum of GVA across all sectors, plus taxes on products, minus subsidies on products.</p>
-<p>Three methods measure the same aggregate. The production approach sums value added across agriculture, industry and services. The income approach sums factor incomes, namely wages and salaries, rent, interest and profit. The expenditure approach sums final spending, namely private final consumption expenditure, gross fixed capital formation, government final consumption expenditure, and net exports, which is exports minus imports. The accounting identity holds: GDP at market prices equals C plus I plus G plus open parenthesis X minus M close parenthesis.</p>
-<p class="source">Source: National Statistical Office, Ministry of Statistics and Programme Implementation, Government of India; National Accounts Statistics. Concept glossary: GDP = market value of final output within domestic territory; GVA = output value less intermediate consumption; final goods = goods sold to end users, not for further processing.</p>
-<p class="hindi"><b>Gross Domestic Product</b> - Rashtriya Antarik Utpadan. <b>Gross Value Added</b> - Kul Mulyavriddhi. <b>Final goods</b> - Antim vastue. <b>Intermediate consumption</b> - Madhyavarti upabhog.</p>
+<p class="station-id">Station E01-S1 · Circular Flow of Income and GDP Identity</p>
+<h2>1. Circular Flow of Income (Four-Sector Model)</h2>
+<p>The circular flow of income illustrates how income and expenditure move through an economy. In the four-sector model, households, firms, government and the rest of the world interact through two markets: the factor market and the product market. Households supply factors of production (land, labour, capital, enterprise) to firms and receive factor incomes (wages, rent, interest, profit) in return. Firms produce goods and services and sell them to households, government and the rest of the world. The government collects taxes and provides public goods and transfer payments. The rest of the world engages in exports and imports with the domestic economy.</p>
+<div class="svg-wrap">
+<svg viewBox="0 0 739 420" role="img" aria-label="Circular flow of income four sector model" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="moneyArrow" markerWidth="10" markerHeight="10" refX="9" refX="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d6f43"/></marker>
+    <marker id="realArrow" markerWidth="10" markerHeight="10" refX="9" refX="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d4ed8"/></marker>
+  </defs>
+  <!-- Households -->
+  <rect x="40" y="140" width="180" height="140" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+  <text x="130" y="180" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#1f2937">Households</text>
+  <text x="130" y="200" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#475569">Supply factors of production</text>
+  <text x="130" y="214" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#475569">Receive factor incomes</text>
+  <!-- Firms -->
+  <rect x="520" y="140" width="180" height="140" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+  <text x="610" y="180" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#1f2937">Firms</text>
+  <text x="610" y="200" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#475569">Produce goods and services</text>
+  <text x="610" y="214" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#475569">Pay factor incomes</text>
+  <!-- Government -->
+  <rect x="40" y="320" width="180" height="90" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="130" y="350" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#78350f">Government</text>
+  <text x="130" y="368" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#78350f">Collects taxes,</text>
+  <text x="130" y="382" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#78350f">provides public goods</text>
+  <!-- Rest of World -->
+  <rect x="520" y="320" width="180" height="90" rx="10" fill="#eff6ff" stroke="#1e3a8a" stroke-width="2"/>
+  <text x="610" y="350" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#1e3a8a">Rest of World</text>
+  <text x="610" y="368" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#1e3a8a">Exports and imports</text>
+  <!-- Money flow clockwise -->
+  <line x1="220" y="195" x2="520" y="195" stroke="#1d6f43" stroke-width="3" marker-end="url(#moneyArrow)"/>
+  <text x="370" y="183" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#1d6f43">Factor payments</text>
+  <line x1="520" y="260" x2="220" y="260" stroke="#1d6f43" stroke-width="3" marker-end="url(#moneyArrow)"/>
+  <text x="370" y="272" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#1d6f43">Consumption expenditure</text>
+  <!-- Real flow counter-clockwise -->
+  <line x1="520" y="205" x2="220" y="205" stroke="#1d4ed8" stroke-width="3" marker-end="url(#realArrow)"/>
+  <text x="370" y="193" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#1d4ed8">Factor services</text>
+  <line x1="220" y="250" x2="520" y="250" stroke="#1d4ed8" stroke-width="3" marker-end="url(#realArrow)"/>
+  <text x="370" y="262" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#1d4ed8">Goods and services</text>
+  <!-- Government flows -->
+  <line x1="130" y="280" x2="130" y="320" stroke="#b45309" stroke-width="2" marker-end="url(#moneyArrow)"/>
+  <text x="110" y="296" text-anchor="end" font-family="Arial, sans-serif" font-size="11" fill="#b45309">Taxes</text>
+  <line x1="130" y="320" x2="610" y="320" stroke="#b45309" stroke-width="2" marker-end="url(#moneyArrow)"/>
+  <text x="370" y="308" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#b45309">Public goods and transfers</text>
+  <line x1="610" y="320" x2="610" y="240" stroke="#1e3a8a" stroke-width="2" marker-end="url(#moneyArrow)"/>
+  <text x="630" y="280" text-anchor="start" font-family="Arial, sans-serif" font-size="11" fill="#1e3a8a">Export receipts</text>
+  <line x1="610" y="220" x2="610" y="195" stroke="#1e3a8a" stroke-width="2" marker-end="url(#moneyArrow)"/>
+  <text x="630" y="208" text-anchor="start" font-family="Arial, sans-serif" font-size="11" fill="#1e3a8a">Import payments</text>
+</svg>
+</div>
+<p class="note">Green arrows show money flow. Blue arrows show real flow of goods, services and factors. Orange arrows show government taxes and spending. Slate arrows show exports and imports.</p>
+<p class="source">Source: National Statistical Office, Ministry of Statistics and Programme Implementation, Government of India; National Accounts Statistics. Concept glossary: Circular flow of income = model showing income and expenditure circulating between households, firms, government and the rest of the world; Factor market = market where factors of production are bought and sold; Product market = market where goods and services are bought and sold.</p>
+<p class="hindi"><b>Gross Domestic Product</b> - Rashtriya Antarik Utpadan. <b>Gross Value Added</b> - Kul Mulyavriddhi. <b>Factor market</b> - Karak bajar. <b>Product market</b> - Utpadan bajar.</p>
 </section>
 
 <section class="station" id="e01-s2">
-<p class="station-id">Station E01-S2 · NDP, NNP and per capita income</p>
-<h2>2. Net Domestic Product, Net National Product and Per Capita Income</h2>
-<p>Net Domestic Product (NDP) equals GDP minus depreciation, also called consumption of fixed capital. Depreciation is the wear and tear, obsolescence and accidental damage of fixed capital used up in production. NDP measures the output available for consumption or addition to capital stock without reducing the capital base.</p>
-<p>Gross National Product (GNP) equals GDP plus net factor income from abroad. Net factor income from abroad is factor income earned by residents from the rest of the world minus factor income paid to non-residents from domestic production. Net National Product (NNP) equals GNP minus depreciation, or NDP at factor cost plus net factor income from abroad. GNP measures income earned by nationals wherever located; GDP measures output within the territory whether produced by residents or non-residents. The distinction matters when foreign-owned firms operate domestically or residents earn income abroad.</p>
-<p>Per capita income equals NNP at factor cost divided by mid-year population. It is an average and does not show distribution. A rise in per capita income with rising inequality may not reflect better living standards for the median household.</p>
-<p class="source">Source: National Statistical Office, Ministry of Statistics and Programme Implementation, Government of India; National Accounts Statistics. Office of the Registrar General and Census Commissioner, India, for mid-year population. Concept glossary: depreciation = consumption of fixed capital; net factor income from abroad = resident factor income from abroad less non-resident factor income from domestic production; per capita income = NNP at factor cost divided by population.</p>
-<p class="hindi"><b>Net Domestic Product</b> - Net Rashtriya Antarik Utpadan. <b>Net National Product</b> - Net Rashtriya Utpadan. <b>Per capita income</b> - Prati vyakti aay. <b>Depreciation</b> - Poonji kshay.</p>
+<p class="station-id">Station E01-S2 · GDP, GNP, NNP, NDP and GVA Breakdown</p>
+<h2>2. National Income Measures</h2>
+<p>National income can be measured at different stages of aggregation. Each measure builds on the previous one by adding or subtracting specific flows:</p>
+<table>
+<thead>
+<tr><th>Measure</th><th>Definition</th><th>Formula</th><th>What it captures</th></tr>
+</thead>
+<tbody>
+<tr><td>GDP at Market Prices</td><td>Market value of all final goods and services produced within the domestic territory</td><td>GVA at MP + Product taxes - Product subsidies</td><td>Domestic production</td></tr>
+<tr><td>GVA at Factor Cost</td><td>Value of output minus intermediate consumption, valued at factor cost</td><td>GDP at MP - Product taxes + Product subsidies - Depreciation</td><td>Value added by factors</td></tr>
+<tr><td>NDP at Factor Cost</td><td>GDP at factor cost minus depreciation</td><td>GDP at FC - Depreciation</td><td>Net output after capital consumption</td></tr>
+<tr><td>GNP at Factor Cost</td><td>NDP at factor cost plus net factor income from abroad</td><td>NDP at FC + Net factor income from abroad</td><td>Income of nationals worldwide</td></tr>
+<tr><td>NNP at Factor Cost</td><td>GNP at factor cost minus depreciation</td><td>GNP at FC - Depreciation</td><td>Net national income</td></tr>
+<tr><td>National Income</td><td>NNP at factor cost (also called National Income at Factor Cost)</td><td>NNP at FC</td><td>Total factor income earned</td></tr>
+</tbody>
+</table>
+<p class="note">GVA at Factor Cost equals GVA at Basic Prices minus production taxes plus production subsidies. GVA at Market Prices equals GVA at Basic Prices plus product taxes minus product subsidies.</p>
+<p class="source">Source: National Statistical Office, Ministry of Statistics and Programme Implementation, Government of India; National Accounts Statistics. Concept glossary: GVA = Gross Value Added; GDP = Gross Domestic Product; GNP = Gross National Product; NDP = Net Domestic Product; NNP = Net National Product; Factor cost = valuation at factor prices excluding indirect taxes; Market prices = valuation at market prices including indirect taxes; Depreciation = consumption of fixed capital.</p>
+<p class="hindi"><b>Gross Domestic Product</b> - Rashtriya Antarik Utpadan. <b>Net Domestic Product</b> - Net Rashtriya Antarik Utpadan. <b>Gross National Product</b> - Rashtriya Antarik Utpadan (Rashtriya). <b>Net National Product</b> - Net Rashtriya Utpadan. <b>Gross Value Added</b> - Kul Mulyavriddhi. <b>Depreciation</b> - Poonji kshay.</p>
 </section>
 
 <section class="station" id="e01-s3">
 <p class="station-id">Station E01-S3 · Nominal GDP, Real GDP, Base Year and GDP Deflator</p>
-<h2>3. Nominal GDP, Real GDP, Base Year and GDP Deflator</h2>
+<h2>3. Nominal GDP, Real GDP and GDP Deflator</p>
 <p>Nominal GDP is GDP measured at current market prices of the period being measured. It changes when either production or prices change. Real GDP is GDP measured at constant prices of a fixed base year. It changes only when production changes, so it measures real growth free from price change.</p>
 <p>The GDP deflator is a price index equal to nominal GDP divided by real GDP, multiplied by 100. It measures the average price level of all goods and services included in GDP. A deflator above 100 means prices have risen since the base year. The deflator differs from the Consumer Price Index because it covers all domestically produced output, not only household consumption.</p>
 <p>The base year is the fixed year whose prices are used to compute real GDP. A base year update changes the level and sometimes the growth rate of real GDP because quantities are re-valued at new prices. India updated its national accounts base year from 2004-05 to 2011-12 in 2015. Historical series are spliced to maintain continuity across base year changes.</p>
-<p class="note"><span class="pending">[DATA: FY24-25 PENDING]</span> Real GDP growth rate for FY24-25 and the corresponding GDP deflator value are awaited from the official MoSPI release.</p>
+<p class="note"><span class="pending">[DATA: NSO FAE FY24-25 PENDING]</span> Real GDP growth rate for FY24-25 and the corresponding GDP deflator value are awaited from the official MoSPI release.</p>
 <p class="source">Source: National Statistical Office, Ministry of Statistics and Programme Implementation, Government of India; National Accounts Statistics; Press Information Bureau releases on base year update. Concept glossary: nominal GDP = GDP at current prices; real GDP = GDP at constant base year prices; GDP deflator = (nominal GDP / real GDP) x 100; base year = fixed year whose prices value real output.</p>
 <p class="hindi"><b>Nominal GDP</b> - Vartaman mulya par GDP. <b>Real GDP</b> - Sthanir mulya par GDP. <b>GDP deflator</b> - GDP avapartak. <b>Base year</b> - Adhar varsh.</p>
+</section>
+
+<section class="mains" id="e01-mains">
+<h3>Main Practice Questions</h3>
+<p><strong>3-Marker:</strong> Define Gross Value Added (GVA) and explain how it differs from Gross Domestic Product (GDP).</p>
+<p><strong>Answer:</strong> Gross Value Added (GVA) measures the value of output produced by an enterprise, sector or economy after deducting the cost of intermediate goods and services consumed in production. It represents the value created by factors of production (labour and capital) within a production unit. GDP at market prices equals the sum of GVA across all production units in the economy, plus taxes on products, minus subsidies on products. GVA focuses on the production side from the perspective of the producer, whereas GDP at market prices includes the full market value of final goods and services including indirect taxes net of subsidies. The relationship is: GDP at MP = Sum of GVA across all sectors + Product taxes - Product subsidies.</p>
+<p><strong>5-Marker:</strong> Explain the methodology changes in India's GDP calculation since 2015, with reference to the base year update from 2004-05 to 2011-12.</p>
+<p><strong>Answer:</strong> India revised its national accounts base year from 2004-05 to 2011-12 in January 2015. The key methodology changes were: (1) The base year for price valuation was updated from 2004-05 to 2011-12, reflecting changes in relative prices and the structure of the economy; (2) Gross Value Added (GVA) at basic prices was introduced as the primary measure of value added by sector, replacing the earlier focus on GDP at factor cost; (3) Data coverage was expanded to include more enterprises from the Ministry of Corporate Affairs (MCA-21 database) for the manufacturing and services sectors; (4) New series were introduced for construction, trade, transport and other services using improved indicators; (5) Historical series were spliced to maintain continuity with the old base year. The base year revision resulted in a one-time upward revision of GDP levels and altered growth rates for some years because quantities were re-valued at 2011-12 prices.</p>
+<p><strong>11-Marker:</strong> Discuss the structural bottlenecks in Indian GDP measurement and explain why GDP alone is insufficient for measuring inclusive growth.</p>
+<p><strong>Answer:</strong> Indian GDP measurement faces several structural bottlenecks: (1) A large informal sector (estimated at over 80 percent of non-agricultural employment) operates outside formal accounting, making output estimation reliant on indirect indicators rather than direct measurement; (2) Agricultural output estimation faces challenges due to fragmented land holdings, multiple cropping seasons and weak market integration; (3) The services sector, now the largest contributor to GDP, has heterogeneous activities with varying data quality; (4) Regional disparities mean that national aggregates mask wide variations across states, with Madhya Pradesh and other low-income states often growing at different rates from the national average; (5) Environmental degradation and depletion of natural resources are not deducted from GDP, so polluting activities can raise GDP while reducing welfare; (6) Unpaid household work, particularly by women, is excluded from GDP despite its economic value; (7) Income distribution is not captured by GDP, so rising GDP can coexist with rising inequality. Because of these limitations, GDP alone is insufficient for measuring inclusive growth. Complementary indicators are needed: per capita income adjusted for purchasing power, the Multidimensional Poverty Index, the Gini coefficient for income inequality, employment and unemployment rates, environmental quality indicators, and social sector outcomes in health and education. Inclusive growth requires that the benefits of economic expansion reach all regions and social groups, not merely that aggregate output increases.</p>
 </section>
 
 </div>

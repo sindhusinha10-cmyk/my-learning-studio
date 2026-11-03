@@ -25,10 +25,15 @@
   .hindi { font-size: 0.85rem; color: #374151; margin-top: 6px; }
   .hindi b { color: #1f3a5f; }
   .pending { color: #b45309; font-weight: 700; }
+  .mains { background: #fffbeb; border: 1px solid #f59e0b; border-radius: 8px; padding: 16px 20px; margin-top: 24px; page-break-inside: avoid; }
+  .mains h3 { color: #92400e; margin-top: 0; border-left: none; padding-left: 0; font-size: 1.05rem; }
+  .mains p { margin: 0 0 10px; }
+  .mains p:last-child { margin-bottom: 0; }
   @media print {
     body { background: #ffffff; color: #000000; }
     .station { border: 1px solid #999999; background: #ffffff; }
     th { background: #000000; color: #ffffff; }
+    .mains { border: 1px solid #000000; background: #ffffff; }
   }
 </style>
 </head>
@@ -45,6 +50,7 @@
 <h2>1. Consumer Price Index (CPI)</h2>
 <p>The Consumer Price Index measures the average change over time in prices paid by consumers for a basket of goods and services. The CPI basket in India covers food and beverages, pan tobacco and intoxicants, fuel and light, clothing and footwear, housing, and miscellaneous groups, with food and beverages carrying the largest weight.</p>
 <p class="note"><span class="pending">[DATA: FY24-25 PENDING]</span> Latest CPI inflation rate (year-on-year) for FY24-25 and the CPI basket weights are awaited from the official MoSPI release.</p>
+<p class="note"><span class="pending">[DATA: CPI BASE YEAR UPDATE PENDING]</span> CPI base year update status is awaited from the official MoSPI release.</p>
 <p class="source">Source: National Statistical Office, Ministry of Statistics and Programme Implementation, Government of India; CPI release. Concept glossary: CPI = retail price index measuring changes in prices paid by consumers; headline inflation = year-on-year change in CPI; core inflation = CPI excluding food and fuel.</p>
 <p class="hindi"><b>Consumer Price Index</b> - Upbhokta Mulya Suchanka. <b>Headline inflation</b> - Mukhya mudrasphiti. <b>Core inflation</b> - Mukhya mudrasphiti (bhojan evam indhan ko chhodkar).</p>
 </section>
@@ -59,8 +65,51 @@
 </section>
 
 <section class="station" id="e02-s3">
-<p class="station-id">Station E02-S3 · Index of Industrial Production</p>
-<h2>3. Index of Industrial Production (IIP)</h2>
+<p class="station-id">Station E02-S3 · CPI vs WPI Basket Comparison</p>
+<h2>3. CPI vs WPI Basket Composition</h2>
+<div class="svg-wrap">
+<svg viewBox="0 0 739 380" role="img" aria-label="Comparative box: CPI basket vs WPI basket composition" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="noteArrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" fill="#6b7280"/></marker>
+  </defs>
+  <!-- Left panel: CPI -->
+  <rect x="30" y="40" width="320" height="290" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="190" y="60" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#78350f">CPI Basket</text>
+  <text x="190" y="80" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#78350f">(Combined, Rural, Urban)</text>
+  <rect x="50" y="100" width="280" height="40" rx="4" fill="#fdf2e8" stroke="#d97706" stroke-width="1"/>
+  <text x="70" y="122" font-family="Arial, sans-serif" font-size="12" fill="#78350f">Food and Beverages: 45.86%</text>
+  <rect x="50" y="150" width="180" height="40" rx="4" fill="#fdf2e8" stroke="#d97706" stroke-width="1"/>
+  <text x="70" y="172" font-family="Arial, sans-serif" font-size="12" fill="#78350f">Pan, Tobacco, Intoxicants: 2.38%</text>
+  <rect x="250" y="150" width="80" height="40" rx="4" fill="#fdf2e8" stroke="#d97706" stroke-width="1"/>
+  <text x="260" y="172" font-family="Arial, sans-serif" font-size="12" fill="#78350f">Fuel &amp; Light: 6.84%</text>
+  <rect x="50" y="200" width="160" height="40" rx="4" fill="#fdf2e8" stroke="#d97706" stroke-width="1"/>
+  <text x="70" y="222" font-family="Arial, sans-serif" font-size="12" fill="#78350f">Clothing &amp; Footwear: 6.53%</text>
+  <rect x="210" y="200" width="120" height="40" rx="4" fill="#fdf2e8" stroke="#d97706" stroke-width="1"/>
+  <text x="220" y="222" font-family="Arial, sans-serif" font-size="12" fill="#78350f">Housing: 10.07%</text>
+  <rect x="50" y="250" width="280" height="40" rx="4" fill="#fdf2e8" stroke="#d97706" stroke-width="1"/>
+  <text x="70" y="272" font-family="Arial, sans-serif" font-size="12" fill="#78350f">Miscellaneous: 28.32%</text>
+  <text x="190" y="310" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#475569">CPI covers retail prices paid by households across urban and rural India.</text>
+  <!-- Right panel: WPI -->
+  <rect x="390" y="40" width="320" height="290" rx="8" fill="#eff6ff" stroke="#1e3a8a" stroke-width="2"/>
+  <text x="550" y="60" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1e3a8a">WPI Basket</text>
+  <text x="550" y="80" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#1e3a8a">(Wholesale market prices)</text>
+  <rect x="410" y="100" width="280" height="40" rx="4" fill="#eff6ff" stroke="#3730a3" stroke-width="1"/>
+  <text x="430" y="122" font-family="Arial, sans-serif" font-size="12" fill="#1e3a8a">Manufactured Products: 64.23%</text>
+  <rect x="410" y="150" width="130" height="40" rx="4" fill="#eff6ff" stroke="#3730a3" stroke-width="1"/>
+  <text x="430" y="172" font-family="Arial, sans-serif" font-size="12" fill="#1e3a8a">Primary Articles: 22.62%</text>
+  <rect x="540" y="150" width="130" height="40" rx="4" fill="#eff6ff" stroke="#3730a3" stroke-width="1"/>
+  <text x="550" y="172" font-family="Arial, sans-serif" font-size="12" fill="#1e3a8a">Fuel &amp; Power: 13.15%</text>
+  <text x="550" y="310" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#475569">WPI covers wholesale prices; no services component.</text>
+</svg>
+</div>
+<p class="note">CPI gives the largest weight to food and beverages (45.86 percent) and includes services such as housing and miscellaneous services (28.32 percent). WPI gives the largest weight to manufactured products (64.23 percent) and has zero weight for services. This structural difference explains why CPI and WPI often diverge.</p>
+<p class="source">Source: National Statistical Office, Ministry of Statistics and Programme Implementation; Department for Promotion of Industry and Internal Trade, Ministry of Commerce and Industry. Concept glossary: CPI basket = weighted basket of consumer goods and services; WPI basket = weighted basket of wholesale goods; food weight = share of food and beverages in total basket.</p>
+<p class="hindi"><b>Consumer Price Index</b> - Upbhokta Mulya Suchanka. <b>Wholesale Price Index</b> - Thok Mulya Suchanka. <b>Food and Beverages</b> - Bhojan evam Peeyevart Dravya. <b>Manufactured Products</b> - Nirmit Utpad.</p>
+</section>
+
+<section class="station" id="e02-s3">
+<p class="station-id">Station E02-S4 · Index of Industrial Production</p>
+<h2>4. Index of Industrial Production (IIP)</h2>
 <p>The Index of Industrial Production measures changes in the volume of production of industrial goods. The IIP basket covers mining, manufacturing and electricity, with manufacturing carrying the largest weight. IIP is a short-term indicator of industrial activity and economic momentum.</p>
 <p class="note"><span class="pending">[DATA: FY24-25 PENDING]</span> Latest IIP growth rate for FY24-25 and the IIP base year update status are awaited from the official MoSPI release.</p>
 <p class="source">Source: National Statistical Office, Ministry of Statistics and Programme Implementation, Government of India; IIP release. Concept glossary: IIP = volume index measuring changes in industrial production; IIP base year = 2011-12 (current).</p>
@@ -68,21 +117,31 @@
 </section>
 
 <section class="station" id="e02-s4">
-<p class="station-id">Station E02-S4 · Inflation Targeting Framework</p>
-<h2>4. Inflation Targeting: 4 Percent Plus or Minus 2 Percent</h2>
-<p>India adopted flexible inflation targeting in 2016, with the Reserve Bank of India mandated to keep consumer price inflation at 4 percent with a tolerance band of plus or minus 2 percent (i.e., between 2 percent and 6 percent). The Monetary Policy Committee decides the policy repo rate to achieve the inflation target.</p>
+<p class="station-id">Station E02-S5 · Inflation Targeting Framework</p>
+<h2>5. Inflation Targeting: 4 Percent Plus or Minus 2 Percent</h2>
+<p>India adopted flexible inflation targeting in 2016, with the Reserve Bank of India mandated to keep consumer price inflation at 4 percent with a tolerance band of plus or minus 2 percent (i.e., between 2 percent and 6 percent). The Monetary Policy Committee decides the policy repo rate to achieve the inflation target. Section 45ZB of the Reserve Bank of India Act, 1934 provides the statutory basis for the inflation targeting framework.</p>
 <p class="note"><span class="pending">[DATA: FY24-25 PENDING]</span> MPC repo rate decisions and CPI inflation outturn relative to the 4 percent target for FY24-25 are awaited from the official RBI release.</p>
-<p class="source">Source: Reserve Bank of India; Monetary Policy Committee resolutions; Flexible Inflation Targeting framework notification. Concept glossary: inflation target = 4 percent CPI inflation; tolerance band = plus or minus 2 percentage points; MPC = Monetary Policy Committee; repo rate = policy interest rate.</p>
+<p class="source">Source: Reserve Bank of India; Monetary Policy Committee resolutions; Flexible Inflation Targeting framework notification. Concept glossary: inflation target = 4 percent CPI inflation; tolerance band = plus or minus 2 percentage points; MPC = Monetary Policy Committee; repo rate = policy interest rate; Section 45ZB = provision of the RBI Act, 1934 mandating inflation targeting.</p>
 <p class="hindi"><b>Inflation Targeting</b> - Mudrasphiti Lakshya. <b>Monetary Policy Committee</b> - Muthi Raj Niti Samiti. <b>Repo rate</b> - Repo dar. <b>Tolerance band</b> - Sahanshilta seemā.</p>
 </section>
 
 <section class="station" id="e02-s5">
-<p class="station-id">Station E02-S5 · Monetary versus Fiscal Transmission</p>
-<h2>5. Monetary versus Fiscal Transmission</h2>
+<p class="station-id">Station E02-S6 · Monetary versus Fiscal Transmission</p>
+<h2>6. Monetary versus Fiscal Transmission</h2>
 <p>Monetary transmission refers to the process by which changes in the policy repo rate affect inflation and output through bank lending rates, bond yields, exchange rates and asset prices. Fiscal transmission refers to the process by which changes in government spending and taxation affect aggregate demand and inflation through the budget channel.</p>
 <p>Monetary transmission operates through interest rate, credit, exchange rate and asset price channels. Fiscal transmission operates through government expenditure, taxation and transfer channels. The two transmission mechanisms interact: fiscal expansion can put upward pressure on inflation, requiring monetary tightening; fiscal consolidation can reduce inflationary pressure, allowing monetary easing.</p>
 <p class="source">Source: Reserve Bank of India; Ministry of Finance; Economic Survey. Concept glossary: monetary transmission = pass-through of policy rate changes to inflation and output; fiscal transmission = pass-through of budget changes to aggregate demand and inflation.</p>
 <p class="hindi"><b>Monetary transmission</b> - Muthi Raj sancharan. <b>Fiscal transmission</b> - Rajkosha sancharan. <b>Policy repo rate</b> - Niti repo dar. <b>Fiscal consolidation</b> - Rajkosha sanrakshan.</p>
+</section>
+
+<section class="mains" id="e02-mains">
+<h3>Main Practice Questions</h3>
+<p><strong>3-Marker:</strong> Distinguish between headline inflation and core inflation.</p>
+<p><strong>Answer:</strong> Headline inflation is the year-on-year change in the headline Consumer Price Index (CPI), which includes all items in the CPI basket including food and fuel. Core inflation is CPI inflation excluding food and fuel items. Food and fuel prices are volatile and subject to supply shocks (weather, international commodity prices), so they can cause temporary spikes in headline inflation that do not reflect underlying demand-side inflationary pressures. Core inflation is therefore considered a better measure of the underlying, persistent inflation trend that monetary policy should target. When headline inflation is high primarily due to food prices but core inflation is within the tolerance band, the Reserve Bank of India may choose not to tighten monetary policy aggressively.</p>
+<p><strong>5-Marker:</strong> Discuss the factors causing persistent divergence between CPI and WPI in India.</p>
+<p><strong>Answer:</strong> CPI and WPI often diverge persistently in India due to structural and methodological differences: (1) Basket composition differs fundamentally: CPI has 45.86 percent weight for food and beverages and includes services such as housing and miscellaneous services (28.32 percent), while WPI has 64.23 percent weight for manufactured products and zero weight for services. Food prices are often more volatile than manufactured goods prices due to weather dependence, so CPI tends to be more volatile than WPI; (2) CPI measures retail prices paid by consumers, while WPI measures wholesale prices. Wholesale prices often lead retail prices, so WPI changes may precede CPI changes with a time lag; (3) WPI covers only goods, not services, whereas services form a large and growing share of household consumption and are captured in CPI; (4) Administered prices (such as fuel, electricity, fertilizers) affect CPI and WPI differently depending on the extent of pass-through at wholesale and retail levels; (5) International commodity prices affect WPI more directly and immediately, while their pass-through to CPI depends on domestic subsidies and administered pricing. These structural differences mean that CPI and WPI inflation rates can move in opposite directions or diverge significantly for extended periods.</p>
+<p><strong>11-Marker:</strong> Evaluate the effectiveness of the Monetary Policy Committee (MPC) in controlling supply-shock inflation in India.</p>
+<p><strong>Answer:</strong> The Monetary Policy Committee (MPC), constituted under Section 45ZB of the Reserve Bank of India Act, 1934, is mandated to keep consumer price inflation at 4 percent with a tolerance band of plus or minus 2 percent. Its primary instrument is the policy repo rate. The effectiveness of the MPC in controlling supply-shock inflation is limited by several factors: (1) Supply shocks, such as adverse weather affecting food production or international commodity price spikes, primarily affect the supply side of the economy. Monetary policy works through the demand side by raising interest rates to compress aggregate demand. It cannot directly increase food supply or lower international oil prices; (2) Raising repo rates to counter supply-driven inflation can suppress economic growth and investment without resolving the underlying supply constraint, potentially causing stagflationary pressures; (3) Food prices, which carry 45.86 percent weight in CPI, are highly sensitive to monsoon performance and agricultural supply conditions. Monetary policy has limited ability to counter food price spikes caused by drought, floods or pest attacks; (4) The transmission of repo rate changes to retail lending rates and deposit rates in India is incomplete and uneven, weakening the effectiveness of monetary policy; (5) Global commodity prices are determined in international markets and are beyond the control of domestic monetary policy. However, the MPC framework has improved inflation anchoring by establishing a clear nominal anchor (4 percent inflation with 2 percent tolerance band), enhancing transparency through published minutes and providing policy predictability. The MPC is effective in managing demand-side inflation but has limited effectiveness against persistent supply-shock inflation, which requires supply-side measures such as improved agricultural productivity, better storage and cold chain infrastructure, reduced trade barriers and efficient administered price management.</p>
 </section>
 
 </div>
