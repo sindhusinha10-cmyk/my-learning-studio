@@ -281,3 +281,250 @@ Each chapter plan contains six topic data rows and 24 subtopics. Each subtopic h
 5. Lock D2 only after actual evidence is inspected.
 
 Milestone 00 remains BLOCKED. Architecture and coverage planning are not chapter completion.
+
+## Auditor Architecture 05: Current affairs, PYQs, model questions and handwritten Mains system
+
+**Date:** 3 November 2026
+
+**Architecture:** `economy/blueprints/EXAMINATION-AND-CURRENT-ARCHITECTURE-05.md`
+
+**Polity instruction:** `polity/audit/AUDITOR1-POLITY-EXAM-IMAGE-REMEDIATION-01.md`
+
+**Auditor verdict:** **BLOCKED AT SOURCE AND EXAMINATION INTAKE**
+
+### Polity evidence used for the correction
+
+| Polity item | Measured result |
+|---|---:|
+| Raster image files in `polity/assets/img` | 76 |
+| Raster image files served in the built book | 7 |
+| Raster image files held | 10 |
+| Raster image files retired or scheduled | 59 |
+| Planner current register rows | 163 |
+| Planner current rows marked `to verify` | 122 |
+| Planner current rows marked `owed` | 41 |
+| Implementor current card IDs in source | 28 |
+| Polity Prelims authored items | 30 |
+| Polity Prelims items with an official source | 0 |
+| Polity facsimile style Mains answers | 12 |
+| Polity Mains answers with Devanagari | 0 |
+| SVG diagrams per Polity Mains answer | 1 |
+| Text labels per Polity Mains SVG | 4 |
+
+The 12 Polity Mains spines do not show examination year, paper or question number. The model blocks contain zero struck words, zero insertions, zero margin notes and zero seven mark data attributes. The selectable Kalam text remains useful for access, but Economy Tier A requires genuine ink plus transcript.
+
+### Economy system now designed
+
+| Layer | Designed | Accepted production |
+|---|---:|---:|
+| Current station duties | 156 | 0 closed |
+| Verified current evidence rows | Schema issued | 0 |
+| Question coverage subtopics | 624 | 0 searched against official papers |
+| Prelims model targets | 936 | 0 authored |
+| Actual question ledger rows | Schema issued | 0 |
+| Tier B Mains blueprint slots | 156 | 0 authored |
+| Tier A handwritten slots | 104 | 0 produced |
+| Hindi Tier A slots | 26 | 0 produced |
+| Visual density station rows | 156 | 0 proofed |
+
+Each display now closes six current rows, PYQ searches for 24 subtopics, 36 Prelims model blueprints, six Tier B Mains blueprints and four Tier A question, data and diagram plans.
+
+### New directives
+
+| ID | Severity | Required result |
+|---|---|---|
+| ECO-P07 | BLOCKER for Displays 27 and 28 | Deposit and inventory official syllabi, notifications, papers and keys |
+| ECO-P08 | BLOCKER at display submission | Close current coverage station by station through verified rows |
+| ECO-P09 | BLOCKER at examination submission | Prevent PYQ mislabelling and close authored question floors |
+| ECO-P10 | BLOCKER at Display 28 | Produce genuine handwritten answers and proof image load on the built surface |
+
+### Harness extension
+
+`audit_economy.py` now validates the 624 question coverage rows, 936 Prelims model targets, 260 Mains slots, 156 current duties and 156 visual density rows. It enforces the question provenance schema and the genuine ink completion states.
+
+Milestone 00 remains BLOCKED. Architecture 05 closes the design gap. It does not create a current fact, a PYQ, a model answer or a chapter draft.
+
+## Auditor Architecture 06: Final representation, research, asset, SpecKit and book system
+
+**Date:** 3 November 2026
+
+**Architecture:** `economy/blueprints/FINAL-ARCHITECTURE-06.md`
+
+**Auditor verdict:** **BLOCKED AT SOURCE AND EXAMINATION INTAKE**
+
+### Final control system issued
+
+| Layer | Designed | Accepted production |
+|---|---:|---:|
+| Mathematics station duties | 156 | 0 researched |
+| Fact and myth station duties | 156 | 0 researched |
+| Actual fact claim rows | Schema issued | 0 |
+| Subtopic representation rows | 624 | 0 built |
+| Numbered research requests | 42 | 0 results ingested |
+| SVG and image asset requests | 936 | 0 built |
+| Omni scene decisions | 141 | 0 prompts released |
+| User stories | 182 | 0 accepted |
+| Chapter plans with Architecture 06 closure | 26 | 0 chapter drafts |
+
+The new system adds native HTML tables, category trees, equations, derivations, worked calculations, Smart Diagrams, charts with data twins, maps, flows, scenes, case files, fact cards, current cards, question routes and hand redraws to the Architecture 04 and Architecture 05 controls.
+
+### Research and source state
+
+A fresh all ref search again found zero files under `economy/resource/`. The 40 PDFs reachable on the principal branches are Polity resources, not deposited economics books. Economics book OCR, table of contents extraction and chapter mapping therefore remain specified intake work, not completed work.
+
+RR-01 covers banking awareness current. RR-02 covers Madhya Pradesh current. RR-03 to RR-06 cover India structure, India current, data watch and schemes watch. RR-07 covers books and OCR. RR-08 to RR-12 cover syllabi and official papers. RR-13 to RR-16 cover mathematics, facts, images and representation quality. RR-17 to RR-42 issue chapter D1 requests.
+
+### Delivery and test state
+
+SpecKit now contains the constitution, specification, technical plan, data model, tasks, test plan, performance and accessibility review, quickstart and 182 stories. GSD divides work into ten phases, numbered 0 to 9, and 37 subphases.
+
+The expanded audit harness validates mathematics, fact, representation, asset, research and story ledgers. The unit suite contains five Architecture 06 tests, including negative fixtures for an unresolved asset, an unsupported fact verdict, a missing received result and a formula marked researched without a worked example.
+
+Architecture 06 closes the pre production control design. It does not deposit a book, receive research, verify a current fact, author a question, build an asset or draft a chapter. Milestone 00 remains BLOCKED at WU-E0 and WU-E0X.
+
+## Auditor Phase 1 Intake Execution 01 and Q47 number carrier amendment
+
+**Date:** 3 November 2026
+
+**Base commit:** `8e4d700177369b8cbf9cdf99be60eb1898c7be81`
+
+**External review read:** Auditor 1 Round 47 at planner commit `b5b0f2f3515cf30535daa2c9401d42e52ca48f9a`
+
+**Auditor verdict:** **BLOCKED AT SOURCE AND EXAMINATION INTAKE**
+
+### Executable intake layer issued
+
+| Tool | Function | Present proof |
+|---|---|---|
+| `resource_intake.py` | Hashes deposits, compares the manifest and samples PDF text layers | Live scan found 0 actual Economy files and 14 manifest rows |
+| `research_result_check.py` | Validates numbered returns and splits combined results | RR-07 negative inventory passes with 0 errors and 0 warnings |
+| `number_census.py` | Finds served data values without a verified number row | Negative fixtures reject unregistered, unknown, unverified and unitless numbers |
+
+The PDF classifier was smoke tested on temporary copies of existing Polity shelf files and produced text native, mixed and image based classes. Those files were method tests only. They do not increase the Economy deposit count.
+
+### Q47 disposition
+
+Auditor 1 Part B is accepted. `ECONOMY-NUMBER-LEDGER-01.tsv` now provides one frozen 43 field carrier per served value. The audit harness rejects a verified number without period, geography, unit, base or price basis, series, release status, source or calculation fields. A rate, ratio, share or index also requires a denominator label.
+
+Auditor 2 holds chapter production, accepts the carrier and adopts the current series rule subject to depositing the official releases before served use. ECO-P15 is a blocker at display, current, question and generated apparatus submission.
+
+### Fresh deposit state
+
+All eight remote branch heads were fetched and scanned. Each principal branch contains 40 PDFs under `polity/resource/` and zero non placeholder files under `economy/resource/`.
+
+| Layer | State |
+|---|---:|
+| Economics books deposited | 0 of 14 |
+| RR-07 | Negative inventory received; mapping conflicts open |
+| Research ingestions completed | 0 of 42 |
+| Verified number rows | 0 |
+| Chapter drafts | 0 of 26 |
+| User stories accepted | 0 of 182 |
+
+The unit suite now contains 21 tests. The expanded strict audit remains red on substantive production gates, including the new zero verified number gate. Tooling closes an execution defect. It does not create a source deposit, a verified value or a chapter.
+
+## Auditor prompt issue: Independent review and Kilo startup
+
+**Date:** 3 November 2026
+
+**Auditor 1 prompt:** `economy/prompts/AUDITOR1-INDEPENDENT-REVIEW-PROMPT-02.md`
+
+**Kilo startup prompt:** `economy/prompts/KILO-STARTUP-PROMPT-01.md`
+
+**Controlling Kilo build prompt:** `economy/prompts/KILO-MASTER-PROMPT-01.md`
+
+Auditor 1 is asked to rerun the tests, seed number carrier defects, verify the official series vintage, trace four stations through every ledger, rerun the Polity built surface at current heads and decide whether Architecture 06 is accepted as architecture.
+
+Kilo is authorised to start WU-E0 and WU-E0X only. Chapter prose, chapter assets and Omni prompt release remain on production hold until source lock and Display 02 D1 and D2 pass.
+
+## Auditor 2 verification 01: claimed resources and Chapter 01
+
+**Date:** 3 November 2026
+
+**Audited branch head:** `0f9c0cc7d2807e7e18a6bfe0cfd830cdf715249c`
+
+**Full report:** `economy/work/AUDITOR2-VERIFICATION-RESOURCES-CH01-01.md`
+
+**Verdict:** **NOT VERIFIED. PATCH REQUIRED. NO ACCEPTANCE ISSUED.**
+
+| Audit area | Result |
+|---|---|
+| Economy textbooks | 0 substantive files under `economy/resource/`; manifest remains 0 deposited of 14 |
+| Research dossiers | `economy/research/` totals 3,387,310 bytes; one numbered result is the RR-07 negative inventory |
+| English shelf | `english/resource/` is absent |
+| Named ledgers | Structurally readable under `economy/research/`; absent from the claimed `economy/resource/` path |
+| Chapter 01 | Both the claimed filename and the canonical `01-economic-reasoning.html` are absent |
+| Chapter invariants | Not testable because no chapter HTML exists |
+| Strict audit | Exit 1 with 12 substantive gate failures |
+| Unit tests | 21 of 21 pass |
+
+Patch directives ECO-P16 to ECO-P21 require a reachable Kilo return commit, manifest reconciliation for the claim of 18 volumes against 14 rows, corrected ledger paths, the canonical chapter filename, compliance with the WU-E0 and Display 02 sequence and a complete unmasked command log.
+
+No resource, dossier, English shelf item or Chapter 01 station is accepted by this verification.
+
+## Auditor 2 Amendment 02: SpecKit unitization and carrier repair
+
+**Date:** 3 November 2026
+
+**Auditor base commit:** `545cd12fd257cc471fc2f212a8a648e29e5b7d89`
+
+**Independent review integrated:** Auditor 1 at planner commit `f965a8b760c2989e64af021e69fb1731e6539d0f`. The final fetch found planner `c51852b5f3bd1a441b30ba707fd422e6c4996e49`; the advance added Polity controls and no Economics resource deposit
+
+**Blueprint:** `economy/blueprints/ARCHITECTURE-06-AMENDMENT-02-SPECKIT-UNITS-AND-CARRIERS.md`
+
+**Formal response:** `economy/work/AUDITOR2-RESPONSE-AUDITOR1-ARCH06-PATCH-01.md`
+
+**Kilo startup instruction:** `economy/prompts/KILO-SPECKIT-UNIT-START-PROMPT-02.md`
+
+**Chief Architect update:** `economy/prompts/ANTIGRAVITY-CHIEF-ARCHITECT-UPDATE-02.md`
+
+**Auditor 1 rerun prompt:** `economy/prompts/AUDITOR1-AMENDMENT02-RERUN-PROMPT-03.md`
+
+### Fresh book scan
+
+The fetched principal branches still contain zero substantive files under `economy/resource/`. The planner advance contains the independent review only. No locally held Economics book is counted until Kilo pushes it under `SKU-SRC-01` with a matching manifest hash.
+
+### Unit system issued
+
+| Control | Count |
+|---|---:|
+| SpecKit units | 44 |
+| Kilo unit stories | 199 |
+| Product stories rebound to scoped strict commands | 182 |
+| Chapter unit files | 26 |
+| Platform and generated unit files | 18 |
+
+The catalogue is `economy/speckit/UNIT-INDEX-01.md`. Machine readable controls are `SPECKIT-UNIT-LEDGER-01.tsv`, `SPECKIT-UNIT-STORY-LEDGER-01.tsv` and `economy/work/speckit_unit_check.py`.
+
+### Carrier repairs
+
+1. Computed numbers refuse silent geography disagreement.
+2. Number ID coverage is counted and cannot blanket a table.
+3. Exemptions apply only to direct text.
+4. Small counts, number words and accessible attributes are scanned.
+5. Number, current and current model expiry uses date arithmetic.
+6. The vintage freeze includes WPI and PPI and records the pending national accounts back series.
+7. Mathematics requires exact formula text, symbol table and result unit.
+8. Fact verdicts require a source page or table.
+9. Current evidence requires series and release fields.
+10. Representation rows are seed only until D2 specific differences and scene decisions are locked.
+11. Term, official source, examination source and build provenance ledgers are issued.
+
+### Test result
+
+| Command | Exit | Result |
+|---|---:|---|
+| SpecKit design check | 0 | 44 units and 199 unit stories validate |
+| `SKU-CTRL-01` implementation | 0 | Control patch passes its scoped check |
+| `SKU-SRC-01` implementation | 1 | Deposited manifest rows remain 0 of 14 |
+| `SKU-CH02` implementation | 1 | Source, evidence, assets and stories remain absent |
+| All 44 implementation checks | Mixed | 1 control pass, 43 expected evidence failures and 0 structural or crash results |
+| Unit test suite | 0 | 31 tests pass |
+| Allow incomplete global audit | 0 | Structural regression only, with 13 substantive failures printed |
+| Strict global audit | 1 | 13 substantive production gates remain red |
+
+### Sequencing and decisions
+
+Kilo is authorised to start `SKU-SRC-01` and `SKU-EXAM-01` in parallel. Chapter prose remains held. The Chief Architect is requested to decide Architecture acceptance, countersigning reviewer, official pack status, books beyond 14, parallel D1 and D2 preparation, vintage confirmation and the future English workstream.
+
+English remains outside this return. No English directory, architecture or coverage ledger was created by the Economics unitization.
