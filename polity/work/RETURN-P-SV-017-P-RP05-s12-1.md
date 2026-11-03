@@ -323,3 +323,112 @@ printed, it needs a surface named and a source behind it, and it is one edit plu
     ledger    polity/speckit/STORY-LEDGER-01.tsv    unchanged, sha as at 87d2b01
     record    this section, section 11, and the audit packet
     state     DEV_DONE, audited, accepted, one page level defect open as D-77
+
+## 12. Third arrival of the same brief, and the one clause the station cannot supply
+
+The same two stories arrived again, with the plate specification restated. Nothing was re-implemented:
+the work is at `a352ca8` and audited at `aa32804`, so this section is the check that the built plate
+still satisfies the brief as worded now, plus the one place where the brief and the station disagree.
+
+### 12.1 Clause by clause, read off the built page at `aa32804`
+
+| The brief asks | The plate | Result |
+|---|---|---|
+| static, self contained, `viewBox="0 0 900 675"` | same, `role="img"` | PASS |
+| 4:3 | 900 by 675 | PASS |
+| rows for composition, election, tenure | rows 1 to 3 | PASS |
+| rows for **powers** | row 4 is **representation** | **see 12.2** |
+| SVG title and description first | `<title>` then `<desc>`, before any shape | PASS |
+| at least 24 px title | 26 px drawn | PASS at the viewBox |
+| at least 20 px body labels | 20 px drawn, every body label | PASS at the viewBox |
+| source locator | `Source: Articles 80 and 81, and the Fourth Schedule.` | PASS |
+| readable visible labels | 18 text nodes, none rotated, none below 20 px | PASS |
+| linear transcript | four paragraphs, one per row | PASS |
+| white background | `#ffffff` rect, first shape | PASS |
+| black or dark navy text | `#10243d`, with `#3d5166` for the secondary rules | PASS |
+| one high contrast accent | `#0f766e` teal, used only for the rule under the title and the sum | PASS |
+| generous print margins | 40 px sides, 44 px above the title | PASS |
+| at least three claims moved, prose kept | four rows; prose diff is one sentence extended | PASS |
+| connectors only where the source states a relation | no connector drawn at all | PASS |
+| worked sum from the station only | `225 + 8 + 12 = 245`, all four terms in s12-1 | PASS |
+| no imported example, no unstated share, no research block | none present | PASS |
+
+### 12.2 The powers row, returned as a proposal rather than drawn
+
+The brief asks for four rows, the last of them **powers**. Station `s12-1` does not contain the word:
+
+    $ python3 - <<'PY'   (s12-1 section only)
+    count of "power" in s12-1: 0
+
+Its four distinctions are composition, election, tenure and representation, and the plate draws those
+four. The nearest powers material on the page is on other stations, and the brief forbids exactly that
+import:
+
+| Station | What it says about powers |
+|---|---|
+| `s12-6` Four majorities | the one real two House asymmetry: two thirds of the members present and voting **in the Rajya Sabha**, for a resolution under Article 249 or Article 312 |
+| `s12-2` Duration | the power to extend a Lok Sabha, used once, in 1977 |
+| `s12-12` Privileges | the House is the judge of its own privileges, a power the Constitution assumes rather than enumerates |
+| `s12-17` The bar on inquiry | a court may ask whether a House acted within its powers, not whether it followed procedure |
+
+So there are three honest choices, and the plate currently takes the first.
+
+1. **Keep representation as the fourth row**, as built. The plate then compares the two Houses on the
+   four things s12-1 actually distinguishes, and the word "powers" in the brief is treated as a slip.
+2. **Add a fifth row sourced from `s12-6`**, the Article 249 and 312 special majority, with the
+   transcript naming s12-6 as its source. This is defensible and the only powers material a reader of
+   this page meets, but the plate would then carry a row that is not s12-1's, and the brief's own
+   "depict only elements directly named by station s12-1" would be broken in the same edit.
+3. **Retitle row 4 to "Powers" and keep the representation text.** Rejected without doing it: the label
+   would then describe something the two cells do not say.
+
+Say which, and option 2 is one edit plus a re-measure.
+
+### 12.3 One reading of the size clause that would fail, stated rather than assumed
+
+"At least 24 px title and 20 px body" is met at the declared viewBox, which is how handoff 01 wrote
+the rule. Read as **printed** size it is not met, because the plate draws at 739.0 px wide, a scale of
+0.8211:
+
+| | Drawn | Printed at 739 px |
+|---|---:|---:|
+| Title | 26 | 21.35 |
+| Column headers | 22 | 18.06 |
+| Body | 20 | **16.42** |
+
+To print the body at 20 px the drawing would have to set it at 24.4 px, and the election row, which is
+the longest at five lines in a 112 px band, would need 135 px of band at the larger leading. The four
+rows no longer fit in 675, so that version needs a shorter plate, not a bigger typeface. It is a
+decision for the publisher, not a defect: at 16.42 px printed the smallest label is 1.49 times the
+11 px floor this book holds every drawing to.
+
+### 12.4 Self tests, run against this tree, not recalled
+
+    python3 tools/build_book.py                                      exit 0
+    GATE_DATE=2026-11-03 bash tools/run_all_gates.sh --no-write      exit 0, GREEN, twelve of twelve
+      figures 818 pass 0 fail | render 0 unmeasured | plates PASS | dashes 0 | units 1 pre-existing
+    census_built_surface --check SV01  (station scope)               s12-1 absent
+      chapter pages 58 findings; page 13 reports s12-4, s12-12, s12-13, s12-17, s12-18 only
+    representation_audit --check RP05 --page 13... --station s12-1   0 findings, exit 0
+    representation_audit --check RP05 (whole board)                  84 findings, unchanged
+    tools/print_probe.py --book polity/book --page 13...             exit 0, 9785 on screen, 9785 on paper, 0 withheld, 0 lost
+    figcheck --strict                                                exit 0, 818 pass
+    nodash.py                                                        exit 0
+    git diff --check                                                 exit 0
+
+    negative 1: figure removed from a copy of the built page
+      SV01 58 to 59, and s12-1 comes back:  {"code": "SV01", "station": "s12-1",
+      "detail": "station section carries no figure, table or image", "words": 716, "nav": "Composition"}
+    negative 2: the sum removed from all four places it prints (prose sentence, plate line,
+      SVG description, aria label)
+      RP05 1 finding on s12-1:  digits=184  countable rule, no worked sum, exit 1
+
+    rendered size, read by tools/check_render.py, not by eye:
+      display 739.0 px, the .byhand cap of 697.2 does not apply, in_byhand False
+
+The working tree was found re-provisioned at the session base `c93f576` with an older snapshot of the
+book untracked and the branch pointing at it. It was restored to `aa32804` by `git reset --hard` from
+origin before any of the above, so every number here is the pushed tree.
+
+STATE: **DEV_DONE**, unchanged at `a352ca8` for the two stories, on the tests above. Nothing marked
+ACCEPTED. One question open in 12.2 and one decision in 12.3.
