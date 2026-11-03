@@ -358,6 +358,10 @@ Kilo may embed these blocks directly, but must preserve their facts, reading ord
 
 The generated raster is a scene plate only. The words below are overlay labels to typeset in SVG or HTML after generation. This preserves the zero typography rule for raster art.
 
+**Production prompt register note, 3 November 2026:** The aspect partitioned packs under `economy/assets/prompts/` are the current Sprint 1 prompt specification registers. The four D01 prompt blocks in this section remain design history and source scenes for those registers. Where wording, container, aspect ratio or release status differs, the controlled asset ledger and the aspect partitioned pack govern. A generated candidate remains unserved until D1 evidence, D2 route confirmation, SVG overlay completion and Auditor 2 proof close.
+
+**Auditor 2 SVG prototype note, 3 November 2026:** Kilo Code should start from the reviewed standalone files indexed in `economy/assets/generated/prototypes/README.md`, not by copying the fenced design blocks in this blueprint without review. The D01 blocks required geometry corrections after labelled rendering. The formal review is `economy/assets/SVG-PROTOTYPE-REVIEW-D01-D02-01.md`.
+
 ### Image D01-I1: District value added investigation, 16:9
 
 **Exact visual composition and focal points:** A wide editorial scene moves left to right from a Madhya Pradesh wheat field and a farmer loading sacks, to a small flour mill with visible machinery, to a bakery worktable, to a neighbourhood shop counter. A district statistics team in the foreground carries blank clipboards and follows the same sacks through each stage. The visual path is one continuous production chain. No person looks at the camera.

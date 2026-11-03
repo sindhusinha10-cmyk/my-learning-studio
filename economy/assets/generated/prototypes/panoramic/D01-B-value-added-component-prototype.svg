@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" data-prototype-status="AUDITOR2_REVIEWED_NOT_SERVED" data-controlled-asset="AST-E01-S1.1-COMP" role="img" aria-labelledby="d01b-title d01b-desc">
+  <title id="d01b-title">Value added in a wheat flour bread chain</title>
+  <desc id="d01b-desc">A farmer, miller, baker and retailer each add value. GDP counts the final value once, or the sum of value added at each stage.</desc>
+  <defs>
+    <marker id="d01b-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#12355B"/>
+    </marker>
+    <style>
+      .d01b-title { font: 700 34px Arial, Helvetica, sans-serif; fill: #12355B; }
+      .d01b-head { font: 700 23px Arial, Helvetica, sans-serif; fill: #FFFFFF; text-anchor: middle; }
+      .d01b-cell { font: 400 22px Arial, Helvetica, sans-serif; fill: #1F2937; text-anchor: middle; }
+      .d01b-stage { font: 700 24px Arial, Helvetica, sans-serif; fill: #12355B; text-anchor: middle; }
+      .d01b-note { font: 700 24px Arial, Helvetica, sans-serif; fill: #7C2D12; text-anchor: middle; }
+      .d01b-arrow { stroke: #12355B; stroke-width: 4; marker-end: url(#d01b-arrow); }
+    </style>
+  </defs>
+  <rect width="1200" height="675" fill="#FFFFFF"/>
+  <text x="600" y="52" text-anchor="middle" class="d01b-title">Count Value Added, Not Every Sale Again</text>
+  <rect x="60" y="100" width="240" height="120" rx="16" fill="#E0F2FE" stroke="#12355B" stroke-width="3"/>
+  <rect x="350" y="100" width="240" height="120" rx="16" fill="#CCFBF1" stroke="#0E7C7B" stroke-width="3"/>
+  <rect x="640" y="100" width="240" height="120" rx="16" fill="#FEF3C7" stroke="#B45309" stroke-width="3"/>
+  <rect x="930" y="100" width="210" height="120" rx="16" fill="#FCE7F3" stroke="#9D174D" stroke-width="3"/>
+  <text x="180" y="143" class="d01b-stage">FARMER</text>
+  <text x="180" y="179" class="d01b-cell">wheat sold for 100</text>
+  <text x="470" y="143" class="d01b-stage">MILLER</text>
+  <text x="470" y="179" class="d01b-cell">flour sold for 160</text>
+  <text x="760" y="143" class="d01b-stage">BAKER</text>
+  <text x="760" y="179" class="d01b-cell">bread sold for 240</text>
+  <text x="1035" y="143" class="d01b-stage">RETAILER</text>
+  <text x="1035" y="179" class="d01b-cell">final sale 280</text>
+  <line x1="305" y1="160" x2="342" y2="160" class="d01b-arrow"/>
+  <line x1="595" y1="160" x2="632" y2="160" class="d01b-arrow"/>
+  <line x1="885" y1="160" x2="922" y2="160" class="d01b-arrow"/>
+  <rect x="60" y="275" width="1080" height="58" fill="#12355B"/>
+  <text x="180" y="313" class="d01b-head">STAGE</text>
+  <text x="420" y="313" class="d01b-head" textLength="205" lengthAdjust="spacingAndGlyphs">OUTPUT VALUE</text>
+  <text x="660" y="313" class="d01b-head" textLength="255" lengthAdjust="spacingAndGlyphs">INTERMEDIATE INPUT</text>
+  <text x="930" y="313" class="d01b-head">VALUE ADDED</text>
+  <rect x="60" y="333" width="1080" height="48" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="180" y="366" class="d01b-cell">Farmer</text><text x="420" y="366" class="d01b-cell">100</text><text x="660" y="366" class="d01b-cell">0 in this example</text><text x="930" y="366" class="d01b-cell">100</text>
+  <rect x="60" y="381" width="1080" height="48" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="180" y="414" class="d01b-cell">Miller</text><text x="420" y="414" class="d01b-cell">160</text><text x="660" y="414" class="d01b-cell">100</text><text x="930" y="414" class="d01b-cell">60</text>
+  <rect x="60" y="429" width="1080" height="48" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="180" y="462" class="d01b-cell">Baker</text><text x="420" y="462" class="d01b-cell">240</text><text x="660" y="462" class="d01b-cell">160</text><text x="930" y="462" class="d01b-cell">80</text>
+  <rect x="60" y="477" width="1080" height="48" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="180" y="510" class="d01b-cell">Retailer</text><text x="420" y="510" class="d01b-cell">280</text><text x="660" y="510" class="d01b-cell">240</text><text x="930" y="510" class="d01b-cell">40</text>
+  <text x="600" y="575" class="d01b-note">100 + 60 + 80 + 40 = 280, the final expenditure value</text>
+  <text x="600" y="620" class="d01b-cell">Adding 100 + 160 + 240 + 280 would count the same wheat several times.</text>
+</svg>

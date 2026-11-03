@@ -1,5 +1,7 @@
 # Kilo Code Startup Prompt 02: SpecKit Unit Execution
 
+**Superseded for Sprint 1, 3 November 2026:** Use `economy/prompts/KILO-SPRINT1-MASTER-PROMPT-04.md` for Display 01 and Display 02. Prompt 04 corrects the resource baseline, official deposit root, Amendment 03 station map, SVG prototype route and panoramic image intake sequence.
+
 Copy everything below the line to Kilo Code.
 
 ---

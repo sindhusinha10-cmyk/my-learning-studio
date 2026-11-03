@@ -333,6 +333,10 @@ Kilo may embed these blocks directly. Preserve signs, bases, basket populations 
 
 The raster is only a scene plate. Labels are SVG or HTML overlays after generation, never baked into the image.
 
+**Production prompt register note, 3 November 2026:** The aspect partitioned packs under `economy/assets/prompts/` are the current Sprint 1 prompt specification registers. The four D02 prompt blocks in this section remain design history and source scenes for those registers. Where wording, container, aspect ratio or release status differs, the controlled asset ledger and the aspect partitioned pack govern. A generated candidate remains unserved until D1 evidence, D2 route confirmation, SVG overlay completion and Auditor 2 proof close.
+
+**Auditor 2 SVG prototype note, 3 November 2026:** Kilo Code should start from the reviewed standalone files indexed in `economy/assets/generated/prototypes/README.md`, including the new E02-S2 and E02-S4 master prototypes. The formal review is `economy/assets/SVG-PROTOTYPE-REVIEW-D01-D02-01.md`.
+
 ### Image D02-I1: Price collection in an Indian market, 16:9
 
 **Exact visual composition and focal points:** A price investigator follows a fixed household basket through a vegetable stall, grain shop, milk booth, fuel outlet, clothing counter and bus stop. Each outlet has blank price boards. The same basket remains visually identical across the scene to teach fixed basket comparison.

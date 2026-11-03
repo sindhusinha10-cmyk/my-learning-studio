@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-labelledby="e02s1-title e02s1-desc" data-prototype-status="AUDITOR2_REVIEWED_NOT_SERVED" data-controlled-asset="AST-E02-S1-HAND">
+  <title id="e02s1-title">Same Basket, New Prices</title>
+  <desc id="e02s1-desc">A fixed basket is costed in base and current prices to form an index.</desc>
+  <defs>
+    <marker id="e02s1-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#12355B"/>
+    </marker>
+    <style>
+      .e02s1-title { font: 700 31px Arial, Helvetica, sans-serif; fill: #12355B; text-anchor: middle; }
+      .e02s1-node { font: 700 20px Arial, Helvetica, sans-serif; fill: #FFFFFF; text-anchor: middle; }
+      .e02s1-rule { font: 700 20px Arial, Helvetica, sans-serif; fill: #7C2D12; text-anchor: middle; }
+      .e02s1-line { stroke: #12355B; stroke-width: 4; fill: none; marker-end: url(#e02s1-arrow); }
+    </style>
+  </defs>
+  <rect width="800" height="600" fill="#FFFFFF"/>
+  <text x="400" y="52" class="e02s1-title">Same Basket, New Prices</text>
+  <rect x="19" y="230" width="138" height="112" rx="16" fill="#12355B"/>
+  <text x="88" y="282" class="e02s1-node">FIXED</text>
+  <text x="88" y="310" class="e02s1-node">BASKET</text>
+  <path d="M 159 286 L 172 286" class="e02s1-line"/>
+  <rect x="175" y="230" width="138" height="112" rx="16" fill="#0E7C7B"/>
+  <text x="244" y="282" class="e02s1-node">BASE</text>
+  <text x="244" y="310" class="e02s1-node">COST</text>
+  <path d="M 315 286 L 328 286" class="e02s1-line"/>
+  <rect x="331" y="230" width="138" height="112" rx="16" fill="#B45309"/>
+  <text x="400" y="282" class="e02s1-node">CURRENT</text>
+  <text x="400" y="310" class="e02s1-node">COST</text>
+  <path d="M 471 286 L 484 286" class="e02s1-line"/>
+  <rect x="487" y="230" width="138" height="112" rx="16" fill="#6D28D9"/>
+  <text x="556" y="282" class="e02s1-node">DIVIDE</text>
+  <text x="556" y="310" class="e02s1-node">x 100</text>
+  <path d="M 627 286 L 640 286" class="e02s1-line"/>
+  <rect x="643" y="230" width="138" height="112" rx="16" fill="#7C2D12"/>
+  <text x="712" y="294" class="e02s1-node">INDEX</text>
+  <rect x="90" y="500" width="620" height="58" rx="16" fill="#FEF3C7" stroke="#B45309" stroke-width="3"/>
+  <text x="400" y="537" class="e02s1-rule">An index level is not an inflation rate.</text>
+</svg>

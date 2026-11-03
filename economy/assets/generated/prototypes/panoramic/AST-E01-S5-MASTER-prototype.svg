@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" data-prototype-status="AUDITOR2_REVIEWED_NOT_SERVED" data-controlled-asset="AST-E01-S5-MASTER" role="img" aria-labelledby="d01e-title d01e-desc">
+  <title id="d01e-title">National accounts estimate vintages and State comparison rule</title>
+  <desc id="d01e-desc">Advance, provisional and revised estimates use increasing information. Madhya Pradesh GSDP must be compared with national GDP on the same period, price basis and release vintage.</desc>
+  <defs>
+    <marker id="d01e-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#12355B"/>
+    </marker>
+    <style>
+      .d01e-title { font: 700 33px Arial, Helvetica, sans-serif; fill: #12355B; }
+      .d01e-stage { font: 700 23px Arial, Helvetica, sans-serif; fill: #FFFFFF; text-anchor: middle; }
+      .d01e-small { font: 400 20px Arial, Helvetica, sans-serif; fill: #1F2937; text-anchor: middle; }
+      .d01e-rule { font: 700 22px Arial, Helvetica, sans-serif; fill: #7C2D12; text-anchor: middle; }
+      .d01e-line { stroke: #12355B; stroke-width: 4; marker-end: url(#d01e-arrow); }
+    </style>
+  </defs>
+  <rect width="1200" height="675" fill="#FFFFFF"/>
+  <text x="600" y="50" text-anchor="middle" class="d01e-title">Every Growth Number Has a Vintage</text>
+  <rect x="55" y="115" width="245" height="150" rx="18" fill="#64748B"/>
+  <text x="177" y="158" class="d01e-stage">ADVANCE</text>
+  <text x="177" y="195" class="d01e-small" style="fill:#FFFFFF">part year indicators</text>
+  <text x="177" y="227" class="d01e-small" style="fill:#FFFFFF">budget preparation</text>
+  <rect x="345" y="115" width="245" height="150" rx="18" fill="#0E7C7B"/>
+  <text x="467" y="158" class="d01e-stage">PROVISIONAL</text>
+  <text x="467" y="195" class="d01e-small" style="fill:#FFFFFF">more annual data</text>
+  <text x="467" y="227" class="d01e-small" style="fill:#FFFFFF">still incomplete</text>
+  <rect x="635" y="115" width="245" height="150" rx="18" fill="#B45309"/>
+  <text x="757" y="158" class="d01e-stage">FIRST REVISED</text>
+  <text x="757" y="195" class="d01e-small" style="fill:#FFFFFF" textLength="215" lengthAdjust="spacingAndGlyphs">audited and survey data</text>
+  <text x="757" y="227" class="d01e-small" style="fill:#FFFFFF">benchmark correction</text>
+  <rect x="925" y="115" width="220" height="150" rx="18" fill="#12355B"/>
+  <text x="1035" y="158" class="d01e-stage" textLength="190" lengthAdjust="spacingAndGlyphs">LATER REVISED</text>
+  <text x="1035" y="195" class="d01e-small" style="fill:#FFFFFF">fuller source set</text>
+  <text x="1035" y="227" class="d01e-small" style="fill:#FFFFFF">new base possible</text>
+  <line x1="303" y1="190" x2="338" y2="190" class="d01e-line"/>
+  <line x1="593" y1="190" x2="628" y2="190" class="d01e-line"/>
+  <line x1="883" y1="190" x2="918" y2="190" class="d01e-line"/>
+  <text x="600" y="310" class="d01e-small">Information rises and uncertainty normally falls from left to right.</text>
+  <rect x="70" y="355" width="430" height="150" rx="18" fill="#E0F2FE" stroke="#12355B" stroke-width="3"/>
+  <text x="285" y="400" class="d01e-stage" style="fill:#12355B">INDIA GDP</text>
+  <text x="285" y="438" class="d01e-small">period, prices, base, vintage</text>
+  <text x="285" y="469" class="d01e-small">official table locator required</text>
+  <rect x="700" y="355" width="430" height="150" rx="18" fill="#DCFCE7" stroke="#15803D" stroke-width="3"/>
+  <text x="915" y="400" class="d01e-stage" style="fill:#14532D">MADHYA PRADESH GSDP</text>
+  <text x="915" y="438" class="d01e-small">same period, prices, base, vintage</text>
+  <text x="915" y="469" class="d01e-small">State table locator required</text>
+  <text x="600" y="408" class="d01e-rule">COMPARE</text>
+  <line x1="505" y1="438" x2="693" y2="438" class="d01e-line"/>
+  <rect x="150" y="540" width="900" height="86" rx="16" fill="#FEF3C7" stroke="#B45309" stroke-width="3"/>
+  <text x="600" y="575" class="d01e-rule">Do not compare an advance State figure with a revised national figure</text>
+  <text x="600" y="605" class="d01e-rule">and call the gap performance.</text>
+</svg>

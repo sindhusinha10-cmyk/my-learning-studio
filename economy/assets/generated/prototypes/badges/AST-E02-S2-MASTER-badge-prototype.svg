@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-labelledby="badge-e02-s2-title badge-e02-s2-desc" data-prototype-status="AUDITOR2_REVIEWED_NOT_SERVED" data-controlled-asset="AST-E02-S2-MASTER">
+  <title id="badge-e02-s2-title">Generic educational motif for E02-S2: Pipeline Prices</title>
+  <desc id="badge-e02-s2-desc">A generic educational station motif. It is not an official emblem and carries no data value.</desc>
+  <defs>
+    <marker id="badge-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#12355B"/>
+    </marker>
+    <style>
+      .badge-code { font: 700 30px Arial, Helvetica, sans-serif; fill: #12355B; text-anchor: middle; }
+      .badge-label { font: 700 24px Arial, Helvetica, sans-serif; fill: #334155; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect width="600" height="600" fill="#FFFFFF"/>
+  <circle cx="300" cy="285" r="215" fill="#FFF9E8" stroke="#12355B" stroke-width="9"/>
+  <circle cx="300" cy="285" r="188" fill="none" stroke="#0E7C7B" stroke-width="4"/>
+  <rect x="150" y="300" width="300" height="48" rx="24" fill="#0E7C7B"/><rect x="120" y="282" width="48" height="84" rx="10" fill="#12355B"/><rect x="432" y="282" width="48" height="84" rx="10" fill="#12355B"/><circle cx="300" cy="245" r="62" fill="#FFFFFF" stroke="#B45309" stroke-width="10"/><line x1="300" y1="245" x2="335" y2="215" stroke="#7C2D12" stroke-width="9" stroke-linecap="round"/><line x1="300" y1="300" x2="300" y2="307" stroke="#B45309" stroke-width="10"/>
+  <text x="300" y="545" class="badge-code">E02-S2</text>
+  <text x="300" y="578" class="badge-label">Pipeline Prices</text>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" data-prototype-status="AUDITOR2_REVIEWED_NOT_SERVED" data-controlled-asset="AST-E02-S5-MASTER" role="img" aria-labelledby="d02d-title d02d-desc">
+  <title id="d02d-title">Flexible inflation targeting band and inflation breadth</title>
+  <desc id="d02d-desc">The target is 4 percent CPI inflation with a tolerance band from 2 to 6 percent. Headline, food, fuel and core components should be read together.</desc>
+  <defs>
+    <style>
+      .d02d-title { font: 700 33px Arial, Helvetica, sans-serif; fill: #12355B; }
+      .d02d-label { font: 700 20px Arial, Helvetica, sans-serif; fill: #1F2937; }
+      .d02d-small { font: 400 20px Arial, Helvetica, sans-serif; fill: #1F2937; text-anchor: middle; }
+      .d02d-band { font: 700 22px Arial, Helvetica, sans-serif; fill: #14532D; text-anchor: middle; }
+      .d02d-warn { font: 700 20px Arial, Helvetica, sans-serif; fill: #7C2D12; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect width="1200" height="675" fill="#FFFFFF"/>
+  <text x="600" y="50" text-anchor="middle" class="d02d-title">Target the Path, Diagnose the Breadth</text>
+  <rect x="110" y="120" width="700" height="330" fill="#F8FAFC" stroke="#94A3B8" stroke-width="3"/>
+  <rect x="110" y="205" width="700" height="160" fill="#DCFCE7"/>
+  <line x1="110" y1="285" x2="810" y2="285" stroke="#15803D" stroke-width="5" stroke-dasharray="14 8"/>
+  <line x1="110" y1="205" x2="810" y2="205" stroke="#B91C1C" stroke-width="3"/>
+  <line x1="110" y1="365" x2="810" y2="365" stroke="#B91C1C" stroke-width="3"/>
+  <text x="70" y="212" class="d02d-label">6%</text>
+  <text x="70" y="292" class="d02d-label">4%</text>
+  <text x="70" y="372" class="d02d-label">2%</text>
+  <text x="460" y="155" class="d02d-warn">above tolerance</text>
+  <text x="460" y="330" class="d02d-band">tolerance band</text>
+  <text x="460" y="415" class="d02d-warn">below tolerance</text>
+  <path d="M 130 335 C 250 250, 340 350, 470 250 S 700 185, 790 265" fill="none" stroke="#12355B" stroke-width="6"/>
+  <text x="460" y="480" class="d02d-small">Schematic path only. Insert official CPI observations only after deposit.</text>
+  <rect x="860" y="120" width="285" height="330" rx="18" fill="#FFFFFF" stroke="#12355B" stroke-width="3"/>
+  <text x="1002" y="162" class="d02d-small">READ TOGETHER</text>
+  <rect x="885" y="190" width="235" height="48" fill="#E0F2FE"/>
+  <text x="1002" y="222" class="d02d-small">HEADLINE CPI</text>
+  <rect x="885" y="252" width="235" height="48" fill="#FEF3C7"/>
+  <text x="1002" y="284" class="d02d-small">FOOD</text>
+  <rect x="885" y="314" width="235" height="48" fill="#FCE7F3"/>
+  <text x="1002" y="346" class="d02d-small">FUEL</text>
+  <rect x="885" y="376" width="235" height="48" fill="#DCFCE7"/>
+  <text x="1002" y="408" class="d02d-small">CORE</text>
+  <rect x="110" y="515" width="1035" height="112" rx="16" fill="#FEF3C7" stroke="#B45309" stroke-width="3"/>
+  <text x="627" y="550" class="d02d-warn">Failure assessment uses average inflation outside the band</text>
+  <text x="627" y="579" class="d02d-warn">for three consecutive quarters.</text>
+  <text x="627" y="608" class="d02d-small">One monthly print outside the band is a warning, not by itself the statutory failure test.</text>
+</svg>

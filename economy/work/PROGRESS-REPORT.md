@@ -925,24 +925,237 @@ The global audit now sees two canonical draft files and eight station anchors. T
 
 **Verdict:** **ARCHITECTURE 06 AMENDMENT 03 IS EXECUTED. THE REGISTRY AND EXAMINATION CHECKER CONFLICTS ARE CLOSED. KILO MAY BUILD UNDER SKU-CH01 AND SKU-CH02. NO ECONOMY DISPLAY IS READY, ACCEPTED OR FINAL.**
 
-## Kilo Code Display Fixes Return (SKU-CH01 and SKU-CH02)
+
+## Auditor 2 Chief Architect Hybrid SVG Prompt Packs: Displays 01 and 02
 
 **Date:** 3 November 2026
 
 **Branch:** `arena/861081c9-mp`
 
-**Files changed:**
-- `economy/book/src/01-national-income-aggregates.html` (Display 01): Added `data-number-exempt` to "two markets" on line 62; fixed E01-S6 source locator to include `Table 5.2, page 78`.
-- `economy/book/src/02-price-indices-and-macro-stability.html` (Display 02): Added plain-text `CPI base 2024 = 100` in E02-S1 paragraph; added plain-text `IIP base 2022-23` in E02-S3 paragraph; added `data-number-exempt` to E02-S4 `<desc>` element; added `data-number-id` spans to `6%`, `4%`, `2%` axis labels; added `data-number-id` span to `4 Percent` in station-id; fixed E02-S5 source locator to include `Section 45ZB, page 12`; fixed E02-S6 source locator to include `Table 6.1, page 45`.
-- `economy/research/ECONOMY-NUMBER-LEDGER-01.tsv`: Deduplicated 13 duplicate number_id rows (E01-S2-NUM-001 through E02-S5-NUM-004), reducing from 488 to 475 unique rows.
-- `add_ledger_entries.py`: Fixed `num_id` → `nid` NameError; defined `NUMBER_LEDGER_HEADERS` to replace undefined `headers`.
+**Base:** `bcd545d051bce79b7d1a7ef97bb4c0295424dff5`
 
-**Verification:**
-- `verify_final2.py`: Exit 0 — zero em/en-dashes, all 6 station anchors per file, 4 inline SVGs per file, 6 source paragraphs per file, `@media print` CSS present.
-- `number_census.py --allow-unverified`: Exit 0 — 0 findings on both HTML files, 7 referenced IDs on Display 01, 6 on Display 02.
-- `speckit_unit_check.py --unit SKU-CH01 --mode implementation`: Exit 1 — 12 findings (all research ledger state: representations, assets, maths, facts, current duties, product stories; no HTML or locator findings).
-- `speckit_unit_check.py --unit SKU-CH02 --mode implementation`: Exit 1 — 12 findings (all research ledger state; no HTML, base treatment, source locator, or census findings).
+**Authority:** Chief Architect directive for comprehensive image prompt packs and SVG hybrid blueprints
 
-**Remaining work:** Research ledger entries for E01-S1 through E01-S6 and E02-S1 through E02-S6 (representations BUILT, assets BUILT/SERVED, mathematics RESEARCHED, facts RESEARCHED, current duties CLOSED) and product stories DEV_DONE.
+**Scope:** Display 01 National Income Aggregates and Display 02 Price Indices and Macro Stability; stations `E01-S1` to `E01-S6` and `E02-S1` to `E02-S6`
 
-**Dev status:** DEV_DONE for HTML and ledger mechanical fixes.
+### Prompt packs issued
+
+| Pack | Container | Entries | Controlled layer |
+|---|---|---:|---|
+| `economy/assets/prompts/IMAGE-PROMPTS-16X9-PANORAMIC.md` | SVG viewBox 0 0 1200 675 | 12 | One station master background or scene specification per Sprint 1 station |
+| `economy/assets/prompts/IMAGE-PROMPTS-4X3-MAINS-BOXES.md` | SVG viewBox 0 0 800 600 | 12 | One compact mechanism reference scene per Sprint 1 hand redraw asset |
+| `economy/assets/prompts/IMAGE-PROMPTS-1X1-SQUARE-BADGES.md` | SVG viewBox 0 0 600 600 | 12 | One generic educational station motif per Sprint 1 station, subsidiary to the linked master asset |
+
+Every entry carries a production layer prompt ID, the controlled asset ID, display and station, topic, aspect ratio, intended SVG container, art style, focal subject, SVG hybrid overlay package, data and fact gate, zero typography restriction and one copy ready Omni or Midjourney prompt. The panoramic overlay packages name all 48 Sprint 1 subtopics.
+
+The eight copy ready prompt blocks in the Display 01 and Display 02 blueprints remain design history. The three aspect partitioned packs are now the production prompt specification registers where wording, container, aspect ratio or release status differs.
+
+### Hybrid production rule
+
+The external image pipeline may generate text free background, mechanism reference or motif candidates from these packs. A generated file remains an unserved source candidate. It does not become a served asset until D1 evidence and the D2 route decision confirm the scene, the SVG overlay and data twin are complete, the creation or licence record and hash are registered, and Auditor 2 has passed desktop, phone and print proof.
+
+Kilo Code assembles a retained candidate as the lowest SVG layer through an `image` element. Charts, arrows, callout cards, labels, numbers and conclusions remain editable SVG or HTML above it. The 4:3 raster is only a memory aid; the hand route must remain complete with the raster hidden. A 1:1 badge is a generic educational motif. It is not an official emblem, statutory seal, currency design or separate asset request.
+
+### Ledger synchronisation
+
+| Register | Before | After | Position |
+|---|---:|---:|---|
+| Aspect partitioned prompt packs | 0 | 3 | 36 specified candidate entries |
+| Sprint 1 stations covered | 0 of 12 | 12 of 12 | One entry per station in each pack |
+| Sprint 1 subtopics named in panoramic overlays | 0 of 48 | 48 of 48 | Overlay specification only |
+| Controlled asset requests | 936 | 936 | No new asset row created |
+| Master and hand rows amended | 0 | 24 | Aspect, canvas target, Chief amendment, Auditor 2 amendment and prompt register links |
+| Omni queue rows annotated | 0 | 4 | Existing Sprint 1 master queue rows only |
+| Omni queue total | 141 | 141 | No count change |
+| Queue prompts released | 0 | 0 | Candidate generation is not served release |
+| Assets built or served | 0 | 0 | No image was generated in this return |
+
+The twelve Display 01 and Display 02 master rows now use the Chief directed 16:9 hybrid canvas target. The twelve hand rows retain 4:3 and record the 800 by 600 reference container. Asset creation routes, build statuses and auditor statuses were not advanced.
+
+### Validation
+
+| Command or gate | Result |
+|---|---|
+| Prompt pack field and cross reference validation | Pass: 3 packs, 36 unique prompt IDs, 12 stations per pack, 48 panoramic subtopic titles, 936 controlled assets, 141 queue rows, 0 released and 0 built |
+| `speckit_unit_check.py --mode design` | Exit 0; 44 units and 199 unit stories |
+| `SKU-VIS-01` implementation | Exit 1; built representations 0 of 624 and built assets 0 of 936 |
+| `SKU-CH01` implementation | Exit 1; 19 substantive findings unchanged |
+| `SKU-CH02` implementation | Exit 1; 31 substantive findings unchanged |
+| Economy unit tests | 37 of 37 pass |
+| `audit_economy.py --allow-incomplete` | Exit 0; 25 substantive incomplete gates reported |
+| `audit_economy.py` strict | Exit 1; 25 substantive incomplete gates |
+| `git diff --check` | Exit 0 |
+
+One validation cycle corrected the exact subtopic title `Weights, base 2024 and linking` in the panoramic overlay index. The full field and cross reference validation then passed from the first entry.
+
+### Next accountable actions
+
+1. The external image pipeline may generate candidates by prompt ID and return each file with dimensions, creation record and SHA 256. Unreviewed candidates belong in source storage, not in a chapter.
+2. Kilo must not embed a candidate until the station D1 evidence and D2 route decision retain it. At assembly, Kilo must add the SVG overlay, accessible title and description, alt text route and data twin, then record the served hash in the controlled asset system.
+3. Auditor 2 will reject any candidate with readable or pseudo typography, numerals, an official looking emblem, an invented boundary, a named person likeness or a scene that contradicts the overlay fact.
+4. Displays 03 to 26 enter the same aspect partitioned system only through their station D1 evidence and D2 asset route decisions. This return does not create speculative prompts for unresearched stations.
+
+**Verdict:** **SPRINT 1 HYBRID IMAGE PROMPT PACKS ARE ISSUED FOR DISPLAYS 01 AND 02. THIRTY SIX CANDIDATE SPECIFICATIONS ARE CONTROLLED. NO IMAGE IS GENERATED, RELEASED FOR SERVED USE OR BUILT. NO ECONOMY DISPLAY IS READY, ACCEPTED OR FINAL.**
+
+
+## Auditor 2 SVG Prototype Build and Review: Displays 01 and 02
+
+**Date:** 3 November 2026
+
+**Branch:** `arena/861081c9-mp`
+
+**Base:** `eb4f2f30d8bf029d2c3a52e9c832ae03df151d8d`
+
+**Authority:** User instruction that Auditor 2 should create and review proper SVG files and state the raster image list explicitly.
+
+**Scope:** Display 01 National Income Aggregates and Display 02 Price Indices and Macro Stability; stations `E01-S1` to `E01-S6` and `E02-S1` to `E02-S6`.
+
+### SVG files issued
+
+| Family | Count | Location | Review verdict |
+|---|---:|---|---|
+| Panoramic masters and components | 14 | `economy/assets/generated/prototypes/panoramic/` | PASS FOR IMPLEMENTOR PROTOTYPE USE |
+| Hand routes | 12 | `economy/assets/generated/prototypes/hand/` | PASS AS VECTOR PEN ROUTE PROTOTYPE |
+| Square motifs | 12 | `economy/assets/generated/prototypes/badges/` | PASS AS SUBSIDIARY VECTOR MOTIF |
+| Prototype index | 1 | `economy/assets/generated/prototypes/README.md` | Controlling implementor index |
+| Formal review | 1 | `economy/assets/SVG-PROTOTYPE-REVIEW-D01-D02-01.md` | Defects, proofs, data limits and image route |
+
+The ten existing blueprint plates were extracted into standalone files. D01-A, D01-B, D01-C and D01-E received geometry corrections after labelled rendering. Auditor 2 created the missing panoramic masters for `E01-S4`, `E01-S6`, `E02-S2` and `E02-S4`, then created all twelve hand prototypes and all twelve badge motifs.
+
+### Route disposition given to the user
+
+No external image is requested for the Sprint 1 hand assets or badge motifs because pure SVG prototypes are now available.
+
+The twelve 16:9 panoramic physical scenes remain the explicit external image request list in `economy/assets/prompts/IMAGE-PROMPTS-16X9-PANORAMIC.md`. They are optional background candidates and do not block Kilo Code from adapting the SVG master geometry.
+
+The three prompt packs and `economy/assets/ASSET-GENERATION-SYSTEM-01.md` now record this route update. The Display 01 and Display 02 blueprints direct Kilo to the standalone reviewed files rather than the fenced design blocks.
+
+### Ledger position
+
+| Item | Before | After |
+|---|---:|---:|
+| Standalone Sprint 1 SVG prototypes | 0 | 38 |
+| Controlled asset requests | 936 | 936 |
+| Master, hand and component rows linked to prototypes | 0 | 26 |
+| Omni queue rows | 141 | 141 |
+| Queue prompts released | 0 | 0 |
+| Assets marked built or served | 0 | 0 |
+
+A prototype link in an asset row does not change the build status or auditor status.
+
+### Review proof
+
+| Check | Result |
+|---|---|
+| XML parse | 38 of 38 pass |
+| ViewBox and dimensions | 1200 by 675, 800 by 600 and 600 by 600 match the assigned routes |
+| Controlled asset identity | Every prototype resolves to the 936 row asset ledger |
+| Accessibility metadata | One title, one description, `role="img"` and a title reference in every file |
+| External dependency | Zero scripts, raster image elements and external links |
+| Full render | Every file rendered at source size with DejaVu Sans regular and bold |
+| Phone render | Every file rendered at 390 px wide, or 300 px for badges, as a defect finding proof |
+| Grayscale | Panoramic, hand and badge contact sheets remained readable without colour alone |
+| Prompt pack validation | Pass: 3 packs, 36 entries, 12 stations, 48 panoramic subtopics, 936 assets, 141 queue rows, 0 released and 0 built |
+| `speckit_unit_check.py --mode design` | Exit 0; 44 units and 199 unit stories |
+| `SKU-VIS-01` implementation | Exit 1; built representations 0 of 624 and built assets 0 of 936 |
+| `SKU-CH01` implementation | Exit 1; 19 substantive findings unchanged |
+| `SKU-CH02` implementation | Exit 1; 31 substantive findings unchanged |
+| Economy unit tests | 37 of 37 pass |
+| `audit_economy.py --allow-incomplete` | Exit 0; 25 substantive incomplete gates reported |
+| `audit_economy.py` strict | Exit 1; 25 substantive incomplete gates |
+| `git diff --check` | Exit 0 |
+
+### Directions to Kilo Code
+
+1. Start D3 visual adaptation from the prototype matched to the controlled asset ID.
+2. Preserve accessible titles, descriptions, reading order and arrow direction unless a documented D1 fact requires a change.
+3. Replace teaching or schematic values only from deposited and located sources, with number registration and a table or text data twin.
+4. Restack or split panoramic masters for the phone layout. Do not rely on a miniature 1200 px plate without an accessible data twin.
+5. Treat the hand SVG as a pen route specification. Genuine Mains ink remains a separate production duty.
+6. Do not mark any asset `BUILT` or `SERVED` from prototype existence alone.
+
+**Verdict:** **THIRTY EIGHT SPRINT 1 SVG PROTOTYPES PASS FOR IMPLEMENTOR PROTOTYPE USE. TWELVE PANORAMIC SCENES REMAIN THE ONLY EXPLICIT EXTERNAL IMAGE REQUEST LIST. NO ASSET IS BUILT OR SERVED BY THIS RETURN. NO ECONOMY DISPLAY IS READY, ACCEPTED OR FINAL.**
+
+
+## Auditor 2 Sprint 1 Implementor Support Package: Displays 01 and 02
+
+**Date:** 3 November 2026
+
+**Branch:** `arena/861081c9-mp`
+
+**Minimum SVG ancestry:** `68b3412653fa852702e8b6c283da52d71e77a8c8`
+
+**Authority:** User instruction to plan and design implementor support while the twelve panoramic images are generated.
+
+### Support files issued
+
+| File | Function |
+|---|---|
+| `economy/work/IMPLEMENTOR-SUPPORT-PLAN-01.md` | Sprint 1 return sequence, parallel lanes, station work packets and production gates |
+| `economy/prompts/KILO-SPRINT1-MASTER-PROMPT-04.md` | Copy ready Kilo Code prompt for ECO-R0 to ECO-R8 and ECO-IMG-01 |
+| `economy/assets/source/IMAGE-CANDIDATE-INTAKE-01.md` | Intake, rejection, D2 and served release contract for user generated scenes |
+| `economy/assets/source/IMAGE-CANDIDATE-MANIFEST-01.tsv` | Twelve controlled image rows at `AWAITING_USER_GENERATION` |
+
+Prompt 04 supersedes the Sprint 1 work order in earlier startup prompts where the resource baseline, official storage root, display order or visual route differs. The earlier prompts now carry a status note to that effect.
+
+### Work that proceeds while images are generated
+
+Kilo Code is directed to begin ECO-R0 baseline and duplicate removal, ECO-R1 book shelf and OCR closure, ECO-R2 official statistical deposits and ECO-R3 examination source lock without waiting for panoramic files.
+
+ECO-IMG-01 begins when the user supplies image files. It records originals, dimensions, hashes, creation records and candidate decisions. Candidate intake does not authorise chapter insertion or served status.
+
+### Position preserved
+
+| Surface | Position |
+|---|---:|
+| Reviewed SVG prototypes | 38 |
+| Controlled assets | 936 |
+| Built assets | 0 |
+| Omni queue rows | 141 |
+| Prompts released for served use | 0 |
+| Panoramic candidates deposited | 0 |
+| Verified number rows | 0 |
+| Question ledger rows | 0 |
+
+No production HTML was edited in this support return. No asset or display status was advanced.
+
+**Verdict:** **SPRINT 1 NOW HAS A CURRENT IMPLEMENTOR SUPPORT PLAN, A COPY READY KILO PROMPT AND A CONTROLLED IMAGE INTAKE ROUTE. SOURCE AND EVIDENCE WORK MUST PROCEED IN PARALLEL WITH IMAGE GENERATION. NO ECONOMY DISPLAY IS READY, ACCEPTED OR FINAL.**
+
+
+## Auditor 2 Sprint 1 D1 Evidence and Data Twin Specification
+
+**Date:** 3 November 2026
+
+**Branch:** `arena/861081c9-mp`
+
+**Scope:** Display 01 National Income Aggregates and Display 02 Price Indices and Macro Stability
+
+### Specification issued
+
+| File | Function |
+|---|---|
+| `economy/work/SPRINT1-D1-DATA-TWIN-SPEC-01.md` | D1 packet, derivation register, HTML twin rule, SVG encoding rule and quality checks |
+| `economy/research/SPRINT1-DATA-TWIN-SPEC-01.tsv` | Twenty four machine readable evidence specifications, two for each Sprint 1 station |
+
+Each TSV row states the evidence object to deposit, publisher family, canonical directory, geography, period, variables, unit, denominator, base or vintage rule, required locator, derivation, HTML twin columns, SVG encoding, number ledger transfer, quality checks and fallback.
+
+### Validation
+
+| Check | Result |
+|---|---:|
+| Specification rows | 24 |
+| Stations covered | 12 of 12 |
+| Evidence slots per station | 2 |
+| Rows marked deposited | 0 |
+| Rows at `SPEC_ONLY_NOT_DEPOSITED` | 24 |
+| Forbidden em or en dashes | 0 |
+
+One malformed TSV row was found during validation because the monetary transmission row lacked its base or vintage field. The field was restored and the register was reparsed successfully.
+
+### Direction to Kilo Code
+
+Execute the primary and secondary row for each station during ECO-R2, ECO-R4 and ECO-R5. A row may leave `SPEC_ONLY_NOT_DEPOSITED` only after the official file exists at the canonical path, its SHA 256 matches the inventory, the exact locator is opened and the transformation recalculates.
+
+This specification is not a parallel number ledger. Verified values must still enter the official source inventory, RR-17 or RR-18, the Economy number ledger and the HTML data twin.
+
+**Verdict:** **THE SPRINT 1 D1 AND DATA TWIN DESIGN IS COMPLETE. OFFICIAL DEPOSITS, VERIFIED NUMBERS AND BUILT ASSETS REMAIN AT ZERO. NO ECONOMY DISPLAY IS READY, ACCEPTED OR FINAL.**

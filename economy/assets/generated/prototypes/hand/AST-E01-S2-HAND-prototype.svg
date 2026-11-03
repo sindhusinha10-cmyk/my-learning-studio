@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-labelledby="e01s2-title e01s2-desc" data-prototype-status="AUDITOR2_REVIEWED_NOT_SERVED" data-controlled-asset="AST-E01-S2-HAND">
+  <title id="e01s2-title">Gross to Per Person</title>
+  <desc id="e01s2-desc">GDP moves through depreciation and residence to a per capita average.</desc>
+  <defs>
+    <marker id="e01s2-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#12355B"/>
+    </marker>
+    <style>
+      .e01s2-title { font: 700 31px Arial, Helvetica, sans-serif; fill: #12355B; text-anchor: middle; }
+      .e01s2-node { font: 700 20px Arial, Helvetica, sans-serif; fill: #FFFFFF; text-anchor: middle; }
+      .e01s2-rule { font: 700 20px Arial, Helvetica, sans-serif; fill: #7C2D12; text-anchor: middle; }
+      .e01s2-line { stroke: #12355B; stroke-width: 4; fill: none; marker-end: url(#e01s2-arrow); }
+    </style>
+  </defs>
+  <rect width="800" height="600" fill="#FFFFFF"/>
+  <text x="400" y="52" class="e01s2-title">Gross to Per Person</text>
+  <rect x="220" y="92" width="360" height="58" rx="14" fill="#12355B"/>
+  <text x="400" y="129" class="e01s2-node">GDP</text>
+  <path d="M 400 153 L 400 164" class="e01s2-line"/>
+  <rect x="220" y="168" width="360" height="58" rx="14" fill="#0E7C7B"/>
+  <text x="400" y="192" class="e01s2-node">minus depreciation</text>
+  <text x="400" y="216" class="e01s2-node">= NDP</text>
+  <path d="M 400 229 L 400 240" class="e01s2-line"/>
+  <rect x="220" y="244" width="360" height="58" rx="14" fill="#B45309"/>
+  <text x="400" y="268" class="e01s2-node">plus NFIA</text>
+  <text x="400" y="292" class="e01s2-node">= NNP</text>
+  <path d="M 400 305 L 400 316" class="e01s2-line"/>
+  <rect x="220" y="320" width="360" height="58" rx="14" fill="#6D28D9"/>
+  <text x="400" y="357" class="e01s2-node">divide by population</text>
+  <path d="M 400 381 L 400 392" class="e01s2-line"/>
+  <rect x="220" y="396" width="360" height="58" rx="14" fill="#7C2D12"/>
+  <text x="400" y="433" class="e01s2-node">PER CAPITA</text>
+  <rect x="90" y="500" width="620" height="58" rx="16" fill="#FEF3C7" stroke="#B45309" stroke-width="3"/>
+  <text x="400" y="537" class="e01s2-rule">Name price basis at every step.</text>
+</svg>

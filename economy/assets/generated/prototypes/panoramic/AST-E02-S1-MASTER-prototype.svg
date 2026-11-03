@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" data-prototype-status="AUDITOR2_REVIEWED_NOT_SERVED" data-controlled-asset="AST-E02-S1-MASTER" role="img" aria-labelledby="d02b-title d02b-desc">
+  <title id="d02b-title">Laspeyres price index calculation</title>
+  <desc id="d02b-desc">A base basket is priced in the base period and again in the current period. The current cost divided by base cost, multiplied by 100, gives the index.</desc>
+  <defs>
+    <marker id="d02b-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#12355B"/>
+    </marker>
+    <style>
+      .d02b-title { font: 700 34px Arial, Helvetica, sans-serif; fill: #12355B; }
+      .d02b-head { font: 700 21px Arial, Helvetica, sans-serif; fill: #FFFFFF; text-anchor: middle; }
+      .d02b-cell { font: 400 21px Arial, Helvetica, sans-serif; fill: #1F2937; text-anchor: middle; }
+      .d02b-formula { font: 700 25px Arial, Helvetica, sans-serif; fill: #7C2D12; text-anchor: middle; }
+      .d02b-line { stroke: #12355B; stroke-width: 4; marker-end: url(#d02b-arrow); }
+    </style>
+  </defs>
+  <rect width="1200" height="675" fill="#FFFFFF"/>
+  <text x="600" y="52" text-anchor="middle" class="d02b-title">The Index Machine: Same Basket, New Prices</text>
+  <rect x="55" y="95" width="1090" height="56" fill="#12355B"/>
+  <text x="180" y="132" class="d02b-head">ITEM</text>
+  <text x="390" y="132" class="d02b-head">BASE QUANTITY</text>
+  <text x="610" y="132" class="d02b-head">BASE PRICE</text>
+  <text x="825" y="132" class="d02b-head">CURRENT PRICE</text>
+  <text x="1025" y="132" class="d02b-head">CURRENT COST</text>
+  <rect x="55" y="151" width="1090" height="52" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="180" y="186" class="d02b-cell">Rice</text><text x="390" y="186" class="d02b-cell">10</text><text x="610" y="186" class="d02b-cell">40</text><text x="825" y="186" class="d02b-cell">46</text><text x="1025" y="186" class="d02b-cell">460</text>
+  <rect x="55" y="203" width="1090" height="52" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="180" y="238" class="d02b-cell">Milk</text><text x="390" y="238" class="d02b-cell">20</text><text x="610" y="238" class="d02b-cell">25</text><text x="825" y="238" class="d02b-cell">28</text><text x="1025" y="238" class="d02b-cell">560</text>
+  <rect x="55" y="255" width="1090" height="52" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="180" y="290" class="d02b-cell">Bus travel</text><text x="390" y="290" class="d02b-cell">30</text><text x="610" y="290" class="d02b-cell">10</text><text x="825" y="290" class="d02b-cell">11</text><text x="1025" y="290" class="d02b-cell">330</text>
+  <rect x="95" y="350" width="430" height="110" rx="18" fill="#E0F2FE" stroke="#12355B" stroke-width="3"/>
+  <text x="310" y="392" class="d02b-formula">Base cost = 1200</text>
+  <text x="310" y="427" class="d02b-cell">400 + 500 + 300</text>
+  <rect x="675" y="350" width="430" height="110" rx="18" fill="#FEF3C7" stroke="#B45309" stroke-width="3"/>
+  <text x="890" y="392" class="d02b-formula">Current cost = 1350</text>
+  <text x="890" y="427" class="d02b-cell">460 + 560 + 330</text>
+  <line x1="530" y1="405" x2="668" y2="405" class="d02b-line"/>
+  <rect x="190" y="505" width="820" height="95" rx="18" fill="#FFFFFF" stroke="#7C2D12" stroke-width="3"/>
+  <text x="600" y="545" class="d02b-formula">Index = 1350 / 1200 x 100 = 112.5</text>
+  <text x="600" y="578" class="d02b-cell">Price rise for this fixed basket = 12.5 percent. Teaching example only.</text>
+</svg>

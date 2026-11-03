@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-labelledby="badge-e01-s2-title badge-e01-s2-desc" data-prototype-status="AUDITOR2_REVIEWED_NOT_SERVED" data-controlled-asset="AST-E01-S2-MASTER">
+  <title id="badge-e01-s2-title">Generic educational motif for E01-S2: Aggregate Bridge</title>
+  <desc id="badge-e01-s2-desc">A generic educational station motif. It is not an official emblem and carries no data value.</desc>
+  <defs>
+    <marker id="badge-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#12355B"/>
+    </marker>
+    <style>
+      .badge-code { font: 700 30px Arial, Helvetica, sans-serif; fill: #12355B; text-anchor: middle; }
+      .badge-label { font: 700 24px Arial, Helvetica, sans-serif; fill: #334155; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect width="600" height="600" fill="#FFFFFF"/>
+  <circle cx="300" cy="285" r="215" fill="#FFF9E8" stroke="#12355B" stroke-width="9"/>
+  <circle cx="300" cy="285" r="188" fill="none" stroke="#0E7C7B" stroke-width="4"/>
+  <path d="M 180 345 C 245 255, 355 255, 420 345" fill="none" stroke="#12355B" stroke-width="14"/><rect x="291" y="268" width="18" height="28" rx="4" fill="#0E7C7B" transform="rotate(0 300 330)"/><rect x="291" y="268" width="18" height="28" rx="4" fill="#0E7C7B" transform="rotate(45 300 330)"/><rect x="291" y="268" width="18" height="28" rx="4" fill="#0E7C7B" transform="rotate(90 300 330)"/><rect x="291" y="268" width="18" height="28" rx="4" fill="#0E7C7B" transform="rotate(135 300 330)"/><rect x="291" y="268" width="18" height="28" rx="4" fill="#0E7C7B" transform="rotate(180 300 330)"/><rect x="291" y="268" width="18" height="28" rx="4" fill="#0E7C7B" transform="rotate(225 300 330)"/><rect x="291" y="268" width="18" height="28" rx="4" fill="#0E7C7B" transform="rotate(270 300 330)"/><rect x="291" y="268" width="18" height="28" rx="4" fill="#0E7C7B" transform="rotate(315 300 330)"/><circle cx="300" cy="330" r="48" fill="#0E7C7B"/><circle cx="300" cy="330" r="16" fill="#FFF9E8"/><circle cx="215" cy="395" r="17" fill="#B45309"/><circle cx="300" cy="405" r="17" fill="#B45309"/><circle cx="385" cy="395" r="17" fill="#B45309"/>
+  <text x="300" y="545" class="badge-code">E01-S2</text>
+  <text x="300" y="578" class="badge-label">Aggregate Bridge</text>
+</svg>
