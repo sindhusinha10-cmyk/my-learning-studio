@@ -16,7 +16,7 @@
 | English implementor | Cline Lane A and Cline Lane B |
 | Economy implementor | Kilo Code |
 | Programme, visual and audit owner | Auditor 2, actively supporting Cline and Kilo during implementation |
-| Chief oversight and support | Chief Architect on `arena/fee-master`, reactivated through `book/CHIEF-ARCHITECT-REACTIVATION-AND-SUPPORT-PROMPT-04.md` |
+| Chief oversight and support | Chief Architect on `arena/fee-master`, reactivated through `book/CHIEF-ARCHITECT-ROLE-HISTORY-AND-CURRENT-MISSION-PROMPT-05.md`; Prompt 04 retained as detailed annex |
 | Auditor support contract | `book/AUDITOR2-ACTIVE-SUPPORT-PROTOCOL-01.md` |
 | Current verdict | `PROGRAMME ISSUED. EXECUTION READY. NO ENGLISH STATION OR ECONOMY DISPLAY IS ACCEPTED.` |
 
@@ -201,7 +201,7 @@ Lane A lands the shared source register first. Lane B uses `CLINE-B-SOURCE-EVIDE
 
 ## 7. Auditor 2, Chief Architect and user work
 
-The Auditor lane is active production support, not passive review. The operating contract is `book/AUDITOR2-ACTIVE-SUPPORT-PROTOCOL-01.md`. Auditor 2 helps Cline and Kilo before, during and after each return. The Chief Architect is requested to support Polity, authority-side deposits and images through `book/CHIEF-ARCHITECT-REACTIVATION-AND-SUPPORT-PROMPT-04.md`. If Auditor 2 and the Chief cannot produce a proper raster candidate, Auditor 2 gives the user the exact prompt for Omni Flow and reviews the returned candidate.
+The Auditor lane is active production support, not passive review. The operating contract is `book/AUDITOR2-ACTIVE-SUPPORT-PROTOCOL-01.md`. Auditor 2 helps Cline and Kilo before, during and after each return. The Chief Architect is requested to support Polity, authority-side deposits and images through `book/CHIEF-ARCHITECT-ROLE-HISTORY-AND-CURRENT-MISSION-PROMPT-05.md`, with Prompt 04 retained as a detailed annex. If Auditor 2 and the Chief cannot produce a proper raster candidate, Auditor 2 gives the user the exact prompt for Omni Flow and reviews the returned candidate.
 
 | Work | Output |
 |---|---|
@@ -277,7 +277,7 @@ Planning artefacts, prototypes, prompts or checker passes alone do not complete 
 2. Give Cline `economy/prompts/CLINE-ECONOMY-LANE-C-PLAN-PROMPT-01.md` in Plan Mode. Return the Plan output to Auditor 2 before using the Lane C Act prompt.
 3. Give Auditor 1 `language/english/prompts/AUDITOR1-AMAN-SPIRAL-FORENSIC-ANALYSIS-PROMPT-01.md` for work on `arena/edcf8c4f-mp`.
 4. Hold the English Cline Lane A and B prompts until Auditor 2 releases English production after the Aman spiral synthesis.
-5. Send the detailed Chief reactivation prompt in `book/CHIEF-ARCHITECT-REACTIVATION-AND-SUPPORT-PROMPT-04.md`. The shorter `book/CHIEF-NOTIFICATION-ENGLISH-ECONOMY-01.md` may accompany it as a summary.
+5. Send the current Chief role, history and mission prompt in `book/CHIEF-ARCHITECT-ROLE-HISTORY-AND-CURRENT-MISSION-PROMPT-05.md`. Prompt 04 may accompany it as the detailed support annex. The shorter `book/CHIEF-NOTIFICATION-ENGLISH-ECONOMY-01.md` is only a summary.
 6. Begin Auditor image and prototype queue items that unblock Sprint 1 and English analysis without waiting for production prose.
 
 **Verdict:** **ONE INTEGRATED PROGRAMME IS ISSUED. CLINE OWNS ENGLISH IN TWO PLAN THEN ACT LANES. KILO OWNS REMAINING ECONOMY. AUDITOR 2 OWNS CONTROL, VISUAL SUPPORT AND ACCEPTANCE. PLANNING IS EXECUTION READY, NOT COMPLETE. NO STATION OR DISPLAY IS ACCEPTED.**

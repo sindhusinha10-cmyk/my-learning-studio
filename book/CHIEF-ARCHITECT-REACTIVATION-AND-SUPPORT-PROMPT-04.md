@@ -1,5 +1,6 @@
 # Chief Architect Reactivation and Support Prompt 04
 
+**CURRENT LAUNCH NOTE:** Send `book/CHIEF-ARCHITECT-ROLE-HISTORY-AND-CURRENT-MISSION-PROMPT-05.md` as the current Chief prompt. Prompt 04 remains a detailed support annex. Where Prompt 04 describes an earlier launch state or ownership, Prompt 05 and `economy/work/ECONOMY-TWO-LANE-ALLOCATION-01.md` control.
 Copy everything from `BEGIN CHIEF ARCHITECT PROMPT` to `END CHIEF ARCHITECT PROMPT` to the Chief Architect. The annexes form part of the prompt. This file is the detailed role reactivation prompt requested by the Project Lead. The shorter `book/CHIEF-NOTIFICATION-ENGLISH-ECONOMY-01.md` remains a notification summary and does not replace this prompt.
 
 | Item | Value |

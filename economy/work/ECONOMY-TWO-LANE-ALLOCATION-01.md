@@ -15,7 +15,8 @@
 | 1 | Kilo Code | Start K0 baseline reconciliation now | `economy/prompts/KILO-ECONOMY-LANE-K-MASTER-PROMPT-06.md` |
 | 2 | Cline | Start Plan Mode now; edit nothing in that return | `economy/prompts/CLINE-ECONOMY-LANE-C-PLAN-PROMPT-01.md` |
 | 3 | Auditor 1 | Start Aman access proof and pages 1 to 30 on `arena/edcf8c4f-mp` | `language/english/prompts/AUDITOR1-AMAN-SPIRAL-FORENSIC-ANALYSIS-PROMPT-01.md` |
-| 4 | Cline | Use Act prompt only after the Plan return is approved | `economy/prompts/CLINE-ECONOMY-LANE-C-ACT-PROMPT-01.md` |
+| 4 | Chief Architect | Start C0 role reaffirmation and branch census on `arena/fee-master` | `book/CHIEF-ARCHITECT-ROLE-HISTORY-AND-CURRENT-MISSION-PROMPT-05.md` |
+| 5 | Cline | Use Act prompt only after the Plan return is approved | `economy/prompts/CLINE-ECONOMY-LANE-C-ACT-PROMPT-01.md` |
 
 Auditor 2 continues the Aman spiral synthesis and audits all returns. English production prompts for Cline remain preserved and corrected, but they are on hold for this launch.
 

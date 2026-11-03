@@ -1,6 +1,6 @@
 # Chief Notification 01: English and Economy Way of Working
 
-**Status:** Short notification summary. For the Chief Architect role reactivation requested by the Project Lead, send `book/CHIEF-ARCHITECT-REACTIVATION-AND-SUPPORT-PROMPT-04.md`. That detailed prompt restates the Chief office, Polity custodianship, branch map, prior guidance, current state, image support and authority-side help requested.
+**Status:** Short notification summary. For the Chief Architect role reactivation requested by the Project Lead, send `book/CHIEF-ARCHITECT-ROLE-HISTORY-AND-CURRENT-MISSION-PROMPT-05.md`. Prompt 05 restates the Chief office, what the Chief and the wider team already did, the current Kilo, Cline and Auditor 1 launch, Polity custodianship, branch custody, image support and authority-side help requested. Prompt 04 remains the detailed support annex.
 
 Copy the fenced message below only when a short notification is sufficient. It records the English and Economy operating model and asks for the decisions or deposits above Auditor 2 level.
 
