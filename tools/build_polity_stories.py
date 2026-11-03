@@ -162,6 +162,61 @@ def build(root, index_path):
                         % (story["blueprint_stations"], story["served_stations"], story["verdict"]),
         })
 
+    # wave 8: the Auditor 1 representation and arithmetic findings, one story per
+    # page and check, so a fixed page stops producing a row on regeneration
+    spec = {
+        "RP01": ("W8", "1", "prose", "paragraphs cut to the 45 word ceiling",
+                 "the rule, the exception and the consequence split into three sentences",
+                 "a paragraph of 46 words must make the command fail again"),
+        "RP02": ("W8", "2", "structure", "native lists where the prose already enumerates",
+                 "the taxonomy, authority, sequence, exception or consequence the prose names",
+                 "removing the list must make the command fail again"),
+        "RP03": ("W8", "2", "structure", "a table where the prose already compares",
+                 "every cell of the comparison the prose states",
+                 "deleting the table must make the command fail again"),
+        "RP04": ("W8", "2", "figure", "a station specific drawing: article, number, actor",
+                 "the mechanism, the numbers and the article the station argues",
+                 "a drawing with no article and no number must fail again"),
+        "RP05": ("W8", "1", "arithmetic", "a worked sum with rule, derivation, example and error",
+                 "the base, the operation and the result the station's rule produces",
+                 "deleting the worked line must fail again"),
+        "RP06": ("W8", "2", "fact-check", "a trap pair where the page documents none",
+                 "the wrong statement an examiner offers, corrected from a source",
+                 "a page with no trap marker must fail again"),
+        "RP07": ("W8", "2", "raster", "one served raster with an overlay contract",
+                 "three facts the picture cannot say",
+                 "a page serving no raster must fail again"),
+        "RP08": ("W8", "3", "interaction", "one static first interactive pattern",
+                 "a second view of a fact already printed, with no-script twin",
+                 "removing the reveal must fail again"),
+        "RP09": ("W8", "3", "figure", "a drawing with more than six labels or a reason in writing",
+                 "the six facts a titled box cannot carry",
+                 "a drawing at six labels must fail again"),
+    }
+    try:
+        rep = run_json([sys.executable, os.path.join(HERE, "representation_audit.py"),
+                        "--root", root, "--json"])[0]["findings"]
+    except (SystemExit, KeyError):
+        rep = {}
+    for code, (wave, priority, kind, carrier, facts, negative) in spec.items():
+        per_page = {}
+        for finding in rep.get(code, []):
+            page = finding.get("page")
+            if page:
+                per_page[page] = per_page.get(page, 0) + 1
+        for page, count in sorted(per_page.items()):
+            rows.append({
+                "story_id": "P-%s-%s" % (code, slug(page)[:24]),
+                "wave": wave, "priority": priority, "depends_on": "",
+                "kind": kind, "display": "", "page": page, "station": "",
+                "carrier": carrier, "facts": facts,
+                "acceptance_criteria": "the page returns no %s finding, and no other page gained one" % code,
+                "negative_test": negative,
+                "test_command": "python3 tools/representation_audit.py --root <tree> --check %s --page %s" % (code, page),
+                "status": "TODO",
+                "evidence": "%d %s finding(s) on this page" % (count, code),
+            })
+
     for index, finding in enumerate(census_findings(root, "FC01"), start=1):
         rows.append({
             "story_id": "P-FC-%03d" % index, "wave": "W4", "priority": "2", "depends_on": "",

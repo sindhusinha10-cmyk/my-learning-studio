@@ -102,3 +102,12 @@ polity	P81	W9	CP6	polity/speckit/00-CONSTITUTION.md	twelve clauses binding every
 polity	P82	W9	CP6	polity/speckit/01 to 07 and README	the spec, the plan, the contracts, the waves, the tests, the human review, the quickstart, the entry point	9	read	none	done
 polity	P83	W9	CP6	tools/next_work.py	three exits that mean three things, and dependencies that withhold a child	3	test_story_framework	ledger	done
 polity	P84	W9	CP6	tools/tests/test_story_framework.py	eight cases on the framework, 0 failures	8	exit 0	none	done
+polity	P84	W10	CP7	s9-1 10-amendment-basic-structure.html	correct the Article 368(2) figure label and add check RP10	1	representation_audit --check RP10	read	ready
+polity	P85	W10	CP7	24, 19 and 12	split 311 over long paragraphs on three pages, keeping every gloss	311	representation_audit --check RP01 --page	audit	ready
+polity	P86	W10	CP7	MATH-DUTY-01.tsv	98 open arithmetic duties, majority and money share first	98	build_math_duty --check	audit	ready
+polity	P87	W10	CP7	RP04	18 duplicated drawings and 9 drawings with no article and no number	27	representation_audit --check RP04	audit	ready
+polity	P88	W10	CP7	30 exam items and 12 Mains questions	the expandable station row, pattern three of INTERACTIVE-SVG-SPEC-01	42	representation_audit --check RP08	audit	blocked
+polity	P89	W10	CP7	RP06	a trap pair and a ledger row on 17 displays, 02 and 05 first	17	representation_audit --check RP06	audit	ready
+polity	P90	W10	CP7	7 scene plates	raster plus annotation overlay plus legend of three, licence recorded	7	asset_register --check	audit	blocked
+polity	P91	W10	CP7	28b 28c 28d 29c	a provenance label on every item, official rows with year paper and key	30	census_built_surface --check QP01	audit	ready
+polity	P92	W10	CP7	polity/research	numbered requests matched to numbered results, four ledgers, current registers reconciled	1	intake check	pack	ready

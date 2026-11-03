@@ -418,3 +418,12 @@ Every number below came from a command in this session, unpiped.
 | 76 | `tools/next_work.py` | 5f12ceaf9640 | the queue: 0 work exists, 2 unreadable ledger, 3 every story DONE, dependencies respected so a child is withheld until its parent closes |
 | 77 | `tools/blueprint_parity.py` | 916c2a6d86f9 | blueprint against served per display, 28 displays, 16 mismatches, and it refuses a missing index rather than reporting zero |
 | 78 | `tools/tests/test_story_framework.py` | ce85ad7d9fb8 | eight cases on the framework itself: schema, determinism, exit 0 and 3 and 2, dependency withholding, board counts, header refusal |
+| 79 | `polity/audit/AUDITOR-1-PROMPT-01-REPORT.md` | e37e14e84a6e | 28592 | the Auditor 1 return for prompt 01: 42 displays measured, 5 real defect classes with station names, 27,000 words replaced by nine bounded units |
+| 80 | `polity/audit/MATH-DUTY-01.tsv` | 7da3bb996fc0 | 144419 | 436 station rows, 98 arithmetic duties open, 13 sum shaped sentences of which 7 survive reading, 325 stations recorded not applicable with the reason |
+| 81 | `polity/audit/ASSET-REGISTER-01.tsv` | f5576160b7fb | 11338 | 76 source assets, 7 served, all 7 on displays 01a 01b 01c, 21 stock jpegs with no licence recorded and none served |
+| 82 | `polity/audit/FACT-LEDGER-01.tsv` | e7f04a4dde72 | 7109 | 12 claim rows: 1 suspect and contradicted by its own page, 1 confirmed identifier defect, 2 arithmetic consistent, 8 unverified because no source of record could be opened |
+| 83 | `tools/representation_audit.py` | 50a265ebc044 | 16010 | nine checks on the built surface, RP01 to RP09, plus a page filter so every story's acceptance criterion is one command |
+| 84 | `tools/asset_register.py` | 4f23bc75b0c8 | 7941 | source assets against served assets, dimensions read from the file header, refuses a tree with no assets with exit 2 |
+| 85 | `tools/build_math_duty.py` | fc4c69356958 | 9251 | the station level mathematics duty register, generated from the book, with the reason recorded where no countable rule exists |
+| 86 | `tools/tests/test_representation_audit.py` | ab5b26ff7951 | 8941 | ten cases, 0 failures, including the 44 and 46 word ceiling edge, a copied figure, a rule with and without a sum, and three tools exiting 2 |
+| 87 | `polity/work/stories/00-INDEX-AUDITOR-1.md` | 3f08c188d560 | 1238 | eight stories A1-S-01 to A1-S-08 with persona, need, benefit, command acceptance criteria and negative tests, DEV_DONE and ACCEPTED kept apart |
