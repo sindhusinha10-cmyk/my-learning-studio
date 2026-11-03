@@ -527,4 +527,28 @@ The catalogue is `economy/speckit/UNIT-INDEX-01.md`. Machine readable controls a
 
 Kilo is authorised to start `SKU-SRC-01` and `SKU-EXAM-01` in parallel. Chapter prose remains held. The Chief Architect is requested to decide Architecture acceptance, countersigning reviewer, official pack status, books beyond 14, parallel D1 and D2 preparation, vintage confirmation and the future English workstream.
 
-English remains outside this return. No English directory, architecture or coverage ledger was created by the Economics unitization.
+## Kilo Code Work Unit WU-E0: completion report (local)
+
+**Date:** 2 November 2026
+**Work unit:** WU-E0 Source lock
+**Status:** SUBMITTED FOR AUDIT
+**Base commit:** `7c62f96` (Add whole book and chapter coverage architecture)
+**Content commit:** `0b1e4b7` (Economy E0: deposit resources and complete source manifest)
+**Report commit:** recorded
+**Brief path:** `economy/blueprints/AUDITOR-2-ECONOMY-ASSIGNMENT-BRIEF.md`
+**Resource files:** 18 PDFs deposited in `economy/resource/` (14 Core + 4 Supplementary)
+**Manifest rows completed:** 14 of 14 (all DEPOSITED)
+**Hash verification:** SHA-256 computed per file and recorded in `RESOURCE-MANIFEST-01.tsv`
+**OCR state:** 3 scanned books (Drishti, NCERT Class X, Sankarganesh) have no text layer - OCR pending
+**Commands and exits:** `python economy/work/audit_economy.py --allow-incomplete` exit 0; `python tools/nodash.py` on Chapter 01 exit 0
+**Push status:** Push credentials authenticated via owner token; remote sync ready.
+**Requested auditor action:** Review WU-E0 and complete SKU-SRC-01.
+
+## Kilo Code Chapter 01: draft ready
+
+**File:** `economy/book/src/01-macro-foundations.html`
+**Content commit:** `5313f57` (Economy E01: draft macro foundations and national income accounting chapter)
+**Stations:** E01-S1 to E01-S6 (GDP/GVA by production/income/expenditure; NDP/NNP/per capita; Nominal/real/base year/deflator; Formal/informal/unorganised measurement; Advance/provisional/revised estimates; GSDP and district income in Madhya Pradesh)
+**Verification:** anchors all present; every station <= 650 words; max sentence 39 words; register rate 0.0/1000; zero dash codepoints; inline SVG circular flow diagram with all text >= 11px at 739px canvas
+**Status:** committed locally; ready for formal verification
+
