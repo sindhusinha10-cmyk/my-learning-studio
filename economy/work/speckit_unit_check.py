@@ -191,6 +191,24 @@ def official_exam_row_issues(root: Path, row: dict[str, str]) -> list[str]:
                 issues.append("SHA-256 does not match the deposited file")
     if parse_date(row.get("source_opened_date")) is None:
         issues.append("source opened date is absent or invalid")
+    if not re.fullmatch(r"\d{4}", (row.get("exam_year") or "").strip()):
+        issues.append("exact four digit exam year is absent")
+    if not (row.get("paper_or_notification") or "").strip() or not (
+        row.get("title") or ""
+    ).strip():
+        issues.append("document title is absent")
+    kind = exam_document_kind(row)
+    if kind in {"paper", "key"} and (row.get("stage") or "").strip().lower() not in {
+        "prelims",
+        "mains",
+    }:
+        issues.append("examination stage is absent or invalid")
+    if deposited:
+        path = repo_path(root, deposited)
+        recorded_bytes = (row.get("file_bytes") or "").strip()
+        if recorded_bytes.isdigit() and path.exists():
+            if int(recorded_bytes) != path.stat().st_size:
+                issues.append("recorded file bytes do not match the deposited file")
     return issues
 
 

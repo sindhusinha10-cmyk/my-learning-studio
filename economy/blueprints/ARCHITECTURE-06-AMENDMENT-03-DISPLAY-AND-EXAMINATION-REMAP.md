@@ -104,7 +104,7 @@ Kilo may draft conceptually with `[DATA: FY24-25 PENDING]` while official releas
 3. One official Prelims paper and one official Mains paper for UPSC.
 4. One official Prelims paper and one official Mains paper for MPPSC.
 5. One official Prelims key for UPSC and one official Prelims key for MPPSC.
-6. For every counted row: an official issuing authority, an official locator, an existing deposited file, a matching SHA 256 and a source opened date.
+6. For every counted row: an official issuing authority, an official locator, an exact four digit exam year, a document title, an existing deposited file, a matching SHA 256 and a source opened date. A recorded byte count, where present, must match the deposited file.
 
 Coaching compilations, solved paper books, PYQ notes, search results and remembered questions count zero. The checker names every missing minimum category by track, stage and document type. The production year set beyond the minimum lock is fixed from opened notifications; every absent year in that set must be reported in the research return and progress report.
 

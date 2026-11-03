@@ -160,6 +160,8 @@ class SpecKitUnitCheckTests(unittest.TestCase):
             official_row = dict(row)
             official_row.update(
                 {
+                    "exam_year": "2026",
+                    "file_bytes": str(len(b"official syllabus deposit")),
                     "document_type": "syllabus",
                     "paper_or_notification": "Civil Services Examination syllabus",
                     "title": "Official syllabus",

@@ -899,7 +899,7 @@ The ratified current bases remain National Accounts 2022-23, CPI 2024 = 100 and 
 
 ### Examination split executed
 
-`SKU-EXAM-01` is now a source lock only. A counted row requires the official UPSC or MPPSC authority, a commission domain locator, an existing deposited file, a matching SHA 256 and an opened date. The minimum lock requires a syllabus and notification for each track, a Prelims and Mains paper for each track and a Prelims key for each track. Coaching and pattern reference files count zero.
+`SKU-EXAM-01` is now a source lock only. A counted row requires the official UPSC or MPPSC authority, a commission domain locator, an exact four digit exam year, a document title, an existing deposited file, a matching SHA 256 and an opened date. The minimum lock requires a syllabus and notification for each track, a Prelims and Mains paper for each track and a Prelims key for each track. Coaching and pattern reference files count zero.
 
 The checker no longer asks `SKU-EXAM-01` for a `PYQ_OFFICIAL` row. `SKU-PRELIMS-01` now owns extraction and fails any `PYQ_OFFICIAL` row whose paper path and question or key locators do not resolve to the counted official lock.
 
