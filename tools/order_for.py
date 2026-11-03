@@ -111,7 +111,16 @@ def main(argv=None):
     if args.as_json:
         print(json.dumps(picked, indent=2, sort_keys=True))
         return 0
-    print("\n\n" + ("\n\n" + "=" * 78 + "\n\n").join(render(cell, args.root) for cell in picked))
+    rendered = []
+    for cell in picked:
+        text = render(cell, args.root)
+        if cell["wave"] == "W2":
+            text += ("\n\nBINDING D-6 VISUAL STANDARD\n"
+                     "Static, high-contrast, print-ready plate in 16:9 or 4:3. "
+                     "No interactive or runtime elements. Mechanical gates check syntax only; "
+                     "pedagogical aesthetics and scene fidelity are editorial sign-off, not an automated pass.")
+        rendered.append(text)
+    print("\n\n" + ("\n\n" + "=" * 78 + "\n\n").join(rendered))
     return 0
 
 
