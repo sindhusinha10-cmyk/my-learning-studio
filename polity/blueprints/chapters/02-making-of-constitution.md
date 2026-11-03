@@ -4,7 +4,7 @@
 **Files.** `02-making-of-constitution.html`  
 **Branch.** built on `arena/fee670f7-mp`; specification on `arena/861081c9-mp`
 
-**Measured today.** 19 stations, 9422 words, 13 figures, counted from the implementor tree at `arena/fee670f7-mp at 9ec1943` by `polity/blueprints/build_chapter_blueprints.py`; an `h2` with an id is the station unit.
+**Measured today.** 19 stations, 9626 words, 12 figures, counted from the implementor tree at `fee670f7-mp@0511aed` by `polity/blueprints/build_chapter_blueprints.py`; an `h2` carrying `data-nav` is the station unit.
 
 ## 1. The promise
 
@@ -16,21 +16,21 @@ Enter the room and check the record: demand, design, election, objectives, commi
 
 ## 3. Stations measured, and what happens to each
 
-### `02-making-of-constitution.html` · 19 stations, 9422 words, 13 figures
+### `02-making-of-constitution.html` · 19 stations, 9626 words, 12 figures
 
 | # | id | heading | words | figures | action |
 |---:|---|---|---:|---:|---|
 | 1 | `s2-0` | Three dates and one question | 552 | 1 | keep |
 | 2 | `s2-1` | The demand, 1895 to 1946 | 1180 | 1 | keep |
-| 3 | `s2-2` | The design: 389 seats | 910 | 3 | keep |
+| 3 | `s2-2` | The design: 389 seats | 1114 | 2 | keep |
 | 4 | `s2-3` | The election of 1946 | 265 | 0 | keep |
-| 5 | `s2-4` | The first sitting | 599 | 1 | keep |
-| 6 | `s2-5` | The Objectives Resolution | 494 | 1 | keep |
+| 5 | `s2-4` | The first sitting | 604 | 1 | keep |
+| 6 | `s2-5` | The Objectives Resolution | 501 | 1 | keep |
 | 7 | `s2-6` | 1947: the room changes | 1031 | 2 | keep |
 | 8 | `s2-7` | The committees | 844 | 1 | keep |
 | 9 | `s2-8` | The draft and the country's reply | 450 | 1 | keep |
 | 10 | `s2-9` | Three readings | 423 | 1 | keep |
-| 11 | `s2-10` | The other Parliament | 282 | 0 | keep |
+| 11 | `s2-10` | The other Parliament | 304 | 0 | keep |
 | 12 | `s2-11` | The signature and the commencement | 350 | 1 | keep |
 | 13 | `s2-12` | What the Assembly thought a constitution was | 314 | 0 | keep |
 | 14 | `s2-13` | The Hindi text | 176 | 0 | keep |
@@ -38,7 +38,7 @@ Enter the room and check the record: demand, design, election, objectives, commi
 | 16 | `s2-15` | The exam lens | 252 | 0 | keep |
 | 17 | `s2-16` | Madhya Pradesh | 399 | 0 | keep |
 | 18 | `s2-17` | Current affairs | 259 | 0 | keep |
-| 19 | `s2-18` | The card | 353 | 0 | keep |
+| 19 | `s2-18` | The card | 319 | 0 | keep |
 
 ## 4. What is missing
 
@@ -130,7 +130,6 @@ Every `<figure>` in the chapter, classified from the drawing itself by `build_ch
 | Flow | 1 | 7 |
 | Matrix | 1 | 2 |
 | Ruler | 1 | 2 |
-| Tile | 0 | 1 |
 | Sheet | 1 | 0 |
 | Scene | 2 | 0 |
 | Other (unclassified) | 0 | 1 |
@@ -141,23 +140,22 @@ Every `<figure>` in the chapter, classified from the drawing itself by `build_ch
 |---:|---|---|---|---:|---|
 | 1 | 02-making-of-constitution.html | `making-of-constitution-fig-1` | Flow | 4 | Fig 1 Five stages, 1946 to 1949 . Design, election, room, drafting, text. The first two we |
 | 2 | 02-making-of-constitution.html | `making-of-constitution-fig-2` | Ruler | 14 | Fig 2 The demand, rung by rung . Twelve steps from the first Indian draft constitution in  |
-| 3 | 02-making-of-constitution.html | `making-of-constitution-fig-3` | Matrix | 2 | Fig 3 The House, counted by community . The 296 members actually returned, from the commun |
-| 4 | 02-making-of-constitution.html | `making-of-constitution-fig-4` | Tile | 2 | Fig 4 Who was entitled to sit, and who was sent . Two thirds of the House was elected, ind |
-| 5 | 02-making-of-constitution.html | `making-of-constitution-fig-5` | Flow | 3 | Fig 5 From the roll to the seat: two filters, not one . The voter chose an assembly; the a |
-| 6 | 02-making-of-constitution.html | `making-of-constitution-fig-6` | Matrix | 3 | Fig 6 The officers of the first sitting . Six tiles, each carrying the date the office was |
-| 7 | 02-making-of-constitution.html | `making-of-constitution-fig-7` | Flow | 4 | Fig 7 The promise before the machinery . Sovereignty, justice, equality, freedom, safeguar |
-| 8 | 02-making-of-constitution.html | `making-of-constitution-fig-8` | Flow | 3 | Fig 8 Four parties, one date, and a line drawn afterwards . The 3 June 1947 plan as a nego |
-| 9 | 02-making-of-constitution.html | `making-of-constitution-fig-9` | Ruler | 4 | Fig 9 The board was redrawn in 1947 . 389 planned, 299 signed. The absent ninety are the r |
-| 10 | 02-making-of-constitution.html | `making-of-constitution-fig-10` | Flow | 3 | Fig 10 Seven on the warrant, nine in the room . The Drafting Committee as appointed on 29  |
-| 11 | 02-making-of-constitution.html | `making-of-constitution-fig-11` | Flow | 3 | Fig 11 A draft, a committee, and a country asked to comment . Rau wrote, the Committee rew |
-| 12 | 02-making-of-constitution.html | `making-of-constitution-fig-12` | Other | 3 | Fig 12 The three readings . General debate, clause by clause, and a final vote. The middle |
-| 13 | 02-making-of-constitution.html | `making-of-constitution-fig-13` | Flow | 4 | Fig 13 Adopted, signed, commenced: three dates, not one . The text was finished in Novembe |
+| 3 | 02-making-of-constitution.html | `making-of-constitution-fig-3` | Matrix | 2 | Fig 3 Who was in the room, and who was not . The plan, the election and the first sitting  |
+| 4 | 02-making-of-constitution.html | `making-of-constitution-fig-4` | Flow | 3 | Fig 4 From the roll to the seat: two filters, not one . The voter chose an assembly; the a |
+| 5 | 02-making-of-constitution.html | `making-of-constitution-fig-5` | Matrix | 3 | Fig 5 The officers of the first sitting . Six tiles, each carrying the date the office was |
+| 6 | 02-making-of-constitution.html | `making-of-constitution-fig-6` | Flow | 4 | Fig 6 The promise before the machinery . Sovereignty, justice, equality, freedom, safeguar |
+| 7 | 02-making-of-constitution.html | `making-of-constitution-fig-7` | Flow | 3 | Fig 7 Four parties, one date, and a line drawn afterwards . The 3 June 1947 plan as a nego |
+| 8 | 02-making-of-constitution.html | `making-of-constitution-fig-8` | Ruler | 4 | Fig 8 The board was redrawn in 1947 . 389 planned, 299 signed. The absent ninety are the r |
+| 9 | 02-making-of-constitution.html | `making-of-constitution-fig-9` | Flow | 3 | Fig 9 Seven on the warrant, nine in the room . The Drafting Committee as appointed on 29 A |
+| 10 | 02-making-of-constitution.html | `making-of-constitution-fig-10` | Flow | 3 | Fig 10 A draft, a committee, and a country asked to comment . Rau wrote, the Committee rew |
+| 11 | 02-making-of-constitution.html | `making-of-constitution-fig-11` | Other | 3 | Fig 11 The three readings . General debate, clause by clause, and a final vote. The middle |
+| 12 | 02-making-of-constitution.html | `making-of-constitution-fig-12` | Flow | 4 | Fig 12 Adopted, signed, commenced: three dates, not one . The text was finished in Novembe |
 
 ## 16. Coverage verdict for this chapter
 
 - Topics: 10 of 10 (100%).
 - Carriers planned: 6. Carriers present: 3. Planned but absent: Sheet, Scene.
-- Figures in the chapter: 13, of which 0 are scenes.
+- Figures in the chapter: 12, of which 0 are scenes.
 - **Verdict: gaps remain.** The absences above are the work list, in the order they appear.
 
 ## 17. Standing rules restated for this chapter

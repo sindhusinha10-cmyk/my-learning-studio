@@ -4,7 +4,7 @@
 **Files.** `06-citizenship.html`  
 **Branch.** built on `arena/fee670f7-mp`; specification on `arena/861081c9-mp`
 
-**Measured today.** 13 stations, 4975 words, 8 figures, counted from the implementor tree at `arena/fee670f7-mp at 9ec1943` by `polity/blueprints/build_chapter_blueprints.py`; an `h2` with an id is the station unit.
+**Measured today.** 13 stations, 5470 words, 8 figures, counted from the implementor tree at `fee670f7-mp@0511aed` by `polity/blueprints/build_chapter_blueprints.py`; an `h2` carrying `data-nav` is the station unit.
 
 ## 1. The promise
 
@@ -16,23 +16,23 @@ Who is a citizen, how a person becomes one, how a person stops being one, and wh
 
 ## 3. Stations measured, and what happens to each
 
-### `06-citizenship.html` · 13 stations, 4975 words, 8 figures
+### `06-citizenship.html` · 13 stations, 5470 words, 8 figures
 
 | # | id | heading | words | figures | action |
 |---:|---|---|---:|---:|---|
-| 1 | `s5-0` | The question the text refuses | 438 | 1 | keep |
+| 1 | `s5-0` | The question the text refuses | 487 | 1 | keep |
 | 2 | `s5-1` | Part II, article by article | 612 | 1 | keep |
 | 3 | `s5-2` | Why one citizenship | 406 | 1 | keep |
-| 4 | `s5-3` | Five ways in | 680 | 2 | keep |
+| 4 | `s5-3` | Five ways in | 859 | 2 | keep |
 | 5 | `s5-4` | Three ways out | 332 | 1 | keep |
 | 6 | `s5-5` | The OCI card | 355 | 1 | keep |
-| 7 | `s5-6` | The CAA 2019 | 499 | 1 | keep |
+| 7 | `s5-6` | The CAA 2019 | 729 | 1 | keep |
 | 8 | `s5-7` | Assam and the NRC | 285 | 0 | keep |
-| 9 | `s5-8` | The cases | 243 | 0 | keep |
+| 9 | `s5-8` | The cases | 276 | 0 | keep |
 | 10 | `s5-9` | The exam lens | 242 | 0 | keep |
-| 11 | `s5-10` | Madhya Pradesh | 347 | 0 | keep |
+| 11 | `s5-10` | Madhya Pradesh | 398 | 0 | keep |
 | 12 | `s5-11` | Current affairs | 251 | 0 | keep |
-| 13 | `s5-12` | The card | 285 | 0 | keep |
+| 13 | `s5-12` | The card | 238 | 0 | keep |
 
 ## 4. What is missing
 
@@ -94,7 +94,7 @@ Teaching stations should run **200 to 360 words** of prose. Measured today again
 
 | stations in band | over | under |
 |---:|---:|---:|
-| 11 | 2 | 0 |
+| 10 | 3 | 0 |
 
 Over means the station is carrying more prose than the band allows and should be split or turned into a carrier. Under means the station is a stub or a pointer. The band is a guide for teaching stations, not for apparatus stations such as a ledger or a card.
 
@@ -135,7 +135,7 @@ Every `<figure>` in the chapter, classified from the drawing itself by `build_ch
 | 2 | 06-citizenship.html | `citizenship-fig-2` | Flow | 5 | Fig 2 Part II, article by article . Four articles for 1950 and two for the future. The Con |
 | 3 | 06-citizenship.html | `citizenship-fig-3` | Other | 2 | Fig 3 One citizenship, not two . India chose one status for the whole Union. The United St |
 | 4 | 06-citizenship.html | `citizenship-fig-4` | Flow | 1 | Fig 4 Five doors into citizenship . Two automatic, two on application, one for territory.  |
-| 5 | 06-citizenship.html | `citizenship-fig-5` | Ruler | 8 | Fig 5 The statute did all the work . Part II frozen, the Act amended five times. The dates |
+| 5 | 06-citizenship.html | `citizenship-fig-5` | Ruler | 11 | Fig 5 The statute did all the work . Part II frozen, and the Act amended five times: 1986, |
 | 6 | 06-citizenship.html | `citizenship-fig-6` | Flow | 1 | Fig 6 Renounce, terminate, be deprived . One act of the citizen, one act of another state, |
 | 7 | 06-citizenship.html | `citizenship-fig-7` | Flow | 1 | Fig 7 What the OCI card is, and is not . Residence without the vote, work without office,  |
 | 8 | 06-citizenship.html | `citizenship-fig-8` | Flow | 4 | Fig 8 What the CAA changes, and what it leaves alone . A shorter wait for a named class, n |

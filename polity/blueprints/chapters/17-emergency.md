@@ -4,7 +4,7 @@
 **Files.** `18-emergency.html`  
 **Branch.** built on `arena/fee670f7-mp`; specification on `arena/861081c9-mp`
 
-**Measured today.** 14 stations, 5743 words, 10 figures, counted from the implementor tree at `arena/fee670f7-mp at 9ec1943` by `polity/blueprints/build_chapter_blueprints.py`; an `h2` with an id is the station unit.
+**Measured today.** 14 stations, 6093 words, 10 figures, counted from the implementor tree at `fee670f7-mp@0511aed` by `polity/blueprints/build_chapter_blueprints.py`; an `h2` carrying `data-nav` is the station unit.
 
 ## 1. The promise
 
@@ -16,7 +16,7 @@ Three kinds of emergency, the arithmetic that declares them, and the safeguards 
 
 ## 3. Stations measured, and what happens to each
 
-### `18-emergency.html` · 14 stations, 5743 words, 10 figures
+### `18-emergency.html` · 14 stations, 6093 words, 10 figures
 
 | # | id | heading | words | figures | action |
 |---:|---|---|---:|---:|---|
@@ -26,14 +26,14 @@ Three kinds of emergency, the arithmetic that declares them, and the safeguards 
 | 4 | `s17-3` | The clock | 390 | 1 | keep |
 | 5 | `s17-4` | What changes | 481 | 1 | keep |
 | 6 | `s17-5` | Rights | 681 | 2 | keep |
-| 7 | `s17-6` | Article 356 | 479 | 0 | keep |
-| 8 | `s17-7` | Bommai | 524 | 1 | keep |
+| 7 | `s17-6` | Article 356 | 618 | 0 | keep |
+| 8 | `s17-7` | Bommai | 674 | 1 | keep |
 | 9 | `s17-8` | Article 360 | 246 | 0 | keep |
 | 10 | `s17-9` | The record | 217 | 0 | keep |
 | 11 | `s17-10` | Nineteen months | 413 | 2 | keep |
 | 12 | `s17-11` | Madhya Pradesh | 661 | 1 | keep |
-| 13 | `s17-12` | Current affairs | 291 | 0 | keep |
-| 14 | `s17-13` | The card | 358 | 0 | keep |
+| 13 | `s17-12` | Current affairs | 376 | 0 | keep |
+| 14 | `s17-13` | The card | 334 | 0 | keep |
 
 ## 4. What is missing
 
@@ -92,7 +92,7 @@ Teaching stations should run **200 to 360 words** of prose. Measured today again
 
 | stations in band | over | under |
 |---:|---:|---:|
-| 12 | 2 | 0 |
+| 10 | 4 | 0 |
 
 Over means the station is carrying more prose than the band allows and should be split or turned into a carrier. Under means the station is a stub or a pointer. The band is a guide for teaching stations, not for apparatus stations such as a ledger or a card.
 

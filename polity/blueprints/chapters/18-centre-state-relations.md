@@ -4,7 +4,7 @@
 **Files.** `19-centre-state-relations.html`  
 **Branch.** built on `arena/fee670f7-mp`; specification on `arena/861081c9-mp`
 
-**Measured today.** 20 stations, 13481 words, 17 figures, counted from the implementor tree at `arena/fee670f7-mp at 9ec1943` by `polity/blueprints/build_chapter_blueprints.py`; an `h2` with an id is the station unit.
+**Measured today.** 20 stations, 17575 words, 19 figures, counted from the implementor tree at `fee670f7-mp@0511aed` by `polity/blueprints/build_chapter_blueprints.py`; an `h2` carrying `data-nav` is the station unit.
 
 ## 1. The promise
 
@@ -16,30 +16,30 @@ The quarrel written into the text: who may legislate, who may instruct, and who 
 
 ## 3. Stations measured, and what happens to each
 
-### `19-centre-state-relations.html` · 20 stations, 13481 words, 17 figures
+### `19-centre-state-relations.html` · 20 stations, 17575 words, 19 figures
 
 | # | id | heading | words | figures | action |
 |---:|---|---|---:|---:|---|
 | 1 | `s18-0` | The quarrel | 578 | 1 | keep |
-| 2 | `s18-1` | Where a law runs | 528 | 0 | keep |
-| 3 | `s18-2` | The lists | 669 | 1 | keep |
-| 4 | `s18-3` | Supremacy and repugnancy | 679 | 1 | keep |
-| 5 | `s18-4` | Five doors | 799 | 1 | keep |
-| 6 | `s18-5` | Four levers | 378 | 0 | keep |
-| 7 | `s18-6` | Administration | 899 | 1 | keep |
-| 8 | `s18-7` | Money | 1079 | 1 | keep |
-| 9 | `s18-8` | The Finance Commission | 991 | 2 | keep |
-| 10 | `s18-9` | GST | 1484 | 3 | keep |
-| 11 | `s18-10` | West Bengal, 1962 | 535 | 1 | keep |
+| 2 | `s18-1` | Where a law runs | 424 | 1 | keep |
+| 3 | `s18-2` | The lists | 1476 | 1 | keep |
+| 4 | `s18-3` | Supremacy and repugnancy | 1025 | 1 | keep |
+| 5 | `s18-4` | Five doors | 1186 | 1 | keep |
+| 6 | `s18-5` | Four levers | 409 | 1 | keep |
+| 7 | `s18-6` | Administration | 1522 | 1 | keep |
+| 8 | `s18-7` | Money | 1456 | 1 | keep |
+| 9 | `s18-8` | The Finance Commission | 1430 | 2 | keep |
+| 10 | `s18-9` | GST | 1589 | 3 | keep |
+| 11 | `s18-10` | West Bengal, 1962 | 633 | 1 | keep |
 | 12 | `s18-11` | The record | 950 | 2 | keep |
-| 13 | `s18-12` | Why the gap survives | 714 | 1 | keep |
-| 14 | `s18-13` | Madhya Pradesh | 572 | 1 | keep |
-| 15 | `s18-14` | Current affairs | 518 | 1 | keep |
+| 13 | `s18-12` | Why the gap survives | 907 | 1 | keep |
+| 14 | `s18-13` | Madhya Pradesh | 894 | 1 | keep |
+| 15 | `s18-14` | Current affairs | 822 | 1 | keep |
 | 16 | `s18-15` | Lexicon | 263 | 0 | keep |
-| 17 | `s18-16` | Recall | 325 | 0 | keep |
-| 18 | `s18-17` | Prelims | 634 | 0 | keep |
+| 17 | `s18-16` | Recall | 348 | 0 | keep |
+| 18 | `s18-17` | Prelims | 790 | 0 | keep |
 | 19 | `s18-18` | Mains | 601 | 0 | keep |
-| 20 | `s18-19` | Coverage | 285 | 0 | keep |
+| 20 | `s18-19` | Coverage | 272 | 0 | keep |
 
 ## 4. What is missing
 
@@ -79,7 +79,7 @@ New, about 70 probes.
 
 Probe run against the served text of this chapter on the tree named at the top. A topic counts as covered only when the page prints the words a reader would need.
 
-**9 topics planned, 8 present, 1 absent.**
+**9 topics planned, 9 present, 0 absent.**
 
 | topic | home | probe | status |
 |---|---|---|---|
@@ -87,7 +87,7 @@ Probe run against the served text of this chapter on the tree named at the top. 
 | The three lists and their subjects | `s18-2` | `Union List\|State List\|Concurrent List` | covered |
 | Repugnancy and Article 254 | `s18-3` | `254` | covered |
 | The five doors: 249, 250, 252, 253, 356 | `s18-4` | `Article 249\|Article 252\|Article 253` | covered |
-| Administrative relations and Article 355 to 357 | `s18-6` | `355` | ABSENT |
+| Administrative relations and Article 355 to 357 | `s18-6` | `355` | covered |
 | The Finance Commission and the divisible pool | `s18-8` | `Finance Commission` | covered |
 | GST and the 101st Amendment | `s18-9` | `GST\|101st` | covered |
 | The record: commissions and their findings | `s18-11` | `Sarkaria\|Punchhi` | covered |
@@ -101,7 +101,7 @@ Teaching stations should run **200 to 380 words** of prose. Measured today again
 
 | stations in band | over | under |
 |---:|---:|---:|
-| 10 | 10 | 0 |
+| 7 | 13 | 0 |
 
 Over means the station is carrying more prose than the band allows and should be split or turned into a carrier. Under means the station is a stub or a pointer. The band is a guide for teaching stations, not for apparatus stations such as a ledger or a card.
 
@@ -125,11 +125,10 @@ Every `<figure>` in the chapter, classified from the drawing itself by `build_ch
 
 | carrier | planned | measured |
 |---|---:|---:|
-| Flow | 1 | 11 |
+| Flow | 1 | 14 |
 | Matrix | 1 | 0 |
-| Ruler | 0 | 4 |
+| Ruler | 0 | 5 |
 | Ledger | 1 | 0 |
-| Tile | 0 | 2 |
 | Chart | 2 | 0 |
 
 **Planned but not present anywhere in the chapter: Matrix, Chart, Ledger.** These are the drawings the chapter is still owed.
@@ -137,28 +136,30 @@ Every `<figure>` in the chapter, classified from the drawing itself by `build_ch
 | # | file | figure | class | years in it | caption |
 |---:|---|---|---|---:|---|
 | 1 | 19-centre-state-relations.html | `centre-state-relations-fig-1` | Flow | 1 | Fig 1 Three ledgers and an undivided judiciary . The three divided powers stacked against  |
-| 2 | 19-centre-state-relations.html | `centre-state-relations-fig-2` | Tile | 3 | Fig 2 The three lists, by entries and by taxes . The lists by the number of entries, and t |
-| 3 | 19-centre-state-relations.html | `centre-state-relations-fig-3` | Flow | 1 | Fig 3 Repugnancy, and the assent that only half saves a state law . The three outcomes of  |
-| 4 | 19-centre-state-relations.html | `centre-state-relations-fig-4` | Flow | 1 | Fig 4 Five doors, four confusions . The five articles through which Parliament legislates  |
-| 5 | 19-centre-state-relations.html | `centre-state-relations-fig-5` | Flow | 1 | Fig 5 The direction, and the door behind it . How a direction under Article 256 or 257 bec |
-| 6 | 19-centre-state-relations.html | `centre-state-relations-fig-6` | Flow | 1 | Fig 6 The money, in two arrows . Union and state revenue sources, the divisible pool movin |
-| 7 | 19-centre-state-relations.html | `centre-state-relations-fig-7` | Ruler | 7 | Fig 7 The vertical share, 32 to 41 per cent . The states’ collective share of the divisibl |
-| 8 | 19-centre-state-relations.html | `centre-state-relations-fig-8` | Ruler | 5 | Fig 8 The formula changed, and the pool did not . The six criteria of the 15th Finance Com |
-| 9 | 19-centre-state-relations.html | `centre-state-relations-fig-9` | Flow | 3 | Fig 9 The Council as a room: three quarters, a cess, and a recommendation . The 2016 GST b |
-| 10 | 19-centre-state-relations.html | `centre-state-relations-fig-10` | Flow | 2 | Fig 10 The GST chain: council, legislature, notification, taxpayer . The four stages from  |
-| 11 | 19-centre-state-relations.html | `centre-state-relations-fig-11` | Flow | 3 | Fig 11 Mohit Minerals, 2022: a council that advises . The 2022 bench, the question of whet |
-| 12 | 19-centre-state-relations.html | `centre-state-relations-fig-12` | Flow | 2 | Fig 12 West Bengal against the Union, 1962 . The 1962 bench, the question whether Parliame |
-| 13 | 19-centre-state-relations.html | `centre-state-relations-fig-13` | Flow | 5 | Fig 13 From maximum autonomy to a percentage . Four commissions from 1969 to 2023, and the |
-| 14 | 19-centre-state-relations.html | `centre-state-relations-fig-14` | Ruler | 7 | Fig 14 Five dates, and two of them are thirty years late . The chapter in five dates, from |
-| 15 | 19-centre-state-relations.html | `centre-state-relations-fig-15` | Flow | 1 | Fig 15 Five stages, and the gap at the end . The mechanism of the fiscal gap in five stage |
-| 16 | 19-centre-state-relations.html | `centre-state-relations-fig-16` | Tile | 2 | Fig 16 Madhya Pradesh: 7.85 to 7.35 . The state’s devolution share under the last two Comm |
-| 17 | 19-centre-state-relations.html | `centre-state-relations-fig-17` | Ruler | 6 | Fig 17 The last four years, in five beats . Five dated developments from 2022 to 2026 in t |
+| 2 | 19-centre-state-relations.html | `centre-state-relations-fig-2` | Flow | 3 | Fig 2 Four doors, four keepers . The four places where a law of Parliament does not run on |
+| 3 | 19-centre-state-relations.html | `centre-state-relations-fig-3` | Ruler | 4 | Fig 3 The three lists, and the counts that moved . The lists by the number of entries, eac |
+| 4 | 19-centre-state-relations.html | `centre-state-relations-fig-4` | Flow | 1 | Fig 4 Repugnancy, and the assent that only half saves a state law . The three outcomes of  |
+| 5 | 19-centre-state-relations.html | `centre-state-relations-fig-5` | Flow | 1 | Fig 5 Five doors, four confusions . The five articles through which Parliament legislates  |
+| 6 | 19-centre-state-relations.html | `centre-state-relations-fig-6` | Flow | 1 | Fig 6 Four levers, and the one desk they cross . The four ways the Union reaches a State B |
+| 7 | 19-centre-state-relations.html | `centre-state-relations-fig-7` | Flow | 1 | Fig 7 The direction, and the door behind it . How a direction under Article 256 or 257 bec |
+| 8 | 19-centre-state-relations.html | `centre-state-relations-fig-8` | Flow | 1 | Fig 8 The money, in two arrows . Union and state revenue sources, the divisible pool movin |
+| 9 | 19-centre-state-relations.html | `centre-state-relations-fig-9` | Ruler | 7 | Fig 9 The vertical share, 32 to 41 per cent . The states’ collective share of the divisibl |
+| 10 | 19-centre-state-relations.html | `centre-state-relations-fig-10` | Ruler | 5 | Fig 10 The formula changed, and the pool did not . The six criteria of the 15th Finance Co |
+| 11 | 19-centre-state-relations.html | `centre-state-relations-fig-11` | Flow | 3 | Fig 11 The Council as a room: three quarters, a cess, and a recommendation . The 2016 GST  |
+| 12 | 19-centre-state-relations.html | `centre-state-relations-fig-12` | Flow | 2 | Fig 12 The GST chain: council, legislature, notification, taxpayer . The four stages from  |
+| 13 | 19-centre-state-relations.html | `centre-state-relations-fig-13` | Flow | 3 | Fig 13 Mohit Minerals, 2022: a council that advises . The 2022 bench, the question of whet |
+| 14 | 19-centre-state-relations.html | `centre-state-relations-fig-14` | Flow | 2 | Fig 14 West Bengal against the Union, 1962 . The 1962 bench, the question whether Parliame |
+| 15 | 19-centre-state-relations.html | `centre-state-relations-fig-15` | Flow | 5 | Fig 15 From maximum autonomy to a percentage . Four commissions from 1969 to 2023, and the |
+| 16 | 19-centre-state-relations.html | `centre-state-relations-fig-16` | Ruler | 7 | Fig 16 Five dates, and two of them are thirty years late . The chapter in five dates, from |
+| 17 | 19-centre-state-relations.html | `centre-state-relations-fig-17` | Flow | 1 | Fig 17 Five stages, and the gap at the end . The mechanism of the fiscal gap in five stage |
+| 18 | 19-centre-state-relations.html | `centre-state-relations-fig-18` | Flow | 5 | Fig 18 The State, in three forums . Madhya Pradesh in three institutions: the Narmada trib |
+| 19 | 19-centre-state-relations.html | `centre-state-relations-fig-19` | Ruler | 6 | Fig 19 The last four years, in five beats . Five dated developments from 2022 to 2026 in t |
 
 ## 16. Coverage verdict for this chapter
 
-- Topics: 8 of 9 (89%).
+- Topics: 9 of 9 (100%).
 - Carriers planned: 5. Carriers present: 1. Planned but absent: Matrix, Chart, Ledger.
-- Figures in the chapter: 17, of which 0 are scenes.
+- Figures in the chapter: 19, of which 0 are scenes.
 - **Verdict: gaps remain.** The absences above are the work list, in the order they appear.
 
 ## 17. Standing rules restated for this chapter

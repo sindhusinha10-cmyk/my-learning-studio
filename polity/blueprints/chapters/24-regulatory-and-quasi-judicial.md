@@ -4,7 +4,7 @@
 **Files.** `25-regulatory-quasi-judicial.html`  
 **Branch.** built on `arena/fee670f7-mp`; specification on `arena/861081c9-mp`
 
-**Measured today.** 6 stations, 1407 words, 3 figures, counted from the implementor tree at `arena/fee670f7-mp at 9ec1943` by `polity/blueprints/build_chapter_blueprints.py`; an `h2` with an id is the station unit.
+**Measured today.** 6 stations, 5286 words, 3 figures, counted from the implementor tree at `fee670f7-mp@0511aed` by `polity/blueprints/build_chapter_blueprints.py`; an `h2` carrying `data-nav` is the station unit.
 
 ## 1. The promise
 
@@ -16,16 +16,16 @@ The bodies that regulate markets and decide disputes, and the constitutional pro
 
 ## 3. Stations measured, and what happens to each
 
-### `25-regulatory-quasi-judicial.html` · 6 stations, 1407 words, 3 figures
+### `25-regulatory-quasi-judicial.html` · 6 stations, 5286 words, 3 figures
 
 | # | id | heading | words | figures | action |
 |---:|---|---|---:|---:|---|
-| 1 | `meaning` | (no data-nav) | 140 | 0 | rebuild: semantic id, no sequence |
-| 2 | `map` | (no data-nav) | 207 | 1 | rebuild: semantic id, no sequence |
-| 3 | `rbi` | (no data-nav) | 353 | 1 | rebuild: semantic id, no sequence |
-| 4 | `tribunals` | (no data-nav) | 239 | 1 | rebuild: semantic id, no sequence |
-| 5 | `issues` | (no data-nav) | 272 | 0 | rebuild: semantic id, no sequence |
-| 6 | `quiz` | (no data-nav) | 196 | 0 | rebuild: semantic id, no sequence |
+| 1 | `s24-0` | The map: three terms | 1328 | 1 | keep |
+| 2 | `s24-1` | Tribunals | 1221 | 1 | keep |
+| 3 | `s24-2` | The regulators | 722 | 0 | keep |
+| 4 | `s24-3` | Independence | 1132 | 1 | keep |
+| 5 | `s24-5` | Madhya Pradesh | 725 | 0 | keep |
+| 6 | `s24-6` | Current affairs | 158 | 0 | keep |
 
 ### What each semantic id becomes in `25-regulatory-quasi-judicial.html`
 
@@ -46,11 +46,11 @@ Tribunals are the constitutional story here and they get one station. The 2021 t
 
 | id | operation | station | panel type | what it must carry |
 |---|---|---|---|---|
-| `s24-0` | new | The map | Tile | regulators, tribunals and quasi-judicial bodies on one board with the Act that creates each |
-| `s24-1` | new | Tribunals under Articles 323A and 323B | Matrix | the two Articles, what each allows, the appeal route, and the case on the 2021 Act |
-| `s24-2` | new | Each regulator in one row | Ledger | RBI, SEBI, TRAI, CCI, NHRC's quasi-judicial work, each with the statute, the appointment and the appeal |
-| `s24-5` | new | Madhya Pradesh's regulators and tribunals | Tile | the state electricity, transport and revenue tribunals, named with their statutes |
-| `s24-3` | new | The independence problem | Fork | appointment, tenure, funding: the three levers and the case on each |
+| `s24-0` | extend | The map | Tile | regulators, tribunals and quasi-judicial bodies on one board with the Act that creates each |
+| `s24-1` | extend | Tribunals under Articles 323A and 323B | Matrix | the two Articles, what each allows, the appeal route, and the case on the 2021 Act |
+| `s24-2` | extend | Each regulator in one row | Ledger | RBI, SEBI, TRAI, CCI, NHRC's quasi-judicial work, each with the statute, the appointment and the appeal |
+| `s24-5` | extend | Madhya Pradesh's regulators and tribunals | Tile | the state electricity, transport and revenue tribunals, named with their statutes |
+| `s24-3` | extend | The independence problem | Fork | appointment, tenure, funding: the three levers and the case on each |
 
 ## 6. Madhya Pradesh
 
@@ -78,7 +78,7 @@ New, about 55 probes.
 
 Probe run against the served text of this chapter on the tree named at the top. A topic counts as covered only when the page prints the words a reader would need.
 
-**6 topics planned, 5 present, 1 absent.**
+**6 topics planned, 6 present, 0 absent.**
 
 | topic | home | probe | status |
 |---|---|---|---|
@@ -87,7 +87,7 @@ Probe run against the served text of this chapter on the tree named at the top. 
 | The 2021 tribunals reform | `s24-1` | `2021` | covered |
 | The RBI, SEBI, TRAI and CCI as regulators | `s24-2` | `SEBI\|TRAI\|CCI\|Reserve Bank` | covered |
 | The independence problem | `s24-3` | `independence\|tenure` | covered |
-| Madhya Pradesh's regulators and tribunals | `s24-5` | `Madhya Pradesh` | ABSENT |
+| Madhya Pradesh's regulators and tribunals | `s24-5` | `Madhya Pradesh` | covered |
 
 ## 13. Text plan
 
@@ -97,7 +97,7 @@ Teaching stations should run **200 to 360 words** of prose. Measured today again
 
 | stations in band | over | under |
 |---:|---:|---:|
-| 6 | 0 | 0 |
+| 1 | 5 | 0 |
 
 Over means the station is carrying more prose than the band allows and should be split or turned into a carrier. Under means the station is a stub or a pointer. The band is a guide for teaching stations, not for apparatus stations such as a ledger or a card.
 
@@ -120,24 +120,24 @@ Every `<figure>` in the chapter, classified from the drawing itself by `build_ch
 
 | carrier | planned | measured |
 |---|---:|---:|
+| Flow | 0 | 2 |
 | Fork | 1 | 0 |
 | Matrix | 1 | 0 |
-| Ruler | 0 | 2 |
+| Ruler | 0 | 1 |
 | Ledger | 1 | 0 |
 | Tile | 1 | 0 |
-| Other (unclassified) | 0 | 1 |
 
 **Planned but not present anywhere in the chapter: Matrix, Ledger, Fork, Tile.** These are the drawings the chapter is still owed.
 
 | # | file | figure | class | years in it | caption |
 |---:|---|---|---|---:|---|
-| 1 | 25-regulatory-quasi-judicial.html | `regulatory-quasi-judicial-fig-25-1` | Ruler | 12 | Fig 25.1 Figure 25.1. The principal regulators and the statutes constituting them. The dat |
-| 2 | 25-regulatory-quasi-judicial.html | `regulatory-quasi-judicial-fig-25-2` | Other | 1 | Fig 25.2 Figure 25.2. The constitution and procedure of the Monetary Policy Committee. The |
-| 3 | 25-regulatory-quasi-judicial.html | `regulatory-quasi-judicial-fig-25-3` | Ruler | 5 | Fig 25.3 Figure 25.3. The appellate structure of the tribunals. Tribunals were intended to |
+| 1 | 25-regulatory-quasi-judicial.html | `regulatory-quasi-judicial-fig-1` | Flow | 13 | Fig 1 Eight regulators and the test that sorts them . Eight regulators with the year and t |
+| 2 | 25-regulatory-quasi-judicial.html | `regulatory-quasi-judicial-fig-2` | Ruler | 13 | Fig 2 323A against 323B and the five tribunals . The two Articles compared by who may crea |
+| 3 | 25-regulatory-quasi-judicial.html | `regulatory-quasi-judicial-fig-3` | Flow | 4 | Fig 3 The three levers and where each fails . Three levers of independence, each with who  |
 
 ## 16. Coverage verdict for this chapter
 
-- Topics: 5 of 6 (83%).
+- Topics: 6 of 6 (100%).
 - Carriers planned: 4. Carriers present: 0. Planned but absent: Matrix, Ledger, Fork, Tile.
 - Figures in the chapter: 3, of which 0 are scenes.
 - **Verdict: gaps remain.** The absences above are the work list, in the order they appear.

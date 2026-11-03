@@ -4,7 +4,7 @@
 **Files.** `26-elections-rpa.html`  
 **Branch.** built on `arena/fee670f7-mp`; specification on `arena/861081c9-mp`
 
-**Measured today.** 6 stations, 1416 words, 3 figures, counted from the implementor tree at `arena/fee670f7-mp at 9ec1943` by `polity/blueprints/build_chapter_blueprints.py`; an `h2` with an id is the station unit.
+**Measured today.** 11 stations, 6039 words, 3 figures, counted from the implementor tree at `fee670f7-mp@0511aed` by `polity/blueprints/build_chapter_blueprints.py`; an `h2` carrying `data-nav` is the station unit.
 
 ## 1. The promise
 
@@ -16,16 +16,21 @@ How a country of this size votes, who may stand, who may be disqualified, and wh
 
 ## 3. Stations measured, and what happens to each
 
-### `26-elections-rpa.html` · 6 stations, 1416 words, 3 figures
+### `26-elections-rpa.html` · 11 stations, 6039 words, 3 figures
 
 | # | id | heading | words | figures | action |
 |---:|---|---|---:|---:|---|
-| 1 | `framework` | (no data-nav) | 116 | 0 | rebuild: semantic id, no sequence |
-| 2 | `process` | (no data-nav) | 164 | 1 | rebuild: semantic id, no sequence |
-| 3 | `disqualification` | (no data-nav) | 260 | 1 | rebuild: semantic id, no sequence |
-| 4 | `cases` | (no data-nav) | 449 | 1 | rebuild: semantic id, no sequence |
-| 5 | `exam` | (no data-nav) | 210 | 0 | rebuild: semantic id, no sequence |
-| 6 | `quiz` | (no data-nav) | 217 | 0 | rebuild: semantic id, no sequence |
+| 1 | `s25-0` | The map: six articles | 434 | 0 | keep |
+| 2 | `s25-1` | The two Acts, and the vote | 813 | 1 | keep |
+| 3 | `s25-2` | Disqualification | 588 | 0 | keep |
+| 4 | `s25-3` | The cases and the petition | 698 | 0 | keep |
+| 5 | `s25-4` | The six steps | 995 | 1 | keep |
+| 6 | `s25-5` | Madhya Pradesh: 230 seats | 910 | 1 | keep |
+| 7 | `s25-20` | The role of regional parties | 287 | 0 | keep |
+| 8 | `s25-21` | Voting behaviour | 327 | 0 | keep |
+| 9 | `s25-22` | Coalition government | 301 | 0 | keep |
+| 10 | `s25-23` | Corrupt practices under the Act of 1951 | 525 | 0 | keep |
+| 11 | `s25-24` | Current affairs | 161 | 0 | keep |
 
 ### What each semantic id becomes in `26-elections-rpa.html`
 
@@ -46,12 +51,12 @@ The Representation of the People Acts are named, not taught. Electoral reform co
 
 | id | operation | station | panel type | what it must carry |
 |---|---|---|---|---|
-| `s25-0` | new | The map | Tile | the machinery, the statutes and the disqualification routes on one board |
-| `s25-1` | new | The RPA 1950 and 1951 | Matrix | what each Act governs, section by section, and the difference a question tests |
-| `s25-2` | new | Disqualification | Flow | Article 102 and 191, the RPA section 8 line, the Lily Thomas judgment, and the appeal that does not save the seat |
-| `s25-3` | new | The reforms ladder | Ladder | each commission and judgment, from the 1990s to the electoral bond decision of 2024 |
-| `s25-5` | new | Madhya Pradesh elections in fact | Scene | the state's polling and counting, staged in the booth and the counting hall |
-| `s25-4` | new | The election machinery | Flow | the roll, the notification, the nomination, the poll, the count, and where the model code sits |
+| `s25-0` | extend | The map | Tile | the machinery, the statutes and the disqualification routes on one board |
+| `s25-1` | extend | The RPA 1950 and 1951 | Matrix | what each Act governs, section by section, and the difference a question tests |
+| `s25-2` | extend | Disqualification | Flow | Article 102 and 191, the RPA section 8 line, the Lily Thomas judgment, and the appeal that does not save the seat |
+| `s25-3` | extend | The reforms ladder | Ladder | each commission and judgment, from the 1990s to the electoral bond decision of 2024 |
+| `s25-5` | extend | Madhya Pradesh elections in fact | Scene | the state's polling and counting, staged in the booth and the counting hall |
+| `s25-4` | extend | The election machinery | Flow | the roll, the notification, the nomination, the poll, the count, and where the model code sits |
 
 ## 6. Madhya Pradesh
 
@@ -79,7 +84,7 @@ New, about 65 probes.
 
 Probe run against the served text of this chapter on the tree named at the top. A topic counts as covered only when the page prints the words a reader would need.
 
-**7 topics planned, 6 present, 1 absent.**
+**7 topics planned, 7 present, 0 absent.**
 
 | topic | home | probe | status |
 |---|---|---|---|
@@ -89,7 +94,7 @@ Probe run against the served text of this chapter on the tree named at the top. 
 | Corrupt practice and the Lily Thomas line | `s25-2` | `Lily Thomas\|conviction` | covered |
 | The election machinery step by step | `s25-4` | `notification\|returning officer` | covered |
 | The reforms and the bond judgment | `s25-3` | `electoral bond\|reform` | covered |
-| Madhya Pradesh elections in fact | `s25-5` | `Madhya Pradesh` | ABSENT |
+| Madhya Pradesh elections in fact | `s25-5` | `Madhya Pradesh` | covered |
 
 ## 13. Text plan
 
@@ -99,7 +104,7 @@ Teaching stations should run **200 to 380 words** of prose. Measured today again
 
 | stations in band | over | under |
 |---:|---:|---:|
-| 5 | 0 | 1 |
+| 7 | 4 | 0 |
 
 Over means the station is carrying more prose than the band allows and should be split or turned into a carrier. Under means the station is a stub or a pointer. The band is a guide for teaching stations, not for apparatus stations such as a ledger or a card.
 
@@ -123,26 +128,26 @@ Every `<figure>` in the chapter, classified from the drawing itself by `build_ch
 
 | carrier | planned | measured |
 |---|---:|---:|
-| Flow | 1 | 0 |
+| Flow | 1 | 1 |
 | Matrix | 1 | 0 |
 | Ladder | 1 | 0 |
-| Ruler | 0 | 2 |
+| Ruler | 0 | 1 |
 | Tile | 1 | 0 |
-| Sheet | 0 | 1 |
 | Scene | 1 | 0 |
+| Other (unclassified) | 0 | 1 |
 
-**Planned but not present anywhere in the chapter: Tile, Matrix, Flow, Scene, Ladder.** These are the drawings the chapter is still owed.
+**Planned but not present anywhere in the chapter: Tile, Matrix, Scene, Ladder.** These are the drawings the chapter is still owed.
 
 | # | file | figure | class | years in it | caption |
 |---:|---|---|---|---:|---|
-| 1 | 26-elections-rpa.html | `elections-rpa-fig-26-1` | Sheet | 2 | Fig 26.1 Figure 26.1. The sequence of an election. The sequence is statutory and not discr |
-| 2 | 26-elections-rpa.html | `elections-rpa-fig-26-2` | Ruler | 4 | Fig 26.2 Figure 26.2. The grounds of disqualification. Article 102 lists five grounds, and |
-| 3 | 26-elections-rpa.html | `elections-rpa-fig-26-3` | Ruler | 4 | Fig 26.3 Figure 26.3. The course of electoral reform. Reform in India has come through the |
+| 1 | 26-elections-rpa.html | `elections-rpa-fig-1` | Other | 3 | Fig 1 The two Acts of 1950 and 1951 . The roll on the left, the contest on the right, and  |
+| 2 | 26-elections-rpa.html | `elections-rpa-fig-2` | Flow | 4 | Fig 2 Six steps and the panel outside them . Each step names the officer who acts and the  |
+| 3 | 26-elections-rpa.html | `elections-rpa-fig-3` | Ruler | 4 | Fig 3 Madhya Pradesh's counts and the arithmetic . Six numbers, each with the instrument t |
 
 ## 16. Coverage verdict for this chapter
 
-- Topics: 6 of 7 (86%).
-- Carriers planned: 5. Carriers present: 0. Planned but absent: Tile, Matrix, Flow, Scene, Ladder.
+- Topics: 7 of 7 (100%).
+- Carriers planned: 5. Carriers present: 1. Planned but absent: Tile, Matrix, Scene, Ladder.
 - Figures in the chapter: 3, of which 0 are scenes.
 - **Verdict: gaps remain.** The absences above are the work list, in the order they appear.
 

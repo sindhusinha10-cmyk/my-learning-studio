@@ -4,7 +4,7 @@
 **Files.** `15-state-legislature.html`  
 **Branch.** built on `arena/fee670f7-mp`; specification on `arena/861081c9-mp`
 
-**Measured today.** 13 stations, 5682 words, 7 figures, counted from the implementor tree at `arena/fee670f7-mp at 9ec1943` by `polity/blueprints/build_chapter_blueprints.py`; an `h2` with an id is the station unit.
+**Measured today.** 13 stations, 6852 words, 9 figures, counted from the implementor tree at `fee670f7-mp@0511aed` by `polity/blueprints/build_chapter_blueprints.py`; an `h2` carrying `data-nav` is the station unit.
 
 ## 1. The promise
 
@@ -16,23 +16,23 @@ The assembly in the state, the council where it exists, and the different arithm
 
 ## 3. Stations measured, and what happens to each
 
-### `15-state-legislature.html` · 13 stations, 5682 words, 7 figures
+### `15-state-legislature.html` · 13 stations, 6852 words, 9 figures
 
 | # | id | heading | words | figures | action |
 |---:|---|---|---:|---:|---|
-| 1 | `s14-0` | One House or two | 613 | 1 | keep |
-| 2 | `s14-1` | The Assembly | 360 | 0 | keep |
+| 1 | `s14-0` | One House or two | 659 | 1 | keep |
+| 2 | `s14-1` | The Assembly | 774 | 1 | keep |
 | 3 | `s14-2` | The Council | 417 | 1 | keep |
-| 4 | `s14-3` | Duration | 320 | 0 | keep |
-| 5 | `s14-4` | Membership | 455 | 0 | keep |
+| 4 | `s14-3` | Duration | 634 | 1 | keep |
+| 5 | `s14-4` | Membership | 494 | 0 | keep |
 | 6 | `s14-5` | Officers, sessions | 428 | 0 | keep |
 | 7 | `s14-6` | The four months | 592 | 1 | keep |
 | 8 | `s14-7` | Money bills | 309 | 0 | keep |
-| 9 | `s14-8` | Weighing the Council | 721 | 2 | keep |
-| 10 | `s14-9` | Seventy years | 242 | 1 | keep |
-| 11 | `s14-10` | The Assembly of 230 | 552 | 1 | keep |
-| 12 | `s14-11` | Current affairs | 284 | 0 | keep |
-| 13 | `s14-12` | The card | 389 | 0 | keep |
+| 9 | `s14-8` | Weighing the Council | 851 | 2 | keep |
+| 10 | `s14-9` | Seventy years | 243 | 1 | keep |
+| 11 | `s14-10` | The Assembly of 230 | 668 | 1 | keep |
+| 12 | `s14-11` | Current affairs | 419 | 0 | keep |
+| 13 | `s14-12` | The card | 364 | 0 | keep |
 
 ## 4. What is missing
 
@@ -91,7 +91,7 @@ Teaching stations should run **200 to 360 words** of prose. Measured today again
 
 | stations in band | over | under |
 |---:|---:|---:|
-| 10 | 3 | 0 |
+| 7 | 6 | 0 |
 
 Over means the station is carrying more prose than the band allows and should be split or turned into a carrier. Under means the station is a stub or a pointer. The band is a guide for teaching stations, not for apparatus stations such as a ledger or a card.
 
@@ -114,29 +114,31 @@ Every `<figure>` in the chapter, classified from the drawing itself by `build_ch
 
 | carrier | planned | measured |
 |---|---:|---:|
-| Flow | 1 | 4 |
-| Matrix | 1 | 0 |
-| Ruler | 1 | 1 |
-| Tile | 0 | 2 |
+| Flow | 1 | 5 |
+| Matrix | 1 | 1 |
+| Ruler | 1 | 2 |
+| Tile | 0 | 1 |
 | Scene | 1 | 0 |
 
-**Planned but not present anywhere in the chapter: Matrix, Scene.** These are the drawings the chapter is still owed.
+**Planned but not present anywhere in the chapter: Scene.** These are the drawings the chapter is still owed.
 
 | # | file | figure | class | years in it | caption |
 |---:|---|---|---|---:|---|
 | 1 | 15-state-legislature.html | `state-legislature-fig-1` | Flow | 3 | Fig 1 Six with two Houses, the rest with one . The distribution of the second chamber acro |
-| 2 | 15-state-legislature.html | `state-legislature-fig-2` | Tile | 1 | Fig 2 Five electorates . The composition of a Legislative Council, in the proportions the  |
-| 3 | 15-state-legislature.html | `state-legislature-fig-3` | Flow | 1 | Fig 3 The four month ceiling . How an ordinary bill defeats a hostile Council in two passa |
-| 4 | 15-state-legislature.html | `state-legislature-fig-4` | Flow | 1 | Fig 4 What the Council can do, and to what . The Council four powers against the Assembly, |
-| 5 | 15-state-legislature.html | `state-legislature-fig-5` | Flow | 7 | Fig 5 A chamber that comes and goes . The political history of the Legislative Council in  |
-| 6 | 15-state-legislature.html | `state-legislature-fig-6` | Ruler | 7 | Fig 6 Article 169, in five dates . The record of the provision for creating and abolishing |
-| 7 | 15-state-legislature.html | `state-legislature-fig-7` | Tile | 3 | Fig 7 The House, seat by seat . The composition of the state Assembly as a grid, so that t |
+| 2 | 15-state-legislature.html | `state-legislature-fig-2` | Flow | 1 | Fig 2 An Assembly, from the floor to the ceiling . The 60 to 500 range, Madhya Pradesh at  |
+| 3 | 15-state-legislature.html | `state-legislature-fig-3` | Tile | 1 | Fig 3 Five electorates . The composition of a Legislative Council, in the proportions the  |
+| 4 | 15-state-legislature.html | `state-legislature-fig-4` | Flow | 1 | Fig 4 Five years against six, and what is re-elected . The Assembly five year band against |
+| 5 | 15-state-legislature.html | `state-legislature-fig-5` | Flow | 1 | Fig 5 The four month ceiling . How an ordinary bill defeats a hostile Council in two passa |
+| 6 | 15-state-legislature.html | `state-legislature-fig-6` | Matrix | 1 | Fig 6 The Council weighed: five and three . Eight matters, the Council and the Assembly si |
+| 7 | 15-state-legislature.html | `state-legislature-fig-7` | Flow | 7 | Fig 7 A chamber that comes and goes . The political history of the Legislative Council in  |
+| 8 | 15-state-legislature.html | `state-legislature-fig-8` | Ruler | 7 | Fig 8 Article 169, in five dates . The record of the provision for creating and abolishing |
+| 9 | 15-state-legislature.html | `state-legislature-fig-9` | Ruler | 4 | Fig 9 The House, seat by seat . The composition of the state Assembly as a grid, so that t |
 
 ## 16. Coverage verdict for this chapter
 
 - Topics: 6 of 7 (86%).
-- Carriers planned: 4. Carriers present: 2. Planned but absent: Matrix, Scene.
-- Figures in the chapter: 7, of which 0 are scenes.
+- Carriers planned: 4. Carriers present: 3. Planned but absent: Scene.
+- Figures in the chapter: 9, of which 0 are scenes.
 - **Verdict: gaps remain.** The absences above are the work list, in the order they appear.
 
 ## 17. Standing rules restated for this chapter

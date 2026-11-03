@@ -4,7 +4,7 @@
 **Files.** `23-constitutional-bodies.html`  
 **Branch.** built on `arena/fee670f7-mp`; specification on `arena/861081c9-mp`
 
-**Measured today.** 8 stations, 1578 words, 3 figures, counted from the implementor tree at `arena/fee670f7-mp at 9ec1943` by `polity/blueprints/build_chapter_blueprints.py`; an `h2` with an id is the station unit.
+**Measured today.** 10 stations, 8832 words, 6 figures, counted from the implementor tree at `fee670f7-mp@0511aed` by `polity/blueprints/build_chapter_blueprints.py`; an `h2` carrying `data-nav` is the station unit.
 
 ## 1. The promise
 
@@ -16,18 +16,20 @@ The bodies the Constitution itself creates, and the difference that makes to the
 
 ## 3. Stations measured, and what happens to each
 
-### `23-constitutional-bodies.html` · 8 stations, 1578 words, 3 figures
+### `23-constitutional-bodies.html` · 10 stations, 8832 words, 6 figures
 
 | # | id | heading | words | figures | action |
 |---:|---|---|---:|---:|---|
-| 1 | `map` | (no data-nav) | 230 | 1 | rebuild: semantic id, no sequence |
-| 2 | `eci` | (no data-nav) | 249 | 0 | rebuild: semantic id, no sequence |
-| 3 | `tenure` | (no data-nav) | 211 | 1 | rebuild: semantic id, no sequence |
-| 4 | `upsc` | (no data-nav) | 150 | 0 | rebuild: semantic id, no sequence |
-| 5 | `finance` | (no data-nav) | 183 | 1 | rebuild: semantic id, no sequence |
-| 6 | `ag` | (no data-nav) | 145 | 0 | rebuild: semantic id, no sequence |
-| 7 | `exam` | (no data-nav) | 221 | 0 | rebuild: semantic id, no sequence |
-| 8 | `quiz` | (no data-nav) | 189 | 0 | rebuild: semantic id, no sequence |
+| 1 | `s22-0` | The test that sorts them | 784 | 1 | keep |
+| 2 | `s22-1` | Appointment, term, removal | 963 | 1 | keep |
+| 3 | `s22-2` | The Election Commission | 1576 | 1 | keep |
+| 4 | `s22-3` | The Public Service Commissions | 1570 | 1 | keep |
+| 5 | `s22-4` | The CAG and the Attorney General | 1387 | 1 | keep |
+| 6 | `s22-5` | The Finance Commission | 1115 | 1 | keep |
+| 7 | `s22-20` | Article 335 and the claims to services | 590 | 0 | keep |
+| 8 | `s22-6` | Examination relevance | 394 | 0 | keep |
+| 9 | `s22-7` | Questions | 297 | 0 | keep |
+| 10 | `s22-21` | Current affairs | 156 | 0 | keep |
 
 ### What each semantic id becomes in `23-constitutional-bodies.html`
 
@@ -37,7 +39,7 @@ The bodies the Constitution itself creates, and the difference that makes to the
 | `eci` | `s22-2` | kept, raised to a Ladder |
 | `tenure` | `s22-1` | kept, becomes the appointment and removal grid |
 | `upsc` | `s22-3` | kept |
-| `finance` | `s22-5` | given its own station, because the page keeps a section for it |
+| `finance` | `s22-1` | moved inside the grid |
 | `ag` | `s22-4` | kept with the CAG |
 | `exam` | retired | items move to Chapter 27 |
 | `quiz` | retired | items move to Chapter 27 |
@@ -50,12 +52,12 @@ Each body needs its appointment, tenure, removal, powers and one record; today m
 
 | id | operation | station | panel type | what it must carry |
 |---|---|---|---|---|
-| `s22-0` | new | The map of seven | Tile | ECI, UPSC, SPSC, Finance Commission, CAG, AG and the others on one board with the Article that creates each |
-| `s22-1` | new | Appointment and removal grid | Matrix | who appoints, what the term is, how removal differs, and which have the judges' protection |
-| `s22-2` | new | The Election Commission | Ladder | Article 324, the multi-member question, the powers, and the case on the appointment Act of 2023 |
-| `s22-3` | new | UPSC and the state commissions | Matrix | the differences a question tests: the SPSC report route, the joint commission, and the ex-officio chairman |
-| `s22-5` | new | The Finance Commission | Ruler | the fifteen commissions on one rule, the 41 per cent share, and the award periods |
-| `s22-4` | new | The CAG and the AG | Matrix | two offices often confused: duties, tenure, and who they report to |
+| `s22-0` | extend | The map of seven | Tile | ECI, UPSC, SPSC, Finance Commission, CAG, AG and the others on one board with the Article that creates each |
+| `s22-1` | extend | Appointment and removal grid | Matrix | who appoints, what the term is, how removal differs, and which have the judges' protection |
+| `s22-2` | extend | The Election Commission | Ladder | Article 324, the multi-member question, the powers, and the case on the appointment Act of 2023 |
+| `s22-3` | extend | UPSC and the state commissions | Matrix | the differences a question tests: the SPSC report route, the joint commission, and the ex-officio chairman |
+| `s22-5` | extend | Madhya Pradesh's public service commission | Sheet | the state commission's report route and its annual record |
+| `s22-4` | extend | The CAG and the AG | Matrix | two offices often confused: duties, tenure, and who they report to |
 
 ## 6. Madhya Pradesh
 
@@ -83,7 +85,7 @@ New, about 60 probes.
 
 Probe run against the served text of this chapter on the tree named at the top. A topic counts as covered only when the page prints the words a reader would need.
 
-**7 topics planned, 5 present, 2 absent.**
+**7 topics planned, 7 present, 0 absent.**
 
 | topic | home | probe | status |
 |---|---|---|---|
@@ -91,10 +93,9 @@ Probe run against the served text of this chapter on the tree named at the top. 
 | The UPSC and the state commissions | `s22-3` | `Public Service Commission` | covered |
 | The Finance Commission as a body | `s22-1` | `Finance Commission` | covered |
 | The CAG | `s22-4` | `Comptroller` | covered |
-| The Attorney General | `s22-4` | `Attorney General` | ABSENT |
+| The Attorney General | `s22-4` | `Attorney General` | covered |
 | Appointment, tenure and removal compared | `s22-1` | `removal` | covered |
-| The Finance Commission, drawn as a ruler | `s22-5` | `Finance Commission` | covered |
-| Madhya Pradesh's public service commission | `s22-3` | `Madhya Pradesh` | covered by M-001 |
+| Madhya Pradesh's public service commission | `s22-5` | `Madhya Pradesh` | covered |
 
 ## 13. Text plan
 
@@ -104,7 +105,7 @@ Teaching stations should run **200 to 360 words** of prose. Measured today again
 
 | stations in band | over | under |
 |---:|---:|---:|
-| 8 | 0 | 0 |
+| 3 | 7 | 0 |
 
 Over means the station is carrying more prose than the band allows and should be split or turned into a carrier. Under means the station is a stub or a pointer. The band is a guide for teaching stations, not for apparatus stations such as a ledger or a card.
 
@@ -127,25 +128,29 @@ Every `<figure>` in the chapter, classified from the drawing itself by `build_ch
 
 | carrier | planned | measured |
 |---|---:|---:|
-| Matrix | 1 | 0 |
+| Flow | 0 | 2 |
+| Matrix | 1 | 1 |
 | Ladder | 1 | 0 |
 | Ruler | 0 | 2 |
-| Tile | 1 | 0 |
-| Sheet | 1 | 1 |
+| Tile | 1 | 1 |
+| Sheet | 1 | 0 |
 
-**Planned but not present anywhere in the chapter: Tile, Matrix, Ladder.** These are the drawings the chapter is still owed.
+**Planned but not present anywhere in the chapter: Ladder, Sheet.** These are the drawings the chapter is still owed.
 
 | # | file | figure | class | years in it | caption |
 |---:|---|---|---|---:|---|
-| 1 | 23-constitutional-bodies.html | `constitutional-bodies-fig-23-1` | Ruler | 4 | Fig 23.1 Figure 23.1. The constitutional bodies arranged by function: elections, recruitme |
-| 2 | 23-constitutional-bodies.html | `constitutional-bodies-fig-23-2` | Sheet | 1 | Fig 23.2 Figure 23.2. The four safeguards of independence. Independence is secured by four |
-| 3 | 23-constitutional-bodies.html | `constitutional-bodies-fig-23-3` | Ruler | 4 | Fig 23.3 Figure 23.3. The two fiscal bodies compared. The Finance Commission is advisory a |
+| 1 | 23-constitutional-bodies.html | `constitutional-bodies-fig-1` | Ruler | 7 | Fig 1 Twelve bodies, and the rule between the two rows . The six groups the Constitution n |
+| 2 | 23-constitutional-bodies.html | `constitutional-bodies-fig-2` | Matrix | 2 | Fig 2 The appointment, term and removal grid . Eight offices and five questions, with the  |
+| 3 | 23-constitutional-bodies.html | `constitutional-bodies-fig-3` | Tile | 3 | Fig 3 The Commission room: three chairs, one badge that differs . Article 324(1) on the op |
+| 4 | 23-constitutional-bodies.html | `constitutional-bodies-fig-4` | Flow | 1 | Fig 4 The Public Service Commission, in five steps . Appointment, term, consultation, repo |
+| 5 | 23-constitutional-bodies.html | `constitutional-bodies-fig-5` | Flow | 1 | Fig 5 Two desks: the auditor and the lawyer . The CAG’s report travels to Parliament under |
+| 6 | 23-constitutional-bodies.html | `constitutional-bodies-fig-6` | Ruler | 6 | Fig 6 The Finance Commission on a ruler, 1951 to 2026 . The fifth year cycle, the sixteent |
 
 ## 16. Coverage verdict for this chapter
 
-- Topics: 5 of 7 (71%).
-- Carriers planned: 4. Carriers present: 1. Planned but absent: Tile, Matrix, Ladder.
-- Figures in the chapter: 3, of which 0 are scenes.
+- Topics: 7 of 7 (100%).
+- Carriers planned: 4. Carriers present: 2. Planned but absent: Ladder, Sheet.
+- Figures in the chapter: 6, of which 0 are scenes.
 - **Verdict: gaps remain.** The absences above are the work list, in the order they appear.
 
 ## 17. Standing rules restated for this chapter

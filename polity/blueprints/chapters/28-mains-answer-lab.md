@@ -4,7 +4,7 @@
 **Files.** `29a-mains-method.html`, `29b-mains-upsc-bank.html`, `29c-mains-models.html`, `29d-mains-mppsc.html`, `29e-mains-ledger.html`  
 **Branch.** built on `arena/fee670f7-mp`; specification on `arena/861081c9-mp`
 
-**Measured today.** 0 stations, 0 words, 0 figures, counted from the implementor tree at `arena/fee670f7-mp at 9ec1943` by `polity/blueprints/build_chapter_blueprints.py`; an `h2` with an id is the station unit.
+**Measured today.** 10 stations, 5588 words, 0 figures, counted from the implementor tree at `fee670f7-mp@0511aed` by `polity/blueprints/build_chapter_blueprints.py`; an `h2` carrying `data-nav` is the station unit.
 
 ## 1. The promise
 
@@ -16,17 +16,42 @@ The method exists in `04-mains-answer.html`, 13 stations, 2,367 words. That file
 
 ## 3. Stations measured, and what happens to each
 
-`29a-mains-method.html` does not exist on this tree yet.
+### `29a-mains-method.html` · 2 stations, 725 words, 0 figures
 
-`29b-mains-upsc-bank.html` does not exist on this tree yet.
+| # | id | heading | words | figures | action |
+|---:|---|---|---:|---:|---|
+| 1 | `s28-0` | How the lab works | 358 | 0 | keep |
+| 2 | `s28-1` | The word budget | 367 | 0 | keep |
 
-`29c-mains-models.html` does not exist on this tree yet.
+### `29b-mains-upsc-bank.html` · 2 stations, 588 words, 0 figures
 
-`29d-mains-mppsc.html` does not exist on this tree yet.
+| # | id | heading | words | figures | action |
+|---:|---|---|---:|---:|---|
+| 1 | `s28-2` | Decoding a question | 285 | 0 | keep |
+| 2 | `s28-3` | The Union bank | 303 | 0 | keep |
 
-`29e-mains-ledger.html` does not exist on this tree yet.
+### `29c-mains-models.html` · 3 stations, 2945 words, 0 figures
 
-### Migrated from `04-mains-answer.html` (13 stations, 2367 words)
+| # | id | heading | words | figures | action |
+|---:|---|---|---:|---:|---|
+| 1 | `s28-4` | The twelve answers, first four | 1020 | 0 | keep |
+| 2 | `s28-5` | The twelve answers, second four | 943 | 0 | keep |
+| 3 | `s28-6` | The twelve answers, last four | 982 | 0 | keep |
+
+### `29d-mains-mppsc.html` · 1 stations, 353 words, 0 figures
+
+| # | id | heading | words | figures | action |
+|---:|---|---|---:|---:|---|
+| 1 | `s28-7` | The MPPSC mains | 353 | 0 | keep |
+
+### `29e-mains-ledger.html` · 2 stations, 977 words, 0 figures
+
+| # | id | heading | words | figures | action |
+|---:|---|---|---:|---:|---|
+| 1 | `s28-8` | The ledger of the lab | 715 | 0 | keep |
+| 2 | `s28-9` | Checking an answer | 262 | 0 | keep |
+
+### Migrated from `04-mains-answer.html` (0 stations, 0 words)
 
 | old id | becomes | note |
 |---|---|---|
@@ -84,23 +109,22 @@ The same question ledger, ids M-U-YYYY-NNN and M-M-YYYY-NNN.
 
 - **Gold checkpoint.** 29a-2 budgets and the first ten skeletons.
 - **Phase.** 5, published last.
-- **Sequenced last.** By the publisher's instruction this chapter is the last thing built in the book.
-- **Still wanted from the shelf.** Official UPSC and MPPSC Mains papers with keys. Item 2 of `00-DATA-NEEDED.md`.
+- **Blocked.** By the publisher's instruction this chapter is the last thing built in the book. Still wanted from the shelf: official UPSC and MPPSC Mains papers with keys. Item 2 of `00-DATA-NEEDED.md`. The handwritten page rule is fixed in `polity/blueprints/chapters/28-handwritten-rule.md` and is not optional.
 
 ## 12. Topic coverage plan, and what the page actually carries
 
 Probe run against the served text of this chapter on the tree named at the top. A topic counts as covered only when the page prints the words a reader would need.
 
-**7 topics planned, 0 present, 7 absent.**
+**7 topics planned, 6 present, 1 absent.**
 
 | topic | home | probe | status |
 |---|---|---|---|
-| Reading the question and the directive words | `29a-0` | `directive\|discuss\|examine` | ABSENT |
-| The architecture of an answer | `29a-1` | `introduction\|conclusion` | ABSENT |
-| Word and time budgets | `29a-2` | `words\|marks` | ABSENT |
-| The UPSC bank | `29b-0` | `UPSC` | ABSENT |
-| The models | `29c-0` | `model answer\|Model Answer` | ABSENT |
-| The MPPSC bank and Hindi models | `29d-0` | `MPPSC` | ABSENT |
+| Reading the question and the directive words | `29a-0` | `directive\|discuss\|examine` | covered |
+| The architecture of an answer | `29a-1` | `introduction\|conclusion` | covered |
+| Word and time budgets | `29a-2` | `words\|marks` | covered |
+| The UPSC bank | `29b-0` | `UPSC` | covered |
+| The models | `29c-0` | `model answer\|Model Answer` | covered |
+| The MPPSC bank and Hindi models | `29d-0` | `MPPSC` | covered |
 | The ledger and the last ninety days | `29e-0` | `revision` | ABSENT |
 
 ## 13. Text plan
@@ -111,7 +135,7 @@ Teaching stations should run **60 to 250 words** of prose. Measured today agains
 
 | stations in band | over | under |
 |---:|---:|---:|
-| 0 | 0 | 0 |
+| 6 | 4 | 0 |
 
 Over means the station is carrying more prose than the band allows and should be split or turned into a carrier. Under means the station is a stub or a pointer. The band is a guide for teaching stations, not for apparatus stations such as a ledger or a card.
 
@@ -147,7 +171,7 @@ Every `<figure>` in the chapter, classified from the drawing itself by `build_ch
 
 ## 16. Coverage verdict for this chapter
 
-- Topics: 0 of 7 (0%).
+- Topics: 6 of 7 (86%).
 - Carriers planned: 5. Carriers present: 0. Planned but absent: Matrix, Flow, Scene, Chart.
 - Figures in the chapter: 0, of which 0 are scenes.
 - **Verdict: gaps remain.** The absences above are the work list, in the order they appear.

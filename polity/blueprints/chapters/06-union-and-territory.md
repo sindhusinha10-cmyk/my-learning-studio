@@ -4,7 +4,7 @@
 **Files.** `07-union-and-territories.html`  
 **Branch.** built on `arena/fee670f7-mp`; specification on `arena/861081c9-mp`
 
-**Measured today.** 10 stations, 3911 words, 7 figures, counted from the implementor tree at `arena/fee670f7-mp at 9ec1943` by `polity/blueprints/build_chapter_blueprints.py`; an `h2` with an id is the station unit.
+**Measured today.** 10 stations, 4056 words, 7 figures, counted from the implementor tree at `fee670f7-mp@0511aed` by `polity/blueprints/build_chapter_blueprints.py`; an `h2` carrying `data-nav` is the station unit.
 
 ## 1. The promise
 
@@ -16,20 +16,20 @@ A Union of States that can redraw its own map: Article 1, Article 3, and the sta
 
 ## 3. Stations measured, and what happens to each
 
-### `07-union-and-territories.html` · 10 stations, 3911 words, 7 figures
+### `07-union-and-territories.html` · 10 stations, 4056 words, 7 figures
 
 | # | id | heading | words | figures | action |
 |---:|---|---|---:|---:|---|
 | 1 | `s6-0` | Union of States | 257 | 0 | keep |
 | 2 | `s6-1` | Territory of India | 294 | 1 | keep |
-| 3 | `s6-2` | Articles 2 and 3 | 686 | 2 | keep |
-| 4 | `s6-3` | Cession, boundary, statute | 415 | 1 | keep |
-| 5 | `s6-4` | The map, 1950 to 2019 | 937 | 3 | keep |
+| 3 | `s6-2` | Articles 2 and 3 | 768 | 2 | keep |
+| 4 | `s6-3` | Cession, boundary, statute | 424 | 1 | keep |
+| 5 | `s6-4` | The map, 1950 to 2019 | 1013 | 3 | keep |
 | 6 | `s6-5` | The 2023 judgment | 172 | 0 | keep |
 | 7 | `s6-6` | The exam lens | 284 | 0 | keep |
 | 8 | `s6-7` | Madhya Pradesh | 328 | 0 | keep |
-| 9 | `s6-8` | Current affairs | 266 | 0 | keep |
-| 10 | `s6-9` | The card | 272 | 0 | keep |
+| 9 | `s6-8` | Current affairs | 289 | 0 | keep |
+| 10 | `s6-9` | The card | 227 | 0 | keep |
 
 ## 4. What is missing
 

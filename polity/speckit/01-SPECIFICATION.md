@@ -21,14 +21,14 @@ A single volume of Polity for UPSC GS-II and MPPSC Papers 1 and 2 that a candida
 | FR-09 | Every chapter page serves at least one raster | `--check RF01 --raster-pages-min 44` exit 0 | **31 open** |
 | FR-10 | Every page over 4,000 words carries a real list where the prose enumerates | `--check LS01` exit 0 | **26 open** |
 | FR-11 | Every page carries one reveal with a print twin | `--check IX01` exit 0 | **44 open** |
-| FR-12 | Every chapter blueprint matches the chapter served | `blueprint_parity.py` exit 0 | **16 open** |
+| FR-12 | Every chapter blueprint matches the chapter served | `blueprint_parity.py` exit 0 | **MET**, 28 of 28 displays MATCH at `0511aed` |
 | FR-13 | No page talks about itself | `check_copy.py` exit 0 | met |
 | FR-14 | Zero dashes on every served surface | `nodash.py` exit 0 | met |
 | FR-15 | Every served figure renders at 11.00 px or more at the column | `figures` gate, 818 figures, 0 fail | met |
 | FR-16 | Register rate stays under 3.0 per 1,000 | `register` gate, mean 1.1 | met |
 | FR-17 | The plate exemption waives only the reason it names | `plate_exemption_probe.py` exits 0, REFUSED | **open** |
 
-**Nine of seventeen are met. Eight are open, and every one of the eight has a command.**
+**Ten of seventeen are met. Seven are open, and every one of the seven has a command.** FR-12 closed on 3 November 2026: 16 mismatched displays brought to 28 of 28 MATCH by regeneration, not by editing the checker.
 
 ## 3. Non functional requirements
 

@@ -4,7 +4,7 @@
 **Files.** `16-supreme-court.html`  
 **Branch.** built on `arena/fee670f7-mp`; specification on `arena/861081c9-mp`
 
-**Measured today.** 13 stations, 5676 words, 9 figures, counted from the implementor tree at `arena/fee670f7-mp at 9ec1943` by `polity/blueprints/build_chapter_blueprints.py`; an `h2` with an id is the station unit.
+**Measured today.** 18 stations, 12961 words, 11 figures, counted from the implementor tree at `fee670f7-mp@0511aed` by `polity/blueprints/build_chapter_blueprints.py`; an `h2` carrying `data-nav` is the station unit.
 
 ## 1. The promise
 
@@ -16,23 +16,28 @@ One apex court: how judges arrive, what the court can hear, and the doctrines it
 
 ## 3. Stations measured, and what happens to each
 
-### `16-supreme-court.html` · 13 stations, 5676 words, 9 figures
+### `16-supreme-court.html` · 18 stations, 12961 words, 11 figures
 
 | # | id | heading | words | figures | action |
 |---:|---|---|---:|---:|---|
-| 1 | `s15-0` | The Court's place | 226 | 0 | keep |
-| 2 | `s15-1` | Thirty four | 288 | 1 | keep |
-| 3 | `s15-2` | Consultation | 641 | 1 | keep |
-| 4 | `s15-3` | Qualification, removal | 532 | 1 | keep |
-| 5 | `s15-4` | Acting, ad hoc, retired | 225 | 0 | keep |
-| 6 | `s15-5` | Seat and record | 268 | 0 | keep |
-| 7 | `s15-6` | Jurisdiction | 849 | 1 | keep |
-| 8 | `s15-7` | Review, activism, PIL | 656 | 1 | keep |
-| 9 | `s15-8` | Independence | 329 | 1 | keep |
-| 10 | `s15-9` | The year of the Commission | 385 | 2 | keep |
-| 11 | `s15-10` | Madhya Pradesh | 617 | 1 | keep |
-| 12 | `s15-11` | Current affairs | 294 | 0 | keep |
-| 13 | `s15-12` | The card | 366 | 0 | keep |
+| 1 | `s15-0` | The Court's place | 349 | 0 | keep |
+| 2 | `s15-1` | Thirty eight judges | 1047 | 1 | keep |
+| 3 | `s15-2` | Consultation | 650 | 1 | keep |
+| 4 | `s15-3` | Qualification, removal | 772 | 1 | keep |
+| 5 | `s15-4` | Acting, ad hoc, retired | 410 | 0 | keep |
+| 6 | `s15-5` | Seat, record and Article 129 | 456 | 0 | keep |
+| 7 | `s15-6` | Jurisdiction | 1066 | 1 | keep |
+| 8 | `s15-7` | Review, activism, PIL | 736 | 1 | keep |
+| 9 | `s15-8` | Independence | 506 | 1 | keep |
+| 10 | `s15-9` | The year of the Commission | 541 | 2 | keep |
+| 11 | `s15-13` | Judicial review, 1967 to 2007 | 1423 | 1 | keep |
+| 12 | `s15-14` | Public interest litigation | 761 | 0 | keep |
+| 13 | `s15-15` | Six doctrines | 1192 | 1 | keep |
+| 14 | `s15-10` | Madhya Pradesh | 972 | 1 | keep |
+| 15 | `s15-11` | Current affairs | 574 | 0 | keep |
+| 16 | `s15-16` | The case law | 677 | 0 | keep |
+| 17 | `s15-17` | The case law | 487 | 0 | keep |
+| 18 | `s15-12` | The card | 342 | 0 | keep |
 
 ## 4. What is missing
 
@@ -42,9 +47,9 @@ The case and doctrine layer is missing, which the chapter's own ledger admits. T
 
 | id | operation | station | panel type | what it must carry |
 |---|---|---|---|---|
-| `s15-13` | new | Judicial review | Ladder | the textual hooks, Articles 13, 32, 136, 141, 142, 143, and 226 seen from here, with the scope cases |
-| `s15-14` | new | Public interest litigation | Ladder | the origin cases, epistolary jurisdiction, the guidelines line, and the misuse debate |
-| `s15-15` | new | The doctrines Matrix | Matrix | severability, eclipse, waiver, prospective overruling, pith and substance, colourable legislation, each with one case |
+| `s15-13` | extend | Judicial review | Ladder | the textual hooks, Articles 13, 32, 136, 141, 142, 143, and 226 seen from here, with the scope cases |
+| `s15-14` | extend | Public interest litigation | Ladder | the origin cases, epistolary jurisdiction, the guidelines line, and the misuse debate |
+| `s15-15` | extend | The doctrines Matrix | Matrix | severability, eclipse, waiver, prospective overruling, pith and substance, colourable legislation, each with one case |
 | `s15-2` | extend | The collegium, four rungs | Ladder | the three Judges cases and NJAC, with the memorandum of procedure position dated |
 
 ## 6. Madhya Pradesh
@@ -95,7 +100,7 @@ Teaching stations should run **200 to 380 words** of prose. Measured today again
 
 | stations in band | over | under |
 |---:|---:|---:|
-| 9 | 4 | 0 |
+| 8 | 10 | 0 |
 
 Over means the station is carrying more prose than the band allows and should be split or turned into a carrier. Under means the station is a stub or a pointer. The band is a guide for teaching stations, not for apparatus stations such as a ledger or a card.
 
@@ -119,17 +124,17 @@ Every `<figure>` in the chapter, classified from the drawing itself by `build_ch
 
 | carrier | planned | measured |
 |---|---:|---:|
-| Flow | 1 | 7 |
+| Flow | 1 | 8 |
 | Matrix | 2 | 0 |
 | Ladder | 1 | 0 |
-| Ruler | 0 | 2 |
+| Ruler | 0 | 3 |
 | Scene | 1 | 0 |
 
 **Planned but not present anywhere in the chapter: Ladder, Matrix, Scene.** These are the drawings the chapter is still owed.
 
 | # | file | figure | class | years in it | caption |
 |---:|---|---|---|---:|---|
-| 1 | 16-supreme-court.html | `supreme-court-fig-1` | Ruler | 8 | Fig 1 Seven increases, no decrease . The authorised strength of the Supreme Court at each  |
+| 1 | 16-supreme-court.html | `supreme-court-fig-1` | Ruler | 11 | Fig 1 Eight strengths, seven increases . The authorised strength of the Supreme Court at e |
 | 2 | 16-supreme-court.html | `supreme-court-fig-2` | Flow | 5 | Fig 2 What consultation came to mean . The four judicial readings of the word consultation |
 | 3 | 16-supreme-court.html | `supreme-court-fig-3` | Flow | 2 | Fig 3 The motion that has never succeeded . The procedure for removing a Supreme Court jud |
 | 4 | 16-supreme-court.html | `supreme-court-fig-4` | Flow | 1 | Fig 4 Exclusive, appellate, advisory . The jurisdictions of the Supreme Court sorted by wh |
@@ -137,13 +142,15 @@ Every `<figure>` in the chapter, classified from the drawing itself by `build_ch
 | 6 | 16-supreme-court.html | `supreme-court-fig-6` | Flow | 1 | Fig 6 Five locks, one of them loose . The five constitutional safeguards of the independen |
 | 7 | 16-supreme-court.html | `supreme-court-fig-7` | Flow | 3 | Fig 7 The amendment that lasted a year . The National Judicial Appointments Commission fro |
 | 8 | 16-supreme-court.html | `supreme-court-fig-8` | Ruler | 6 | Fig 8 Five dates . The Supreme Court at five moments between 1950 and 2025. |
-| 9 | 16-supreme-court.html | `supreme-court-fig-9` | Flow | 6 | Fig 9 Four matters from the state . What Madhya Pradesh has asked of the higher judiciary, |
+| 9 | 16-supreme-court.html | `supreme-court-fig-9` | Ruler | 5 | Fig 9 How the Court reached the Ninth Schedule . Four judgments between 1967 and 2007 that |
+| 10 | 16-supreme-court.html | `supreme-court-fig-10` | Flow | 7 | Fig 10 Six doctrines, in three pairs . The six doctrines of constitutional interpretation, |
+| 11 | 16-supreme-court.html | `supreme-court-fig-11` | Flow | 6 | Fig 11 Four matters from the state . What Madhya Pradesh has asked of the higher judiciary |
 
 ## 16. Coverage verdict for this chapter
 
 - Topics: 9 of 9 (100%).
 - Carriers planned: 5. Carriers present: 1. Planned but absent: Ladder, Matrix, Scene.
-- Figures in the chapter: 9, of which 0 are scenes.
+- Figures in the chapter: 11, of which 0 are scenes.
 - **Verdict: gaps remain.** The absences above are the work list, in the order they appear.
 
 ## 17. Standing rules restated for this chapter

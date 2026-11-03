@@ -4,7 +4,7 @@
 **Files.** `17-high-courts.html`  
 **Branch.** built on `arena/fee670f7-mp`; specification on `arena/861081c9-mp`
 
-**Measured today.** 15 stations, 5510 words, 10 figures, counted from the implementor tree at `arena/fee670f7-mp at 9ec1943` by `polity/blueprints/build_chapter_blueprints.py`; an `h2` with an id is the station unit.
+**Measured today.** 17 stations, 11141 words, 8 figures, counted from the implementor tree at `fee670f7-mp@0511aed` by `polity/blueprints/build_chapter_blueprints.py`; an `h2` carrying `data-nav` is the station unit.
 
 ## 1. The promise
 
@@ -16,25 +16,27 @@ The court most litigants actually reach, and the judiciary below it.
 
 ## 3. Stations measured, and what happens to each
 
-### `17-high-courts.html` · 15 stations, 5510 words, 10 figures
+### `17-high-courts.html` · 17 stations, 11141 words, 8 figures
 
 | # | id | heading | words | figures | action |
 |---:|---|---|---:|---:|---|
-| 1 | `s16-0` | The court below | 180 | 0 | keep |
-| 2 | `s16-1` | Twenty five | 353 | 1 | keep |
-| 3 | `s16-2` | Appointment | 345 | 0 | keep |
-| 4 | `s16-3` | Qualification, salary | 214 | 0 | keep |
-| 5 | `s16-4` | Tenure, transfer | 332 | 1 | keep |
-| 6 | `s16-5` | Three kinds of judge | 231 | 0 | keep |
-| 7 | `s16-6` | Independence | 256 | 0 | keep |
-| 8 | `s16-7` | Jurisdiction | 872 | 2 | keep |
-| 9 | `s16-8` | Before 1950 | 264 | 1 | keep |
-| 10 | `s16-9` | Below the High Court | 402 | 1 | keep |
-| 11 | `s16-10` | Five statutory courts | 428 | 1 | keep |
-| 12 | `s16-11` | The court that moved | 428 | 2 | keep |
-| 13 | `s16-12` | Madhya Pradesh | 551 | 1 | keep |
-| 14 | `s16-13` | Current affairs | 281 | 0 | keep |
-| 15 | `s16-14` | The card | 373 | 0 | keep |
+| 1 | `s16-0` | The court below | 510 | 0 | keep |
+| 2 | `s16-1` | Twenty five | 943 | 2 | keep |
+| 3 | `s16-2` | Appointment | 615 | 0 | keep |
+| 4 | `s16-3` | Qualification, salary | 587 | 0 | keep |
+| 5 | `s16-4` | Tenure, transfer | 388 | 0 | keep |
+| 6 | `s16-5` | Three kinds of judge | 390 | 0 | keep |
+| 7 | `s16-6` | Independence | 411 | 0 | keep |
+| 8 | `s16-7` | Jurisdiction | 1427 | 1 | keep |
+| 9 | `s16-8` | Before 1950 | 512 | 1 | keep |
+| 10 | `s16-9` | Below the High Court | 699 | 1 | keep |
+| 11 | `s16-10` | Five statutory courts | 649 | 0 | keep |
+| 12 | `s16-11` | The court that moved | 625 | 2 | keep |
+| 13 | `s16-12` | Madhya Pradesh | 822 | 1 | keep |
+| 14 | `s16-15` | All India Judicial Service | 369 | 0 | keep |
+| 15 | `s16-16` | Lok Adalat, Gram Nyayalaya, mediation | 890 | 0 | keep |
+| 16 | `s16-13` | Current affairs | 662 | 0 | keep |
+| 17 | `s16-14` | The card | 642 | 0 | keep |
 
 ## 4. What is missing
 
@@ -44,8 +46,8 @@ The Article 226 against 32 comparison is implied, not drawn. The subordinate jud
 
 | id | operation | station | panel type | what it must carry |
 |---|---|---|---|---|
-| `s16-15` | new | The district judiciary | Matrix | appointment, control and the two names a Governor receives, Articles 233 to 237 in one grid |
-| `s16-16` | new | Lok Adalats, Gram Nyayalayas and fora | Tile | each with its statute, its year and what it can decide |
+| `s16-15` | extend | The district judiciary | Matrix | appointment, control and the two names a Governor receives, Articles 233 to 237 in one grid |
+| `s16-16` | extend | Lok Adalats, Gram Nyayalayas and fora | Tile | each with its statute, its year and what it can decide |
 
 ## 6. Madhya Pradesh
 
@@ -93,7 +95,7 @@ Teaching stations should run **200 to 360 words** of prose. Measured today again
 
 | stations in band | over | under |
 |---:|---:|---:|
-| 14 | 1 | 0 |
+| 6 | 11 | 0 |
 
 Over means the station is carrying more prose than the band allows and should be split or turned into a carrier. Under means the station is a stub or a pointer. The band is a guide for teaching stations, not for apparatus stations such as a ledger or a card.
 
@@ -116,7 +118,7 @@ Every `<figure>` in the chapter, classified from the drawing itself by `build_ch
 
 | carrier | planned | measured |
 |---|---:|---:|
-| Flow | 0 | 7 |
+| Flow | 0 | 5 |
 | Matrix | 2 | 0 |
 | Ruler | 1 | 1 |
 | Tile | 1 | 1 |
@@ -126,22 +128,20 @@ Every `<figure>` in the chapter, classified from the drawing itself by `build_ch
 
 | # | file | figure | class | years in it | caption |
 |---:|---|---|---|---:|---|
-| 1 | 17-high-courts.html | `high-courts-fig-1` | Flow | 3 | Fig 1 Three common, one alone . How the twenty five High Courts map onto twenty eight stat |
-| 2 | 17-high-courts.html | `high-courts-fig-2` | Flow | 4 | Fig 2 Transfer, and who may object . The procedure for transferring a High Court judge, wh |
-| 3 | 17-high-courts.html | `high-courts-fig-3` | Flow | 2 | Fig 3 The lower court has the wider writ . The writ jurisdiction of a High Court and of th |
-| 4 | 17-high-courts.html | `high-courts-fig-4` | Flow | 3 | Fig 4 The writ survives the tribunal . L. Chandra Kumar, 1997: the High Court writ power i |
-| 5 | 17-high-courts.html | `high-courts-fig-5` | Other | 2 | Fig 5 A colonial court, continued and enlarged . The jurisdiction of the High Court before |
-| 6 | 17-high-courts.html | `high-courts-fig-6` | Flow | 1 | Fig 6 Four tiers . The subordinate judiciary below a High Court, tier by tier. |
-| 7 | 17-high-courts.html | `high-courts-fig-7` | Flow | 6 | Fig 7 Five courts outside the Constitution . The statutory courts that sit beside the cons |
-| 8 | 17-high-courts.html | `high-courts-fig-8` | Flow | 4 | Fig 8 A court that moved, and then divided . The Madhya Pradesh High Court from 1936 to th |
-| 9 | 17-high-courts.html | `high-courts-fig-9` | Ruler | 6 | Fig 9 Five dates . The High Court at five moments between 1862 and 2024. |
-| 10 | 17-high-courts.html | `high-courts-fig-10` | Tile | 2 | Fig 10 Fifty three posts, thirty three judges . The sanctioned and working strength of the |
+| 1 | 17-high-courts.html | `high-courts-fig-1` | Flow | 17 | Fig 1 Twenty five, in four foundings . The High Courts by year of establishment, with the  |
+| 2 | 17-high-courts.html | `high-courts-fig-2` | Flow | 3 | Fig 2 Three common, one alone . How the twenty five High Courts map onto twenty eight stat |
+| 3 | 17-high-courts.html | `high-courts-fig-3` | Flow | 1 | Fig 3 The court below has the wider writ . How the seven heads of jurisdiction divide betw |
+| 4 | 17-high-courts.html | `high-courts-fig-4` | Other | 2 | Fig 4 A colonial court, continued and enlarged . The jurisdiction of the High Court before |
+| 5 | 17-high-courts.html | `high-courts-fig-5` | Flow | 1 | Fig 5 The ladder below the High Court . The subordinate judiciary rung by rung, with the a |
+| 6 | 17-high-courts.html | `high-courts-fig-6` | Flow | 4 | Fig 6 A court that moved, and then divided . The Madhya Pradesh High Court from 1936 to th |
+| 7 | 17-high-courts.html | `high-courts-fig-7` | Ruler | 6 | Fig 7 Five dates . The High Court at five moments between 1862 and 2024. |
+| 8 | 17-high-courts.html | `high-courts-fig-8` | Tile | 2 | Fig 8 Fifty three posts, thirty eight judges . The sanctioned and working strength of the  |
 
 ## 16. Coverage verdict for this chapter
 
 - Topics: 7 of 7 (100%).
 - Carriers planned: 4. Carriers present: 2. Planned but absent: Matrix.
-- Figures in the chapter: 10, of which 0 are scenes.
+- Figures in the chapter: 8, of which 0 are scenes.
 - **Verdict: gaps remain.** The absences above are the work list, in the order they appear.
 
 ## 17. Standing rules restated for this chapter

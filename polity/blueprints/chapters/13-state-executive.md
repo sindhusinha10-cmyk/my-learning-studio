@@ -4,7 +4,7 @@
 **Files.** `14-state-executive.html`  
 **Branch.** built on `arena/fee670f7-mp`; specification on `arena/861081c9-mp`
 
-**Measured today.** 11 stations, 4441 words, 8 figures, counted from the implementor tree at `arena/fee670f7-mp at 9ec1943` by `polity/blueprints/build_chapter_blueprints.py`; an `h2` with an id is the station unit.
+**Measured today.** 11 stations, 4398 words, 8 figures, counted from the implementor tree at `fee670f7-mp@0511aed` by `polity/blueprints/build_chapter_blueprints.py`; an `h2` carrying `data-nav` is the station unit.
 
 ## 1. The promise
 
@@ -16,7 +16,7 @@ The Governor, the Chief Minister and the state cabinet: an executive that mirror
 
 ## 3. Stations measured, and what happens to each
 
-### `14-state-executive.html` · 11 stations, 4441 words, 8 figures
+### `14-state-executive.html` · 11 stations, 4398 words, 8 figures
 
 | # | id | heading | words | figures | action |
 |---:|---|---|---:|---:|---|
@@ -30,7 +30,7 @@ The Governor, the Chief Minister and the state cabinet: an executive that mirror
 | 8 | `s13-7` | The exam lens | 348 | 1 | keep |
 | 9 | `s13-8` | Madhya Pradesh | 457 | 0 | keep |
 | 10 | `s13-9` | Current affairs | 260 | 0 | keep |
-| 11 | `s13-10` | The card | 342 | 0 | keep |
+| 11 | `s13-10` | The card | 299 | 0 | keep |
 
 ## 4. What is missing
 

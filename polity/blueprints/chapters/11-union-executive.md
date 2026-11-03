@@ -4,7 +4,7 @@
 **Files.** `12-union-executive.html`  
 **Branch.** built on `arena/fee670f7-mp`; specification on `arena/861081c9-mp`
 
-**Measured today.** 14 stations, 5974 words, 10 figures, counted from the implementor tree at `arena/fee670f7-mp at 9ec1943` by `polity/blueprints/build_chapter_blueprints.py`; an `h2` with an id is the station unit.
+**Measured today.** 16 stations, 11680 words, 13 figures, counted from the implementor tree at `fee670f7-mp@0511aed` by `polity/blueprints/build_chapter_blueprints.py`; an `h2` carrying `data-nav` is the station unit.
 
 ## 1. The promise
 
@@ -16,24 +16,26 @@ Five offices, one executive: the President who acts on advice, the Council that 
 
 ## 3. Stations measured, and what happens to each
 
-### `12-union-executive.html` · 14 stations, 5974 words, 10 figures
+### `12-union-executive.html` · 16 stations, 11680 words, 13 figures
 
 | # | id | heading | words | figures | action |
 |---:|---|---|---:|---:|---|
-| 1 | `s11-0` | Five offices | 246 | 0 | keep |
-| 2 | `s11-1` | Electing the President | 553 | 1 | keep |
-| 3 | `s11-2` | The value of a vote | 433 | 1 | keep |
-| 4 | `s11-3` | Term and removal | 443 | 0 | keep |
-| 5 | `s11-4` | The powers | 397 | 1 | keep |
-| 6 | `s11-5` | The veto | 344 | 0 | keep |
-| 7 | `s11-6` | The ordinance | 600 | 2 | keep |
-| 8 | `s11-7` | Mercy | 618 | 2 | keep |
-| 9 | `s11-8` | The Vice-President | 330 | 1 | keep |
-| 10 | `s11-9` | The Council and the AG | 591 | 1 | keep |
-| 11 | `s11-10` | Five moments | 271 | 1 | keep |
-| 12 | `s11-11` | Madhya Pradesh | 465 | 0 | keep |
-| 13 | `s11-12` | Current affairs | 319 | 0 | keep |
-| 14 | `s11-13` | The card | 364 | 0 | keep |
+| 1 | `s11-0` | Five offices | 716 | 1 | keep |
+| 2 | `s11-1` | The college | 656 | 1 | keep |
+| 3 | `s11-2` | The value of a vote | 745 | 1 | keep |
+| 4 | `s11-3` | Term and impeachment | 828 | 1 | keep |
+| 5 | `s11-4` | The powers | 1314 | 1 | keep |
+| 6 | `s11-5` | The veto | 763 | 1 | keep |
+| 7 | `s11-6` | The ordinance | 731 | 1 | keep |
+| 8 | `s11-7` | Mercy | 814 | 1 | keep |
+| 9 | `s11-8` | The Vice President | 741 | 1 | keep |
+| 10 | `s11-9` | The Prime Minister | 980 | 1 | keep |
+| 11 | `s11-10` | Five moments | 661 | 1 | keep |
+| 12 | `s11-11` | Madhya Pradesh in the college | 715 | 1 | keep |
+| 13 | `s11-12` | Current affairs | 785 | 1 | keep |
+| 14 | `s11-20` | The 26th Amendment and the privy purse | 301 | 0 | keep |
+| 15 | `s11-13` | The 2025 election | 459 | 0 | keep |
+| 16 | `s11-14` | The card | 471 | 0 | keep |
 
 ## 4. What is missing
 
@@ -45,7 +47,7 @@ The election arithmetic is taught but not worked; the veto station is good; the 
 |---|---|---|---|---|
 | `s11-2` | extend | The vote value worked once | Section Cut | the 1971 population base, one state, one member, and the arithmetic carried to a number a reader can check |
 | `s11-6` | extend | The ordinance, 1950 to 2024 | Ruler | the numbers, the re-promulgation case of 2017, and the satisfaction question |
-| `s11-14` | new | The Council as a constitutional body | Flow | advice, the Article 78 duty, collective responsibility, and the Prime Minister's office |
+| `s11-14` | extend | The Council as a constitutional body | Flow | advice, the Article 78 duty, collective responsibility, and the Prime Minister's office |
 
 ## 6. Madhya Pradesh
 
@@ -73,7 +75,7 @@ New, about 65 probes.
 
 Probe run against the served text of this chapter on the tree named at the top. A topic counts as covered only when the page prints the words a reader would need.
 
-**9 topics planned, 9 present, 0 absent.**
+**9 topics planned, 8 present, 1 absent.**
 
 | topic | home | probe | status |
 |---|---|---|---|
@@ -83,7 +85,7 @@ Probe run against the served text of this chapter on the tree named at the top. 
 | The powers, including the ordinance | `s11-6` | `ordinance` | covered |
 | The veto, three kinds | `s11-5` | `veto` | covered |
 | Pardon and Article 72 | `s11-7` | `pardon` | covered |
-| The Vice-President and the Council | `s11-8` | `Vice-President` | covered |
+| The Vice-President and the Council | `s11-8` | `Vice-President` | ABSENT |
 | The Attorney General | `s11-9` | `Attorney General` | covered |
 | Madhya Pradesh and the Governor as analogue | `s11-11` | `Madhya Pradesh` | covered |
 
@@ -95,7 +97,7 @@ Teaching stations should run **200 to 380 words** of prose. Measured today again
 
 | stations in band | over | under |
 |---:|---:|---:|
-| 13 | 1 | 0 |
+| 3 | 13 | 0 |
 
 Over means the station is carrying more prose than the band allows and should be split or turned into a carrier. Under means the station is a stub or a pointer. The band is a guide for teaching stations, not for apparatus stations such as a ledger or a card.
 
@@ -118,9 +120,11 @@ Every `<figure>` in the chapter, classified from the drawing itself by `build_ch
 
 | carrier | planned | measured |
 |---|---:|---:|
-| Flow | 0 | 8 |
+| Flow | 0 | 5 |
 | Fork | 1 | 0 |
-| Ruler | 1 | 2 |
+| Ruler | 1 | 4 |
+| Tile | 0 | 3 |
+| Sheet | 0 | 1 |
 | Chart | 1 | 0 |
 | Scene | 1 | 0 |
 
@@ -128,22 +132,25 @@ Every `<figure>` in the chapter, classified from the drawing itself by `build_ch
 
 | # | file | figure | class | years in it | caption |
 |---:|---|---|---|---:|---|
-| 1 | 12-union-executive.html | `union-executive-fig-1` | Flow | 3 | Fig 1 The college, and who is left out . Three groups of electors and the three groups tha |
-| 2 | 12-union-executive.html | `union-executive-fig-2` | Ruler | 4 | Fig 2 The value of a vote . Five states, five values, one formula, and a census that has b |
-| 3 | 12-union-executive.html | `union-executive-fig-3` | Flow | 1 | Fig 3 The veto, as a path . A bill travels from Parliament through the President three pos |
-| 4 | 12-union-executive.html | `union-executive-fig-4` | Flow | 6 | Fig 4 The ordinance, in five beats . The rise, the abuse and the correction of the ordinan |
-| 5 | 12-union-executive.html | `union-executive-fig-5` | Flow | 4 | Fig 5 The ordinance that would not die . D. C. Wadhwa, 1986: re-promulgation as a fraud on |
-| 6 | 12-union-executive.html | `union-executive-fig-6` | Flow | 1 | Fig 6 Mercy, in five words . The five forms of the pardoning power, with the difference be |
-| 7 | 12-union-executive.html | `union-executive-fig-7` | Flow | 2 | Fig 7 The pardon the Court would not review . Kehar Singh, 1988: the question at the bar a |
-| 8 | 12-union-executive.html | `union-executive-fig-8` | Flow | 1 | Fig 8 Two colleges, compared . The presidential and vice-presidential electoral colleges s |
-| 9 | 12-union-executive.html | `union-executive-fig-9` | Flow | 2 | Fig 9 The satisfaction is the ministers . Shamsher Singh, 1974: the satisfaction of the he |
-| 10 | 12-union-executive.html | `union-executive-fig-10` | Ruler | 6 | Fig 10 Five moments, five rules . Five occasions on which the constitutional text of the U |
+| 1 | 12-union-executive.html | `union-executive-fig-1` | Tile | 1 | Fig 1 Five offices, and the articles that make them . The President, the Vice President, t |
+| 2 | 12-union-executive.html | `union-executive-fig-2` | Flow | 2 | Fig 2 Who walks in, and who is left at the door . Elected MPs and elected MLAs inside; nom |
+| 3 | 12-union-executive.html | `union-executive-fig-3` | Ruler | 4 | Fig 3 The two values, and the census that will not move . The MLA formula and the MP formu |
+| 4 | 12-union-executive.html | `union-executive-fig-4` | Tile | 1 | Fig 4 Five years, and the gate with two keys . Term, vacancy, oath and impeachment, with t |
+| 5 | 12-union-executive.html | `union-executive-fig-5` | Sheet | 1 | Fig 5 Five kinds of power, and who decides each . Executive, legislative, financial, judic |
+| 6 | 12-union-executive.html | `union-executive-fig-6` | Flow | 2 | Fig 6 Three courses, a pocket, and no qualified veto . Assent, withhold and return once, w |
+| 7 | 12-union-executive.html | `union-executive-fig-7` | Ruler | 4 | Fig 7 An ordinance, and the two clocks that end it . Promulgation, reassembly, six weeks a |
+| 8 | 12-union-executive.html | `union-executive-fig-8` | Tile | 1 | Fig 8 Two columns, and the three rows only one of them reaches . The President under Artic |
+| 9 | 12-union-executive.html | `union-executive-fig-9` | Flow | 1 | Fig 9 The Vice President, drawn small . The Chairman chair, the smaller chair of an acting |
+| 10 | 12-union-executive.html | `union-executive-fig-10` | Flow | 2 | Fig 10 Three duties, and the table behind the arrows . Communicate, furnish and submit, un |
+| 11 | 12-union-executive.html | `union-executive-fig-11` | Ruler | 7 | Fig 11 Five moments, and the office that is only a convention . 1979, 1990, 1996, 1999 and |
+| 12 | 12-union-executive.html | `union-executive-fig-12` | Flow | 2 | Fig 12 Two tiles into one box, and eleven names outside it . 230 MLAs and 29 MPs, 259 elec |
+| 13 | 12-union-executive.html | `union-executive-fig-13` | Ruler | 7 | Fig 13 Two offices, two clocks, and a college that does not move . The Presidential cycle  |
 
 ## 16. Coverage verdict for this chapter
 
-- Topics: 9 of 9 (100%).
+- Topics: 8 of 9 (89%).
 - Carriers planned: 4. Carriers present: 1. Planned but absent: Chart, Fork, Scene.
-- Figures in the chapter: 10, of which 0 are scenes.
+- Figures in the chapter: 13, of which 0 are scenes.
 - **Verdict: gaps remain.** The absences above are the work list, in the order they appear.
 
 ## 17. Standing rules restated for this chapter

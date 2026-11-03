@@ -4,7 +4,7 @@
 **Files.** `10-amendment-basic-structure.html`  
 **Branch.** built on `arena/fee670f7-mp`; specification on `arena/861081c9-mp`
 
-**Measured today.** 11 stations, 3633 words, 6 figures, counted from the implementor tree at `arena/fee670f7-mp at 9ec1943` by `polity/blueprints/build_chapter_blueprints.py`; an `h2` with an id is the station unit.
+**Measured today.** 11 stations, 3622 words, 6 figures, counted from the implementor tree at `fee670f7-mp@0511aed` by `polity/blueprints/build_chapter_blueprints.py`; an `h2` carrying `data-nav` is the station unit.
 
 ## 1. The promise
 
@@ -16,12 +16,12 @@ How the Constitution changes, how far it may change, and the doctrine that put a
 
 ## 3. Stations measured, and what happens to each
 
-### `10-amendment-basic-structure.html` · 11 stations, 3633 words, 6 figures
+### `10-amendment-basic-structure.html` · 11 stations, 3622 words, 6 figures
 
 | # | id | heading | words | figures | action |
 |---:|---|---|---:|---:|---|
 | 1 | `s9-0` | Two questions | 156 | 0 | keep |
-| 2 | `s9-1` | Three routes | 601 | 2 | keep |
+| 2 | `s9-1` | Three routes | 608 | 2 | keep |
 | 3 | `s9-2` | The procedure | 354 | 1 | keep |
 | 4 | `s9-3` | The contest, 1951 to 1980 | 449 | 1 | keep |
 | 5 | `s9-4` | What the doctrine says | 452 | 1 | keep |
@@ -29,8 +29,8 @@ How the Constitution changes, how far it may change, and the doctrine that put a
 | 7 | `s9-6` | Amendment as government | 446 | 1 | keep |
 | 8 | `s9-7` | The exam lens | 193 | 0 | keep |
 | 9 | `s9-8` | Madhya Pradesh | 327 | 0 | keep |
-| 10 | `s9-9` | Current affairs | 239 | 0 | keep |
-| 11 | `s9-10` | The card | 242 | 0 | keep |
+| 10 | `s9-9` | Current affairs | 268 | 0 | keep |
+| 11 | `s9-10` | The card | 195 | 0 | keep |
 
 ## 4. What is missing
 

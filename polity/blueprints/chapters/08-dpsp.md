@@ -4,7 +4,7 @@
 **Files.** `09-dpsp.html`  
 **Branch.** built on `arena/fee670f7-mp`; specification on `arena/861081c9-mp`
 
-**Measured today.** 11 stations, 4028 words, 6 figures, counted from the implementor tree at `arena/fee670f7-mp at 9ec1943` by `polity/blueprints/build_chapter_blueprints.py`; an `h2` with an id is the station unit.
+**Measured today.** 11 stations, 4527 words, 6 figures, counted from the implementor tree at `fee670f7-mp@0511aed` by `polity/blueprints/build_chapter_blueprints.py`; an `h2` carrying `data-nav` is the station unit.
 
 ## 1. The promise
 
@@ -16,21 +16,21 @@ The promises the courts cannot enforce, the duties the citizens owe, and the con
 
 ## 3. Stations measured, and what happens to each
 
-### `09-dpsp.html` · 11 stations, 4028 words, 6 figures
+### `09-dpsp.html` · 11 stations, 4527 words, 6 figures
 
 | # | id | heading | words | figures | action |
 |---:|---|---|---:|---:|---|
 | 1 | `s8-0` | Why Part IV exists | 261 | 0 | keep |
-| 2 | `s8-1` | The three families | 561 | 1 | keep |
+| 2 | `s8-1` | The three families | 614 | 1 | keep |
 | 3 | `s8-2` | Article 37 | 377 | 1 | keep |
-| 4 | `s8-3` | Directives against rights | 635 | 1 | keep |
+| 4 | `s8-3` | Directives against rights | 861 | 1 | keep |
 | 5 | `s8-4` | Directives in court | 213 | 0 | keep |
 | 6 | `s8-5` | Fundamental duties | 472 | 1 | keep |
 | 7 | `s8-6` | The amendments | 473 | 2 | keep |
 | 8 | `s8-7` | The exam lens | 207 | 0 | keep |
-| 9 | `s8-8` | Madhya Pradesh | 338 | 0 | keep |
-| 10 | `s8-9` | Current affairs | 255 | 0 | keep |
-| 11 | `s8-10` | The card | 236 | 0 | keep |
+| 9 | `s8-8` | Madhya Pradesh | 447 | 0 | keep |
+| 10 | `s8-9` | Current affairs | 415 | 0 | keep |
+| 11 | `s8-10` | The card | 187 | 0 | keep |
 
 ## 4. What is missing
 
@@ -91,7 +91,7 @@ Teaching stations should run **200 to 360 words** of prose. Measured today again
 
 | stations in band | over | under |
 |---:|---:|---:|
-| 10 | 1 | 0 |
+| 9 | 2 | 0 |
 
 Over means the station is carrying more prose than the band allows and should be split or turned into a carrier. Under means the station is a stub or a pointer. The band is a guide for teaching stations, not for apparatus stations such as a ledger or a card.
 

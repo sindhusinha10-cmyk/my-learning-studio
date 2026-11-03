@@ -4,7 +4,7 @@
 **Files.** `20-inter-state-relations.html`  
 **Branch.** built on `arena/fee670f7-mp`; specification on `arena/861081c9-mp`
 
-**Measured today.** 5 stations, 1375 words, 2 figures, counted from the implementor tree at `arena/fee670f7-mp at 9ec1943` by `polity/blueprints/build_chapter_blueprints.py`; an `h2` with an id is the station unit.
+**Measured today.** 8 stations, 4109 words, 4 figures, counted from the implementor tree at `fee670f7-mp@0511aed` by `polity/blueprints/build_chapter_blueprints.py`; an `h2` carrying `data-nav` is the station unit.
 
 ## 1. The promise
 
@@ -16,15 +16,18 @@ What states owe each other: water, boundaries, coordination and the councils tha
 
 ## 3. Stations measured, and what happens to each
 
-### `20-inter-state-relations.html` · 5 stations, 1375 words, 2 figures
+### `20-inter-state-relations.html` · 8 stations, 4109 words, 4 figures
 
 | # | id | heading | words | figures | action |
 |---:|---|---|---:|---:|---|
-| 1 | `water` | (no data-nav) | 330 | 1 | rebuild: semantic id, no sequence |
-| 2 | `jurisdiction` | (no data-nav) | 208 | 0 | rebuild: semantic id, no sequence |
-| 3 | `coordination` | (no data-nav) | 245 | 1 | rebuild: semantic id, no sequence |
-| 4 | `river` | (no data-nav) | 386 | 0 | rebuild: semantic id, no sequence |
-| 5 | `quiz` | (no data-nav) | 206 | 0 | rebuild: semantic id, no sequence |
+| 1 | `s19-0` | Which forum | 371 | 0 | keep |
+| 2 | `s19-1` | Water | 962 | 2 | keep |
+| 3 | `s19-2` | Councils | 821 | 1 | keep |
+| 4 | `s19-6` | GST Council | 557 | 0 | keep |
+| 5 | `s19-3` | Faith and delegation | 398 | 0 | keep |
+| 6 | `s19-4` | Madhya Pradesh | 456 | 1 | keep |
+| 7 | `s19-5` | The card | 417 | 0 | keep |
+| 8 | `s19-7` | Current affairs | 127 | 0 | keep |
 
 ### What each semantic id becomes in `20-inter-state-relations.html`
 
@@ -44,12 +47,12 @@ The chapter has no sequence at all. Its ids are words, not numbers, so there is 
 
 | id | operation | station | panel type | what it must carry |
 |---|---|---|---|---|
-| `s19-0` | new | The map | Tile | five relations on one board, each with the Article that carries it |
-| `s19-1` | new | Water disputes | Ladder | the Article 262 route, the tribunals, and each major dispute with its year |
-| `s19-2` | new | The Inter-State Council | Tile | the Article 263 body, its meetings counted, and the commission that recommended it |
-| `s19-3` | new | Coordination and the zonal councils | Matrix | each body, its creation, its members and what it has actually done |
-| `s19-4` | new | Full faith and credit | Flow | Articles 261 and 262 and what a state must accept from another |
-| `s19-5` | new | Madhya Pradesh and its neighbours | Ledger | the state's water sharing and boundary matters, named and dated, or a written exemption |
+| `s19-0` | extend | The map | Tile | five relations on one board, each with the Article that carries it |
+| `s19-1` | extend | Water disputes | Ladder | the Article 262 route, the tribunals, and each major dispute with its year |
+| `s19-2` | extend | The Inter-State Council | Tile | the Article 263 body, its meetings counted, and the commission that recommended it |
+| `s19-3` | extend | Coordination and the zonal councils | Matrix | each body, its creation, its members and what it has actually done |
+| `s19-4` | extend | Full faith and credit | Flow | Articles 261 and 262 and what a state must accept from another |
+| `s19-5` | extend | Madhya Pradesh and its neighbours | Ledger | the state's water sharing and boundary matters, named and dated, or a written exemption |
 
 ## 6. Madhya Pradesh
 
@@ -77,7 +80,7 @@ New, about 40 probes.
 
 Probe run against the served text of this chapter on the tree named at the top. A topic counts as covered only when the page prints the words a reader would need.
 
-**6 topics planned, 4 present, 2 absent.**
+**6 topics planned, 6 present, 0 absent.**
 
 | topic | home | probe | status |
 |---|---|---|---|
@@ -85,8 +88,8 @@ Probe run against the served text of this chapter on the tree named at the top. 
 | The inter-state tribunals in fact | `s19-1` | `tribunal` | covered |
 | The Inter-State Council, Article 263 | `s19-2` | `263` | covered |
 | Zonal councils and coordination | `s19-3` | `zonal` | covered |
-| Full faith and credit, Article 261 | `s19-4` | `261` | ABSENT |
-| Madhya Pradesh and its neighbours | `s19-5` | `Madhya Pradesh` | ABSENT |
+| Full faith and credit, Article 261 | `s19-4` | `261` | covered |
+| Madhya Pradesh and its neighbours | `s19-5` | `Madhya Pradesh` | covered |
 
 ## 13. Text plan
 
@@ -96,7 +99,7 @@ Teaching stations should run **200 to 340 words** of prose. Measured today again
 
 | stations in band | over | under |
 |---:|---:|---:|
-| 5 | 0 | 0 |
+| 5 | 3 | 0 |
 
 Over means the station is carrying more prose than the band allows and should be split or turned into a carrier. Under means the station is a stub or a pointer. The band is a guide for teaching stations, not for apparatus stations such as a ledger or a card.
 
@@ -119,24 +122,27 @@ Every `<figure>` in the chapter, classified from the drawing itself by `build_ch
 
 | carrier | planned | measured |
 |---|---:|---:|
+| Flow | 0 | 2 |
 | Ladder | 1 | 0 |
-| Ruler | 0 | 2 |
+| Ruler | 0 | 1 |
 | Ledger | 1 | 0 |
-| Tile | 1 | 0 |
+| Tile | 1 | 1 |
 | Map | 1 | 0 |
 
-**Planned but not present anywhere in the chapter: Tile, Ladder, Ledger, Map.** These are the drawings the chapter is still owed.
+**Planned but not present anywhere in the chapter: Ladder, Ledger, Map.** These are the drawings the chapter is still owed.
 
 | # | file | figure | class | years in it | caption |
 |---:|---|---|---|---:|---|
-| 1 | 20-inter-state-relations.html | `inter-state-relations-fig-20-1` | Ruler | 7 | Fig 20.1 Figure 20.1. The machinery of adjudication created by the Inter-State River Water |
-| 2 | 20-inter-state-relations.html | `inter-state-relations-fig-20-2` | Ruler | 4 | Fig 20.2 Figure 20.2. The consultative and adjudicatory bodies of the federation. No such  |
+| 1 | 20-inter-state-relations.html | `inter-state-relations-fig-1` | Ruler | 7 | Fig 1 Six dates in the water line . The water dispute line from the Act of 1956 to the awa |
+| 2 | 20-inter-state-relations.html | `inter-state-relations-fig-2` | Tile | 3 | Fig 2 The shares, before and after the Court . The Cauvery shares of 2007 and the modified |
+| 3 | 20-inter-state-relations.html | `inter-state-relations-fig-3` | Flow | 6 | Fig 3 One by article, five by statute . The Article 263 Council against the five statutory |
+| 4 | 20-inter-state-relations.html | `inter-state-relations-fig-4` | Flow | 5 | Fig 4 The State, in three forums . Madhya Pradesh in three institutions: the Narmada tribu |
 
 ## 16. Coverage verdict for this chapter
 
-- Topics: 4 of 6 (67%).
-- Carriers planned: 4. Carriers present: 0. Planned but absent: Tile, Ladder, Ledger, Map.
-- Figures in the chapter: 2, of which 0 are scenes.
+- Topics: 6 of 6 (100%).
+- Carriers planned: 4. Carriers present: 1. Planned but absent: Ladder, Ledger, Map.
+- Figures in the chapter: 4, of which 0 are scenes.
 - **Verdict: gaps remain.** The absences above are the work list, in the order they appear.
 
 ## 17. Standing rules restated for this chapter

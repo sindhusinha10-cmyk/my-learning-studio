@@ -7,13 +7,13 @@
 | W0 | gate | 2 | the two measuring tools | nothing below can be counted without them |
 | W1 | correctness | 3 | counts without base, duplicate anchor, plate exemption | a wrong number outranks a missing picture |
 | W2 | station visual | 121 | sections a reader walks through with nothing to look at | the largest single comprehension loss |
-| W3 | blueprint | 16 | blueprints that describe a book that no longer exists | a stale plan is copied into every later prompt |
+| W3 | blueprint | **0 left** | closed 3 November 2026: all 28 displays regenerated and in parity | a stale plan is copied into every later prompt |
 | W4 | provenance | 35 | 24 unlabelled items, 12 thin diagrams, 31 chapters with no fact card | an examiner and a candidate both rely on it |
 | W5 | raster and scene | 34 | 31 chapters with no photograph, 7 scenes with no overlay | needs the ingestion route working first |
 | W6 | structure | 26 | long pages with no list | reading comfort, not correctness |
 | W7 | interaction | 44 | no reveal anywhere | lowest: the book reads without it, print twin first |
 
-**281 stories, 2 done, 279 open at the day this kit was written.**
+**281 stories at the day this kit was written. 862 today, 829 open, 2 accepted, 31 blocked, and W3 closed.**
 
 ## 2. The loop, one unit at a time
 

@@ -4,7 +4,7 @@
 **Files.** `11-system-of-government.html`  
 **Branch.** built on `arena/fee670f7-mp`; specification on `arena/861081c9-mp`
 
-**Measured today.** 11 stations, 4699 words, 8 figures, counted from the implementor tree at `arena/fee670f7-mp at 9ec1943` by `polity/blueprints/build_chapter_blueprints.py`; an `h2` with an id is the station unit.
+**Measured today.** 11 stations, 7956 words, 10 figures, counted from the implementor tree at `fee670f7-mp@0511aed` by `polity/blueprints/build_chapter_blueprints.py`; an `h2` carrying `data-nav` is the station unit.
 
 ## 1. The promise
 
@@ -16,21 +16,21 @@ Why the Indian Constitution is parliamentary at the centre, and what that choice
 
 ## 3. Stations measured, and what happens to each
 
-### `11-system-of-government.html` · 11 stations, 4699 words, 8 figures
+### `11-system-of-government.html` · 11 stations, 7956 words, 10 figures
 
 | # | id | heading | words | figures | action |
 |---:|---|---|---:|---:|---|
-| 1 | `s10-0` | The choice | 228 | 0 | keep |
-| 2 | `s10-1` | Two models, one test | 544 | 1 | keep |
-| 3 | `s10-2` | Why this model | 492 | 1 | keep |
-| 4 | `s10-3` | The clauses | 558 | 2 | keep |
-| 5 | `s10-4` | Not a replica | 424 | 1 | keep |
-| 6 | `s10-5` | The cost | 407 | 1 | keep |
-| 7 | `s10-6` | Six tests | 491 | 1 | keep |
-| 8 | `s10-7` | The exam lens | 247 | 0 | keep |
-| 9 | `s10-8` | Madhya Pradesh | 488 | 0 | keep |
-| 10 | `s10-9` | Current affairs | 469 | 1 | keep |
-| 11 | `s10-10` | The card | 351 | 0 | keep |
+| 1 | `s10-0` | The choice | 664 | 1 | keep |
+| 2 | `s10-1` | Two models, one test | 707 | 1 | keep |
+| 3 | `s10-2` | Why this model | 850 | 1 | keep |
+| 4 | `s10-3` | The clauses | 875 | 1 | keep |
+| 5 | `s10-4` | Not a replica | 708 | 1 | keep |
+| 6 | `s10-5` | The cost | 793 | 1 | keep |
+| 7 | `s10-6` | Six tests | 721 | 1 | keep |
+| 8 | `s10-7` | The exam lens | 624 | 1 | keep |
+| 9 | `s10-8` | Madhya Pradesh | 997 | 1 | keep |
+| 10 | `s10-9` | Current affairs | 601 | 1 | keep |
+| 11 | `s10-10` | The card | 416 | 0 | keep |
 
 ## 4. What is missing
 
@@ -88,7 +88,7 @@ Teaching stations should run **200 to 360 words** of prose. Measured today again
 
 | stations in band | over | under |
 |---:|---:|---:|
-| 11 | 0 | 0 |
+| 1 | 10 | 0 |
 
 Over means the station is carrying more prose than the band allows and should be split or turned into a carrier. Under means the station is a stub or a pointer. The band is a guide for teaching stations, not for apparatus stations such as a ledger or a card.
 
@@ -110,30 +110,33 @@ Every `<figure>` in the chapter, classified from the drawing itself by `build_ch
 
 | carrier | planned | measured |
 |---|---:|---:|
-| Flow | 0 | 6 |
-| Matrix | 1 | 0 |
-| Ruler | 0 | 2 |
+| Flow | 0 | 4 |
+| Matrix | 1 | 1 |
+| Ruler | 0 | 4 |
 | Section Cut | 1 | 0 |
+| Sheet | 0 | 1 |
 | Map | 1 | 0 |
 
-**Planned but not present anywhere in the chapter: Matrix, Section Cut, Map.** These are the drawings the chapter is still owed.
+**Planned but not present anywhere in the chapter: Section Cut, Map.** These are the drawings the chapter is still owed.
 
 | # | file | figure | class | years in it | caption |
 |---:|---|---|---|---:|---|
-| 1 | 11-system-of-government.html | `system-of-government-fig-1` | Flow | 1 | Fig 1 The fusion, drawn as traffic . Four arrows between the executive and the legislature |
-| 2 | 11-system-of-government.html | `system-of-government-fig-2` | Flow | 4 | Fig 2 Why the Assembly chose it . Four reasons from the debate, three of them circumstance |
-| 3 | 11-system-of-government.html | `system-of-government-fig-3` | Flow | 3 | Fig 3 Five clauses, one machine . The five constitutional clauses that make the parliament |
-| 4 | 11-system-of-government.html | `system-of-government-fig-4` | Flow | 1 | Fig 4 Five beats of a government . The making and unmaking of a government in five beats,  |
-| 5 | 11-system-of-government.html | `system-of-government-fig-5` | Flow | 4 | Fig 5 Not a replica . Six points at which the Indian parliamentary system departs from the |
-| 6 | 11-system-of-government.html | `system-of-government-fig-6` | Flow | 5 | Fig 6 The trade, drawn . Responsibility and stability plotted against each other, with the |
-| 7 | 11-system-of-government.html | `system-of-government-fig-7` | Ruler | 10 | Fig 7 Six tests, one constitution . Six occasions on which the parliamentary system was te |
-| 8 | 11-system-of-government.html | `system-of-government-fig-8` | Ruler | 5 | Fig 8 The proposal, in four dates . Four dates that carry the simultaneous elections propo |
+| 1 | 11-system-of-government.html | `system-of-government-fig-1` | Flow | 2 | Fig 1 One question, two answers, and the four things that follow . Where the executive com |
+| 2 | 11-system-of-government.html | `system-of-government-fig-2` | Ruler | 4 | Fig 2 Three models, and the four questions that separate them . Parliamentary, presidentia |
+| 3 | 11-system-of-government.html | `system-of-government-fig-3` | Ruler | 4 | Fig 3 Three reasons on the record, and the one card that is not a reason . A rival centre  |
+| 4 | 11-system-of-government.html | `system-of-government-fig-4` | Flow | 1 | Fig 4 Five steps, and the six clauses behind them . Election, appointment, composition, re |
+| 5 | 11-system-of-government.html | `system-of-government-fig-5` | Sheet | 2 | Fig 5 India against Britain, and the six rows that differ . Written constitution, elected  |
+| 6 | 11-system-of-government.html | `system-of-government-fig-6` | Flow | 6 | Fig 6 Three costs, and the remedies that answer each . Instability, weak legislative contr |
+| 7 | 11-system-of-government.html | `system-of-government-fig-7` | Matrix | 1 | Fig 7 Six tests, and the sixth one that runs to the executive . Who appoints, who dismisse |
+| 8 | 11-system-of-government.html | `system-of-government-fig-8` | Flow | 2 | Fig 8 Four errors, and the clause that answers each . Head of government, responsibility t |
+| 9 | 11-system-of-government.html | `system-of-government-fig-9` | Ruler | 6 | Fig 9 A majority is counted, not claimed . The Speaker chair, the 230 members and the 116  |
+| 10 | 11-system-of-government.html | `system-of-government-fig-10` | Ruler | 4 | Fig 10 One argument settled, one live . The form of government, closed since 2002, against |
 
 ## 16. Coverage verdict for this chapter
 
 - Topics: 6 of 6 (100%).
-- Carriers planned: 3. Carriers present: 0. Planned but absent: Matrix, Section Cut, Map.
-- Figures in the chapter: 8, of which 0 are scenes.
+- Carriers planned: 3. Carriers present: 1. Planned but absent: Section Cut, Map.
+- Figures in the chapter: 10, of which 0 are scenes.
 - **Verdict: gaps remain.** The absences above are the work list, in the order they appear.
 
 ## 17. Standing rules restated for this chapter

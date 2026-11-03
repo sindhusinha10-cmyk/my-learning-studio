@@ -4,7 +4,7 @@
 **Files.** `27-administration-governance.html`  
 **Branch.** built on `arena/fee670f7-mp`; specification on `arena/861081c9-mp`
 
-**Measured today.** 5 stations, 1288 words, 3 figures, counted from the implementor tree at `arena/fee670f7-mp at 9ec1943` by `polity/blueprints/build_chapter_blueprints.py`; an `h2` with an id is the station unit.
+**Measured today.** 14 stations, 7619 words, 3 figures, counted from the implementor tree at `fee670f7-mp@0511aed` by `polity/blueprints/build_chapter_blueprints.py`; an `h2` carrying `data-nav` is the station unit.
 
 ## 1. The promise
 
@@ -16,15 +16,24 @@ The civil service, the reforms and the machinery of delivery, which is the half 
 
 ## 3. Stations measured, and what happens to each
 
-### `27-administration-governance.html` · 5 stations, 1288 words, 3 figures
+### `27-administration-governance.html` · 14 stations, 7619 words, 3 figures
 
 | # | id | heading | words | figures | action |
 |---:|---|---|---:|---:|---|
-| 1 | `frame` | (no data-nav) | 231 | 1 | rebuild: semantic id, no sequence |
-| 2 | `structure` | (no data-nav) | 218 | 1 | rebuild: semantic id, no sequence |
-| 3 | `reforms` | (no data-nav) | 172 | 1 | rebuild: semantic id, no sequence |
-| 4 | `debates` | (no data-nav) | 437 | 0 | rebuild: semantic id, no sequence |
-| 5 | `quiz` | (no data-nav) | 230 | 0 | rebuild: semantic id, no sequence |
+| 1 | `s26-0` | The frame | 586 | 0 | keep |
+| 2 | `s26-1` | The All India Services | 1129 | 1 | keep |
+| 3 | `s26-2` | The commissions | 1092 | 1 | keep |
+| 4 | `s26-3` | Pleasure and protection | 712 | 0 | keep |
+| 5 | `s26-4` | Delivery and e-governance | 1094 | 1 | keep |
+| 6 | `s26-5` | Madhya Pradesh | 580 | 0 | keep |
+| 7 | `s26-20` | The official language, Part XVII | 351 | 0 | keep |
+| 8 | `s26-21` | Sindhi and the 21st Amendment | 242 | 0 | keep |
+| 9 | `s26-22` | Bodo, Dogri, Maithili and Santhali | 270 | 0 | keep |
+| 10 | `s26-23` | National integration | 280 | 0 | keep |
+| 11 | `s26-24` | Pressure groups | 317 | 0 | keep |
+| 12 | `s26-25` | The National Commission to Review the Working of the Constitution | 330 | 0 | keep |
+| 13 | `s26-26` | Contracts and suits, Articles 299 and 300 | 500 | 0 | keep |
+| 14 | `s26-27` | Current affairs | 136 | 0 | keep |
 
 ### What each semantic id becomes in `27-administration-governance.html`
 
@@ -44,12 +53,12 @@ Almost everything. All India Services, the civil service Acts and rules, the ref
 
 | id | operation | station | panel type | what it must carry |
 |---|---|---|---|---|
-| `s26-0` | new | The frame | Tile | constitutional, statutory and executive administration on one board |
-| `s26-1` | new | The All India Services | Matrix | Article 312, the three services, the cadres, and the deputation rules |
-| `s26-2` | new | The reform commissions | Ruler | each commission, its year, and the one recommendation that was implemented |
-| `s26-3` | new | The civil service framework | Matrix | the Acts, the conduct rules, the tribunals, and the transfer question |
-| `s26-4` | new | E-governance and delivery | Flow | the citizen at the counter, the digital layer, and the accountability that changes |
-| `s26-5` | new | The state's administration | Ledger | the state's cadres, its district administration and its good governance record |
+| `s26-0` | extend | The frame | Tile | constitutional, statutory and executive administration on one board |
+| `s26-1` | extend | The All India Services | Matrix | Article 312, the three services, the cadres, and the deputation rules |
+| `s26-2` | extend | The reform commissions | Ruler | each commission, its year, and the one recommendation that was implemented |
+| `s26-3` | extend | The civil service framework | Matrix | the Acts, the conduct rules, the tribunals, and the transfer question |
+| `s26-4` | extend | E-governance and delivery | Flow | the citizen at the counter, the digital layer, and the accountability that changes |
+| `s26-5` | extend | The state's administration | Ledger | the state's cadres, its district administration and its good governance record |
 
 ## 6. Madhya Pradesh
 
@@ -77,7 +86,7 @@ New, about 70 probes.
 
 Probe run against the served text of this chapter on the tree named at the top. A topic counts as covered only when the page prints the words a reader would need.
 
-**6 topics planned, 5 present, 1 absent.**
+**6 topics planned, 6 present, 0 absent.**
 
 | topic | home | probe | status |
 |---|---|---|---|
@@ -86,7 +95,7 @@ Probe run against the served text of this chapter on the tree named at the top. 
 | The reform commissions | `s26-2` | `commission` | covered |
 | E-governance and delivery | `s26-4` | `e-governance\|digital` | covered |
 | Accountability: tribunals, RTI and the citizen | `s26-3` | `accountab` | covered |
-| Madhya Pradesh administration | `s26-5` | `Madhya Pradesh` | ABSENT |
+| Madhya Pradesh administration | `s26-5` | `Madhya Pradesh` | covered |
 
 ## 13. Text plan
 
@@ -96,7 +105,7 @@ Teaching stations should run **200 to 360 words** of prose. Measured today again
 
 | stations in band | over | under |
 |---:|---:|---:|
-| 5 | 0 | 0 |
+| 8 | 6 | 0 |
 
 Over means the station is carrying more prose than the band allows and should be split or turned into a carrier. Under means the station is a stub or a pointer. The band is a guide for teaching stations, not for apparatus stations such as a ledger or a card.
 
@@ -119,24 +128,23 @@ Every `<figure>` in the chapter, classified from the drawing itself by `build_ch
 
 | carrier | planned | measured |
 |---|---:|---:|
-| Flow | 1 | 0 |
-| Matrix | 1 | 1 |
-| Ruler | 1 | 1 |
+| Flow | 1 | 1 |
+| Matrix | 1 | 0 |
+| Ruler | 1 | 2 |
 | Scene | 1 | 0 |
-| Other (unclassified) | 0 | 1 |
 
-**Planned but not present anywhere in the chapter: Flow, Scene.** These are the drawings the chapter is still owed.
+**Planned but not present anywhere in the chapter: Matrix, Scene.** These are the drawings the chapter is still owed.
 
 | # | file | figure | class | years in it | caption |
 |---:|---|---|---|---:|---|
-| 1 | 27-administration-governance.html | `administration-governance-fig-27-1` | Matrix | 1 | Fig 27.1 Figure 27.1. The four articles and their effect. Article 311 does not abolish the |
-| 2 | 27-administration-governance.html | `administration-governance-fig-27-2` | Other | 2 | Fig 27.2 Figure 27.2. The classes of service and the extent of the Union’s authority over  |
-| 3 | 27-administration-governance.html | `administration-governance-fig-27-3` | Ruler | 10 | Fig 27.3 Figure 27.3. The reports on administrative reform since 1966, in order. Every rep |
+| 1 | 27-administration-governance.html | `administration-governance-fig-1` | Ruler | 6 | Fig 1 Article 312 and the three services . The text of Article 312 against what it put in  |
+| 2 | 27-administration-governance.html | `administration-governance-fig-2` | Ruler | 10 | Fig 2 The commissions and what became law . Seven rows from 1966 to 2020, each naming the  |
+| 3 | 27-administration-governance.html | `administration-governance-fig-3` | Flow | 5 | Fig 3 The counter and the three layers under it . The citizen at a counter, the middle lay |
 
 ## 16. Coverage verdict for this chapter
 
-- Topics: 5 of 6 (83%).
-- Carriers planned: 4. Carriers present: 2. Planned but absent: Flow, Scene.
+- Topics: 6 of 6 (100%).
+- Carriers planned: 4. Carriers present: 2. Planned but absent: Matrix, Scene.
 - Figures in the chapter: 3, of which 0 are scenes.
 - **Verdict: gaps remain.** The absences above are the work list, in the order they appear.
 

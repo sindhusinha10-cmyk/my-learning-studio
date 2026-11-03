@@ -4,7 +4,7 @@
 **Files.** `05-preamble.html`  
 **Branch.** built on `arena/fee670f7-mp`; specification on `arena/861081c9-mp`
 
-**Measured today.** 12 stations, 6463 words, 8 figures, counted from the implementor tree at `arena/fee670f7-mp at 9ec1943` by `polity/blueprints/build_chapter_blueprints.py`; an `h2` with an id is the station unit.
+**Measured today.** 12 stations, 6753 words, 8 figures, counted from the implementor tree at `fee670f7-mp@0511aed` by `polity/blueprints/build_chapter_blueprints.py`; an `h2` carrying `data-nav` is the station unit.
 
 ## 1. The promise
 
@@ -16,22 +16,22 @@ A non-justiciable text that is the most quoted part of the Constitution: what it
 
 ## 3. Stations measured, and what happens to each
 
-### `05-preamble.html` · 12 stations, 6463 words, 8 figures
+### `05-preamble.html` · 12 stations, 6753 words, 8 figures
 
 | # | id | heading | words | figures | action |
 |---:|---|---|---:|---:|---|
 | 1 | `s4-0` | The map | 383 | 1 | keep |
 | 2 | `s4-1` | The text | 751 | 1 | keep |
-| 3 | `s4-2` | Where the words came from | 519 | 1 | keep |
+| 3 | `s4-2` | Where the words came from | 547 | 1 | keep |
 | 4 | `s4-3` | The six words | 649 | 1 | keep |
 | 5 | `s4-4` | The four promises | 504 | 1 | keep |
-| 6 | `s4-5` | Is it law? | 623 | 1 | keep |
-| 7 | `s4-6` | The one amendment | 656 | 1 | keep |
-| 8 | `s4-7` | The Hindi Preamble | 290 | 0 | keep |
+| 6 | `s4-5` | Is it law? | 654 | 1 | keep |
+| 7 | `s4-6` | The one amendment | 790 | 1 | keep |
+| 8 | `s4-7` | The Hindi Preamble | 347 | 0 | keep |
 | 9 | `s4-8` | The examination | 611 | 0 | keep |
 | 10 | `s4-9` | Madhya Pradesh | 440 | 0 | keep |
-| 11 | `s4-10` | Current affairs | 503 | 1 | keep |
-| 12 | `s4-11` | The ledger | 534 | 0 | keep |
+| 11 | `s4-10` | Current affairs | 559 | 1 | keep |
+| 12 | `s4-11` | The ledger | 518 | 0 | keep |
 
 ## 4. What is missing
 
@@ -141,7 +141,7 @@ Every `<figure>` in the chapter, classified from the drawing itself by `build_ch
 | 5 | 05-preamble.html | `preamble-fig-5` | Flow | 1 | Fig 5 Why justice comes before liberty . Each promise makes the next possible. Fraternity  |
 | 6 | 05-preamble.html | `preamble-fig-6` | Flow | 6 | Fig 6 The doctrine, in five cases . Berubari is overruled on status and still good on powe |
 | 7 | 05-preamble.html | `preamble-fig-7` | Flow | 5 | Fig 7 The one amendment, from cause to consequence . A court decision opened the door, an  |
-| 8 | 05-preamble.html | `preamble-fig-8` | Ruler | 9 | Fig 8 Eighty years of the same eleven lines . Drafted in 1946, carried in 1949, amended in |
+| 8 | 05-preamble.html | `preamble-fig-8` | Ruler | 10 | Fig 8 Eighty years of the same eleven lines . Drafted in 1946, carried in 1949, amended in |
 
 ## 16. Coverage verdict for this chapter
 

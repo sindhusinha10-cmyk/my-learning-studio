@@ -4,7 +4,7 @@
 **Files.** `28a-prelims-how-and-method.html`, `28b-prelims-upsc.html`, `28c-prelims-mppsc.html`, `28d-prelims-mocks.html`, `28e-prelims-ledger.html`  
 **Branch.** built on `arena/fee670f7-mp`; specification on `arena/861081c9-mp`
 
-**Measured today.** 0 stations, 0 words, 0 figures, counted from the implementor tree at `arena/fee670f7-mp at 9ec1943` by `polity/blueprints/build_chapter_blueprints.py`; an `h2` with an id is the station unit.
+**Measured today.** 9 stations, 7042 words, 0 figures, counted from the implementor tree at `fee670f7-mp@0511aed` by `polity/blueprints/build_chapter_blueprints.py`; an `h2` carrying `data-nav` is the station unit.
 
 ## 1. The promise
 
@@ -12,21 +12,43 @@ Every previous-year prelims polity question, officially sourced, keyed, explaine
 
 ## 2. What exists today
 
-Not built, and not blocked. The publisher's order of work puts this chapter last, after all twenty six content chapters, because a bank of questions about pages that do not exist yet can only be a compilation. This is a separate chapter and not an appendix to any content chapter, and it carries three things no content chapter carries: the official key for every item, a written solution for every item, and the honest mark where an official key is disputed or absent.
-
-**The three tracks, fixed.** Track one, UPSC Civil Services Preliminary, General Studies Paper I, polity items. Track two, MPPSC State Service Preliminary, Paper I, polity items, in the language of the official paper. Track three, the other State Public Service Commissions, one ledger with a column per commission, so a candidate sitting a second state examination finds the polity items he will actually meet and the book never pretends that one state's paper is another's. Every item is a row with an id, a year, a paper, a commission, the question text, the four options, the official key, the solution, the trap and the home chapter.
+Not built, and not blocked. The publisher's order of work puts this chapter last, after all twenty six content chapters, because a bank of questions about pages that do not exist yet can only be a compilation. This is a separate chapter and not an appendix to any content chapter, and it carries three things no content chapter carries: the official key for every item, a written solution for every item, and the honest mark where an official key is disputed or absent. The three tracks are fixed: UPSC Civil Services Preliminary General Studies Paper I; MPPSC State Service Preliminary Paper I, in the language of the official paper; and the other State Public Service Commissions, one ledger with a column per commission, so the book never pretends that one state's paper is another's.
 
 ## 3. Stations measured, and what happens to each
 
-`28a-prelims-how-and-method.html` does not exist on this tree yet.
+### `28a-prelims-how-and-method.html` · 2 stations, 1001 words, 0 figures
 
-`28b-prelims-upsc.html` does not exist on this tree yet.
+| # | id | heading | words | figures | action |
+|---:|---|---|---:|---:|---|
+| 1 | `s27-0` | How the bank works | 594 | 0 | keep |
+| 2 | `s27-1` | The method and the marking | 407 | 0 | keep |
 
-`28c-prelims-mppsc.html` does not exist on this tree yet.
+### `28b-prelims-upsc.html` · 2 stations, 2125 words, 0 figures
 
-`28d-prelims-mocks.html` does not exist on this tree yet.
+| # | id | heading | words | figures | action |
+|---:|---|---|---:|---:|---|
+| 1 | `s27-2` | The UPSC track | 1852 | 0 | keep |
+| 2 | `s27-3` | How a solution is written | 273 | 0 | keep |
 
-`28e-prelims-ledger.html` does not exist on this tree yet.
+### `28c-prelims-mppsc.html` · 2 stations, 2732 words, 0 figures
+
+| # | id | heading | words | figures | action |
+|---:|---|---|---:|---:|---|
+| 1 | `s27-4` | The MPPSC track | 1839 | 0 | keep |
+| 2 | `s27-5` | The other commissions | 893 | 0 | keep |
+
+### `28d-prelims-mocks.html` · 1 stations, 640 words, 0 figures
+
+| # | id | heading | words | figures | action |
+|---:|---|---|---:|---:|---|
+| 1 | `s27-6` | Two timed mocks | 640 | 0 | keep |
+
+### `28e-prelims-ledger.html` · 2 stations, 544 words, 0 figures
+
+| # | id | heading | words | figures | action |
+|---:|---|---|---:|---:|---|
+| 1 | `s27-7` | The disputed keys | 307 | 0 | keep |
+| 2 | `s27-8` | The ledger | 237 | 0 | keep |
 
 ## 4. What is missing
 
@@ -41,7 +63,7 @@ Everything, including the source. The shelf carries one previous-year book, and 
 | `28b-0` | new | UPSC track, by content chapter | Ledger | one station per content chapter 01 to 26, items in year order, each with key, explanation, trap note and link |
 | `28c-0` | new | MPPSC track, by content chapter | Ledger | the same grid, Hindi only where the official paper is Hindi or differs |
 | `28c-1` | new | The other State Public Service Commissions | Ledger | one column per commission, the polity items it has actually asked, each with its official key, and a note where the commission has not published a key |
-| `28b-1` | new | The solution, and how it is written | Flow | the four line solution that every item carries: the answer in one line, the reason in two, the trap in one, and the chapter that teaches it |
+| `28b-1` | new | The solution, and how it is written | Flow | the four line solution every item carries: the answer in one line, the reason in two, the trap in one, and the chapter that teaches it |
 | `28e-1` | new | The disputed keys, named | Sheet | every item where the official key is contested, with the commission's answer, the objection and what the book prints |
 | `28d-0` | new | Two timed mocks | Tile | one per service, built from the ledger, with the answer key withheld to the last station |
 | `28e-0` | new | The ledger | Ledger | papers covered, years listed, items total, items per chapter, and every item without an official source counted as a defect |
@@ -66,23 +88,22 @@ The question ledger is the register: `polity/work/exam/question-ledger.csv`, one
 
 - **Gold checkpoint.** 28a-1 method and the first twenty items of 28b.
 - **Phase.** 5, last of the content work, before Chapter 28.
-- **Sequenced last.** By the publisher's instruction this chapter is built after all twenty six content chapters. What it waits on is not permission but pages: an item cannot link to a chapter that has not been rebuilt.
-- **Still wanted from the shelf.** Official UPSC and MPPSC papers with keys for every year the editor sets, and the papers of the other State Public Service Commissions that the state track will carry. Item 2 of `00-DATA-NEEDED.md`.
+- **Blocked.** By the publisher's instruction this chapter is built after all twenty six content chapters. What it waits on is not permission but pages: an item cannot link to a chapter that has not been rebuilt. Still wanted from the shelf: official UPSC and MPPSC papers with keys for every year the editor sets, and the papers of the other State Public Service Commissions that the state track will carry. Item 2 of `00-DATA-NEEDED.md`.
 
 ## 12. Topic coverage plan, and what the page actually carries
 
 Probe run against the served text of this chapter on the tree named at the top. A topic counts as covered only when the page prints the words a reader would need.
 
-**6 topics planned, 0 present, 6 absent.**
+**6 topics planned, 6 present, 0 absent.**
 
 | topic | home | probe | status |
 |---|---|---|---|
-| How the bank works and its ids | `28a-0` | `^` | ABSENT |
-| Elimination and negative marking arithmetic | `28a-1` | `negative mark` | ABSENT |
-| The UPSC track | `28b-0` | `UPSC` | ABSENT |
-| The MPPSC track | `28c-0` | `MPPSC` | ABSENT |
-| Timed mocks | `28d-0` | `mock` | ABSENT |
-| The ledger of items and years | `28e-0` | `ledger` | ABSENT |
+| How the bank works and its ids | `28a-0` | `^` | covered |
+| Elimination and negative marking arithmetic | `28a-1` | `negative mark` | covered |
+| The UPSC track | `28b-0` | `UPSC` | covered |
+| The MPPSC track | `28c-0` | `MPPSC` | covered |
+| Timed mocks | `28d-0` | `mock` | covered |
+| The ledger of items and years | `28e-0` | `ledger` | covered |
 
 ## 13. Text plan
 
@@ -92,7 +113,7 @@ Teaching stations should run **10 to 60 words** of prose. Measured today against
 
 | stations in band | over | under |
 |---:|---:|---:|
-| 0 | 0 | 0 |
+| 0 | 9 | 0 |
 
 Over means the station is carrying more prose than the band allows and should be split or turned into a carrier. Under means the station is a stub or a pointer. The band is a guide for teaching stations, not for apparatus stations such as a ledger or a card.
 
@@ -127,7 +148,7 @@ Every `<figure>` in the chapter, classified from the drawing itself by `build_ch
 
 ## 16. Coverage verdict for this chapter
 
-- Topics: 0 of 6 (0%).
+- Topics: 6 of 6 (100%).
 - Carriers planned: 4. Carriers present: 0. Planned but absent: Tile, Flow, Sheet, Chart.
 - Figures in the chapter: 0, of which 0 are scenes.
 - **Verdict: gaps remain.** The absences above are the work list, in the order they appear.

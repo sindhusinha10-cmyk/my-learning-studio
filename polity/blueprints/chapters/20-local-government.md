@@ -4,7 +4,7 @@
 **Files.** `21-local-government.html`  
 **Branch.** built on `arena/fee670f7-mp`; specification on `arena/861081c9-mp`
 
-**Measured today.** 7 stations, 1502 words, 2 figures, counted from the implementor tree at `arena/fee670f7-mp at 9ec1943` by `polity/blueprints/build_chapter_blueprints.py`; an `h2` with an id is the station unit.
+**Measured today.** 11 stations, 4772 words, 6 figures, counted from the implementor tree at `fee670f7-mp@0511aed` by `polity/blueprints/build_chapter_blueprints.py`; an `h2` carrying `data-nav` is the station unit.
 
 ## 1. The promise
 
@@ -16,17 +16,21 @@ The third tier: what the 73rd and 74th Amendments created, and what the states d
 
 ## 3. Stations measured, and what happens to each
 
-### `21-local-government.html` · 7 stations, 1502 words, 2 figures
+### `21-local-government.html` · 11 stations, 4772 words, 6 figures
 
 | # | id | heading | words | figures | action |
 |---:|---|---|---:|---:|---|
-| 1 | `history` | (no data-nav) | 243 | 0 | rebuild: semantic id, no sequence |
-| 2 | `structure` | (no data-nav) | 216 | 1 | rebuild: semantic id, no sequence |
-| 3 | `73rd` | (no data-nav) | 297 | 0 | rebuild: semantic id, no sequence |
-| 4 | `74th` | (no data-nav) | 251 | 1 | rebuild: semantic id, no sequence |
-| 5 | `pesa` | (no data-nav) | 81 | 0 | rebuild: semantic id, no sequence |
-| 6 | `exam` | (no data-nav) | 228 | 0 | rebuild: semantic id, no sequence |
-| 7 | `quiz` | (no data-nav) | 186 | 0 | rebuild: semantic id, no sequence |
+| 1 | `s20-0` | Three dates | 255 | 0 | keep |
+| 2 | `s20-1` | Three tiers | 472 | 1 | keep |
+| 3 | `s20-2` | Reservation and term | 333 | 0 | keep |
+| 4 | `s20-3` | Subjects and money | 474 | 1 | keep |
+| 5 | `s20-4` | The commission and the court | 323 | 0 | keep |
+| 6 | `s20-5` | PESA | 356 | 1 | keep |
+| 7 | `s20-6` | The towns and the State | 1389 | 3 | keep |
+| 8 | `s20-7` | The card | 3 | 0 | keep |
+| 9 | `s20-20` | Co-operative societies and Part IXB | 595 | 0 | keep |
+| 10 | `s20-8` | Current affairs | 253 | 0 | keep |
+| 11 | `s20-9` | Questions | 319 | 0 | keep |
 
 ### What each semantic id becomes in `21-local-government.html`
 
@@ -48,13 +52,13 @@ It is a skeleton. Panchayati Raj finances, the State Finance Commission and the 
 
 | id | operation | station | panel type | what it must carry |
 |---|---|---|---|---|
-| `s20-0` | new | The map | Tile | urban and rural local government on one board, each with the Article and the schedule |
-| `s20-1` | new | The 73rd in one grid | Matrix | Articles 243 to 243O, the compulsory and the optional provisions, the three lists and the 29 subjects |
-| `s20-2` | new | The 74th in one grid | Matrix | Articles 243P to 243ZG, the types of urban body, and the twelfth schedule with its 18 subjects |
-| `s20-3` | new | The State Finance Commission | Flow | constitution, its report, the action to be taken, and why the money does not always follow |
-| `s20-4` | new | District planning | Flow | the Article 243ZD committee, its composition and its actual working |
-| `s20-5` | new | Reservation and rotation | Ledger | the SC and ST seats, the chairperson rotation, and the two judgments on it |
-| `s20-6` | new | Madhya Pradesh panchayats in fact | Scene | the state's panchayat elections and finance commission awards, staged in the gram sabha room |
+| `s20-0` | extend | The map | Tile | urban and rural local government on one board, each with the Article and the schedule |
+| `s20-1` | extend | The 73rd in one grid | Matrix | Articles 243 to 243O, the compulsory and the optional provisions, the three lists and the 29 subjects |
+| `s20-2` | extend | The 74th in one grid | Matrix | Articles 243P to 243ZG, the types of urban body, and the twelfth schedule with its 18 subjects |
+| `s20-3` | extend | The State Finance Commission | Flow | constitution, its report, the action to be taken, and why the money does not always follow |
+| `s20-4` | extend | District planning | Flow | the Article 243ZD committee, its composition and its actual working |
+| `s20-5` | extend | Reservation and rotation | Ledger | the SC and ST seats, the chairperson rotation, and the two judgments on it |
+| `s20-6` | extend | Madhya Pradesh panchayats in fact | Scene | the state's panchayat elections and finance commission awards, staged in the gram sabha room |
 
 ## 6. Madhya Pradesh
 
@@ -82,19 +86,19 @@ New, about 70 probes.
 
 Probe run against the served text of this chapter on the tree named at the top. A topic counts as covered only when the page prints the words a reader would need.
 
-**9 topics planned, 8 present, 1 absent.**
+**9 topics planned, 7 present, 2 absent.**
 
 | topic | home | probe | status |
 |---|---|---|---|
-| The 73rd Amendment: Articles 243 to 243O | `s20-1` | `73rd` | covered |
+| The 73rd Amendment: Articles 243 to 243O | `s20-1` | `73rd` | ABSENT |
 | The Eleventh Schedule and its 29 subjects | `s20-1` | `Eleventh Schedule\|29 subjects` | covered |
-| The 74th Amendment and the Twelfth Schedule | `s20-2` | `74th` | covered |
+| The 74th Amendment and the Twelfth Schedule | `s20-2` | `74th` | ABSENT |
 | The three-tier structure and the gram sabha | `s20-1` | `gram sabha\|Gram Sabha` | covered |
 | Reservation of seats and rotation of chairpersons | `s20-5` | `reservation` | covered |
 | The State Finance Commission | `s20-3` | `State Finance Commission` | covered |
 | District planning committees | `s20-4` | `District Planning` | covered |
 | PESA 1996 and the scheduled areas | `s20-1` | `PESA` | covered |
-| Madhya Pradesh panchayats in fact | `s20-6` | `Madhya Pradesh` | ABSENT |
+| Madhya Pradesh panchayats in fact | `s20-6` | `Madhya Pradesh` | covered |
 
 ## 13. Text plan
 
@@ -104,7 +108,7 @@ Teaching stations should run **220 to 380 words** of prose. Measured today again
 
 | stations in band | over | under |
 |---:|---:|---:|
-| 6 | 0 | 1 |
+| 9 | 1 | 1 |
 
 Over means the station is carrying more prose than the band allows and should be split or turned into a carrier. Under means the station is a stub or a pointer. The band is a guide for teaching stations, not for apparatus stations such as a ledger or a card.
 
@@ -128,24 +132,30 @@ Every `<figure>` in the chapter, classified from the drawing itself by `build_ch
 
 | carrier | planned | measured |
 |---|---:|---:|
-| Flow | 1 | 0 |
+| Flow | 1 | 3 |
 | Matrix | 2 | 0 |
+| Ruler | 0 | 1 |
+| Tile | 0 | 1 |
 | Sheet | 1 | 0 |
 | Scene | 1 | 0 |
-| Other (unclassified) | 0 | 2 |
+| Other (unclassified) | 0 | 1 |
 
-**Planned but not present anywhere in the chapter: Matrix, Flow, Scene, Sheet.** These are the drawings the chapter is still owed.
+**Planned but not present anywhere in the chapter: Matrix, Scene, Sheet.** These are the drawings the chapter is still owed.
 
 | # | file | figure | class | years in it | caption |
 |---:|---|---|---|---:|---|
-| 1 | 21-local-government.html | `local-government-fig-21-1` | Other | 3 | Fig 21.1 Figure 21.1. The three tiers. Only two tiers are compulsory in every state. The G |
-| 2 | 21-local-government.html | `local-government-fig-21-2` | Other | 2 | Fig 21.2 Figure 21.2. The two amendments and their commencement. The Seventy-third Amendme |
+| 1 | 21-local-government.html | `local-government-fig-1` | Flow | 1 | Fig 1 Three tiers, and the body that is not one . Part IX in one drawing: three elected ti |
+| 2 | 21-local-government.html | `local-government-fig-2` | Other | 1 | Fig 2 Twenty nine against eighteen . The two lists of subjects side by side, 29 for the pa |
+| 3 | 21-local-government.html | `local-government-fig-3` | Flow | 2 | Fig 3 The one gram sabha that can refuse . The four consents and the water body power that |
+| 4 | 21-local-government.html | `local-government-fig-4` | Flow | 1 | Fig 4 Five clocks, and none of them may be paused . Every clock in Part IX in one line: fi |
+| 5 | 21-local-government.html | `local-government-fig-5` | Tile | 2 | Fig 5 Four numbers, four dates . The counts a reader should quote, each with the date that |
+| 6 | 21-local-government.html | `local-government-fig-6` | Ruler | 6 | Fig 6 The State in five beats . Madhya Pradesh from its 1993 Act through Gram Swaraj to th |
 
 ## 16. Coverage verdict for this chapter
 
-- Topics: 8 of 9 (89%).
-- Carriers planned: 5. Carriers present: 0. Planned but absent: Matrix, Flow, Scene, Sheet.
-- Figures in the chapter: 2, of which 0 are scenes.
+- Topics: 7 of 9 (78%).
+- Carriers planned: 5. Carriers present: 1. Planned but absent: Matrix, Scene, Sheet.
+- Figures in the chapter: 6, of which 0 are scenes.
 - **Verdict: gaps remain.** The absences above are the work list, in the order they appear.
 
 ## 17. Standing rules restated for this chapter
