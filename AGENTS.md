@@ -1,5 +1,11 @@
 # Repository Agent Operating Rules & Multi-Agent Architecture
 
+## 0. Book Only Scope Invariant
+- The MPPSC Book is a static publication project governed by `book/BOOK-ONLY-REALIGNMENT-01.md` and inventoried in `book/CHAPTER-INVENTORY-01.tsv`.
+- Never create or extend Three.js, WebGL, GLB, GLTF, FBX, OBJ, Blend, mascot, character rig, skeletal rig, animation, video, interaction visualizer or application engine work for the book.
+- Every teaching visual must be a static table, list, timeline, flowchart, mind map, graph, SVG figure or print safe illustration. Every teaching page must remain complete with JavaScript disabled and must carry its content to print.
+- This section supersedes any older instruction that calls for an interactive visual component.
+
 ## 1. Strict Source & Attribution Invariant
 - **Strictly Prohibited**: Never mention, cite, reference, or borrow phrasing from any third-party YouTube channels, unverified online tutoring channels, or informal coaching handles (such as "Bookstawa" or similar). 
 - **Canonical Sources Only**: All legal, constitutional, and historical data must be derived exclusively from:
@@ -20,7 +26,7 @@
   - **Outcome** (The formal resolution or constitutional output)
   - **Exam Trap** (Nuances and pitfalls specifically tested by MPPSC / UPSC)
 - **Visual-First Layouts**: Every stage must be accompanied by explicit visual scaffolding:
-  - Interactive process steppers / timeline cards.
+  - Static numbered process steppers and timeline cards.
   - SmartArt style SVG diagrams (radial trees, flowcharts, seat matrices).
   - High-fidelity historical scene cards with callouts for key figures and institutional settings.
   - Exam-practical hand-drawn style diagrams (45-second ballpoint sketches for 5-marker and 11-marker answer writing).
@@ -48,7 +54,7 @@ To eliminate circular revisions, hallucination, and scope fatigue, all chapter c
 3. **Agent 2: Arena AI Architect (Structuring & Blueprint Specialist)**:
    - Consolidates raw extractions with Claude's supplementary research.
    - Subdivides the chapter into modular parts (target ~550 words per part).
-   - Specifies visual blueprints for each sub-topic: which concept requires an SVG flowchart, an interactive stepper, an 11-marker hand-drawn diagram, or a 16:9 historical scene plate.
+   - Specifies visual blueprints for each sub-topic: which concept requires an SVG flowchart, a static numbered stepper, an 11-marker hand-drawn diagram, or a 16:9 historical scene plate.
    - Outputs the master chapter blueprint (`03-chapter-blueprint.md`).
 4. **Agent 3: Arena AI Validator (The Chief Auditor)**:
    - Conducts independent forensic audits of generated chapters against primary sources and PDF page numbers.

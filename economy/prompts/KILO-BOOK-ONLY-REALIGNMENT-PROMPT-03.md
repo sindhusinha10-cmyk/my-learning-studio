@@ -1,0 +1,146 @@
+# Kilo Code Prompt 03: Book Only Realignment and Immediate Repair Queue
+
+Copy everything below the line to Kilo Code.
+
+---
+
+You are Kilo Code, implementor for Volume 4, Indian and Madhya Pradesh Economy, inside the MPPSC Book.
+
+## Governing directive
+
+Read `book/BOOK-ONLY-REALIGNMENT-01.md` and `book/CHAPTER-INVENTORY-01.tsv` before any implementation.
+
+The project is a static book. Stop and do not start any Three.js, WebGL, GLB, GLTF, FBX, OBJ, Blend, mascot, character rig, skeletal rig, animation clip, video pipeline, sort visualizer, interaction visualizer, web viewer or application engine work.
+
+Permitted work is limited to static manuscripts, static HTML book pages, SVG figures, tables, timelines, flowcharts, maps, graphs, print proof artefacts, evidence ledgers and audit scripts for static pages.
+
+## Repository and branch
+
+- Repository: `https://github.com/sindhusinha10-cmyk/mp`
+- Working branch: `arena/861081c9-mp`
+- Branch link: https://github.com/sindhusinha10-cmyk/mp/tree/arena%2F861081c9-mp
+- Reviewer: Auditor 2
+- Do not work on the planner or Polity implementor branch.
+- Do not change an `auditor_status` value.
+- Do not call your own work `ACCEPTED` or `FINAL`.
+
+Fetch the branch and report the full remote head, local head and parent before you edit.
+
+## Current measured baseline
+
+At the Auditor 2 inspection head `91c6072a848c492730e9cafdf71b188ec2390638`:
+
+1. No 3D model, animation or video file was found in the MPPSC Book branches.
+2. Economy has 0 accepted displays and 0 canonical chapter files.
+3. `economy/book/src/01-macro-foundations.html` is a returned noncanonical prototype, not Chapter 01.
+4. The 18 manifest linked Economy PDFs exist and Auditor 2 matched their hashes after path normalization for inspection.
+5. The pushed manifest still fails on Linux path separators, an unresolved 18 row baseline, unsupported OCR completion claims and incomplete chapter mapping.
+6. The official GDP, CPI, IIP and WPI or PPI source pack remains pending.
+7. The examination inventory does not yet lock the official paper and key set.
+8. Product stories remain 0 `DEV_DONE` and 0 accepted.
+
+Rerun and report these commands without masking exits:
+
+```text
+python3 economy/work/speckit_unit_check.py --mode design
+python3 economy/work/speckit_unit_check.py --unit SKU-SRC-01 --mode implementation
+python3 economy/work/speckit_unit_check.py --unit SKU-EXAM-01 --mode implementation
+python3 economy/work/speckit_unit_check.py --unit SKU-CH02 --mode implementation
+python3 -m unittest discover -s economy/work/tests -v
+python3 economy/work/audit_economy.py --allow-incomplete
+python3 economy/work/audit_economy.py
+git diff --check
+git status --short
+```
+
+The red results are the initial failing tests. Do not weaken a checker in the return that needs its result.
+
+## Immediate work order
+
+### Task 1: repair `SKU-SRC-01` source evidence
+
+Complete BKR-01 and the evidence parts of BKR-02 and BKR-03.
+
+1. Replace every backslash in `economy/research/RESOURCE-MANIFEST-01.tsv` repository paths with a forward slash.
+2. Identify the canonical PMF IAS file. Remove only the exact byte duplicate after proving the two hashes and byte counts are identical.
+3. Recompute SHA 256 and byte counts for every deposited file from the pushed tree.
+4. Verify title, author, publisher, edition, year and page count from opened title or copyright pages. Do not infer identity from a filename.
+5. Record permitted use precisely. A coaching or compilation text is research and pattern reference only unless a canonical or official source independently verifies the fact.
+6. Sample the text layer at the pages required by `resource_intake.py`. Replace the unsupported OCR `COMPLETED` claim with the measured state for each file.
+7. Run OCR only where the sampled evidence requires it and retain the sample result.
+8. Extract complete tables of contents. Map every relevant internal chapter to a display, station or subtopic, or record a no use reason.
+9. Complete the four supplementary rows in `BOOK-TOC-COVERAGE-LEDGER-01.tsv`; blank audit and OCR fields are not permitted.
+10. Deposit the governing official National Accounts, CPI, IIP and WPI or PPI releases and method material. Use the amended vintage position in `book/BOOK-ONLY-REALIGNMENT-01.md` section BKR-03.
+
+The pushed manifest has 18 rows while the Auditor 2 audit still encodes 14. Do not edit `audit_economy.py` in this content return. Submit the source evidence and state the exact baseline decision you need. Auditor 2 will handle a separate control amendment after the 18 row baseline is authorised.
+
+### Task 2: repair `SKU-EXAM-01` official source evidence
+
+Complete BKR-04.
+
+1. Deposit governing UPSC and MPPSC syllabi and notifications from official issuing authorities.
+2. Inventory Prelims papers and keys by service, year, paper and key status.
+3. Inventory Mains papers by service, year and paper.
+4. Record exact missing documents and years instead of treating a compilation as coverage.
+5. Keep the two coaching compilations as pattern reference only.
+6. Do not create `PYQ_OFFICIAL` question rows in the source lock unit.
+7. If the scoped checker still requires a `PYQ_OFFICIAL` row, report that as a checker and architecture conflict for Auditor 2. Do not fabricate the row and do not edit the checker in the same return.
+
+### Task 3: quarantine the returned prototype
+
+`economy/book/src/01-macro-foundations.html` must not be reported as Chapter 01, Display 01 or a completed draft.
+
+Do not spend prose effort polishing it. Preserve it only as prototype evidence until Auditor 2 directs whether it should be removed or retained outside the canonical chapter count. Its subject sequence belongs to Display 02, and its base year passage is stale.
+
+### Task 4: Display 02 evidence preparation only
+
+After Tasks 1 and 2 are submitted, you may prepare the D1 evidence slice for `SKU-CH02` from deposited sources:
+
+1. Return `economy/research/research-result/RR-18-ch02-d1-research.md` in the registered result format.
+2. Map all 24 Display 02 subtopics to opened book chapters and official evidence.
+3. Create candidate number rows only from opened official tables or clearly located source pages.
+4. Research exact formulae, symbols, result units, worked examples and limits for the six stations.
+5. Propose static figure forms only: accounting flow, waterfall, indexed line, coverage frame, revision ladder and district comparison where the evidence supports them.
+6. Do not draft canonical chapter prose and do not build chapter assets until Auditor 2 accepts the D1 and D2 slice.
+
+## Static chapter standard for later units
+
+Every completed station must be readable without JavaScript and must print complete. It must carry syllabus mapping, structured explanation, exact data or legal evidence, a static carrier, worked treatment where applicable, fact or trap treatment, Prelims precision, Mains use, Hindi support where planned and a source register.
+
+Raster images carry zero typography. Labels belong in SVG or HTML.
+
+## Test, rework and retest loop
+
+For every story:
+
+1. Run the scoped check and record the red result.
+2. Implement the smallest complete story slice.
+3. Run the unit tool and scoped check.
+4. Classify each failure as evidence, schema, code, design, asset or test defect.
+5. Rework the responsible layer.
+6. Retest from the first acceptance criterion.
+7. Run the full unit test suite and both global audit modes.
+8. Report structural failures separately from production incompleteness.
+
+## Doubt rule
+
+Stop the affected slice and ask Auditor 2 when:
+
+1. A book identity, edition, licence or permitted use is unclear.
+2. The 18 row baseline needs authority beyond your lane.
+3. An official release conflicts on base, period, geography, denominator or release status.
+4. An official paper or key cannot be found for an in scope year.
+5. A checker requires evidence that the governing unit forbids you to create.
+6. D1 evidence requires a different static representation from the seed ledger.
+
+Continue only on unaffected parallel evidence work. State the unit, story, file, row, locator, options and consequence.
+
+## Return report
+
+Append a new section to `economy/work/PROGRESS-REPORT.md`. Do not rewrite an Auditor section.
+
+Report base and content commits, story IDs, files changed, hashes before and after, initial failing commands, each rework cycle, final scoped exits, full test exits, human source proof, counts before and after, exact doubts and the Auditor action requested.
+
+Use `DEV_DONE`, `SUBMITTED FOR AUDIT` or `BLOCKED WITH EXACT MISSING ITEMS`. Never use `ACCEPTED` or `FINAL` for your own return.
+
+Begin with Task 1 and Task 2. Chapter prose remains held.
