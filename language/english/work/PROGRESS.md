@@ -131,3 +131,24 @@ The formal review is `language/english/work/SVG-PROTOTYPE-REVIEW-01.md`. The imp
 The first render found clipped G01 row labels, crowded G07 step labels, an overflowing G08 example, a G12 shape over text and a G14 heading overlap. All five defects were corrected and rerendered before issue.
 
 **Auditor verdict:** **THE ENGLISH VISUAL DESIGN LAYER IS COMPLETE AT PROTOTYPE LEVEL. SOURCE MAPPING AND PRODUCTION REMAIN OPEN. NO ENGLISH STATION IS ACCEPTED AS FINAL.**
+
+## 9. Auditor 2 explanation method study, 4 November 2026
+
+The user supplied the 292 page scanned file `Aman Sir English Class Notes (sscstudy.com).pdf` for a study of its explanation method. The interim study is recorded in `language/english/work/EXPLANATION-METHOD-STUDY-01.md`.
+
+The study separates three evidence classes: the supplied 292 page file identity, six inspected handwritten page images or crops, and the later 347 page printed edition. The printed edition is used only to understand the developed classroom method. Its page ranges are not transferred to the supplied scan.
+
+The principal finding is a sentence first teaching routine. A short definition is followed by one ordinary sentence, role labels under the words, a Roman Hindi explanation of why each label applies, and a second sentence in which one element changes. The samples also reuse one sentence while adding a new distinction, show the same verb in transitive and intransitive use, and place wrong and right forms in minimal pairs.
+
+The proposed adaptation for discussion is:
+
+1. Add a short `P00 Sentence anatomy` primer before G01 without renumbering the stations.
+2. Keep the existing rule, trap and application parts, but open the rule with an annotated ordinary sentence and a recognition test.
+3. Build traps as one change minimal pairs and state where each test stops working.
+4. Transfer the mechanism into administrative prose only after the ordinary sentence is understood.
+5. Decide separately whether selected Devanagari test lines should appear outside G15.
+6. Add an ENG-R1 coverage crosswalk for pronoun, noun, adjective, modal, inversion, question tag and redundancy treatment before any station change.
+
+The Aman notes remain a teaching method lead only. They are not a source for book rules, examples, exercises or examination claims. A complete all page study still requires a readable workspace copy of the 292 page PDF and a page group log.
+
+**Auditor verdict:** **INTERIM METHOD STUDY ISSUED FOR USER DISCUSSION. NO STATION DESIGN HAS BEEN AMENDED. NO PRODUCTION HTML HAS BEEN EDITED. NO ENGLISH STATION IS ACCEPTED AS FINAL.**
