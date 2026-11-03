@@ -124,7 +124,7 @@ def build(root, index_path):
         "acceptance_criteria": "the units check reports zero counts without a base",
         "negative_test": "a count with no base in the same sentence must be reported",
         "test_command": "python3 tools/check_units.py",
-        "status": "TODO", "evidence": "21 counts without a base on 42 pages, gate exits 0 anyway",
+        "status": "TODO", "evidence": "1 count without a base on 42 pages, gate exits 0 anyway",
     })
     rows.append({
         "story_id": "P-COR-002", "wave": "W1", "priority": "1", "depends_on": "",
@@ -398,7 +398,9 @@ def io_lines(rows):
     writer.writeheader()
     for row in rows:
         writer.writerow(row)
-    return buffer.getvalue()
+    rendered = buffer.getvalue()
+    return "\n".join(line[:-1] if line.endswith("\t") else line
+                     for line in rendered.splitlines()) + "\n"
 
 
 if __name__ == "__main__":

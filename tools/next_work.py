@@ -65,6 +65,9 @@ def load(path):
     if not rows:
         print("next_work: the ledger exists but holds no stories", file=sys.stderr)
         raise SystemExit(2)
+    for row in rows:
+        if row.get("blocked_by") is None:
+            row["blocked_by"] = ""
     return rows
 
 

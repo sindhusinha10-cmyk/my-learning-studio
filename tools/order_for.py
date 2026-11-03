@@ -17,6 +17,7 @@ the do not list. Nothing in it is typed twice.
 Exit 0 printed, 2 no ledger, 5 no such story.
 """
 import argparse
+import csv
 import json
 import os
 import re
@@ -104,9 +105,59 @@ def chapter_milestone(chapter_number):
     return title_match.group(1).strip(), sorted(pages)
 
 
+def open_math_stations(root):
+    """Read structural-mechanics priority from the current measured register."""
+    candidates = []
+    if root:
+        candidates.append(os.path.join(root, "polity", "audit", "MATH-DUTY-01.tsv"))
+    candidates.append(os.path.join(os.path.dirname(HERE), "polity", "audit",
+                                   "MATH-DUTY-01.tsv"))
+    path = next((candidate for candidate in candidates if os.path.isfile(candidate)), None)
+    if not path:
+        return set()
+    with open(path, encoding="utf-8", newline="") as handle:
+        return {(row["page"], row["station"])
+                for row in csv.DictReader(handle, delimiter="\t")
+                if row.get("status") == "OPEN"}
+
+
+def interleave_d6(rows, root):
+    """Pair queue W2 visuals with same-station W8 content; open math goes first."""
+    selected = list(rows)
+    math = open_math_stations(root)
+    visuals = [(index, row) for index, row in enumerate(selected)
+               if row["wave"] == "W2" and row["kind"] == "station-visual"]
+    used = set()
+    pairs = []
+    for index, visual in visuals:
+        key = (visual["page"], visual["station"])
+        candidates = [(j, row) for j, row in enumerate(selected)
+                      if j not in used and row["wave"] == "W8"
+                      and row["page"] == key[0] and row["station"] == key[1]]
+        if not candidates:
+            continue
+        is_math = key in math
+        candidates.sort(key=lambda item: (
+            0 if is_math and item[1]["kind"] == "arithmetic" else
+            1 if item[1]["kind"] == "prose" else 2,
+            item[0]))
+        content_index, content = candidates[0]
+        used.add(index)
+        used.add(content_index)
+        pairs.append((0 if is_math else 1, index, visual, content))
+
+    pairs.sort(key=lambda pair: (pair[0], pair[1]))
+    ordered = []
+    for _, _, visual, content in pairs:
+        ordered.extend((visual, content))
+    ordered.extend(row for index, row in enumerate(selected) if index not in used)
+    return ordered, len(pairs), sum(1 for priority, _, _, _ in pairs if priority == 0)
+
+
 def render_milestone(chapter_number, title, pages, ready_rows, blocked_rows, root):
     page_set = set(pages)
     selected = [row for row in ready_rows if row["page"] in page_set]
+    selected, paired_count, mechanical_pairs = interleave_d6(selected, root)
     blocked = [row for row in blocked_rows if row["page"] in page_set]
     volume_wide = [row for row in ready_rows
                    if row["page"] in ("all", "tools/check_plates.py")]
@@ -117,6 +168,8 @@ def render_milestone(chapter_number, title, pages, ready_rows, blocked_rows, roo
         "PAGES    %s" % "; ".join(pages),
         "SCOPE    chapter-level batch; the story rows below are station and defect evidence, not separate approvals",
         "QUEUE    %d ready row(s), %d blocked row(s) held outside the batch" % (len(selected), len(blocked)),
+        "D-6      %d same-station W2/W8 pairs; %d open-math pair(s) go first" %
+        (paired_count, mechanical_pairs),
         "",
         "ACCEPTANCE",
         "Submit this chapter as one batch. Every listed unblocked row must meet its own acceptance criteria. "
@@ -198,7 +251,9 @@ def main(argv=None):
         if args.as_json:
             print(json.dumps({"chapter": args.milestone, "title": title,
                               "pages": pages,
-                              "stories": [row for row in ready_rows if row["page"] in pages],
+                              "stories": interleave_d6([row for row in ready_rows
+                                                           if row["page"] in pages],
+                                                          args.root)[0],
                               "blocked": [row for row in blocked_rows if row["page"] in pages]},
                              indent=2, sort_keys=True))
         else:

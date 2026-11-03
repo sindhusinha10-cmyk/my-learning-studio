@@ -183,9 +183,14 @@ def test_deterministic(tmp):
     with open(out, encoding="utf-8") as handle:
         two = handle.read()
     assert one == two, "the builder is not deterministic"
+    assert all(not line.endswith("\t") for line in one.splitlines()), \
+        "an empty final TSV cell must not create trailing whitespace"
     check = subprocess.run(base + ["--check"], capture_output=True, text=True)
     assert check.returncode == 0, "the ledger drifted against its own tree"
     assert "s2-1" in one, "the silent station was not turned into a story"
+    board = subprocess.run([sys.executable, NEXT, "--ledger", out, "--status"],
+                           capture_output=True, text=True)
+    assert board.returncode == 0, board.stdout + board.stderr
     generated = list(csv.DictReader(one.splitlines(), delimiter="\t"))
     assert not [row for row in generated if row["wave"] == "W7"], \
         "a generic interaction row re-entered the book queue"
@@ -299,6 +304,41 @@ def test_chapter_milestone(tmp):
     assert "BLOCKED AND NOT ASSIGNED" in order.stdout
     assert "P-MILESTONE-BLOCKED" in order.stdout
     return "chapter scope generated from the blueprint; station evidence kept; licence block isolated"
+
+
+@case("D-6 chapter order pairs visuals with same-station content and puts mechanics first")
+def test_d6_interleave(tmp):
+    ledger = os.path.join(tmp, "ledger.tsv")
+    math_dir = os.path.join(tmp, "polity", "audit")
+    os.makedirs(math_dir)
+    with open(os.path.join(math_dir, "MATH-DUTY-01.tsv"), "w", encoding="utf-8",
+              newline="") as handle:
+        handle.write("page\tstation\tstatus\n")
+        handle.write("24-non-constitutional-bodies.html\ts23-17\tOPEN\n")
+    rows = []
+    for story, wave, kind, station in [
+        ("P-SV-MATH", "W2", "station-visual", "s23-17"),
+        ("P-SV-OTHER", "W2", "station-visual", "s23-18"),
+        ("P-RP01-MATH", "W8", "prose", "s23-17"),
+        ("P-RP05-MATH", "W8", "arithmetic", "s23-17"),
+        ("P-RP01-OTHER", "W8", "prose", "s23-18"),
+    ]:
+        row = dict(ROW)
+        row.update({"story_id": story, "wave": wave, "kind": kind,
+                    "page": "24-non-constitutional-bodies.html", "station": station})
+        rows.append(row)
+    write_ledger(ledger, rows)
+    order = subprocess.run([sys.executable, os.path.join(TOOLS, "order_for.py"),
+                            "--ledger", ledger, "--milestone", "23", "--root", tmp],
+                           capture_output=True, text=True)
+    assert order.returncode == 0, order.stdout + order.stderr
+    assert "2 same-station W2/W8 pairs; 1 open-math pair(s) go first" in order.stdout
+    positions = {story: order.stdout.index("| " + story + " |") for story, *_ in [
+        ("P-SV-MATH",), ("P-RP05-MATH",), ("P-SV-OTHER",), ("P-RP01-OTHER",)]}
+    assert positions["P-SV-MATH"] < positions["P-RP05-MATH"]
+    assert positions["P-RP05-MATH"] < positions["P-SV-OTHER"]
+    assert positions["P-SV-OTHER"] < positions["P-RP01-OTHER"]
+    return "same-station content follows each visual; open arithmetic pair goes first"
 
 
 def main():
