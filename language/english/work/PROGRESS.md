@@ -136,7 +136,7 @@ The first render found clipped G01 row labels, crowded G07 step labels, an overf
 
 The user supplied the 292 page scanned file `Aman Sir English Class Notes (sscstudy.com).pdf` for a study of its explanation method. The interim study is recorded in `language/english/work/EXPLANATION-METHOD-STUDY-01.md`.
 
-The study separates three evidence classes: the supplied 292 page file identity, six inspected handwritten page images or crops, and the later 347 page printed edition. The printed edition is used only to understand the developed classroom method. Its page ranges are not transferred to the supplied scan.
+The study separates four evidence classes: the supplied 292 page file identity, inspected handwritten page images or crops, numbered mirror pages sampled by partial OCR across the span, and the later 347 page printed edition. The printed edition is used only to understand the developed classroom method. Its page ranges are not transferred to the supplied scan. The OCR sample covers mirror pages 1, 2, 16, 20, 60, 80, 100, 120, 140, 160, 180, 200, 220, 240, 260, 280 and 292. It supports a cross span method finding, not exact chapter boundaries or quotation from garbled lines.
 
 The principal finding is a sentence first teaching routine. A short definition is followed by one ordinary sentence, role labels under the words, a Roman Hindi explanation of why each label applies, and a second sentence in which one element changes. The samples also reuse one sentence while adding a new distinction, show the same verb in transitive and intransitive use, and place wrong and right forms in minimal pairs.
 
@@ -148,6 +148,8 @@ The proposed adaptation for discussion is:
 4. Transfer the mechanism into administrative prose only after the ordinary sentence is understood.
 5. Decide separately whether selected Devanagari test lines should appear outside G15.
 6. Add an ENG-R1 coverage crosswalk for pronoun, noun, adjective, modal, inversion, question tag and redundancy treatment before any station change.
+7. Treat the cross span method as three gears: recognition for sentence anatomy, discrimination for close form choice, and transformation for voice, narration, tags and parallelism.
+8. Treat sentence strips as editable SVG prototypes to be authored and reviewed by Auditor 2. No raster image generation is required for this adaptation.
 
 The Aman notes remain a teaching method lead only. They are not a source for book rules, examples, exercises or examination claims. A complete all page study still requires a readable workspace copy of the 292 page PDF and a page group log.
 

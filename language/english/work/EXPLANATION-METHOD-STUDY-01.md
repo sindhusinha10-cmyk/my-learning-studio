@@ -12,17 +12,24 @@
 
 The supplied file is positively identified as a 292 page scanned handwritten grammar notebook. The SSC Study page carries the same Drive file ID, gives 292 pages, and describes the language as English with Roman Hindi. The matching Scribd copy also gives 292 pages. Its text layer carries scan and watermark words rather than a readable transcription of the handwriting.
 
-The Drive and Scribd routes available in this workspace do not provide a reliable page image set for all 292 pages. I have therefore separated the evidence into three classes.
+The Drive route still does not provide a complete readable page image set inside this workspace. A later access round found two further routes to the same 292 page scan line. Scribd documents `879248457` and `770491348` expose numbered page images through the embed view. Scribd document `733113642` exposes a low resolution screenshot for each numbered page. A public OCR endpoint returned partial transcriptions for selected page images. The OCR is good enough to identify many headings, tests and example forms. It is not good enough to quote every handwritten line or to settle exact chapter boundaries.
+
+Other routes were closed in the same round. PDFCoffee returned a service error. All Competition Classes exposes only the first 20 pages as a preview. The further Drive copy linked by Exam Tyaari returned not found.
+
+I have therefore separated the evidence into four classes.
 
 | Evidence class | Material inspected | Use in this study |
 |---|---|---|
-| A. Supplied file identity | Drive title and page count, the matching SSC Study record, and the matching 292 page Scribd record | Identity, extent, scanned form and Roman Hindi method |
-| B. Handwritten pages | Six page images or crops showing sentence labels, noun classes, transitive and intransitive use, and participle forms | Direct evidence for page method and visual annotation |
-| C. Later printed edition | Cover, index, first page and a text readable Basics chapter from the later 347 page print line | Evidence for the developed classroom method and chapter order in that edition only |
+| A. Supplied file identity | Drive title and page count, the matching SSC Study record, and matching 292 page Scribd records | Identity, extent, scanned form and Roman Hindi method |
+| B. Handwritten pages read as images | Page images or crops showing sentence labels, noun classes, transitive and intransitive use, and participle forms | Direct evidence for page method and visual annotation |
+| C. Handwritten pages sampled by OCR | Numbered mirror pages sampled across the span, including pages 1, 2, 16, 20, 60, 80, 100, 120, 140, 160, 180, 200, 220, 240, 260, 280 and 292 | Evidence that the method continues across the book and changes gear by topic |
+| D. Later printed edition | Cover, index, first page and a text readable Basics chapter from the later 347 page print line | Evidence for the developed classroom method and chapter order in that edition only |
 
 The later printed edition must not be treated as the supplied PDF. Its index runs to page 347, while the supplied scan has 292 pages. The overlap in opening examples and explanation style is strong enough to study the teaching method. It is not strong enough to transfer printed page ranges to the scan.
 
-**Present limit:** This is not yet an all page study of the supplied 292 page PDF. A workspace copy of the PDF, or readable chapter packets, is still required for a complete page group log.
+The OCR sample must also be used with care. Handwriting, Roman Hindi spelling, arrows and crossings out are exactly the features that OCR handles worst. A heading or a short test phrase can be accepted when several words agree. A garbled line cannot be treated as the author text.
+
+**Present limit:** This is now a cross span method study. It is not yet an all page study of the supplied 292 page PDF. A workspace copy of the PDF, or readable chapter packets, is still required for a complete page group log and exact chapter map.
 
 ## 2. The central teaching idea
 
@@ -38,6 +45,32 @@ The repeated unit is:
 6. A note, hint or error contrast after the pattern is visible.
 
 This is the feature worth studying. The learner is not told only what a noun is. The learner is shown how to recognise the work a word is doing in a particular sentence.
+
+### Cross span sample signals
+
+The table below records only the signal that could be read with reasonable confidence. It is a method sample, not a contents page and not a chapter map.
+
+| Mirror page sampled | Readable signal | Teaching move indicated | Reading confidence |
+|---:|---|---|---|
+| 1 | Parts of speech, noun classes and a material noun error pair | Classification beside a wrong and right sentence | High |
+| 2 | Helping verb, main verb, object questions with `what` and `whom`, doer as subject | Sentence anatomy through questions | High |
+| 16 | Possessive forms and the `its` and `it's` distinction inside labelled sentences | Case taught through sentence jobs and possession | Medium |
+| 20 | Reflexive forms, imperative sentences and understood subject | Form choice tied to sentence type | Medium |
+| 60 | Objective case forms with Hindi reasoning | Case list anchored to subject and object jobs | Medium |
+| 80 | Miscellaneous and superfluous usage, including redundant paired words | Delete the word that repeats the meaning | High |
+| 100 | Relative `whose` examples and absolute adjective cautions | Relation first, then a boundary on comparison | Medium |
+| 120 | Marginal auxiliaries `need` and `dare`, modal and main verb behaviour | Same word watched in two grammatical jobs | High |
+| 140 | Confused verb forms placed in example sentences | Form learned by sentence contrast, not by list alone | Medium |
+| 160 | Possessive apostrophe with time, distance and personification examples | A form rule widened through fixed example types | Medium |
+| 180 | Page sampled, but the OCR was too broken for a safe topic statement | No method claim taken from this page | Low |
+| 200 | Verb and preposition traps, including `enter` and `enter into` by meaning | Partnership decided by the relation expressed | High |
+| 220 | Repeated infinitive forms and parallel structure | Keep the second limb in the same grammatical shape | Medium |
+| 240 | Present and past subjunctive signals with `should` paraphrases | Mood shown as a clause pattern after trigger expressions | Medium |
+| 260 | Question tags after imperatives, `let` forms, negative words and `used to` | Polarity and auxiliary copied from the main clause | High |
+| 280 | Indirect speech tense change chart | Transformation reduced to a shift table | Medium |
+| 292 | Reporting verbs for congratulation, welcome and wishes | Narration closed through meaning based reporting verbs | Medium |
+
+Three conclusions follow from the sample. First, the opening sentence anatomy is not an isolated flourish. The same subject, object, verb and case vocabulary keeps returning as the operating language. Second, the middle of the book relies more on discrimination: delete this word, choose this form, keep or drop this preposition. Third, the closing topics rely more on transformation discipline: preserve the shape, reverse the polarity, copy the auxiliary, or shift the tense by chart.
 
 ## 3. What the method does well
 
@@ -95,6 +128,24 @@ Headings and side notes point from a classification to error detection. Extra hi
 
 The learner is repeatedly shown how a concept becomes a question.
 
+### 3.9 It changes gear as the grammar hardens
+
+The cross span sample shows three teaching gears.
+
+| Gear | Typical page behaviour | Learner action | Best use in our book |
+|---|---|---|---|
+| Recognition | One sentence is broken into subject, verb, object, phrase and clause | Point, label and justify | P00 and the opening of G01 to G04 |
+| Discrimination | Two close forms are placed together and one is rejected | Compare, delete, substitute or choose | G05 to G07 and the trap part of every grammar station |
+| Transformation | A chart or pattern controls a change from one sentence form to another | Copy the structure, shift one element, check meaning | G03, G04, G08 and G09 |
+
+This is a better model than one fixed template. The annotation method stays common, but the mental operation changes with the topic. A tense rule needs a time and aspect mechanism. A redundancy rule needs deletion. A question tag needs polarity copying. The notes teach the operation, not only the label.
+
+### 3.10 Why the explanation makes sense to a learner
+
+The method reduces the number of new things carried at one moment. A familiar sentence is reused while one distinction is added. The arrow gives the eye a path. The test gives the hand something to do. The Hindi line answers the immediate doubt in the language in which the doubt arises. The error pair then forces a choice while the reason is still fresh.
+
+That sequence creates a usable metalanguage. Once the learner can say subject, head, object, clause and case with confidence, later rules become instructions written in known words. Without that metalanguage, every advanced rule sounds like a fresh exception.
+
 ## 4. Where the method can mislead
 
 The method is useful. Several individual explanations are not safe enough for our book.
@@ -108,6 +159,10 @@ The method is useful. Several individual explanations are not safe enough for ou
 | Identifying a verb mainly through action | Linking, stative and auxiliary uses are obscured | Add form and function tests beside the action test |
 | Giving absolute shortcuts | A shortcut can be applied beyond its field | Rename a shortcut as a test and print the case where it stops working |
 | Roman Hindi and uneven spelling | Register, search, accessibility and print proof suffer | Use standard English exposition with selected Devanagari tests if the user approves that design |
+
+The discrimination gear carries a second risk. Long lists of redundant pairs, confused verbs and fixed prepositions can become rote memory if the reason is dropped. Our book should group such items by the operation they require: delete, substitute, attach, or keep as a fixed partnership. The list then remains a practice field for a rule already understood.
+
+The transformation gear carries a third risk. A tense chart or tag chart can make the learner move forms mechanically while losing the meaning of the sentence. Every transformation in our book therefore needs a meaning check after the form change.
 
 The proper lesson is not to copy the notes. It is to keep the recognition routine and place it under our source and proof system.
 
@@ -185,7 +240,9 @@ That order is the reverse of our present habit. It should improve access without
 
 Each grammar station should contain one sentence strip in HTML or inline SVG. Words or phrases receive role labels through brackets, arrows or underscoring. Colour must not be the only signal. A short text twin must state the same relations for print, phone and screen reader use.
 
-The present fifteen SVG prototypes remain useful as mechanism diagrams. They do not replace word level annotation.
+This is an SVG task, not a raster image task. Auditor 2 can author the sentence strip prototypes directly as editable SVG and review them at desktop, phone and grayscale sizes for the implementor. No generated raster image is required for this adaptation, and no image prompt should be issued for it.
+
+The present fifteen SVG prototypes remain useful as mechanism diagrams. They do not replace word level annotation. A P00 sentence anatomy strip should be prototyped first, because its brackets, label order and arrow grammar will govern the later station strips.
 
 ### 7.5 Convert shortcuts into bounded tests
 
@@ -204,6 +261,21 @@ I do not recommend Roman Hindi across the English book. It would break the regis
 The cleaner adaptation is a short Devanagari test line at selected points in the primer and G01 to G09, with the full exposition in English. G15 remains the full bilingual station. Every Devanagari line needs human proof.
 
 This point needs a user decision because it changes the reading character of the volume.
+
+### 7.7 Working sequence for each grammar station
+
+For discussion, the internal movement of a grammar station can be remembered in six verbs:
+
+| Step | Page action | Station part |
+|---|---|---|
+| See | Read one short ordinary sentence with its jobs marked | Rule |
+| Test | Ask the question that finds the target item | Rule |
+| State | Read the rule and mechanism table after the pattern is visible | Rule |
+| Break | Meet the nearest wrong form and the boundary of the test | Trap |
+| Transfer | Apply the same operation to administrative prose | Application |
+| Check | Answer items whose key gives label, test, correction and meaning check | Application |
+
+P00 should end with a short exit check. The learner labels five fresh ordinary sentences without help. A learner who cannot separate subject, finite verb, object and preposition phrase is not ready for G01 as presently drafted.
 
 ## 8. What should not be adopted
 
@@ -237,7 +309,17 @@ That sequence should become the teaching grammar of P00 and G01 to G09, subject 
 
 ## 11. Evidence still required
 
-To finish the requested all page study, the 292 page PDF must be available inside the workspace in readable form. The complete study should then produce:
+To finish the requested all page study, the 292 page PDF must be available inside the workspace in readable form. The file should be supplied as a workspace upload for analysis. It should not be committed to the public repository. If the full file is too large for one upload, six chapter packets of about 50 pages each will serve the same purpose if the original page order is preserved.
+
+The complete pass should then work in page groups of ten:
+
+1. Render or open each page at readable size.
+2. Record heading, topic, teaching device and Hindi reasoning function.
+3. Mark every definition, example, contrast, exception, chart, drill, shortcut and revision device.
+4. Flag unsafe or oversimplified rules with the exact page locator.
+5. Close the group only when all ten pages have an entry, including blank, repeated or unreadable pages.
+
+The final outputs should be:
 
 1. A chapter map taken from the scan itself.
 2. A page group log covering pages 1 to 292.
@@ -245,4 +327,4 @@ To finish the requested all page study, the 292 page PDF must be available insid
 4. A list of unsafe or oversimplified rules with page locators.
 5. A final station by station adoption table.
 
-Until that evidence is deposited, this file should be read as a well supported interim discussion, not as a certificate that all 292 pages have been read.
+Until that evidence is deposited, this file should be read as a cross span interim discussion, not as a certificate that all 292 pages have been read.
