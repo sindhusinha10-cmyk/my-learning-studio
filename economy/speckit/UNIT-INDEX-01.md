@@ -41,8 +41,8 @@
 | [`SKU-BACK-01`](units/SKU-BACK-01-generated-back-matter-and-registers.md) | Generated Back Matter and Registers | GENERATED | BUILD generation lane | 3 |
 | [`SKU-BUILD-01`](units/SKU-BUILD-01-reader-build-search-print-accessibility-and-performance.md) | Reader Build, Search, Print, Accessibility and Performance | BUILD | BUILD reader lane | 4 |
 | [`SKU-FREEZE-01`](units/SKU-FREEZE-01-current-refresh-full-regression-and-final-acceptance.md) | Current Refresh, Full Regression and Final Acceptance | FREEZE | INT integration lane with Auditor 2 rerun | 4 |
-| [`SKU-CH01`](units/SKU-CH01-01-economic-reasoning.md) | Display 01: Economic Reasoning | CHAPTER | L1 | 5 |
-| [`SKU-CH02`](units/SKU-CH02-02-national-income.md) | Display 02: National Income and the Statistical State | CHAPTER | L1 | 5 |
+| [`SKU-CH01`](units/SKU-CH01-01-national-income-aggregates.md) | Display 01: National Income Aggregates | CHAPTER | L1 | 5 |
+| [`SKU-CH02`](units/SKU-CH02-02-price-indices-and-macro-stability.md) | Display 02: Price Indices and Macro Stability | CHAPTER | L1 | 5 |
 | [`SKU-CH03`](units/SKU-CH03-03-growth-planning-structural-change.md) | Display 03: Growth, Planning and Structural Change | CHAPTER | L1 | 5 |
 | [`SKU-CH04`](units/SKU-CH04-04-poverty-work-human-development.md) | Display 04: Poverty, Work and Human Development | CHAPTER | L1 | 5 |
 | [`SKU-CH05`](units/SKU-CH05-05-budget-tax-expenditure.md) | Display 05: Budget, Tax and Public Expenditure | CHAPTER | L2 | 5 |

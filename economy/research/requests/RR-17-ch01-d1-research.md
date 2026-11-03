@@ -36,13 +36,14 @@ Do not present a model question as a PYQ. Do not present a candidate myth as ver
 
 ## Station evidence hunts
 
-- `E01-S1` Scarcity, choice and opportunity cost: find Fixed income, two goods, prices and production possibility coordinates.
-- `E01-S2` Demand, supply and elasticity: find Price and quantity observations for one food item, with model demand and supply schedules.
-- `E01-S3` Market failure, public goods and externalities: find Private cost, external cost, rivalry and excludability attributes for selected goods.
-- `E01-S4` The circular flow: households, firms, state and world: find Household, firm, government and foreign receipts, spending, savings, taxes and transfers.
-- `E01-S5` Features of the Indian economy: find Sector GVA, sector employment, income per person, informality and demographic indicators.
-- `E01-S6` Growth against development and capability: find Income per person with health, schooling, nutrition and multidimensional deprivation components.
+- `E01-S1` GDP and GVA by production, income and expenditure: find Sector GVA, taxes less subsidies, income components and expenditure components.
+- `E01-S2` NDP, NNP and per capita income: find GDP, consumption of fixed capital, net factor income from abroad and population.
+- `E01-S3` Nominal, real, base year and deflator: find GDP at current prices, GDP at constant prices, base year and implicit deflator.
+- `E01-S4` Formal, informal and unorganised measurement: find Unincorporated enterprise data, PLFS work status and national accounts benchmark sources.
+- `E01-S5` Advance, provisional and revised estimates: find Advance, provisional and successive revised estimates for the same reference year.
+- `E01-S6` GSDP and district income in Madhya Pradesh: find MP GSDP, sector GVA, population and official district income where released.
 
+Controlling chapter blueprint: `economy/blueprints/BLUEPRINT-V04-D01-NATIONAL-INCOME.md`. Architecture 06 Amendment 03 governs station identity, canonical filename and station scope.
 ## Chapter specific return duties
 
 For every station, return at least two candidate evidence objects where the data form permits. State the reader calculation, formula or no-formula reason, candidate myth or trap, current route, MP comparability, master visual support and one hand redraw possibility.

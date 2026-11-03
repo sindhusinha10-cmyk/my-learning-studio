@@ -860,3 +860,67 @@ All 10 SVG blocks parse as XML. Both blueprint files contain 0 em dashes and 0 e
 
 **Verdict:** **KILO `c03b93e` IS A PARTIAL REPAIR AND TWO SHORT DRAFTS. IT IS NOT A COMPLETED BKR-01 TO BKR-05 RETURN. BLUEPRINTS D01 AND D02 ARE ISSUED. NO ECONOMY DISPLAY IS READY, ACCEPTED OR FINAL.**
 
+
+## Auditor 2 Architecture 06 Amendment 03: Display and Examination Remap
+
+**Date:** 3 November 2026
+
+**Branch:** `arena/861081c9-mp`
+
+**Base:** `2d6729eedf14deb0fa4677bee14d0bb2e9fbe214`
+
+**Authority:** Chief Architect ratification, `APPROVED DEFAULT`
+
+**Amendment file:** `economy/blueprints/ARCHITECTURE-06-AMENDMENT-03-DISPLAY-AND-EXAMINATION-REMAP.md`
+
+### Registry decision executed
+
+| Unit | Ratified display | Canonical source | Unit specification |
+|---|---|---|---|
+| `SKU-CH01` | Display 01: National Income Aggregates | `economy/book/src/01-national-income-aggregates.html` | `economy/speckit/units/SKU-CH01-01-national-income-aggregates.md` |
+| `SKU-CH02` | Display 02: Price Indices and Macro Stability | `economy/book/src/02-price-indices-and-macro-stability.html` | `economy/speckit/units/SKU-CH02-02-price-indices-and-macro-stability.md` |
+| Foundation Primer F00 | Economic Reasoning planned front matter | No numbered reader file in this amendment | Crosswalk plus retained former coverage plan seed |
+
+The former `E02` national income stations and subtopics are now `E01`. Display 02 has six new price and stability stations with 24 reseeded subtopics. The crosswalk at `economy/speckit/ARCHITECTURE-06-AMENDMENT-03-CROSSWALK-01.tsv` contains 72 rows: 24 former Economic Reasoning subtopics preserved in F00, 24 former national income subtopics reassigned to Display 01 and 24 new Display 02 subtopics.
+
+F00 remains outside the 26 numbered displays, the 156 numbered stations and the 624 numbered subtopics. The SpecKit counts remain 44 units, 199 Kilo unit stories and 182 reader product stories. A later primer build requires a separate unit and product story amendment.
+
+### Registers synchronised
+
+No persisted SpecKit ledger generator exists in the repository at the amendment base. The canonical registers were transformed together, with no parallel registry: architecture map, station coverage, topic data, subtopic blueprint, representation, question coverage, Mains slots, current coverage, visual density, mathematics, fact coverage, topic research prompts, assets, Omni queue, product stories, unit ledger, unit story ledger, RR-17 and RR-18.
+
+Reseeding is not evidence completion. Display 01 and Display 02 mathematics, fact, current, representation, question and asset rows remain at their seed or not started states until Kilo completes D1 and D2 from opened sources.
+
+### Official source position
+
+`economy/reference/official/` is now the canonical root for new official deposits, with its contract at `economy/reference/official/README.md`. `economy/research/` remains the inventory and register root. `economy/resource/official/` is superseded for new deposits. Existing files under `economy/resource/exam/` remain at their recorded paths until a migration proves the same SHA 256.
+
+The ratified current bases remain National Accounts 2022-23, CPI 2024 = 100 and IIP, WPI and PPI 2022-23. Older bases may appear only as dated legacy bridges. Kilo may continue conceptual drafting with `[DATA: FY24-25 PENDING]`; no pending value is accepted evidence.
+
+### Examination split executed
+
+`SKU-EXAM-01` is now a source lock only. A counted row requires the official UPSC or MPPSC authority, a commission domain locator, an existing deposited file, a matching SHA 256 and an opened date. The minimum lock requires a syllabus and notification for each track, a Prelims and Mains paper for each track and a Prelims key for each track. Coaching and pattern reference files count zero.
+
+The checker no longer asks `SKU-EXAM-01` for a `PYQ_OFFICIAL` row. `SKU-PRELIMS-01` now owns extraction and fails any `PYQ_OFFICIAL` row whose paper path and question or key locators do not resolve to the counted official lock.
+
+### Checker and negative tests
+
+The scoped checker now rejects a noncanonical Display 01 or Display 02 home, missing station anchors, stale current base wording, absent corrected base treatment and station source notes that name only a publisher without an exact table, page, release, paragraph, resolution or legal locator.
+
+The unit suite adds tests for the wrong canonical filename, missing stations in the live drafts, stale base detection, generic source locator detection, a coaching only examination deposit, exact missing official examination categories and `PYQ_OFFICIAL` provenance inside `SKU-PRELIMS-01`.
+
+### Validation at the Amendment 03 working tree
+
+| Command or gate | Result |
+|---|---|
+| `speckit_unit_check.py --mode design` | Exit 0; 44 units and 199 unit stories |
+| `SKU-CH01` implementation | Exit 1; 19 findings, including missing `E01-S4` to `E01-S6`, absent 2022-23 base treatment, generic locators and unbuilt evidence |
+| `SKU-CH02` implementation | Exit 1; 31 findings, including missing `E02-S6`, stale IIP base wording, absent corrected bases, generic locators, unregistered percentages and unbuilt evidence |
+| `SKU-EXAM-01` implementation | Exit 1; zero counted official deposits and all ten minimum official categories missing |
+| Economy unit tests | 37 of 37 pass |
+| `audit_economy.py --allow-incomplete` | Exit 0; structural registers remain valid, with substantive incomplete gates reported |
+| `audit_economy.py` strict | Exit 1; substantive incomplete book gates remain |
+
+The global audit now sees two canonical draft files and eight station anchors. That is registry visibility, not chapter completion.
+
+**Verdict:** **ARCHITECTURE 06 AMENDMENT 03 IS EXECUTED. THE REGISTRY AND EXAMINATION CHECKER CONFLICTS ARE CLOSED. KILO MAY BUILD UNDER SKU-CH01 AND SKU-CH02. NO ECONOMY DISPLAY IS READY, ACCEPTED OR FINAL.**

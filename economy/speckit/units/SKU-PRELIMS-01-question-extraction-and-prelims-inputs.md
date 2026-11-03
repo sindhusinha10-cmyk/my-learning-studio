@@ -17,7 +17,7 @@
 
 ## 1. Purpose
 
-Build the question evidence layer. Display generation is a separate unit.
+Build the question evidence layer. Display generation is a separate unit. Architecture 06 Amendment 03 assigns PYQ_OFFICIAL question creation to this unit, after SKU-EXAM-01 has locked the official paper and key deposits. A PYQ_OFFICIAL row may be created only when its source paper path resolves to a counted official examination inventory row and its question and key locators are recorded. The absence of PYQ_OFFICIAL rows is therefore not a SKU-EXAM-01 failure; an unprovenanced PYQ_OFFICIAL row is a failure of this unit.
 
 
 ## 2. Scope and IDs
@@ -55,13 +55,14 @@ Research requests: `RR-09`, `RR-10`, `RR-11`, `RR-12`.
 
 ## 6. Implementation tasks
 
-1. Search official papers.
-2. Record zero results.
-3. Extract PYQs.
-4. Author model items.
-5. Link current evidence.
-6. Write keys and solutions.
-7. Reconcile coverage totals.
+1. Confirm the SKU-EXAM-01 official source lock for the scoped track, stage and year.
+2. Search only counted official papers.
+3. Record zero results.
+4. Extract PYQs and create PYQ_OFFICIAL rows only with paper and key locators.
+5. Author model items.
+6. Link current evidence.
+7. Write keys and solutions.
+8. Reconcile coverage totals.
 
 
 ## 7. Acceptance criteria

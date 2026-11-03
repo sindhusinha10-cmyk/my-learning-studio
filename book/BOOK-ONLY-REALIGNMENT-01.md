@@ -22,7 +22,7 @@ Any external 3D mascot, animation, model or video repository is outside the MPPS
 
 | Surface | Branch | Commit inspected | Role in this inventory |
 |---|---|---|---|
-| Auditor 2 and Economy | `arena/861081c9-mp` | `c03b93e20dc969a8e979b72320db93b320ca93e9`, plus the Auditor 2 blueprint commit carrying this amendment | Economy architecture, source deposits, Kilo returns, D01 and D02 blueprints and consolidated English |
+| Auditor 2 and Economy | `arena/861081c9-mp` | `2d6729eedf14deb0fa4677bee14d0bb2e9fbe214`, plus the Auditor 2 Architecture 06 Amendment 03 commit carrying this update | Economy architecture, source deposits, Kilo returns, D01 and D02 blueprints, the Display and Examination remap and consolidated English |
 | Planner and Auditor 1 | `arena/edcf8c4f-mp` | `f3c022eba0d3cdea07721cdffefaf163ba1995e1` | Polity instruments, Attestations 53 and 54, Architect Decisions 01 and the regenerated station level ledger |
 | Polity and English implementor | `arena/fee670f7-mp` | `0511aed98a20c973391c3912ee3e7cbc453992ec` | Latest built Polity book, post attestation corrections and English Chapter 01 |
 | Project authority | `arena/fee-master` | `b4bcd8f7b9d4e81003732e3cea1af9b852387af2` | Authority line and static illustration deposits |
@@ -42,6 +42,19 @@ The Project Lead mediation on Book Only Update 03 rules as follows, and this sec
 7. **Batch milestones:** Polity remediation proceeds by chapter level milestones. Story ledgers remain the work queue and evidence map; they are not separate ceremonial approvals for every micro row.
 
 The mediation does not certify any chapter final. It removes three specific ambiguities: the digital format, the Economy source count and the operating system path defect. Source accuracy, OCR proof, chapter mapping, official data deposits, examination provenance and print proof remain audit duties.
+
+### 2.2 Architecture 06 Amendment 03 implementation record
+
+The Chief Architect ratification marked `APPROVED DEFAULT` is executed in `economy/blueprints/ARCHITECTURE-06-AMENDMENT-03-DISPLAY-AND-EXAMINATION-REMAP.md`:
+
+1. `SKU-CH01` is Display 01, National Income Aggregates, at `economy/book/src/01-national-income-aggregates.html`.
+2. `SKU-CH02` is Display 02, Price Indices and Macro Stability, at `economy/book/src/02-price-indices-and-macro-stability.html`.
+3. Former Economic Reasoning is Foundation Primer F00, planned front matter outside the 26 numbered displays. All 24 former subtopics are preserved in `economy/speckit/ARCHITECTURE-06-AMENDMENT-03-CROSSWALK-01.tsv`.
+4. The 44 unit, 199 unit story, 182 product story, 156 numbered station and 624 numbered subtopic counts are preserved.
+5. `economy/reference/official/` is the canonical root for new official deposits. Research inventories remain registers, not storage.
+6. `SKU-EXAM-01` is an official source lock only. `PYQ_OFFICIAL` creation belongs to `SKU-PRELIMS-01` after counted official papers and keys exist.
+
+The remap makes the two Kilo sprint drafts scoreable at their canonical homes. It does not improve their content status.
 
 ## 3. Scope freeze
 
@@ -118,12 +131,12 @@ No fact may be deleted to make a visual shorter. A static figure must preserve t
 
 ## 6. Chapter inventory summary
 
-The full 64 row inventory is `book/CHAPTER-INVENTORY-01.tsv`.
+The full 65 row inventory is `book/CHAPTER-INVENTORY-01.tsv`: the 64 pre Amendment chapter, display and volume rows plus one Foundation Primer F00 front matter row. The inventory now records 33 `PLANNED`, 31 `IN_DRAFT`, 1 `AUDITED` and 0 `FINAL` rows.
 
 | Volume | Planned | In Draft | Audited | Final | Auditor 2 position |
 |---|---:|---:|---:|---:|---|
 | Volume 1 Polity | 0 | 28 displays | 1 appendix and back matter group | 0 | Most advanced volume; all 28 displays have built source pages, but remediation remains open |
-| Volume 4 Economy | 27 inventory rows | 2 returned Chief sprint display rows | 0 | 0 | Architecture, source preparation and Auditor 2 D01 and D02 blueprints exist; no chapter is accepted and the Architecture 06 registry remap is pending |
+| Volume 4 Economy | 28 inventory rows, including F00 front matter | 2 returned Chief sprint display rows | 0 | 0 | Architecture, source preparation, Auditor 2 D01 and D02 blueprints and the Amendment 03 registry remap exist; no chapter is accepted |
 | Language Support English | 1 station group | 1 chapter | 0 | 0 | Four of fifteen stations are drafted and consolidated on the Auditor 2 branch |
 | Volume 2 History | 1 volume row | 0 | 0 | 0 | No authorised chapter list or book directory is present |
 | Volume 3 Geography | 1 volume row | 0 | 0 | 0 | No authorised chapter list or book directory is present |
@@ -150,14 +163,16 @@ The older Volume 1 certificate of 100 of 100 covers its twelve named certifying 
 
 ### 6.2 Volume 4 Economy
 
-The canonical control and source branch is `arena/861081c9-mp`. The Book Only package is at `4da1fe9ac71e0707f93dbc08e11e44bef366ff1b`; the mediation repair is carried by the commit containing this amendment.
+The canonical control and source branch is `arena/861081c9-mp`. The D01 and D02 blueprint package is at `2d6729eedf14deb0fa4677bee14d0bb2e9fbe214`; Architecture 06 Amendment 03 is carried by the commit containing this update.
 
 - Teaching displays planned: 26.
 - Generated Prelims, Mains and back matter rows planned: 3.
-- Canonical chapter files present: 0 of 26.
-- Noncanonical prototype present: `economy/book/src/01-macro-foundations.html`.
+- Foundation Primer F00 rows preserved outside the numbered displays: 24 subtopics in one planned front matter inventory row.
+- Canonical chapter filenames present as incomplete drafts: 2 of 26.
+- Noncanonical prototype also present: `economy/book/src/01-macro-foundations.html`.
 - Chief sprint drafts at Kilo `c03b93e20dc969a8e979b72320db93b320ca93e9`: `01-national-income-aggregates.html` with 3 stations and `02-price-indices-and-macro-stability.html` with 5 stations. Both contain 0 SVG elements and 0 tables and are returned, not ready.
 - Auditor 2 blueprints issued: `economy/blueprints/BLUEPRINT-V04-D01-NATIONAL-INCOME.md` and `economy/blueprints/BLUEPRINT-V04-D02-PRICE-INDICES.md`, each with six stations, five executable SVG blocks, four image prompt blocks, worked mathematics, a Mains suite and 10 model Prelims traps.
+- Architecture 06 Amendment 03 executed: canonical station, subtopic, story, asset, question, Mains, current, mathematics and fact seed registers are synchronised to Displays 01 and 02; all reseeded rows remain D1 pending.
 - Accepted chapter displays: 0.
 - SpecKit units: 44.
 - Kilo unit stories: 199, with 4 control stories at `DEV_DONE` and 195 not started.
@@ -172,7 +187,7 @@ The canonical control and source branch is `arena/861081c9-mp`. The Book Only pa
 - Question rows: 0.
 - Mains Tier A completed: 0 of 104.
 
-After the mediation repair, the global Economy audit reports `resource_rows=18 deposited=18`. Its strict mode exits 1 for 12 substantive incomplete book gates and its `--allow-incomplete` regression mode exits 0. The former structural exit 2 is closed. The scoped `SKU-SRC-01` implementation check exits 0 on the deposited 18 row file and hash evidence. The unit test suite passes 32 of 32 tests. These results close the baseline and separator defects; they do not accept OCR, chapter mapping, official data or any chapter.
+After Amendment 03, the SpecKit design check exits 0 across 44 units and 199 unit stories. The scoped `SKU-SRC-01` result from the mediation baseline is not displaced by this registry work. `SKU-CH01` now reaches its canonical draft and exits 1 for missing stations, absent 2022-23 base treatment, generic locators and unbuilt evidence. `SKU-CH02` exits 1 for a missing station, stale and absent base treatment, generic locators, unregistered percentages and unbuilt evidence. `SKU-EXAM-01` exits 1 because zero counted official deposits satisfy the source lock and all ten minimum official categories are missing; it no longer fails for the absence of `PYQ_OFFICIAL` rows. The global Economy audit remains structurally valid in `--allow-incomplete` mode at exit 0 and fails strict mode on substantive incomplete book gates. The final test counts for this Amendment 03 return are recorded in `economy/work/PROGRESS-REPORT.md`. None of these results accepts OCR, chapter mapping, official data or any chapter.
 
 Auditor 2 independently matched the SHA 256 values for the 18 manifest linked Economy PDFs after normalizing the path separator for inspection. This proves file presence only. It does not accept bibliography, licence, OCR, table of contents extraction or chapter mapping.
 
@@ -205,19 +220,19 @@ The split custody defect is closed. The imported chapter still contains a pre co
 
 **Evidence:** `OFFICIAL-SOURCE-INVENTORY-01.tsv` contains four `PENDING` rows, no deposited file, no official locator and superseded base labels for National Accounts, CPI, IIP and WPI.
 
-**Required patch:** Kilo must deposit the governing official releases and record title, publisher, release date, series or base, release status, official locator, deposited path, hash, page count and station use. The amended vintage position governs: National Accounts base 2022-23, CPI base 2024 = 100, IIP base 2022-23 and WPI and PPI base 2022-23. Conceptual drafting may proceed before the secondary IIP or PPI deposit, but every missing figure must be visibly marked `[DATA: FY24-25 PENDING]` or with an equally explicit series and period marker. A pending row or placeholder is not a source lock and cannot support acceptance.
+**Required patch:** Kilo must deposit the governing official releases under `economy/reference/official/` and record title, publisher, release date, series or base, release status, official locator, deposited path, hash, page count and station use in the research inventories. The amended vintage position governs: National Accounts base 2022-23, CPI base 2024 = 100, IIP base 2022-23 and WPI and PPI base 2022-23. Conceptual drafting may proceed before the secondary IIP or PPI deposit, but every missing figure must be visibly marked `[DATA: FY24-25 PENDING]` or with an equally explicit series and period marker. A pending row or placeholder is not a source lock and cannot support acceptance.
 
 ### BKR-04: Examination source lock
 
 **Evidence:** The examination inventory contains one MPPSC syllabus PDF and two coaching compilations that are correctly marked pattern reference only. It does not yet contain the governing UPSC and MPPSC syllabus, notification, Prelims paper and key, and Mains paper set required for provenance labelled questions.
 
-**Required patch:** Kilo must inventory official documents by service, stage, year, paper and key status, with exact missing years named. Coaching compilations may inform pattern study only and cannot create `PYQ_OFFICIAL` rows.
+**Required patch:** Kilo must deposit counted official UPSC and MPPSC syllabi and notifications, Prelims and Mains papers and Prelims keys under `economy/reference/official/examinations/`, or preserve existing official deposits at their hashed registered paths. Each counted row requires the commission domain locator, existing file, matching SHA 256 and opened date. The production year set must then be inventoried by service, stage, year, paper and key status, with exact missing years named. Coaching compilations count zero. No `PYQ_OFFICIAL` row is required at source lock; extraction belongs to `SKU-PRELIMS-01`.
 
 ### BKR-05: Returned Economy prototype
 
-**Evidence:** Kilo `c03b93e` added `01-national-income-aggregates.html` and `02-price-indices-and-macro-stability.html` while retaining `01-macro-foundations.html`. The new drafts have 3 and 5 stations, no SVG elements, no tables and no page or table source locators. Display 01 stops its base year story at 2011-12. Display 02 calls IIP base 2011-12 current. The scoped Display 01 and Display 02 checks each exit 1 with 13 findings because the live Architecture 06 registry still expects the older canonical filenames and evidence rows.
+**Evidence:** Kilo `c03b93e` added `01-national-income-aggregates.html` and `02-price-indices-and-macro-stability.html` while retaining `01-macro-foundations.html`. The new drafts have 3 and 5 stations, no SVG elements, no tables and no page or table source locators. Display 01 stops its base year story at 2011-12. Display 02 calls IIP base 2011-12 current. Architecture 06 Amendment 03 now binds both files to `SKU-CH01` and `SKU-CH02`; the scoped checks fail on the drafts themselves rather than on the former registry mismatch.
 
-**Required patch:** Kilo must rebuild both Chief sprint displays from `BLUEPRINT-V04-D01-NATIONAL-INCOME.md` and `BLUEPRINT-V04-D02-PRICE-INDICES.md` to six stations each, with deposited official evidence, corrected bases, executable SVG, tables, worked mathematics, examination suites and print proof. Auditor 2 owes the Architecture 06 registry remap, including a formal home for displaced Economic Reasoning material, before either sprint file can validly claim SKU closure. Do not report `DEV_DONE`, a scoped mechanical pass or a bounded display readiness request as Auditor 2 acceptance or as Volume 4 readiness.
+**Required patch:** Kilo must rebuild both Chief sprint displays from `BLUEPRINT-V04-D01-NATIONAL-INCOME.md` and `BLUEPRINT-V04-D02-PRICE-INDICES.md` to six stations each, with deposited official evidence, corrected bases, exact source locators, executable SVG, tables, worked mathematics, examination suites and print proof. The old prototype must remain quarantined or be removed only under a recorded Auditor 2 instruction after salvageable material is mapped. Do not report `DEV_DONE`, a scoped mechanical pass or a bounded display readiness request as Auditor 2 acceptance or as Volume 4 readiness.
 
 ### BKR-06: Polity publication queue
 
@@ -237,7 +252,7 @@ The split custody defect is closed. The imported chapter still contains a pre co
 |---:|---|---|---|
 | 0 | Enforce the Book Only freeze in every return | Auditor 2 and Auditor 1 | Scope scan returns 0 forbidden artefacts |
 | 1 | Canonicalise Economy manifest paths, remove the duplicate file, prove OCR, complete tables of contents and chapter mapping, and deposit official series packs | Kilo Code | `SKU-SRC-01` scoped check plus Auditor 2 sampled source proof |
-| 2 | Lock official examination documents and exact missing years | Kilo Code | `SKU-EXAM-01` scoped check after the official source definition is satisfied |
+| 2 | Lock official examination documents and exact missing years | Kilo Code | `SKU-EXAM-01` counted official categories, file hashes and exact missing year inventory; no `PYQ_OFFICIAL` row at source lock |
 | 3 | Close Polity static representation, arithmetic and fact stories by chapter milestone, with W7 removed as interaction work | Implementor 1 under Auditor 1 | Page scoped commands, regenerated board without a rising count and print proof |
 | 4 | Batch draft the returned Economy macro foundations file in static print form while D1 evidence and D2 design are completed | Kilo Code | Print readable draft, pending data markers, verified numbers where claimed, locked representation rows and asset specifications |
 | 5 | Calibrate one complete Economy display as a static book chapter | Kilo Code | Scoped chapter check, human source and print proof, Auditor 2 verdict |
@@ -263,4 +278,4 @@ Auditor 2 will return a submission without a content score when it:
 
 **REALIGNMENT ACCEPTED AND ENFORCED. BOOK PRODUCTION REMAINS IN DRAFT AND PLANNED STATES AS INVENTORIED. NO VOLUME IS CERTIFIED FINAL UNDER THE BOOK ONLY PUBLICATION DEFINITION.**
 
-The mediation has supplied the format, baseline, W7 and English custody decisions. Kilo `c03b93e` is audited as a partial BKR repair, and the two Economy blueprint files are now the production design for the Chief sprint displays. The next accountable actions are the BKR source completion and blueprint builds by Kilo Code, the Architecture 06 registry remap by Auditor 2, BKR-06 by Implementor 1 under Auditor 1, and the G05 to G15 schedule from the consolidated English root.
+The mediation has supplied the format, baseline, W7 and English custody decisions. Kilo `c03b93e` is audited as a partial BKR repair, and the two Economy blueprint files are now the production design for the Chief sprint displays. Auditor 2 has executed the Architecture 06 registry remap, including the F00 preservation crosswalk and the examination source lock split. The next accountable actions are the BKR source completion, official deposits and blueprint builds by Kilo Code, BKR-06 by Implementor 1 under Auditor 1, and the G05 to G15 schedule from the consolidated English root.
