@@ -1,6 +1,6 @@
 # Volume 4 Economy: Omni and Google Flow Image Prompts 01
 
-**Status:** Prompt release file. No prompt is released yet.
+**Status:** Prompt release index. No queue prompt has status `RELEASED` yet. Thirty six Sprint 1 candidate prompt specifications were issued on 3 November 2026 for unserved background and motif generation.
 
 **Decision queue:** `economy/assets/OMNI-IMAGE-PROMPT-QUEUE-01.tsv`
 
@@ -62,3 +62,13 @@ Reject an output when the SVG overlay would need to contradict the picture to te
 None at Architecture 06 issue.
 
 Released prompts will be appended by batch with asset ID, prompt text, output file, hash, dimensions, licence or creation record and Auditor 2 proof result.
+
+## 6. Sprint 1 candidate prompt specification packs
+
+| Pack | Entries | Controlled layer | Candidate position |
+|---|---:|---|---|
+| `economy/assets/prompts/IMAGE-PROMPTS-16X9-PANORAMIC.md` | 12 | Display 01 and 02 station master assets | Background candidates may be generated and stored as unserved source |
+| `economy/assets/prompts/IMAGE-PROMPTS-4X3-MAINS-BOXES.md` | 12 | Display 01 and 02 hand redraw assets | Reference scene candidates only; the pen route must work with the raster hidden |
+| `economy/assets/prompts/IMAGE-PROMPTS-1X1-SQUARE-BADGES.md` | 12 | Subsidiary motifs inside the linked station master assets | Generic educational motifs only; no official emblem or separate asset request |
+
+Candidate generation does not change any `OMNI-IMAGE-PROMPT-QUEUE-01.tsv` row to `RELEASED`. Served release still requires D1 evidence, D2 route confirmation, SVG overlay and data twin completion, creation or licence record closure, hash recording and Auditor 2 proof.

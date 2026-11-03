@@ -924,3 +924,75 @@ The unit suite adds tests for the wrong canonical filename, missing stations in 
 The global audit now sees two canonical draft files and eight station anchors. That is registry visibility, not chapter completion.
 
 **Verdict:** **ARCHITECTURE 06 AMENDMENT 03 IS EXECUTED. THE REGISTRY AND EXAMINATION CHECKER CONFLICTS ARE CLOSED. KILO MAY BUILD UNDER SKU-CH01 AND SKU-CH02. NO ECONOMY DISPLAY IS READY, ACCEPTED OR FINAL.**
+
+
+## Auditor 2 Chief Architect Hybrid SVG Prompt Packs: Displays 01 and 02
+
+**Date:** 3 November 2026
+
+**Branch:** `arena/861081c9-mp`
+
+**Base:** `bcd545d051bce79b7d1a7ef97bb4c0295424dff5`
+
+**Authority:** Chief Architect directive for comprehensive image prompt packs and SVG hybrid blueprints
+
+**Scope:** Display 01 National Income Aggregates and Display 02 Price Indices and Macro Stability; stations `E01-S1` to `E01-S6` and `E02-S1` to `E02-S6`
+
+### Prompt packs issued
+
+| Pack | Container | Entries | Controlled layer |
+|---|---|---:|---|
+| `economy/assets/prompts/IMAGE-PROMPTS-16X9-PANORAMIC.md` | SVG viewBox 0 0 1200 675 | 12 | One station master background or scene specification per Sprint 1 station |
+| `economy/assets/prompts/IMAGE-PROMPTS-4X3-MAINS-BOXES.md` | SVG viewBox 0 0 800 600 | 12 | One compact mechanism reference scene per Sprint 1 hand redraw asset |
+| `economy/assets/prompts/IMAGE-PROMPTS-1X1-SQUARE-BADGES.md` | SVG viewBox 0 0 600 600 | 12 | One generic educational station motif per Sprint 1 station, subsidiary to the linked master asset |
+
+Every entry carries a production layer prompt ID, the controlled asset ID, display and station, topic, aspect ratio, intended SVG container, art style, focal subject, SVG hybrid overlay package, data and fact gate, zero typography restriction and one copy ready Omni or Midjourney prompt. The panoramic overlay packages name all 48 Sprint 1 subtopics.
+
+The eight copy ready prompt blocks in the Display 01 and Display 02 blueprints remain design history. The three aspect partitioned packs are now the production prompt specification registers where wording, container, aspect ratio or release status differs.
+
+### Hybrid production rule
+
+The external image pipeline may generate text free background, mechanism reference or motif candidates from these packs. A generated file remains an unserved source candidate. It does not become a served asset until D1 evidence and the D2 route decision confirm the scene, the SVG overlay and data twin are complete, the creation or licence record and hash are registered, and Auditor 2 has passed desktop, phone and print proof.
+
+Kilo Code assembles a retained candidate as the lowest SVG layer through an `image` element. Charts, arrows, callout cards, labels, numbers and conclusions remain editable SVG or HTML above it. The 4:3 raster is only a memory aid; the hand route must remain complete with the raster hidden. A 1:1 badge is a generic educational motif. It is not an official emblem, statutory seal, currency design or separate asset request.
+
+### Ledger synchronisation
+
+| Register | Before | After | Position |
+|---|---:|---:|---|
+| Aspect partitioned prompt packs | 0 | 3 | 36 specified candidate entries |
+| Sprint 1 stations covered | 0 of 12 | 12 of 12 | One entry per station in each pack |
+| Sprint 1 subtopics named in panoramic overlays | 0 of 48 | 48 of 48 | Overlay specification only |
+| Controlled asset requests | 936 | 936 | No new asset row created |
+| Master and hand rows amended | 0 | 24 | Aspect, canvas target, Chief amendment, Auditor 2 amendment and prompt register links |
+| Omni queue rows annotated | 0 | 4 | Existing Sprint 1 master queue rows only |
+| Omni queue total | 141 | 141 | No count change |
+| Queue prompts released | 0 | 0 | Candidate generation is not served release |
+| Assets built or served | 0 | 0 | No image was generated in this return |
+
+The twelve Display 01 and Display 02 master rows now use the Chief directed 16:9 hybrid canvas target. The twelve hand rows retain 4:3 and record the 800 by 600 reference container. Asset creation routes, build statuses and auditor statuses were not advanced.
+
+### Validation
+
+| Command or gate | Result |
+|---|---|
+| Prompt pack field and cross reference validation | Pass: 3 packs, 36 unique prompt IDs, 12 stations per pack, 48 panoramic subtopic titles, 936 controlled assets, 141 queue rows, 0 released and 0 built |
+| `speckit_unit_check.py --mode design` | Exit 0; 44 units and 199 unit stories |
+| `SKU-VIS-01` implementation | Exit 1; built representations 0 of 624 and built assets 0 of 936 |
+| `SKU-CH01` implementation | Exit 1; 19 substantive findings unchanged |
+| `SKU-CH02` implementation | Exit 1; 31 substantive findings unchanged |
+| Economy unit tests | 37 of 37 pass |
+| `audit_economy.py --allow-incomplete` | Exit 0; 25 substantive incomplete gates reported |
+| `audit_economy.py` strict | Exit 1; 25 substantive incomplete gates |
+| `git diff --check` | Exit 0 |
+
+One validation cycle corrected the exact subtopic title `Weights, base 2024 and linking` in the panoramic overlay index. The full field and cross reference validation then passed from the first entry.
+
+### Next accountable actions
+
+1. The external image pipeline may generate candidates by prompt ID and return each file with dimensions, creation record and SHA 256. Unreviewed candidates belong in source storage, not in a chapter.
+2. Kilo must not embed a candidate until the station D1 evidence and D2 route decision retain it. At assembly, Kilo must add the SVG overlay, accessible title and description, alt text route and data twin, then record the served hash in the controlled asset system.
+3. Auditor 2 will reject any candidate with readable or pseudo typography, numerals, an official looking emblem, an invented boundary, a named person likeness or a scene that contradicts the overlay fact.
+4. Displays 03 to 26 enter the same aspect partitioned system only through their station D1 evidence and D2 asset route decisions. This return does not create speculative prompts for unresearched stations.
+
+**Verdict:** **SPRINT 1 HYBRID IMAGE PROMPT PACKS ARE ISSUED FOR DISPLAYS 01 AND 02. THIRTY SIX CANDIDATE SPECIFICATIONS ARE CONTROLLED. NO IMAGE IS GENERATED, RELEASED FOR SERVED USE OR BUILT. NO ECONOMY DISPLAY IS READY, ACCEPTED OR FINAL.**
