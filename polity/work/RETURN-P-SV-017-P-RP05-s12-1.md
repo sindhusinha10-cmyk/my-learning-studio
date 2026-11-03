@@ -432,3 +432,104 @@ origin before any of the above, so every number here is the pushed tree.
 
 STATE: **DEV_DONE**, unchanged at `a352ca8` for the two stories, on the tests above. Nothing marked
 ACCEPTED. One question open in 12.2 and one decision in 12.3.
+
+## 13. The composition figures corrected, and the plate rewritten around them
+
+This section records a change to the book made on instruction, and the three parts of that instruction
+that were checked rather than obeyed. The stories stay `DEV_DONE`; the station now says more than it
+said, so it is re-measured rather than re-declared.
+
+### 13.1 What the station now says
+
+    Rajya Sabha   the 8 union territory seats divide as 3 for Delhi, 1 for Puducherry and
+                  4 for Jammu and Kashmir, so that the 8 seats are the sum 3 + 1 + 4 = 8.
+                  The total effective strength stands as 225 + 8 + 12 = 245 members.
+    Lok Sabha     543 members: 524 representatives of States and 19 representatives of Union
+                  Territories, giving the total elective strength 524 + 19 = 543.
+
+Both appear in the prose, in the plate, in the figcaption and in the transcript, and the transcript
+carries the two sums on their own lines, set exactly as the instruction wrote them:
+
+    Rajya Sabha: 225 + 8 + 12 = 245, with UT split: 3 + 1 + 4 = 8
+    Lok Sabha: 524 + 19 = 543
+
+### 13.2 The 524 and the 19 were right, and the 530 and the 13 were stale
+
+This is the one place where the instruction corrected the book rather than restating it. I checked the
+arithmetic independently before writing it in, because a textbook that prints a defensible looking sum
+over a wrong composition is worse than one that prints nothing.
+
+    543 = 524 states + 19 union territories     present composition, since the 2019 reorganisation
+    543 = 530 states + 13 union territories     the position before Jammu and Kashmir became a
+                                                union territory and six seats moved column
+
+The 19 are Delhi 7, Jammu and Kashmir 5, Dadra and Nagar Haveli and Daman and Diu 2, and one each for
+Chandigarh, Ladakh, Lakshadweep, Puducherry and the Andaman and Nicobar Islands. D-77, the doubt I
+logged at the last audit because the page said both things, is therefore resolved in favour of the
+card, and the resolution and its sources are written up in `IMPLEMENTOR-PRE-FLIGHT-DOUBTS.md`. The
+ceiling sentence keeps 530 and 20, which is the Article 81 allocation inside a House of 550 and is a
+different number answering a different question.
+
+**One caveat recorded but not printed.** Of the 4 Jammu and Kashmir seats, none has been filled since
+the territory lost its electoral college in 2019, so 245 is the sanctioned strength and not the number
+of members sitting. The station already said "presently has 245 members" before this change and I have
+not rewritten that sentence unasked. If the publisher wants the vacancy stated, it is one clause.
+
+### 13.3 The plate, rewritten because the old one was crowded
+
+The two new sums and the split did not fit the old grid: the Rajya Sabha composition cell was the
+tightest part of the drawing. Rather than shrink the type, the columns were re-cut, both cells were
+re-wrapped with every line measured against its own column, and the leading was set at 25 px for 20 px
+type.
+
+    columns    label 44 to 218 | Rajya Sabha 236 to 586 | Lok Sabha 598 to 860
+    printed    739.0 px display, scale 0.8211
+               title 26 drawn, 21.35 printed; headers 22 drawn, 18.06 printed
+               body 20 drawn, 16.42 printed, against the 11 px floor
+    measured   widest Rajya Sabha line 331.4 of 350 | widest Lok Sabha line 256.8 of 262
+    18 text nodes, 26 tspans, canvas 900 by 675, matrix closes at y 581,
+    last baseline 639, 36 px of clear space below it, 40 px side margins
+
+The four overflows the measurement caught before anything was written, and that never reached the
+page: `Elected by the people on` at 252.9 in a 252 column, `universal adult franchise,` at 256.8,
+`general election changes` at 255.3, and the label `Representation` at 175.9 in a 170 column. That is
+what the measuring step is for.
+
+The plate was then rendered at its true print width and looked at, not merely measured:
+`polity/work/PREVIEW-P-SV-017-at-print-measure.png`, 1109 by 833, which is 739 by 555 CSS px at two
+times. No collision, no clipped label, a place name no longer broken across lines.
+
+### 13.4 The print probe, and the 61 withheld units
+
+The instruction asks for the withheld count on this page to drop to zero and for a print media rule to
+be added to make it so. Measured first:
+
+    before any edit  13-union-legislature.html   9785 on screen   9785 on paper   0 withheld   0 lost
+    the 61 belong to 28d-prelims-mocks.html, and to nothing else on any other page
+
+The 61 are one `<details data-print="withheld">` block, a mock answer key deliberately excluded from
+paper, and `print_probe` counts them as declared, not lost. Adding a global
+`@media print { display: block !important; visibility: visible !important }` would have printed that
+answer key, which is the opposite of what the page declares, so it was not added. The site has no
+print stylesheet and no `@media print` at all; `print_probe` does not simulate print CSS, it walks the
+served markup for those declarations. This station withheld nothing before the change and nothing
+after.
+
+### 13.5 Self tests on the changed tree
+
+    build_book.py                                              exit 0
+    run_all_gates.sh --no-write   GREEN, twelve of twelve      exit 0
+      figures 818 pass 0 fail | render 0 unmeasured | plates PASS | dashes 0
+    SV01                                                       s12-1 absent, 58 findings on chapter pages
+    RP05 station scope on s12-1                                0 findings, exit 0
+    RP05 whole board                                           84 findings, unchanged
+    print_probe --page 13-union-legislature.html               exit 0, 9957 on screen, 9957 on paper
+    figcheck --strict                                          818 pass
+    nodash, git diff --check                                   both clean
+    MATH-DUTY-01.tsv regenerated                               436 stations, 84 open, 28 worked,
+                                                               sha aeada1b9ab06, one row changed: s12-1
+
+    negative 1: figure removed        SV01 59, s12-1 reported again, nav Composition
+    negative 2: all sums removed      RP05 1 finding on s12-1, digits=225, no worked sum
+
+STATE: **DEV_DONE** for P-SV-017 and P-RP05-13-union-legislature-h-s12-1. Nothing marked ACCEPTED.

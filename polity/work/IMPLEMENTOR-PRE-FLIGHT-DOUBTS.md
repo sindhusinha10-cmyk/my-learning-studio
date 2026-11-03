@@ -90,3 +90,32 @@ lines to zero.
 | D-76 | P-COR-001, `tools/check_units.py`, on `01c-crown-and-transfer.html` station `p3-s7` | (a) the unit check reads the count it matched; (b) it reads the first occurrence of the digit string anywhere in the station | (b), proved with a control. The gate finds the sentence, then locates it with `t.find(str(v))` and reads 160 characters around that, so a numeral that also occurs in a heading number, a year, an article number or a date is read from the wrong place. `p3-s7` reads "convicted of sedition under section 124A of the Indian Penal Code for 2 articles in Kesari"; the first `2` in the station is the `2` of the heading number 1.20 at character 2, and the count sits at character 5,648. The same cause produced findings at `s3b-1` (93 inside 1937), `s6-2` (the `3` of Article 3 in the heading) and `s21-4` (the `30` of 30 October 2026); those three cleared when the count was given its base, the first could not. Control: two pages identical except that one begins a paragraph "In 1937" and both read "There are 93 seats in all"; the page with the year reports one count without a base and the page without it reports none | a two line change to the gate, `i = m.start()` in place of `t.find(str(v))`, which I may not make |
 | D-77 | `polity/book/src/13-union-legislature.html`, station s12-1 line 40 and station s12-15, the card at line 567 | (a) the Lok Sabha split is 530 states and 13 union territories, which is what s12-1 states twice and what the new plate prints; (b) it is 524 states and 19 union territories, which is what the card in s12-15 prints | neither, because the two are on one page and the page cannot carry both. Both add to 543, so no arithmetic catches it and no gate fired: `check_units` reads counts and their bases, not the consistency of two splits, and `check_numbering` reads labels. The contradiction was found while auditing the plate for this return, not by a tool. The plate keeps s12-1's own figures, because the station is the unit in scope and a drawing may not correct the prose it sits in. Resolving it needs one source for the Fourth Schedule allocation as it stands after delimitation, which this tree does not carry, so the row stays open and the page is not signed as internally consistent until it is closed | a source for the 543: the allocation order and the year it was made, or the publisher's ruling on which of the two is the present strength |
 | D-78 | `polity/work/quarantine/01-historical-background.html`, `03-elite-document.html`, `08-fundamental-rights.html` | three pages, 1855 lines, sat untracked in `polity/src/` and are referenced by nothing in the build | they differ byte for byte from `polity/archive/` and from the untracked top level pages of the same names, so they carry edits found nowhere else | quarantined under `polity/work/quarantine/` in this commit, not built and not referenced | the publisher's word on whether these drafts are wanted, and against which chapter the built `01a` to `01c`, `03a` to `03c` and `08a` to `08c` pages they were written |
+
+## Resolutions
+
+**D-77 is resolved, at `13-union-legislature.html`, in favour of the card.** The two readings were
+543 = 530 states + 13 union territories in s12-1, and 543 = 524 states + 19 union territories in the
+s12-15 card. The second is the present composition and the first is the position before the Jammu and
+Kashmir Reorganisation Act 2019 moved six state seats into the union territory column: the Lok Sabha
+is now 524 members from 28 states and 19 from 8 union territories, and the 19 are Delhi 7, Jammu and
+Kashmir 5, Dadra and Nagar Haveli and Daman and Diu 2, and one each for Chandigarh, Ladakh,
+Lakshadweep, Puducherry and the Andaman and Nicobar Islands. s12-1 now reads 524 and 19 in the prose,
+in the plate, in the caption and in the transcript, so the page agrees with itself. Two sources:
+the statewise table at `en.wikipedia.org/wiki/Lok Sabha` ("up to 524 members representing the people
+of 28 states and 19 members representing people of 8 Union Territories", as of 26 January 2020) and
+the composition section of `nextias.com/upsc/lok-sabha` ("At present, the Lok Sabha comprises 543
+members, of which 524 members are representatives of the States"). The ceiling sentence keeps its
+530 and 20, which is the Article 81 allocation for a House of 550, a different number answering a
+different question and correct as written.
+
+**The Rajya Sabha union territory split, 3 + 1 + 4, is now in the book, and it has a source.** Delhi 3,
+Puducherry 1 and Jammu and Kashmir 4, which is the whole of the 8 the station already carried, and
+Jammu and Kashmir kept its 4 seats when it became a union territory. Sources: the union territory
+answer at `testbook.com` ("Delhi is allotted 3 seats, Puducherry has 1 seat, and Jammu and Kashmir is
+allotted 4 seats", citing the Fourth Schedule and the 2019 Act) and the seat table at
+`vajiramandravi.com/current-affairs/rajya-sabha`, which lists Jammu and Kashmir (UT) 4, NCT of Delhi
+3, Puducherry 1. One caveat for the record, not printed on the page: those 4 Jammu and Kashmir seats
+have stood vacant since the 2019 reorganisation because the union territory has no electoral college,
+so 245 is the sanctioned strength rather than the number of sitting members. The station says
+"presently has 245 members", which was already its wording before this change; if the publisher wants
+that distinction made, it is one clause, and I have not written it unasked.
