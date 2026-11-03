@@ -111,3 +111,9 @@ polity	P89	W10	CP7	RP06	a trap pair and a ledger row on 17 displays, 02 and 05 f
 polity	P90	W10	CP7	7 scene plates	raster plus annotation overlay plus legend of three, licence recorded	7	asset_register --check	audit	blocked
 polity	P91	W10	CP7	28b 28c 28d 29c	a provenance label on every item, official rows with year paper and key	30	census_built_surface --check QP01	audit	ready
 polity	P92	W10	CP7	polity/research	numbered requests matched to numbered results, four ledgers, current registers reconciled	1	intake check	pack	ready
+polity	P93	W11	CP8	29c 28b 28c 28d	the print twin: 61 closed disclosures reopened for print, 28d exempted by name as withheld	61	representation_audit --check RP11	attest 52 s3	ready
+polity	P94	W11	CP8	28d-prelims-mocks.html	a MODEL label on the twelve mock rows, six MPPSC and six UPSC, not eight	12	census_built_surface --check QP01	attest 52 s4	ready
+polity	P95	W11	CP8	01c-crown-and-transfer.html	270 paragraphs over the ceiling on the largest page in the book, 28043 words	270	representation_audit --check RP01 --page	attest 52 s8	ready
+polity	P96	W11	CP8	MATH-DUTY-01.tsv	91 open arithmetic duties, majority and money share first	91	build_math_duty --check	audit	ready
+polity	P97	W11	CP8	polity/audit/FACT-LEDGER-IMPLEMENTOR-01.tsv	the implementor's own fact ledger, one row per trap, ten columns	1	read	ruling 90	ready
+polity	P98	W11	CP8	02 08b 16	the remaining 15 displays with no trap, three first	15	representation_audit --check RP06	audit	ready

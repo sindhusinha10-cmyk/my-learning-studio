@@ -202,6 +202,31 @@ def test_assets(tmp):
     assert "\t32\t16\t" in text, "the JPEG dimensions were not read"
     return "unknown licence, unserved, dimensions 32 by 16 read from the header"
 
+@case("a closed disclosure with no print path is reported, and three fixes clear it")
+def test_rp11(tmp):
+    body = ('<details><summary>Why the key is right</summary>'
+            '<div class="note">Article 19(2) does not list reputation.</div></details>')
+    tree(tmp, PAGE % (SHORT, body, SHORT, TABLE))
+    proc = run(AUDIT, ["--root", tmp, "--check", "RP11"])
+    assert proc.returncode == 1, "an answer hidden from paper was accepted"
+    assert "closed_details" in proc.stdout
+
+    opened = body.replace("<details>", "<details open>")
+    tree(tmp, PAGE % (SHORT, opened, SHORT, TABLE))
+    assert run(AUDIT, ["--root", tmp, "--check", "RP11"]).returncode == 0, "an open row fired"
+
+    withheld = body.replace("<details>", '<details data-print="withheld">')
+    tree(tmp, PAGE % (SHORT, withheld, SHORT, TABLE))
+    assert run(AUDIT, ["--root", tmp, "--check", "RP11"]).returncode == 0, \
+        "a deliberately withheld key fired, and the mock paper needs that exemption"
+
+    hook = body + ('<script>addEventListener("beforeprint",function(){'
+                   'document.querySelectorAll("details").forEach(function(d){d.open=true})})</script>')
+    tree(tmp, PAGE % (SHORT, hook, SHORT, TABLE))
+    assert run(AUDIT, ["--root", tmp, "--check", "RP11"]).returncode == 0, \
+        "a page that reopens for print still fired"
+    return "closed fires, and open, withheld and beforeprint each clear"
+
 
 def main():
     failures = 0

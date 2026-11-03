@@ -26,6 +26,8 @@ RP05  a station with arithmetic structure and no worked sum
 RP06  a long display with no trap, myth or correction marker anywhere
 RP07  a display with no raster image on the built surface
 RP08  a display with no semantic interactive element (details, button, input)
+RP11  content behind a closed disclosure that no print path reopens, which loses
+      the answer on paper while the count of controls looks healthier
 
 Every finding names the page, the station, the measured count and a sample, so
 no finding has to be taken on trust.
@@ -50,6 +52,9 @@ FRACTION = re.compile(r"\b\d+\s*/\s*\d+\b|\b(?:two|three|one|two-thirds|three-fo
 OPERATOR = re.compile(r"\b(?:needs?|works? out|gives?|divided|multiplied|each|per|therefore|hence|so)\b", re.I)
 TRAP = re.compile(r"\b(?:myth|misconception|fact check|common error|correction|wrong statement|trap)\b", re.I)
 TEXTLIKE = re.compile(r"<text\b[^>]*>(.*?)</text>", re.S)
+DETAILS = re.compile(r"<details\b([^>]*)>", re.I)
+WITHHELD = re.compile(r'data-print="\s*withheld\s*"', re.I)
+PRINT_REOPEN = re.compile(r"beforeprint|@media\s+print[^{]*\{[^}]*details", re.I | re.S)
 
 # stations whose subject carries a countable rule, mapped to the arithmetic duty
 ARITHMETIC_TOPICS = [
@@ -209,6 +214,14 @@ def audit(root):
         if display["words"] >= 800 and tables == 0:
             findings["RP03"].append({"page": name, "paragraphs": display["paragraphs"],
                                      "tables": 0})
+        closed = [tag for tag in DETAILS.findall(source)
+                  if "open" not in tag.split() and not WITHHELD.search(tag)]
+        if closed and not PRINT_REOPEN.search(source):
+            findings["RP11"].append({
+                "page": name, "closed_details": len(closed),
+                "evidence": ("content behind a closed disclosure, and no print path reopens it: "
+                             "the paper copy loses this text"),
+            })
         if display["details"] + display["controls"] == 0:
             findings["RP08"].append({"page": name,
                                      "evidence": "no details, button, input or canvas"})
