@@ -190,3 +190,108 @@ strength; the station says so, and I did not rewrite either number. The worked s
 present composition, as the brief requires. If the auditor wants the ceiling arithmetic on the plate
 as well, that is a second sum and a second order, because 238 + 12 = 250 is the other row of the same
 rule and the station states it.
+
+## 10. Re-verified against the tip, for the second copy of the sprint
+
+The sprint was issued twice. The first copy is implemented at `a352ca8`, whose parent is exactly the
+required base `87d2b0138ad13ac47329ff8ccc4109d36fb4997d`. This section is the second copy's answer:
+everything below was re-run on a clean checkout of `origin/arena/fee670f7-mp` at that commit.
+
+### 10.1 The two commands the sprint names, and where they actually live
+
+`python polity/work/print_probe.py` cannot run, because there is no such file. The probe is at
+`tools/print_probe.py`, and it takes `--book`:
+
+    python3 polity/work/print_probe.py                      no such file
+    python3 tools/print_probe.py                            exit 2, usage: --book is required
+    python3 tools/print_probe.py --book polity/book          exit 0, whole book
+    python3 tools/print_probe.py --book polity/book \
+        --page 13-union-legislature.html                    exit 0
+
+        13-union-legislature.html   on screen 9785   on paper 9785   withheld 0   lost 0
+
+### 10.2 The twelve gates, re-run at the tip
+
+    bash tools/run_all_gates.sh --no-write          exit 0, GREEN, twelve of twelve
+
+    figures 0 · chapters 0 · gaps 0 · parity 0 · render 0 · markers 0 · numbering 0 · units 0 ·
+    keys 0 · images 0 · plate context 0 · dashes 0
+
+`units` reports 1 count without a base, which is `01c` station `p3-s7` and is D-76, a defect in that
+check's own locator. It is not at this station and not in this file.
+
+The rest, run in the same checkout:
+
+    python3 tools/build_book.py                     exit 0
+    python3 tools/figcheck.py --strict              exit 0   818 figures, 0 fail, 818 pass
+    python3 tools/check_render.py                   exit 0   0 below 11.00 px, 0 unmeasured
+    python3 tools/nodash.py                         exit 0
+    git diff --check                                exit 0
+
+### 10.3 The composition is already the composition the sprint states
+
+Nothing had to be corrected in the numbers: the station already carried 245, 225, 8 and 12, and the
+sum now printed beside them is the sprint's own. To show that the plate and the transcript introduce
+no figure of their own, every numeral they print was matched back to the station's prose, mechanically:
+
+| Numeral | On the plate | In the transcript | In the station's prose |
+|---|---|---|---|
+| 225 | yes | yes | "225 for the states" |
+| 8 | yes | yes | "8 for the union territories" |
+| 12 | yes | yes | "the 12 nominated" |
+| 245 | yes | yes | "It presently has 245 members" |
+| 543 | yes | yes | "It presently has 543 members" |
+| 530 | yes | yes | "530 for the states" |
+| 13 | yes | yes | "13 for the union territories" |
+| 18 | yes | no | "reduced from twenty one to eighteen by the 61st Amendment in 1988" (spelled in the prose, printed as a figure on the plate) |
+| 250 | yes | no | "the ceiling Article 80 sets for the Council of States is 250" |
+| 550 | yes | no | "the ceiling Article 81 sets for the House of the People is 550" |
+| 80, 81 | yes | no | "Article 80", "Article 81" |
+
+Eleven numerals, every one of them traceable to a sentence in the same station. No percentage, no
+share, no seat allocated by population, no date and no case name was added.
+
+### 10.4 The one thing in the sprint that is not in the station: the union territory split
+
+The sprint states the union territory seats as "Delhi: 3, Puducherry: 1, J&K: 4". The station names
+the three territories and gives no split: "only Delhi, Puducherry and Jammu and Kashmir have any
+representation". So the split is a fact the book does not currently carry, and I did not print it.
+Two reasons, both already standing in this project:
+
+1. A figure goes in the book only if the command or the text that produces it can be shown. Nothing in
+   this tree states 3, 1 and 4, and I cannot open a source that does from this container, so a number
+   I cannot produce is a number I do not print.
+2. The first copy of this brief says, in terms: do not add researched facts, and return the conflict
+   as a proposal instead of inventing data.
+
+The proposal, ready to apply in one edit if you confirm it, is this paragraph after the sentence that
+names the three territories:
+
+    <p>The 8 union territory seats divide as 3 for Delhi, 1 for Puducherry and 4 for Jammu and
+    Kashmir, so that the same 8 is also a sum: <b>3 + 1 + 4 = 8</b>.</p>
+
+If you would rather it sit on the plate, the composition row gains one accent line under the existing
+sum, and the drawing is re-measured and re-rendered before the commit. Say which, and it is done in
+the next turn; say nothing and the station stands as it is, because the sum the sprint asks for is
+already printed and already traced.
+
+### 10.5 Commit, files, status
+
+    commit   a352ca8aff7b414a71dee0d6a1c6cdd62269ffdd   (parent 87d2b01, the required base)
+    branch   arena/fee670f7-mp
+
+    changed files
+      polity/book/src/13-union-legislature.html     one sentence extended, one figure, one transcript
+      polity/book/13-union-legislature.html         rebuilt, never hand edited
+      polity/book/read.html                         rebuilt, never hand edited
+      polity/audit/MATH-DUTY-01.tsv                 regenerated by the auditor's own builder
+      polity/work/RETURN-P-SV-017-P-RP05-s12-1.md   this return
+      polity/work/PREVIEW-P-SV-017-s12-1.png        the rendered plate, for review only
+
+    not touched
+      polity/speckit/STORY-LEDGER-01.tsv            no edit, no status change
+      any W7 interaction row                        frozen
+      any other page, station or chapter            untouched
+
+STATE: **DEV_DONE** for P-SV-017 and P-RP05-13-union-legislature-h-s12-1, on the tests printed
+above. Acceptance is Auditor 1's.
