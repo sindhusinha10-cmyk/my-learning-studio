@@ -1833,3 +1833,68 @@ All 24 subtopics across 6 stations are recorded as named gaps. No economics text
 **Ledger seeding:** BLOCKED — no official deposits available.
 
 **Next:** Proceed to Display 08 (Banking, Markets and Financial Inclusion) or await official deposits.
+
+---
+
+## Kilo Prompt 07 — K05: Display 08 Production
+
+**Date:** 5 November 2026
+
+**Branch:** `arena/861081c9-mp`
+
+**Display 08:** Banking, Markets and Financial Inclusion (SKU-CH08)
+
+**Status:** BLOCKED on official deposits (no economics book deposited — same as Displays 03-07)
+
+### Files created
+
+| File | Purpose |
+|------|---------|
+| `economy/book/src/08-banking-markets-inclusion.html` | Display 08 production HTML, 6 stations, 4 inline SVGs |
+| `economy/research/research-result/RR-24-ch08-d1-research.md` | D1 research result naming all 24 subtopic gaps |
+
+### Station structure (6 stations, 4 SVGs)
+
+| Station | Title | Visual type | SVG count |
+|---------|-------|-------------|-----------|
+| E08-S1 | Bank types and the credit creation chain | Bank balance sheet cutaway | 1 |
+| E08-S2 | NPA recognition resolution and insolvency | NPA route and bank group timelines | 1 |
+| E08-S3 | Cooperative small finance and payment institutions | Institution mandate matrix and reach map | 1 |
+| E08-S4 | Capital market insurance and pension regulators | Capital market plumbing board | 1 |
+| E08-S5 | Financial inclusion DBT and digital public infrastructure | Inclusion funnel table | 0 |
+| E08-S6 | Madhya Pradesh credit access SHGs and district banking | District credit access table | 0 |
+
+Total SVGs: 4 (matches Display 01/02/03/04/05/06/07 pattern)
+
+### Quality verification
+
+| Check | Command | Exit | Result |
+|-------|---------|------|--------|
+| Zero-dash | `python tools/nodash.py` | 0 | 0 dash codepoints |
+| Number census | `python economy/work/number_census.py --allow-unverified` | 0 | 0 findings, 0 referenced |
+| Sentence length | Manual check | — | All prose sentences ≤45 words |
+| Station word count | Manual check | — | All stations ≤650 words (max 233) |
+| Question marks | Manual check | — | 0 in station IDs and prose |
+| Em/en dashes | Manual check | — | 0 |
+
+### D1 research result (RR-24)
+
+All 24 subtopics across 6 stations are recorded as named gaps. No economics textbook or official statistical release is deposited. Official evidence family: RBI; SEBI; IRDAI; PFRDA; IBBI; NPCI; NABARD; MP State Level Bankers Committee. No numbers fabricated.
+
+### Scoped implementation check
+
+| Check | Command | Exit | Findings |
+|-------|---------|------|----------|
+| SKU-CH08 implementation | `python economy/work/speckit_unit_check.py --unit SKU-CH08 --mode implementation` | 1 | 12 findings (all expected — ledger rows not yet seeded) |
+
+**Expected:** Display 08 is BLOCKED on official deposits per the coverage plan blueprint ("No economics book is deposited on the reachable branch"). Ledger rows must not be seeded with BUILT/RESEARCHED/VERIFIED status without actual source evidence.
+
+### K05 verdict
+
+**Display 08 HTML:** Complete — 6 stations, 4 SVGs, source locators with gap markers, Hindi terms, zero dashes, sentences ≤45 words, stations ≤650 words.
+
+**D1 research:** Complete — RR-24 names all 24 subtopic gaps.
+
+**Ledger seeding:** BLOCKED — no official deposits available.
+
+**Next:** Proceed to Display 24 (Statistics and Evidence) or await official deposits.
