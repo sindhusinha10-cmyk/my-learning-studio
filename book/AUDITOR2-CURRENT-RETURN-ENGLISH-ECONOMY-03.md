@@ -1,5 +1,7 @@
 # Auditor 2 Current Return 03: English and Economy
 
+**Correction:** Subsequent page labelled reinspection corrected the physical page mapping. The notes heading is on PDF page 1, not 2. Pages 6 and 7 develop pronouns consecutively; the claimed detour across pages 6 to 8 is withdrawn. See the corrected page log and `language/english/work/AMAN-PAGE-FORENSIC-LOG-03-P09-P32.md`.
+
 **Audited execution commit:** `391eebb5c93b5eb3bc16f23675560eb8f95674f7` on `arena/861081c9-mp`.
 **Auditor 1 fetched head:** `b0813a1272c4190fc44b5108093359fb0c56afb1` on `arena/edcf8c4f-mp`.
 **Chief fetched head:** `93522482985705be3e6e671d0149f57164454be1` on `arena/fee-master`.
