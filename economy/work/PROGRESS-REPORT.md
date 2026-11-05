@@ -1458,3 +1458,68 @@ Kilo may request Auditor help under the active support protocol during K0 and la
 No unsupported `BUILT`, `D2_LOCKED`, `CLOSED`, or `VERIFIED` claims found for Display 01/02. All teaching examples are labelled as such and do not masquerade as official numbers.
 
 **Next bounded display:** Display 03 — Growth, Planning and Structural Change (SKU-CH03).
+
+---
+
+## Kilo Prompt 07 — K04: Display 03 Production
+
+**Date:** 5 November 2026
+
+**Branch:** `arena/861081c9-mp`
+
+**Base commit:** `bcf5a37`
+
+### Files created
+
+| File | Purpose |
+|------|---------|
+| `economy/book/src/03-growth-planning-structural-change.html` | Display 03 production HTML, 6 stations, 4 inline SVGs |
+| `economy/research/research-result/RR-19-ch03-d1-research.md` | D1 research result naming all 24 subtopic gaps |
+
+### Station structure (6 stations, 4 SVGs)
+
+| Station | Title | Visual type | SVG count |
+|---------|-------|-------------|-----------|
+| E03-S1 | Growth Accounting and Capital Formation | Capital, labour, residual decomposition | 1 |
+| E03-S2 | Planning Commission to NITI Aayog | Institutional comparison table | 0 |
+| E03-S3 | Agriculture, Industry and Service Transition | Output vs employment paired streams | 1 |
+| E03-S4 | 1991 as an Institutional Turning Point | Crisis and reform timeline | 1 |
+| E03-S5 | Regional Imbalance and Job-Poor Growth | Growth vs jobs scatter | 1 |
+| E03-S6 | Viksit Bharat 2047 and Viksit Madhya Pradesh | Target gap table | 0 |
+
+Total SVGs: 4 (matches Display 01/02 pattern)
+
+### Quality verification
+
+| Check | Command | Exit | Result |
+|-------|---------|------|--------|
+| Zero-dash | `python tools/nodash.py` | 0 | 0 dash codepoints |
+| Number census | `python economy/work/number_census.py --allow-unverified` | 0 | 0 findings, 0 referenced |
+| Sentence length | Manual check | — | All prose sentences ≤45 words |
+| Station word count | Manual check | — | All stations ≤650 words (max 257) |
+| Question marks | Manual check | — | 0 in station IDs and prose |
+| Em/en dashes | Manual check | — | 0 |
+
+### D1 research result (RR-19)
+
+All 24 subtopics across 6 stations are recorded as named gaps. No economics textbook or official statistical release is deposited. Official evidence family: NITI Aayog, MOSPI, PLFS, Economic Survey, MP Economic Survey. No numbers fabricated.
+
+### Scoped implementation check
+
+| Check | Command | Exit | Findings |
+|-------|---------|------|----------|
+| SKU-CH03 implementation | `python economy/work/speckit_unit_check.py --unit SKU-CH03 --mode implementation` | 1 | 12 findings (all expected — ledger rows not yet seeded) |
+
+**Finding breakdown:** 0 of 24 built representations, 0 of 36 built assets, 0 of 6 researched mathematics rows, 0 of 6 researched fact rows, 0 of 6 closed current duties, 7 product stories not DEV_DONE.
+
+**Expected:** Display 03 is BLOCKED on official deposits per the coverage plan blueprint ("No economics book is deposited on the reachable branch"). Ledger rows must not be seeded with BUILT/RESEARCHED/VERIFIED status without actual source evidence. K05 (D1/D2 ledger seeding) requires official deposits first.
+
+### K04 verdict
+
+**Display 03 HTML:** Complete — 6 stations, 4 SVGs, source locators with gap markers, Hindi terms, zero dashes, sentences ≤45 words, stations ≤650 words.
+
+**D1 research:** Complete — RR-19 names all 24 subtopic gaps.
+
+**Ledger seeding:** BLOCKED — no official deposits available. Rows remain at default status (not BUILT/RESEARCHED/VERIFIED).
+
+**Next:** Await official deposits (NITI Aayog, MOSPI, PLFS, Economic Survey, MP Economic Survey) before K05 ledger seeding and D2 lock. Then proceed to Display 04.
