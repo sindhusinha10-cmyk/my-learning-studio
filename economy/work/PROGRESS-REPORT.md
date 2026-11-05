@@ -1768,3 +1768,68 @@ All 24 subtopics across 6 stations are recorded as named gaps. No economics text
 **Ledger seeding:** BLOCKED — no official deposits available.
 
 **Next:** Proceed to Display 07 (Money, Inflation and the RBI) or await official deposits.
+
+---
+
+## Kilo Prompt 07 — K05: Display 07 Production
+
+**Date:** 5 November 2026
+
+**Branch:** `arena/861081c9-mp`
+
+**Display 07:** Money, Inflation and the RBI (SKU-CH07)
+
+**Status:** BLOCKED on official deposits (no economics book deposited — same as Displays 03-06)
+
+### Files created
+
+| File | Purpose |
+|------|---------|
+| `economy/book/src/07-money-inflation-rbi.html` | Display 07 production HTML, 6 stations, 4 inline SVGs |
+| `economy/research/research-result/RR-23-ch07-d1-research.md` | D1 research result naming all 24 subtopic gaps |
+
+### Station structure (6 stations, 4 SVGs)
+
+| Station | Title | Visual type | SVG count |
+|---------|-------|-------------|-----------|
+| E07-S1 | Money functions and monetary aggregates | Nested monetary aggregate diagram | 1 |
+| E07-S2 | RBI mandate and Monetary Policy Committee room | MPC room over inflation and policy rate chart | 1 |
+| E07-S3 | Policy instruments and transmission | Transmission chain with lag charts | 1 |
+| E07-S4 | CPI, WPI, core inflation and deflator | Basket composition and contribution bars | 1 |
+| E07-S5 | Phillips curve, expectations and supply shocks | Regime comparison table | 0 |
+| E07-S6 | Cash, digital payments and the informal economy | Payment mode table | 0 |
+
+Total SVGs: 4 (matches Display 01/02/03/04/05/06 pattern)
+
+### Quality verification
+
+| Check | Command | Exit | Result |
+|-------|---------|------|--------|
+| Zero-dash | `python tools/nodash.py` | 0 | 0 dash codepoints |
+| Number census | `python economy/work/number_census.py --allow-unverified` | 0 | 0 findings, 0 referenced |
+| Sentence length | Manual check | — | All prose sentences ≤45 words |
+| Station word count | Manual check | — | All stations ≤650 words (max 253) |
+| Question marks | Manual check | — | 0 in station IDs and prose |
+| Em/en dashes | Manual check | — | 0 |
+
+### D1 research result (RR-23)
+
+All 24 subtopics across 6 stations are recorded as named gaps. No economics textbook or official statistical release is deposited. Official evidence family: RBI policy, minutes and databases; NSO CPI; DPIIT WPI; MOSPI national accounts. No numbers fabricated.
+
+### Scoped implementation check
+
+| Check | Command | Exit | Findings |
+|-------|---------|------|----------|
+| SKU-CH07 implementation | `python economy/work/speckit_unit_check.py --unit SKU-CH07 --mode implementation` | 1 | 13 findings (all expected — ledger rows not yet seeded) |
+
+**Expected:** Display 07 is BLOCKED on official deposits per the coverage plan blueprint ("No economics book is deposited on the reachable branch"). Ledger rows must not be seeded with BUILT/RESEARCHED/VERIFIED status without actual source evidence.
+
+### K05 verdict
+
+**Display 07 HTML:** Complete — 6 stations, 4 SVGs, source locators with gap markers, Hindi terms, zero dashes, sentences ≤45 words, stations ≤650 words.
+
+**D1 research:** Complete — RR-23 names all 24 subtopic gaps.
+
+**Ledger seeding:** BLOCKED — no official deposits available.
+
+**Next:** Proceed to Display 08 (Banking, Markets and Financial Inclusion) or await official deposits.
