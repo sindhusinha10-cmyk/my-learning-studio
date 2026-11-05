@@ -20,4 +20,18 @@ Return: identity and access proof; a page by page log; a topic dependency graph 
 
 The project's existing English homes are P00 sentence anatomy; G01 tenses and conditionals; G02 agreement; G03 voice; G04 speech; G05 prepositions; G06 articles and modifiers; G07 errors; G08 transformation; G09 conjunctions; G10 contextual synonyms and antonyms; G11 one word substitutions; G12 idioms; G13 confusing words; G14 comprehension and precis; G15 translation. Suggest mappings only when supported; a source page may map to more than one home or none. Do not claim full examination coverage.
 
+## Detailed independent coding protocol
+
+Step 1. List every attachment actually received, its visible title, number of pages, page labels and readability. Report the observed file properties if the interface exposes them. If the user attaches only screenshots, do not invent a PDF hash or claim the entire file has 292 pages. Note missing page images and blocked pages. Treat the stated title and page count as expected identity, not verified identity.
+
+Step 2. For each visible page record: page index and printed page label if distinguishable; heading or subject; observed teaching sequence; topic and subtopic; introduction, continuation, return or uncertain classification; depth; prerequisites; simple definition; operation or sentence test; one change contrast; exception; reference to an earlier or later concept; visual annotation; Roman Hindi reasoning where actually visible; exercises; and learner capability demonstrated by the visible material. If handwriting is illegible, identify the region and uncertainty. Do not fill it from a summary.
+
+Step 3. Maintain a thread register with thread ID, topic, first observed page, pause page, intervening topic, return page, depth before and after, observed benefit and alternative explanation. A claim that a page is a return requires at least two opened page references. If the supposed first introduction falls outside the supplied range, mark `FIRST OBSERVED IN THIS SAMPLE`, not first in the document.
+
+Step 4. Build a dependency table with prerequisite, dependent topic, page evidence and confidence. Separate observations from hypotheses. Distinguish a prerequisite from a coincidence. Highlight contradiction, ambiguity, non-sequential pages and edition uncertainty. Summarise techniques without copying the source's exercises or sentences.
+
+Step 5. Deliver the first set of page logs in Part 1 if possible. Continue in further parts with the remaining logs, thread and dependency tables, original curriculum implications and gaps. Close with a coverage checklist: pages actually inspected, pages unreadable, pages missing, whether later references could be confirmed and a short next request. Never say the 292 page study is complete after viewing 30 pages.
+
+Use a table with at least these columns: `page`, `topic`, `subtopic`, `first or return`, `depth`, `prerequisite`, `evidence observed`, `new capability`, `uncertainty`, `candidate home`. Avoid reproducing copyrighted material as a long transcription. If there is no readable attachment, return only the evidence request and a safe proposed method; do not fabricate a page table.
+
 END COPYABLE PROMPT

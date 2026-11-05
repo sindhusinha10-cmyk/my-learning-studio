@@ -18,4 +18,15 @@ Display 01 covers GDP and GVA by production, income and expenditure; GDP to NDP 
 
 Deliver a status matrix for each series; exact source evidence; five station appropriate data or method objects where genuinely available; caveats about series breaks, geography, denominators and vintage; candidate D1 source requests and D2 representations; original worked example clearly labelled illustrative; glossary; examination claims that still require official papers; and an unresolved gaps list. Do not produce fabricated sample observations. Do not call an official fact verified from a coaching summary. If primary files cannot be opened, provide a research route rather than a conclusion.
 
+## Source and series audit procedure
+
+1. State whether you have browsing and the date of access. Produce a source inventory table with series, publisher, source title, exact URL, publication date, reference period, release stage, source access status and specific page or table. If you cannot open a source, call it `NOT OPENED`. A link supplied by another party is not proof of an opened source.
+2. For each of National Accounts, CPI, IIP, WPI and PPI, distinguish announced proposal, methodological notice, first published series, operative date, historical base and uncertainty. Quote only a short necessary extract if allowed. Do not imply that a planned new base is already in production. If publications conflict, show both publication dates and what each actually covers.
+3. For GDP and GVA record definition, coverage, price basis, unit, reference period and conceptual difference. Reconcile the production, income and expenditure approaches only where actual data and definitions support the comparison. For CPI and wholesale and industrial indices, distinguish what is being measured, population or item coverage, weights, reference base and appropriate comparison.
+4. For every numeric series list geography, period, scale, denominator, seasonal adjustment or revision where applicable. If using a State series, document whether the definition, vintage and price basis are comparable to India. Do not splice series across a base break without an official linking method and a warning.
+5. Identify examination relevance separately from factual evidence. Official syllabus or question paper citations are required for claims that a topic appears in an examination. A plausible exercise may be labelled original model question, never official PYQ.
+6. Submit a D1 style evidence table with stable IDs, precise locators, claim, method, age, limitations, target display, station and gap. Propose an explanation and visual only after identifying the evidence form. A missing data table leads to an explicit gap, not an invented example.
+
+Suggested part order: source identity and National Accounts; price series; Madhya Pradesh and comparability; candidate visuals and exam uses; final gaps and verification checklist. If primary sources are inaccessible, return a detailed collection plan and mark every unverified conclusion as a lead.
+
 END COPYABLE PROMPT

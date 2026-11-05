@@ -18,4 +18,14 @@ Prepare: (1) a one paragraph learner explanation; (2) a text twin with a full ta
 
 Also give a 4:3 hand redraw specification suitable for a genuine handwritten Mains answer, not a fake handwriting image; a 1:1 badge concept only if it adds value; and a test checklist for arithmetic, misleading double counting, false factual claims, accessibility, human proofreading and raster typography. Explicitly flag that no image was generated unless an actual image tool was used and the result is supplied.
 
+## Detailed design and review procedure
+
+Start by checking the supplied synthetic numbers and explicitly show stage output minus purchased intermediate input. Give total value added and final output, then a counterexample showing that adding stage outputs double counts intermediate goods. Do not say the zero farm input assumption is universally true. Identify what a learner should be able to calculate and which misconceptions the visual must correct.
+
+Design the editable SVG as a static teaching mechanism, not as an interactive app. Specify logical reading order, four stage shapes, one clearly identified input and output pair per stage, the derived value added, a legend only if necessary, source or illustrative label, title, description and corresponding native HTML table. All numerical labels and explanatory words belong in editable SVG or HTML, never in the raster. Give a geometry and grouping plan that can be implemented, without implying a finished file exists.
+
+For the raster prompt specify a single coherent visual, four geographically plausible production stages, people and tools, neutral setting, daylight, a clear left to right continuity where appropriate, 2400 by 1350 pixels and 16:9 aspect ratio. Explicitly prohibit all letters, numerals, logos, watermark, signage, labels and pseudo script. Do not imply that the picture itself encodes correct monetary quantities. Keep it optional if a native diagram teaches more effectively.
+
+Provide mobile reflow, print width and grayscale review, accessible long description, minimum rendered font check, keyboard and screen reader order where applicable, and a human inspection checklist. For the 4:3 redraw, use a simple arrangement that a person can actually draw in pen; do not claim a generated reference is genuine handwriting. For a 1:1 badge, state a decision and reason, including `NOT NEEDED` if decorative. Return the raster prompt in one copyable block and distinguish it from the SVG implementation specification.
+
 END COPYABLE PROMPT

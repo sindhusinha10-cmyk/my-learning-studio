@@ -22,4 +22,14 @@ FIXTURE E: A question is labelled official PYQ but only a coaching compilation i
 
 For each fixture give the defect, its risk, the minimum honest repair, what evidence is needed, positive and negative fixture data, a pseudocode assertion and expected result. Explain the spoken sound issue using original examples. Distinguish an original invented teaching number from a quoted source number. Then design the complete test-and-repair cycle: research and source tests, precise computations, HTML and SVG accessibility, static text twin, mobile and print rendering, contrast and grayscale, station word and sentence limits, glossary, regression, human pedagogy and acceptance audit. Include test isolation: a negative fixture must not depend on an already modified live baseline. Do not claim a checker or command exists unless the user supplies it. Give a small illustrative quality checklist and report format.
 
+## Independent review contract
+
+Assess each provided fixture independently. Give severity as BLOCKER, MAJOR or MINOR with a reason; do not assume the sample represents a live file. An honest source row needs an opened source and exact locator for an exact quotation. An original teaching example may be valid with explicit synthetic assumptions, correct arithmetic and no unsupported source attribution. A status labelled BUILT needs actual defined build evidence; do not invent a file check you cannot perform.
+
+For each test, show: setup data, action, expected result, why the test should fail when the defect is inserted, a passing control, and which human review remains necessary. Include a missing formula symbol or unit, mismatched denominator or geography, expired vintage, source locator that cannot substantiate the claim, unproven official paper, unlabelled hypothetical number, false `BUILT`, grammar sound versus letter, and nonaccessible SVG. Describe test isolation so a fixture never relies on a field in a mutable live baseline being empty.
+
+Design checks at four levels: source and provenance; topic and subtopic completeness and explanation; unit and negative fixtures; built page and whole book regression. Test actual visible rendering and text twins rather than merely searching source for an SVG tag. A page that passes word limits still needs human content, accessibility and print inspection. Clarify that no command was actually executed unless the interface supplies a real execution log.
+
+For the report use defect ID, affected fixture, evidence in the supplied input, diagnosis, minimum repair, positive and negative case, expected outcome, manual proof and residual uncertainty. Provide a release checklist, a repair loop and an example of a blocked state. Separate implementor self test from independent acceptance. Do not claim any repository status, commits or files.
+
 END COPYABLE PROMPT

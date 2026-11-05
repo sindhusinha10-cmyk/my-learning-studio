@@ -9,3 +9,13 @@
 5. Keep external prompts in `book/ai-work-packets/external/` standalone, with attachments specified, multipart output and source truth rules. Preserve external reports, identity, sources and provenance without treating them as accepted evidence.
 6. Review implementor tests, negative fixtures, source proof, accessibility and print proof. Return exact patch directives. Repeat after each submission until criteria pass. Only Auditor 2 marks an applicable item accepted.
 7. Support Chief and Auditor 1 without pushing their branches. Tell the user when missing source access or genuine handwriting blocks completion.
+
+## Execution checklist
+
+- At each return record the exact pushed head and actual scope reviewed. Separate mechanical results from page opening, source interpretation, accessibility and print proof. Preserve logs and never call a design candidate accepted content.
+- For Kilo, rerun the full suite and strict audit, inspect negative fixture isolation, status provenance, D1 paths, numerical metadata and Cline handoff. Sample every type of claim with a source, not just a single easily checked value. Compare corrected IDs to prior records and request repair where unsupported.
+- For Cline, review Plan first, the source inventory and legal access to Aman notes, then the proposed grammar, vocabulary and assessment criteria. Do not release English production until the independent studies and reconciliation meet the gate. Review G15 official evidence separately.
+- For both subjects, audit unit completeness, learner task, first use glossary, examples, calculations, exact source, static text twin, mobile, grayscale and print proof, accessibility, negative tests and regressions. Independently reopen official sources and recalculate sampled quantities. Do not grant acceptance on scripts alone.
+- When external AI returns arrive, preserve all numbered parts and prompt version, record attachments and opened sources in `book/ai-work-packets/external/RESULT-INTAKE-TEMPLATE.md` or a separate dated result, and classify each claim as verified, lead or blocked. Never change a raw report silently. Request missing parts rather than inferring completion.
+- Continue independent Aman investigation with page identity and source permissions. Record what is actually read, the inability to read a page, competing interpretations and mappings. Reconcile Auditor 1's findings without overwriting its branch or work.
+- Support each implementor through concise reproducible patch directives, evidence requests and SVG or image prototypes. Human visual and print review remains required. Never edit their production HTML or approve your own prototype as a served asset.
