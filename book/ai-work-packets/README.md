@@ -10,7 +10,7 @@ Read `ROLE-ALLOCATION-AND-HANDOFF-03.md`. Cline owns English, Kilo owns Economy,
 2. Cline: `roles/CLINE-ENGLISH-PLAN-AND-HANDOFF-02.md` on `arena/861081c9-mp`. Start in Plan Mode.
 3. Auditor 1: `roles/AUDITOR1-POLITY-AND-AMAN-02.md` on `arena/edcf8c4f-mp`.
 4. Chief Architect: `roles/CHIEF-ALLOCATION-AND-SUPPORT-06.md` on `arena/fee-master`.
-5. Auditor 2: `roles/AUDITOR2-INDEPENDENT-SUPPORT-02.md` documents this agent's continuing tasks. Do not send it to Kilo or Cline.
+5. Auditor 2: `roles/AUDITOR2-CHIEF-FORENSIC-AUDIT-MASTER-PROMPT-03.md` is the copyable master prompt for this office. `roles/AUDITOR2-INDEPENDENT-SUPPORT-02.md` remains a short checklist. Do not send these to Kilo or Cline.
 
 Send the Kilo and Cline prompts together. Kilo must not touch in-flight Cline Economy files until Cline reports its handoff. Auditor 1 and Chief can start in parallel.
 

@@ -1,5 +1,7 @@
 # Auditor 2 Independent Support Plan 02
 
+**Master prompt:** `book/ai-work-packets/roles/AUDITOR2-CHIEF-FORENSIC-AUDIT-MASTER-PROMPT-03.md`. This file is its short checklist.
+
 **Role:** Independent research, specification, visual prototypes, support and audit on `arena/861081c9-mp`. Do not edit production chapter HTML or another role's report.
 
 1. Fetch before starting and before pushing. Track Cline's Economy handoff and Kilo's claims at exact commits. Protect uncommitted work and avoid concurrent edits to shared controls.
