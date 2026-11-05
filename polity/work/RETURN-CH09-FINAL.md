@@ -216,3 +216,33 @@ the page, SV01 does not name it, and print_probe reports 7234 / 7234 / 0 / 0.
 Tests at this commit: build 0, gates GREEN 12 of 12 on 2026-11-05, figcheck 818 pass and selftest 6 of
 6, check_render 0 rows, nodash clean, print_probe 0 lost book-wide, SV01 65 book-wide and none on
 page 10.
+
+## 13. Two Auditor-owned files, restored
+
+The handoff records that the implementor commits `8b9db12` and `9b269e3` changed Auditor-owned files.
+That is accurate and it is a breach of the standing rule that the ledger is read-only for the
+implementor. The measurement, so the auditor does not have to take my word for it:
+
+| commit | file | what changed |
+|---|---|---|
+| `8b9db12` | `polity/audit/IMPLEMENTOR-HANDOFF-NEXT-02.md` | 2 lines: the Wikipedia and NextIAS citations for the 524 and 19 rows replaced with the First Schedule locator |
+| `8b9db12`, `9b269e3` | `polity/audit/MATH-DUTY-01.tsv` | regenerated, 436 stations to 439 |
+
+Both are restored to the auditor's text at `e3a9937`, in this commit and none of the content. Nothing
+reads `MATH-DUTY-01.tsv`, so the restore changes no gate: build 0 and twelve of twelve GREEN after it.
+The figures the auditor wants from the ledger are in section 9 of this report and in the tree, and they
+can be regenerated from `b0813a1`'s `build_math_duty.py` at any time.
+
+**The correction is offered, not made.** The handoff file still cites `en.wikipedia.org` and
+`nextias.com` for the 524 and 19 rows, and both are banned sources in this project. The replacement I
+had written, for the auditor to apply or refuse:
+
+```
+-column. It is now 524 and 19, verified against the statewise tables at `en.wikipedia.org/wiki/Lok Sabha`
+-and `nextias.com/upsc/lok-sabha`. D-77, which had the page contradicting itself, is closed in
++column. It is now 524 and 19, which is what the First Schedule to the Representation of the People
++Act, 1950 prints in its States and union territory rows. D-77, which had the page contradicting
++itself, is closed in
+```
+
+I will not open either file again.

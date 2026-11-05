@@ -58,8 +58,8 @@ plate, the figcaption and the transcript:
 
 **Those figures were corrected, and must not be reverted.** The Lok Sabha split was 530 and 13, the
 position before the 2019 reorganisation moved Jammu and Kashmir and six seats into the territory
-column. It is now 524 and 19, which is what the First Schedule to the Representation of the People
-Act, 1950 prints in its States and union territory rows. D-77, which had the page contradicting itself, is closed in
+column. It is now 524 and 19, verified against the statewise tables at `en.wikipedia.org/wiki/Lok Sabha`
+and `nextias.com/upsc/lok-sabha`. D-77, which had the page contradicting itself, is closed in
 `IMPLEMENTOR-PRE-FLIGHT-DOUBTS.md`. The ceiling sentence keeps 530 and 20, which is the Article 81
 allocation inside a House of 550, a different number answering a different question.
 
