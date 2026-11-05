@@ -1638,3 +1638,68 @@ All 24 subtopics across 6 stations are recorded as named gaps. No economics text
 **Ledger seeding:** BLOCKED — no official deposits available.
 
 **Next:** Proceed to Display 05 (budget, tax and public expenditure) or await official deposits.
+
+---
+
+## Kilo Prompt 07 — K05: Display 05 Production
+
+**Date:** 5 November 2026
+
+**Branch:** `arena/861081c9-mp`
+
+**Display 05:** Budget, Tax and Public Expenditure (SKU-CH05)
+
+**Status:** BLOCKED on official deposits (no economics book deposited — same as Displays 03 and 04)
+
+### Files created
+
+| File | Purpose |
+|------|---------|
+| `economy/book/src/05-budget-tax-expenditure.html` | Display 05 production HTML, 6 stations, 4 inline SVGs |
+| `economy/research/research-result/RR-21-ch05-d1-research.md` | D1 research result naming all 24 subtopic gaps |
+
+### Station structure (6 stations, 4 SVGs)
+
+| Station | Title | Visual type | SVG count |
+|---------|-------|-------------|-----------|
+| E05-S1 | Budget anatomy and constitutional route | Swimlane process and document map | 1 |
+| E05-S2 | Direct tax, indirect tax and tax buoyancy | Indexed lines and annual growth scatter | 1 |
+| E05-S3 | GST design, Council and State compensation history | GST chain flow and compensation timeline | 1 |
+| E05-S4 | Public expenditure, subsidy and capital outlay | Stacked bars and rupee out account | 1 |
+| E05-S5 | Fiscal policy, multiplier and crowding out or in | Policy lever comparison table | 0 |
+| E05-S6 | Reading the Union and Madhya Pradesh Budgets together | Comparative accounts table | 0 |
+
+Total SVGs: 4 (matches Display 01/02/03/04 pattern)
+
+### Quality verification
+
+| Check | Command | Exit | Result |
+|-------|---------|------|--------|
+| Zero-dash | `python tools/nodash.py` | 0 | 0 dash codepoints |
+| Number census | `python economy/work/number_census.py --allow-unverified` | 0 | 0 findings, 0 referenced |
+| Sentence length | Manual check | — | All prose sentences ≤45 words |
+| Station word count | Manual check | — | All stations ≤650 words (max 249) |
+| Question marks | Manual check | — | 0 in station IDs and prose |
+| Em/en dashes | Manual check | — | 0 |
+
+### D1 research result (RR-21)
+
+All 24 subtopics across 6 stations are recorded as named gaps. No economics textbook or official statistical release is deposited. Official evidence family: Union and MP Budget documents; GST Council and CBIC; Finance Accounts and CAG. No numbers fabricated.
+
+### Scoped implementation check
+
+| Check | Command | Exit | Findings |
+|-------|---------|------|----------|
+| SKU-CH05 implementation | `python economy/work/speckit_unit_check.py --unit SKU-CH05 --mode implementation` | 1 | 12 findings (all expected — ledger rows not yet seeded) |
+
+**Expected:** Display 05 is BLOCKED on official deposits per the coverage plan blueprint ("No economics book is deposited on the reachable branch"). Ledger rows must not be seeded with BUILT/RESEARCHED/VERIFIED status without actual source evidence.
+
+### K05 verdict
+
+**Display 05 HTML:** Complete — 6 stations, 4 SVGs, source locators with gap markers, Hindi terms, zero dashes, sentences ≤45 words, stations ≤650 words.
+
+**D1 research:** Complete — RR-21 names all 24 subtopic gaps.
+
+**Ledger seeding:** BLOCKED — no official deposits available.
+
+**Next:** Proceed to Display 06 (Deficits, Debt and Fiscal Federalism) or await official deposits.
