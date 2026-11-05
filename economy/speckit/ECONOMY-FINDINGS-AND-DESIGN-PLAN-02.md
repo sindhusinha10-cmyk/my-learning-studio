@@ -1,5 +1,6 @@
 # Economy: Findings, Research and Design Plan 02
 
+**CURRENT ALLOCATION 03:** The Project Lead now assigns Cline to English and Kilo to all Economy displays. See `book/ai-work-packets/ROLE-ALLOCATION-AND-HANDOFF-03.md`. This supersedes conflicting historical launch ownership below. The Aman production release gate and safe handoff remain in force.
 **Status:** Controlling planning synthesis, not source verification or accepted production. Read `book/TWO-BOOK-SPECKIT-DESIGN-AND-EXECUTION-PLAN-02.md` first. Existing ledgers and approved amendments remain canonical.
 
 ## 1. Product and programme decisions
@@ -15,7 +16,7 @@
 
 | Need | Control and how to use it |
 |---|---|
-| Current assignments | `economy/work/ECONOMY-TWO-LANE-ALLOCATION-01.md`; Kilo Lane K and Cline Lane C with separate proposals and integration. |
+| Current assignments | `book/ai-work-packets/ROLE-ALLOCATION-AND-HANDOFF-03.md`; Kilo owns all Economy displays after safe Cline handoff. |
 | Complete architecture and display remap | `economy/blueprints/FINAL-ARCHITECTURE-06.md` and `ARCHITECTURE-06-AMENDMENT-03-DISPLAY-AND-EXAMINATION-REMAP.md`. Older chapter coverage plans are leads when their display numbering conflicts. |
 | Station decisions | `economy/research/TOPIC-DATA-EXPLANATION-MATRIX-01.tsv` has 156 station data forms, candidate evidence, reader tasks, explanation sequences, visuals and failure modes. |
 | Subtopic decisions | `economy/research/SUBTOPIC-EXPLANATION-BLUEPRINT-01.tsv` and `SUBTOPIC-REPRESENTATION-LEDGER-01.tsv` have 624 proposed subtopics. Use `ECONOMY-TOPIC-SUBTOPIC-DESIGN-INDEX-02.md` to read the full topic and subtopic map. Old intake status text can be historical and must be rechecked. |

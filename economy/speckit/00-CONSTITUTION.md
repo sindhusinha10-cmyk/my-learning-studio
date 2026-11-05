@@ -48,3 +48,7 @@ Every scoped story requires evidence, explicit explanation and representation de
 
 
 The shared research priorities and source proof contract are in `book/TWO-BOOK-RESEARCH-AND-EVIDENCE-QUEUE-02.md`.
+
+## Current allocation 03
+
+Cline owns English and Kilo owns all Economy displays. `book/ai-work-packets/ROLE-ALLOCATION-AND-HANDOFF-03.md` supersedes earlier lane ownership statements. The English Aman release and G15 evidence gates remain in force. Preserve previous reports and coordinate any in-flight handoff.

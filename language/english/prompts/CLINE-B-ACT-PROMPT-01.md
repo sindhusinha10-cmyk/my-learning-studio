@@ -1,6 +1,7 @@
 # Cline Lane B Act Prompt 01: Words, Reading, Official Lock and Completion
 
-**CURRENT LAUNCH HOLD:** Do not send this English prompt in the present launch. Cline is assigned to Economics Lane C under `economy/work/ECONOMY-TWO-LANE-ALLOCATION-01.md`, while Auditor 1 and Auditor 2 complete the Aman spiral analysis. This file is preserved with the corrected canonical station map for a later Auditor 2 release.
+**CURRENT ALLOCATION 03:** Cline owns English again. Use `book/ai-work-packets/roles/CLINE-ENGLISH-PLAN-AND-HANDOFF-02.md` first. Earlier notices assigning Cline to Economy are superseded. Source research and planning may begin; production HTML remains held until the Aman release gate, and G15 has its own official bilingual gate.
+**ANNEX STATUS:** This earlier detailed prompt is an annex. The new Plan and handoff prompt controls the immediate launch. Act work affecting served production requires the Aman release gate.
 Open Cline in **Act Mode only after the Lane B Plan Mode return has been reviewed**. Copy everything below the line into Cline.
 
 ---

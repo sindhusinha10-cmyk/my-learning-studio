@@ -1,5 +1,6 @@
 # English Completion Division 01: Cline Lanes A and B
 
+**CURRENT ALLOCATION 03:** The Project Lead now assigns Cline to English and Kilo to all Economy displays. See `book/ai-work-packets/ROLE-ALLOCATION-AND-HANDOFF-03.md`. This supersedes conflicting historical launch ownership below. The Aman production release gate and safe handoff remain in force.
 **BOOK ONLY.** English completes as static HTML, print CSS, inline SVG or native HTML mechanisms, text twins and PDF proof. No interactive widget, WebGL, video first pipeline or script carried teaching content is permitted.
 
 | Field | Value |

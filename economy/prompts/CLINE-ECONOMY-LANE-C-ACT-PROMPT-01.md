@@ -1,5 +1,6 @@
 # Cline Economy Lane C Act Prompt 01
 
+**CURRENT ALLOCATION 03:** The Project Lead now assigns Cline to English and Kilo to all Economy displays. See `book/ai-work-packets/ROLE-ALLOCATION-AND-HANDOFF-03.md`. This supersedes conflicting historical launch ownership below. The Aman production release gate and safe handoff remain in force.
 Copy everything from `BEGIN CLINE ACT PROMPT` to `END CLINE ACT PROMPT` into Cline in Act Mode after Plan approval.
 
 | Item | Value |

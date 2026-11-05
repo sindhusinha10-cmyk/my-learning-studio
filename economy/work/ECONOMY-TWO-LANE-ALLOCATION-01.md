@@ -1,5 +1,6 @@
 # Economy Two Lane Allocation 01
 
+**CURRENT ALLOCATION 03:** The Project Lead now assigns Cline to English and Kilo to all Economy displays. See `book/ai-work-packets/ROLE-ALLOCATION-AND-HANDOFF-03.md`. This supersedes conflicting historical launch ownership below. The Aman production release gate and safe handoff remain in force.
 **Status:** Current execution allocation issued by Auditor 2 on 4 November 2026. This file supersedes the implementor ownership statements in Kilo Prompt 05 and the English production use of Cline for the present launch. It does not alter Economy SpecKit units, stories, acceptance criteria or display identities.
 
 **Repository:** `sindhusinha10-cmyk/mp`

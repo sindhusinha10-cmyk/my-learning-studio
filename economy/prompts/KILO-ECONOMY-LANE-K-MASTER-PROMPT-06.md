@@ -1,5 +1,6 @@
 # Kilo Economy Lane K Master Prompt 06
 
+**CURRENT ALLOCATION 03:** The Project Lead now assigns Cline to English and Kilo to all Economy displays. See `book/ai-work-packets/ROLE-ALLOCATION-AND-HANDOFF-03.md`. This supersedes conflicting historical launch ownership below. The Aman production release gate and safe handoff remain in force.
 Copy everything from `BEGIN KILO PROMPT` to `END KILO PROMPT` into Kilo Code.
 
 | Item | Value |

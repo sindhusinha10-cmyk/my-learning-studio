@@ -1,5 +1,6 @@
 # English and Economy Completion Programme 01
 
+**CURRENT ALLOCATION 03:** The Project Lead now assigns Cline to English and Kilo to all Economy displays. See `book/ai-work-packets/ROLE-ALLOCATION-AND-HANDOFF-03.md`. This supersedes conflicting historical launch ownership below. The Aman production release gate and safe handoff remain in force.
 **CURRENT PLAN 02:** Read `book/TWO-BOOK-SPECKIT-DESIGN-AND-EXECUTION-PLAN-02.md` for the latest integrated research, blueprint, implement, test, repair and acceptance cycle. The existing launch amendment, current two lane allocation and English Aman hold supersede conflicting older launch statements below.
 **BOOK ONLY.** Both books complete as static HTML, print CSS, accessible tables, inline SVG or native HTML mechanisms, controlled text free raster context where justified, and PDF proof. No WebGL, interactive visualizer, video first pipeline or script carried teaching content is permitted.
 

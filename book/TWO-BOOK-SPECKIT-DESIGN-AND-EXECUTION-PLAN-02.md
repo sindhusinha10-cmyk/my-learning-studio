@@ -1,5 +1,6 @@
 # English and Economy: Evidence to Acceptance Plan 02
 
+**CURRENT ALLOCATION 03:** The Project Lead now assigns Cline to English and Kilo to all Economy displays. See `book/ai-work-packets/ROLE-ALLOCATION-AND-HANDOFF-03.md`. This supersedes conflicting historical launch ownership below. The Aman production release gate and safe handoff remain in force.
 **Repository:** `sindhusinha10-cmyk/mp`
 **Working branch:** `arena/861081c9-mp`
 **Purpose:** A single execution route from research to tested, accessible, printable books.
@@ -14,7 +15,7 @@
 4. `economy/speckit/ECONOMY-TOPIC-SUBTOPIC-DESIGN-INDEX-02.md` exposes all 156 existing station plans and 624 subtopic planning entries. Its evidence and design proposals remain provisional.
 5. `language/english/speckit/ENGLISH-FINDINGS-AND-DESIGN-PLAN-02.md` records the Aman findings, open questions, P00 and G01 to G15 design candidates and examination scope.
 6. `book/AUDITOR2-TWO-BOOK-VALIDATION-AND-RECOVERY-01.md` gives exact current repair orders and the copyable Chief C1 message. The existing subject SpecKit ledgers remain canonical for IDs and status.
-7. `economy/work/ECONOMY-TWO-LANE-ALLOCATION-01.md` controls current lane ownership. English Cline prompts are held until the Aman release gate.
+7. `book/ai-work-packets/ROLE-ALLOCATION-AND-HANDOFF-03.md` controls current ownership and handoff. Cline may plan and research English, with served production held until the Aman release gate.
 8. `book/TWO-BOOK-RESEARCH-AND-EVIDENCE-QUEUE-02.md` assigns specific research questions, owners and proof for both books.
 
 No duplicated list in this pack silently creates new station IDs or marks a source, asset or story complete. If a historical document conflicts with a later amendment, use the later approved controlling decision. Record conflicts and ask Auditor 2 or the Chief rather than guessing.
@@ -52,8 +53,8 @@ Each unit has the following evidence linked checks. Mark not applicable only wit
 
 ## 4. Current execution order and roles
 
-1. Kilo repairs Economy K0 test and evidence defects K-01 to K-04 in the validation report. Lane K owns Displays 01 to 08 and 24 to 26, source and examination locks, shared-ledger integration and generated build.
-2. Cline owns Economy Displays 09 to 23. Confirm the Plan approval record before further production. Work on evidence routes, conceptual research and honest gaps without taking Lane K files or editing canonical shared ledgers early.
+1. Kilo repairs Economy K0 test and evidence defects K-01 to K-04 and owns all Displays 01 to 26, source and examination locks, shared-ledger integration and generated build. Take over 09 to 23 only after a safe handoff.
+2. Cline owns English. Report and preserve in-flight Economy work, then plan and research English. Served production remains held until the Aman release. G15 also requires official bilingual evidence.
 3. Auditor 1 independently studies the exact Aman notes on `arena/edcf8c4f-mp`. Auditor 2 studies and reconciles independently. English production remains held until their analysis and release decision. G15 additionally requires official bilingual evidence.
 4. Chief on `arena/fee-master` resolves architecture and authority-side custody, supports source and image decisions, and answers the C1 follow-up. Auditor 2 does not push the Chief branch or implement production chapter HTML.
 5. The user supplies human handwriting, access permissions or approved external material when needed. Roles report each work unit and protect others' reports. No force push or overwrite.

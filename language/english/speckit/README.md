@@ -1,6 +1,7 @@
 # English SpecKit Quickstart
 
-**CURRENT HOLD:** The Cline English launch order below is historical. English production is held until the independent Aman studies are reconciled and the release gate is issued. Cline currently has Economy Lane C. See `book/TWO-BOOK-SPECKIT-DESIGN-AND-EXECUTION-PLAN-02.md`.
+**CURRENT ALLOCATION 03:** The Project Lead now assigns Cline to English and Kilo to all Economy displays. See `book/ai-work-packets/ROLE-ALLOCATION-AND-HANDOFF-03.md`. This supersedes conflicting historical launch ownership below. The Aman production release gate and safe handoff remain in force.
+**PRODUCTION HOLD:** Cline can plan and research English now. Served production is held until the independent Aman studies are reconciled and the release gate is issued. See `book/ai-work-packets/roles/CLINE-ENGLISH-PLAN-AND-HANDOFF-02.md`.
 This directory is the canonical English SpecKit pack for `language/english/`. It adapts the SpecKit lifecycle to the repository structure and combines it with BMAD role ownership.
 
 ## Lifecycle mapping
@@ -55,4 +56,4 @@ python3 tools/check_english.py --selftest
 - `ACCEPTED` is issued only after Auditor rerun and human proof.
 - A blocked story names the missing evidence instead of changing wording to hide the gap.
 
-**Quickstart verdict:** **PLAN MODE IS THE NEXT ACTION FOR BOTH CLINE LANES.**
+**Quickstart verdict:** Cline begins with the current Plan and handoff prompt. The earlier A and B prompts remain detailed annexes.
