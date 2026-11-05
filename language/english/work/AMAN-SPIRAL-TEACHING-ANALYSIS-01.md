@@ -10,7 +10,7 @@
 
 ## Executive finding
 
-The movement noticed by the Project Lead is real and pedagogically important. A topic may be opened at recognition level, left while a prerequisite is built, and then reopened when the learner owns enough language to see the mechanism deeply. The first encounter is therefore not unfinished teaching. It is an anchor.
+The movement noticed by the Project Lead is a pedagogically important hypothesis. A topic may be opened at recognition level, left while a prerequisite is built, and then reopened with richer explanation. The first eight candidate PDF pages show some local returns, documented in `language/english/work/AMAN-PAGE-FORENSIC-LOG-02.md`. The full 292 page pattern and the reasons for each transition remain unproved.
 
 The pattern can be stated as five moves:
 
