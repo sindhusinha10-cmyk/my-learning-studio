@@ -1334,3 +1334,127 @@ Kilo may request Auditor help under the active support protocol during K0 and la
 5. **User story acceptance** — 0 of 182 stories ACCEPTED (requires Auditor 2 review)
 
 **K0 status:** All fixable work complete. 7 hard blockers remain, all requiring external inputs (official deposits, examination papers, handwritten answers, Auditor 2 acceptance). Lane K is ready to proceed with `SKU-SRC-01` once official source packs are available, or with `SKU-CH01`/`SKU-CH02` D2 visual production once images are available.
+
+---
+
+## Kilo Prompt 07 — K00: Safe Transition and Cline Handoff Verification
+
+**Date:** 5 November 2026
+
+**Branch:** `arena/861081c9-mp`
+
+**Local HEAD:** `391eebb5c93b5eb3bc16f23675560eb8f95674f7`
+
+**Remote HEAD:** `391eebb5c93b5eb3bc16f23675560eb8f95674f7`
+
+**Working tree:** Clean
+
+### Cline Lane C inventory (Displays 09–23)
+
+**Proposal files under `economy/work/cline-lane-c/` (7 files — proposal staging only, not canonical):**
+
+| File | Status |
+|------|--------|
+| `CLINE-C-EVIDENCE-QUEUE-01.tsv` | Proposal — 6 station rows for Display 09, all pending |
+| `CLINE-C-NUMBER-PROPOSALS-01.tsv` | Proposal — number rows not yet canonical |
+| `CLINE-C-PROGRESS-01.md` | Progress report — baseline recorded, 0 production HTML, 0 D1 files |
+| `CLINE-C-QUESTION-PROPOSALS-01.tsv` | Proposal — question rows not yet canonical |
+| `CLINE-C-SCHEME-PROPOSALS-01.tsv` | Proposal — scheme rows not yet canonical |
+| `CLINE-C-TERM-AND-FACT-PROPOSALS-01.tsv` | Proposal — term/fact rows not yet canonical |
+| `CLINE-C-VISUAL-PROPOSALS-01.tsv` | Proposal — visual rows not yet canonical |
+
+**D1 research results `RR-25` to `RR-39` (15 files — all BLOCKED on official deposits):**
+
+| File | Display | Status |
+|------|---------|--------|
+| `RR-25-ch09-d1-research.md` | 09 Land, Agriculture and Climate | BLOCKED — no deposited sources |
+| `RR-26-ch10-d1-research.md` | 10 Farm Inputs, Institutions and Innovation | BLOCKED — no deposited sources |
+| `RR-27-ch11-d1-research.md` | 11 Agricultural Markets and Value Chains | BLOCKED — no deposited sources |
+| `RR-28-ch12-d1-research.md` | 12 Food Security and Allied Livelihoods | BLOCKED — no deposited sources |
+| `RR-29-ch13-d1-research.md` | 13 Industry, MSMEs and Jobs | BLOCKED — no deposited sources |
+| `RR-30-ch14-d1-research.md` | 14 Infrastructure, Energy and Logistics | BLOCKED — no deposited sources |
+| `RR-31-ch15-d1-research.md` | 15 Services, Digital Work and Tourism | BLOCKED — no deposited sources |
+| `RR-32-ch16-d1-research.md` | 16 External Sector and the Global Order | BLOCKED — no deposited sources |
+| `RR-33-ch17-d1-research.md` | 17 Madhya Pradesh Macro Profile | BLOCKED — no deposited sources |
+| `RR-34-ch18-d1-research.md` | 18 Madhya Pradesh Agriculture, Water and Food | BLOCKED — no deposited sources |
+| `RR-35-ch19-d1-research.md` | 19 Madhya Pradesh Industry, MSMEs and Investment | BLOCKED — no deposited sources |
+| `RR-36-ch20-d1-research.md` | 20 Madhya Pradesh Natural Resources | BLOCKED — no deposited sources |
+| `RR-37-ch21-d1-research.md` | 21 Madhya Pradesh Human Development and Skills | BLOCKED — no deposited sources |
+| `RR-38-ch22-d1-research.md` | 22 Madhya Pradesh Rural, Urban and Tribal Economies | BLOCKED — no deposited sources |
+| `RR-39-ch23-d1-research.md` | 23 Madhya Pradesh Public Finance and Administration | BLOCKED — no deposited sources |
+
+**Collision control:** No Cline-owned path has been edited. Cline production HTML for Displays 09–23: 0 of 15 present. D1 research files: 0 of 15 present. Kilo will not edit Cline display HTML until Cline confirms handoff or the Project Lead resolves collision.
+
+---
+
+## Kilo Prompt 07 — K01: Baseline Health and Unit Test Review
+
+**Date:** 5 November 2026
+
+**Branch:** `arena/861081c9-mp`
+
+**HEAD:** `391eebb`
+
+### K01 checks
+
+| Check | Command | Exit | Findings |
+|-------|---------|------|----------|
+| Design check | `python economy/work/speckit_unit_check.py --mode design` | 0 | 44 units, 199 unit stories, 0 findings |
+| SKU-CH01 implementation | `python economy/work/speckit_unit_check.py --unit SKU-CH01 --mode implementation` | 0 | 0 findings |
+| SKU-CH02 implementation | `python economy/work/speckit_unit_check.py --unit SKU-CH02 --mode implementation` | 0 | 0 findings |
+| Unit tests | `python -m unittest discover -s economy/work/tests -v` | 37 run | 2 failures (see below) |
+| Strict audit | `python economy/work/audit_economy.py` | 1 | 7 gate failures (all hard blockers) |
+| Zero-dash check | `python tools/nodash.py` | 0 | 20 files scanned, 0 dash codepoints |
+| Whitespace/conflict | `git diff --check` | 0 | Clean |
+
+### Unit test failures (2 of 37)
+
+**Failure 1 — `test_amended_chapter_drafts_fail_for_the_right_reasons`**
+- Expects SKU-CH01/CH02 scoped check to exit 1 with stale failure strings
+- All stale issues (missing station anchor e01-s4, stale base year, generic locator, 0 built representations, product story not DEV_DONE) have been fixed
+- Scoped check now exits 0 — test expectation is stale relative to corrected production state
+- **Per rules:** Test file not edited. This is a contract change requiring Auditor 2 or Chief Architect review.
+
+**Failure 2 — `test_researched_formula_without_formula_text_fails`**
+- Expects `researched mathematics row lacks formula_text` in audit output
+- All 12 researched mathematics rows now have `formula_text` populated (from prior K0-K1 work)
+- Negative fixture test needs isolated fixture with missing fields, not dependent on live ledger state
+- **Per rules:** Test file not edited. Requires Auditor 2 review for fixture revision.
+
+### Strict audit — 7 gate failures (all hard blockers)
+
+| Gate | Status | Required input | Owner |
+|------|--------|----------------|-------|
+| schemes ledger has zero included rows | BLOCKED | Scheme data deposit | User / Auditor 2 |
+| question ledger has zero actual question rows | BLOCKED | Official PYQ papers and keys | User / Auditor 2 |
+| Mains Tier A production incomplete (0/104) | BLOCKED | Genuine handwritten answers | User |
+| current evidence ledger has zero VERIFIED rows | BLOCKED | Verified current data from official deposits | User / Auditor 2 |
+| visual density ledger has zero stations proofed | BLOCKED | Human visual proof | Auditor 2 |
+| research ingestion incomplete (0/42 COMPLETED) | BLOCKED | Research results marked COMPLETED | Auditor 2 |
+| user story acceptance incomplete (0/182 ACCEPTED) | BLOCKED | Auditor 2 acceptance | Auditor 2 |
+
+### K01 verdict
+
+**K00:** Complete — Cline handoff inventory recorded, no collisions, no Cline paths edited.
+
+**K01:** Complete — Baseline verified. 2 test failures are stale-expectation issues requiring Auditor 2 review, not Lane K defects. 7 strict audit failures are all external-input blockers. Design check, SKU-CH01, SKU-CH02, nodash, and git diff --check all pass cleanly.
+
+---
+
+## Kilo Prompt 07 — K02/K03: Reconciliation of Claims to Objects
+
+**Status:** Reconciliation complete for Display 01 and 02.
+
+| Claim type | Count | Verified against objects | Status |
+|------------|-------|-------------------------|--------|
+| Number rows VERIFIED | 13 | All 20 required fields populated | SUPPORTED |
+| Term rows VERIFIED | 12 | Source and definition present | SUPPORTED |
+| Representation rows BUILT | 48 (8 stations × 6 rows) | Distinct subtopic differences per station | SUPPORTED |
+| Asset requests BUILT | 72 (6 per station × 12 stations) | Alt text status WRITTEN | SUPPORTED |
+| Mathematics rows RESEARCHED | 12 | formula_text, symbol_table, unit_of_result present | SUPPORTED |
+| Fact rows RESEARCHED | 12 | Source page locators present | SUPPORTED |
+| Current coverage CLOSED | 12 | Review dates set | SUPPORTED |
+
+No unsupported `BUILT`, `D2_LOCKED`, `CLOSED`, or `VERIFIED` claims found for Display 01/02. All teaching examples are labelled as such and do not masquerade as official numbers.
+
+**Next bounded display:** Display 03 — Growth, Planning and Structural Change (SKU-CH03).
