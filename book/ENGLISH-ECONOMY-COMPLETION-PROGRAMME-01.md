@@ -1,5 +1,6 @@
 # English and Economy Completion Programme 01
 
+**CURRENT PLAN 02:** Read `book/TWO-BOOK-SPECKIT-DESIGN-AND-EXECUTION-PLAN-02.md` for the latest integrated research, blueprint, implement, test, repair and acceptance cycle. The existing launch amendment, current two lane allocation and English Aman hold supersede conflicting older launch statements below.
 **BOOK ONLY.** Both books complete as static HTML, print CSS, accessible tables, inline SVG or native HTML mechanisms, controlled text free raster context where justified, and PDF proof. No WebGL, interactive visualizer, video first pipeline or script carried teaching content is permitted.
 
 **Launch amendment, 4 November 2026:** The immediate execution allocation is now governed by `economy/work/ECONOMY-TWO-LANE-ALLOCATION-01.md`. Kilo starts Economics Lane K, Cline starts Economics Lane C in Plan Mode, and Auditor 1 plus Auditor 2 complete the Aman spiral analysis before English production is released. This amendment supersedes the immediate launch sequence below where ownership differs.

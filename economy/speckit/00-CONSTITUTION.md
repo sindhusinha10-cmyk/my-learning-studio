@@ -39,3 +39,12 @@
 ## 4. Change law
 
 A change to station IDs, ledger schema, question classes, formula verdicts or asset routes requires a dated architecture amendment. Existing IDs are never silently reused for a different object.
+
+## 5. Findings and implementation loop addendum 02
+
+Read `book/TWO-BOOK-SPECKIT-DESIGN-AND-EXECUTION-PLAN-02.md`, `economy/speckit/ECONOMY-FINDINGS-AND-DESIGN-PLAN-02.md` and `economy/speckit/ECONOMY-TOPIC-SUBTOPIC-DESIGN-INDEX-02.md` before any new implementation. These consolidate the later approved Amendment 03, current two lane allocation, data first research, representation and topic planning. They do not replace the canonical ledgers or turn planning into accepted evidence.
+
+Every scoped story requires evidence, explicit explanation and representation design, a failing or negative fixture, implementation, full regression, repair and rerun. Cite source and commit. Explain technical and difficult words at first useful occurrence. Prefer accessible static HTML and editable SVG when they clarify the mechanism; do not force a visual. A blocker remains open until its actual evidence or human proof exists. Only Auditor 2 accepts.
+
+
+The shared research priorities and source proof contract are in `book/TWO-BOOK-RESEARCH-AND-EVIDENCE-QUEUE-02.md`.

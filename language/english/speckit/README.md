@@ -1,5 +1,6 @@
 # English SpecKit Quickstart
 
+**CURRENT HOLD:** The Cline English launch order below is historical. English production is held until the independent Aman studies are reconciled and the release gate is issued. Cline currently has Economy Lane C. See `book/TWO-BOOK-SPECKIT-DESIGN-AND-EXECUTION-PLAN-02.md`.
 This directory is the canonical English SpecKit pack for `language/english/`. It adapts the SpecKit lifecycle to the repository structure and combines it with BMAD role ownership.
 
 ## Lifecycle mapping

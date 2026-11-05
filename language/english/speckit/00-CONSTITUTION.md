@@ -104,3 +104,12 @@ A story is not done because a checker exits 0. Done requires:
 10. an Auditor verdict.
 
 **Constitution verdict:** **EVIDENCE BEFORE PROSE, MECHANISM BEFORE MEMORIZATION, AND AUDIT BEFORE ACCEPTANCE.**
+
+## Findings and implementation loop addendum 02
+
+Read `book/TWO-BOOK-SPECKIT-DESIGN-AND-EXECUTION-PLAN-02.md` and `language/english/speckit/ENGLISH-FINDINGS-AND-DESIGN-PLAN-02.md` before implementation. The 292 page Aman spiral model remains a hypothesis until the independent page studies and reconciliation are complete. Cline English production is held pending that release, and G15 also requires official bilingual evidence.
+
+For every unit, document source bound subtopics, prerequisites, grammar or vocabulary reasoning, difficult word meanings, original examples, explanation and visual choices, acceptance criteria and negative fixtures. Run, repair and rerun the applicable tests until all scoped criteria pass. A checker pass does not verify evidence or teaching quality. Only Auditor 2 accepts after source reopening and human proof. Official exam scope must be demonstrated separately for each examination claimed.
+
+
+The shared research priorities and source proof contract are in `book/TWO-BOOK-RESEARCH-AND-EVIDENCE-QUEUE-02.md`.
