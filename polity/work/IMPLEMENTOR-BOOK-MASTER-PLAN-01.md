@@ -29,7 +29,7 @@ Seven verification layers, per the directive, with the present measured state.
 |---|---|---|---|
 | 1 | fact and canonical source | in progress, page by page | source blocker table in section 5 |
 | 2 | cross book synthesis and coverage | in progress | gap gate TREATED 36, 0 absent |
-| 3 | pedagogical architecture | **paragraph ceiling closed**; station ceiling open | `RETURN-RP01-PARAGRAPH-CEILING-01.md` |
+| 3 | pedagogical architecture | **paragraph ceiling closed**; station ceiling measured and blocked | `RETURN-RP01-PARAGRAPH-CEILING-01.md`, `RETURN-STATION-CEILING-01.md` |
 | 4 | static visuals SV01 | open, book wide sweep not started | 818 figures pass `figcheck` |
 | 5 | arithmetic W8 | open | RP05 77 findings |
 | 6 | regression gates before each commit | **met for batch one** | GREEN 12/12, 2026-11-06 |
@@ -37,17 +37,26 @@ Seven verification layers, per the directive, with the present measured state.
 
 ### Layer 3, the station ceiling
 
-| station | words | page | state |
-|---|---|---|---|
-| `s27-2` | 2061 | `27-administration-governance` | open |
-| `s27-4` | 2048 | `27-administration-governance` | open |
-| `s18-9` | 1786 | `18-emergency` | open |
-| `s22-2` | 1576 | `22-uts-scheduled-tribal-areas` | open |
-| `s22-3` | ~1570 | `22-uts-scheduled-tribal-areas` | open |
+Measured with `tools/station_words.py`, 2026-11-06. A station is an `<h2>` with an id.
 
-The ceiling is 650 words to a station. A station is split, not truncated: the facts move
-with the text, and the split is into Trigger, Mechanism, Outcome and Exam Trap, which is
-the structure layer 3 asks for anyway.
+| measure | value |
+|---|---|
+| stations | 439 |
+| over the 650 word ceiling | **119** |
+| words in those 119 | 139,729 of 264,856 |
+
+The five stations the handoff named (`s27-2` 2061, `s27-4` 2048, `s18-9` 1786, `s22-2`
+1576, `s22-3` ~1570) are real but are not the largest. The largest are `p3-s6` at 7,366,
+`p3-s23` at 4,854 and `p2-s7` at 3,822, all in the historical chapters.
+
+Full inventory, worst first: `polity/work/STATION-SIZE-INVENTORY-01.tsv`.
+
+**Blocked on one decision**, set out with the gate evidence in
+`RETURN-STATION-CEILING-01.md`: a split creates a new heading, which must print a number,
+and the choice between a lettered sub-number (`1.1b`) and renumbering every later station
+on the page is the blueprint's, not the Implementor's. The numbering gate is one
+directional, so neither choice is forbidden by it; the trial that proved this is recorded
+there, and was reverted.
 
 ### Layer 6, the audit baseline
 
