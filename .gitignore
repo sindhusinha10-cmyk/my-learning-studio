@@ -3,3 +3,8 @@ __pycache__/
 
 # rendered figure previews and single page review copies are built, not authored
 polity/work/preview/
+
+*.log
+scratch/
+.kilo/
+Oct 26 - 01_03/
