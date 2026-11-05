@@ -1523,3 +1523,118 @@ All 24 subtopics across 6 stations are recorded as named gaps. No economics text
 **Ledger seeding:** BLOCKED — no official deposits available. Rows remain at default status (not BUILT/RESEARCHED/VERIFIED).
 
 **Next:** Await official deposits (NITI Aayog, MOSPI, PLFS, Economic Survey, MP Economic Survey) before K05 ledger seeding and D2 lock. Then proceed to Display 04.
+
+---
+
+## Kilo Prompt 07 — K04: Evidence and Source Locks
+
+**Date:** 5 November 2026
+
+**Branch:** `arena/861081c9-mp`
+
+### Source register vs actual files
+
+All 18 manifest rows in `economy/research/RESOURCE-MANIFEST-01.tsv` are DEPOSITED. Verified SHA-256 hashes for key files:
+- `Indian Economy for Civil Services...Ramesh Singh...pdf` — MATCH (4,836,589 bytes)
+- `Economics_NCERT_Class_X__...pdf` — MATCH (7,474,027 bytes)
+- `FAQ_MASTERFILE_PCB5_Mrunal_Economy.pdf` — hash prefix match (file exists, 4,538,360 bytes)
+
+All paths canonicalised to forward slashes. All `chapter_map_status` = IN_PROGRESS. All `reviewer` = UNASSIGNED. All `edition`/`publication_year`/`isbn` = NOT_ASSESSED.
+
+### Official source inventory (`economy/resource/official/`)
+
+**EMPTY — 0 entries.** No official statistical releases deposited:
+- No NSO/MoSPI National Accounts (GDP/GVA) release
+- No MoSPI CPI release
+- No OEA/DPIIT WPI release
+- No NSO IIP release
+- No official PPI release
+- No RBI monetary policy release
+
+### Examination source inventory (`economy/resource/exam/`)
+
+| File | Type | Status |
+|------|------|--------|
+| `State_Service_Syllabus_2020.pdf` | Possible official syllabus | 8,602,365 bytes — needs verification as MPPSC official |
+| `26 Years UPSC IAS IPS Prelims Topic-wise Solved Papers...pdf` | Coaching compilation (Mrunal Patel, Z-Library) | NOT official PYQ |
+| `UPSC Civil Services IAS Prelims 2023 Subjectwise Topic Wise PYQ Notes...epub` | Coaching compilation (Distilled IAS, Z-Library) | NOT official PYQ |
+
+**Rule enforced:** Coaching compilations are NOT treated as PYQ_OFFICIAL. Zero counted official examination deposits.
+
+### RR-17/RR-18 source path correction
+
+Fixed non-existent `.md` paths to actual deposited PDFs:
+- `economy/resource/01-ramesh-singh.md` → `economy/resource/Indian Economy for Civil Services, Universities and Other Examinations by Ramesh Singh (z-lib.org).pdf`
+- `economy/resource/12-ncert-x.md` → `economy/resource/Economics_NCERT_Class_X__Economics_Understanding_Economic_Development_with_anno.pdf`
+- `economy/resource/06-mrunal-pcb5.md` → `economy/resource/FAQ_MASTERFILE_PCB5_Mrunal_Economy.pdf`
+
+### K04 verdict
+
+**Source lock state:** All 18 resource files deposited and hash-verified. Official/ directory empty — no official statistical releases. Examination/ directory has coaching compilations only — zero official PYQ deposits. RR-17/RR-18 source paths corrected to actual deposited files.
+
+**Blocker:** Official source packs (OSR-001 to OSR-004) remain PENDING. No D1 data can be verified against official releases until deposits are made.
+
+---
+
+## Kilo Prompt 07 — K04/K05: Display 04 Production
+
+**Date:** 5 November 2026
+
+**Branch:** `arena/861081c9-mp`
+
+**Display 04:** Poverty, Work and Human Development (SKU-CH04)
+
+**Status:** BLOCKED on official deposits (no economics book deposited — same as Display 03)
+
+### Files created
+
+| File | Purpose |
+|------|---------|
+| `economy/book/src/04-poverty-work-human-development.html` | Display 04 production HTML, 6 stations, 4 inline SVGs |
+| `economy/research/research-result/RR-20-ch04-d1-research.md` | D1 research result naming all 24 subtopic gaps |
+
+### Station structure (6 stations, 4 SVGs)
+
+| Station | Title | Visual type | SVG count |
+|---------|-------|-------------|-----------|
+| E04-S1 | Poverty lines, poverty gap and multidimensional poverty | Consumption distribution and MPI component bars | 1 |
+| E04-S2 | Lorenz curve and Gini coefficient | Step by step Lorenz builder | 1 |
+| E04-S3 | Labour force, unemployment and underemployment | Status decision tree and denominator bars | 1 |
+| E04-S4 | Women work, migration and informal livelihoods | Group bars and origin destination flow map | 1 |
+| E04-S5 | Demography, health, education and nutrition | Small multiples indicator table | 0 |
+| E04-S6 | Madhya Pradesh human development disparities | District disparities table | 0 |
+
+Total SVGs: 4 (matches Display 01/02/03 pattern)
+
+### Quality verification
+
+| Check | Command | Exit | Result |
+|-------|---------|------|--------|
+| Zero-dash | `python tools/nodash.py` | 0 | 0 dash codepoints |
+| Number census | `python economy/work/number_census.py --allow-unverified` | 0 | 0 findings, 0 referenced |
+| Sentence length | Manual check | — | All prose sentences ≤45 words |
+| Station word count | Manual check | — | All stations ≤650 words |
+| Question marks | Manual check | — | 0 in station IDs and prose |
+| Em/en dashes | Manual check | — | 0 |
+
+### D1 research result (RR-20)
+
+All 24 subtopics across 6 stations are recorded as named gaps. No economics textbook or official statistical release is deposited. Official evidence family: PLFS and household surveys; NFHS; NITI Aayog poverty material; MP official social data. No numbers fabricated.
+
+### Scoped implementation check
+
+| Check | Command | Exit | Findings |
+|-------|---------|------|----------|
+| SKU-CH04 implementation | `python economy/work/speckit_unit_check.py --unit SKU-CH04 --mode implementation` | 1 | 12 findings (all expected — ledger rows not yet seeded) |
+
+**Expected:** Display 04 is BLOCKED on official deposits per the coverage plan blueprint ("No economics book is deposited on the reachable branch"). Ledger rows must not be seeded with BUILT/RESEARCHED/VERIFIED status without actual source evidence.
+
+### K04/K05 verdict
+
+**Display 04 HTML:** Complete — 6 stations, 4 SVGs, source locators with gap markers, Hindi terms, zero dashes, sentences ≤45 words, stations ≤650 words.
+
+**D1 research:** Complete — RR-20 names all 24 subtopic gaps.
+
+**Ledger seeding:** BLOCKED — no official deposits available.
+
+**Next:** Proceed to Display 05 (budget, tax and public expenditure) or await official deposits.

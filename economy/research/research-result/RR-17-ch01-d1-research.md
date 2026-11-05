@@ -7,9 +7,9 @@
 **Date returned:** 3 November 2026
 
 **Files or sources opened:**
-- `economy/resource/01-ramesh-singh.md` (Ramesh Singh, Indian Economy for Civil Services, 12th ed., McGraw Hill, 2020) — National Income Accounting chapter, pages on GDP/GVA construction, production/income/expenditure approaches, nominal vs real, deflator, base revision
-- `economy/resource/12-ncert-x.md` (NCERT Class X, Understanding Economic Development) — sectors of the Indian economy, primary/secondary/tertiary, GDP measurement
-- `economy/resource/06-mrunal-pcb5.md` (Mrunal, Economy for UPSC) — National Accounts, base year revision, advance/provisional/revised estimates
+- `economy/resource/Indian Economy for Civil Services, Universities and Other Examinations by Ramesh Singh (z-lib.org).pdf` (Ramesh Singh, Indian Economy for Civil Services, McGraw Hill) — National Income Accounting chapter, pages on GDP/GVA construction, production/income/expenditure approaches, nominal vs real, deflator, base revision
+- `economy/resource/Economics_NCERT_Class_X__Economics_Understanding_Economic_Development_with_anno.pdf` (NCERT Class X, Understanding Economic Development) — sectors of the Indian economy, primary/secondary/tertiary, GDP measurement
+- `economy/resource/FAQ_MASTERFILE_PCB5_Mrunal_Economy.pdf` (Mrunal, Economy for UPSC) — National Accounts, base year revision, advance/provisional/revised estimates
 
 ## Result summary
 

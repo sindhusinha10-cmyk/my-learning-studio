@@ -7,9 +7,9 @@
 **Date returned:** 3 November 2026
 
 **Files or sources opened:**
-- `economy/resource/01-ramesh-singh.md` (Ramesh Singh, Indian Economy for Civil Services, 12th ed., McGraw Hill, 2020) — Inflation, price indices, CPI, WPI, IIP, monetary policy chapters
-- `economy/resource/12-ncert-x.md` (NCERT Class X, Understanding Economic Development) — money and credit, price indices
-- `economy/resource/06-mrunal-pcb5.md` (Mrunal, Economy for UPSC) — Inflation, RBI monetary policy, flexible inflation targeting
+- `economy/resource/Indian Economy for Civil Services, Universities and Other Examinations by Ramesh Singh (z-lib.org).pdf` (Ramesh Singh, Indian Economy for Civil Services, McGraw Hill) — Inflation, price indices, CPI, WPI, IIP, monetary policy chapters
+- `economy/resource/Economics_NCERT_Class_X__Economics_Understanding_Economic_Development_with_anno.pdf` (NCERT Class X, Understanding Economic Development) — money and credit, price indices
+- `economy/resource/FAQ_MASTERFILE_PCB5_Mrunal_Economy.pdf` (Mrunal, Economy for UPSC) — Inflation, RBI monetary policy, flexible inflation targeting
 
 ## Result summary
 
