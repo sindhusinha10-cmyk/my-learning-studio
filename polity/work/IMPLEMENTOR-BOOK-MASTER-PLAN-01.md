@@ -66,10 +66,10 @@ there, and was reverted.
 |---|---|---|
 | RP01 paragraph over 45 words | 1365 | **0** |
 | RP02 heavy prose, fewer than two lists | 27 | 27 |
-| RP03 enumerated prose, no table | 1 | 1 |
+| RP03 enumerated prose, no table | 1 | **0** |
 | RP04 generic figure | 25 | 25 |
 | RP05 arithmetic with no worked sum | 77 | 77 |
-| RP06 long display, no trap | 11 | 11 |
+| RP06 long display, no trap | 11 | **0** |
 | RP07 no raster image | 39 | 39 |
 | RP08 no semantic interactive element | 38 | 38 |
 | RP09 count without a base | 40 | 40 |
@@ -83,6 +83,8 @@ Worst pages before batch one, for the order of work:
 | batch | scope | result | report | status |
 |---|---|---|---|---|
 | 1 | RP01 book wide, all 42 pages | 1365 to 0, 3846 paragraphs, 4 structural repairs, 11 hand repairs, 4 quotations to the house block pattern, tool with 6/6 self tests | `polity/work/RETURN-RP01-PARAGRAPH-CEILING-01.md` | `DEV_DONE` |
+| 2 | 650 word station ceiling | measured: 439 stations, 119 over, 139,729 words; blocked on the station set | `polity/work/RETURN-STATION-CEILING-01.md` | measured |
+| 3 | RP06 exam traps, RP03 table, copy finding, station tool | RP06 11 to 0, RP03 1 to 0, copy 1 to 0, `split_stations.py` 6/6 and reverted for the plate contract | `polity/work/RETURN-PEDAGOGY-TRAPS-AND-TABLE-01.md` | `DEV_DONE` |
 
 ## 3. What is next, in the order it will be done
 
