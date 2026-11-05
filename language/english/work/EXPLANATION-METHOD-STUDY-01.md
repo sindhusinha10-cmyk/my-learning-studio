@@ -184,7 +184,7 @@ A learner who cannot yet find the subject, finite verb, object and clause bounda
 | G08 Transformation | One change at a time protects meaning | Use paired sentences with the changed element marked |
 | G09 Conjunctions | Clause recognition must precede connector choice | Mark each clause before the balance or bridge diagram |
 | G10 to G13 Vocabulary | The 292 page grammar file does not supply the controlling method | Retain our context, register and word family method |
-| G14 Reading and precis | No sufficient evidence from the grammar samples | Retain the claim map and compression ledger |
+| G14 Comprehension and Precis | No sufficient evidence from the grammar samples | Retain the claim map and compression ledger |
 | G15 Translation | Roman Hindi reasoning is relevant, but our book needs proofed Devanagari and official terms | Keep the meaning bridge and terminology discipline |
 
 ## 6. Coverage warning
