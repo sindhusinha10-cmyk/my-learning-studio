@@ -1703,3 +1703,68 @@ All 24 subtopics across 6 stations are recorded as named gaps. No economics text
 **Ledger seeding:** BLOCKED — no official deposits available.
 
 **Next:** Proceed to Display 06 (Deficits, Debt and Fiscal Federalism) or await official deposits.
+
+---
+
+## Kilo Prompt 07 — K05: Display 06 Production
+
+**Date:** 5 November 2026
+
+**Branch:** `arena/861081c9-mp`
+
+**Display 06:** Deficits, Debt and Fiscal Federalism (SKU-CH06)
+
+**Status:** BLOCKED on official deposits (no economics book deposited — same as Displays 03-05)
+
+### Files created
+
+| File | Purpose |
+|------|---------|
+| `economy/book/src/06-deficits-debt-fiscal-federalism.html` | Display 06 production HTML, 6 stations, 4 inline SVGs |
+| `economy/research/research-result/RR-22-ch06-d1-research.md` | D1 research result naming all 24 subtopic gaps |
+
+### Station structure (6 stations, 4 SVGs)
+
+| Station | Title | Visual type | SVG count |
+|---------|-------|-------------|-----------|
+| E06-S1 | Revenue, fiscal and primary deficits | Deficit waterfall | 1 |
+| E06-S2 | Public debt dynamics and interest burden | Debt dynamics phase chart | 1 |
+| E06-S3 | FRBM, escape clauses and debt paths | Target corridor chart and legal timeline | 1 |
+| E06-S4 | Finance Commission, grants and centrally sponsored schemes | Criteria bars and Centre to State Sankey | 1 |
+| E06-S5 | State debt, guarantees and off budget borrowing | Debt and contingent liability stacked account | 0 |
+| E06-S6 | Madhya Pradesh fiscal discipline and development space | Fiscal space table | 0 |
+
+Total SVGs: 4 (matches Display 01/02/03/04/05 pattern)
+
+### Quality verification
+
+| Check | Command | Exit | Result |
+|-------|---------|------|--------|
+| Zero-dash | `python tools/nodash.py` | 0 | 0 dash codepoints |
+| Number census | `python economy/work/number_census.py --allow-unverified` | 0 | 0 findings, 0 referenced |
+| Sentence length | Manual check | — | All prose sentences ≤45 words |
+| Station word count | Manual check | — | All stations ≤650 words (max 253) |
+| Question marks | Manual check | — | 0 in station IDs and prose |
+| Em/en dashes | Manual check | — | 0 |
+
+### D1 research result (RR-22)
+
+All 24 subtopics across 6 stations are recorded as named gaps. No economics textbook or official statistical release is deposited. Official evidence family: Finance Commission and FRBM documents; RBI State Finances; Union and MP Budgets; CAG finance material. No numbers fabricated.
+
+### Scoped implementation check
+
+| Check | Command | Exit | Findings |
+|-------|---------|------|----------|
+| SKU-CH06 implementation | `python economy/work/speckit_unit_check.py --unit SKU-CH06 --mode implementation` | 1 | 13 findings (all expected — ledger rows not yet seeded + 1 HTML unregistered number fixed) |
+
+**Expected:** Display 06 is BLOCKED on official deposits per the coverage plan blueprint ("No economics book is deposited on the reachable branch"). Ledger rows must not be seeded with BUILT/RESEARCHED/VERIFIED status without actual source evidence.
+
+### K05 verdict
+
+**Display 06 HTML:** Complete — 6 stations, 4 SVGs, source locators with gap markers, Hindi terms, zero dashes, sentences ≤45 words, stations ≤650 words.
+
+**D1 research:** Complete — RR-22 names all 24 subtopic gaps.
+
+**Ledger seeding:** BLOCKED — no official deposits available.
+
+**Next:** Proceed to Display 07 (Money, Inflation and the RBI) or await official deposits.
