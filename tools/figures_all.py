@@ -827,6 +827,15 @@ PLAN = {
 }
 
 
+# Figures that carry a linear transcript in the page. The transcript is a page
+# obligation, not a drawing one: a reader who cannot see the drawing needs the
+# drawing's own text in running order, and nothing in the tree used to check that
+# a figure which promises one actually has one. The marker goes on the <figure>
+# so the check can find the promise, and tools/check_transcripts.py fails the
+# page when the promise is not kept.
+NEEDS_TRANSCRIPT = {'ch09-cases', 'ch09-routes-fork'}
+
+
 def figure_html(name, number='', bare=False):
     """The figure markup. `bare` prints the drawing and no caption.
 
@@ -843,6 +852,8 @@ def figure_html(name, number='', bare=False):
     svg = F.fit_canvas(svg)
     plan = ' '.join(PLAN.get(name, []))
     attr = f' data-plan="{plan}"' if plan else ''
+    if name in NEEDS_TRANSCRIPT:
+        attr += ' data-transcript="required"'
     cls = F.frame_class(svg)
     if bare:
         return (f'<figure class="{cls} bare" data-slug="{name}"{attr}>'
@@ -8108,66 +8119,86 @@ def ch10_caseladder():
         ('1973', 'Kesavananda', 'wide, but not unlimited', 'green'),
         ('1975', 'Indira Gandhi', 'elections are basic', 'amber'),
         ('1980', 'Minerva Mills', 'a limited power is basic', 'green'),
-        ('1981', 'Waman Rao', 'the line is 24 April 1973', 'indigo'),
-        ('2007', 'Coelho', 'the Ninth Schedule is open', 'amber'),
+        ('1981', 'Waman Rao', 'entries after 1973 are tested', 'indigo'),
+        ('2007', 'Coelho', 'no full protection after 1973', 'amber'),
         ('2015', 'The NJAC case', 'the 99th Amendment falls', 'crimson'),
-        ('2024', 'The Preamble case', 'the words stand', 'green'),
+        ('2024', 'Balram Singh', 'the Preamble is amendable', 'green'),
     ], 'Ten decisions, 1951 to 2024',
         'Ten rungs climb from Shankari Prasad in 1951, which read Article 368 as unlimited, through '
         'Kesavananda in 1973, which read it as wide but not unlimited, to the NJAC case in 2015 and '
         'the Preamble case in 2024.',
         note='Read the rungs as one question asked ten times: how much may a majority change without '
              'ceasing to be a majority under this Constitution. Shankari Prasad answered "everything", '
-             'Golaknath answered "not the rights", and Kesavananda answered "not the structure". '
-             'Waman Rao fixed 24 April 1973 as the date before which an amendment is safe, Coelho '
-             'carried that date into the Ninth Schedule, and the 2024 judgment carried it into the '
-             'Preamble. Two of the ten struck an amendment down: 1975 and 2015.')
+             'Golaknath answered "not the rights", and Kesavananda answered "not the structure". The '
+             'Ninth Schedule rule is narrower than it is often stated: what Waman Rao held open was '
+             'the testing of laws added by constitutional amendment on or after 24 April 1973, and '
+             'Coelho put it that such a law has not the full protection of Article 31B. Open to '
+             'attack is not the same as void, and a law before that date is not thereby declared '
+             'safe in every respect. Two of the ten struck an amendment down: 1975 and 2015.')
     svg = F.titled(svg, 'Ten decisions, 1951 to 2024',
                    'A rising list of ten decisions, each with its year, its name and, in one phrase, '
                    'the answer it gave to the same question. Read down: 1951 Shankari Prasad, Article '
                    '368 is unlimited. 1965 Sajjan Singh, the same, with two doubts. 1967 Golaknath, '
                    'no right may be amended. 1973 Kesavananda, wide, but not unlimited. 1975 Indira '
                    'Gandhi, elections are basic. 1980 Minerva Mills, a limited power is basic. 1981 '
-                   'Waman Rao, the line is 24 April 1973. 2007 Coelho, the Ninth Schedule is open. '
-                   '2015 the NJAC case, the 99th Amendment falls. 2024 the Preamble case, the words '
-                   'stand. The boxes widen as the list descends, and the dashed line on the left '
-                   'marks the order from earlier to later.')
+                   'Waman Rao, entries made to the Ninth Schedule after 24 April 1973 are tested. 2007 '
+                   'Coelho, a law added to the Ninth Schedule after that date has not the full '
+                   'protection of Article 31B. 2015 the NJAC case, the Ninety-ninth Amendment falls. '
+                   '2024 Balram Singh, the amending power reaches the Preamble. The boxes widen as the '
+                   'list descends, and the dashed line on the left marks the order from earlier to '
+                   'later.')
     return ('Ten decisions, 1951 to 2024', svg,
             'The cases in order, and the answer each gave to the same question.')
 
 
 def ch10_fork():
+    """Three ways the text changes, and only two of them are Article 368.
+
+    This drawing used to make ordinary law a branch of an Article 368 tree and
+    to say that no State is consulted on it. Both were wrong. A law under
+    Articles 2 and 3, with Article 4 supplying the Schedule changes, is not an
+    amendment for the purposes of Article 368 at all, so it is not a shallower
+    branch of the same power; and Article 3 carries its own procedure, so a
+    flat statement that States are never consulted cannot stand. The root is
+    therefore the change to the text, and the branches are the two Article 368
+    routes beside the ordinary law that is not one of them.
+    """
     svg, _ = F.tree(
-        ('An amendment under Article 368', 'indigo'),
+        ('A change to the text of the Constitution', 'indigo'),
         [
-            ('Simple majority: not Article 368 at all, and no state is consulted', [
+            ('Ordinary law under Articles 2, 3 and 4: not an amendment for the purposes of '
+             'Article 368', [
                 'A new state, a legislative council, the Schedules under Article 4, scheduled '
                 'areas, the official language, delimitation and the caste lists'],
              'green'),
-            ('Special majority: a majority of the total membership and two thirds of those '
-             'present and voting, in each House separately', [
+            ('Article 368 special majority: a majority of the total membership and two thirds of '
+             'those present and voting, in each House separately', [
                 'Reaches the rights, the directives, the courts and the machinery of government'],
              'amber'),
-            ('Special majority and the states: not less than half the legislatures, each by '
-             'simple majority, and no state has a veto', [
+            ('Article 368 with the states: the same special majority, then not less than half the '
+             'legislatures by simple majority', [
                 'Reaches the federal provisions, Article 368 among them'],
              'crimson'),
-        ], 'One power, three depths of consent',
-        'A fork from Article 368 into three routes: the simple majority that is not Article 368 at '
-        'all, the special majority inside Parliament, and the special majority with half the states.')
-    svg = F.titled(svg, 'One power, three depths of consent',
-                   'A root box, an amendment under Article 368, branches into three routes, one on '
-                   'each row and each row in its own colour. Row one, simple majority: not Article '
-                   '368 at all and no state is consulted, reaching a new state, a legislative '
+        ], 'Two routes and an ordinary law',
+        'A root, a change to the text of the Constitution, branches into three rows. The first row '
+        'is ordinary law under Articles 2, 3 and 4 and is not an amendment for the purposes of '
+        'Article 368. The second is the special majority under Article 368. The third is the special '
+        'majority together with the states.')
+    svg = F.titled(svg, 'Two routes and an ordinary law',
+                   'A root box, a change to the text of the Constitution, branches into three rows, '
+                   'each row in its own colour. Row one, ordinary law under Articles 2, 3 and 4: not '
+                   'an amendment for the purposes of Article 368, reaching a new state, a legislative '
                    'council, the Schedules under Article 4, scheduled areas, the official language, '
-                   'delimitation and the caste lists. Row two, special majority: a majority of the '
-                   'total membership and two thirds of those present and voting, in each House '
-                   'separately, reaching the rights, the directives, the courts and the machinery of '
-                   'government. Row three, special majority and the states: not less than half the '
-                   'legislatures, each by simple majority, and no state has a veto, reaching the '
-                   'federal provisions, Article 368 among them.')
-    return ('One power, three depths of consent', svg,
-            'The three routes, and the subject each one is allowed to reach.')
+                   'delimitation and the caste lists. Row two, Article 368 special majority: a '
+                   'majority of the total membership and two thirds of those present and voting, in '
+                   'each House separately, reaching the rights, the directives, the courts and the '
+                   'machinery of government. Row three, Article 368 with the states: the same special '
+                   'majority, then not less than half the legislatures by simple majority, reaching '
+                   'the federal provisions, Article 368 among them.')
+    return ('Two routes and an ordinary law', svg,
+            'Ordinary law under Articles 2, 3 and 4 on one side, and the two Article 368 routes on '
+            'the other, because the first is not an amendment at all.')
+
 
 def _register_new(mapping):
     """Add figures that no other module has claimed.
