@@ -363,6 +363,35 @@ def frame(h, body, title, aria, w=W, note='', plate=False, attrs='', layout=None
             + body + '</svg>')
 
 
+# ---------------------------------------------------------------- name and description
+def titled(svg, title, desc):
+    """Put a real accessible name and a description inside the drawing.
+
+    `frame()` writes one `aria-label`, which is a name and only a name: a screen
+    reader announces the whole sentence as the figure's title and a reader who
+    wants to know what the drawing shows gets nothing further. SVG defines two
+    elements for this and both must be the first children of `<svg>`, `<title>`
+    for the name and `<desc>` for the description, so this moves the long string
+    from the attribute into the element it belongs in.
+
+    The attribute stays. `figcheck.py` fails a figure with no `aria-label` of at
+    least forty characters, so this adds the two elements and removes nothing.
+    An `aria-label` overrides `<title>` as the accessible name, which is why the
+    drawing also carries a linear transcript in the page: the name, the
+    description and the transcript are three ways into the same drawing, and the
+    reader who needs the third is not served by the first two alone.
+
+    Ids are not used: `inline_svg.unique_ids()` suffixes `id="x"` to `id="x-7"`
+    but does not rewrite `aria-labelledby`, so a reference by id would dangle on
+    every page after the first. A `<title>` as the first child needs no id.
+    """
+    m = re.search(r'<svg\b[^>]*>', svg)
+    if not m:
+        return svg
+    head = '<title>%s</title><desc>%s</desc>' % (esc(title), esc(desc))
+    return svg[:m.end()] + head + svg[m.end():]
+
+
 # ---------------------------------------------------------------- the decision band
 def decides(body, h, sentence, tone='gold', x=None, w=None):
 

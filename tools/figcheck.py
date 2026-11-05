@@ -208,6 +208,25 @@ def check(svg):
     h = viewbox_h(svg)
     if h and h - lowest_baseline(svg) < 14:
         bad.append('less than 14px below the last line')
+    # A drawing that declares a name must declare it as SVG declares it. The
+    # auditor refused two stations for having no <title> and no <desc> at all,
+    # and nothing in this tool could see the absence, so the two elements are
+    # checked here: when a drawing carries <title> it must be the first child of
+    # <svg>, a non-empty <desc> must follow it, and neither may come after the
+    # drawing has started. A figure with neither element is not failed, because
+    # the 816 drawings that predate the rule carry only the aria-label and the
+    # gate that fixes them is a sweep, not this rule.
+    head = svg[svg.find('>') + 1:] if svg.find('>') > 0 else ''
+    has_title = '<title>' in svg or '<title ' in svg
+    if has_title:
+        lead = head.lstrip()
+        if not (lead.startswith('<title>') or lead.startswith('<title ')):
+            bad.append('<title> is not the first child of <svg>')
+        m_desc = re.search(r'<desc\b[^>]*>(.*?)</desc>', svg, re.S)
+        if not m_desc or not m_desc.group(1).strip():
+            bad.append('has <title> and no <desc> after it')
+        elif svg.find('<desc') < svg.find('<title'):
+            bad.append('<desc> comes before <title>')
     return bad
 
 
@@ -260,6 +279,13 @@ def _selftest_cases():
                                            'and another')), 'no arrow or decision shape'),
         ('prose', _selftest_figure(nodes=27), 'ceiling 26'),
         ('grid', _selftest_figure(arrow=False, rules=grid), 'no arrow or decision shape'),
+        ('dangling title', _selftest_figure().replace(
+            SELFTEST_ARIA + '>', SELFTEST_ARIA + '><title>A name with no description</title>', 1),
+         'has <title> and no <desc> after it'),
+        ('late title', _selftest_figure().replace(
+            '>' + SELFTEST_ARIA, '>' + SELFTEST_ARIA, 1) .replace(
+            '</svg>', '<title>A name at the end</title><desc>a description</desc></svg>'),
+         '<title> is not the first child of <svg>'),
     ]
 
 

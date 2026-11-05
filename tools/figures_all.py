@@ -8122,6 +8122,16 @@ def ch10_caseladder():
              'Waman Rao fixed 24 April 1973 as the date before which an amendment is safe, Coelho '
              'carried that date into the Ninth Schedule, and the 2024 judgment carried it into the '
              'Preamble. Two of the ten struck an amendment down: 1975 and 2015.')
+    svg = F.titled(svg, 'Ten decisions, 1951 to 2024',
+                   'A rising list of ten decisions, each with its year, its name and, in one phrase, '
+                   'the answer it gave to the same question. Read down: 1951 Shankari Prasad, Article '
+                   '368 is unlimited. 1965 Sajjan Singh, the same, with two doubts. 1967 Golaknath, '
+                   'no right may be amended. 1973 Kesavananda, wide, but not unlimited. 1975 Indira '
+                   'Gandhi, elections are basic. 1980 Minerva Mills, a limited power is basic. 1981 '
+                   'Waman Rao, the line is 24 April 1973. 2007 Coelho, the Ninth Schedule is open. '
+                   '2015 the NJAC case, the 99th Amendment falls. 2024 the Preamble case, the words '
+                   'stand. The boxes widen as the list descends, and the dashed line on the left '
+                   'marks the order from earlier to later.')
     return ('Ten decisions, 1951 to 2024', svg,
             'The cases in order, and the answer each gave to the same question.')
 
@@ -8145,6 +8155,17 @@ def ch10_fork():
         ], 'One power, three depths of consent',
         'A fork from Article 368 into three routes: the simple majority that is not Article 368 at '
         'all, the special majority inside Parliament, and the special majority with half the states.')
+    svg = F.titled(svg, 'One power, three depths of consent',
+                   'A root box, an amendment under Article 368, branches into three routes, one on '
+                   'each row and each row in its own colour. Row one, simple majority: not Article '
+                   '368 at all and no state is consulted, reaching a new state, a legislative '
+                   'council, the Schedules under Article 4, scheduled areas, the official language, '
+                   'delimitation and the caste lists. Row two, special majority: a majority of the '
+                   'total membership and two thirds of those present and voting, in each House '
+                   'separately, reaching the rights, the directives, the courts and the machinery of '
+                   'government. Row three, special majority and the states: not less than half the '
+                   'legislatures, each by simple majority, and no state has a veto, reaching the '
+                   'federal provisions, Article 368 among them.')
     return ('One power, three depths of consent', svg,
             'The three routes, and the subject each one is allowed to reach.')
 

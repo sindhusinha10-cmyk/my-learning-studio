@@ -168,3 +168,51 @@ Two further facts for whoever takes the next one:
   blueprint's three panels had close relatives among them (`ch10-routes`, `ch10-basic`). The three built
   here were chosen to carry what the existing drawings did not: the case chronology, the vote
   arithmetic behind each route, and the counted list.
+
+## 12. Addendum, after the auditor's ruling on `9b269e3`
+
+The auditor accepted `s9-13` and refused `s9-11` and `s9-12`, "pending SVG title, description, and
+linear transcript repairs". That ruling is correct and the omission was mine: the two drawings carried
+an `aria-label` and nothing else. An `aria-label` is a name. It is not a description, and it is not a
+transcript.
+
+**What the two drawings carry now, measured from the served page, not from the generator:**
+
+| drawing | first child of `<svg>` | `<title>` | `<desc>` | transcript |
+|---|---|---|---|---|
+| `ch09-cases` | `<title>` | 27 characters | 677 characters | yes, 4 paragraphs, longest 36 words |
+| `ch09-routes-fork` | `<title>` | 34 characters | 746 characters | yes, 4 paragraphs, longest 37 words |
+
+`<title>` and `<desc>` are the first two children of the drawing, in that order, as
+`IMPLEMENTOR-HANDOFF-NEXT-02.md` section 6 requires. The `aria-label` stays: `figcheck.py` refuses a
+figure whose `aria-label` is shorter than forty characters, so the repair added the two elements and
+removed nothing. An `aria-label` overrides `<title>` as the accessible name, which is precisely why the
+linear transcript is not optional: it is the one of the three that carries the whole drawing to a reader
+who cannot see it.
+
+**The transcript is the drawing, read in order.** For the ladder it reads the ten decisions down the
+spine with the year, the case and the holding. For the fork it reads the root, then each of the three
+rows with the gates and what the route reaches. Both carry the drawing's own text, as section 6 asks.
+
+**Nothing was gated, so a gate was built.** No checker could see the absence of a `<title>`, which is
+why the same omission could recur on the next chapter. `figcheck.py` now carries three rules: a
+drawing that declares a `<title>` must declare it as the first child, a non-empty `<desc>` must follow
+it, and the `<desc>` may not precede it. A figure with neither element is not failed, because the 816
+drawings that predate the rule carry only the `aria-label` and repairing them is a sweep of its own.
+
+The rule was proved twice, both times by making it fail:
+
+- Two seeded defects in `--selftest`, a title with no description and a title placed at the end:
+  **6 of 6 seeded defects refused, exit 0.**
+- The `titled()` helper was temporarily changed to emit no `<desc>`, and the build refused the tree
+  with `10-amendment-basic-structure: figure ch09-cases: has <title> and no <desc> after it`, and the
+  same for `ch09-routes-fork`, exit 1. The helper was then restored and the build returned to 0.
+
+**What did not change.** The holding, the arithmetic, the tables and the prose are untouched, and
+`MATH-DUTY-01.tsv` is byte-identical at sha `7166067a4db7`. Page 10 is 4,274 words and 8 figures, up
+from 4,018 words for the two transcripts. RP01, RP02, RP03, RP04, RP05, RP06 and RP09 remain at 0 on
+the page, SV01 does not name it, and print_probe reports 7234 / 7234 / 0 / 0.
+
+Tests at this commit: build 0, gates GREEN 12 of 12 on 2026-11-05, figcheck 818 pass and selftest 6 of
+6, check_render 0 rows, nodash clean, print_probe 0 lost book-wide, SV01 65 book-wide and none on
+page 10.
