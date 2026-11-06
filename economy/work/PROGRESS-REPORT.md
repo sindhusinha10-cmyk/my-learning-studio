@@ -1898,3 +1898,68 @@ All 24 subtopics across 6 stations are recorded as named gaps. No economics text
 **Ledger seeding:** BLOCKED — no official deposits available.
 
 **Next:** Proceed to Display 24 (Statistics and Evidence) or await official deposits.
+
+---
+
+## Kilo Prompt 07 — K05: Display 24 Production
+
+**Date:** 5 November 2026
+
+**Branch:** `arena/861081c9-mp`
+
+**Display 24:** Statistics and Evidence (SKU-CH24)
+
+**Status:** BLOCKED on official deposits (no economics book deposited — same as Displays 03-08)
+
+### Files created
+
+| File | Purpose |
+|------|---------|
+| `economy/book/src/24-statistics-evidence.html` | Display 24 production HTML, 6 stations, 4 inline SVGs |
+| `economy/research/research-result/RR-40-ch24-d1-research.md` | D1 research result naming all 24 subtopic gaps |
+
+### Station structure (6 stations, 4 SVGs)
+
+| Station | Title | Visual type | SVG count |
+|---------|-------|-------------|-----------|
+| E24-S1 | Data collection and administrative records | Data pipeline and frame diagram | 1 |
+| E24-S2 | Sampling error and non response | Sampling storyboard and estimate interval | 1 |
+| E24-S3 | Mean median mode and dispersion | Histogram and box plot builder | 1 |
+| E24-S4 | Descriptive and inferential analysis | Sampling distribution simulation | 1 |
+| E24-S5 | Basic probability and risk | Probability tree and payout table | 0 |
+| E24-S6 | Tables charts graph faults and district dashboards | Before and after chart clinic | 0 |
+
+Total SVGs: 4 (matches Display 01/02/03/04/05/06/07/08 pattern)
+
+### Quality verification
+
+| Check | Command | Exit | Result |
+|-------|---------|------|--------|
+| Zero-dash | `python tools/nodash.py` | 0 | 0 dash codepoints |
+| Number census | `python economy/work/number_census.py --allow-unverified` | 0 | 0 findings, 0 referenced |
+| Sentence length | Manual check | — | All prose sentences ≤45 words |
+| Station word count | Manual check | — | All stations ≤650 words (max 227) |
+| Question marks | Manual check | — | 0 in station IDs and prose |
+| Em/en dashes | Manual check | — | 0 |
+
+### D1 research result (RR-40)
+
+All 24 subtopics across 6 stations are recorded as named gaps. No economics textbook or official statistical release is deposited. Official evidence family: MOSPI survey methodology; NSS reports; official survey schedules and MP statistics publications. No numbers fabricated.
+
+### Scoped implementation check
+
+| Check | Command | Exit | Findings |
+|-------|---------|------|----------|
+| SKU-CH24 implementation | `python economy/work/speckit_unit_check.py --unit SKU-CH24 --mode implementation` | 1 | 12 findings (all expected — ledger rows not yet seeded) |
+
+**Expected:** Display 24 is BLOCKED on official deposits per the coverage plan blueprint ("No economics book is deposited on the reachable branch"). Ledger rows must not be seeded with BUILT/RESEARCHED/VERIFIED status without actual source evidence.
+
+### K05 verdict
+
+**Display 24 HTML:** Complete — 6 stations, 4 SVGs, source locators with gap markers, Hindi terms, zero dashes, sentences ≤45 words, stations ≤650 words.
+
+**D1 research:** Complete — RR-40 names all 24 subtopic gaps.
+
+**Ledger seeding:** BLOCKED — no official deposits available.
+
+**Next:** Proceed to Display 25 (Schemes and Delivery Systems) or await official deposits.
