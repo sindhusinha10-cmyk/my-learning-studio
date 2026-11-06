@@ -139,6 +139,51 @@ Build all missing displays in safe, bounded units and report exact progress.
 Check all books and sources by opened pages rather than titles, text search or filenames alone.
 OCR or visually inspect image-only PDFs. Record ambiguous pages rather than guessing.
 
+## F1. Autonomous unit loop and quality reviews
+
+Work without asking for approval at each step. Use the approved architecture and this prompt to make reversible design choices. Ask the user only when an essential decision, external asset, genuine human proof, permission or unavailable source cannot be resolved independently. While waiting, work on unrelated unblocked units. Never declare an unavailable dependency complete.
+
+Before editing a unit, create or update its SpecKit record using the existing story and ledger IDs. A story is a learner need and an exam need, not merely a file task. Name the exact display, stations, syllabus clauses, prerequisites, source locations, output files, owner and dependencies. Record explicit acceptance criteria before implementation. Keep a unit small enough to test and review without blocking other work.
+
+For every unit, define measurable criteria for all applicable dimensions:
+
+1. **Coverage:** each required subtopic, definition, derivation, exception, official syllabus anchor and question track has an exact content location. Record missing or intentionally deferred items, never silently omit them.
+2. **Accuracy:** open source pages and record locator, date, jurisdiction, units, definitions and vintage. Independently reproduce arithmetic. Separate historical fact, model assumption, illustrative example and pending evidence.
+3. **Understanding:** explain prerequisites before use, define terms, trace the mechanism, add a worked application where appropriate and check that a learner can explain a misconception. Record the reviewer and method rather than claiming comprehension was measured without a reader.
+4. **Creative review:** compare at least two suitable forms, such as an equation with worked steps versus a table, process diagram, case or illustrated scene. Explain the selection, readability and educational benefit. No mandatory narrative, image or standard frame.
+5. **Accessibility and visuals:** specify static representation, correct SVG semantics, adjacent complete text twin, raster provenance and zero raster lettering if an image is used. Test the actual served asset, mobile width and A4 output.
+6. **Examination and current material:** distinguish UPSC from MPPSC and Prelims from Mains. Verify official PYQs and key; label model questions. Record current evidence dates and keep banking and MP streams distinct.
+7. **Quality limits:** enforce grammar, formal register, no em or en dashes, sentence and station limits, and retention of all required facts. Escalate a reviewed split rather than delete necessary content.
+8. **Proof and operations:** identify positive tests, isolated negative fixtures, regression, exact content commit, human print and handwritten proof, and independent audit. Mark each criterion pass, fail, pending or not applicable with reason.
+
+Execute the loop for the same unit:
+
+1. Implement the smallest coherent changes and preserve other agents' work.
+2. Run source and arithmetic checks, scoped tests and the relevant negative fixtures.
+3. Open the served page and inspect the rendered figure and text twin.
+4. Perform and record coverage, creative, understanding, accessibility and exam reviews.
+5. Classify every failed criterion and identify its first underlying cause.
+6. Fix the underlying cause, not the test or the status label.
+7. Restart at the first failed criterion and rerun all affected criteria and regressions.
+8. Repeat until all criteria the implementor can satisfy pass with evidence.
+9. If an image, official evidence or genuine human proof is unavailable, mark it pending and move to a separate unblocked unit. Do not spin or invent evidence.
+10. Fetch, reconcile, push and submit the exact content commit for independent audit.
+11. Auditor 2 repeats the relevant checks independently and may return defects.
+12. Repair and repeat the loop until the auditor has evidence for each applicable criterion. Only Auditor 2 sets `ACCEPTED`.
+
+Interference control: production Economy files have one active writer, Kilo. Cline owns English. Auditor 2 writes independent reviews, prototypes and repair contracts, not production chapter HTML. Record path ownership and in-flight work before editing a shared ledger or asset. Work in separate files or explicitly coordinate the handoff. Fetch and reconcile before every push. If another role is actively editing the same path, do not edit or overwrite it; select another unit and request only the minimum handoff needed.
+
+### Worked unit contract example: E07-S1 money aggregates
+
+- Story: As an MPPSC learner, I need to distinguish reserve money, M1, M2 and M3 so that I can interpret the official money-supply measures without confusing postal savings with bank time deposits.
+- Scope: `economy/book/src/07-money-inflation-rbi.html`, E07-S1, with its figure, text twin and relevant evidence and unit records.
+- Coverage criterion: M1 includes currency with the public, banking-system demand deposits and other RBI deposits. M2 and M3 are separately built from M1. Reserve money is described separately. Check the official syllabus anchor and associated definitions.
+- Accuracy criterion: M2 adds post-office savings bank deposits to M1. M3 adds banking-system time deposits to M1. Record the exact opened RBI methodology and recheck the current edition.
+- Understanding criterion: Explain why M2 is not a step that must precede M3. Include a clearly labelled hypothetical calculation if useful. The learner should be able to classify a new component.
+- Design criterion: Compare a branching SVG plus HTML table against a plain table. Choose based on clarity. If a raster image is used, it must sit below the SVG layer and carry no text. A raster is not required for this unit.
+- Test criterion: A fixture that incorrectly states M3 equals M2 plus time deposits must fail an independent content check. A correct control must pass. Check unique SVG IDs and complete adjacent twin when a figure is used. A mechanical test is not a substitute for source review.
+- Submission criterion: record actual checks, a served-page view, A4 proof and commit. Missing human proof remains pending. Auditor 2 independently decides acceptance.
+
 ## G. Tests, proof and reporting
 
 For each unit, record user story, requirements, evidence, design, tasks and acceptance criteria.
