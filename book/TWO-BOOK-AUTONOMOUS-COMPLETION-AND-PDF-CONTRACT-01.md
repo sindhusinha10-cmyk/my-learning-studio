@@ -97,3 +97,44 @@ On the source tree at `526a95ce484f2e5090366f2ff89681aa46e3bb49`, Auditor 2 ran:
 - `python3 economy/work/audit_economy.py`: exit 1 with nine gate failures. They include no included schemes, no actual questions, 0 of 104 required Tier A handwriting slots, no verified current evidence, no built-surface visual proof, 0 of 42 research requests ingested and 0 of 182 stories accepted. Display 26 also fails the register and sentence-length gates.
 
 The strict audit counts are machine-reported ledger states, not independently verified source quality. These checks do not prove complete English coverage, Economy accuracy, human readability or final PDF proof. Source and production owners must rerun on their own current head.
+
+## 10. Complete Economy source coverage, with Mrunal notes first
+
+The Project Lead requires coverage analysis of every fact in all accessible Economy books. The aim is not to copy every book into the served volume. It is to account for every distinct candidate fact and relevant teaching insight, then determine whether it belongs, is duplicated, needs qualification, is outdated, is contradicted, is outside scope or remains unresolved. Do not delete an applicable fact merely because it appears in another source. Link duplicates to the canonical verified claim and its exact destination.
+
+**Temporary priority:** Defer standalone MCQ and solved-paper books while completing the non-MCQ Economy textbooks and notes. Keep them in the inventory as `DEFERRED_MCQ`, not complete or permanently excluded. Official question papers and keys required by the existing syllabus, assessment and final acceptance rules remain separate obligations. An embedded question in an otherwise in-scope notes PDF does not justify skipping that page or the underlying economic concept. Defer exhaustive solution-book review, not the fact check of the surrounding notes.
+
+### Discovery and source identity
+
+1. Inventory every reachable Economy textbook, notes PDF and other book across the repository and relevant branches, plus any files supplied later. Record actual path, branch, version, hash, edition, page count, type, source rights and owner. Identify standalone MCQ compilations explicitly as deferred for now.
+2. Establish identity by opening title, imprint and contents pages, not by filename alone. Check repeated files by hash. A differently named or scanned book may still be Mrunal notes. Search text layers and inspect sparse or image-only files. Use OCR where available and visually verify OCR against numbered source images.
+3. Inventory discovery is open until relevant branches and supplied locations have been checked. Do not claim all Mrunal notes are found merely because two known PDFs match a search. If specific notes are absent, record the missing source and request its location without halting independent review.
+
+### Mrunal notes: mandatory physical-page and fact workflow
+
+1. Prioritise every notes-type Mrunal PDF. The current identified candidates are `economy/resource/EF7_HDT_MicroEconomics_PCB9.pdf`, 29 physical pages, and `economy/resource/FAQ_MASTERFILE_PCB5_Mrunal_Economy.pdf`, 321 physical pages. These are candidates, not proof that no other notes exist. The separately inventoried solved-paper compilation is not the requested notes book.
+2. Maintain one row per actual physical page with printed number, content category, inspection status and links to all claim records. Distinguish contents, introductions, strategy, exercises and substantive economic pages. Opening a contents entry does not count as opening the linked answer.
+3. Open every page as an individually numbered image at a useful resolution, with text extraction or OCR as an aid. Reinspect Hindi, equations, charts, illustrations and uncertain text. Opening a page once does not establish complete capture or factual clearance.
+4. Record every distinct candidate definition, factual assertion, number, date, formula, unit, assumption, exception, causal statement, figure, comparison and meaningful example. For each record source hash, physical and printed page, precise non-copied locator, topic and subtopic, status and reviewer. Preserve uncertain readings as pending.
+5. Independently verify each retained claim against an appropriate opened authority. Use official law, methodology, agency data or current notification for statutory or current claims. Record publisher, exact page or table, date, version, geography, denominator and units. Check arithmetic and assumptions, distinguish historical facts from current policy and qualify or reject errors.
+6. Record a disposition for every candidate: verified, qualified, outdated with date, contradicted, linked duplicate, outside syllabus with reason, or pending. No unread or unresolved claim may be labelled verified. A coaching note is a research or teaching-method lead, not the final served authority.
+7. Map each relevant verified claim to an exact F00 or E01 to E26 station and subtopic, and record the actual served passage, formula, figure, accessible twin and source citation. A proposed destination is not proof that it exists. Identify orphaned or conflicting claims and send exact repair contracts to Kilo.
+8. Independently retest each repair, actual served file and affected unit. Preserve the original ledger history, update claim statuses and never mark a page complete while any applicable claim remains unresolved or unmapped.
+
+Apply the same source-to-claim-to-station workflow to all other in-scope non-MCQ Economy books. Keep book coverage, independent source verification and served content mapping as separate measures. A page image count, one chapter summary, OCR output or a populated ledger is not a fact-complete study.
+
+## 11. Autonomy and 90 percent milestone
+
+The Project Lead authorises Auditor 2 to use independent research, source analysis, specifications, original examples, nonproduction prototypes, SVG design and repair contracts, tests and coordination to improve both books. Kilo and Cline implement within their respective ownership. Continue without seeking routine approvals. This freedom does not authorise changing other roles' production files, fabricating evidence, bypassing human proofs, waiving B3 or G15, or overriding lawful source and branch restrictions.
+
+Aim for 100 percent. During this work period, pursue at least 90 percent of each book as an interim milestone where dependencies permit. This is a target, not permission to declare unfinished material complete or to promise work can continue without an active session.
+
+Report measurable progress separately rather than inventing one blended percentage:
+
+- **Accepted unit coverage:** distinct applicable canonical units independently accepted divided by the applicable canonical unit count, per book. Fix the denominator from the current authoritative ledger and explicitly identify excluded or not-applicable units. Do not count `DEV_DONE` as accepted.
+- **Syllabus and subtopic coverage:** required, evidence-backed subtopics implemented and independently verified divided by the complete official mapped subtopic list. If that list is not yet established, report `DENOMINATOR UNKNOWN`, not a guessed percentage.
+- **Source and fact review:** for each in-scope book and Mrunal notes file, report total physical pages, initially opened pages and fully claim-dispositioned and mapped pages separately. Also report pending claims and undiscovered-source risk. Initial visual opening alone is not a completed page.
+- **Examination, visuals and human proof:** report actual and required counts, independently for official PYQ verification, accessible figures, genuine handwritten answers and final PDF reviews. Deferred MCQ compilations remain visible in the backlog.
+- **Final build:** report a draft PDF separately from a final frozen PDF. No book is finished until every applicable acceptance and proof gate is met, regardless of the interim percentage.
+
+Recompute from actual evidence at each pushed checkpoint. If no complete denominator or acceptance ledger exists, first establish it. Never equate 90 percent of drafts, pages opened or tests passed with 90 percent of a complete book.

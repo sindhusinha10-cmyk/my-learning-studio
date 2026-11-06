@@ -82,6 +82,12 @@ Inspect current HEAD first. Do not assume these files remain unchanged.
 8. Detect literal and entity-encoded em and en dashes in final served text and assets, not just raw source. Examine generated PDF text as well.
 9. Inspect the remaining Auditor 2 display review contracts and regression findings, including E03 to E05, E25 and E26. Repair at source and rerun.
 
+## C1. Full book and Mrunal notes coverage priority
+
+Follow sections 10 and 11 of `book/TWO-BOOK-AUTONOMOUS-COMPLETION-AND-PDF-CONTRACT-01.md`. Account for every distinct candidate fact in all accessible Economy books, including each page and fact in every Mrunal notes-type PDF. Open source pages, check every claim against an independent authority, record disposition and map retained facts to exact served stations. Do not equate an initial page opening with complete review. Defer standalone MCQ and solved-paper books for now, but keep them in the backlog and preserve official exam verification requirements. Do not skip notes pages because they contain embedded questions. Continue in-scope research when a source or human proof is pending.
+
+Aim for 100 percent and pursue at least 90 percent of each book as an interim milestone. Report independent measures and denominators: accepted units, verified syllabus subtopics, each source's pages and claims, assessments, visuals and human proof. Do not claim completion from a draft count or invent a percentage if the denominator is unknown. Only Auditor 2 accepts units.
+
 ## D. Real incident evidence gates
 
 - 1991 balance of payments: RBI history chapter 12 distinguishes an approximately 20-tonne sale with repurchase option through UBS from a later approximately 47-tonne gold-backed loan. Do not merge them into one pledge. Specify the denomination and date of each reserve or exchange-rate figure.
