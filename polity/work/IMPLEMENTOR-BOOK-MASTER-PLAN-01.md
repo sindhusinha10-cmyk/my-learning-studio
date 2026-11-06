@@ -84,6 +84,7 @@ Worst pages before batch one, for the order of work:
 |---|---|---|---|---|
 | 1 | RP01 book wide, all 42 pages | 1365 to 0, 3846 paragraphs, 4 structural repairs, 11 hand repairs, 4 quotations to the house block pattern, tool with 6/6 self tests | `polity/work/RETURN-RP01-PARAGRAPH-CEILING-01.md` | `DEV_DONE` |
 | 2 | 650 word station ceiling | measured: 439 stations, 119 over, 139,729 words; blocked on the station set | `polity/work/RETURN-STATION-CEILING-01.md` | measured |
+| 5 | Reviewer response: Article 23, 24 and 32 to primary text; Doubt Dossier; station relief plan | s3b-3 corrected in 7 places and held at 641 words; primary text opened; dossier filed; map costed | `polity/work/DOUBT-DOSSIER-S3B-3.md`, `polity/work/STATION-RELIEF-PLAN-01.md` | `DEV_DONE` |
 | 4 | batch one visuals, nine station figures | 9 figures on 9 stations, 0 out of bounds, 11.00px floor, transcripts 0 problems, RP09 held at baseline | `polity/work/RETURN-BATCH1-VISUALS-01.md` | `DEV_DONE` |
 | 3 | RP06 exam traps, RP03 table, copy finding, station tool | RP06 11 to 0, RP03 1 to 0, copy 1 to 0, `split_stations.py` 6/6 and reverted for the plate contract | `polity/work/RETURN-PEDAGOGY-TRAPS-AND-TABLE-01.md` | `DEV_DONE` |
 
@@ -119,7 +120,7 @@ marked `to verify` in the pages rather than asserted:
 
 | fact | what would close it |
 |---|---|
-| operative text of Articles 3, 4, 110, 117, 199, 204, 207, 368 | the Constitution PDF in hand carries the CONTENTS only, not the article text |
+| operative text of Articles 3, 4, 110, 117, 199, 204, 207, 368 | the Constitution PDF in hand carries the CONTENTS only. **Part III is now closed**: arts 14, 15(2), 17, 20, 21, 22, 23, 24, 32, 38, 39, 46 read verbatim from `aptel.gov.in/sites/default/files/constitutionof%20india%20acts.pdf`, 2026-11-06 |
 | Waman Rao v Union of India | the judgment text |
 | NJAC conclusions, paragraphs 254 to 256 | the judgment text, which truncates before the conclusions |
 | Madhya Pradesh Assembly Rules on State Money Bills | the Rules |

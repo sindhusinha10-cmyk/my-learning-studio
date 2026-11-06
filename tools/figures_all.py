@@ -8489,27 +8489,42 @@ def ch03b_lawyers():
     body.append(F.text(60, y + 12, 'And four articles a pleader would not have drafted',
                        12.2, F.C['green'], True))
     y += 30
-    for art, what in (('Article 17', 'abolishes untouchability'),
-                      ('Article 23', 'forbids traffic in human beings and forced labour'),
-                      ('Article 24', 'forbids the employment of a child below fourteen'),
-                      ('Article 32', 'makes the right to move the Supreme Court itself a right')):
-        body.append(F.rect(60, y, F.W - 120, 34, F.TINT['green'], F.C['green'], 5, sw=1.0))
+    # Each label states the scope of the article in the article's own words. A
+    # short label is where a figure goes wrong: "prohibits the employment of a
+    # child" is not Article 24, which reaches factories, mines and other
+    # hazardous employment and does not reach every workplace.
+    for art, what in (
+            ('Article 17', 'abolishes untouchability, and makes its practice an offence'),
+            ('Article 23', 'prohibits traffic in human beings and begar and other similar '
+                           'forms of forced labour'),
+            ('Article 24', 'prohibits the employment of a child below fourteen in any '
+                           'factory or mine, or in any other hazardous employment'),
+            ('Article 32', 'guarantees the right to move the Supreme Court for the '
+                           'enforcement of the rights in Part III')):
+        lines = F.wrap(what, 12.0, F.W - 120 - 148)
+        bh = max(34.0, 20 + 15.5 * len(lines))
+        body.append(F.rect(60, y, F.W - 120, bh, F.TINT['green'], F.C['green'], 5, sw=1.0))
         body.append(F.text(76, y + 22, art, 12.0, F.C['green'], True))
-        body.append(F.text(196, y + 22, what, 12.0, F.INK))
-        y += 42
+        for j, ln in enumerate(lines):
+            body.append(F.text(196, y + 22 + j * 15.5, ln, 12.0, F.INK))
+        y += bh + 8
     svg = F.frame(y + 4, '\n'.join(body),
                   'Six lawyers of seven, and the four articles that are not a pleading',
                   'A row of seven seats for the Drafting Committee, six of them filled to show '
                   'that six members were lawyers. Below, four articles that a pleader would not '
-                  'have drafted: Article 17 abolishing untouchability, Article 23 forbidding '
-                  'traffic in human beings, Article 24 forbidding the employment of a child '
-                  'below fourteen, and Article 32 making the right to move the Supreme Court '
-                  'itself a right.')
+                  'have drafted, each stated to its own scope: Article 17 abolishing untouchability '
+                  'and making its practice an offence; Article 23 prohibiting traffic in human '
+                  'beings and begar and other similar forms of forced labour; Article 24 '
+                  'prohibiting the employment of a child below fourteen in any factory or mine, '
+                  'or in any other hazardous employment; and Article 32 guaranteeing the right to '
+                  'move the Supreme Court for the enforcement of the rights in Part III.')
     return ('Six of seven, and four articles',
             svg,
             'The composition supports the charge and does not answer it. The answer is in the '
             'articles a pleader would not have drafted, because a text that was only a pleading '
-            'would not have abolished untouchability in a sentence.')
+            'would not have abolished untouchability in a sentence. Article 24 is stated to its '
+            'own scope, factories, mines and other hazardous employment, and not to every '
+            'workplace, which is what the short version of the charge usually got wrong.')
 
 
 def ch03b_165():
