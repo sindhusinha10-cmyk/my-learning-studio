@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" role="img" aria-labelledby="e01p-title e01p-desc">
+<title id="e01p-title">From GVA at basic prices to GDP at market prices</title>
+<desc id="e01p-desc">Add taxes on products and subtract subsidies on products from GVA at basic prices. In an illustrative example, 100 plus 12 minus 2 equals GDP of 110.</desc>
+<rect width="760" height="280" fill="#ffffff"/>
+<rect x="18" y="32" width="215" height="124" rx="10" fill="#edf3f8" stroke="#183a56" stroke-width="2"/>
+<text x="125" y="68" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="bold" fill="#102c42">GVA</text>
+<text x="125" y="93" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#102c42">at basic prices</text>
+<text x="125" y="130" text-anchor="middle" font-family="Arial,sans-serif" font-size="23" font-weight="bold" fill="#102c42">100</text>
+<text x="249" y="103" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" font-weight="bold" fill="#102c42">+</text>
+<rect x="266" y="32" width="226" height="124" rx="10" fill="#f8f4e7" stroke="#705821" stroke-width="2"/>
+<text x="379" y="67" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="bold" fill="#342a10">Net taxes on products</text>
+<text x="379" y="95" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#342a10">taxes minus subsidies</text>
+<text x="379" y="130" text-anchor="middle" font-family="Arial,sans-serif" font-size="23" font-weight="bold" fill="#342a10">12 - 2 = 10</text>
+<text x="509" y="103" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" font-weight="bold" fill="#102c42">=</text>
+<rect x="526" y="32" width="216" height="124" rx="10" fill="#eaf4ed" stroke="#21583b" stroke-width="2"/>
+<text x="634" y="68" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="bold" fill="#143927">GDP</text>
+<text x="634" y="93" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#143927">at market prices</text>
+<text x="634" y="130" text-anchor="middle" font-family="Arial,sans-serif" font-size="23" font-weight="bold" fill="#143927">110</text>
+<text x="28" y="198" font-family="Arial,sans-serif" font-size="17" fill="#102c42">Illustrative values, in the same currency unit and period.</text>
+<text x="28" y="228" font-family="Arial,sans-serif" font-size="17" fill="#102c42">This price bridge does not deduct depreciation.</text>
+</svg>

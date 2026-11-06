@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" role="img" aria-labelledby="g06p-title g06p-desc">
+<title id="g06p-title">Choose a or an by the next spoken sound</title>
+<desc id="g06p-desc">Use a before a consonant sound, as in a university. Use an before a vowel sound, as in an hour or an EU official. The following sound matters, not the first written letter.</desc>
+<rect width="760" height="280" fill="#ffffff"/>
+<rect x="20" y="20" width="720" height="54" rx="8" fill="#edf3f8" stroke="#183a56" stroke-width="2"/>
+<text x="380" y="54" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" font-weight="bold" fill="#102c42">Listen to the sound immediately after the article</text>
+<path d="M380 74 V96 M190 96 H570 M190 96 V112 M570 96 V112" fill="none" stroke="#183a56" stroke-width="3"/>
+<rect x="20" y="112" width="340" height="108" rx="8" fill="#f8f4e7" stroke="#705821" stroke-width="2"/>
+<text x="190" y="145" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="bold" fill="#342a10">Consonant sound: a</text>
+<text x="190" y="177" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#342a10">a university</text>
+<text x="190" y="201" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#342a10">starts with a y sound</text>
+<rect x="400" y="112" width="340" height="108" rx="8" fill="#eaf4ed" stroke="#21583b" stroke-width="2"/>
+<text x="570" y="145" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="bold" fill="#143927">Vowel sound: an</text>
+<text x="570" y="177" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#143927">an hour; an EU official</text>
+<text x="570" y="201" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#143927">silent h; EU begins with ee</text>
+<text x="25" y="257" font-family="Arial,sans-serif" font-size="17" fill="#102c42">Spelling alone does not decide the article.</text>
+</svg>
