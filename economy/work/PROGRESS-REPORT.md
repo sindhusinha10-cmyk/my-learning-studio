@@ -2096,4 +2096,69 @@ All Cline proposals treated as unverified research leads. No Cline production HT
 
 **Cline proposals:** 7 files inventoried as unverified research leads. No Cline paths edited.
 
-**Next:** Proceed to Displays 13-16 or Display 25 or await official deposits.
+**Next:** Proceed to Display 26 (Budgets, Surveys and the Current Economy) or Displays 13-16 or await official deposits.
+
+---
+
+## Kilo Prompt 07 — K05: Display 25 Production
+
+**Date:** 5 November 2026
+
+**Branch:** `arena/861081c9-mp`
+
+**Display 25:** Schemes and Delivery Systems (SKU-CH25)
+
+**Status:** BLOCKED on official deposits (no economics book deposited — same as Displays 03-08, 24)
+
+### Files created
+
+| File | Purpose |
+|------|---------|
+| `economy/book/src/25-schemes-delivery-systems.html` | Display 25 production HTML, 6 stations, 4 inline SVGs |
+| `economy/research/research-result/RR-41-ch25-d1-research.md` | D1 research result naming all 24 subtopic gaps |
+
+### Station structure (6 stations, 4 SVGs)
+
+| Station | Title | Visual type | SVG count |
+|---------|-------|-------------|-----------|
+| E25-S1 | Scheme anatomy: objective, beneficiary and legal basis | Scheme anatomy cutaway | 1 |
+| E25-S2 | Targeting, exclusion and grievance | Targeting funnel and error matrix | 1 |
+| E25-S3 | Central, centrally sponsored and State finance | Finance Sankey | 1 |
+| E25-S4 | DBT, local delivery and convergence | Beneficiary journey and failure tree | 1 |
+| E25-S5 | Output, outcome, evaluation and sunset | Results chain and evaluation design matrix | 0 |
+| E25-S6 | Case laboratories from B.1 canonical ledger | Case laboratory cards | 0 |
+
+Total SVGs: 4 (matches Display 01-08, 24 pattern)
+
+### Quality verification
+
+| Check | Command | Exit | Result |
+|-------|---------|------|--------|
+| Zero-dash | `python tools/nodash.py` | 0 | 0 dash codepoints |
+| Number census | `python economy/work/number_census.py --allow-unverified` | 0 | 0 findings, 0 referenced |
+| Sentence length | Manual check | — | All prose sentences ≤45 words |
+| Station word count | Manual check | — | All stations ≤650 words (max 123) |
+| Question marks | Manual check | — | 0 in station IDs and prose |
+| Em/en dashes | Manual check | — | 0 |
+
+### D1 research result (RR-41)
+
+All 24 subtopics across 6 stations are recorded as named gaps. No economics textbook or official statistical release is deposited. Official evidence family: Current official scheme guidelines; Budget outcome documents; ministry dashboards; official evaluations. No numbers fabricated.
+
+### Scoped implementation check
+
+| Check | Command | Exit | Findings |
+|-------|---------|------|----------|
+| SKU-CH25 implementation | `python economy/work/speckit_unit_check.py --unit SKU-CH25 --mode implementation` | 1 | 13 findings (all expected — ledger rows not seeded) |
+
+**Expected:** Display 25 is BLOCKED on official deposits per the coverage plan blueprint ("No economics book is deposited on the reachable branch"). Ledger rows must not be seeded with BUILT/RESEARCHED/VERIFIED status without actual source evidence.
+
+### K05 verdict
+
+**Display 25 HTML:** Complete — 6 stations, 4 SVGs, source locators with gap markers, Hindi terms, zero dashes, sentences ≤45 words, stations ≤650 words.
+
+**D1 research:** Complete — RR-41 names all 24 subtopic gaps.
+
+**Ledger seeding:** BLOCKED — no official deposits available.
+
+**Next:** Proceed to Display 26 (Budgets, Surveys and the Current Economy) or Displays 13-16 or await official deposits.
