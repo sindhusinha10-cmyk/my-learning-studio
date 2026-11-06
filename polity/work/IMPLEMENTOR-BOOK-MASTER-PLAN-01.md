@@ -30,7 +30,7 @@ Seven verification layers, per the directive, with the present measured state.
 | 1 | fact and canonical source | in progress, page by page | source blocker table in section 5 |
 | 2 | cross book synthesis and coverage | in progress | gap gate TREATED 36, 0 absent |
 | 3 | pedagogical architecture | **paragraph ceiling closed**; station ceiling measured and blocked | `RETURN-RP01-PARAGRAPH-CEILING-01.md`, `RETURN-STATION-CEILING-01.md` |
-| 4 | static visuals SV01 | open, book wide sweep not started | 818 figures pass `figcheck` |
+| 4 | static visuals SV01 | **batch one drawn, 9 figures**; 64 SV01 findings open on 18 pages | `RETURN-BATCH1-VISUALS-01.md` |
 | 5 | arithmetic W8 | open | RP05 77 findings |
 | 6 | regression gates before each commit | **met for batch one** | GREEN 12/12, 2026-11-06 |
 | 7 | sign-off and Doubt Dossier | open, one return per chapter | none filed yet |
@@ -84,6 +84,7 @@ Worst pages before batch one, for the order of work:
 |---|---|---|---|---|
 | 1 | RP01 book wide, all 42 pages | 1365 to 0, 3846 paragraphs, 4 structural repairs, 11 hand repairs, 4 quotations to the house block pattern, tool with 6/6 self tests | `polity/work/RETURN-RP01-PARAGRAPH-CEILING-01.md` | `DEV_DONE` |
 | 2 | 650 word station ceiling | measured: 439 stations, 119 over, 139,729 words; blocked on the station set | `polity/work/RETURN-STATION-CEILING-01.md` | measured |
+| 4 | batch one visuals, nine station figures | 9 figures on 9 stations, 0 out of bounds, 11.00px floor, transcripts 0 problems, RP09 held at baseline | `polity/work/RETURN-BATCH1-VISUALS-01.md` | `DEV_DONE` |
 | 3 | RP06 exam traps, RP03 table, copy finding, station tool | RP06 11 to 0, RP03 1 to 0, copy 1 to 0, `split_stations.py` 6/6 and reverted for the plate contract | `polity/work/RETURN-PEDAGOGY-TRAPS-AND-TABLE-01.md` | `DEV_DONE` |
 
 ## 3. What is next, in the order it will be done

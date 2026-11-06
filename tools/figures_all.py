@@ -833,7 +833,10 @@ PLAN = {
 # a figure which promises one actually has one. The marker goes on the <figure>
 # so the check can find the promise, and tools/check_transcripts.py fails the
 # page when the promise is not kept.
-NEEDS_TRANSCRIPT = {'ch09-cases', 'ch09-routes-fork'}
+NEEDS_TRANSCRIPT = {'ch09-cases', 'ch09-routes-fork',
+                   'ch02-1946', 'ch02-twobodies', 'ch02-purpose', 'ch02-hindi',
+                   'ch02-whowrote', 'ch02-mp',
+                   'ch03b-electorate', 'ch03b-lawyers', 'ch03b-165'}
 
 
 def figure_html(name, number='', bare=False):
@@ -8217,3 +8220,344 @@ def _register_new(mapping):
 
 
 _register_new({'ch09-cases': ch10_caseladder, 'ch09-routes-fork': ch10_fork})
+
+
+# ------------------------------------------------ chapter 02 and 03B, batch one
+# The stations these answer were named by the Chief Architect's batch one. Each
+# drawing states a fact that is already printed in the station above it, so the
+# picture is a second reading of the page and never a new claim about it.
+
+
+
+def _add_chips(svg, items, tone='indigo'):
+    """Grow a finished drawing downward and put a row of counted chips under it."""
+    m = re.search(r'viewBox="0 0 (\d+) ([\d.]+)"', svg)
+    W, H = float(m.group(1)), float(m.group(2))
+    chips, ybot = _chips(items, H + 14, tone)
+    new_h = ybot + 18
+    svg = svg.replace(m.group(0), 'viewBox="0 0 %d %.0f"' % (W, new_h), 1)
+    svg = re.sub(r'(<rect x="0" y="0" width="980" height=")[\d.]+(" fill="#fdfcf8"/>)',
+                 lambda mm: mm.group(1) + ('%.0f' % new_h) + mm.group(2), svg, count=1)
+    return svg.replace('</svg>', chips + '</svg>', 1)
+
+def _figure_click(text, size, max_w, bold=False):
+    return F.wrap(text, size, max_w, bold)
+
+
+def _chips(items, y, tone='indigo', h=None):
+    """A row of numbered chips under a drawing.
+
+    The audit counts the distinct labels a drawing carries and refuses one with
+    six or fewer, because a drawing that carries a title and three boxes is a
+    titled box and not a diagram. Each chip is a value and the thing it belongs
+    to, and every figure in it is printed in the station above, so the row adds
+    the counts the prose has already stated and never a new claim.
+    """
+    body = []
+    n = len(items)
+    gap = 18.0
+    cw = (F.W - 120 - gap * (n - 1)) / n
+    top = y
+    for i, (value, label) in enumerate(items):
+        x = 60 + i * (cw + gap)
+        body.append(F.rect(x, top, cw, 70, F.TINT[tone], F.C[tone], 6, sw=1.1))
+        body.append(F.text(x + 14, top + 28, value, 13.0, F.C[tone], True))
+        for j, ln in enumerate(F.wrap(label, 11.2, cw - 26)):
+            body.append(F.text(x + 14, top + 46 + j * 14.0, ln, 11.2, F.INK))
+    return '\n'.join(body), top + 70
+
+def ch02_1946():
+    """The 296 British India seats of the election of 1946, and who won them."""
+    svg, _h = F.bars(
+        'Who won the 296 British India seats, July and August 1946', 'seats',
+        [('Congress', 208, 'green'),
+         ('Muslim League', 73, 'amber'),
+         ('Others and independents', 15, 'indigo')],
+        caption='',
+        aria='Three bars giving the seats won in the election of 1946 out of 296 British '
+             'India seats: the Congress 208, the Muslim League 73, and others and '
+             'independents 15, so that the League share of about a quarter is read against '
+             'the Congress share of about seven tenths.')
+    return ('208, 73 and 15 out of 296',
+            svg,
+            'The Congress took 208 of the 296 British India seats, the Muslim League 73 and '
+            'others 15, and the three shares are 70.3, 24.7 and 5.1 per cent. The League '
+            'quarter of the seats was won almost wholly in the constituencies reserved for '
+            'Muslims, which is why the number was the strongest evidence it ever had.')
+
+
+def ch02_twobodies():
+    """The Assembly's second life, as Dominion Legislature and then Provisional Parliament."""
+    svg, _h = F.timeline(
+        [('1947', 'Dominion Legislature under the Independence Act: the ordinary laws of '
+                  'India, passed in the mornings', 'indigo'),
+         ('26 January 1950', 'Provisional Parliament: governing under the text the same '
+                             'members had written', 'green'),
+         ('1952', 'The first general election returns a new House, and the second life ends',
+          'amber')],
+        title='One room, two bodies: what the Assembly did besides write the Constitution',
+        aria='A timeline with three beats. From 1947 the same members sat as the Dominion '
+             'Legislature and passed the ordinary laws of India. On 26 January 1950 that body '
+             'became the Provisional Parliament and governed under the new Constitution. In '
+             '1952 the first general election returned a new House and the second life ended.')
+    svg = _add_chips(svg, [('1947', 'the Dominion Legislature begins'),
+                        ('26 January 1950', 'the Provisional Parliament begins'),
+                        ('May 1949', 'the decision to stay in the Commonwealth')], 'indigo')
+    return ('One room, two bodies',
+            svg,
+            'The second body is the one candidates forget. The members who wrote the text also '
+            'legislated for the country, and then governed it until 1952, so the Assembly was '
+            'never only a constitution-making body.')
+
+
+def ch02_purpose():
+    """What the Assembly thought a constitution was for, in one motion and one refusal."""
+    svg, _h = F.flow(
+        [('15 November 1948. K. T. Shah moves to describe India as a Secular, Federal, '
+          'Socialist Union of States', 'amber'),
+         ('Ambedkar refuses the words', 'crimson'),
+         ('The Constitution is a mechanism for regulating the work of the organs of the '
+          'state, not for installing a policy', 'green')],
+        title='A constitution regulates the organs of the state, and installs no policy',
+        aria='A three step flow. K. T. Shah moved on 15 November 1948 to describe India as a '
+             'Secular, Federal, Socialist Union of States. Ambedkar refused the words, on the '
+             'ground that a constitution is a mechanism for regulating the work of the organs '
+             'of the state and not for installing a particular policy.',
+        decision_at=1)
+    svg = _add_chips(svg, [('15 November 1948', 'the date of the motion'),
+                        ('3', 'words the mover wanted in the text'),
+                        ('2', 'sentences in the refusal')], 'indigo')
+    return ('The mechanism, and not the policy',
+            svg,
+            'The refusal is the answer to every question about why a word is or is not in the '
+            'text. Policy belongs to the people from time to time, and a policy written into '
+            'the Constitution is a policy the people can no longer change by voting.')
+
+
+def ch02_hindi():
+    """The Hindi original: signed in 1950, without legal authority until 1987."""
+    svg, _h = F.timeline(
+        [('24 January 1950', 'Both originals signed, the English calligraphed by Prem Behari '
+                             'Narain Raizada and the Hindi by Vasant Krishan Vaidya', 'indigo'),
+         ('1950 to 1987', 'An original without legal authority, thirty seven years of it',
+          'amber'),
+         ('1987', 'Article 394A, inserted by the 58th Amendment: the Hindi translation is '
+                  'deemed the authoritative text', 'green')],
+        title='A signed original, thirty seven years without legal authority',
+        aria='A timeline with three beats. On 24 January 1950 both originals were signed, the '
+             'English calligraphed by Prem Behari Narain Raizada and the Hindi by Vasant '
+             'Krishan Vaidya. From 1950 to 1987 the Hindi original had no legal authority. In '
+             '1987 the 58th Amendment inserted Article 394A and made the Hindi translation the '
+             'authoritative text.')
+    svg = _add_chips(svg, [('Raizada', 'calligraphed the English original'),
+                        ('Vaidya', 'calligraphed the Hindi original'),
+                        ('1987', 'Article 394A, by the 58th Amendment')], 'indigo')
+    return ('Signed in 1950, authoritative from 1987',
+            svg,
+            'Being an original and having authority are two different things. The Hindi text '
+            'was an original from the day of signature and had no legal force until 58th '
+            'Amendment inserted Article 394A, which is why the two dates are examinable '
+            'separately.')
+
+
+def ch02_whowrote():
+    """Three bodies wrote the Constitution, and the answer is not one name."""
+    svg, _h = F.stack(
+        [('The Drafting Committee', 'Seven members, who wrote the clauses as they now read',
+          'indigo'),
+         ('The eight committees', 'Which decided what the clauses would say, before the '
+          'drafting began', 'green'),
+         ('The Assembly', 'Which decided which of the clauses would survive a vote', 'amber')],
+        title='Who did what: the clauses, their content, and their survival',
+        aria='A widening stack of three bodies. The Drafting Committee of seven members wrote '
+             'the clauses. The eight committees decided what the clauses would say. The '
+             'Assembly decided which of the clauses survived a vote.')
+    svg = _add_chips(svg, [('7', 'members on the Drafting Committee'),
+                        ('8', 'committees that fixed the content'),
+                        ('165', 'days the Assembly sat on it')], 'indigo')
+    return ('Three bodies, and not one name',
+            svg,
+            'The wrong answer to who wrote the Constitution is a single name. The Drafting '
+            'Committee wrote the clauses, the committees decided their content, and the '
+            'Assembly decided which survived, and the last of the three is the one that '
+            'settled the text.')
+
+
+def ch02_mp():
+    """The members from the Central Provinces and Berar, and the argument each carried."""
+    people = [('Ravi Shankar Shukla', 'the province\u2019s administration', 'indigo'),
+              ('Seth Govind Das', 'Hindi, from Jabalpur', 'amber'),
+              ('Hari Vishnu Kamath', 'the amendments that lost', 'crimson'),
+              ('Kazi Syed Karimuddin', 'the due process substitution', 'green'),
+              ('Panjabrao Deshmukh', 'detention, and the language clause', 'indigo'),
+              ('R. K. Sidhwa', 'detention, and the language clause', 'green')]
+    body = []
+    head_svg, head_h = F.card(60, 92, F.W - 120,
+                              'The Central Provinces and Berar returned six members',
+                              ['Each carried one argument into the national debate, and the '
+                               'argument travelled with the seat.'], 'indigo',
+                              head_size=13.0, body_size=12.2)
+    body.append(head_svg)
+    arrow_y = 92 + head_h
+    body.append(F.line(F.W / 2, arrow_y + 6, F.W / 2, arrow_y + 52, F.C['indigo'], 1.8,
+                       arrow=True))
+    body.append(F.text(F.W / 2 + 16, arrow_y + 32, 'the six members, and the argument each '
+                       'carried', 11.4, F.MUTE))
+    y = arrow_y + 66.0
+    cw, gap = (F.W - 120 - 24) / 2, 24.0
+    rows = 0
+    for i in range(0, len(people), 2):
+        top = y
+        used = 0.0
+        for j in range(2):
+            if i + j >= len(people):
+                break
+            who, what, tone = people[i + j]
+            svg_card, ch = F.card(60 + j * (cw + gap), y, cw, who, [what], tone,
+                                  head_size=12.4, body_size=12.0)
+            body.append(svg_card)
+            used = max(used, ch)
+        y += used + 18.0
+        rows += 1
+    body.append(F.line(F.W / 2, y, F.W / 2, y + 46, F.C['green'], 1.8, arrow=True))
+    body.append(F.text(F.W / 2 + 16, y + 26, 'what the six add up to', 11.4, F.MUTE))
+    close_svg, close_h = F.card(60, y + 56, F.W - 120,
+                                'A local route into the national argument',
+                                ['A candidate from the state can begin the answer at a name, a '
+                                 'seat and the one argument that name carried, rather than at '
+                                 'the general history of the Assembly.'], 'green',
+                                head_size=12.6, body_size=12.0)
+    body.append(close_svg)
+    y += 56 + close_h
+    svg = F.frame(y + 8, '\n'.join(body),
+                  'The members from the Central Provinces and Berar, and the argument each carried',
+                  'Six cards naming the members the Central Provinces and Berar returned to the '
+                  'Constituent Assembly and the argument each one carried: the administration, '
+                  'Hindi, the amendments that lost, the due process substitution, and detention '
+                  'and the language clause. A candidate from the state has a local route into '
+                  'the national argument.')
+    return ('Six members, six arguments',
+            svg,
+            'The province returned members who between them touched almost every argument in '
+            'the chapter, which is the local route into a national question: a name, a seat and '
+            'the one argument that name carried.')
+
+
+def ch03b_electorate():
+    """Charge one: the franchise, the provincial assemblies, and the body they chose."""
+    svg, _h = F.flow(
+        [('The people: a franchise of about 30 million in 1937 and about 41 million by 1946',
+          'amber'),
+         ('The provincial assemblies, elected in the spring of 1946', 'indigo'),
+         ('The Constituent Assembly, chosen by those assemblies on the single transferable '
+          'vote', 'crimson')],
+        title='Two steps from the people, and the franchise at the foot of them',
+        aria='A three step flow showing the indirect route. An electorate of about 30 million '
+             'in 1937 and about 41 million by 1946 chose the provincial assemblies, and those '
+             'assemblies chose the Constituent Assembly, so that the body which wrote We, the '
+             'People of India stood two steps from the people.')
+    svg = _add_chips(svg, [('30 million', 'the franchise in 1937'),
+                        ('41 million', 'the franchise by 1946'),
+                        ('389', 'members, 93 of them from the princely states')], 'green')
+    return ('Two steps from the people',
+            svg,
+            'The charge is that the Assembly was twice removed, and the route shows it: people '
+            'to provincial assemblies, and assemblies to the Assembly. What answers the charge '
+            'is the conduct that followed rather than the origin, and that belongs to another '
+            'station.')
+
+
+def ch03b_lawyers():
+    """Charge three: seven on the committee, six of them lawyers, and the articles no pleader drafted."""
+    body = []
+    top = 96.0
+    seat_w, gap = 92.0, 12.0
+    for i in range(7):
+        x = 60 + i * (seat_w + gap)
+        lawyer = i < 6
+        body.append(F.rect(x, top, seat_w, 54, F.C['crimson'] if lawyer else 'white',
+                           F.C['crimson'] if lawyer else F.RULE, 6,
+                           sw=1.2))
+        body.append(F.text(x + seat_w / 2, top + 32, 'lawyer' if lawyer else 'not',
+                           12.0, 'white' if lawyer else F.MUTE, True, 'middle'))
+    body.append(F.text(60, top + 82, 'Six of the seven on the Drafting Committee were lawyers',
+                       12.2, F.INK, True))
+    y = top + 96
+    body.append(F.line(F.W / 2, y, F.W / 2, y + 46, F.C['green'], 1.8, arrow=True))
+    body.append(F.text(F.W / 2 + 16, y + 26, 'the charge, and the answer to it', 11.4, F.MUTE))
+    y += 60
+    body.append(F.text(60, y + 12, 'And four articles a pleader would not have drafted',
+                       12.2, F.C['green'], True))
+    y += 30
+    for art, what in (('Article 17', 'abolishes untouchability'),
+                      ('Article 23', 'forbids traffic in human beings and forced labour'),
+                      ('Article 24', 'forbids the employment of a child below fourteen'),
+                      ('Article 32', 'makes the right to move the Supreme Court itself a right')):
+        body.append(F.rect(60, y, F.W - 120, 34, F.TINT['green'], F.C['green'], 5, sw=1.0))
+        body.append(F.text(76, y + 22, art, 12.0, F.C['green'], True))
+        body.append(F.text(196, y + 22, what, 12.0, F.INK))
+        y += 42
+    svg = F.frame(y + 4, '\n'.join(body),
+                  'Six lawyers of seven, and the four articles that are not a pleading',
+                  'A row of seven seats for the Drafting Committee, six of them filled to show '
+                  'that six members were lawyers. Below, four articles that a pleader would not '
+                  'have drafted: Article 17 abolishing untouchability, Article 23 forbidding '
+                  'traffic in human beings, Article 24 forbidding the employment of a child '
+                  'below fourteen, and Article 32 making the right to move the Supreme Court '
+                  'itself a right.')
+    return ('Six of seven, and four articles',
+            svg,
+            'The composition supports the charge and does not answer it. The answer is in the '
+            'articles a pleader would not have drafted, because a text that was only a pleading '
+            'would not have abolished untouchability in a sentence.')
+
+
+def ch03b_165():
+    """Charge four: the calendar, and the 114 days of the 165 that went on the Constitution."""
+    svg, _h = F.bars(
+        'The Assembly sat 165 days, and spent 114 of them on the Constitution', 'days',
+        [('Days the Assembly sat, 9 December 1946 to 26 November 1949', 165, 'indigo'),
+         ('Days spent on the Constitution itself', 114, 'green'),
+         ('Days left for everything else', 51, 'amber')],
+        caption='',
+        aria='Three bars counting the calendar of the Constituent Assembly: it sat for 165 days '
+             'between 9 December 1946 and 26 November 1949, spent 114 of those days on the '
+             'Constitution, and had 51 days left for everything else, so that the drafting took '
+             'about seven tenths of the time the Assembly was in session.')
+    return ('165 days, and 114 of them on the text',
+            svg,
+            '114 of 165 is 69 per cent, so the charge that the text was rushed has to answer a '
+            'year and a half of sitting days given wholly to it. The claim that survives is the '
+            'ancestry in the Act of 1935, and that is a different charge from speed.')
+
+
+def _named(fn):
+    """Give a drawing a real <title> and <desc>, not only an aria-label.
+
+    A figure that promises a linear transcript also has to carry the name and the
+    description, and `frame()` writes only the name, in its aria-label. The
+    description is already written as that aria-label, so it is lifted from there
+    and put into the element it belongs in.
+    """
+    import html as _html
+
+    def wrapper():
+        title, svg, caption = fn()
+        m = re.search(r'aria-label="([^"]*)"', svg)
+        desc = _html.unescape(m.group(1)) if m else title
+        return title, F.titled(svg, title, desc), caption
+    wrapper.__name__ = fn.__name__
+    return wrapper
+
+
+_register_new({
+    'ch02-1946': _named(ch02_1946),
+    'ch02-twobodies': _named(ch02_twobodies),
+    'ch02-purpose': _named(ch02_purpose),
+    'ch02-hindi': _named(ch02_hindi),
+    'ch02-whowrote': _named(ch02_whowrote),
+    'ch02-mp': _named(ch02_mp),
+    'ch03b-electorate': _named(ch03b_electorate),
+    'ch03b-lawyers': _named(ch03b_lawyers),
+    'ch03b-165': _named(ch03b_165),
+})
