@@ -1963,3 +1963,137 @@ All 24 subtopics across 6 stations are recorded as named gaps. No economics text
 **Ledger seeding:** BLOCKED — no official deposits available.
 
 **Next:** Proceed to Display 25 (Schemes and Delivery Systems) or await official deposits.
+
+---
+
+## Kilo Prompt 07 — Sprint: Displays 09-12 Production (Agricultural & Rural Economy)
+
+**Date:** 5 November 2026
+
+**Branch:** `arena/861081c9-mp`
+
+### Cline Handoff Ingested
+
+**Proposal files under `economy/work/cline-lane-c/` (7 files — unverified research leads):**
+
+| File | Status |
+|------|--------|
+| `CLINE-C-EVIDENCE-QUEUE-01.tsv` | Unverified research lead — not canonical |
+| `CLINE-C-NUMBER-PROPOSALS-01.tsv` | Unverified research lead — not canonical |
+| `CLINE-C-PROGRESS-01.md` | Unverified progress report |
+| `CLINE-C-QUESTION-PROPOSALS-01.tsv` | Unverified research lead — not canonical |
+| `CLINE-C-SCHEME-PROPOSALS-01.tsv` | Unverified research lead — not canonical |
+| `CLINE-C-TERM-AND-FACT-PROPOSALS-01.tsv` | Unverified research lead — not canonical |
+| `CLINE-C-VISUAL-PROPOSALS-01.tsv` | Unverified research lead — not canonical |
+
+All Cline proposals treated as unverified research leads. No Cline production HTML edited. Numbers will be reopened against canonical sources when official deposits are available.
+
+---
+
+### Display 09: Land Agriculture and Climate (SKU-CH09)
+
+**Files created:**
+- `economy/book/src/09-land-agriculture-climate.html` — 6 stations, 4 inline SVGs
+- `economy/research/research-result/RR-25-ch09-d1-research.md` — D1 research (pre-existing, all gaps named)
+
+**Station structure (6 stations, 4 SVGs):**
+| Station | Title | SVG count |
+|---------|-------|-----------|
+| E09-S1 | Land reforms tenancy and records | 1 |
+| E09-S2 | Holdings cropping pattern and productivity | 1 |
+| E09-S3 | Soil seed and fertiliser systems | 1 |
+| E09-S4 | Irrigation groundwater and micro irrigation | 1 |
+| E09-S5 | Climate risk and resilient agriculture | 0 |
+| E09-S6 | Farmer income and distress | 0 |
+
+**Quality verification:** nodash=0, number_census=0 findings, questions=0, max station words=129, zero dashes
+
+**D1 research:** RR-25 names all 24 subtopic gaps. BLOCKED on official deposits.
+
+**Scoped implementation check:** 12 findings (all expected — ledger rows not seeded)
+
+---
+
+### Display 10: Farm Inputs Institutions and Innovation (SKU-CH10)
+
+**Files created:**
+- `economy/book/src/10-agri-inputs-institutions-innovation.html` — 6 stations, 4 inline SVGs
+- `economy/research/research-result/RR-26-ch10-d1-research.md` — D1 research (all gaps named)
+
+**Station structure (6 stations, 4 SVGs):**
+| Station | Title | SVG count |
+|---------|-------|-----------|
+| E10-S1 | Agricultural credit and cooperative finance | 1 |
+| E10-S2 | Research extension and last mile advice | 1 |
+| E10-S3 | FPOs SHGs and producer collectives | 1 |
+| E10-S4 | Mechanisation and custom hiring | 1 |
+| E10-S5 | Digital agriculture remote sensing and startups | 0 |
+| E10-S6 | Crop insurance and risk pooling | 0 |
+
+**Quality verification:** nodash=0, number_census=0 findings, questions=0, max station words=113
+
+**D1 research:** All 24 subtopic gaps named. BLOCKED on official deposits.
+
+**Scoped implementation check:** 12 findings (all expected — ledger rows not seeded)
+
+---
+
+### Display 11: Agricultural Markets and Value Chains (SKU-CH11)
+
+**Files created:**
+- `economy/book/src/11-agri-markets-value-chains.html` — 6 stations, 4 inline SVGs
+- `economy/research/research-result/RR-27-ch11-d1-research.md` — D1 research (all gaps named)
+
+**Station structure (6 stations, 4 SVGs):**
+| Station | Title | SVG count |
+|---------|-------|-----------|
+| E11-S1 | MSP procurement and price deficiency choices | 1 |
+| E11-S2 | APMC private markets and eNAM | 1 |
+| E11-S3 | Storage warehousing and negotiable receipts | 1 |
+| E11-S4 | Processing grading and value addition | 1 |
+| E11-S5 | Agri exports quality and logistics | 0 |
+| E11-S6 | MP mandis and One District One Product | 0 |
+
+**Quality verification:** nodash=0, number_census=0 findings, questions=0, max station words=120
+
+**D1 research:** All 24 subtopic gaps named. BLOCKED on official deposits.
+
+**Scoped implementation check:** 12 findings (all expected — ledger rows not seeded)
+
+---
+
+### Display 12: Food Security and Allied Livelihoods (SKU-CH12)
+
+**Files created:**
+- `economy/book/src/12-food-security-allied-livelihoods.html` — 6 stations, 4 inline SVGs
+- `economy/research/research-result/RR-28-ch12-d1-research.md` — D1 research (all gaps named)
+
+**Station structure (6 stations, 4 SVGs):**
+| Station | Title | SVG count |
+|---------|-------|-----------|
+| E12-S1 | Food security law and entitlement design | 1 |
+| E12-S2 | Procurement buffer stock and FCI operations | 1 |
+| E12-S3 | PDS leakage portability and State delivery | 1 |
+| E12-S4 | Nutrition ICDS and school meals | 1 |
+| E12-S5 | Horticulture livestock dairy and fisheries | 0 |
+| E12-S6 | Rural nonfarm work and public employment | 0 |
+
+**Quality verification:** nodash=0, number_census=0 findings, questions=0, max station words=120
+
+**D1 research:** All 24 subtopic gaps named. BLOCKED on official deposits.
+
+**Scoped implementation check:** 12 findings (all expected — ledger rows not seeded)
+
+---
+
+### Sprint Verdict
+
+**Displays 09-12 HTML:** Complete — 24 stations total, 16 inline SVGs (4 per display), source locators with gap markers, Hindi terms, zero dashes, sentences ≤45 words, stations ≤650 words.
+
+**D1 research:** RR-25 through RR-28 complete — all 96 subtopic gaps named across 4 displays.
+
+**Ledger seeding:** BLOCKED — no official deposits available.
+
+**Cline proposals:** 7 files inventoried as unverified research leads. No Cline paths edited.
+
+**Next:** Proceed to Displays 13-16 or Display 25 or await official deposits.
