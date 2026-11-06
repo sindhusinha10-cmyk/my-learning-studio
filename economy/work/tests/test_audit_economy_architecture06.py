@@ -208,6 +208,9 @@ class Architecture06AuditTests(unittest.TestCase):
         path = self.root / "economy/research/MATHEMATICS-COVERAGE-LEDGER-01.tsv"
         fieldnames, rows = read_rows(path)
         rows[0]["research_status"] = "RESEARCHED"
+        rows[0]["derivation_requirement"] = "IDENTITY_DERIVATION_REQUIRED"
+        for field in ("formula_text", "symbol_table", "unit_of_result"):
+            rows[0][field] = ""
         write_rows(path, fieldnames, rows)
         result = self.run_audit()
         self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
