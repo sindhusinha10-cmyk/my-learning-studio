@@ -1,7 +1,8 @@
 # Mrunal and Economy Books: Page-Based Coverage Study
 
 **Branch:** `arena/861081c9-mp`.
-**Inspected content head:** `ddc3fe9f2065ae4d410bc57a2ded1f439552d7a3`.
+**Inspected content head:** `50f325204cf815a17a4279b34c63b3e5e5ba96a6`.
+**Scope correction:** The user means notes-type PDFs, not the solved-paper compilation. Fictional stories are optional, not a required template. Use relevant verified real incidents where available.
 **Purpose:** Identify every available book, examine every page, capture candidate claims and teaching methods, map them to the book, and independently check them. The programme is open, not complete.
 
 ## 1. Discovery, identity and limits
@@ -10,13 +11,15 @@ A recursive filename and path search for `mrunal`, `pcb` and the relevant handou
 
 | ID | Source and identity | Pages | Inspection status |
 |---|---|---:|---|
-| MR-PCB9 | `economy/resource/EF7_HDT_MicroEconomics_PCB9.pdf`; SHA-256 `50a96fb781622be3428310f95274361a12d98e8033640a51578004ce2b02ba9c` | 29 | All page text layers opened. Page 1 also visually opened. Text extraction damages Hindi and symbols, and may miss visual content. Other page images remain unreviewed. |
-| MR-PCB5 | `economy/resource/FAQ_MASTERFILE_PCB5_Mrunal_Economy.pdf`; SHA-256 `22dc941636b066b8d072db66bafed7200190c57cc21726a96bd6f51e9fe27d93` | 321 | First physical page image opened. The remainder is not page-by-page reviewed. It is a broad FAQ with examination strategy as well as subject questions, not necessarily a complete Economy textbook. |
-| MR-SOLVED-CANDIDATE | `economy/resource/exam/26 Years UPSC IAS IPS Prelims Topic-wise Solved Papers 1  2 (1995 - 2020) 11th Edition (Mrunal Patel) (Z-Library).pdf`; SHA-256 `3f35ba37977cb3009517a1c6130b897d4fa71f81e44bd0699eed6c1d735c367a` | 604 | Physical pages 1 to 3 visually opened. The visible contents attributes the planner and strategy to Mrunal. Do not assume that this proves authorship of every solution. This commercial compilation is not an official question paper or answer key. |
+| MR-PCB9 | `economy/resource/EF7_HDT_MicroEconomics_PCB9.pdf`; SHA-256 `50a96fb781622be3428310f95274361a12d98e8033640a51578004ce2b02ba9c` | 29 | All 29 page text layers and page images initially opened. Text extraction damages Hindi and symbols. Claim capture, full visual detail checking, verification and mapping are incomplete. |
+| MR-PCB5 | `economy/resource/FAQ_MASTERFILE_PCB5_Mrunal_Economy.pdf`; SHA-256 `22dc941636b066b8d072db66bafed7200190c57cc21726a96bd6f51e9fe27d93` | 321 | Physical pages 1 to 13 initially visually opened. Pages 2 to 13 are contents, not the linked answers. The remainder is not page-by-page reviewed. It is a broad FAQ with examination strategy as well as subject questions, not necessarily a complete Economy textbook. |
+| MR-SOLVED-CANDIDATE | `economy/resource/exam/26 Years UPSC IAS IPS Prelims Topic-wise Solved Papers 1  2 (1995 - 2020) 11th Edition (Mrunal Patel) (Z-Library).pdf`; SHA-256 `3f35ba37977cb3009517a1c6130b897d4fa71f81e44bd0699eed6c1d735c367a` | 604 | OUTSIDE the clarified notes request. Historical candidate only. Its inclusion in the inventory does not count towards notes coverage. |
 
 `ECONOMY-PDF-INVENTORY-01.tsv` records 20 reachable Economy PDF files, including two exam sources, actual page counts, SHA-256 hashes, text-layer sample and bookmark counts. It is an inventory, not a claim that all sources have been read. The 18 resource PDFs and the two exam PDFs are kept distinct. The file `economy/research/06-mrunal-pcb5.md` is an existing text extraction, not a separate book. `07-mrunal-pcb9.md` is likewise an extraction, not another edition.
 
-`MRUNAL-PAGE-REVIEW-LEDGER-01.tsv` contains one row for each of the 954 pages across the three identified candidates. The 29 PCB9 rows describe the actual opened text at page level. The other 925 rows are not marked as reviewed except for the four page images explicitly identified above. These are page inventory rows, not individual fact verification or proof of production coverage.
+`MRUNAL-PAGE-REVIEW-LEDGER-01.tsv` retains 954 inventory rows, but the `request_scope` field excludes all 604 solved-paper rows from the notes request. The two currently identified notes candidates total 350 pages. Initial page images have been opened for all 29 PCB9 pages and PCB5 pages 1 to 13. PCB5 pages 14 to 321 remain unopened in this review. The ledger is not a claim-level verification or proof of production coverage.
+
+A text-layer scan of the 18 top-level Economy PDFs found named Mrunal or PCB text in PCB9 and PCB5. Several resources contain sparse or image-only pages, so this cannot establish that no other notes exist. Inspect title pages and OCR where needed. Request filenames or deposits for other intended notes if they cannot be located.
 
 ## 2. What a complete check requires
 
@@ -53,8 +56,9 @@ The following is a **partial triage**, not an exhaustive fact register. All 29 t
 
 ## 4. Current next work
 
-- Visually inspect PCB9 pages 2 to 29, including diagrams and extracted Hindi. Capture individual claims with exact locators, dispositions, independent authorities and exact output homes. Mark every page as incomplete until this is done.
-- Begin PCB5 sequentially from physical page 2. Distinguish contents pages, strategy, course logistics and economics claims. Route meaningful knowledge rather than assuming all 321 pages are Economy facts.
-- Review the solved-paper compilation's physical pages sequentially, with official source and key verification. Its topic-wise format and commercial answer explanations do not prove official provenance.
-- Expand identity checks to every inventoried Economy PDF. Continue the Aman study and other subject branch obligations in parallel; this request does not supersede them.
-- Run ledger completeness validation after each batch. Record the exact inspected and pushed commits. Do not mark research ingested, figures built, human proof complete or a unit accepted merely because a page row exists.
+- Reinspect PCB9 page details, Hindi and equations. Capture individual claims with exact locators, dispositions, independent authorities and proposed output homes. All pages remain incomplete.
+- Continue PCB5 from physical page 14, distinguish contents from actual answers, and prioritise subject claims. A contents entry does not establish that its answer was reviewed.
+- Do not review the solved-paper compilation as fulfilment of the notes request. Other books remain within the overall separate all-books programme.
+- Expand identity checks to all inventoried Economy PDFs and other branches. Image-only and sparse-text sources require visual opening or OCR. Continue Aman and other subject obligations.
+- Apply the user clarification over any contrary blanket interpretation of `economy/blueprints/ECON-NARRATIVE-REAL-WORLD-GUIDELINE-01.md`: do not mandate fiction or a narrative for each topic. Treat that guideline's suggested incidents and figures as leads, not independently verified facts.
+- Run ledger completeness validation, record inspected and pushed commits, and never mark a unit accepted merely because a page row exists.
