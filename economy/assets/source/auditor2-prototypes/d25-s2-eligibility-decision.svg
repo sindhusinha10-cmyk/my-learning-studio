@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 680" role="img" aria-labelledby="title desc">
+  <title id="title">A fictional eligibility and receipt matrix</title>
+  <desc id="desc">Fourteen fictional applicants are classified by eligibility and whether they received a benefit. Eight eligible people received it, two eligible people did not, one ineligible person received it, and three ineligible people did not. Exclusion among eligible people is two of ten. Inclusion of ineligible people among recipients is one of nine. The numbers are invented for teaching and are not scheme data.</desc>
+  <rect width="960" height="680" fill="#ffffff"/>
+  <text x="40" y="47" font-family="Arial, sans-serif" font-size="27" font-weight="bold" fill="#17283b">Fictional example: eligibility and receipt</text>
+  <text x="40" y="80" font-family="Arial, sans-serif" font-size="20" fill="#374151">Fourteen invented applicants. This is not a real scheme or survey.</text>
+  <rect x="250" y="112" width="320" height="62" fill="#e8eef5" stroke="#304d6d" stroke-width="2"/>
+  <rect x="570" y="112" width="320" height="62" fill="#e8eef5" stroke="#304d6d" stroke-width="2"/>
+  <text x="410" y="151" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="bold" fill="#17283b">Received benefit</text>
+  <text x="730" y="151" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="bold" fill="#17283b">Did not receive</text>
+  <rect x="40" y="174" width="210" height="135" fill="#f2f5f7" stroke="#304d6d" stroke-width="2"/>
+  <rect x="40" y="309" width="210" height="135" fill="#f2f5f7" stroke="#304d6d" stroke-width="2"/>
+  <text x="145" y="248" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#17283b">Eligible</text>
+  <text x="145" y="383" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#17283b">Not eligible</text>
+  <rect x="250" y="174" width="320" height="135" fill="#edf7f0" stroke="#304d6d" stroke-width="2"/>
+  <rect x="570" y="174" width="320" height="135" fill="#fff3dd" stroke="#304d6d" stroke-width="2"/>
+  <rect x="250" y="309" width="320" height="135" fill="#fff3dd" stroke="#304d6d" stroke-width="2"/>
+  <rect x="570" y="309" width="320" height="135" fill="#edf7f0" stroke="#304d6d" stroke-width="2"/>
+  <text x="410" y="227" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" font-weight="bold" fill="#17283b">8</text>
+  <text x="410" y="265" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#17283b">Eligible recipients</text>
+  <text x="730" y="227" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" font-weight="bold" fill="#17283b">2</text>
+  <text x="730" y="265" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#17283b">Eligible, excluded</text>
+  <text x="410" y="362" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" font-weight="bold" fill="#17283b">1</text>
+  <text x="410" y="400" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#17283b">Ineligible recipient</text>
+  <text x="730" y="362" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" font-weight="bold" fill="#17283b">3</text>
+  <text x="730" y="400" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#17283b">Ineligible, no benefit</text>
+  <text x="40" y="500" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#17283b">Exclusion among eligible: 2 / (8 + 2) = 20%</text>
+  <text x="40" y="545" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#17283b">Ineligible among recipients: 1 / (8 + 1) = 11.1%</text>
+  <text x="40" y="592" font-family="Arial, sans-serif" font-size="19" fill="#374151">The two percentages answer different questions and use different bases.</text>
+  <text x="40" y="626" font-family="Arial, sans-serif" font-size="19" fill="#374151">Definitions may vary. Always state the population and denominator.</text>
+</svg>
