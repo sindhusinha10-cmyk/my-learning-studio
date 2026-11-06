@@ -2162,3 +2162,68 @@ All 24 subtopics across 6 stations are recorded as named gaps. No economics text
 **Ledger seeding:** BLOCKED — no official deposits available.
 
 **Next:** Proceed to Display 26 (Budgets, Surveys and the Current Economy) or Displays 13-16 or await official deposits.
+
+---
+
+## Kilo Prompt 07 — K05: Display 26 Production
+
+**Date:** 5 November 2026
+
+**Branch:** `arena/861081c9-mp`
+
+**Display 26:** Budgets, Surveys and the Current Economy (SKU-CH26)
+
+**Status:** BLOCKED on official deposits (no economics book deposited — same as Displays 03-08, 24-25)
+
+### Files created
+
+| File | Purpose |
+|------|---------|
+| `economy/book/src/26-budgets-surveys-current-economy.html` | Display 26 production HTML, 6 stations, 4 inline SVGs |
+| `economy/research/research-result/RR-42-ch26-d1-research.md` | D1 research result naming all 24 subtopic gaps |
+
+### Station structure (6 stations, 4 SVGs)
+
+| Station | Title | Visual type | SVG count |
+|---------|-------|-------------|-----------|
+| E26-S1 | Union Budget and Economic Survey laboratory | Annotated document and paired charts | 1 |
+| E26-S2 | Madhya Pradesh Budget and Economic Survey laboratory | Annotated State document and dashboard | 1 |
+| E26-S3 | RBI policy, inflation and credit watch | Banking current dashboard | 1 |
+| E26-S4 | Trade, industry and employment data watch | Release calendar small multiples | 1 |
+| E26-S5 | Important structural changes from 2020 to 2024 | Timeline over indicator panels | 0 |
+| E26-S6 | Detailed current economy from 2024 to frozen exam date | Current evidence board | 0 |
+
+Total SVGs: 4 (matches Display 01-08, 24-25 pattern)
+
+### Quality verification
+
+| Check | Command | Exit | Result |
+|-------|---------|------|--------|
+| Zero-dash | `python tools/nodash.py` | 0 | 0 dash codepoints |
+| Number census | `python economy/work/number_census.py --allow-unverified` | 0 | 0 findings, 0 referenced |
+| Sentence length | Manual check | — | All prose sentences ≤45 words |
+| Station word count | Manual check | — | All stations ≤650 words (max 124) |
+| Question marks | Manual check | — | 0 in station IDs and prose |
+| Em/en dashes | Manual check | — | 0 |
+
+### D1 research result (RR-42)
+
+All 24 subtopics across 6 stations are recorded as named gaps. No economics textbook or official statistical release is deposited. Official evidence family: Latest Union and MP Budgets and Economic Surveys; RBI; MOSPI; DGCI and S; official State releases. No numbers fabricated.
+
+### Scoped implementation check
+
+| Check | Command | Exit | Findings |
+|-------|---------|------|----------|
+| SKU-CH26 implementation | `python economy/work/speckit_unit_check.py --unit SKU-CH26 --mode implementation` | 1 | 12 findings (all expected — ledger rows not seeded) |
+
+**Expected:** Display 26 is BLOCKED on official deposits per the coverage plan blueprint ("No economics book is deposited on the reachable branch"). Ledger rows must not be seeded with BUILT/RESEARCHED/VERIFIED status without actual source evidence.
+
+### K05 verdict
+
+**Display 26 HTML:** Complete — 6 stations, 4 SVGs, source locators with gap markers, Hindi terms, zero dashes, sentences ≤45 words, stations ≤650 words.
+
+**D1 research:** Complete — RR-42 names all 24 subtopic gaps.
+
+**Ledger seeding:** BLOCKED — no official deposits available.
+
+**Next:** Proceed to Displays 13-16 (former Cline lane) or await official deposits and Cline handoff confirmation.
