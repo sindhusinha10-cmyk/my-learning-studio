@@ -52,6 +52,7 @@ OPEN=(
   "station words|station_words.py|"
   "register|register_check.py|"
   "by hand|byhand_check.py|"
+  "transcripts|check_transcripts.py|"
 )
 
 rows=()

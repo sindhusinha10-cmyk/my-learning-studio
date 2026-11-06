@@ -834,6 +834,9 @@ PLAN = {
 # so the check can find the promise, and tools/check_transcripts.py fails the
 # page when the promise is not kept.
 NEEDS_TRANSCRIPT = {'ch09-cases', 'ch09-routes-fork',
+                   'ch09-twoquestions', 'ch09-preamble2024', 'ch09-paperlists',
+                   'ch09-mpamend', 'ch09-windows', 'ch09-card', 'ch09-features',
+                   'ch12-clocks', 'ch12-schedule2', 'ch12-card',
                    'ch02-1946', 'ch02-twobodies', 'ch02-purpose', 'ch02-hindi',
                    'ch02-whowrote', 'ch02-mp',
                    'ch03b-electorate', 'ch03b-lawyers', 'ch03b-165'}
@@ -8115,92 +8118,115 @@ FIGS.update(_ACTS)
 
 # ------------------------------------------------- chapter 09, the ladder of cases
 def ch10_caseladder():
-    svg, _ = F.ladder([
+    """Ten decisions on one spine, each in one line, as a ladder and not a panel."""
+    rungs = [
         ('1951', 'Shankari Prasad', 'Article 368 is unlimited', 'indigo'),
-        ('1965', 'Sajjan Singh', 'the same, with two doubts', 'indigo'),
-        ('1967', 'Golaknath', 'no right may be amended', 'crimson'),
+        ('1965', 'Sajjan Singh', 'the same, with two doubts recorded', 'indigo'),
+        ('1967', 'Golaknath', 'no fundamental right may be amended', 'crimson'),
         ('1973', 'Kesavananda', 'wide, but not unlimited', 'green'),
         ('1975', 'Indira Gandhi', 'elections are basic', 'amber'),
-        ('1980', 'Minerva Mills', 'a limited power is basic', 'green'),
-        ('1981', 'Waman Rao', 'entries after 1973 are tested', 'indigo'),
-        ('2007', 'Coelho', 'no full protection after 1973', 'amber'),
-        ('2015', 'The NJAC case', 'the 99th Amendment falls', 'crimson'),
-        ('2024', 'Balram Singh', 'the Preamble is amendable', 'green'),
-    ], 'Ten decisions, 1951 to 2024',
-        'Ten rungs climb from Shankari Prasad in 1951, which read Article 368 as unlimited, through '
-        'Kesavananda in 1973, which read it as wide but not unlimited, to the NJAC case in 2015 and '
-        'the Preamble case in 2024.',
-        note='Read the rungs as one question asked ten times: how much may a majority change without '
-             'ceasing to be a majority under this Constitution. Shankari Prasad answered "everything", '
-             'Golaknath answered "not the rights", and Kesavananda answered "not the structure". The '
-             'Ninth Schedule rule is narrower than it is often stated: what Waman Rao held open was '
-             'the testing of laws added by constitutional amendment on or after 24 April 1973, and '
-             'Coelho put it that such a law has not the full protection of Article 31B. Open to '
-             'attack is not the same as void, and a law before that date is not thereby declared '
-             'safe in every respect. Two of the ten struck an amendment down: 1975 and 2015.')
+        ('1980', 'Minerva Mills', 'a limited power is itself basic', 'green'),
+        ('1981', 'Waman Rao', 'entries from 24 April 1973 are open to test', 'indigo'),
+        ('2007', 'Coelho', 'no full protection after that date', 'amber'),
+        ('2015', 'The NJAC case', 'the Ninety ninth Amendment is held void', 'crimson'),
+        ('2024', 'Balram Singh', 'the Preamble is within Article 368', 'green'),
+    ]
+    body, y = [], 66
+    size = F.fs(14.7)
+    for i, (year, case, holding, tone) in enumerate(rungs):
+        rs = '%s  %s: %s' % (year, case, holding)
+        assert F.tw(rs, size) < 790, rs
+        h = 40.0
+        body.append(F.rect(60, y, 860, h, F.TINT[tone], F.C[tone], 6, sw=1.1))
+        body.append(F.rect(60, y, 4, h, F.C[tone]))
+        body.append(F.text(80, y + 26, rs, size))
+        if i < len(rungs) - 1:
+            body.append(F.line(490, y + h, 490, y + h + 12, F.MUTE, 1.3, arrow=True))
+        y += h + 12
+    note = ('Ten rungs ask one question ten times: how much may a majority change before it ceases '
+            'to be a majority under this Constitution. Waman Rao held open the testing of laws '
+            'added by constitutional amendment on or after 24 April 1973; Coelho put it that those '
+            'laws will not have the full protection. Open to attack is not the same as void, and an '
+            'earlier entry is not thereby declared safe in every respect.')
+    svg = F.frame(y + 8, '\n'.join(body), 'Ten decisions, 1951 to 2024',
+                  'A ladder of ten decisions from 1951 to 2024, each rung a year, a case and the '
+                  'answer it gave to the question how much a majority may change.', note=note)
     svg = F.titled(svg, 'Ten decisions, 1951 to 2024',
-                   'A rising list of ten decisions, each with its year, its name and, in one phrase, '
-                   'the answer it gave to the same question. Read down: 1951 Shankari Prasad, Article '
-                   '368 is unlimited. 1965 Sajjan Singh, the same, with two doubts. 1967 Golaknath, '
-                   'no right may be amended. 1973 Kesavananda, wide, but not unlimited. 1975 Indira '
-                   'Gandhi, elections are basic. 1980 Minerva Mills, a limited power is basic. 1981 '
-                   'Waman Rao, entries made to the Ninth Schedule after 24 April 1973 are tested. 2007 '
-                   'Coelho, a law added to the Ninth Schedule after that date has not the full '
-                   'protection of Article 31B. 2015 the NJAC case, the Ninety-ninth Amendment falls. '
-                   '2024 Balram Singh, the amending power reaches the Preamble. The boxes widen as the '
-                   'list descends, and the dashed line on the left marks the order from earlier to '
-                   'later.')
+                   'Ten rungs, from Shankari Prasad in 1951, which read Article 368 as unlimited, '
+                   'through Golaknath in 1967, Kesavananda in 1973, Waman Rao in 1981 and Coelho '
+                   'in 2007, to the NJAC case in 2015 and Balram Singh in 2024, each with the '
+                   'answer it gave to the same question.')
     return ('Ten decisions, 1951 to 2024', svg,
             'The cases in order, and the answer each gave to the same question.')
 
 
 def ch10_fork():
-    """Three ways the text changes, and only two of them are Article 368.
+    """Two Article 368 routes, and the ordinary law that is not one of them.
 
-    This drawing used to make ordinary law a branch of an Article 368 tree and
-    to say that no State is consulted on it. Both were wrong. A law under
-    Articles 2 and 3, with Article 4 supplying the Schedule changes, is not an
-    amendment for the purposes of Article 368 at all, so it is not a shallower
-    branch of the same power; and Article 3 carries its own procedure, so a
-    flat statement that States are never consulted cannot stand. The root is
-    therefore the change to the text, and the branches are the two Article 368
-    routes beside the ordinary law that is not one of them.
+    The drawing used to make ordinary law a branch of an Article 368 tree and to
+    print "no state is consulted" under it. Both were wrong, and the sources now
+    behind the branch are the text and not a summary of it:
+
+      * Article 3 (as substituted by the Constitution (Fifth Amendment) Act,
+        1955) needs the President's recommendation for the Bill, and where the
+        proposal affects the area, boundaries or name of a State, the Bill is
+        referred by the President to that State's Legislature "for expressing its
+        views thereon" within a period that expires. Views are not consent, and a
+        referral is not ratification, but a State is consulted.
+      * Article 4(2) says a law under article 2 or 3 "shall not be deemed to be an
+        amendment of this Constitution for the purposes of article 368", so the
+        branch is not a shallower route under Article 368 at all.
+      * Article 368(2) itself holds the other two gates, and its proviso adds the
+        ratification of not less than one-half of the States for the five
+        subjects it lists.
+
+    The examples on the ordinary-law branch are only those the opened text
+    supports: Article 3 (a new State), Article 4 (the First and Fourth
+    Schedules), Article 82 (delimitation), Articles 341 and 342 (the caste
+    lists), and Article 169 (a legislative council, which needs the Assembly's
+    own resolution first). An official-language example was removed: a language
+    enters the Eighth Schedule by amendment, not by ordinary law.
     """
     svg, _ = F.tree(
-        ('A change to the text of the Constitution', 'indigo'),
+        ("A change to the Constitution's text", 'indigo'),
         [
-            ('Ordinary law under Articles 2, 3 and 4: not an amendment for the purposes of '
-             'Article 368', [
-                'A new state, a legislative council, the Schedules under Article 4, scheduled '
-                'areas, the official language, delimitation and the caste lists'],
+            ('Ordinary law, and not an amendment for the purposes of Article 368', [
+                "Article 3: a new State, on the President's recommendation, and the "
+                "affected State's legislature is asked for its views",
+                "Article 4: the First and Fourth Schedules",
+                'Article 82 delimitation, Articles 341 and 342 the caste lists, '
+                'Article 169 a council on the Assembly resolution'],
              'green'),
-            ('Article 368 special majority: a majority of the total membership and two thirds of '
-             'those present and voting, in each House separately', [
-                'Reaches the rights, the directives, the courts and the machinery of government'],
+            ('Article 368(2): a majority of the total membership, and two thirds of '
+             'those present and voting, in each House', [
+                'Reaches the rights, the directives, the courts and the machinery'],
              'amber'),
-            ('Article 368 with the states: the same special majority, then not less than half the '
-             'legislatures by simple majority', [
-                'Reaches the federal provisions, Article 368 among them'],
+            ('Article 368(2) and its proviso: also ratified by not less than one-half '
+             'of the State legislatures', [
+                'Reaches the five subjects the proviso lists, Article 368 among them'],
              'crimson'),
         ], 'Two routes and an ordinary law',
-        'A root, a change to the text of the Constitution, branches into three rows. The first row '
-        'is ordinary law under Articles 2, 3 and 4 and is not an amendment for the purposes of '
-        'Article 368. The second is the special majority under Article 368. The third is the special '
-        'majority together with the states.')
+        'A root box, a change to the Constitution text, branches into three rows. Row one is '
+        'ordinary law and not an amendment for the purposes of Article 368. Row two is the '
+        'special majority under Article 368(2). Row three is that majority together with the '
+        'ratification of not less than one-half of the States under the proviso.')
     svg = F.titled(svg, 'Two routes and an ordinary law',
-                   'A root box, a change to the text of the Constitution, branches into three rows, '
-                   'each row in its own colour. Row one, ordinary law under Articles 2, 3 and 4: not '
-                   'an amendment for the purposes of Article 368, reaching a new state, a legislative '
-                   'council, the Schedules under Article 4, scheduled areas, the official language, '
-                   'delimitation and the caste lists. Row two, Article 368 special majority: a '
-                   'majority of the total membership and two thirds of those present and voting, in '
-                   'each House separately, reaching the rights, the directives, the courts and the '
-                   'machinery of government. Row three, Article 368 with the states: the same special '
-                   'majority, then not less than half the legislatures by simple majority, reaching '
-                   'the federal provisions, Article 368 among them.')
+                   'A root box, a change to the Constitution text, branches into three rows, each '
+                   'row in its own colour. Row one, ordinary law, which is not an amendment for '
+                   'the purposes of Article 368: Article 3 for a new State, where the Bill needs '
+                   'the recommendation of the President and the legislature of the affected State '
+                   'is asked for its views; Article 4 for the First and Fourth Schedules; Article '
+                   '82 for delimitation, Articles 341 and 342 for the caste lists, and Article 169 '
+                   'for a legislative council, which needs the resolution of the Assembly first. '
+                   'Row two, Article 368 clause 2: a majority of the total membership and two '
+                   'thirds of the members present and voting, in each House separately. Row three, '
+                   'Article 368 clause 2 together with its proviso: also ratified by the '
+                   'legislatures of not less than one-half of the States, for the five subjects '
+                   'the proviso lists, Article 368 among them.')
     return ('Two routes and an ordinary law', svg,
-            'Ordinary law under Articles 2, 3 and 4 on one side, and the two Article 368 routes on '
-            'the other, because the first is not an amendment at all.')
+            'Ordinary law under Articles 3, 4, 82, 169, 341 and 342 on one side, and the two '
+            'Article 368 routes on the other, because the first is not an amendment at all, and '
+            'because a referral for views is not a ratification.')
 
 
 def _register_new(mapping):
@@ -8219,7 +8245,254 @@ def _register_new(mapping):
     FIGS.update(mapping)
 
 
-_register_new({'ch09-cases': ch10_caseladder, 'ch09-routes-fork': ch10_fork})
+# ---------------------------------------------- chapter 09 and 12, the ten blanks
+# The two pages the correction cycle touches carried ten stations with no drawing.
+# Each figure below states what the station above it already says, so the picture
+# is a second reading of the page and never a new claim about it.
+
+def ch09_twoquestions():
+    svg, _ = F.tree(
+        ('A constitution that can be changed', 'indigo'),
+        [
+            ('Article 368 answers how: Parliament may amend by addition, variation or '
+             'repeal, by the procedure in the article', [], 'green'),
+            ('It does not answer whether anything is unamendable, and that silence is '
+             'where the basic structure doctrine grew', [], 'amber'),
+        ], 'Two questions, and one answer',
+        'One root, a constitution that can be changed, branches into two rows: the question '
+        'Article 368 answers, which is how, and the question it leaves open, which is whether '
+        'there is anything that cannot be amended at all.')
+    svg = F.titled(svg, 'Two questions, and one answer',
+                   'A root box branches into two rows. Row one is the question Article 368 answers: '
+                   'how a provision is amended, by addition, variation or repeal, under the '
+                   'procedure of the article. Row two is the question it leaves open: whether '
+                   'there is anything in the Constitution that cannot be amended at all.')
+    svg = _add_chips(svg, [('Article 368', 'the procedure it states'), ('an outer edge', 'the limit it leaves to the courts'), ('1973', 'Kesavananda, where the limit was named')])
+    return ('Two questions, and one answer', svg,
+            'The question the text answers, and the question it leaves to the courts.')
+
+
+def ch09_preamble2024():
+    svg, _ = F.tree(
+        ('25 November 2024: the Preamble challenge', 'crimson'),
+        [
+            ('What was challenged: the words socialist and secular, inserted by the Forty '
+             'second Amendment in 1976', [], 'amber'),
+            ('What was held: Article 368 reaches the Preamble, and the basic structure test '
+             'still applies to the amendment', [], 'green'),
+            ('What followed: the petitions were dismissed, and no notice was issued', [], 'indigo'),
+        ], 'The Preamble case of 2024',
+        'One root, the challenge decided on 25 November 2024, branches into three rows: what was '
+        'challenged, what was held, and what followed.')
+    svg = F.titled(svg, 'The Preamble case of 2024',
+                   'A root box branches into three rows. Row one, what was challenged: the words '
+                   'socialist and secular inserted by the Forty second Amendment in 1976. Row two, '
+                   'what was held: the amending power under Article 368 reaches the Preamble, and '
+                   'an amendment may still be challenged for violating the basic structure. Row '
+                   'three, what followed: the petitions were dismissed and no notice was issued.')
+    svg = _add_chips(svg, [('1976', 'the Forty second Amendment'), ('2024', 'the challenge decided'), ('2 words', 'socialist and secular'), ('0', 'notices issued')])
+    return ('The Preamble case of 2024', svg,
+            'What was challenged, what was held, and what followed, in one order.')
+
+
+def ch09_paperlists():
+    svg, _ = F.bars(
+        'Two gates in the Council of States', 'votes',
+        [('a majority of the total membership of 245', 123, 'indigo'),
+         ('two thirds of 240 present and voting', 160, 'amber')],
+        'The first gate is half of the total membership and one more, which is 123 of 245. The '
+        'second is two thirds of the members present and voting, which is 160 of 240. A Bill must '
+        'clear both, so 160 is the operative number and 123 is not enough.',
+        'Two bars, one for each gate. The bar for a majority of the total membership of 245 stands '
+        'at 123 votes, and the bar for two thirds of 240 present and voting stands at 160, which is '
+        'higher, so the second gate is the one that binds.',
+        note='123 is half of 245 rounded up; 160 is two thirds of 240 rounded up. A House that '
+             'carries 123 votes has cleared one gate and failed the other.')
+    svg = F.titled(svg, 'Two gates in the Council of States',
+                   'Two bars on one axis. The first bar, a majority of the total membership of 245, '
+                   'stands at 123 votes. The second bar, two thirds of the 240 members present and '
+                   'voting, stands at 160 votes. The taller bar is the gate that binds, because a '
+                   'Bill must clear both.')
+    return ('Two gates in the Council of States', svg,
+            'The two gates on one axis, and the higher of the two is the number that binds.')
+
+
+def ch09_mpamend():
+    svg, _ = F.flow(
+        [('Madhya Pradesh\nratifies by simple\nmajority', 'indigo'),
+         ('one of the fourteen\nlegislatures a half\nof the States needs', 'green'),
+         ('Article 279A: the\nfinance minister on\nthe GST Council', 'amber'),
+         ('Article 332A: seats\nfor women after\ncommencement', 'crimson')],
+        'Where Madhya Pradesh meets the amending power',
+        'Four boxes in a row, joined by arrows: the State legislature ratifies by simple majority, '
+        'it is one of the fourteen legislatures that a half of the twenty eight States needs, its '
+        'finance minister sits on the Goods and Services Tax Council under Article 279A, and '
+        'Article 332A reserves seats for women in the Assembly after commencement.')
+    svg = F.titled(svg, 'Where Madhya Pradesh meets the amending power',
+                   'Four boxes joined by arrows, left to right. Box one, the State legislature '
+                   'ratifies a federal amendment by simple majority. Box two, it is one of the '
+                   'fourteen legislatures that half of the twenty eight States needs. Box three, '
+                   'its finance minister sits on the Goods and Services Tax Council under Article '
+                   '279A. Box four, Article 332A reserves seats for women in the Assembly once the '
+                   'Act is brought into force.')
+    svg = _add_chips(svg, [('14', 'legislatures a half of 28 needs'), ('Article 279A', 'the Goods and Services Tax Council'), ('Article 332A', 'seats for women in the Assembly')])
+    return ('Where Madhya Pradesh meets the amending power', svg,
+            'The four places the State touches the amending power, in the order they occur.')
+
+
+def ch09_windows():
+    svg, _ = F.timeline(
+        [('28 September 2023', 'assent to the One hundred and sixth Amendment; commencement is '
+                               'left to a notification, so assent and commencement are two events',
+          'indigo'),
+         ('after the delimitation and the first census', 'the reservation comes into effect under '
+                                                        'Article 334A(1)', 'green'),
+         ('fifteen years from commencement', 'the reservation ceases, and the seats rotate after '
+                                             'each later delimitation', 'amber')],
+        'The timetable of the reservation, and the three dates in it',
+        'A horizontal axis with three beats: the assent on 28 September 2023 with commencement left '
+        'to a notification, the coming into effect after a delimitation and the first census after '
+        'commencement, and the end of the reservation fifteen years from commencement.')
+    svg = F.titled(svg, 'The timetable of the reservation, and the three dates in it',
+                   'Three beats on one axis. First, the assent on 28 September 2023, with '
+                   'commencement left to a notification in the Gazette, so assent and commencement '
+                   'are two different events. Second, the reservation comes into effect after an '
+                   'exercise of delimitation and the publication of the first census after '
+                   'commencement. Third, it ceases fifteen years from commencement, and the seats '
+                   'rotate after each later delimitation.')
+    svg = _add_chips(svg, [('28 Sept 2023', 'the assent'), ('15 years', 'the life of the reservation'), ('3', 'conditions before it begins')])
+    return ('The timetable of the reservation, and the three dates in it', svg,
+            'Assent, commencement and effect are three different dates, and the figure says why.')
+
+
+def ch09_card():
+    svg, _ = F.stat(
+        [('272', 'votes', 'the first gate on a House of 543: floor(543 / 2) + 1', 'indigo'),
+         ('2/3', 'of P', 'the second gate, on the members present and voting', 'amber'),
+         ('half', 'the States', 'ratification for the five subjects in the proviso', 'green'),
+         ('1973', 'the date', 'entries from 24 April 1973 are open to test', 'crimson')],
+        'The card, in four numbers',
+        'Four counted cards on one axis: 272 votes for the first gate on a House of 543, two thirds '
+        'of the members present and voting for the second gate, half the States for ratification '
+        'under the proviso, and the date 24 April 1973 for the Ninth Schedule rule.',
+        note='The two majority gates apply together, so a Bill must clear 272 and two thirds of P. '
+             'Ratification is a separate gate for the five subjects the proviso lists.')
+    svg = F.titled(svg, 'The card, in four numbers',
+                   'Four cards on one axis. Card one, 272 votes, the first gate on a House of 543. '
+                   'Card two, two thirds of P, the second gate, where P is the members present and '
+                   'voting. Card three, half the States, the ratification the proviso requires for '
+                   'its five subjects. Card four, 1973, the date from which entries in the Ninth '
+                   'Schedule are open to test.')
+    return ('The card, in four numbers', svg,
+            'The four numbers a revision card needs, and what each one is a number of.')
+
+
+def ch09_features():
+    svg, _ = F.bars(
+        'Nine features, and the case that held each', 'features',
+        [('Kesavananda, 1973', 5, 'green'),
+         ('Minerva Mills, 1980', 2, 'amber'),
+         ('Indira Nehru Gandhi, 1975', 1, 'indigo'),
+         ('The NJAC case, 2015', 1, 'crimson')],
+        'The nine features are a selection made on this page, not a list a bench has settled: five '
+        'come from one judgment and four from three later cases.',
+        'Four bars on one axis, one per case, showing how many of the nine features each case '
+        'supplied: five from Kesavananda in 1973, two from Minerva Mills in 1980, one from Indira '
+        'Nehru Gandhi in 1975 and one from the NJAC case in 2015.',
+        note='5 + 2 + 1 + 1 = 9, and the sum is a check on the table on this page, not a finding of '
+             'law. An answer that presents the nine as exhaustive has closed an open category.')
+    svg = F.titled(svg, 'Nine features, and the case that held each',
+                   'Four bars on one axis, one for each case that supplied features to the table on '
+                   'this page: five from Kesavananda in 1973, two from Minerva Mills in 1980, one '
+                   'from Indira Nehru Gandhi in 1975 and one from the NJAC case in 2015, which adds '
+                   'to nine.')
+    return ('Nine features, and the case that held each', svg,
+            'Where the nine come from, and the sum that checks the table.')
+
+
+def ch12_clocks():
+    svg, _ = F.tree(
+        ('The two Houses, and the clock that governs each', 'indigo'),
+        [
+            ('Council of States: never dissolved, one third retiring every second year, and a '
+             'member\u2019s term of six years fixed by the Representation of the People Act 1951',
+             [], 'green'),
+            ('House of the People: five years from the first meeting, and an extension by a year at '
+             'a time under a proclamation of emergency', [], 'amber'),
+        ], 'A permanent House and a House with a life',
+        'One root, the two Houses, branches into two rows: the Council of States, which is never '
+        'dissolved and retires one third of its members every second year, and the House of the '
+        'People, which runs five years from its first meeting and may be extended a year at a time '
+        'during an emergency.')
+    svg = F.titled(svg, 'A permanent House and a House with a life',
+                   'A root box branches into two rows. Row one, the Council of States: never '
+                   'dissolved, one third of its members retiring every second year, and a member\u2019s '
+                   'term of six years fixed by Parliament in the Representation of the People Act '
+                   '1951. Row two, the House of the People: a term of five years from the first '
+                   'meeting, extendable by a year at a time while a proclamation of emergency is in '
+                   'operation.')
+    svg = _add_chips(svg, [('Article 83', 'the term of each House'), ('5 years', 'the House of the People'), ('6 years', 'a member of the Council of States'), ('2 years', 'one third retires in each')])
+    return ('A permanent House and a House with a life', svg,
+            'The two clocks side by side, and what each one measures.')
+
+
+def ch12_schedule2():
+    svg, _ = F.stack(
+        [('the President and the Governors', 'priced by the Second Schedule, and changed by '
+                                             'Parliament by law', 'indigo'),
+         ('the presiding officers', 'by Parliament by law, and never to the disadvantage of the '
+                                    'holder during his term', 'amber'),
+         ('the judges of the Supreme Court and the High Courts', 'by law only as far as the '
+                                                                  'schedule allows, Articles 125 '
+                                                                  'and 221', 'green'),
+         ('the Comptroller and Auditor General', 'each entry states its own figure', 'crimson')],
+        'What the Second Schedule prices, and how each figure changes',
+        'A stack of four bands, each naming an office the Second Schedule prices and the way its '
+        'figure may be changed: the President and the Governors by Parliament by law, the presiding '
+        'officers by law and never to the holder\u2019s disadvantage, the judges only as the schedule '
+        'allows, and the Comptroller and Auditor General by his own entry.')
+    svg = F.titled(svg, 'What the Second Schedule prices, and how each figure changes',
+                   'Four bands in a widening stack. Band one, the President and the Governors, '
+                   'priced by the Second Schedule and changed by Parliament by law. Band two, the '
+                   'presiding officers, changed by law and never to the disadvantage of the holder '
+                   'during his term. Band three, the judges of the Supreme Court and the High '
+                   'Courts, changed by law only as far as the schedule allows, under Articles 125 '
+                   'and 221. Band four, the Comptroller and Auditor General, whose entry states its '
+                   'own figure.')
+    svg = _add_chips(svg, [('Article 125', 'a judge of the Supreme Court'), ('Article 221', 'a judge of a High Court'), ('Second Schedule', 'where the figures are written')])
+    return ('What the Second Schedule prices, and how each figure changes', svg,
+            'Four offices, four ways to change the figure, and the guarantee that sits behind two '
+            'of them.')
+
+
+def ch12_card():
+    svg, _ = F.stat(
+        [('245', 'Rajya Sabha', '225 States, 8 union territories and 12 nominated', 'indigo'),
+         ('543', 'Lok Sabha', '524 States and 19 union territories', 'amber'),
+         ('550', 'the ceiling', 'the House of the People may not exceed it', 'green'),
+         ('3', 'joint sittings', 'Article 108 has been used three times', 'crimson')],
+        'The card, in four numbers',
+        'Four counted cards on one axis: 245 members of the Council of States, 543 of the House of '
+        'the People, a ceiling of 550 for the House of the People, and three joint sittings held '
+        'under Article 108.',
+        note='225 + 8 + 12 = 245, and 524 + 19 = 543. The Council of States has a ceiling of 250 and '
+             'the House of the People of 550, so neither House is full.')
+    svg = F.titled(svg, 'The card, in four numbers',
+                   'Four cards on one axis. Card one, 245 members of the Council of States: 225 for '
+                   'the States, 8 for the union territories and 12 nominated. Card two, 543 members '
+                   'of the House of the People: 524 for the States and 19 for the union territories. '
+                   'Card three, the ceiling of 550 for the House of the People. Card four, the three '
+                   'joint sittings Article 108 has produced.')
+    return ('The card, in four numbers', svg,
+            'The two compositions and the two counts a revision card carries.')
+
+
+_register_new({'ch09-cases': ch10_caseladder, 'ch09-routes-fork': ch10_fork,
+              'ch09-twoquestions': ch09_twoquestions, 'ch09-preamble2024': ch09_preamble2024,
+              'ch09-paperlists': ch09_paperlists, 'ch09-mpamend': ch09_mpamend,
+              'ch09-windows': ch09_windows, 'ch09-card': ch09_card,
+              'ch09-features': ch09_features, 'ch12-clocks': ch12_clocks,
+              'ch12-schedule2': ch12_schedule2, 'ch12-card': ch12_card})
 
 
 # ------------------------------------------------ chapter 02 and 03B, batch one
