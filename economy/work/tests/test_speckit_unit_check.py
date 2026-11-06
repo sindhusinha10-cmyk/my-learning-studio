@@ -1,4 +1,6 @@
+import csv
 import importlib.util
+import shutil
 import io
 import sys
 import tempfile
@@ -48,24 +50,60 @@ class SpecKitUnitCheckTests(unittest.TestCase):
         self.assertEqual(code, 0, output)
 
     def test_amended_chapter_drafts_fail_for_the_right_reasons(self):
-        code, output = run_main(
-            "--unit", "SKU-CH01", "--mode", "implementation"
-        )
-        self.assertEqual(code, 1, output)
-        self.assertIn("missing station anchor e01-s4", output)
-        self.assertIn("current National Accounts base 2022-23 is absent", output)
-        self.assertIn("source locator is generic or missing", output)
-        self.assertIn("built representations: 0 of 24", output)
-        self.assertIn("US-CH01: product story is not DEV_DONE", output)
-
-        code, output = run_main(
-            "--unit", "SKU-CH02", "--mode", "implementation"
-        )
-        self.assertEqual(code, 1, output)
-        self.assertIn("missing station anchor e02-s6", output)
-        self.assertIn("stale base year claim", output)
-        self.assertIn("built representations: 0 of 24", output)
-        self.assertIn("US-CH02: product story is not DEV_DONE", output)
+        # Construct independent negatives. Live chapters and ledgers may advance.
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            shutil.copytree(
+                REPO_ROOT / "economy", root / "economy",
+                ignore=shutil.ignore_patterns("resource", "__pycache__"),
+            )
+            representation = root / "economy/research/SUBTOPIC-REPRESENTATION-LEDGER-01.tsv"
+            with representation.open(encoding="utf-8", newline="") as handle:
+                reader = csv.DictReader(handle, delimiter="\t")
+                fields, rows = reader.fieldnames, list(reader)
+            for row in rows:
+                if row["display_no"] in {"01", "02"}:
+                    row["build_status"] = "NOT_BUILT"
+            with representation.open("w", encoding="utf-8", newline="") as handle:
+                writer = csv.DictWriter(handle, fieldnames=fields, delimiter="\t", lineterminator="\n")
+                writer.writeheader()
+                writer.writerows(rows)
+            stories = root / "economy/speckit/USER-STORY-AND-ACCEPTANCE-LEDGER-01.tsv"
+            with stories.open(encoding="utf-8", newline="") as handle:
+                reader = csv.DictReader(handle, delimiter="\t")
+                fields, rows = reader.fieldnames, list(reader)
+            for row in rows:
+                if row["story_id"] in {"US-CH01", "US-CH02"}:
+                    row["dev_status"] = "NOT_STARTED"
+            with stories.open("w", encoding="utf-8", newline="") as handle:
+                writer = csv.DictWriter(handle, fieldnames=fields, delimiter="\t", lineterminator="\n")
+                writer.writeheader()
+                writer.writerows(rows)
+            for display in ("01", "02"):
+                home = root / unit_check.CANONICAL_CHAPTER_HOMES[display]
+                missing = 4 if display == "01" else 6
+                sections = "".join(
+                    f'<section id="e{display}-s{n}"><p class="source">Source: NSO.</p></section>'
+                    for n in range(1, 7) if n != missing
+                )
+                stale = "" if display == "01" else "IIP base year = 2011-12 (current)."
+                home.write_text(f"<html><body>{stale}{sections}</body></html>", encoding="utf-8")
+                output = io.StringIO()
+                with redirect_stdout(output):
+                    code = unit_check.main([
+                        "--root", str(root), "--unit", f"SKU-CH{display}",
+                        "--mode", "implementation",
+                    ])
+                report = output.getvalue()
+                self.assertEqual(code, 1, report)
+                self.assertIn(f"missing station anchor e{display}-s{missing}", report)
+                self.assertIn("source locator is generic or missing", report)
+                self.assertIn("built representations: 0 of 24", report)
+                self.assertIn(f"US-CH{display}: product story is not DEV_DONE", report)
+                if display == "01":
+                    self.assertIn("current National Accounts base 2022-23 is absent", report)
+                else:
+                    self.assertIn("stale base year claim", report)
 
     def test_wrong_canonical_filename_is_rejected(self):
         checker = unit_check.Checker(REPO_ROOT)
