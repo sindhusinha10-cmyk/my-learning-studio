@@ -173,3 +173,4 @@ The return file must strictly adhere to the following template:
 3. **Step 3:** Run all local gates (`run_all_gates.sh --no-write`, `print_probe.py`, `nodash.py`).
 4. **Step 4:** Deliver one atomic commit per chapter package, commit the return dossier, and push strictly to `origin/arena/fee670f7-mp`.
 5. **Step 5:** Notify Project Lead and Auditor 1 for review.
+
