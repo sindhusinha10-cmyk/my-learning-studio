@@ -138,3 +138,5 @@ Report measurable progress separately rather than inventing one blended percenta
 - **Final build:** report a draft PDF separately from a final frozen PDF. No book is finished until every applicable acceptance and proof gate is met, regardless of the interim percentage.
 
 Recompute from actual evidence at each pushed checkpoint. If no complete denominator or acceptance ledger exists, first establish it. Never equate 90 percent of drafts, pages opened or tests passed with 90 percent of a complete book.
+
+build all svg and we dont want very very long para in explainaiton of something so elts have svg and also lets have cateogries sub categories bullet point , para and svg to explain anything 
