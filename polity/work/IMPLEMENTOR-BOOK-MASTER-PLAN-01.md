@@ -29,9 +29,9 @@ Seven verification layers, per the directive, with the present measured state.
 |---|---|---|---|
 | 1 | fact and canonical source | in progress, page by page | source blocker table in section 5 |
 | 2 | cross book synthesis and coverage | in progress | gap gate TREATED 36, 0 absent |
-| 3 | pedagogical architecture | **paragraph ceiling closed**; station ceiling measured and blocked | `RETURN-RP01-PARAGRAPH-CEILING-01.md`, `RETURN-STATION-CEILING-01.md` |
-| 4 | static visuals SV01 | **batch one drawn, 9 figures**; 64 SV01 findings open on 18 pages | `RETURN-BATCH1-VISUALS-01.md` |
-| 5 | arithmetic W8 | open | RP05 77 findings |
+| 3 | pedagogical architecture | **paragraph ceiling closed**; station ceiling measured, the numbering decision taken and proved, the surplus named station by station | `RETURN-RP01-PARAGRAPH-CEILING-01.md`, `RETURN-SV01-AND-STATION-01.md` |
+| 4 | static visuals SV01 | **closed, 64 findings to 0** across 18 pages; MD01 unchanged at 12 and reported | `RETURN-SV01-AND-STATION-01.md` |
+| 5 | arithmetic W8 | open | RP05 76 findings |
 | 6 | regression gates before each commit | **met for batch one** | GREEN 12/12, 2026-11-06 |
 | 7 | sign-off and Doubt Dossier | open, one return per chapter | none filed yet |
 
@@ -51,12 +51,21 @@ The five stations the handoff named (`s27-2` 2061, `s27-4` 2048, `s18-9` 1786, `
 
 Full inventory, worst first: `polity/work/STATION-SIZE-INVENTORY-01.tsv`.
 
-**Blocked on one decision**, set out with the gate evidence in
-`RETURN-STATION-CEILING-01.md`: a split creates a new heading, which must print a number,
-and the choice between a lettered sub-number (`1.1b`) and renumbering every later station
-on the page is the blueprint's, not the Implementor's. The numbering gate is one
-directional, so neither choice is forbidden by it; the trial that proved this is recorded
-there, and was reverted.
+**The numbering decision is taken and proved in the book.** A split station carries a
+lettered sub-number (`2.1A`), and full renumbering is rejected because 439 station ids are
+cross-referenced by number in prose and some are indexed by id in the plate gate. The
+proof is `s2-1` to `s2-1a` in chapter 2: build exit 0, gates GREEN 12 of 12, the numbering
+gate clean, and the built contents carrying `2.1A` between `2.1` and `2.2`.
+
+**The plate map the earlier plan asked for is not owed.** `check_plates.py` resolves each
+promise to a station `id` and not to a position, and no promise names any station that a
+ceiling split would touch. That was measured, not assumed; the evidence is in
+`RETURN-SV01-AND-STATION-01.md` section 5.
+
+**The surplus, measured.** Of the five the handoff named, `s27-2` and `s27-4` are item
+banks whose length is inside tables and details; `s22-2` (1439), `s22-3` (1419) and `s18-9`
+(1008) are prose and are the real surplus. Book wide, 119 stations are over on all text and
+86 are over on prose alone. The scope line is stated in section 6 of the return.
 
 ### Layer 6, the audit baseline
 

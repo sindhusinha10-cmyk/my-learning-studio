@@ -54,3 +54,27 @@ plate promise that belongs to each. That is a planner artifact, not an implement
 These three buy no ceiling compliance. They buy a smaller surplus for the map to absorb,
 and they are worth doing only if the map is coming. **I am not doing them yet**, because a
 partial relief that is not compliance is the kind of half-state this round exists to stop.
+
+## 5. Closed, 2026-11-06, with a correction to this plan
+
+This plan was written on one assumption that did not survive measurement, and the correction
+is the substance of its closing.
+
+**The assumption that failed.** "Over the 650 word ceiling" was read off total station
+words. Four of the five stations here carry large tables, and a table is not prose: the
+tool of record already removes `<svg>` before counting for exactly that reason. Measured
+again with table and detail text excluded: `s2-7` 472, `s3b-1` 538, `s3b-2` 603, `s3b-7`
+325. Only `s2-1` was over on every measure, at 778 with no table on it at all.
+
+**What was done.** `s2-1` was split at the break its own argument draws, into `s2-1` (327
+words, the lineage and the ladder) and `s2-1a` (638 words, the three answers that changed,
+the two bodies and the bargain, with a table of the three answers). No word was deleted and
+none was rewritten; the moved text is the same text.
+
+**The decision this plan asked for is taken**, and taken the other way round from the ask.
+Lettered sub-numbers, as in `2.1A`, are adopted. The plate map the plan called the second
+half of the decision turned out not to be owed: `check_plates.py` resolves promises by
+station `id`, not by position, and no promise names `s2-1`, `s2-7`, `s3b-1`, `s3b-2` or
+`s3b-7`. The trial that was "held back for exactly one reason" was not held back at all.
+
+Evidence and the remaining programme: `RETURN-SV01-AND-STATION-01.md`.
