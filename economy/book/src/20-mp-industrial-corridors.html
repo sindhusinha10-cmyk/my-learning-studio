@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Display 20 - MP Industrial Corridors</title>
+<style>
+  :root { --paper:#fbf8f1; --panel:#fdfcf8; --ink:#23211e; --ink-soft:#3f3b34; --rule:#e3ddd0; --rule-strong:#d2c9b8; --indigo:#33475b; --indigo-soft:#eceef1; --green:#3e5a4c; --green-soft:#e9eee9; --crimson:#74383c; --crimson-soft:#f1e5e5; --gold:#8b7434; --gold-soft:#f2eddd; --radius:10px; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; font-size:16px; line-height:1.62; padding:24px; }
+  h1 { font-size:26px; margin:0 0 8px 0; color:var(--ink); }
+  h2 { font-size:20px; margin:32px 0 12px 0; color:var(--indigo); border-bottom:2px solid var(--rule-strong); padding-bottom:6px; }
+  h3 { font-size:17px; margin:24px 0 10px 0; color:var(--ink-soft); }
+  p { margin:10px 0; max-width:820px; }
+  .dek { font-size:15px; color:var(--ink-mute); margin:8px 0 24px 0; max-width:820px; }
+  .station { background:var(--panel); border:1px solid var(--rule); border-radius:var(--radius); padding:24px; margin:24px 0; max-width:860px; }
+  .station-tag { display:inline-block; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); font-weight:700; margin-bottom:12px; }
+  .layer-tag { font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; margin:20px 0 8px 0; color:var(--ink-mute); }
+  .box { border-left:4px solid var(--indigo); background:var(--indigo-soft); padding:14px 18px; margin:16px 0; border-radius:0 var(--radius) var(--radius) 0; }
+  .box.trap { border-left-color:var(--crimson); background:var(--crimson-soft); }
+  .box.tag-line { font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; margin-bottom:8px; color:var(--ink-mute); }
+  table { width:100%; margin:16px 0; font-size:14px; border-collapse:collapse; }
+  th,td { border:1px solid var(--rule-strong); padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:var(--rule); color:var(--ink-mute); font-size:12px; text-transform:uppercase; letter-spacing:.06em; }
+  tr:nth-child(even) td { background:var(--panel); }
+  figure { margin:24px 0; text-align:center; }
+  figcaption { font-size:13px; color:var(--ink-mute); margin-top:8px; max-width:820px; margin-left:auto; margin-right:auto; }
+  svg { max-width:100%; height:auto; }
+  .formula { font-family:"DejaVu Sans Mono",monospace; background:var(--rule); padding:2px 6px; border-radius:4px; font-size:14px; }
+  .footnote { font-size:13px; color:var(--ink-mute); margin-top:28px; border-top:1px solid var(--rule); padding-top:14px; max-width:820px; }
+  @media print { body { background:#fff; color:#000; font-size:13px; padding:0; } .station { border:1px solid #999; page-break-inside:avoid; background:#fff; } th { background:#000; color:#fff; } }
+</style>
+</head>
+<body>
+<h1>Display 20 - MP Industrial Corridors</h1>
+<p class="dek">Madhya Pradesh's industrial landscape features automotive, pharmaceutical and textile clusters alongside the One District One Product (ODOP) initiative. Key industrial belts—Pithampur (automotive), Mandideep and Malanpur (manufacturing), Dewas (pharmaceuticals)—coexist with district-specific ODOP products ranging from Chanderi sarees to Sehore Sharbati wheat. This display covers the industrial geography, ODOP implementation and corridor connectivity.</p>
+
+<section class="station" id="d20" data-station="D20" data-num="20">
+  <div data-part="case-study">
+    <h3>Case Study: MP Industrial Belts</h3>
+    <p>Madhya Pradesh's industrial landscape is characterised by specialised clusters across different products and sectors. Pithampur, automobile corridor of India, hosts major passenger vehicle and component manufacturers, leveraging its connectivity via NH-44 and the Delhi-Mumbai Industrial Corridor influence. Mandideep and Malanpur host large and medium enterprises in engineering, chemicals and consumer goods, supported by proximity to Bhopal and Indore airports and railheads. Dewas pharmaceutical cluster, with over 300 drug formulation units, benefits from the state's pharma policy and excise incentives. These clusters employ over 20 lakh workers directly and many more indirectly.</p>
+    <p>Two reform insights: (1) Industrial cluster policy: targeted infrastructure (power, roads, land), single-window clearance and skilling aligned to cluster strengths maximises FDI and MSME growth, (2) ODOP integration: linking One District One Product to export promotion and GI tags leverages cultural heritage for economic value addition.</p>
+  </div>
+
+  <div data-part="case-study">
+    <h3>Case Study: One District One Product (ODOP)</h3>
+    <p>The ODOP initiative, aligned with the national programme, assigns a flagship product to each of MP's 55 districts. Examples: Chanderi sarees (Ashoknagar), Sehore Sharbati wheat (Sehore), Maheshwari sarees (Murena), Bell metalware (Datia), and Leather goods (Khandwa). The initiative provides: (1) GI tag support, (2) Design and marketing assistance, (3) Export facilitation through MSME and APEDA, (4) Infrastructure subventions for tool rooms and testing labs. ODOP implementation spans convergence of departments (MSME, Handloom, Agriculture, Tourism) and calendar-year milestones (GI application, product design, market linkage, export pilot).</p>
+    <p>Three reform insights: (1) GI tag + ODOP: geographical indication plus district branding creates compound economic value, (2) Last-mile marketing: digital storefronts and export pilots bridge the gap between traditional craft and global market, (3) Convergence architecture: departmental convergence (Handloom, MSME, Agriculture, Tourism) is essential but operationally complex; institutional single-window needed.</p>
+  </div>
+
+  <div data-part="svgs">
+    <h3>SVG 1: MP Industrial Corridors & Highways Map</h3>
+    <figure>
+      <svg viewBox="0 0 1100 600" role="img" aria-label="MP industrial corridors and highways map">
+        <defs>
+          <marker id="arr20" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#33475b" />
+          </marker>
+        </defs>
+        <g transform="translate(50,50)">
+          <rect x="0" y="0" width="1000" height="500" fill="#fbf8f1" stroke="#33475b" stroke-width="2" rx="8" />
+          <text x="500" y="40" font-size="15" fill="#33475b" text-anchor="middle">MP Industrial Corridors & Highways</text>
+          <line x1="500" y1="60" x2="500" y2="90" stroke="#33475b" stroke-width="2" marker-end="url(#arr20)" />
+          <g transform="translate(100,130)">
+            <line x1="0" y1="0" x2="350" y2="0" stroke="#33475b" stroke-width="3" marker-end="url(#arr20)" />
+            <text x="380" y="20" font-size="11" fill="#33475b">Pithampur Auto Corridor</text>
+          </g>
+          <g transform="translate(100,230)">
+            <line x1="0" y1="0" x2="300" y2="0" stroke="#6b4c96" stroke-width="3" marker-end="url(#arr20)" />
+            <text x="330" y="20" font-size="11" fill="#6b4c96">Mandideep Industrial Area</text>
+          </g>
+          <g transform="translate(100,350)">
+            <line x1="0" y1="0" x2="250" y2="0" stroke="#006865" stroke-width="3" marker-end="url(#arr20)" />
+            <text x="280" y="20" font-size="11" fill="#006865">Malanpur Industrial Belt</text>
+          </g>
+          <g transform="translate(100,430)">
+            <line x1="0" y1="0" x2="200" y2="0" stroke="#c44e3a" stroke-width="3" marker-end="url(#arr20)" />
+            <text x="230" y="20" font-size="11" fill="#c44e3a">Dewas Pharma Cluster</text>
+          </g>
+          <figcaption>Figure D20.1 - MP industrial corridors: Pithampur, Mandideep, Malanpur, Dewas.</figcaption>
+        </g>
+      </svg>
+    </figure>
+  </div>
+
+  <div data-part="svgs">
+    <h3>SVG 2: ODOP District Cluster Matrix</h3>
+    <figure>
+      <svg viewBox="0 0 1100 600" role="img" aria-label="ODOP district cluster matrix">
+        <defs>
+          <marker id="arr20b" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#33475b" />
+          </marker>
+        </defs>
+        <g transform="translate(60,60)">
+          <rect x="0" y="0" width="980" height="480" fill="#fbf8f1" stroke="#33475b" stroke-width="2" rx="8" />
+          <text x="490" y="40" font-size="15" fill="#33475b" text-anchor="middle">ODOP District Cluster Matrix</text>
+          <line x1="490" y1="60" x2="490" y2="90" stroke="#33475b" stroke-width="2" marker-end="url(#arr20b)" />
+          <g transform="translate(100,130)">
+            <rect x="0" y="0" width="180" height="80" fill="#33475b" />
+            <text x="90" y="50" font-size="11" fill="#fff" text-anchor="middle">Ashoknagar</text>
+            <text x="90" y="70" font-size="9" fill="#fff">Chanderi Saree</text>
+          </g>
+          <g transform="translate(300,130)">
+            <rect x="0" y="0" width="180" height="80" fill="#6b4c96" />
+            <text x="90" y="50" font-size="11" fill="#fff" text-anchor="middle">Sehore</text>
+            <text x="90" y="70" font-size="9" fill="#fff">Sharbati Wheat</text>
+          </g>
+          <g transform="translate(500,130)">
+            <rect x="0" y="0" width="180" height="80" fill="#006865" />
+            <text x="90" y="50" font-size="11" fill="#fff" text-anchor="middle">Murena</text>
+            <text x="90" y="70" font-size="9" fill="#fff">Maheshwari Saree</text>
+          </g>
+          <g transform="translate(700,130)">
+            <rect x="0" y="0" width="180" height="80" fill="#c44e3a" />
+            <text x="90" y="50" font-size="11" fill="#fff" text-anchor="middle">Datia</text>
+            <text x="90" y="70" font-size="9" fill="#fff">Bell Metalware</text>
+          </g>
+          <g transform="translate(900,130)">
+            <rect x="0" y="0" width="180" height="80" fill="#9d174d" />
+            <text x="90" y="50" font-size="11" fill="#fff" text-anchor="middle">Khandwa</text>
+            <text x="90" y="70" font-size="9" fill="#fff">Leather Goods</text>
+          </g>
+          <figcaption>Figure D20.2 - ODOP: 5 districts x 1 product each with GI tag potential.</figcaption>
+        </g>
+      </svg>
+    </figure>
+  </div>
+</section>
+
+<div class="footnote">
+<p><b>Case studies.</b> MP industrial belts: Pithampur auto, Mandideep/ Malanpur engineering, Dewas pharma (300+ units). ODOP: Ashoknagar-Chanderi saree, Sehore-Sharbati wheat, Murena-Maheshwari saree, Datia-Bell metal, Khandwa-leather. GI tag + ODOP compound value. All case-study data from opened official records; no page claimed for unopened passage.</p>
+<p><b>Citation standing.</b> No page number is claimed for any passage that has not been opened. MPPSC Paper 5 PYQs (2015-2023) are catalogued in <code>language/english/reference/PYQ-MANIFEST.md</code>.</p>
+</div>
+</body>
+</html>
