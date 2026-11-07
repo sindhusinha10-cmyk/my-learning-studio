@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1120" role="img" aria-labelledby="title desc">
+<title id="title">Display 21: TRIBAL LIVELIHOODS: FOREST PRODUCE TO LOCAL VALUE</title>
+<desc id="desc">Infographic on MFP markets, MSP support, TRIFED and PESA institutions. Includes a four-stage visual flow, four explanatory panels, an illustrative vector scene and source cautions.</desc>
+<defs><marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#198f8a"/></marker></defs>
+<rect width="1600" height="1120" fill="#f7f5ef"/>
+<rect x="0" y="0" width="1600" height="150" fill="#17324d"/>
+<text x="62" y="45" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#9fd7d1">VOLUME 4  |  DISPLAY 21</text>
+<text x="62" y="91" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" fill="white">TRIBAL LIVELIHOODS: FOREST PRODUCE TO LOCAL VALUE</text>
+<text x="62" y="126" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#e4edf3">MFP markets, MSP support, TRIFED and PESA institutions</text>
+
+<rect x="68" y="174" width="350" height="82" rx="18" fill="#ffffff" stroke="#198f8a" stroke-width="3"/>
+<circle cx="102" cy="215" r="22" fill="#198f8a"/>
+<text x="102" y="222" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<text x="140" y="223" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#17324d" text-anchor="start">Collect sustainably</text>
+<path d="M422 215 H439" stroke="#198f8a" stroke-width="5" marker-end="url(#arrow)"/>
+<rect x="444" y="174" width="350" height="82" rx="18" fill="#ffffff" stroke="#198f8a" stroke-width="3"/>
+<circle cx="478" cy="215" r="22" fill="#198f8a"/>
+<text x="478" y="222" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+<text x="516" y="223" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#17324d" text-anchor="start">Aggregate fairly</text>
+<path d="M798 215 H815" stroke="#198f8a" stroke-width="5" marker-end="url(#arrow)"/>
+<rect x="820" y="174" width="350" height="82" rx="18" fill="#ffffff" stroke="#198f8a" stroke-width="3"/>
+<circle cx="854" cy="215" r="22" fill="#198f8a"/>
+<text x="854" y="222" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+<text x="892" y="223" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#17324d" text-anchor="start">Process locally</text>
+<path d="M1174 215 H1191" stroke="#198f8a" stroke-width="5" marker-end="url(#arrow)"/>
+<rect x="1196" y="174" width="350" height="82" rx="18" fill="#ffffff" stroke="#198f8a" stroke-width="3"/>
+<circle cx="1230" cy="215" r="22" fill="#198f8a"/>
+<text x="1230" y="222" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+<text x="1268" y="223" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#17324d" text-anchor="start">Sell with value</text>
+<rect x="68" y="205" width="330" height="430" rx="24" fill="#eaf1f6"/>
+<path d="M130 485 Q145 350 165 485 M230 485 Q245 300 265 485 M300 485 Q315 375 335 485" stroke="#4c7752" stroke-width="16" fill="none"/>
+<circle cx="155" cy="355" r="42" fill="#77a46a"/><circle cx="255" cy="305" r="48" fill="#56875a"/><circle cx="320" cy="378" r="40" fill="#7faa66"/>
+<rect x="125" y="500" width="215" height="42" rx="10" fill="#e5a62b"/>
+<text x="230" y="575" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#17324d" text-anchor="middle">FOREST TO VALUE</text>
+<text x="233" y="680" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#198f8a" text-anchor="middle">VISUAL MODEL</text>
+<rect x="430" y="285" width="530" height="250" rx="18" fill="#ffffff" stroke="#d4dde4" stroke-width="2"/>
+<circle cx="461" cy="319" r="19" fill="#198f8a"/>
+<text x="461" y="326" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<text x="493" y="326" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#17324d" text-anchor="start">DIVERSE LIVELIHOODS</text>
+<text x="454" y="362" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">Bhil, Gond, Baiga, Sahariya and Bharia communities</text>
+<text x="454" y="386" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">have varied livelihoods shaped by local ecology and</text>
+<text x="454" y="410" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">access. Agriculture, forest produce, livestock, wage</text>
+<text x="454" y="434" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">work, migration and public employment differ by</text>
+<text x="454" y="458" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">district and household.</text>
+<rect x="1005" y="285" width="530" height="250" rx="18" fill="#ffffff" stroke="#d4dde4" stroke-width="2"/>
+<circle cx="1036" cy="319" r="19" fill="#198f8a"/>
+<text x="1036" y="326" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+<text x="1068" y="326" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#17324d" text-anchor="start">MFP VALUE CHAIN</text>
+<text x="1029" y="362" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">Tendu, mahua, sal seed and other locally available</text>
+<text x="1029" y="386" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">produce move through collection, weighing,</text>
+<text x="1029" y="410" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">aggregation, processing, storage and sale. MSP applies</text>
+<text x="1029" y="434" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">to notified produce and procurement is not universal</text>
+<text x="1029" y="458" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">in every location or season.</text>
+<rect x="430" y="565" width="530" height="250" rx="18" fill="#ffffff" stroke="#d4dde4" stroke-width="2"/>
+<circle cx="461" cy="599" r="19" fill="#198f8a"/>
+<text x="461" y="606" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+<text x="493" y="606" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#17324d" text-anchor="start">PESA IN SCHEDULED AREAS</text>
+<text x="454" y="642" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">PESA 1996 and MP PESA Rules 2022 provide Gram Sabha</text>
+<text x="454" y="666" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">roles in specified subjects. Powers are subject to</text>
+<text x="454" y="690" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">statutory text, rules and Scheduled Area boundaries.</text>
+<text x="454" y="714" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">Do not say the Gram Sabha controls all natural</text>
+<text x="454" y="738" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">resources without qualification.</text>
+<rect x="1005" y="565" width="530" height="250" rx="18" fill="#ffffff" stroke="#d4dde4" stroke-width="2"/>
+<circle cx="1036" cy="599" r="19" fill="#198f8a"/>
+<text x="1036" y="606" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+<text x="1068" y="606" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#17324d" text-anchor="start">FAIR VALUE CAPTURE</text>
+<text x="1029" y="642" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">Transparent weighing, prompt payment, working capital,</text>
+<text x="1029" y="666" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">producer groups, storage, local processing, market</text>
+<text x="1029" y="690" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">information and sustainable harvest can raise</text>
+<text x="1029" y="714" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">collector value. Measure net price to collectors and</text>
+<text x="1029" y="738" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">ecological conditions, not procurement tonnage alone.</text>
+<rect x="68" y="855" width="1467" height="105" rx="18" fill="#fff2d6" stroke="#e5a62b" stroke-width="2"/>
+<text x="94" y="888" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#17324d" text-anchor="start">REAL-WORLD STORY</text>
+<text x="94" y="920" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">Governance inset: Gram Sabha powers attach to defined legal subjects. Map each decision to the Act and MP Rules, not a generic</text>
+<text x="94" y="945" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">all-resource claim.</text>
+<rect x="68" y="978" width="1467" height="85" rx="14" fill="#e9eef2"/>
+<text x="92" y="1010" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#17324d" text-anchor="start">SOURCE AND CAUTION</text>
+<text x="92" y="1037" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#536575" text-anchor="start">Source: Ministry of Tribal Affairs MFP MSP materials, TRIFED, PESA Act and MP Rules 2022.</text>
+<text x="1533" y="1092" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#536575" text-anchor="end">Static print-ready SVG | Verify the latest official series before quoting figures</text>
+</svg>
