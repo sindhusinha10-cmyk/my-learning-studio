@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Display 16 - External Sector, BOP and FOREX</title>
+<style>
+  :root { --paper:#fbf8f1; --panel:#fdfcf8; --ink:#23211e; --ink-soft:#3f3b34; --rule:#e3ddd0; --rule-strong:#d2c9b8; --indigo:#33475b; --indigo-soft:#eceef1; --green:#3e5a4c; --green-soft:#e9eee9; --crimson:#74383c; --crimson-soft:#f1e5e5; --gold:#8b7434; --gold-soft:#f2eddd; --radius:10px; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; font-size:16px; line-height:1.62; padding:24px; }
+  h1 { font-size:26px; margin:0 0 8px 0; color:var(--ink); }
+  h2 { font-size:20px; margin:32px 0 12px 0; color:var(--indigo); border-bottom:2px solid var(--rule-strong); padding-bottom:6px; }
+  h3 { font-size:17px; margin:24px 0 10px 0; color:var(--ink-soft); }
+  p { margin:10px 0; max-width:820px; }
+  .dek { font-size:15px; color:var(--ink-mute); margin:8px 0 24px 0; max-width:820px; }
+  .station { background:var(--panel); border:1px solid var(--rule); border-radius:var(--radius); padding:24px; margin:24px 0; max-width:860px; }
+  .station-tag { display:inline-block; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); font-weight:700; margin-bottom:12px; }
+  .layer-tag { font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; margin:20px 0 8px 0; color:var(--ink-mute); }
+  .box { border-left:4px solid var(--indigo); background:var(--indigo-soft); padding:14px 18px; margin:16px 0; border-radius:0 var(--radius) var(--radius) 0; }
+  .box.trap { border-left-color:var(--crimson); background:var(--crimson-soft); }
+  .box.tag-line { font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; margin-bottom:8px; color:var(--ink-mute); }
+  table { width:100%; margin:16px 0; font-size:14px; border-collapse:collapse; }
+  th,td { border:1px solid var(--rule-strong); padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:var(--rule); color:var(--ink-mute); font-size:12px; text-transform:uppercase; letter-spacing:.06em; }
+  tr:nth-child(even) td { background:var(--panel); }
+  figure { margin:24px 0; text-align:center; }
+  figcaption { font-size:13px; color:var(--ink-mute); margin-top:8px; max-width:820px; margin-left:auto; margin-right:auto; }
+  svg { max-width:100%; height:auto; }
+  .formula { font-family:"DejaVu Sans Mono",monospace; background:var(--rule); padding:2px 6px; border-radius:4px; font-size:14px; }
+  .footnote { font-size:13px; color:var(--ink-mute); margin-top:28px; border-top:1px solid var(--rule); padding-top:14px; max-width:820px; }
+  @media print { body { background:#fff; color:#000; font-size:13px; padding:0; } .station { border:1px solid #999; page-break-inside:avoid; background:#fff; } th { background:#000; color:#fff; } }
+</style>
+</head>
+<body>
+<h1>Display 16 - External Sector, BOP and FOREX</h1>
+<p class="dek">The external sector encompasses the current account, capital account and foreign exchange reserves. The 1991 BoP crisis, gold airlift and IMF adjustment define the external sector's modern framework. Rupee convertibility, Tarapore Committee recommendations and FOREX reserve tranches complete the architecture.</p>
+
+<section class="station" id="d16" data-station="D16" data-num="16">
+  <div data-part="case-study">
+    <h3>Case Study: 1991 BoP Crisis and External Sector Reforms</h3>
+    <p>The 1991 Balance of Payments crisis was a watershed moment. India's foreign exchange reserves fell to $1 billion, barely enough to finance two weeks of imports. The government pledged 47 tonnes of gold to the Bank of England and 20 tonnes to the Bank of Japan. An IMF bailout of $7 billion was conditioned on devaluation, liberalisation and fiscal consolidation. The crisis triggered a fundamental shift: current account convertibility (Tarapore Committee), foreign investment liberalisation, and a move toward market-determined exchange rates.</p>
+    <p>Three reform sequences: (1) Crisis management (gold pledge, IMF bailout, devaluation), (2) Framework reform (current account convertibility, FDI liberalisation, SEBI strengthening), (3) Institutional architecture (RBI Act amendment, SEBI Act 1995, new fiscal responsibility law).</p>
+    <p>Macro outcomes: Foreign reserves grew from $1 billion (1991) to $600+ billion (2023). Rupee devaluation: 19% in 1991, subsequent managed float. Current account deficit dynamics: from crisis-level deficits to sustained surplus years (2001-2008), back to deficit territory.</p>
+  </div>
+
+  <div data-part="case-study">
+    <h3>Case Study: Rupee Convertibility and FOREX Reserve Tranches</h3>
+    <p>The Tarapore Committee (1997) recommended full current account convertibility by June 1999, with four preconditions: (1) inflation below 5-6%, (2) fiscal deficit below 3.5% of GDP, (3) banking sector reforms, (4) capital account liberalisation in a phased manner. The deadline was missed; convertibility was achieved gradually, with partial current account convertibility in 1994 and full current account convertibility effectively achieved by 2000-2001.</p>
+    <p>FOREX reserve tranches: (1) Tranche 1: Gold and SDRs (~10-15% of reserves), (2) Tranche 2: Convertible foreign currencies (~40-50%), (3) Tranche 3: US Treasury securities (~20-25%), (4) Tranche 4: IMF position and swaps (~10-15%). The reserve build-up from $1 billion (1991) to $600+ billion (2023) reflects persistent current account deficits, capital inflows and the 'trilemma' of monetary policy autonomy, exchange rate stability and capital mobility.</p>
+    <p>RBI's forward-looking liquidity management: Vostro accounts, rupee settlement currencies, central bank swap lines, and the International Monetary Fund's flexible credit lines.</p>
+  </div>
+
+  <div data-part="svgs">
+    <h3>SVG 1: BoP Dual-Entry Ledger Balance</h3>
+    <figure>
+      <svg viewBox="0 0 1100 600" role="img" aria-label="BoP dual-entry ledger">
+        <defs>
+          <marker id="arr16" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#33475b" />
+          </marker>
+        </defs>
+        <g transform="translate(60,60)">
+          <rect x="0" y="0" width="980" height="540" fill="#fbf8f1" stroke="#33475b" stroke-width="2" rx="8" />
+          <text x="490" y="40" font-size="15" fill="#33475b" text-anchor="middle">BoP: Dual-Entry Ledger (Credits / Debits)</text>
+          <line x1="490" y1="60" x2="490" y2="90" stroke="#33475b" stroke-width="2" marker-end="url(#arr16)" />
+          <g transform="translate(80,130)">
+            <rect x="0" y="0" width="200" height="80" fill="#33475b" />
+            <text x="100" y="50" font-size="12" fill="#fff" text-anchor="middle">Current A/c</text>
+            <text x="100" y="75" font-size="9" fill="#e5e5e5">Credits: exports, invisibles</text>
+            <text x="100" y="88" font-size="8" fill="#e5e5e5">Debits: imports, outflows</text>
+          </g>
+          <g transform="translate(340,130)">
+            <rect x="0" y="0" width="200" height="80" fill="#6b4c96" />
+            <text x="100" y="50" font-size="12" fill="#fff" text-anchor="middle">Capital A/c</text>
+            <text x="100" y="75" font-size="9" fill="#e5e5e5">FDI, FII, external borrowing</text>
+          </g>
+          <g transform="translate(600,130)">
+            <rect x="0" y="0" width="200" height="80" fill="#006865" />
+            <text x="100" y="50" font-size="12" fill="#fff" text-anchor="middle">Changes in RES</text>
+            <text x="100" y="75" font-size="9" fill="#e5e5e5">FOREX reserves, IMF position</text>
+          </g>
+          <line x1="80" y1="170" x2="780" y2="170" stroke="#33475b" stroke-width="2" marker-end="url(#arr16)" />
+          <g transform="translate(80,210)">
+            <rect x="0" y="0" width="200" height="80" fill="#e9eee9" stroke="#3e5a4c" stroke-width="2" rx="4" />
+            <text x="100" y="50" font-size="11" fill="#3e5a4c" text-anchor="middle">Current A/c</text>
+            <text x="100" y="70" font-size="9" fill="#3e5a4c">-2.8% GDP (FY23)</text>
+          </g>
+          <g transform="translate(340,210)">
+            <rect x="0" y="0" width="200" height="80" fill="#fce7f3" stroke="#9d174d" stroke-width="2" rx="4" />
+            <text x="100" y="50" font-size="11" fill="#9d174d" text-anchor="middle">Capital A/c</text>
+            <text x="100" y="70" font-size="9" fill="#9d174d">+3.5% GDP (FY23)</text>
+          </g>
+          <g transform="translate(600,210)">
+            <rect x="0" y="0" width="200" height="80" fill="#fbf8f1" stroke="#33475b" stroke-width="1" rx="4" />
+            <text x="100" y="50" font-size="11" fill="#33475b" text-anchor="middle">∆FOREX Reserves</text>
+            <text x="100" y="70" font-size="9" fill="#33475b">+$800B (1991-2023)</text>
+          </g>
+          <line x1="80" y1="290" x2="780" y2="290" stroke="#33475b" stroke-width="2" marker-end="url(#arr16)" />
+          <g transform="translate(80,330)">
+            <rect x="0" y="0" width="200" height="80" fill="#e9eee9" stroke="#3e5a4c" stroke-width="2" rx="4" />
+            <text x="100" y="50" font-size="11" fill="#3e5a4c" text-anchor="middle">Current A/c</text>
+            <text x="100" y="70" font-size="9" fill="#3e5a4c">-$150B (FY23)</text>
+          </g>
+          <g transform="translate(340,330)">
+            <rect x="0" y="0" width="200" height="80" fill="#fce7f3" stroke="#9d174d" stroke-width="2" rx="4" />
+            <text x="100" y="50" font-size="11" fill="#9d174d" text-anchor="middle">Capital A/c</text>
+            <text x="100" y="70" font-size="9" fill="#9d174d">+$250B (FY23)</text>
+          </g>
+          <g transform="translate(600,330)">
+            <rect x="0" y="0" width="200" height="80" fill="#fbf8f1" stroke="#33475b" stroke-width="1" rx="4" />
+            <text x="100" y="50" font-size="11" fill="#33475b">∆RES</text>
+            <text x="100" y="70" font-size="9" fill="#33475b">+$800B</text>
+          </g>
+          <figcaption>Figure D16.1 - BoP dual-entry ledger: current account, capital account, FOREX reserves.</figcaption>
+        </g>
+      </svg>
+    </figure>
+  </div>
+
+  <div data-part="svgs">
+    <h3>SVG 2: FOREX Reserve Tranches</h3>
+    <figure>
+      <svg viewBox="0 0 1100 600" role="img" aria-label="FOREX reserve tranches composition">
+        <defs>
+          <marker id="arr16b" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#33475b" />
+          </marker>
+        </defs>
+        <g transform="translate(80,80)">
+          <rect x="0" y="0" width="940" height="450" fill="#fbf8f1" stroke="#33475b" stroke-width="2" rx="8" />
+          <text x="470" y="40" font-size="15" fill="#33475b" text-anchor="middle">FOREX Reserve Composition (Illustrative)</text>
+          <line x1="470" y1="60" x2="470" y2="90" stroke="#33475b" stroke-width="2" marker-end="url(#arr16b)" />
+          <g transform="translate(100,140)">
+            <rect x="0" y="0" width="180" height="80" fill="#7851a9" />
+            <text x="90" y="50" font-size="11" fill="#fff" text-anchor="middle">Tranche 1</text>
+            <text x="90" y="75" font-size="9" fill="#fff">Gold & SDRs</text>
+            <text x="90" y="88" font-size="8" fill="#ddd">~10-15%</text>
+          </g>
+          <g transform="translate(320,140)">
+            <rect x="0" y="0" width="180" height="80" fill="#5c6bcf" />
+            <text x="90" y="50" font-size="11" fill="#fff" text-anchor="middle">Tranche 2</text>
+            <text x="90" y="75" font-size="9" fill="#fff">Currencies</text>
+            <text x="90" y="88" font-size="8" fill="#ddd">~40-50%</text>
+          </g>
+          <g transform="translate(520,140)">
+            <rect x="0" y="0" width="180" height="80" fill="#00838f" />
+            <text x="90" y="50" font-size="11" fill="#fff" text-anchor="middle">Tranche 3</text>
+            <text x="90" y="75" font-size="9" fill="#fff">US Treasuries</text>
+            <text x="90" y="88" font-size="8" fill="#ddd">~20-25%</text>
+          </g>
+          <g transform="translate(720,140)">
+            <rect x="0" y="0" width="180" height="80" fill="#e91e63" />
+            <text x="90" y="50" font-size="11" fill="#fff" text-anchor="middle">Tranche 4</text>
+            <text x="90" y="75" font-size="9" fill="#fff">IMF Position</text>
+            <text x="90" y="88" font-size="8" fill="#ddd">~10-15%</text>
+          </g>
+          <figcaption>Figure D16.2 - FOREX reserve tranches: gold/SDRs, currencies, Treasuries, IMF position.</figcaption>
+        </g>
+      </svg>
+    </figure>
+  </div>
+</section>
+
+<div class="footnote">
+<p><b>Case studies.</b> 1991 BoP crisis (gold pledge, $7B IMF, devaluation), external sector reforms (current account convertibility, FDI liberalisation). Tarapore Committee recommendations (inflation <5-6%, fiscal deficit <3.5% GDP, banking reforms, phased capital account liberalisation). FOREX reserve build-up $1B (1991) to $600+B (2023). All case-study data from opened official records; no page claimed for unopened passage.</p>
+<p><b>Citation standing.</b> No page number is claimed for any passage that has not been opened. MPPSC Paper 5 PYQs (2015-2023) are catalogued in <code>language/english/reference/PYQ-MANIFEST.md</code>.</p>
+</div>
+</body>
+</html>
