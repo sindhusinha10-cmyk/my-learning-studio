@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Narrow source regression checks. A clean result is not book acceptance."""
 import argparse
+import csv
 from html.parser import HTMLParser
 from pathlib import Path
 import re
@@ -52,11 +53,15 @@ def svg_errors(source):
     return errors
 
 
+def content_error(source):
+    return "empty or whitespace-only source" if not source.strip() else None
+
+
 def english_markers(source):
     """Locate known bad strings, not a general answer-key or language verifier."""
     patterns = {
         "European answer keyed an": r"answer\s*:\s*(?:</?b>)?\s*\(b\)\s*an\b",
-        "unresolved trap placeholder": r"\bsee\s+(?:trap|rule)s?\s+\d",
+        "unresolved trap placeholder": r"\b(?:see\s+(?:trap|rule)s?\s+\d|phonetic\s+trap\s+detail\s+\d|phonetic\s+(?:traps|rules)\s+\d+\s+to\s+\d+)",
         "number-only between rule": r"use\s+<b>between</b>\s+for\s+two\s+entities",
         "duplicated sign stem": r"got\s+him\s*<u>\s*__\s*</u>\s*sign\b",
     }
@@ -64,6 +69,11 @@ def english_markers(source):
 
 
 class FixtureTests(unittest.TestCase):
+    def test_empty_file_positive_and_negative(self):
+        self.assertIsNone(content_error("<h2>Content</h2>"))
+        self.assertIsNotNone(content_error(""))
+        self.assertIsNotNone(content_error(" \n\t"))
+
     def test_headings_positive_and_negative(self):
         self.assertFalse(heading_errors("<h2>Title</h2><p>Text</p>"))
         self.assertTrue(heading_errors("<h2>Title</p><h3>Next</h3>"))
@@ -77,14 +87,35 @@ class FixtureTests(unittest.TestCase):
         self.assertFalse(english_markers("Answer: (a) a. She is a European."))
         self.assertIn("European answer keyed an", english_markers("Answer: (b) an. European"))
         self.assertIn("unresolved trap placeholder", english_markers("See traps 7 to 15"))
+        self.assertIn("unresolved trap placeholder", english_markers("Phonetic trap detail 6"))
+        self.assertIn("unresolved trap placeholder", english_markers("Phonetic traps 7 to 15"))
         self.assertIn("number-only between rule", english_markers("Use <b>between</b> for two entities"))
         self.assertIn("duplicated sign stem", english_markers("I got him <u>__</u> sign"))
 
 
 def scan():
     results = []
-    for path in sorted((ROOT / "economy/book/src").glob("*.html")):
+    ledger = ROOT / "economy/work/STATION-COVERAGE-LEDGER-01.tsv"
+    required = set()
+    if not ledger.is_file():
+        results.append((ledger.relative_to(ROOT), "MISSING", "station ledger not found"))
+    else:
+        with ledger.open(encoding="utf-8", newline="") as stream:
+            for row in csv.DictReader(stream, delimiter="\t"):
+                if row.get("required_home"):
+                    required.add(ROOT / row["required_home"])
+        if not required:
+            results.append((ledger.relative_to(ROOT), "MISSING", "station ledger has no required homes"))
+    existing = set((ROOT / "economy/book/src").glob("*.html"))
+    for path in sorted(existing | required):
+        if not path.is_file():
+            results.append((path.relative_to(ROOT), "MISSING", "required Economy source not found"))
+            continue
         source = path.read_text(encoding="utf-8")
+        empty = content_error(source)
+        if empty:
+            results.append((path.relative_to(ROOT), "EMPTY", empty))
+            continue
         for error in heading_errors(source):
             results.append((path.relative_to(ROOT), "HEADING", error))
         for error in svg_errors(source):
@@ -95,6 +126,10 @@ def scan():
             results.append((path.relative_to(ROOT), "MISSING", "file not found"))
             continue
         source = path.read_text(encoding="utf-8")
+        empty = content_error(source)
+        if empty:
+            results.append((path.relative_to(ROOT), "EMPTY", empty))
+            continue
         for error in english_markers(source):
             results.append((path.relative_to(ROOT), "KNOWN_ENGLISH", error))
         if name.startswith("07-") and not re.search(r"<svg\b", source, re.I):
