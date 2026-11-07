@@ -3,7 +3,15 @@
 **Issued:** 8 November 2026
 **For:** Implementor 1
 **Supersedes:** every earlier Implementor 1 order, and the all-books order. Every earlier scope is closed.
-**Status of the book at issue:** build reproduces byte identical, twelve gates GREEN, `c382168`.
+**Status of the book at issue:** builds clean, twelve gates GREEN, `c382168`; the chapter 10
+copy repair is applied and the copy instrument is clean (section 5, P2).
+**Amended 8 November 2026 by the Chief Architect's binding ruling:** the 650 word
+station ceiling is **abolished**. Fact completeness supersedes it. Read section 5 P1
+before you touch a long station.
+**The ceiling was never a gate.** `tools/station_words.py` is one of the instruments
+run and reported, not one of the twelve, and the twelve call it with no `--max` flag,
+so no threshold is enforced by the run. Abolishing it changes no gate result. The
+twelve were GREEN before the ruling and are GREEN after it.
 
 This file is committed so that it can be opened. Three earlier orders were written
 in conversation and never committed, and each time the implementor was asked to
@@ -85,9 +93,9 @@ blocker, not a judgment call.
    `polity/speckit/STORY-LEDGER-01.tsv`, the Auditor tools and instruments. Propose
    changes in `polity/work/`. Do not add ledger rows. That ledger has 830 rows and
    none of them are yours.
-6. **Do not drop or trim a transcript to meet a word ceiling.** A station over the
-   ceiling is repaired by rewriting the prose, moving material into a plate, or
-   splitting the station, never by deleting the transcript's account.
+6. **No fact is trimmed, compressed or deleted to reach a word count.** There is no
+   word ceiling. A station may run to 1,000, 2,000 or 5,000 words if the subject
+   requires it. Length is read through scaffolding, not through subtraction: see P1.
 7. **Blockers are resolved by real remedy.** Trimming the requirement, lowering a
    threshold or deleting the check is not a remedy.
 8. **Do not change Auditor owned test tools.** If a gate is wrong, say so in
@@ -131,12 +139,15 @@ you trust them; the commands are in section 6.
 `python3 tools/station_words.py --all` gives:
 
 - 42 pages, **440 stations**, **273,533 station words**.
-- **124 stations above 650 words: 28 per cent.** Ten pages are fully inside the band.
+- 124 stations are above 650 words, 28 per cent, and ten pages sit wholly under that
+  figure. **Under the ruling these are not defects.** The list below is where the book is
+  dense, which is where a reader most needs subheadings, tables and plates. It is a
+  scaffolding plan, not a repair list.
 - The unit is the page in `polity/book/src/`, `<svg>` is removed before counting, and
   a station is an `h2` with an `id` running to the next `h2`. Two people counting
   the same page get the same number.
 
-The worst offenders, so you can sequence:
+The densest stations, so you can sequence the scaffolding:
 
 | Station | Words | Page |
 |---|---|---|
@@ -152,7 +163,7 @@ The worst offenders, so you can sequence:
 | `s22-3` | 1419 | 23-constitutional-bodies |
 | `s18-6` | 1418 | 19-centre-state-relations |
 
-Pages by number of over-ceiling stations: `01c` 27 of 29, `19` 11 of 20, `16` 9 of
+Pages by number of stations over 650 words: `01c` 27 of 29, `19` 11 of 20, `16` 9 of
 18, `17` 6 of 17, `23` 6 of 10, `24` 6 of 21, `01b` 5 of 11, `08b` 4 of 14, `08c` 4
 of 13, `13` 4 of 19, `25` 4 of 6, then `03b`, `10`, `12` at 3, then the tail.
 
@@ -186,48 +197,67 @@ fields, a derived window and a live review date.
 Each item carries its own acceptance test. An item is done when the test passes on a
 fresh gate run, not when the edit is made.
 
-### P1. Bring the 124 over-ceiling stations inside the band
+### P1. CANCELLED. Readability scaffolding, and not one fact removed
 
-The 650 word ceiling is the largest open item in Polity and it is unmet book wide.
+**The item as first issued is cancelled by the Chief Architect's ruling of 8 November
+2026.** The 650 word ceiling is abolished. No station is to be truncated, compressed or
+mechanically squeezed to a number. The book is an exhaustive civil service reference and
+every chapter is to be as comprehensive as Laxmikanth, D.D. Basu, J.N. Pandey and Ghatna
+Chakra require. No substantive fact, constitutional debate, case law or statutory
+provision may be cut.
 
-Order of work: `01c` first, because 27 of its 29 stations are over and its worst
-station is 11 times the ceiling. Then `19`, `16`, `17`, `23`, `24`, then the pages at
-3 and 4, then the PSC pages. Leave the ten clean pages alone.
+The design intent that the number stood for still holds, and it is now the item. A long
+station must not read as an unbroken wall of prose. The remedy for that is structure,
+never subtraction.
 
-For each station, in this order of preference:
+**What to do on a long station**
 
-1. Move the part that is a picture into a plate, with a transcript that reads the
-   picture in order. The counter removes `<svg>`, so a fact moved into a plate shows
-   up as a fall, and the transcript is not counted as prose.
-2. Split the station at a real seam, giving each half its own `h2` and `id`, and
-   register the new station. Do not split mid-argument to make a number.
-3. Rewrite the prose tighter.
+1. Give the station `h3` and `h4` subheadings at the real joints in its argument, so a
+   reader can see the shape before reading the words.
+2. Turn enumerations that are genuinely lists into structured bullets, and parallel
+   facts that are genuinely parallel into a comparative table.
+3. Move the part that is a picture into a plate with a transcript that reads the picture
+   in order. A plate buys legibility; it does not remove the fact.
+4. Split the station at a real seam where the seam exists, each half taking its own `h2`
+   and `id`, and register the new station.
+5. Where the argument is a sequence, let the sequence show: numbered steps, a ladder, a
+   timeline.
 
-**Acceptance:** `python3 tools/station_words.py --all --max 650` reports at least 90
-fewer stations outside the band than it does today, no station loses its argument,
-the transcript count does not fall, and every gate that was green stays green.
+**Acceptance:** every one of the twelve gates exits 0; the figure count does not fall and
+the transcript count does not fall; no heading, no transcript sentence, no case name, no
+article reference and no statutory provision that exists today is missing afterwards; and
+`polity/work/` carries the before and after station count so that a reviewer can see that
+the words were reorganised and not removed.
 
-**Do not** delete a transcript, drop a paragraph of substance, or lower the ceiling.
+**Explicitly forbidden:** deleting a paragraph of substance, deleting a transcript,
+deleting a current affairs block, shortening a quotation, dropping a case citation, or
+merging two facts into one sentence to save a line. If a station is 5,000 words because
+the material runs to 5,000 words, leave it at 5,000 words and scaffold it.
 
-### P2. The two copy lines in chapter 10
+**On the instrument:** `tools/station_words.py` stays as a measuring tool and its count is
+still worth reporting, because a reader can see where the book is dense. It is not a
+defect list. Do not run it with `--max` and do not treat its band as a target.
 
-`python3 tools/check_copy.py` exits 1 on two lines, both at
-`10-amendment-basic-structure.html`, lines 347 and 365, both flagged as talking about
-the page itself: "the number is an illustration" and "the nine are a selection made on
-this page".
+### P2. The two copy lines in chapter 10. DONE this pass
 
-The underlying honesty is right: no bench has held that the features number nine, and
-the page should say so. The self reference is what the gate objects to. Rewrite both
-so the caveat survives without pointing at the page as an object, for example by
-attributing the selection to the table and the cases rather than to "this page", or by
-stating the epistemic limit in the chapter's own voice.
+`python3 tools/check_copy.py` exited 1 on two lines in
+`10-amendment-basic-structure.html`, both flagged for pointing at the page as an object.
+Both are repaired in the source and the instrument is clean: 42 files scanned, 0 lines
+that talk about the page.
 
-**Acceptance:** `python3 tools/check_copy.py` exits 0, and both caveats are still
-present in substance: the nine are a count of cases and not a finding of law.
+| Was | Is |
+|---|---|
+| The selection is this page's, and the number is an illustration: no bench has held that the features number nine. | The selection of nine is an editorial one, and the number is an illustration: no bench has held that the features number nine. |
+| Five plus two plus one plus one is nine, and the sum is a check on the table, not a finding of law: the nine are a selection made on this page. | Five plus two plus one plus one is nine, and the sum is a check on the table, not a finding of law: the nine are a selection, and no bench has declared that number. |
 
-If after an honest attempt the wording cannot survive without the self reference,
-record that in `polity/work/` with the proposed alternative and leave the gate
-failing. Do not edit the gate.
+Both caveats survive and both are stronger, because the second now says what the limit
+is rather than where the selection was made. No fact, case, article or count was
+removed; the station `s9-13` went from 608 to 614 words and the page from 6,578 to
+6,584, so the repair added words rather than taking them. The transcript kept its four
+bars, its four cases and its sum.
+
+**Acceptance met:** `python3 tools/check_copy.py` exits 0; `check_transcripts.py` still
+reports 854 figures on 46 pages, 44 marked, 0 problems.
 
 ### P3. Current affairs review discipline
 
@@ -257,8 +287,9 @@ Either answer is acceptable. A third entry marked "to fetch" left in place is no
 ### P5. The open finding classes
 
 Five classes are open and unchanged from the last audit cycle: `RP02` 27, `RP04` 25,
-`RP05` 76, `RP07` 39, `RP08` 38, `RP09` 40. Take them in that order after P1. Each
-finding is repaired in the page, not in the finding. A finding you believe is wrong is
+`RP05` 76, `RP07` 39, `RP08` 38, `RP09` 40. They are the open work now that the ceiling is
+gone, and they are taken in that order. Each finding is repaired in the page, not in the
+finding. A finding you believe is wrong is
 answered in `polity/work/` and left open; it is not closed by you.
 
 **Acceptance:** a fresh count of each class in `polity/work/`, with the delta, and no
@@ -301,8 +332,8 @@ Run from the repository root.
 ```bash
 python3 tools/build_book.py                      # exit 0, "book built", worktree clean
 bash tools/run_all_gates.sh --no-write           # exit 0, VERDICT: GREEN, twelve of twelve
-python3 tools/station_words.py --all --max 650   # 124 of 440 outside the band today
-python3 tools/check_copy.py                      # exit 1 today, two lines in chapter 10
+python3 tools/station_words.py --all             # 440 stations, a density map, no threshold
+python3 tools/check_copy.py                      # exit 0, 42 files, 0 lines about the page
 python3 tools/check_transcripts.py --book polity/book   # 854 figures, 44 marked, 0 problems
 python3 tools/check_render.py --book polity/book        # figures, floor 11 px
 python3 tools/figcheck.py --strict               # 818 pass, 0 fail
@@ -330,9 +361,10 @@ into something is not a gate result; read the exit, not the echo.
 ## 8. What you may not conclude
 
 You may not write `ACCEPTED`, `FINAL`, or any equivalent. You may not claim a volume
-is complete, a book is certified, or the Polity work is finished. The largest open
-item, the ceiling, has 124 stations against it today; if you move 90 of them the
-answer is that 34 remain, not that the ceiling is met.
+is complete, a book is certified, or the Polity work is finished. The open work is the
+finding classes in P5, the source register in P4, and the scaffolding in P1, and none of
+them is closed by a word count. A book is not certified because it is short, and it is
+not certified because it is long.
 
 ---
 
