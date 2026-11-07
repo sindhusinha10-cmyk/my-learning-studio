@@ -31,3 +31,4 @@
    - Polity: CAD Debates, Constitution of India, M. Laxmikanth (8th Ed), D.D. Basu, J.N. Pandey.
    - Economics: MoSPI Statement 8A basic price bridge, RBI 29 August 2025 Reserve Money aggregates, 1991 BoP, 2018 IL&FS, MP Bhavantar Bhugtan.
    - English: Aman Vashisht Seed-Detour-Return spiral, Devanagari initial phoneme rule (स्वर vs व्यंजन), and Secretariat gazette translation register.
+
