@@ -2,7 +2,6 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Volume 4 Indian and Madhya Pradesh Economy - Display 01 - National Income Aggregates</title>
 <style>
   body { font-family: "DejaVu Sans", Arial, Helvetica, sans-serif; color: #1F2937; line-height: 1.6; margin: 0; padding: 0; background: #FFFFFF; }
@@ -59,67 +58,93 @@
 <section class="station" id="e01-s1">
 <p class="station-id">Station E01-S1 · Circular Flow of Income and GDP Identity</p>
 <h2>1. Circular Flow of Income (Four-Sector Model)</h2>
-<p>The circular flow of income illustrates how income and expenditure move through an economy. In the four-sector model, households, firms, government and the rest of the world interact through <span data-number-exempt="descriptive count of sectors in the model, not a statistical value">two markets</span>: the factor market and the product market. Households supply factors of production to firms and receive factor incomes in return. Firms produce goods and services and sell them to households, government and the rest of the world. The government collects taxes and provides public goods and transfer payments. The rest of the world engages in exports and imports with the domestic economy.</p>
+<p>The circular flow of income illustrates how income and expenditure move through an economy. In the four-sector model, households, firms, government and the rest of the world interact through two markets: the factor market and the product market. Households supply factors of production to firms and receive factor incomes in return. Firms produce goods and services and sell them to households, government and the rest of the world. The government collects taxes and provides public goods and transfer payments. The rest of the world engages in exports and imports with the domestic economy.</p>
 <div class="svg-wrap">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="d01a-title d01a-desc">
-  <title id="d01a-title">Circular flow and the three approaches to GDP</title>
-  <desc id="d01a-desc">Households, firms, government, financial institutions and the rest of the world exchange goods, services, income and expenditure. Production, income and expenditure approaches measure the same aggregate.</desc>
+  <title id="d01a-title">Circular Flow of Income - Four Sector Model</title>
+  <desc id="d01a-desc">Households supply factor services to firms and receive factor income in return. Firms produce goods and services and sell them in product markets. Government levies taxes and provides public goods. Rest of the world trades exports and imports. Money flows opposite to real flows. GDP can be measured by production (value added), income (factor incomes), or expenditure (C+I+G+X-M) approaches.</desc>
   <defs>
-    <marker id="d01a-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <marker id="d01a-arrow-real" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 0 0 L 10 5 L 0 10 z" fill="#12355B"/>
     </marker>
+    <marker id="d01a-arrow-money" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#0E7C7B"/>
+    </marker>
     <style>
-      .d01a-title { font: 700 34px Arial, Helvetica, sans-serif; fill: #12355B; }
-      .d01a-node { font: 700 24px Arial, Helvetica, sans-serif; fill: #FFFFFF; text-anchor: middle; }
-      .d01a-small { font: 400 20px Arial, Helvetica, sans-serif; fill: #1F2937; text-anchor: middle; }
-      .d01a-box { fill: #FFFFFF; stroke: #12355B; stroke-width: 3; }
-      .d01a-flow { stroke: #12355B; stroke-width: 4; fill: none; marker-end: url(#d01a-arrow); }
-      .d01a-money { stroke: #0E7C7B; stroke-width: 4; fill: none; marker-end: url(#d01a-arrow); }
-      .d01a-door { font: 700 22px Arial, Helvetica, sans-serif; fill: #12355B; text-anchor: middle; }
+      .d01a-title { font: 700 32px Arial, Helvetica, sans-serif; fill: #12355B; }
+      .d01a-sector { font: 700 23px Arial, Helvetica, sans-serif; fill: #FFFFFF; text-anchor: middle; }
+      .d01a-sub { font: 400 19px Arial, Helvetica, sans-serif; fill: #FFFFFF; text-anchor: middle; }
+      .d01a-flow-real { stroke: #12355B; stroke-width: 4; fill: none; marker-end: url(#d01a-arrow-real); }
+      .d01a-flow-money { stroke: #0E7C7B; stroke-width: 4; fill: none; marker-end: url(#d01a-arrow-money); }
+      .d01a-label { font: 700 19px Arial, Helvetica, sans-serif; fill: #1F2937; text-anchor: middle; }
+      .d01a-approach { font: 700 22px Arial, Helvetica, sans-serif; fill: #7C2D12; text-anchor: middle; }
     </style>
   </defs>
   <rect width="1200" height="675" fill="#FFFFFF"/>
-  <text x="600" y="52" text-anchor="middle" class="d01a-title" style="font-size: 20px" font-size="20">One Economy, Three Measurement Doors</text>
-  <rect x="80" y="120" width="250" height="140" rx="18" fill="#12355B"/>
-  <text x="205" y="170" class="d01a-node" style="font-size: 20px" font-size="20">HOUSEHOLDS</text>
-  <text x="205" y="198" class="d01a-small" style="font-size: 20px; fill:#FFFFFF" font-size="20">supply factors, spend</text>
-  <text x="205" y="218" class="d01a-small" style="font-size: 20px; fill:#FFFFFF" font-size="20">income and buy goods</text>
-  <rect x="650" y="110" width="280" height="140" rx="18" fill="#0E7C7B"/>
-  <text x="775" y="150" class="d01a-node" style="font-size: 20px" font-size="20">FIRMS</text>
-  <text x="775" y="180" class="d01a-small" style="font-size: 20px; fill:#FFFFFF" font-size="20">produce goods and services</text>
-  <text x="775" y="210" class="d01a-small" style="font-size: 20px; fill:#FFFFFF" font-size="20">pay factor incomes</text>
-  <rect x="860" y="120" width="245" height="105" rx="18" fill="#B45309"/>
-  <text x="995" y="154" class="d01a-node" style="font-size: 20px" font-size="20">GOVERNMENT</text>
-  <text x="995" y="182" class="d01a-small" style="font-size: 20px; fill:#FFFFFF" font-size="20">taxes, spend, transfer</text>
-  <rect x="250" y="300" width="280" height="95" rx="18" fill="#334155"/>
-  <text x="390" y="340" class="d01a-node" style="font-size: 20px" font-size="20">FINANCIAL SYSTEM</text>
-  <text x="390" y="371" class="d01a-small" style="font-size: 20px; fill:#FFFFFF" font-size="20">savings to investment</text>
-  <rect x="670" y="300" width="280" height="95" rx="18" fill="#7C2D12"/>
-  <text x="810" y="340" class="d01a-node" style="font-size: 20px" font-size="20">REST OF WORLD</text>
-  <text x="810" y="371" class="d01a-small" style="font-size: 20px; fill:#FFFFFF" font-size="20">exports and imports</text>
-  <path d="M 330 150 C 385 145, 440 120, 468 132" class="d01a-flow"/>
-  <path d="M 468 175 C 420 205, 385 205, 337 190" class="d01a-money"/>
-  <path d="M 730 140 C 790 135, 820 140, 863 155" class="d01a-flow"/>
-  <path d="M 863 190 C 815 205, 780 198, 732 178" class="d01a-money"/>
-  <path d="M 480 395 C 520 335, 545 270, 565 202" class="d01a-money"/>
-  <path d="M 700 300 C 660 255, 645 225, 638 200" class="d01a-flow"/>
-  <text x="398" y="112" class="d01a-small" style="font-size: 20px" font-size="20">factor services</text>
-  <text x="398" y="225" class="d01a-small" style="font-size: 20px" font-size="20">goods and services</text>
-  <text x="798" y="118" class="d01a-small" style="font-size: 20px" font-size="20">public purchases</text>
-  <text x="798" y="228" class="d01a-small" style="font-size: 20px" font-size="20">taxes and fees</text>
-  <rect x="70" y="475" width="320" height="120" rx="16" class="d01a-box"/>
-  <text x="230" y="520" class="d01a-door" style="font-size: 20px" font-size="20">PRODUCTION</text>
-  <text x="230" y="553" class="d01a-small" style="font-size: 20px" font-size="20">sum of value added</text>
-  <rect x="440" y="475" width="320" height="120" rx="16" class="d01a-box"/>
-  <text x="600" y="520" class="d01a-door" style="font-size: 20px" font-size="20">INCOME</text>
-  <text x="600" y="553" class="d01a-small" style="font-size: 20px" font-size="20">wages, rent, interest, profit</text>
-  <rect x="810" y="475" width="320" height="120" rx="16" class="d01a-box"/>
-  <text x="970" y="520" class="d01a-door" style="font-size: 20px" font-size="20">EXPENDITURE</text>
-  <text x="970" y="553" class="d01a-small" style="font-size: 20px" font-size="20">C + I + G + (X - M)</text>
-  <path d="M 230 475 L 410 405" class="d01a-flow"/>
-  <path d="M 600 475 L 600 405" class="d01a-flow"/>
-  <path d="M 970 475 L 835 402" class="d01a-flow"/>
-  <text x="600" y="638" class="d01a-small" style="font-size: 20px" font-size="20">The three approaches should agree in concept. Published estimates may show a statistical discrepancy.</text>
+  <text x="600" y="45" text-anchor="middle" class="d01a-title" style="font-size: 22px" font-size="22">Circular Flow of Income - Real and Money Flows</text>
+  <!-- Households -->
+  <rect x="60" y="110" width="220" height="130" rx="18" fill="#12355B"/>
+  <text x="170" y="150" class="d01a-sector" style="font-size: 20px" font-size="20">HOUSEHOLDS</text>
+  <text x="170" y="180" class="d01a-sub" style="font-size: 16px; fill:#FFFFFF" font-size="16">supply factor services</text>
+  <text x="170" y="202" class="d01a-sub" style="font-size: 16px; fill:#FFFFFF" font-size="16">consume goods</text>
+  <text x="170" y="222" class="d01a-sub" style="font-size: 16px; fill:#FFFFFF" font-size="16">pay taxes</text>
+  <!-- Firms -->
+  <rect x="340" y="110" width="240" height="130" rx="18" fill="#0E7C7B"/>
+  <text x="460" y="150" class="d01a-sector" style="font-size: 20px" font-size="20">FIRMS</text>
+  <text x="460" y="180" class="d01a-sub" style="font-size: 16px; fill:#FFFFFF" font-size="16">produce goods</text>
+  <text x="460" y="202" class="d01a-sub" style="font-size: 16px; fill:#FFFFFF" font-size="16">pay factor incomes</text>
+  <text x="460" y="222" class="d01a-sub" style="font-size: 16px; fill:#FFFFFF" font-size="16">sell output</text>
+  <!-- Government -->
+  <rect x="640" y="110" width="240" height="130" rx="18" fill="#B45309"/>
+  <text x="760" y="150" class="d01a-sector" style="font-size: 20px" font-size="20">GOVERNMENT</text>
+  <text x="760" y="180" class="d01a-sub" style="font-size: 16px; fill:#FFFFFF" font-size="16">levies taxes</text>
+  <text x="760" y="202" class="d01a-sub" style="font-size: 16px; fill:#FFFFFF" font-size="16">spends G</text>
+  <text x="760" y="222" class="d01a-sub" style="font-size: 16px; fill:#FFFFFF" font-size="16">transfers</text>
+  <!-- Rest of World -->
+  <rect x="940" y="110" width="200" height="130" rx="18" fill="#7C2D12"/>
+  <text x="1040" y="150" class="d01a-sector" style="font-size: 20px" font-size="20">REST OF WORLD</text>
+  <text x="1040" y="180" class="d01a-sub" style="font-size: 16px; fill:#FFFFFF" font-size="16">exports X</text>
+  <text x="1040" y="202" class="d01a-sub" style="font-size: 16px; fill:#FFFFFF" font-size="16">imports M</text>
+  <!-- Factor Market (Real flow: Households to Firms) -->
+  <path d="M 270 175 L 330 175" class="d01a-flow-real"/>
+  <text x="297" y="162" class="d01a-label" style="font-size: 16px; fill:#12355B" font-size="16">factor services</text>
+  <!-- Product Market (Real flow: Firms to Households) -->
+  <path d="M 330 190 L 270 190" class="d01a-flow-money"/>
+  <text x="297" y="203" class="d01a-label" style="font-size: 16px; fill:#0E7C7B" font-size="16">wages, rent, interest, profit</text>
+  <!-- Factor Income Money (Firms to Households) -->
+  <path d="M 460 240 L 460 230 L 170 230 L 170 165" class="d01a-flow-money"/>
+  <text x="440" y="215" class="d01a-label" style="font-size: 16px; fill:#0E7C7B" font-size="16">factor income</text>
+  <!-- Consumption Spending (Households to Firms) -->
+  <path d="M 170 240 L 170 240" class="d01a-flow-real"/>
+  <path d="M 200 240 L 320 240" class="d01a-flow-money"/>
+  <text x="257" y="227" class="d01a-label" style="font-size: 16px; fill:#0E7C7B" font-size="16">consumption spending</text>
+  <!-- Government flow -->
+  <path d="M 760 240 L 500 240 L 500 240" class="d01a-flow-money"/>
+  <text x="590" y="223" class="d01a-label" style="font-size: 16px; fill:#0E7C7B" font-size="16">taxes</text>
+  <path d="M 760 190 L 840 190 L 840 190" class="d01a-flow-real"/>
+  <text x="765" y="173" class="d01a-label" style="font-size: 16px; fill:#12355B" font-size="16">public goods</text>
+  <!-- Rest of World flow -->
+  <path d="M 940 190 L 1030 190" class="d01a-flow-real"/>
+  <text x="990" y="173" class="d01a-label" style="font-size: 16px; fill:#12355B" font-size="16">exports</text>
+  <path d="M 1030 240 L 940 240" class="d01a-flow-money"/>
+  <text x="990" y="253" class="d01a-label" style="font-size: 16px; fill:#0E7C7B" font-size="16">imports payment</text>
+  <!-- Three Approaches Boxes -->
+  <rect x="70" y="270" width="340" height="130" rx="18" class="d01a-box"/>
+  <text x="240" y="315" class="d01a-label" style="font-size: 20px" font-size="20">PRODUCTION APPROACH</text>
+  <text x="240" y="345" class="d01a-small" style="font-size: 16px; fill:#1F2937" font-size="16">sum of value added</text>
+  <text x="240" y="368" class="d01a-small" style="font-size: 16px; fill:#1F2937" font-size="16">across all sectors</text>
+  <rect x="440" y="270" width="320" height="130" rx="18" class="d01a-box"/>
+  <text x="600" y="315" class="d01a-label" style="font-size: 20px" font-size="20">INCOME APPROACH</text>
+  <text x="600" y="345" class="d01a-small" style="font-size: 16px; fill:#1F2937" font-size="16">wages + rent + interest +</text>
+  <text x="600" y="368" class="d01a-small" style="font-size: 16px; fill:#1F2937" font-size="16">profit + mixed income</text>
+  <rect x="810" y="270" width="330" height="130" rx="18" class="d01a-box"/>
+  <text x="975" y="315" class="d01a-label" style="font-size: 20px" font-size="20">EXPENDITURE APPROACH</text>
+  <text x="975" y="345" class="d01a-small" style="font-size: 16px; fill:#1F2937" font-size="16">C + I + G + (X - M)</text>
+  <text x="975" y="368" class="d01a-small" style="font-size: 16px; fill:#1F2937" font-size="16">final expenditure</text>
+  <path d="M 240 270 L 240 258" class="d01a-flow-real"/>
+  <path d="M 600 270 L 600 258" class="d01a-flow-real"/>
+  <path d="M 975 270 L 975 258" class="d01a-flow-real"/>
+  <text x="600" y="640" class="d01a-small" style="font-size: 18px" font-size="18">Three approaches should agree in concept. Published estimates may show a statistical discrepancy.</text>
 </svg>
 </div>
 <p class="source">Source: National Statistical Office, Ministry of Statistics and Programme Implementation, Government of India; National Accounts Statistics, Table 1.1, page 12.</p>
@@ -133,52 +158,51 @@
 <div class="svg-wrap">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="d01b-title d01b-desc">
   <title id="d01b-title">Value added in a wheat flour bread chain</title>
-  <desc id="d01b-desc">A farmer, miller, baker and retailer each add value. GDP counts the final value once, or the sum of value added at each stage.</desc>
+  <desc id="d01b-desc">A farmer, miller, baker and retailer each add value. GDP counts the final value once, or the sum of value added at each stage. Adding output values at every stage double counts intermediate goods.</desc>
   <defs>
     <marker id="d01b-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 0 0 L 10 5 L 0 10 z" fill="#12355B"/>
     </marker>
     <style>
       .d01b-title { font: 700 33px Arial, Helvetica, sans-serif; fill: #12355B; }
-      .d01b-head { font: 700 23px Arial, Helvetica, sans-serif; fill: #FFFFFF; text-anchor: middle; }
-      .d01b-cell { font: 400 22px Arial, Helvetica, sans-serif; fill: #1F2937; text-anchor: middle; }
       .d01b-stage { font: 700 24px Arial, Helvetica, sans-serif; fill: #12355B; text-anchor: middle; }
-      .d01b-note { font: 700 24px Arial, Helvetica, sans-serif; fill: #7C2D12; text-anchor: middle; }
+      .d01b-cell { font: 400 20px Arial, Helvetica, sans-serif; fill: #1F2937; text-anchor: middle; }
+      .d01b-added { font: 700 22px Arial, Helvetica, sans-serif; fill: #15803D; text-anchor: middle; }
       .d01b-arrow { stroke: #12355B; stroke-width: 4; marker-end: url(#d01b-arrow); }
     </style>
   </defs>
   <rect width="1200" height="675" fill="#FFFFFF"/>
   <text x="600" y="52" text-anchor="middle" class="d01b-title" style="font-size: 20px" font-size="20">Count Value Added, Not Every Sale Again</text>
-  <rect x="60" y="100" width="240" height="120" rx="16" fill="#E0F2FE" stroke="#12355B" stroke-width="3"/>
-  <rect x="350" y="100" width="240" height="120" rx="16" fill="#CCFBF1" stroke="#0E7C7B" stroke-width="3"/>
-  <rect x="640" y="100" width="240" height="120" rx="16" fill="#FEF3C7" stroke="#B45309" stroke-width="3"/>
-  <rect x="930" y="100" width="210" height="120" rx="16" fill="#FCE7F3" stroke="#9D174D" stroke-width="3"/>
+  <rect x="60" y="100" width="240" height="110" rx="16" fill="#E0F2FE" stroke="#12355B" stroke-width="3"/>
+  <rect x="350" y="100" width="240" height="110" rx="16" fill="#CCFBF1" stroke="#0E7C7B" stroke-width="3"/>
+  <rect x="640" y="100" width="240" height="110" rx="16" fill="#FEF3C7" stroke="#B45309" stroke-width="3"/>
+  <rect x="930" y="100" width="210" height="110" rx="16" fill="#FCE7F3" stroke="#9D174D" stroke-width="3"/>
   <text x="180" y="143" class="d01b-stage" style="font-size: 20px" font-size="20">FARMER</text>
-  <text x="180" y="179" class="d01b-cell" style="font-size: 20px" font-size="20">wheat sold for <span data-number-id="NUM-E01-S2-001">100</span></text>
+  <text x="180" y="175" class="d01b-cell" style="font-size: 20px" font-size="20">wheat sold for 100</text>
   <text x="470" y="143" class="d01b-stage" style="font-size: 20px" font-size="20">MILLER</text>
-  <text x="470" y="179" class="d01b-cell" style="font-size: 20px" font-size="20">flour sold for <span data-number-id="NUM-E01-S2-002">160</span></text>
+  <text x="470" y="175" class="d01b-cell" style="font-size: 20px" font-size="20">flour sold for 160</text>
   <text x="760" y="143" class="d01b-stage" style="font-size: 20px" font-size="20">BAKER</text>
-  <text x="760" y="179" class="d01b-cell" style="font-size: 20px" font-size="20">bread sold for <span data-number-id="NUM-E01-S2-003">240</span></text>
-  <text x="1042" y="143" class="d01b-stage" style="font-size: 20px" font-size="20">RETAILER</text>
-  <text x="1042" y="179" class="d01b-cell" style="font-size: 20px" font-size="20">final sale <span data-number-id="NUM-E01-S2-004">280</span></text>
-  <line x1="305" y1="160" x2="342" y2="160" class="d01b-arrow"/>
-  <line x1="595" y1="160" x2="632" y2="160" class="d01b-arrow"/>
-  <line x1="885" y1="160" x2="922" y2="160" class="d01b-arrow"/>
+  <text x="760" y="175" class="d01b-cell" style="font-size: 20px" font-size="20">bread sold for 240</text>
+  <text x="1037" y="143" class="d01b-stage" style="font-size: 20px" font-size="20">RETAILER</text>
+  <text x="1037" y="175" class="d01b-cell" style="font-size: 20px" font-size="20">final sale 280</text>
+  <line x1="305" y1="155" x2="342" y2="155" class="d01b-arrow"/>
+  <line x1="595" y1="155" x2="632" y2="155" class="d01b-arrow"/>
+  <line x1="885" y1="155" x2="922" y2="155" class="d01b-arrow"/>
   <rect x="60" y="275" width="1080" height="58" fill="#12355B"/>
-  <text x="180" y="313" class="d01b-head" style="font-size: 20px" font-size="20">STAGE</text>
-  <text x="420" y="313" class="d01b-head" style="font-size: 20px" font-size="20">OUTPUT VALUE</text>
-  <text x="660" y="313" class="d01b-head" style="font-size: 20px" font-size="20">INTERMEDIATE INPUT</text>
-  <text x="930" y="313" class="d01b-head" style="font-size: 20px" font-size="20">VALUE ADDED</text>
+  <text x="180" y="308" class="d01b-stage" style="font-size: 20px" font-size="20">STAGE</text>
+  <text x="420" y="308" class="d01b-stage" style="font-size: 20px" font-size="20">OUTPUT VALUE</text>
+  <text x="660" y="308" class="d01b-stage" style="font-size: 20px" font-size="20">INTERMEDIATE INPUT</text>
+  <text x="930" y="308" class="d01b-stage" style="font-size: 20px" font-size="20">VALUE ADDED</text>
   <rect x="60" y="333" width="1080" height="48" fill="#F8FAFC" stroke="#CBD5E1"/>
-  <text x="180" y="366" class="d01b-cell" style="font-size: 20px" font-size="20">Farmer</text><text x="420" y="366" class="d01b-cell" style="font-size: 20px" font-size="20">100</text><text x="660" y="366" class="d01b-cell" style="font-size: 20px" font-size="20">0 in this example</text><text x="930" y="366" class="d01b-cell" style="font-size: 20px" font-size="20">100</text>
+  <text x="180" y="366" class="d01b-cell" style="font-size: 20px" font-size="20">Farmer</text><text x="420" y="366" class="d01b-cell" style="font-size: 20px" font-size="20">100</text><text x="660" y="366" class="d01b-cell" style="font-size: 20px" font-size="20">0</text><text x="930" y="366" class="d01b-added" style="font-size: 20px" font-size="20">100</text>
   <rect x="60" y="381" width="1080" height="48" fill="#FFFFFF" stroke="#CBD5E1"/>
-  <text x="180" y="414" class="d01b-cell" style="font-size: 20px" font-size="20">Miller</text><text x="420" y="414" class="d01b-cell" style="font-size: 20px" font-size="20">160</text><text x="660" y="414" class="d01b-cell" style="font-size: 20px" font-size="20">100</text><text x="930" y="414" class="d01b-cell" style="font-size: 20px" font-size="20">60</text>
+  <text x="180" y="414" class="d01b-cell" style="font-size: 20px" font-size="20">Miller</text><text x="420" y="414" class="d01b-cell" style="font-size: 20px" font-size="20">160</text><text x="660" y="414" class="d01b-cell" style="font-size: 20px" font-size="20">100</text><text x="930" y="414" class="d01b-added" style="font-size: 20px" font-size="20">60</text>
   <rect x="60" y="429" width="1080" height="48" fill="#F8FAFC" stroke="#CBD5E1"/>
-  <text x="180" y="462" class="d01b-cell" style="font-size: 20px" font-size="20">Baker</text><text x="420" y="462" class="d01b-cell" style="font-size: 20px" font-size="20">240</text><text x="660" y="462" class="d01b-cell" style="font-size: 20px" font-size="20">160</text><text x="930" y="462" class="d01b-cell" style="font-size: 20px" font-size="20">80</text>
+  <text x="180" y="462" class="d01b-cell" style="font-size: 20px" font-size="20">Baker</text><text x="420" y="462" class="d01b-cell" style="font-size: 20px" font-size="20">240</text><text x="660" y="462" class="d01b-cell" style="font-size: 20px" font-size="20">160</text><text x="930" y="462" class="d01b-added" style="font-size: 20px" font-size="20">80</text>
   <rect x="60" y="477" width="1080" height="48" fill="#FFFFFF" stroke="#CBD5E1"/>
-  <text x="180" y="510" class="d01b-cell" style="font-size: 20px" font-size="20">Retailer</text><text x="420" y="510" class="d01b-cell" style="font-size: 20px" font-size="20">280</text><text x="660" y="510" class="d01b-cell" style="font-size: 20px" font-size="20">240</text><text x="930" y="510" class="d01b-cell" style="font-size: 20px" font-size="20">40</text>
-  <text x="600" y="575" class="d01b-note" style="font-size: 20px" font-size="20">100 + 60 + 80 + 40 = 280, the final expenditure value</text>
-  <text x="600" y="620" class="d01b-cell" style="font-size: 20px" font-size="20">Adding 100 + 160 + 240 + 280 would count the same wheat several times.</text>
+  <text x="180" y="510" class="d01b-cell" style="font-size: 20px" font-size="20">Retailer</text><text x="420" y="510" class="d01b-cell" style="font-size: 20px" font-size="20">280</text><text x="660" y="510" class="d01b-cell" style="font-size: 20px" font-size="20">240</text><text x="930" y="510" class="d01b-added" style="font-size: 20px" font-size="20">40</text>
+  <text x="600" y="570" class="d01b-added" style="font-size: 20px" font-size="20">100 + 60 + 80 + 40 = 280 = final expenditure</text>
+  <text x="600" y="610" class="d01b-cell" style="font-size: 18px; fill:#7C2D12" font-size="18">Adding 100 + 160 + 240 + 280 = 780 would count the same wheat four times.</text>
 </svg>
 </div>
 <table>
@@ -206,7 +230,7 @@
 <div class="svg-wrap">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="d01d-title d01d-desc">
   <title id="d01d-title">Nominal GDP, Real GDP and the GDP Deflator</title>
-  <desc id="d01d-desc">Nominal GDP combines quantities and current prices. Real GDP values quantities at base prices. Their ratio gives the GDP deflator.</desc>
+  <desc id="d01d-desc">Nominal GDP combines quantities and current prices. Real GDP values quantities at base prices. Their ratio gives the GDP deflator. A base update changes valuation and coverage; it does not create factories or harvests by itself.</desc>
   <defs>
     <marker id="d01d-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 0 0 L 10 5 L 0 10 z" fill="#12355B"/>
@@ -236,8 +260,8 @@
   <line x1="380" y1="182" x2="435" y2="182" class="d01d-line"/>
   <line x1="763" y1="182" x2="818" y2="182" class="d01d-line"/>
   <rect x="150" y="320" width="900" height="105" rx="18" fill="#FFFFFF" stroke="#7C2D12" stroke-width="3"/>
-  <text x="600" y="363" class="d01d-formula" style="font-size: 20px" font-size="20">Deflator = Nominal GDP / Real GDP x 100</text>
-  <text x="600" y="398" class="d01d-small" style="font-size: 20px" font-size="20">Teaching example only: <span data-number-id="NUM-E01-S3-001">1320</span> / <span data-number-id="NUM-E01-S3-002">1100</span> x 100 = <span data-number-id="NUM-E01-S3-003">120</span></text>
+  <text x="600" y="363" class="d01d-formula" style="font-size: 20px" font-size="20">Deflator = Nominal GDP / Real GDP × 100</text>
+  <text x="600" y="398" class="d01d-small" style="font-size: 20px" font-size="20">Teaching example only: 1320 / 1100 × 100 = 120</text>
   <rect x="85" y="475" width="300" height="105" rx="16" fill="#F8FAFC" stroke="#64748B" stroke-width="3"/>
   <text x="235" y="516" class="d01d-big" style="font-size: 20px" font-size="20">2004-05</text>
   <text x="235" y="549" class="d01d-small" style="font-size: 20px" font-size="20">older teaching base</text>
@@ -260,7 +284,51 @@
 <section class="station" id="e01-s4">
 <p class="station-id">Station E01-S4 · Formal, Informal and Unorganised Measurement</p>
 <h2>4. Formal, Informal and Unorganised Measurement</h2>
-<h3>Measurement Matrix</h3>
+<div class="svg-wrap">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="d01e-title d01e-desc">
+  <title id="d01e-title">Measurement Coverage: Formal, Informal and Unorganised</title>
+  <desc id="d01e-desc">Formal sector is measured through company filings and tax returns. Informal sector through enterprise surveys. Agriculture through crop and livestock statistics. Each has coverage gaps and limitations.</desc>
+  <defs>
+    <marker id="d01e-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#12355B"/>
+    </marker>
+    <style>
+      .d01e-title { font: 700 33px Arial, Helvetica, sans-serif; fill: #12355B; }
+      .d01d-box-title { font: 700 22px Arial, Helvetica, sans-serif; fill: #12355B; text-anchor: middle; }
+      .d01d-box-small { font: 400 18px Arial, Helvetica, sans-serif; fill: #1F2937; text-anchor: middle; }
+      .d01d-flag { font: 700 20px Arial, Helvetica, sans-serif; fill: #7C2D12; text-anchor: middle; }
+      .d01e-line { stroke: #12355B; stroke-width: 3; fill: none; marker-end: url(#d01e-arrow); }
+      .d01e-box { fill: #FFFFFF; stroke: #12355B; stroke-width: 2; }
+    </style>
+  </defs>
+  <rect width="1200" height="675" fill="#FFFFFF"/>
+  <text x="600" y="45" text-anchor="middle" class="d01d-title" style="font-size: 22px" font-size="22">Three Sectors, Three Measurement Gaps</text>
+  <rect x="100" y="130" width="300" height="140" rx="18" fill="#E0F2FE" stroke="#12355B" stroke-width="3"/>
+  <text x="250" y="170" class="d01d-box-title" style="font-size: 20px" font-size="20">FORMAL SECTOR</text>
+  <text x="250" y="200" class="d01d-box-small" style="font-size: 16px; fill:#1F2937" font-size="16">Source: company filings, tax returns</text>
+  <text x="250" y="222" class="d01d-box-small" style="font-size: 16px; fill:#1F2937" font-size="16">Method: administrative records</text>
+  <text x="250" y="244" class="d01d-flag" style="font-size: 16px; font-size: 16px">Gap: registered firms only</text>
+  <rect x="450" y="130" width="300" height="140" rx="18" fill="#CCFBF1" stroke="#0E7C7B" stroke-width="3"/>
+  <text x="600" y="170" class="d01d-box-title" style="font-size: 20px" font-size="20">INFORMAL SECTOR</text>
+  <text x="600" y="200" class="d01d-box-small" style="font-size: 16px; fill:#1F2937" font-size="16">Source: enterprise surveys</text>
+  <text x="600" y="222" class="d01d-box-small" style="font-size: 16px; fill:#1F2937" font-size="16">Method: sample-based estimation</text>
+  <text x="600" y="244" class="d01d-flag" style="font-size: 16px; font-size: 16px">Coverage gaps in small units</text>
+  <rect x="800" y="130" width="300" height="140" rx="18" fill="#FEF3C7" stroke="#B45309" stroke-width="3"/>
+  <text x="950" y="170" class="d01d-box-title" style="font-size: 20px" font-size="20">AGRICULTURE</text>
+  <text x="950" y="200" class="d01d-box-small" style="font-size: 16px; fill:#1F2937" font-size="16">Source: crop and livestock statistics</text>
+  <text x="950" y="222" class="d01d-box-small" style="font-size: 16px; fill:#1F2937" font-size="16">Method: yield and area surveys</text>
+  <text x="950" y="244" class="d01d-flag" style="font-size: 16px; font-size: 16px">Fragmented land holdings</text>
+  <path d="M 340 200 L 442 200" class="d01e-line"/>
+  <path d="M 690 200 L 792 200" class="d01e-line"/>
+  <rect x="100" y="340" width="1000" height="150" rx="18" fill="#FEF3C7" stroke="#B45309" stroke-width="3"/>
+  <text x="600" y="380" class="d01d-box-title" style="font-size: 20px" font-size="20">Why Measurement Differs Across Sectors</text>
+  <text x="600" y="410" class="d01d-box-small" style="font-size: 16px; fill:#1F2937" font-size="16">Formal: regular reporting, easier to tax and track</text>
+  <text x="600" y="432" class="d01d-box-small" style="font-size: 16px; fill:#1F2937" font-size="16">Informal: cash transactions, no books, hard to observe</text>
+  <text x="600" y="454" class="d01d-box-small" style="font-size: 16px; fill:#1F2937" font-size="16">Agriculture: seasonal, fragmented, weather-dependent</text>
+  <rect x="100" y="520" width="1000" height="92" rx="16" fill="#FCE7F3" stroke="#9D174D" stroke-width="3"/>
+  <text x="600" y="553" class="d01d-flag" style="font-size: 18px" font-size="18">GDP counts what is measured. Unmeasured activity is invisible to national accounts.</text>
+</svg>
+</div>
 <table>
 <thead>
 <tr><th>Sector</th><th>Data Source</th><th>Measurement Method</th><th>Limit</th></tr>
@@ -337,9 +405,48 @@
 </section>
 
 <section class="station" id="e01-s6">
-<p class="station-id">Station E01-S6 · Madhya Pradesh GSDP and District Income</p>
+<p class="station-id">Station E01-S6 · Madhya Pradesh State Income</p>
 <h2>6. Madhya Pradesh State Income</h2>
 <p>Gross State Domestic Product (GSDP) is the State counterpart of GDP. It measures the market value of all final goods and services produced within the geographical boundary of Madhya Pradesh during a period. GSDP is compiled by the Directorate of Economics and Statistics, Government of Madhya Pradesh.</p>
+<div class="svg-wrap">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="d01f-title d01f-desc">
+  <title id="d01f-title">India GDP vs Madhya Pradesh GSDP Comparison</title>
+  <desc id="d01f-desc">MP GSDP measures production within MP's geographical boundary. India GDP measures national territory. Both must use same base year, period, price basis and vintage for valid comparison.</desc>
+  <defs>
+    <marker id="d01f-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#12355B"/>
+    </marker>
+    <style>
+      .d01f-title { font: 700 33px Arial, Helvetica, sans-serif; fill: #12355B; }
+      .d01f-label { font: 700 22px Arial, Helvetica, sans-serif; fill: #1F2937; text-anchor: middle; }
+      .d01f-cell { font: 400 20px Arial, Helvetica, sans-serif; fill: #1F2937; text-anchor: middle; }
+      .d01f-line { stroke: #12355B; stroke-width: 3; fill: none; marker-end: url(#d01f-arrow); }
+      .d01d-box { fill: #FFFFFF; stroke: #12355B; stroke-width: 2; }
+    </style>
+  </defs>
+  <rect width="1200" height="675" fill="#FFFFFF"/>
+  <text x="600" y="50" text-anchor="middle" class="d01f-title" style="font-size: 20px" font-size="20">MP GSDP vs India GDP - Same Base, Same Currency</text>
+  <rect x="100" y="130" width="350" height="160" rx="18" fill="#E0F2FE" stroke="#12355B" stroke-width="3"/>
+  <text x="275" y="170" class="d01f-label" style="font-size: 20px" font-size="20">INDIA GDP</text>
+  <text x="275" y="200" class="d01f-cell" style="font-size: 18px; fill:#1F2937" font-size="18">Base year: 2022-23</text>
+  <text x="275" y="222" class="d01f-cell" style="font-size: 18px; fill:#1F2937" font-size="18">Geography: national</text>
+  <text x="275" y="244" class="d01f-cell" style="font-size: 18px; fill:#1F2937" font-size="18">Source: NSO, MoSPI</text>
+  <rect x="650" y="130" width="350" height="160" rx="18" fill="#DCFCE7" stroke="#15803D" stroke-width="3"/>
+  <text x="825" y="170" class="d01f-label" style="font-size: 20px" font-size="20">MP GSDP</text>
+  <text x="825" y="200" class="d01f-cell" style="font-size: 18px; fill:#1F2937" font-size="18">Base year: 2022-23</text>
+  <text x="825" y="222" class="d01f-cell" style="font-size: 18px; fill:#1F2937" font-size="18">Geography: MP state</text>
+  <text x="825" y="244" class="d01f-cell" style="font-size: 18px; fill:#1F2937" font-size="18">Source: DES, MP</text>
+  <line x1="450" y1="210" x2="642" y2="210" class="d01f-line"/>
+  <text x="540" y="193" class="d01f-label" style="font-size: 18px; fill:#7C2D12" font-size="18">must match</text>
+  <rect x="100" y="340" width="500" height="140" rx="18" fill="#F8FAFC" stroke="#64748B" stroke-width="3"/>
+  <text x="350" y="390" class="d01f-label" style="font-size: 18px" font-size="18">Valid comparison:</text>
+  <text x="350" y="415" class="d01f-cell" style="font-size: 16px; fill:#1F2937" font-size="16">same period + same base year + same price basis + same vintage</text>
+  <rect x="650" y="340" width="450" height="140" rx="18" fill="#FCE7F3" stroke="#9D174D" stroke-width="3"/>
+  <text x="875" y="390" class="d01f-label" style="font-size: 18px; fill:#7C2D12" font-size="18">Invalid comparison:</text>
+  <text x="875" y="415" class="d01f-cell" style="font-size: 16px; fill:#1F2937" font-size="16">advance State figure vs revised national figure</text>
+  <text x="875" y="437" class="d01f-cell" style="font-size: 16px; fill:#1F2937" font-size="16">gap ≠ performance</text>
+</svg>
+</div>
 <table>
 <thead>
 <tr><th>Aspect</th><th>India GDP</th><th>Madhya Pradesh GSDP</th></tr>
