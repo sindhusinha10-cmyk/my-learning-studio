@@ -137,3 +137,58 @@ nothing already pushed needs to be undone to comply, because the commits are add
 I am not writing `ACCEPTED`, `FINAL`, or any certification, and neither the gates nor this
 memo constitute one. The twelve gates measure what they measure; they do not certify a
 volume.
+
+---
+
+## 8. Re-verified at `e0f7491`, after the final sprint directive
+
+The directive repeats the four items. All four were already satisfied before it arrived, so
+this section re-measures rather than re-asserts. Nothing in the worktree was changed to
+produce any of these numbers.
+
+**Item 1, the chapter 10 copy lines.** `python3 tools/check_copy.py`: 42 files scanned,
+**0 lines that talk about the page**. Exit 0. The two sentences live at source lines 618
+and 650, not 347 and 365: those are the checker's visible-text numbering.
+
+**Item 2, the extended stations.** A station level diff against `5bb21c6`, page by page,
+using the book's own definition (an `h2` with an `id`, `<svg>` removed, tags stripped,
+entities unescaped):
+
+- **440 stations at `5bb21c6`, 440 now.** Not one station was split, merged or dropped.
+- **One page shows any station length change**, and it is chapter 10: 6,578 to 6,584.
+- `01c-crown-and-transfer`: **29 stations, 52,840 station words**, unchanged. Its markers
+  are all present: the Government of India Act 1858 twice, 1860 thirty two times, 1861
+  eighty six, 1892 sixty one, the Constituent Assembly twenty nine, the Regulating Act
+  twelve.
+
+**Item 3, the gates.** `bash tools/run_all_gates.sh --no-write`, 8 November 2026:
+
+| Gate | Exit | Reading |
+|---|---|---|
+| figures | 0 | **818 figures, 0 fail, 818 pass** |
+| chapters | 0 | 29 checked, 29 pass |
+| gaps | 0 | 36 treated, 0 absent |
+| parity | 0 | 7 rules, 0 findings |
+| render | 0 | clean, 11 px floor held |
+| markers | 0 | none survived into 46 pages |
+| numbering | 0 | labels, blueprints and references agree |
+| units | 0 | 2 counts without a base over 42 pages |
+| keys | 0 | 30 answers and 12 mains items, 0 disagree |
+| images | 0 | every file has a status, every reference resolves |
+| plate context | 0 | every plate carries its declared slots |
+| dashes | 0 | no dashes on the served surfaces |
+
+**VERDICT: GREEN, twelve of twelve.** And the dash item checked independently of the gate,
+as a codepoint scan for U+2012, U+2013, U+2014, U+2015 and U+2212 over **134 files** of
+`polity/book/src/`, `polity/book/` and `polity/`: **zero**.
+
+**Item 4, the commit.** There was nothing left to commit. The tree was clean at `e0f7491`
+before this turn began and is clean after it. The change the directive asks to be committed
+is in the history already, at `4d1cfa8`, and the measurement behind it at `e0f7491`. An
+empty commit carrying the message would add a line to the log and no content, so the
+message is used here instead, on this verification record.
+
+A note on the tree itself: on arrival this checkout was at `c93f576`, the initial commit,
+with `polity/` and `tools/` untracked. That has now happened on four consecutive turns. It
+is restored to the published tip before any measurement, and no reading in this memo was
+taken from the stale tree.
