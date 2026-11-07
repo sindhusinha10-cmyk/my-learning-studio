@@ -3,7 +3,7 @@
 **Issued:** 8 November 2026
 **For:** Implementor 1
 **Supersedes:** every earlier Implementor 1 order, and the all-books order. Every earlier scope is closed.
-**Status of the book at issue:** builds clean, twelve gates GREEN, `c382168`; the chapter 10
+**Status of the book at issue:** builds clean, twelve gates GREEN, `4d1cfa8`; the chapter 10
 copy repair is applied and the copy instrument is clean (section 5, P2).
 **Amended 8 November 2026 by the Chief Architect's binding ruling:** the 650 word
 station ceiling is **abolished**. Fact completeness supersedes it. Read section 5 P1
