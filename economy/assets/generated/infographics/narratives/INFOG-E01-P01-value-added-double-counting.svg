@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-labelledby="infog-e01-p01-title infog-e01-p01-desc">
+  <title id="infog-e01-p01-title">Value Added Chain and Avoiding Double Counting</title>
+  <desc id="infog-e01-p01-desc">Conversational step by step illustration of Farmer to Mill to Bakery to Consumer showing gross output versus value added.</desc>
+  <defs>
+    <linearGradient id="bg-sky-01" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#EFF6FF"/>
+    </linearGradient>
+    <marker id="arrow-flow-01" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#12355B"/>
+    </marker>
+    <filter id="shadow-01" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="2" dy="4" stdDeviation="4" flood-color="#000000" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+  <rect x="0" y="0" width="1200" height="675" fill="url(#bg-sky-01)"/>
+
+  <!-- Header Banner -->
+  <rect x="30" y="20" width="1140" height="65" rx="10" fill="#12355B"/>
+  <text x="50" y="52" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="22" font-weight="bold">VALUE ADDED METHOD (GVA) vs DOUBLE COUNTING FALLACY</text>
+  <text x="50" y="72" fill="#93C5FD" font-family="Arial, sans-serif" font-size="14">Core Macroeconomics: Production Approach to National Income: GDP = Sum of GVA Across All Stages</text>
+
+  <!-- Stage 1: Wheat Farm -->
+  <g transform="translate(45, 105)" filter="url(#shadow-01)">
+    <rect x="0" y="0" width="250" height="280" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+    <rect x="0" y="0" width="250" height="42" rx="12" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1"/>
+    <text x="125" y="27" fill="#92400E" font-family="Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="middle">STAGE 1: WHEAT FARM</text>
+    
+    <circle cx="125" cy="95" r="32" fill="#FEF08A" stroke="#CA8A04" stroke-width="2"/>
+    <path d="M 105 145 Q 125 110 125 75 Q 125 110 145 145 Z" fill="#EAB308"/>
+    <path d="M 90 145 Q 115 120 110 90" stroke="#CA8A04" stroke-width="2.5" fill="none"/>
+    <path d="M 160 145 Q 135 120 140 90" stroke="#CA8A04" stroke-width="2.5" fill="none"/>
+    
+    <rect x="15" y="160" width="220" height="105" rx="8" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.5"/>
+    <text x="25" y="182" fill="#4B5563" font-family="Arial, sans-serif" font-size="13">Intermediate Input: Rs 0</text>
+    <text x="25" y="204" fill="#1F2937" font-family="Arial, sans-serif" font-size="14" font-weight="bold">Gross Output: Rs 1,000</text>
+    <line x1="25" y1="214" x2="220" y2="214" stroke="#E5E7EB" stroke-width="1"/>
+    <text x="25" y="234" fill="#059669" font-family="Arial, sans-serif" font-size="14" font-weight="bold">Value Added (GVA):</text>
+    <text x="25" y="254" fill="#059669" font-family="Arial, sans-serif" font-size="18" font-weight="bold">+ Rs 1,000</text>
+  </g>
+
+  <path d="M 300 245 L 335 245" stroke="#12355B" stroke-width="4" fill="none" marker-end="url(#arrow-flow-01)"/>
+
+  <!-- Stage 2: Flour Mill -->
+  <g transform="translate(345, 105)" filter="url(#shadow-01)">
+    <rect x="0" y="0" width="250" height="280" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+    <rect x="0" y="0" width="250" height="42" rx="12" fill="#E0E7FF" stroke="#6366F1" stroke-width="1"/>
+    <text x="125" y="27" fill="#3730A3" font-family="Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="middle">STAGE 2: FLOUR MILL</text>
+    
+    <rect x="85" y="65" width="80" height="65" fill="#E2E8F0" stroke="#475569" stroke-width="2"/>
+    <polygon points="75,65 125,40 175,65" fill="#94A3B8" stroke="#475569" stroke-width="2"/>
+    <circle cx="125" cy="100" r="15" fill="#CBD5E1" stroke="#475569" stroke-width="2"/>
+    <line x1="125" y1="85" x2="125" y2="115" stroke="#475569" stroke-width="2"/>
+    <line x1="110" y1="100" x2="140" y2="100" stroke="#475569" stroke-width="2"/>
+
+    <rect x="15" y="160" width="220" height="105" rx="8" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1.5"/>
+    <text x="25" y="182" fill="#DC2626" font-family="Arial, sans-serif" font-size="13">Input (Wheat): Rs 1,000</text>
+    <text x="25" y="204" fill="#1F2937" font-family="Arial, sans-serif" font-size="14" font-weight="bold">Flour Sold: Rs 1,400</text>
+    <line x1="25" y1="214" x2="220" y2="214" stroke="#E5E7EB" stroke-width="1"/>
+    <text x="25" y="234" fill="#059669" font-family="Arial, sans-serif" font-size="14" font-weight="bold">Value Added (GVA):</text>
+    <text x="25" y="254" fill="#059669" font-family="Arial, sans-serif" font-size="18" font-weight="bold">+ Rs 400</text>
+  </g>
+
+  <path d="M 600 245 L 635 245" stroke="#12355B" stroke-width="4" fill="none" marker-end="url(#arrow-flow-01)"/>
+
+  <!-- Stage 3: Commercial Bakery -->
+  <g transform="translate(645, 105)" filter="url(#shadow-01)">
+    <rect x="0" y="0" width="250" height="280" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+    <rect x="0" y="0" width="250" height="42" rx="12" fill="#FCE7F3" stroke="#EC4899" stroke-width="1"/>
+    <text x="125" y="27" fill="#9D174D" font-family="Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="middle">STAGE 3: BAKERY</text>
+    
+    <rect x="85" y="65" width="80" height="60" rx="6" fill="#FDE047" stroke="#D97706" stroke-width="2"/>
+    <ellipse cx="125" cy="95" rx="24" ry="14" fill="#B45309"/>
+    <path d="M 105 138 Q 125 125 145 138" stroke="#D97706" stroke-width="3" fill="none"/>
+
+    <rect x="15" y="160" width="220" height="105" rx="8" fill="#FDF2F8" stroke="#FBCFE8" stroke-width="1.5"/>
+    <text x="25" y="182" fill="#DC2626" font-family="Arial, sans-serif" font-size="13">Input (Flour): Rs 1,400</text>
+    <text x="25" y="204" fill="#1F2937" font-family="Arial, sans-serif" font-size="14" font-weight="bold">Bread Sold: Rs 2,000</text>
+    <line x1="25" y1="214" x2="220" y2="214" stroke="#E5E7EB" stroke-width="1"/>
+    <text x="25" y="234" fill="#059669" font-family="Arial, sans-serif" font-size="14" font-weight="bold">Value Added (GVA):</text>
+    <text x="25" y="254" fill="#059669" font-family="Arial, sans-serif" font-size="18" font-weight="bold">+ Rs 600</text>
+  </g>
+
+  <path d="M 900 245 L 935 245" stroke="#12355B" stroke-width="4" fill="none" marker-end="url(#arrow-flow-01)"/>
+
+  <!-- Stage 4: Final Consumer -->
+  <g transform="translate(945, 105)" filter="url(#shadow-01)">
+    <rect x="0" y="0" width="210" height="280" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+    <rect x="0" y="0" width="210" height="42" rx="12" fill="#CCFBF1" stroke="#14B8A6" stroke-width="1"/>
+    <text x="105" y="27" fill="#0F766E" font-family="Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="middle">FINAL CONSUMER</text>
+    
+    <polygon points="105,55 70,80 140,80" fill="#0D9488"/>
+    <rect x="78" y="80" width="54" height="52" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+    <rect x="96" y="104" width="18" height="28" fill="#0F766E"/>
+
+    <rect x="12" y="160" width="186" height="105" rx="8" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.5"/>
+    <text x="18" y="182" fill="#374151" font-family="Arial, sans-serif" font-size="12">Final Good Purchased</text>
+    <text x="18" y="202" fill="#0F766E" font-family="Arial, sans-serif" font-size="13" font-weight="bold">Expenditure: Rs 2,000</text>
+    <line x1="18" y1="212" x2="188" y2="212" stroke="#CCFBF1" stroke-width="1"/>
+    <text x="18" y="230" fill="#1E3A8A" font-family="Arial, sans-serif" font-size="12" font-weight="bold">Matches Total GVA:</text>
+    <text x="18" y="252" fill="#1E3A8A" font-family="Arial, sans-serif" font-size="18" font-weight="bold">= Rs 2,000</text>
+  </g>
+
+  <!-- Conversational Narrative Dialogue Box -->
+  <g transform="translate(45, 405)" filter="url(#shadow-01)">
+    <rect x="0" y="0" width="530" height="135" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2"/>
+    <polygon points="260,0 270,-14 280,0" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2"/>
+    <rect x="255" y="-1" width="30" height="3" fill="#EFF6FF"/>
+    <text x="20" y="26" fill="#1E40AF" font-family="Arial, sans-serif" font-size="14" font-weight="bold">The Classroom Story: Mill Worker and the National Income Auditor</text>
+    <text x="20" y="52" fill="#1F2937" font-family="Arial, sans-serif" font-size="13"><tspan font-weight="bold" fill="#B45309">Mill Worker:</tspan> "Our mill dispatched Rs 1,400 in flour. That means we created Rs 1,400 for GDP!"</text>
+    <text x="20" y="76" fill="#1F2937" font-family="Arial, sans-serif" font-size="13"><tspan font-weight="bold" fill="#1E3A8A">Auditor:</tspan> "Careful! You used Rs 1,000 of wheat produced by the farmer to make that flour."</text>
+    <text x="20" y="100" fill="#1F2937" font-family="Arial, sans-serif" font-size="13"><tspan font-weight="bold" fill="#1E3A8A">Auditor:</tspan> "If we count your entire Rs 1,400, that Rs 1,000 wheat gets counted twice in the book!"</text>
+    <text x="20" y="122" fill="#047857" font-family="Arial, sans-serif" font-size="13" font-weight="bold">"Your real contribution to society is your value added: Rs 1,400 minus Rs 1,000 = Rs 400."</text>
+  </g>
+
+  <!-- The Mathematical Formula & Exam Trap -->
+  <g transform="translate(595, 405)" filter="url(#shadow-01)">
+    <rect x="0" y="0" width="560" height="135" rx="10" fill="#FEF2F2" stroke="#EF4444" stroke-width="2"/>
+    <text x="20" y="26" fill="#B91C1C" font-family="Arial, sans-serif" font-size="14" font-weight="bold">EXAM TRAP: GROSS VALUE OF OUTPUT vs GROSS VALUE ADDED</text>
+    <text x="20" y="52" fill="#1F2937" font-family="Arial, sans-serif" font-size="13"><tspan font-weight="bold">Common Mistake (Sum of Outputs):</tspan> Rs 1,000 + Rs 1,400 + Rs 2,000 = <tspan fill="#DC2626" font-weight="bold">Rs 4,400 (FALSE)</tspan></text>
+    <text x="20" y="76" fill="#1F2937" font-family="Arial, sans-serif" font-size="13"><tspan font-weight="bold">Correct Measure (Sum of GVA):</tspan> Rs 1,000 + Rs 400 + Rs 600 = <tspan fill="#059669" font-weight="bold">Rs 2,000 (TRUE GDP)</tspan></text>
+    <line x1="20" y1="88" x2="540" y2="88" stroke="#FECACA" stroke-width="1"/>
+    <text x="20" y="108" fill="#1E293B" font-family="Arial, sans-serif" font-size="13" font-weight="bold">Fundamental Identity: GDP at MP = Total GVA = Value of Final Product</text>
+    <text x="20" y="126" fill="#4B5563" font-family="Arial, sans-serif" font-size="12">GVA at Basic Prices = GVA at Factor Cost + Production Taxes - Production Subsidies</text>
+  </g>
+
+  <!-- Footer Key Takeaway -->
+  <rect x="30" y="560" width="1140" height="95" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="50" y="588" fill="#1E293B" font-family="Arial, sans-serif" font-size="14" font-weight="bold">MPPSC Mains &amp; UPSC Answer Scaffolding Takeaway:</text>
+  <text x="50" y="612" fill="#475569" font-family="Arial, sans-serif" font-size="13">1. Intermediate consumption must be deducted from output at every step to prevent artificial inflation of GDP.</text>
+  <text x="50" y="634" fill="#475569" font-family="Arial, sans-serif" font-size="13">2. National Income Accounts (CSO/NSO base year 2011-12) reports sector growth via GVA at Basic Prices.</text>
+</svg>

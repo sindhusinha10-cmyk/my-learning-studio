@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-labelledby="infog-e07-p01-title infog-e07-p01-desc">
+  <title id="infog-e07-p01-title">RBI Monetary Policy Transmission and Inflation Targeting</title>
+  <desc id="infog-e07-p01-desc">Detailed infographic depicting the transmission channels from the RBI Repo Rate to commercial banks and borrower consumption.</desc>
+  <defs>
+    <linearGradient id="bg-sky-07" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#EFF6FF"/>
+    </linearGradient>
+    <marker id="arrow-flow-07" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#12355B"/>
+    </marker>
+    <filter id="shadow-07" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="2" dy="4" stdDeviation="4" flood-color="#000000" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+  <rect x="0" y="0" width="1200" height="675" fill="url(#bg-sky-07)"/>
+
+  <!-- Header -->
+  <rect x="30" y="20" width="1140" height="65" rx="10" fill="#12355B"/>
+  <text x="50" y="52" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="22" font-weight="bold">RBI MONETARY TRANSMISSION: FROM REPO RATE TO MARKET PRICES</text>
+  <text x="50" y="72" fill="#93C5FD" font-family="Arial, sans-serif" font-size="14">Flexible Inflation Targeting Framework · Statutory Target: 4% (+/- 2% Tolerance Band) Under Section 45ZA of RBI Act 1934</text>
+
+  <!-- Step 1: RBI MPC Decision -->
+  <g transform="translate(45, 105)" filter="url(#shadow-07)">
+    <rect x="0" y="0" width="250" height="280" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+    <rect x="0" y="0" width="250" height="42" rx="12" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1"/>
+    <text x="125" y="27" fill="#1E40AF" font-family="Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="middle">STEP 1: MPC POLICY ACTION</text>
+    
+    <!-- Central Bank vector -->
+    <rect x="85" y="60" width="80" height="65" fill="#E2E8F0" stroke="#1E3A8A" stroke-width="2"/>
+    <polygon points="75,60 125,35 175,60" fill="#1E3A8A"/>
+    <line x1="95" y1="65" x2="95" y2="120" stroke="#1E3A8A" stroke-width="3"/>
+    <line x1="115" y1="65" x2="115" y2="120" stroke="#1E3A8A" stroke-width="3"/>
+    <line x1="135" y1="65" x2="135" y2="120" stroke="#1E3A8A" stroke-width="3"/>
+    <line x1="155" y1="65" x2="155" y2="120" stroke="#1E3A8A" stroke-width="3"/>
+
+    <rect x="15" y="160" width="220" height="105" rx="8" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.5"/>
+    <text x="25" y="182" fill="#1E3A8A" font-family="Arial, sans-serif" font-size="13" font-weight="bold">Instrument: Repo Rate</text>
+    <text x="25" y="202" fill="#DC2626" font-family="Arial, sans-serif" font-size="13" font-weight="bold">Action: Rate Hike (+50 bps)</text>
+    <line x1="25" y1="212" x2="220" y2="212" stroke="#DBEAFE" stroke-width="1"/>
+    <text x="25" y="232" fill="#475569" font-family="Arial, sans-serif" font-size="12">Objective: Curb Inflation</text>
+    <text x="25" y="252" fill="#475569" font-family="Arial, sans-serif" font-size="12">Mechanism: Liquidity drain</text>
+  </g>
+
+  <path d="M 300 245 L 335 245" stroke="#12355B" stroke-width="4" fill="none" marker-end="url(#arrow-flow-07)"/>
+
+  <!-- Step 2: Commercial Bank Transmission -->
+  <g transform="translate(345, 105)" filter="url(#shadow-07)">
+    <rect x="0" y="0" width="250" height="280" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+    <rect x="0" y="0" width="250" height="42" rx="12" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1"/>
+    <text x="125" y="27" fill="#92400E" font-family="Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="middle">STEP 2: BANK LENDING RATES</text>
+    
+    <!-- Commercial Bank vector -->
+    <rect x="75" y="60" width="100" height="65" fill="#FEF9C3" stroke="#CA8A04" stroke-width="2"/>
+    <polygon points="65,60 125,35 185,60" fill="#CA8A04"/>
+    <text x="125" y="98" fill="#854D0E" font-family="Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle">BANK</text>
+
+    <rect x="15" y="160" width="220" height="105" rx="8" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.5"/>
+    <text x="25" y="182" fill="#B45309" font-family="Arial, sans-serif" font-size="13" font-weight="bold">Cost of Funds Rises</text>
+    <text x="25" y="202" fill="#1F2937" font-family="Arial, sans-serif" font-size="13">EBLR / MCLR increased</text>
+    <line x1="25" y1="212" x2="220" y2="212" stroke="#FEF3C7" stroke-width="1"/>
+    <text x="25" y="232" fill="#DC2626" font-family="Arial, sans-serif" font-size="12" font-weight="bold">Home Loan: 7.5% -> 8.5%</text>
+    <text x="25" y="252" fill="#DC2626" font-family="Arial, sans-serif" font-size="12" font-weight="bold">Auto Loan: 8.5% -> 9.5%</text>
+  </g>
+
+  <path d="M 600 245 L 635 245" stroke="#12355B" stroke-width="4" fill="none" marker-end="url(#arrow-flow-07)"/>
+
+  <!-- Step 3: Consumer & Business Reaction -->
+  <g transform="translate(645, 105)" filter="url(#shadow-07)">
+    <rect x="0" y="0" width="250" height="280" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+    <rect x="0" y="0" width="250" height="42" rx="12" fill="#FCE7F3" stroke="#EC4899" stroke-width="1"/>
+    <text x="125" y="27" fill="#9D174D" font-family="Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="middle">STEP 3: DEMAND DAMPENING</text>
+    
+    <!-- Vector Cart & Factory -->
+    <rect x="85" y="65" width="80" height="50" rx="6" fill="#FCE7F3" stroke="#DB2777" stroke-width="2"/>
+    <circle cx="100" cy="125" r="8" fill="#BE185D"/>
+    <circle cx="150" cy="125" r="8" fill="#BE185D"/>
+    <line x1="85" y1="85" x2="165" y2="85" stroke="#DB2777" stroke-width="2"/>
+
+    <rect x="15" y="160" width="220" height="105" rx="8" fill="#FDF2F8" stroke="#FBCFE8" stroke-width="1.5"/>
+    <text x="25" y="182" fill="#9D174D" font-family="Arial, sans-serif" font-size="13" font-weight="bold">Borrowing Disincentivized</text>
+    <text x="25" y="202" fill="#1F2937" font-family="Arial, sans-serif" font-size="13">Higher EMI lowers budget</text>
+    <line x1="25" y1="212" x2="220" y2="212" stroke="#FCE7F3" stroke-width="1"/>
+    <text x="25" y="232" fill="#4B5563" font-family="Arial, sans-serif" font-size="12">Firms delay Capex projects</text>
+    <text x="25" y="252" fill="#4B5563" font-family="Arial, sans-serif" font-size="12">Aggregate Demand cools down</text>
+  </g>
+
+  <path d="M 900 245 L 935 245" stroke="#12355B" stroke-width="4" fill="none" marker-end="url(#arrow-flow-07)"/>
+
+  <!-- Step 4: Macro Target Reached -->
+  <g transform="translate(945, 105)" filter="url(#shadow-07)">
+    <rect x="0" y="0" width="210" height="280" rx="12" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+    <rect x="0" y="0" width="210" height="42" rx="12" fill="#CCFBF1" stroke="#14B8A6" stroke-width="1"/>
+    <text x="105" y="27" fill="#0F766E" font-family="Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="middle">PRICE STABILITY</text>
+    
+    <!-- Balance Scale vector -->
+    <line x1="60" y1="70" x2="150" y2="70" stroke="#0D9488" stroke-width="3"/>
+    <line x1="105" y1="70" x2="105" y2="125" stroke="#0D9488" stroke-width="3"/>
+    <polygon points="105,125 80,140 130,140" fill="#0D9488"/>
+    <circle cx="60" cy="85" r="14" fill="#99F6E4"/>
+    <circle cx="150" cy="85" r="14" fill="#99F6E4"/>
+
+    <rect x="12" y="160" width="186" height="105" rx="8" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.5"/>
+    <text x="18" y="182" fill="#0F766E" font-family="Arial, sans-serif" font-size="13" font-weight="bold">Inflation Cools</text>
+    <text x="18" y="202" fill="#1F2937" font-family="Arial, sans-serif" font-size="12">Target achieved: 4%</text>
+    <line x1="18" y1="212" x2="188" y2="212" stroke="#CCFBF1" stroke-width="1"/>
+    <text x="18" y="232" fill="#059669" font-family="Arial, sans-serif" font-size="12" font-weight="bold">Transmission Lag:</text>
+    <text x="18" y="252" fill="#059669" font-family="Arial, sans-serif" font-size="14" font-weight="bold">3 to 4 Quarters</text>
+  </g>
+
+  <!-- Narrative Dialogue Box -->
+  <g transform="translate(45, 405)" filter="url(#shadow-07)">
+    <rect x="0" y="0" width="530" height="135" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2"/>
+    <polygon points="260,0 270,-14 280,0" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2"/>
+    <rect x="255" y="-1" width="30" height="3" fill="#EFF6FF"/>
+    <text x="20" y="26" fill="#1E40AF" font-family="Arial, sans-serif" font-size="14" font-weight="bold">Conversational Clarification: Homebuyer and Central Banker</text>
+    <text x="20" y="52" fill="#1F2937" font-family="Arial, sans-serif" font-size="13"><tspan font-weight="bold" fill="#B45309">Borrower:</tspan> "Why did RBI raise interest rates when vegetable prices were soaring?"</text>
+    <text x="20" y="76" fill="#1F2937" font-family="Arial, sans-serif" font-size="13"><tspan font-weight="bold" fill="#1E3A8A">Central Banker:</tspan> "Repo rate does not directly stop a monsoon crop failure or vegetable shock."</text>
+    <text x="20" y="100" fill="#1F2937" font-family="Arial, sans-serif" font-size="13"><tspan font-weight="bold" fill="#1E3A8A">Central Banker:</tspan> "It prevents high food prices from leaking into generalised core inflation expectations!"</text>
+    <text x="20" y="122" fill="#047857" font-family="Arial, sans-serif" font-size="13" font-weight="bold">"It anchors core inflation so salaries and business prices do not enter a wage-price spiral."</text>
+  </g>
+
+  <!-- MPC Structure & Statutory Framework Box -->
+  <g transform="translate(595, 405)" filter="url(#shadow-07)">
+    <rect x="0" y="0" width="560" height="135" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2"/>
+    <text x="20" y="26" fill="#92400E" font-family="Arial, sans-serif" font-size="14" font-weight="bold">EXAM ARCHITECTURE: MONETARY POLICY COMMITTEE (MPC)</text>
+    <text x="20" y="52" fill="#1F2937" font-family="Arial, sans-serif" font-size="13">1. <tspan font-weight="bold">Composition:</tspan> 6 members (3 RBI including Governor + 3 Central Govt nominees).</text>
+    <text x="20" y="76" fill="#1F2937" font-family="Arial, sans-serif" font-size="13">2. <tspan font-weight="bold">Casting Vote:</tspan> Governor has casting vote in case of tie; each member writes reasoned statement.</text>
+    <text x="20" y="100" fill="#1F2937" font-family="Arial, sans-serif" font-size="13">3. <tspan font-weight="bold">Failure to Meet Target:</tspan> If inflation breaches 2% or 6% for 3 consecutive quarters,</text>
+    <text x="20" y="122" fill="#B45309" font-family="Arial, sans-serif" font-size="13" font-weight="bold">RBI must write statutory explanation letter to Parliament stating remedies and timeline.</text>
+  </g>
+
+  <!-- Footer Key Takeaway -->
+  <rect x="30" y="560" width="1140" height="95" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="50" y="588" fill="#1E293B" font-family="Arial, sans-serif" font-size="14" font-weight="bold">Key Exam Takeaways:</text>
+  <text x="50" y="612" fill="#475569" font-family="Arial, sans-serif" font-size="13">1. EBLR (External Benchmark Lending Rate) mandated since October 2019 has accelerated repo transmission to borrowers.</text>
+  <text x="50" y="634" fill="#475569" font-family="Arial, sans-serif" font-size="13">2. Standing Deposit Facility (SDF) introduced in 2022 absorbs liquidity without requiring collateral securities.</text>
+</svg>

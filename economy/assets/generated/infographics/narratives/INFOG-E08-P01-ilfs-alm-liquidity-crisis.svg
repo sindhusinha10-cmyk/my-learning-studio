@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-labelledby="infog-e08-p01-title infog-e08-p01-desc">
+  <title id="infog-e08-p01-title">2018 IL and FS Crisis and the Asset Liability Mismatch Spiral</title>
+  <desc id="infog-e08-p01-desc">Conversational infographic illustrating the structural collapse of short term commercial paper funding long term infrastructure projects.</desc>
+  <defs>
+    <linearGradient id="bg-sky-08" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#FEF2F2"/>
+    </linearGradient>
+    <marker id="arrow-flow-08" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#DC2626"/>
+    </marker>
+    <filter id="shadow-08" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="2" dy="4" stdDeviation="4" flood-color="#000000" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+  <rect x="0" y="0" width="1200" height="675" fill="url(#bg-sky-08)"/>
+
+  <!-- Header -->
+  <rect x="30" y="20" width="1140" height="65" rx="10" fill="#991B1B"/>
+  <text x="50" y="52" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="22" font-weight="bold">THE 2018 IL&amp;FS LIQUIDITY SHOCK: ASSET-LIABILITY MISMATCH (ALM)</text>
+  <text x="50" y="72" fill="#FECACA" font-family="Arial, sans-serif" font-size="14">Case Laboratory · How Short-Term Commercial Paper Froze Long-Term Infrastructure Loans</text>
+
+  <!-- Left: Liability Side (Short-Term) -->
+  <g transform="translate(45, 105)" filter="url(#shadow-08)">
+    <rect x="0" y="0" width="260" height="280" rx="12" fill="#FFFFFF" stroke="#DC2626" stroke-width="2"/>
+    <rect x="0" y="0" width="260" height="42" rx="12" fill="#FEE2E2" stroke="#DC2626" stroke-width="1"/>
+    <text x="130" y="27" fill="#B91C1C" font-family="Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="middle">LIABILITIES (BORROWING)</text>
+    
+    <!-- Short paper vector -->
+    <rect x="80" y="60" width="100" height="65" rx="6" fill="#FCA5A5" stroke="#B91C1C" stroke-width="2"/>
+    <text x="130" y="98" fill="#7F1D1D" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle">90-DAY CP</text>
+
+    <rect x="15" y="160" width="230" height="105" rx="8" fill="#FEF2F2" stroke="#FECACA" stroke-width="1.5"/>
+    <text x="25" y="182" fill="#B91C1C" font-family="Arial, sans-serif" font-size="13" font-weight="bold">Maturity: 3 to 6 Months</text>
+    <text x="25" y="202" fill="#1F2937" font-family="Arial, sans-serif" font-size="13">Must roll over constantly</text>
+    <line x1="25" y1="212" x2="235" y2="212" stroke="#FEE2E2" stroke-width="1"/>
+    <text x="25" y="232" fill="#DC2626" font-family="Arial, sans-serif" font-size="12" font-weight="bold">Fatal Flaw: If market panics,</text>
+    <text x="25" y="252" fill="#DC2626" font-family="Arial, sans-serif" font-size="12" font-weight="bold">nobody buys new CP!</text>
+  </g>
+
+  <!-- Center: The Mismatch Gap -->
+  <g transform="translate(325, 105)" filter="url(#shadow-08)">
+    <rect x="0" y="0" width="240" height="280" rx="12" fill="#FFFFFF" stroke="#D97706" stroke-width="2"/>
+    <rect x="0" y="0" width="240" height="42" rx="12" fill="#FEF3C7" stroke="#D97706" stroke-width="1"/>
+    <text x="120" y="27" fill="#B45309" font-family="Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="middle">THE ALM MISMATCH GAP</text>
+    
+    <!-- Balance Scale Tilted -->
+    <line x1="40" y1="65" x2="200" y2="115" stroke="#B45309" stroke-width="3"/>
+    <circle cx="120" cy="90" r="8" fill="#B45309"/>
+    <line x1="120" y1="90" x2="120" y2="135" stroke="#B45309" stroke-width="3"/>
+
+    <rect x="15" y="160" width="210" height="105" rx="8" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.5"/>
+    <text x="25" y="182" fill="#92400E" font-family="Arial, sans-serif" font-size="13" font-weight="bold">Liquidity Squeeze</text>
+    <text x="25" y="202" fill="#1F2937" font-family="Arial, sans-serif" font-size="12">September 2018 default</text>
+    <line x1="25" y1="212" x2="215" y2="212" stroke="#FEF3C7" stroke-width="1"/>
+    <text x="25" y="232" fill="#B45309" font-family="Arial, sans-serif" font-size="12" font-weight="bold">Short-term repayment due,</text>
+    <text x="25" y="252" fill="#B45309" font-family="Arial, sans-serif" font-size="12" font-weight="bold">but long cash locked!</text>
+  </g>
+
+  <!-- Right: Asset Side (Long-Term Illiquid) -->
+  <g transform="translate(585, 105)" filter="url(#shadow-08)">
+    <rect x="0" y="0" width="260" height="280" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+    <rect x="0" y="0" width="260" height="42" rx="12" fill="#DBEAFE" stroke="#2563EB" stroke-width="1"/>
+    <text x="130" y="27" fill="#1D4ED8" font-family="Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="middle">ASSETS (INVESTMENTS)</text>
+    
+    <!-- Bridge / Toll Road vector -->
+    <path d="M 60 115 Q 130 65 200 115" stroke="#1D4ED8" stroke-width="3" fill="none"/>
+    <line x1="90" y1="95" x2="90" y2="115" stroke="#1D4ED8" stroke-width="2"/>
+    <line x1="130" y1="85" x2="130" y2="115" stroke="#1D4ED8" stroke-width="2"/>
+    <line x1="170" y1="95" x2="170" y2="115" stroke="#1D4ED8" stroke-width="2"/>
+
+    <rect x="15" y="160" width="230" height="105" rx="8" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.5"/>
+    <text x="25" y="182" fill="#1D4ED8" font-family="Arial, sans-serif" font-size="13" font-weight="bold">Maturity: 15 to 25 Years</text>
+    <text x="25" y="202" fill="#1F2937" font-family="Arial, sans-serif" font-size="13">Highways, Tollways, Bridges</text>
+    <line x1="25" y1="212" x2="235" y2="212" stroke="#DBEAFE" stroke-width="1"/>
+    <text x="25" y="232" fill="#4B5563" font-family="Arial, sans-serif" font-size="12">Cannot be liquidated quickly</text>
+    <text x="25" y="252" fill="#4B5563" font-family="Arial, sans-serif" font-size="12">Tolls trickling slowly</text>
+  </g>
+
+  <!-- Far Right: Resolution Architecture -->
+  <g transform="translate(865, 105)" filter="url(#shadow-08)">
+    <rect x="0" y="0" width="290" height="280" rx="12" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+    <rect x="0" y="0" width="290" height="42" rx="12" fill="#D1FAE5" stroke="#059669" stroke-width="1"/>
+    <text x="145" y="27" fill="#065F46" font-family="Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="middle">GOVT &amp; RBI RESOLUTION</text>
+
+    <rect x="15" y="60" width="260" height="85" rx="8" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.5"/>
+    <text x="25" y="82" fill="#065F46" font-family="Arial, sans-serif" font-size="13" font-weight="bold">1. Board Supersession (NCLT)</text>
+    <text x="25" y="102" fill="#1F2937" font-family="Arial, sans-serif" font-size="12">Govt replaced management like Satyam</text>
+    <text x="25" y="122" fill="#1F2937" font-family="Arial, sans-serif" font-size="12">Uday Kotak committee appointed</text>
+
+    <rect x="15" y="160" width="260" height="105" rx="8" fill="#F0FDF4" stroke="#BBF7D0" stroke-width="1.5"/>
+    <text x="25" y="182" fill="#065F46" font-family="Arial, sans-serif" font-size="13" font-weight="bold">2. RBI Scale-Based Regulation</text>
+    <text x="25" y="202" fill="#1F2937" font-family="Arial, sans-serif" font-size="12">NBFC-UL (Upper Layer) brought</text>
+    <text x="25" y="222" fill="#1F2937" font-family="Arial, sans-serif" font-size="12">under bank-like ALM liquidity rules</text>
+    <text x="25" y="244" fill="#059669" font-family="Arial, sans-serif" font-size="13" font-weight="bold">Liquidity Coverage Ratio (LCR) enforced</text>
+  </g>
+
+  <!-- Conversational Narrative Dialogue Box -->
+  <g transform="translate(45, 405)" filter="url(#shadow-08)">
+    <rect x="0" y="0" width="530" height="135" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2"/>
+    <polygon points="260,0 270,-14 280,0" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2"/>
+    <rect x="255" y="-1" width="30" height="3" fill="#EFF6FF"/>
+    <text x="20" y="26" fill="#1E40AF" font-family="Arial, sans-serif" font-size="14" font-weight="bold">The Boardroom Story: NBFC Treasurer and Credit Analyst</text>
+    <text x="20" y="52" fill="#1F2937" font-family="Arial, sans-serif" font-size="13"><tspan font-weight="bold" fill="#B45309">Treasurer:</tspan> "Why borrow for 20 years at 11% when 3-month Commercial Paper is at 7.5%?"</text>
+    <text x="20" y="76" fill="#1F2937" font-family="Arial, sans-serif" font-size="13"><tspan font-weight="bold" fill="#1E3A8A">Analyst:</tspan> "Because if mutual funds stop rolling your CP next quarter, you cannot sell a concrete highway!"</text>
+    <text x="20" y="100" fill="#1F2937" font-family="Arial, sans-serif" font-size="13"><tspan font-weight="bold" fill="#1E3A8A">Analyst:</tspan> "Borrowing short to lend long is walking on a knife-edge: Liquidity risk turns into insolvency."</text>
+    <text x="20" y="122" fill="#DC2626" font-family="Arial, sans-serif" font-size="13" font-weight="bold">"When IL&amp;FS missed a Rs 450 Cr repayment, the entire NBFC bond market froze overnight."</text>
+  </g>
+
+  <!-- Exam Nuances Box -->
+  <g transform="translate(595, 405)" filter="url(#shadow-08)">
+    <rect x="0" y="0" width="560" height="135" rx="10" fill="#FEF2F2" stroke="#EF4444" stroke-width="2"/>
+    <text x="20" y="26" fill="#B91C1C" font-family="Arial, sans-serif" font-size="14" font-weight="bold">MPPSC &amp; UPSC MAINS CONCEPT: LIQUIDITY RISK vs SOLVENCY RISK</text>
+    <text x="20" y="52" fill="#1F2937" font-family="Arial, sans-serif" font-size="13">1. <tspan font-weight="bold">Insolvency:</tspan> Liabilities exceed total assets (Net Worth &lt; 0). The firm is fundamentally broke.</text>
+    <text x="20" y="76" fill="#1F2937" font-family="Arial, sans-serif" font-size="13">2. <tspan font-weight="bold">Illiquidity:</tspan> Assets exceed liabilities, but assets are illiquid and cannot meet immediate obligations.</text>
+    <text x="20" y="100" fill="#1F2937" font-family="Arial, sans-serif" font-size="13">3. <tspan font-weight="bold">Regulatory Reform:</tspan> RBI introduced Scale-Based Regulation (SBR) in 2022 dividing NBFCs</text>
+    <text x="20" y="122" fill="#991B1B" font-family="Arial, sans-serif" font-size="13" font-weight="bold">into 4 tiers (Base, Middle, Upper, Top) with mandatory Liquidity Risk Management Framework.</text>
+  </g>
+
+  <!-- Footer Key Takeaway -->
+  <rect x="30" y="560" width="1140" height="95" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="50" y="588" fill="#1E293B" font-family="Arial, sans-serif" font-size="14" font-weight="bold">Key Exam Takeaway:</text>
+  <text x="50" y="612" fill="#475569" font-family="Arial, sans-serif" font-size="13">1. Non-Banking Financial Companies (NBFCs) bridge credit to unbanked sectors, but systemic risk emerges if wholesale funding freezes.</text>
+  <text x="50" y="634" fill="#475569" font-family="Arial, sans-serif" font-size="13">2. NaBFID (National Bank for Financing Infrastructure and Development) was established in 2021 specifically to provide genuine long-term debt.</text>
+</svg>

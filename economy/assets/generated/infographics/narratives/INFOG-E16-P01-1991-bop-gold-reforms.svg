@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-labelledby="infog-e16-p01-title infog-e16-p01-desc">
+  <title id="infog-e16-p01-title">The 1991 Balance of Payments Crisis and Structural Reform</title>
+  <desc id="infog-e16-p01-desc">Step by step historical economic journey of the 1991 BoP crisis from the twin deficit catalyst to the gold pledge and LPG reforms.</desc>
+  <defs>
+    <linearGradient id="bg-sky-16" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#FEF3C7"/>
+    </linearGradient>
+    <marker id="arrow-flow-16" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#12355B"/>
+    </marker>
+    <filter id="shadow-16" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="2" dy="4" stdDeviation="4" flood-color="#000000" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+  <rect x="0" y="0" width="1200" height="675" fill="url(#bg-sky-16)"/>
+
+  <!-- Header -->
+  <rect x="30" y="20" width="1140" height="65" rx="10" fill="#12355B"/>
+  <text x="50" y="52" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="22" font-weight="bold">THE 1991 BALANCE OF PAYMENTS (BoP) CRISIS: CATALYST TO LPG REFORMS</text>
+  <text x="50" y="72" fill="#93C5FD" font-family="Arial, sans-serif" font-size="14">External Sector Crucible · 3 Weeks Import Cover · Gold Pledge to Bank of England · July 1991 Devaluation</text>
+
+  <!-- Step 1: Catalyst - Gulf War & Twin Deficit -->
+  <g transform="translate(45, 105)" filter="url(#shadow-16)">
+    <rect x="0" y="0" width="250" height="280" rx="12" fill="#FFFFFF" stroke="#DC2626" stroke-width="2"/>
+    <rect x="0" y="0" width="250" height="42" rx="12" fill="#FEE2E2" stroke="#DC2626" stroke-width="1"/>
+    <text x="125" y="27" fill="#B91C1C" font-family="Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="middle">1. THE DUAL SHOCK</text>
+    
+    <!-- Crude Oil barrel & Tanker vector -->
+    <rect x="85" y="65" width="80" height="55" rx="8" fill="#4B5563" stroke="#1F2937" stroke-width="2"/>
+    <ellipse cx="125" cy="65" rx="40" ry="12" fill="#374151"/>
+    <text x="125" y="100" fill="#F3F4F6" font-family="Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle">OIL SHOCK</text>
+
+    <rect x="15" y="160" width="220" height="105" rx="8" fill="#FEF2F2" stroke="#FECACA" stroke-width="1.5"/>
+    <text x="25" y="182" fill="#B91C1C" font-family="Arial, sans-serif" font-size="13" font-weight="bold">Gulf War 1990-91</text>
+    <text x="25" y="202" fill="#1F2937" font-family="Arial, sans-serif" font-size="13">Crude oil import bill spiked</text>
+    <line x1="25" y1="212" x2="220" y2="212" stroke="#FEE2E2" stroke-width="1"/>
+    <text x="25" y="232" fill="#4B5563" font-family="Arial, sans-serif" font-size="12">Gulf remittances stopped</text>
+    <text x="25" y="252" fill="#4B5563" font-family="Arial, sans-serif" font-size="12">Fiscal deficit hit 8.4% of GDP</text>
+  </g>
+
+  <path d="M 300 245 L 335 245" stroke="#12355B" stroke-width="4" fill="none" marker-end="url(#arrow-flow-16)"/>
+
+  <!-- Step 2: The Depleted FOREX Chest -->
+  <g transform="translate(345, 105)" filter="url(#shadow-16)">
+    <rect x="0" y="0" width="250" height="280" rx="12" fill="#FFFFFF" stroke="#D97706" stroke-width="2"/>
+    <rect x="0" y="0" width="250" height="42" rx="12" fill="#FEF3C7" stroke="#D97706" stroke-width="1"/>
+    <text x="125" y="27" fill="#B45309" font-family="Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="middle">2. FOREX DRAIN</text>
+    
+    <!-- Empty Vault vector -->
+    <rect x="80" y="60" width="90" height="65" rx="6" fill="#FEF08A" stroke="#CA8A04" stroke-width="2"/>
+    <circle cx="125" cy="92" r="14" fill="#CA8A04"/>
+    <line x1="125" y1="80" x2="125" y2="104" stroke="#FEF08A" stroke-width="3"/>
+
+    <rect x="15" y="160" width="220" height="105" rx="8" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.5"/>
+    <text x="25" y="182" fill="#B45309" font-family="Arial, sans-serif" font-size="13" font-weight="bold">FOREX: $1.1 Billion Only</text>
+    <text x="25" y="202" fill="#1F2937" font-family="Arial, sans-serif" font-size="13">Barely 3 weeks import cover</text>
+    <line x1="25" y1="212" x2="220" y2="212" stroke="#FEF3C7" stroke-width="1"/>
+    <text x="25" y="232" fill="#DC2626" font-family="Arial, sans-serif" font-size="12" font-weight="bold">Sovereign rating downgrade</text>
+    <text x="25" y="252" fill="#DC2626" font-family="Arial, sans-serif" font-size="12" font-weight="bold">Commercial credit blocked</text>
+  </g>
+
+  <path d="M 600 245 L 635 245" stroke="#12355B" stroke-width="4" fill="none" marker-end="url(#arrow-flow-16)"/>
+
+  <!-- Step 3: Emergency Action: The Gold Pledge -->
+  <g transform="translate(645, 105)" filter="url(#shadow-16)">
+    <rect x="0" y="0" width="250" height="280" rx="12" fill="#FFFFFF" stroke="#EAB308" stroke-width="2"/>
+    <rect x="0" y="0" width="250" height="42" rx="12" fill="#FEF08A" stroke="#EAB308" stroke-width="1"/>
+    <text x="125" y="27" fill="#854D0E" font-family="Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="middle">3. THE GOLD PLEDGE</text>
+    
+    <!-- Airplane & Gold Ingot vector -->
+    <path d="M 80 85 L 140 85 L 160 70 L 145 85 L 170 85 L 175 75 L 180 85 L 190 85" stroke="#1E3A8A" stroke-width="2.5" fill="none"/>
+    <rect x="95" y="110" width="60" height="20" rx="3" fill="#F59E0B" stroke="#B45309" stroke-width="1.5"/>
+
+    <rect x="15" y="160" width="220" height="105" rx="8" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.5"/>
+    <text x="25" y="182" fill="#854D0E" font-family="Arial, sans-serif" font-size="13" font-weight="bold">47 Tons Pledged (BoE/BoJ)</text>
+    <text x="25" y="202" fill="#1F2937" font-family="Arial, sans-serif" font-size="13">Secured $405M loan</text>
+    <line x1="25" y1="212" x2="220" y2="212" stroke="#FEF08A" stroke-width="1"/>
+    <text x="25" y="232" fill="#059669" font-family="Arial, sans-serif" font-size="12" font-weight="bold">Averted sovereign default</text>
+    <text x="25" y="252" fill="#059669" font-family="Arial, sans-serif" font-size="12" font-weight="bold">Gold later redeemed fully!</text>
+  </g>
+
+  <path d="M 900 245 L 935 245" stroke="#12355B" stroke-width="4" fill="none" marker-end="url(#arrow-flow-16)"/>
+
+  <!-- Step 4: The 1991 LPG Turnaround -->
+  <g transform="translate(945, 105)" filter="url(#shadow-16)">
+    <rect x="0" y="0" width="210" height="280" rx="12" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+    <rect x="0" y="0" width="210" height="42" rx="12" fill="#D1FAE5" stroke="#059669" stroke-width="1"/>
+    <text x="105" y="27" fill="#065F46" font-family="Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="middle">4. LPG REFORMS</text>
+    
+    <!-- Open Gate vector -->
+    <line x1="60" y1="65" x2="60" y2="120" stroke="#0D9488" stroke-width="4"/>
+    <line x1="150" y1="65" x2="150" y2="120" stroke="#0D9488" stroke-width="4"/>
+    <path d="M 60 75 Q 105 100 130 80" stroke="#0D9488" stroke-width="2" fill="none"/>
+
+    <rect x="12" y="160" width="186" height="105" rx="8" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.5"/>
+    <text x="18" y="182" fill="#065F46" font-family="Arial, sans-serif" font-size="13" font-weight="bold">July 1991 Devaluation</text>
+    <text x="18" y="202" fill="#1F2937" font-family="Arial, sans-serif" font-size="12">Rupee devalued ~19%</text>
+    <line x1="18" y1="212" x2="188" y2="212" stroke="#CCFBF1" stroke-width="1"/>
+    <text x="18" y="232" fill="#059669" font-family="Arial, sans-serif" font-size="12" font-weight="bold">Industrial Delicensing</text>
+    <text x="18" y="252" fill="#059669" font-family="Arial, sans-serif" font-size="12" font-weight="bold">Abolished License Raj</text>
+  </g>
+
+  <!-- Narrative Dialogue Box -->
+  <g transform="translate(45, 405)" filter="url(#shadow-07)">
+    <rect x="0" y="0" width="530" height="135" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2"/>
+    <polygon points="260,0 270,-14 280,0" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2"/>
+    <rect x="255" y="-1" width="30" height="3" fill="#EFF6FF"/>
+    <text x="20" y="26" fill="#1E40AF" font-family="Arial, sans-serif" font-size="14" font-weight="bold">Historical Dialogue: Finance Minister Dr. Manmohan Singh and the Cabinet</text>
+    <text x="20" y="52" fill="#1F2937" font-family="Arial, sans-serif" font-size="13"><tspan font-weight="bold" fill="#B45309">Cabinet Colleague:</tspan> "Can we not simply print more rupees or borrow from local banks to pay oil bills?"</text>
+    <text x="20" y="76" fill="#1F2937" font-family="Arial, sans-serif" font-size="13"><tspan font-weight="bold" fill="#1E3A8A">Finance Minister:</tspan> "No foreign oil seller accepts domestic currency rupees! We need US Dollars."</text>
+    <text x="20" y="100" fill="#1F2937" font-family="Arial, sans-serif" font-size="13"><tspan font-weight="bold" fill="#1E3A8A">Finance Minister:</tspan> "Our cupboard is bare: unless we dismantle License Raj, exports and capital will never enter!"</text>
+    <text x="20" y="122" fill="#047857" font-family="Arial, sans-serif" font-size="13" font-weight="bold">"No power on earth can stop an idea whose time has come. India will open its doors."</text>
+  </g>
+
+  <!-- Exam Nuances Box -->
+  <g transform="translate(595, 405)" filter="url(#shadow-07)">
+    <rect x="0" y="0" width="560" height="135" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2"/>
+    <text x="20" y="26" fill="#92400E" font-family="Arial, sans-serif" font-size="14" font-weight="bold">MPPSC &amp; UPSC MAINS ANSWER STRUCTURE: 1991 REFORMS PILLARS</text>
+    <text x="20" y="52" fill="#1F2937" font-family="Arial, sans-serif" font-size="13">1. <tspan font-weight="bold">Exchange Rate:</tspan> LERMS (Dual Rate) in 1992 -> Unified Market Rate (Current Account Convertibility) in 1994.</text>
+    <text x="20" y="76" fill="#1F2937" font-family="Arial, sans-serif" font-size="13">2. <tspan font-weight="bold">Trade Policy:</tspan> Quantitative import restrictions (QRs) and peak tariffs drastically slashed.</text>
+    <text x="20" y="100" fill="#1F2937" font-family="Arial, sans-serif" font-size="13">3. <tspan font-weight="bold">Fiscal Discipline:</tspan> Ended automatic monetisation of deficits via ad-hoc Treasury bills (1997).</text>
+    <text x="20" y="122" fill="#B45309" font-family="Arial, sans-serif" font-size="13" font-weight="bold">Contrast Today: India has over $640 Billion in FOREX reserves (over 11 months of import cover).</text>
+  </g>
+
+  <!-- Footer Key Takeaway -->
+  <rect x="30" y="560" width="1140" height="95" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="50" y="588" fill="#1E293B" font-family="Arial, sans-serif" font-size="14" font-weight="bold">Exam Scaffolding Takeaway:</text>
+  <text x="50" y="612" fill="#475569" font-family="Arial, sans-serif" font-size="13">1. Balance of Payments comprises Current Account (Trade + Invisibles) and Capital Account (FDI + FPI + External Debt).</text>
+  <text x="50" y="634" fill="#475569" font-family="Arial, sans-serif" font-size="13">2. Current Account Deficit (CAD) is sustainable up to 2.5-3.0% of GDP only if financed by non-debt creating FDI flows.</text>
+</svg>
