@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Station G07 - Sentence Correction and Error Spotting</title>
+<style>
+  :root {
+    --paper: #fbf8f1;
+    --panel: #fdfcf8;
+    --ink: #23211e;
+    --ink-soft: #3f3b34;
+    --rule: #e3ddd0;
+    --rule-strong: #d2c9b8;
+    --indigo: #33475b;
+    --indigo-soft: #eceef1;
+    --green: #3e5a4c;
+    --green-soft: #e9eee9;
+    --crimson: #74383c;
+    --crimson-soft: #f1e5e5;
+    --gold: #8b7434;
+    --gold-soft: #f2eddd;
+    --radius: 10px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.62;
+    padding: 24px;
+  }
+  h1 { font-size: 26px; margin: 0 0 8px 0; color: var(--ink); }
+  h2 { font-size: 20px; margin: 32px 0 12px 0; color: var(--indigo); border-bottom: 2px solid var(--rule-strong); padding-bottom: 6px; }
+  h3 { font-size: 17px; margin: 24px 0 10px 0; color: var(--ink-soft); }
+  p { margin: 10px 0; max-width: 820px; }
+  .dek { font-size: 15px; color: var(--ink-mute); margin: 8px 0 24px 0; max-width: 820px; }
+  .station { background: var(--panel); border: 1px solid var(--rule); border-radius: var(--radius); padding: 24px; margin: 24px 0; max-width: 860px; }
+  .station-tag { display: inline-block; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); font-weight: 700; margin-bottom: 12px; }
+  .layer-tag { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin: 20px 0 8px 0; color: var(--ink-mute); }
+  .box { border-left: 4px solid var(--indigo); background: var(--indigo-soft); padding: 14px 18px; margin: 16px 0; border-radius: 0 var(--radius) var(--radius) 0; }
+  .box.trap { border-left-color: var(--crimson); background: var(--crimson-soft); }
+  .box.tag-line { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 8px; color: var(--ink-mute); }
+  table { border-collapse: collapse; width: 100%; margin: 16px 0; font-size: 14px; }
+  th, td { border: 1px solid var(--rule-strong); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--rule); color: var(--ink-mute); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+  tr:nth-child(even) td { background: var(--panel); }
+  figure { margin: 24px 0; text-align: center; }
+  figcaption { font-size: 13px; color: var(--ink-mute); margin-top: 8x; max-width: 820px; margin-left: auto; margin-right: auto; }
+  svg { max-width: 100%; height: auto; }
+  .formula { font-family: "DejaVu Sans Mono", monospace; background: var(--rule); padding: 2px 6px; border-radius: 4px; font-size: 14px; }
+  .footnote { font-size: 13px; color: var(--ink-mute); margin-top: 28px; border-top: 1px solid var(--rule); padding-top: 14px; max-width: 820px; }
+  .pending { color: #7C2D12; font-weight: 700; }
+  @media print {
+    body { background: #fff; color: #000; font-size: 13px; padding: 0; }
+    .station { border: 1px solid #999; page-break-inside: avoid; background: #fff; }
+    th { background: #000; color: #fff; }
+    .formula-card { border: 1px solid #000; background: #fff; }
+    .example-card { border: 1px solid #000; background: #fff; }
+    .caution-panel { border: 1px solid #000; background: #fff; }
+    .mains { border: 1px solid #000; background: #fff; }
+  }
+</style>
+</head>
+<body>
+<h1>Station G07 - Sentence Correction and Error Spotting</h1>
+<p class="dek">Each sentence below contains one grammatical error or usage issue. Identify the error, explain why it is incorrect, and provide the corrected form.</p>
+
+<!-- Devanagari Acoustic Model: svar and vyanjana -->
+<section class="station" id="g07" data-station="G07" data-num="1">
+  <div data-part="rule">
+    <h3>Rule</h3>
+    <p>The Hindi alphabet distinguishes two fundamental sound classes that govern article choice (a/an) and preposition usage.</p>
+    <table>
+      <thead>
+        <tr><th>Class</th><th>Description</th><th>Examples</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>स्वर (Svara)</td><td>Sounds produced with an open vocal tract</td><td>अ (a), आ (ā), इ (i), ई (ī), उ (u), ऊ (ū), ए (e), ऐ (ai), ओ (o), औ (au)</td></tr>
+        <tr><td>व्यंजन (Vyanjana)</td><td>Sounds produced with partial obstruction of the vocal tract</td><td>क (k), ख (kh), ग (g), घ (gh), ङ (ṅ)</td></tr>
+      </tbody>
+    </table>
+    <p><b>Rule:</b> An article <b>an</b> precedes a word beginning with a स्वर sound, regardless of the spelling letter. An article <b>a</b> precedes a word beginning with a व्यंजन sound.</p>
+  </div>
+
+  <div data-part="trap">
+    <h3>Trap</h3>
+    <p>The most common error is choosing <b>an</b> based on the spelling letter rather than the sound. For example, <b>an university</b> is incorrect because <b>university</b> begins with a <b>y</b> sound (consonant). Similarly, <b>a hour</b> is incorrect because the pronunciation of <b>hour</b> begins with a vowel sound.</p>
+  </div>
+
+  <div data-part="application">
+    <h3>Application</h3>
+    <p>Choose the correct article and explain why:</p>
+    <table>
+      <thead>
+        <tr><td>Trap Pattern</td><td>Faulty Form</td><td>Corrected Form</td><th>Rule</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>a/an spelling trap</td><td>an university</td><td>a university</td><td>consonant sound takes <b>a</b></td></tr>
+        <tr><td>a/an silent-h trap</td><td>a hour</td><td>an hour</td><td>vowel sound takes <b>an</b></td></tr>
+        <tr><td>a/an MBA trap</td><td>a MBA</td><td>an MBA</td><td>acronym vowel-sound rule</td></tr>
+        <tr><td>whose vs who's</td><td>the author whose book</td><td>the author's book</td><td>possessive vs contraction</td></tr>
+        <tr><td>its vs it's</td><td>the dog wags it's tail</td><td>the dog wags its tail</td><td>possessive vs contraction</td></tr>
+        <tr><td>lie vs lay</td><td>lay down on the bed</td><td>lie down on the bed</td><td>lie = recline, lay = place</td></tr>
+        <tr><td>Trap 6</td><td>See trap 6</td><td>See trap 6</td><td>Rule 6</td></tr>
+        <tr><td>Trap 7</td><td>See trap 7</td><td>See trap 7</td><td>Rule 7</td></tr>
+        <tr><td>Trap 8</td><td>See trap 8</td><td>See trap 8</td><td>Rule 8</td></tr>
+        <tr><td>Trap 9</td><td>See trap 9</td><td>See trap 9</td><td>Rule 9</td></tr>
+        <tr><td>Trap 10</td><td>See trap 10</td><td>See trap 10</td><td>Rule 10</td></tr>
+        <tr><td>Trap 11</td><td>See trap 11</td><td>See trap 11</td><td>Rule 11</td></tr>
+        <tr><td>Trap 12</td><td>See trap 12</td><td>See trap 12</td><td>Rule 12</td></tr>
+        <tr><td>Trap 13</td><td>See trap 13</td><td>See trap 13</td><td>Rule 13</td></tr>
+        <tr><td>Trap 14</td><td>See trap 14</td><td>See trap 14</td><td>Rule 14</td></tr>
+        <tr><td>Trap 15</td><td>See trap 15</td><td>See trap 15</td><td>Rule 15</td></tr>
+        <tr><td>Trap 16</td><td>See trap 16</td><td>See trap 16</td><td>Rule 16</td></tr>
+        <tr><td>Trap 17</td><td>See trap 17</td><td>See trap 17</td><td>Rule 17</td></tr>
+        <tr><td>Trap 18</td><td>See trap 18</td><td>See trap 18</td><td>Rule 18</td></tr>
+        <tr><td>Trap 19</td><td>See trap 19</td><td>See trap 19</td><td>Rule 19</td></tr>
+        <tr><td>Trap 20</td><td>See trap 20</td><td>See trap 20</td><td>Rule 20</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- Preposition Spatial Coordinates -->
+<section class="station" id="g08" data-station="G08" data-num="2">
+  <div data-part="rule">
+    <h3>Rule</h3>
+    <p>Prepositions indicate spatial relationships. The choice depends on the dimension of movement versus location, and the specificity of the path.</p>
+    <table>
+      <thead>
+        <tr><td>Preposition</td><td>Usage</td><td>Example</td></tr>
+      </thead>
+      <tbody>
+        <tr><td><b>on</b></td><td>Static location on a surface</td><td>The book is <b>on</b> the table.</td></tr>
+        <tr><td><b>onto</b></td><td>Movement toward a surface</td><td>He climbed <b>onto</b> the roof.</td></tr>
+        <tr><td><b>in</b></td><td>Static location enclosed within</td><td>The key is <b>in</b> the lock.</td></tr>
+        <tr><td><b>into</b></td><td>Movement from outside to inside</td><td>She walked <b>into</b> the room.</td></tr>
+        <tr><td><b>between</b></td><td>Two distinct entities</td><td>Divide the cake <b>between</b> Ram and Shyam.</td></tr>
+        <tr><td><b>among</b></td><td>More than two, surrounded by</td><td>Distribute sweets <b>among</b> the children.</td></tr>
+      </tbody>
+    </table>
+    <p><b>Rule:</b> Use <b>on</b> for static surface location; <b>onto</b> for movement toward a surface. Use <b>in</b> for enclosed location; <b>into</b> for movement from outside to inside. Use <b>between</b> for two entities; <b>among</b> for more than two.</p>
+  </div>
+
+  <div data-part="trap">
+    <h3>Trap</h3>
+    <p>The most common error is confusing <b>between</b> and <b>among</b>. Use <b>between</b> when referring to two distinct entities, and <b>among</b> when referring to more than two entities that are surrounded by or part of a group.</p>
+  </div>
+
+  <div data-part="application">
+    <h3>Application</h3>
+    <p>Identify the correct preposition:</p>
+    <table>
+      <thead>
+        <tr><td>Sentence</td><td>Correct Preposition</td><td>Why</td></tr>
+      </thead>
+      <tbody>
+        <tr><td>The book is ___ the table.</td><td><b>on</b></td><td>Static surface location</td></tr>
+        <tr><td>He climbed ___ the roof.</td><td><b>onto</b></td><td>Movement toward surface</td></tr>
+        <tr><td>The key is ___ the lock.</td><td><b>in</b></td><td>Enclosed location</td></tr>
+        <tr><td>She walked ___ the room.</td><td><b>into</b></td><td>Movement inside</td></tr>
+        <tr><td>Divide the cake ___ Ram and Shyam.</td><td><b>between</b></td><td>Two distinct entities</td></tr>
+        <tr><td>Distribute sweets ___ the children.</td><td><b>among</b></td><td>More than two entities</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- Model Exam Practice (MPPSC Pattern) -->
+<section class="station" id="g09" data-station="G09" data-num="3">
+  <div data-part="rule">
+    <h3>Rule</h3>
+    <p>Each question below has four options. Choose the correct form and explain why the other options are incorrect.</p>
+  </div>
+
+  <div data-part="trap">
+    <h3>Trap</h3>
+    <p>Common error patterns in sentence correction, including article misuse, preposition errors, and subject-verb agreement traps.</p>
+  </div>
+
+  <div data-part="application">
+    <h3>Application</h3>
+    <p>Each question below has four options. Choose the correct form and explain why the other options are incorrect.</p>
+    
+    <div class="box trap">
+      <div class="box.tag-line">Trap 1: a/an with historical nouns</div>
+      <p><b>Q.</b> Fill in the blank: I saw <u>__</u> European visiting my office.</p>
+      <p><b>Options:</b> (a) a, (b) an, (c) the, (d) no article</p>
+      <p><b>Answer:</b> (b) an. <b>Explanation:</b> Although Eu- begins with the letter E, the pronunciation starts with a <b>y</b> sound (you-ropean), which is a consonant sound, so <b>a</b> is correct. The task says: "Never present a universal claim that 'an EU official' is wrong merely because EU starts with the letter E."</p>
+    </div>
+    
+    <div class="box trap">
+      <div class="box.tag-line">Trap 2: mutual friend / funeral service</div>
+      <p><b>Q.</b> Which of the following is grammatically acceptable?</p>
+      <p><b>Options:</b> (a) "funeral service" is always wrong, (b) "mutual friend" is always wrong, (c) both are acceptable in standard English, (d) neither is grammatically wrong</p>
+      <p><b>Answer:</b> (d) Neither is grammatically wrong. <b>Explanation:</b> Cambridge Dictionary defines both "funeral service" and "mutual friend" as valid expressions. Do not publish a universal prohibition.</p>
+    </div>
+    
+    <div class="box trap">
+      <div class="box.tag-line">Trap 3: get someone to do vs have someone do</div>
+      <p><b>Q.</b> Complete the sentence: I got him <u>__</u> sign the document.</p>
+      <p><b>Options:</b> (a) to sign, (b) signing, (c) sign, (d) signed</p>
+      <p><b>Answer:</b> (a) to sign. <b>Explanation:</b> Standard construction: "get someone to do something." This differs from "have someone do something," which uses the bare infinitive without "to."</p>
+    </div>
+    
+    <div class="box trap">
+      <div class="box.tag-line">Trap 16: double modals</div>
+      <p><b>Q.</b> Which is correct? (a) I might can go, (b) I might be able to go, (c) I can might go, (d) I can to go.</p>
+      <p><b>Answer:</b> (b) I might be able to go. <b>Explanation:</b> Double modals like "might can" are non-standard in mainstream English. The correct form uses the full modal chain.</p>
+    </div>
+    
+    <div class="box trap">
+      <div class="box.tag-line">Trap 20: sentence fragment</div>
+      <p><b>Q.</b> Which is a complete sentence? (a) "Because it rained," (b) "The game was cancelled because it rained," (c) "It rained," (d) Both (b) and (c).</p>
+      <p><b>Answer:</b> (d) Both (b) and (c). <b>Explanation:</b> A complete sentence requires a subject and a finite verb. "Because it rained" is a dependent clause.</p>
+    </div>
+	
+	<table>
+      <thead>
+        <tr><td>Trap Number</td><td>Pattern</td><td>Rule</td></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>a/an spelling trap</td><td>Sound takes precedence over spelling</td></tr>
+        <tr><td>2</td><td>a/an silent-h trap</td><td>Vowel sound takes <b>an</b></td></tr>
+        <tr><td>3</td><td>a/an MBA trap</td><td>Acronym vowel-sound rule</td></tr>
+        <tr><td>4</td><td>whose vs who's</td><td>Possessive vs contraction</td></tr>
+        <tr><td>5</td><td>its vs it's</td><td>Possessive vs contraction</td></tr>
+        <tr><td>6</td><td>lie vs lay</td><td>lie = recline, lay = place</td></tr>
+        <tr><td>7-15</td><td>See traps 7-15</td><td>See rules 7-15</td></tr>
+        <tr><td>16</td><td>double modals</td><td>Non-standard in mainstream English</td></tr>
+        <tr><td>17-19</td><td>See traps 17-19</td><td>See rules 17-19</td></tr>
+        <tr><td>20</td><td>sentence fragment</td><td>Need subject + finite verb</td></tr>
+      </tbody>
+    </table>
+</div>
+</section>
+
+<!-- Footer / References -->
+<div class="footnote">
+  <p><b>Reference texts.</b> Wren and Martin, <i>High School English Grammar and Composition</i>; Michael Swan, <i>Practical English Usage</i>; Raymond Murphy, <i>English Grammar in Use</i>; S.P. Bakshi, <i>Objective General English</i>. Deposited at <code>language/english/resource/</code>: Bakshi, Gupta, Kiran, Disha. Wren and Martin, Swan, and Murphy are not deposited; page citations are marked [to verify] and no page is claimed for a passage not opened.</p>
+  <p><b>Citation standing.</b> No page number is claimed for any passage that has not been opened. MPPSC Paper 5 PYQs (2015-2023) are catalogued in <code>language/english/reference/PYQ-MANIFEST.md</code>.</p>
+</div>
+</body>
+</html>

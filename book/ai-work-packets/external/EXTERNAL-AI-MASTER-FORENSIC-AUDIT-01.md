@@ -235,3 +235,4 @@ Please review the packet and deliver your forensic report structured as follows:
 ## 4. Competitive Exam Traps & Curated Questions
 [Provide 5 newly curated Prelims MCQs and 2 Mains Answer frameworks testing these exact mechanisms.]
 ```
+
