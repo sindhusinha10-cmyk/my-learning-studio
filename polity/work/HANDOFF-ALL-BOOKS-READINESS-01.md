@@ -1,6 +1,16 @@
 # Readiness register: all books, one pass
 
-**Branch:** `arena/fee670f7-mp`, verified tip `f5333d9`.
+> **AMENDED 2026-11-08 at `c382168`. The scope in this file is closed.**
+> Implementor 1 is assigned **Polity only**. The operative order is
+> `polity/work/ORDER-IMPLEMENTOR1-POLITY-ONLY-ONE-PASS-01.md`, which supersedes the
+> all-books order described below. Economy and English are referred to **Auditor 2**
+> and are no implementor's assignment. The measurements and the B1 to B9 register in
+> this file remain the record of what was true on its date; its scope does not.
+> The third absence (B1) has now been answered the only way that works: the order was
+> written, verified dash clean, and committed, so it can be opened. See
+> `polity/work/VERIFY-ORDER-IMPLEMENTOR1-POLITY-ONLY-01.md`.
+
+**Branch:** `arena/fee670f7-mp`, verified tip `f5333d9` at writing, `c382168` at amendment.
 **Date:** 2026-11-07.
 **Supersedes:** `HANDOFF-IMPLEMENTOR1-ECONOMY-ENGLISH-01.md` and `VERIFY-RESEARCH-PACKET-01.md`, both kept
 as the record of what was known on their dates. Where they disagree with this file, this file is the
