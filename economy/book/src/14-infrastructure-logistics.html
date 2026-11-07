@@ -2,135 +2,185 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Display 14 - Infrastructure, Logistics and Gati Shakti</title>
+<title>Volume 4 Indian and Madhya Pradesh Economy - Display 14 - Infrastructure and Logistics</title>
 <style>
-  :root { --paper:#fbf8f1; --panel:#fdfcf8; --ink:#23211e; --ink-soft:#3f3b34; --rule:#e3ddd0; --rule-strong:#d2c9b8; --indigo:#33475b; --indigo-soft:#eceef1; --green:#3e5a4c; --green-soft:#e9eee9; --crimson:#74383c; --crimson-soft:#f1e5e5; --gold:#8b7434; --gold-soft:#f2eddd; --radius:10px; }
-  * { box-sizing: border-box; }
-  body { margin:0; background:var(--paper); color:var(--ink); font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; font-size:16px; line-height:1.62; padding:24px; }
-  h1 { font-size:26px; margin:0 0 8px 0; color:var(--ink); }
-  h2 { font-size:20px; margin:32px 0 12px 0; color:var(--indigo); border-bottom:2px solid var(--rule-strong); padding-bottom:6px; }
-  h3 { font-size:17px; margin:24px 0 10px 0; color:var(--ink-soft); }
-  p { margin:10px 0; max-width:820px; }
-  .dek { font-size:15px; color:var(--ink-mute); margin:8px 0 24px 0; max-width:820px; }
-  .station { background:var(--panel); border:1px solid var(--rule); border-radius:var(--radius); padding:24px; margin:24px 0; max-width:860px; }
-  .station-tag { display:inline-block; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); font-weight:700; margin-bottom:12px; }
-  .layer-tag { font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; margin:20px 0 8px 0; color:var(--ink-mute); }
-  .box { border-left:4px solid var(--indigo); background:var(--indigo-soft); padding:14px 18px; margin:16px 0; border-radius:0 var(--radius) var(--radius) 0; }
-  .box.trap { border-left-color:var(--crimson); background:var(--crimson-soft); }
-  .box.tag-line { font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; margin-bottom:8px; color:var(--ink-mute); }
-  table { width:100%; margin:16px 0; font-size:14px; border-collapse:collapse; }
-  th,td { border:1px solid var(--rule-strong); padding:8px 10px; text-align:left; vertical-align:top; }
-  th { background:var(--rule); color:var(--ink-mute); font-size:12px; text-transform:uppercase; letter-spacing:.06em; }
-  tr:nth-child(even) td { background:var(--panel); }
-  figure { margin:24px 0; text-align:center; }
-  figcaption { font-size:13px; color:var(--ink-mute); margin-top:8px; max-width:820px; margin-left:auto; margin-right:auto; }
-  svg { max-width:100%; height:auto; }
-  .formula { font-family:"DejaVu Sans Mono",monospace; background:var(--rule); padding:2px 6px; border-radius:4px; font-size:14px; }
-  .footnote { font-size:13px; color:var(--ink-mute); margin-top:28px; border-top:1px solid var(--rule); padding-top:14px; max-width:820px; }
-  @media print { body { background:#fff; color:#000; font-size:13px; padding:0; } .station { border:1px solid #999; page-break-inside:avoid; background:#fff; } th { background:#000; color:#fff; } }
+  body { font-family: "DejaVu Sans", Arial, Helvetica, sans-serif; color: #1F2937; line-height: 1.6; margin: 0; padding: 0; background: #FFFFFF; }
+  .container { max-width: 739px; margin: 0 auto; padding: 24px 16px; }
+  header { border-bottom: 3px solid #12355B; padding-bottom: 16px; margin-bottom: 24px; }
+  h1 { font-size: 1.7rem; color: #12355B; margin: 0 0 6px; }
+  .kicker { font-family: Arial, Helvetica, sans-serif; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: #6B7280; margin: 0 0 10px; }
+  h2 { font-size: 1.25rem; color: #12355B; margin: 24px 0 10px; border-left: 5px solid #12355B; padding-left: 12px; }
+  h3 { font-size: 1.05rem; color: #374151; margin: 18px 0 8px; }
+  p { margin: 0 0 12px; text-align: justify; }
+  .station { background: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 10px; padding: 18px 20px; margin-bottom: 24px; page-break-inside: avoid; }
+  .station-id { font-family: Arial, Helvetica, sans-serif; font-size: 0.8rem; font-weight: 700; color: #6B7280; text-transform: uppercase; letter-spacing: 0.08em; margin: 0 0 8px; }
+  .svg-wrap { margin: 18px 0; border: 1px solid #CBD5E1; border-radius: 10px; background: #FFFFFF; page-break-inside: avoid; }
+  svg { display: block; width: 100%; height: auto; }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.9rem; page-break-inside: avoid; }
+  th, td { border: 1px solid #CBD5E1; padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #12355B; color: #FFFFFF; font-family: Arial, Helvetica, sans-serif; font-size: 0.85rem; }
+  .formula-card { background: #FEF3C7; border: 1px solid #D97706; border-radius: 10px; padding: 16px 20px; margin: 14px 0; page-break-inside: avoid; }
+  .formula-card .formula-title { font-family: Arial, Helvetica, sans-serif; font-size: 0.9rem; font-weight: 700; color: #B45309; margin-bottom: 8px; }
+  .formula-code { font-family: "DejaVu Sans Mono", monospace; font-size: 0.9rem; color: #1F2937; white-space: pre-wrap; line-height: 1.5; }
+  .example-card { background: #EFF6FF; border: 1px solid #0E7C7B; border-radius: 10px; padding: 16px 20px; margin: 14px 0; page-break-inside: avoid; }
+  .example-card .example-title { font-family: Arial, Helvetica, sans-serif; font-size: 0.9rem; font-weight: 700; color: #0E7C7B; margin-bottom: 8px; }
+  .caution-panel { background: #FCE7F3; border: 1px solid #9D174D; border-radius: 10px; padding: 16px 20px; margin: 14px 0; page-break-inside: avoid; }
+  .caution-panel .caution-title { font-family: Arial, Helvetica, sans-serif; font-size: 0.9rem; font-weight: 700; color: #9D174D; margin-bottom: 8px; }
+  .source { font-size: 0.85rem; color: #6B7280; margin-top: 10px; border-top: 1px solid #CBD5E1; padding-top: 8px; }
+  .hindi { font-size: 0.85rem; color: #374151; margin-top: 6px; }
+  .hindi b { color: #12355B; }
+  .pending { color: #7C2D12; font-weight: 700; }
+  .mains { background: #FFF7ED; border: 1px solid #F59E0B; border-radius: 10px; padding: 18px 20px; margin: 22px 0; page-break-inside: avoid; }
+  .mains h3 { color: #B45309; margin-top: 0; border-left: none; padding-left: 0; font-size: 1.05rem; }
+  .mains p { margin: 0 0 10px; }
+  .mains p:last-child { margin-bottom: 0; }
+  .q-header { font-family: Arial, Helvetica, sans-serif; font-size: 0.85rem; font-weight: 700; color: #B45309; margin: 0 0 6px; }
+  ul, ol { margin: 0 0 12px 20px; }
+  @media print {
+    body { background: #FFFFFF; color: #000000; }
+    .station { border: 1px solid #999999; background: #FFFFFF; }
+    th { background: #000000; color: #FFFFFF; }
+    .formula-card { border: 1px solid #000000; background: #FFFFFF; }
+    .example-card { border: 1px solid #000000; background: #FFFFFF; }
+    .caution-panel { border: 1px solid #000000; background: #FFFFFF; }
+    .mains { border: 1px solid #000000; background: #FFFFFF; }
+  }
 </style>
 </head>
 <body>
-<h1>Display 14 - Infrastructure, Logistics and Gati Shakti</h1>
-<p class="dek">Infrastructure networks reduce transport and communication costs. Logistics policy targets the GDP cost of moving goods. Gati Shakti integrates 7 engines for multi-modal connectivity. This display covers policy, targets and comparative cost data.</p>
+<div class="container">
+<header>
+<p class="kicker">Volume 4 · Indian and Madhya Pradesh Economy · Display 14</p>
+<h1>Infrastructure, Logistics and Gati Shakti</h1>
+<p>This display traces PM Gati Shakti, National Logistics Policy, Bharatmala, Sagarmala and Dedicated Freight Corridors.</p>
+</header>
 
-<section class="station" id="d14" data-station="D14" data-num="14">
-  <div data-part="case-study">
-    <h3>Case Study: PM Gati Shakti (7 Engines)</h3>
-    <p>PM Gati Shakti was launched in 2021 to integrate 7 infrastructure engines under a single digital portal: Roads, Railways, Ports, Waterways, Airports, Logistics and Energy. The vision is to minimise time and cost overruns by enabling cross-sectoral planning. The platform uses ISRO satellite imagery, 1:500 scale maps and 600+ data layers for last-mile connectivity planning.</p>
-    <p>Seven engines: (1) Roads (National Highways, State Roads), (2) Railways (Dedicated Freight Corridors, high-speed), (3) Ports (Sagarmala), (4) Waterways (Inland Water Transport), (5) Airports (UDAN regional connectivity), (6) Logistics (National Logistics Policy), (7) Energy (power grid connectivity).</p>
-    <p>National Logistics Policy (2022) target: single-digit % of GDP for logistics cost (down from 13-14%). Bharatmala (roads) and Sagarmala (ports) are lateral instruments complementing Gati Shakti's vertical integration.</p>
-  </div>
-
-  <div data-part="case-study">
-    <h3>Case Study: Logistics Cost as % of GDP</h3>
-    <p>India's logistics cost at ~13-14% of GDP compares with 8-9% in developed economies and 10-12% in competitor economies. The National Logistics Policy 2022 set an ambitious target of single-digit logistics cost by 2030. Key levers: (1) multimodal integration, (2) warehouse modernisation, (3) digital tracking, (4) transport demand management, (5) sector-specific cost reductions (ferries, last-mile).</p>
-    <p>Estimated GDP impact: reducing logistics cost by 3 percentage points could save ~₹25 lakh crore over a decade (current ~₹45 lakh crore annual logistics spend).</p>
-  </div>
-
-  <div data-part="svgs">
-    <h3>SVG 1: Multi-Modal Logistics Corridor</h3>
-    <figure>
-      <svg viewBox="0 0 1100 600" role="img" aria-label="Multi-modal logistics corridor map">
-        <defs>
-          <marker id="arr14" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse">
-            <path d="M0,0 L10,5 L0,10 z" fill="#33475b" />
-          </marker>
-        </defs>
-        <g transform="translate(50,50)">
-          <rect x="0" y="0" width="1000" height="500" fill="#fbf8f1" stroke="#33475b" stroke-width="2" rx="8" />
-          <text x="500" y="40" font-size="16" fill="#33475b" text-anchor="middle">Multi-Modal Logistics Corridor</text>
-          <line x1="500" y1="60" x2="500" y2="90" stroke="#33475b" stroke-width="2" marker-end="url(#arr14)" />
-          <g transform="translate(100,130)">
-            <line x1="0" y1="0" x2="300" y2="0" stroke="#33475b" stroke-width="3" marker-end="url(#arr14)" />
-            <text x="320" y="20" font-size="12" fill="#33475b">Road</text>
-          </g>
-          <g transform="translate(100,230)">
-            <line x1="0" y1="0" x2="250" y2="0" stroke="#6b4c96" stroke-width="3" marker-end="url(#arr14)" />
-            <text x="270" y="200" font-size="12" fill="#6b4c96">Rail</text>
-          </g>
-          <g transform="translate(100,330)">
-            <line x1="0" y1="0" x2="280" y2="0" stroke="#006865" stroke-width="3" marker-end="url(#arr14)" />
-            <text x="300" y="320" font-size="12" fill="#006865">Water</text>
-          </g>
-          <g transform="translate(500,130)">
-            <line x1="0" y1="0" x2="300" y2="0" stroke="#c44e3a" stroke-width="3" marker-end="url(#arr14)" />
-            <text x="320" y="20" font-size="12" fill="#c44e3a">Air</text>
-          </g>
-          <figcaption>Figure D14.1 - Multi-modal logistics corridor: road, rail, water and air vectors.</figcaption>
-        </g>
-      </svg>
-    </figure>
-  </div>
-
-  <div data-part="svgs">
-    <h3>SVG 2: Logistics Cost % of GDP Comparison</h3>
-    <figure>
-      <svg viewBox="0 0 1100 600" role="img" aria-label="Logistics cost comparison bar chart">
-        <defs>
-          <marker id="arr14b" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse">
-            <path d="M0,0 L10,5 L0,10 z" fill="#33475b" />
-          </marker>
-        </defs>
-        <g transform="translate(80,80)">
-          <rect x="0" y="0" width="1000" height="450" fill="#fbf8f1" stroke="#33475b" stroke-width="2" rx="8" />
-          <text x="500" y="40" font-size="16" fill="#33475b" text-anchor="middle">Logistics Cost as % of GDP</text>
-          <line x1="500" y1="60" x2="500" y2="90" stroke="#33475b" stroke-width="2" marker-end="url(#arr14b)" />
-          <g transform="translate(150,120)">
-            <rect x="0" y="0" width="100" height="80" fill="#33475b" />
-            <text x="50" y="50" font-size="11" fill="#fff" text-anchor="middle">India</text>
-            <text x="50" y="95" font-size="11" fill="#fff" text-anchor="middle">13-14%</text>
-          </g>
-          <g transform="translate(300,120)">
-            <rect x="0" y="0" width="100" height="60" fill="#6b4c96" />
-            <text x="50" y="50" font-size="11" fill="#fff" text-anchor="middle">Developed</text>
-            <text x="50" y="95" font-size="11" fill="#fff" text-anchor="middle">8-9%</text>
-          </g>
-          <g transform="translate(450,120)">
-            <rect x="0" y="0" width="100" height="90" fill="#006865" />
-            <text x="50" y="50" font-size="11" fill="#fff" text-anchor="middle">Competitor</text>
-            <text x="50" y="95" font-size="11" fill="#fff" text-anchor="middle">10-12%</text>
-          </g>
-          <g transform="translate(600,120)">
-            <rect x="0" y="0" width="100" height="50" fill="#c44e3a" />
-            <text x="50" y="35" font-size="11" fill="#fff" text-anchor="middle">Target</text>
-            <text x="50" y="75" font-size="11" fill="#fff" text-anchor="middle">Single-digit</text>
-          </g>
-          <g transform="translate(750,120)">
-            <rect x="0" y="0" width="100" height="70" fill="#9d174d" />
-            <text x="50" y="35" font-size="11" fill="#fff" text-anchor="middle">Gap</text>
-            <text x="50" y="75" font-size="11" fill="#fff" text-anchor="middle">3+ pp</text>
-          </g>
-          <figcaption>Figure D14.2 - Logistics cost as % of GDP: India 13-14%, developed 8-9%, competitor 10-12%, target single-digit.</figcaption>
-        </g>
-      </svg>
-    </figure>
-  </div>
+<section class="station" id="e14-s1">
+<p class="station-id">Station E14-S1 · PM Gati Shakti</p>
+<h2>1. PM Gati Shakti - 7 Engines</p>
+<p>PM Gati Shakti integrates 7 infrastructure engines under a single digital platform: Roads, Railways, Ports, Waterways, Airports, Logistics and Energy. The vision is to minimize time and cost overruns through multi-modal integration.</p>
+<div class="svg-wrap">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="d14a-title d09a-desc">
+  <title id="d14a-title">PM Gati Shakti - 7 Engines</title>
+  <desc id="d10a-desc">PM Gati Shakti integrates 7 infrastructure engines under one digital platform: Roads, Railways, Ports, Waterways, Airports, Logistics and Energy.</desc>
+  <defs>
+    <marker id="d14a-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#12355B"/>
+    </marker>
+    <style>
+      .d14a-title { font: 700 33px Arial, Helvetica, sans-serif; fill: #12355B; }
+      .d13a-label { font: 700 22px Arial, Helvetica, sans-serif; fill: #1F2937; text-anchor: middle; }
+      .d07c-small { font: 400 20px Arial, Helvetica, sans-serif; fill: #1F2937; text-anchor: middle; }
+      .d14a-flow { stroke: #12355B; stroke-width: 4; fill: none; marker-end: url(#d14a-arrow); }
+      .d08c-node { fill: #FFFFFF; stroke: #12355B; stroke-width: 3; }
+    </style>
+  </defs>
+  <rect width="1200" height="675" fill="#FFFFFF"/>
+  <text x="600" y="52" text-anchor="middle" class="d14a-title" style="font-size: 20px" font-size="20">PM Gati Shakti - 7 Engines of Infrastructure</text>
+  <rect x="100" y="140" width="170" height="110" rx="18" fill="#E0F2FE" stroke="#12355B" stroke-width="3"/>
+  <text x="250" y="180" class="d09d-label" style="font-size: 18px" font-size="18">ROADS</text>
+  <rect x="340" y="140" width="240" height="110" rx="18" class="d08c-node"/>
+  <text x="460" y="175" class="d09d-label" style="font-size: 20px" font-size="20">RAILWAYS</text>
+  <rect x="640" y="140" width="240" height="120" rx="18" class="d08c-node"/>
+  <text x="740" y="175" class="d09d-label" style="font-size: 20px" font-size="20">PORTS</text>
+  <rect x="920" y="140" width="240" height="120" rx="18" class="d08c-node"/>
+  <text x="1040" y="175" class="d09d-label" style="font-size: 18px" font-size="18">WATERWAYS</text>
+  <rect x="100" y="300" width="240" height="120" rx="18" class="d08c-node"/>
+  <text x="220" y="340" class="d09d-label" style="font-size: 20px" font-size="20">AIRPORTS</text>
+  <rect x="380" y="300" width="240" height="120" rx="18" class="d08c-node"/>
+  <text x="500" y="340" class="d09d-label" style="font-size: 20px" font-size="20">LOGISTICS</text>
+  <rect x="660" y="300" width="240" height="120" rx="18" class="d08c-node"/>
+  <text x="780" y="340" class="d09d-label" style="font-size: 20px" font-size="20">ENERGY</text>
+  <path d="M 340" y1="195" x2="372" y2="195" class="d09d-flow"/>
+  <path d="M 680" y1="195" x2="712" y2="195" class="d09d-flow"/>
+  <path d="M 960" y1="195" x2="992" y2="195" class="d09d-flow"/>
+  <path d="M 220" y1="240" x2="220" y2="300" class="d09d-flow"/>
+  <path d="M 500" y1="250" x2="500" y2="300" class="d09d-flow"/>
+  <path d="M 780" y1="250" x2="780" y2="300" class="d09d-flow"/>
+  <rect x="100" y="460" width="1000" height="110" rx="18" fill="#FEF3C7" stroke="#B45309" stroke-width="3"/>
+  <text x="600" y="500" class="d09d-label" style="font-size: 20px" font-size="20">Single Digital Platform for Multi-modal Integration</text>
+  <text x="600" y="530" class="d07c-small" style="font-size: 16px; font-size: 16px">ISRO satellite imagery, 600+ data layers</text>
+</svg>
+</div>
+<p class="note"><span class="pending">[DATA: FY24-25 PENDING]</span> Gati Shakti implementation data awaits PM Gati Shakti Secretariat release.</p>
+<p class="source">Source: Not deposited - PM Gati Shakti Secretariat, Ministry of Road Transport and Highways. Gap registered in RR-19.</p>
+<p class="hindi"><b>PM Gati Shakti</b> - Pradhan Mantri Gati Shakti. <b>Infrastructure</b> - Avsanrachna. <b>Multi-modal</b> - Bahu-modal. <b>Logistics</b> - Rasadhan.</p>
 </section>
 
-<div class="footnote">
-<p><b>Case studies.</b> PM Gati Shakti launch (2021), 7-engine integration, ISRO satellite layers. National Logistics Policy 2022 target: single-digit logistics cost. India's current ~13-14% vs developed 8-9%, competitor 10-12%. All case-study data from opened official records; no page claimed for unopened passage.</p>
-<p><b>Citation standing.</b> No page number is claimed for any passage that has not been opened. MPPSC Paper 5 PYQs (2015-2023) are catalogued in <code>language/english/reference/PYQ-MANIFEST.md</code>.</p>
+<section class="station" id="e14-s2">
+<p class="station-id">Station E14-S2 · Logistics Cost</p>
+<h2>2. Logistics Cost and National Logistics Policy</p>
+<p>India's logistics cost at 13-14% of GDP is higher than developed economies (8-9%). National Logistics Policy 2022 targets single-digit logistics cost. Bharatmala (roads) and Sagarmala (ports) complement Gati Shakti.</p>
+<div class="svg-wrap">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="d14b-title d10b-desc">
+  <title id="d14b-title">Logistics Cost Comparison</title>
+  <desc id="d10b-desc">Logistics cost as % of GDP: India 13-14%, developed economies 8-9%, target single-digit. Bharatmala and Sagarmala complement Gati Shakti.</desc>
+  <defs>
+    <marker id="d14b-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#12355B"/>
+    </marker>
+    <style>
+      .d14b-title { font: 700 33px Arial, Helvetica, sans-serif; fill: #12355B; }
+      .d14b-label { font: 700 22px Arial, Helvetica, sans-serif; fill: #1F2937; text-anchor: middle; }
+      .d07c-small { font: 400 20px Arial, Helvetica, sans-serif; fill: #1F2937; text-anchor: middle; }
+      .d14a-flow { stroke: #12355B; stroke-width: 4; fill: none; marker-end: url(#d14b-arrow); }
+      .d08c-node { fill: #FFFFFF; stroke: #12355B; stroke-width: 2; }
+    </style>
+  </defs>
+  <rect width="1200" height="675" fill="#FFFFFF"/>
+  <text x="600" y="52" text-anchor="middle" class="d14a-title" style="font-size: 20px" font-size="20">Logistics Cost as % of GDP</text>
+  <rect x="100" y="150" width="280" height="130" rx="18" fill="#E0F2FE" stroke="#12355B" stroke-width="3"/>
+  <text x="240" y="175" class="d09d-label" style="font-size: 20px" font-size="20">INDIA</text>
+  <text x="240" y="205" class="d07c-small" style="font-size: 16px; font-size: 16px">13-14%</text>
+  <rect x="420" y="140" width="280" height="130" rx="18" class="d08c-node"/>
+  <text x="560" y="175" class="d09d-label" style="font-size: 20px" font-size="20">DEVELOPED</text>
+  <text x="570" y="205" class="d07c-small" style="font-size: 16px; font-size: 16px">8-9%</text>
+  <rect x="740" y="140" width="260" height="120" rx="18" class="d08c-node"/>
+  <text x="870" y="175" class="d09d-label" style="font-size: 20px" font-size="20">COMPETITOR</text>
+  <text x="880" y="205" class="d07c-small" style="font-size: 16px; font-size: 16px">10-12%</text>
+  <line x1="340" y1="200" x2="412" y2="200" class="d09d-flow"/>
+  <line x1="700" y1="195" x2="732" y2="200" class="d09d-flow"/>
+  <rect x="100" y="320" width="300" height="120" rx="18" fill="#FEF3C7" stroke="#B45309" stroke-width="3"/>
+  <text x="250" y="350" class="d09d-label" style="font-size: 18px" font-size="18">NATIONAL LOGISTICS POLICY</text>
+  <text x="250" y="370" class="d07c-small" style="font-size: 16px; font-size: 16px">target: single-digit</text>
+  <text x="250" y="390" class="d07c-small" style="font-size: 16px; font-size: 16px">logistics cost</text>
+  <rect x="440" y="300" width="300" height="120" rx="18" fill="#CCFBF1" stroke="#0E7C7B" stroke-width="3"/>
+  <text x="590" y="340" class="d09d-label" style="font-size: 18px" font-size="18">BHARATMALA</text>
+  <text x="570" y="370" class="d07c-small" style="font-size: 16px; font-size: 16px">road corridors</text>
+  <rect x="780" y="300" width="300" height="120" rx="18" class="d08c-node"/>
+  <text x="930" y="340" class="d09d-label" style="font-size: 18px" font-size="18">SAGARMALA</text>
+  <text x="930" y="370" class="d07c-small" style="font-size: 16px; font-size: 16px">port connectivity</text>
+  <path d="M 380" y1="250" x2="412" y2="300" class="d09d-flow"/>
+  <path d="M 660" y1="250" x2="700" y2="300" class="d09d-flow"/>
+  <path d="M 980" y1="250" x2="922" y2="300" class="d09d-flow"/>
+  <text x="600" y="490" class="d09d-label" style="font-size: 20px" font-size="20">Target: Single-digit Logistics Cost</text>
+  <text x="600" y="520" class="d07c-small" style="font-size: 16px; font-size: 16px">from 13-14% to under 10% of GDP</text>
+</svg>
+</div>
+<p class="note"><span class="pending">[DATA: FY24-25 PENDING]</span> Logistics cost data awaits Ministry of Commerce release.</p>
+<p class="source">Source: Not deposited - Ministry of Commerce and Industry. Gap registered in RR-19.</p>
+<p class="hindi"><b>Logistics Cost</b> - Rasadhan Lagat. <b>Bharatmala</b> - Bharatmala Pariyojana. <b>Sagarmala</b> - Sagarmala Pariyojana. <b>National Logistics Policy</b> - Rashtriya Rasadhan Niti.</p>
+</section>
+
+<section class="mains" id="e14-mains">
+<h3>Main Practice Questions</h3>
+<h3>3-Marker: What is PM Gati Shakti?</h3>
+<p><b>Model answer:</b> PM Gati Shakti is a national master plan for multi-modal infrastructure integration. It integrates 7 engines: roads, railways, ports, waterways, airports, logistics and energy under a single digital platform.</p>
+<h3>5-Marker: What is National Logistics Policy?</h3>
+<p><b>Model answer core:</b> National Logistics Policy 2022 aims to reduce logistics cost from 13-14% of GDP to single-digit. It focuses on integration, digitization and standardization of logistics services.</p>
+<h3>11-Marker: Discuss the role of infrastructure in economic growth.</h3>
+<p><b>Introduction:</b> Infrastructure is critical for economic growth. It reduces transaction costs, enables market access and attracts investment. India's infrastructure gap remains a constraint on growth.</p>
+<ul>
+<li>Infrastructure sectors: roads, railways, ports, airports, energy, logistics.</li>
+<li>PM Gati Shakti: multi-modal integration under single platform.</li>
+<li>National Logistics Policy: reduce logistics cost to single-digit.</li>
+<li>Bharatmala: road connectivity program.</li>
+<li>Sagarmala: port-led development.</li>
+<li>MPSC relevance: MP has significant infrastructure potential in roads, railways and warehousing.</li>
+</ul>
+<p><b>Conclusion:</b> Infrastructure is the backbone of economic growth. Integrated planning through Gati Shakti can reduce costs and improve efficiency.</p>
+</section>
+
 </div>
 </body>
 </html>

@@ -2,123 +2,186 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Display 13: Industrial Policy, Disinvestment and Monetisation</title>
+<title>Volume 4 Indian and Madhya Pradesh Economy - Display 13 - Industrial Policy and Disinvestment</title>
 <style>
-  :root { --paper:#fbf8f1; --panel:#fdfcf8; --ink:#23211e; --ink-soft:#3f3b34; --rule:#e3ddd0; --rule-strong:#d2c9b8; --indigo:#33475b; --indigo-soft:#eceef1; --green:#3e5a4c; --green-soft:#e9eee9; --crimson:#74383c; --crimson-soft:#f1e5e5; --gold:#8b7434; --gold-soft:#f2eddd; --radius:10px; }
-  * { box-sizing: border-box; }
-  body { margin:0; background:var(--paper); color:var(--ink); font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; font-size:16px; line-height:1.62; padding:24px; }
-  h1 { font-size:26px; margin:0 0 8px 0; color:var(--ink); }
-  h2 { font-size:20px; margin:32px 0 12px 0; color:var(--indigo); border-bottom:2px solid var(--rule-strong); padding-bottom:6px; }
-  h3 { font-size:17px; margin:24px 0 10px 0; color:var(--ink-soft); }
-  p { margin:10px 0; max-width:820px; }
-  .dek { font-size:15px; color:var(--ink-mute); margin:8px 0 24px 0; max-width:820px; }
-  .station { background:var(--panel); border:1px solid var(--rule); border-radius:var(--radius); padding:24px; margin:24px 0; max-width:860px; }
-  .station-tag { display:inline-block; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); font-weight:700; margin-bottom:12px; }
-  .layer-tag { font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; margin:20px 0 8px 0; color:var(--ink-mute); }
-  .box { border-left:4px solid var(--indigo); background:var(--indigo-soft); padding:14px 18px; margin:16px 0; border-radius:0 var(--radius) var(--radius) 0; }
-  .box.trap { border-left-color:var(--crimson); background:var(--crimson-soft); }
-  .box.tag-line { font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; margin-bottom:8px; color:var(--ink-mute); }
-  table { width:100%; margin:16px 0; font-size:14px; border-collapse:collapse; }
-  th,td { border:1px solid var(--rule-strong); padding:8px 10px; text-align:left; vertical-align:top; }
-  th { background:var(--rule); color:var(--ink-mute); font-size:12px; text-transform:uppercase; letter-spacing:.06em; }
-  tr:nth-child(even) td { background:var(--panel); }
-  figure { margin:24px 0; text-align:center; }
-  figcaption { font-size:13px; color:var(--ink-mute); margin-top:8px; max-width:820px; margin-left:auto; margin-right:auto; }
-  svg { max-width:100%; height:auto; }
-  .formula { font-family:"DejaVu Sans Mono",monospace; background:var(--rule); padding:2px 6px; border-radius:4px; font-size:14px; }
-  .footnote { font-size:13px; color:var(--ink-mute); margin-top:28px; border-top:1px solid var(--rule); padding-top:14px; max-width:820px; }
-  @media print { body { background:#fff; color:#000; font-size:13px; padding:0; } .station { border:1px solid #999; page-break-inside:avoid; background:#fff; } th { background:#000; color:#fff; } }
+  body { font-family: "DejaVu Sans", Arial, Helvetica, sans-serif; color: #1F2937; line-height: 1.6; margin: 0; padding: 0; background: #FFFFFF; }
+  .container { max-width: 739px; margin: 0 auto; padding: 24px 16px; }
+  header { border-bottom: 3px solid #12355B; padding-bottom: 16px; margin-bottom: 24px; }
+  h1 { font-size: 1.7rem; color: #12355B; margin: 0 0 6px; }
+  .kicker { font-family: Arial, Helvetica, sans-serif; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: #6B7280; margin: 0 0 10px; }
+  h2 { font-size: 1.25rem; color: #12355B; margin: 24px 0 10px; border-left: 5px solid #12355B; padding-left: 12px; }
+  h3 { font-size: 1.05rem; color: #374151; margin: 18px 0 8px; }
+  p { margin: 0 0 12px; text-align: justify; }
+  .station { background: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 10px; padding: 18px 20px; margin-bottom: 24px; page-break-inside: avoid; }
+  .station-id { font-family: Arial, Helvetica, sans-serif; font-size: 0.8rem; font-weight: 700; color: #6B7280; text-transform: uppercase; letter-spacing: 0.08em; margin: 0 0 8px; }
+  .svg-wrap { margin: 18px 0; border: 1px solid #CBD5E1; border-radius: 10px; background: #FFFFFF; page-break-inside: avoid; }
+  svg { display: block; width: 100%; height: auto; }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.9rem; page-break-inside: avoid; }
+  th, td { border: 1px solid #CBD5E1; padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #12355B; color: #FFFFFF; font-family: Arial, Helvetica, sans-serif; font-size: 0.85rem; }
+  .formula-card { background: #FEF3C7; border: 1px solid #D97706; border-radius: 10px; padding: 16px 20px; margin: 14px 0; page-break-inside: avoid; }
+  .formula-card .formula-title { font-family: Arial, Helvetica, sans-serif; font-size: 0.9rem; font-weight: 700; color: #B45309; margin-bottom: 8px; }
+  .formula-code { font-family: "DejaVu Sans Mono", monospace; font-size: 0.9rem; color: #1F2937; white-space: pre-wrap; line-height: 1.5; }
+  .example-card { background: #EFF6FF; border: 1px solid #0E7C7B; border-radius: 10px; padding: 16px 20px; margin: 14px 0; page-break-inside: avoid; }
+  .example-card .example-title { font-family: Arial, Helvetica, sans-serif; font-size: 0.9rem; font-weight: 700; color: #0E7C7B; margin-bottom: 8px; }
+  .caution-panel { background: #FCE7F3; border: 1px solid #9D174D; border-radius: 10px; padding: 16px 20px; margin: 14px 0; page-break-inside: avoid; }
+  .caution-panel .caution-title { font-family: Arial, Helvetica, sans-serif; font-size: 0.9rem; font-weight: 700; color: #9D174D; margin-bottom: 8px; }
+  .source { font-size: 0.85rem; color: #6B7280; margin-top: 10px; border-top: 1px solid #CBD5E1; padding-top: 8px; }
+  .hindi { font-size: 0.85rem; color: #374151; margin-top: 6px; }
+  .hindi b { color: #12355B; }
+  .pending { color: #7C2D12; font-weight: 700; }
+  .mains { background: #FFF7ED; border: 1px solid #F59E0B; border-radius: 10px; padding: 18px 20px; margin: 22px 0; page-break-inside: avoid; }
+  .mains h3 { color: #B45309; margin-top: 0; border-left: none; padding-left: 0; font-size: 1.05rem; }
+  .mains p { margin: 0 0 10px; }
+  .mains p:last-child { margin-bottom: 0; }
+  .q-header { font-family: Arial, Helvetica, sans-serif; font-size: 0.85rem; font-weight: 700; color: #B45309; margin: 0 0 6px; }
+  ul, ol { margin: 0 0 12px 20px; }
+  @media print {
+    body { background: #FFFFFF; color: #000000; }
+    .station { border: 1px solid #999999; background: #FFFFFF; }
+    th { background: #000000; color: #FFFFFF; }
+    .formula-card { border: 1px solid #000000; background: #FFFFFF; }
+    .example-card { border: 1px solid #000000; background: #FFFFFF; }
+    .caution-panel { border: 1px solid #000000; background: #FFFFFF; }
+    .mains { border: 1px solid #000000; background: #FFFFFF; }
+  }
 </style>
 </head>
 <body>
-<h1>Display 13 - Industrial Policy, Disinvestment and Monetisation</h1>
-<p class="dek">Industrial policy frames the regulatory and institutional architecture for manufacturing and enterprise development. Disinvestment and monetisation transfer public sector assets to the private sector. This display covers the 1991 turning point, policy mechanisms, and the monetisation pipeline.</p>
+<div class="container">
+<header>
+<p class="kicker">Volume 4 · Indian and Madhya Pradesh Economy · Display 13</p>
+<h1>Industrial Policy and Disinvestment</h1>
+<p>This display traces industrial policy evolution, strategic disinvestment, DIPAM mechanism and National Monetisation Pipeline.</p>
+</header>
 
-<section class="station" id="d13" data-station="D13" data-num="13">
-  <div data-part="case-study">
-    <h3>Case Study: 1991 BoP Crisis and Industrial Policy</h3>
-    <p>The 1991 Balance of Payments crisis triggered a fundamental reorientation of India's industrial policy. Facing a foreign exchange crunch, the government pledged gold to the Bank of England and the Bank of Japan, while negotiating an IMF bailout programme conditioned on structural reforms.</p>
-    <p>Industrial policy shifted from the Licence Raj's command-and-control model to a market-oriented framework. Key changes included: <b>industrial licensing abolition</b> (except for a few sectors), <b>entry deregulation</b>, <b>foreign investment liberalisation</b> (FDI automatic route up to 51% in high-priority sectors), and <b>public sector restructuring</b>.</p>
-    <p>Five-part reform sequence: (1) Crisis recognition, (2) Policy reversal, (3) Institutional reform, (4) Private participation, (5) Monetisation of state assets.</p>
-  </div>
-
-  <div data-part="case-study">
-    <h3>Case Study: 2018 IL&FS Crisis and Sectoral Impact</h3>
-    <p>The Infrastructure Leasing & Financial Services (IL&FS) default in 2018 exposed systemic risks in India's non-bank financial sector. With over ₹91,000 crore of debt IL&FS defaulted on, the crisis cascaded to mutual funds, pension funds and bank balance sheets. The government constituted an IL&FS Trust to unwind assets and protect stakeholders.</p>
-    <p>Key linkages: (1) Shadow banking system risks, (2) Contagion to NBFCs and MFs, (3) Systemic risk detection gaps, (4) Resolution mechanism via Trust, (5) Policy afterlife: enhanced NBFC oversight and the 2019 NBFC Amendment Act.</p>
-    <p>Five-part reform sequence: (1) Default detection, (2) Containment, (3) Stakeholder protection, (4) Institutional overhaul, (5) Systemic prevention.</p>
-  </div>
-
-  <div data-part="svgs">
-    <h3>SVG 1: DIPAM Disinvestment Flow</h3>
-    <figure>
-      <svg viewBox="0 0 1100 600" role="img" aria-label="Dipam disinvestment flowchart">
-        <defs>
-          <marker id="arr13" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse">
-            <path d="M0,0 L10,5 L0,10 z" fill="#33475b" />
-          </marker>
-        </defs>
-        <g transform="translate(40,40)">
-          <rect x="0" y="0" width="1020" height="520" fill="#fbf8f1" stroke="#33475b" stroke-width="2" rx="8" />
-          <text x="510" y="40" font-size="18" fill="#33475b" text-anchor="middle">DIPAM Disinvestment Process</text>
-          <line x1="510" y1="60" x2="510" y2="90" stroke="#33475b" stroke-width="2" marker-end="url(#arr13)" />
-          <rect x="180" y="110" width="300" height="80" fill="#eceef1" stroke="#33475b" stroke-width="2" rx="6" />
-          <text x="330" y="136" font-size="14" fill="#33475b" text-anchor="middle">Screening &amp; Approval</text>
-          <line x1="330" y1="150" x2="330" y2="170" stroke="#33475b" stroke-width="2" marker-end="url(#arr13)" />
-          <rect x="40" y="170" width="440" height="80" fill="#e9eee9" stroke="#3e5a4c" stroke-width="2" rx="4" />
-          <text x="260" y="202" font-size="13" fill="#3e5a4c" text-anchor="middle">Valuation &amp; Bid Process</text>
-          <line x1="260" y1="210" x2="260" y2="230" stroke="#3e5a4c" stroke-width="2" marker-end="url(#arr13)" />
-          <rect x="560" y="170" width="360" height="120" fill="#f2eddd" stroke="#8b7434" stroke-width="2" rx="4" />
-          <text x="520" y="224" font-size="13" fill="#8b7434" text-anchor="middle">Mergers &amp; Acquisitions</text>
-          <text x="520" y="244" font-size="11" fill="#8b7333">National Monetisation Pipeline</text>
-          <line x1="520" y1="250" x2="520" y2="270" stroke="#8b7434" stroke-width="2" marker-end="url(#arr13)" />
-          <rect x="20" y="270" width="400" height="80" fill="#e9eee9" stroke="#3e5a4c" stroke-width="2" rx="4" />
-          <text x="220" y="302" font-size="13" fill="#3e5a4c" text-anchor="core" >Strategic Sale</text>
-          <text x="220" y="322" font-size="11" fill="#3e5a43">to Private Sector</text>
-          <line x1="220" y1="330" x2="220" y2="350" stroke="#3e5a4c" stroke-width="2" marker-end="url(#arr13)" />
-          <rect x="680" y="270" width="300" height="80" fill="#fce7f3" stroke="#9d174d" stroke-width="2" rx="4" />
-          <text x="730" y="302" font-size="13" fill="#9d174d" text-anchor="right" >Asset Monetisation</text>
-          <text x="730" y="322" font-size="11" fill="#9c1644">vs Privatisation</text>
-          <figcaption>Figure D13.1 - Disinvestment and monetisation flow: screening, valuation, strategic sale, MAM, asset monetisation.</figcaption>
-        </g>
-      </svg>
-    </figure>
-  </div>
-
-  <div data-part="svgs">
-    <h3>SVG 2: Asset Monetisation vs Privatisation Matrix</h3>
-    <figure>
-      <svg viewBox="0 0 1100 600" role="img" aria-label="Asset monetisation vs privatisation matrix">
-        <defs>
-          <marker id="arr13b" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse">
-            <path d="M0,0 L10,5 L0,10 z" fill="#33475b" />
-          </marker>
-        </defs>
-        <g transform="translate(40,40)">
-          <rect x="0" y="0" width="1020" height="520" fill="#fbf8f1" stroke="#33475b" stroke-width="2" rx="8" />
-          <text x="510" y="40" font-size="18" fill="#33475b" text-anchor="middle">Asset Monetisation vs Privatisation</text>
-          <line x1="510" y1="60" x2="510" y2="90" stroke="#33475b" stroke-width="2" marker-end="url(#arr13b)" />
-          <table>
-            <thead><tr><th>Dimension</th><th>Asset Monetisation</th><th>Privatisation</th></tr></thead>
-            <tbody>
-              <tr><td>Ownership</td><td>Retained by Government</td><td>Transferred to Private</td></tr>
-              <tr><td>Revenue Stream</td><td>Annual lease / annuity</td><td>One-time sale proceeds</td></tr>
-              <tr><td>Control</td><td>Government retains</td><td>Transfers to buyer</td></tr>
-              <tr><td>Risk Transfer</td><td>Government retains</td><td>Transfers to buyer</td></tr>
-              <tr><td>Timeline</td><td>Ongoing contract</td><td>One-time transaction</td></tr>
-              <tr><td>MP Example</td><td>MP Bhavantar Bhugtan Yojana</td><td>Strategic sale of MP undertakings</td></tr>
-            </tbody>
-          </table>
-          <figcaption>Figure D13.2 - Monetisation vs privatisation: key dimensional differences with MP context.</figcaption>
-        </g>
-      </svg>
-    </figure>
-  </div>
+<section class="station" id="e13-s1">
+<p class="station-id">Station E13-S1 · Industrial Policy Evolution</p>
+<h2>1. Industrial Policy Evolution</h2>
+<h3>1948, 1956 and 1991 Industrial Policy</h3>
+<p>Industrial Policy Resolution 1948 established mixed economy. Industrial Policy Resolution 1956 emphasized public sector commanding heights. New Industrial Policy 1991 delicensed most sectors and opened to FDI.</p>
+<div class="svg-wrap">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="d13a-title d10a-desc">
+  <title id="d13a-title">Industrial Policy Evolution</title>
+  <desc id="d10a-desc">Industrial Policy Resolution 1948 established mixed economy. Industrial Policy Resolution 1956 emphasized public sector. New Industrial Policy 1991 delicensed most sectors.</desc>
+  <defs>
+    <marker id="d13a-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#12355B"/>
+    </marker>
+    <style>
+      .d13a-title { font: 700 33px Arial, Helvetica, sans-serif; fill: #12355B; }
+      .d10a-label { font: 700 22px Arial, Helvetica, sans-serif; fill: #1F2937; text-anchor: middle; }
+      .d07c-small { font: 400 20px Arial, Helvetica, sans-serif; fill: #1F2937; text-anchor: middle; }
+      .d12a-flow { stroke: #12355B; stroke-width: 4; fill: none; marker-end: url(#d12a-arrow); }
+      .d08c-node { fill: #FFFFFF; stroke: #12355B; stroke-width: 3; }
+      .d13a-mixed { fill: #E0F2FE; stroke="#12355B" stroke-width="3"; }
+      .d13a-public { fill: #CCFBF1; stroke="#0E7C7B" stroke-width="3"; }
+      .d13a-market { fill: #FEF3C7; stroke="#B45309" stroke-width="3"; }
+    </style>
+  </defs>
+  <rect width="1200" height="675" fill="#FFFFFF"/>
+  <text x="600" y="52" text-anchor="middle" class="d13a-title" style="font-size: 20px" font-size="20">Industrial Policy Evolution</text>
+  <rect x="80" y="140" width="300" height="120" rx="18" class="d09d-mixed"/>
+  <text x="230" y="175" class="d09d-label" style="font-size: 20px" font-size="20">1948</text>
+  <text x="230" y="205" class="d07c-small" style="font-size: 16px; font-size: 16px">Mixed Economy</text>
+  <text x="230" y="225" class="d07c-small" style="font-size: 16px; font-size: 16px">public + private</text>
+  <rect x="420" y="140" width="260" height="120" rx="18" class="d09d-mixed"/>
+  <text x="550" y="175" class="d09d-label" style="font-size: 20px" font-size="20">1956</text>
+  <text x="550" y="205" class="d07c-small" style="font-size: 16px; font-size: 16px">Public Sector</text>
+  <text x="550" y="225" class="d07c-small" style="font-size: 16px; font-size: 16px">Commanding Heights</text>
+  <rect x="760" y="140" width="260" height="120" rx="18" class="d09d-msp"/>
+  <text x="890" y="175" class="d09d-label" style="font-size: 20px" font-size="20">1991</text>
+  <text x="890" y="205" class="d07c-small" style="font-size: 16px; font-size: 16px">Delicensing</text>
+  <text x="890" y="225" class="d07c-small" style="font-size: 16px; font-size: 16px">FDI Liberalisation</text>
+  <line x1="340" y1="200" x2="412" y2="200" class="d09d-flow"/>
+  <path d="M 665" y1="200" x2="748" y2="200" class="d09d-flow"/>
+  <rect x="100" y="320" width="400" height="140" rx="18" fill="#FEF3C7" stroke="#B45309" stroke-width="3"/>
+  <text x="300" y="340" class="d09d-label" style="font-size: 18px" font-size="18">Commanding Heights</text>
+  <text x="300" y="370" class="d07c-small" style="font-size: 16px; font-size: 16px">public sector in key industries</text>
+  <text x="300" y="390" class="d07c-small" style="font-size: 16px; font-size: 16px">coal, steel, railways</text>
+  <rect x="520" y="300" width="300" height="140" rx="18" fill="#FCE7F3" stroke="#9D174D" stroke-width="3"/>
+  <text x="720" y="340" class="d09d-label" style="font-size: 20px" font-size="20">Liberalisation</text>
+  <text x="720" y="370" class="d07c-small" style="font-size: 16px; font-size: 16px">delicensing, FDI</text>
+  <text x="720" y="390" class="d07c-small" style="font-size: 16px; font-size: 16px">foreign investment</text>
+  <text x="600" y="490" class="d09d-label" style="font-size: 20px" font-size="20">Policy shifted from control to facilitation</text>
+  <text x="600" y="520" class="d07c-small" style="font-size: 16px; font-size: 16px">state as facilitator rather than producer</text>
+</svg>
+</div>
+<p class="note"><span class="pending">[DATA: FY24-25 PENDING]</span> Industrial policy data awaits Department for Promotion of Industry and Internal Trade release.</p>
+<p class="source">Source: Not deposited - Department for Promotion of Industry and Internal Trade. Gap registered in RR-19.</p>
+<p class="hindi"><b>Industrial Policy</b> - Udyog Niti. <b>Mixed Economy</b> - Mishra Arthvyavastha. <b>Public Sector</b> - Sarvajanik Kshetra. <b>Delicensing</b> - Anumati Mukti.</p>
 </section>
 
-<div class="footnote">
-<p><b>Case studies.</b> 1991 BoP crisis (gold pledge to Bank of England, IMF conditionality, industrial liberalisation). 2018 IL&FS default (₹91,000 crore, Trust resolution, NBFC Amendment 2019). MP Bhavantar Bhugtan Yojana as illustrative mandi-reform parallel. All case-study data from opened official records; no page claimed for unopened passage.</p>
-<p><b>Citation standing.</b> No page number is claimed for any passage that has not been opened. MPPSC Paper 5 PYQs (2015-2023) are catalogued in <code>language/english/reference/PYQ-MANIFEST.md</code>.</p>
+<section class="station" id="e13-s2">
+<p class="station-id">Station E13-S2 · Strategic Disinvestment and DIPAM</p>
+<h2>2. Strategic Disinvestment vs Privatisation</h2>
+<h3>DIPAM Mechanism</h3>
+<p>Strategic disinvestment transfers management control to private sector. Privatisation transfers full ownership. DIPAM (Department of Investment and Public Asset Management) manages disinvestment. National Monetisation Pipeline (NPM) monetises infrastructure assets.</p>
+<div class="svg-wrap">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="d13b-title d10b-desc">
+  <title id="d13b-title">Strategic Disinvestment vs Privatisation</title>
+  <desc id="d10b-desc">Strategic disinvestment transfers management control. Privatisation transfers full ownership. DIPAM manages disinvestment. NPM monetises infrastructure assets.</desc>
+  <defs>
+    <marker id="d13b-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#12355B"/>
+    </marker>
+    <style>
+      .d13b-title { font: 700 33px Arial, Helvetica, sans-serif; fill: #12355B; }
+      .d13b-label { font: 700 22px Arial, Helvetica, sans-serif; fill: #1F2937; text-anchor: middle; }
+      .d07c-small { font: 400 20px Arial, Helvetica, sans-serif; fill: #1F2937; text-anchor: middle; }
+      .d13b-flow { stroke: #12355B; stroke-width: 4; fill: none; marker-end: url(#d13b-arrow); }
+      .d08c-node { fill: #FFFFFF; stroke: #12355B; stroke-width: 2; }
+    </style>
+  </defs>
+  <rect width="1200" height="675" fill="#FFFFFF"/>
+  <text x="600" y="52" text-anchor="middle" class="d13b-title" style="font-size: 20px" font-size="20">Disinvestment vs Privatisation</text>
+  <rect x="80" y="140" width="400" height="130" rx="18" fill="#E0F2FE" stroke="#12355B" stroke-width="3"/>
+  <text x="280" y="180" class="d09d-label" style="font-size: 20px" font-size="20">STRATEGIC DISINVESTMENT</text>
+  <text x="280" y="210" class="d07c-small" style="font-size: 16px; font-size: 16px">management control transferred</text>
+  <text x="280" y="230" class="d07c-small" style="font-size: 16px; font-size: 16px">government retains minority</text>
+  <text x="280" y="250" class="d07c-small" style="font-size: 16px; font-size: 16px">stake</text>
+  <rect x="500" y="140" width="400" height="130" rx="18" fill="#FCE7F3" stroke="#9D174D" stroke-width="3"/>
+  <text x="700" y="180" class="d09d-label" style="font-size: 20px" font-size="20">PRIVATISATION</text>
+  <text x="700" y="210" class="d07c-small" style="font-size: 16px; font-size: 16px">full ownership transferred</text>
+  <text x="700" y="230" class="d07c-small" style="font-size: 16px; font-size: 16px">government exits</text>
+  <line x1="360" y1="205" x2="492" y2="200" class="d09d-flow"/>
+  <rect x="80" y="300" width="350" height="140" rx="18" class="d08c-node"/>
+  <text x="275" y="340" class="d09d-label" style="font-size: 20px" font-size="20">DIPAM</text>
+  <text x="275" y="370" class="d07c-small" style="font-size: 16px; font-size: 16px">Department of Investment</text>
+  <text x="275" y="390" class="d07c-small" style="font-size: 16px; font-size: 16px">and Public Asset Management</text>
+  <rect x="520" y="300" width="300" height="140" rx="18" fill="#FEF3C7" stroke="#B45309" stroke-width="3"/>
+  <text x="670" y="340" class="d09d-label" style="font-size: 20px" font-size="20">NATIONAL MONETISATION</text>
+  <text x="670" y="370" class="d07c-small" style="font-size: 16px; font-size: 16px">PIPELINE (NMP)</text>
+  <text x="670" y="390" class="d07c-small" style="font-size: 16px; font-size: 16px">monetise infrastructure assets</text>
+  <path d="M 360" y1="250" x2="492" y2="250" class="d12a-flow"/>
+  <path d="M 300" y1="370" x2="512" y2="300" class="d09d-flow"/>
+  <path d="M 700" y1="250" x2="792" y2="250" class="d09d-flow"/>
+  <text x="600" y="500" class="d09d-label" style="font-size: 20px" font-size="20">DIPAM manages disinvestment</text>
+  <text x="600" y="530" class="d07c-small" style="font-size: 16px; font-size: 16px">NPM monetises infrastructure assets</text>
+</svg>
+</div>
+<p class="note"><span class="pending">[DATA: FY24-25 PENDING]</span> Disinvestment targets and NMP progress await Department of Investment and Public Asset Management release.</p>
+<p class="source">Source: Not deposited - DIPAM, Ministry of Finance. Gap registered in RR-22.</p>
+<p class="hindi"><b>Strategic Disinvestment</b> - Ran-niti Kedha Vinivesh Tyag. <b>Privatisation</b> - Niji-karan. <b>DIPAM</b> - DIPAM. <b>National Monetisation Pipeline</b> - Rashtriya Monetisation Pipeline.</p>
+</section>
+
+<section class="mains" id="e13-mains">
+<h3>Main Practice Questions</h3>
+<h3>3-Marker: What is Strategic Disinvestment?</h3>
+<p><b>Model answer:</b> Strategic disinvestment is sale of government stake in PSUs with transfer of management control to private sector. Government may retain minority stake.</p>
+<h3>5-Marker: What is DIPAM and what is its role?</h3>
+<p><b>Model answer core:</b> DIPAM (Department of Investment and Public Asset Management) manages disinvestment of CPSEs. It advises government on privatisation, restructuring and asset monetisation.</p>
+<h3>11-Marker: Discuss the National Monetisation Pipeline (NMP).</h3>
+<p><b>Introduction:</b> National Monetisation Pipeline (NMP) is a framework for monetising core infrastructure assets of central government. It aims to unlock value from brownfield assets.</li>
+<li>Assets: roads, railways, power, gas, warehouses, stadiums.</li>
+<li>Model: brownfield assets leased to private operators.</li>
+<li>Ownership: government retains ownership.</li>
+<li>Revenue: lease and user charges.</li>
+<li>MPSC relevance: MP has state highways, warehouses and industrial assets suitable for monetisation.</li>
+</ul>
+<p><b>Conclusion:</b> NMP unlocks value from brownfield assets without transferring ownership. It creates fiscal space for fresh capital expenditure.</p>
+</section>
+
 </div>
 </body>
 </html>
