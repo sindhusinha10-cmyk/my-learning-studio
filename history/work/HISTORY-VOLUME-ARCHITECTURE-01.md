@@ -57,7 +57,7 @@ The volume is divided into 4 chronological Parts comprising 28 Canonical Modules
 
 Every chapter module (`H01.html` to `H28.html`) authored by Implementor 1 and verified by Auditor 1 must satisfy:
 
-1. **AC-1 (Zero-Dash Rule):** Strictly 0 em-dashes (`—`, U+2014) and 0 en-dashes (`–`, U+2013). Only standard hyphens (`-`), colons, or parentheses allowed.
+1. **AC-1 (Zero-Dash Rule):** Strictly 0 em-dashes (`-`, U+2014) and 0 en-dashes (`-`, U+2013). Only standard hyphens (`-`), colons, or parentheses allowed.
 2. **AC-2 (Book-Only Static Scope):** Pure HTML5 with `@media print` CSS. Zero JavaScript, zero WebGL/Canvas runtime dependencies. Complete teaching content accessible with scripts disabled.
 3. **AC-3 (4-Phase Pedagogical Architecture):** Every historical station subdivided into:
    - **Trigger:** The catalyst/crisis.
@@ -83,3 +83,4 @@ Every chapter module (`H01.html` to `H28.html`) authored by Implementor 1 and ve
 [Phase 3: Auditor 1 Independent Audit] 
    └── Runs regression scanner, audits factual citations, and issues 100/100 acceptance certificate.
 ```
+

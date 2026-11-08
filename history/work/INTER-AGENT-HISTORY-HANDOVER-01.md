@@ -25,7 +25,7 @@
 |   `H28-mp-freedom-struggle.html`.                                                       |
 | - Embeds 100% valid inline SVG timelines, battle flowcharts, and 45-sec ballpoint maps.|
 | - Enforces 4-phase pedagogical model: Trigger, Mechanism, Outcome, Exam Trap.           |
-| - Strictly obeys Zero-Dash invariant (0 em-dashes `—`, 0 en-dashes `–`).                |
+| - Strictly obeys Zero-Dash invariant (0 em-dashes `-`, 0 en-dashes `-`).                |
 +--------------------------------------------+--------------------------------------------+
                                              |
                                              v
@@ -54,7 +54,7 @@
    - Standard typography with font fallback `DejaVu Sans, Arial, Helvetica, sans-serif`.
    - Accessible `<figcaption>` twins for all figures.
 4. **Zero-Dash Enforcement:**
-   - Never use `—` or `–`. Use standard hyphens `-`, colons `:`, or parentheses `()`.
+   - Never use `-` or `-`. Use standard hyphens `-`, colons `:`, or parentheses `()`.
 
 ---
 
@@ -70,3 +70,4 @@ Auditor 1 must confirm:
 - 0 malformed SVGs.
 - Clean heading tiers (H1 for chapter, H2 for major module, H3 for mechanism, H4 for exam clause).
 - Strict alignment with 15-year MPPSC question trends.
+
