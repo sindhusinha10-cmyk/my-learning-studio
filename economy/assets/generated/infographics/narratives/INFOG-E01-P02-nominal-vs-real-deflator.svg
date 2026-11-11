@@ -11,19 +11,13 @@
     </filter>
   </defs>
   <rect x="0" y="0" width="1200" height="675" fill="url(#bg-sky-02)"/>
-
-  <!-- Header -->
   <rect x="30" y="20" width="1140" height="65" rx="10" fill="#12355B"/>
   <text x="50" y="52" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="22" font-weight="bold">NOMINAL GDP vs REAL GDP: DECOMPOSING THE INFLATION ILLUSION</text>
   <text x="50" y="72" fill="#93C5FD" font-family="Arial, sans-serif" font-size="14">Macroeconomic Growth vs Price Level Changes · Base Year Constant Prices (2011-12) vs Current Prices</text>
-
-  <!-- Panel 1: Year 1 (Base Year) -->
   <g transform="translate(50, 105)" filter="url(#shadow-02)">
     <rect x="0" y="0" width="340" height="280" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
     <rect x="0" y="0" width="340" height="42" rx="12" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1"/>
     <text x="170" y="27" fill="#1E293B" font-family="Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="middle">YEAR 1 (BASE YEAR: 2011-12)</text>
-    
-    <!-- Vector Art: 10 Crates -->
     <g transform="translate(30, 60)">
       <rect x="10" y="10" width="45" height="35" rx="4" fill="#F59E0B" stroke="#B45309" stroke-width="1.5"/>
       <rect x="65" y="10" width="45" height="35" rx="4" fill="#F59E0B" stroke="#B45309" stroke-width="1.5"/>
@@ -36,21 +30,16 @@
       <rect x="175" y="55" width="45" height="35" rx="4" fill="#F59E0B" stroke="#B45309" stroke-width="1.5"/>
       <rect x="230" y="55" width="45" height="35" rx="4" fill="#F59E0B" stroke="#B45309" stroke-width="1.5"/>
     </g>
-
     <rect x="20" y="165" width="300" height="98" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
     <text x="30" y="188" fill="#374151" font-family="Arial, sans-serif" font-size="13">Physical Goods Produced: 10 units</text>
     <text x="30" y="210" fill="#374151" font-family="Arial, sans-serif" font-size="13">Base Price per Unit: Rs 100</text>
     <line x1="30" y1="220" x2="310" y2="220" stroke="#E2E8F0" stroke-width="1"/>
     <text x="30" y="244" fill="#1E3A8A" font-family="Arial, sans-serif" font-size="16" font-weight="bold">Base Year GDP: Rs 1,000</text>
   </g>
-
-  <!-- Panel 2: Year 2 Case A (Pure Inflation Illusion) -->
   <g transform="translate(430, 105)" filter="url(#shadow-02)">
     <rect x="0" y="0" width="340" height="280" rx="12" fill="#FFFFFF" stroke="#EF4444" stroke-width="2"/>
     <rect x="0" y="0" width="340" height="42" rx="12" fill="#FEE2E2" stroke="#EF4444" stroke-width="1"/>
     <text x="170" y="27" fill="#B91C1C" font-family="Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="middle">YEAR 2: THE INFLATION ILLUSION</text>
-    
-    <!-- Same 10 Crates, but tagged with higher price -->
     <g transform="translate(30, 60)">
       <rect x="10" y="10" width="45" height="35" rx="4" fill="#FCA5A5" stroke="#DC2626" stroke-width="1.5"/>
       <rect x="65" y="10" width="45" height="35" rx="4" fill="#FCA5A5" stroke="#DC2626" stroke-width="1.5"/>
@@ -63,33 +52,26 @@
       <rect x="175" y="55" width="45" height="35" rx="4" fill="#FCA5A5" stroke="#DC2626" stroke-width="1.5"/>
       <rect x="230" y="55" width="45" height="35" rx="4" fill="#FCA5A5" stroke="#DC2626" stroke-width="1.5"/>
     </g>
-
     <rect x="20" y="165" width="300" height="98" rx="8" fill="#FEF2F2" stroke="#FECACA" stroke-width="1.5"/>
     <text x="30" y="188" fill="#374151" font-family="Arial, sans-serif" font-size="13">Physical Goods: 10 units (Zero Growth!)</text>
     <text x="30" y="210" fill="#DC2626" font-family="Arial, sans-serif" font-size="13" font-weight="bold">Inflated Price: Rs 200 per unit (+100%)</text>
     <line x1="30" y1="220" x2="310" y2="220" stroke="#FECACA" stroke-width="1"/>
     <text x="30" y="244" fill="#DC2626" font-family="Arial, sans-serif" font-size="15" font-weight="bold">Nominal GDP: Rs 2,000 (+100%)</text>
   </g>
-
-  <!-- Panel 3: Deflator Math & Real Truth -->
   <g transform="translate(810, 105)" filter="url(#shadow-02)">
     <rect x="0" y="0" width="340" height="280" rx="12" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
     <rect x="0" y="0" width="340" height="42" rx="12" fill="#D1FAE5" stroke="#059669" stroke-width="1"/>
     <text x="170" y="27" fill="#065F46" font-family="Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="middle">REAL ECONOMIC TRUTH</text>
-
     <rect x="20" y="60" width="300" height="85" rx="8" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.5"/>
     <text x="30" y="84" fill="#065F46" font-family="Arial, sans-serif" font-size="13" font-weight="bold">Real GDP Formula:</text>
     <text x="30" y="104" fill="#1F2937" font-family="Arial, sans-serif" font-size="12">Real GDP = Quantity (Yr 2) x Price (Yr 1)</text>
     <text x="30" y="126" fill="#047857" font-family="Arial, sans-serif" font-size="16" font-weight="bold">Real GDP = 10 x Rs 100 = Rs 1,000</text>
-
     <rect x="20" y="165" width="300" height="98" rx="8" fill="#F0FDF4" stroke="#BBF7D0" stroke-width="1.5"/>
     <text x="30" y="188" fill="#065F46" font-family="Arial, sans-serif" font-size="13" font-weight="bold">GDP Deflator Formula:</text>
     <text x="30" y="208" fill="#1F2937" font-family="Arial, sans-serif" font-size="12">(Nominal GDP / Real GDP) x 100</text>
     <line x1="30" y1="218" x2="310" y2="218" stroke="#D1FAE5" stroke-width="1"/>
     <text x="30" y="244" fill="#059669" font-family="Arial, sans-serif" font-size="16" font-weight="bold">Deflator = (2000 / 1000) x 100 = 200</text>
   </g>
-
-  <!-- Conversational Narrative Dialogue Box -->
   <g transform="translate(50, 405)" filter="url(#shadow-02)">
     <rect x="0" y="0" width="530" height="135" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2"/>
     <polygon points="260,0 270,-14 280,0" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2"/>
@@ -100,8 +82,6 @@
     <text x="20" y="100" fill="#1F2937" font-family="Arial, sans-serif" font-size="13"><tspan font-weight="bold" fill="#1E3A8A">Statistician:</tspan> "Not a single additional job or product was created. Only the price tags doubled!"</text>
     <text x="20" y="122" fill="#047857" font-family="Arial, sans-serif" font-size="13" font-weight="bold">"Real growth is 0%. The remaining 100% is purely the illusion of price inflation."</text>
   </g>
-
-  <!-- Exam Nuance & Differences Box -->
   <g transform="translate(620, 405)" filter="url(#shadow-02)">
     <rect x="0" y="0" width="530" height="135" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2"/>
     <text x="20" y="26" fill="#92400E" font-family="Arial, sans-serif" font-size="14" font-weight="bold">EXAM COMPARISON: GDP DEFLATOR vs CONSUMER PRICE INDEX (CPI)</text>
@@ -110,8 +90,6 @@
     <text x="20" y="100" fill="#1F2937" font-family="Arial, sans-serif" font-size="13">3. <tspan font-weight="bold">Weighting:</tspan> CPI weights are fixed by household survey; Deflator weights change dynamically.</text>
     <text x="20" y="122" fill="#B45309" font-family="Arial, sans-serif" font-size="13" font-weight="bold">Headline Target: RBI uses CPI-Combined (headline inflation), not the GDP Deflator.</text>
   </g>
-
-  <!-- Footer Key Takeaway -->
   <rect x="30" y="560" width="1140" height="95" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
   <text x="50" y="588" fill="#1E293B" font-family="Arial, sans-serif" font-size="14" font-weight="bold">Exam Scaffolding Takeaway:</text>
   <text x="50" y="612" fill="#475569" font-family="Arial, sans-serif" font-size="13">1. Nominal GDP reflects current prices (volume x current price); Real GDP evaluates constant price quantities (volume x base price).</text>
