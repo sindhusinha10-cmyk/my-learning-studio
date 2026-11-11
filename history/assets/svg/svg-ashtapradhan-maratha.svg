@@ -1,4 +1,6 @@
-<svg viewBox="0 0 1200 675" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 1200 675" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ashtaMarathaTitle ashtaMarathaDesc">
+  <title id="ashtaMarathaTitle">The Ashtapradhan Council of Chhatrapati Shivaji Maharaj</title>
+  <desc id="ashtaMarathaDesc">Eight-minister executive cabinet of the Maratha Swarajya instituted at the Raigad coronation in 1674 CE.</desc>
   <rect width="1200" height="675" fill="#F8FAFC"/>
   <rect x="20" y="20" width="1160" height="635" rx="12" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
   

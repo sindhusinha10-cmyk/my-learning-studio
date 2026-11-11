@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="100%" height="auto" role="img" aria-labelledby="holTitle holDesc">
+  <title id="holTitle">Holkar State Administration at Maheshwar: The Civil and Military Dyarchy of Devi Ahilyabai</title>
+  <desc id="holDesc">Constitutional and administrative arrangement of the Holkar State (1767-1795 CE) showing the division of civil governance and military leadership.</desc>
+  <style>
+    .bg { fill: #fffbf5; }
+    .confed-box { fill: #451a03; stroke: #291002; stroke-width: 2; rx: 6; }
+    .confed-txt { font-family: 'Cinzel', serif, Georgia; font-size: 14px; font-weight: bold; fill: #ffffff; text-anchor: middle; }
+    .confed-sub { font-family: sans-serif; font-size: 10.5px; fill: #fde68a; text-anchor: middle; }
+    
+    .ahilya-card { fill: #fdf4ff; stroke: #a21caf; stroke-width: 2.2; rx: 8; }
+    .tukoji-card { fill: #eff6ff; stroke: #2563eb; stroke-width: 2.2; rx: 8; }
+    .inst-card { fill: #ffffff; stroke: #d97706; stroke-width: 1.5; rx: 6; }
+    
+    .head-ahilya { font-family: 'Cinzel', serif, Georgia; font-size: 15px; font-weight: bold; fill: #701a75; text-anchor: middle; }
+    .head-tukoji { font-family: 'Cinzel', serif, Georgia; font-size: 15px; font-weight: bold; fill: #1e40af; text-anchor: middle; }
+    
+    .lbl-title { font-family: sans-serif; font-size: 11px; font-weight: bold; fill: #334155; }
+    .lbl-desc { font-family: sans-serif; font-size: 10px; fill: #475569; }
+    .sec-tag { font-family: sans-serif; font-size: 11px; font-weight: bold; fill: #7c2d12; letter-spacing: 0.8px; }
+    
+    .conn-arrow { stroke: #b45309; stroke-width: 2; stroke-dasharray: 4,4; }
+  </style>
+
+  <rect width="960" height="620" class="bg"/>
+
+  <!-- Top: Maratha Confederal Apex -->
+  <g transform="translate(280, 20)">
+    <rect width="400" height="65" class="confed-box"/>
+    <text x="200" y="28" class="confed-txt">MARATHA CONFEDERACY (PESHWA COURT AT PUNE)</text>
+    <text x="200" y="46" class="confed-sub">Sanctioned by Peshwa Madhavrao I (1767 CE)</text>
+    <text x="200" y="58" class="confed-sub">Affirmed autonomous civil dynastic succession of Holkar estate</text>
+  </g>
+
+  <!-- Connectors downwards -->
+  <line x1="380" y1="85" x2="250" y2="130" class="conn-arrow"/>
+  <line x1="580" y1="85" x2="710" y2="130" class="conn-arrow"/>
+
+  <!-- Left Column: Devi Ahilyabai Holkar (Civil, Fiscal, Judicial Sovereign) -->
+  <g transform="translate(30, 130)">
+    <rect width="435" height="230" class="ahilya-card"/>
+    <text x="217" y="32" class="head-ahilya">DEVI AHILYABAI HOLKAR (1767-1795 CE)</text>
+    <text x="217" y="50" font-family="sans-serif" font-size="11" font-weight="600" fill="#a21caf" text-anchor="middle">Sovereign Civil Ruler, Supreme Judge &amp; Trustee</text>
+    
+    <text x="16" y="80" class="lbl-title">Capital Shift (1767):</text>
+    <text x="16" y="96" class="lbl-desc">Moved administrative capital from Indore to Maheshwar on Narmada banks.</text>
+    
+    <text x="16" y="122" class="lbl-title">Open Darbar Grievance Redressal:</text>
+    <text x="16" y="138" class="lbl-desc">Direct personal hearing of public petitions; eliminated corrupt intermediaries.</text>
+    
+    <text x="16" y="164" class="lbl-title">Taxation &amp; Peasant Protection:</text>
+    <text x="16" y="180" class="lbl-desc">Reduced arbitrary cess; protected Bhil and Gond rights in Narmada forests.</text>
+
+    <text x="16" y="206" class="lbl-title">Private Khasgi Fund:</text>
+    <text x="16" y="220" class="lbl-desc">Separated personal inheritance from state exchequer for public works.</text>
+  </g>
+
+  <!-- Right Column: Subedar Tukoji Rao Holkar (Military Command) -->
+  <g transform="translate(495, 130)">
+    <rect width="435" height="230" class="tukoji-card"/>
+    <text x="217" y="32" class="head-tukoji">TUKOJI RAO HOLKAR I (1767-1797 CE)</text>
+    <text x="217" y="50" font-family="sans-serif" font-size="11" font-weight="600" fill="#2563eb" text-anchor="middle">Commander-in-Chief of Armed Forces &amp; External Wars</text>
+    
+    <text x="16" y="80" class="lbl-title">Division of Responsibility:</text>
+    <text x="16" y="96" class="lbl-desc">Exercised sole command over Holkar cavalry, infantry and artillery.</text>
+    
+    <text x="16" y="122" class="lbl-title">Confederal Campaigns:</text>
+    <text x="16" y="138" class="lbl-desc">Led Holkar armies in First Anglo-Maratha War (1775-1782) and Rajputana campaigns.</text>
+    
+    <text x="16" y="164" class="lbl-title">Subordination to Ahilyabai:</text>
+    <text x="16" y="180" class="lbl-desc">Recognized Ahilyabai as administrative sovereign; reported revenues to Maheshwar.</text>
+
+    <text x="16" y="206" class="lbl-title">Battle of Lakheri (1793):</text>
+    <text x="16" y="220" class="lbl-desc">Famous confrontation with Mahadji Scindia trained brigades under Benoit de Boigne.</text>
+  </g>
+
+  <!-- Section Label: Institutional Innovations of Maheshwar -->
+  <text x="30" y="390" class="sec-tag">KEY STRUCTURAL AND ECONOMIC INSTITUTIONS OF MAHESHWAR</text>
+
+  <!-- Card 1: Maheshwari Handloom Industry -->
+  <g transform="translate(30, 405)">
+    <rect width="285" height="175" class="inst-card"/>
+    <text x="14" y="24" class="lbl-title" fill="#7c2d12">MAHESHWARI HANDLOOM INDUSTRY</text>
+    <text x="14" y="42" class="lbl-desc">Direct state patronage by Ahilyabai:</text>
+    <text x="14" y="60" class="lbl-desc">- Invited master weavers from Surat, Mandu,</text>
+    <text x="14" y="74" class="lbl-desc">  and Hyderabad to settle in Maheshwar.</text>
+    <text x="14" y="94" class="lbl-desc">- Designed distinctive Bugdi and Chatai borders</text>
+    <text x="14" y="108" class="lbl-desc">  inspired by Maheshwar Fort stone carvings.</text>
+    <text x="14" y="128" class="lbl-desc">- Established state procurement and self-reliance.</text>
+    <text x="14" y="152" font-family="sans-serif" font-size="9.5" font-weight="bold" fill="#b45309">Exam Key: Earliest state handloom cooperative.</text>
+  </g>
+
+  <!-- Card 2: All-India Religious Trust & Ghats -->
+  <g transform="translate(337, 405)">
+    <rect width="285" height="175" class="inst-card"/>
+    <text x="14" y="24" class="lbl-title" fill="#7c2d12">PAN-INDIAN ENDOWMENT NETWORK</text>
+    <text x="14" y="42" class="lbl-desc">Built temples, dharmashalas and ghats:</text>
+    <text x="14" y="60" class="lbl-desc">- Rebuilt Kashi Vishwanath Temple (Varanasi, 1780).</text>
+    <text x="14" y="76" class="lbl-desc">- Rebuilt Somnath Temple (Veraval, Gujarat).</text>
+    <text x="14" y="92" class="lbl-desc">- Vishnupad Temple at Gaya, Bihar.</text>
+    <text x="14" y="108" class="lbl-desc">- Manikarnika and Dashashwamedh Ghats.</text>
+    <text x="14" y="128" class="lbl-desc">- Funded charities at Badrinath, Puri, Rameshwaram.</text>
+    <text x="14" y="152" font-family="sans-serif" font-size="9.5" font-weight="bold" fill="#b45309">Exam Key: Extraterritorial cultural integration.</text>
+  </g>
+
+  <!-- Card 3: Administrative Cadre & Tribal Conciliation -->
+  <g transform="translate(645, 405)">
+    <rect width="285" height="175" class="inst-card"/>
+    <text x="14" y="24" class="lbl-title" fill="#7c2d12">TRIBAL CONCILIATION &amp; ROADS</text>
+    <text x="14" y="42" class="lbl-desc">Internal peace and commercial security:</text>
+    <text x="14" y="60" class="lbl-desc">- Conciliated Bhil chieftains by granting them</text>
+    <text x="14" y="74" class="lbl-desc">  right to collect Bhil-Kauri toll on mountain passes.</text>
+    <text x="14" y="94" class="lbl-desc">- In return, Bhils guaranteed safe passage</text>
+    <text x="14" y="108" class="lbl-desc">  for caravans across the Vindhyan ghats.</text>
+    <text x="14" y="128" class="lbl-desc">- Planted roadside trees, dug stepwells (Baolis).</text>
+    <text x="14" y="152" font-family="sans-serif" font-size="9.5" font-weight="bold" fill="#b45309">Exam Key: Conflict resolution through rights.</text>
+  </g>
+
+  <!-- Footer note -->
+  <text x="480" y="604" font-family="sans-serif" font-size="10" fill="#64748b" text-anchor="middle">Canonical Sources: Sir John Malcolm (Memoir of Central India), MP Hindi Granth Academy, Satish Chandra. Zero dashes.</text>
+</svg>
