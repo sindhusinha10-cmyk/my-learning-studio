@@ -143,3 +143,4 @@
   - Work on `arena/fee670f7-mp` (or remote feature branch).
   - Push verified Polity and History modules.
   - Antigravity will handle clean remote cross-branch verification and integration.
+
