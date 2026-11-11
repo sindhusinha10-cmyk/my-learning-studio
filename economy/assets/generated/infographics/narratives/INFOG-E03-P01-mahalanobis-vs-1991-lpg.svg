@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg-sky-e03" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </linearGradient>
+    <filter id="shadow-e03" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="2" dy="4" stdDeviation="4" flood-color="#000000" flood-opacity="0.12"/>
+    </filter>
+    <marker id="arrow-flow-e03" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#12355B"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1200" height="675" fill="url(#bg-sky-e03)"/>
+
+  <!-- Header Banner -->
+  <rect x="30" y="20" width="1140" height="65" rx="10" fill="#12355B"/>
+  <text x="50" y="50" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="22" font-weight="bold">MAHALANOBIS HEAVY INDUSTRY MODEL (1956) vs 1991 LPG STRUCTURAL REFORMS</text>
+  <text x="50" y="72" fill="#93C5FD" font-family="Arial, sans-serif" font-size="14">Structural Transformation: From Capital Goods Allocation Push to Delicensing, De-reservation &amp; Global Integration</text>
+
+  <!-- Stage 1: 1956 Mahalanobis Strategy -->
+  <g transform="translate(45, 105)" filter="url(#shadow-e03)">
+    <rect x="0" y="0" width="345" height="280" rx="12" fill="#FFFFFF" stroke="#3B82F6" stroke-width="2"/>
+    <rect x="0" y="0" width="345" height="42" rx="12" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1"/>
+    <text x="172" y="27" fill="#1D4ED8" font-family="Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle">1956: 2ND PLAN MAHALANOBIS MODEL</text>
+    
+    <circle cx="60" cy="85" r="24" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+    <path d="M 45 95 L 75 95 L 60 65 Z" fill="#2563EB"/>
+    <text x="95" y="80" fill="#1E3A8A" font-family="Arial, sans-serif" font-size="13" font-weight="bold">Feldman-Mahalanobis Logic:</text>
+    <text x="95" y="98" fill="#4B5563" font-family="Arial, sans-serif" font-size="12">Heavy machines build machines</text>
+
+    <rect x="15" y="125" width="315" height="135" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+    <text x="25" y="148" fill="#1E293B" font-family="Arial, sans-serif" font-size="12" font-weight="bold">Investment Allocation Formula:</text>
+    <text x="25" y="168" fill="#2563EB" font-family="Arial, sans-serif" font-size="13" font-weight="bold">&#955;k (Capital Goods) &#8776; 33% | &#955;c (Consumer) &#8776; 67%</text>
+    <text x="25" y="188" fill="#4B5563" font-family="Arial, sans-serif" font-size="12">&#8226; Focus: Steel (Bhilai, Rourkela), Power, Coal</text>
+    <text x="25" y="206" fill="#4B5563" font-family="Arial, sans-serif" font-size="12">&#8226; Import Substitution: Protect nascent industry</text>
+    <text x="25" y="226" fill="#B45309" font-family="Arial, sans-serif" font-size="12" font-weight="bold">Tradeoff: High future capacity vs low consumer supply</text>
+  </g>
+
+  <!-- Arrow 1 to 2 -->
+  <path d="M 400 245 L 435 245" stroke="#12355B" stroke-width="4" fill="none" marker-end="url(#arrow-flow-e03)"/>
+
+  <!-- Stage 2: License Raj Friction -->
+  <g transform="translate(445, 105)" filter="url(#shadow-e03)">
+    <rect x="0" y="0" width="335" height="280" rx="12" fill="#FFFFFF" stroke="#DC2626" stroke-width="2"/>
+    <rect x="0" y="0" width="335" height="42" rx="12" fill="#FEF2F2" stroke="#DC2626" stroke-width="1"/>
+    <text x="167" y="27" fill="#B91C1C" font-family="Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle">1965-1985: THE REGULATORY BOTTLENECK</text>
+    
+    <circle cx="55" cy="85" r="24" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/>
+    <rect x="43" y="77" width="24" height="18" fill="#DC2626" rx="2"/>
+    <path d="M 49 77 V 71 A 6 6 0 0 1 61 71 V 77" stroke="#DC2626" stroke-width="2.5" fill="none"/>
+    <text x="90" y="80" fill="#991B1B" font-family="Arial, sans-serif" font-size="13" font-weight="bold">License-Permit-Quota Raj:</text>
+    <text x="90" y="98" fill="#4B5563" font-family="Arial, sans-serif" font-size="12">IDRA 1951, MRTP 1969, FERA 1973</text>
+
+    <rect x="15" y="125" width="305" height="135" rx="8" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.5"/>
+    <text x="25" y="148" fill="#92400E" font-family="Arial, sans-serif" font-size="12" font-weight="bold">Systemic Distortions:</text>
+    <text x="25" y="168" fill="#1F2937" font-family="Arial, sans-serif" font-size="12">&#8226; Capacity creation capped by administrative fiat</text>
+    <text x="25" y="188" fill="#1F2937" font-family="Arial, sans-serif" font-size="12">&#8226; High ICOR (Incremental Capital Output Ratio)</text>
+    <text x="25" y="208" fill="#DC2626" font-family="Arial, sans-serif" font-size="12" font-weight="bold">&#8226; Hindu Rate of Growth: GDP growth hovered at ~3.5%</text>
+    <text x="25" y="228" fill="#B45309" font-family="Arial, sans-serif" font-size="12">&#8226; Forex rationing culminated in 1991 BoP crisis</text>
+  </g>
+
+  <!-- Arrow 2 to 3 -->
+  <path d="M 790 245 L 825 245" stroke="#12355B" stroke-width="4" fill="none" marker-end="url(#arrow-flow-e03)"/>
+
+  <!-- Stage 3: 1991 LPG Paradigm Shift -->
+  <g transform="translate(835, 105)" filter="url(#shadow-e03)">
+    <rect x="0" y="0" width="320" height="280" rx="12" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+    <rect x="0" y="0" width="320" height="42" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="1"/>
+    <text x="160" y="27" fill="#047857" font-family="Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle">1991: LPG PARADIGM SHIFT</text>
+    
+    <circle cx="50" cy="85" r="24" fill="#D1FAE5" stroke="#059669" stroke-width="2"/>
+    <path d="M 38 85 L 46 93 L 62 77" stroke="#059669" stroke-width="3" fill="none"/>
+    <text x="85" y="80" fill="#065F46" font-family="Arial, sans-serif" font-size="13" font-weight="bold">New Industrial Policy 1991:</text>
+    <text x="85" y="98" fill="#4B5563" font-family="Arial, sans-serif" font-size="12">Market efficiency and global scale</text>
+
+    <rect x="15" y="125" width="290" height="135" rx="8" fill="#F0FDF4" stroke="#BBF7D0" stroke-width="1.5"/>
+    <text x="22" y="148" fill="#047857" font-family="Arial, sans-serif" font-size="12" font-weight="bold">Key Structural Levers:</text>
+    <text x="22" y="168" fill="#1F2937" font-family="Arial, sans-serif" font-size="12">&#8226; Delicensing: Industrial licensing abolished</text>
+    <text x="22" y="188" fill="#1F2937" font-family="Arial, sans-serif" font-size="12">&#8226; Public Sector: Pruned from 17 to 2 reserved</text>
+    <text x="22" y="208" fill="#1F2937" font-family="Arial, sans-serif" font-size="12">&#8226; MRTP ceiling removed; FEMA replaced FERA</text>
+    <text x="22" y="228" fill="#047857" font-family="Arial, sans-serif" font-size="12" font-weight="bold">&#8226; Result: Private capex and service export surge</text>
+  </g>
+
+  <!-- Narrative Dialogue Box -->
+  <g transform="translate(45, 405)" filter="url(#shadow-e03)">
+    <rect x="0" y="0" width="540" height="135" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2"/>
+    <polygon points="270,0 280,-14 290,0" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2"/>
+    <rect x="265" y="-1" width="30" height="3" fill="#EFF6FF"/>
+    <text x="20" y="26" fill="#1E40AF" font-family="Arial, sans-serif" font-size="14" font-weight="bold">Dialogue: 1956 Planning Economist &amp; 1991 Reform Architect</text>
+    <text x="20" y="52" fill="#1F2937" font-family="Arial, sans-serif" font-size="13"><tspan font-weight="bold" fill="#B45309">1956 Planner:</tspan> "Domestic capital goods guarantee self-reliance. Consumer goods can wait."</text>
+    <text x="20" y="76" fill="#1F2937" font-family="Arial, sans-serif" font-size="13"><tspan font-weight="bold" fill="#1E3A8A">1991 Reformer:</tspan> "Self-reliance without competition bred high-cost, obsolete monopolies!"</text>
+    <text x="20" y="100" fill="#1F2937" font-family="Arial, sans-serif" font-size="13"><tspan font-weight="bold" fill="#1E3A8A">1991 Reformer:</tspan> "Delicensing unleashes entrepreneurship while foreign exchange floats on market fundamentals."</text>
+    <text x="20" y="122" fill="#047857" font-family="Arial, sans-serif" font-size="13" font-weight="bold">"Capital efficiency (lower ICOR) matters as much as capital accumulation."</text>
+  </g>
+
+  <!-- Exam Nuances Box -->
+  <g transform="translate(615, 405)" filter="url(#shadow-e03)">
+    <rect x="0" y="0" width="540" height="135" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2"/>
+    <text x="20" y="26" fill="#92400E" font-family="Arial, sans-serif" font-size="14" font-weight="bold">EXAM TRAP: CLOSED ECONOMY ASSUMPTION &amp; ICOR ESCALATION</text>
+    <text x="20" y="52" fill="#1F2937" font-family="Arial, sans-serif" font-size="13">1. <tspan font-weight="bold">Feldman-Mahalanobis Premise:</tspan> Assumed foreign trade was inelastic (export pessimism),</text>
+    <text x="20" y="72" fill="#1F2937" font-family="Arial, sans-serif" font-size="13">meaning India had to produce its own capital machines domestically.</text>
+    <text x="20" y="94" fill="#1F2937" font-family="Arial, sans-serif" font-size="13">2. <tspan font-weight="bold">ICOR Escalation:</tspan> Incremental Capital Output Ratio climbed from ~3.8 in 1950s to &gt;5.5 in 1970s.</text>
+    <text x="20" y="116" fill="#B45309" font-family="Arial, sans-serif" font-size="13" font-weight="bold">Reserved for Public Sector today: Only Atomic Energy and Railway Operations.</text>
+  </g>
+
+  <!-- Footer Key Takeaway -->
+  <rect x="30" y="560" width="1140" height="95" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="50" y="588" fill="#1E293B" font-family="Arial, sans-serif" font-size="14" font-weight="bold">Exam Scaffolding Takeaway:</text>
+  <text x="50" y="612" fill="#475569" font-family="Arial, sans-serif" font-size="13">1. Structural transformation shifted from state-commanded heavy industry to market allocation, lowering ICOR and raising trend growth.</text>
+  <text x="50" y="634" fill="#475569" font-family="Arial, sans-serif" font-size="13">2. The 1991 reforms removed industrial licensing under IDRA 1951 for all but 4 to 5 hazardous and defense lines.</text>
+</svg>

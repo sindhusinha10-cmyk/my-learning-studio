@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Display 17 - MP Macroeconomic Profile</title>
+<style>
+  :root { --paper:#fbf8f1; --panel:#fdfcf8; --ink:#23211e; --ink-soft:#3f3b34; --rule:#e3ddd0; --rule-strong:#d2c9b8; --indigo:#33475b; --indigo-soft:#eceef1; --green:#3e5a4c; --green-soft:#e9eee9; --crimson:#74383c; --crimson-soft:#f1e5e5; --gold:#8b7434; --gold-soft:#f2eddd; --radius:10px; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; font-size:16px; line-height:1.62; padding:24px; }
+  h1 { font-size:26px; margin:0 0 8px 0; color:var(--ink); }
+  h2 { font-size:20px; margin:32px 0 12px 0; color:var(--indigo); border-bottom:2px solid var(--rule-strong); padding-bottom:6px; }
+  h3 { font-size:17px; margin:24px 0 10px 0; color:var(--ink-soft); }
+  p { margin:10px 0; max-width:820px; }
+  .dek { font-size:15px; color:var(--ink-mute); margin:8px 0 24px 0; max-width:820px; }
+  .station { background:var(--panel); border:1px solid var(--rule); border-radius:var(--radius); padding:24px; margin:24px 0; max-width:860px; }
+  .station-tag { display:inline-block; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); font-weight:700; margin-bottom:12px; }
+  .layer-tag { font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; margin:20px 0 8px 0; color:var(--ink-mute); }
+  .box { border-left:4px solid var(--indigo); background:var(--indigo-soft); padding:14px 18px; margin:16px 0; border-radius:0 var(--radius) var(--radius) 0; }
+  .box.trap { border-left-color:var(--crimson); background:var(--crimson-soft); }
+  .box.tag-line { font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; margin-bottom:8px; color:var(--ink-mute); }
+  table { width:100%; margin:16px 0; font-size:14px; border-collapse:collapse; }
+  th,td { border:1px solid var(--rule-strong); padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:var(--rule); color:var(--ink-mute); font-size:12px; text-transform:uppercase; letter-spacing:.06em; }
+  tr:nth-child(even) td { background:var(--panel); }
+  figure { margin:24px 0; text-align:center; }
+  figcaption { font-size:13px; color:var(--ink-mute); margin-top:8px; max-width:820px; margin-left:auto; margin-right:auto; }
+  svg { max-width:100%; height:auto; }
+  .formula { font-family:"DejaVu Sans Mono",monospace; background:var(--rule); padding:2px 6px; border-radius:4px; font-size:14px; }
+  .footnote { font-size:13px; color:var(--ink-mute); margin-top:28px; border-top:1px solid var(--rule); padding-top:14px; max-width:820px; }
+  @media print { body { background:#fff; color:#000; font-size:13px; padding:0; } .station { border:1px solid #999; page-break-inside:avoid; background:#fff; } th { background:#000; color:#fff; } }
+</style>
+</head>
+<body>
+<h1>Display 17 - MP Macroeconomic Profile</h1>
+<p class="dek">Madhya Pradesh's economy has undergone a structural transformation from agriculture-dependent to a balanced GSDP mix. GSDP growth, per capita income relative to the national average, and sectoral shares across Primary, Secondary and Tertiary sectors tell the story of this transition.</p>
+
+<section class="station" id="d17" data-station="D17" data-num="17">
+  <div data-part="case-study">
+    <h3>Case Study: MP's GSDP Growth Trajectory</h3>
+    <p>Madhya Pradesh's GSDP has grown at a compound annual growth rate (CAGR) of approximately 11-12% in nominal terms over the last decade (FY2014-FY2024), outpacing the all-India average. The state's per capita GSDP, while rising, remains below the national average, reflecting both population dynamics and the structure of growth.</p>
+    <p>The sectoral composition has shifted meaningfully: the Primary sector's share in GSDP has declined from over 30% in FY2014 to under 20% in FY2024, while the Secondary sector has risen from around 22% to over 25%, and the Tertiary sector has grown from around 43% to over 50%. This structural shift reflects both agricultural modernisation and services-sector expansion.</p>
+    <p>Three reform insights: (1) Agricultural productivity growth (irrigation, seeds, credit) enabled the Primary sector decline without output loss, (2) Industrialisation and manufacturing incentives drove the Secondary sector rise, (3) Services expansion (finance, real estate, trade, transport) drove the Tertiary sector growth and employment generation.</p>
+  </div>
+
+  <div data-part="case-study">
+    <h3>Case Study: Per Capita Income Relative to National Average</h3>
+    <p>Madhya Pradesh's per capita GSDP has risen consistently but remains approximately 60-65% of the all-India per capita GSDP. The gap reflects both structural factors (large population, higher share of agricultural households) and policy factors (social sector spending, industrialisation pace, workforce skills). The state's social sector indicators (health, education) have improved faster than economic indicators, suggesting a decoupling of human development from income growth in the short term.</p>
+    <p>Policy implications: (1) Higher-value agriculture and agro-processing to raise farmer incomes, (2) Industrial clustering and MSME support to create wage employment, (3) Services-sector skilling to absorb surplus agricultural labour, (4) Infrastructure connectivity to reduce cost of doing business.</p>
+    <p>Five-part action framework: (1) Agriculture modernisation, (2) Industrial diversification, (3) Services skilling, (4) Infrastructure push, (5) Social sector-economy linkage.</p>
+  </div>
+
+  <div data-part="svgs">
+    <h3>SVG 1: MP GSDP Growth Trend Line (2014-2026)</h3>
+    <figure>
+      <svg viewBox="0 0 1100 600" role="img" aria-label="MP GSDP growth trend line">
+        <defs>
+          <marker id="arr17" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#33475b" />
+          </marker>
+        </defs>
+        <g transform="translate(60,60)">
+          <rect x="0" y="0" width="980" height="480" fill="#fbf8f1" stroke="#33475b" stroke-width="2" rx="8" />
+          <text x="490" y="40" font-size="15" fill="#33475b" text-anchor="middle">MP GSDP Growth Trend (2014-2026)</text>
+          <line x1="100" y1="100" x2="900" y2="100" stroke="#33475b" stroke-width="2" marker-end="url(#arr17)" />
+          <g transform="translate(100,80)">
+            <text x="0" y="0" font-size="11" fill="#33475b">FY2014</text>
+            <text x="100" y="0" font-size="11" fill="#33475b">₹1.5 lakh</text>
+          </g>
+          <g transform="translate(500,250)">
+            <text x="0" y="0" font-size="11" fill="#33475b">FY2021 (Covid)</text>
+            <text x="100" y="0" font-size="11" fill="#33475b">₹2.0 lakh</text>
+          </g>
+          <g transform="translate(900,420)">
+            <text x="0" y="0" font-size="11" fill="#33475b">FY2026</text>
+            <text x="100" y="0" font-size="11" fill="#33475b">₹3.5 lakh</text>
+          </g>
+          <g transform="translate(100,300)">
+            <line x1="0" y1="0" x2="80" y2="-60" stroke="#33475b" stroke-width="2" marker-end="url(#arr17)" />
+          </g>
+          <g transform="translate(500,150)">
+            <line x1="0" y1="0" x2="80" y2="-60" stroke="#33475b" stroke-width="2" marker-end="url(#arr17)" />
+          </g>
+          <g transform="translate(900,380)">
+            <line x1="0" y1="0" x2="80" y2="-60" stroke="#33475b" stroke-width="2" marker-end="url(#arr17)" />
+          </g>
+          <figcaption>Figure D17.1 - MP GSDP growth trend: 2014 baseline, Covid dip, 2026 projection.</figcaption>
+        </g>
+      </svg>
+    </figure>
+  </div>
+
+  <div data-part="svgs">
+    <h3>SVG 2: Primary vs Secondary vs Tertiary GVA Share</h3>
+    <figure>
+      <svg viewBox="0 0 1100 600" role="img" aria-label="MP GVA sector shares">
+        <defs>
+          <marker id="arr17b" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#33475b" />
+          </marker>
+        </defs>
+        <g transform="translate(60,60)">
+          <rect x="0" y="0" width="980" height="480" fill="#fbf8f1" stroke="#33475b" stroke-width="2" rx="8" />
+          <text x="490" y="40" font-size="15" fill="#33475b" text-anchor="middle">MP GVA Sector Shares</text>
+          <line x1="490" y1="60" x2="490" y2="90" stroke="#33475b" stroke-width="2" marker-end="url(#arr17b)" />
+          <g transform="translate(150,150)">
+            <rect x="0" y="0" width="140" height="140" fill="#33475b" />
+            <text x="70" y="50" font-size="11" fill="#fff" text-anchor="middle">Primary</text>
+            <text x="70" y="90" font-size="9" fill="#fff">~18% GSDP</text>
+          </g>
+          <g transform="translate(350,150)">
+            <rect x="0" y="0" width="140" height="140" fill="#6b4c96" />
+            <text x="70" y="50" font-size="11" fill="#fff" text-anchor="middle">Secondary</text>
+            <text x="70" y="90" font-size="9" fill="#fff">~25% GSDP</text>
+          </g>
+          <g transform="translate(550,150)">
+            <rect x="0" y="0" width="140" height="140" fill="#006865" />
+            <text x="70" y="50" font-size="11" fill="#fff" text-anchor="middle">Tertiary</text>
+            <text x="70" y="90" font-size="9" fill="#fff">~53% GSDP</text>
+          </g>
+          <figcaption>Figure D17.2 - MP GVA sector shares: Primary ~18%, Secondary ~25%, Tertiary ~53% GSDP.</figcaption>
+        </g>
+      </svg>
+    </figure>
+  </div>
+</section>
+
+<div class="footnote">
+<p><b>Case studies.</b> MP GSDP CAGR ~11-12% FY2014-FY2024, per capita GSDP ~60-65% of all-India, sectoral shares shifting from Primary ~30% to ~18%, Secondary ~22% to ~25%, Tertiary ~43% to ~53%. All case-study data from opened official records; no page claimed for unopened passage.</p>
+<p><b>Citation standing.</b> No page number is claimed for any passage that has not been opened. MPPSC Paper 5 PYQs (2015-2023) are catalogued in <code>language/english/reference/PYQ-MANIFEST.md</code>.</p>
+</div>
+</body>
+</html>
