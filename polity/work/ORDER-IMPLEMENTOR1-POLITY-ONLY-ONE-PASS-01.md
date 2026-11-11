@@ -323,6 +323,65 @@ certification is claimed. Auditor 1 reruns the checks independently and records
 acceptance. Open blockers mean no whole book certification, and that is your line to
 repeat, not to soften.
 
+### P9. The chain, on the historical spine
+
+Added 9 November 2026 after the pedagogy research in
+`polity/work/RESEARCH-STEP-BY-STEP-LEARNING-01.md`. This is the step-by-step layer the
+four phase invariant in the master blueprint already requires and Polity has not
+applied.
+
+A chapter's chain is six fields, placed above its first station, and it changes no
+station:
+
+| Field | The question |
+|---|---|
+| Demand | what was asked for, in whose words |
+| Actor | who asked, and who refused |
+| Forum | where it was asked, and who could grant it |
+| Instrument | the exact section, article, proviso or clause that answered it |
+| Outcome | what changed, for whom, with the number |
+| Gap | what was asked for and not granted, and where it came back |
+
+The Gap field is never empty. A chain that ends "the demand was granted" is a summary;
+a chain that ends with the half that was refused, and the year it returned, is an
+answer.
+
+Do it in this order: `01a`, `01b`, `01c`, `02`, `03a`, `03b`, `05`. Then the current
+affairs chapters, if the seven work.
+
+**Acceptance:** for each of the seven, a reader who reads only the chain can state the
+chapter's argument in six lines; every field points at a station in the same page; and
+every Instrument and Outcome line carries a date and a text, not a generalisation.
+
+### P10. Retrieval, twelve chapters
+
+Six questions per chapter, answers one scroll below, drawn **only** from material
+already on the page. Twelve pages in the first pass, the twelve most examinable. This
+is the cheapest learning gain in the book and there are currently zero recall blocks in
+42 pages.
+
+**Acceptance:** every answer is findable in the page's own text; the keys gate still
+reports the same 30 keyed answers and 12 mains items with zero disagreements; no
+question introduces a fact the page does not already carry.
+
+### P11. Your own research, and then disagree with mine
+
+You are asked to do the research for P9 yourself, not to adopt mine. Open Austin,
+*The Indian Constitution: Cornerstone of a Nation*, and one of Kothari, *Politics in
+India*, or Khilnani, *The Idea of India*. Take one chapter, write its six field chain
+from those sources, then compare it with the chain in the research memo and report
+**the disagreements**.
+
+Where we disagree, that disagreement is the finding, not a defect in either of us. Send
+it to the Chief with both chains side by side.
+
+**Acceptance:** one chapter, two chains, a named list of disagreements, and for each
+disagreement the passage that settles it.
+
+**What you may not do in P9 to P11:** cut a word from a station, add a recall question
+whose answer is not already on the page, or cite a book you have not opened. A source
+you cannot open is a blocker to report, not a citation to write.
+
 ---
 
 ## 6. The commands
