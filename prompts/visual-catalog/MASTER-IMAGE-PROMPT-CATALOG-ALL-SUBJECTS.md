@@ -214,3 +214,4 @@ Every prompt in this catalog is engineered for execution via Omni Flow, Midjourn
 | **ENG-02** | English | Translation Linguistic Bridge | Allegorical Architectural Realism | 16:9 | Stone bridge between languages |
 
 All prompts strictly enforce zero letters, zero typography, zero watermarks, and period-accurate historical staging.
+
