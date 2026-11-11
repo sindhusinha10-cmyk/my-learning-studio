@@ -85,3 +85,4 @@ All files reside in `history/book/src/`:
    git commit -m "feat(history): author MP Dynasties and Heritage modules H25-H28 with 4-phase pedagogy and zero dashes"
    git push origin feature/history-mp
    ```
+

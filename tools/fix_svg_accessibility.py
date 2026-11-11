@@ -32,3 +32,4 @@ for filepath in svg_files:
     print(f"Patched accessibility for: {filename}")
 
 print("All 16 SVGs patched successfully.")
+

@@ -122,3 +122,4 @@ Every chapter must present an exhaustive literature and source matrix:
 1. **Module Scope:** Apply this full 6-layer standard to all new modules authored in `history/book/src/` (H09 through H28).
 2. **Retrofit Existing Modules:** Gradually upgrade H01 through H08 with these explicit comparative tables and static SVG maps without breaking existing passing acceptance criteria.
 3. **Mains Question Integration:** Every module must map these tables directly into the 3-marker, 5-marker, and 11-marker model answer schemes.
+

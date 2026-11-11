@@ -1,75 +1,61 @@
-# KILO MASTER DIRECTIVE: ECONOMICS DISPLAYS 24-26 FINALIZER & NARRATIVE SVG EMBEDDER
+# KILO MASTER DIRECTIVE: MP DYNASTIES AUTHOR & VISUAL SVG SPECIALIST
 
 **Assigned AI:** Kilo  
 **Working Branch:** `arena/861081c9-mp` (or `main`)  
-**Mission:** Complete the final production formatting of Displays 24, 25, and 26 in `economy/book/src/`, and embed the 16 newly generated narrative story SVGs across all Displays.
+**Mission:** 
+1. Author modules H25 to H28 (Madhya Pradesh History, Dynasties, Freedom Fighters & Culture) in `history/book/src/`.
+2. Integrate master Council & Elite Group SVG diagrams (`history/assets/svg/`) into completed history modules.
 
 ---
 
-## 1. Core Operating Invariants (Must Follow Without Exception)
+## 1. Operating Invariants
 
-1. **Book-Only Static Scope:**
-   - Pure semantic HTML5 with `@media print` CSS.
-   - Absolutely ZERO JavaScript runtime logic, zero dynamic DOM.
-   - Every diagram must be static inline SVG. Complete rendering with JavaScript disabled.
-2. **Zero-Dash Invariant:**
-   - Strictly ZERO em-dashes (`-`, U+2014) and ZERO en-dashes (`-`, U+2013).
-   - Use standard hyphens (`-`), colons (`:`), parentheses, or structured bullet lists.
-3. **PowerShell Environment Safe Rule:**
-   - NEVER execute inline python one-liners with brackets `[]` or nested quotes in PowerShell.
-   - Always run test scripts directly:
-     ```powershell
-     python book/auditor2-regression/scan_retest_399a52a.py
-     python -m unittest discover -s economy/work/tests
-     ```
-   - Target files are in `economy/book/src/`. Narrative SVGs are in `economy/assets/generated/infographics/narratives/`.
+1. **Book-Only Static Scope:** Pure semantic HTML5 with `@media print` CSS. Zero JavaScript, zero dynamic DOM.
+2. **Zero-Dash Invariant:** Strictly ZERO em-dashes (`—`) and ZERO en-dashes (`–`).
+3. **4-Phase Pedagogy:** Trigger -> Mechanism -> Outcome -> Exam Trap across every station.
+4. **Visual Scaffolding:** Replace long dense paragraphs with SVG flowcharts and comparison tables.
+5. **MPPSC Mains Answers:** 3-marker, 5-marker, and 11-marker models.
 
 ---
 
-## 2. Immediate Workflow: 2-Phase Execution
+## 2. Chapter Inventory to Author (H25 to H28)
 
-### Phase 1: Planning & Display Station Mapping
-1. Inspect Displays 24, 25, and 26 in `economy/book/src/`:
-   - `24-statistics-evidence.html` (Statistical evidence, data sources, surveys)
-   - `25-schemes-delivery-systems.html` (Centrally sponsored schemes, DBT mechanisms)
-   - `26-budgets-surveys-current-economy.html` (Recent Union & MP Budgets, economic survey aggregates)
-2. Map the 16 newly generated narrative SVGs to their corresponding display chapters:
-   - `INFOG-E01-P01` & `INFOG-E01-P02` $\to$ `01-national-income-aggregates.html`
-   - `INFOG-E02-P01` $\to$ `02-price-indices-and-macro-stability.html`
-   - `INFOG-E03-P01` $\to$ `03-growth-planning-structural-change.html`
-   - `INFOG-E04-P01` $\to$ `04-poverty-work-human-development.html`
-   - `INFOG-E05-P01` $\to$ `05-budget-tax-expenditure.html`
-   - `INFOG-E06-P01` $\to$ `06-deficits-debt-fiscal-federalism.html`
-   - `INFOG-E07-P01` $\to$ `07-money-inflation-rbi.html`
-   - `INFOG-E08-P01` $\to$ `08-banking-markets-inclusion.html`
-   - `INFOG-E12-P01` $\to$ `12-food-security-allied-livelihoods.html`
-   - `INFOG-E13-P01` $\to$ `13-industrial-policy-disinvestment.html`
-   - `INFOG-E14-P01` $\to$ `14-infrastructure-logistics.html`
-   - `INFOG-E16-P01` $\to$ `16-external-sector-bop-forex.html`
-   - `INFOG-E18-P01` $\to$ `18-mp-agriculture-water-food.html`
-   - `INFOG-E21-P01` $\to$ `21-mp-tribal-rural-economy.html`
-   - `INFOG-E23-P01` $\to$ `23-mp-public-finance-administration.html`
+1. **H25:** `25-major-dynasties-of-madhya-pradesh.html`
+   - Gondwana Dynasty (Sangram Shah, Rani Durgavati at Narrai Nala 1564)
+   - Bundela Dynasty of Orchha (Rudra Pratap, Bir Singh Deo, Raja Chhatrasal)
+   - Holkar Dynasty of Indore (Malhar Rao Holkar, Punyashlok Ahilyabai Holkar at Maheshwar)
+   - Scindia Dynasty of Gwalior (Mahadji Scindia, Daulat Rao Scindia)
+   - Bhopal Princely State (Dost Mohammad Khan, Begums of Bhopal: Qudsia, Sikandar, Shah Jahan, Sultan Jahan)
 
-### Phase 2: Embedding & Verification Gate
-1. Embed the narrative SVGs using the standard wrapper:
-   ```html
-   <div class="svg-wrap">
-     <!-- Inlined SVG content from economy/assets/generated/infographics/narratives/<name>.svg -->
-   </div>
-   ```
-2. Verify Displays 24, 25, and 26 carry their complete station headings, data tables, and Mains questions.
-3. Run the complete automated acceptance gates:
-   ```powershell
-   python book/auditor2-regression/scan_retest_399a52a.py
-   python -m unittest discover -s economy/work/tests
-   ```
-   *(Must exit 0 with 0 narrow findings and 37/37 tests OK).*
-4. Git commit and push to `arena/861081c9-mp`.
+2. **H26:** `26-tribal-and-regional-freedom-fighters-of-mp.html`
+   - Tantia Bhil (Robin Hood epithet, Patalpani)
+   - Bhima Nayak & Khajya Nayak (Nimar & Barwani 1857 resistance)
+   - Shankar Shah & Raghunath Shah (Executed 18 September 1858 in Jabalpur)
+   - Badal Bhoi (1923 rally, 1930 Ramakona satyagraha, museum 15 Nov 2024)
+   - Rani Avantibai of Ramgarh, Jhalkari Bai, Girdhari Bai
+   - Charan Paduka Massacre (14 Jan 1931 - "Jallianwala Bagh of MP"), Jhanda Satyagraha 1923
+
+3. **H27:** `27-world-heritage-and-historic-monuments-of-mp.html`
+   - Khajuraho (UNESCO 1986, Chandela architecture, Kandariya Mahadeva)
+   - Sanchi (UNESCO 1989, Great Stupa, Satavahana gateways)
+   - Bhimbetka (UNESCO 2003, Dr. V.S. Wakankar 1957, Paleolithic & Mesolithic shelters)
+   - Orchha, Gwalior Fort ("Gibraltar of India"), Mandu ("City of Joy")
+
+4. **H28:** `28-art-architecture-festivals-literature-mp.html`
+   - Tribal Art: Pithora painting (Bhils), Gond art (Jangarh Kalam)
+   - Handlooms: Chanderi and Maheshwari weaves, Bagh prints
+   - Folk Dances: Maach (Malwa), Rai (Bundelkhand), Matki, Bhagoria haat
+   - Literary heritage: Kalidasa, Bhavabhuti, Makhanlal Chaturvedi, Subhadra Kumari Chauhan, Harishankar Parsai
 
 ---
 
-## 3. Reference Files & Artifacts
-- Source HTML Directory: `economy/book/src/`
-- Narrative SVGs: `economy/assets/generated/infographics/narratives/`
-- Unit Test Suite: `economy/work/tests/` (37 tests)
-- Regression Tool: `book/auditor2-regression/scan_retest_399a52a.py`
+## 3. Visual SVG Integration Task
+Embed the newly created council SVGs into their respective chapter files:
+- `history/assets/svg/svg-navratnas-gupta.svg` -> `history/book/src/07-gupta-empire-classical-age.html`
+- `history/assets/svg/svg-navratnas-akbar.svg` -> `history/book/src/11-mughal-empire.html`
+- `history/assets/svg/svg-ashtapradhan-maratha.svg` -> `history/book/src/13-maratha-empire.html`
+
+Run verification:
+```powershell
+python history/work/tests/test_history_acceptance.py
+```
