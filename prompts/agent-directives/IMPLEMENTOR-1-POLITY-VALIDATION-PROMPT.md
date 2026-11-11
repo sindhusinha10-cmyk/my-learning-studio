@@ -68,3 +68,4 @@ Before submitting any commit:
 1. Run `python tools/nodash.py` on all modified files (must report 0 forbidden dashes).
 2. Run `python tools/build_polity.py` to regenerate built HTML pages from source.
 3. Verify all `<svg>` blocks parse cleanly under `xml.etree.ElementTree`.
+

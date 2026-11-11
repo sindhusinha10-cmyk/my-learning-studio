@@ -160,3 +160,4 @@
 | **28: Special Provisions for SC/ST/OBC** | *State of Punjab v Davinder Singh (2024)* | Seven-judge bench permitting sub-classification within SCs/STs; discussion of creamy layer principle. |
 
 All data points derived exclusively from Supreme Court reported judgments, official Government of India Gazettes, and standard constitutional authorities. Zero dashes.
+
