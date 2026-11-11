@@ -1,0 +1,69 @@
+<svg viewBox="0 0 1200 675" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="675" fill="#F8FAFC"/>
+  <rect x="20" y="20" width="1160" height="635" rx="12" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+  
+  <text x="600" y="55" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="20" font-weight="bold" fill="#854D0E">THE ASHTAPRADHAN COUNCIL OF CHHATRAPATI SHIVAJI MAHARAJ</text>
+  <text x="600" y="78" text-anchor="middle" font-family="Arial" font-size="12" fill="#64748B">The Eight-Minister Executive Cabinet of the Maratha Swarajya (Instituted at Raigad Coronation, 1674)</text>
+
+  <!-- Central Sovereign Node -->
+  <circle cx="600" cy="330" r="75" fill="#FEE2E2" stroke="#DC2626" stroke-width="3"/>
+  <text x="600" y="320" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold" fill="#991B1B">CHHATRAPATI SHIVAJI</text>
+  <text x="600" y="336" text-anchor="middle" font-family="Arial" font-size="11" font-weight="bold" fill="#B91C1C">MAHARAJ</text>
+  <text x="600" y="352" text-anchor="middle" font-family="Arial" font-size="9" fill="#7F1D1D">(1674-1680 CE)</text>
+  <text x="600" y="366" text-anchor="middle" font-family="Arial" font-size="8" fill="#7F1D1D">Capital: Raigad Fort</text>
+
+  <!-- Radial Connector Lines -->
+  <line x1="600" y1="255" x2="600" y2="155" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="4,4"/>
+  <line x1="660" y1="280" x2="880" y2="170" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="4,4"/>
+  <line x1="675" y1="330" x2="940" y2="330" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="4,4"/>
+  <line x1="660" y1="380" x2="880" y2="490" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="4,4"/>
+  <line x1="600" y1="405" x2="600" y2="520" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="4,4"/>
+  <line x1="540" y1="380" x2="320" y2="490" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="4,4"/>
+  <line x1="525" y1="330" x2="260" y2="330" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="4,4"/>
+  <line x1="540" y1="280" x2="320" y2="170" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="4,4"/>
+
+  <!-- Minister 1: Peshwa (Top Center) -->
+  <rect x="480" y="105" width="240" height="52" rx="8" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="600" y="125" text-anchor="middle" font-family="Arial" font-size="12" font-weight="bold" fill="#92400E">1. PESHWA (Pant Pradhan)</text>
+  <text x="600" y="142" text-anchor="middle" font-family="Arial" font-size="9" fill="#78350F">Prime Minister: General Administration &amp; State Seal</text>
+
+  <!-- Minister 2: Amatya (Top Right) -->
+  <rect x="760" y="145" width="240" height="52" rx="8" fill="#DCFCE7" stroke="#10B981" stroke-width="1.5"/>
+  <text x="880" y="165" text-anchor="middle" font-family="Arial" font-size="12" font-weight="bold" fill="#166534">2. AMATYA (Majumdar)</text>
+  <text x="880" y="182" text-anchor="middle" font-family="Arial" font-size="9" fill="#14532D">Finance Minister: Public Accounts, Revenue Audits</text>
+
+  <!-- Minister 3: Sachiv (Right Mid) -->
+  <rect x="830" y="305" width="230" height="52" rx="8" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.5"/>
+  <text x="945" y="325" text-anchor="middle" font-family="Arial" font-size="12" font-weight="bold" fill="#0369A1">3. SACHIV (Sur-Nis)</text>
+  <text x="945" y="342" text-anchor="middle" font-family="Arial" font-size="9" fill="#0C4A6E">Royal Secretary: Correspondence &amp; Pargana Accounts</text>
+
+  <!-- Minister 4: Mantri (Bottom Right) -->
+  <rect x="760" y="465" width="240" height="52" rx="8" fill="#F3E8FF" stroke="#A855F7" stroke-width="1.5"/>
+  <text x="880" y="485" text-anchor="middle" font-family="Arial" font-size="12" font-weight="bold" fill="#6B21A8">4. MANTRI (Waqia-Nawis)</text>
+  <text x="880" y="502" text-anchor="middle" font-family="Arial" font-size="9" fill="#581C87">Interior Minister: Intelligence, Court Annals &amp; Security</text>
+
+  <!-- Minister 5: Senapati (Bottom Center) -->
+  <rect x="480" y="520" width="240" height="52" rx="8" fill="#FEE2E2" stroke="#EF4444" stroke-width="1.5"/>
+  <text x="600" y="540" text-anchor="middle" font-family="Arial" font-size="12" font-weight="bold" fill="#991B1B">5. SENAPATI (Sari-Naubat)</text>
+  <text x="600" y="557" text-anchor="middle" font-family="Arial" font-size="9" fill="#7F1D1D">Commander-in-Chief: Army Recruitment &amp; Battle Discipline</text>
+
+  <!-- Minister 6: Sumant (Bottom Left) -->
+  <rect x="200" y="465" width="240" height="52" rx="8" fill="#FEF9C3" stroke="#EAB308" stroke-width="1.5"/>
+  <text x="320" y="485" text-anchor="middle" font-family="Arial" font-size="12" font-weight="bold" fill="#854D0E">6. SUMANT (Dabir)</text>
+  <text x="320" y="502" text-anchor="middle" font-family="Arial" font-size="9" fill="#713F12">Foreign Minister: Diplomacy, Envoys &amp; Treaty Protocol</text>
+
+  <!-- Minister 7: Nyayadhish (Left Mid) -->
+  <rect x="140" y="305" width="240" height="52" rx="8" fill="#CCFBF1" stroke="#14B8A6" stroke-width="1.5"/>
+  <text x="260" y="325" text-anchor="middle" font-family="Arial" font-size="12" font-weight="bold" fill="#115E59">7. NYAYADHISH</text>
+  <text x="260" y="342" text-anchor="middle" font-family="Arial" font-size="9" fill="#134E4A">Chief Justice: Civil and Criminal Jurisprudence</text>
+
+  <!-- Minister 8: Panditrao (Top Left) -->
+  <rect x="200" y="145" width="240" height="52" rx="8" fill="#EDE9FE" stroke="#8B5CF6" stroke-width="1.5"/>
+  <text x="320" y="165" text-anchor="middle" font-family="Arial" font-size="12" font-weight="bold" fill="#5B21B6">8. PANDITRAO (Danadhyaksha)</text>
+  <text x="320" y="182" text-anchor="middle" font-family="Arial" font-size="9" fill="#4C1D95">High Priest: Religious Endowments, Morals &amp; Charities</text>
+
+  <!-- Bottom Informational Bar -->
+  <rect x="50" y="590" width="1100" height="50" rx="6" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="600" y="612" text-anchor="middle" font-family="Arial" font-size="10" font-weight="bold" fill="#334155">MPPSC Exam Traps &amp; Key Governance Invariants:</text>
+  <text x="600" y="628" text-anchor="middle" font-family="Arial" font-size="9" fill="#475569">1. Offices were advisory and strictly non-hereditary. 2. All ministers EXCEPT Nyayadhish and Panditrao were required to lead military campaigns in times of war.</text>
+</svg>
