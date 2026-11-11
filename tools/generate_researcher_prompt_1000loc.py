@@ -314,3 +314,4 @@ with open('prompts/agent-directives/RESEARCHER-EXPANDED-CURRENT-AFFAIRS-2024-202
 
 lines = len(header.splitlines())
 print(f"Generated RESEARCHER-EXPANDED-CURRENT-AFFAIRS-2024-2026.md with {lines} lines!")
+

@@ -78,3 +78,4 @@ with open('prompts/agent-directives/IMPLEMENTOR-1-POLITY-VALIDATION-PROMPT.md', 
 
 lines = len(updated.splitlines())
 print(f"Successfully expanded IMPLEMENTOR-1-POLITY-VALIDATION-PROMPT.md to {lines} lines!")
+

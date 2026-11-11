@@ -965,6 +965,33 @@ Every research dossier authored under this directive must satisfy the following 
 
 ---
 
+---
+
+## 24. Traditional Folk Theatres and Folk Songs of Madhya Pradesh
+
+### 24.1 Folk Theatre Traditions
+1. **Maach (State Folk Theatre of MP)**: Native to Malwa region; performed on open elevated wooden stages without curtains; dialogued in verse form with musical instruments *Sarangi* and *Dholak*; founded by Guru Gopalji.
+2. **Swang**: Traditional satirical folk drama of Bundelkhand performed between dance intervals.
+3. **Nautanki**: Musical operatic drama popular across northern Chambal districts (Bhind, Morena).
+4. **Gammat**: Traditional folk theatre of Nimar performed on festival nights.
+
+### 24.2 Canonical Folk Music Forms
+1. **Alha Gayan**: Heroic ballad recitation of Bundelkhand narrating 52 epic battles of warriors Alha and Udal composed by court poet Jagnik in *Parmal Raso*.
+2. **Bhartrihari Gayan**: Spiritual songs of King Bhartrihari performed by Nath jogis in Malwa playing the *Chinkara* string instrument.
+3. **Kalgi-Turra**: Ancient competitive poetic singing duel between Shiva (Turra) and Shakti (Kalgi) factions in Nimar.
+4. **Pandavani**: Mahabharata musical narration in Mahakoshal and Balaghat popularised by Teejan Bai.
+
+---
+
+### 24.3 Major Literary Personalities of MP
+1. **Kalidasa**: Court poet of Chandragupta II Vikramaditya at Ujjayini; authored *Abhijnanasakuntalam*, *Meghaduta*, *Raghuvamsa*, *Kumarasambhava*.
+2. **Bhartrihari**: Sanskrit poet-king of Ujjain; authored *Shatakatraya* (*Niti Shataka*, *Vairagya Shataka*, *Shringara Shataka*).
+3. **Bhavabhuti**: Court poet of Yashovarman of Kannauj; authored *Uttararamacharita*, *Malatimadhava*.
+4. **Makhanlal Chaturvedi**: 'Ek Bharatiya Atma'; born at Babai (Narmadapuram); authored *Pushp ki Abhilasha*, *Him Kiritini*; edited *Karmaveer*.
+5. **Subhadra Kumari Chauhan**: Authored immortal poem *Jhansi ki Rani* ('Khoob ladi mardani woh toh Jhansi wali rani thi') and *Jallianwala Bagh mein Vasant*.
+
+---
+
 ## 5. Verification Protocol and Audit Gate
 
 Run the zero-dash verification script before pushing dossiers:
