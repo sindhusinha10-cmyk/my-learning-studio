@@ -78,3 +78,4 @@ with open("scratch/studyiq_page_by_page_extracted.md", "w", encoding="utf-8") as
     fp.write(full_report)
 
 print("Page-by-page extraction completed! Total bytes:", len(full_report))
+

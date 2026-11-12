@@ -36,3 +36,4 @@ with open("scratch/studyiq_economics_summary.json", "w", encoding="utf-8") as fp
     json.dump(summary, fp, indent=2)
 
 print("Summary saved to scratch/studyiq_economics_summary.json successfully!")
+

@@ -38,3 +38,4 @@ for f, pages in pdf_details.items():
         snippet = " ".join(p["lines"][:4]) if p["lines"] else "Empty"
         snippet = snippet[:100]
         print(f"Page {p_num:2d}: [{h_str[:60]}] -> {snippet}")
+

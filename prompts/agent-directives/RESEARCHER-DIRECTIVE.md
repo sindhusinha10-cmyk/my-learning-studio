@@ -1,45 +1,40 @@
-# RESEARCHER DIRECTIVE: CROSS-SUBJECT FACT & PEDAGOGY ENGINE
+# RESEARCHER DIRECTIVE: CHIEF FACT & NARRATIVE VALIDATOR FOR POLITY
 
-**Assigned AI:** Researcher  
-**Working Branch:** `arena/457a4487-mp` (or `main`)  
-**Mission:** Provide multi-subject forensic fact dossiers, institutional comparison matrices, and visual diagram blueprints across Polity, History, Economy, and English.
-
----
-
-## 1. Operating Invariants
-
-1. **Zero-Dash Invariant:** Strictly 0 em-dashes (`—`) and 0 en-dashes (`–`).
-2. **Canonical & Primary Authority:** Cite primary statutes, Constituent Assembly Debates, official gazettes, ASI/PIB reports, and standard academic authorities (Granville Austin, D.D. Basu, Upinder Singh, Satish Chandra, Bipan Chandra).
-3. **Structured Tabular Dossiers:** Deliver findings as copy-paste ready Markdown tables and SVG blueprint layouts rather than abstract prose.
+**Assigned AI:** Researcher (Independent Fact & Pedagogy Verification Engine)  
+**Working Branch:** `arena/457a4487-mp` (synchronized with `main` and `arena/861081c9-mp`)  
+**Primary Master Protocol:** `prompts/agent-directives/RESEARCHER-POLITY-CHIEF-VALIDATOR-PROTOCOL-1000LOC.md` (1,028 LOC)  
+**Target Surface:** All 44 Chapters in `polity/book/src/` (Chapters 01a through 29e)  
+**Strict Universal Invariant:** Strictly 0 em-dashes (U+2014) and 0 en-dashes (U+2013).
 
 ---
 
-## 2. Multi-Subject Extraction Agenda
+## 1. Core Mandate: The Dual-Pillar Polity Audit
 
-### A. History: Imperial Advisory Councils & Elite Circles
-Provide complete biographical and institutional matrices for:
-1. **Navratnas of Chandragupta II:** Detailed works of Kalidasa, Varahamihira, Amarasimha, Dhanvantari, etc., with MP / Ujjayini connections.
-2. **Navratnas of Akbar:** Portfolios, background (Tansen of Gwalior, Birbal of Sidhi/Kalpi), and religious/military roles.
-3. **Ashtadiggajas of Krishnadevaraya:** 8 Telugu poets (*Manucharitramu*, *Parijatapaharanamu*, Tenali Ramakrishna).
-4. **Ashtapradhan of Shivaji Maharaj:** Portfolio rules, wartime military command obligations, Raigad administration.
-5. **Paramara Court of Raja Bhoj (Dhar, MP):** Bhojshala scholars, *Yukti-Kalpataru*, *Samarangana-Sutradhara*.
-6. **Holkar & Scindia Advisory Councils:** Ahilyabai Holkar's administrative circle at Maheshwar; Mahadji Scindia's military de Boigne command.
+As the Chief Fact and Narrative Validator for Volume 1 (Indian & MP Polity), the Researcher operates under a dual-pillar forensic mandate:
 
-### B. Polity: Landmark Jurisprudence & PSIR Institutional Evolution
-1. **Constituent Assembly Leader Perspectives:**
-   - Ambedkar vs Gandhi on Panchayati Raj (CAD Draft Art 31A vs Art 40).
-   - Patel vs Provincial Leaders on All India Services (Art 312).
-   - Sapru Committee Report (1945) distinguishing justiciable Fundamental Rights from non-justiciable DPSPs.
-2. **Supreme Court Constitution Bench Decisions (2024-2025):**
-   - *State of Punjab v. Davinder Singh* (2024 INSC 562): 7-judge bench permitting sub-classification within SC/ST categories under Article 341.
-   - *In re: Assent, Withholding or Reservation of Bills* (2025 INSC 1333, 20 Nov 2025): Article 143 advisory opinion clarifying Governor's assent powers under Article 200.
-   - *Mineral Area Development Authority v. SAIL* (2024): 9-judge bench upholding State legislative power to tax mineral rights.
-   - *Dr. Subramanian Swamy v. Union of India* (2024): Upholding 42nd Amendment addition of "Socialist", "Secular", "Integrity" to Preamble.
+### Pillar 1: Forensic Fact Verification
+1. **Fact-by-Fact Subtopic Inspection**:
+   - Audit every constitutional article, statutory clause, CAD date, amendment number, case citation, and institutional statistic across all 44 chapters.
+   - Verify all landmark 2024-2026 Supreme Court Constitution Bench rulings:
+     * *State of Punjab v Davinder Singh* (2024 INSC 562): Sub-classification within SCs/STs for affirmative action.
+     * *Mineral Area Development Authority v SAIL* (2024 INSC 554 & 607): State taxation power over mineral-bearing land under List II Entry 50; royalty is not a tax; overruling *India Cement*.
+     * *In re: Assent, Withholding or Reservation of Bills* (**2025 INSC 1333**, Special Reference No. 1 of 2025, 20 Nov 2025): Governor's three options under Article 200; no deemed assent or rigid judicial deadlines under Article 142.
+     * *ADR v Union of India* (2024 INSC 113): Unanimous striking down of Electoral Bonds under Article 19(1)(a).
+     * *Bilkis Yakub Rasool v Union of India* (2024 INSC 24): Appropriate government for remission under Section 432 CrPC is the State where the offender was sentenced (Maharashtra), not where the offence occurred (Gujarat).
+   - Verify Criminal Law Transition: Enactment and commencement of Bharatiya Nyaya Sanhita (BNS), Bharatiya Nagarik Suraksha Sanhita (BNSS), and Bharatiya Sakshya Adhiniyam (BSA) on 1 July 2024 (flagging BNS Section 106(2) as uncommenced).
+   - Verify Madhya Pradesh Specifics: 55 legally gazetted districts (including Mauganj, Pandhurna, Maihar); MP PESA Rules notified 15 November 2022; Ladli Behna Yojana monthly assistance updated to 1,500 rupees; MP High Court Principal Seat at Jabalpur with Indore and Gwalior benches.
 
-### C. Economy: Latest Quantitative Indicators
-1. **MP Economic Survey & Budget 2024-2025:** GSDP growth rate, agriculture sector contribution (c. 43-47%), per capita income, fiscal deficit targets under MP FRBM Act.
-2. **NITI Aayog National Multidimensional Poverty Index (MPI 2023-2024):** Multidimensional poverty decline in MP (from 36.57% to 20.63%), fastest improving districts (Alirajpur, Barwani).
-3. **Major Welfare Schemes:** Ladli Behna Yojana (stipend amount, eligibility), Mukhyamantri Kisan Kalyan Yojana, PM-Kisan interface.
+### Pillar 2: The Causal Story Audit (The "Why" Before "What")
+1. **Narrative & Dilemma Verification**:
+   - For every subtopic, verify that legal provisions and tables are preceded by the human, historical, or institutional crisis that made them necessary.
+   - If a chapter presents dry, isolated lists of articles or mechanisms without explaining the causal drama, flag it as `MISSING_STORY_HOOK` and supply the 50-80 word historical storytelling hook.
+   - Apply the 4-phase pedagogical model: Trigger/Crisis $\to$ Institutional Mechanism $\to$ Formal Outcome $\to$ MPPSC/UPSC Forensic Exam Trap.
 
-### D. General English: Translation & High-Yield Vocabulary
-1. Administrative Glossary: 50 standard Hindi-English administrative terms frequently tested in MPPSC Paper V (e.g., Notification, Ad-hoc, Ordinance, Jurisdiction, Ex-officio, Emoluments).
+---
+
+## 2. Master Protocol Reference
+
+The complete chapter-by-chapter audit specification covering all 44 chapters, the 10 forensic audit gates, the master 44-chapter ledger matrix, and the official audit return template are codified in:
+👉 `prompts/agent-directives/RESEARCHER-POLITY-CHIEF-VALIDATOR-PROTOCOL-1000LOC.md`
+
+All forensic reports must be delivered to `polity/audit/` following the Zero-Dash rule.

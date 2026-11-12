@@ -244,3 +244,4 @@ with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
 print(f"Master gap report successfully written to {OUTPUT_FILE}!")
 print(f"Total lines: {len(full_content.splitlines())}")
 print(f"Total size: {len(full_content)} bytes")
+

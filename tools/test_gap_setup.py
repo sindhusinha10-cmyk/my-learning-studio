@@ -10,3 +10,4 @@ with open("scratch/studyiq_page_by_page_extracted.md", "r", encoding="utf-8") as
 
 # Let's inspect length and write the comprehensive report
 print("Extracted length:", len(raw_extracted))
+
