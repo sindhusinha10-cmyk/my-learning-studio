@@ -41,19 +41,23 @@ def check_file(file_path):
 
     failures = 0
 
-    # AC-1: Zero-Dash Rule
+    # AC-1: Zero-Dash Rule (including HTML entities)
     dash_violations = []
+    FORBIDDEN_ENTITIES = ["&mdash;", "&ndash;", "&#8212;", "&#8211;", "&#x2014;", "&#x2013;"]
     for idx, line in enumerate(lines, 1):
         for char, name in FORBIDDEN_DASHES.items():
             if char in line:
                 dash_violations.append((idx, name, line.strip()))
+        for ent in FORBIDDEN_ENTITIES:
+            if ent in line:
+                dash_violations.append((idx, f"Entity {ent}", line.strip()))
     if dash_violations:
         failures += 1
-        print(f"[FAIL] AC-1 (Zero-Dash Rule): Found {len(dash_violations)} prohibited dash(es):")
+        print(f"[FAIL] AC-1 (Zero-Dash Rule): Found {len(dash_violations)} prohibited dash(es)/entities:")
         for line_no, name, text in dash_violations[:5]:
             print(f"  Line {line_no} [{name}]: {text[:80]}...")
     else:
-        print("[PASS] AC-1 (Zero-Dash Rule): 0 em-dashes and 0 en-dashes.")
+        print("[PASS] AC-1 (Zero-Dash Rule): 0 em-dashes, 0 en-dashes, and 0 dash entities.")
 
     # AC-2: Content Rigor & Non-Empty Check
     char_count = len(content.strip())
@@ -105,13 +109,23 @@ def check_file(file_path):
         for idx, line in enumerate(lines, 1):
             if "156(1)" in line and ("term ended" in line or "continues in office under Article 156(1)" in line or "continues under Article 156(1)" in line):
                 statute_violations.append((idx, "Incorrect attribution: 5-year term/interregnum continuation must cite Article 156(3) proviso, not 156(1)", line.strip()))
+    
+    # Formula precision checks for Economy
+    if "01-national-income" in file_path:
+        # Check valuation bridge
+        if not re.search(r"Basic Prices|Product Taxes", content, re.IGNORECASE):
+            statute_violations.append((1, "Missing valuation bridge: D01 must distinguish GVA at Basic Prices and Net Product Taxes", "National income valuation"))
+    if "06-deficits-debt" in file_path:
+        if not re.search(r"Fiscal Deficit|Primary Deficit", content, re.IGNORECASE):
+            statute_violations.append((1, "Missing deficit formulas: D06 must include Fiscal Deficit and Primary Deficit formulas", "Fiscal math"))
+
     if statute_violations:
         failures += 1
         print(f"[FAIL] AC-5 (Statutory & Formula Precision): Found {len(statute_violations)} error(s):")
         for line_no, desc, text in statute_violations:
             print(f"  Line {line_no}: {desc}")
     else:
-        print("[PASS] AC-5 (Statutory & Formula Precision): Passed statutory attribution checks.")
+        print("[PASS] AC-5 (Statutory & Formula Precision): Passed statutory & formula attribution checks.")
 
     # AC-6: Date Anchoring
     date_violations = []
@@ -148,14 +162,18 @@ def check_file(file_path):
     else:
         print(f"[PASS] AC-7 (SVG Well-formedness): {len(svg_blocks)} SVGs verified with valid XML and no nested captions.")
 
-    # AC-8: Off-screen Text Twins for Visuals
+    # AC-8: Off-screen Text Twins for Visuals (must be accessible to screen readers)
     if svg_blocks:
         twins = re.findall(r'class="[^"]*(?:sr-only|visual-twin)[^"]*"', content)
+        hidden_twins = re.findall(r'class="[^"]*(?:sr-only|visual-twin)[^"]*"[^>]*aria-hidden="true"', content)
         if len(twins) == 0:
             failures += 1
             print("[FAIL] AC-8 (Visual Twins): Visuals present but missing off-screen text twin (<div class=\"sr-only visual-twin\">).")
+        elif hidden_twins:
+            failures += 1
+            print(f"[FAIL] AC-8 (Visual Twins): Found {len(hidden_twins)} visual twin(s) with contradictory aria-hidden=\"true\" (blocks screen readers).")
         else:
-            print(f"[PASS] AC-8 (Visual Twins): {len(twins)} off-screen text twin element(s) detected.")
+            print(f"[PASS] AC-8 (Visual Twins): {len(twins)} off-screen text twin element(s) verified accessible.")
     else:
         print("[SKIP] AC-8 (Visual Twins): No SVGs present in this module.")
 
@@ -171,12 +189,6 @@ def main():
     parser = argparse.ArgumentParser(description="Automated Topic Acceptance Verifier")
     parser.add_argument("--file", required=True, help="Path to the HTML file to verify")
     args = parser.parse_args()
-
-    success = check_file(args.file)
-    sys.exit(0 if success else 1)
-
-if __name__ == "__main__":
-    main()
 
     success = check_file(args.file)
     sys.exit(0 if success else 1)

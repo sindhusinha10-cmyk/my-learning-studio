@@ -16,15 +16,16 @@ import os
 import sys
 
 DEFAULT_GLOBS = (
+    "polity/book/src/*.html",
+    "history/book/src/*.html",
+    "economy/book/src/*.html",
+    "language/english/book/src/*.html",
     "polity/02-making-of-constitution.html",
     "polity/03a-the-assembly.html",
     "polity/03b-the-charges.html",
     "polity/03c-the-legacy.html",
     "polity/audit/CH02-*.md",
     "polity/prompts/ch02-*.md",
-    "polity/work/02/29-missed-facts.csv",
-    "polity/work/02/30-representation-map.csv",
-    "polity/work/02/31-clarity-inventory.csv",
 )
 
 

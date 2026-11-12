@@ -48,7 +48,7 @@
 ### Station 3 (`E01-S3`): Nominal vs Real GDP, Base Year & The GDP Deflator
 - **What to Cover:**
   1. Nominal GDP: Output valued at current market prices (reflects inflation + volume).
-  2. Real GDP: Output valued at constant base year prices (2011-12 in India, reflects pure volume growth).
+  2. Real GDP: Output valued at constant base year prices. Reflects pure volume growth. (MoSPI introduced the revised 2022-23 base year series on 27 February 2026; the 2011-12 series is preserved for historical time-series comparisons from 2011-12 to 2025-26).
   3. Base Year Selection Criteria: Must be a normal agricultural and commercial year free from catastrophic shocks (famines, pandemics, wars).
   4. GDP Deflator: Formula $\frac{\text{Nominal GDP}}{\text{Real GDP}} \times 100$. Broadest measure of domestic inflation.
   5. Comparison with CPI: CPI covers consumer goods basket (rural/urban); GDP deflator covers all domestically produced goods/services (including capital goods and government procurement) but excludes imports.
@@ -151,7 +151,7 @@
 
 1. **StudyIQ UPSC Economics Crux (Vol 1):** National Income Accounting (pp. 12-42).
 2. **Ankit Agrawal Old Static Notes Part 1:** PDFs 01, 02, 03 (National Income concepts, GDP vs GNP, Base year revisions).
-3. **MoSPI / Central Statistics Office (CSO):** Changes in Methodology of National Accounts Statistics (Base Year 2011-12).
+3. **MoSPI / Central Statistics Office (CSO):** Press Note on New Series of GDP Estimates with Base Year 2022-23 (notified 27 February 2026), and historical methodology for Base Year 2011-12.
 4. **Madhya Pradesh Economic Survey 2024-25:** Directorate of Economics and Statistics, MP (GSDP growth and sectoral breakdown).
 
 ---
