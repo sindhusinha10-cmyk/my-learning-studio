@@ -1,416 +1,189 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Assembly: Who Was in the Room</title>
-<style>
-:root{
-  --ink:#14161b; --soft:#3f4551; --mute:#6d7480; --rule:#e0dbd0;
-  --paper:#fffdf9; --panel:#fbf8f1; --saffron:#b3491a; --indigo:#33397f;
-  --green:#14604a; --crimson:#9c1c2b; --gold:#7d6218;
-  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
-  --sans:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-}
-*{box-sizing:border-box}
-html{font-size:19px}
-body{margin:0;background:#efece4;color:var(--ink);font-family:var(--serif);
-     line-height:1.62;-webkit-font-smoothing:antialiased}
-.page{max-width:47rem;margin:0 auto;background:var(--paper);
-      padding:4.5rem 3.4rem 6rem;box-shadow:0 1px 24px rgba(0,0,0,.08)}
-a{color:var(--indigo);text-decoration:none;border-bottom:1px solid rgba(51,57,127,.3)}
-a:hover{border-bottom-color:var(--indigo)}
-
-/* ---------- running head and plates ---------- */
-.runhead{font-family:var(--sans);font-size:.66rem;letter-spacing:.16em;
-  text-transform:uppercase;color:var(--mute);display:flex;justify-content:space-between;
-  border-bottom:1px solid var(--rule);padding-bottom:.5rem;margin-bottom:3rem}
-.chapopen{margin:0 0 3rem;border-bottom:3px double var(--rule);padding-bottom:2rem}
-.chapno{font-family:var(--sans);font-size:.72rem;letter-spacing:.28em;
-  text-transform:uppercase;color:var(--saffron)}
-.chapopen h1{font-size:2.5rem;line-height:1.13;margin:.7rem 0 1rem;font-weight:600;
-  letter-spacing:-.01em}
-.dek{font-size:1.12rem;color:var(--soft);font-style:italic;margin:0 0 1.4rem;max-width:38rem}
-.settles{font-family:var(--sans);font-size:.86rem;line-height:1.55;color:var(--soft);
-  background:var(--panel);border-left:3px solid var(--gold);padding:.9rem 1.1rem}
-.settles b{color:var(--ink)}
-
-/* ---------- text ---------- */
-h2{font-size:1.36rem;margin:3.2rem 0 .9rem;font-weight:600;line-height:1.28;
-   letter-spacing:-.005em}
-h2 .n{font-family:var(--sans);font-size:.78rem;color:var(--saffron);
-  letter-spacing:.1em;display:block;margin-bottom:.35rem}
-h3{font-size:1.04rem;margin:2rem 0 .5rem;font-weight:600;font-family:var(--sans)}
-p{margin:0 0 1.05rem}
-p.lead{font-size:1.06rem;color:var(--soft)}
-p.lead::first-letter{float:left;font-size:3.1rem;line-height:.86;padding:.18rem .5rem 0 0;
-  color:var(--saffron);font-weight:600}
-em{font-style:italic}
-/* Hindi gloss line on a card: a sentence of terms, not a sentence of prose */
-p.hi{font-family:var(--sans);font-size:.82rem;color:var(--soft);
-  border-left:3px solid rgba(125,98,24,.45);padding:.1rem 0 .1rem .7rem;margin:.7rem 0 0}
-p.hi b{color:var(--ink);font-weight:600}
-.hi{font-family:var(--sans);font-size:.92em;color:var(--soft);
-    background:rgba(125,98,24,.10);padding:0 .18em;border-radius:2px}
-strong{font-weight:600}
-blockquote{margin:1.6rem 0;padding:.2rem 0 .2rem 1.3rem;border-left:3px solid var(--rule);
-  font-style:italic;color:var(--soft)}
-ul,ol{margin:0 0 1.1rem;padding-left:1.4rem}
-li{margin:.3rem 0}
-
-/* ---------- figures: one idea, one figure, one place ---------- */
-figure.fig{margin:2.3rem 0;padding:0;break-inside:avoid;page-break-inside:avoid}
-figure.fig svg{width:100%;height:auto;display:block;background:#fff;
-  border:1px solid var(--rule);border-radius:3px;padding:.6rem}
-figure.fig.scene img{width:100%;height:auto;display:block;border-radius:3px;
-  border:1px solid var(--rule)}
-figcaption{font-family:var(--sans);font-size:.78rem;line-height:1.5;color:var(--soft);
-  margin-top:.7rem;padding-left:.2rem;border-left:2px solid var(--saffron);
-  padding-left:.8rem}
-figcaption b{color:var(--ink);font-weight:600}
-figcaption .fignum{display:block;font-size:.66rem;letter-spacing:.16em;
-  text-transform:uppercase;color:var(--mute);margin-bottom:.2rem}
-figcaption .what{display:block;margin-top:.35rem;color:var(--mute);font-size:.96em}
-
-/* ---------- boxes ---------- */
-.box{font-family:var(--sans);font-size:.87rem;line-height:1.55;margin:1.9rem 0;
-  padding:1.1rem 1.2rem;background:var(--panel);border:1px solid var(--rule);
-  border-top:3px solid var(--indigo);break-inside:avoid}
-.box .tag{display:block;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;
-  color:var(--indigo);margin-bottom:.45rem}
-.box.trap{border-top-color:var(--crimson)}.box.trap .tag{color:var(--crimson)}
-.box.mp{border-top-color:var(--green)}.box.mp .tag{color:var(--green)}
-.box.arg{border-top-color:var(--gold)}.box.arg .tag{color:var(--gold)}
-.box.def{border-top-color:var(--saffron)}.box.def .tag{color:var(--saffron)}
-.box.card{border-top-color:var(--indigo);background:var(--panel)}
-.box.card .tag{color:var(--indigo)}
-.box.card p{margin:.45rem 0}
-.box.card b{font-family:var(--sans);font-size:.72rem;letter-spacing:.04em;
-  text-transform:uppercase;color:var(--mute)}
-
-.box p:last-child{margin-bottom:0}
-.box ul{margin-bottom:0}
-
-/* ---------- demands, cues, micro-stories ---------- */
-ol.demands{margin:1rem 0 1.2rem;padding-left:1.5rem}
-ol.demands li{margin:.35rem 0}
-.cue{display:block;font-family:var(--sans);font-size:.76rem;color:var(--mute);
-  border-left:2px dotted var(--rule-strong);padding:.25rem 0 .25rem .7rem;margin:.9rem 0}
-.cue::before{content:"▸ ";color:var(--saffron)}
-.box.story{border-top-color:var(--gold)}
-.box.story .tag{color:var(--gold)}
-
-/* ---------- tables ---------- */
-table{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:.8rem;
-  margin:1.8rem 0;break-inside:avoid}
-caption{caption-side:top;text-align:left;font-family:var(--sans);font-size:.72rem;
-  letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding-bottom:.5rem}
-th,td{text-align:left;vertical-align:top;padding:.5rem .6rem;border-bottom:1px solid var(--rule)}
-th{font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);
-   border-bottom:1.5px solid var(--soft)}
-tbody tr:nth-child(even){background:rgba(0,0,0,.017)}
-
-/* ---------- the input-processing-output frame ---------- */
-.stage{display:block;font-family:var(--sans);font-size:.64rem;letter-spacing:.22em;
-  text-transform:uppercase;color:var(--mute);border-top:1px solid var(--rule);
-  padding-top:.55rem;margin:2.2rem 0 .9rem}
-.calc{font-family:var(--sans);font-size:.86em;color:var(--soft);
-  background:rgba(51,57,127,.07);padding:.05em .3em;border-radius:2px;
-  white-space:normal}
-table.pillar{font-size:.78rem}
-table.pillar th:nth-child(2){width:24%}
-table.pillar th:nth-child(3){width:14%}
-table.pillar td.ok,table.pillar td.ch{font-size:.68rem;letter-spacing:.06em;
-  text-transform:uppercase;font-weight:600;white-space:nowrap}
-table.pillar td.ok{color:var(--green)}
-table.pillar td.ch{color:var(--crimson)}
-/* comparison grid: six pillars x many Acts, horizontally scrollable */
-.gridwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;
-  border:1px solid var(--rule-strong,#d9d0bd);border-radius:10px}
-.gridwrap table.pillar{margin:0;min-width:920px;font-size:.73rem;border:0}
-.gridwrap table.pillar th{font-size:.62rem;padding:.45rem .5rem}
-.gridwrap table.pillar td{padding:.5rem .5rem;line-height:1.45}
-.gridwrap{position:relative;cursor:grab;scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
-.gridwrap.dragging{cursor:grabbing;user-select:none}
-.gridwrap::-webkit-scrollbar{height:10px}
-.gridwrap::-webkit-scrollbar-thumb{background:var(--rule);border-radius:10px}
-.gridwrap table.pillar th:first-child,.gridwrap table.pillar td:first-child{
-  position:sticky;left:0;z-index:2;background:var(--panel);box-shadow:1px 0 0 var(--rule)}
-.panhint{font-family:var(--sans);font-size:.7rem;line-height:1.5;color:var(--mute);
-  margin:-.6rem 0 1.8rem}
-.panhint::before{content:"\2194 ";font-weight:700}
-/* ---------- the exam hall ---------- */
-ol.drill{counter-reset:q;list-style:none;padding:0;margin:1.2rem 0}
-ol.drill>li{position:relative;padding:.75rem 0 .75rem 2.4rem;border-bottom:1px solid var(--rule);
-  font-size:.92rem;line-height:1.6}
-ol.drill>li::before{counter-increment:q;content:counter(q);position:absolute;left:0;top:.8rem;
-  font-family:var(--sans);font-size:.66rem;font-weight:700;color:var(--saffron);
-  background:var(--panel);border:1px solid var(--rule);border-radius:99px;
-  width:1.6rem;height:1.6rem;display:flex;align-items:center;justify-content:center}
-p.statusline{font-family:var(--sans);font-size:.78rem;line-height:1.55;color:var(--soft);background:var(--panel);border-left:3px solid var(--green);padding:.55rem .8rem;margin:-.2rem 0 1.6rem}
-ol.drill .mk{display:block;font-family:var(--sans);font-size:.72rem;color:var(--mute);
-  margin-top:.3rem}
-
-.gridwrap table.pillar td:first-child{min-width:120px}
-
-
-/* ---------- answer canvas ---------- */
-.answer{margin:2rem 0;border:1px solid var(--rule);background:#fff}
-.answer .q{font-family:var(--sans);font-size:.84rem;padding:.9rem 1.1rem;
-  border-bottom:1px solid var(--rule);background:var(--panel);color:var(--soft)}
-.answer .q b{color:var(--ink)}
-.answer .body{padding:1.1rem 1.2rem;font-size:.97rem}
-.answer .body p{line-height:1.7}
-.marks{font-family:var(--sans);font-size:.72rem;letter-spacing:.1em;
-  text-transform:uppercase;color:var(--saffron)}
-
-/* ---------- contents page ---------- */
-.title-page{text-align:center;padding:5rem 3rem 4rem;max-width:42rem;margin:0 auto;
-  background:var(--paper);box-shadow:0 1px 24px rgba(0,0,0,.08)}
-.title-page .kicker{font-family:var(--sans);font-size:.7rem;letter-spacing:.3em;
-  text-transform:uppercase;color:var(--saffron)}
-.title-page h1{font-size:2.7rem;margin:1.2rem 0 .4rem;font-weight:600;line-height:1.15}
-.title-page .sub{font-style:italic;color:var(--soft);font-size:1.1rem;margin-bottom:2.4rem}
-.bookpage{display:grid;grid-template-columns:216px minmax(0,1fr);gap:30px;align-items:start}
-.booktoc{position:sticky;top:18px;align-self:start;max-height:82vh;overflow:auto;
-  font-size:.78rem;line-height:1.5;border-right:1px solid var(--rule);padding-right:14px}
-.booktoc h2{font-family:var(--sans);font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;
-  color:var(--mute);margin:0 0 .6rem}
-.booktoc .grp{margin:.9rem 0 .3rem;font-family:var(--sans);font-size:.58rem;letter-spacing:.12em;
-  text-transform:uppercase;color:var(--mute);border-top:1px solid var(--rule);padding-top:.5rem}
-.booktoc a{display:block;color:var(--ink-soft);text-decoration:none;padding:.22rem 0}
-.booktoc a:hover{color:var(--ink);text-decoration:underline}
-.booktoc a b{font-family:var(--sans);font-size:.62rem;color:var(--mute);margin-right:.4rem}
-.bookbody{min-width:0}
-@media (max-width:920px){.bookpage{grid-template-columns:1fr}.booktoc{position:static;max-height:none;
-  border-right:0;padding-right:0;border-bottom:1px solid var(--rule);padding-bottom:12px}}
-.toc{text-align:left;margin-top:2.4rem;border-top:1px solid var(--rule);padding-top:1.6rem}
-.toc h2{font-family:var(--sans);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;
-  color:var(--mute);margin:0 0 1rem}
-.toc ol{list-style:none;padding:0;margin:0}
-.toc li{display:flex;gap:.8rem;align-items:baseline;padding:.55rem 0;
-  border-bottom:1px dotted var(--rule);font-size:.95rem}
-.toc li .num{font-family:var(--sans);font-size:.72rem;color:var(--mute);min-width:1.4rem}
-.toc li .t{flex:1}
-.toc li .state{font-family:var(--sans);font-size:.64rem;letter-spacing:.12em;
-  text-transform:uppercase;color:var(--mute)}
-.toc li.ready .state{color:var(--green)}
-.toc li.pending .t{color:var(--mute)}
-.foot{font-family:var(--sans);font-size:.76rem;color:var(--mute);margin-top:3rem;
-  border-top:1px solid var(--rule);padding-top:1rem}
-
-/* ---------- screen-only furniture ---------- */
-.booknav{position:fixed;left:0;right:0;bottom:0;background:rgba(20,22,27,.94);
-  font-family:var(--sans);font-size:.76rem;padding:.55rem 1rem;display:flex;
-  gap:1.2rem;justify-content:center;color:#cfc9bd;z-index:9}
-.booknav a{color:#f0ece2;border:0}
-.booknav .sep{color:#6d7480}
-@media (max-width:720px){
-  html{font-size:17px}
-  .page{padding:2.4rem 1.2rem 5rem}
-  .chapopen h1{font-size:1.9rem}
-  .booknav{gap:.7rem;font-size:.68rem}
-}
-/* ---------- print: the actual book ---------- */
-@page{size:A4;margin:20mm 18mm 18mm}
-@media print{
-  html{font-size:11.2pt}
-  body{background:#fff}
-  .page{box-shadow:none;max-width:none;padding:0;margin:0;background:#fff}
-  .booknav{display:none}
-  a{color:var(--ink);border:0}
-  h2{break-after:avoid;page-break-after:avoid}
-  figure.fig,table,.box,.answer{break-inside:avoid;page-break-inside:avoid}
-  .chapopen{break-after:page;page-break-after:avoid}
-  .runhead{position:running(head);border:0}
-}
-</style>
-</head>
-<body>
-<div class="page"><div class="bookpage"><nav class="booktoc"><h2>On this page</h2><div class="grp">Part A · The record</div><a href="#s3a-0"><b>3A.0</b>The map</a><div class="grp">Part A · The record</div><a href="#s3a-1"><b>3A.1</b>The mandate and the arithmetic</a><div class="grp">Part A · The record</div><a href="#s3a-2"><b>3A.2</b>Who voted, and how a member was chosen</a><div class="grp">Part A · The record</div><a href="#s3a-3"><b>3A.3</b>Who sat in the room</a><div class="grp">Part A · The record</div><a href="#s3a-4"><b>3A.4</b>The committees</a><div class="grp">Part A · The record</div><a href="#s3a-5"><b>3A.5</b>Eleven sessions, 165 days</a><div class="grp">Part A · The record</div><a href="#s3a-6"><b>3A.6</b>How a clause was made</a><div class="grp">Part A · The record</div><a href="#s3a-7"><b>3A.7</b>Who was not in the room</a><div class="grp">Part A · The record</div><a href="#s3a-8"><b>3A.8</b>The card</a></nav><div class="bookbody"><div class="runhead"><span>The Constitution and How It Was Made</span><span>Chapter 3</span></div><div class="chapopen" data-chapter="3">
-<span class="chapno">Chapter 3A</span>
+<div class="chapopen" data-chapter="3">
+<span class="chapno">Chapter 3 · Part A</span>
 <h1>Who Was in the Room,<br>1946 to 1950</h1>
 <p class="dek">The Assembly was not elected by the people, sat for two years and eleven months,
-and wrote a document that gave the vote to every adult. This part is the record: the mandate, the
+and wrote a document that gave the vote to every adult.</p>
+
+<p class="dek">This part is the record: the mandate, the
 franchise, the committees, the sittings and the amendments that were moved and lost.</p>
 <div class="settles"><b>What this part settles.</b> The seat arithmetic from 389 to 299; the two
 filters between a voter and a member; who sat on 9 December 1946; the eight committees and their
-chairmen; eleven sessions and 165 days; and the ten defeated amendments that no book on the shelf
-records. Every number is sourced, and where two sources disagree the disagreement is printed.</div>
+chairmen; eleven sessions and 165 days; and, in 3B, the eleven amendments that were moved and
+defeated. Every number is sourced, except the three franchise estimates below, which are marked as
+estimates, and where two sources disagree the disagreement is printed.</div>
+
+<section class="chain" data-causal="6">
+<h3>How this chapter's rule came to exist, in six lines</h3>
+<div class="tablewrap"><table class="tbl chain">
+<caption>The causal spine of this chapter</caption>
+<thead><tr><th>The field</th><th>What it records here</th></tr></thead>
+<tbody>
+<tr><td><b>Demand</b></td><td>A body that could claim to speak for India at a time when nobody had been elected by universal franchise.</td></tr>
+<tr><td><b>Actor</b></td><td>Members chosen by the provincial legislative assemblies under the Cabinet Mission scheme, with representatives of the princely states and, after partition, the members from the areas that remained in India.</td></tr>
+<tr><td><b>Forum</b></td><td>The Assembly itself: its committees, its eleven sessions, and the 165 days on which it sat.</td></tr>
+<tr><td><b>Instrument</b></td><td>The scheme of indirect election in the Cabinet Mission plan, the Assembly's own rules of procedure, and the committee system that turned reports into a draft.</td></tr>
+<tr><td><b>Outcome</b></td><td>A house drawn largely from the professions, with the Congress holding a large majority, a Drafting Committee under Ambedkar, and a procedure that routed every clause through a committee before it reached the floor.</td></tr>
+<tr><td><b>Gap</b></td><td>The Assembly was never elected by the people it governed, and the League's members did not sit after partition. A democratic constitution was written by a body that was not itself chosen democratically. That is the charge answered in the next chapter, and it is a gap the Assembly could not close by any procedure of its own.</td></tr>
+</tbody></table></div>
+</section>
+
+
 </div>
 
-<h2 id="s3a-0" data-num="3A.0" data-nav="The map" data-group="Part A · The record"><span class="n">3A.0</span>The map, in one page</h2>
+<h2 id="s3a-0" data-num="3.0" data-nav="The map" data-group="Part A · The record"><span class="n">3.0</span>The map, in one page</h2>
 
 <p>This half of the chapter answers a single question: <b>who was in the room, and on whose
-authority</b>. It runs from the Cabinet Mission's allocation of seats in May 1946 to the signature of
-November 1949, and it holds to the record rather than to the story. Dates come from the
+authority</b>.</p>
+
+<p>It runs from the Cabinet Mission's allocation of seats in May 1946 to the signature of
+November 1949, and it holds to the record rather than to the story.</p>
+
+<p>Dates come from the
 Constituent Assembly Debates, quoted in the notes, and where the record and the textbooks
 disagree the disagreement is shown rather than concealed.</p>
 
-<p><b>How this part relates to chapter 02.</b> Chapter 02 tells the story of how the Assembly
-came to be. This part is the evidence file for chapter 03: the arithmetic, the franchise, the
+<p><b>How this part relates to chapter 02.</b></p>
+
+<p>Chapter 02 tells the story of how the Assembly
+came to be. This part is the evidence file for chapter 03:</p>
+
+<p>The arithmetic, the franchise, the
 committees, the sittings and the divisions, set out so that each of the six charges can be tested
-against a number rather than against an impression. Where the two overlap, the overlap is the point
+against a number rather than against an impression.</p>
+
+<p>Where the two overlap, the overlap is the point
 of the argument and not repetition for its own sake.</p>
 
-<p>Five numbers carry the half. <b>389</b> seats were allotted in 1946, and <b>299</b> remained
+<p>Five numbers carry the half.</p>
+
+<p><b>389</b> seats were allotted in 1946, and <b>299</b> remained
 after Partition. <b>207</b> members sat on the first day. <b>165</b> days were spent, of which
 <b>114</b> went on the Draft. Two years, eleven months and seventeen days elapsed between the
 first sitting and the last.</p>
 
-<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 662" style="display:block;width:100%;height:auto" data-layout="ladder" role="img" aria-label="Five rungs climb from the Cabinet Mission of 16 May 1946 through the indirect election of July 1946, the first sitting of 9 December 1946 and the Drafting Committee of 29 August 1947 to the adoption of 26 November 1949 and commencement on 26 January 1950; each rung is one legal step and no step is a general election."><defs><marker id="ar-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="662" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17" fill="#23211e" font-weight="600">From a British paragraph to an Indian constitution</text><rect x="54.0" y="88.0" width="826.0" height="70.0" rx="8" fill="#f3e9e1" stroke="#96603f" stroke-width="1.2"/>
-<text x="72.0" y="118.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#96603f" font-weight="600">16 May 1946</text>
-<text x="136.0" y="118.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.2" fill="#23211e" font-weight="600">The mandate</text>
-<text x="136.0" y="140.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#6f675c">389 seats: 296 elected indirectly, 93 nominated.</text>
-<line x1="84.0" y1="158.0" x2="98.0" y2="180.0" stroke="#6f675c" stroke-width="1.2" marker-end="url(#ar-1)"/>
-<rect x="68.0" y="180.0" width="826.0" height="70.0" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.2"/>
-<text x="86.0" y="210.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#33475b" font-weight="600">Jul to Aug 1946</text>
-<text x="150.0" y="210.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.2" fill="#23211e" font-weight="600">The election</text>
-<text x="150.0" y="232.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#6f675c">Congress 208, League 73, others 15.</text>
-<line x1="98.0" y1="250.0" x2="112.0" y2="272.0" stroke="#6f675c" stroke-width="1.2" marker-end="url(#ar-1)"/>
-<rect x="82.0" y="272.0" width="826.0" height="70.0" rx="8" fill="#f1e5e5" stroke="#74383c" stroke-width="1.2"/>
-<text x="100.0" y="302.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#74383c" font-weight="600">9 Dec 1946</text>
-<text x="164.0" y="302.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.2" fill="#23211e" font-weight="600">The sitting</text>
-<text x="164.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#6f675c">207 present at 11 a.m.; the League stays away.</text>
-<line x1="112.0" y1="342.0" x2="126.0" y2="364.0" stroke="#6f675c" stroke-width="1.2" marker-end="url(#ar-1)"/>
-<rect x="96.0" y="364.0" width="826.0" height="70.0" rx="8" fill="#f2eddd" stroke="#8b7434" stroke-width="1.2"/>
-<text x="114.0" y="394.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#8b7434" font-weight="600">29 Aug 1947</text>
-<text x="178.0" y="394.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.2" fill="#23211e" font-weight="600">The Draft</text>
-<text x="178.0" y="416.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#6f675c">Seven members; published for comment in Feb 1948.</text>
-<line x1="126.0" y1="434.0" x2="140.0" y2="456.0" stroke="#6f675c" stroke-width="1.2" marker-end="url(#ar-1)"/>
-<rect x="110.0" y="456.0" width="826.0" height="70.0" rx="8" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.2"/>
-<text x="128.0" y="486.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#3e5a4c" font-weight="600">26 Nov 1949</text>
-<text x="192.0" y="486.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.2" fill="#23211e" font-weight="600">The text</text>
-<text x="192.0" y="508.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#6f675c">Adopted, signed by 284; in force 26 January 1950.</text>
-<path d="M 40 80 L 96 556" fill="none" stroke="#ddd5c6" stroke-width="1.2" stroke-dasharray="5 5"/>
-<text x="36.0" y="572.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#6f675c">earlier</text>
-<rect x="28" y="556" width="924" height="70" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
-<rect x="28" y="556" width="4" height="70" fill="#8b7434"/>
-<text x="46.0" y="576.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
-<text x="46.0" y="596.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">Read the rungs as a chain of authority, not a timetable. The body that began as a nominated and indirectly elected</text>
-<text x="46.0" y="614.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">house ended by conferring adult suffrage on the country, which is the answer to the first charge.</text></svg><figcaption><span class="fignum">Fig 1</span><b>How the Assembly came to exist, and what it left behind</b>. The last rung is the answer to the first charge. A body chosen by one adult in six wrote Article 326, which gave the vote to every adult.</figcaption></figure>
+<!--FIG:ch03-ladder-->
 
-<p>The ladder is the shape of the half. Law comes first, in the Cabinet Mission's plan; election
+<p>The ladder is the shape of the half.</p>
+
+<p>Law comes first, in the Cabinet Mission's plan; election
 comes second, in the summer of 1946; the sitting comes third, in December; the drafting comes
 fourth, and takes the longest; the vote and the signature come last, in November 1949.</p>
 
-<h2 id="s3a-1" data-num="3A.1" data-nav="The mandate and the arithmetic" data-group="Part A · The record"><span class="n">3A.1</span>The mandate: 389 seats, and why 299 was a different Assembly</h2>
+<h2 id="s3a-1" data-num="3.1" data-nav="The mandate and the arithmetic" data-group="Part A · The record"><span class="n">3.1</span>The mandate: 389 seats, and why 299 was a different Assembly</h2>
 
-<p>The Assembly was not created by an Indian law. It was created by a paragraph in a British
-plan. The <b>Cabinet Mission</b> of 1946, three ministers sent by Attlee, proposed on
-<b>16 May 1946</b> a constitution making body of <b>389</b> members. British India was to send
+<p>The Assembly was not created by an Indian law.</p>
+
+<p>It was created by a British plan, which fixed the House at <b>389</b> seats in all.</p>
+
+<p>The <b>Cabinet Mission</b> of 1946, three ministers sent by Attlee, proposed on
+<b>16 May 1946</b> a constitution making body of <b>389</b> members.</p>
+
+<p>British India was to send
 <b>296</b>, of whom 292 came from the eleven Governors' Provinces and four from the Chief
-Commissioners' Provinces of Delhi, Ajmer-Merwara, Coorg and British Baluchistan. The princely
+Commissioners' Provinces of Delhi, Ajmer-Merwara, Coorg and British Baluchistan.</p>
+
+<p>The princely
 states were to send <b>93</b>, and those members were to be <b>nominated by the rulers</b>.
 Seats were allotted at roughly <b>one for every million people</b>.<sup>‡</sup></p>
 
-<p>Two features of that arithmetic decide everything that follows. The first is that the
-Assembly was <b>partly elected and partly nominated</b>. The second is that the election was
+<p>Two features of that arithmetic decide everything that follows.</p>
+
+<p>The first is that the
+Assembly was <b>partly elected and partly nominated</b>.</p>
+
+<p>The second is that the election was
 <b>indirect</b>: the voters were the members of the provincial legislative assemblies, not the
 people, and they voted community by community, General, Muslim and Sikh, by proportional
 representation with a single transferable vote.<sup>‡</sup></p>
 
-<p>Elections to the 296 British Indian seats were held in <b>July and August 1946</b>. The
+<p>Elections to the 296 British Indian seats were held in <b>July and August 1946</b>.</p>
+
+<p>The
 Congress won <b>208</b>, the Muslim League <b>73</b>, and independents and small groups
-<b>15</b>. The 93 princely state seats were never filled, because the states stayed away. Then
+<b>15</b>.</p>
+
+<p>The <b>1946 scheme</b> never filled the 93 princely state seats, because the states
+stayed away at first; after accession the states sent <b>70</b> representatives by a different
+process, which is why the House of 299 carries 70 from the states.</p>
+
+<p>Then
 Partition cut the Assembly in half. The members from the areas that became Pakistan ceased to
 attend, and the House settled at <b>299</b>, of whom <b>229</b> came from the provinces and
 <b>70</b> from the states that acceded.<sup>‡</sup></p>
 
-<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 558" style="display:block;width:100%;height:auto" data-layout="bars" role="img" aria-label="Six bars share one baseline: the plan allotted 389 seats, British India was to send 296 and the princes 93, and the Assembly that adopted the text had 299 members, 229 from the provinces and 70 from the states."><defs><marker id="ar-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="558" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17" fill="#23211e" font-weight="600">The seat arithmetic, 1946 to 1949</text><line x1="320.0" y1="74.0" x2="320.0" y2="374.0" stroke="#6f675c" stroke-width="1.4"/>
-<line x1="320.0" y1="374.0" x2="886.0" y2="374.0" stroke="#6f675c" stroke-width="1.4" marker-end="url(#ar-2)"/>
-<text x="306.0" y="112.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e" text-anchor="end">Allotted in 1946</text>
-<rect x="322.0" y="96.0" width="540.0" height="24.0" rx="4" fill="#33475b" stroke="#33475b" stroke-width="0"/>
-<text x="872.0" y="113.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#33475b" font-weight="600">389</text>
-<text x="306.0" y="158.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e" text-anchor="end">British India</text>
-<rect x="322.0" y="142.0" width="410.9" height="24.0" rx="4" fill="#96603f" stroke="#96603f" stroke-width="0"/>
-<text x="742.9" y="159.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#96603f" font-weight="600">296</text>
-<text x="306.0" y="204.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e" text-anchor="end">Princely states</text>
-<rect x="322.0" y="188.0" width="129.1" height="24.0" rx="4" fill="#8b7434" stroke="#8b7434" stroke-width="0"/>
-<text x="461.1" y="205.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#8b7434" font-weight="600">93</text>
-<text x="306.0" y="250.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e" text-anchor="end">After Partition</text>
-<rect x="322.0" y="234.0" width="415.1" height="24.0" rx="4" fill="#3e5a4c" stroke="#3e5a4c" stroke-width="0"/>
-<text x="747.1" y="251.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#3e5a4c" font-weight="600">299</text>
-<text x="306.0" y="296.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e" text-anchor="end">From the provinces</text>
-<rect x="322.0" y="280.0" width="317.9" height="24.0" rx="4" fill="#33475b" stroke="#33475b" stroke-width="0"/>
-<text x="649.9" y="297.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#33475b" font-weight="600">229</text>
-<text x="306.0" y="342.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e" text-anchor="end">From the states</text>
-<rect x="322.0" y="326.0" width="97.2" height="24.0" rx="4" fill="#74383c" stroke="#74383c" stroke-width="0"/>
-<text x="429.2" y="343.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#74383c" font-weight="600">70</text>
-<text x="886.0" y="396.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#6f675c" text-anchor="end">seats</text>
-<text x="44.0" y="396.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#6f675c">the 93 princely seats were never filled; Partition removed 90 members</text>
-<rect x="28" y="434" width="924" height="88" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
-<rect x="28" y="434" width="4" height="88" fill="#8b7434"/>
-<text x="46.0" y="454.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
-<text x="46.0" y="474.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">The two falls are different in kind. The 93 princely seats were never filled, because the states stayed out; the drop</text>
-<text x="46.0" y="492.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">from 389 to 299 is Partition, which removed the members from the areas that became Pakistan. A candidate who says "the</text>
-<text x="46.0" y="510.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">Assembly had 389 members" is describing a house that never met.</text></svg><figcaption><span class="fignum">Fig 2</span><b>The Assembly shrank by ninety members before it wrote anything</b>. 389 planned, 296 elected, 93 nominated and never filled, 299 after Partition. The House that adopted the Constitution is not the House that was elected in 1946.</figcaption></figure>
+<!--FIG:ch03-seats-->
 
-<p>This is the first place where the room and the country part company, and it may be stated plainly. The Assembly that adopted the Constitution in November 1949 was <b>not the Assembly
-that was elected in 1946</b>. It was smaller by ninety members, it had lost the party that spoke
+<p>This is the first place where the room and the country part company, and it may be stated plainly.</p>
+
+<p>The Assembly that adopted the Constitution in November 1949 was <b>not the Assembly
+that was elected in 1946</b>.</p>
+
+<p>It was smaller by ninety members, it had lost the party that spoke
 for a quarter of the population, and it had gained, in exchange, the freedom to write a
-Constitution for a state that no longer had to hold together a Muslim-majority east and west.
+Constitution for a state that no longer had to hold together a Muslim-majority east</p>
+
+<p>And west.
 Every argument in 3B about what the Assembly was and was not runs through this one fact.</p>
 
-<h2 id="s3a-2" data-num="3A.2" data-nav="Who voted, and how a member was chosen" data-group="Part A · The record"><span class="n">3A.2</span>Who voted, and how a member was chosen</h2>
+<h2 id="s3a-2" data-num="3.2" data-nav="Who voted, and how a member was chosen" data-group="Part A · The record"><span class="n">3.2</span>Who voted, and how a member was chosen</h2>
 
 <p>The chain from the people to the Assembly had two restricted links, and most accounts mention
 only one. The second link, the indirect election, is well known. The first, the franchise, is
 where the real restriction lay.</p>
 
 <p>Voting for the provincial assemblies in 1946 was governed by the franchise of the
-<b>Government of India Act 1935</b>. That franchise was property and tax and education based. It
+<b>Government of India Act 1935</b>.</p>
+
+<p>That franchise was property and tax and education based.</p>
+
+<p>It
 enfranchised about <b>30 million</b> people in the provincial elections of 1937, roughly
 <b>one sixth of the adult population</b>, and by 1946 the provincial rolls had grown to about
-<b>41 million</b>, which careful counts put between a fifth and a quarter of adults. For the
+<b>41 million</b>, which careful counts put between a fifth and a quarter of adults.</p>
+
+<p>For the
 central assembly the electorate was smaller still, about <b>one per cent of adults</b>. The three
 figures are the estimates used in the standard accounts of the franchise, not a single official
 return, and are marked accordingly.<sup>‡</sup></p>
 
-<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 310" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="flow" role="img" aria-label="An arrow runs from about forty one million provincial voters to the provincial legislative assemblies and from them to the 296 elected members of the Constituent Assembly, with a note that the 93 princely state seats were nominated rather than elected."><defs><marker id="ar-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="310" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17" fill="#23211e" font-weight="600">Two filters between the people and the Assembly</text><rect x="60.0" y="88.0" width="269.3" height="62.0" rx="8" fill="#f3e9e1" stroke="#96603f" stroke-width="1.2"/>
-<text x="72.0" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">About 41 million voters, 1946</text>
-<line x1="329.3" y1="119.0" x2="351.3" y2="119.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-3)"/>
-<rect x="355.3" y="88.0" width="269.3" height="62.0" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.2"/>
-<text x="367.3" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">Provincial legislators</text>
-<line x1="624.7" y1="119.0" x2="646.7" y2="119.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-3)"/>
-<rect x="650.7" y="88.0" width="269.3" height="62.0" rx="8" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.2"/>
-<text x="662.7" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">Constituent Assembly, 296 elected</text>
-<rect x="28" y="168" width="924" height="106" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
-<rect x="28" y="168" width="4" height="106" fill="#8b7434"/>
-<text x="46.0" y="188.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
-<text x="46.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">The textbooks usually describe the second filter, the indirect election, and stop there. The first filter is the one</text>
-<text x="46.0" y="226.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">that did the work: the franchise of 1935 was about one sixth of adults, so the provincial legislator himself answered</text>
-<text x="46.0" y="244.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">to a fraction of the population. Two restricted links, not one, and the communal roll made the second link communal as</text>
-<text x="46.0" y="262.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">well. Article 325 is the answer to both, written by the body that was elected that way.</text></svg><figcaption><span class="fignum">Fig 3</span><b>Who chose whom, in 1946</b>. A voter chose a provincial legislator, and the legislator chose a member of the Assembly. The Assembly was twice removed from the people, and communally chosen at the second step.</figcaption></figure>
+<!--FIG:ch03-chain-->
 
-<p>The figure is to be followed from left to right, and the effect of the charge then becomes visible. An
-elector chose a member of a provincial assembly. That member, with his colleagues, chose the
+<p>The figure is to be followed from left to right, and the effect of the charge then becomes visible.</p>
+
+<p>An
+elector chose a member of a provincial assembly.</p>
+
+<p>That member, with his colleagues, chose the
 members of the Constituent Assembly. A member of the Constituent Assembly therefore answered to
 a few hundred provincial legislators, and those legislators answered to a fraction of the adult
 population. <b>Two filters, not one.</b></p>
 
-<p>There is a further wrinkle that the textbooks usually skip. Because the election was
-community-wise, the provincial legislator voted for the Assembly as a member of his community's electoral college, and not as a citizen. The Assembly was therefore <b>communally chosen</b> as well as indirectly chosen, and the same communal principle it was elected on had to be
-dismantled by the Constitution it wrote. Article 325, one general electoral roll, is the answer
+<p>There is a further wrinkle that the textbooks usually skip.</p>
+
+<p>Because the election was
+community-wise, the provincial legislator voted for the Assembly as a member of his community's electoral college, and not as a citizen.</p>
+
+<p>The Assembly was therefore <b>communally chosen</b> as well as indirectly chosen, and the same communal principle it was elected on had to be
+dismantled by the Constitution it wrote.</p>
+
+<p>Article 325, one general electoral roll, is the answer
 to the method of the Assembly's own election.</p>
 
-<h2 id="s3a-3" data-num="3A.3" data-nav="Who sat in the room" data-group="Part A · The record"><span class="n">3A.3</span>Who sat in the room</h2>
+<h2 id="s3a-3" data-num="3.3" data-nav="Who sat in the room" data-group="Part A · The record"><span class="n">3.3</span>Who sat in the room</h2>
 
 <p>On <b>9 December 1946, at eleven in the morning</b>, the Assembly met in the Constitution Hall
 in New Delhi. <b>207</b> members were present, and <b>nine of them were women</b>. The League's
-members were not there. The Assembly elected <b>Sachchidananda Sinha</b>, its oldest member, as
-temporary Chairman on what Indian accounts call the French practice, and two days later chose
-<b>Rajendra Prasad</b> as its permanent President, with <b>H. C. Mookherjee</b> and
-<b>V. T. Krishnamachari</b> as Vice Presidents. <b>B. N. Rau</b> was Constitutional
-Adviser.<sup>‡</sup></p>
+members were not there.</p>
 
-<p>Fifteen women served in the Assembly over its life. The list is worth knowing because it is
-asked: <b>Ammu Swaminathan, Annie Mascarene, Begum Aizaz Rasul, Dakshayani Velayudhan, Durgabai
-Deshmukh, Hansa Mehta, Kamla Chaudhri, Leela Roy, Malati Choudhury, Purnima Banerji, Rajkumari
-Amrit Kaur, Renuka Ray, Sarojini Naidu, Sucheta Kripalani</b> and <b>Vijayalakshmi
-Pandit</b>.<sup>‡</sup></p>
+<p>The House elected <b>Sachchidananda Sinha</b>, its oldest member, as temporary Chairman on what
+Indian accounts call the French practice.</p>
 
-<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 510" style="display:block;width:100%;height:auto" data-layout="ch03_room" role="img" aria-label="A grid of 207 dots, one for each member present at the first sitting, with nine dots marked in crimson for the nine women; the League benches were empty."><defs><marker id="ar-4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="510" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17" fill="#23211e" font-weight="600">The room on 9 December 1946, at eleven in the morning</text><circle cx="62.0" cy="108.0" r="6.4" fill="#74383c" stroke="#fdfcf8" stroke-width="1.2"/>
+<p>On <b>11 December 1946</b> it chose <b>Rajendra
+Prasad</b> as permanent President. The two Vice Presidents followed, <b>H. C. Mookherjee</b> on
+<b>25 January 1947</b> and <b>V. T. Krishnamachari</b> on <b>16 July 1947</b>, and <b>B. N. Rau</b>
+served as Constitutional Adviser.</p>
+
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980.0 566.0" style="display:block;width:980.0px;height:auto" data-layout="ch03_room" role="img" aria-label="A grid of 207 dots, one for each member present at the first sitting, with nine dots marked in crimson for the nine women; the League benches were empty." data-facsimile="own" data-facsimile-scale="1.0"><defs><marker id="ar-4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="566" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17" fill="#23211e" font-weight="600">The room on 9 December 1946, at eleven in the morning</text><circle cx="62.0" cy="108.0" r="6.4" fill="#74383c" stroke="#fdfcf8" stroke-width="1.2"/>
 <circle cx="99.0" cy="108.0" r="6.4" fill="#74383c" stroke="#fdfcf8" stroke-width="1.2"/>
 <circle cx="136.0" cy="108.0" r="6.4" fill="#74383c" stroke="#fdfcf8" stroke-width="1.2"/>
 <circle cx="173.0" cy="108.0" r="6.4" fill="#74383c" stroke="#fdfcf8" stroke-width="1.2"/>
@@ -620,107 +393,105 @@ Pandit</b>.<sup>‡</sup></p>
 <line x1="62.0" y1="360.0" x2="190.0" y2="360.0" stroke="#74383c" stroke-width="1.6" marker-end="url(#ar-4)"/>
 <text x="200.0" y="364.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#74383c" font-weight="600">nine women, positions not recorded</text>
 <text x="62.0" y="390.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#6f675c">Each dot is one member present at 11 a.m. on 9 December 1946. 207 dots: 198 men, 9 women.</text>
-<rect x="28" y="386" width="924" height="88" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
-<rect x="28" y="386" width="4" height="88" fill="#8b7434"/>
-<text x="46.0" y="406.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
-<text x="46.0" y="426.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">This is the only composition figure the record can carry honestly. The count of 207 and the count of 9 are both</text>
-<text x="46.0" y="444.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">sourced; the proportion of lawyers, landlords and teachers is not, and no such figure is drawn here. Where a figure</text>
-<text x="46.0" y="462.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">would need an estimate, the chapter states the counts it can defend instead.</text></svg><figcaption><span class="fignum">Fig 4</span><b>The room on the first day: 207 members, nine of them women</b>. Every dot is a member who signed the attendance register on 9 December 1946. Nine of the 207 were women, and fifteen women served in the Assembly in all.</figcaption></figure>
+<rect x="28" y="430" width="924" height="88" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="430" width="4" height="88" fill="#8b7434"/>
+<text x="46.0" y="450.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="470.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">This is the only composition figure the record can carry honestly. The count of 207 and the count of 9 are both</text>
+<text x="46.0" y="488.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">sourced; the proportion of lawyers, landlords and teachers is not, and no such figure is drawn here. Where a figure</text>
+<text x="46.0" y="506.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">would need an estimate, the chapter states the counts it can defend instead.</text></svg><figcaption><b>The room on the first day: 207 members, nine of them women</b>. Every dot is a member who signed the attendance register on 9 December 1946. Nine of the 207 were women, and fifteen women served in the Assembly in all.</figcaption></figure>
 
-<p>Every figure in the picture is from the record, and none of them is an estimate. What the picture cannot show is the matter with which the charge is concerned: the <b>professions</b> of the members. No reliable aggregate exists, and this chapter will not invent one. What can be said is
-that lawyers were numerous enough to shape the drafting, that the Drafting Committee of seven
-was composed of lawyers and administrators, one of whom was also an economist, and that the House also contained landlords, trade
-unionists, doctors, journalists and teachers who had spent their lives in jail rather than in
-court. The composition of the House is therefore <b>mixed and documented in parts</b>, and a
-candidate who writes "mainly lawyers and landlords" is stating a plausible impression, not a
-measured fact. Say what is measured, and say the rest as an argument.</p>
+<p>Fifteen women served over the Assembly's life, each named below with the seat she held. The
+roll is short enough to learn, and the map behind it is usually left out.</p>
 
-<h2 id="s3a-4" data-num="3A.4" data-nav="The committees" data-group="Part A · The record"><span class="n">3A.4</span>The committees, and the men who chaired them</h2>
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1038.8 669.9" style="display:block;width:1038.8px;height:auto" data-layout="tiles" role="img" aria-label="Fifteen tiles name every woman member of the Constituent Assembly with her constituency and seat: five from the United Provinces, three from Madras, two from West Bengal, and one each from Travancore and Cochin, Bombay, Orissa, the Central Provinces and Berar, and Bihar. One held a Muslim reserved seat." data-facsimile="own" data-facsimile-scale="1.06"><g transform="scale(1.06)"><rect x="0" y="0" width="980" height="632" fill="#fdfcf8"/><text x="24" y="34" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17" font-weight="600" fill="#23211e">Fifteen women, and where each was returned</text><text x="24" y="56" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#6f675c">Every woman member of the Assembly, with the constituency she came from and the seat she held</text><line x1="24" y1="66" x2="660" y2="66" stroke="#8b7434" stroke-width="1.6"/><line x1="26" y1="66" x2="26" y2="72" stroke="#8b7434" stroke-width="1.6"/><polygon points="26,76 20,66 32,66" fill="#8b7434"/><line x1="342" y1="66" x2="342" y2="72" stroke="#8b7434" stroke-width="1.6"/><polygon points="342,76 336,66 348,66" fill="#8b7434"/><line x1="658" y1="66" x2="658" y2="72" stroke="#8b7434" stroke-width="1.6"/><polygon points="658,76 652,66 664,66" fill="#8b7434"/><rect x="24" y="74" width="4" height="76" rx="2" fill="#8b7434"/><text x="40" y="96" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.4" font-weight="700" fill="#8b7434">MADRAS</text><text x="40" y="119" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="13" font-weight="600" fill="#23211e">Ammu Swaminathan</text><text x="40" y="138" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#6f675c">General seat</text><rect x="340" y="74" width="4" height="76" rx="2" fill="#8b7434"/><text x="356" y="96" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.4" font-weight="700" fill="#8b7434">TRAVANCORE AND COCHIN UNION</text><text x="356" y="119" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="13" font-weight="600" fill="#23211e">Annie Mascarene</text><text x="356" y="138" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#6f675c">General seat</text><rect x="656" y="74" width="4" height="76" rx="2" fill="#8b7434"/><text x="672" y="96" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.4" font-weight="700" fill="#8b7434">UNITED PROVINCES</text><text x="672" y="119" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="13" font-weight="600" fill="#23211e">Begum Aizaz Rasul</text><text x="672" y="138" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#6f675c">Muslim reserved seat</text><rect x="24" y="160" width="4" height="76" rx="2" fill="#8b7434"/><text x="40" y="182" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.4" font-weight="700" fill="#8b7434">MADRAS</text><text x="40" y="205" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="13" font-weight="600" fill="#23211e">Dakshayani Velayudan</text><text x="40" y="224" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#6f675c">General seat</text><rect x="340" y="160" width="4" height="76" rx="2" fill="#8b7434"/><text x="356" y="182" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.4" font-weight="700" fill="#8b7434">MADRAS</text><text x="356" y="205" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="13" font-weight="600" fill="#23211e">G. Durgabai</text><text x="356" y="224" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#6f675c">General seat</text><rect x="656" y="160" width="4" height="76" rx="2" fill="#8b7434"/><text x="672" y="182" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.4" font-weight="700" fill="#8b7434">BOMBAY</text><text x="672" y="205" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="13" font-weight="600" fill="#23211e">Hansa Mehta</text><text x="672" y="224" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#6f675c">General seat</text><rect x="24" y="246" width="4" height="76" rx="2" fill="#8b7434"/><text x="40" y="268" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.4" font-weight="700" fill="#8b7434">UNITED PROVINCES</text><text x="40" y="291" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="13" font-weight="600" fill="#23211e">Kamla Chaudhri</text><text x="40" y="310" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#6f675c">General seat</text><rect x="340" y="246" width="4" height="76" rx="2" fill="#8b7434"/><text x="356" y="268" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.4" font-weight="700" fill="#8b7434">WEST BENGAL</text><text x="356" y="291" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="13" font-weight="600" fill="#23211e">Leela Ray</text><text x="356" y="310" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#6f675c">General seat</text><rect x="656" y="246" width="4" height="76" rx="2" fill="#8b7434"/><text x="672" y="268" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.4" font-weight="700" fill="#8b7434">ORISSA</text><text x="672" y="291" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="13" font-weight="600" fill="#23211e">Malati Chowdhury</text><text x="672" y="310" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#6f675c">General seat</text><rect x="24" y="332" width="4" height="76" rx="2" fill="#8b7434"/><text x="40" y="354" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.4" font-weight="700" fill="#8b7434">UNITED PROVINCES</text><text x="40" y="377" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="13" font-weight="600" fill="#23211e">Purnima Banerji</text><text x="40" y="396" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#6f675c">General seat</text><rect x="340" y="332" width="4" height="76" rx="2" fill="#8b7434"/><text x="356" y="354" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.4" font-weight="700" fill="#8b7434">CENTRAL PROVINCES AND BERAR</text><text x="356" y="377" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="13" font-weight="600" fill="#23211e">Rajkumari Amrit Kaur</text><text x="356" y="396" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#6f675c">General seat</text><rect x="656" y="332" width="4" height="76" rx="2" fill="#8b7434"/><text x="672" y="354" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.4" font-weight="700" fill="#8b7434">WEST BENGAL</text><text x="672" y="377" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="13" font-weight="600" fill="#23211e">Renuka Ray</text><text x="672" y="396" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#6f675c">General seat</text><rect x="24" y="418" width="4" height="76" rx="2" fill="#8b7434"/><text x="40" y="440" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.4" font-weight="700" fill="#8b7434">BIHAR</text><text x="40" y="463" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="13" font-weight="600" fill="#23211e">Sarojini Naidu</text><text x="40" y="482" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#6f675c">General seat</text><rect x="340" y="418" width="4" height="76" rx="2" fill="#8b7434"/><text x="356" y="440" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.4" font-weight="700" fill="#8b7434">UNITED PROVINCES</text><text x="356" y="463" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="13" font-weight="600" fill="#23211e">Sucheta Kripalani</text><text x="356" y="482" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#6f675c">General seat</text><rect x="656" y="418" width="4" height="76" rx="2" fill="#8b7434"/><text x="672" y="440" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.4" font-weight="700" fill="#8b7434">UNITED PROVINCES</text><text x="672" y="463" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="13" font-weight="600" fill="#23211e">Vijayalakshmi Pandit</text><text x="672" y="482" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#6f675c">General seat</text><rect x="24" y="508" width="932" height="92" rx="7" fill="#f2eddd" stroke="#ddd5c6"/><rect x="24" y="508" width="4" height="92" fill="#8b7434"/><text x="44" y="530" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" font-weight="700" fill="#8b7434">WHAT THIS SHOWS</text><text x="44" y="552" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211e">Nine women signed the register on 9 December 1946, and fifteen served over the life of the Assembly.</text><text x="44" y="569" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211e">Five were returned from the United Provinces and three from Madras, and one held a Muslim reserved seat.</text><text x="44" y="586" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211e">These are the seats as recorded; what each woman said on the floor is told where the debates are told.</text></g></svg><figcaption><b>Fifteen women, and where each was returned</b>. The full list of women members with the constituency and the seat each held, from the Assembly roll.</figcaption></figure>
+
+<p>Behind the chair stood a Secretary, a Chief Draftsman, a Constitutional Adviser, and an elephant for a seal.</p>
+
+<div class="gridwrap"><div class="tablewrap"><table class="grid">
+<caption>The officers and the seal of the Assembly</caption>
+<thead><tr><th>Who, and the office</th><th>What the office did</th></tr></thead>
+<tbody>
+<tr><td>H. V. R. Iyengar, Secretary to the Assembly</td><td>kept the Assembly's papers</td></tr>
+<tr><td>S. N. Mukherjee, Chief Draftsman</td><td>held the pen on the draft itself</td></tr>
+<tr><td>B. N. Rau, Constitutional Adviser</td><td>advised on the draft articles</td></tr>
+<tr><td>an elephant, seal of the Assembly</td><td>the emblem the House worked under</td></tr>
+</tbody></table></div></div>
+
+<p>What the picture cannot show is the <b>professions</b> of the members, and this chapter will not
+invent an aggregate.</p>
+
+<p>Lawyers were numerous enough to shape the drafting, and the <b>Drafting
+Committee</b> (the seven who turned resolutions into articles) was made of lawyers and
+administrators, one of whom was also an economist.</p>
+
+<p>Landlords, doctors, journalists and men who had spent more years in jail than in court sat in
+the same room. The composition is <b>mixed and documented in parts</b>, and "mainly lawyers and
+landlords" is an impression rather than a measurement.</p>
+
+<p><b>The trap.</b> Nine women were present on 9 December 1946, and fifteen served over the whole
+life of the Assembly.</p>
+
+<h2 id="s3a-4" data-num="3.4" data-nav="The committees" data-group="Part A · The record"><span class="n">3.4</span>The committees, and the men who chaired them</h2>
 
 <p>The Assembly did its thinking in committees and its deciding in the House. Eight major
 committees carried the work, and the largest had subcommittees beneath it.</p>
 
-<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 636" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="tree" role="img" aria-label="A root box for the Assembly branches into four chairmen, Nehru with three committees, Patel with two, Prasad with two and Ambedkar with the Drafting Committee, and each branch lists the committees under it."><defs><marker id="ar-5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="636" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17" fill="#23211e" font-weight="600">Eight committees, four chairmen, one Drafting Committee</text><rect x="44.0" y="82.0" width="206.0" height="62.0" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.4"/>
-<text x="58.0" y="107.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211e" font-weight="600">The Assembly</text>
-<line x1="250.0" y1="109.0" x2="284.0" y2="109.0" stroke="#33475b" stroke-width="1.5"/>
-<line x1="284.0" y1="109.0" x2="284.0" y2="432.0" stroke="#33475b" stroke-width="1.5"/>
-<line x1="284.0" y1="110.0" x2="310.0" y2="110.0" stroke="#3e5a4c" stroke-width="1.4" marker-end="url(#ar-5)"/>
-<rect x="310.0" y="88.0" width="288.0" height="50.0" rx="7" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.1"/>
-<text x="324.0" y="112.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211e" font-weight="600">Nehru · three committees</text>
-<line x1="600.0" y1="112.0" x2="632.0" y2="132.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-5)"/>
-<circle cx="636" cy="132" r="3" fill="#3e5a4c"/>
-<text x="648.0" y="136.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6f675c">Union Powers</text>
-<line x1="600.0" y1="112.0" x2="632.0" y2="158.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-5)"/>
-<circle cx="636" cy="158" r="3" fill="#3e5a4c"/>
-<text x="648.0" y="162.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6f675c">Union Constitution</text>
-<line x1="600.0" y1="112.0" x2="632.0" y2="184.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-5)"/>
-<circle cx="636" cy="184" r="3" fill="#3e5a4c"/>
-<text x="648.0" y="188.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6f675c">States, negotiating with the princes</text>
-<line x1="284.0" y1="234.0" x2="310.0" y2="234.0" stroke="#96603f" stroke-width="1.4" marker-end="url(#ar-5)"/>
-<rect x="310.0" y="212.0" width="288.0" height="50.0" rx="7" fill="#f3e9e1" stroke="#96603f" stroke-width="1.1"/>
-<text x="324.0" y="236.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211e" font-weight="600">Patel · two</text>
-<line x1="600.0" y1="236.0" x2="632.0" y2="256.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-5)"/>
-<circle cx="636" cy="256" r="3" fill="#96603f"/>
-<text x="648.0" y="260.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6f675c">Provincial Constitution</text>
-<line x1="600.0" y1="236.0" x2="632.0" y2="282.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-5)"/>
-<circle cx="636" cy="282" r="3" fill="#96603f"/>
-<text x="648.0" y="286.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6f675c">Advisory: rights, minorities, tribal areas</text>
-<line x1="284.0" y1="332.0" x2="310.0" y2="332.0" stroke="#8b7434" stroke-width="1.4" marker-end="url(#ar-5)"/>
-<rect x="310.0" y="310.0" width="288.0" height="50.0" rx="7" fill="#f2eddd" stroke="#8b7434" stroke-width="1.1"/>
-<text x="324.0" y="334.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211e" font-weight="600">Prasad · two</text>
-<line x1="600.0" y1="334.0" x2="632.0" y2="354.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-5)"/>
-<circle cx="636" cy="354" r="3" fill="#8b7434"/>
-<text x="648.0" y="358.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6f675c">Steering</text>
-<line x1="600.0" y1="334.0" x2="632.0" y2="380.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-5)"/>
-<circle cx="636" cy="380" r="3" fill="#8b7434"/>
-<text x="648.0" y="384.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6f675c">Rules of Procedure</text>
-<line x1="284.0" y1="430.0" x2="310.0" y2="430.0" stroke="#74383c" stroke-width="1.4" marker-end="url(#ar-5)"/>
-<rect x="310.0" y="408.0" width="288.0" height="50.0" rx="7" fill="#f1e5e5" stroke="#74383c" stroke-width="1.1"/>
-<text x="324.0" y="432.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211e" font-weight="600">Ambedkar · one</text>
-<line x1="600.0" y1="432.0" x2="632.0" y2="452.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-5)"/>
-<circle cx="636" cy="452" r="3" fill="#74383c"/>
-<text x="648.0" y="456.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6f675c">Drafting, seven members from 29 August 1947</text>
-<rect x="28" y="494" width="924" height="106" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
-<rect x="28" y="494" width="4" height="106" fill="#8b7434"/>
-<text x="46.0" y="514.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
-<text x="46.0" y="534.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">The concentration is the point. Three of the four chairmen were the men who would have formed a government in any</text>
-<text x="46.0" y="552.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">case, and the fourth was the lawyer who had drafted the constitutional case for the depressed classes. The Assembly</text>
-<text x="46.0" y="570.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">did not distribute work by seniority; it distributed it by who could carry a majority. The rights and the federation</text>
-<text x="46.0" y="588.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">came from the two men with the largest political followings, which is what a working constitution needs.</text></svg><figcaption><span class="fignum">Fig 5</span><b>Who chaired what, and why it mattered</b>. Nehru took the federation, Patel the rights and the provinces, Prasad the procedure, Ambedkar the Draft. The Drafting Committee had seven members and lost two of them to resignation and death.</figcaption></figure>
+<!--FIG:ch03-committees-->
 
-<p>Three committee facts are examined again and again. The <b>Drafting Committee</b> was
+<p>Three committee facts are examined again and again.</p>
+
+<p>The <b>Drafting Committee</b> was
 appointed on <b>29 August 1947</b> and had <b>seven</b> members, chaired by Ambedkar, and two of
-the seven did not finish: <b>B. L. Mitter</b> resigned on grounds of health and was replaced by
+the seven did not finish:</p>
+
+<p><b>B. L. Mitter</b> resigned on grounds of health and was replaced by
 <b>N. Madhava Rau</b>, and <b>D. P. Khaitan</b> died in 1948 and was replaced by <b>T. T.
-Krishnamachari</b>. The <b>Union Powers</b>, <b>Union Constitution</b> and <b>States</b>
-committees were chaired by <b>Nehru</b>. The <b>Provincial Constitution</b> committee and the
+Krishnamachari</b>.</p>
+
+<p>The <b>Union Powers</b>, <b>Union Constitution</b> and <b>States</b>
+committees were chaired by <b>Nehru</b>.</p>
+
+<p>The <b>Provincial Constitution</b> committee and the
 <b>Advisory Committee on Fundamental Rights, Minorities and Tribal and Excluded Areas</b> were
 chaired by <b>Patel</b>, with <b>Kripalani</b> chairing the Fundamental Rights subcommittee and
 <b>Mookherjee</b> the Minorities subcommittee.<sup>‡</sup></p>
 
-<p>The distribution of chairmanships bears on the charge of an elite document. The two men who
+<p>The distribution of chairmanships bears on the charge of an elite document.</p>
+
+<p>The two men who
 chaired the committees that produced the <i>rights</i> and the <i>federation</i> were the two
-men who would have been in government in any case. The Assembly did not distribute its work by
+men who would have been in government in any case.</p>
+
+<p>The Assembly did not distribute its work by
 seniority; it distributed it by who could carry a majority. That is a political body's
 behaviour, not a seminar's.</p>
 
-<h2 id="s3a-5" data-num="3A.5" data-nav="Eleven sessions, 165 days" data-group="Part A · The record"><span class="n">3A.5</span>Eleven sessions, 165 days, and the number that is wrong in the books</h2>
+<h2 id="s3a-5" data-num="3.5" data-nav="Eleven sessions, 165 days" data-group="Part A · The record"><span class="n">3.5</span>Eleven sessions, 165 days, and the number that is wrong in the books</h2>
 
-<p>Here the record and the textbooks part company, and the chapter follows the record. On
+<p>Here the record and the textbooks part company, and the chapter follows the record.</p>
+
+<p>On
 <b>25 November 1949</b>, in the speech that closes the drafting, Ambedkar gave the account in his
-own words: two years, eleven months and seventeen days since the Assembly first met; eleven
+own words: two years, eleven months and seventeen days since the Assembly first met;</p>
+
+<p>Eleven
 sessions; and "<b>these eleven sessions of the Constituent Assembly have consumed 165 days. Out
 of these, the Assembly spent 114 days for the consideration of the Draft
 Constitution</b>."<sup>‡</sup></p>
 
-<p>Most textbooks say <b>166 days</b>, and most say <b>eighteen days</b> rather than seventeen.
-One widely used archive gives 167 on one page and 166 on another. The safest line for a paper is
+<p>Most textbooks say <b>166 days</b>, and most say <b>eighteen days</b> rather than seventeen.</p>
+
+<p>One widely used archive gives 167 on one page and 166 on another.</p>
+
+<p>The safest line for a paper is
 the one the Chairman of the Drafting Committee gave on the floor of the House: <b>eleven
-sessions, 165 days, 114 of them on the Draft</b>. If a question offers 166 and 165, that is the
+sessions, 165 days, 114 of them on the Draft</b>.</p>
+
+<p>If a question offers 166 and 165, that is the
 kind of item that turns on which source the setter used, and an answer that says "165 by
 Ambedkar's own count, 166 in the textbooks" cannot be marked wrong.</p>
 
-<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 640" style="display:block;width:100%;height:auto" data-layout="timeline" role="img" aria-label="A vertical spine of nine dated beats from the first sitting on 9 December 1946 through the Objectives Resolution, the Drafting Committee, the published draft and the second reading to the adoption of 26 November 1949 and the last sitting of 24 January 1950."><defs><marker id="ar-6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="640" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17" fill="#23211e" font-weight="600">Eleven sessions, 165 days, and the dates that carry them</text><line x1="172.0" y1="68.0" x2="172.0" y2="481.0" stroke="#ddd5c6" stroke-width="1.6" marker-end="url(#ar-6)"/>
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980.0 640.0" style="display:block;width:980.0px;height:auto" data-layout="timeline" role="img" aria-label="A vertical spine of nine dated beats from the first sitting on 9 December 1946 through the Objectives Resolution, the Drafting Committee, the published draft and the second reading to the adoption of 26 November 1949 and the last sitting of 24 January 1950." data-facsimile="own" data-facsimile-scale="1.0"><defs><marker id="ar-6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="640" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17" fill="#23211e" font-weight="600">Eleven sessions, 165 days, and the dates that carry them</text><line x1="172.0" y1="68.0" x2="172.0" y2="481.0" stroke="#ddd5c6" stroke-width="1.6" marker-end="url(#ar-6)"/>
 <text x="58.0" y="92.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#74383c" font-weight="600">1946</text>
 <circle cx="172" cy="86" r="7" fill="#74383c" stroke="#fdfcf8" stroke-width="2"/>
 <text x="198.0" y="92.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211e">9 December: first sitting, 207 present</text>
@@ -741,124 +512,114 @@ Ambedkar's own count, 166 in the textbooks" cannot be marked wrong.</p>
 <text x="198.0" y="382.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211e">17 October: second reading ends, 114 days on the Draft</text>
 <text x="58.0" y="440.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#3e5a4c" font-weight="600">1949</text>
 <circle cx="172" cy="434" r="7" fill="#3e5a4c" stroke="#fdfcf8" stroke-width="2"/>
-<text x="198.0" y="440.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211e">26 November: adopted, and signed by 284</text>
+<text x="198.0" y="440.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211e">26 November: adopted by the Assembly</text>
 <text x="58.0" y="498.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#74383c" font-weight="600">1950</text>
 <circle cx="172" cy="492" r="7" fill="#74383c" stroke="#fdfcf8" stroke-width="2"/>
-<text x="198.0" y="498.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211e">24 January: last sitting. 26 January: in force</text>
+<text x="198.0" y="498.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211e">24 January: signed by 284. 26 January: in force</text>
 <rect x="28" y="516" width="924" height="88" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
 <rect x="28" y="516" width="4" height="88" fill="#8b7434"/>
 <text x="46.0" y="536.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
 <text x="46.0" y="556.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">Eleven sessions are compressed here into the nine beats that change something. The number to remember from the spine</text>
 <text x="46.0" y="574.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">is 114: that is how many of the 165 sitting days went on the Draft, clause by clause. The Assembly spent more than a</text>
-<text x="46.0" y="592.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">year deciding what it was for before it began deciding what it would say, which is the answer to the charge of haste.</text></svg><figcaption><span class="fignum">Fig 6</span><b>Eleven sessions, and the beat that matters</b>. The Spine runs 1946 to 1950. One hundred and fourteen of the 165 sitting days went on the Draft, and most of them were spent in the second reading.</figcaption></figure>
+<text x="46.0" y="592.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">year deciding what it was for before it began deciding what it would say, which is the answer to the charge of haste.</text></svg><figcaption><b>Eleven sessions, and the beat that matters</b>. The Spine runs 1946 to 1950. One hundred and fourteen of the 165 sitting days went on the Draft, and most of them were spent in the second reading.</figcaption></figure>
 
 <p>The eleven sessions divide into two halves, and the division is the one Ambedkar himself
-drew. The <b>first six</b> were spent on the Objectives Resolution and on the reports of the
-committees. The <b>seventh to the eleventh</b> were spent on the Draft Constitution. In other
+drew.</p>
+
+<p>The <b>first six</b> were spent on the Objectives Resolution and on the reports of the
+committees.</p>
+
+<p>The <b>seventh to the eleventh</b> were spent on the Draft Constitution. In other
 words, the Assembly spent more than a year deciding what it was for before it began deciding
 what it would say.</p>
 
-<h2 id="s3a-6" data-num="3A.6" data-nav="How a clause was made" data-group="Part A · The record"><span class="n">3A.6</span>How a clause was made</h2>
+<h2 id="s3a-6" data-num="3.6" data-nav="How a clause was made" data-group="Part A · The record"><span class="n">3.6</span>How a clause was made</h2>
 
 <p>The speed charge is answered or not answered by this sequence, so it should be at hand.</p>
 
-<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 322" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="flow" role="img" aria-label="Five boxes run left to right from the appointment of the Drafting Committee on 29 August 1947 through the published draft of February 1948 and the first reading of November 1948 to the clause by clause second reading and the third reading of November 1949."><defs><marker id="ar-7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="322" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17" fill="#23211e" font-weight="600">How a clause became text</text><rect x="60.0" y="88.0" width="151.2" height="74.0" rx="8" fill="#f2eddd" stroke="#8b7434" stroke-width="1.2"/>
-<text x="72.0" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">Drafting</text>
-<text x="72.0" y="130.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">Committee, 29 Aug</text>
-<text x="72.0" y="146.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">1947</text>
-<line x1="211.2" y1="125.0" x2="233.2" y2="125.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-7)"/>
-<rect x="237.2" y="88.0" width="151.2" height="74.0" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.2"/>
-<text x="249.2" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">Draft published,</text>
-<text x="249.2" y="130.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">Feb 1948</text>
-<line x1="388.4" y1="125.0" x2="410.4" y2="125.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-7)"/>
-<rect x="414.4" y="88.0" width="151.2" height="74.0" rx="8" fill="#f3e9e1" stroke="#96603f" stroke-width="1.2"/>
-<text x="426.4" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">First reading, Nov</text>
-<text x="426.4" y="130.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">1948</text>
-<line x1="565.6" y1="125.0" x2="587.6" y2="125.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-7)"/>
-<rect x="591.6" y="88.0" width="151.2" height="74.0" rx="8" fill="#f1e5e5" stroke="#74383c" stroke-width="1.2"/>
-<text x="603.6" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">Second reading,</text>
-<text x="603.6" y="130.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">114 days</text>
-<line x1="742.8" y1="125.0" x2="764.8" y2="125.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-7)"/>
-<rect x="768.8" y="88.0" width="151.2" height="74.0" rx="8" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.2"/>
-<text x="780.8" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">Third reading, 14</text>
-<text x="780.8" y="130.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">to 26 Nov 1949</text>
-<rect x="28" y="180" width="924" height="106" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
-<rect x="28" y="180" width="4" height="106" fill="#8b7434"/>
-<text x="46.0" y="200.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
-<text x="46.0" y="220.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">The first reading allowed general discussion and no amendments; the second reading is where the Assembly actually</text>
-<text x="46.0" y="238.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">legislated, article by article, for 114 days; the third reading allowed only amendments that followed from what had</text>
-<text x="46.0" y="256.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">already been decided. A member who wanted to change the text had one window, and the window was open for eleven</text>
-<text x="46.0" y="274.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">months.</text></svg><figcaption><span class="fignum">Fig 7</span><b>The five stages every article passed through</b>. A draft published in February 1948, eleven months of clause by clause debate, and three weeks of third reading. That is what the 165 days bought.</figcaption></figure>
+<!--FIG:ch03-drafting-->
 
 <p>The <b>Objectives Resolution</b> was moved by Nehru on <b>13 December 1946</b> and adopted on
-<b>22 January 1947</b>. That is six weeks of debate on a statement of aims, before a single
-article existed. The <b>Drafting Committee</b> was appointed on <b>29 August 1947</b>, eight
-months after the Assembly first sat. Its draft was published in <b>February 1948</b> for public
-comment, and comment came in. The <b>first reading</b> ran in November 1948, as a general
-discussion on the draft as a whole with no amendments allowed. The <b>second reading</b> ran from
-<b>15 November 1948 to 17 October 1949</b>, clause by clause, and this is where the 114 days
-went. The <b>third reading</b> ran from <b>14 to 26 November 1949</b>, and the Constitution was
-adopted on <b>26 November 1949</b>, and brought into force on <b>26 January 1950</b>. The signing
-came at the last sitting, on <b>24 January 1950</b>, when <b>284</b> of the 299 members appended
-their names to the two calligraphed copies, one in English and one in Hindi. Adoption and signature
-are two dates, and they are three months apart.<sup>‡</sup></p>
+<b>22 January 1947</b>.</p>
 
-<p>Set the two facts side by side. In calendar time the Assembly took under three years. In
+<p>That is six weeks of debate on a statement of aims, before a single
+article existed.</p>
+
+<p>The <b>Drafting Committee</b> was appointed on <b>29 August 1947</b>, eight
+months after the Assembly first sat.</p>
+
+<p>Its draft was published in <b>February 1948</b> for public
+comment, and comment came in. The <b>first reading</b> ran in November 1948, as a general
+discussion on the draft as a whole with no amendments allowed.</p>
+
+<p>The <b>second reading</b> ran from
+<b>15 November 1948 to 17 October 1949</b>, clause by clause, and this is where the 114 days
+went.</p>
+
+<p>The <b>third reading</b> ran from <b>14 to 26 November 1949</b>, and the Constitution was
+adopted on <b>26 November 1949</b>, and brought into force on <b>26 January 1950</b>.</p>
+
+<p>The signing
+came at the last sitting, on <b>24 January 1950</b>, when <b>284</b> of the 299 members appended
+their names to the two calligraphed copies, one in English and one in Hindi.</p>
+
+<p>Adoption and signature
+are two dates, 59 days apart, just under two months.<sup>‡</sup></p>
+
+<p>Set the two facts side by side.</p>
+
+<p>In calendar time the Assembly took under three years.</p>
+
+<p>In
 working time it sat 165 days, which is about five and a half months of ordinary office days, and
-it spent two thirds of them arguing one clause at a time. The charge of haste is, on this
+it spent two thirds of them arguing one clause at a time.</p>
+
+<p>The charge of haste is, on this
 record, a charge about the calendar and not about the work.</p>
 
-<h2 id="s3a-7" data-num="3A.7" data-nav="Who was not in the room" data-group="Part A · The record"><span class="n">3A.7</span>Who was not in the room</h2>
+<h2 id="s3a-7" data-num="3.7" data-nav="Who was not in the room" data-group="Part A · The record"><span class="n">3.7</span>Who was not in the room</h2>
 
 <p>The Muslim League's absence is the largest fact in the half and the easiest to state too
-quickly. The League had won <b>73</b> of the 78 Muslim seats in the elected half and had every
-reason to attend. It stayed away from the first sitting because it insisted on Pakistan, and its
-members left for good as Partition was executed. So the Constitution was written without the
+quickly.</p>
+
+<p>The League had won <b>73</b> of the 78 Muslim seats in the elected half and had every
+reason to attend.</p>
+
+<p>It stayed away from the first sitting because it insisted on Pakistan, and its
+members left for good as Partition was executed.</p>
+
+<p>So the Constitution was written without the
 party that spoke for the largest minority, and it was written by a House that had to answer the
 question the League had posed.</p>
 
-<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 406" style="display:block;width:100%;height:auto" data-layout="delta" role="img" aria-label="A before and after panel: on the left, what the League presence would have required, separate electorates and communal rolls; on the right, what the text says, one general electoral roll, reserved seats and the minority protections of Articles 25 to 30."><defs><marker id="ar-8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="406" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17" fill="#23211e" font-weight="600">What the empty benches foreclosed, and what the text says instead</text><rect x="40.0" y="74.0" width="360.0" height="180.0" rx="8" fill="white" stroke="#8b7434" stroke-width="1.3"/>
-<text x="56.0" y="98.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#8b7434" font-weight="600">If the League had sat</text>
-<circle cx="62" cy="120" r="4" fill="#74383c"/>
-<text x="76.0" y="124.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211e">separate electorates kept</text>
-<circle cx="62" cy="160" r="4" fill="#74383c"/>
-<text x="76.0" y="164.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211e">communal rolls in the text</text>
-<circle cx="62" cy="200" r="4" fill="#8b7434"/>
-<text x="76.0" y="204.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211e">the Union put to a bargain</text>
-<rect x="580.0" y="74.0" width="360.0" height="180.0" rx="8" fill="white" stroke="#3e5a4c" stroke-width="1.3"/>
-<text x="596.0" y="98.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#3e5a4c" font-weight="600">What the text actually says</text>
-<circle cx="602.0" cy="120" r="4" fill="#3e5a4c"/>
-<text x="616.0" y="124.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211e">Article 325: one general roll</text>
-<circle cx="602.0" cy="160" r="4" fill="#3e5a4c"/>
-<text x="616.0" y="164.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211e">reserved seats, not separate</text>
-<circle cx="602.0" cy="200" r="4" fill="#3e5a4c"/>
-<text x="616.0" y="204.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211e">Articles 25 to 30 protect</text>
-<text x="490.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#3e5a4c" text-anchor="middle" font-weight="600">1949</text>
-<text x="490.0" y="167.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#3e5a4c" text-anchor="middle" font-weight="600">Article 325</text>
-<line x1="406.0" y1="141.0" x2="574.0" y2="141.0" stroke="#6f675c" stroke-width="1.6" marker-end="url(#ar-8)"/>
-<rect x="28" y="264" width="924" height="106" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
-<rect x="28" y="264" width="4" height="106" fill="#8b7434"/>
-<text x="46.0" y="284.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
-<text x="46.0" y="304.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">The absence is a fact and the consequence runs against the intuition. The League had made separate electorates its</text>
-<text x="46.0" y="322.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">condition, and a House containing the League could not have written Article 325. It does not follow that the exclusion</text>
-<text x="46.0" y="340.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">was acceptable; it follows that the text is less communal than the politics that produced it, and that its authority</text>
-<text x="46.0" y="358.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">among those who lost the partition argument was never settled by the text itself.</text></svg><figcaption><span class="fignum">Fig 8</span><b>What the empty benches changed</b>. Separate electorates were the League position and its price. Without the League, the Assembly wrote one general roll, and the Constitution became less communal and less legitimate in the same move.</figcaption></figure>
+<!--FIG:ch03-absent-->
 
-<p>The consequence runs against the intuition. With the League in the room, the constitutional
+<p>The consequence runs against the intuition.</p>
+
+<p>With the League in the room, the constitutional
 settlement would have had to accommodate <b>separate electorates</b>, because that was the
-League's settled position and its price for participation. Without the League, the Assembly could
-do what the Congress had always said it wanted: <b>one general electoral roll</b>, in Article
-325, with reserved seats for the Scheduled Castes and Tribes instead of separate electorates.
-The absence made the Constitution <b>less communal in its machinery</b>, not more.</p>
+League's settled position and its price for participation.</p>
 
-<p>That is not a justification for exclusion, and the chapter does not offer one. It is an
+<p>Without the League, the Assembly could
+do what the Congress had always said it wanted: <b>one general electoral roll</b>, in Article
+325, with reserved seats for the Scheduled Castes and Tribes instead of separate electorates.</p>
+
+<p>The absence made the Constitution <b>less communal in its machinery</b>, not more.</p>
+
+<p>That is not a justification for exclusion, and the chapter does not offer one.</p>
+
+<p>It is an
 explanation of a result, and it carries an uncomfortable corollary that a good answer should
-state: the secular settlement of 1950 was written by the winners of the partition argument, and
-its authority among those who lost that argument was never settled by the text. Everything in
+state:</p>
+
+<p>The secular settlement of 1950 was written by the winners of the partition argument, and
+its authority among those who lost that argument was never settled by the text.</p>
+
+<p>Everything in
 the current affairs of this chapter, from the word "secular" in the Preamble to the politics of
 1976, runs back to this room and this absence.</p>
 
-<h2 id="s3a-8" data-num="3A.8" data-nav="The card" data-group="Part A · The record"><span class="n">3A.8</span>The card</h2>
+<h2 id="s3a-8" data-num="3.8" data-nav="The card" data-group="Part A · The record"><span class="n">3.8</span>The card</h2>
 
 <div class="box card" data-card="s3a-8"><span class="tag">The card · The Assembly, 1946 to 1950</span>
 <p><b>Why it existed.</b> The Cabinet Mission needed a body that could write a constitution
@@ -877,8 +638,107 @@ eleven months and seventeen days. Adopted 26 November 1949, in force 26 January 
 <p><b>For the paper.</b> 389 and 299; 296 and 93; 208, 73, 15; 207 and nine; 165 and 114; 284
 signatures. Six numbers, and every one of them is asked.</p>
 <p class="hi"><b>हिंदी में</b> · संविधान सभा · अप्रत्यक्ष निर्वाचन · सीमित मताधिकार · प्रतिनिधित्व का अनुपात · प्रारूप समिति · उद्देश्य प्रस्ताव</p>
+<h2 id="s3a-9" data-num="3.9" data-nav="The salient features" data-group="Part A · The record"><span class="n">3.9</span>The salient features, each with a home in the text</h2>
+
+<p>The phrase "salient features" is what an answer book writes when it has no list.</p>
+
+<p>This station
+turns the phrase into twelve rows with a home for each: the feature, the article or Part where the
+text carries it, the one line that shows it is there, and the one line of criticism the answer owes.</p>
+
+<p>Twelve is the count the standard list gives, and the count is half the value, because a list
+without a count is a paragraph with numbers in it.<sup>&#8225;</sup></p>
+
+<p>Every home in the second column is read from the Constitution itself. The criticisms are
+arguments about the text and not additions to it, so each one can be made in an answer without a
+further authority.</p>
+
+<div class="gridwrap"><div class="tablewrap"><table class="grid">
+<caption>Twelve features, and where each one lives in the text</caption>
+<thead><tr><th>Feature</th><th>Textual home</th><th>Proof in one line</th><th>Criticism in one line</th></tr></thead>
+<tbody>
+<tr><td>A written Constitution, and the longest of its generation</td>
+<td>Articles 1 to 395, with 8 schedules in 1950</td>
+<td>One signed text carries every rule, and the schedules carry the detail</td>
+<td>Its length is its own problem, because the same subject is often reached from two entries</td></tr>
+<tr><td>Rigid and flexible at the same time</td><td>Article 368</td>
+<td>The text sets out its own amendment procedure, and part of it needs the States as well</td>
+<td>A procedure that can amend the procedure is flexible by design, and this one has been used often</td></tr>
+<tr><td>A parliamentary executive</td><td>Articles 74 and 75</td>
+<td>The President acts on the advice of a Council of Ministers responsible to the House</td>
+<td>The President's choice of a Prime Minister after an election is left unwritten</td></tr>
+<tr><td>A federation with a strong centre</td>
+<td>Union, State and Concurrent Lists; Article 356</td>
+<td>Power is divided by list, and the Union List holds the subjects no State can do without</td>
+<td>The division is federal in form and centripetal in effect, and both the Concurrent List and Article 356 pull authority to the Union</td></tr>
+<tr><td>A single citizenship</td><td>Article 5</td>
+<td>There is one citizenship and no citizenship of a State</td>
+<td>A federation usually builds a second loyalty, and this one gives the States no citizen of their own</td></tr>
+<tr><td>An independent judiciary with the power of review</td>
+<td>Articles 32, 136 and 226</td>
+<td>A citizen may move the Supreme Court for a fundamental right, and a court may declare a law void</td>
+<td>The power is written broadly and its use is left to the judges, so the balance moves with the Court</td></tr>
+<tr><td>Fundamental rights that are enforceable</td><td>Part III, and Article 13</td>
+<td>A law that takes a right away is void, and the right is enforced by writ</td>
+<td>Every right in the Part carries its own exceptions, and the exceptions have done more work in court than the rights</td></tr>
+<tr><td>Fundamental duties</td><td>Part IVA, Article 51A</td>
+<td>The citizen is given duties in the same text that gives him rights</td>
+<td>A duty in this Part has no sanction of its own, so it binds the legislature and not the citizen</td></tr>
+<tr><td>Directive principles</td><td>Part IV, Articles 36 to 51</td>
+<td>The State is given goals, and the courts are told they cannot enforce them</td>
+<td>Article 37 makes them not justiciable, which is why the principles and the rights are set against each other</td></tr>
+<tr><td>Adult suffrage from the first election</td><td>Article 326</td>
+<td>The vote is given to every adult, and the first election was fought on it</td>
+<td>The promise was made before the machinery existed, and the roll had to be built by an administration that had never run a national election</td></tr>
+<tr><td>Emergency provisions</td><td>Articles 352, 356 and 360</td>
+<td>The Union may take over the government of a State, and rights may be suspended</td>
+<td>The Part that protects the citizen is the Part that lets the protection be withdrawn, and no consent is needed for the withdrawal</td></tr>
+<tr><td>An insulated public service and audit</td><td>Articles 315 and 148</td>
+<td>Appointments are made on the advice of a commission, and the accounts are audited by an officer the executive does not appoint at will</td>
+<td>The insulation is the whole value of the machinery and the whole difficulty of it, since a body that cannot be removed is also a body that cannot be corrected</td></tr>
+</tbody></table></div></div>
+<p class="panhint">Drag the table sideways to see every column.</p>
+
+<p>Two rows carry most of the marks.</p>
+
+<p><b>Federal with a strong centre</b> is the row a question on
+"is India federal" is asking for, and the answer is the second and third columns together:</p>
+
+<p>The form
+is federal because the lists divide power, and the effect is central because Article 356 lets the
+Union take a State's government.</p>
+
+<p><b>Rights and duties</b> is the pair that shows the design, because
+the same Part III that binds the State is followed by a Part IVA that asks something of the
+citizen and cannot be enforced against him.</p>
 </div>
-</div></div></div>
-<nav class="booknav"><a href="03-preamble.html">← Ch. 3</a><span class="sep">·</span><a href="index.html">Contents</a><span class="sep">·</span><a href="03b-the-charges.html">Ch. 3B →</a></nav>
-</body>
-</html>
+
+
+
+
+
+
+<section class="recall" data-recall="6">
+<h3>Retrieval check, six questions</h3>
+<p>Answer first, then scroll. Questions 1 to 3 are factual, 4 to 6 are relational, and every answer is stated in the sections above.</p>
+<ol class="recall">
+<li>By whom were the members of the Constituent Assembly chosen?</li>
+<li>Who chaired the Drafting Committee?</li>
+<li>How many sessions did the Assembly hold, and over how many days?</li>
+<li>Why was indirect election chosen rather than a general election?</li>
+<li>What did the committee system do that the floor could not?</li>
+<li>Who was not in the room, and what did their absence cost?</li>
+</ol>
+<h4>Answers</h4>
+<div class="tablewrap"><table class="tbl recall">
+<caption>Answers to the six questions, in order</caption>
+<thead><tr><th>No.</th><th>The answer, with the section it comes from</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>By the members of the provincial legislative assemblies, under the scheme in the Cabinet Mission plan, and not by the general electorate (section on the mandate and the arithmetic).</td></tr>
+<tr><td>2</td><td>Dr B.R. Ambedkar (section on the committees).</td></tr>
+<tr><td>3</td><td>Eleven sessions, 165 days of sitting (section on the eleven sessions).</td></tr>
+<tr><td>4</td><td>Because the provinces themselves had restricted franchises and the plan worked through the bodies that existed. A general election on adult franchise would have taken longer than the transfer of power allowed, so the plan used the assemblies as electors.</td></tr>
+<tr><td>5</td><td>It reduced a mass of competing proposals to a text with named authors and a single reporting line, so that the drafting committee received a settled set of recommendations. The floor could debate a clause; only a committee could produce one.</td></tr>
+<tr><td>6</td><td>The League's members after partition, and the electorate itself. The cost is legitimacy rather than accuracy: the Assembly's work is careful and its mandate is thin, which is why the charges in the next chapter are answered on composition and not on drafting.</td></tr>
+</tbody></table></div>
+</section>
