@@ -1,657 +1,435 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Amendment and Basic Structure</title>
-<style>
-:root{
-  --ink:#14161b; --soft:#3f4551; --mute:#6d7480; --rule:#e0dbd0;
-  --paper:#fffdf9; --panel:#fbf8f1; --saffron:#b3491a; --indigo:#33397f;
-  --green:#14604a; --crimson:#9c1c2b; --gold:#7d6218;
-  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
-  --sans:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-}
-*{box-sizing:border-box}
-html{font-size:19px}
-body{margin:0;background:#efece4;color:var(--ink);font-family:var(--serif);
-     line-height:1.62;-webkit-font-smoothing:antialiased}
-.page{max-width:47rem;margin:0 auto;background:var(--paper);
-      padding:4.5rem 3.4rem 6rem;box-shadow:0 1px 24px rgba(0,0,0,.08)}
-a{color:var(--indigo);text-decoration:none;border-bottom:1px solid rgba(51,57,127,.3)}
-a:hover{border-bottom-color:var(--indigo)}
-
-/* ---------- running head and plates ---------- */
-.runhead{font-family:var(--sans);font-size:.66rem;letter-spacing:.16em;
-  text-transform:uppercase;color:var(--mute);display:flex;justify-content:space-between;
-  border-bottom:1px solid var(--rule);padding-bottom:.5rem;margin-bottom:3rem}
-.chapopen{margin:0 0 3rem;border-bottom:3px double var(--rule);padding-bottom:2rem}
-.chapno{font-family:var(--sans);font-size:.72rem;letter-spacing:.28em;
-  text-transform:uppercase;color:var(--saffron)}
-.chapopen h1{font-size:2.5rem;line-height:1.13;margin:.7rem 0 1rem;font-weight:600;
-  letter-spacing:-.01em}
-.dek{font-size:1.12rem;color:var(--soft);font-style:italic;margin:0 0 1.4rem;max-width:38rem}
-.settles{font-family:var(--sans);font-size:.86rem;line-height:1.55;color:var(--soft);
-  background:var(--panel);border-left:3px solid var(--gold);padding:.9rem 1.1rem}
-.settles b{color:var(--ink)}
-
-/* ---------- text ---------- */
-h2{font-size:1.36rem;margin:3.2rem 0 .9rem;font-weight:600;line-height:1.28;
-   letter-spacing:-.005em}
-h2 .n{font-family:var(--sans);font-size:.78rem;color:var(--saffron);
-  letter-spacing:.1em;display:block;margin-bottom:.35rem}
-h3{font-size:1.04rem;margin:2rem 0 .5rem;font-weight:600;font-family:var(--sans)}
-p{margin:0 0 1.05rem}
-p.lead{font-size:1.06rem;color:var(--soft)}
-p.lead::first-letter{float:left;font-size:3.1rem;line-height:.86;padding:.18rem .5rem 0 0;
-  color:var(--saffron);font-weight:600}
-em{font-style:italic}
-/* Hindi gloss line on a card: a sentence of terms, not a sentence of prose */
-p.hi{font-family:var(--sans);font-size:.82rem;color:var(--soft);
-  border-left:3px solid rgba(125,98,24,.45);padding:.1rem 0 .1rem .7rem;margin:.7rem 0 0}
-p.hi b{color:var(--ink);font-weight:600}
-.hi{font-family:var(--sans);font-size:.92em;color:var(--soft);
-    background:rgba(125,98,24,.10);padding:0 .18em;border-radius:2px}
-strong{font-weight:600}
-blockquote{margin:1.6rem 0;padding:.2rem 0 .2rem 1.3rem;border-left:3px solid var(--rule);
-  font-style:italic;color:var(--soft)}
-ul,ol{margin:0 0 1.1rem;padding-left:1.4rem}
-li{margin:.3rem 0}
-
-/* ---------- figures: one idea, one figure, one place ---------- */
-figure.fig{margin:2.3rem 0;padding:0;break-inside:avoid;page-break-inside:avoid}
-figure.fig svg{width:100%;height:auto;display:block;background:#fff;
-  border:1px solid var(--rule);border-radius:3px;padding:.6rem}
-figure.fig.scene img{width:100%;height:auto;display:block;border-radius:3px;
-  border:1px solid var(--rule)}
-figcaption{font-family:var(--sans);font-size:.78rem;line-height:1.5;color:var(--soft);
-  margin-top:.7rem;padding-left:.2rem;border-left:2px solid var(--saffron);
-  padding-left:.8rem}
-figcaption b{color:var(--ink);font-weight:600}
-figcaption .fignum{display:block;font-size:.66rem;letter-spacing:.16em;
-  text-transform:uppercase;color:var(--mute);margin-bottom:.2rem}
-figcaption .what{display:block;margin-top:.35rem;color:var(--mute);font-size:.96em}
-
-/* ---------- boxes ---------- */
-.box{font-family:var(--sans);font-size:.87rem;line-height:1.55;margin:1.9rem 0;
-  padding:1.1rem 1.2rem;background:var(--panel);border:1px solid var(--rule);
-  border-top:3px solid var(--indigo);break-inside:avoid}
-.box .tag{display:block;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;
-  color:var(--indigo);margin-bottom:.45rem}
-.box.trap{border-top-color:var(--crimson)}.box.trap .tag{color:var(--crimson)}
-.box.mp{border-top-color:var(--green)}.box.mp .tag{color:var(--green)}
-.box.arg{border-top-color:var(--gold)}.box.arg .tag{color:var(--gold)}
-.box.def{border-top-color:var(--saffron)}.box.def .tag{color:var(--saffron)}
-.box.card{border-top-color:var(--indigo);background:var(--panel)}
-.box.card .tag{color:var(--indigo)}
-.box.card p{margin:.45rem 0}
-.box.card b{font-family:var(--sans);font-size:.72rem;letter-spacing:.04em;
-  text-transform:uppercase;color:var(--mute)}
-
-.box p:last-child{margin-bottom:0}
-.box ul{margin-bottom:0}
-
-/* ---------- demands, cues, micro-stories ---------- */
-ol.demands{margin:1rem 0 1.2rem;padding-left:1.5rem}
-ol.demands li{margin:.35rem 0}
-.cue{display:block;font-family:var(--sans);font-size:.76rem;color:var(--mute);
-  border-left:2px dotted var(--rule-strong);padding:.25rem 0 .25rem .7rem;margin:.9rem 0}
-.cue::before{content:"▸ ";color:var(--saffron)}
-.box.story{border-top-color:var(--gold)}
-.box.story .tag{color:var(--gold)}
-
-/* ---------- tables ---------- */
-table{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:.8rem;
-  margin:1.8rem 0;break-inside:avoid}
-caption{caption-side:top;text-align:left;font-family:var(--sans);font-size:.72rem;
-  letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding-bottom:.5rem}
-th,td{text-align:left;vertical-align:top;padding:.5rem .6rem;border-bottom:1px solid var(--rule)}
-th{font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);
-   border-bottom:1.5px solid var(--soft)}
-tbody tr:nth-child(even){background:rgba(0,0,0,.017)}
-
-/* ---------- the input-processing-output frame ---------- */
-.stage{display:block;font-family:var(--sans);font-size:.64rem;letter-spacing:.22em;
-  text-transform:uppercase;color:var(--mute);border-top:1px solid var(--rule);
-  padding-top:.55rem;margin:2.2rem 0 .9rem}
-.calc{font-family:var(--sans);font-size:.86em;color:var(--soft);
-  background:rgba(51,57,127,.07);padding:.05em .3em;border-radius:2px;
-  white-space:normal}
-table.pillar{font-size:.78rem}
-table.pillar th:nth-child(2){width:24%}
-table.pillar th:nth-child(3){width:14%}
-table.pillar td.ok,table.pillar td.ch{font-size:.68rem;letter-spacing:.06em;
-  text-transform:uppercase;font-weight:600;white-space:nowrap}
-table.pillar td.ok{color:var(--green)}
-table.pillar td.ch{color:var(--crimson)}
-/* comparison grid: six pillars x many Acts, horizontally scrollable */
-.gridwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;
-  border:1px solid var(--rule-strong,#d9d0bd);border-radius:10px}
-.gridwrap table.pillar{margin:0;min-width:920px;font-size:.73rem;border:0}
-.gridwrap table.pillar th{font-size:.62rem;padding:.45rem .5rem}
-.gridwrap table.pillar td{padding:.5rem .5rem;line-height:1.45}
-.gridwrap{position:relative;cursor:grab;scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
-.gridwrap.dragging{cursor:grabbing;user-select:none}
-.gridwrap::-webkit-scrollbar{height:10px}
-.gridwrap::-webkit-scrollbar-thumb{background:var(--rule);border-radius:10px}
-.gridwrap table.pillar th:first-child,.gridwrap table.pillar td:first-child{
-  position:sticky;left:0;z-index:2;background:var(--panel);box-shadow:1px 0 0 var(--rule)}
-.panhint{font-family:var(--sans);font-size:.7rem;line-height:1.5;color:var(--mute);
-  margin:-.6rem 0 1.8rem}
-.panhint::before{content:"\2194 ";font-weight:700}
-/* ---------- the exam hall ---------- */
-ol.drill{counter-reset:q;list-style:none;padding:0;margin:1.2rem 0}
-ol.drill>li{position:relative;padding:.75rem 0 .75rem 2.4rem;border-bottom:1px solid var(--rule);
-  font-size:.92rem;line-height:1.6}
-ol.drill>li::before{counter-increment:q;content:counter(q);position:absolute;left:0;top:.8rem;
-  font-family:var(--sans);font-size:.66rem;font-weight:700;color:var(--saffron);
-  background:var(--panel);border:1px solid var(--rule);border-radius:99px;
-  width:1.6rem;height:1.6rem;display:flex;align-items:center;justify-content:center}
-p.statusline{font-family:var(--sans);font-size:.78rem;line-height:1.55;color:var(--soft);background:var(--panel);border-left:3px solid var(--green);padding:.55rem .8rem;margin:-.2rem 0 1.6rem}
-ol.drill .mk{display:block;font-family:var(--sans);font-size:.72rem;color:var(--mute);
-  margin-top:.3rem}
-
-.gridwrap table.pillar td:first-child{min-width:120px}
-
-
-/* ---------- answer canvas ---------- */
-.answer{margin:2rem 0;border:1px solid var(--rule);background:#fff}
-.answer .q{font-family:var(--sans);font-size:.84rem;padding:.9rem 1.1rem;
-  border-bottom:1px solid var(--rule);background:var(--panel);color:var(--soft)}
-.answer .q b{color:var(--ink)}
-.answer .body{padding:1.1rem 1.2rem;font-size:.97rem}
-.answer .body p{line-height:1.7}
-.marks{font-family:var(--sans);font-size:.72rem;letter-spacing:.1em;
-  text-transform:uppercase;color:var(--saffron)}
-
-/* ---------- contents page ---------- */
-.title-page{text-align:center;padding:5rem 3rem 4rem;max-width:42rem;margin:0 auto;
-  background:var(--paper);box-shadow:0 1px 24px rgba(0,0,0,.08)}
-.title-page .kicker{font-family:var(--sans);font-size:.7rem;letter-spacing:.3em;
-  text-transform:uppercase;color:var(--saffron)}
-.title-page h1{font-size:2.7rem;margin:1.2rem 0 .4rem;font-weight:600;line-height:1.15}
-.title-page .sub{font-style:italic;color:var(--soft);font-size:1.1rem;margin-bottom:2.4rem}
-.bookpage{display:grid;grid-template-columns:216px minmax(0,1fr);gap:30px;align-items:start}
-.booktoc{position:sticky;top:18px;align-self:start;max-height:82vh;overflow:auto;
-  font-size:.78rem;line-height:1.5;border-right:1px solid var(--rule);padding-right:14px}
-.booktoc h2{font-family:var(--sans);font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;
-  color:var(--mute);margin:0 0 .6rem}
-.booktoc .grp{margin:.9rem 0 .3rem;font-family:var(--sans);font-size:.58rem;letter-spacing:.12em;
-  text-transform:uppercase;color:var(--mute);border-top:1px solid var(--rule);padding-top:.5rem}
-.booktoc a{display:block;color:var(--ink-soft);text-decoration:none;padding:.22rem 0}
-.booktoc a:hover{color:var(--ink);text-decoration:underline}
-.booktoc a b{font-family:var(--sans);font-size:.62rem;color:var(--mute);margin-right:.4rem}
-.bookbody{min-width:0}
-@media (max-width:920px){.bookpage{grid-template-columns:1fr}.booktoc{position:static;max-height:none;
-  border-right:0;padding-right:0;border-bottom:1px solid var(--rule);padding-bottom:12px}}
-.toc{text-align:left;margin-top:2.4rem;border-top:1px solid var(--rule);padding-top:1.6rem}
-.toc h2{font-family:var(--sans);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;
-  color:var(--mute);margin:0 0 1rem}
-.toc ol{list-style:none;padding:0;margin:0}
-.toc li{display:flex;gap:.8rem;align-items:baseline;padding:.55rem 0;
-  border-bottom:1px dotted var(--rule);font-size:.95rem}
-.toc li .num{font-family:var(--sans);font-size:.72rem;color:var(--mute);min-width:1.4rem}
-.toc li .t{flex:1}
-.toc li .state{font-family:var(--sans);font-size:.64rem;letter-spacing:.12em;
-  text-transform:uppercase;color:var(--mute)}
-.toc li.ready .state{color:var(--green)}
-.toc li.pending .t{color:var(--mute)}
-.foot{font-family:var(--sans);font-size:.76rem;color:var(--mute);margin-top:3rem;
-  border-top:1px solid var(--rule);padding-top:1rem}
-
-/* ---------- screen-only furniture ---------- */
-.booknav{position:fixed;left:0;right:0;bottom:0;background:rgba(20,22,27,.94);
-  font-family:var(--sans);font-size:.76rem;padding:.55rem 1rem;display:flex;
-  gap:1.2rem;justify-content:center;color:#cfc9bd;z-index:9}
-.booknav a{color:#f0ece2;border:0}
-.booknav .sep{color:#6d7480}
-@media (max-width:720px){
-  html{font-size:17px}
-  .page{padding:2.4rem 1.2rem 5rem}
-  .chapopen h1{font-size:1.9rem}
-  .booknav{gap:.7rem;font-size:.68rem}
-}
-/* ---------- print: the actual book ---------- */
-@page{size:A4;margin:20mm 18mm 18mm}
-@media print{
-  html{font-size:11.2pt}
-  body{background:#fff}
-  .page{box-shadow:none;max-width:none;padding:0;margin:0;background:#fff}
-  .booknav{display:none}
-  a{color:var(--ink);border:0}
-  h2{break-after:avoid;page-break-after:avoid}
-  figure.fig,table,.box,.answer{break-inside:avoid;page-break-inside:avoid}
-  .chapopen{break-after:page;page-break-after:avoid}
-  .runhead{position:running(head);border:0}
-}
-</style>
-</head>
-<body>
-<div class="page"><div class="bookpage"><nav class="booktoc"><h2>On this page</h2><div class="grp">Part 1 · The procedure</div><a href="#s9-0"><b>9.0</b>Two questions</a><div class="grp">Part 1 · The procedure</div><a href="#s9-1"><b>9.1</b>Three routes</a><div class="grp">Part 1 · The procedure</div><a href="#s9-2"><b>9.2</b>The procedure</a><div class="grp">Part 2 · The doctrine</div><a href="#s9-3"><b>9.3</b>The contest, 1951 to 1980</a><div class="grp">Part 2 · The doctrine</div><a href="#s9-4"><b>9.4</b>What the doctrine says</a><div class="grp">Part 2 · The doctrine</div><a href="#s9-5"><b>9.5</b>The judgment of 2024</a><div class="grp">Part 3 · The record</div><a href="#s9-6"><b>9.6</b>Amendment as government</a><div class="grp">Part 4 · The examination</div><a href="#s9-7"><b>9.7</b>The exam lens</a><div class="grp">Part 5 · Madhya Pradesh and the present</div><a href="#s9-8"><b>9.8</b>Madhya Pradesh</a><div class="grp">Part 5 · Madhya Pradesh and the present</div><a href="#s9-9"><b>9.9</b>Current affairs</a><div class="grp">Part 5 · Madhya Pradesh and the present</div><a href="#s9-10"><b>9.10</b>The card</a></nav><div class="bookbody"><div class="runhead"><span>The Constitution and How It Was Made</span><span>Chapter 9</span></div><div class="chapopen" data-chapter="9">
+<div class="chapopen" data-chapter="9">
 <span class="chapno">Chapter 9</span>
 <h1>The Power to Amend,<br>and Its Limit</h1>
-<p class="dek">Article 368 tells Parliament how to change the Constitution. The Supreme Court has
-added a second sentence that is not in the text: Parliament may change any part of it without destroying its basic structure. This chapter is about the procedure, the doctrine, and the fifty years of
-argument that produced both.</p>
+<p class="dek">Article 368 tells Parliament how to change the Constitution. The Supreme Court has added a second sentence that is not in the text: Parliament may change any part of it without destroying its basic structure.</p>
+
+<p class="dek">This chapter is about the procedure, the doctrine, and the fifty years of argument that produced both.</p>
 <div class="settles"><b>What this chapter settles.</b> The three routes to a change and the subjects
 each can reach; the procedure under Article 368, including the two details that are asked every year;
 the contest between Parliament and the Court from 1951 to 1980; the basic structure doctrine and the provisions it has struck down; the Ninth Schedule rule; and the judgment of 2024 on the Preamble.</div>
+
+<section class="chain" data-causal="6">
+<h3>How this chapter's rule came to exist, in six lines</h3>
+<div class="tablewrap"><table class="tbl chain">
+<caption>The causal spine of this chapter</caption>
+<thead><tr><th>The field</th><th>What it records here</th></tr></thead>
+<tbody>
+<tr><td><b>Demand</b></td><td>A constitution that had to be amendable to carry a social programme, against a claim that some parts of it must never be amendable at all.</td></tr>
+<tr><td><b>Actor</b></td><td>Parliament and the government on one side, the petitioners in the amendment cases on the other, and the Supreme Court as the institution that had to choose.</td></tr>
+<tr><td><b>Forum</b></td><td>Parliament under Article 368, and the Court in the cases from Shankari Prasad in 1951 through Golaknath, Kesavananda, Indira Nehru Gandhi, Minerva Mills, Waman Rao, I.R. Coelho and the NJAC judgment.</td></tr>
+<tr><td><b>Instrument</b></td><td>Article 368 with its two procedures and its proviso requiring ratification, and the amending Acts that tested it: the First, the Seventeenth, the Twenty Fourth, the Twenty Fifth, the Forty Second and the Forty Fourth.</td></tr>
+<tr><td><b>Outcome</b></td><td>An amending power that is wide but not unlimited: three routes, the last of which requires half the states, and a doctrine that the basic structure of the Constitution cannot be destroyed by amendment.</td></tr>
+<tr><td><b>Gap</b></td><td>The doctrine names a limit and refuses to list what it protects. No bench has held how many features are basic or which they are, and I.R. Coelho held that laws added to the Ninth Schedule after 24 April 1973 are open to challenge without saying what test they face. The most important limit on the amending power is therefore stated in a form that cannot be applied mechanically, which is the gap the examination section is built on.</td></tr>
+</tbody></table></div>
+</section>
+
+
 </div>
 
 <h2 id="s9-0" data-num="9.0" data-nav="Two questions" data-group="Part 1 · The procedure"><span class="n">9.0</span>Two questions, and the one the text answers</h2>
 
-<p>A constitution has to be changeable and it has to be stable, and every constitution answers the
-tension in its own way. The American answer is a very difficult amendment and a permanent text. The
-British answer is no written constitution at all. The Indian answer is a written constitution that
-can be amended by a procedure which is neither easy nor impossible, plus a judicial doctrine that
-says the amendment power has an outer edge.</p>
+<p>A constitution has to be changeable and it has to be stable, and every constitution answers the tension in its own way. The American answer is a very difficult amendment and a permanent text. The British answer is no written constitution at all.</p>
 
-<p>Article 368 answers the first question, which is <b>how</b>. It says that Parliament may amend by
-way of addition, variation or repeal any provision of the Constitution, in accordance with the
-procedure laid down in the article. It does not answer the second question, which is <b>whether there
-is anything that cannot be amended at all</b>, and the silence is the space in which the basic
-structure doctrine grew.</p>
+<p>The Indian answer is a written constitution that can be amended by a procedure which is neither easy nor impossible, plus a judicial doctrine that says the amendment power has an outer edge.</p>
+
+<p>Article 368 answers the first question, which is <b>how</b>. It says that Parliament may amend by way of addition, variation or repeal any provision of the Constitution, in accordance with the procedure laid down in the article.</p>
+
+<p>It does not answer the second question, which is <b>whether there is anything that cannot be amended at all</b>, and the silence is the space in which the basic structure doctrine grew.</p>
+
+<div class="tablewrap"><table class="grid">
+<caption>Three constitutions, the same tension, three answers</caption>
+<thead><tr><th>The constitution</th><th>How it answers changeability</th><th>How it answers stability</th></tr></thead>
+<tbody>
+<tr><td>the American</td><td>a very difficult amendment</td><td>a permanent text</td></tr>
+<tr><td>the British</td><td>no written constitution at all</td><td>nothing to amend</td></tr>
+<tr><td>the Indian</td><td>a written constitution amended by a procedure which is neither easy nor impossible, under Article 368</td><td>a judicial doctrine that says the amendment power has an outer edge</td></tr>
+<tr><td>the two questions, kept apart</td><td>Article 368 answers how: Parliament may amend by way of addition, variation or repeal any provision, in accordance with the procedure laid down in the article</td><td>Article 368 does not answer whether there is anything that cannot be amended at all, and the silence is where the doctrine grew</td></tr>
+</tbody></table></div>
+
+<!--FIG:ch09-twoquestions-->
+
+<div class="transcript">
+<p><b>Read in order.</b></p>
+
+<p>One root, a constitution that can be changed, forks into two rows.</p>
+
+<p>The first row is the question Article 368 answers, which is how: Parliament may amend by addition, variation or repeal, by the procedure the article lays down.</p>
+
+<p>The second row is the question it does not answer, which is whether there is anything that cannot be amended at all, and that silence is where the basic structure doctrine grew.</p>
+</div>
+
+
+
 
 <h2 id="s9-1" data-num="9.1" data-nav="Three routes" data-group="Part 1 · The procedure"><span class="n">9.1</span>Three routes, three depths</h2>
 
-<p>Not every change to the Constitution is an amendment under Article 368, and the first thing to
-learn is the difference between the three routes. The <b>simple majority</b> route covers changes that
-the Constitution itself has placed outside Article 368: the admission of a new state, the creation of
-a legislative council or its abolition, the alteration of the First and Fourth Schedules under Article
-4, the administration of scheduled areas, the representation of union territories, the official
-language, delimitation and the lists of Scheduled Castes and Tribes.</p>
+<p>Not every change to the Constitution is an amendment under Article 368, and the first thing to learn is the difference between the three routes.</p>
 
-<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 484" style="display:block;width:100%;height:auto" data-layout="stack" role="img" aria-label="Three stacked bands set out the simple majority route, the special majority route and the route that also needs half the states, with the subjects each can reach."><defs><marker id="ar-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="484" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17" fill="#23211e" font-weight="600">Three routes to a change, and what each one can reach</text><rect x="44.0" y="88.0" width="300.0" height="65.0" rx="6" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.2"/>
-<text x="58.0" y="108.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#3e5a4c" font-weight="600">Simple majority</text>
-<text x="58.0" y="125.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6f675c">outside Article 368: new states, names,</text>
-<text x="58.0" y="140.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6f675c">councils, schedules five and six</text>
-<rect x="44.0" y="177.0" width="362.0" height="65.0" rx="6" fill="#eceef1" stroke="#33475b" stroke-width="1.2"/>
-<text x="58.0" y="197.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#33475b" font-weight="600">Special majority</text>
-<text x="58.0" y="214.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6f675c">Article 368(2): a majority of the House and two</text>
-<text x="58.0" y="229.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6f675c">thirds of those voting</text>
-<line x1="194.0" y1="157.0" x2="194.0" y2="177.0" stroke="#ddd5c6" stroke-width="1.2" marker-end="url(#ar-1)"/>
-<rect x="44.0" y="266.0" width="424.0" height="49.5" rx="6" fill="#f1e5e5" stroke="#74383c" stroke-width="1.2"/>
-<text x="58.0" y="286.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#74383c" font-weight="600">Special majority and ratification</text>
-<text x="58.0" y="303.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6f675c">half the states, for the federal provisions</text>
-<line x1="225.0" y1="246.0" x2="225.0" y2="266.0" stroke="#ddd5c6" stroke-width="1.2" marker-end="url(#ar-1)"/>
-<rect x="28" y="342" width="924" height="106" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
-<rect x="28" y="342" width="4" height="106" fill="#8b7434"/>
-<text x="46.0" y="361.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
-<text x="46.0" y="381.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">The first route is not an amendment at all in the constitutional sense: a law under Article 3 or Article 4 changes the</text>
-<text x="46.0" y="399.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">map and the schedules without touching Article 368. The third route is the one that protects the federal bargain, and</text>
-<text x="46.0" y="417.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">it applies to the election of the President, the powers of the Union, the Supreme Court and the High Courts, the</text>
-<text x="46.0" y="435.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">distribution of legislative power, the Seventh Schedule, the representation of the states and Article 368 itself.</text></svg><figcaption><span class="fignum">Fig 1</span><b>Three routes, three depths</b>. Ordinary law, special majority, and special majority with the states. The deeper the change, the wider the consent.</figcaption></figure>
+<p>The <b>simple majority</b> route covers changes that the Constitution itself has placed outside Article 368. Each of the following is made by an ordinary law, and calling any of them an amendment is the first error:</p>
 
-<p>The <b>special majority</b> route is Article 368(2), and the majority means a majority of the total
-membership of the House <b>and</b> two thirds of the members present and voting. It is this route that
-amends the rights, the directives, the courts and the machinery of government. The <b>ratification</b>
-route adds the consent of half the state legislatures, by a simple majority in each, and it is
-reserved for the federal provisions: the election of the President, the extent of the executive power
-of the Union, the Supreme Court and the High Courts, the distribution of legislative powers, the
-Seventh Schedule, the representation of the states in Parliament and Article 368 itself.</p>
+<ul class="plain">
+<li>the admission of a new state, and the creation of a legislative council or its abolition;</li>
+<li>the alteration of the First and Fourth Schedules under Article 4;</li>
+<li>the administration of scheduled areas;</li>
+<li>the representation of union territories, the official language, and delimitation;</li>
+<li>the lists of Scheduled Castes and Scheduled Tribes.</li>
+</ul>
 
-<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 578" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="matrix" role="img" aria-label="A matrix sets the subject of a change against the route it requires, placing federal provisions, rights, the map and the rules of procedure in their squares."><defs><marker id="ar-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="578" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17" fill="#23211e" font-weight="600">Which change needs which majority</text><rect x="96.0" y="66.0" width="780.0" height="300.0" rx="6" fill="white" stroke="#ddd5c6" stroke-width="1.2"/>
-<rect x="488.0" y="68.0" width="386.0" height="146.0" rx="0" fill="#f1e5e5" stroke="none" stroke-width="0"/>
-<text x="508.0" y="100.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13" fill="#74383c" font-weight="600">The federal bargain</text>
-<text x="508.0" y="124.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211e">- ratification by half the states</text>
-<text x="508.0" y="143.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211e">- the Seventh Schedule, the courts, the states</text>
-<rect x="98.0" y="68.0" width="386.0" height="146.0" rx="0" fill="#eceef1" stroke="none" stroke-width="0"/>
-<text x="118.0" y="100.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13" fill="#33475b" font-weight="600">Rights and directives</text>
-<text x="118.0" y="124.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211e">- special majority only</text>
-<text x="118.0" y="143.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211e">- no state ratification</text>
-<rect x="488.0" y="218.0" width="386.0" height="146.0" rx="0" fill="#e9eee9" stroke="none" stroke-width="0"/>
-<text x="508.0" y="250.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13" fill="#3e5a4c" font-weight="600">The map</text>
-<text x="508.0" y="274.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211e">- simple majority under Article 3</text>
-<text x="508.0" y="293.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211e">- Article 4 keeps it outside 368</text>
-<rect x="98.0" y="218.0" width="386.0" height="146.0" rx="0" fill="#f3e9e1" stroke="none" stroke-width="0"/>
-<text x="118.0" y="250.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13" fill="#96603f" font-weight="600">Procedure inside the House</text>
-<text x="118.0" y="274.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211e">- simple majority, by the rules</text>
-<text x="118.0" y="293.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211e">- not an amendment</text>
-<line x1="486.0" y1="66.0" x2="486.0" y2="366.0" stroke="#ddd5c6" stroke-width="1.6"/>
-<line x1="96.0" y1="216.0" x2="876.0" y2="216.0" stroke="#ddd5c6" stroke-width="1.6"/>
-<line x1="96.0" y1="406.0" x2="900.0" y2="406.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-2)"/>
-<line x1="56.0" y1="366.0" x2="56.0" y2="50.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-2)"/>
-<text x="876.0" y="394.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#6f675c" text-anchor="end" font-weight="600">what the change touches</text>
-<text x="44.0" y="384.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#6f675c" font-weight="600">which route it needs</text>
-<rect x="28" y="436" width="924" height="106" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
-<rect x="28" y="436" width="4" height="106" fill="#8b7434"/>
-<text x="46.0" y="456.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
-<text x="46.0" y="476.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">The bottom left square is the one candidates miss. Creating a state, renaming one or altering a boundary is a change</text>
-<text x="46.0" y="494.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">to the First Schedule and the Fourth Schedule, and Article 4 says it is not an amendment, so a simple majority is</text>
-<text x="46.0" y="512.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">enough. The top left square is the one the Constitution protects most heavily, because it is the bargain between the</text>
-<text x="46.0" y="530.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">Union and the states.</text></svg><figcaption><span class="fignum">Fig 2</span><b>Four subjects, three routes</b>. Federal provisions need the states. Rights need a special majority. The map needs a simple one.</figcaption></figure>
+<!--FIG:ch10-routes-->
 
-<p>The matrix shows most directly why the third route exists. A change to the distribution of
-powers alters the bargain between the Union and the states, and a bargain cannot be altered by one
-party alone. A change to a fundamental right does not alter the bargain, so that the states are not consulted, and that asymmetry is the constitutional fact that makes India a federation with a
-strong centre rather than a federation of equals.</p>
+<p>The <b>special majority</b> route is Article 368(2), and the majority means a majority of the total membership of the House <b>and</b> two thirds of the members present and voting.</p>
+
+<p>It is this route that amends the rights, the directives, the courts and the machinery of government.</p>
+
+<p>The <b>ratification</b> route adds the consent of half the state legislatures, by a simple majority in each. It is reserved for the federal provisions, which are these:</p>
+
+<ul class="plain">
+<li>the election of the President;</li>
+<li>the extent of the executive power of the Union, and of the states;</li>
+<li>the Supreme Court and the High Courts;</li>
+<li>the distribution of legislative powers, and the Seventh Schedule;</li>
+<li>the representation of the states in Parliament;</li>
+<li>Article 368 itself.</li>
+</ul>
+
+<!--FIG:ch10-matrix-->
+
+<p>The matrix shows most directly why the third route exists. A change to the distribution of powers alters the bargain between the Union and the states, and a bargain cannot be altered by one party alone.</p>
+
+<p>A change to a fundamental right does not alter the bargain, so that the states are not consulted, and that asymmetry is the constitutional fact that makes India a federation with a strong centre rather than a federation of equals.</p>
+
+<h3>The arithmetic of the special majority, worked</h3>
+<p>Take a House of <b>543</b> with 30 seats vacant and <b>400</b> members present and voting. The majority of the total membership is <b>272</b>, which is 543 divided by 2 and rounded up.</p>
+<p>Two thirds of 400 is <b>267</b>, which is 266.67 rounded up. The bill needs both, so it needs 272.</p>
+<p>The common error is to count on members present and voting alone. The limit is that the count is of the whole House, and a vacancy does not lower it.</p>
 
 <h2 id="s9-2" data-num="9.2" data-nav="The procedure" data-group="Part 1 · The procedure"><span class="n">9.2</span>The procedure, and the two details that are always asked</h2>
 
-<p>The procedure begins with a bill in either House of Parliament. It must be passed in each House
-<b>separately</b> by the special majority, and there is no provision for a joint sitting, which means
-that a deadlock between the two Houses kills an amendment bill. Where the subject is federal, the bill
-must then be ratified by the legislatures of not less than half the states, by a simple majority in
-each. It then goes to the President, who must assent.</p>
+<p>The procedure begins with a bill in either House of Parliament. It must be passed in each House <b>separately</b> by the special majority, and there is no provision for a joint sitting, which means that a deadlock between the two Houses kills an amendment bill.</p>
 
-<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 292" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="flow" role="img" aria-label="Four boxes give the procedure for an amendment, from introduction in either House to the assent that the Twenty fourth Amendment made obligatory."><defs><marker id="ar-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="292" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17" fill="#23211e" font-weight="600">The Article 368 procedure, step by step</text><rect x="60.0" y="88.0" width="195.5" height="62.0" rx="8" fill="#f2eddd" stroke="#8b7434" stroke-width="1.2"/>
-<text x="72.0" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">A bill in either House</text>
-<line x1="255.5" y1="119.0" x2="277.5" y2="119.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-3)"/>
-<rect x="281.5" y="88.0" width="195.5" height="62.0" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.2"/>
-<text x="293.5" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">Special majority in each</text>
-<text x="293.5" y="130.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">House separately</text>
-<line x1="477.0" y1="119.0" x2="499.0" y2="119.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-3)"/>
-<rect x="503.0" y="88.0" width="195.5" height="62.0" rx="8" fill="#f3e9e1" stroke="#96603f" stroke-width="1.2"/>
-<text x="515.0" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">Half the states, if the</text>
-<text x="515.0" y="130.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">subject is federal</text>
-<line x1="698.5" y1="119.0" x2="720.5" y2="119.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-3)"/>
-<rect x="724.5" y="88.0" width="195.5" height="62.0" rx="8" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.2"/>
-<text x="736.5" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">The President assents,</text>
-<text x="736.5" y="130.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">and must</text>
-<rect x="28" y="168" width="924" height="88" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
-<rect x="28" y="168" width="4" height="88" fill="#8b7434"/>
-<text x="46.0" y="188.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
-<text x="46.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">Two details are examined every year. There is no joint sitting for an amendment bill, so the two Houses must agree</text>
-<text x="46.0" y="226.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">separately, and a deadlock kills the bill. And the President has no power to withhold assent since 1971: the Twenty</text>
-<text x="46.0" y="244.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">fourth Amendment replaced the earlier discretion with a duty.</text></svg><figcaption><span class="fignum">Fig 3</span><b>How an amendment is made</b>. Either House, both Houses separately, the states when the subject is federal, and an assent that cannot be refused.</figcaption></figure>
+<p>Where the subject is federal, the bill must then be ratified by the legislatures of not less than half the states, by a simple majority in each. It then goes to the President, who must assent.</p>
 
-<p>Two details are asked every year. The first is the absence of a joint sitting: Article 108 does
-not apply to an amendment bill, so the Rajya Sabha has a veto, which is the reason the upper House
-matters in constitutional politics. The second is the President's assent, which is now a duty. The
-Twenty fourth Amendment of 1971 replaced the earlier provision, under which the President could
-withhold assent or return the bill, with an obligation to assent, and every amendment since has
-assumed it.</p>
+<!--FIG:ch10-procedure-->
 
-<p>One further point completes the procedure. An amendment bill is a bill, and it may be introduced
-by a private member, but no amendment may be moved in the bill that changes the procedure itself
-without the same majority. The Constitution does not permit an easier route to be created by an easier
-route, which is the textual foundation of the doctrine that comes next.</p>
+<p>Two details are asked every year. The first is the absence of a joint sitting: Article 108 does not apply to an amendment bill, so the Rajya Sabha has a veto, which is the reason the upper House matters in constitutional politics.</p>
+
+<p>The second is the President's assent, which is now a duty. The Twenty fourth Amendment of 1971 replaced the earlier provision, under which the President could withhold assent or return the bill, with an obligation to assent, and every amendment since has assumed it.</p>
+
+<p>One further point completes the procedure. An amendment bill is a bill, and it may be introduced by a private member, but no amendment may be moved in the bill that changes the procedure itself without the same majority.</p>
+
+<p>The Constitution does not permit an easier route to be created by an easier route, which is the textual foundation of the doctrine that comes next.</p>
+
+<h3>The ratification count, worked</h3>
+<p>Ratification is counted on states and not on populations. India has <b>28</b> states, and not less than half of them is <b>14</b>, which is 28 divided by 2.</p>
+<p>It is 14 legislatures, each by a simple majority in its own House, and no state may be counted twice.</p>
+<p>The common error is to read the requirement as a two thirds majority of the states. The limit is that the article says half, and it says legislatures and not governments.</p>
 
 <h2 id="s9-3" data-num="9.3" data-nav="The contest, 1951 to 1980" data-group="Part 2 · The doctrine"><span class="n">9.3</span>The contest that produced the doctrine</h2>
 
-<p>The contest began over land. The First Amendment of 1951 inserted Article 31A and Article 31B and
-the Ninth Schedule to protect land reform statutes from challenge, and it was challenged at once. In
-<i>Shankari Prasad</i> (1951) the Court held that a constitutional amendment is not law within Article
-13, so a right could be taken away by amendment. In <i>Sajjan Singh</i> (1965) a bench of five agreed.
-In <i>Golaknath</i> (1967) a bench of six to five disagreed, holding that an amendment which takes
-away a fundamental right is void, and it applied the new rule prospectively.</p>
+<p>The contest began over land. The First Amendment of 1951 inserted Article 31A and Article 31B and the Ninth Schedule to protect land reform statutes from challenge, and it was challenged at once.</p>
 
-<figure class="fig"><svg data-story="1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 544" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="story" role="img" aria-label="Five numbered panels follow the contest between the Court and Parliament from 1967 to 1980, showing how each side answered the other."><defs><marker id="ar-4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="544" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17" fill="#23211e" font-weight="600">The five moves that produced the basic structure</text><g style="--step:0">
-<text x="28.0" y="62.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#6f675c" font-weight="600">STEP BY STEP</text>
-</g>
-<g style="--step:1">
-<rect x="60.0" y="88.0" width="274.7" height="116.2" rx="9" fill="#f3e9e1" stroke="#96603f" stroke-width="1.3"/>
-<circle cx="82.0" cy="110.0" r="11" fill="#96603f"/>
-<text x="82.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="white" text-anchor="middle" font-weight="600">1</text>
-<text x="106.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e" font-weight="600">1967</text>
-<text x="78.0" y="137.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6f675c">Golaknath: an amendment that takes a</text>
-<text x="78.0" y="152.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6f675c">right away is void</text>
-</g>
-<line x1="336.7" y1="146.1" x2="348.7" y2="146.1" stroke="#6f675c" stroke-width="1.3" marker-end="url(#ar-4)"/>
-<g style="--step:2">
-<rect x="352.7" y="88.0" width="274.7" height="116.2" rx="9" fill="#eceef1" stroke="#33475b" stroke-width="1.3"/>
-<circle cx="374.7" cy="110.0" r="11" fill="#33475b"/>
-<text x="374.7" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="white" text-anchor="middle" font-weight="600">2</text>
-<text x="398.7" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e" font-weight="600">1971</text>
-<text x="370.7" y="137.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6f675c">Parliament replies with the Twenty</text>
-<text x="370.7" y="152.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6f675c">fourth Amendment</text>
-</g>
-<line x1="629.3" y1="146.1" x2="641.3" y2="146.1" stroke="#6f675c" stroke-width="1.3" marker-end="url(#ar-4)"/>
-<g style="--step:3">
-<rect x="645.3" y="88.0" width="274.7" height="116.2" rx="9" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.3"/>
-<circle cx="667.3" cy="110.0" r="11" fill="#3e5a4c"/>
-<text x="667.3" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="white" text-anchor="middle" font-weight="600">3</text>
-<text x="691.3" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e" font-weight="600">1973</text>
-<text x="663.3" y="137.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6f675c">Kesavananda accepts the power and</text>
-<text x="663.3" y="152.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6f675c">invents the limit</text>
-</g>
-<g style="--step:4">
-<rect x="60.0" y="244.2" width="274.7" height="116.2" rx="9" fill="#f1e5e5" stroke="#74383c" stroke-width="1.3"/>
-<circle cx="82.0" cy="266.2" r="11" fill="#74383c"/>
-<text x="82.0" y="271.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="white" text-anchor="middle" font-weight="600">4</text>
-<text x="106.0" y="271.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e" font-weight="600">1975 and 1976</text>
-<text x="78.0" y="293.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6f675c">The emergency tests the limit, and</text>
-<text x="78.0" y="308.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6f675c">the Forty second amends it away</text>
-</g>
-<line x1="336.7" y1="302.3" x2="348.7" y2="302.3" stroke="#6f675c" stroke-width="1.3" marker-end="url(#ar-4)"/>
-<g style="--step:5">
-<rect x="352.7" y="244.2" width="274.7" height="116.2" rx="9" fill="#f2eddd" stroke="#8b7434" stroke-width="1.3"/>
-<circle cx="374.7" cy="266.2" r="11" fill="#8b7434"/>
-<text x="374.7" y="271.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="white" text-anchor="middle" font-weight="600">5</text>
-<text x="398.7" y="271.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e" font-weight="600">1980</text>
-<text x="370.7" y="293.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6f675c">Minerva Mills restores it, and the</text>
-<text x="370.7" y="308.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6f675c">doctrine becomes settled</text>
-</g>
-<rect x="28" y="402" width="924" height="106" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
-<rect x="28" y="402" width="4" height="106" fill="#8b7434"/>
-<text x="46.0" y="422.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
-<text x="46.0" y="442.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">No other doctrine in Indian law has this history. It was made against a Parliament that had just amended the</text>
-<text x="46.0" y="460.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">Constitution to remove the basis of the judgment that made it, it was tested during an emergency, and it survived</text>
-<text x="46.0" y="478.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">both. The reason it is examined so often is that it is the one question on which the answer is a story rather than a</text>
-<text x="46.0" y="496.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">section.</text></svg><figcaption><span class="fignum">Fig 4</span><b>Five moves, one doctrine</b>. A judgment, a reply, a compromise, an emergency and a restoration. The doctrine is the compromise.</figcaption></figure>
+<p>In <i>Shankari Prasad</i> (1951) the Court held that a constitutional amendment is not law within Article 13, so a right could be taken away by amendment. In <i>Sajjan Singh</i> (1965) a bench of five agreed.</p>
 
-<p>Parliament replied with the <b>Twenty fourth Amendment</b> (1971), which inserted Article 13(4) and
-Article 368(1) and (3), made the President's assent obligatory, and said in terms that nothing in
-Article 13 applies to an amendment. In <b><i>Kesavananda Bharati</i></b> (1973) a bench of thirteen
-held by seven to six that the amendment power is wide enough to touch any article but not wide enough
-to destroy the <b>basic structure</b>. The judgment overruled <i>Golaknath</i>, upheld the Twenty
-fourth Amendment, and produced the doctrine that every later case has assumed.</p>
+<p>In <i>Golaknath</i> (1967) a bench of six to five disagreed, holding that an amendment which takes away a fundamental right is void, and it applied the new rule prospectively.</p>
 
-<p>The doctrine was tested twice within five years. In <i>Indira Nehru Gandhi v Raj Narain</i> (1975)
-the Court struck down clause 4 of Article 329A, inserted by the Thirty ninth Amendment to place the
-election of the Prime Minister beyond judicial review, and held that free and fair elections are part
-of the basic structure. In <i>Minerva Mills</i> (1980) the Court struck down Article 368(4) and (5),
-the clauses by which the Forty second Amendment had barred any court from questioning an amendment,
-and held that the limited amending power is itself a basic feature.</p>
+<!--FIG:ch10-story-->
+
+<p>Parliament replied with the <b>Twenty fourth Amendment</b> (1971), which inserted Article 13(4) and Article 368(1) and (3), made the President's assent obligatory, and said in terms that nothing in Article 13 applies to an amendment.</p>
+
+<p>In <b><i>Kesavananda Bharati</i></b> (1973) a bench of thirteen held by seven to six that the amendment power is wide enough to touch any article but not wide enough to destroy the <b>basic structure</b>.</p>
+
+<p>The judgment overruled <i>Golaknath</i>, upheld the Twenty fourth Amendment, and produced the doctrine that every later case has assumed.</p>
+
+<p>The doctrine was tested twice within five years. In <i>Indira Nehru Gandhi v Raj Narain</i> (1975) the Court struck down clause 4 of Article 329A. The Thirty ninth Amendment had inserted it to place the election of the Prime Minister beyond judicial review.</p>
+
+<p>The Court held that free and fair elections are part of the basic structure.</p>
+
+<p>In <i>Minerva Mills</i> (1980) the Court struck down Article 368(4) and (5), the clauses by which the Forty second Amendment had barred any court from questioning an amendment, and held that the limited amending power is itself a basic feature.</p>
 
 <h2 id="s9-4" data-num="9.4" data-nav="What the doctrine says" data-group="Part 2 · The doctrine"><span class="n">9.4</span>The basic structure, and what it has done</h2>
 
-<p>The doctrine is easy to state and hard to bound. Parliament may amend any provision, including
-Article 368, but it may not so amend the Constitution as to destroy its identity. The features the
-courts have named are not a closed list, and the following five branches are the ones that appear in
-the judgments: democracy, including free and fair elections and universal adult suffrage; the rule of
-law, including judicial review and the supremacy of the Constitution; federalism; secularism; and the
-dignity and freedom of the individual, including the rights that enforce them.</p>
+<p>The doctrine is easy to state and hard to bound. Parliament may amend any provision, including Article 368, but it may not so amend the Constitution as to destroy its identity.</p>
 
-<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 586" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="tree" role="img" aria-label="A tree gives the core of the basic structure doctrine in five branches, each with what it protects, as the judgments have described it."><defs><marker id="ar-5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="586" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17" fill="#23211e" font-weight="600">Five things the amending power cannot destroy</text><rect x="44.0" y="82.0" width="206.0" height="62.0" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.4"/>
-<text x="58.0" y="107.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211e" font-weight="600">The basic structure</text>
-<line x1="250.0" y1="109.0" x2="284.0" y2="109.0" stroke="#33475b" stroke-width="1.5"/>
-<line x1="284.0" y1="109.0" x2="284.0" y2="400.0" stroke="#33475b" stroke-width="1.5"/>
-<line x1="284.0" y1="110.0" x2="310.0" y2="110.0" stroke="#3e5a4c" stroke-width="1.4" marker-end="url(#ar-5)"/>
-<rect x="310.0" y="88.0" width="288.0" height="50.0" rx="7" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.1"/>
-<text x="324.0" y="112.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211e" font-weight="600">Democracy</text>
-<line x1="600.0" y1="112.0" x2="632.0" y2="132.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-5)"/>
-<circle cx="636" cy="132" r="3" fill="#3e5a4c"/>
-<text x="648.0" y="136.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6f675c">free and fair elections, universal adult franchise</text>
-<line x1="284.0" y1="182.0" x2="310.0" y2="182.0" stroke="#33475b" stroke-width="1.4" marker-end="url(#ar-5)"/>
-<rect x="310.0" y="160.0" width="288.0" height="50.0" rx="7" fill="#eceef1" stroke="#33475b" stroke-width="1.1"/>
-<text x="324.0" y="184.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211e" font-weight="600">The rule of law</text>
-<line x1="600.0" y1="184.0" x2="632.0" y2="204.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-5)"/>
-<circle cx="636" cy="204" r="3" fill="#33475b"/>
-<text x="648.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6f675c">judicial review, supremacy of the Constitution</text>
-<line x1="284.0" y1="254.0" x2="310.0" y2="254.0" stroke="#96603f" stroke-width="1.4" marker-end="url(#ar-5)"/>
-<rect x="310.0" y="232.0" width="288.0" height="50.0" rx="7" fill="#f3e9e1" stroke="#96603f" stroke-width="1.1"/>
-<text x="324.0" y="256.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211e" font-weight="600">Federalism</text>
-<line x1="600.0" y1="256.0" x2="632.0" y2="276.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-5)"/>
-<circle cx="636" cy="276" r="3" fill="#96603f"/>
-<text x="648.0" y="280.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6f675c">the distribution of powers, the states as units</text>
-<line x1="284.0" y1="326.0" x2="310.0" y2="326.0" stroke="#8b7434" stroke-width="1.4" marker-end="url(#ar-5)"/>
-<rect x="310.0" y="304.0" width="288.0" height="50.0" rx="7" fill="#f2eddd" stroke="#8b7434" stroke-width="1.1"/>
-<text x="324.0" y="328.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211e" font-weight="600">Secularism</text>
-<line x1="600.0" y1="328.0" x2="632.0" y2="348.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-5)"/>
-<circle cx="636" cy="348" r="3" fill="#8b7434"/>
-<text x="648.0" y="352.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6f675c">equal respect, no state religion</text>
-<line x1="284.0" y1="398.0" x2="310.0" y2="398.0" stroke="#74383c" stroke-width="1.4" marker-end="url(#ar-5)"/>
-<rect x="310.0" y="376.0" width="288.0" height="50.0" rx="7" fill="#f1e5e5" stroke="#74383c" stroke-width="1.1"/>
-<text x="324.0" y="400.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211e" font-weight="600">The individual</text>
-<line x1="600.0" y1="400.0" x2="632.0" y2="420.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-5)"/>
-<circle cx="636" cy="420" r="3" fill="#74383c"/>
-<text x="648.0" y="424.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6f675c">dignity, the freedoms, and Article 32</text>
-<rect x="28" y="462" width="924" height="88" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
-<rect x="28" y="462" width="4" height="88" fill="#8b7434"/>
-<text x="46.0" y="482.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
-<text x="46.0" y="502.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">The list is not closed and the Court has never closed it, which is both the doctrine strength and its criticism. What</text>
-<text x="46.0" y="520.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">the branches have in common is that they describe the conditions under which the Constitution is a constitution at</text>
-<text x="46.0" y="538.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">all, rather than a particular policy that a majority might prefer.</text></svg><figcaption><span class="fignum">Fig 5</span><b>What cannot be amended away</b>. Democracy, the rule of law, federalism, secularism and the individual. The list is open and the core is not.</figcaption></figure>
+<p>The features the courts have named are not a closed list. Five branches are the ones that appear in the judgments, and every one of them was held in a case that can be named:</p>
 
-<p>The provisions which the doctrine has struck down form a short list, and that list is the examinable part. The
-Thirty ninth Amendment's clause on the Prime Minister's election, in 1975. Article 368(4) and (5), in
-1980. The Ninety ninth Amendment and the National Judicial Appointments Commission, in 2015, on the
-ground that judicial independence and the primacy of the judiciary in appointments are part of the
-structure. And, in <i>I. R. Coelho</i> (2007), the rule that a law placed in the Ninth Schedule after
-24 April 1973 can be challenged for destroying the basic structure, which is the judgment that
-converted the Ninth Schedule from a shelter into a delay.</p>
+<ul class="plain">
+<li>democracy, including free and fair elections and universal adult suffrage;</li>
+<li>the rule of law, including judicial review and the supremacy of the Constitution;</li>
+<li>federalism;</li>
+<li>secularism;</li>
+<li>the dignity and freedom of the individual, including the rights that enforce them.</li>
+</ul>
 
-<p>The criticism of the doctrine should be known, because an answer is expected to mention it.
-The critics say that the Court has given itself the power to decide what the Constitution's identity
-is, that the list of features is open and therefore unpredictable, and that a democracy should be
-able to decide its own fundamentals. The defence is that the Constitution's own text creates a limited
-amending power, since Article 368 is a provision of the Constitution like any other, and that a power which could abolish the document is a constituent power and not an amending power, which the
-Constitution did not confer.</p>
+<!--FIG:ch10-basic-->
+
+<p>The provisions which the doctrine has struck down form a short list, and that list is the examinable part. The Thirty ninth Amendment's clause on the Prime Minister's election, in 1975. Article 368(4) and (5), in 1980.</p>
+
+<p>The Ninety ninth Amendment and the National Judicial Appointments Commission, in 2015, on the ground that judicial independence and the primacy of the judiciary in appointments are part of the structure.</p>
+
+<p>And, in <i>I. R. Coelho</i> (2007), the rule that a law placed in the Ninth Schedule after 24 April 1973 can be challenged for destroying the basic structure, which is the judgment that converted the Ninth Schedule from a shelter into a delay.</p>
+
+<p>The criticism of the doctrine should be known, because an answer is expected to mention it.</p>
+
+<p>The critics say that the Court has given itself the power to decide what the Constitution's identity is, that the list of features is open and therefore unpredictable, and that a democracy should be able to decide its own fundamentals.</p>
+
+<p>The defence is that the Constitution's own text creates a limited amending power. Article 368 is a provision of the Constitution like any other, and it is amended under itself.</p>
+
+<p>A power which could abolish the document is a constituent power and not an amending power, and the Constitution conferred no such power.</p>
 
 <h2 id="s9-5" data-num="9.5" data-nav="The judgment of 2024" data-group="Part 2 · The doctrine"><span class="n">9.5</span>The judgment of 2024 on the Preamble</h2>
 
-<p>The Forty second Amendment added the words socialist, secular and integrity to the Preamble in
-1976, and the change was challenged half a century later. On <b>25 November 2024</b> the Supreme Court
-held that the amending power under Article 368 extends to the Preamble, that the words were validly
-inserted, and that they do not alter the basic structure. The Court read "socialist" as a welfare
-state that does not impede private enterprise and "secular" as equal respect for all faiths.<sup>‡</sup></p>
+<p>The Forty second Amendment added the words socialist, secular and integrity to the Preamble in 1976, and the change was challenged half a century later.</p>
 
-<p>The judgment is doctrinally important for a reason that is easy to miss. It applies the basic
-structure doctrine in the direction of the amendment rather than against it: the Court asked whether
-the words destroyed the structure, answered that they did not, and upheld them. That is the ordinary
-operation of the doctrine, and it is the answer to the criticism that the doctrine is simply a
-judicial veto on Parliament. The Court has upheld far more amendments than it has struck down.</p>
+<p>On <b>25 November 2024</b> the Supreme Court held that the amending power under Article 368 extends to the Preamble, that the words were validly inserted, and that they do not alter the basic structure.</p>
+
+<p>The Court read "socialist" as a welfare state that does not impede private enterprise and "secular" as equal respect for all faiths.<sup>‡</sup></p>
+
+<p>The judgment is doctrinally important for a reason that is easy to miss. It applies the basic structure doctrine in the direction of the amendment rather than against it.</p>
+
+<p>So the Court asked whether the words destroyed the structure, answered that they did not, and upheld them.</p>
+
+<p>That is the ordinary operation of the doctrine, and it is the answer to the criticism that the doctrine is simply a judicial veto on Parliament. The Court has upheld far more amendments than it has struck down.</p>
+
+<div class="tablewrap"><table class="grid">
+<caption>The three words of 1976, and what the Court of 2024 did with each</caption>
+<thead><tr><th>The word</th><th>What the Court read it as</th><th>The result</th></tr></thead>
+<tbody>
+<tr><td>socialist</td><td>a welfare state that does not impede private enterprise</td><td>validly inserted, and the basic structure is not altered</td></tr>
+<tr><td>secular</td><td>equal respect for all faiths</td><td>validly inserted, and the basic structure is not altered</td></tr>
+<tr><td>integrity</td><td>not read down in the judgment, which held the words validly inserted</td><td>upheld with the other two</td></tr>
+<tr><td>the question underneath</td><td>does the amending power under Article 368 extend to the Preamble?</td><td>yes, held on 25 November 2024, with the doctrine applied in the direction of the amendment rather than against it</td></tr>
+</tbody></table></div>
+
+<!--FIG:ch09-preamble2024-->
+
+<div class="transcript">
+<p><b>Read in order.</b></p>
+
+<p>One root, the challenge decided on 25 November 2024, forks into three rows.</p>
+
+<p>The first row is what was challenged: the words socialist and secular, inserted into the Preamble by the Forty second Amendment in 1976.</p>
+
+<p>The second row is what was held: the amending power under Article 368 reaches the Preamble, and an amendment may still be challenged for violating the basic structure. The third row is what followed: the petitions were dismissed and no notice was issued.</p>
+</div>
+
+
+
 
 <h2 id="s9-6" data-num="9.6" data-nav="Amendment as government" data-group="Part 3 · The record"><span class="n">9.6</span>Amendment as an instrument of government</h2>
 
-<p>The Constitution has been amended more than a hundred times, and about a dozen of those amendments
-matter for the course. The <b>First</b> (1951) added the Ninth Schedule, Article 15(4) and the
-restrictions on speech that became Article 19(2). The <b>Seventh</b> (1956) reorganised the states.
-The <b>Twenty fourth</b> (1971) settled the amendment procedure. The <b>Twenty fifth</b> (1971) added
-Article 31C. The <b>Forty second</b> (1976) added the words to the Preamble, Part IVA and Articles 39A,
-43A and 48A, and it is the largest single amendment in the record. The <b>Forty fourth</b> (1978)
-reversed the most objectionable parts of the Forty second, removed the right to property from Part III
-and made Articles 20 and 21 unsuspendable.</p>
+<p>The Constitution has been amended more than a hundred times, and about a dozen of those amendments matter for the course. The <b>First</b> (1951) added the Ninth Schedule, Article 15(4) and the restrictions on speech that became Article 19(2). The <b>Seventh</b> (1956) reorganised the states.</p>
 
-<p>The later list is short and useful. The <b>Fifty second</b> (1985) added the Tenth Schedule and the
-anti defection rule. The <b>Seventy third</b> and <b>Seventy fourth</b> (1992) gave panchayats and
-municipalities constitutional status. The <b>Eighty sixth</b> (2002) made education a fundamental
-right. The <b>Ninety seventh</b> (2011) gave co operatives a part of their own. The <b>One hundred
-and first</b> (2016) created the goods and services tax and the council that governs it. The <b>One
-hundred and third</b> (2019) added the economically weaker section quota. The <b>One hundred and
-sixth</b> (2023) provides for reservation of approximately one third of directly elected seats for
-women in the Lok Sabha, state assemblies and the Delhi assembly. Article 334A ties its effect to
-delimitation after publication of the relevant figures of the first census taken after commencement.</p>
+<p>The <b>Twenty fourth</b> (1971) settled the amendment procedure. The <b>Twenty fifth</b> (1971) added Article 31C. The <b>Forty second</b> (1976) added the words to the Preamble, Part IVA and Articles 39A, 43A and 48A, and it is the largest single amendment in the record.</p>
 
-<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 524" style="display:block;width:100%;height:auto" data-layout="timeline" role="img" aria-label="A spine of six dates runs from the First Amendment to the judgments of 2015 and 2024, naming the change each one made to the amending power."><defs><marker id="ar-6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="524" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17" fill="#23211e" font-weight="600">Six moments in the law of amendment</text><line x1="172.0" y1="68.0" x2="172.0" y2="365.0" stroke="#ddd5c6" stroke-width="1.6" marker-end="url(#ar-6)"/>
-<text x="58.0" y="92.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#96603f" font-weight="600">1951</text>
-<circle cx="172" cy="86" r="7" fill="#96603f" stroke="#fdfcf8" stroke-width="2"/>
-<text x="198.0" y="92.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211e">The First Amendment and the first land reform cases</text>
-<text x="58.0" y="150.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#33475b" font-weight="600">1971</text>
-<circle cx="172" cy="144" r="7" fill="#33475b" stroke="#fdfcf8" stroke-width="2"/>
-<text x="198.0" y="150.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211e">The Twenty fourth Amendment puts amendments outside Article 13</text>
-<text x="58.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#74383c" font-weight="600">1973</text>
-<circle cx="172" cy="202" r="7" fill="#74383c" stroke="#fdfcf8" stroke-width="2"/>
-<text x="198.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211e">Kesavananda: the basic structure, by seven to six</text>
-<text x="58.0" y="266.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#8b7434" font-weight="600">1976</text>
-<circle cx="172" cy="260" r="7" fill="#8b7434" stroke="#fdfcf8" stroke-width="2"/>
-<text x="198.0" y="266.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211e">The Forty second Amendment tries to end judicial review of amendments</text>
-<text x="58.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#3e5a4c" font-weight="600">1980</text>
-<circle cx="172" cy="318" r="7" fill="#3e5a4c" stroke="#fdfcf8" stroke-width="2"/>
-<text x="198.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211e">Minerva Mills restores the review and calls the limit basic</text>
-<text x="58.0" y="382.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#33475b" font-weight="600">2015 and 2024</text>
-<circle cx="172" cy="376" r="7" fill="#33475b" stroke="#fdfcf8" stroke-width="2"/>
-<text x="198.0" y="382.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211e">The NJAC is struck down, and the Preamble is held amendable</text>
-<rect x="28" y="400" width="924" height="88" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
-<rect x="28" y="400" width="4" height="88" fill="#8b7434"/>
-<text x="46.0" y="420.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
-<text x="46.0" y="440.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">The sequence is a contest between two propositions. Parliament says the Constitution can be amended because it is a</text>
-<text x="46.0" y="458.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">living instrument; the Court says the power to amend is itself a provision of the Constitution and cannot be used to</text>
-<text x="46.0" y="476.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">abolish it. The second proposition has survived every attempt to repeal it, including the emergency.</text></svg><figcaption><span class="fignum">Fig 6</span><b>Six moments that made Article 368</b>. A case, an amendment, a judgment, an overreach, a correction, and two later tests.</figcaption></figure>
+<p>The <b>Forty fourth</b> (1978) reversed the most objectionable parts of the Forty second, removed the right to property from Part III and made Articles 20 and 21 unsuspendable.</p>
 
-<p>The pattern is that the early amendments were about land and the rights, the middle ones about the
-machinery, and the recent ones about representation and welfare. That is a useful line for an
-introduction, and it is also an argument: the Constitution has been amended most when the political
-question of the day was economic, and least when it was institutional.</p>
+<p>The later list is short and useful. The <b>Fifty second</b> (1985) added the Tenth Schedule and the anti defection rule. The <b>Seventy third</b> and <b>Seventy fourth</b> (1992) gave panchayats and municipalities constitutional status. The <b>Eighty sixth</b> (2002) made education a fundamental right.</p>
+
+<p>The <b>Ninety seventh</b> (2011) gave co operatives a part of their own. The <b>One hundred and first</b> (2016) created the goods and services tax and the council that governs it. The <b>One hundred and third</b> (2019) added the economically weaker section quota.</p>
+
+<p>And the <b>One hundred and sixth</b> (2023) reserved one third of the seats in the Lok Sabha and the state assemblies for women.</p>
+
+<!--FIG:ch10-timeline-->
+
+<p>The pattern is that the early amendments were about land and the rights, the middle ones about the machinery, and the recent ones about representation and welfare.</p>
+
+<p>That is a useful line for an introduction, and it is also an argument: the Constitution has been amended most when the political question of the day was economic, and least when it was institutional.</p>
 
 <h2 id="s9-7" data-num="9.7" data-nav="The exam lens" data-group="Part 4 · The examination"><span class="n">9.7</span>Examination relevance: three lists and one doctrine</h2>
 
-<p>The prelims question is usually a list. The simple majority list, the special majority list and the
-ratification list are the three things to be held in memory, the error being that a change to the Seventh Schedule requires ratification while a change to a fundamental right does not. The second error is the joint sitting: there is none for an amendment, and a question that offers one is offering a wrong
-option. The third is the President's assent, which is a duty and not a discretion since 1971.</p>
+<p>The prelims question is usually a list. The simple majority list, the special majority list and the ratification list are the three things to be held in memory.</p>
 
-<p>The mains question is the doctrine. The structure which is expected has three steps: state the holding in
-<i>Kesavananda</i>, give the two or three features which the Court has enforced, and give the
-criticism and the defence. A candidate who adds the 2024 judgment on the Preamble shows that the
-doctrine is a live test and not a history lesson.</p>
+<p>The simple majority list, the special majority list and the ratification list are the three things to be held in memory, the error being that a change to the Seventh Schedule requires ratification while a change to a fundamental right does not.</p>
+
+<p>The second error is the joint sitting: there is none for an amendment, and a question that offers one is offering a wrong option. The third is the President's assent, which is a duty and not a discretion since 1971.</p>
+
+<p>The threshold can be checked in either House, and the Rajya Sabha is the easier place to do it. A majority of the total membership of 245 members is 123, since 245 divided by 2 is 122.5.</p>
+
+<p>With 240 members present and voting, two thirds works out at 160. A bill must clear both numbers, so 160 is the operative threshold and 123 is not enough.</p>
+
+<p>The mains question is the doctrine. The structure which is expected has three steps: state the holding in <i>Kesavananda</i>, give the two or three features which the Court has enforced, and give the criticism and the defence.</p>
+
+<p>A candidate who adds the 2024 judgment on the Preamble shows that the doctrine is a live test and not a history lesson.</p>
 
 <p>One sentence closes the chapter. Article 368 gives Parliament the power to change the Constitution
 and <i>Kesavananda</i> tells it what the Constitution is, and the second sentence is the one that has
 never been repealed.</p>
 
+
+
+<!--FIG:ch09-paperlists-->
+
+<div class="transcript">
+<p><b>Read in order.</b></p>
+
+<p>Two bars stand on one axis, one for each gate.</p>
+
+<p>The first bar is a majority of the total membership of the Council of States: 123 votes of 245, which is half rounded up.</p>
+
+<p>The second bar is two thirds of the members present and voting: with 240 present and voting, 160 votes.</p>
+
+<p>The second bar is the taller, so a Bill that carries 123 has cleared one gate and failed the other, and 160 is the number that binds.</p>
+</div>
+
 <h2 id="s9-8" data-num="9.8" data-nav="Madhya Pradesh" data-group="Part 5 · Madhya Pradesh and the present"><span class="n">9.8</span>Madhya Pradesh and the amending power</h2>
 
+<!--FIG:ch09-mpamend-->
+
+<div class="transcript">
+<p><b>Read in order, left to right.</b></p>
+
+<p>First, the Madhya Pradesh legislature ratifies a federal amendment by simple majority in the Assembly.</p>
+
+<p>Second, that ratification is one of the fourteen legislatures that half of the twenty eight States needs.</p>
+
+<p>Third, the State&rsquo;s finance minister sits on the Goods and Services Tax Council under Article 279A, which the One hundred and first Amendment created.</p>
+
+<p>Fourth, Article 332A reserves, as nearly as may be, one third of the seats filled by direct election in the Assembly for women, once the Act is brought into force.</p>
+</div>
+
+
+
 <div class="box mp"><span class="tag">Madhya Pradesh</span>
-<p><b>MP 1 · The state as a ratifying body.</b> The Madhya Pradesh legislature is one of the state
-legislatures whose ratification is required for a federal amendment, and its assent is a simple
-majority in the assembly. The state has ratified the amendments that changed the Seventh Schedule and
-the representation of the states, and the procedure is the one constitutional function in which a
-state legislature acts as a part of the amending body rather than as a legislature.</p>
+<p><b>MP 1 · The state as a ratifying body.</b> The Madhya Pradesh legislature is one of the state legislatures whose ratification is required for a federal amendment, and its assent is a simple majority in the assembly.</p>
 
-<p><b>MP 2 · The goods and services tax.</b> The One hundred and first Amendment created the Goods
-and Services Tax Council under Article 279A, and Madhya Pradesh is represented on it by its finance
-minister. The amendment is the clearest recent example of a change that required both a special
-majority and the ratification of the states, because it altered the taxing powers in the Seventh
-Schedule.</p>
+<p>The state has ratified the amendments that changed the Seventh Schedule and the representation of the states, and the procedure is the one constitutional function in which a state legislature acts as a part of the amending body rather than as a legislature.</p>
 
-<p><b>MP 3 · Women in the assembly.</b> The One hundred and sixth Amendment will reserve one third of
-the 230 seats in the state assembly for women, and the reservation is to operate after a census and a
-delimitation. The state's panchayats have had a larger reservation for women for three decades, so that the amendment is described in the state as an extension of a practice rather than as a novelty.</p>
+<p>The ratification itself can be counted. India has 28 states, and an amendment needs not less than half of them, so 28 divided by 2 is 14, and fourteen legislatures must pass the resolution.</p>
 
-<p><b>MP 4 · The state and the doctrine.</b> A state has no standing to challenge an amendment on the
-ground of basic structure unless its own powers are affected, and the cases in which states have
-joined are about the distribution of powers. The point to carry is that the doctrine is invoked by
-citizens and by states, and that it has been used far more often against state laws than against
-amendments.</p>
+<p>Madhya Pradesh is one of the 28, so its assembly supplies one of the fourteen, and no state may be counted twice.</p>
+
+<p><b>MP 2 · The goods and services tax.</b> The One hundred and first Amendment created the Goods and Services Tax Council under Article 279A, and Madhya Pradesh is represented on it by its finance minister.</p>
+
+<p>The amendment is the clearest recent example of a change that required both a special majority and the ratification of the states, because it altered the taxing powers in the Seventh Schedule.</p>
+
+<p><b>MP 3 · Women in the assembly.</b></p>
+
+<p>Article 332A(3), inserted by the One hundred and sixth Amendment, reserves <i>as nearly as may be</i> one third of the seats to be filled by direct election in every State Assembly for women.</p>
+
+<p>The Act is not in force, because section 1(2) leaves commencement to a notification.</p>
+
+<p>The state's panchayats have had a larger reservation for women for three decades, so that the amendment is described in the state as an extension of a practice rather than as a novelty.</p>
+
+<p><b>MP 4 · The state and the doctrine.</b> A State is not the author of an amendment, so its part in the doctrine is a litigant's part rather than a legislator's.</p>
+
+<p>Whether a State may challenge an amendment, and on what ground, is a question of standing that the cases answer one at a time; the page does not generalise it.</p>
+
+<p>The point to carry is that the doctrine is invoked by citizens and by States, and that the two
+kinds of challenge are not the same proceeding.</p>
+
+<p>A challenge to an amendment goes to the amending power. A challenge to a State law goes to the
+legislature's competence and to Part III.</p>
+
+<div class="tablewrap"><table class="grid">
+<caption>Where Madhya Pradesh touches the amending power</caption>
+<thead><tr><th>The instrument</th><th>The part the state plays</th><th>What the page says it shows</th></tr></thead>
+<tbody>
+<tr><td>a federal amendment that requires ratification</td><td>the state legislature ratifies by simple majority in the assembly</td><td>the one function in which a state legislature acts as part of the amending body rather than as a legislature</td></tr>
+<tr><td>the One hundred and first Amendment, Article 279A</td><td>the state is represented on the Goods and Services Tax Council by its finance minister</td><td>a change that needed both a special majority and the ratification of the states, because it altered the taxing powers in the Seventh Schedule</td></tr>
+<tr><td>the One hundred and sixth Amendment</td><td>as nearly as may be one third of the seats filled by direct election reserved for women under Article 332A(3), with commencement left to a notification under section 1(2)</td><td>an extension of a practice, since the panchayats have had a larger reservation for three decades</td></tr>
+<tr><td>the basic structure doctrine</td><td>the State appears as a litigant and not as the author of an amendment</td><td>a challenge to an amendment and a challenge to a State law are different proceedings, and standing is answered case by case</td></tr>
+</tbody></table></div>
+
 
 <p class="hi"><b>हिंदी में</b> · अनुच्छेद 368 · विशेष बहुमत · राज्यों का अनुमोदन · मूल ढाँचे का
 सिद्धांत · केशवानंद भारती · संविधान संशोधन · न्यायिक पुनरावलोकन</p>
 </div>
 
 <h2 id="s9-9" data-num="9.9" data-nav="Current affairs" data-group="Part 5 · Madhya Pradesh and the present"><span class="n">9.9</span>Current affairs: two windows</h2>
+<article class="ca" data-id="CA-0011" data-date="2023-09" data-kind="amendment"
+ data-instrument="the One Hundred and Sixth Amendment Act, 2023" data-subject-home="s9-9"
+ data-secondary-homes="s9-0" data-digest-home="sA-0"
+ data-older-context-link="none" data-cross-subject="GS-II polity"
+ data-status="in force" data-commenced="the One Hundred and Sixth Amendment Act, 2023"
+ data-as-of="2026-11-01" data-review-by="2027-08-28"
+ data-source="The One Hundred and Sixth Amendment, passed in September 2023, as this station states it"
+ data-why-it-changes="It reserves one third of the seats for women, which is a change to the composition of the House and therefore a test of the basic structure argument."
+ data-later-status="unchanged">
+<p><b>Window one, 2020 to 2024.</b> The <b>One hundred and sixth Amendment</b> received assent on <b>28 September 2023</b> and inserts Articles 330A, 332A and 334A, reserving seats for women in the House of the People and in the State Assemblies.</p>
 
-<p><b>Window one, 2020 to 2024.</b> The <b>One hundred and sixth Amendment</b> was passed in September
-2023 and reserved one third of the seats in the Lok Sabha and the state assemblies for women, with
-effect from a delimitation after the next census. The <b>One hundred and fifth Amendment</b> of 2021
-restored the power of the states to identify their own backward classes for the purposes of
-reservation. And on <b>25 November 2024</b> the Supreme Court upheld the Preamble's words and held
-that the amending power extends to the Preamble, which is the judgment discussed in section 9.5.</p>
+<p>Section 1(2) of the Act provides that it comes into force "on such date as the Central Government may, by notification in the Official Gazette, appoint", so assent and commencement are two different events and only the first has happened.</p>
 
-<p><b>Window two, 2024 to today.</b> The women's reservation has not yet come into operation, because
-it is tied to the census and the delimitation that the amendment requires, and the delay is the live
-institutional question of the window. The <b>sub classification</b> judgment of 1 August 2024, dealt
-with in chapter 7B, is the other live item, and it has produced state legislation in several states
-without any amendment at all, which is a reminder that most of the Constitution changes by statute
-and not by Article 368.</p>
+<p>The third can be counted, and the count has to be labelled as an illustration rather than as an
+allocation. On a fixed base of 543 seats filled by direct election, one third is 181, since 543 divided
+by 3 is 181.</p>
 
-<p>The question to watch is whether the doctrine will be asked to review an amendment that changes
-the composition of the courts or the election machinery. The 2015 judgment on the National Judicial
-Appointments Commission is the precedent, and it is the strongest application of the doctrine since
-1980.</p>
+<p>That 181 is <b>not</b> a settled future figure.</p>
+
+<p>Article 330A(3), inserted by the Act, reserves "as nearly as may be, one-third" of the seats to be filled by direct election, and "as nearly as may be" is the words that keep the number open until the delimitation is done.</p>
+
+<p>The <b>One hundred and fifth Amendment</b> of 2021 restored the power of the states to identify their own backward classes for the purposes of reservation.</p>
+
+<p>And on <b>25 November 2024</b> the Supreme Court upheld the Preamble's words and held that the amending power extends to the Preamble, which is the judgment discussed in section 9.5.</p>
+
+<p><b>Window two, 2024 to today.</b> The reservation has not come into operation.</p>
+
+<p>Article 334A(1) makes it begin after an exercise of delimitation undertaken for the purpose, after the relevant figures for the first census taken after the commencement of the Act have been published, and it ceases fifteen years from that commencement.</p>
+
+<p>Article 334A(3) provides for rotation of the reserved seats after each subsequent delimitation. The clause is therefore a timetable and not a date, and the live institutional question of the window is when the two conditions are met.</p>
+
+<p>The <b>sub classification</b> judgment of 1 August 2024, dealt with in chapter 7B, is the other live item. It has produced state legislation in several states without any amendment at all.</p>
+
+<p>That is a reminder that most of the Constitution changes by statute and not by Article 368.</p>
+
+<p>The question to watch is whether the doctrine will be asked to review an amendment that changes the composition of the courts or the election machinery.</p>
+
+<p>The 2015 judgment on the National Judicial Appointments Commission is the precedent, and it is the strongest application of the doctrine since 1980.</p>
+</article>
+
+<article class="link" data-id="L-0006" data-from="10-amendment-basic-structure.html#s9-9"
+ data-to="05-preamble.html#s4-10" data-relation="doctrine"
+ data-older-context="the Kesavananda Bharati holding of 1973 on the basic structure"
+ data-claim="If the Preamble may be amended under Article 368 without touching the basic structure, the reservation of a third of the seats in 2023 is a test of where that line now sits."
+ data-exam-use="GS2 polity" data-status="held"
+ data-as-of="2026-11-01" data-review-by="2027-01-15"
+ data-source="The One Hundred and Sixth Amendment Act, 2023, and the judgment of 25 November 2024" data-restated-in="s9-9" data-current="CA-0011">
+<p>An amendment is judged against the structure, and the structure is read through the Preamble; the reservation of 2023 is the newest case that asks both questions at once.</p>
+</article>
+
+
+
+<!--FIG:ch09-windows-->
+
+<div class="transcript">
+<p><b>Read in order, left to right.</b></p>
+
+<p>First, the assent of 28 September 2023, with commencement left by section 1(2) to a notification in the Gazette, so assent and commencement are two events.</p>
+
+<p>Second, the reservation comes into effect after an exercise of delimitation and the publication of the first census taken after commencement, under Article 334A(1). Third, it ceases fifteen years from commencement, and the reserved seats rotate after each later delimitation.</p>
+</div>
 
 <h2 id="s9-10" data-num="9.10" data-nav="The card" data-group="Part 5 · Madhya Pradesh and the present"><span class="n">9.10</span>The card</h2>
+
+<!--FIG:ch09-card-->
+
+<div class="transcript">
+<p><b>Read in order.</b></p>
+
+<p>Four cards on one axis.</p>
+
+<p>First, 272 votes: the first gate on a House of 543, since floor(543 / 2) + 1 is 272.</p>
+
+<p>Second, two thirds of P: the second gate, where P is the members present and voting.</p>
+
+<p>Third, half the States: the ratification the proviso to Article 368(2) requires for its five subjects. Fourth, 1973: the date from 24 April 1973, after which an entry added to the Ninth Schedule is open to challenge.</p>
+</div>
+
+
 
 <div class="box card" data-card="s9-10"><span class="tag">The card · Amendment and basic structure</span>
 <p><b>Three routes.</b> Simple majority for the map and the schedules. Special majority for the rights
 and the machinery. Special majority plus half the states for the federal provisions.</p>
 <p><b>The procedure.</b> A bill in either House, special majority in each House separately, no joint
 sitting, ratification where federal, and an assent that must be given since 1971.</p>
+<p><b>The majority.</b> With T = 543 the first gate is floor(543 / 2) + 1 = 272. The second is ceil(2P / 3), where P is the members present and voting, and a bill must clear the greater of the two.</p>
+
 <p><b>The contest.</b> Shankari Prasad 1951, Sajjan Singh 1965, Golaknath 1967, the Twenty fourth
 Amendment 1971, Kesavananda 1973, Indira Gandhi 1975, Minerva Mills 1980.</p>
-<p><b>The doctrine.</b> Parliament may amend any provision and may not destroy the basic structure.
-Struck down: Article 329A(4) in 1975, Article 368(4) and (5) in 1980, the NJAC in 2015. The Ninth
-Schedule opens after 24 April 1973.</p>
+<p><b>The doctrine.</b></p>
+
+<p>Parliament may amend any provision and may not destroy the basic structure.</p>
+
+<p>Struck down: Article 329A(4) in 1975, Article 368(4) and (5) in 1980, the NJAC in 2015. An entry added to the Ninth Schedule on or after 24 April 1973 is open to challenge; an earlier entry is not open to a Part III challenge.</p>
 <p><b>The 2024 judgment.</b> Article 368 extends to the Preamble; socialist read as welfare state,
 secular as equal respect; the words stand.</p>
 <p><b>For the paper.</b> A limited amending power is itself a basic feature, and the Court has upheld
@@ -659,7 +437,274 @@ far more amendments than it has struck down.</p>
 <p class="hi"><b>हिंदी में</b> · संविधान संशोधन प्रक्रिया · विशेष बहुमत · अनुच्छेद 368 · मूल संरचना ·
 न्यायपालिका की स्वतंत्रता · नवाँ अनुसूची</p>
 </div>
-</div></div></div>
-<nav class="booknav"><a href="09-dpsp.html">← Ch. 9</a><span class="sep">·</span><a href="index.html">Contents</a><span class="sep">·</span><a href="11-system-of-government.html">Ch. 11 →</a></nav>
-</body>
-</html>
+
+<h2 id="s9-11" data-num="9.11" data-nav="The ladder, 1951 to 2024" data-group="Part 6 · The counted record"><span class="n">9.11</span>The ladder of cases, 1951 to 2024</h2>
+
+<p>Ten decisions sit on this ladder, and each answers the same question: how much may a majority change
+before it ceases to be a majority under this Constitution. The answers move, and the movement is the
+history of the doctrine.</p>
+
+<!--FIG:ch09-cases-->
+
+<div class="transcript">
+<p><b>Read in order.</b> Ten rungs stand on one spine, from 1951 at the top to 2024 at the bottom,
+and each rung gives a year, a case and the answer it gave to one question.</p>
+<p>1951, <i>Shankari Prasad</i>: Article 368 is unlimited. 1965, <i>Sajjan Singh</i>: the same, with
+two doubts recorded. 1967, <i>Golaknath</i>: no fundamental right may be amended.</p>
+<p>1973, <i>Kesavananda</i>: wide, but not unlimited. 1975, <i>Indira Gandhi</i>: elections are
+basic. 1980, <i>Minerva Mills</i>: a limited power is itself basic.</p>
+<p>1981, <i>Waman Rao</i>: entries from 24 April 1973 are open to test. 2007, <i>Coelho</i>: no full
+protection after that date. 2015, the NJAC case: the Ninety ninth Amendment is held void. 2024,
+<i>Balram Singh</i>: the Preamble is within Article 368.</p>
+<p><b>What this shows.</b> The ten rungs ask one question ten times: how much may a majority change
+before it ceases to be a majority under this Constitution.</p>
+<p><i>Shankari Prasad</i> answered everything, <i>Golaknath</i> answered not the rights, and
+<i>Kesavananda</i> answered not the structure.</p>
+<p><b>The Ninth Schedule rule, qualified.</b></p>
+
+<p>What <i>Waman Rao</i> held open was the testing of
+laws added by constitutional amendment on or after 24 April 1973, and <i>Coelho</i> put it that
+those laws will not have the full protection.</p>
+
+<p>Open to attack is not the same as void, and an entry
+made before that date is not thereby declared safe in every respect.</p>
+<p><b>Where an amendment fell.</b> Two of the ten struck one down: 1975 and 2015.</p>
+</div>
+
+<p><i>Shankari Prasad</i> (1951) held that a constitutional amendment is not law within Article 13, so
+the power to amend was read as unlimited. <i>Sajjan Singh</i> (1965) followed it, and two judges
+doubted the reasoning without deciding against it.</p>
+
+<p><i>Golaknath</i> (1967) reversed the answer by six votes to five, holding that no amendment may take
+away a fundamental right. Parliament replied with the Twenty fourth Amendment of 1971, which put the
+amending power outside Article 13 by its own words.</p>
+
+<p><i>Kesavananda Bharati</i> (1973) answered both. The power is wide enough to touch any article and
+not wide enough to destroy the basic structure, and the holding was reached by seven votes to six on a
+bench of thirteen.</p>
+
+<p>That bench is worth counting, because the whole doctrine rests on it: 7 + 6 = 13, so a single vote
+the other way would have left the Constitution with no limit the Court could enforce.</p>
+
+<p>Two cases then applied the doctrine within five years. <i>Indira Nehru Gandhi</i> (1975) struck
+down the clause that put the Prime Minister's election beyond review, and <i>Minerva Mills</i> (1980)
+struck down the clauses that barred any court from questioning an amendment.</p>
+
+<p><i>Waman Rao</i> (1981) gave the doctrine a date, and the rule it gave is narrower than the sentence usually printed for it.</p>
+
+<p>What it held open was the <b>testing</b> of laws inserted into the Ninth Schedule by constitutional amendments made <b>on or after 24 April 1973</b>.</p>
+
+<p>Such an entry does not fall automatically, and it is not void because of its date: it is <b>open to attack</b> on the ground that it destroys or damages the basic structure.</p>
+
+<p>The same decision upheld Article 31C as it stood before the Forty second Amendment. So the correct
+statement of the date is that it marks where full immunity stops, and not that every amendment made
+after it fails.</p>
+
+<p><i>Coelho</i> (2007) settled what the protection amounts to. Its conclusion, in the words of the
+judgment, is that Acts inserted in the Ninth Schedule after 24 April 1973 "would not receive the full
+protection", and that the immunity Article 31B confers is "not blanket protection".</p>
+
+<p>The Court put the test as the <b>rights test</b> and the <b>essence of the right</b> test, read with Article 21 read together with Articles 14 and 19: if the infraction affects the basic structure, the law does not get the protection of the Ninth Schedule.</p>
+
+<p>The challenge therefore succeeds case by case and never by the calendar alone.</p>
+
+<p><i>Dr Balram Singh and Others v Union of India</i> was decided on <b>25 November 2024</b>.</p>
+
+<p>The petitions challenged the insertion of the words "socialist" and "secular" into the Preamble by the Forty second Amendment in 1976, on grounds that included the date of adoption, the Constituent Assembly's choice, and the circumstances of the Emergency.</p>
+
+<p>The Court held that the amending power under Article 368 <b>extends to the Preamble</b>, that an amendment may still be challenged for violating the basic structure, and that the date of adoption does not curtail the power.</p>
+
+<p>The petitions were <b>dismissed</b>, and no notice was issued.</p>
+
+<p>That is an application and a reaffirmation, not an origin: the order cites <i>Kesavananda Bharati</i> and <i>S R Bommai</i> for secularism as a basic feature and applies the doctrine the earlier cases built.</p>
+
+<p>Two of the ten cases on the ladder struck an amendment down, 1975 and 2015; the other eight, including this one, upheld what was challenged or set the terms of a later challenge.</p>
+
+<h2 id="s9-12" data-num="9.12" data-nav="The three routes to an amendment" data-group="Part 6 · The counted record"><span class="n">9.12</span>The three routes to an amendment, and what each reaches</h2>
+
+<p>Three routes carry a change to the text, and the route is decided by the subject and not by the
+government of the day.</p>
+
+<p>Two of them are Article 368; the first is not, and calling it a shallower
+form of the same power is the error this station exists to remove.</p>
+
+<!--FIG:ch09-routes-fork-->
+
+<div class="transcript">
+<p><b>Read in order.</b> One root, a change to the Constitution's text, forks into three rows, and
+each row carries what it reaches.</p>
+<p><b>Row one, ordinary law.</b></p>
+
+<p>Not an amendment for the purposes of Article 368.</p>
+
+<p>It reaches a new
+State under Article 3, where the Bill needs the President's recommendation and the legislature of
+the affected State is asked for its views;</p>
+
+<p>The First and Fourth Schedules under Article 4;
+delimitation under Article 82; the caste lists under Articles 341 and 342; and a legislative
+council under Article 169, which needs the Assembly's resolution first.</p>
+<p><b>Row two, the special majority.</b> Article 368 clause 2: a majority of the total membership of
+the House and two thirds of the members present and voting, in each House separately. It reaches
+the rights, the directives, the courts and the machinery of government.</p>
+<p><b>Row three, the special majority and the States.</b> The same majority, and then ratification
+by the legislatures of not less than one-half of the States, for the five subjects the proviso to
+clause 2 lists, Article 368 among them.</p>
+<p><b>What the rows are not.</b> A referral to a State for its views is not a ratification, and the
+two devices are counted differently.</p>
+</div>
+
+<h3>Route one, ordinary law, and the State that is heard</h3>
+
+<ul>
+<li><b>A new State.</b> Article 3 lets Parliament form a State by law, and the Bill needs the
+President's recommendation.</li>
+<li><b>The affected State's views.</b> Where the proposal affects the area, boundaries or name of a
+State, the Bill is referred by the President to that State's Legislature, for its views, within a
+period the reference specifies or the President allows.</li>
+<li><b>Views, not consent.</b> The opinion is taken and does not bind, and once the period expires
+the Bill may proceed.</li>
+<li><b>The Schedules.</b> Article 4 carries the First and Fourth Schedules, and clause (2) says such
+a law <i>shall not be deemed to be an amendment of this Constitution for the purposes of article
+368</i>.</li>
+<li><b>The other ordinary law.</b> Article 82 delimitation, Articles 341 and 342 the caste lists,
+and Article 169 a legislative council, which needs the Assembly's own resolution before Parliament
+may act.</li>
+</ul>
+
+<p>A blanket sentence that no State is ever consulted cannot stand against that list, and the
+difference matters in an answer: a reference for views is a hearing, and ratification is a
+consent.</p>
+
+<h3>Route two, the special majority, counted on two gates</h3>
+
+<p>The <b>special majority</b> is Article 368 clause (2), and it is two gates and not one: a
+majority of the total membership of the House, and a majority of not less than two thirds of the
+members present and voting.</p>
+
+<p>Let <b>T</b> be the total membership of the House and <b>P</b> the members <b>present and
+voting</b>. The affirmative votes required are the greater of the two gates:
+<b>max(floor(T / 2) + 1, ceil(2P / 3))</b>.</p>
+
+<p>With <b>T = 543</b>, floor(543 / 2) + 1 = <b>272</b>, and 272 is the first gate. The second moves
+with P, so a number means nothing until P is stated.</p>
+
+<div class="tablewrap"><table class="grid">
+<caption>Article 368(2) on a House of T = 543, for five values of P</caption>
+<thead><tr><th>P, present and voting</th><th>Gate 1: floor(T / 2) + 1</th><th>Gate 2: ceil(2P / 3)</th><th>Votes required</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>240</td><td>272</td><td>160</td><td>272</td><td>impossible, since 240 present cannot give 272</td></tr>
+<tr><td>272</td><td>272</td><td>182</td><td>272</td><td>possible only if all 272 vote for it</td></tr>
+<tr><td>408</td><td>272</td><td>272</td><td>272</td><td>the two gates meet, and all 408 must vote for it</td></tr>
+<tr><td>409</td><td>272</td><td>273</td><td>273</td><td>273 of the 409</td></tr>
+<tr><td>480</td><td>272</td><td>320</td><td>320</td><td>320 of the 480</td></tr>
+</tbody></table></div>
+
+<p>Read the column of required votes: 272, 272, 272, 273, 320. A House in which P is below 272
+cannot pass the Bill at all, whatever the division.</p>
+
+<p>Attendance is not the measure. <b>P counts members present and voting</b>, and an abstention is
+in neither number: a thinner House does not make the Bill easier to carry.</p>
+
+<p>Both gates apply together, because the clause requires a majority of the total membership
+<i>and</i> a majority of not less than two thirds of the members present and voting. A page that
+prints either number alone has printed half of a rule.</p>
+
+<h3>Route three, the special majority and the States</h3>
+
+<ul>
+<li><b>The five subjects.</b> Articles 54, 55, 73, 162 and 241; Chapter IV of Part V, Chapter V of
+Part VI and Chapter I of Part XI; the Lists in the Seventh Schedule; the representation of States
+in Parliament; and Article 368 itself.</li>
+<li><b>The consent.</b> Ratification by the legislatures of not less than one-half of the States,
+each by a resolution of its own.</li>
+<li><b>The count.</b> Not all the States, and not a majority of a quorum: half is enough, and fewer
+than half refusing cannot stop the Bill.</li>
+</ul>
+
+<p>The common error is to give the Seventh Schedule to the wrong route. A change to the
+distribution of powers alters the federal bargain and takes the widest consent; a change to a
+fundamental right does not.</p>
+
+<h2 id="s9-13" data-num="9.13" data-nav="The basic features that have been held" data-group="Part 6 · The counted record"><span class="n">9.13</span>The basic features that have been held, counted</h2>
+
+<p>The list is open in principle and it is counted in practice, but the count is a <b>selection</b>.</p>
+
+<p>The nine below are nine features the courts have held to be basic, each in a named case, and the table sets each one against the case that held it.</p>
+
+<p>The selection of nine is an editorial one, and the number is an illustration: no bench has held that the features number nine.</p>
+
+<p>It is not the list of every feature ever named, and it is not a list that a bench has settled in that form or in that number.</p>
+
+<p>An answer that presents the nine as exhaustive has made the error the list exists to prevent, which is to treat an open category as a closed one.</p>
+
+<p>An answer that names three of them with their cases is worth more than an answer that says only that the list is not exhaustive.</p>
+
+<div class="tablewrap"><table class="grid">
+<caption>Nine basic features, and the decision that held each</caption>
+<thead><tr><th>Feature held to be basic</th><th>The case</th><th>What the Court said it means</th></tr></thead>
+<tbody>
+<tr><td>Supremacy of the Constitution</td><td><i>Kesavananda</i>, 1973</td><td>a law, including an amendment, cannot claim to stand above the document that authorises it</td></tr>
+<tr><td>The republican and democratic form</td><td><i>Kesavananda</i>, 1973</td><td>the offices are filled by election and held for a term, and no office may be made hereditary</td></tr>
+<tr><td>The secular character</td><td><i>Kesavananda</i>, 1973</td><td>applied in <i>Bommai</i> (1994) as equal respect for all faiths and no preference for one</td></tr>
+<tr><td>The separation of powers</td><td><i>Kesavananda</i>, 1973</td><td>each organ keeps its own function, and one may not take over another's</td></tr>
+<tr><td>The federal character</td><td><i>Kesavananda</i>, 1973</td><td>the Union and the states keep their own spheres, and the bargain is not altered by one party</td></tr>
+<tr><td>Free and fair elections</td><td><i>Indira Nehru Gandhi</i>, 1975</td><td>a dispute about an election must be decided by a court, and the clause that removed it was struck down</td></tr>
+<tr><td>Judicial review</td><td><i>Minerva Mills</i>, 1980</td><td>a court must be able to test any law against the Constitution, so a bar on review was struck down</td></tr>
+<tr><td>A limited amending power</td><td><i>Minerva Mills</i>, 1980</td><td>Article 368 is itself a provision, and a power to abolish the document is not an amending power</td></tr>
+<tr><td>Judicial independence</td><td>The NJAC case, 2015</td><td>the challenge was that the Ninety ninth Amendment and the NJAC Act altered the basic structure by taking the primacy of the judiciary out of appointments, and it succeeded</td></tr>
+</tbody></table></div>
+
+<!--FIG:ch09-features-->
+
+<div class="transcript">
+<p><b>Read in order.</b></p>
+
+<p>Four bars on one axis, one for each case that supplied a feature to the table above.</p>
+
+<p>Kesavananda in 1973 supplies five, Minerva Mills in 1980 supplies two, Indira Nehru Gandhi in 1975 supplies one, and the NJAC case in 2015 supplies one.</p>
+
+<p>Five plus two plus one plus one is nine, and the sum is a check on the table, not a finding of law: the nine are a selection, and no bench has declared that number.</p>
+</div>
+
+
+
+<p>The count adds up by case, as a check on the table and not as a finding of law.</p>
+
+<p>Five rows cite <i>Kesavananda</i>, one <i>Indira Nehru Gandhi</i>, two <i>Minerva Mills</i> and one the NJAC case, and 5 + 1 + 2 + 1 = 9.</p>
+
+<p>The years show what a count cannot. The five rows dated 1973 come from one judgment, and the four
+later rows were added by cases that met particular amendments, so the doctrine has grown by holding and
+not by declaration.</p>
+
+<p>An answer that says the list is not exhaustive has said nothing a paper can mark. Passages that score
+name a feature, name the case, and say what the Court meant by the feature, which is what the table
+above is for.</p>
+
+
+
+
+<section class="recall" data-recall="6">
+<h3>Retrieval check, six questions</h3>
+<p>Answer first, then scroll. Questions 1 to 3 are factual, 4 to 6 are relational, and every answer is stated in the sections above.</p>
+<ol class="recall">
+<li>What majority does Article 368(2) require?</li>
+<li>Which judgment held that the basic structure cannot be destroyed by amendment?</li>
+<li>What did I.R. Coelho hold about the Ninth Schedule?</li>
+<li>Why was the Twenty Fourth Amendment needed?</li>
+<li>What is the difference between the three routes to an amendment?</li>
+<li>Why does the doctrine not publish the list of basic features?</li>
+</ol>
+<h4>Answers</h4>
+<div class="tablewrap"><table class="tbl recall">
+<caption>Answers to the six questions, in order</caption>
+<thead><tr><th>No.</th><th>The answer, with the section it comes from</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>A majority of the total membership of each House and a majority of not less than two thirds of the members present and voting (section on the three routes).</td></tr>
+<tr><td>2</td><td>Kesavananda Bharati v State of Kerala in 1973 (section on the contest from 1951 to 1980).</td></tr>
+<tr><td>3</td><td>That a law added to the Ninth Schedule after 24 April 1973 is open to challenge for violation of the basic structure (section on the judgment).</td></tr>
+<tr><td>4</td><td>Because Golaknath in 1967 had held that a constitutional amendment is a law within Article 13, which made every amendment subject to the rights. The Twenty Fourth Amendment removed amendments from the reach of Article 13 and gave Article 368 its present form.</td></tr>
+<tr><td>5</td><td>Some provisions change by ordinary law outside Article 368. Most change by the special majority of Article 368(2). A listed set, including the election of the President and the distribution of legislative powers, also requires ratification by half the states.</td></tr>
+<tr><td>6</td><td>Because a list becomes a code, and a code invites an amendment drafted to fit it. The Court keeps the category open so that the question is asked afresh in each case, at the cost of a rule that cannot be applied without argument.</td></tr>
+</tbody></table></div>
+</section>
