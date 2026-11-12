@@ -163,7 +163,8 @@ def check_file(file_path):
         print(f"[PASS] AC-7 (SVG Well-formedness): {len(svg_blocks)} SVGs verified with valid XML and no nested captions.")
 
     # AC-8: Off-screen Text Twins for Visuals (must be accessible to screen readers)
-    if svg_blocks:
+    has_svg = len(svg_blocks) > 0
+    if has_svg:
         twins = re.findall(r'class="[^"]*(?:sr-only|visual-twin)[^"]*"', content)
         hidden_twins = re.findall(r'class="[^"]*(?:sr-only|visual-twin)[^"]*"[^>]*aria-hidden="true"', content)
         if len(twins) == 0:
@@ -179,7 +180,10 @@ def check_file(file_path):
 
     print("--------------------------------------------------")
     if failures == 0:
-        print(f"[SUCCESS] ALL 8 ACCEPTANCE CRITERIA PASSED for {file_path}")
+        if has_svg:
+            print(f"[SUCCESS] ALL 8/8 ACCEPTANCE CRITERIA PASSED for {file_path}")
+        else:
+            print(f"[SUCCESS] 7/7 APPLICABLE ACCEPTANCE CRITERIA PASSED (AC-8 N/A: No SVGs) for {file_path}")
         return True
     else:
         print(f"[REJECTED] {failures} Acceptance Criteria failed for {file_path}")
