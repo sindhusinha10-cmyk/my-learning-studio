@@ -33,3 +33,12 @@ Mandatory Output Format:
 - Specific line-by-line patch directive for each affected chapter.
 - Strictly zero em-dashes and zero en-dashes.
 ```
+
+## Auditor 2 Economy evidence requests, 25 October 2026
+
+Source snapshot: `e6c355ee9cc8e85c7c22e2a81525a8a81a8acc45`. These are open requests, not verified findings. Integrate with the latest queue without overwriting concurrent additions. Researcher cannot access repository files, so provide the cited excerpts when dispatching. Return 2 to 5 numbered parts with primary-source URLs and exact page, table or paragraph pins.
+
+1. D01 national accounts: verify the current GDP base year and publication date; distinguish NNP at market prices from national income at factor cost; identify the applicable valuation bridge and official terms. The dossier currently treats 2011-12 as current and labels NNP at market prices as national income.
+2. D01 informal economy: identify official sector and enterprise survey definitions, worker thresholds if applicable, and the current national-accounts methods used for informal output across sectors. Distinguish unpaid household services from own-use goods under the production boundary.
+3. D01 MP data: verify the MP and all-India primary, secondary and tertiary shares, year, price basis, GVA or GDP denominator, tables and comparability. The dossier claims MP primary 44 to 46 percent and national 18 to 20 percent without a cited table. Verify any NFHS stunting figure with the indicator, geography and year.
+4. D02 to D06: extract unresolved factual claims from each actual dossier before requesting verification. Include official CPI, WPI, IIP and national-accounts base series and effective dates, budget estimate versus actual labels, and the prevailing fiscal or monetary framework where relevant. Do not infer sources or values.
