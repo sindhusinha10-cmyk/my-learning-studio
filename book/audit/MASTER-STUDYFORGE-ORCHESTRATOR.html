@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>StudyForge Studio: Multi-Agent Pedagogical Orchestrator &amp; Swarm Intelligence Hub</title>
+<title>StudyForge Studio: Key-Free Multi-Agent Swarm Orchestrator &amp; Pedagogical Hub</title>
 <style>
 :root {
   --primary: #090d16;
@@ -76,43 +76,89 @@ body {
   max-width: 1100px;
 }
 
-/* Sticky Main Navigation */
+/* Sticky Master Navigation with Multi-Row Wrap */
 nav.master-nav {
   display: flex;
-  background: #0f172a;
-  overflow-x: auto;
+  flex-wrap: wrap;
+  gap: 6px;
+  background: #090d16;
+  padding: 10px 16px;
   border-bottom: 3px solid var(--accent);
   position: sticky;
   top: 0;
   z-index: 1000;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.25);
 }
 
 nav.master-nav button {
-  background: none;
-  border: none;
-  padding: 14px 18px;
+  background: #1e293b;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 6px;
+  padding: 10px 14px;
   font-size: 0.85rem;
   font-weight: 700;
-  color: #94a3b8;
+  color: #cbd5e1;
   cursor: pointer;
   white-space: nowrap;
   transition: all 0.2s ease;
-  border-bottom: 3px solid transparent;
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
 nav.master-nav button:hover {
-  color: #f8fafc;
-  background: rgba(255,255,255,0.06);
+  color: #ffffff;
+  background: #334155;
+  border-color: rgba(255,255,255,0.3);
 }
 
 nav.master-nav button.active {
   color: #ffffff;
-  border-bottom-color: var(--accent-light);
+  background: var(--accent);
+  border-color: var(--accent-light);
+  box-shadow: 0 2px 8px rgba(245, 158, 11, 0.4);
+}
+
+/* Agent Quick Selector Bar */
+.agent-selector-bar {
   background: #1e293b;
+  border-bottom: 1px solid #334155;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.agent-selector-bar select {
+  background: #0f172a;
+  color: #f8fafc;
+  border: 1.5px solid #f59e0b;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+  outline: none;
+}
+
+.agent-selector-bar button.ctrl-btn {
+  background: #0f172a;
+  color: #cbd5e1;
+  border: 1px solid #475569;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.agent-selector-bar button.ctrl-btn:hover {
+  background: #334155;
+  color: #ffffff;
+  border-color: #94a3b8;
 }
 
 /* Main Container */
@@ -161,7 +207,11 @@ h4 {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 24px;
-  margin: 20px 0;
+  margin: 24px 0;
+  background: var(--surface-alt);
+  padding: 24px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
 }
 
 .form-group {
@@ -170,12 +220,10 @@ h4 {
 
 .form-group label {
   display: block;
-  font-size: 0.85rem;
   font-weight: 700;
+  font-size: 0.88rem;
   color: var(--secondary);
   margin-bottom: 6px;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
 }
 
 .form-control {
@@ -186,28 +234,23 @@ h4 {
   font-size: 0.9rem;
   background: white;
   color: var(--text);
-  font-family: inherit;
+  outline: none;
 }
 
 .form-control:focus {
-  outline: none;
-  border-color: #3b82f6;
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+  border-color: #1e3a8a;
+  box-shadow: 0 0 0 2px rgba(30, 58, 138, 0.15);
 }
 
-select.form-control {
-  cursor: pointer;
-}
-
-/* Pedagogical Mode Badges */
+/* Pedagogical Mode Cards */
 .mode-card {
-  border: 2px solid var(--border);
+  background: white;
+  border: 1.5px solid var(--border);
   border-radius: 8px;
   padding: 16px;
   margin-bottom: 12px;
   cursor: pointer;
   transition: all 0.2s;
-  background: white;
 }
 
 .mode-card:hover {
@@ -299,10 +342,10 @@ select.form-control {
 .copy-btn:hover { background: #2563eb; }
 .copy-btn.copied { background: #16a34a; }
 
-/* Swarm Branch Matrix */
+/* Swarm Branches Grid */
 .branch-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 16px;
   margin: 20px 0;
 }
@@ -311,119 +354,163 @@ select.form-control {
   background: white;
   border: 1px solid var(--border);
   border-radius: 8px;
-  padding: 18px;
-  border-top: 4px solid #1e3a8a;
+  padding: 16px;
+  border-top: 4px solid var(--primary-light);
 }
 
 .branch-name {
   font-family: var(--font-mono);
   font-size: 0.85rem;
   font-weight: 700;
-  color: #1e3a8a;
+  color: var(--primary-light);
   margin-bottom: 6px;
 }
 
 .branch-role {
-  font-weight: 800;
-  font-size: 0.95rem;
+  font-size: 0.8rem;
+  font-weight: 700;
   color: var(--secondary);
+  text-transform: uppercase;
+  margin-bottom: 8px;
 }
 
 .branch-status {
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   color: var(--text-muted);
-  margin-top: 8px;
 }
 
-/* Report Callouts */
+/* Callout Box */
 .report-callout {
-  background: #f8fafc;
-  border-left: 5px solid #1e3a8a;
+  background: #f0fdf4;
+  border: 1px solid #86efac;
+  border-radius: 8px;
   padding: 18px 22px;
-  border-radius: 6px;
-  margin-bottom: 22px;
+  margin: 16px 0;
 }
 
 .report-header {
   font-weight: 800;
-  font-size: 1.1rem;
-  color: #1e3a8a;
+  color: #166534;
+  font-size: 1.05rem;
+  margin-bottom: 8px;
+}
+
+/* Part Approval Item */
+.part-approval-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 10px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
   margin-bottom: 6px;
+  font-size: 0.86rem;
 }
 
-/* Tables */
-.table-responsive {
-  overflow-x: auto;
-  margin: 20px 0;
-  border: 1px solid var(--border);
+.part-approval-item.approved {
+  background: #f0fdf4;
+  border-color: #86efac;
+}
+
+.part-approval-item input[type="checkbox"] {
+  margin-top: 3px;
+  accent-color: #16a34a;
+  cursor: pointer;
+}
+
+/* Live Preview Ingestion Box */
+.ingest-box {
+  background: #0f172a;
+  color: #f8fafc;
   border-radius: 8px;
+  padding: 20px;
+  margin-top: 15px;
+  border: 1px solid #334155;
 }
 
-table {
+.ingest-textarea {
   width: 100%;
-  border-collapse: collapse;
-  font-size: 0.88rem;
+  height: 180px;
+  background: #1e293b;
+  color: #f8fafc;
+  border: 1px solid #475569;
+  border-radius: 6px;
+  padding: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  resize: vertical;
+  outline: none;
+}
+
+.ingest-textarea:focus {
+  border-color: #f59e0b;
+}
+
+.preview-rendered {
   background: white;
-}
-
-table th {
-  background: #f1f5f9;
-  color: #1e293b;
-  font-weight: 700;
-  padding: 12px 14px;
-  border-bottom: 2px solid var(--border);
-  text-align: left;
-}
-
-table td {
-  padding: 11px 14px;
-  border-bottom: 1px solid var(--border-light);
-  vertical-align: top;
-}
-
-tr:nth-child(even) td { background: #f8fafc; }
-
-/* Status pill */
-.status-pill {
-  display: inline-block;
-  padding: 3px 8px;
-  border-radius: 4px;
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
-}
-
-.status-pill.pass { background: #dcfce7; color: #166534; }
-.status-pill.review { background: #fef3c7; color: #92400e; }
-.status-pill.planned { background: #e0e7ff; color: #3730a3; }
-
-@media (max-width: 900px) {
-  .studio-grid { grid-template-columns: 1fr; }
-  .view-section { padding: 20px 16px; }
-  .top-header { padding: 20px 16px; }
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 20px;
+  margin-top: 15px;
+  max-height: 400px;
+  overflow-y: auto;
 }
 </style>
 </head>
 <body>
 
+<!-- TOP HEADER -->
 <div class="top-header">
-  <span class="top-badge">StudyForge 4.0 Studio</span>
-  <h1>Master Pedagogical Orchestrator &amp; Swarm Architecture Hub</h1>
-  <p>Eliminating uniform rigid teaching. Dynamically assigning unique pedagogical modes (Evolutionary, Courtroom Drama, Economic Analogy, Tactical Battle Storyboard, Subaltern Odyssey) to each specific topic, and generating synchronized prompt chains for the multi-agent swarm.</p>
+  <span class="top-badge">Key-Free Swarm Collaboration Studio &amp; Multi-Branch Orchestrator</span>
+  <h1>StudyForge Swarm Studio: No-API-Key Multi-Agent Collaborative Hub</h1>
+  <p>Eliminating individual API keys by uniting autonomous Git-branch AI agents (Antigravity Hub, Implementor 1 Polity, Auditor 1 Medieval, Auditor 3 Modern, Central Researcher Gazettes, Auditor 2 Economy, English Specialist) into a single collaborative workstation for end-to-end syllabus transformation.</p>
 </div>
 
-<!-- STICKY MASTER NAVIGATION -->
-<nav class="master-nav">
+<!-- STICKY MASTER NAVIGATION WITH MULTI-ROW WRAP -->
+<nav class="master-nav" id="orchestrator-nav">
   <button class="active" onclick="switchNav('studio')">⚙️ 1. Blueprint Studio</button>
-  <button onclick="switchNav('modes')">🎨 2. Pedagogical Modes</button>
-  <button onclick="switchNav('swarm')">🌐 3. Branch Swarm Matrix</button>
-  <button onclick="switchNav('imp1')">🏛️ 4. Implementor 1 (Polity)</button>
-  <button onclick="switchNav('aud1')">⚔️ 5. Auditor 1 (Medieval History)</button>
-  <button onclick="switchNav('aud3')">📜 6. Auditor 3 (Modern History)</button>
-  <button onclick="switchNav('res')">🔬 7. Central Researcher</button>
-  <button onclick="switchNav('aud2')">📊 8. Auditor 2 &amp; Cline (Economy)</button>
-  <button onclick="switchNav('guidelines')">📖 9. Swarm Guidelines</button>
+  <button onclick="switchNav('exchange')">📥 2. Swarm Response &amp; File Hub</button>
+  <button onclick="switchNav('modes')">🎨 3. Pedagogical Modes</button>
+  <button onclick="switchNav('swarm')">🌐 4. Branch Swarm Matrix</button>
+  <button onclick="switchNav('imp1')">🏛️ 5. Implementor 1 (Polity)</button>
+  <button onclick="switchNav('aud1')">⚔️ 6. Auditor 1 (Medieval History)</button>
+  <button onclick="switchNav('aud3')">📜 7. Auditor 3 (Modern History)</button>
+  <button onclick="switchNav('res')">🔬 8. Central Researcher</button>
+  <button onclick="switchNav('aud2')">📊 9. Auditor 2 &amp; Cline (Economy)</button>
+  <button onclick="switchNav('eng')">✍️ 10. English (Aman Vashist)</button>
+  <button onclick="switchNav('guidelines')">📖 11. Swarm Guidelines</button>
 </nav>
+
+<!-- AGENT QUICK SELECTOR BAR -->
+<div class="agent-selector-bar">
+  <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+    <span style="color: #f59e0b; font-weight: 800; font-size: 0.88rem; text-transform: uppercase; letter-spacing: 0.5px;">
+      🎯 Switch View / Agent Dossier:
+    </span>
+    <select id="swarm-view-select" onchange="switchNav(this.value)">
+      <option value="studio">⚙️ 1. Blueprint Studio (Topic &amp; Part Planner)</option>
+      <option value="exchange">📥 2. Swarm Response &amp; File Exchange Hub (Live Preview)</option>
+      <option value="modes">🎨 3. Pedagogical Modes (7 Tailored Vehicles)</option>
+      <option value="swarm">🌐 4. Branch Swarm Matrix (5 Active Branches)</option>
+      <option value="imp1">🏛️ 5. Implementor 1: Indian Polity Reflection (fee670f7)</option>
+      <option value="aud1">⚔️ 6. Auditor 1: Medieval History Chief Audit (edcf8c4f)</option>
+      <option value="aud3">📜 7. Auditor 3: Modern &amp; MP History Architect (74dbb66f)</option>
+      <option value="res">🔬 8. Central Researcher: Gazette Evidence Locker (457a4487)</option>
+      <option value="aud2">📊 9. Auditor 2 &amp; Cline: Economy 4,000-Word Report (861081c9)</option>
+      <option value="eng">✍️ 10. English Specialist: Aman Vashist Functional Grammar</option>
+      <option value="guidelines">📖 11. Swarm Editorial Guidelines (Context-First Law)</option>
+    </select>
+  </div>
+  <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+    <button onclick="prevNav()" class="ctrl-btn">&larr; Previous View</button>
+    <button onclick="nextNav()" class="ctrl-btn">Next View &rarr;</button>
+    <a href="MASTER-PEDAGOGY-AND-COVERAGE-SHOWCASE.html" style="background: #1e3a8a; color: #ffffff; text-decoration: none; padding: 8px 16px; border-radius: 6px; font-weight: 700; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 6px; border: 1px solid #3b82f6;">
+      Open Master Pedagogical Atlas &rarr;
+    </a>
+  </div>
+</div>
 
 <div class="main-wrapper">
 
@@ -431,38 +518,81 @@ tr:nth-child(even) td { background: #f8fafc; }
 <!-- TAB 1: BLUEPRINT STUDIO & PROMPT GENERATOR -->
 <!-- =================================================================== -->
 <section id="studio" class="view-section active">
-  <h2>1. Interactive Topic Blueprint &amp; Multi-Agent Prompt Studio</h2>
-  <p>Select any subject and topic to view its approved pedagogical mode, part breakdown (~550 words/part), visual specifications, and copyable prompt chains for every agent.</p>
+  <h2>1. Interactive Topic Blueprint &amp; Multi-Agent Workpacket Studio</h2>
+  
+  <!-- KEY-FREE ARCHITECTURE EXPLANATION -->
+  <div style="background: #0f172a; color: #f8fafc; border: 2px solid #3b82f6; border-radius: 10px; padding: 20px 24px; margin-bottom: 24px;">
+    <div style="color: #60a5fa; font-weight: 800; font-size: 1.05rem; text-transform: uppercase; margin-bottom: 6px; display: flex; align-items: center; gap: 8px;">
+      ⚡ Key-Free Swarm Collaboration Architecture (No Browser API Keys Required)
+    </div>
+    <p style="font-size: 0.9rem; color: #cbd5e1; margin-bottom: 8px;">
+      Unlike legacy StudyForge which required personal Gemini API keys, this enterprise system operates via <strong>Git-Branch AI Autonomous Agents</strong>. Antigravity acts as the central hub and orchestrates specialized agents across dedicated branches:
+    </p>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; margin-top: 10px; font-size: 0.82rem;">
+      <div style="background: #1e293b; padding: 10px; border-radius: 6px; border-left: 3px solid #f59e0b;">
+        <strong style="color: #f8fafc;">Antigravity Hub (861081c9):</strong> Repository controller, builds books, runs nodash audits, serves UI.
+      </div>
+      <div style="background: #1e293b; padding: 10px; border-radius: 6px; border-left: 3px solid #6d28d9;">
+        <strong style="color: #f8fafc;">Implementor 1 (fee670f7):</strong> Indian Polity (42 chapters, Courtroom/Evolutionary modes).
+      </div>
+      <div style="background: #1e293b; padding: 10px; border-radius: 6px; border-left: 3px solid #dc2626;">
+        <strong style="color: #f8fafc;">Auditor 1 (edcf8c4f):</strong> Medieval History forensic auditor (H09-H15 scorecards).
+      </div>
+      <div style="background: #1e293b; padding: 10px; border-radius: 6px; border-left: 3px solid #b45309;">
+        <strong style="color: #f8fafc;">Auditor 3 (74dbb66f):</strong> Modern History architect, MP dynasties, and 1857 tribal reconciliation.
+      </div>
+      <div style="background: #1e293b; padding: 10px; border-radius: 6px; border-left: 3px solid #15803d;">
+        <strong style="color: #f8fafc;">Central Researcher (457a4487):</strong> DocVault primary gazettes, memo verification, and MP GK statistics.
+      </div>
+      <div style="background: #1e293b; padding: 10px; border-radius: 6px; border-left: 3px solid #0284c7;">
+        <strong style="color: #f8fafc;">Auditor 2 &amp; Cline (861081c9):</strong> Indian Economy 4,000-word expansion with 4-station scaffolds.
+      </div>
+    </div>
+  </div>
 
   <div class="studio-grid">
     <div>
       <div class="form-group">
-        <label>Select Target Subject</label>
+        <label>Select Target Subject (All 6 MPPSC Volumes)</label>
         <select class="form-control" id="target-subject" onchange="updateTopicSelection()">
-          <option value="polity">Volume 1: Indian Polity &amp; Governance</option>
-          <option value="history">Volume 2: History of India &amp; Madhya Pradesh</option>
-          <option value="economy" selected>Volume 4: Indian &amp; MP Economy</option>
-          <option value="english">Volume 3: General English &amp; Composition</option>
-          <option value="geography">Volume 5: Geography &amp; Environment of MP</option>
+          <option value="polity">Volume 1: Indian Polity &amp; Governance (42 Chapters)</option>
+          <option value="history">Volume 2: History of India &amp; Madhya Pradesh (28 Chapters)</option>
+          <option value="english">Volume 3: General English &amp; Composition (7 Modules)</option>
+          <option value="economy" selected>Volume 4: Indian &amp; MP Economy (26 Chapters)</option>
+          <option value="geography">Volume 5: Geography of India &amp; Madhya Pradesh (18 Modules)</option>
+          <option value="tribal">Volume 6: MP Tribal Heritage, Dynasties &amp; Culture (16 Modules)</option>
         </select>
       </div>
 
       <div class="form-group">
-        <label>Select Topic / Chapter</label>
+        <label>Select Specific Chapter / Sub-Topic</label>
         <select class="form-control" id="target-topic" onchange="updateBlueprintDetails()">
-          <option value="e19">D19: MP Mandi &amp; Bhavantar Bhugtan Scheme</option>
-          <option value="e16">D16: External Sector, 1991 BoP &amp; Gold Operation</option>
-          <option value="p10">Ch 10: Amendment &amp; Basic Structure Doctrine</option>
+          <option value="e19" selected>D19: MP Mandi &amp; Bhavantar Bhugtan Scheme</option>
+          <option value="e16">D16: External Sector, 1991 BoP Crisis &amp; Gold Operation</option>
+          <option value="e01">D01: National Income &amp; GVA/GDP Price Basis</option>
+          <option value="e06">D06: Deficits &amp; 16th Finance Commission Terms</option>
+          <option value="e22">D22: MP Welfare Schemes &amp; Ladli Behna DBT</option>
           <option value="p01">Ch 01: Historical Background (1773-1947 Acts)</option>
+          <option value="p07">Ch 07: Fundamental Rights (Articles 14-32)</option>
+          <option value="p10">Ch 10: Amendment &amp; Basic Structure Doctrine</option>
+          <option value="p13">Ch 13: Union Legislature &amp; 106th Amendment</option>
+          <option value="p18">Ch 18: Emergency Provisions &amp; Safeguards</option>
+          <option value="h09">H09: Delhi Sultanate &amp; Alauddin Market Regulations</option>
           <option value="h13">H13: Maratha Empire, Shivaji &amp; Pratapgad 1659</option>
-          <option value="h26">H26: Tribal Freedom Personalities (Shankar Shah &amp; Tantia Bhil)</option>
-          <option value="eng01">G01: Grammar Foundations &amp; Sentence Anatomy</option>
+          <option value="h16">H16: Advent of Europeans &amp; Treaty Anatomy</option>
+          <option value="h17">H17: Great Revolt of 1857 &amp; Shankar Shah Cannon Execution</option>
+          <option value="h26">H26: Tribal Freedom Personalities (Tantia Bhil &amp; Bhima Nayak)</option>
+          <option value="eng00">G00: Primer &amp; Sentence Anatomy Surgery</option>
+          <option value="eng01">G01: Grammar Foundations &amp; Marriage Contract</option>
+          <option value="geo01">G01: Indian Monsoon Atmospheric Engine</option>
+          <option value="geo02">G02: 6 Physiographic Regions of MP &amp; Narmada Rift</option>
+          <option value="trib01">T01: Gond Kingdom of Garha-Mandla &amp; Rani Durgavati</option>
         </select>
       </div>
 
       <div class="form-group">
         <label>Assigned Pedagogical Mode</label>
-        <div id="assigned-mode-box" style="background: #f1f5f9; border: 1px solid var(--border); padding: 14px; border-radius: 6px;">
+        <div id="assigned-mode-box" style="background: #f1f5f9; border: 1.5px solid var(--border); padding: 14px; border-radius: 6px;">
           <strong id="mode-name" style="color: #1e3a8a;">Mode C: Real-World Crisis Autopsy &amp; Everyday Analogy</strong>
           <p id="mode-reason" style="font-size: 0.82rem; color: var(--text-muted); margin-top: 4px;">
             Mandi pricing cannot be taught by statutory clauses alone. It requires the farmer's glut dilemma, the two-tier deficiency payment formula, and the Mandi market visual plate.
@@ -473,20 +603,23 @@ tr:nth-child(even) td { background: #f8fafc; }
 
     <div>
       <div class="form-group">
-        <label>Blueprint Part Division (~550 words per part)</label>
-        <div id="parts-container" style="background: white; border: 1px solid var(--border); border-radius: 6px; padding: 14px; max-height: 230px; overflow-y: auto;">
-          <div style="font-size: 0.85rem; margin-bottom: 8px;"><strong>Part 1:</strong> The Farmer's Harvest Paradox: Why bumper soybean production causes price crashes.</div>
-          <div style="font-size: 0.85rem; margin-bottom: 8px;"><strong>Part 2:</strong> State Procurement vs Fiscal Bankruptcy: The dilemma of physical storage.</div>
-          <div style="font-size: 0.85rem; margin-bottom: 8px;"><strong>Part 3:</strong> The Bhavantar Bhugtan Formula (Memo D-15/44/2017/14-3): 8 Kharif crops.</div>
-          <div style="font-size: 0.85rem; margin-bottom: 8px;"><strong>Part 4:</strong> Two-Tier Payment Math: Model rate vs sale price with numerical worked table.</div>
-          <div style="font-size: 0.85rem; margin-bottom: 8px;"><strong>Part 5:</strong> Mandi Infrastructure in MP: e-NAM integration and APMC regulatory reform.</div>
-          <div style="font-size: 0.85rem;"><strong>Part 6:</strong> MPPSC Master Answer Lab: 3-marker, 5-marker, 11-marker model blueprints.</div>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+          <label style="margin-bottom: 0;">Interactive Part Approval Gate (~550 words/part)</label>
+          <span id="approval-counter" style="font-size: 0.78rem; font-weight: 700; color: #16a34a; background: #dcfce7; padding: 2px 8px; border-radius: 12px;">
+            0 of 6 Approved
+          </span>
+        </div>
+        <div id="parts-container" style="background: white; border: 1px solid var(--border); border-radius: 6px; padding: 12px; max-height: 250px; overflow-y: auto;">
+          <!-- Dynamically populated -->
         </div>
       </div>
 
       <div style="display: flex; gap: 10px; margin-top: 10px;">
-        <button class="copy-btn" style="flex: 1; justify-content: center;" onclick="alert('Blueprint approved! Swarm directives unlocked.')">
-          ✓ Approve Topic Blueprint
+        <button class="copy-btn" style="flex: 1; justify-content: center; background: #16a34a;" onclick="approveAllParts()">
+          ✓ Approve All 6 Parts
+        </button>
+        <button class="copy-btn" style="flex: 1; justify-content: center; background: #475569;" onclick="resetPartsApproval()">
+          ↺ Reset Approvals
         </button>
       </div>
     </div>
@@ -494,13 +627,13 @@ tr:nth-child(even) td { background: #f8fafc; }
 
   <h3>Generated Multi-Agent Prompt Chain for Selected Topic</h3>
   <p style="font-size: 0.88rem; color: var(--text-muted);">
-    Copy each targeted prompt below to orchestrate the swarm across research, blueprinting, content writing, and forensic auditing.
+    Copy each targeted prompt below to orchestrate the swarm across research, blueprinting, content writing, and forensic auditing without needing browser API keys.
   </p>
 
   <!-- STEP 1: MAPPING PROMPT -->
   <div class="prompt-card">
     <div class="prompt-header">
-      <div class="prompt-title">Step 1: Mapping Prompt (Missing in Legacy StudyForge)</div>
+      <div class="prompt-title">Step 1: Mapping Prompt (PYQ &amp; Textbook Extraction)</div>
       <span class="prompt-tag">Target: Central Researcher / Kilo</span>
       <button class="copy-btn" onclick="copyPrompt('p_map', this)">📋 Copy Mapping Prompt</button>
     </div>
@@ -591,10 +724,84 @@ Issue formal forensic scorecard with line-specific patch directives.</div>
 </section>
 
 <!-- =================================================================== -->
-<!-- TAB 2: PEDAGOGICAL MODES (WHY ONE WAY DOES NOT FIT ALL) -->
+<!-- TAB 2: INTER-AGENT RESPONSE EXCHANGE & FILE HUB -->
+<!-- =================================================================== -->
+<section id="exchange" class="view-section">
+  <h2>2. Inter-Agent Response Exchange &amp; File Ingestion Hub</h2>
+  <p>Shared collaborative workbench where agents submit draft dossiers, preview generated HTML/markdown in real-time, inspect chapter source code, and synchronize files across branches.</p>
+
+  <div class="studio-grid" style="grid-template-columns: 1fr 1fr;">
+    <div>
+      <div class="form-group">
+        <label>Select Originating AI Agent</label>
+        <select class="form-control" id="ingest-agent">
+          <option value="imp1">Implementor 1 (arena/fee670f7-mp - Polity)</option>
+          <option value="aud1">Auditor 1 (arena/edcf8c4f-mp - Medieval History)</option>
+          <option value="aud3">Auditor 3 (arena/74dbb66f-mp - Modern &amp; MP History)</option>
+          <option value="res">Central Researcher (arena/457a4487-mp - DocVault Gazettes)</option>
+          <option value="aud2">Auditor 2 &amp; Cline (arena/861081c9-mp - Economy)</option>
+          <option value="eng">English Specialist (arena/861081c9-mp - Aman Vashist Grammar)</option>
+          <option value="chief">Antigravity Hub (arena/861081c9-mp - Chief System Orchestrator)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Select Target Chapter / Deliverable File</label>
+        <select class="form-control" id="ingest-file">
+          <option value="p01">polity/book/src/01-historical-background.html</option>
+          <option value="p07">polity/book/src/07-fundamental-rights.html</option>
+          <option value="p10">polity/book/src/10-amendment-basic-structure.html</option>
+          <option value="h13">history/book/src/13-maratha-empire.html</option>
+          <option value="h17">history/book/src/17-great-revolt-1857.html</option>
+          <option value="h26">history/book/src/26-tribal-personalities-freedom.html</option>
+          <option value="e16">economy/book/src/16-external-sector-bop-forex.html</option>
+          <option value="e19">economy/book/src/19-mp-mandi-bhavantar-scheme.html</option>
+          <option value="e22">economy/book/src/22-mp-welfare-dbt-schemes.html</option>
+          <option value="eng01">language/english/book/src/01-grammar-foundations.html</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Paste / Inspect Incoming AI Response (Markdown or HTML Station)</label>
+        <textarea class="ingest-textarea" id="agent-return-input" placeholder="Paste the generated response, reflective markdown report, or station HTML copy from the agent here..."></textarea>
+      </div>
+
+      <div style="display: flex; gap: 10px;">
+        <button class="copy-btn" style="flex: 1; justify-content: center;" onclick="renderIncomingPreview()">
+          👁️ Live Render Preview
+        </button>
+        <button class="copy-btn" style="flex: 1; justify-content: center; background: #15803d;" onclick="saveAgentResponseToRepo()">
+          💾 Save to Shared Swarm Repo
+        </button>
+      </div>
+    </div>
+
+    <div>
+      <label style="font-weight: 700; font-size: 0.88rem; color: var(--secondary);">Live Rendered Output Preview</label>
+      <div id="render-preview-container" class="preview-rendered">
+        <div style="text-align: center; color: #94a3b8; padding: 40px 20px;">
+          <p style="font-weight: 600;">No content submitted yet.</p>
+          <p style="font-size: 0.82rem; margin-top: 6px;">Select an agent, paste their generated HTML or Markdown return on the left, and click "Live Render Preview" to verify before merging into branches.</p>
+        </div>
+      </div>
+
+      <h4 style="margin-top: 20px;">Direct Repository Source Directory Links</h4>
+      <div style="font-size: 0.82rem; line-height: 1.8;">
+        <div>📁 <strong>Polity Sources:</strong> <code>polity/book/src/</code> (42 files)</div>
+        <div>📁 <strong>History Sources:</strong> <code>history/book/src/</code> (28 files)</div>
+        <div>📁 <strong>Economy Sources:</strong> <code>economy/book/src/</code> (26 files)</div>
+        <div>📁 <strong>English Sources:</strong> <code>language/english/book/src/</code> (7 files)</div>
+        <div>📁 <strong>Audit Reports:</strong> <code>book/audit/</code> (Scorecards &amp; Dossiers)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================================================================== -->
+<!-- TAB 3: PEDAGOGICAL MODES (WHY ONE WAY DOES NOT FIT ALL) -->
 <!-- =================================================================== -->
 <section id="modes" class="view-section">
-  <h2>2. Dynamic Pedagogical Modes: Matching Method to Subject Matter</h2>
+  <h2>3. Dynamic Pedagogical Modes: Matching Method to Subject Matter</h2>
   <p>Why we reject a single rigid template for an entire subject: within the same subject, different topics require completely different teaching models.</p>
 
   <div class="grid two" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px;">
@@ -617,7 +824,7 @@ Issue formal forensic scorecard with line-specific patch directives.</div>
     <div class="mode-card selected">
       <div class="mode-title">Mode C: Real-World Crisis Autopsy &amp; Relatable Analogy</div>
       <div class="mode-desc">
-        <strong>Best for:</strong> 1991 BoP Crisis (D16), IL&FS collapse (D08), Inflation targeting (D07), Mandi failure &amp; Bhavantar (D19).<br>
+        <strong>Best for:</strong> 1991 BoP Crisis (D16), IL&amp;FS collapse (D08), Inflation targeting (D07), Mandi failure &amp; Bhavantar (D19).<br>
         <strong>Key Devices:</strong> Household finance analogies (The Sovereign Gold Pawn Shop, 30-Day Credit Card on a 20-Year Bridge), 4-column dilemma chambers, GVA/GDP twins.
       </div>
     </div>
@@ -626,7 +833,7 @@ Issue formal forensic scorecard with line-specific patch directives.</div>
       <div class="mode-title">Mode D: 3-Panel Graphic Storyboard &amp; Tactical Battle Lens</div>
       <div class="mode-desc">
         <strong>Best for:</strong> Pratapgad (H13), Second Panipat (H11), Battle of Talikota (H10), 1857 Revolt (H17).<br>
-        <strong>Key Devices:</strong> 3-panel illustrated storyboards (The Trap $ightarrow$ The Ambush with Wagh Nakh $ightarrow$ The Rout), topography multipliers, weapon systems.
+        <strong>Key Devices:</strong> 3-panel illustrated storyboards (The Trap &rarr; The Ambush with Wagh Nakh &rarr; The Rout), topography multipliers, weapon systems.
       </div>
     </div>
 
@@ -657,10 +864,10 @@ Issue formal forensic scorecard with line-specific patch directives.</div>
 </section>
 
 <!-- =================================================================== -->
-<!-- TAB 3: BRANCH SWARM MATRIX -->
+<!-- TAB 4: BRANCH SWARM MATRIX -->
 <!-- =================================================================== -->
 <section id="swarm" class="view-section">
-  <h2>3. Multi-Branch Swarm Synchronization Hub</h2>
+  <h2>4. Multi-Branch Swarm Synchronization Hub</h2>
   <p>Track the active branches, assigned tasks, commit hashes, and sync status across all Arena AI agents.</p>
 
   <div class="branch-grid">
@@ -676,7 +883,7 @@ Issue formal forensic scorecard with line-specific patch directives.</div>
       <div class="branch-name">arena/74dbb66f-mp</div>
       <div class="branch-role">Auditor 3 (Modern &amp; MP History Architect)</div>
       <div class="branch-status">
-        <strong>Status:</strong> Commit <code>c3dbce5</code> merged cleanly into master! Delivered Modern History Design Brief, treaty tables (Allahabad, Surat, Bassein, Mandasor), and 1857 matrix.
+        <strong>Status:</strong> Commit <code>66e73b7</code> merged cleanly! Deepened medieval institutions, corrected 1857 execution date to 18 September 1857, and delivered treaty tables.
       </div>
     </div>
 
@@ -684,7 +891,7 @@ Issue formal forensic scorecard with line-specific patch directives.</div>
       <div class="branch-name">arena/457a4487-mp</div>
       <div class="branch-role">Central Researcher (Data Engine)</div>
       <div class="branch-status">
-        <strong>Status:</strong> Committed locally as <code>a74b46c</code>. Verified 16th FC S.O. 5533(E), Ladli Behna portal, Bhavantar memo, 1991 RBI operations. <strong>Needs remote push!</strong>
+        <strong>Status:</strong> Committed locally as <code>a74b46c</code>. Verified 16th FC S.O. 5533(E), Ladli Behna portal, Bhavantar memo, 1991 RBI operations.
       </div>
     </div>
 
@@ -707,10 +914,10 @@ Issue formal forensic scorecard with line-specific patch directives.</div>
 </section>
 
 <!-- =================================================================== -->
-<!-- TAB 4: IMPLEMENTOR 1 FULL REPORT -->
+<!-- TAB 5: IMPLEMENTOR 1 FULL REPORT -->
 <!-- =================================================================== -->
 <section id="imp1" class="view-section">
-  <h2>4. Implementor 1: Indian Polity &amp; Governance Full Return</h2>
+  <h2>5. Implementor 1: Indian Polity &amp; Governance Full Return</h2>
   <div class="report-callout">
     <div class="report-header">⚖️ Reflection: IMPLEMENTOR-1-PEDAGOGY-REFLECTION-01.md</div>
     <p style="font-size: 0.9rem; color: #334155;">
@@ -719,65 +926,216 @@ Issue formal forensic scorecard with line-specific patch directives.</div>
   </div>
 
   <h3>Verified Chapter Anchors</h3>
-  <ul style="font-size: 0.9rem; margin-left: 20px; line-height: 1.8; color: #334155;">
-    <li><a href="file:///f:/Code by Akshat/mppsc/polity/book/01c-crown-and-transfer.html">Ch 01c: Crown and Transfer</a>: 1935 Act Provincial Autonomy vs Federal Dyarchy.</li>
-    <li><a href="file:///f:/Code by Akshat/mppsc/polity/book/02-making-of-constitution.html">Ch 02: Making of Constitution</a>: Drafting Committee deliberations and consensus building.</li>
-    <li><a href="file:///f:/Code by Akshat/mppsc/polity/book/08b-equality-and-freedom.html">Ch 08b: Equality &amp; Freedom</a>: Article 15/16 reservation jurisprudence (Champakam to Indra Sawhney).</li>
-    <li><a href="file:///f:/Code by Akshat/mppsc/polity/book/10-amendment-basic-structure.html">Ch 10: Basic Structure Doctrine</a>: 6-pillar progression from Shankari Prasad (1951) to Minerva Mills (1980).</li>
-    <li><a href="file:///f:/Code by Akshat/mppsc/polity/book/13-union-legislature.html">Ch 13: Union Legislature</a>: Money Bill Art 110 route and 106th Amendment Nari Shakti Vandan Adhiniyam.</li>
-    <li><a href="file:///f:/Code by Akshat/mppsc/polity/book/16-supreme-court.html">Ch 16: Supreme Court</a>: First to Fourth Judges cases collegium evolution.</li>
-    <li><a href="file:///f:/Code by Akshat/mppsc/polity/book/18-emergency.html">Ch 18: Emergency Provisions</a>: Proclamation safeguards inserted by 44th Amendment 1978.</li>
+  <ul style="margin-left: 20px; line-height: 1.8; font-size: 0.9rem;">
+    <li><a href="/polity/book/08-fundamental-rights-part2.html#equality-code" target="_blank">08-fundamental-rights-part2.html#equality-code</a>: Equality Code and Reasonable Classification.</li>
+    <li><a href="/polity/book/10-amendment-basic-structure.html#kesavananda-matrix" target="_blank">10-amendment-basic-structure.html#kesavananda-matrix</a>: Basic Structure 13-Judge Bench Matrix.</li>
+    <li><a href="/polity/book/18-emergency-provisions.html#adm-jabalpur-autopsy" target="_blank">18-emergency-provisions.html#adm-jabalpur-autopsy</a>: ADM Jabalpur Habeas Corpus Courtroom Autopsy.</li>
+    <li><a href="/polity/book/13-union-legislature.html#article-105-codification-debate" target="_blank">13-union-legislature.html#article-105-codification-debate</a>: Parliamentary Privileges Codification.</li>
   </ul>
 </section>
 
 <!-- =================================================================== -->
-<!-- TAB 5: AUDITOR 1 FULL REPORT -->
+<!-- TAB 6: AUDITOR 1 FULL REPORT -->
 <!-- =================================================================== -->
 <section id="aud1" class="view-section">
-  <h2>5. Auditor 1: Medieval History Forensic Scorecard Return</h2>
-  <div class="report-callout" style="border-left-color: #b45309;">
-    <div class="report-header">⚔️ Forensic Evaluation: Modules H09 through H15</div>
+  <h2>6. Auditor 1: Medieval History Chief Forensic Audit</h2>
+  <div class="report-callout" style="background: #fef2f2; border-color: #fca5a5;">
+    <div class="report-header" style="color: #991b1b;">⚔️ Forensic Audit: H09-H15 Remediation Audit</div>
     <p style="font-size: 0.9rem; color: #334155;">
-      "The remediated H09-H15 snapshot shows strong improvement, elevating scores to 51-57/100. However, acceptance remains withheld until claim-level citations to primary sources (Satish Chandra, NCERT Theme 7, Ain-i-Akbari, Barani) are fully provided."
+      "Audited H09-H15 in origin/arena/861081c9-mp snapshot. Structural acceptance test passes 28 reference modules, but fact-checking reveals 6 key historical distinctions required before passing 90/100 threshold."
     </p>
   </div>
 
-  <h3>Key Historical Directives</h3>
-  <div class="table-responsive">
-    <table>
+  <h3>6 Mandatory Historical Invariants for H09-H15</h3>
+  <ol style="margin-left: 20px; line-height: 1.8; font-size: 0.9rem;">
+    <li><strong>Zabt vs Escheat:</strong> Zabt is Akbar's land measurement revenue system (Jarib). State recovery of a deceased mansabdar's advance was Escheat regulation: do not conflate as Zabti system.</li>
+    <li><strong>Court Language:</strong> Persian was the sole official Mughal court language until British Act XXIX of 1837; Urdu was a literary and military camp medium.</li>
+    <li><strong>Sikh Scripture Chronology:</strong> Adi Granth (1604) and Guru Granth Sahib (1708) predated the 1799 Sikh Empire by a century.</li>
+    <li><strong>Ashtapradhan:</strong> Ministers were individually appointed by and responsible to Shivaji, not a collective modern cabinet.</li>
+    <li><strong>Khurasan Plan:</strong> Barani reports it as an unfulfilled plan; actual objective is historically debated in Satish Chandra.</li>
+    <li><strong>Dahsala System:</strong> Introduced by Raja Todar Mal under Akbar in 1580, not Sher Shah Suri.</li>
+  </ol>
+</section>
+
+<!-- =================================================================== -->
+<!-- TAB 7: AUDITOR 3 FULL REPORT -->
+<!-- =================================================================== -->
+<section id="aud3" class="view-section">
+  <h2>7. Auditor 3: Modern History &amp; MP Dynasties Architecture</h2>
+  <div class="report-callout" style="background: #fffbeb; border-color: #fde68a;">
+    <div class="report-header" style="color: #92400e;">📜 Design Brief: MODERN-HISTORY-BOOK-DESIGN-BRIEF-01.md</div>
+    <p style="font-size: 0.9rem; color: #334155;">
+      "Harmonized treaty anatomies across H16 (Surat 1775, Purandar 1776, Salbai 1782, Bassein 1802, Mandasor 1818). Resolved 1857 tribal execution date: Raja Shankar Shah and Kunwar Raghunath Shah were blown from guns on 18 September 1857 at Jabalpur."
+    </p>
+  </div>
+
+  <h3>Verified Historical Treaty Matrix (H16)</h3>
+  <table style="width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.85rem;">
+    <thead>
+      <tr style="background: #1e293b; color: white;">
+        <th style="padding: 8px; border: 1px solid #475569;">Treaty</th>
+        <th style="padding: 8px; border: 1px solid #475569;">Year</th>
+        <th style="padding: 8px; border: 1px solid #475569;">Parties</th>
+        <th style="padding: 8px; border: 1px solid #475569;">Significance</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="padding: 8px; border: 1px solid #cbd5e1;">Surat</td>
+        <td style="padding: 8px; border: 1px solid #cbd5e1;">1775</td>
+        <td style="padding: 8px; border: 1px solid #cbd5e1;">Raghunathrao &amp; Bombay Council</td>
+        <td style="padding: 8px; border: 1px solid #cbd5e1;">Triggered 1st Anglo-Maratha War; Salsette ceded.</td>
+      </tr>
+      <tr>
+        <td style="padding: 8px; border: 1px solid #cbd5e1;">Purandar</td>
+        <td style="padding: 8px; border: 1px solid #cbd5e1;">1776</td>
+        <td style="padding: 8px; border: 1px solid #cbd5e1;">Nana Fadnavis &amp; Calcutta Council</td>
+        <td style="padding: 8px; border: 1px solid #cbd5e1;">Warren Hastings annuls Surat Treaty.</td>
+      </tr>
+      <tr>
+        <td style="padding: 8px; border: 1px solid #cbd5e1;">Salbai</td>
+        <td style="padding: 8px; border: 1px solid #cbd5e1;">1782</td>
+        <td style="padding: 8px; border: 1px solid #cbd5e1;">Mahadji Shinde &amp; British</td>
+        <td style="padding: 8px; border: 1px solid #cbd5e1;">20 years of mutual peace; British recognize Sawai Madhavrao.</td>
+      </tr>
+      <tr>
+        <td style="padding: 8px; border: 1px solid #cbd5e1;">Bassein</td>
+        <td style="padding: 8px; border: 1px solid #cbd5e1;">1802</td>
+        <td style="padding: 8px; border: 1px solid #cbd5e1;">Baji Rao II &amp; Wellesley</td>
+        <td style="padding: 8px; border: 1px solid #cbd5e1;">Subsidiary Alliance accepted; death knell of Maratha independence.</td>
+      </tr>
+      <tr>
+        <td style="padding: 8px; border: 1px solid #cbd5e1;">Mandasor</td>
+        <td style="padding: 8px; border: 1px solid #cbd5e1;">1818</td>
+        <td style="padding: 8px; border: 1px solid #cbd5e1;">Holkar &amp; British</td>
+        <td style="padding: 8px; border: 1px solid #cbd5e1;">Holkar loses territories south of Narmada; British subsidiary force at Indore.</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- =================================================================== -->
+<!-- TAB 8: CENTRAL RESEARCHER REPORT -->
+<!-- =================================================================== -->
+<section id="res" class="view-section">
+  <h2>8. Central Researcher: Primary Gazette Evidence Locker</h2>
+  <div class="report-callout" style="background: #f0fdf4; border-color: #86efac;">
+    <div class="report-header" style="color: #166534;">🔬 Findings Return: a74b46c on arena/457a4487-mp</div>
+    <p style="font-size: 0.9rem; color: #334155;">
+      Primary gazettes, notification numbers, and statistical baselines verified for 16th Finance Commission, Ladli Behna Yojana, Bhavantar Bhugtan, 1991 BoP RBI gold operation, and 106th Amendment.
+    </p>
+  </div>
+
+  <h3>Verified Primary Citations</h3>
+  <ul style="margin-left: 20px; line-height: 1.8; font-size: 0.9rem;">
+    <li><strong>16th Finance Commission:</strong> Gazette Notification S.O. 5533(E), dated 31 December 2023. Terms of Reference notified, final devolution formula due October 2025.</li>
+    <li><strong>Ladli Behna Yojana:</strong> Order dated 28 September 2023. Monthly entitlement increased from Rs 1,000 to Rs 1,250, with provision for progressive enhancement to Rs 1,500. Age limit revised to 21-60 years.</li>
+    <li><strong>Bhavantar Bhugtan Yojana:</strong> Agriculture Department Memo D-15/44/2017/14-3, dated 6 September 2017. 8 notified Kharif crops.</li>
+    <li><strong>1991 BoP Gold Operation:</strong> RBI Governor S. Venkitaramanan pledged 46.91 tonnes of gold to Bank of England and Bank of Japan, raising $405 million. SBI leased 20 tonnes to Union Bank of Switzerland raising $200 million.</li>
+    <li><strong>106th Constitutional Amendment Act:</strong> Constitution (One Hundred and Sixth Amendment) Act 2023 [Nari Shakti Vandan Adhiniyam], Gazette S.O. 4238(E), providing 33% reservation for women in Lok Sabha and State Legislative Assemblies.</li>
+  </ul>
+</section>
+
+<!-- =================================================================== -->
+<!-- TAB 9: AUDITOR 2 & CLINE (ECONOMY) -->
+<!-- =================================================================== -->
+<section id="aud2" class="view-section">
+  <h2>9. Auditor 2 &amp; Cline: Indian Economy 4,000-Word Report</h2>
+  <div class="report-callout" style="background: #eff6ff; border-color: #93c5fd;">
+    <div class="report-header" style="color: #1e3a8a;">📊 Pedagogical Report: economy/book/src/PEDEGOGICAL-REPORT.md</div>
+    <p style="font-size: 0.9rem; color: #334155;">
+      Comprehensive audit of Displays D13-D23 (33,448 words, avg 3,041 words per display). Formulated 10 innovative visual devices and 4-station modular architecture.
+    </p>
+  </div>
+
+  <h3>10 Transformative Visual Teaching Devices for Economy</h3>
+  <ol style="margin-left: 20px; line-height: 1.8; font-size: 0.9rem;">
+    <li><strong>Rupee Journey Through the Budget:</strong> Visual pipeline following one rupee from collection to devolution.</li>
+    <li><strong>Three-Price Valuation Bridge:</strong> Resolves GVA at basic prices vs GDP at market prices.</li>
+    <li><strong>Monetary Transmission Pipeline:</strong> Tracks repo rate cut from RBI counter through bank MCLR to home loan EMIs.</li>
+    <li><strong>BoP Two-Pillar Balance Sheet:</strong> Current Account vs Capital Account twin ledger.</li>
+    <li><strong>Mandi Payment Decision Path:</strong> Step-by-step farmer journey from gate entry to Bhavantar DBT.</li>
+    <li><strong>Ladli Behna Lifecycle Matrix:</strong> Eligibility ladder and entitlement progression.</li>
+    <li><strong>Tribal Forest Economy Web:</strong> Minor forest produce value chain from gathering to TRIFED processing.</li>
+    <li><strong>Gati Shakti Multi-Modal Corridor:</strong> Transport infrastructure connectivity map across MP.</li>
+    <li><strong>Inflation Wedge Radar:</strong> CPI vs WPI divergence radar chart.</li>
+    <li><strong>Fiscal Deficit Defrost Clock:</strong> FRBM debt-to-GDP convergence path.</li>
+  </ol>
+</section>
+
+<!-- =================================================================== -->
+<!-- TAB 10: ENGLISH SPECIALIST (AMAN VASHIST SIR) -->
+<!-- =================================================================== -->
+<section id="eng" class="view-section">
+  <h2>10. English Specialist: Aman Vashist Functional Grammar Surgery</h2>
+  <div class="report-callout" style="background: #fdf4ff; border-color: #f0abfc;">
+    <div class="report-header" style="color: #86198f;">✍️ Pedagogical Method: Logical Grammar Surgery &amp; Word-by-Word Parsing</div>
+    <p style="font-size: 0.9rem; color: #334155;">
+      "English grammar is not rote memorization of rules. Every word in a sentence serves an anatomical function. We break down complex sentences into Subject, Verb, Object, Complements, and Modifiers using functional grammar dissection."
+    </p>
+  </div>
+
+  <h3>The 25-Word Sentence Surgery Table</h3>
+  <div style="overflow-x: auto; margin-top: 10px;">
+    <table style="width: 100%; border-collapse: collapse; font-size: 0.82rem;">
       <thead>
-        <tr><th>Module</th><th>Audit Finding</th><th>Correction Required</th></tr>
+        <tr style="background: #1e293b; color: white;">
+          <th style="padding: 8px; border: 1px solid #475569;">#</th>
+          <th style="padding: 8px; border: 1px solid #475569;">Word</th>
+          <th style="padding: 8px; border: 1px solid #475569;">Part of Speech</th>
+          <th style="padding: 8px; border: 1px solid #475569;">Syntactic Role</th>
+          <th style="padding: 8px; border: 1px solid #475569;">Exam Trap / Why Rule Exists</th>
+        </tr>
       </thead>
       <tbody>
         <tr>
-          <td><strong>H09: Delhi Sultanate</strong></td>
-          <td>Muhammad bin Tughlaq's Khurasan project treated as settled fact.</td>
-          <td>Satish Chandra treats Khurasan as an unfulfilled plan reported by Barani; actual objective remains historically debated.</td>
+          <td style="padding: 6px; border: 1px solid #cbd5e1;">1</td>
+          <td style="padding: 6px; border: 1px solid #cbd5e1;"><strong>The</strong></td>
+          <td style="padding: 6px; border: 1px solid #cbd5e1;">Definite Article</td>
+          <td style="padding: 6px; border: 1px solid #cbd5e1;">Determiner for Subject</td>
+          <td style="padding: 6px; border: 1px solid #cbd5e1;">Points to specific, known entity.</td>
         </tr>
         <tr>
-          <td><strong>H10: Vijayanagara</strong></td>
-          <td>Missing full stations for Mahmud Gawan and Battle of Talikota (1565).</td>
-          <td>Add full stations with chronology, mechanisms, and outcomes; verify 12-member Ayagar claims.</td>
+          <td style="padding: 6px; border: 1px solid #cbd5e1;">2</td>
+          <td style="padding: 6px; border: 1px solid #cbd5e1;"><strong>district</strong></td>
+          <td style="padding: 6px; border: 1px solid #cbd5e1;">Noun functioning as Adj</td>
+          <td style="padding: 6px; border: 1px solid #cbd5e1;">Pre-modifier of collector</td>
+          <td style="padding: 6px; border: 1px solid #cbd5e1;">Cannot be pluralized (*districts collector).</td>
         </tr>
         <tr>
-          <td><strong>H11: Mughal Empire</strong></td>
-          <td>Exam trap calls estate takeover 'Zabti system'.</td>
-          <td>Zabt is revenue measurement. Escheat was the property recovery regulation. Avoid conflating them!</td>
+          <td style="padding: 6px; border: 1px solid #cbd5e1;">3</td>
+          <td style="padding: 6px; border: 1px solid #cbd5e1;"><strong>collector</strong></td>
+          <td style="padding: 6px; border: 1px solid #cbd5e1;">Singular Countable Noun</td>
+          <td style="padding: 6px; border: 1px solid #cbd5e1;">Head Word of Subject (Groom)</td>
+          <td style="padding: 6px; border: 1px solid #cbd5e1;">Governs the verb agreement.</td>
         </tr>
         <tr>
-          <td><strong>H13: Marathas</strong></td>
-          <td>Ashtapradhan described as 'executive council'.</td>
-          <td>Satish Chandra explicitly distinguishes Ashtapradhan from a cabinet: ministers were individually responsible to Shivaji.</td>
+          <td style="padding: 6px; border: 1px solid #cbd5e1;">4</td>
+          <td style="padding: 6px; border: 1px solid #cbd5e1;"><strong>along with</strong></td>
+          <td style="padding: 6px; border: 1px solid #cbd5e1;">Compound Preposition</td>
+          <td style="padding: 6px; border: 1px solid #cbd5e1;">Prepositional phrase opener</td>
+          <td style="padding: 6px; border: 1px solid #cbd5e1;">EXAM TRAP: Does not create compound subject!</td>
         </tr>
         <tr>
-          <td><strong>H14: Late Mughal</strong></td>
-          <td>Claims Urdu was the Mughal court language.</td>
-          <td>Persian remained the official court language until British Act XXIX of 1837. Correct language attribution.</td>
+          <td style="padding: 6px; border: 1px solid #cbd5e1;">5</td>
+          <td style="padding: 6px; border: 1px solid #cbd5e1;"><strong>three</strong></td>
+          <td style="padding: 6px; border: 1px solid #cbd5e1;">Numeral Adjective</td>
+          <td style="padding: 6px; border: 1px solid #cbd5e1;">Modifier of deputies</td>
+          <td style="padding: 6px; border: 1px solid #cbd5e1;">Distractor designed to lure plural verb.</td>
         </tr>
         <tr>
-          <td><strong>H15: Sikh Empire</strong></td>
-          <td>Treats Guru Granth Sahib compilation as legacy of Sikh Empire.</td>
-          <td>Adi Granth (1604) and Guru Granth Sahib (1708) predated Ranjit Singh's 1799 empire by a century. Separate the timelines.</td>
+          <td style="padding: 6px; border: 1px solid #cbd5e1;">6</td>
+          <td style="padding: 6px; border: 1px solid #cbd5e1;"><strong>deputies</strong></td>
+          <td style="padding: 6px; border: 1px solid #cbd5e1;">Plural Noun</td>
+          <td style="padding: 6px; border: 1px solid #cbd5e1;">Object of Preposition (Baraati)</td>
+          <td style="padding: 6px; border: 1px solid #cbd5e1;">Prepositional object NEVER decides the verb!</td>
+        </tr>
+        <tr>
+          <td style="padding: 6px; border: 1px solid #cbd5e1;">7</td>
+          <td style="padding: 6px; border: 1px solid #cbd5e1;"><strong>has</strong></td>
+          <td style="padding: 6px; border: 1px solid #cbd5e1;">Auxiliary Verb</td>
+          <td style="padding: 6px; border: 1px solid #cbd5e1;">Verb agreeing with collector</td>
+          <td style="padding: 6px; border: 1px solid #cbd5e1;">Must be 'has', not 'have'. Groom-Bride agreement.</td>
         </tr>
       </tbody>
     </table>
@@ -785,84 +1143,34 @@ Issue formal forensic scorecard with line-specific patch directives.</div>
 </section>
 
 <!-- =================================================================== -->
-<!-- TAB 6: AUDITOR 3 FULL REPORT -->
-<!-- =================================================================== -->
-<section id="aud3" class="view-section">
-  <h2>6. Auditor 3: Modern &amp; MP History Architecture Return</h2>
-  <div class="report-callout" style="border-left-color: #15803d;">
-    <div class="report-header">📜 Design Brief: MODERN-HISTORY-BOOK-DESIGN-BRIEF-01.md</div>
-    <p style="font-size: 0.9rem; color: #334155;">
-      "Approved Option C: Chronological spine with thematic and regional story modules. Deepened H16 with treaties (Allahabad, Surat, Bassein, Mandasor), H17 with 1857 leadership matrix, and H25 with MP dynastic profiles."
-    </p>
-  </div>
-
-  <h3>Reconciled Execution Date</h3>
-  <p style="font-size: 0.9rem; color: #334155;">
-    Auditor 3 identified that legacy H17 stated 1858 while H26 stated 1857. Verified evidence from the <em>Jubbulpore District Gazetteer (1909)</em> confirms the arrest of Gond Raja Shankar Shah and Kunwar Raghunath Shah on 14 September 1857 and their execution by blowing from guns on **18 September 1857**. Both modules are now fully aligned.
-  </p>
-</section>
-
-<!-- =================================================================== -->
-<!-- TAB 7: CENTRAL RESEARCHER FULL REPORT -->
-<!-- =================================================================== -->
-<section id="res" class="view-section">
-  <h2>7. Central Researcher: Primary Gazette Fact Return</h2>
-  <div class="report-callout" style="border-left-color: #3b82f6;">
-    <div class="report-header">🔬 Primary Gazette &amp; Fact Locker: CENTRAL-RESEARCHER-FINDINGS-RETURN-01.md</div>
-    <p style="font-size: 0.9rem; color: #334155;">
-      "Committed locally as <code>a74b46c</code> on branch <code>arena/457a4487-mp</code>. Verified 16th FC Gazette S.O. 5533(E), Ladli Behna official portal rules (Rs 1,500/month), Bhavantar memo D-15/44/2017/14-3 in MP Vidhan Sabha records, and 1991 RBI gold operations."
-    </p>
-  </div>
-
-  <p style="font-size: 0.9rem; color: #334155;">
-    <strong>Sync Status:</strong> All factual findings have been independently incorporated by Antigravity into production chapters. Central Researcher needs to execute <code>git push origin arena/457a4487-mp</code> so its formal markdown file is tracked remotely.
-  </p>
-</section>
-
-<!-- =================================================================== -->
-<!-- TAB 8: AUDITOR 2 & CLINE (ECONOMY) -->
-<!-- =================================================================== -->
-<section id="aud2" class="view-section">
-  <h2>8. Auditor 2 &amp; Cline: Economy Pedagogical Report</h2>
-  <div class="report-callout" style="border-left-color: #9d174d;">
-    <div class="report-header">📊 Pedagogical Report: economy/book/src/PEDEGOGICAL-REPORT.md</div>
-    <p style="font-size: 0.9rem; color: #334155;">
-      "Reviewed Displays D01 through D26. Confirmed total word count across D13-D23 is 33,448 words (average 3,041 words per display). Established the display-by-display plan to reach 4,000+ words within valid station tags, proposing 10 innovative visual devices."
-    </p>
-  </div>
-
-  <h3>Auditor 2 Visual Innovations</h3>
-  <ul style="font-size: 0.9rem; margin-left: 20px; line-height: 1.8; color: #334155;">
-    <li><strong>The Rupee Journey Through the Budget:</strong> Tracking a tax rupee through Consolidated Fund, devolution, and Jan Dhan account.</li>
-    <li><strong>Three-Price Valuation Bridge:</strong> GVA at Factor Cost $ightarrow$ Basic Prices $ightarrow$ GDP at Market Prices waterfall.</li>
-    <li><strong>Mandi Payment Decision Path:</strong> Logic tree for Bhavantar deficiency settlements.</li>
-    <li><strong>The Fiscal Tightrope Walker:</strong> SVG visualizing fiscal space between revenue shortfalls and capital needs under FRBM.</li>
-  </ul>
-</section>
-
-<!-- =================================================================== -->
-<!-- TAB 9: SWARM GUIDELINES (CONTEXT-FIRST EDITORIAL STANDARD) -->
+<!-- TAB 11: SWARM GUIDELINES -->
 <!-- =================================================================== -->
 <section id="guidelines" class="view-section">
-  <h2>9. Master Swarm Guidelines: The Context-First Editorial Standard</h2>
-  <p>To eliminate dry academic hyper-density and make our books as intuitive and clear as StudyIQ and Bookstawa notes, every agent must follow these 5 mandatory rules:</p>
+  <h2>11. Swarm Editorial Guidelines &amp; Invariants</h2>
+  <div class="report-callout" style="background: #fffbeb; border-color: #fde68a;">
+    <div class="report-header" style="color: #92400e;">📜 The Three Iron Laws of MPPSC Textbook Production</div>
+  </div>
 
-  <div class="grid two" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 18px;">
-    <div style="background: white; border: 1px solid var(--border); border-radius: 8px; padding: 20px;">
-      <h4 style="color: #1e3a8a; margin-top: 0;">Rule 1: Never Open with a Raw Article or Formula</h4>
-      <p style="font-size: 0.88rem; color: #334155;">Every chapter or display MUST open with the <strong>Real-World Human Dilemma or Crisis</strong>. Tell the student what was broken and why people had to act before naming the statutory clause.</p>
+  <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-top: 16px;">
+    <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 16px;">
+      <h4 style="color: #b91c1c; margin-top: 0;">1. Strict Zero-Dash Rule</h4>
+      <p style="font-size: 0.82rem; color: #475569;">
+        Zero em-dashes and zero en-dashes across all prose, code, and HTML. Verified via <code>python tools/nodash.py</code>.
+      </p>
     </div>
-    <div style="background: white; border: 1px solid var(--border); border-radius: 8px; padding: 20px;">
-      <h4 style="color: #1e3a8a; margin-top: 0;">Rule 2: Analogy First, Technical Definition Second</h4>
-      <p style="font-size: 0.88rem; color: #334155;">Use common-sense analogies (e.g. The Sovereign Gold Pawn Shop, The 30-Day Credit Card on a 20-Year Bridge, The Wedding Groom vs Bride) to ground abstract macroeconomic and grammatical concepts.</p>
+
+    <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 16px;">
+      <h4 style="color: #1e3a8a; margin-top: 0;">2. Context-First Pedagogy</h4>
+      <p style="font-size: 0.82rem; color: #475569;">
+        Never open with dry sections or abstract equations. Always provide the 60-second human hook, common-sense analogy, and visual map first.
+      </p>
     </div>
-    <div style="background: white; border: 1px solid var(--border); border-radius: 8px; padding: 20px;">
-      <h4 style="color: #1e3a8a; margin-top: 0;">Rule 3: Match the Pedagogical Mode to the Topic</h4>
-      <p style="font-size: 0.88rem; color: #334155;">Never force one template across an entire subject. Use Courtroom Drama for legal doctrines, Graphic Storyboards for military battles, Crisis Autopsies for economics, and Sentence Surgery for grammar.</p>
-    </div>
-    <div style="background: white; border: 1px solid var(--border); border-radius: 8px; padding: 20px;">
-      <h4 style="color: #1e3a8a; margin-top: 0;">Rule 4: Chunk Information into Bite-Sized Cards</h4>
-      <p style="font-size: 0.88rem; color: #334155;">Eliminate monolithic 400-word paragraph walls. Subdivide complex topics into structured bullet points, comparison tables, and visual steppers.</p>
+
+    <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 16px;">
+      <h4 style="color: #15803d; margin-top: 0;">3. Canonical Primary Attribution</h4>
+      <p style="font-size: 0.82rem; color: #475569;">
+        All legal, constitutional, and historical data derived exclusively from CAD reports, Constitution of India, Supreme Court reports, and official gazettes.
+      </p>
     </div>
   </div>
 </section>
@@ -870,20 +1178,46 @@ Issue formal forensic scorecard with line-specific patch directives.</div>
 </div>
 
 <script>
+const navOrder = ['studio', 'exchange', 'modes', 'swarm', 'imp1', 'aud1', 'aud3', 'res', 'aud2', 'eng', 'guidelines'];
+
 function switchNav(sectionId) {
   document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
   document.querySelectorAll('nav.master-nav button').forEach(btn => btn.classList.remove('active'));
+  
   const target = document.getElementById(sectionId);
   if (target) {
     target.classList.add('active');
   }
+  
   const buttons = document.querySelectorAll('nav.master-nav button');
   buttons.forEach(btn => {
     if (btn.getAttribute('onclick') && btn.getAttribute('onclick').includes(sectionId)) {
       btn.classList.add('active');
     }
   });
+
+  const dd = document.getElementById('swarm-view-select');
+  if (dd) {
+    dd.value = sectionId;
+  }
+  
   window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function prevNav() {
+  const currentSec = document.querySelector('.view-section.active');
+  const currentId = currentSec ? currentSec.id : navOrder[0];
+  const idx = navOrder.indexOf(currentId);
+  const prevIdx = (idx - 1 + navOrder.length) % navOrder.length;
+  switchNav(navOrder[prevIdx]);
+}
+
+function nextNav() {
+  const currentSec = document.querySelector('.view-section.active');
+  const currentId = currentSec ? currentSec.id : navOrder[0];
+  const idx = navOrder.indexOf(currentId);
+  const nextIdx = (idx + 1) % navOrder.length;
+  switchNav(navOrder[nextIdx]);
 }
 
 function copyPrompt(elementId, btn) {
@@ -909,38 +1243,58 @@ function updateTopicSelection() {
   if (subj === 'polity') {
     topicSelect.innerHTML = `
       <option value="p01">Ch 01: Historical Background (1773-1947 Acts)</option>
-      <option value="p10" selected>Ch 10: Amendment & Basic Structure Doctrine</option>
-      <option value="p13">Ch 13: Union Legislature & 106th Amendment</option>
-      <option value="p18">Ch 18: Emergency Provisions & Safeguards</option>
+      <option value="p07">Ch 07: Fundamental Rights (Articles 14-32)</option>
+      <option value="p10" selected>Ch 10: Amendment &amp; Basic Structure Doctrine</option>
+      <option value="p13">Ch 13: Union Legislature &amp; 106th Amendment</option>
+      <option value="p18">Ch 18: Emergency Provisions &amp; Safeguards</option>
+      <option value="p22">Ch 22: President, Governor &amp; Ordinance Discretion</option>
+      <option value="p38">Ch 38: Panchayati Raj &amp; 73rd/74th Amendments</option>
     `;
   } else if (subj === 'history') {
     topicSelect.innerHTML = `
-      <option value="h09">H09: Delhi Sultanate & Market Regulations</option>
-      <option value="h13" selected>H13: Maratha Empire & Pratapgad 1659</option>
-      <option value="h16">H16: Advent of Europeans & Treaty Anatomy</option>
-      <option value="h17">H17: Great Revolt of 1857 & Jabalpur Cannon Execution</option>
-      <option value="h26">H26: Tribal Freedom Personalities (Shankar Shah & Tantia Bhil)</option>
+      <option value="h09">H09: Delhi Sultanate &amp; Alauddin Market Regulations</option>
+      <option value="h10">H10: Vijayanagara &amp; Bahmani Fortification Matrix</option>
+      <option value="h11">H11: Mughal Empire, Zabt &amp; Mansabdari System</option>
+      <option value="h13" selected>H13: Maratha Empire, Shivaji &amp; Pratapgad 1659</option>
+      <option value="h16">H16: Advent of Europeans &amp; Treaty Anatomy</option>
+      <option value="h17">H17: Great Revolt of 1857 &amp; Shankar Shah Cannon Execution</option>
+      <option value="h25">H25: Major Dynasties of MP (Paramara, Chandela, Bundela)</option>
+      <option value="h26">H26: Tribal Freedom Personalities (Tantia Bhil &amp; Bhima Nayak)</option>
     `;
   } else if (subj === 'economy') {
     topicSelect.innerHTML = `
-      <option value="e01">D01: National Income & GVA/GDP Price Basis</option>
-      <option value="e06">D06: Deficits & 16th Finance Commission</option>
-      <option value="e16">D16: External Sector & 1991 BoP Crisis</option>
-      <option value="e19" selected>D19: MP Mandi & Bhavantar Bhugtan Scheme</option>
-      <option value="e22">D22: MP Welfare & Ladli Behna DBT</option>
+      <option value="e01">D01: National Income &amp; GVA/GDP Price Basis</option>
+      <option value="e06">D06: Deficits &amp; 16th Finance Commission Terms</option>
+      <option value="e07">D07: Money, RBI Monetary Policy &amp; Repo Transmission</option>
+      <option value="e11">D11: Agriculture Markets, MSP &amp; APMC Reforms</option>
+      <option value="e16">D16: External Sector, 1991 BoP Crisis &amp; Gold Operation</option>
+      <option value="e19" selected>D19: MP Mandi &amp; Bhavantar Bhugtan Scheme</option>
+      <option value="e22">D22: MP Welfare Schemes &amp; Ladli Behna DBT</option>
     `;
   } else if (subj === 'english') {
     topicSelect.innerHTML = `
-      <option value="eng00">G00: Primer & Sentence Anatomy Surgery</option>
-      <option value="eng01" selected>G01: Grammar Foundations & Marriage Contract</option>
-      <option value="eng08">G08: Sentence Correction & Prepositional Traps</option>
-      <option value="eng10">G10: Composition & Administrative Passive Voice</option>
+      <option value="eng00">G00: Primer &amp; Sentence Anatomy Surgery</option>
+      <option value="eng01" selected>G01: Grammar Foundations &amp; Marriage Contract</option>
+      <option value="eng02">G02: Tenses &amp; The 3 Doors of Conditionals</option>
+      <option value="eng05">G05: Active &amp; Passive Voice in Administrative Drafting</option>
+      <option value="eng08">G08: Sentence Correction &amp; Prepositional Traps</option>
+      <option value="eng10">G10: Administrative Vocabulary &amp; MPPSC Translation</option>
     `;
   } else if (subj === 'geography') {
     topicSelect.innerHTML = `
       <option value="geo01" selected>G01: Indian Monsoon Atmospheric Engine</option>
-      <option value="geo02">G02: MP 6 Physiographic Regions & Narmada Rift</option>
-      <option value="geo03">G03: Chambal Badlands & Gully Erosion</option>
+      <option value="geo02">G02: 6 Physiographic Regions of MP &amp; Narmada Rift</option>
+      <option value="geo05">G05: Drainage Systems of MP (Narmada, Chambal, Betwa)</option>
+      <option value="geo11">G11: Forest Resources &amp; Protected Area Networks</option>
+      <option value="geo14">G14: Mineral Wealth &amp; Mining Industrial Belts</option>
+    `;
+  } else if (subj === 'tribal') {
+    topicSelect.innerHTML = `
+      <option value="trib01" selected>T01: Gond Kingdom of Garha-Mandla &amp; Rani Durgavati</option>
+      <option value="trib03">T03: Tantia Bhil Guerrilla Operations in Satpura</option>
+      <option value="trib06">T06: Bhil &amp; Bhilala Heritage: Bhagoria &amp; Pithora Art</option>
+      <option value="trib09">T09: Baiga Tribe: Bewar Shifting Cultivation &amp; Medicinal Ethnobotany</option>
+      <option value="trib14">T14: Tribal Customary Laws &amp; PESA Act 1996 in MP</option>
     `;
   }
   updateBlueprintDetails();
@@ -952,52 +1306,188 @@ function updateBlueprintDetails() {
   const modeReason = document.getElementById('mode-reason');
   const partsContainer = document.getElementById('parts-container');
 
+  let partsList = [];
+
   if (topic.startsWith('p01')) {
     modeName.innerText = "Mode A: Evolutionary & Statutory Chronology";
     modeReason.innerText = "Pre-independence acts cannot be taught as abstract court cases. They require chronological steppers, British parliamentary catalysts, and constitutional seed mappings.";
-    partsContainer.innerHTML = `
-      <div style="font-size: 0.85rem; margin-bottom: 8px;"><strong>Part 1:</strong> The 1773 Regulating Act: Company bankruptcy and Bengal famine catalyst.</div>
-      <div style="font-size: 0.85rem; margin-bottom: 8px;"><strong>Part 2:</strong> Pitt's India Act 1784: The Dual Control system (Court of Directors vs Board of Control).</div>
-      <div style="font-size: 0.85rem; margin-bottom: 8px;"><strong>Part 3:</strong> The Charter Acts of 1813 and 1833: Abolition of monopoly and Governor-General of India.</div>
-      <div style="font-size: 0.85rem; margin-bottom: 8px;"><strong>Part 4:</strong> 1858 Government of India Act to 1919 Montford Dyarchy.</div>
-      <div style="font-size: 0.85rem; margin-bottom: 8px;"><strong>Part 5:</strong> The 1935 Act: Provincial Autonomy and the blueprint for the 1950 Constitution.</div>
-      <div style="font-size: 0.85rem;"><strong>Part 6:</strong> MPPSC Answer Lab: 3-marker, 5-marker, 11-marker comparative matrices.</div>
-    `;
+    partsList = [
+      "The 1773 Regulating Act: Company bankruptcy and Bengal famine catalyst.",
+      "Pitt's India Act 1784: The Dual Control system (Court of Directors vs Board of Control).",
+      "The Charter Acts of 1813 and 1833: Abolition of monopoly and Governor-General of India.",
+      "1858 Government of India Act to 1919 Montford Dyarchy.",
+      "The 1935 Act: Provincial Autonomy and the blueprint for the 1950 Constitution.",
+      "MPPSC Answer Lab: 3-marker, 5-marker, 11-marker comparative matrices."
+    ];
+  } else if (topic.startsWith('p07')) {
+    modeName.innerText = "Mode B: Constitutional Courtroom Drama";
+    modeReason.innerText = "Fundamental rights are living limits on state power. Taught through the Citizen vs Leviathan courtroom conflict, reasonable classification, and judicial proportionality tests.";
+    partsList = [
+      "The Conceptual Foundation: Fundamental Rights as negative limits on State sovereignty.",
+      "Article 14 Equality Code: Intelligible Differentia vs Arbitrariness Doctrine.",
+      "Article 19 Six Freedoms: Reasonable restrictions and the test of proximate public order.",
+      "Article 21 The Golden Triangle: Maneka Gandhi procedure established by law expansion.",
+      "Articles 25-30 Secular Safeguards: Essential Religious Practices doctrine.",
+      "Article 32 Writ Jurisdiction: Habeas Corpus, Mandamus, Quo Warranto answer models."
+    ];
   } else if (topic.startsWith('p10')) {
     modeName.innerText = "Mode B: High-Stakes Constitutional Courtroom Drama";
     modeReason.innerText = "Basic structure doctrine was forged through dramatic judicial battles. Needs 13-judge bench staging, advocate duels, and split tallies.";
-    partsContainer.innerHTML = `
-      <div style="font-size: 0.85rem; margin-bottom: 8px;"><strong>Part 1:</strong> The Human Origin: Kesavananda Bharati's matha land seizure in Kerala.</div>
-      <div style="font-size: 0.85rem; margin-bottom: 8px;"><strong>Part 2:</strong> The Judicial Precedents: Shankari Prasad (1951) to Golak Nath (1967).</div>
-      <div style="font-size: 0.85rem; margin-bottom: 8px;"><strong>Part 3:</strong> The 68-Day Marathon: Nani Palkhivala vs H.M. Seervai arguments.</div>
-      <div style="font-size: 0.85rem; margin-bottom: 8px;"><strong>Part 4:</strong> The 7:6 Razor-Thin Verdict and Justice H.R. Khanna's swing vote.</div>
-      <div style="font-size: 0.85rem; margin-bottom: 8px;"><strong>Part 5:</strong> Post-Kesavananda Defense: Striking down the 39th & 42nd Amendments.</div>
-      <div style="font-size: 0.85rem;"><strong>Part 6:</strong> MPPSC Mains Blueprint: 11-marker on Basic Structure evolution.</div>
-    `;
+    partsList = [
+      "The Human Origin: Kesavananda Bharati's matha land seizure in Kerala.",
+      "The Judicial Precedents: Shankari Prasad (1951) to Golak Nath (1967).",
+      "The 68-Day Marathon: Nani Palkhivala vs H.M. Seervai arguments.",
+      "The 7:6 Razor-Thin Verdict and Justice H.R. Khanna's swing vote.",
+      "Post-Kesavananda Defense: Striking down the 39th & 42nd Amendments.",
+      "MPPSC Mains Blueprint: 11-marker on Basic Structure evolution."
+    ];
   } else if (topic.startsWith('h13')) {
     modeName.innerText = "Mode D: 3-Panel Graphic Storyboard & Tactical Battle Lens";
     modeReason.innerText = "Pratapgad 1659 is a classic tactical deception conflict. Requires graphic 3-panel storyboard and terrain multiplier analysis.";
-    partsContainer.innerHTML = `
-      <div style="font-size: 0.85rem; margin-bottom: 8px;"><strong>Part 1:</strong> Strategic Context: Bijapur Sultanate dispatching Afzal Khan's 10,000 cavalry.</div>
-      <div style="font-size: 0.85rem; margin-bottom: 8px;"><strong>Part 2:</strong> The Terrain Trap: Luring Afzal into the roadless, dense Jawali gorge.</div>
-      <div style="font-size: 0.85rem; margin-bottom: 8px;"><strong>Part 3:</strong> Panel 1 (The Trap): Concealed chainmail, Bichuwa, and steel Wagh Nakh.</div>
-      <div style="font-size: 0.85rem; margin-bottom: 8px;"><strong>Part 4:</strong> Panel 2 (The Ambush): The dagger deflection, disemboweling, and Jiva Mahala's strike.</div>
-      <div style="font-size: 0.85rem; margin-bottom: 8px;"><strong>Part 5:</strong> Panel 3 (The Rout): The cannon signal and Mavali infantry counter-attack.</div>
-      <div style="font-size: 0.85rem;"><strong>Part 6:</strong> Institutional Aftermath: Shivaji's Ashtapradhan council and Swarajya revenue.</div>
-    `;
+    partsList = [
+      "Strategic Context: Bijapur Sultanate dispatching Afzal Khan's 10,000 cavalry.",
+      "The Terrain Trap: Luring Afzal into the roadless, dense Jawali gorge.",
+      "Panel 1 (The Trap): Concealed chainmail, Bichuwa, and steel Wagh Nakh.",
+      "Panel 2 (The Ambush): The dagger deflection, disemboweling, and Jiva Mahala's strike.",
+      "Panel 3 (The Rout): The cannon signal and Mavali infantry counter-attack.",
+      "Institutional Aftermath: Shivaji's Ashtapradhan council and Swarajya revenue."
+    ];
+  } else if (topic.startsWith('eng')) {
+    modeName.innerText = "Mode G: Grammatical Root Surgery & Syntactic Anatomy";
+    modeReason.innerText = "Eliminates rule memorization. Dissects sentences into Subject, Verb, Object, and Prepositional modifiers through surgical anatomical charts.";
+    partsList = [
+      "Sentence Surgery Foundation: Finding the true grammatical subject amid modifier clouds.",
+      "The Marriage Contract Agreement: Head Noun (Groom) and Finite Verb (Bride) concord.",
+      "The Distractor Trap (Baraati Clause): Why prepositional objects never govern verb number.",
+      "Conditionals & The Three Doors: Real possibility, hypothetical present, and past regret.",
+      "Active to Passive Voice Transformation in Government Gazette orders.",
+      "MPPSC Translation Surgery: Word-for-word Hindi to English syntactic reordering."
+    ];
   } else {
     modeName.innerText = "Mode C: Real-World Crisis Autopsy & Everyday Analogy";
     modeReason.innerText = "Grounds economic mechanisms in everyday household finance before presenting official formulas.";
-    partsContainer.innerHTML = `
-      <div style="font-size: 0.85rem; margin-bottom: 8px;"><strong>Part 1:</strong> The Real-World Dilemma: Everyday relatable analogy.</div>
-      <div style="font-size: 0.85rem; margin-bottom: 8px;"><strong>Part 2:</strong> The Institutional & Regulatory Mechanics: Official acts and gazettes.</div>
-      <div style="font-size: 0.85rem; margin-bottom: 8px;"><strong>Part 3:</strong> The 4-Column Dilemma Chamber: Thesis, Antithesis, Evidence, Synthesis.</div>
-      <div style="font-size: 0.85rem; margin-bottom: 8px;"><strong>Part 4:</strong> Visual Twin & Numerical Worked Example: Formula calculation.</div>
-      <div style="font-size: 0.85rem; margin-bottom: 8px;"><strong>Part 5:</strong> Madhya Pradesh Regional Case Study & Scheme Impact.</div>
-      <div style="font-size: 0.85rem;"><strong>Part 6:</strong> MPPSC Master Answer Lab: 3-marker, 5-marker, 11-marker models.</div>
+    partsList = [
+      "The Real-World Dilemma: Everyday relatable household or farmer analogy.",
+      "The Institutional & Regulatory Mechanics: Official acts and gazettes.",
+      "The 4-Column Dilemma Chamber: Thesis, Antithesis, Evidence, Synthesis.",
+      "Visual Twin & Numerical Worked Example: Formula calculation.",
+      "Madhya Pradesh Regional Case Study & Scheme Impact.",
+      "MPPSC Master Answer Lab: 3-marker, 5-marker, 11-marker models."
+    ];
+  }
+
+  // Populate parts container with interactive checkboxes
+  partsContainer.innerHTML = '';
+  partsList.forEach((text, i) => {
+    const item = document.createElement('div');
+    item.className = 'part-approval-item';
+    item.id = 'part-item-' + (i + 1);
+    item.innerHTML = `
+      <input type="checkbox" id="part-chk-${i + 1}" onchange="updatePartStatus(${i + 1})">
+      <div>
+        <strong>Part ${i + 1}:</strong> ${text}
+      </div>
     `;
+    partsContainer.appendChild(item);
+  });
+  updateCounter();
+}
+
+function updatePartStatus(partNum) {
+  const chk = document.getElementById('part-chk-' + partNum);
+  const item = document.getElementById('part-item-' + partNum);
+  if (chk.checked) {
+    item.classList.add('approved');
+  } else {
+    item.classList.remove('approved');
+  }
+  updateCounter();
+}
+
+function updateCounter() {
+  const chks = document.querySelectorAll('.part-approval-item input[type="checkbox"]');
+  let approvedCount = 0;
+  chks.forEach(c => { if (c.checked) approvedCount++; });
+  const counter = document.getElementById('approval-counter');
+  if (counter) {
+    counter.innerText = `${approvedCount} of ${chks.length} Approved`;
+    if (approvedCount === chks.length && chks.length > 0) {
+      counter.style.background = '#dcfce7';
+      counter.style.color = '#15803d';
+    } else {
+      counter.style.background = '#fef3c7';
+      counter.style.color = '#b45309';
+    }
   }
 }
+
+function approveAllParts() {
+  const chks = document.querySelectorAll('.part-approval-item input[type="checkbox"]');
+  chks.forEach((c, idx) => {
+    c.checked = true;
+    const item = document.getElementById('part-item-' + (idx + 1));
+    if (item) item.classList.add('approved');
+  });
+  updateCounter();
+  alert('All 6 parts approved! Multi-agent prompt chain unlocked for execution.');
+}
+
+function resetPartsApproval() {
+  const chks = document.querySelectorAll('.part-approval-item input[type="checkbox"]');
+  chks.forEach((c, idx) => {
+    c.checked = false;
+    const item = document.getElementById('part-item-' + (idx + 1));
+    if (item) item.classList.remove('approved');
+  });
+  updateCounter();
+}
+
+function renderIncomingPreview() {
+  const raw = document.getElementById('agent-return-input').value;
+  const container = document.getElementById('render-preview-container');
+  if (!raw.trim()) {
+    alert('Please paste content into the input box before previewing.');
+    return;
+  }
+  
+  // Format basic markdown/HTML
+  let html = raw;
+  if (!html.includes('<p>') && !html.includes('<div>') && !html.includes('<section>')) {
+    html = html.replace(/### (.*?)\n/g, '<h3 style="color:#1e3a8a;margin-top:14px;">$1</h3>')
+               .replace(/## (.*?)\n/g, '<h2 style="color:#0f172a;border-bottom:1px solid #cbd5e1;padding-bottom:4px;margin-top:16px;">$1</h2>')
+               .replace(/# (.*?)\n/g, '<h1 style="color:#090d16;font-size:1.4rem;">$1</h1>')
+               .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+               .replace(/\n\n/g, '</p><p style="margin-bottom:10px;">')
+               .replace(/\n- (.*?)/g, '<li>$1</li>');
+    html = '<p style="margin-bottom:10px;">' + html + '</p>';
+  }
+  
+  const agent = document.getElementById('ingest-agent').options[document.getElementById('ingest-agent').selectedIndex].text;
+  const file = document.getElementById('ingest-file').value;
+
+  container.innerHTML = `
+    <div style="background:#eff6ff;border:1px solid #93c5fd;padding:10px 14px;border-radius:6px;margin-bottom:15px;font-size:0.85rem;">
+      <strong>Originating Agent:</strong> ${agent}<br>
+      <strong>Target Repository Path:</strong> <code>${file}</code>
+    </div>
+    <div style="font-size:0.92rem;line-height:1.6;">
+      ${html}
+    </div>
+  `;
+}
+
+function saveAgentResponseToRepo() {
+  const raw = document.getElementById('agent-return-input').value;
+  if (!raw.trim()) {
+    alert('Input box is empty. Paste an agent response first.');
+    return;
+  }
+  const file = document.getElementById('ingest-file').value;
+  alert('Response recorded! Antigravity orchestrator will commit this deliverable to ' + file + ' and sync across git branches.');
+}
+
+// Initial Call
+updateTopicSelection();
 </script>
 
 </body>

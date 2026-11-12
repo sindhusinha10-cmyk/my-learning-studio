@@ -102,43 +102,88 @@ h1 {
 
 .meta-item strong { color: #f8fafc; }
 
-/* Sticky Prominent Navigation */
+/* Sticky Prominent Navigation with Clean Multi-Row Wrap */
 nav.tabs {
   display: flex;
-  background: #0f172a;
-  overflow-x: auto;
+  flex-wrap: wrap;
+  gap: 6px;
+  background: #090d16;
+  padding: 10px 16px;
   border-bottom: 3px solid var(--accent);
   position: sticky;
   top: 0;
   z-index: 1000;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.25);
 }
 
 nav.tabs button {
-  background: none;
-  border: none;
-  padding: 16px 18px;
-  font-size: 0.86rem;
-  font-weight: 600;
-  color: #94a3b8;
+  background: #1e293b;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #cbd5e1;
   cursor: pointer;
   white-space: nowrap;
   transition: all 0.2s ease;
-  border-bottom: 3px solid transparent;
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
 }
 
 nav.tabs button:hover {
-  color: #f8fafc;
-  background: rgba(255,255,255,0.06);
+  color: #ffffff;
+  background: #334155;
+  border-color: rgba(255,255,255,0.3);
 }
 
 nav.tabs button.active {
   color: #ffffff;
-  border-bottom-color: var(--accent-light);
+  background: var(--accent);
+  border-color: var(--accent-light);
+  box-shadow: 0 2px 8px rgba(245, 158, 11, 0.4);
+}
+
+.agent-selector-bar {
   background: #1e293b;
+  border-bottom: 1px solid #334155;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.agent-selector-bar select {
+  background: #0f172a;
+  color: #f8fafc;
+  border: 1.5px solid #f59e0b;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+  outline: none;
+}
+
+.agent-selector-bar button.ctrl-btn {
+  background: #0f172a;
+  color: #cbd5e1;
+  border: 1px solid #475569;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.agent-selector-bar button.ctrl-btn:hover {
+  background: #334155;
+  color: #ffffff;
+  border-color: #94a3b8;
 }
 
 .content-section {
@@ -701,7 +746,7 @@ tr:nth-child(even) td { background: #f8fafc; }
   </div>
 </header>
 
-<!-- STICKY 9-TAB PROMINENT NAVIGATION -->
+<!-- STICKY 9-TAB PROMINENT NAVIGATION (WRAPS CLEANLY, ZERO OVERFLOW CUTOFF) -->
 <nav class="tabs" id="main-nav">
   <button class="active" onclick="switchTab('chief')">👑 1. Chief Antigravity</button>
   <button onclick="switchTab('context')">💡 2. Context-First Overhaul</button>
@@ -711,8 +756,35 @@ tr:nth-child(even) td { background: #f8fafc; }
   <button onclick="switchTab('res')">🔬 6. Central Researcher</button>
   <button onclick="switchTab('aud2')">📊 7. Auditor 2 (Economy)</button>
   <button onclick="switchTab('eng')">✍️ 8. English (Aman Vashist)</button>
-  <button onclick="switchTab('prompts')">🚀 9. Swarm Directives &amp; Prompts</button>
+  <button onclick="switchTab('prompts')">🚀 9. Swarm Action Directives</button>
 </nav>
+
+<!-- AGENT QUICK SELECTOR DOCK (DIRECT DROPDOWN & PREV/NEXT) -->
+<div class="agent-selector-bar">
+  <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+    <span style="color: #f59e0b; font-weight: 800; font-size: 0.88rem; text-transform: uppercase; letter-spacing: 0.5px; display: flex; align-items: center; gap: 6px;">
+      🎯 Switch Agent Dossier:
+    </span>
+    <select id="agent-select-dropdown" onchange="switchTab(this.value)">
+      <option value="chief">👑 1. Chief Antigravity (Multi-Subject Pedagogical Atlas)</option>
+      <option value="context">💡 2. Context-First Overhaul (Story-Driven Teaching Law)</option>
+      <option value="imp1">🏛️ 3. Implementor 1 (Indian Polity &amp; Governance - fee670f7)</option>
+      <option value="aud1">⚔️ 4. Auditor 1 (Medieval History Chief Audit - edcf8c4f)</option>
+      <option value="aud3">📜 5. Auditor 3 (Modern &amp; MP History Architect - 74dbb66f)</option>
+      <option value="res">🔬 6. Central Researcher (Primary Gazette Evidence Locker - 457a4487)</option>
+      <option value="aud2">📊 7. Auditor 2 &amp; Cline (Economy 4,000-Word Report - 861081c9)</option>
+      <option value="eng">✍️ 8. English Specialist (Aman Vashist Functional Grammar Surgery)</option>
+      <option value="prompts">🚀 9. Swarm Action Directives &amp; Execution Prompts</option>
+    </select>
+  </div>
+  <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+    <button onclick="prevTab()" class="ctrl-btn">&larr; Previous View</button>
+    <button onclick="nextTab()" class="ctrl-btn">Next View &rarr;</button>
+    <a href="MASTER-STUDYFORGE-ORCHESTRATOR.html" style="background: #1e3a8a; color: #ffffff; text-decoration: none; padding: 8px 16px; border-radius: 6px; font-weight: 700; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 6px; border: 1px solid #3b82f6;">
+      Open StudyForge Orchestrator &rarr;
+    </a>
+  </div>
+</div>
 
 <!-- =================================================================== -->
 <!-- TAB 1: CHIEF ANTIGRAVITY (ALL SUBJECTS ATLAS) -->
@@ -1353,13 +1425,17 @@ INVARIANTS:
 </div>
 
 <script>
+const tabOrder = ['chief', 'context', 'imp1', 'aud1', 'aud3', 'res', 'aud2', 'eng', 'prompts'];
+
 function switchTab(tabId) {
   document.querySelectorAll('.content-section').forEach(sec => sec.classList.remove('active'));
   document.querySelectorAll('nav.tabs button').forEach(btn => btn.classList.remove('active'));
+  
   const targetSection = document.getElementById(tabId);
   if (targetSection) {
     targetSection.classList.add('active');
   }
+  
   // Find matching button
   const buttons = document.querySelectorAll('nav.tabs button');
   buttons.forEach(btn => {
@@ -1367,7 +1443,30 @@ function switchTab(tabId) {
       btn.classList.add('active');
     }
   });
+  
+  // Sync Dropdown
+  const dd = document.getElementById('agent-select-dropdown');
+  if (dd) {
+    dd.value = tabId;
+  }
+  
   window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function prevTab() {
+  const currentSec = document.querySelector('.content-section.active');
+  const currentId = currentSec ? currentSec.id : tabOrder[0];
+  const idx = tabOrder.indexOf(currentId);
+  const prevIdx = (idx - 1 + tabOrder.length) % tabOrder.length;
+  switchTab(tabOrder[prevIdx]);
+}
+
+function nextTab() {
+  const currentSec = document.querySelector('.content-section.active');
+  const currentId = currentSec ? currentSec.id : tabOrder[0];
+  const idx = tabOrder.indexOf(currentId);
+  const nextIdx = (idx + 1) % tabOrder.length;
+  switchTab(tabOrder[nextIdx]);
 }
 
 function copyPrompt(elementId, btn) {
