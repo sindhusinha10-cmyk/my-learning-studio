@@ -114,3 +114,4 @@ Every agent must run the local verifiers before reporting:
 1. `python tools/verify_topic_acceptance.py --file [file].html` (must report 8/8 AC PASS).
 2. `python tools/nodash.py` (must report 0 dash codepoints across all 122 files).
 3. `python tools/build_book.py --volume all` (must compile all 103 chapters with 0 errors).
+
