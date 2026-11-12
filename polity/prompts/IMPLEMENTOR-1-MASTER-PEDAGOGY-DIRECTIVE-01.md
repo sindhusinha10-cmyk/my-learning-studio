@@ -28,12 +28,11 @@ The previous chapter iterations across Indian Polity suffered from a fatal flaw:
    - Pre-independence statutory acts (Ch 01) were treated with the same flat layout as high-stakes courtroom battles (Ch 10 Kesavananda Bharati) and midnight constitutional crises (Ch 18 Emergency Provisions).
    - Students experienced cognitive fatigue because the layout never adapted to the nature of the content.
 
-4. **Lack of Human Emotional Connection**:
-   - Constitutional law is not dry mathematics; it is the living record of a nation's soul.
-   - It was forged through famine, corporate greed, royal betrayals, civil liberty crackdowns, and fierce ideological battles.
-   - Stripping the human drama turns constitutional law into an unreadable wasteland that aspirants abandon for informal YouTube summaries.
+4. **Lack of Deep Current Affairs & Living Constitutional Context**:
+   - Constitutional law was treated as a frozen historical museum rather than a living, evolving body of law.
+   - Gimmicky 'exam traps' were thrown in without providing the actual contemporary statutory enactments, 2023-2024 Constitution Bench rulings, new gazette orders, or MP-specific administrative notifications.
 
-### 1.2 The New Mandate: Dynamic Pedagogy with 100% Fact Density
+### 1.2 The New Mandate: Dynamic Pedagogy with 100% Fact Density & Deep Current Affairs
 From this moment forward, Implementor 1 is strictly prohibited from producing generic, flat summaries.
 Every chapter must be dynamically structured according to the nature of the topic:
 - A constitutional amendment is staged as a **High-Stakes Courtroom Drama**.
@@ -45,7 +44,7 @@ Every chapter must be dynamically structured according to the nature of the topi
 - A new statutory enactment is documented via an authentic **Mock Gazette & Executive Order Card**.
 - An exam revision summary is distilled into a **45-Second Ballpoint Sketch**.
 - A complex legal doctrine is introduced via an intuitive **Common-Sense Household Analogy**.
-- A tricky prelims topic is equipped with an **Exam Trap & Pitfall Forensic Radar**.
+- EVERY SINGLE CHAPTER concludes with a **Deep Contemporary Current Affairs & Constitutional Evolution Dossier**.
 
 ### 1.3 Strict Source Attribution Invariant
 All legal, constitutional, and historical data must be derived exclusively from canonical authorities:
@@ -173,7 +172,7 @@ Never present pre-independence acts as an arbitrary list of clauses. Every statu
 1. **Trigger**: The specific crisis in India or Britain that compelled the legislation.
 2. **Institutional Machinery**: The exact seat formula, council expansion, and executive-legislative balance.
 3. **Constitutional Output & Seed**: The exact mechanism that survived into the 1950 Constitution of India.
-4. **Exam Trap**: The specific dates, distinctions, and nomenclature tested by MPPSC and UPSC.
+4. **Contemporary Relevance**: How this historical framework directly shaped contemporary governance.
 
 #### Complete HTML Code Template for Style 3:
 ```html
@@ -185,7 +184,7 @@ Never present pre-independence acts as an arbitrary list of clauses. Every statu
       <div class="grid-cell"><strong>Crisis Catalyst:</strong> East India Company fiscal collapse following 1770 Bengal famine; loan request to Bank of England.</div>
       <div class="grid-cell"><strong>Institutional Rule:</strong> Governor of Bengal designated Governor-General of Bengal (Warren Hastings); 4-member council; Supreme Court at Calcutta 1774 (Sir Elijah Impey).</div>
       <div class="grid-cell"><strong>Constitutional Seed:</strong> Subordination of Bombay and Madras presidencies; first formal written regulation.</div>
-      <div class="grid-cell trap"><strong>Exam Trap:</strong> Did NOT create Supreme Court of India; it was the Supreme Court of Judicature at Fort William.</div>
+      <div class="grid-cell highlight"><strong>Historical Nuance:</strong> Did NOT create Supreme Court of India; it was the Supreme Court of Judicature at Fort William with local British subject jurisdiction.</div>
     </div>
   </div>
   <div class="step-card">
@@ -195,7 +194,7 @@ Never present pre-independence acts as an arbitrary list of clauses. Every statu
       <div class="grid-cell"><strong>Crisis Catalyst:</strong> Parliamentary outrage over uncurbed Company corruption and territorial aggression.</div>
       <div class="grid-cell"><strong>Institutional Rule:</strong> Dual Control: Court of Directors (Commercial) vs 6-member Crown Board of Control (Civil, Military, Revenue).</div>
       <div class="grid-cell"><strong>Constitutional Seed:</strong> For the first time, Company territories officially termed 'British Possessions in India'.</div>
-      <div class="grid-cell trap"><strong>Exam Trap:</strong> Executive council reduced from 4 to 3 members to ensure Governor-General could prevail with one supporting vote.</div>
+      <div class="grid-cell highlight"><strong>Institutional Design:</strong> Executive council reduced from 4 to 3 members to ensure Governor-General could prevail with one supporting vote.</div>
     </div>
   </div>
 </div>
@@ -203,28 +202,6 @@ Never present pre-independence acts as an arbitrary list of clauses. Every statu
 
 ### STYLE 4: ADMINISTRATIVE DECISION TREES & LOGICAL FLOWCHARTS
 **Target Topics**: Legislative procedure of bills, President's Rule imposition under Article 356, Hung Assembly floor test protocols, Ordinance-making powers, Constitutional Amendment procedures (e.g. Chapters 10, 12, 13, 14, 18, 19).
-
-#### Pedagogical Architecture:
-Present administrative mechanics as rigorous, unambiguous decision trees that a civil servant would follow during an institutional crisis:
-1. **The Article 356 Protocol (Post-S.R. Bommai 1994 Standards)**:
-   - Trigger 1: Governor's Report under Article 356(1), OR President's suo motu satisfaction ('or otherwise').
-   - Trigger 2: Failure to comply with Union directions under Article 365.
-   - The Strict Pre-Condition: Breakdown of constitutional machinery, NOT mere administrative inefficiency.
-   - Step 1: Proclamation issued by President. Legislative Assembly can only be placed in suspended animation; CANNOT be dissolved immediately.
-   - Step 2: Both Houses of Parliament must approve by simple majority within 2 months.
-   - Step 3 (Judicial Gate): If Parliament disapproves, proclamation lapses, and dissolved/suspended Assembly stands automatically revived.
-   - Step 4: Initial validity 6 months. Can be extended up to maximum 3 years (6 months at a time). Beyond 1 year, requires TWO conditions (Article 356(5)): National Emergency under Art 352 in force, AND Election Commission certifies difficulty in conducting assembly elections.
-2. **The Hung Assembly Floor Test Protocol (S.R. Bommai & Rameshwar Prasad Rules)**:
-   - Governor's order of priority in inviting to form government:
-     1. Pre-poll alliance with clear majority.
-     2. Single largest party with claimed support.
-     3. Post-poll coalition formed before invitation.
-   - The Iron Rule: Majority MUST be tested on the FLOOR OF THE HOUSE (composite floor test), never in the Governor's Raj Bhavan drawing room.
-3. **Ordinance Countdown Clock (Articles 123 & 213)**:
-   - Trigger: Both Houses (or one House in bicameral) NOT in session, AND President satisfied of emergent circumstances.
-   - Judicial Gate: *D.C. Wadhwa (1987)* and *Krishna Kumar Singh (2017)*: Re-promulgation of ordinances without placing before legislature is a fraud on the Constitution.
-   - Expiry: Must be laid before Parliament upon reassembly; lapses after 6 WEEKS from date of reassembly.
-   - Maximum lifespan without reapproval: 6 months (maximum gap between sessions) + 6 weeks = 7.5 months.
 
 #### Complete HTML Code Template for Style 4:
 ```html
@@ -254,19 +231,6 @@ Present administrative mechanics as rigorous, unambiguous decision trees that a 
 
 ### STYLE 5: THE CONSTITUENT ASSEMBLY DEBATE (CAD) CHAMBER
 **Target Topics**: Philosophical foundations, Uniform Civil Code (Art 44), National Language (Art 343), Reservations, Fundamental Rights vs DPSP, Governor's nomination (Chapters 02, 03, 08a-c, 09, 14, 27).
-
-#### Pedagogical Architecture:
-Take the student into the Constitution Hall in New Delhi (9 December 1946 to 26 November 1949). Give the verbatim clash of ideologies:
-1. **The Uniform Civil Code Debate (23 November 1948)**:
-   - *The Objection (Naziruddin Ahmad & Mohammad Ismail)*: Freedom of religion includes personal laws; enforcing a civil code will violate religious freedom and provoke minority distrust.
-   - *K.M. Munshi's Rebuttal*: 'Nowhere in advanced Muslim countries is personal law held to be part of religious faith so as to defy statutory modification. If Turkey and Egypt could secularize civil laws, why not India? There is no connection between religion and personal law in a modern democracy.'
-   - *Dr. B.R. Ambedkar's Compromise*: Clarified that Article 44 is a directive, not an immediate compulsion. Proposed that the code should initially be made purely voluntary: an individual should have the option to opt into the civil code rather than being forcibly subjected to it.
-2. **The National Language Battle (September 1949)**:
-   - The Hindi zealots (Algu Rai Shastri, Seth Govind Das, R.V. Dhulekar: 'People who do not know Hindustani have no right to stay in India') vs South Indian delegates (T.T. Krishnamachari, G. Durgabai).
-   - The **Munshi-Ayyangar Formula**: Hindi in Devanagari script is the official language of the Union, but English shall continue for official purposes for an initial period of 15 years (until 1965). International form of Indian numerals (1, 2, 3...) adopted instead of Devanagari numerals.
-3. **Elected vs Nominated Governor Debate (May-June 1949)**:
-   - Original draft proposed direct election of Governor by universal adult suffrage.
-   - Rejected by Ambedkar, Nehru, and K.M. Munshi: An elected Governor alongside an elected Chief Minister would create dual centers of power and disastrous constitutional friction. Canadian model of nominated Governor adopted.
 
 #### Complete HTML Code Template for Style 5:
 ```html
@@ -402,32 +366,41 @@ Take the student into the Constitution Hall in New Delhi (9 December 1946 to 26 
 </div>
 ```
 
-### STYLE 10: THE EXAM TRAP & NEGATIVE-MARKING RADAR
-**Target Topics**: High-frequency MPPSC & UPSC Prelims and Mains pitfalls at the end of each module.
+### STYLE 10: DEEP CONTEMPORARY CURRENT AFFAIRS & CONSTITUTIONAL DEVELOPMENTS DOSSIER
+**Target Topics**: Mandatory for EVERY chapter: landmark 2022-2024 Supreme Court Constitution Bench verdicts, statutory enactments, High-Level Commission reports, official gazettes, and Madhya Pradesh state developments.
 
-#### Complete Exam Trap Template:
+#### Complete Deep Current Affairs Template:
 ```html
-<div class="exam-trap-box">
-  <div class="trap-header">
-    <span class="trap-badge">EXAM TRAP RADAR: MPPSC PRELIMS &amp; MAINS</span>
-    <h4>High-Frequency Negative Marking Pitfalls in Constitutional Law</h4>
+<div class="current-affairs-dossier">
+  <div class="ca-header">
+    <span class="ca-badge">CONTEMPORARY CONSTITUTIONAL DEVELOPMENTS &amp; CURRENT AFFAIRS (2022-2024)</span>
+    <h4>Living Jurisprudence &amp; Recent Statutory Interventions</h4>
   </div>
-  <div class="trap-item">
-    <strong>Trap 01: 'Does the Constitution define the term Basic Structure?'</strong>
-    <p>TRAP ANSWER: Yes, in Article 368.<br>CORRECT FACT: NO. The Constitution does NOT define Basic Structure anywhere. It is an entirely judicial creation (first mentioned in Sajjan Singh 1965 by Justice Mudholkar, formalized in Kesavananda Bharati 1973).</p>
-  </div>
-  <div class="trap-item">
-    <strong>Trap 02: 'Can the Vice-President preside over a Joint Sitting of Parliament?'</strong>
-    <p>TRAP ANSWER: Yes, if the Speaker is absent.<br>CORRECT FACT: NEVER. The Vice-President (Chairman of Rajya Sabha) is NOT a member of Parliament and can NEVER preside over a Joint Sitting. If the Speaker and Deputy Speaker are absent, the Deputy Chairman of Rajya Sabha presides.</p>
+  <div class="ca-grid">
+    <div class="ca-item sc-verdict">
+      <div class="ca-category">LANDMARK SUPREME COURT CONSTITUTION BENCH VERDICT (2024)</div>
+      <h5>Sub-Classification within Scheduled Castes: State of Punjab v. Davinder Singh (2024)</h5>
+      <p>A 7-judge Constitution Bench held by a 6:1 majority that state governments are constitutionally empowered under Article 15(4) and 16(4) to sub-classify Scheduled Castes to provide preferential reservation to more backward among them, provided it is backed by empirical data and does not exclude any caste entirely.</p>
+    </div>
+    <div class="ca-item statutory-enactment">
+      <div class="ca-category">NEW PARLIAMENTARY ENACTMENT (2023-2024)</div>
+      <h5>Chief Election Commissioner and Other ECs Act 2023</h5>
+      <p>Enacted following the Supreme Court judgment in Anoop Baranwal (2023). Established a statutory selection committee comprising the Prime Minister, a Union Cabinet Minister, and the Leader of Opposition or single largest opposition party in Lok Sabha.</p>
+    </div>
+    <div class="ca-item state-policy">
+      <div class="ca-category">MADHYA PRADESH STATE GOVERNANCE INITIATIVE</div>
+      <h5>Notification of MP PESA Rules (November 2022 at Shahdol)</h5>
+      <p>Formal notification of Madhya Pradesh Panchayats (Extension to Scheduled Areas) Rules 2022 empowering Gram Sabhas in 89 tribal development blocks over minor forest produce, water bodies, and prevention of tribal land alienation.</p>
+    </div>
   </div>
 </div>
 ```
 
 ---
 
-## SECTION 3: EXHAUSTIVE 42-CHAPTER SYLLABUS, PEDAGOGY & EXAM BLUEPRINT MATRIX
+## SECTION 3: EXHAUSTIVE 42-CHAPTER SYLLABUS, PEDAGOGY & DEEP CURRENT AFFAIRS MATRIX
 
-Implementor 1 must execute all 42 chapters following these exact parameters, canonical facts, visual specifications, and MPPSC model answers.
+Implementor 1 must execute all 42 chapters following these exact parameters, canonical facts, visual specifications, MPPSC model answers, and dedicated current affairs.
 
 ### Ch 01: Historical Background (1773-1947 Acts)
 - **Primary Assigned Teaching Style**: Style 3: Evolutionary Stepper
@@ -441,11 +414,14 @@ Implementor 1 must execute all 42 chapters following these exact parameters, can
   * 3-marker: Pitt's India Act 1784 Dual Control.
   * 5-marker: Features of Government of India Act 1919 provincial dyarchy.
   * 11-marker: Critically evaluate the Government of India Act 1935 as the foundational blueprint for the 1950 Constitution..
+- **Deep Contemporary Current Affairs & Constitutional Evolution (2022-2024)**:
+  * Inauguration of the new Parliament building (Samvidhan Sadan for old building) in Sept 2023; commemoration of 75 years of the Constituent Assembly; digitisation of pre-independence legislative records by the National Archives of India.
 - **Implementation Station Scaffolding**:
-  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome -> Exam Trap).
+  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome).
   * Station 2: Institutional Mechanics (High-Fidelity Visual Scene Card + Interactive SVG Diagram).
   * Station 3: Comparative Jurisprudence & Debate Chamber (Constitutional Staging or Dilemma Matrix).
   * Station 4: MPPSC Master Answer Lab (3-marker in 15 words, 5-marker in 50 words, 11-marker in 200 words with ballpoint sketch).
+  * Station 5: Deep Contemporary Current Affairs & Constitutional Evolution (Recent Landmark SC Verdicts, Statutory Enactments & Gazette Orders).
 
 ### Ch 02: Making of the Constitution
 - **Primary Assigned Teaching Style**: Style 5: CAD Chamber
@@ -485,11 +461,14 @@ Implementor 1 must execute all 42 chapters following these exact parameters, can
   * 3-marker: Objective Resolution date and mover.
   * 5-marker: Composition and role of the Drafting Committee.
   * 11-marker: Discuss the representative character and historical challenges of the Constituent Assembly of India..
+- **Deep Contemporary Current Affairs & Constitutional Evolution (2022-2024)**:
+  * Publication of high-resolution digital facsimiles of the original illustrated Constitution of India (Prem Behari Narain Raizada calligraphy and Nandalal Bose artwork); 75th Constitution Day (Samvidhan Diwas) celebrations in Nov 2024.
 - **Implementation Station Scaffolding**:
-  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome -> Exam Trap).
+  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome).
   * Station 2: Institutional Mechanics (High-Fidelity Visual Scene Card + Interactive SVG Diagram).
   * Station 3: Comparative Jurisprudence & Debate Chamber (Constitutional Staging or Dilemma Matrix).
   * Station 4: MPPSC Master Answer Lab (3-marker in 15 words, 5-marker in 50 words, 11-marker in 200 words with ballpoint sketch).
+  * Station 5: Deep Contemporary Current Affairs & Constitutional Evolution (Recent Landmark SC Verdicts, Statutory Enactments & Gazette Orders).
 
 ### Ch 03: Preamble of the Constitution
 - **Primary Assigned Teaching Style**: Style 9: Household Analogy & Style 1: Courtroom
@@ -510,11 +489,14 @@ Implementor 1 must execute all 42 chapters following these exact parameters, can
   * 3-marker: Three words added by 42nd Amendment 1976.
   * 5-marker: Explain 'Democratic Socialism' as reflected in the Indian Preamble.
   * 11-marker: Is the Preamble a part of the Constitution of India and can it be amended under Article 368? Trace judicial evolution from Berubari to Kesavananda..
+- **Deep Contemporary Current Affairs & Constitutional Evolution (2022-2024)**:
+  * Supreme Court Constitution Bench hearings in Balram Singh v. Union of India (2024) challenging the insertion of 'Socialist' and 'Secular' by the 42nd Amendment 1976; SC reaffirmed that socialism in Indian context means a welfare state and secularism is part of basic structure.
 - **Implementation Station Scaffolding**:
-  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome -> Exam Trap).
+  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome).
   * Station 2: Institutional Mechanics (High-Fidelity Visual Scene Card + Interactive SVG Diagram).
   * Station 3: Comparative Jurisprudence & Debate Chamber (Constitutional Staging or Dilemma Matrix).
   * Station 4: MPPSC Master Answer Lab (3-marker in 15 words, 5-marker in 50 words, 11-marker in 200 words with ballpoint sketch).
+  * Station 5: Deep Contemporary Current Affairs & Constitutional Evolution (Recent Landmark SC Verdicts, Statutory Enactments & Gazette Orders).
 
 ### Ch 04: Salient Features of the Constitution
 - **Primary Assigned Teaching Style**: Style 6: Comparative Matrix
@@ -542,11 +524,14 @@ Implementor 1 must execute all 42 chapters following these exact parameters, can
   * 3-marker: Quasi-Federal term author.
   * 5-marker: Why is the Indian Constitution called a synthesis of Parliamentary Sovereignty and Judicial Supremacy?.
   * 11-marker: Analyze the salient features of the Indian Constitution, highlighting how the framers harmonized conflicting principles..
+- **Deep Contemporary Current Affairs & Constitutional Evolution (2022-2024)**:
+  * Supreme Court 5-judge bench verdict in In Re: Article 370 (Dec 2023) examining asymmetrical federalism and holding that Jammu & Kashmir retained no internal sovereignty after signing the Instrument of Accession 1947.
 - **Implementation Station Scaffolding**:
-  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome -> Exam Trap).
+  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome).
   * Station 2: Institutional Mechanics (High-Fidelity Visual Scene Card + Interactive SVG Diagram).
   * Station 3: Comparative Jurisprudence & Debate Chamber (Constitutional Staging or Dilemma Matrix).
   * Station 4: MPPSC Master Answer Lab (3-marker in 15 words, 5-marker in 50 words, 11-marker in 200 words with ballpoint sketch).
+  * Station 5: Deep Contemporary Current Affairs & Constitutional Evolution (Recent Landmark SC Verdicts, Statutory Enactments & Gazette Orders).
 
 ### Ch 05: Union and its Territory (Articles 1-4)
 - **Primary Assigned Teaching Style**: Style 4: Decision Tree
@@ -576,11 +561,14 @@ Implementor 1 must execute all 42 chapters following these exact parameters, can
   * 3-marker: Fazl Ali Commission members.
   * 5-marker: Distinguish between Article 2 and Article 3 of the Constitution.
   * 11-marker: Explain the constitutional procedure for the creation of new states under Article 3, and critically examine whether India is an indestructible union of destructible states..
+- **Deep Contemporary Current Affairs & Constitutional Evolution (2022-2024)**:
+  * Article 370 Abrogation Constitution Bench Verdict (December 2023: upheld reorganization of J&K into UTs under Art 3, directed assembly elections by Sept 2024 and restoration of statehood at the earliest); Ladakh agitation for statehood and Sixth Schedule protection under Sonam Wangchuk.
 - **Implementation Station Scaffolding**:
-  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome -> Exam Trap).
+  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome).
   * Station 2: Institutional Mechanics (High-Fidelity Visual Scene Card + Interactive SVG Diagram).
   * Station 3: Comparative Jurisprudence & Debate Chamber (Constitutional Staging or Dilemma Matrix).
   * Station 4: MPPSC Master Answer Lab (3-marker in 15 words, 5-marker in 50 words, 11-marker in 200 words with ballpoint sketch).
+  * Station 5: Deep Contemporary Current Affairs & Constitutional Evolution (Recent Landmark SC Verdicts, Statutory Enactments & Gazette Orders).
 
 ### Ch 06: Citizenship (Articles 5-11)
 - **Primary Assigned Teaching Style**: Style 3: Evolutionary Stepper
@@ -617,11 +605,14 @@ Implementor 1 must execute all 42 chapters following these exact parameters, can
   * 3-marker: Article 9 single citizenship rule.
   * 5-marker: Modes of loss of Indian citizenship under Citizenship Act 1955.
   * 11-marker: Discuss the constitutional provisions relating to citizenship in India and evaluate the constitutional validity of Section 6A of the Citizenship Act in light of recent Supreme Court jurisprudence..
+- **Deep Contemporary Current Affairs & Constitutional Evolution (2022-2024)**:
+  * Citizenship Amendment Act (CAA) Rules 2024 officially notified on 11 March 2024 establishing digital portal for citizenship applications; Supreme Court 5-Judge Constitution Bench verdict in October 2024 upholding the constitutional validity of Section 6A of the Citizenship Act 1955 (Assam Accord 1985).
 - **Implementation Station Scaffolding**:
-  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome -> Exam Trap).
+  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome).
   * Station 2: Institutional Mechanics (High-Fidelity Visual Scene Card + Interactive SVG Diagram).
   * Station 3: Comparative Jurisprudence & Debate Chamber (Constitutional Staging or Dilemma Matrix).
   * Station 4: MPPSC Master Answer Lab (3-marker in 15 words, 5-marker in 50 words, 11-marker in 200 words with ballpoint sketch).
+  * Station 5: Deep Contemporary Current Affairs & Constitutional Evolution (Recent Landmark SC Verdicts, Statutory Enactments & Gazette Orders).
 
 ### Ch 07: Fundamental Rights: General (Articles 12-13)
 - **Primary Assigned Teaching Style**: Style 1: Courtroom Drama
@@ -663,11 +654,14 @@ Implementor 1 must execute all 42 chapters following these exact parameters, can
   * 3-marker: Doctrine of Eclipse.
   * 5-marker: Explain the test laid down in Ajay Hasia case for determining whether an entity is 'State' under Article 12.
   * 11-marker: Trace the judicial conflict between Article 13 and Article 368 from Shankari Prasad to Kesavananda Bharati..
+- **Deep Contemporary Current Affairs & Constitutional Evolution (2022-2024)**:
+  * Supreme Court jurisprudence expanding the horizontal application of Fundamental Rights against non-state private entities exercising public functions (Kaushal Kishor v. State of UP 2023: Articles 19 and 21 can be enforced against private individuals).
 - **Implementation Station Scaffolding**:
-  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome -> Exam Trap).
+  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome).
   * Station 2: Institutional Mechanics (High-Fidelity Visual Scene Card + Interactive SVG Diagram).
   * Station 3: Comparative Jurisprudence & Debate Chamber (Constitutional Staging or Dilemma Matrix).
   * Station 4: MPPSC Master Answer Lab (3-marker in 15 words, 5-marker in 50 words, 11-marker in 200 words with ballpoint sketch).
+  * Station 5: Deep Contemporary Current Affairs & Constitutional Evolution (Recent Landmark SC Verdicts, Statutory Enactments & Gazette Orders).
 
 ### Ch 08a: Right to Equality (Articles 14-18)
 - **Primary Assigned Teaching Style**: Style 1: Courtroom Drama
@@ -708,11 +702,14 @@ Implementor 1 must execute all 42 chapters following these exact parameters, can
   * 3-marker: Doctrine of Arbitrariness author.
   * 5-marker: State the conditions of reasonable classification under Article 14.
   * 11-marker: Discuss the scope of Article 16 with reference to the Mandal Case (Indra Sawhney) and subsequent constitutional amendments..
+- **Deep Contemporary Current Affairs & Constitutional Evolution (2022-2024)**:
+  * Landmark 7-Judge Constitution Bench ruling in State of Punjab v. Davinder Singh (August 2024) permitting states to sub-classify Scheduled Castes for affirmative action; Supreme Court scrutiny of Maratha and local body reservation quotas breaching the 50% Indra Sawhney ceiling.
 - **Implementation Station Scaffolding**:
-  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome -> Exam Trap).
+  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome).
   * Station 2: Institutional Mechanics (High-Fidelity Visual Scene Card + Interactive SVG Diagram).
   * Station 3: Comparative Jurisprudence & Debate Chamber (Constitutional Staging or Dilemma Matrix).
   * Station 4: MPPSC Master Answer Lab (3-marker in 15 words, 5-marker in 50 words, 11-marker in 200 words with ballpoint sketch).
+  * Station 5: Deep Contemporary Current Affairs & Constitutional Evolution (Recent Landmark SC Verdicts, Statutory Enactments & Gazette Orders).
 
 ### Ch 08b: Right to Freedom (Articles 19-22)
 - **Primary Assigned Teaching Style**: Style 1: Courtroom & Style 2: Thriller
@@ -753,11 +750,14 @@ Implementor 1 must execute all 42 chapters following these exact parameters, can
   * 3-marker: Double Jeopardy constitutional clause.
   * 5-marker: Explain the concept of 'Procedure Established by Law' vs 'Due Process of Law' post-Maneka Gandhi.
   * 11-marker: Trace the judicial expansion of Article 21 from A.K. Gopalan to K.S. Puttaswamy, highlighting the major rights recognized under it..
+- **Deep Contemporary Current Affairs & Constitutional Evolution (2022-2024)**:
+  * Recognition of the right against adverse climate change as part of Articles 14 and 21 (M.K. Ranjitsinh v. Union of India, March 2024); Supreme Court Constitution Bench verdict in Supriyo v. Union of India (October 2023: right to marry not a fundamental right, but LGBTQ+ citizens have right to live without discrimination); Section 45 PMLA twin bail conditions interpretation.
 - **Implementation Station Scaffolding**:
-  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome -> Exam Trap).
+  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome).
   * Station 2: Institutional Mechanics (High-Fidelity Visual Scene Card + Interactive SVG Diagram).
   * Station 3: Comparative Jurisprudence & Debate Chamber (Constitutional Staging or Dilemma Matrix).
   * Station 4: MPPSC Master Answer Lab (3-marker in 15 words, 5-marker in 50 words, 11-marker in 200 words with ballpoint sketch).
+  * Station 5: Deep Contemporary Current Affairs & Constitutional Evolution (Recent Landmark SC Verdicts, Statutory Enactments & Gazette Orders).
 
 ### Ch 08c: Right against Exploitation, Religion, Culture & Writs (Articles 23-32)
 - **Primary Assigned Teaching Style**: Style 1: Courtroom & Style 4: Decision Tree
@@ -805,11 +805,14 @@ Implementor 1 must execute all 42 chapters following these exact parameters, can
   * 3-marker: Quo Warranto writ meaning.
   * 5-marker: Distinguish between Writs of Prohibition and Certiorari.
   * 11-marker: Why did Dr. Ambedkar describe Article 32 as the heart and soul of the Constitution? Discuss the scope of writ jurisdiction under Articles 32 and 226..
+- **Deep Contemporary Current Affairs & Constitutional Evolution (2022-2024)**:
+  * Uttarakhand Legislative Assembly enacted the Uniform Civil Code (UCC) Act 2024 in February 2024 (standardizing marriage, divorce, succession, and mandatory live-in relationship registration); Supreme Court monitoring of Places of Worship (Special Provisions) Act 1991 challenges; Child marriage prevention guidelines (2024).
 - **Implementation Station Scaffolding**:
-  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome -> Exam Trap).
+  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome).
   * Station 2: Institutional Mechanics (High-Fidelity Visual Scene Card + Interactive SVG Diagram).
   * Station 3: Comparative Jurisprudence & Debate Chamber (Constitutional Staging or Dilemma Matrix).
   * Station 4: MPPSC Master Answer Lab (3-marker in 15 words, 5-marker in 50 words, 11-marker in 200 words with ballpoint sketch).
+  * Station 5: Deep Contemporary Current Affairs & Constitutional Evolution (Recent Landmark SC Verdicts, Statutory Enactments & Gazette Orders).
 
 ### Ch 09: Directive Principles of State Policy (Articles 36-51)
 - **Primary Assigned Teaching Style**: Style 5: CAD Chamber
@@ -838,11 +841,14 @@ Implementor 1 must execute all 42 chapters following these exact parameters, can
   * 3-marker: Article 50 separation of powers.
   * 5-marker: Explain the significance of Article 39(b) and 39(c) in constitutional jurisprudence.
   * 11-marker: Discuss the relationship and judicial conflict between Fundamental Rights and Directive Principles of State Policy from Champakam Dorairajan to Minerva Mills..
+- **Deep Contemporary Current Affairs & Constitutional Evolution (2022-2024)**:
+  * State-level implementation of Directive Principles: Madhya Pradesh Ladli Behna Yojana (economic security under Art 39/41); expansion of free legal aid under NALSA's Tele-Law 2.0 initiative; renewable energy targets fulfilling Article 48A.
 - **Implementation Station Scaffolding**:
-  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome -> Exam Trap).
+  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome).
   * Station 2: Institutional Mechanics (High-Fidelity Visual Scene Card + Interactive SVG Diagram).
   * Station 3: Comparative Jurisprudence & Debate Chamber (Constitutional Staging or Dilemma Matrix).
   * Station 4: MPPSC Master Answer Lab (3-marker in 15 words, 5-marker in 50 words, 11-marker in 200 words with ballpoint sketch).
+  * Station 5: Deep Contemporary Current Affairs & Constitutional Evolution (Recent Landmark SC Verdicts, Statutory Enactments & Gazette Orders).
 
 ### Ch 10: Constitutional Amendment & Basic Structure (Article 368)
 - **Primary Assigned Teaching Style**: Style 1: Courtroom Drama
@@ -877,11 +883,14 @@ Implementor 1 must execute all 42 chapters following these exact parameters, can
   * 3-marker: Date of Kesavananda Bharati verdict.
   * 5-marker: Distinguish between the amending procedure under Article 368 and amendment by simple majority.
   * 11-marker: Trace the origin and evolution of the Basic Structure doctrine through landmark Supreme Court judgments, and discuss its significance in Indian constitutionalism..
+- **Deep Contemporary Current Affairs & Constitutional Evolution (2022-2024)**:
+  * 50th Anniversary of Kesavananda Bharati verdict (April 2023); dedicated web-page launched by Chief Justice D.Y. Chandrachud featuring CAD debates, written submissions, and multi-lingual judgment translations; The Constitution (106th Amendment) Act 2023 (Nari Shakti Vandan Adhiniyam).
 - **Implementation Station Scaffolding**:
-  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome -> Exam Trap).
+  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome).
   * Station 2: Institutional Mechanics (High-Fidelity Visual Scene Card + Interactive SVG Diagram).
   * Station 3: Comparative Jurisprudence & Debate Chamber (Constitutional Staging or Dilemma Matrix).
   * Station 4: MPPSC Master Answer Lab (3-marker in 15 words, 5-marker in 50 words, 11-marker in 200 words with ballpoint sketch).
+  * Station 5: Deep Contemporary Current Affairs & Constitutional Evolution (Recent Landmark SC Verdicts, Statutory Enactments & Gazette Orders).
 
 ### Ch 11: System of Government: Parliamentary vs Presidential
 - **Primary Assigned Teaching Style**: Style 6: Comparative Matrix
@@ -923,11 +932,14 @@ Implementor 1 must execute all 42 chapters following these exact parameters, can
   * 3-marker: Collective responsibility constitutional article.
   * 5-marker: Why did the Constituent Assembly prefer the Parliamentary system over the Presidential system?.
   * 11-marker: Critically evaluate the parliamentary system of government in India, comparing it with the British model and analyzing the impact of coalition politics on cabinet functioning..
+- **Deep Contemporary Current Affairs & Constitutional Evolution (2022-2024)**:
+  * Return of coalition government governance in the 18th Lok Sabha (June 2024); cabinet portfolio distributions and coalition negotiations in a multi-party parliamentary framework; comparative stability of coalitions post-1989.
 - **Implementation Station Scaffolding**:
-  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome -> Exam Trap).
+  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome).
   * Station 2: Institutional Mechanics (High-Fidelity Visual Scene Card + Interactive SVG Diagram).
   * Station 3: Comparative Jurisprudence & Debate Chamber (Constitutional Staging or Dilemma Matrix).
   * Station 4: MPPSC Master Answer Lab (3-marker in 15 words, 5-marker in 50 words, 11-marker in 200 words with ballpoint sketch).
+  * Station 5: Deep Contemporary Current Affairs & Constitutional Evolution (Recent Landmark SC Verdicts, Statutory Enactments & Gazette Orders).
 
 ### Ch 12: Federal System & Centre-State Legislative Relations
 - **Primary Assigned Teaching Style**: Style 4: Decision Tree
@@ -969,11 +981,14 @@ Implementor 1 must execute all 42 chapters following these exact parameters, can
   * 3-marker: Residuary powers article and vesting.
   * 5-marker: State the circumstances under which Parliament can legislate on subjects in the State List.
   * 11-marker: Discuss the distribution of legislative powers between the Union and the States under the Indian Constitution, and examine the judicial doctrines applied to resolve legislative conflicts..
+- **Deep Contemporary Current Affairs & Constitutional Evolution (2022-2024)**:
+  * Supreme Court 5-judge bench verdict in Govt of NCT of Delhi v. Union of India (May 2023) on legislative control over services, and the subsequent parliamentary enactment of GNCTD (Amendment) Act 2023; Inter-State river water disputes tribunals tenure extensions.
 - **Implementation Station Scaffolding**:
-  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome -> Exam Trap).
+  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome).
   * Station 2: Institutional Mechanics (High-Fidelity Visual Scene Card + Interactive SVG Diagram).
   * Station 3: Comparative Jurisprudence & Debate Chamber (Constitutional Staging or Dilemma Matrix).
   * Station 4: MPPSC Master Answer Lab (3-marker in 15 words, 5-marker in 50 words, 11-marker in 200 words with ballpoint sketch).
+  * Station 5: Deep Contemporary Current Affairs & Constitutional Evolution (Recent Landmark SC Verdicts, Statutory Enactments & Gazette Orders).
 
 ### Ch 13: Centre-State Administrative & Financial Relations
 - **Primary Assigned Teaching Style**: Style 4: Decision Tree & Style 7: Mock Gazette
@@ -1003,11 +1018,14 @@ Implementor 1 must execute all 42 chapters following these exact parameters, can
   * 3-marker: Article 262 river dispute tribunal power.
   * 5-marker: Explain the composition and voting mechanism of the GST Council under Article 279A.
   * 11-marker: Critically evaluate Centre-State financial relations in India in the post-GST era, highlighting the key tensions between fiscal federalism and national tax integration..
+- **Deep Contemporary Current Affairs & Constitutional Evolution (2022-2024)**:
+  * Constitution of the 16th Finance Commission under Dr. Arvind Panagariya (Gazette S.O. 5533(E), 31 Dec 2023); State of Kerala v. Union of India (2024) in Supreme Court challenging central net borrowing ceiling and off-budget borrowings; GST Council 52nd-54th meetings.
 - **Implementation Station Scaffolding**:
-  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome -> Exam Trap).
+  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome).
   * Station 2: Institutional Mechanics (High-Fidelity Visual Scene Card + Interactive SVG Diagram).
   * Station 3: Comparative Jurisprudence & Debate Chamber (Constitutional Staging or Dilemma Matrix).
   * Station 4: MPPSC Master Answer Lab (3-marker in 15 words, 5-marker in 50 words, 11-marker in 200 words with ballpoint sketch).
+  * Station 5: Deep Contemporary Current Affairs & Constitutional Evolution (Recent Landmark SC Verdicts, Statutory Enactments & Gazette Orders).
 
 ### Ch 14: Union Executive: The President of India (Articles 52-62, 72)
 - **Primary Assigned Teaching Style**: Style 4: Decision Tree & Style 9: Analogy
@@ -1038,11 +1056,14 @@ Implementor 1 must execute all 42 chapters following these exact parameters, can
   * 3-marker: Quota formula for presidential election.
   * 5-marker: Explain the procedure for the impeachment of the President under Article 61.
   * 11-marker: Discuss the constitutional position and powers of the President of India, examining whether the office is a mere rubber stamp post-42nd and 44th Amendments..
+- **Deep Contemporary Current Affairs & Constitutional Evolution (2022-2024)**:
+  * Tenure and key constitutional milestones of President Droupadi Murmu (first tribal woman President); President's nomination of distinguished citizens to Rajya Sabha; exercise of Article 201 withholding assent to state bills reserved by Governors.
 - **Implementation Station Scaffolding**:
-  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome -> Exam Trap).
+  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome).
   * Station 2: Institutional Mechanics (High-Fidelity Visual Scene Card + Interactive SVG Diagram).
   * Station 3: Comparative Jurisprudence & Debate Chamber (Constitutional Staging or Dilemma Matrix).
   * Station 4: MPPSC Master Answer Lab (3-marker in 15 words, 5-marker in 50 words, 11-marker in 200 words with ballpoint sketch).
+  * Station 5: Deep Contemporary Current Affairs & Constitutional Evolution (Recent Landmark SC Verdicts, Statutory Enactments & Gazette Orders).
 
 ### Ch 15: Vice-President of India (Articles 63-71)
 - **Primary Assigned Teaching Style**: Style 6: Comparative Matrix
@@ -1070,11 +1091,14 @@ Implementor 1 must execute all 42 chapters following these exact parameters, can
   * 3-marker: Article 64 ex-officio chairman role.
   * 5-marker: Compare the election and removal of the Vice-President with that of the President.
   * 11-marker: Examine the constitutional role and functions of the Vice-President as the Chairman of the Council of States..
+- **Deep Contemporary Current Affairs & Constitutional Evolution (2022-2024)**:
+  * Vice-President Jagdeep Dhankhar's address at the 83rd All-India Presiding Officers Conference (Jan 2023) sparking national debate on Parliamentary Sovereignty vs Judicial Review; proceedings of Rajya Sabha under new rules.
 - **Implementation Station Scaffolding**:
-  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome -> Exam Trap).
+  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome).
   * Station 2: Institutional Mechanics (High-Fidelity Visual Scene Card + Interactive SVG Diagram).
   * Station 3: Comparative Jurisprudence & Debate Chamber (Constitutional Staging or Dilemma Matrix).
   * Station 4: MPPSC Master Answer Lab (3-marker in 15 words, 5-marker in 50 words, 11-marker in 200 words with ballpoint sketch).
+  * Station 5: Deep Contemporary Current Affairs & Constitutional Evolution (Recent Landmark SC Verdicts, Statutory Enactments & Gazette Orders).
 
 ### Ch 16: Prime Minister & Union Council of Ministers (Articles 74, 75, 78)
 - **Primary Assigned Teaching Style**: Style 4: Decision Tree
@@ -1102,11 +1126,14 @@ Implementor 1 must execute all 42 chapters following these exact parameters, can
   * 3-marker: Article 78 duties of Prime Minister.
   * 5-marker: Distinguish between the Cabinet and the Council of Ministers.
   * 11-marker: 'The Prime Minister is the keystone of the constitutional arch.' Discuss the position, powers, and changing role of the Prime Minister in the era of coalition vs majority governments..
+- **Deep Contemporary Current Affairs & Constitutional Evolution (2022-2024)**:
+  * Swearing-in of the Union Council of Ministers in 18th Lok Sabha (June 2024) with 71 ministers adhering strictly to the 15% ceiling under Article 75(1A); cancellation of the lateral entry recruitment advertisement by UPSC/DoPT (August 2024) post-public reservation debate.
 - **Implementation Station Scaffolding**:
-  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome -> Exam Trap).
+  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome).
   * Station 2: Institutional Mechanics (High-Fidelity Visual Scene Card + Interactive SVG Diagram).
   * Station 3: Comparative Jurisprudence & Debate Chamber (Constitutional Staging or Dilemma Matrix).
   * Station 4: MPPSC Master Answer Lab (3-marker in 15 words, 5-marker in 50 words, 11-marker in 200 words with ballpoint sketch).
+  * Station 5: Deep Contemporary Current Affairs & Constitutional Evolution (Recent Landmark SC Verdicts, Statutory Enactments & Gazette Orders).
 
 ### Ch 17: Cabinet Committees & Prime Minister's Office (PMO)
 - **Primary Assigned Teaching Style**: Style 4: Decision Tree
@@ -1136,11 +1163,14 @@ Implementor 1 must execute all 42 chapters following these exact parameters, can
   * 3-marker: Chairman of Cabinet Committee on Parliamentary Affairs.
   * 5-marker: Discuss the role and functions of the Cabinet Committee on Security (CCS).
   * 11-marker: Analyze the evolution, structure, and emerging dominance of the Prime Minister's Office (PMO) in the Indian administrative system..
+- **Deep Contemporary Current Affairs & Constitutional Evolution (2022-2024)**:
+  * Reconstitution of major Cabinet Committees in June 2024 (Appointments Committee of Cabinet, Cabinet Committee on Security, CCEA); PMO PRAGATI monthly pro-active governance and timely implementation monitoring reviews.
 - **Implementation Station Scaffolding**:
-  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome -> Exam Trap).
+  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome).
   * Station 2: Institutional Mechanics (High-Fidelity Visual Scene Card + Interactive SVG Diagram).
   * Station 3: Comparative Jurisprudence & Debate Chamber (Constitutional Staging or Dilemma Matrix).
   * Station 4: MPPSC Master Answer Lab (3-marker in 15 words, 5-marker in 50 words, 11-marker in 200 words with ballpoint sketch).
+  * Station 5: Deep Contemporary Current Affairs & Constitutional Evolution (Recent Landmark SC Verdicts, Statutory Enactments & Gazette Orders).
 
 ### Ch 18: Parliament: Structure, Composition & Sessions (Articles 79-88)
 - **Primary Assigned Teaching Style**: Style 3: Evolutionary Stepper
@@ -1167,11 +1197,14 @@ Implementor 1 must execute all 42 chapters following these exact parameters, can
   * 3-marker: Quorum in Lok Sabha and Rajya Sabha.
   * 5-marker: State the rules regarding the lapsing of bills on the dissolution of Lok Sabha.
   * 11-marker: Discuss the composition, powers, and utility of the Rajya Sabha. Is it a mere secondary chamber or an effective federal check?.
+- **Deep Contemporary Current Affairs & Constitutional Evolution (2022-2024)**:
+  * Inaugural Special Session in the New Parliament Building (September 2023); unprecedented suspension of 146 MPs across Lok Sabha and Rajya Sabha in Winter Session 2023; delimitation freeze expiration debate ahead of 2026 census.
 - **Implementation Station Scaffolding**:
-  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome -> Exam Trap).
+  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome).
   * Station 2: Institutional Mechanics (High-Fidelity Visual Scene Card + Interactive SVG Diagram).
   * Station 3: Comparative Jurisprudence & Debate Chamber (Constitutional Staging or Dilemma Matrix).
   * Station 4: MPPSC Master Answer Lab (3-marker in 15 words, 5-marker in 50 words, 11-marker in 200 words with ballpoint sketch).
+  * Station 5: Deep Contemporary Current Affairs & Constitutional Evolution (Recent Landmark SC Verdicts, Statutory Enactments & Gazette Orders).
 
 ### Ch 19: Presiding Officers of Parliament (Articles 89-98)
 - **Primary Assigned Teaching Style**: Style 4: Decision Tree
@@ -1193,11 +1226,14 @@ Implementor 1 must execute all 42 chapters following these exact parameters, can
   * 3-marker: Speaker's casting vote constitutional article.
   * 5-marker: Explain the powers of the Speaker of Lok Sabha in certifying a Money Bill and presiding over joint sittings.
   * 11-marker: Examine the constitutional position, powers, and impartiality of the Speaker of Lok Sabha, with special reference to anti-defection proceedings under the Tenth Schedule..
+- **Deep Contemporary Current Affairs & Constitutional Evolution (2022-2024)**:
+  * Election of Om Birla as Speaker of 18th Lok Sabha (consecutive terms); Supreme Court verdict in Subhash Desai v. Principal Secretary (2023) defining the limits of the Speaker's powers under the Tenth Schedule in the Maharashtra political crisis.
 - **Implementation Station Scaffolding**:
-  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome -> Exam Trap).
+  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome).
   * Station 2: Institutional Mechanics (High-Fidelity Visual Scene Card + Interactive SVG Diagram).
   * Station 3: Comparative Jurisprudence & Debate Chamber (Constitutional Staging or Dilemma Matrix).
   * Station 4: MPPSC Master Answer Lab (3-marker in 15 words, 5-marker in 50 words, 11-marker in 200 words with ballpoint sketch).
+  * Station 5: Deep Contemporary Current Affairs & Constitutional Evolution (Recent Landmark SC Verdicts, Statutory Enactments & Gazette Orders).
 
 ### Ch 20: Parliamentary Procedure & Legislative Process (Articles 107-111)
 - **Primary Assigned Teaching Style**: Style 4: Decision Tree
@@ -1225,11 +1261,14 @@ Implementor 1 must execute all 42 chapters following these exact parameters, can
   * 3-marker: Joint sitting constitutional article and presiding officer.
   * 5-marker: Distinguish between a Money Bill and a Financial Bill Type I.
   * 11-marker: Describe the legislative procedure for passing an Ordinary Bill in Parliament, and explain the mechanism for resolving deadlocks under Article 108..
+- **Deep Contemporary Current Affairs & Constitutional Evolution (2022-2024)**:
+  * Enactment of the three new Criminal Law codes (Bharatiya Nyaya Sanhita 2023, Bharatiya Nagarik Suraksha Sanhita 2023, Bharatiya Sakshya Adhiniyam 2023) effective 1 July 2024; Ethics Committee investigation and expulsion of MP Mahua Moitra (Dec 2023).
 - **Implementation Station Scaffolding**:
-  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome -> Exam Trap).
+  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome).
   * Station 2: Institutional Mechanics (High-Fidelity Visual Scene Card + Interactive SVG Diagram).
   * Station 3: Comparative Jurisprudence & Debate Chamber (Constitutional Staging or Dilemma Matrix).
   * Station 4: MPPSC Master Answer Lab (3-marker in 15 words, 5-marker in 50 words, 11-marker in 200 words with ballpoint sketch).
+  * Station 5: Deep Contemporary Current Affairs & Constitutional Evolution (Recent Landmark SC Verdicts, Statutory Enactments & Gazette Orders).
 
 ### Ch 21: Annual Financial Statement: Budget in Parliament (Articles 112-117)
 - **Primary Assigned Teaching Style**: Style 4: Decision Tree & Style 9: Analogy
@@ -1271,11 +1310,14 @@ Implementor 1 must execute all 42 chapters following these exact parameters, can
   * 3-marker: Article 112 constitutional term for Budget.
   * 5-marker: Explain the difference between 'Expenditure Charged upon' and 'Expenditure Made from' the Consolidated Fund of India.
   * 11-marker: Explain the constitutional stages of enactment of the Budget in Parliament, and analyze the significance of the Public Accounts Committee in examining public expenditure..
+- **Deep Contemporary Current Affairs & Constitutional Evolution (2022-2024)**:
+  * Union Interim Budget 2024 (Feb) and Full Budget 2024-25 (July 2024); capital expenditure allocation at Rs 11.11 lakh crore; fiscal deficit glide path targeted at 4.9% of GDP; adoption of output-outcome monitoring frameworks.
 - **Implementation Station Scaffolding**:
-  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome -> Exam Trap).
+  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome).
   * Station 2: Institutional Mechanics (High-Fidelity Visual Scene Card + Interactive SVG Diagram).
   * Station 3: Comparative Jurisprudence & Debate Chamber (Constitutional Staging or Dilemma Matrix).
   * Station 4: MPPSC Master Answer Lab (3-marker in 15 words, 5-marker in 50 words, 11-marker in 200 words with ballpoint sketch).
+  * Station 5: Deep Contemporary Current Affairs & Constitutional Evolution (Recent Landmark SC Verdicts, Statutory Enactments & Gazette Orders).
 
 ### Ch 22: Parliamentary Committees & Privileges (Articles 105, 118)
 - **Primary Assigned Teaching Style**: Style 4: Decision Tree
@@ -1298,11 +1340,14 @@ Implementor 1 must execute all 42 chapters following these exact parameters, can
   * 3-marker: Estimates Committee membership and House origin.
   * 5-marker: Discuss the role of the Public Accounts Committee as an instrument of legislative control over public finance.
   * 11-marker: Examine the nature and scope of parliamentary privileges under Article 105, and analyze the debate surrounding their codification..
+- **Deep Contemporary Current Affairs & Constitutional Evolution (2022-2024)**:
+  * Reconstitution of 24 Department-related Standing Committees and financial committees in the 18th Lok Sabha; Public Accounts Committee (PAC) examination of national highway projects and civil aviation infrastructure audits.
 - **Implementation Station Scaffolding**:
-  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome -> Exam Trap).
+  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome).
   * Station 2: Institutional Mechanics (High-Fidelity Visual Scene Card + Interactive SVG Diagram).
   * Station 3: Comparative Jurisprudence & Debate Chamber (Constitutional Staging or Dilemma Matrix).
   * Station 4: MPPSC Master Answer Lab (3-marker in 15 words, 5-marker in 50 words, 11-marker in 200 words with ballpoint sketch).
+  * Station 5: Deep Contemporary Current Affairs & Constitutional Evolution (Recent Landmark SC Verdicts, Statutory Enactments & Gazette Orders).
 
 ### Ch 23: Supreme Court of India (Articles 124-147)
 - **Primary Assigned Teaching Style**: Style 1: Courtroom & Style 3: Stepper
@@ -1325,11 +1370,14 @@ Implementor 1 must execute all 42 chapters following these exact parameters, can
   * 3-marker: Article 143 advisory jurisdiction scope.
   * 5-marker: Trace the evolution of the Collegium system for appointment of judges from the First Judges Case to the Fourth Judges Case.
   * 11-marker: 'The Supreme Court of India is the most powerful apex court in the democratic world.' Critically examine its original, appellate, and advisory jurisdictions..
+- **Deep Contemporary Current Affairs & Constitutional Evolution (2022-2024)**:
+  * 75th Year of the Supreme Court of India (commemorated Jan 2024); live-streaming of Constitution Bench proceedings; open digital repository of judgments (e-SCR project with 36,000+ judgments); SUVAS AI translation of rulings into Hindi and regional languages.
 - **Implementation Station Scaffolding**:
-  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome -> Exam Trap).
+  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome).
   * Station 2: Institutional Mechanics (High-Fidelity Visual Scene Card + Interactive SVG Diagram).
   * Station 3: Comparative Jurisprudence & Debate Chamber (Constitutional Staging or Dilemma Matrix).
   * Station 4: MPPSC Master Answer Lab (3-marker in 15 words, 5-marker in 50 words, 11-marker in 200 words with ballpoint sketch).
+  * Station 5: Deep Contemporary Current Affairs & Constitutional Evolution (Recent Landmark SC Verdicts, Statutory Enactments & Gazette Orders).
 
 ### Ch 24: High Courts & Subordinate Courts (Articles 214-237)
 - **Primary Assigned Teaching Style**: Style 4: Decision Tree
@@ -1354,11 +1402,14 @@ Implementor 1 must execute all 42 chapters following these exact parameters, can
   * 3-marker: High Court retirement age amendment.
   * 5-marker: Compare the writ jurisdiction of the High Court under Article 226 with that of the Supreme Court under Article 32.
   * 11-marker: Discuss the organization, powers, and constitutional independence of High Courts in India, and examine the structure of subordinate judiciary..
+- **Deep Contemporary Current Affairs & Constitutional Evolution (2022-2024)**:
+  * High Court vacancies tracking; Collegium resolutions transparently published; live-streaming of Madhya Pradesh High Court courtrooms; mediation settlement drives in Lok Adalats resolving record backlog cases.
 - **Implementation Station Scaffolding**:
-  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome -> Exam Trap).
+  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome).
   * Station 2: Institutional Mechanics (High-Fidelity Visual Scene Card + Interactive SVG Diagram).
   * Station 3: Comparative Jurisprudence & Debate Chamber (Constitutional Staging or Dilemma Matrix).
   * Station 4: MPPSC Master Answer Lab (3-marker in 15 words, 5-marker in 50 words, 11-marker in 200 words with ballpoint sketch).
+  * Station 5: Deep Contemporary Current Affairs & Constitutional Evolution (Recent Landmark SC Verdicts, Statutory Enactments & Gazette Orders).
 
 ### Ch 25: Tribunals & Alternative Dispute Resolution (Articles 323A-323B)
 - **Primary Assigned Teaching Style**: Style 4: Decision Tree
@@ -1378,11 +1429,14 @@ Implementor 1 must execute all 42 chapters following these exact parameters, can
   * 3-marker: Constitutional amendment that inserted Part XIV-A.
   * 5-marker: Distinguish between Article 323A and Article 323B regarding tribunals.
   * 11-marker: Examine the working of Administrative Tribunals in India in light of the landmark ruling in L. Chandra Kumar v. Union of India..
+- **Deep Contemporary Current Affairs & Constitutional Evolution (2022-2024)**:
+  * Enactment of the Mediation Act 2023 (making pre-litigation mediation voluntary and community mediation institutionalized); National Green Tribunal (NGT) orders on Great Indian Bustard habitat and Chambal eco-sensitive zones.
 - **Implementation Station Scaffolding**:
-  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome -> Exam Trap).
+  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome).
   * Station 2: Institutional Mechanics (High-Fidelity Visual Scene Card + Interactive SVG Diagram).
   * Station 3: Comparative Jurisprudence & Debate Chamber (Constitutional Staging or Dilemma Matrix).
   * Station 4: MPPSC Master Answer Lab (3-marker in 15 words, 5-marker in 50 words, 11-marker in 200 words with ballpoint sketch).
+  * Station 5: Deep Contemporary Current Affairs & Constitutional Evolution (Recent Landmark SC Verdicts, Statutory Enactments & Gazette Orders).
 
 ### Ch 26: State Executive: Governor (Articles 153-162)
 - **Primary Assigned Teaching Style**: Style 1: Courtroom & Style 4: Decision Tree
@@ -1408,11 +1462,14 @@ Implementor 1 must execute all 42 chapters following these exact parameters, can
   * 3-marker: Article 161 pardoning power limitations.
   * 5-marker: Discuss the discretionary powers of the Governor under Article 163.
   * 11-marker: 'The Governor is not an employee of the central government, yet acts as an agent of the Centre.' Critically examine the role of the Governor with reference to Sarkaria and Punchhi commission recommendations..
+- **Deep Contemporary Current Affairs & Constitutional Evolution (2022-2024)**:
+  * Supreme Court rulings in State of Punjab v. Governor (Nov 2023) and State of Tamil Nadu v. Governor (2024) holding that Governors cannot sit on bills passed by State Assemblies indefinitely; Governor must return or assent 'as soon as possible'.
 - **Implementation Station Scaffolding**:
-  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome -> Exam Trap).
+  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome).
   * Station 2: Institutional Mechanics (High-Fidelity Visual Scene Card + Interactive SVG Diagram).
   * Station 3: Comparative Jurisprudence & Debate Chamber (Constitutional Staging or Dilemma Matrix).
   * Station 4: MPPSC Master Answer Lab (3-marker in 15 words, 5-marker in 50 words, 11-marker in 200 words with ballpoint sketch).
+  * Station 5: Deep Contemporary Current Affairs & Constitutional Evolution (Recent Landmark SC Verdicts, Statutory Enactments & Gazette Orders).
 
 ### Ch 27: State Legislature: Assembly & Council (Articles 168-212)
 - **Primary Assigned Teaching Style**: Style 4: Decision Tree
@@ -1431,11 +1488,14 @@ Implementor 1 must execute all 42 chapters following these exact parameters, can
   * 3-marker: Six states with bicameral legislatures.
   * 5-marker: Explain the procedure for creation or abolition of a Legislative Council under Article 169.
   * 11-marker: Compare the powers and position of the Legislative Council with that of the Rajya Sabha, analyzing whether the Second Chamber in states is a superfluous luxury..
+- **Deep Contemporary Current Affairs & Constitutional Evolution (2022-2024)**:
+  * Assembly elections in Madhya Pradesh, Rajasthan, Chhattisgarh, Telangana, and Mizoram (Nov 2023); anti-defection disqualification challenges in Himachal Pradesh Legislative Assembly (Feb 2024).
 - **Implementation Station Scaffolding**:
-  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome -> Exam Trap).
+  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome).
   * Station 2: Institutional Mechanics (High-Fidelity Visual Scene Card + Interactive SVG Diagram).
   * Station 3: Comparative Jurisprudence & Debate Chamber (Constitutional Staging or Dilemma Matrix).
   * Station 4: MPPSC Master Answer Lab (3-marker in 15 words, 5-marker in 50 words, 11-marker in 200 words with ballpoint sketch).
+  * Station 5: Deep Contemporary Current Affairs & Constitutional Evolution (Recent Landmark SC Verdicts, Statutory Enactments & Gazette Orders).
 
 ### Ch 28: State of Madhya Pradesh: Special Governance & Institutions
 - **Primary Assigned Teaching Style**: Style 7: Mock Gazette
@@ -1467,11 +1527,14 @@ Implementor 1 must execute all 42 chapters following these exact parameters, can
   * 3-marker: First Chief Justice of MP High Court.
   * 5-marker: Write a short note on the establishment and composition of MPPSC.
   * 11-marker: Discuss the constitutional and administrative institutional architecture of Madhya Pradesh since its reorganization in 1956..
+- **Deep Contemporary Current Affairs & Constitutional Evolution (2022-2024)**:
+  * Constitutional formation of 16th MP Legislative Assembly (Dec 2023, CM Dr. Mohan Yadav); MP PESA Rules 2022 notification in 89 tribal blocks; expansion of MP Public Services Guarantee Act to 500+ digital delivery services via CM Helpline 181.
 - **Implementation Station Scaffolding**:
-  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome -> Exam Trap).
+  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome).
   * Station 2: Institutional Mechanics (High-Fidelity Visual Scene Card + Interactive SVG Diagram).
   * Station 3: Comparative Jurisprudence & Debate Chamber (Constitutional Staging or Dilemma Matrix).
   * Station 4: MPPSC Master Answer Lab (3-marker in 15 words, 5-marker in 50 words, 11-marker in 200 words with ballpoint sketch).
+  * Station 5: Deep Contemporary Current Affairs & Constitutional Evolution (Recent Landmark SC Verdicts, Statutory Enactments & Gazette Orders).
 
 ### Ch 29: Panchayati Raj & Rural Local Governance (73rd Amendment)
 - **Primary Assigned Teaching Style**: Style 3: Evolutionary Stepper & Style 4: Decision Tree
@@ -1492,11 +1555,14 @@ Implementor 1 must execute all 42 chapters following these exact parameters, can
   * 3-marker: Article 243D women reservation percentage in MP.
   * 5-marker: Distinguish between compulsory and voluntary provisions of the 73rd Amendment Act.
   * 11-marker: Critically evaluate the working of Panchayati Raj Institutions in Madhya Pradesh, with special reference to PESA Act 1996 and women empowerment..
+- **Deep Contemporary Current Affairs & Constitutional Evolution (2022-2024)**:
+  * SVAMITVA Scheme (drone survey of rural inhabited abadi land and property cards distribution across MP); PESA Act implementation in 89 tribal blocks of MP; 50% reservation for women in MP Panchayats.
 - **Implementation Station Scaffolding**:
-  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome -> Exam Trap).
+  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome).
   * Station 2: Institutional Mechanics (High-Fidelity Visual Scene Card + Interactive SVG Diagram).
   * Station 3: Comparative Jurisprudence & Debate Chamber (Constitutional Staging or Dilemma Matrix).
   * Station 4: MPPSC Master Answer Lab (3-marker in 15 words, 5-marker in 50 words, 11-marker in 200 words with ballpoint sketch).
+  * Station 5: Deep Contemporary Current Affairs & Constitutional Evolution (Recent Landmark SC Verdicts, Statutory Enactments & Gazette Orders).
 
 ### Ch 30: Municipalities & Urban Local Governance (74th Amendment)
 - **Primary Assigned Teaching Style**: Style 4: Decision Tree
@@ -1517,11 +1583,14 @@ Implementor 1 must execute all 42 chapters following these exact parameters, can
   * 3-marker: Lord Ripon resolution year.
   * 5-marker: State the three types of urban local bodies created under the 74th Amendment Act.
   * 11-marker: Examine the structure, functions, and financial challenges of Urban Local Bodies in Madhya Pradesh post-74th Constitutional Amendment..
+- **Deep Contemporary Current Affairs & Constitutional Evolution (2022-2024)**:
+  * Swachh Survekshan 2023 awards: Indore ranked Cleanest City in India for the 7th consecutive year; Bhopal ranked cleanest capital city; Smart Cities Mission project completions across Bhopal, Indore, Ujjain, Jabalpur, Gwalior.
 - **Implementation Station Scaffolding**:
-  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome -> Exam Trap).
+  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome).
   * Station 2: Institutional Mechanics (High-Fidelity Visual Scene Card + Interactive SVG Diagram).
   * Station 3: Comparative Jurisprudence & Debate Chamber (Constitutional Staging or Dilemma Matrix).
   * Station 4: MPPSC Master Answer Lab (3-marker in 15 words, 5-marker in 50 words, 11-marker in 200 words with ballpoint sketch).
+  * Station 5: Deep Contemporary Current Affairs & Constitutional Evolution (Recent Landmark SC Verdicts, Statutory Enactments & Gazette Orders).
 
 ### Ch 31: Union Territories & Scheduled/Tribal Areas (Part VIII & X)
 - **Primary Assigned Teaching Style**: Style 3: Stepper & Style 6: Comparative Matrix
@@ -1546,11 +1615,14 @@ Implementor 1 must execute all 42 chapters following these exact parameters, can
   * 3-marker: Four states covered under Sixth Schedule.
   * 5-marker: Compare the administrative mechanisms of the Fifth Schedule and the Sixth Schedule.
   * 11-marker: Discuss the constitutional provisions relating to the administration of Scheduled Areas under the Fifth Schedule, highlighting the powers of the Governor and the Tribes Advisory Council in MP..
+- **Deep Contemporary Current Affairs & Constitutional Evolution (2022-2024)**:
+  * Enactment of the Government of National Capital Territory of Delhi (Amendment) Act 2023 establishing the National Capital Civil Services Authority (NCCSA); Ladakh civil society protests for 6th Schedule constitutional status and statehood.
 - **Implementation Station Scaffolding**:
-  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome -> Exam Trap).
+  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome).
   * Station 2: Institutional Mechanics (High-Fidelity Visual Scene Card + Interactive SVG Diagram).
   * Station 3: Comparative Jurisprudence & Debate Chamber (Constitutional Staging or Dilemma Matrix).
   * Station 4: MPPSC Master Answer Lab (3-marker in 15 words, 5-marker in 50 words, 11-marker in 200 words with ballpoint sketch).
+  * Station 5: Deep Contemporary Current Affairs & Constitutional Evolution (Recent Landmark SC Verdicts, Statutory Enactments & Gazette Orders).
 
 ### Ch 32: Election Commission of India & Electoral Process (Articles 324-329)
 - **Primary Assigned Teaching Style**: Style 4: Decision Tree & Style 7: Mock Gazette
@@ -1576,11 +1648,14 @@ Implementor 1 must execute all 42 chapters following these exact parameters, can
   * 3-marker: 61st Amendment voting age reduction year.
   * 5-marker: Distinguish between the scope of RPA 1950 and RPA 1951.
   * 11-marker: Critically evaluate the independence, appointment mechanism, and recent controversies surrounding the Election Commission of India in light of Anoop Baranwal (2023) and the 2023 CEC Act..
+- **Deep Contemporary Current Affairs & Constitutional Evolution (2022-2024)**:
+  * Supreme Court 5-judge Constitution Bench verdict in ADR v. Union of India (Feb 2024) striking down the Electoral Bonds Scheme as unconstitutional under Art 19(1)(a); enactment of Chief Election Commissioner and Other ECs Act 2023; 18th General Elections 2024 with 642 million voters; Kovind Committee Report on Simultaneous Elections (March 2024).
 - **Implementation Station Scaffolding**:
-  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome -> Exam Trap).
+  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome).
   * Station 2: Institutional Mechanics (High-Fidelity Visual Scene Card + Interactive SVG Diagram).
   * Station 3: Comparative Jurisprudence & Debate Chamber (Constitutional Staging or Dilemma Matrix).
   * Station 4: MPPSC Master Answer Lab (3-marker in 15 words, 5-marker in 50 words, 11-marker in 200 words with ballpoint sketch).
+  * Station 5: Deep Contemporary Current Affairs & Constitutional Evolution (Recent Landmark SC Verdicts, Statutory Enactments & Gazette Orders).
 
 ### Ch 33: Comptroller and Auditor General of India (Articles 148-151)
 - **Primary Assigned Teaching Style**: Style 9: Analogy & Style 4: Decision Tree
@@ -1606,11 +1681,14 @@ Implementor 1 must execute all 42 chapters following these exact parameters, can
   * 3-marker: CAG term and retirement age.
   * 5-marker: Why did Dr. Ambedkar call the CAG the most important officer under the Constitution of India?.
   * 11-marker: Discuss the appointment, constitutional safeguards, functions, and limitations of the Comptroller and Auditor General of India as the guardian of public finances..
+- **Deep Contemporary Current Affairs & Constitutional Evolution (2022-2024)**:
+  * Appointment of K. Sanjay Murthy as new Comptroller and Auditor General of India (Nov 2024); CAG audit findings on national highway projects, Ayushman Bharat database validation, and municipal financial accounting.
 - **Implementation Station Scaffolding**:
-  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome -> Exam Trap).
+  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome).
   * Station 2: Institutional Mechanics (High-Fidelity Visual Scene Card + Interactive SVG Diagram).
   * Station 3: Comparative Jurisprudence & Debate Chamber (Constitutional Staging or Dilemma Matrix).
   * Station 4: MPPSC Master Answer Lab (3-marker in 15 words, 5-marker in 50 words, 11-marker in 200 words with ballpoint sketch).
+  * Station 5: Deep Contemporary Current Affairs & Constitutional Evolution (Recent Landmark SC Verdicts, Statutory Enactments & Gazette Orders).
 
 ### Ch 34: Union & State Public Service Commissions (Articles 315-323)
 - **Primary Assigned Teaching Style**: Style 4: Decision Tree
@@ -1634,11 +1712,14 @@ Implementor 1 must execute all 42 chapters following these exact parameters, can
   * 3-marker: Authority empowered to remove a member of State PSC.
   * 5-marker: State the advisory functions of Public Service Commissions under Article 320.
   * 11-marker: Compare the constitutional status, composition, removal, and independence of the Union Public Service Commission and State Public Service Commissions..
+- **Deep Contemporary Current Affairs & Constitutional Evolution (2022-2024)**:
+  * Cancellation of provisional candidature and registration of FIR against probationary civil servant Puja Khedkar by UPSC for quota abuse (July 2024); introduction of advanced biometric, facial recognition, and AI-surveillance in UPSC examination centers.
 - **Implementation Station Scaffolding**:
-  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome -> Exam Trap).
+  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome).
   * Station 2: Institutional Mechanics (High-Fidelity Visual Scene Card + Interactive SVG Diagram).
   * Station 3: Comparative Jurisprudence & Debate Chamber (Constitutional Staging or Dilemma Matrix).
   * Station 4: MPPSC Master Answer Lab (3-marker in 15 words, 5-marker in 50 words, 11-marker in 200 words with ballpoint sketch).
+  * Station 5: Deep Contemporary Current Affairs & Constitutional Evolution (Recent Landmark SC Verdicts, Statutory Enactments & Gazette Orders).
 
 ### Ch 35: Finance Commission & Inter-State Council (Articles 280, 263)
 - **Primary Assigned Teaching Style**: Style 7: Mock Gazette
@@ -1661,11 +1742,14 @@ Implementor 1 must execute all 42 chapters following these exact parameters, can
   * 3-marker: 16th Finance Commission Chairman.
   * 5-marker: Explain the criteria and weights used by the 15th Finance Commission for horizontal tax devolution.
   * 11-marker: Discuss the constitutional role of the Finance Commission under Article 280 in balancing fiscal federalism in India, highlighting the major issues before the 16th Finance Commission..
+- **Deep Contemporary Current Affairs & Constitutional Evolution (2022-2024)**:
+  * 16th Finance Commission formally beginning state-level consultation tours (2024); Southern states fiscal conclave on horizontal devolution weights; Terms of Reference notified under Presidential order S.O. 5533(E).
 - **Implementation Station Scaffolding**:
-  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome -> Exam Trap).
+  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome).
   * Station 2: Institutional Mechanics (High-Fidelity Visual Scene Card + Interactive SVG Diagram).
   * Station 3: Comparative Jurisprudence & Debate Chamber (Constitutional Staging or Dilemma Matrix).
   * Station 4: MPPSC Master Answer Lab (3-marker in 15 words, 5-marker in 50 words, 11-marker in 200 words with ballpoint sketch).
+  * Station 5: Deep Contemporary Current Affairs & Constitutional Evolution (Recent Landmark SC Verdicts, Statutory Enactments & Gazette Orders).
 
 ### Ch 36: National Commissions for SCs, STs, and BCs (Articles 338, 338A, 338B)
 - **Primary Assigned Teaching Style**: Style 3: Evolutionary Stepper
@@ -1685,11 +1769,14 @@ Implementor 1 must execute all 42 chapters following these exact parameters, can
   * 3-marker: Constitutional amendment that separated NCSC and NCST.
   * 5-marker: State the powers and functions of the National Commission for Scheduled Tribes under Article 338A.
   * 11-marker: Trace the constitutional evolution of the National Commissions for SCs, STs, and BCs, and evaluate their effectiveness in safeguarding marginalized communities..
+- **Deep Contemporary Current Affairs & Constitutional Evolution (2022-2024)**:
+  * Submission of the Justice G. Rohini Commission Report on Sub-Categorization of OBCs (August 2023); National Commission for Backward Classes (NCBC) review of state lists post-105th Amendment; active monitoring by NCSC and NCST.
 - **Implementation Station Scaffolding**:
-  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome -> Exam Trap).
+  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome).
   * Station 2: Institutional Mechanics (High-Fidelity Visual Scene Card + Interactive SVG Diagram).
   * Station 3: Comparative Jurisprudence & Debate Chamber (Constitutional Staging or Dilemma Matrix).
   * Station 4: MPPSC Master Answer Lab (3-marker in 15 words, 5-marker in 50 words, 11-marker in 200 words with ballpoint sketch).
+  * Station 5: Deep Contemporary Current Affairs & Constitutional Evolution (Recent Landmark SC Verdicts, Statutory Enactments & Gazette Orders).
 
 ### Ch 37: Attorney General of India & Advocate General (Articles 76, 165, 88, 177)
 - **Primary Assigned Teaching Style**: Style 6: Comparative Matrix
@@ -1711,11 +1798,14 @@ Implementor 1 must execute all 42 chapters following these exact parameters, can
   * 3-marker: Constitutional article providing right to speak in Parliament to Attorney General.
   * 5-marker: Compare the constitutional positions of the Attorney General of India and the Advocate General of a State.
   * 11-marker: Discuss the appointment, duties, rights, and limitations of the Attorney General of India under Article 76..
+- **Deep Contemporary Current Affairs & Constitutional Evolution (2022-2024)**:
+  * Senior Advocate R. Venkataramani appearing as Attorney General of India in Article 370, Electoral Bonds, and Same-Sex Marriage cases; Advocate General of MP handling 27% OBC reservation litigation in MP High Court.
 - **Implementation Station Scaffolding**:
-  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome -> Exam Trap).
+  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome).
   * Station 2: Institutional Mechanics (High-Fidelity Visual Scene Card + Interactive SVG Diagram).
   * Station 3: Comparative Jurisprudence & Debate Chamber (Constitutional Staging or Dilemma Matrix).
   * Station 4: MPPSC Master Answer Lab (3-marker in 15 words, 5-marker in 50 words, 11-marker in 200 words with ballpoint sketch).
+  * Station 5: Deep Contemporary Current Affairs & Constitutional Evolution (Recent Landmark SC Verdicts, Statutory Enactments & Gazette Orders).
 
 ### Ch 38: Non-Constitutional, Statutory & Regulatory Bodies
 - **Primary Assigned Teaching Style**: Style 4: Decision Tree
@@ -1740,11 +1830,14 @@ Implementor 1 must execute all 42 chapters following these exact parameters, can
   * 3-marker: Central Information Commission selection committee members.
   * 5-marker: Differentiate between Constitutional Bodies and Statutory Bodies with examples.
   * 11-marker: Critically analyze the anti-corruption institutional framework in India, examining the jurisdiction and coordination between CVC, CBI, and Lokpal..
+- **Deep Contemporary Current Affairs & Constitutional Evolution (2022-2024)**:
+  * Appointment of Justice A.M. Khanwilkar as Chairperson of Lokpal of India (March 2024); Supreme Court on Section 17A of Prevention of Corruption Act and arrest powers of Enforcement Directorate (ED) under PMLA.
 - **Implementation Station Scaffolding**:
-  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome -> Exam Trap).
+  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome).
   * Station 2: Institutional Mechanics (High-Fidelity Visual Scene Card + Interactive SVG Diagram).
   * Station 3: Comparative Jurisprudence & Debate Chamber (Constitutional Staging or Dilemma Matrix).
   * Station 4: MPPSC Master Answer Lab (3-marker in 15 words, 5-marker in 50 words, 11-marker in 200 words with ballpoint sketch).
+  * Station 5: Deep Contemporary Current Affairs & Constitutional Evolution (Recent Landmark SC Verdicts, Statutory Enactments & Gazette Orders).
 
 ### Ch 39: Official Language Provisions (Articles 343-351)
 - **Primary Assigned Teaching Style**: Style 5: CAD Chamber
@@ -1767,11 +1860,14 @@ Implementor 1 must execute all 42 chapters following these exact parameters, can
   * 3-marker: Four languages added by 92nd Constitutional Amendment Act 2003.
   * 5-marker: Explain the constitutional provisions regarding the language of the Supreme Court and High Courts under Article 348.
   * 11-marker: Trace the constitutional compromise on Official Language in the Constituent Assembly (Munshi-Ayyangar Formula) and its legislative evolution under the Official Languages Act 1963..
+- **Deep Contemporary Current Affairs & Constitutional Evolution (2022-2024)**:
+  * Enactment of three new Criminal Laws (BNS, BNSS, BSA 2023) effective 1 July 2024 with Hindi titles; Union Cabinet conferment of Classical Language status to 5 new languages in October 2024 (Marathi, Pali, Prakrit, Assamese, Bengali; total 11 classical languages).
 - **Implementation Station Scaffolding**:
-  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome -> Exam Trap).
+  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome).
   * Station 2: Institutional Mechanics (High-Fidelity Visual Scene Card + Interactive SVG Diagram).
   * Station 3: Comparative Jurisprudence & Debate Chamber (Constitutional Staging or Dilemma Matrix).
   * Station 4: MPPSC Master Answer Lab (3-marker in 15 words, 5-marker in 50 words, 11-marker in 200 words with ballpoint sketch).
+  * Station 5: Deep Contemporary Current Affairs & Constitutional Evolution (Recent Landmark SC Verdicts, Statutory Enactments & Gazette Orders).
 
 ### Ch 40: Public Services & All-India Services (Articles 308-323)
 - **Primary Assigned Teaching Style**: Style 3: Stepper
@@ -1792,11 +1888,14 @@ Implementor 1 must execute all 42 chapters following these exact parameters, can
   * 3-marker: Article 312 special power of Rajya Sabha.
   * 5-marker: Explain the constitutional safeguards available to civil servants under Article 311.
   * 11-marker: Discuss the Doctrine of Pleasure under Article 310 and its constitutional limitations under Article 311, analyzing how civil service neutrality is protected..
+- **Deep Contemporary Current Affairs & Constitutional Evolution (2022-2024)**:
+  * Mission Karmayogi digital capacity-building; iGOT Karmayogi learning platform crossing 3 million government learners; lateral entry debate and reaffirmation of constitutional reservations in civil service recruitment.
 - **Implementation Station Scaffolding**:
-  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome -> Exam Trap).
+  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome).
   * Station 2: Institutional Mechanics (High-Fidelity Visual Scene Card + Interactive SVG Diagram).
   * Station 3: Comparative Jurisprudence & Debate Chamber (Constitutional Staging or Dilemma Matrix).
   * Station 4: MPPSC Master Answer Lab (3-marker in 15 words, 5-marker in 50 words, 11-marker in 200 words with ballpoint sketch).
+  * Station 5: Deep Contemporary Current Affairs & Constitutional Evolution (Recent Landmark SC Verdicts, Statutory Enactments & Gazette Orders).
 
 ### Ch 41: Elections, Political Parties & Anti-Defection (10th Schedule)
 - **Primary Assigned Teaching Style**: Style 1: Courtroom & Style 4: Decision Tree
@@ -1824,11 +1923,14 @@ Implementor 1 must execute all 42 chapters following these exact parameters, can
   * 3-marker: Quorum in Tenth Schedule merger exemption (91st Amendment).
   * 5-marker: State the four grounds of disqualification under the Tenth Schedule.
   * 11-marker: Critically evaluate the working of the Anti-Defection Law (Tenth Schedule) in India. Has it prevented political defections or merely empowered party whips at the expense of legislator autonomy?.
+- **Deep Contemporary Current Affairs & Constitutional Evolution (2022-2024)**:
+  * Maharashtra Assembly Speaker decision on Shiv Sena and NCP factions (January 2024); Supreme Court on intra-party democracy and the limits of the legislative party vs original political party.
 - **Implementation Station Scaffolding**:
-  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome -> Exam Trap).
+  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome).
   * Station 2: Institutional Mechanics (High-Fidelity Visual Scene Card + Interactive SVG Diagram).
   * Station 3: Comparative Jurisprudence & Debate Chamber (Constitutional Staging or Dilemma Matrix).
   * Station 4: MPPSC Master Answer Lab (3-marker in 15 words, 5-marker in 50 words, 11-marker in 200 words with ballpoint sketch).
+  * Station 5: Deep Contemporary Current Affairs & Constitutional Evolution (Recent Landmark SC Verdicts, Statutory Enactments & Gazette Orders).
 
 ### Ch 42: Special Provisions Relating to Certain Classes (Articles 330-342A)
 - **Primary Assigned Teaching Style**: Style 7: Mock Gazette
@@ -1849,11 +1951,14 @@ Implementor 1 must execute all 42 chapters following these exact parameters, can
   * 3-marker: 106th Amendment inserted articles.
   * 5-marker: Explain the significance of Article 335 in balancing affirmative action with administrative efficiency.
   * 11-marker: Discuss the constitutional provisions for the protection and advancement of Scheduled Castes, Scheduled Tribes, and Backward Classes under Part XVI, examining recent judicial developments regarding sub-classification..
+- **Deep Contemporary Current Affairs & Constitutional Evolution (2022-2024)**:
+  * The Constitution (106th Amendment) Act 2023 (Nari Shakti Vandan Adhiniyam - 33% reservation for women in Lok Sabha and Assemblies); Supreme Court 7-Judge Bench verdict in State of Punjab v. Davinder Singh (August 2024) permitting sub-classification within Scheduled Castes for affirmative action.
 - **Implementation Station Scaffolding**:
-  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome -> Exam Trap).
+  * Station 1: Theoretical & Statutory Foundations (Historical Trigger -> Statutory Mechanism -> Constitutional Outcome).
   * Station 2: Institutional Mechanics (High-Fidelity Visual Scene Card + Interactive SVG Diagram).
   * Station 3: Comparative Jurisprudence & Debate Chamber (Constitutional Staging or Dilemma Matrix).
   * Station 4: MPPSC Master Answer Lab (3-marker in 15 words, 5-marker in 50 words, 11-marker in 200 words with ballpoint sketch).
+  * Station 5: Deep Contemporary Current Affairs & Constitutional Evolution (Recent Landmark SC Verdicts, Statutory Enactments & Gazette Orders).
 
 ---
 
@@ -1868,11 +1973,11 @@ Implementor 1 must construct and deliver:
 ### 4.2 Content Requirements of the Showcase File:
 1. **Dynamic Navigation & Filtering**: A responsive, non-overflowing filter bar allowing the user to view demonstrations across all 10 teaching styles.
 2. **Full Production Demos for 4 Diverse Landmark Chapters**:
-   - **Demo A (Style 3 Stepper)**: Chapter 01 (Historical Background 1773-1947) with Company bankruptcy, Macaulay committee, 1935 Act blueprint.
-   - **Demo B (Style 1 Courtroom)**: Chapter 10 (Kesavananda Bharati & Basic Structure) with 13-judge bench staging, Palkhivala vs Seervai, 7:6 split tally, and Justice Khanna's swing vote.
+   - **Demo A (Style 3 Stepper)**: Chapter 01 (Historical Background 1773-1947) with Company bankruptcy, Macaulay committee, 1935 Act blueprint, and contemporary Samvidhan Sadan heritage.
+   - **Demo B (Style 1 Courtroom)**: Chapter 10 (Kesavananda Bharati & Basic Structure) with 13-judge bench staging, Palkhivala vs Seervai, 7:6 split tally, and 50-year retrospective.
    - **Demo C (Style 2 Suspense Thriller)**: Chapter 18 (Emergency Provisions) with 25 June 1975 midnight chronology, ADM Jabalpur dissent, and 44th Amendment legal armor.
-   - **Demo D (Style 4 Decision Tree)**: Chapter 14 (Presidential Impeachment, Article 356 & Hung Assembly floor test protocols).
-3. **100% Fact Density**: Verifiable against official Ministry of Law and Justice publication, Constituent Assembly Debates, and Supreme Court SCC law reports.
+   - **Demo D (Style 4 Decision Tree & Deep Current Affairs)**: Chapter 14 (Presidential Impeachment, Article 356 protocols, and Governor's assent Supreme Court rulings 2023-2024).
+3. **100% Fact Density & Deep Current Affairs**: Verifiable against official Ministry of Law and Justice publication, Constituent Assembly Debates, and Supreme Court SCC law reports up to 2024.
 4. **Strict Zero-Dash Invariant**: Zero em-dashes and zero en-dashes anywhere in text, attributes, or code. Verified with `python tools/nodash.py`.
 5. **Static Book-Only Styling**: Pure HTML5 and CSS with print-ready typography.
 
@@ -1890,7 +1995,7 @@ python tools/nodash.py --file polity/work/IMPLEMENTOR-1-DYNAMIC-PEDAGOGY-SHOWCAS
 
 # 4. Stage, commit, and push to origin/arena/fee670f7-mp
 git add polity/work/IMPLEMENTOR-1-DYNAMIC-PEDAGOGY-SHOWCASE.html
-git commit -m "feat(polity): deploy comprehensive dynamic pedagogy showcase across 10 teaching styles and 4 landmark chapters"
+git commit -m "feat(polity): deploy comprehensive dynamic pedagogy showcase across 10 teaching styles with deep current affairs"
 git push origin arena/fee670f7-mp
 ```
 
@@ -1903,7 +2008,7 @@ git push origin arena/fee670f7-mp
 | **Pillar 1: Factual & Statutory Veracity** | 25 | 24/25 | Exact CAD dates, article clauses, bench tallies (e.g. 7:6 Kesavananda), 106th Amendment Gazette S.O. 4238(E). Zero factual errors. |
 | **Pillar 2: Dynamic Pedagogical Execution** | 25 | 23/25 | Clear deployment of appropriate style per chapter (Courtroom for Rights, Thriller for Emergency, Stepper for Acts, Tree for Executive). No uniform static layouts. |
 | **Pillar 3: Visual Scaffolding & SVG Twins** | 20 | 18/20 | High-fidelity static SVGs, decision flowcharts, courtroom bench seating maps, and 45-second exam ballpoint sketches. Screen-reader accessible twins. |
-| **Pillar 4: MPPSC Question Bank Alignment** | 15 | 14/15 | 3-marker (exact 15 words/2 lines), 5-marker (50 words/point-wise), 11-marker (200 words/structured) model answers for past 15-year MPPSC questions. |
+| **Pillar 4: Deep Current Affairs (2022-2024)** | 15 | 14/15 | Substantive contemporary legal integration: recent SC Constitution Bench rulings, new statutory enactments, High-Level committees, and MP state schemes. Zero gimmicks. |
 | **Pillar 5: Invariant Compliance & Zero-Dash** | 15 | 15/15 | Zero em-dashes and zero en-dashes (`tools/nodash.py` returns 0). Static HTML/CSS only. No dynamic DOM JS carrying teaching copy. |
 | **Total** | **100** | **94/100** | **Publication-grade excellence.** |
 
@@ -1913,7 +2018,7 @@ git push origin arena/fee670f7-mp
 
 Implementor 1 must reference and cite authorities using this standard format:
 1. **Constituent Assembly Debates (CAD)**: Cite by Volume, Date, and Speaker (e.g. *CAD Vol. VII, 23 November 1948, Dr. B.R. Ambedkar*).
-2. **Supreme Court Judgments**: Cite Official SCC reporter or year (e.g. *Kesavananda Bharati v. State of Kerala (1973) 4 SCC 225*; *Indra Sawhney v. Union of India 1992 Supp (3) SCC 217*).
+2. **Supreme Court Judgments**: Cite Official SCC reporter or year (e.g. *Kesavananda Bharati v. State of Kerala (1973) 4 SCC 225*; *Indra Sawhney v. Union of India 1992 Supp (3) SCC 217*; *State of Punjab v. Davinder Singh (2024)*).
 3. **Constitutional Provisions**: Cite exact Article and Clause (e.g. *Article 19(1)(a) read with Article 19(2)*; *Article 368(2) proviso*).
 4. **Statutory Acts**: Cite exact Short Title, Act Number, and Year (e.g. *Representation of the People Act, 1951 (Act No. 43 of 1951)*; *Government of India Act, 1935 (25 & 26 Geo. 5 c. 42)*).
 5. **Official Gazettes**: Cite Gazette Number and Date (e.g. *Ministry of Law and Justice Notification S.O. 4238(E), dated 28 September 2023*).
