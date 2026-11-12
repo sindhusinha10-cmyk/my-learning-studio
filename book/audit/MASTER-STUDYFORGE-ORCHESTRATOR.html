@@ -77,33 +77,87 @@ body {
 }
 
 /* Sticky Master Navigation with Multi-Row Wrap */
-nav.master-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  background: #090d16;
-  padding: 10px 16px;
-  border-bottom: 3px solid var(--accent);
+/* Sticky Master Dock: Dropdown Selector & Wrapping Buttons */
+.sticky-master-dock {
   position: sticky;
   top: 0;
-  z-index: 1000;
-  box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+  z-index: 9999;
+  background: #090d16;
+  border-bottom: 3px solid var(--accent);
+  box-shadow: 0 6px 24px rgba(0,0,0,0.35);
+}
+
+.agent-selector-bar {
+  background: #0f172a;
+  border-bottom: 1px solid #1e293b;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.agent-selector-bar select {
+  background: #1e293b;
+  color: #ffffff;
+  border: 2px solid #f59e0b;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-weight: 800;
+  font-size: 0.95rem;
+  cursor: pointer;
+  outline: none;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.agent-selector-bar select:focus {
+  border-color: #fbbf24;
+}
+
+.agent-selector-bar button.ctrl-btn {
+  background: #1e293b;
+  color: #f1f5f9;
+  border: 1px solid #475569;
+  padding: 7px 14px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.agent-selector-bar button.ctrl-btn:hover {
+  background: #334155;
+  color: #ffffff;
+  border-color: #f59e0b;
+}
+
+nav.master-nav {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 6px;
+  background: #090d16;
+  padding: 8px 16px 10px 16px;
+  border: none;
+  overflow: visible !important;
 }
 
 nav.master-nav button {
   background: #1e293b;
   border: 1px solid rgba(255,255,255,0.12);
   border-radius: 6px;
-  padding: 10px 14px;
-  font-size: 0.85rem;
+  padding: 8px 12px;
+  font-size: 0.82rem;
   font-weight: 700;
   color: #cbd5e1;
   cursor: pointer;
-  white-space: nowrap;
+  white-space: normal;
+  text-align: center;
   transition: all 0.2s ease;
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 
 nav.master-nav button:hover {
@@ -118,26 +172,6 @@ nav.master-nav button.active {
   border-color: var(--accent-light);
   box-shadow: 0 2px 8px rgba(245, 158, 11, 0.4);
 }
-
-/* Agent Quick Selector Bar */
-.agent-selector-bar {
-  background: #1e293b;
-  border-bottom: 1px solid #334155;
-  padding: 12px 24px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 14px;
-}
-
-.agent-selector-bar select {
-  background: #0f172a;
-  color: #f8fafc;
-  border: 1.5px solid #f59e0b;
-  padding: 8px 16px;
-  border-radius: 6px;
-  font-weight: 700;
   font-size: 0.92rem;
   cursor: pointer;
   outline: none;
@@ -461,55 +495,55 @@ h4 {
 </head>
 <body>
 
+<!-- STICKY MASTER DOCK: DROPDOWN SELECTOR & WRAPPING BUTTONS -->
+<div class="sticky-master-dock" id="top-dock">
+  <div class="agent-selector-bar">
+    <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+      <span style="color: #f59e0b; font-weight: 800; font-size: 0.92rem; text-transform: uppercase; letter-spacing: 0.5px; display: flex; align-items: center; gap: 6px;">
+        🎯 SELECT VIEW / AGENT DOSSIER:
+      </span>
+      <select id="swarm-view-select" onchange="switchNav(this.value)">
+        <option value="studio">⚙️ 1. Blueprint Studio (Topic &amp; Part Planner)</option>
+        <option value="exchange">📥 2. Swarm Response &amp; File Exchange Hub (Live Preview)</option>
+        <option value="modes">🎨 3. Pedagogical Modes (7 Tailored Vehicles)</option>
+        <option value="swarm">🌐 4. Branch Swarm Matrix (5 Active Branches)</option>
+        <option value="imp1">🏛️ 5. Implementor 1: Indian Polity Reflection (fee670f7)</option>
+        <option value="aud1">⚔️ 6. Auditor 1: Medieval History Chief Audit (edcf8c4f)</option>
+        <option value="aud3">📜 7. Auditor 3: Modern &amp; MP History Architect (74dbb66f)</option>
+        <option value="res">🔬 8. Central Researcher: Gazette Evidence Locker (457a4487)</option>
+        <option value="aud2">📊 9. Auditor 2 &amp; Cline: Economy 4,000-Word Report (861081c9)</option>
+        <option value="eng">✍️ 10. English Specialist: Aman Vashist Functional Grammar</option>
+        <option value="guidelines">📖 11. Swarm Editorial Guidelines (Context-First Law)</option>
+      </select>
+    </div>
+    <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+      <button onclick="prevNav()" class="ctrl-btn">&larr; Previous View</button>
+      <button onclick="nextNav()" class="ctrl-btn">Next View &rarr;</button>
+      <a href="MASTER-PEDAGOGY-AND-COVERAGE-SHOWCASE.html" style="background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #ffffff; text-decoration: none; padding: 7px 16px; border-radius: 6px; font-weight: 800; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 6px; border: 1px solid #60a5fa; box-shadow: 0 2px 8px rgba(37,99,235,0.3);">
+        🏛️ Open Master Pedagogical Atlas &rarr;
+      </a>
+    </div>
+  </div>
+  <nav class="master-nav" id="orchestrator-nav">
+    <button class="active" onclick="switchNav('studio')">⚙️ 1. Blueprint Studio</button>
+    <button onclick="switchNav('exchange')">📥 2. Swarm Response &amp; File Hub</button>
+    <button onclick="switchNav('modes')">🎨 3. Pedagogical Modes</button>
+    <button onclick="switchNav('swarm')">🌐 4. Branch Swarm Matrix</button>
+    <button onclick="switchNav('imp1')">🏛️ 5. Implementor 1 (Polity)</button>
+    <button onclick="switchNav('aud1')">⚔️ 6. Auditor 1 (Medieval History)</button>
+    <button onclick="switchNav('aud3')">📜 7. Auditor 3 (Modern History)</button>
+    <button onclick="switchNav('res')">🔬 8. Central Researcher</button>
+    <button onclick="switchNav('aud2')">📊 9. Auditor 2 &amp; Cline (Economy)</button>
+    <button onclick="switchNav('eng')">✍️ 10. English (Aman Vashist)</button>
+    <button onclick="switchNav('guidelines')">📖 11. Swarm Guidelines</button>
+  </nav>
+</div>
+
 <!-- TOP HEADER -->
 <div class="top-header">
   <span class="top-badge">Key-Free Swarm Collaboration Studio &amp; Multi-Branch Orchestrator</span>
   <h1>StudyForge Swarm Studio: No-API-Key Multi-Agent Collaborative Hub</h1>
   <p>Eliminating individual API keys by uniting autonomous Git-branch AI agents (Antigravity Hub, Implementor 1 Polity, Auditor 1 Medieval, Auditor 3 Modern, Central Researcher Gazettes, Auditor 2 Economy, English Specialist) into a single collaborative workstation for end-to-end syllabus transformation.</p>
-</div>
-
-<!-- STICKY MASTER NAVIGATION WITH MULTI-ROW WRAP -->
-<nav class="master-nav" id="orchestrator-nav">
-  <button class="active" onclick="switchNav('studio')">⚙️ 1. Blueprint Studio</button>
-  <button onclick="switchNav('exchange')">📥 2. Swarm Response &amp; File Hub</button>
-  <button onclick="switchNav('modes')">🎨 3. Pedagogical Modes</button>
-  <button onclick="switchNav('swarm')">🌐 4. Branch Swarm Matrix</button>
-  <button onclick="switchNav('imp1')">🏛️ 5. Implementor 1 (Polity)</button>
-  <button onclick="switchNav('aud1')">⚔️ 6. Auditor 1 (Medieval History)</button>
-  <button onclick="switchNav('aud3')">📜 7. Auditor 3 (Modern History)</button>
-  <button onclick="switchNav('res')">🔬 8. Central Researcher</button>
-  <button onclick="switchNav('aud2')">📊 9. Auditor 2 &amp; Cline (Economy)</button>
-  <button onclick="switchNav('eng')">✍️ 10. English (Aman Vashist)</button>
-  <button onclick="switchNav('guidelines')">📖 11. Swarm Guidelines</button>
-</nav>
-
-<!-- AGENT QUICK SELECTOR BAR -->
-<div class="agent-selector-bar">
-  <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
-    <span style="color: #f59e0b; font-weight: 800; font-size: 0.88rem; text-transform: uppercase; letter-spacing: 0.5px;">
-      🎯 Switch View / Agent Dossier:
-    </span>
-    <select id="swarm-view-select" onchange="switchNav(this.value)">
-      <option value="studio">⚙️ 1. Blueprint Studio (Topic &amp; Part Planner)</option>
-      <option value="exchange">📥 2. Swarm Response &amp; File Exchange Hub (Live Preview)</option>
-      <option value="modes">🎨 3. Pedagogical Modes (7 Tailored Vehicles)</option>
-      <option value="swarm">🌐 4. Branch Swarm Matrix (5 Active Branches)</option>
-      <option value="imp1">🏛️ 5. Implementor 1: Indian Polity Reflection (fee670f7)</option>
-      <option value="aud1">⚔️ 6. Auditor 1: Medieval History Chief Audit (edcf8c4f)</option>
-      <option value="aud3">📜 7. Auditor 3: Modern &amp; MP History Architect (74dbb66f)</option>
-      <option value="res">🔬 8. Central Researcher: Gazette Evidence Locker (457a4487)</option>
-      <option value="aud2">📊 9. Auditor 2 &amp; Cline: Economy 4,000-Word Report (861081c9)</option>
-      <option value="eng">✍️ 10. English Specialist: Aman Vashist Functional Grammar</option>
-      <option value="guidelines">📖 11. Swarm Editorial Guidelines (Context-First Law)</option>
-    </select>
-  </div>
-  <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-    <button onclick="prevNav()" class="ctrl-btn">&larr; Previous View</button>
-    <button onclick="nextNav()" class="ctrl-btn">Next View &rarr;</button>
-    <a href="MASTER-PEDAGOGY-AND-COVERAGE-SHOWCASE.html" style="background: #1e3a8a; color: #ffffff; text-decoration: none; padding: 8px 16px; border-radius: 6px; font-weight: 700; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 6px; border: 1px solid #3b82f6;">
-      Open Master Pedagogical Atlas &rarr;
-    </a>
-  </div>
 </div>
 
 <div class="main-wrapper">

@@ -102,34 +102,108 @@ h1 {
 
 .meta-item strong { color: #f8fafc; }
 
-/* Sticky Prominent Navigation with Clean Multi-Row Wrap */
-nav.tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  background: #090d16;
-  padding: 10px 16px;
-  border-bottom: 3px solid var(--accent);
+/* Sticky Master Dock: Combines Dropdown Selector and Wrapping Pills */
+.sticky-master-dock {
   position: sticky;
   top: 0;
-  z-index: 1000;
-  box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+  z-index: 9999;
+  background: #090d16;
+  border-bottom: 3px solid var(--accent);
+  box-shadow: 0 6px 24px rgba(0,0,0,0.35);
+}
+
+.agent-selector-bar {
+  background: #0f172a;
+  border-bottom: 1px solid #1e293b;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.agent-selector-bar select {
+  background: #1e293b;
+  color: #ffffff;
+  border: 2px solid #f59e0b;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-weight: 800;
+  font-size: 0.95rem;
+  cursor: pointer;
+  outline: none;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.agent-selector-bar select:focus {
+  border-color: #fbbf24;
+}
+
+.agent-selector-bar button.ctrl-btn {
+  background: #1e293b;
+  color: #f1f5f9;
+  border: 1px solid #475569;
+  padding: 7px 14px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.agent-selector-bar button.ctrl-btn:hover {
+  background: #334155;
+  color: #ffffff;
+  border-color: #f59e0b;
+}
+
+.studyforge-link-btn {
+  background: linear-gradient(135deg, #1e3a8a, #2563eb);
+  color: #ffffff;
+  text-decoration: none;
+  padding: 7px 16px;
+  border-radius: 6px;
+  font-weight: 800;
+  font-size: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid #60a5fa;
+  box-shadow: 0 2px 8px rgba(37,99,235,0.3);
+  transition: all 0.2s ease;
+}
+
+.studyforge-link-btn:hover {
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  transform: translateY(-1px);
+}
+
+nav.tabs {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 6px;
+  background: #090d16;
+  padding: 8px 16px 10px 16px;
+  border: none;
+  overflow: visible !important;
 }
 
 nav.tabs button {
   background: #1e293b;
   border: 1px solid rgba(255,255,255,0.12);
   border-radius: 6px;
-  padding: 10px 14px;
-  font-size: 0.85rem;
+  padding: 8px 12px;
+  font-size: 0.82rem;
   font-weight: 700;
   color: #cbd5e1;
   cursor: pointer;
-  white-space: nowrap;
+  white-space: normal;
+  text-align: center;
   transition: all 0.2s ease;
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 
 nav.tabs button:hover {
@@ -143,47 +217,6 @@ nav.tabs button.active {
   background: var(--accent);
   border-color: var(--accent-light);
   box-shadow: 0 2px 8px rgba(245, 158, 11, 0.4);
-}
-
-.agent-selector-bar {
-  background: #1e293b;
-  border-bottom: 1px solid #334155;
-  padding: 12px 24px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 14px;
-}
-
-.agent-selector-bar select {
-  background: #0f172a;
-  color: #f8fafc;
-  border: 1.5px solid #f59e0b;
-  padding: 8px 16px;
-  border-radius: 6px;
-  font-weight: 700;
-  font-size: 0.92rem;
-  cursor: pointer;
-  outline: none;
-}
-
-.agent-selector-bar button.ctrl-btn {
-  background: #0f172a;
-  color: #cbd5e1;
-  border: 1px solid #475569;
-  padding: 8px 16px;
-  border-radius: 6px;
-  font-weight: 700;
-  font-size: 0.85rem;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.agent-selector-bar button.ctrl-btn:hover {
-  background: #334155;
-  color: #ffffff;
-  border-color: #94a3b8;
 }
 
 .content-section {
@@ -733,6 +766,46 @@ tr:nth-child(even) td { background: #f8fafc; }
 </head>
 <body>
 
+<!-- STICKY MASTER COMMAND DOCK: UNMISSABLE AGENT SELECTOR & WRAPPING NAVIGATION -->
+<div class="sticky-master-dock" id="top-dock">
+  <div class="agent-selector-bar">
+    <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+      <span style="color: #f59e0b; font-weight: 800; font-size: 0.92rem; text-transform: uppercase; letter-spacing: 0.5px; display: flex; align-items: center; gap: 6px;">
+        🎯 SELECT AI AGENT DOSSIER:
+      </span>
+      <select id="agent-select-dropdown" onchange="switchTab(this.value)">
+        <option value="chief">👑 1. Chief Antigravity (Multi-Subject Pedagogical Atlas)</option>
+        <option value="context">💡 2. Context-First Overhaul (Story-Driven Teaching Law)</option>
+        <option value="imp1">🏛️ 3. Implementor 1 (Indian Polity &amp; Governance - fee670f7)</option>
+        <option value="aud1">⚔️ 4. Auditor 1 (Medieval History Chief Audit - edcf8c4f)</option>
+        <option value="aud3">📜 5. Auditor 3 (Modern &amp; MP History Architect - 74dbb66f)</option>
+        <option value="res">🔬 6. Central Researcher (Primary Gazette Evidence Locker - 457a4487)</option>
+        <option value="aud2">📊 7. Auditor 2 &amp; Cline (Economy 4,000-Word Report - 861081c9)</option>
+        <option value="eng">✍️ 8. English Specialist (Aman Vashist Functional Grammar Surgery)</option>
+        <option value="prompts">🚀 9. Swarm Action Directives &amp; Execution Prompts</option>
+      </select>
+    </div>
+    <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+      <button onclick="prevTab()" class="ctrl-btn">&larr; Previous View</button>
+      <button onclick="nextTab()" class="ctrl-btn">Next View &rarr;</button>
+      <a href="MASTER-STUDYFORGE-ORCHESTRATOR.html" class="studyforge-link-btn">
+        ⚡ Open StudyForge Studio &rarr;
+      </a>
+    </div>
+  </div>
+  <nav class="tabs" id="main-nav">
+    <button class="active" onclick="switchTab('chief')">👑 1. Chief Antigravity</button>
+    <button onclick="switchTab('context')">💡 2. Context-First Overhaul</button>
+    <button onclick="switchTab('imp1')">🏛️ 3. Implementor 1 (Polity)</button>
+    <button onclick="switchTab('aud1')">⚔️ 4. Auditor 1 (Medieval History)</button>
+    <button onclick="switchTab('aud3')">📜 5. Auditor 3 (Modern History)</button>
+    <button onclick="switchTab('res')">🔬 6. Central Researcher</button>
+    <button onclick="switchTab('aud2')">📊 7. Auditor 2 (Economy)</button>
+    <button onclick="switchTab('eng')">✍️ 8. English (Aman Vashist)</button>
+    <button onclick="switchTab('prompts')">🚀 9. Swarm Action Directives</button>
+  </nav>
+</div>
+
 <div class="container">
 <header>
   <span class="header-badge">Unified Swarm Intelligence Hub &amp; Context-First Atlas</span>
@@ -745,46 +818,6 @@ tr:nth-child(even) td { background: #f8fafc; }
     <div class="meta-item">Pedagogy Mandate: <strong>Context-First Storytelling Over Dense Jargon</strong></div>
   </div>
 </header>
-
-<!-- STICKY 9-TAB PROMINENT NAVIGATION (WRAPS CLEANLY, ZERO OVERFLOW CUTOFF) -->
-<nav class="tabs" id="main-nav">
-  <button class="active" onclick="switchTab('chief')">👑 1. Chief Antigravity</button>
-  <button onclick="switchTab('context')">💡 2. Context-First Overhaul</button>
-  <button onclick="switchTab('imp1')">🏛️ 3. Implementor 1 (Polity)</button>
-  <button onclick="switchTab('aud1')">⚔️ 4. Auditor 1 (Medieval History)</button>
-  <button onclick="switchTab('aud3')">📜 5. Auditor 3 (Modern History)</button>
-  <button onclick="switchTab('res')">🔬 6. Central Researcher</button>
-  <button onclick="switchTab('aud2')">📊 7. Auditor 2 (Economy)</button>
-  <button onclick="switchTab('eng')">✍️ 8. English (Aman Vashist)</button>
-  <button onclick="switchTab('prompts')">🚀 9. Swarm Action Directives</button>
-</nav>
-
-<!-- AGENT QUICK SELECTOR DOCK (DIRECT DROPDOWN & PREV/NEXT) -->
-<div class="agent-selector-bar">
-  <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
-    <span style="color: #f59e0b; font-weight: 800; font-size: 0.88rem; text-transform: uppercase; letter-spacing: 0.5px; display: flex; align-items: center; gap: 6px;">
-      🎯 Switch Agent Dossier:
-    </span>
-    <select id="agent-select-dropdown" onchange="switchTab(this.value)">
-      <option value="chief">👑 1. Chief Antigravity (Multi-Subject Pedagogical Atlas)</option>
-      <option value="context">💡 2. Context-First Overhaul (Story-Driven Teaching Law)</option>
-      <option value="imp1">🏛️ 3. Implementor 1 (Indian Polity &amp; Governance - fee670f7)</option>
-      <option value="aud1">⚔️ 4. Auditor 1 (Medieval History Chief Audit - edcf8c4f)</option>
-      <option value="aud3">📜 5. Auditor 3 (Modern &amp; MP History Architect - 74dbb66f)</option>
-      <option value="res">🔬 6. Central Researcher (Primary Gazette Evidence Locker - 457a4487)</option>
-      <option value="aud2">📊 7. Auditor 2 &amp; Cline (Economy 4,000-Word Report - 861081c9)</option>
-      <option value="eng">✍️ 8. English Specialist (Aman Vashist Functional Grammar Surgery)</option>
-      <option value="prompts">🚀 9. Swarm Action Directives &amp; Execution Prompts</option>
-    </select>
-  </div>
-  <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-    <button onclick="prevTab()" class="ctrl-btn">&larr; Previous View</button>
-    <button onclick="nextTab()" class="ctrl-btn">Next View &rarr;</button>
-    <a href="MASTER-STUDYFORGE-ORCHESTRATOR.html" style="background: #1e3a8a; color: #ffffff; text-decoration: none; padding: 8px 16px; border-radius: 6px; font-weight: 700; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 6px; border: 1px solid #3b82f6;">
-      Open StudyForge Orchestrator &rarr;
-    </a>
-  </div>
-</div>
 
 <!-- =================================================================== -->
 <!-- TAB 1: CHIEF ANTIGRAVITY (ALL SUBJECTS ATLAS) -->
