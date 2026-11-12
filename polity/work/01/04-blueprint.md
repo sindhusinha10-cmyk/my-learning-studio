@@ -1,17 +1,17 @@
-# 01 Historical Background, 1773–1947 — Stage 4, blueprint
+# 01 Historical Background, 1773-1947 : Stage 4, blueprint
 
 **Governing question:** Which colonial instruments actually survived into the 1950 Constitution, and through which article?
 
-**Scope:** The Regulating Act 1773 to the Indian Independence Act 1947; Company rule (1773–1858) and Crown rule (1858–1947); the constitutional lineage of the 1950 text
+**Scope:** The Regulating Act 1773 to the Indian Independence Act 1947; Company rule (1773-1858) and Crown rule (1858-1947); the constitutional lineage of the 1950 text
 
 Every part below is a plan, not prose. Generate only an approved part, and
-generate it against this plan — if the plan is wrong, change the plan.
+generate it against this plan : if the plan is wrong, change the plan.
 
-## Part 1 — Company rule: the Regulating Act, the Amending Act 1781, Pit
+## Part 1 : Company rule: the Regulating Act, the Amending Act 1781, Pit
 
 **Covers:** Company rule: the Regulating Act, the Amending Act 1781, Pitt's Act, the Charter Acts of 1786, 1793, 1813, 1833 and 1853, and what each was reacting to; Crown rule: 1858, the Indian Councils Acts of 1861, 1892 and 1909, the 1919 Act and dyarchy, the 1935 Act and provincial autonomy, the Indian Independence Act
 
-**Blocks** — Hook · Genesis · Verbatim and Decode · Mechanism · Ladder · Argument · Exam · Figures · Lexicon
+**Blocks** : Hook · Genesis · Verbatim and Decode · Mechanism · Ladder · Argument · Exam · Figures · Lexicon
 
 **Genesis rows for this part:**
 - 1773 · The East India Company is bankrupt and its servants trade on their own account; Parliament has paid for a war it did not control. → **Regulating Act 1773**
@@ -25,8 +25,8 @@ generate it against this plan — if the plan is wrong, change the plan.
 - 1947 · Partition makes a federal India with a strong Centre the only workable option. → **Indian Independence Act 1947**
 
 **Figures** (use the layout named; content comes from the source):
-- `actors` — the Company machine in London and India, before 1773
-- `timeline` — six Charter Acts, each handing over one more function
+- `actors` : the Company machine in London and India, before 1773
+- `timeline` : six Charter Acts, each handing over one more function
 
 **Facts this part must state** (lifted from the pages above; the writer keeps the number and the year, and cites the page):
 - In 1765, the Company, which till then had purely trading functions, obtained the ‘diwani’ (i.e., rights over revenue and civil justice) of Bengal, Bihar and Orissa1.
@@ -37,23 +37,23 @@ generate it against this plan — if the plan is wrong, change the plan.
 - Accordingly, the Act of 1786 was enacted to make both the provisions.
 - Charter Act of 1833 This Act was the final step towards centralisation in British India.
 
-**Read first — source pages for this part:** p. 25, p. 26, p. 27, p. 28, p. 29, p. 30, p. 31, p. 32
+**Read first : source pages for this part:** p. 25, p. 26, p. 27, p. 28, p. 29, p. 30, p. 31, p. 32
 
 **Gate before this part is written:** approved at S5, and every claim traceable to one of the pages above.
 
-## Part 2 — The Montagu-Chelmsford Report and the Simon Commission as th
+## Part 2 : The Montagu-Chelmsford Report and the Simon Commission as th
 
 **Covers:** The Montagu-Chelmsford Report and the Simon Commission as the reasoning behind the two great Acts; Dyarchy: how it worked, why it failed, and how its failure produced the 1935 Act
 
-**Blocks** — Hook · Genesis · Verbatim and Decode · Mechanism · Ladder · Argument · Exam · Figures · Lexicon
+**Blocks** : Hook · Genesis · Verbatim and Decode · Mechanism · Ladder · Argument · Exam · Figures · Lexicon
 
 **Genesis rows for this part:**
 - 1919 · The Montagu-Chelmsford Report promises responsible government while conceding as little as possible. → **Government of India Act 1919**
 - 1935 · Dyarchy failed because ministers had no money; the Simon Report and the Round Tables demand a federal solution. → **Government of India Act 1935**
 
 **Figures** (use the layout named; content comes from the source):
-- `actors` — the two levels of government the report proposed
-- `matrix` — the three defects the Simon Commission named
+- `actors` : the two levels of government the report proposed
+- `matrix` : the three defects the Simon Commission named
 
 **Facts this part must state** (lifted from the pages above; the writer keeps the number and the year, and cites the page):
 - In 1765, the Company, which till then had purely trading functions, obtained the ‘diwani’ (i.e., rights over revenue and civil justice) of Bengal, Bihar and Orissa1.
@@ -64,21 +64,21 @@ generate it against this plan — if the plan is wrong, change the plan.
 - Again on June 3, 1947, the British Government made it clear that any Constitution framed by the Constituent Assembly of India (formed in 1946) cannot apply to those parts of the country which were unwilling to accept it.
 - On the same day (June 3, 1947), Lord Mountbatten, the Viceroy of India, put forth the partition plan, known as the Mountbatten Plan.
 
-**Read first — source pages for this part:** p. 25, p. 28, p. 32, p. 34
+**Read first : source pages for this part:** p. 25, p. 28, p. 32, p. 34
 
 **Gate before this part is written:** approved at S5, and every claim traceable to one of the pages above.
 
-## Part 3 — The three lists of 1935 and their afterlife in the Seventh S
+## Part 3 : The three lists of 1935 and their afterlife in the Seventh S
 
 **Covers:** The three lists of 1935 and their afterlife in the Seventh Schedule; The Federal Court of 1937 and the ancestry of Articles 32, 131 and 226
 
-**Blocks** — Hook · Genesis · Verbatim and Decode · Mechanism · Ladder · Argument · Exam · Figures · Lexicon
+**Blocks** : Hook · Genesis · Verbatim and Decode · Mechanism · Ladder · Argument · Exam · Figures · Lexicon
 
 **Genesis rows for this part:**
-- _none — this part carries mechanism, not new instruments_
+- _none : this part carries mechanism, not new instruments_
 
 **Figures** (use the layout named; content comes from the source):
-- `timeline` — 1773 to 1935 as one transfer of power
+- `timeline` : 1773 to 1935 as one transfer of power
 
 **Facts this part must state** (lifted from the pages above; the writer keeps the number and the year, and cites the page):
 - Amending Act of 1781 In a bid to rectify the defects of the Regulating Act of 1773, the British Parliament passed the Amending Act of 1781, also known as the Act of Settlement.
@@ -89,22 +89,22 @@ generate it against this plan — if the plan is wrong, change the plan.
 - Again on June 3, 1947, the British Government made it clear that any Constitution framed by the Constituent Assembly of India (formed in 1946) cannot apply to those parts of the country which were unwilling to accept it.
 - On the same day (June 3, 1947), Lord Mountbatten, the Viceroy of India, put forth the partition plan, known as the Mountbatten Plan.
 
-**Read first — source pages for this part:** p. 26, p. 32, p. 33, p. 34
+**Read first : source pages for this part:** p. 26, p. 32, p. 33, p. 34
 
 **Gate before this part is written:** approved at S5, and every claim traceable to one of the pages above.
 
-## Part 4 — The communal award, the Poona Pact, and the institutional le
+## Part 4 : The communal award, the Poona Pact, and the institutional le
 
 **Covers:** The communal award, the Poona Pact, and the institutional legacy of separate electorates; What the Constitution borrowed, what it rejected, and which article descends from which colonial clause
 
-**Blocks** — Hook · Genesis · Verbatim and Decode · Mechanism · Ladder · Argument · Exam · Figures · Lexicon
+**Blocks** : Hook · Genesis · Verbatim and Decode · Mechanism · Ladder · Argument · Exam · Figures · Lexicon
 
 **Genesis rows for this part:**
-- _none — this part carries mechanism, not new instruments_
+- _none : this part carries mechanism, not new instruments_
 
 **Figures** (use the layout named; content comes from the source):
-- `timeline` — the Acts of 1773-1947 as one transfer of power
-- `actors` — who held power before and after each transfer
+- `timeline` : the Acts of 1773-1947 as one transfer of power
+- `actors` : who held power before and after each transfer
 
 **Facts this part must state** (lifted from the pages above; the writer keeps the number and the year, and cites the page):
 - In 1765, the Company, which till then had purely trading functions, obtained the ‘diwani’ (i.e., rights over revenue and civil justice) of Bengal, Bihar and Orissa1.
@@ -115,7 +115,7 @@ generate it against this plan — if the plan is wrong, change the plan.
 - In other words, the composition of the central and provincial legislatures under the 1935 Act was based on this modified Communal Award.
 - Government of India Act of 1935 The Act marked a second milestone towards a completely responsible government in India.
 
-**Read first — source pages for this part:** p. 25, p. 31, p. 32, p. 33, p. 34
+**Read first : source pages for this part:** p. 25, p. 31, p. 32, p. 33, p. 34
 
 **Gate before this part is written:** approved at S5, and every claim traceable to one of the pages above.
 

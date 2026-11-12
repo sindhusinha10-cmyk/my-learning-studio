@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Facsimile proof: the handwritten page for the budget of 1860</title>
+<!-- The proof sheet for R4. It is NOT in the served book: it sits under polity/work/,
+     which the book build never reads. The two @font-face rules are generated from
+     polity/assets/fonts.css and the page block from polity/assets/notes.css, both with
+     the token replaced by ../../assets/, which is where polity/assets/ sits from this
+     directory. tools/check_facsimile.py fails this page if either block drifts from
+     those two files, and tools/check_fonts.py fails it if a face URL does not resolve. -->
+<style>
+@font-face{
+  font-family:"Kalam";font-style:normal;font-weight:400;font-display:swap;
+  src:url(../../assets/fonts/kalam-latin-400-normal.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,
+    U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face{
+  font-family:"Kalam";font-style:normal;font-weight:400;font-display:swap;
+  src:url(../../assets/fonts/kalam-devanagari-400-normal.woff2) format("woff2");
+  unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,
+    U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;
+}
+
+/* The two @font-face rules live in assets/fonts.css and not here: this sheet is
+   linked by the site build, and a url() inside a linked sheet resolves against the
+   sheet's own directory, so a token written here could never be substituted. The
+   build inlines that file into every page and substitutes the prefix there. */
+
+/* The handwriting face, per polity/research/FONT-DECISION-01.md section 5.1, pasted
+   and not rewritten. The URL prefix is a token because this block is read by two
+   builds that stand in different directories: the book pages are in polity/book/ and
+   reach the files as ../assets/, a page beside assets/ reaches them as assets/. The
+   build substitutes {{A}} with its own prefix and tools/check_fonts.py fails the
+   build if the substituted URL does not resolve from the page's own directory. */
+/* The page a candidate writes in the hall. Cream paper, ruled every 26px in 1px
+   #d9e2ea, a red margin line at 64px, ink #1c2b4a, handwriting at 16 to 19px on a
+   26px pitch. The block sets its own line height, because inheriting the body's 1.6
+   would put the text off the rules. Nothing here is a bitmap: the paper is a CSS
+   gradient and the margin is a border. */
+.facsimile{position:relative;margin:2.3rem 0;padding:34px 150px 40px 96px;
+  background-color:#fbf8f1;color:#1c2b4a;
+  background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 25px,
+    #d9e2ea 25px,#d9e2ea 26px);
+  background-position:0 34px;
+  border:1px solid #d9e2ea;border-radius:2px;
+  font-family:"Kalam","Segoe Print","Bradley Hand",cursive;
+  font-size:18px;line-height:26px;letter-spacing:.005em}
+.facsimile .marginline{position:absolute;left:64px;top:0;bottom:0;width:1px;background:#e0a0a0}
+.facsimile .spine{position:relative;z-index:1;border-bottom:1px dashed #d9e2ea;
+  padding-bottom:6px;margin-bottom:14px;font-size:16px;color:#4a5b7a}
+.facsimile .spine b{color:#1c2b4a;font-weight:400;text-decoration:underline}
+.facsimile .body{position:relative;z-index:1}
+.facsimile .body p{margin:0 0 26px}
+.facsimile .strike{text-decoration:line-through;text-decoration-thickness:1px}
+.facsimile .ins{color:#7a2b2b}
+.facsimile .marginnote{position:absolute;right:14px;top:120px;width:118px;z-index:1;
+  font-size:16px;line-height:26px;color:#4a5b7a}
+.facsimile .corner{position:absolute;right:14px;bottom:10px;font-size:13px;color:#6d7480;
+  z-index:1;text-align:right}
+.facsimile .pagenum{position:absolute;left:14px;bottom:10px;font-size:13px;color:#6d7480;z-index:1}
+.facsimile svg{display:block;margin:6px 0 24px;position:relative;z-index:1}
+.facsimile svg text{font-family:"Kalam","Segoe Print","Bradley Hand",cursive;fill:#1c2b4a}
+.facsimile figcaption{font-family:var(--sans,"Segoe UI",Roboto,sans-serif);font-size:.78rem;
+  line-height:1.5;color:#3f4551;margin-top:.7rem;padding-left:.8rem;border-left:2px solid #b3491a}
+/* The seven marks, listed beside the page so an auditor can find them in under a
+   minute. This panel is proof furniture: it is not part of the page a candidate
+   writes, and it is marked as such so no later build mistakes it for content. */
+.markmap{font-family:var(--sans,"Segoe UI",Roboto,sans-serif);font-size:.8rem;
+  line-height:1.45;border:1px solid #e0dbd0;background:#fffdf9;padding:.8rem 1rem;
+  margin:2.3rem 0;border-radius:2px}
+.markmap h3{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#b3491a;
+  margin:0 0 .5rem}
+.markmap ol{margin:0;padding-left:1.2rem}
+.markmap li{margin:.15rem 0}
+.markmap code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.72rem;color:#33397f}
+@media (max-width:420px){
+  .facsimile{padding:26px 20px 34px 76px;font-size:16px;line-height:26px}
+  .facsimile .marginnote{position:static;width:auto;margin:0 0 26px;font-size:16px}
+  .facsimile .marginline{left:58px}
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+<h1>The handwritten page, on the budget of 1860</h1>
+<p class="dek">Proof sheet, not the book. The question is chapter 01 station 1.16, the answer is written from that station's own text, and the seven marks are listed under the page so an auditor can find each in under a minute.</p>
+<figure class="facsimile" id="facsimile-1860-budget" data-marks="10" data-words="206">
+<span class="marginline"></span>
+<div class="spine">
+<b>Q. How did the budget of 1860 turn the purse into a lever of control?</b> (10 marks)<br>
+UPSC Civil Services, General Studies II, polity and governance<br>
+Chapter 01, station 1.16. The book records no examination year for this question, so none is printed here.
+</div>
+
+<div class="body">
+<p data-mark="2"><span class="uw" data-mark="1">Wilson's budget of February 1860 turned the purse into a lever</span>: a document the Government had to publish, a tax a statute could impose, and an audit apart from the spending it examined.</p>
+
+<p>The transfer of 1858 gave the Crown a government and a debt, and the Company's accounts had never been kept in a form a cabinet could read. The Finance Member's office began there.</p>
+
+<p data-mark="4">Wilson set out three taxes in February 1860: an income tax exempting incomes below two hundred rupees a year and lapsing after five years, a licence tax on trades, and a duty on home grown tobacco. The bill took assent on <b>24 July 1860</b> as Act XXXII.</p>
+
+<p>He put the paper currency on a statutory footing, reorganised the accounts and the audit, and appointed two finance commissions on expenditure. <span class="ins">[the audit outlived the taxes]</span></p>
+
+<svg viewBox="0 0 720 190" role="img" aria-label="The purse becoming a record: the purse opens into a yearly statement, and an audit reads it from outside the spending" data-mark="3" class="fac-drawing">
+<g fill="none" stroke="#1c2b4a" stroke-width="1.6" stroke-linecap="round">
+<path d="M40 96 C46 66 92 60 112 74 C132 88 130 120 106 130 C82 140 44 130 40 96 Z"/>
+<path d="M58 96 C70 88 86 86 100 92" stroke-width="1.2"/>
+<path d="M118 104 C150 100 158 104 186 104" stroke-width="1.4"/>
+<path d="M176 98 L188 104 L176 111" stroke-width="1.4"/>
+<path d="M226 60 C232 58 330 56 336 62 C342 68 340 138 334 142 C328 146 232 144 226 138 C220 132 220 66 226 60 Z"/>
+<path d="M240 78 L322 80 M238 96 L320 98 M240 114 L310 116" stroke-width="1.1"/>
+<path d="M348 104 C380 102 390 104 414 104" stroke-width="1.4"/>
+<path d="M406 97 L418 104 L406 111" stroke-width="1.4"/>
+<path d="M470 66 C476 64 560 64 566 70 C572 76 570 136 564 140 C558 144 476 142 470 136 C464 130 464 72 470 66 Z"/>
+<path d="M496 138 C500 160 530 166 548 156" stroke-width="1.2"/>
+<path d="M542 150 L550 156 L541 160" stroke-width="1.3"/>
+</g>
+<text x="34" y="172" font-size="14">the purse</text>
+<text x="238" y="172" font-size="14">the yearly statement</text>
+<text x="474" y="172" font-size="14">the audit, outside it</text>
+<text x="196" y="38" font-size="13">1860</text>
+<text x="452" y="44" font-size="13">separated</text>
+</svg>
+
+<p data-mark="5">It is argued that the taxes were small and the income tax lapsed in 1865, so the lever was weak. That reads it as revenue; it was constitutional. The yearly statement is what the councils of 1892 and 1909 asked to discuss, and Article 112 requires it.</p>
+
+<p data-mark="6">The lever, then, is publication rather than rate: a purse opened in public turns control into a record.</p>
+</div>
+
+<svg class="margin-arrow" viewBox="0 0 120 90" width="120" height="90" aria-hidden="true">
+<path d="M6 84 C40 82 74 66 96 30" fill="none" stroke="#1c2b4a" stroke-width="1.3"/>
+<path d="M88 32 L98 28 L97 40" fill="none" stroke="#1c2b4a" stroke-width="1.3"/>
+</svg>
+<div class="marginnote" data-mark="1">turn: show the mechanism, not the list</div>
+<div class="corner" data-mark="7">206 words, 8 minutes</div>
+<div class="pagenum">1</div>
+<figcaption>The proof sheet for the handwritten page, on a real question from chapter 01: 10 marks, one diagram, 206 words, and the count in the corner.</figcaption>
+</figure>
+
+<aside class="markmap" aria-label="The seven marks, and where each one is on this page">
+<h3>The seven marks, and where each sits</h3>
+<ol>
+<li data-mark="1">The directive word underlined, its demand decoded in the margin: <code>turned the purse into a lever</code> is underlined in the opening sentence, and the margin note beside it reads "turn: show the mechanism, not the list".</li>
+<li data-mark="2">The opening in the first line: the first sentence answers the question, naming the three mechanisms rather than the taxes.</li>
+<li data-mark="3">The diagram where the argument turns: after the audit sentence and before the counter view, and its three labels are the three mechanisms.</li>
+<li data-mark="4">The examples with a year on each: 24 July 1860 for the income tax, 1858 for the transfer of government, 1865 for the lapse of the tax.</li>
+<li data-mark="5">The counter view named before it is answered: "It is argued that the taxes were small".</li>
+<li data-mark="6">The conclusion that returns to the directive word: "The lever, then, is publication rather than rate".</li>
+<li data-mark="7">The word count and the minutes in the corner: 206 words and 8 minutes, bottom right. The minutes are the proof's own assumption of 25 words a minute, recorded as an assumption and not as a fact from the book.</li>
+</ol>
+</aside>
+</div>
+</body>
+</html>

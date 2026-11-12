@@ -1,4 +1,237 @@
-<div class="chapopen" data-chapter="27">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The State Tracks</title>
+<style>
+:root{
+  --ink:#14161b; --soft:#3f4551; --mute:#6d7480; --rule:#e0dbd0;
+  --ink-soft:#3f4551; --ink-mute:#6d7480; --rule-strong:#c9c2b2;
+  --font-sans:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --font-mono:ui-monospace,Consolas,Menlo,monospace;
+  --paper:#fffdf9; --panel:#fbf8f1; --saffron:#b3491a; --indigo:#33397f;
+  --green:#14604a; --crimson:#9c1c2b; --gold:#7d6218;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{font-size:19px}
+body{margin:0;background:#efece4;color:var(--ink);font-family:var(--serif);
+     line-height:1.62;-webkit-font-smoothing:antialiased}
+.page{max-width:47rem;margin:0 auto;background:var(--paper);
+      padding:4.5rem 3.4rem 6rem;box-shadow:0 1px 24px rgba(0,0,0,.08)}
+a{color:var(--indigo);text-decoration:none;border-bottom:1px solid rgba(51,57,127,.3)}
+a:hover{border-bottom-color:var(--indigo)}
+
+/* ---------- running head and plates ---------- */
+.runhead{font-family:var(--sans);font-size:.66rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--mute);display:flex;justify-content:space-between;
+  border-bottom:1px solid var(--rule);padding-bottom:.5rem;margin-bottom:3rem}
+.chapopen{margin:0 0 3rem;border-bottom:3px double var(--rule);padding-bottom:2rem}
+.chapno{font-family:var(--sans);font-size:.72rem;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--saffron)}
+.chapopen h1{font-size:2.5rem;line-height:1.13;margin:.7rem 0 1rem;font-weight:600;
+  letter-spacing:-.01em}
+.dek{font-size:1.12rem;color:var(--soft);font-style:italic;margin:0 0 1.4rem;max-width:38rem}
+.settles{font-family:var(--sans);font-size:.86rem;line-height:1.55;color:var(--soft);
+  background:var(--panel);border-left:3px solid var(--gold);padding:.9rem 1.1rem}
+.settles b{color:var(--ink)}
+
+/* ---------- text ---------- */
+h2{font-size:1.36rem;margin:3.2rem 0 .9rem;font-weight:600;line-height:1.28;
+   letter-spacing:-.005em}
+h2 .n{font-family:var(--sans);font-size:.78rem;color:var(--saffron);
+  letter-spacing:.1em;display:block;margin-bottom:.35rem}
+h3{font-size:1.04rem;margin:2rem 0 .5rem;font-weight:600;font-family:var(--sans)}
+p{margin:0 0 1.05rem}
+p.lead{font-size:1.06rem;color:var(--soft)}
+p.lead::first-letter{float:left;font-size:3.1rem;line-height:.86;padding:.18rem .5rem 0 0;
+  color:var(--saffron);font-weight:600}
+em{font-style:italic}
+/* Hindi gloss line on a card: a sentence of terms, not a sentence of prose */
+p.hi{font-family:var(--sans);font-size:.82rem;color:var(--soft);
+  border-left:3px solid rgba(125,98,24,.45);padding:.1rem 0 .1rem .7rem;margin:.7rem 0 0}
+p.hi b{color:var(--ink);font-weight:600}
+.hi{font-family:var(--sans);font-size:.92em;color:var(--soft);
+    background:rgba(125,98,24,.10);padding:0 .18em;border-radius:2px}
+strong{font-weight:600}
+blockquote{margin:1.6rem 0;padding:.2rem 0 .2rem 1.3rem;border-left:3px solid var(--rule);
+  font-style:italic;color:var(--soft)}
+ul,ol{margin:0 0 1.1rem;padding-left:1.4rem}
+li{margin:.3rem 0}
+
+/* ---------- figures: one idea, one figure, one place ---------- */
+figure.fig{margin:2.3rem 0;padding:0;break-inside:avoid;page-break-inside:avoid}
+figure.fig svg{width:100%;height:auto;display:block;background:#fff;
+  border:1px solid var(--rule);border-radius:3px;padding:.6rem}
+figure.fig.scene img{width:100%;height:auto;display:block;border-radius:3px;
+  border:1px solid var(--rule)}
+figure.fig.scene .source{display:block;margin-top:.3rem;color:var(--mute)}
+figcaption{font-family:var(--sans);font-size:.78rem;line-height:1.5;color:var(--soft);
+  margin-top:.7rem;padding-left:.2rem;border-left:2px solid var(--saffron);
+  padding-left:.8rem}
+figcaption b{color:var(--ink);font-weight:600}
+figcaption .fignum{display:block;font-size:.66rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--mute);margin-bottom:.2rem}
+figcaption .what{display:block;margin-top:.35rem;color:var(--mute);font-size:.96em}
+/* a scene plate: the picture, its numbered pins, and the three facts under it */
+figure.fig.sceneplate .plate-img{position:relative;line-height:0}
+figure.fig.sceneplate img{width:100%;height:auto;display:block;border-radius:3px;
+  border:1px solid var(--rule)}
+figure.fig.sceneplate .pin{position:absolute;transform:translate(-50%,-50%);
+  width:1.6rem;height:1.6rem;border-radius:50%;background:var(--paper);
+  border:1px solid var(--ink);color:var(--ink);text-align:center;
+  font-family:var(--sans);font-size:.66rem;line-height:1.5rem;font-weight:600}
+figure.fig.sceneplate .kind{display:block;margin-top:.3rem;color:var(--mute);
+  font-size:.92em}
+figure.fig.sceneplate .pinlegend{font-family:var(--sans);font-size:.74rem;
+  color:var(--soft);margin:.45rem 0 0;padding-left:1.2rem}
+figure.fig.sceneplate .factstrip{display:grid;grid-template-columns:repeat(3,1fr);
+  gap:.6rem;margin-top:.75rem}
+figure.fig.sceneplate .factstrip .fc{font-family:var(--sans);font-size:.74rem;
+  line-height:1.45;color:var(--soft);border-top:2px solid var(--rule);padding-top:.4rem}
+figure.fig.sceneplate .factstrip .fh{display:block;font-size:.6rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--mute)}
+figure.fig.sceneplate .factstrip p{margin:.15rem 0 0}
+
+/* ---------- boxes ---------- */
+.box{font-family:var(--sans);font-size:.87rem;line-height:1.55;margin:1.9rem 0;
+  padding:1.1rem 1.2rem;background:var(--panel);border:1px solid var(--rule);
+  border-top:3px solid var(--indigo);break-inside:avoid}
+.box .tag{display:block;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--indigo);margin-bottom:.45rem}
+.box.trap{border-top-color:var(--crimson)}.box.trap .tag{color:var(--crimson)}
+.box.mp{border-top-color:var(--green)}.box.mp .tag{color:var(--green)}
+.box.arg{border-top-color:var(--gold)}.box.arg .tag{color:var(--gold)}
+.box.def{border-top-color:var(--saffron)}.box.def .tag{color:var(--saffron)}
+.box.card{border-top-color:var(--indigo);background:var(--panel)}
+.box.card .tag{color:var(--indigo)}
+.box.card p{margin:.45rem 0}
+.box.card b{font-family:var(--sans);font-size:.72rem;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--mute)}
+
+
+/* imported: the BY HAND block from assets/notes.css */
+/* ---- BY HAND: the margin sketch, the note card, and the order of the answer ----
+   One block closes every station. It is the part a candidate carries into the
+   hall, so it is set apart from the prose and reads the same in print: a panel
+   with an indigo edge, the sketch at full measure, the card on a dashed box, and
+   the marks in their own column. */
+.byhand{margin:2.4rem 0 2rem;padding:1.1rem 1.25rem 1.25rem;
+  border:1px solid var(--rule-strong);border-left:3px solid var(--indigo);
+  border-radius:6px;background:var(--panel)}
+.byhand h3{margin:0 0 .55rem;font-size:1.02rem;font-weight:600;line-height:1.35;
+  color:var(--ink)}
+.byhand .bh-tag{display:inline-block;margin-right:.5rem;padding:.1rem .42rem;
+  font-family:var(--font-mono);font-size:.66rem;font-weight:700;letter-spacing:.14em;
+  color:var(--panel);background:var(--indigo);border-radius:3px;vertical-align:.08em}
+.byhand .bh-q{margin:0 0 .45rem;font-size:.96rem;line-height:1.5;color:var(--ink)}
+.byhand .bh-q b{font-family:var(--font-mono);font-size:.82rem;letter-spacing:.06em;
+  color:var(--indigo)}
+.byhand .bh-say{margin:0 0 1rem;font-size:.85rem;line-height:1.5;color:var(--ink-mute)}
+.byhand figure.fig{margin:.4rem 0 1.3rem}
+.byhand figure.fig svg{max-width:38rem}
+.byhand .bh-card{margin:0 0 1.1rem;padding:.85rem 1rem .9rem;
+  border:1px dashed var(--rule-strong);border-radius:5px;background:var(--paper)}
+.byhand .bh-cap{margin:0 0 .55rem;font-family:var(--font-mono);font-size:.68rem;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--ink-mute)}
+.byhand .bh-list{margin:0;padding:0;list-style:none;counter-reset:bh;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.32rem 1.6rem;
+  font-size:.9rem;line-height:1.45;color:var(--ink-soft)}
+.byhand .bh-list li{counter-increment:bh;position:relative;padding-left:1.45rem;margin:0}
+.byhand .bh-list li::before{content:counter(bh);position:absolute;left:0;top:.02rem;
+  font-family:var(--font-mono);font-size:.74rem;font-weight:700;color:var(--indigo)}
+.byhand table.bh-order{margin:0;font-size:.88rem}
+.byhand table.bh-order th{font-family:var(--font-mono);font-size:.66rem;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--ink-mute);font-weight:700}
+.byhand table.bh-order td{vertical-align:top;line-height:1.45}
+.byhand table.bh-order td:first-child{white-space:nowrap;font-weight:600;
+  color:var(--ink)}
+.byhand table.bh-order td.n{text-align:right;font-family:var(--font-mono);
+  font-size:.8rem;white-space:nowrap;color:var(--ink-soft)}
+.byhand table.bh-order tr.bh-tot td{border-top:1.5px solid var(--rule-strong);
+  font-weight:700;color:var(--ink)}
+.byhand table.bh-order tr.bh-tot td.n{color:var(--indigo)}
+@media (max-width:720px){.byhand .bh-list{grid-template-columns:1fr}}
+@media print{
+  .byhand{break-inside:auto}
+  .byhand .bh-card,.byhand table.bh-order{break-inside:avoid}
+  .byhand h3,.byhand .bh-q,.byhand .bh-say{break-after:avoid}
+}
+/* imported: the rail block from assets/notes.css */
+ul.rail { list-style: none; margin: 0.1rem 0 0; padding: 0; display: grid; gap: 0.22rem; }
+ul.rail > li { position: relative; margin: 0; padding-left: 0.8rem; line-height: 1.45; }
+ul.rail > li::before { content: ""; position: absolute; left: 0; top: 0.55em;
+  width: 0.3rem; height: 0.3rem; border-radius: 50%; background: var(--saffron); }
+/* imported: the facsimile block from assets/notes.css */
+.facsimile{position:relative;margin:2.3rem 0;padding:34px 150px 40px 96px;
+  background-color:#fbf8f1;color:#1c2b4a;
+  background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 25px,
+    #d9e2ea 25px,#d9e2ea 26px);
+  background-position:0 34px;
+  border:1px solid #d9e2ea;border-radius:2px;
+  font-family:"Kalam","Segoe Print","Bradley Hand",cursive;
+  font-size:18px;line-height:26px;letter-spacing:.005em}
+.facsimile .marginline{position:absolute;left:64px;top:0;bottom:0;width:1px;background:#e0a0a0}
+.facsimile .spine{position:relative;z-index:1;border-bottom:1px dashed #d9e2ea;
+  padding-bottom:6px;margin-bottom:14px;font-size:16px;color:#4a5b7a}
+.facsimile .spine b{color:#1c2b4a;font-weight:400;text-decoration:underline}
+.facsimile .body{position:relative;z-index:1}
+.facsimile .body p{margin:0 0 26px}
+.facsimile .strike{text-decoration:line-through;text-decoration-thickness:1px}
+.facsimile .ins{color:#7a2b2b}
+.facsimile .marginnote{position:absolute;right:14px;top:120px;width:118px;z-index:1;
+  font-size:16px;line-height:26px;color:#4a5b7a}
+.facsimile .corner{position:absolute;right:14px;bottom:10px;font-size:13px;color:#6d7480;
+  z-index:1;text-align:right}
+.facsimile .pagenum{position:absolute;left:14px;bottom:10px;font-size:13px;color:#6d7480;z-index:1}
+.facsimile svg{display:block;margin:6px 0 24px;position:relative;z-index:1}
+.facsimile svg text{font-family:"Kalam","Segoe Print","Bradley Hand",cursive;fill:#1c2b4a}
+.facsimile figcaption{font-family:var(--sans,"Segoe UI",Roboto,sans-serif);font-size:.78rem;
+  line-height:1.5;color:#3f4551;margin-top:.7rem;padding-left:.8rem;border-left:2px solid #b3491a}
+
+.markmap{font-family:var(--sans,"Segoe UI",Roboto,sans-serif);font-size:.8rem;
+  line-height:1.45;border:1px solid #e0dbd0;background:#fffdf9;padding:.8rem 1rem;
+  margin:2.3rem 0;border-radius:2px}
+.markmap h3{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#b3491a;
+  margin:0 0 .5rem}
+.markmap ol{margin:0;padding-left:1.2rem}
+.markmap li{margin:.15rem 0}
+.markmap code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.72rem;color:#33397f}
+@media (max-width:420px){
+  .facsimile{padding:26px 20px 34px 76px;font-size:16px;line-height:26px}
+  .facsimile .marginnote{position:static;width:auto;margin:0 0 26px;font-size:16px}
+  .facsimile .marginline{left:58px}
+}
+/* imported: the two faces from assets/fonts.css */
+/* The handwriting face, per polity/research/FONT-DECISION-01.md section 5.1, pasted
+   and not rewritten except for one thing: the URL prefix is the token {{A}}, because
+   this file is read by two builds that stand in different directories. build_book.py
+   substitutes ../assets/ for the pages in polity/book/; build_polity.py substitutes
+   assets/ for the site pages beside assets/. tools/check_fonts.py resolves every
+   substituted URL against the page that carries it and fails the build on a miss.
+
+   Why this is a separate file and not a block of notes.css: the site build LINKS
+   notes.css rather than inlining it, and a url() inside a linked sheet resolves
+   against the sheet's own directory, so a token written there could not be
+   substituted by any build. A file that is only ever inlined has no such problem. */
+@font-face{
+  font-family:"Kalam";font-style:normal;font-weight:400;font-display:swap;
+  src:url(../assets/fonts/kalam-latin-400-normal.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,
+    U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face{
+  font-family:"Kalam";font-style:normal;font-weight:400;font-display:swap;
+  src:url(../assets/fonts/kalam-devanagari-400-normal.woff2) format("woff2");
+  unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,
+    U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;
+}
+</style>
+</head>
+<body>
+<div class="page"><div class="bookpage"><nav class="booktoc"><h2>On this page</h2><div class="grp">Part 3 · The State paper</div><a href="#s27-4"><b>27.4</b>The MPPSC track</a><div class="grp">Part 3 · The State paper</div><a href="#s27-5"><b>27.5</b>The other commissions</a></nav><div class="bookbody"><div class="runhead"><span>The Constitution and How It Was Made</span><span>Chapter 27</span></div><div class="chapopen" data-chapter="27">
 <span class="chapno">Display 27 · part 3 of 5</span>
 <h1>The State Tracks: Madhya Pradesh, and the commissions that differ</h1>
 <p class="dek">The State paper in the State vocabulary, and a column for the commissions whose names are not the names of the Constitution.</p>
@@ -30,7 +263,7 @@
 
 <p>And the State Finance Commission under Article 243I rather than the Finance Commission under Article 280.</p><p><b>Where the State paper is harder.</b></p>
 
-<p>In the provisions that the Union paper treats in general and the State paper treats by name: the number of seats, the divisions, the reservation in the local bodies, and the special responsibility of the Governor for the Scheduled Areas.</p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 408" data-kind="plate" data-slots="WHAT, NUMBER" data-entries="3" style="display:block;width:100%;height:auto" data-layout="bars" role="img" aria-label="Three columns and the number in each. The State column exists because the names of the tiers and the bodies differ from State to State, and an item that is right in one State is wrong in the next."><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="408" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">The State column: what each commission has been asked, and in what form</text><text x="32.0" y="74.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" font-weight="600">WHAT</text>
+<p>In the provisions that the Union paper treats in general and the State paper treats by name: the number of seats, the divisions, the reservation in the local bodies, and the special responsibility of the Governor for the Scheduled Areas.</p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 408" data-kind="plate" data-slots="WHAT, NUMBER" data-entries="3" style="display:block;width:100%;height:auto" data-layout="bars" role="img" aria-label="Three columns and the number in each. The State column exists because the names of the tiers and the bodies differ from State to State, and an item that is right in one State is wrong in the next."><defs><marker id="ar-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="408" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">The State column: what each commission has been asked, and in what form</text><text x="32.0" y="74.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" font-weight="600">WHAT</text>
 <text x="264.0" y="74.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" font-weight="600">THE NUMBER</text>
 <text x="528.0" y="74.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" font-weight="600">WHAT IT COUNTS, AND WHY</text>
 <text x="32.0" y="98.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Madhya Pradesh</text>
@@ -45,7 +278,7 @@
 <text x="304.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" text-anchor="end" font-weight="600">12</text>
 <rect x="328.0" y="200.0" width="180.0" height="16.0" rx="3" fill="#eceef1" stroke="#33475b" stroke-width="1.0"/>
 <text x="528.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">what it counts: items that turn on a judgment, a<tspan x="528.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">doctrine or a number in the Constitution</tspan></text>
-<line x1="490.0" y1="227.2" x2="490.0" y2="243.2" stroke="#33475b" stroke-width="1.8" marker-end="url(#ar)"/>
+<line x1="490.0" y1="227.2" x2="490.0" y2="243.2" stroke="#33475b" stroke-width="1.8" marker-end="url(#ar-1)"/>
 <rect x="40.0" y="249.2" width="900.0" height="39.0" rx="6" fill="#eceef1" stroke="#33475b" stroke-width="1.3"/>
 <text x="56.0" y="273.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">The State paper is not a shorter Union paper: it is a paper about a State.</text>
 <rect x="28" y="302" width="924" height="70" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
@@ -90,6 +323,7 @@
 </tbody></table></div>
 
 
+
 <section class="recall" data-recall="6">
 <h3>Retrieval check, six questions</h3>
 <p>Answer first, then scroll. Questions 1 to 3 are factual, 4 to 6 are relational, and every answer is stated in the sections above.</p>
@@ -114,3 +348,7 @@
 <tr><td>6</td><td>Because without it the answer is a description of the State's practice with no standard to measure it against, and the State paper marks both the provision and the record.</td></tr>
 </tbody></table></div>
 </section>
+</div></div></div>
+<nav class="booknav"><a href="28b-prelims-upsc.html">← Ch. 27B</a><span class="sep">·</span><a href="index.html">Contents</a><span class="sep">·</span><a href="28d-prelims-mocks.html">Ch. 27D →</a></nav>
+</body>
+</html>

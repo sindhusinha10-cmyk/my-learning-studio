@@ -1,0 +1,5 @@
+id,fact,baseline_text,new_home,kind
+T01,Adoption 26 November 1949 and signature 24 January 1950 are 59 days apart,"Adoption and signature were therefore two months and two days apart (s2-0, paragraph 2)","corrected in place, s2-0 paragraph 2, now reads 59 days, just under two months",correction
+T02,Three governing dates and one question,five sentence opening paragraph,s2-0 paragraphs 1 and 2 retained in full,retained
+T03,Preamble carried 17 October 1949 and whole adopted 26 November 1949,"chapter 4 sets out the distinction","s2-9, fourth paragraph, now links Chapter 03, The Preamble in 05-preamble.html",correction
+T04,The old chapter pointer numeral 4 in s2-9,"chapter 4 sets out the distinction in full","removed with the pointer, replaced by a named chapter link; no fact depended on the numeral",removed_pointer

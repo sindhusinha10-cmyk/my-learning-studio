@@ -1,4 +1,237 @@
-<div class="chapopen" data-chapter="18">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Centre and State Relations</title>
+<style>
+:root{
+  --ink:#14161b; --soft:#3f4551; --mute:#6d7480; --rule:#e0dbd0;
+  --ink-soft:#3f4551; --ink-mute:#6d7480; --rule-strong:#c9c2b2;
+  --font-sans:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --font-mono:ui-monospace,Consolas,Menlo,monospace;
+  --paper:#fffdf9; --panel:#fbf8f1; --saffron:#b3491a; --indigo:#33397f;
+  --green:#14604a; --crimson:#9c1c2b; --gold:#7d6218;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{font-size:19px}
+body{margin:0;background:#efece4;color:var(--ink);font-family:var(--serif);
+     line-height:1.62;-webkit-font-smoothing:antialiased}
+.page{max-width:47rem;margin:0 auto;background:var(--paper);
+      padding:4.5rem 3.4rem 6rem;box-shadow:0 1px 24px rgba(0,0,0,.08)}
+a{color:var(--indigo);text-decoration:none;border-bottom:1px solid rgba(51,57,127,.3)}
+a:hover{border-bottom-color:var(--indigo)}
+
+/* ---------- running head and plates ---------- */
+.runhead{font-family:var(--sans);font-size:.66rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--mute);display:flex;justify-content:space-between;
+  border-bottom:1px solid var(--rule);padding-bottom:.5rem;margin-bottom:3rem}
+.chapopen{margin:0 0 3rem;border-bottom:3px double var(--rule);padding-bottom:2rem}
+.chapno{font-family:var(--sans);font-size:.72rem;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--saffron)}
+.chapopen h1{font-size:2.5rem;line-height:1.13;margin:.7rem 0 1rem;font-weight:600;
+  letter-spacing:-.01em}
+.dek{font-size:1.12rem;color:var(--soft);font-style:italic;margin:0 0 1.4rem;max-width:38rem}
+.settles{font-family:var(--sans);font-size:.86rem;line-height:1.55;color:var(--soft);
+  background:var(--panel);border-left:3px solid var(--gold);padding:.9rem 1.1rem}
+.settles b{color:var(--ink)}
+
+/* ---------- text ---------- */
+h2{font-size:1.36rem;margin:3.2rem 0 .9rem;font-weight:600;line-height:1.28;
+   letter-spacing:-.005em}
+h2 .n{font-family:var(--sans);font-size:.78rem;color:var(--saffron);
+  letter-spacing:.1em;display:block;margin-bottom:.35rem}
+h3{font-size:1.04rem;margin:2rem 0 .5rem;font-weight:600;font-family:var(--sans)}
+p{margin:0 0 1.05rem}
+p.lead{font-size:1.06rem;color:var(--soft)}
+p.lead::first-letter{float:left;font-size:3.1rem;line-height:.86;padding:.18rem .5rem 0 0;
+  color:var(--saffron);font-weight:600}
+em{font-style:italic}
+/* Hindi gloss line on a card: a sentence of terms, not a sentence of prose */
+p.hi{font-family:var(--sans);font-size:.82rem;color:var(--soft);
+  border-left:3px solid rgba(125,98,24,.45);padding:.1rem 0 .1rem .7rem;margin:.7rem 0 0}
+p.hi b{color:var(--ink);font-weight:600}
+.hi{font-family:var(--sans);font-size:.92em;color:var(--soft);
+    background:rgba(125,98,24,.10);padding:0 .18em;border-radius:2px}
+strong{font-weight:600}
+blockquote{margin:1.6rem 0;padding:.2rem 0 .2rem 1.3rem;border-left:3px solid var(--rule);
+  font-style:italic;color:var(--soft)}
+ul,ol{margin:0 0 1.1rem;padding-left:1.4rem}
+li{margin:.3rem 0}
+
+/* ---------- figures: one idea, one figure, one place ---------- */
+figure.fig{margin:2.3rem 0;padding:0;break-inside:avoid;page-break-inside:avoid}
+figure.fig svg{width:100%;height:auto;display:block;background:#fff;
+  border:1px solid var(--rule);border-radius:3px;padding:.6rem}
+figure.fig.scene img{width:100%;height:auto;display:block;border-radius:3px;
+  border:1px solid var(--rule)}
+figure.fig.scene .source{display:block;margin-top:.3rem;color:var(--mute)}
+figcaption{font-family:var(--sans);font-size:.78rem;line-height:1.5;color:var(--soft);
+  margin-top:.7rem;padding-left:.2rem;border-left:2px solid var(--saffron);
+  padding-left:.8rem}
+figcaption b{color:var(--ink);font-weight:600}
+figcaption .fignum{display:block;font-size:.66rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--mute);margin-bottom:.2rem}
+figcaption .what{display:block;margin-top:.35rem;color:var(--mute);font-size:.96em}
+/* a scene plate: the picture, its numbered pins, and the three facts under it */
+figure.fig.sceneplate .plate-img{position:relative;line-height:0}
+figure.fig.sceneplate img{width:100%;height:auto;display:block;border-radius:3px;
+  border:1px solid var(--rule)}
+figure.fig.sceneplate .pin{position:absolute;transform:translate(-50%,-50%);
+  width:1.6rem;height:1.6rem;border-radius:50%;background:var(--paper);
+  border:1px solid var(--ink);color:var(--ink);text-align:center;
+  font-family:var(--sans);font-size:.66rem;line-height:1.5rem;font-weight:600}
+figure.fig.sceneplate .kind{display:block;margin-top:.3rem;color:var(--mute);
+  font-size:.92em}
+figure.fig.sceneplate .pinlegend{font-family:var(--sans);font-size:.74rem;
+  color:var(--soft);margin:.45rem 0 0;padding-left:1.2rem}
+figure.fig.sceneplate .factstrip{display:grid;grid-template-columns:repeat(3,1fr);
+  gap:.6rem;margin-top:.75rem}
+figure.fig.sceneplate .factstrip .fc{font-family:var(--sans);font-size:.74rem;
+  line-height:1.45;color:var(--soft);border-top:2px solid var(--rule);padding-top:.4rem}
+figure.fig.sceneplate .factstrip .fh{display:block;font-size:.6rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--mute)}
+figure.fig.sceneplate .factstrip p{margin:.15rem 0 0}
+
+/* ---------- boxes ---------- */
+.box{font-family:var(--sans);font-size:.87rem;line-height:1.55;margin:1.9rem 0;
+  padding:1.1rem 1.2rem;background:var(--panel);border:1px solid var(--rule);
+  border-top:3px solid var(--indigo);break-inside:avoid}
+.box .tag{display:block;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--indigo);margin-bottom:.45rem}
+.box.trap{border-top-color:var(--crimson)}.box.trap .tag{color:var(--crimson)}
+.box.mp{border-top-color:var(--green)}.box.mp .tag{color:var(--green)}
+.box.arg{border-top-color:var(--gold)}.box.arg .tag{color:var(--gold)}
+.box.def{border-top-color:var(--saffron)}.box.def .tag{color:var(--saffron)}
+.box.card{border-top-color:var(--indigo);background:var(--panel)}
+.box.card .tag{color:var(--indigo)}
+.box.card p{margin:.45rem 0}
+.box.card b{font-family:var(--sans);font-size:.72rem;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--mute)}
+
+
+/* imported: the BY HAND block from assets/notes.css */
+/* ---- BY HAND: the margin sketch, the note card, and the order of the answer ----
+   One block closes every station. It is the part a candidate carries into the
+   hall, so it is set apart from the prose and reads the same in print: a panel
+   with an indigo edge, the sketch at full measure, the card on a dashed box, and
+   the marks in their own column. */
+.byhand{margin:2.4rem 0 2rem;padding:1.1rem 1.25rem 1.25rem;
+  border:1px solid var(--rule-strong);border-left:3px solid var(--indigo);
+  border-radius:6px;background:var(--panel)}
+.byhand h3{margin:0 0 .55rem;font-size:1.02rem;font-weight:600;line-height:1.35;
+  color:var(--ink)}
+.byhand .bh-tag{display:inline-block;margin-right:.5rem;padding:.1rem .42rem;
+  font-family:var(--font-mono);font-size:.66rem;font-weight:700;letter-spacing:.14em;
+  color:var(--panel);background:var(--indigo);border-radius:3px;vertical-align:.08em}
+.byhand .bh-q{margin:0 0 .45rem;font-size:.96rem;line-height:1.5;color:var(--ink)}
+.byhand .bh-q b{font-family:var(--font-mono);font-size:.82rem;letter-spacing:.06em;
+  color:var(--indigo)}
+.byhand .bh-say{margin:0 0 1rem;font-size:.85rem;line-height:1.5;color:var(--ink-mute)}
+.byhand figure.fig{margin:.4rem 0 1.3rem}
+.byhand figure.fig svg{max-width:38rem}
+.byhand .bh-card{margin:0 0 1.1rem;padding:.85rem 1rem .9rem;
+  border:1px dashed var(--rule-strong);border-radius:5px;background:var(--paper)}
+.byhand .bh-cap{margin:0 0 .55rem;font-family:var(--font-mono);font-size:.68rem;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--ink-mute)}
+.byhand .bh-list{margin:0;padding:0;list-style:none;counter-reset:bh;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.32rem 1.6rem;
+  font-size:.9rem;line-height:1.45;color:var(--ink-soft)}
+.byhand .bh-list li{counter-increment:bh;position:relative;padding-left:1.45rem;margin:0}
+.byhand .bh-list li::before{content:counter(bh);position:absolute;left:0;top:.02rem;
+  font-family:var(--font-mono);font-size:.74rem;font-weight:700;color:var(--indigo)}
+.byhand table.bh-order{margin:0;font-size:.88rem}
+.byhand table.bh-order th{font-family:var(--font-mono);font-size:.66rem;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--ink-mute);font-weight:700}
+.byhand table.bh-order td{vertical-align:top;line-height:1.45}
+.byhand table.bh-order td:first-child{white-space:nowrap;font-weight:600;
+  color:var(--ink)}
+.byhand table.bh-order td.n{text-align:right;font-family:var(--font-mono);
+  font-size:.8rem;white-space:nowrap;color:var(--ink-soft)}
+.byhand table.bh-order tr.bh-tot td{border-top:1.5px solid var(--rule-strong);
+  font-weight:700;color:var(--ink)}
+.byhand table.bh-order tr.bh-tot td.n{color:var(--indigo)}
+@media (max-width:720px){.byhand .bh-list{grid-template-columns:1fr}}
+@media print{
+  .byhand{break-inside:auto}
+  .byhand .bh-card,.byhand table.bh-order{break-inside:avoid}
+  .byhand h3,.byhand .bh-q,.byhand .bh-say{break-after:avoid}
+}
+/* imported: the rail block from assets/notes.css */
+ul.rail { list-style: none; margin: 0.1rem 0 0; padding: 0; display: grid; gap: 0.22rem; }
+ul.rail > li { position: relative; margin: 0; padding-left: 0.8rem; line-height: 1.45; }
+ul.rail > li::before { content: ""; position: absolute; left: 0; top: 0.55em;
+  width: 0.3rem; height: 0.3rem; border-radius: 50%; background: var(--saffron); }
+/* imported: the facsimile block from assets/notes.css */
+.facsimile{position:relative;margin:2.3rem 0;padding:34px 150px 40px 96px;
+  background-color:#fbf8f1;color:#1c2b4a;
+  background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 25px,
+    #d9e2ea 25px,#d9e2ea 26px);
+  background-position:0 34px;
+  border:1px solid #d9e2ea;border-radius:2px;
+  font-family:"Kalam","Segoe Print","Bradley Hand",cursive;
+  font-size:18px;line-height:26px;letter-spacing:.005em}
+.facsimile .marginline{position:absolute;left:64px;top:0;bottom:0;width:1px;background:#e0a0a0}
+.facsimile .spine{position:relative;z-index:1;border-bottom:1px dashed #d9e2ea;
+  padding-bottom:6px;margin-bottom:14px;font-size:16px;color:#4a5b7a}
+.facsimile .spine b{color:#1c2b4a;font-weight:400;text-decoration:underline}
+.facsimile .body{position:relative;z-index:1}
+.facsimile .body p{margin:0 0 26px}
+.facsimile .strike{text-decoration:line-through;text-decoration-thickness:1px}
+.facsimile .ins{color:#7a2b2b}
+.facsimile .marginnote{position:absolute;right:14px;top:120px;width:118px;z-index:1;
+  font-size:16px;line-height:26px;color:#4a5b7a}
+.facsimile .corner{position:absolute;right:14px;bottom:10px;font-size:13px;color:#6d7480;
+  z-index:1;text-align:right}
+.facsimile .pagenum{position:absolute;left:14px;bottom:10px;font-size:13px;color:#6d7480;z-index:1}
+.facsimile svg{display:block;margin:6px 0 24px;position:relative;z-index:1}
+.facsimile svg text{font-family:"Kalam","Segoe Print","Bradley Hand",cursive;fill:#1c2b4a}
+.facsimile figcaption{font-family:var(--sans,"Segoe UI",Roboto,sans-serif);font-size:.78rem;
+  line-height:1.5;color:#3f4551;margin-top:.7rem;padding-left:.8rem;border-left:2px solid #b3491a}
+
+.markmap{font-family:var(--sans,"Segoe UI",Roboto,sans-serif);font-size:.8rem;
+  line-height:1.45;border:1px solid #e0dbd0;background:#fffdf9;padding:.8rem 1rem;
+  margin:2.3rem 0;border-radius:2px}
+.markmap h3{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#b3491a;
+  margin:0 0 .5rem}
+.markmap ol{margin:0;padding-left:1.2rem}
+.markmap li{margin:.15rem 0}
+.markmap code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.72rem;color:#33397f}
+@media (max-width:420px){
+  .facsimile{padding:26px 20px 34px 76px;font-size:16px;line-height:26px}
+  .facsimile .marginnote{position:static;width:auto;margin:0 0 26px;font-size:16px}
+  .facsimile .marginline{left:58px}
+}
+/* imported: the two faces from assets/fonts.css */
+/* The handwriting face, per polity/research/FONT-DECISION-01.md section 5.1, pasted
+   and not rewritten except for one thing: the URL prefix is the token {{A}}, because
+   this file is read by two builds that stand in different directories. build_book.py
+   substitutes ../assets/ for the pages in polity/book/; build_polity.py substitutes
+   assets/ for the site pages beside assets/. tools/check_fonts.py resolves every
+   substituted URL against the page that carries it and fails the build on a miss.
+
+   Why this is a separate file and not a block of notes.css: the site build LINKS
+   notes.css rather than inlining it, and a url() inside a linked sheet resolves
+   against the sheet's own directory, so a token written there could not be
+   substituted by any build. A file that is only ever inlined has no such problem. */
+@font-face{
+  font-family:"Kalam";font-style:normal;font-weight:400;font-display:swap;
+  src:url(../assets/fonts/kalam-latin-400-normal.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,
+    U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face{
+  font-family:"Kalam";font-style:normal;font-weight:400;font-display:swap;
+  src:url(../assets/fonts/kalam-devanagari-400-normal.woff2) format("woff2");
+  unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,
+    U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;
+}
+</style>
+</head>
+<body>
+<div class="page"><div class="bookpage"><nav class="booktoc"><h2>On this page</h2><div class="grp">Part 1 · The design</div><a href="#s18-0"><b>18.0</b>The quarrel</a><div class="grp">Part 1 · The design</div><a href="#s18-1"><b>18.1</b>Where a law runs</a><div class="grp">Part 2 · The three lists</div><a href="#s18-2"><b>18.2</b>The lists</a><div class="grp">Part 2 · The three lists</div><a href="#s18-3"><b>18.3</b>Supremacy and repugnancy</a><div class="grp">Part 3 · The Union in the state field</div><a href="#s18-4"><b>18.4</b>Five doors</a><div class="grp">Part 3 · The Union in the state field</div><a href="#s18-5"><b>18.5</b>Four levers</a><div class="grp">Part 4 · The administrative ledger</div><a href="#s18-6"><b>18.6</b>Administration</a><div class="grp">Part 5 · The financial ledger</div><a href="#s18-7"><b>18.7</b>Money</a><div class="grp">Part 6 · The commission and the council</div><a href="#s18-8"><b>18.8</b>The Finance Commission</a><div class="grp">Part 6 · The commission and the council</div><a href="#s18-9"><b>18.9</b>GST</a><div class="grp">Part 7 · The record</div><a href="#s18-10"><b>18.10</b>West Bengal, 1962</a><div class="grp">Part 7 · The record</div><a href="#s18-11"><b>18.11</b>The record</a><div class="grp">Part 8 · The argument</div><a href="#s18-12"><b>18.12</b>Why the gap survives</a><div class="grp">Part 9 · Madhya Pradesh and the present</div><a href="#s18-13"><b>18.13</b>Madhya Pradesh</a><div class="grp">Part 9 · Madhya Pradesh and the present</div><a href="#s18-14"><b>18.14</b>Current affairs</a><div class="grp">Part 10 · The apparatus</div><a href="#s18-15"><b>18.15</b>Lexicon</a><div class="grp">Part 10 · The apparatus</div><a href="#s18-16"><b>18.16</b>Recall</a><div class="grp">Part 11 · The exam hall</div><a href="#s18-17"><b>18.17</b>Prelims</a><div class="grp">Part 11 · The exam hall</div><a href="#s18-18"><b>18.18</b>Mains</a><div class="grp">Part 12 · The ledger</div><a href="#s18-19"><b>18.19</b>Coverage</a><a href="#panel-19-centre-state-relations">panel-19-centre-state-relations</a></nav><div class="bookbody"><div class="runhead"><span>The Constitution and How It Was Made</span><span>Chapter 18</span></div><div class="chapopen" data-chapter="18">
 <span class="chapno">Chapter 18</span>
 <h1>Centre and State,<br>and the Three Ledgers the Constitution Kept Apart</h1>
 <p class="dek">A federation divides power. This one divides it three ways, legislative, executive and
@@ -73,7 +306,24 @@ the one that decides elections, because the states together spend about sixty pe
 money and raise a little over a third of it, and they are negotiating with the body that controls the
 difference.<sup>‡</sup></p>
 
-<!--FIG:ch19-three-->
+<figure class="fig" data-slug="ch19-three"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 666" style="display:block;width:100%;height:auto" data-layout="stack" role="img" aria-label="Four layers: the legislative, administrative and financial relations are divided between the Union and the states, and the judicial power is not divided at all, which leaves one court system applying both laws."><defs><marker id="ar-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="666" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Three ledgers, and the power that was never on the table</text><rect x="44.0" y="88.0" width="300.0" height="96.0" rx="6" fill="#eceef1" stroke="#33475b" stroke-width="1.2"/>
+<text x="58.0" y="108.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">Legislative, Articles 245 to 255<tspan x="58.0" dy="17.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Three lists and five emergency</tspan><tspan x="58.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">doors: the Union decides which</tspan><tspan x="58.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">law prevails, and the residuary</tspan><tspan x="58.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">power is its own</tspan></text>
+<rect x="44.0" y="208.0" width="362.0" height="96.0" rx="6" fill="#f3e9e1" stroke="#96603f" stroke-width="1.2"/>
+<text x="58.0" y="228.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">Administrative, Articles 256 to 263<tspan x="58.0" dy="17.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Directions that can end in a takeover</tspan><tspan x="58.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">under Article 365, delegated functions,</tspan><tspan x="58.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">and the All-India Services recruited at</tspan><tspan x="58.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">the Centre</tspan></text>
+<line x1="194.0" y1="188.0" x2="194.0" y2="208.0" stroke="#ddd5c6" stroke-width="1.2" marker-end="url(#ar-1)"/>
+<rect x="44.0" y="328.0" width="424.0" height="80.5" rx="6" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.2"/>
+<text x="58.0" y="348.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">Financial, Articles 268 to 293<tspan x="58.0" dy="17.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Thirteen Union taxes against eighteen state</tspan><tspan x="58.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">taxes, a divisible pool, and grants that the</tspan><tspan x="58.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Union may design and withhold</tspan></text>
+<line x1="225.0" y1="308.0" x2="225.0" y2="328.0" stroke="#ddd5c6" stroke-width="1.2" marker-end="url(#ar-1)"/>
+<rect x="44.0" y="432.5" width="486.0" height="65.0" rx="6" fill="#f1e5e5" stroke="#74383c" stroke-width="1.2"/>
+<text x="58.0" y="452.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" font-weight="600">Judicial, not divided at all<tspan x="58.0" dy="17.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">One Supreme Court and one set of high courts, enforcing</tspan><tspan x="58.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">central and state law in the same proceeding</tspan></text>
+<line x1="256.0" y1="412.5" x2="256.0" y2="432.5" stroke="#ddd5c6" stroke-width="1.2" marker-end="url(#ar-1)"/>
+<rect x="28" y="524" width="924" height="106" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="524" width="4" height="106" fill="#8b7434"/>
+<text x="46.0" y="543.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="563.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The fourth layer is the one to remember in an answer. A federation that divides courts has two final</text>
+<text x="46.0" y="581.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">authorities; this one has a single judiciary appointed, transferred and removable by the Union,</text>
+<text x="46.0" y="599.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">which is a smaller problem than a conflict of courts and a real problem for a state that wants its</text>
+<text x="46.0" y="617.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">own law interpreted its own way.</text></svg><figcaption><span class="fignum">Fig 1</span><b>Three ledgers and an undivided judiciary</b>. The three divided powers stacked against the fourth, the judicial power, which the Constitution did not divide.</figcaption></figure>
 
 <h2 id="s18-1" data-num="18.1" data-nav="Where a law runs" data-group="Part 1 · The design"><span class="n">18.1</span>Where a law runs, and the four places where it stops</h2>
 
@@ -84,7 +334,42 @@ only Parliament may legislate with <b>extra territorial</b> effect.</p>
 citizen and his property anywhere. The article then leaves four places where a law of Parliament does
 not run on its own, and the plate sets out who opens each one.</p>
 
-<!--FIG:ch19-doors-->
+<figure class="fig" data-slug="ch19-doors"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 576" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="ch19_doors" role="img" aria-label="Four numbered cards: a Union Territory with no House, where the President makes regulations that can amend an Act of Parliament; Puducherry, where the same power runs only while the Assembly is suspended or dissolved; a Scheduled Area inside a State, where the Governor may shut an Act out or change it; and a Sixth Schedule district, where the Governor in Assam and the President elsewhere hold the same power. Under them, one struck figure: two Union Territories became one on 26 January 2020."><defs><marker id="ar-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="576" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Four doors, and a law of Parliament stops at each</text><rect x="28.0" y="104.0" width="220.5" height="258.0" rx="9" fill="#edebe6" stroke="#5a544b" stroke-width="1.3"/>
+<circle cx="54.0" cy="130.0" r="11" fill="#5a544b"/>
+<text x="54.0" y="134.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="white" text-anchor="middle" font-weight="600">1</text>
+<text x="74.0" y="126.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">A Union<tspan x="74.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Territory with</tspan><tspan x="74.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">no House of its</tspan><tspan x="74.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">own</tspan></text>
+<text x="44.0" y="200.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#5a544b" font-weight="600">WHO ACTS<tspan x="44.0" dy="16.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">the President, by</tspan><tspan x="44.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">regulation</tspan><tspan x="44.0" dy="20.3" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#5a544b" font-weight="600">WHAT IT CAN DO</tspan><tspan x="44.0" dy="16.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">a regulation has the</tspan><tspan x="44.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">force of an Act of</tspan><tspan x="44.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Parliament, and may</tspan><tspan x="44.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">amend one for that</tspan><tspan x="44.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">territory</tspan></text>
+<rect x="262.5" y="104.0" width="220.5" height="258.0" rx="9" fill="#f3e9e1" stroke="#96603f" stroke-width="1.3"/>
+<circle cx="288.5" cy="130.0" r="11" fill="#96603f"/>
+<text x="288.5" y="134.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="white" text-anchor="middle" font-weight="600">2</text>
+<text x="308.5" y="126.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Puducherry,<tspan x="308.5" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">while its</tspan><tspan x="308.5" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Assembly is not</tspan><tspan x="308.5" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">sitting</tspan></text>
+<text x="278.5" y="200.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">WHO ACTS<tspan x="278.5" dy="16.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">the President, by</tspan><tspan x="278.5" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">regulation</tspan><tspan x="278.5" dy="20.3" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">WHAT IT CAN DO</tspan><tspan x="278.5" dy="16.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">the same force while</tspan><tspan x="278.5" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">the House is suspended</tspan><tspan x="278.5" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">or dissolved, and the</tspan><tspan x="278.5" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">House takes the power</tspan><tspan x="278.5" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">back when it is</tspan><tspan x="278.5" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">restored</tspan></text>
+<rect x="497.0" y="104.0" width="220.5" height="258.0" rx="9" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.3"/>
+<circle cx="523.0" cy="130.0" r="11" fill="#3e5a4c"/>
+<text x="523.0" y="134.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="white" text-anchor="middle" font-weight="600">3</text>
+<text x="543.0" y="126.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">A Scheduled Area<tspan x="543.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">inside a State</tspan></text>
+<text x="513.0" y="170.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">WHO ACTS<tspan x="513.0" dy="16.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">the Governor, by</tspan><tspan x="513.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">direction</tspan><tspan x="513.0" dy="20.3" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">WHAT IT CAN DO</tspan><tspan x="513.0" dy="16.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">an Act of Parliament</tspan><tspan x="513.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">may be shut out of the</tspan><tspan x="513.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Area, or applied there</tspan><tspan x="513.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">with changes</tspan></text>
+<rect x="731.5" y="104.0" width="220.5" height="258.0" rx="9" fill="#f1e5e5" stroke="#74383c" stroke-width="1.3"/>
+<circle cx="757.5" cy="130.0" r="11" fill="#74383c"/>
+<text x="757.5" y="134.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="white" text-anchor="middle" font-weight="600">4</text>
+<text x="777.5" y="126.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">A Sixth Schedule<tspan x="777.5" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">district</tspan></text>
+<text x="747.5" y="170.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" font-weight="600">WHO ACTS<tspan x="747.5" dy="16.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">the Governor in Assam,</tspan><tspan x="747.5" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">the President in the</tspan><tspan x="747.5" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">three other States</tspan><tspan x="747.5" dy="14.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" font-weight="600">WHAT IT CAN DO</tspan><tspan x="747.5" dy="16.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">the same power to</tspan><tspan x="747.5" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">exclude the Act or to</tspan><tspan x="747.5" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">modify it</tspan></text>
+<line x1="12.0" y1="94.0" x2="12.0" y2="370.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-2)"/>
+<line x1="12.0" y1="144.0" x2="26.0" y2="144.0" stroke="#6f675c" stroke-width="1.2" marker-end="url(#ar-2)"/>
+<line x1="12.0" y1="144.0" x2="260.5" y2="144.0" stroke="#6f675c" stroke-width="1.2" marker-end="url(#ar-2)"/>
+<line x1="12.0" y1="144.0" x2="495.0" y2="144.0" stroke="#6f675c" stroke-width="1.2" marker-end="url(#ar-2)"/>
+<line x1="12.0" y1="144.0" x2="729.5" y2="144.0" stroke="#6f675c" stroke-width="1.2" marker-end="url(#ar-2)"/>
+<text x="28.0" y="388.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" font-weight="600">two Union Territories</text>
+<line x1="27.0" y1="384.0" x2="172.6" y2="384.0" stroke="#74383c" stroke-width="1.5"/>
+<text x="185.6" y="388.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">one Territory</text>
+<text x="288.6" y="388.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">the merger took effect on 26 January 2020</text>
+<text x="28.0" y="412.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Dadra and Nagar Haveli and Daman and Diu were two Territories until that day and one since. Ladakh, a State<tspan x="28.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">until 31 October 2019, is the newest door in the first box.</tspan></text>
+<rect x="28" y="452" width="924" height="88" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="452" width="4" height="88" fill="#8b7434"/>
+<text x="46.0" y="472.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="492.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The distinction that earns the mark is who acts, not what the instrument is called. A Territory</text>
+<text x="46.0" y="510.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">regulation is a legislative power in the hands of an executive officer; the Scheduled Area direction</text>
+<text x="46.0" y="528.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">is the one place where a Governor shields a population instead of serving the Union.</text></svg><figcaption><span class="fignum">Fig 2</span><b>Four doors, four keepers</b>. The four places where a law of Parliament does not run on its own, who opens each door, and what the instrument there can do.</figcaption></figure>
 
 <p>The keeper is the examinable part, not the instrument: a Territory regulation is a legislative
 power held by the President, and the Scheduled Area direction is the one place where a Governor acts
@@ -105,7 +390,7 @@ advertisements published in them, by the 101st in 2016, section 17(a)(ii).</p>
 and services tax with 92C; so the Union List has <b>98</b> live entries. Both figures are correct and a candidate should be able
 to give either and say which he is giving.</p>
 <p>The <b>State List</b> has <b>59</b> live entries of 66
-printed positions, <b>as the amended Seventh Schedule stands, read on 30 October 2026</b>.</p>
+printed positions, <b>as the amended Seventh Schedule stands</b>.</p>
 <p>The number is
 a reading of the Schedule and not a reconstruction out of a list of deletions, which is where the tables
 go wrong; the seven positions that stand empty are worth naming all the same, because no table names
@@ -152,7 +437,42 @@ central law now prevails over a State law where the two conflict.</p>
 subjects in the Constitution's history and the reason the Concurrent List is where the Union has grown
 without any further amendment of the lists.</p>
 
-<!--FIG:ch19-lists-->
+<figure class="fig" data-slug="ch19-lists"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 594" style="display:block;width:100%;height:auto" data-layout="bars" role="img" aria-label="Six bars: 100 entries in the Union List against 97 in 1950, 59 in the State List against 66, 52 in the Concurrent List against 47, and then the tax entries, which are thirteen in the Union List, eighteen in the State List and none at all in the Concurrent List."><defs><marker id="ar-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="594" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Where the subjects sit, and the counts that moved</text><line x1="320.0" y1="74.0" x2="320.0" y2="374.0" stroke="#6f675c" stroke-width="1.4"/>
+<line x1="320.0" y1="374.0" x2="886.0" y2="374.0" stroke="#6f675c" stroke-width="1.4" marker-end="url(#ar-3)"/>
+<text x="306.0" y="112.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" text-anchor="end">Union List</text>
+<rect x="322.0" y="96.0" width="540.0" height="24.0" rx="4" fill="#33475b" stroke="#33475b" stroke-width="0"/>
+<text x="872.0" y="113.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" font-weight="600">97</text>
+<line x1="871.0" y1="108.0" x2="886.9" y2="108.0" stroke="#74383c" stroke-width="1.5"/>
+<text x="895.9" y="113.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">100</text>
+<text x="306.0" y="158.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" text-anchor="end">State List</text>
+<rect x="322.0" y="142.0" width="318.6" height="24.0" rx="4" fill="#3e5a4c" stroke="#3e5a4c" stroke-width="0"/>
+<text x="650.6" y="159.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" font-weight="600">66</text>
+<line x1="649.6" y1="154.0" x2="665.5" y2="154.0" stroke="#74383c" stroke-width="1.5"/>
+<text x="674.5" y="159.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">59</text>
+<text x="306.0" y="204.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" text-anchor="end">Concurrent List</text>
+<rect x="322.0" y="188.0" width="280.8" height="24.0" rx="4" fill="#96603f" stroke="#96603f" stroke-width="0"/>
+<text x="612.8" y="205.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" font-weight="600">47</text>
+<line x1="611.8" y1="200.0" x2="627.7" y2="200.0" stroke="#74383c" stroke-width="1.5"/>
+<text x="636.7" y="205.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">52</text>
+<text x="306.0" y="250.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" text-anchor="end">Union tax entries</text>
+<rect x="322.0" y="234.0" width="70.2" height="24.0" rx="4" fill="#74383c" stroke="#74383c" stroke-width="0"/>
+<text x="402.2" y="251.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" font-weight="600">13</text>
+<text x="306.0" y="296.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" text-anchor="end">State tax entries</text>
+<rect x="322.0" y="280.0" width="97.2" height="24.0" rx="4" fill="#8b7434" stroke="#8b7434" stroke-width="0"/>
+<text x="429.2" y="297.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">18</text>
+<text x="306.0" y="342.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" text-anchor="end">Concurrent tax entries</text>
+<rect x="322.0" y="326.0" width="2.0" height="24.0" rx="4" fill="#74383c" stroke="#74383c" stroke-width="0"/>
+<text x="332.0" y="343.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" font-weight="600">0</text>
+<text x="886.0" y="396.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" text-anchor="end">entries in the Seventh Schedule today</text>
+<text x="44.0" y="414.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">the struck figure beside each bar is the count in 1950</text>
+<rect x="28" y="434" width="924" height="124" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="434" width="4" height="124" fill="#8b7434"/>
+<text x="46.0" y="454.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="474.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">A federal division of subjects is not a federal division of money. The Concurrent List has no tax</text>
+<text x="46.0" y="492.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">entry, which is why GST needed an amendment in 2016, and the Union taxes income while the states tax</text>
+<text x="46.0" y="510.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">land, stamps and liquor. The Union List gained three entries and lost one, and the State List lost</text>
+<text x="46.0" y="528.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">five to the Concurrent List in 1976 and six more to omission, which is why it stands at 59 of its 66</text>
+<text x="46.0" y="546.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">printed positions.</text></svg><figcaption><span class="fignum">Fig 3</span><b>The three lists, and the counts that moved</b>. The lists by the number of entries, each bar carrying its 1950 count struck through beside the count of today, and the tax entries separated out.</figcaption></figure>
 
 <p>What sits where follows a principle rather than a list. Matters of national importance, and matters
 that need one law for the whole country, are in the Union List: defence, foreign affairs, currency,
@@ -198,7 +518,7 @@ provincial list was not deleted but cut into the State List and the Concurrent L
 page must be careful with are the present ones, and each carries its rule: the Union List has <b>100</b>
 positions and <b>98</b> live entries, entry 33 and entry 92 standing omitted; the State List has
 <b>59</b> live of 66 printed positions.</p>
-<p>Read on <b>30 October 2026</b>, against the <b>61</b> that every
+<p>Read against the <b>61</b> that every
 table prints for the years from 1976 to 2016; the Concurrent List has <b>52</b>. The 1935
 figures above are a different list and are not part of this count.</p>
 <p>A page that prints the 1950 figures
@@ -211,6 +531,49 @@ and that power includes the residuary power of taxation.</p>
 <p>The 1935 Act had left the same residue with the
 <b>Governor-General</b>, so the transfer of the residuary to a legislature is one of the two decisive
 changes in the federal design, the other being the appointment of the Governor by the President.</p>
+
+<p><b>One pair of entries decides more revenue disputes than any other, and it has been
+litigated to the end within this book's period.</b> Entry <b>54</b> of the Union List lets Parliament
+regulate mines and mineral development. Entry <b>50</b> of the State List lets a State tax mineral
+rights, <b>subject to any limitations imposed by Parliament by law relating to mineral development</b>.
+Read together they look like a division of labour: the Union regulates, and the State taxes. The quarrel
+is over what the word <b>royalty</b> means, because the answer decides whether the State's power has
+already been used up.</p>
+
+<p>For thirty five years the answer was that royalty under <b>section 9</b> of the Mines and Minerals
+(Development and Regulation) Act, 1957 was a <b>tax</b>, on the reasoning of <i>India Cement v. State of
+Tamil Nadu</i> in 1990. If royalty is a tax, then the Union has taxed the mineral, and a State levy on the
+same subject is a second tax on one subject.</p>
+
+<p>On <b>25 July 2024</b> a bench of <b>nine</b> judges held otherwise, by <b>eight to one</b>, in
+<i>Mineral Area Development Authority v. Steel Authority of India Ltd.</i>, <b>2024 INSC 554</b>. Royalty
+is not a tax. It is the <b>consideration</b> a lessee pays the lessor for the right to take the mineral,
+and it arises out of the lease and not out of the sovereign power to tax. Entry 50 of the State List is
+therefore an independent taxing power, and Entry 54 of the Union List is regulatory and does not empty
+it. Justice Nagarathna dissented, holding royalty to be a tax and the State power to be limited.</p>
+
+<p><b>Then comes the step that most answer keys miss, and it is the one to carry into the paper.</b> In
+the Monsoon Session of 2026 Parliament used the words that Entry 50 itself leaves open, which are the
+words about limitations imposed by Parliament. The Mines and Minerals (Development and Regulation)
+Amendment Act, 2026 received assent on <b>17 August 2026</b> and inserted <b>section 9D</b>. No State
+government may impose a tax, cess or other levy on mineral rights or on mineral bearing land, whether it
+is measured by quantity, by value, by the royalty payable or on any other basis, except in accordance
+with conditions or restrictions the Central Government prescribes. Sub-section (2) treats earlier demands
+that had not reached the State treasury as invalid, and does not refund what had already been collected.
+The conditions under sub-section (1) had not been prescribed by October 2026, so the bar operates and
+the release from it does not yet exist.</p>
+
+<p>The constitutional lesson is exact, and it is worth more than the citation. A judgment that reads the
+Constitution in the State's favour can be answered by <b>ordinary legislation</b>, because Entry 50 was
+written subject to limitation by Parliament. Nothing in the Constitution has changed in 2026; the statute
+has, and the State's power is suspended until the Union chooses to release it. That is the difference
+between a federal guarantee and a federal permission, and it is the single best illustration in this
+chapter of why the words of an entry, and not only its subject, decide a case.</p>
+
+<p>Madhya Pradesh is a mineral State, and the pair of entries is not an abstraction there: coal from the
+Singrauli and Sohagpur fields, limestone for the cement plants of the Vindhyan belt, manganese, dolomite
+and bauxite are all revenue the State List reaches, and a ceiling on how the State may charge for them is
+felt in the State's own tax revenue and not in the Union's.</p>
 
 <h2 id="s18-3" data-num="18.3" data-nav="Supremacy and repugnancy" data-group="Part 2 · The three lists"><span class="n">18.3</span>Supremacy, repugnancy, and the four doctrines that decide which law wins</h2>
 
@@ -230,7 +593,43 @@ state law prevails <em>in that state</em>. It does not prevail for ever.</p>
 on the same matter later, and that later central law will override the assented state law, because
 the assent protects the state law from the earlier central law and not from a future one.</p>
 
-<!--FIG:ch19-repugnancy-->
+<figure class="fig" data-slug="ch19-repugnancy"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 494" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="tree" role="img" aria-label="A fork with three outcomes: where the two laws do not conflict both stand, where they conflict the central law prevails and the state law is void to that extent, and where the state law was reserved and received the President’s assent it prevails in that state until Parliament legislates again."><defs><marker id="ar-4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="494" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Article 254: three ways two laws can meet</text><rect x="44.0" y="82.0" width="206.0" height="62.0" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.4"/>
+<text x="58.0" y="107.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Two laws on a<tspan x="58.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">concurrent subject,</tspan><tspan x="58.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Article 254</tspan></text>
+<line x1="250.0" y1="109.0" x2="284.0" y2="109.0" stroke="#33475b" stroke-width="1.5"/>
+<line x1="284.0" y1="110.0" x2="310.0" y2="110.0" stroke="#3e5a4c" stroke-width="1.4" marker-end="url(#ar-4)"/>
+<rect x="310.0" y="88.0" width="288.0" height="78.0" rx="7" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.1"/>
+<text x="324.0" y="112.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">No conflict</text>
+<line x1="600.0" y1="112.0" x2="632.0" y2="132.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-4)"/>
+<circle cx="636" cy="132" r="3" fill="#3e5a4c"/>
+<text x="648.0" y="136.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">both stand</text>
+<line x1="600.0" y1="112.0" x2="632.0" y2="158.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-4)"/>
+<circle cx="636" cy="158" r="3" fill="#3e5a4c"/>
+<text x="648.0" y="162.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">the state law fills the space</text>
+<line x1="284.0" y1="196.0" x2="310.0" y2="196.0" stroke="#74383c" stroke-width="1.4" marker-end="url(#ar-4)"/>
+<rect x="310.0" y="174.0" width="288.0" height="78.0" rx="7" fill="#f1e5e5" stroke="#74383c" stroke-width="1.1"/>
+<text x="324.0" y="198.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Conflict</text>
+<line x1="600.0" y1="198.0" x2="632.0" y2="218.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-4)"/>
+<circle cx="636" cy="218.0" r="3" fill="#74383c"/>
+<text x="648.0" y="222.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">the central law prevails</text>
+<line x1="600.0" y1="198.0" x2="632.0" y2="244.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-4)"/>
+<circle cx="636" cy="244.0" r="3" fill="#74383c"/>
+<text x="648.0" y="248.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">the state law is void to that extent</text>
+<line x1="284.0" y1="282.0" x2="310.0" y2="282.0" stroke="#8b7434" stroke-width="1.4" marker-end="url(#ar-4)"/>
+<rect x="310.0" y="260.0" width="288.0" height="104.0" rx="7" fill="#f2eddd" stroke="#8b7434" stroke-width="1.1"/>
+<text x="324.0" y="284.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Conflict, but the state law<tspan x="324.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">was reserved and assented</tspan></text>
+<line x1="600.0" y1="284.0" x2="632.0" y2="304.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-4)"/>
+<circle cx="636" cy="304.0" r="3" fill="#8b7434"/>
+<text x="648.0" y="308.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">it prevails in that state</text>
+<line x1="600.0" y1="284.0" x2="632.0" y2="330.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-4)"/>
+<circle cx="636" cy="330.0" r="3" fill="#8b7434"/>
+<text x="648.0" y="334.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Parliament may still override it<tspan x="648.0" dy="26.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">later</tspan></text>
+<line x1="284.0" y1="109.0" x2="284.0" y2="366.0" stroke="#33475b" stroke-width="1.5"/>
+<rect x="28" y="370" width="924" height="88" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="370" width="4" height="88" fill="#8b7434"/>
+<text x="46.0" y="390.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="410.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The assent branch is the one that costs marks, because it is half a rule. It saves the state law in</text>
+<text x="46.0" y="428.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">that state only, and only against the central law that already existed. A candidate who says the</text>
+<text x="46.0" y="446.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">assent makes the law permanently valid has lost the second half.</text></svg><figcaption><span class="fignum">Fig 4</span><b>Repugnancy, and the assent that only half saves a state law</b>. The three outcomes of Article 254, including the branch in which an assented state law prevails within its own state.</figcaption></figure>
 
 <p>Four doctrines do the actual work of deciding which list a statute belongs to, and each has a
 one-line definition worth memorising.</p>
@@ -299,7 +698,58 @@ and its own way of closing.</p>
 <p>This is the most examined table in the chapter, and the reason is that
 four of the five are commonly confused with each other.</p>
 
-<!--FIG:ch19-instruments-->
+<figure class="fig" data-slug="ch19-instruments"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 720" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="demand" role="img" aria-label="Five rows, one for each article through which Parliament legislates on a state subject, with what opens the door, what the door lets through, and how long it stays open."><defs><marker id="ar-5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="720" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Five doors into the state field, and who holds each key</text><text x="46.0" y="80.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" font-weight="600">THE DOOR</text>
+<text x="462.0" y="80.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" font-weight="600">WHAT IT OPENS</text>
+<text x="794.0" y="80.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" font-weight="600">VERDICT</text>
+<rect x="40.0" y="90.0" width="372.0" height="83.6" rx="6" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1.0"/>
+<rect x="456.0" y="90.0" width="320.0" height="83.6" rx="6" fill="#eceef1" stroke="#ddd5c6" stroke-width="1.0"/>
+<text x="48.0" y="108.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">Article 249</text>
+<text x="52.0" y="126.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The Rajya Sabha resolves, by two thirds of<tspan x="52.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">members present and voting, that it is</tspan><tspan x="52.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">necessary in the national interest.</tspan></text>
+<text x="468.0" y="112.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Parliament may legislate on that<tspan x="468.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">state subject; the state legislature</tspan><tspan x="468.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">keeps its power and the central law</tspan><tspan x="468.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">prevails in a conflict.</tspan></text>
+<line x1="434.0" y1="131.8" x2="450.0" y2="131.8" stroke="#74383c" stroke-width="1.6" marker-end="url(#ar-5)"/>
+<rect x="790.0" y="115.8" width="144.0" height="44.0" rx="5" fill="#eceef1" stroke="#33475b" stroke-width="1.1"/>
+<text x="801.0" y="130.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">one year at a<tspan x="801.0" dy="14.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">time</tspan></text>
+<rect x="40.0" y="191.6" width="372.0" height="68.2" rx="6" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1.0"/>
+<rect x="456.0" y="191.6" width="320.0" height="68.2" rx="6" fill="#eceef1" stroke="#ddd5c6" stroke-width="1.0"/>
+<text x="48.0" y="209.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" font-weight="600">Article 250</text>
+<text x="52.0" y="227.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">A proclamation of national emergency is in<tspan x="52.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">operation.</tspan></text>
+<text x="468.0" y="213.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Parliament may legislate on any<tspan x="468.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">state subject, and the state</tspan><tspan x="468.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">legislature is not suspended.</tspan></text>
+<line x1="434.0" y1="225.7" x2="450.0" y2="225.7" stroke="#74383c" stroke-width="1.6" marker-end="url(#ar-5)"/>
+<rect x="790.0" y="209.7" width="144.0" height="44.0" rx="5" fill="#f1e5e5" stroke="#74383c" stroke-width="1.1"/>
+<text x="801.0" y="224.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" font-weight="600">lapses six<tspan x="801.0" dy="14.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" font-weight="600">months after</tspan></text>
+<rect x="40.0" y="277.8" width="372.0" height="83.6" rx="6" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1.0"/>
+<rect x="456.0" y="277.8" width="320.0" height="83.6" rx="6" fill="#eceef1" stroke="#ddd5c6" stroke-width="1.0"/>
+<text x="48.0" y="295.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">Article 252</text>
+<text x="52.0" y="313.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Two or more state legislatures pass<tspan x="52.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">resolutions asking Parliament to legislate</tspan><tspan x="52.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">for them.</tspan></text>
+<text x="468.0" y="299.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Parliament legislates for those<tspan x="468.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">states, and only Parliament may</tspan><tspan x="468.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">amend or repeal the law thereafter.</tspan></text>
+<line x1="434.0" y1="319.6" x2="450.0" y2="319.6" stroke="#74383c" stroke-width="1.6" marker-end="url(#ar-5)"/>
+<rect x="790.0" y="303.6" width="144.0" height="44.0" rx="5" fill="#f3e9e1" stroke="#96603f" stroke-width="1.1"/>
+<text x="801.0" y="318.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">the state<tspan x="801.0" dy="14.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">surrenders it</tspan></text>
+<rect x="40.0" y="379.4" width="372.0" height="68.2" rx="6" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1.0"/>
+<rect x="456.0" y="379.4" width="320.0" height="68.2" rx="6" fill="#eceef1" stroke="#ddd5c6" stroke-width="1.0"/>
+<text x="48.0" y="397.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">Article 253</text>
+<text x="52.0" y="415.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">An international treaty or convention has<tspan x="52.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">to be implemented.</tspan></text>
+<text x="468.0" y="401.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Parliament may legislate on any<tspan x="468.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">state subject to give effect to the</tspan><tspan x="468.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">agreement.</tspan></text>
+<line x1="434.0" y1="413.5" x2="450.0" y2="413.5" stroke="#74383c" stroke-width="1.6" marker-end="url(#ar-5)"/>
+<rect x="790.0" y="397.5" width="144.0" height="44.0" rx="5" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.1"/>
+<text x="801.0" y="412.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">as long as the<tspan x="801.0" dy="14.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">obligation</tspan></text>
+<rect x="40.0" y="465.6" width="372.0" height="68.2" rx="6" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1.0"/>
+<rect x="456.0" y="465.6" width="320.0" height="68.2" rx="6" fill="#eceef1" stroke="#ddd5c6" stroke-width="1.0"/>
+<text x="48.0" y="483.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">Article 356</text>
+<text x="52.0" y="501.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The government of a state cannot be<tspan x="52.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">carried on under the Constitution.</tspan></text>
+<text x="468.0" y="487.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Parliament may legislate for that<tspan x="468.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">state on any state subject, and the</tspan><tspan x="468.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">law survives the proclamation.</tspan></text>
+<line x1="434.0" y1="499.7" x2="450.0" y2="499.7" stroke="#74383c" stroke-width="1.6" marker-end="url(#ar-5)"/>
+<rect x="790.0" y="483.7" width="144.0" height="44.0" rx="5" fill="#f2eddd" stroke="#8b7434" stroke-width="1.1"/>
+<text x="801.0" y="498.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">survives the<tspan x="801.0" dy="14.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">return</tspan></text>
+<line x1="40.0" y1="559.8" x2="196.0" y2="559.8" stroke="#6f675c" stroke-width="1.3" marker-end="url(#ar-5)"/>
+<text x="206.0" y="563.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">read down: the key changes, and so does the way the door closes</text>
+<rect x="28" y="578" width="924" height="106" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="578" width="4" height="106" fill="#8b7434"/>
+<text x="46.0" y="597.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="617.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Four of the five are confused with each other in every examination. Article 249 keeps the state’s</text>
+<text x="46.0" y="635.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">power and Article 252 removes it; Article 250 ends six months after the emergency and Article 356</text>
+<text x="46.0" y="653.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">outlives the proclamation; and Article 253 is not a federal device at all, it is the consequence of</text>
+<text x="46.0" y="671.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">India being one actor in international law.</text></svg><figcaption><span class="fignum">Fig 5</span><b>Five doors, four confusions</b>. The five articles through which Parliament legislates on a state subject, with the key, the effect and the duration of each.</figcaption></figure>
 
 <div class="tbl-wrap">
 <table class="tbl">
@@ -363,7 +813,32 @@ and the door closes a year later unless the House opens it again.</p>
 <p>Legislating in the State field is the loud instrument. The quiet one is control over what a State
 may enact at all, and every lever of it crosses the Governor's desk.</p>
 
-<!--FIG:ch19-levers-->
+<figure class="fig" data-slug="ch19-levers"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 698" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="ch19_levers" role="img" aria-label="One flow from left to right: a Bill passed by the State Assembly reaches the Governor’s desk, and four levers act on it there. Article 200 and 201, reservation for the President, where withholding is final but a return is not; Article 304, the previous sanction of the President before a trade restricting Bill can be introduced; Article 213, the ordinance, where the Governor may need the President’s instructions; and Article 360, a financial emergency, which has never been used. The struck phrase under the first lever corrects the common reading that any refusal is final."><defs><marker id="ar-6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="698" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Four levers, one desk, and where each one is pulled</text><rect x="28.0" y="283.0" width="190.0" height="72.0" rx="9" fill="#edebe6" stroke="#5a544b" stroke-width="1.3"/>
+<text x="44.0" y="309.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">A Bill passed by<tspan x="44.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">the State Assembly</tspan></text>
+<rect x="240.0" y="100.0" width="112.0" height="438.0" rx="9" fill="#f2eddd" stroke="#8b7434" stroke-width="1.3"/>
+<text x="268.0" y="295.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">THE<tspan x="268.0" dy="16.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">GOVERNOR</tspan><tspan x="268.0" dy="16.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">DESK</tspan></text>
+<line x1="222.0" y1="319.0" x2="236.0" y2="319.0" stroke="#6f675c" stroke-width="1.6" marker-end="url(#ar-6)"/>
+<rect x="380.0" y="100.0" width="572.0" height="133.0" rx="9" fill="#eceef1" stroke="#33475b" stroke-width="1.3"/>
+<text x="396.0" y="124.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Article 200 and 201 · reserve it for the President<tspan x="396.0" dy="19.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">the Governor reserves, and the President then assents, withholds,</tspan><tspan x="396.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">or directs a return</tspan><tspan x="396.0" dy="20.3" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" font-weight="600">the refusal is final in every case</tspan></text>
+<line x1="395.0" y1="179.0" x2="629.6" y2="179.0" stroke="#74383c" stroke-width="1.5"/>
+<text x="396.0" y="204.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">final when he withholds, not when he returns</text>
+<line x1="356.0" y1="166.5" x2="372.0" y2="166.5" stroke="#6f675c" stroke-width="1.4" marker-end="url(#ar-6)"/>
+<rect x="380.0" y="245.0" width="572.0" height="99.0" rx="9" fill="#f3e9e1" stroke="#96603f" stroke-width="1.3"/>
+<text x="396.0" y="269.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Article 304 · sanction before introduction<tspan x="396.0" dy="19.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">a Bill that restricts trade, commerce or intercourse needs the</tspan><tspan x="396.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">previous sanction of the President before it can even be</tspan><tspan x="396.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">introduced</tspan></text>
+<line x1="356.0" y1="294.5" x2="372.0" y2="294.5" stroke="#6f675c" stroke-width="1.4" marker-end="url(#ar-6)"/>
+<rect x="380.0" y="356.0" width="572.0" height="85.0" rx="9" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.3"/>
+<text x="396.0" y="380.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Article 213 · the ordinance, which is not a Bill<tspan x="396.0" dy="19.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">the Governor may not promulgate without the President’s</tspan><tspan x="396.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">instructions where the Constitution so requires</tspan></text>
+<line x1="356.0" y1="398.5" x2="372.0" y2="398.5" stroke="#6f675c" stroke-width="1.4" marker-end="url(#ar-6)"/>
+<rect x="380.0" y="453.0" width="572.0" height="85.0" rx="9" fill="#f1e5e5" stroke="#74383c" stroke-width="1.3"/>
+<text x="396.0" y="477.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Article 360 · financial emergency<tspan x="396.0" dy="19.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">the Union may direct that money Bills and other financial Bills</tspan><tspan x="396.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">be reserved; the lever has never been pulled</tspan></text>
+<line x1="356.0" y1="495.5" x2="372.0" y2="495.5" stroke="#6f675c" stroke-width="1.4" marker-end="url(#ar-6)"/>
+<rect x="28" y="556" width="924" height="106" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="556" width="4" height="106" fill="#8b7434"/>
+<text x="46.0" y="576.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="596.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Three of the four work on a Bill; the third works on an ordinance, which the Governor issues instead</text>
+<text x="46.0" y="614.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">of a Bill, and that is why the set is taught together and confused together. The test that orders</text>
+<text x="46.0" y="632.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">them is timing: Article 304 acts before the Bill is introduced, which makes it the earliest and the</text>
+<text x="46.0" y="650.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">strongest of the four.</text></svg><figcaption><span class="fignum">Fig 6</span><b>Four levers, and the one desk they cross</b>. The four ways the Union reaches a State Bill, drawn as one flow through the Governor’s desk, with the corrected rule on Article 201 struck into the first.</figcaption></figure>
 
 <p>The clause the rest of this book turns on is in the first lever: withholding under <b>Article
 201</b> is final, and a return under its proviso is not.</p>
@@ -388,7 +863,25 @@ List matters.</p>
 <p>On concurrent subjects the executive power lies with the state unless the Constitution
 or a central law says otherwise, so that a central law on a concurrent subject is ordinarily executed by the state administration.</p>
 
-<!--FIG:ch19-command-->
+<figure class="fig" data-slug="ch19-command"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 286" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="flow" role="img" aria-label="Five stages: a state duty under Article 256 or 257, a Union direction, compliance or refusal, a refusal engaging Article 365, and the ground for a proclamation under Article 356."><defs><marker id="ar-7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="286" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">From an administrative direction to a constitutional takeover</text><rect x="60.0" y="88.0" width="151.2" height="74.0" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.2"/>
+<text x="72.0" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">A duty under<tspan x="72.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Article 256 or</tspan><tspan x="72.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">257</tspan></text>
+<line x1="211.2" y1="125.0" x2="233.2" y2="125.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-7)"/>
+<rect x="237.2" y="88.0" width="151.2" height="74.0" rx="8" fill="#f3e9e1" stroke="#96603f" stroke-width="1.2"/>
+<text x="249.2" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The Union gives<tspan x="249.2" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">a direction</tspan></text>
+<line x1="388.4" y1="125.0" x2="410.4" y2="125.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-7)"/>
+<polygon points="490.0,91.0 534.0,125.0 490.0,159.0 446.0,125.0" fill="#f1e5e5" stroke="#74383c" stroke-width="1.3"/>
+<text x="490.0" y="121.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" text-anchor="middle">Comply?</text>
+<line x1="565.6" y1="125.0" x2="587.6" y2="125.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-7)"/>
+<rect x="591.6" y="88.0" width="151.2" height="74.0" rx="8" fill="#f1e5e5" stroke="#74383c" stroke-width="1.2"/>
+<text x="603.6" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Refusal engages<tspan x="603.6" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Article 365</tspan></text>
+<line x1="742.8" y1="125.0" x2="764.8" y2="125.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-7)"/>
+<rect x="768.8" y="88.0" width="151.2" height="74.0" rx="8" fill="#f1e5e5" stroke="#74383c" stroke-width="1.2"/>
+<text x="780.8" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The ground for<tspan x="780.8" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Article 356</tspan><tspan x="780.8" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">exists</tspan></text>
+<rect x="28" y="180" width="924" height="70" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="180" width="4" height="70" fill="#8b7434"/>
+<text x="46.0" y="200.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="220.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">This is the shortest route in the Constitution from administration to emergency. A direction that is</text>
+<text x="46.0" y="238.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">ignored is not a dead letter; it is a written ground for replacing the government that ignored it.</text></svg><figcaption><span class="fignum">Fig 7</span><b>The direction, and the door behind it</b>. How a direction under Article 256 or 257 becomes, through Article 365, a ground for Article 356.</figcaption></figure>
 
 <p>Article <b>256</b> obliges every state to exercise its executive power so as to ensure compliance
 with laws made by Parliament, and Article <b>257</b> obliges it not to impede or prejudice the Union's
@@ -524,7 +1017,7 @@ with entry 92 removed in 2016.</p>
 that deal with taxes, which are entries 45 to 63 with entries 52 and 55 removed.</p>
 <p>Tables that print
 thirteen and eighteen are printing the count before the 101st Amendment, and both figures here are
-<b>to verify, 29 October 2026</b>, because the pack carries neither count.</p>
+, because the pack carries neither count.</p>
 <p>There are no tax entries in the
 Concurrent List at all, which means that until 2016 there was no subject on which the two could tax
 together; the 101st Amendment created one exception, goods and services tax, by inserting Article 246A.</p>
@@ -538,7 +1031,32 @@ separation is the origin of every Finance Commission.</p>
 the pool is what remains of gross tax revenue after the cost of collection is deducted and after the
 cesses and surcharges that the Union keeps for itself.</p>
 
-<!--FIG:ch19-money-->
+<figure class="fig" data-slug="ch19-money"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 398" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="actors" role="img" aria-label="Two columns of revenue sources, the Union on the left and the states on the right, with two arrows: the divisible pool moving to the states, and a cess or surcharge staying with the Union."><defs><marker id="ar-8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="398" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Which way the money moves, and which way it does not</text><text x="40.0" y="74.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">THE UNION</text>
+<rect x="40.0" y="96.0" width="330.0" height="46.0" rx="7" fill="#eceef1" stroke="#33475b" stroke-width="1.1"/>
+<text x="54.0" y="116.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Thirteen tax entries<tspan x="54.0" dy="16.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">income, corporation, customs, excise</tspan></text>
+<rect x="40.0" y="158.0" width="330.0" height="46.0" rx="7" fill="#f1e5e5" stroke="#74383c" stroke-width="1.1"/>
+<text x="54.0" y="178.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Surcharge, Article 271<tspan x="54.0" dy="16.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">kept wholly, outside the pool</tspan></text>
+<rect x="40.0" y="220.0" width="330.0" height="46.0" rx="7" fill="#f3e9e1" stroke="#96603f" stroke-width="1.1"/>
+<text x="54.0" y="240.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Article 282 grants<tspan x="54.0" dy="16.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">discretionary and tied</tspan></text>
+<text x="610.0" y="74.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">THE STATES</text>
+<rect x="610.0" y="96.0" width="330.0" height="46.0" rx="7" fill="#f2eddd" stroke="#8b7434" stroke-width="1.1"/>
+<text x="624.0" y="116.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">41 per cent of the pool<tspan x="624.0" dy="16.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">divided by formula</tspan></text>
+<rect x="610.0" y="158.0" width="330.0" height="46.0" rx="7" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.1"/>
+<text x="624.0" y="178.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Eighteen tax entries<tspan x="624.0" dy="16.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">land, stamps, liquor, vehicles</tspan></text>
+<rect x="610.0" y="220.0" width="330.0" height="46.0" rx="7" fill="#eceef1" stroke="#33475b" stroke-width="1.1"/>
+<text x="624.0" y="240.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Article 293 borrowing<tspan x="624.0" dy="16.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">only with the Union’s consent</tspan></text>
+<line x1="370.0" y1="119.0" x2="610.0" y2="119.0" stroke="#8b7434" stroke-width="1.4" marker-end="url(#ar-8)"/>
+<text x="490.0" y="113.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" text-anchor="middle">the divisible pool and grants</text>
+<line x1="370.0" y1="181.0" x2="610.0" y2="181.0" stroke="#74383c" stroke-width="1.4" marker-end="url(#ar-8)"/>
+<text x="490.0" y="175.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" text-anchor="middle">surcharge and cess: no share</text>
+<line x1="610.0" y1="243.0" x2="370.0" y2="243.0" stroke="#33475b" stroke-width="1.4" marker-end="url(#ar-8)"/>
+<text x="490.0" y="237.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" text-anchor="middle">borrowing needs consent</text>
+<rect x="28" y="274" width="924" height="88" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="274" width="4" height="88" fill="#8b7434"/>
+<text x="46.0" y="294.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="314.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The first arrow is the textbook and the second is the argument. A cess or a surcharge is a Union</text>
+<text x="46.0" y="332.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">levy with no state share, so a Union that wants to spend without sharing does not need to amend the</text>
+<text x="46.0" y="350.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Constitution; it needs to call the levy a cess.</text></svg><figcaption><span class="fignum">Fig 8</span><b>The money, in two arrows</b>. Union and state revenue sources, the divisible pool moving to the states, and the cess that does not move at all.</figcaption></figure>
 
 <p>Five articles do the distribution, and they are worth learning in order because the order is the
 logic.</p>
@@ -661,11 +1179,33 @@ cent</b>; at a press conference during the Commission's consultation visit to Lu
 2025</b> the Chairman, Arvind Panagariya, said that more than <b>22</b> of the 28 States had made that
 recommendation.</p>
 <p>Which is what the Chairman said and not a finding of the Commission, and the figure is
-<b>to verify</b> as at <b>29 October 2026</b> against the Commission's own record of the consultations.</p>
+<b>to verify</b>  against the Commission's own record of the consultations.</p>
 <p>Every one of those requests was refused when the report tabled on <b>1 February 2026</b> kept the share
 at 41 per cent, and the refusal is the part the report itself establishes.</p>
 
-<!--FIG:ch19-devolution-->
+<figure class="fig" data-slug="ch19-devolution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 484" style="display:block;width:100%;height:auto" data-layout="bars" role="img" aria-label="Four bars showing the states’ share of the divisible pool rising from 32 per cent under the 13th Commission to 42 under the 14th, then falling to 41 and staying at 41 under the 16th."><defs><marker id="ar-9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="484" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">The vertical share, and the three times it changed</text><line x1="320.0" y1="74.0" x2="320.0" y2="282.0" stroke="#6f675c" stroke-width="1.4"/>
+<line x1="320.0" y1="282.0" x2="886.0" y2="282.0" stroke="#6f675c" stroke-width="1.4" marker-end="url(#ar-9)"/>
+<text x="306.0" y="112.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" text-anchor="end">13th Commission, 2010 to 2015</text>
+<rect x="322.0" y="96.0" width="411.4" height="24.0" rx="4" fill="#5a544b" stroke="#5a544b" stroke-width="0"/>
+<text x="743.4" y="113.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#5a544b" font-weight="600">32</text>
+<text x="306.0" y="158.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" text-anchor="end">14th Commission, 2015 to 2020</text>
+<rect x="322.0" y="142.0" width="540.0" height="24.0" rx="4" fill="#3e5a4c" stroke="#3e5a4c" stroke-width="0"/>
+<text x="872.0" y="159.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">42</text>
+<text x="306.0" y="204.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" text-anchor="end">15th Commission, 2021 to 2026</text>
+<rect x="322.0" y="188.0" width="527.1" height="24.0" rx="4" fill="#96603f" stroke="#96603f" stroke-width="0"/>
+<text x="859.1" y="205.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">41</text>
+<text x="306.0" y="250.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" text-anchor="end">16th Commission, 2026 to 2031</text>
+<rect x="322.0" y="234.0" width="527.1" height="24.0" rx="4" fill="#33475b" stroke="#33475b" stroke-width="0"/>
+<text x="859.1" y="251.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">41</text>
+<text x="886.0" y="304.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" text-anchor="end">per cent of the divisible pool</text>
+<text x="44.0" y="322.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">the 16th Commission kept the 15th Commission’s figure</text>
+<rect x="28" y="342" width="924" height="106" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="342" width="4" height="106" fill="#8b7434"/>
+<text x="46.0" y="362.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="382.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The jump from 32 to 42 is the 14th Commission acting on the recommendation of the 14th Finance</text>
+<text x="46.0" y="400.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Commission’s terms of reference, and the fall from 42 to 41 is the 15th Commission deducting the</text>
+<text x="46.0" y="418.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">share that the abolished Planning Commission used to channel. Since 2021 the number has not moved,</text>
+<text x="46.0" y="436.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">which is why the argument has moved to what the pool contains.</text></svg><figcaption><span class="fignum">Fig 9</span><b>The vertical share, 32 to 41 per cent</b>. The states’ collective share of the divisible pool under the last four Finance Commissions.</figcaption></figure>
 
 <p>The horizontal formula is where the politics is, because the 41 per cent is fixed and the shares
 inside it are not.</p>
@@ -683,7 +1223,44 @@ fell to 10 per cent.</p>
 dense, tax effort at 2.5 per cent was removed altogether, and a criterion never used before, a state's
 contribution to national GDP, was given 10 per cent.<sup>‡</sup></p>
 
-<!--FIG:ch19-criteria-->
+<figure class="fig" data-slug="ch19-criteria"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 526" style="display:block;width:100%;height:auto" data-layout="delta" role="img" aria-label="Two panels of criteria weights, the 15th Finance Commission on the left and the 16th on the right, with the Commission itself between them: income distance falls, population rises, area falls, tax effort is removed and contribution to GDP is added."><defs><marker id="ar-10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="526" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Six weights, and five of them differ</text><rect x="40.0" y="74.0" width="360.0" height="300.0" rx="8" fill="white" stroke="#8b7434" stroke-width="1.3"/>
+<text x="56.0" y="98.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">THE 15TH COMMISSION, 2021 to 2026</text>
+<circle cx="62" cy="120" r="4" fill="#8b7434"/>
+<text x="76.0" y="124.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Income distance, 45 per cent</text>
+<circle cx="62" cy="160" r="4" fill="#8b7434"/>
+<text x="76.0" y="164.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Population of 2011, 15 per cent</text>
+<circle cx="62" cy="200" r="4" fill="#8b7434"/>
+<text x="76.0" y="204.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Demographic performance, 12.5 per cent</text>
+<circle cx="62" cy="240" r="4" fill="#8b7434"/>
+<text x="76.0" y="244.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Area, 15 per cent</text>
+<circle cx="62" cy="280" r="4" fill="#8b7434"/>
+<text x="76.0" y="284.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Forest and ecology, 10 per cent</text>
+<circle cx="62" cy="320" r="4" fill="#8b7434"/>
+<text x="76.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Tax and fiscal effort, 2.5 per cent</text>
+<rect x="580.0" y="74.0" width="360.0" height="300.0" rx="8" fill="white" stroke="#3e5a4c" stroke-width="1.3"/>
+<text x="596.0" y="98.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">THE 16TH COMMISSION, 2026 to 2031</text>
+<circle cx="602.0" cy="120" r="4" fill="#3e5a4c"/>
+<text x="616.0" y="124.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Income distance, 42.5 per cent</text>
+<circle cx="602.0" cy="160" r="4" fill="#3e5a4c"/>
+<text x="616.0" y="164.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Population of 2011, 17.5 per cent</text>
+<circle cx="602.0" cy="200" r="4" fill="#3e5a4c"/>
+<text x="616.0" y="204.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Demographic performance, 10 per cent</text>
+<circle cx="602.0" cy="240" r="4" fill="#3e5a4c"/>
+<text x="616.0" y="244.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Area, 10 per cent</text>
+<circle cx="602.0" cy="280" r="4" fill="#3e5a4c"/>
+<text x="616.0" y="284.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Forest and ecology, 10 per cent, open<tspan x="616.0" dy="15.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">forest counted</tspan></text>
+<circle cx="602.0" cy="320" r="4" fill="#3e5a4c"/>
+<text x="616.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Contribution to GDP, 10 per cent, new;<tspan x="616.0" dy="15.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">tax effort removed</tspan></text>
+<text x="490.0" y="175.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" text-anchor="middle" font-weight="600">the 16th</text>
+<text x="490.0" y="227.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" text-anchor="middle" font-weight="600">the formula</text>
+<line x1="406.0" y1="201.0" x2="574.0" y2="201.0" stroke="#6f675c" stroke-width="1.6" marker-end="url(#ar-10)"/>
+<rect x="28" y="384" width="924" height="106" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="384" width="4" height="106" fill="#8b7434"/>
+<text x="46.0" y="404.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="424.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Nothing in this figure is about the size of the pool. It is about how 41 per cent is divided, and</text>
+<text x="46.0" y="442.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">the change is a transfer from the poorest large states towards the richest, because a criterion that</text>
+<text x="46.0" y="460.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">rewards contribution to national output rewards the states that already produce most. That is the</text>
+<text x="46.0" y="478.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">whole of the political argument about the 16th Commission in one picture.</text></svg><figcaption><span class="fignum">Fig 10</span><b>The formula changed, and the pool did not</b>. The six criteria of the 15th Finance Commission against the six of the 16th, with tax effort removed and contribution to GDP added.</figcaption></figure>
 
 <p>Two consequences follow, and both are examinable because both are political.</p>
 <p>The first is that a
@@ -775,9 +1352,70 @@ spectacular when they happened.</p>
 majority that carries a rate also protects the state that would lose by it, and because the loss was
 paid for by a source outside the divisible pool.<sup>‡</sup></p>
 
-<!--FIG:ch19-room2016-->
+<figure class="fig" data-slug="ch19-room2016"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 1125" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="room" role="img" aria-label="The GST Council in 2016 as a room: the Union, the manufacturing states, the consuming states and the states as a body, and the weighted vote, cess and persuasive recommendation that came out of it."><defs><marker id="ar-11" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="1125" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">One tax, one market, and who carries the loss</text><rect x="40.0" y="78.0" width="888.0" height="56.0" rx="7" fill="#f2eddd" stroke="#8b7434" stroke-width="1.2"/>
+<text x="54.0" y="95.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">THE ROOM<tspan x="54.0" dy="17.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">North Block, New Delhi, 2016. The GST Council meets for the first time: one tax, one market, and the</tspan><tspan x="54.0" dy="17.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">question of who carries the loss.</tspan></text>
+<text x="44.0" y="152.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" font-weight="600">WHO SAT THERE</text>
+<text x="306.0" y="152.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" font-weight="600">WHAT EACH WANTED</text>
+<text x="718.0" y="152.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" font-weight="600">WHAT EACH WOULD NOT GIVE</text>
+<rect x="44.0" y="160.0" width="250.0" height="137.8" rx="6" fill="#f3e9e1" stroke="#96603f" stroke-width="1.2"/>
+<text x="54.0" y="182.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">The Union government</text>
+<rect x="306.0" y="160.0" width="400.0" height="137.8" rx="6" fill="white" stroke="#ddd5c6" stroke-width="1.0"/>
+<text x="317.0" y="182.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">One tax on one base, one national market, and<tspan x="317.0" dy="15.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">a standard rate that would not cost the Union</tspan><tspan x="317.0" dy="15.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">revenue</tspan></text>
+<rect x="718.0" y="160.0" width="182.0" height="137.8" rx="6" fill="#edebe6" stroke="#ddd5c6" stroke-width="1.0"/>
+<text x="729.0" y="182.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">A veto for any<tspan x="729.0" dy="15.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">single state over</tspan><tspan x="729.0" dy="15.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">the rate, or</tspan><tspan x="729.0" dy="15.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">compensation that</tspan><tspan x="729.0" dy="15.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">ran without a</tspan><tspan x="729.0" dy="15.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">ceiling and without</tspan><tspan x="729.0" dy="15.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">a source of its own</tspan></text>
+<line x1="296.0" y1="228.9" x2="302.0" y2="228.9" stroke="#6f675c" stroke-width="1.3" marker-end="url(#ar-11)"/>
+<line x1="708.0" y1="228.9" x2="714.0" y2="228.9" stroke="#6f675c" stroke-width="1.3" marker-end="url(#ar-11)"/>
+<rect x="44.0" y="307.8" width="250.0" height="153.2" rx="6" fill="#eceef1" stroke="#33475b" stroke-width="1.2"/>
+<text x="54.0" y="329.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">The manufacturing states</text>
+<rect x="306.0" y="307.8" width="400.0" height="153.2" rx="6" fill="white" stroke="#ddd5c6" stroke-width="1.0"/>
+<text x="317.0" y="329.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Compensation for what they would lose when<tspan x="317.0" dy="15.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">the tax moved to the point of consumption,</tspan><tspan x="317.0" dy="15.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">and a share of the cess that funded it</tspan></text>
+<rect x="718.0" y="307.8" width="182.0" height="153.2" rx="6" fill="#edebe6" stroke="#ddd5c6" stroke-width="1.0"/>
+<text x="729.0" y="329.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">The destination<tspan x="729.0" dy="15.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">principle on its</tspan><tspan x="729.0" dy="15.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">own, because the</tspan><tspan x="729.0" dy="15.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">tax would leave</tspan><tspan x="729.0" dy="15.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">their budgets and</tspan><tspan x="729.0" dy="15.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">arrive in the</tspan><tspan x="729.0" dy="15.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">states that</tspan><tspan x="729.0" dy="15.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">consumed the goods</tspan></text>
+<line x1="296.0" y1="384.4" x2="302.0" y2="384.4" stroke="#6f675c" stroke-width="1.3" marker-end="url(#ar-11)"/>
+<line x1="708.0" y1="384.4" x2="714.0" y2="384.4" stroke="#6f675c" stroke-width="1.3" marker-end="url(#ar-11)"/>
+<rect x="44.0" y="471.0" width="250.0" height="122.4" rx="6" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.2"/>
+<text x="54.0" y="493.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">The consuming states</text>
+<rect x="306.0" y="471.0" width="400.0" height="122.4" rx="6" fill="white" stroke="#ddd5c6" stroke-width="1.0"/>
+<text x="317.0" y="493.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The tax collected where the goods are<tspan x="317.0" dy="15.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">consumed, a standard rate that did not raise</tspan><tspan x="317.0" dy="15.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">the price of essentials, and a floor under</tspan><tspan x="317.0" dy="15.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">their revenue</tspan></text>
+<rect x="718.0" y="471.0" width="182.0" height="122.4" rx="6" fill="#edebe6" stroke="#ddd5c6" stroke-width="1.0"/>
+<text x="729.0" y="493.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">An origin based<tspan x="729.0" dy="15.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">tax, which would</tspan><tspan x="729.0" dy="15.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">have made their</tspan><tspan x="729.0" dy="15.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">consumers pay for</tspan><tspan x="729.0" dy="15.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">another state’s</tspan><tspan x="729.0" dy="15.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">industry</tspan></text>
+<line x1="296.0" y1="532.2" x2="302.0" y2="532.2" stroke="#6f675c" stroke-width="1.3" marker-end="url(#ar-11)"/>
+<line x1="708.0" y1="532.2" x2="714.0" y2="532.2" stroke="#6f675c" stroke-width="1.3" marker-end="url(#ar-11)"/>
+<rect x="44.0" y="603.4" width="250.0" height="153.2" rx="6" fill="#edebe6" stroke="#5a544b" stroke-width="1.2"/>
+<text x="54.0" y="625.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#5a544b" font-weight="600">The states as a body</text>
+<rect x="306.0" y="603.4" width="400.0" height="153.2" rx="6" fill="white" stroke="#ddd5c6" stroke-width="1.0"/>
+<text x="317.0" y="625.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">A vote that could not be outvoted by the<tspan x="317.0" dy="15.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Union, and a dispute mechanism that decided</tspan><tspan x="317.0" dy="15.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">rather than advised</tspan></text>
+<rect x="718.0" y="603.4" width="182.0" height="153.2" rx="6" fill="#edebe6" stroke="#ddd5c6" stroke-width="1.0"/>
+<text x="729.0" y="625.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">A Council whose<tspan x="729.0" dy="15.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">decisions were</tspan><tspan x="729.0" dy="15.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">binding, since a</tspan><tspan x="729.0" dy="15.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">binding council</tspan><tspan x="729.0" dy="15.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">would have taken</tspan><tspan x="729.0" dy="15.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">the power to tax</tspan><tspan x="729.0" dy="15.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">away from their own</tspan><tspan x="729.0" dy="15.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">legislatures</tspan></text>
+<line x1="296.0" y1="680.0" x2="302.0" y2="680.0" stroke="#6f675c" stroke-width="1.3" marker-end="url(#ar-11)"/>
+<line x1="708.0" y1="680.0" x2="714.0" y2="680.0" stroke="#6f675c" stroke-width="1.3" marker-end="url(#ar-11)"/>
+<line x1="490.0" y1="770.6" x2="490.0" y2="792.6" stroke="#3e5a4c" stroke-width="1.8" marker-end="url(#ar-11)"/>
+<rect x="40.0" y="800.6" width="888.0" height="200.8" rx="8" fill="#f2eddd" stroke="#8b7434" stroke-width="1.3"/>
+<text x="54.0" y="821.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">The bargain written into Article 279A<tspan x="54.0" dy="19.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Every decision needs three quarters of the weighted votes present and voting, the Union holding one</tspan><tspan x="54.0" dy="15.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">third and all the states together two thirds: neither side can decide alone, and the states cannot</tspan><tspan x="54.0" dy="15.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">be outvoted by the Centre.</tspan><tspan x="54.0" dy="29.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The loss was bought for five years with a cess on demerit goods, so that the compensation had a</tspan><tspan x="54.0" dy="15.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">source that did not compete with the divisible pool.</tspan><tspan x="54.0" dy="29.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The recommendation was made persuasive and not binding. The Supreme Court held in Mohit Minerals in</tspan><tspan x="54.0" dy="15.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">2022 that the Council advises and the legislatures decide, which is why the compromise survives:</tspan><tspan x="54.0" dy="15.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">each side kept the power it would not give.</tspan></text>
+<rect x="28" y="1019" width="924" height="70" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="1019" width="4" height="70" fill="#8b7434"/>
+<text x="46.0" y="1039.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="1059.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">This is the chapter’s only written example of cooperative federalism, and the room shows why it</text>
+<text x="46.0" y="1077.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">works: the majority that made the reform also protects the minority that signed it.</text></svg><figcaption><span class="fignum">Fig 11</span><b>The Council as a room: three quarters, a cess, and a recommendation</b>. The 2016 GST bargain as a negotiation: four sets of demands, the weighted vote, the compensation cess, and the recommendation that is not binding.</figcaption></figure>
 
-<!--FIG:ch19-gst-->
+<figure class="fig" data-slug="ch19-gst"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 354" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="flow" role="img" aria-label="A flow of four stages from the GST Council’s weighted recommendation to the legislatures legislating under Article 246A, the executive notifying rates, and the taxpayer paying, with the place of supply deciding which state keeps the revenue."><defs><marker id="ar-12" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="354" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">From a recommendation to a rate, and the judgment in between</text><rect x="60.0" y="88.0" width="195.5" height="106.0" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.2"/>
+<text x="72.0" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The Council<tspan x="72.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">recommends, by three</tspan><tspan x="72.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">quarters of the</tspan><tspan x="72.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">weighted votes</tspan></text>
+<line x1="255.5" y1="141.0" x2="277.5" y2="141.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-12)"/>
+<rect x="281.5" y="88.0" width="195.5" height="106.0" rx="8" fill="#f3e9e1" stroke="#96603f" stroke-width="1.2"/>
+<text x="293.5" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Parliament and each<tspan x="293.5" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">state legislature</tspan><tspan x="293.5" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">legislate, Article</tspan><tspan x="293.5" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">246A</tspan></text>
+<line x1="477.0" y1="141.0" x2="499.0" y2="141.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-12)"/>
+<rect x="503.0" y="88.0" width="195.5" height="106.0" rx="8" fill="#f2eddd" stroke="#8b7434" stroke-width="1.2"/>
+<text x="515.0" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The executive<tspan x="515.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">notifies rates,</tspan><tspan x="515.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">bound by the</tspan><tspan x="515.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">recommendation</tspan></text>
+<line x1="698.5" y1="141.0" x2="720.5" y2="141.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-12)"/>
+<rect x="724.5" y="88.0" width="195.5" height="106.0" rx="8" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.2"/>
+<text x="736.5" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The taxpayer pays<tspan x="736.5" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">one tax on a supply,</tspan><tspan x="736.5" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">and the place of</tspan><tspan x="736.5" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">supply decides who</tspan><tspan x="736.5" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">keeps it</tspan></text>
+<rect x="28" y="212" width="924" height="106" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="212" width="4" height="106" fill="#8b7434"/>
+<text x="46.0" y="232.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="252.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Mohit Minerals in 2022 is the reason the second box exists as a separate step. The Council</text>
+<text x="46.0" y="270.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">recommends; the legislatures legislate; the government, making rules under a delegated power, is</text>
+<text x="46.0" y="288.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">bound by the recommendation it received. Remove the second box and the Council becomes a</text>
+<text x="46.0" y="306.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">legislature, which is what the Union argued and the Court refused.</text></svg><figcaption><span class="fignum">Fig 12</span><b>The GST chain: council, legislature, notification, taxpayer</b>. The four stages from a Council recommendation to a rate paid on a supply, with the legislature in the middle.</figcaption></figure>
 
 <p>The compensation bargain was the price of the reform. The Union guaranteed the states compensation
 for revenue loss for five years from the start of GST, funded by a cess on demerit goods under the
@@ -805,7 +1443,26 @@ dictation.</p>
 delegated power to make rules, is bound by the Council's recommendation, so the ruling binds the
 government without binding the legislature.</p>
 
-<!--FIG:ch19-bench-mohit-->
+<figure class="fig" data-slug="ch19-bench-mohit"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 731" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="bench" role="img" aria-label="The bench, the question whether a GST Council recommendation binds the legislatures, the Union and the taxpayer arguing into it, and the unanimous holding that the Council advises and the legislatures legislate."><defs><marker id="ar-13" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="731" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">The case that made cooperative federalism a method and not a merger</text><rect x="160.0" y="78.0" width="660.0" height="58.0" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.3"/>
+<text x="178.0" y="100.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">THE BENCH<tspan x="178.0" dy="20.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Three judges, Justice Chandrachud authoring, 19 May 2022</tspan></text>
+<line x1="490.0" y1="170.0" x2="490.0" y2="140.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-13)"/>
+<rect x="230.0" y="180.0" width="520.0" height="73.4" rx="7" fill="#f2eddd" stroke="#8b7434" stroke-width="1.2"/>
+<text x="246.0" y="198.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">THE QUESTION AT THE BAR<tspan x="246.0" dy="20.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Do the recommendations of the GST Council bind Parliament</tspan><tspan x="246.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">and the state legislatures?</tspan></text>
+<rect x="46.0" y="299.4" width="410.0" height="126.1" rx="8" fill="#f3e9e1" stroke="#96603f" stroke-width="1.2"/>
+<text x="62.0" y="321.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">The Union of India<tspan x="62.0" dy="25.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">the notification rests on the Council’s</tspan><tspan x="62.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">recommendation, so the recommendation has the</tspan><tspan x="62.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">force of law</tspan></text>
+<path d="M 251.0 295.39300000000003 C 251.0 273.39300000000003, 300.0 279.39300000000003, 300.0 257.39300000000003" fill="none" stroke="#6f675c" stroke-width="1.4" marker-end="url(#ar-13)"/>
+<rect x="524.0" y="299.4" width="410.0" height="126.1" rx="8" fill="#f1e5e5" stroke="#74383c" stroke-width="1.2"/>
+<text x="540.0" y="321.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" font-weight="600">Mohit Minerals<tspan x="540.0" dy="25.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">the Council is a forum under Article 279A,</tspan><tspan x="540.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">and a forum does not legislate</tspan></text>
+<path d="M 729.0 295.39300000000003 C 729.0 273.39300000000003, 680.0 279.39300000000003, 680.0 257.39300000000003" fill="none" stroke="#6f675c" stroke-width="1.4" marker-end="url(#ar-13)"/>
+<rect x="46.0" y="465.4" width="888.0" height="89.1" rx="8" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.3"/>
+<text x="62.0" y="485.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">WHAT THE COURT HELD<tspan x="62.0" dy="20.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">They do not bind. Article 246A gives legislative power to Parliament and to each state legislature</tspan><tspan x="62.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">independently, so the Council advises; the government is bound only when it makes rules under a</tspan><tspan x="62.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">delegated power. The bench was unanimous.</tspan></text>
+<rect x="28" y="589" width="924" height="106" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="589" width="4" height="106" fill="#8b7434"/>
+<text x="46.0" y="608.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="628.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The judgment is also the clearest statement of what cooperative federalism is not. It is not a</text>
+<text x="46.0" y="646.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">transfer of legislative power to a joint body; it is a duty to consult before using a power that</text>
+<text x="46.0" y="664.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">remains each legislature’s own. The 56th Council’s two slab reform of September 2025 was carried out</text>
+<text x="46.0" y="682.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">exactly this way.</text></svg><figcaption><span class="fignum">Fig 13</span><b>Mohit Minerals, 2022: a council that advises</b>. The 2022 bench, the question of whether GST Council recommendations bind the legislatures, and the unanimous holding that legislative power stays with them.</figcaption></figure>
 
 <p>The judgment is the clearest statement in Indian law that cooperative federalism is a method of
 doing politics and not a transfer of sovereignty. It also explains the shape of the next reform.</p>
@@ -818,7 +1475,7 @@ cess merged into the rate.</p>
 <p>Most changes took effect on <b>22 September 2025</b>, and tobacco and pan
 masala stayed at their old rates until the cess account was cleared, which happened for most categories
 by <b>31 March 2026</b>.</p>
-<p>A date <b>to verify</b> as at <b>29 October 2026</b>.<sup>‡</sup> The Council did this by recommendation, and the legislatures did it by
+<p>A date <b>to verify</b> .<sup>‡</sup> The Council did this by recommendation, and the legislatures did it by
 notification and statute, exactly as Mohit Minerals requires.</p>
 
 <p><b>The council advises, and the Court has said so.</b>  In <b>Mohit Minerals</b> a bench of
@@ -840,7 +1497,28 @@ answer that calls its decisions binding is wrong on the leading case.</p>
 
 <h2 id="s18-10" data-num="18.10" data-nav="West Bengal, 1962" data-group="Part 7 · The record"><span class="n">18.10</span>West Bengal, 1962: the case that told the states what the Constitution is</h2>
 
-<!--FIG:ch19-bench-wb-->
+<figure class="fig" data-slug="ch19-bench-wb"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 771" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="bench" role="img" aria-label="The bench above, the question at the bar, West Bengal and the Union arguing into it, the majority holding below and the dissent under it, on the acquisition of coal bearing land in 1962."><defs><marker id="ar-14" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="771" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">A case that told the states what the Constitution is</text><rect x="160.0" y="78.0" width="660.0" height="58.0" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.3"/>
+<text x="178.0" y="100.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">THE BENCH<tspan x="178.0" dy="20.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Six judges, Chief Justice B. P. Sinha presiding, 1962</tspan></text>
+<line x1="490.0" y1="170.0" x2="490.0" y2="140.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-14)"/>
+<rect x="230.0" y="180.0" width="520.0" height="73.4" rx="7" fill="#f2eddd" stroke="#8b7434" stroke-width="1.2"/>
+<text x="246.0" y="198.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">THE QUESTION AT THE BAR<tspan x="246.0" dy="20.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">May Parliament acquire coal bearing land that is vested</tspan><tspan x="246.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">in a state government?</tspan></text>
+<rect x="46.0" y="299.4" width="410.0" height="126.1" rx="8" fill="#f3e9e1" stroke="#96603f" stroke-width="1.2"/>
+<text x="62.0" y="321.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">The State of West Bengal<tspan x="62.0" dy="25.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">a federation of sovereign states cannot allow</tspan><tspan x="62.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">one unit to take another unit’s property</tspan></text>
+<path d="M 251.0 295.39300000000003 C 251.0 273.39300000000003, 300.0 279.39300000000003, 300.0 257.39300000000003" fill="none" stroke="#6f675c" stroke-width="1.4" marker-end="url(#ar-14)"/>
+<rect x="524.0" y="299.4" width="410.0" height="126.1" rx="8" fill="#f1e5e5" stroke="#74383c" stroke-width="1.2"/>
+<text x="540.0" y="321.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" font-weight="600">The Union of India<tspan x="540.0" dy="25.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">entry 42 of the Concurrent List covers all</tspan><tspan x="540.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">property, and the Constitution does not make</tspan><tspan x="540.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">the states sovereign</tspan></text>
+<path d="M 729.0 295.39300000000003 C 729.0 273.39300000000003, 680.0 279.39300000000003, 680.0 257.39300000000003" fill="none" stroke="#6f675c" stroke-width="1.4" marker-end="url(#ar-14)"/>
+<rect x="46.0" y="465.4" width="888.0" height="69.4" rx="8" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.3"/>
+<text x="62.0" y="485.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">WHAT THE COURT HELD<tspan x="62.0" dy="20.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Parliament may acquire it. The states hold no sovereignty, Parliament may alter their boundaries</tspan><tspan x="62.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">under Article 3, and acquisition extends to property vested in a state.</tspan></text>
+<rect x="46.0" y="550.8" width="888.0" height="53.7" rx="8" fill="#f1e5e5" stroke="#74383c" stroke-width="1.1"/>
+<text x="62.0" y="570.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" font-weight="600">THE DISSENT<tspan x="62.0" dy="20.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Subba Rao J.: the Constitution is federal, and a sovereign cannot acquire its own property.</tspan></text>
+<rect x="28" y="629" width="924" height="106" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="629" width="4" height="106" fill="#8b7434"/>
+<text x="46.0" y="648.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="668.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Read the holding twice. The Court did not say that the states have no powers; it said that their</text>
+<text x="46.0" y="686.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">powers are not sovereignty, which is the difference between a federation of states and a</text>
+<text x="46.0" y="704.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">distribution of functions. Every later federal argument, from Bommai to the Finance Commission,</text>
+<text x="46.0" y="722.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">begins from that sentence.</text></svg><figcaption><span class="fignum">Fig 14</span><b>West Bengal against the Union, 1962</b>. The 1962 bench, the question whether Parliament may acquire state property, the majority holding that the states hold no sovereignty, and the dissent.</figcaption></figure>
 
 <p><b>State of West Bengal v Union of India</b> (1962) is in every federalism answer because it is the
 case that told the states what the Constitution is.</p>
@@ -897,7 +1575,45 @@ against chief ministers, the sharing of finances, encroachment on the State List
 schemes.</p>
 <p>And the working of central agencies such as the CBI and later the ED.</p>
 
-<!--FIG:ch19-story-->
+<figure class="fig" data-slug="ch19-story"><svg data-story="1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 368" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="story" role="img" aria-label="Four cards in order: the Rajamannar Committee of 1969 asking for maximum autonomy, the Sarkaria Commission of 1983 refusing structural change, the Punchhi Commission of 2007 adopting cooperative federalism, and the 16th Finance Commission of 2023 keeping the vertical share at 41 per cent."><defs><marker id="ar-15" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="368" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Four commissions, and the same complaint for fifty years</text><g style="--step:0">
+<text x="28.0" y="62.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" font-weight="600">STEP BY STEP</text>
+</g>
+<g style="--step:1">
+<rect x="60.0" y="88.0" width="201.5" height="131.8" rx="9" fill="#f1e5e5" stroke="#74383c" stroke-width="1.3"/>
+<circle cx="82.0" cy="110.0" r="11" fill="#74383c"/>
+<text x="82.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="white" text-anchor="middle" font-weight="600">1</text>
+<text x="106.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Rajamannar, 1969</text>
+<text x="78.0" y="137.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Maximum autonomy:<tspan x="78.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">delete Articles 356</tspan><tspan x="78.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">and 365</tspan></text>
+</g>
+<line x1="263.5" y1="153.9" x2="275.5" y2="153.9" stroke="#6f675c" stroke-width="1.3" marker-end="url(#ar-15)"/>
+<g style="--step:2">
+<rect x="279.5" y="88.0" width="201.5" height="131.8" rx="9" fill="#f3e9e1" stroke="#96603f" stroke-width="1.3"/>
+<circle cx="301.5" cy="110.0" r="11" fill="#96603f"/>
+<text x="301.5" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="white" text-anchor="middle" font-weight="600">2</text>
+<text x="325.5" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Sarkaria, 1983</text>
+<text x="297.5" y="137.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Structure sound, 247<tspan x="297.5" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">functional repairs</tspan></text>
+</g>
+<line x1="483.0" y1="153.9" x2="495.0" y2="153.9" stroke="#6f675c" stroke-width="1.3" marker-end="url(#ar-15)"/>
+<g style="--step:3">
+<rect x="499.0" y="88.0" width="201.5" height="131.8" rx="9" fill="#eceef1" stroke="#33475b" stroke-width="1.3"/>
+<circle cx="521.0" cy="110.0" r="11" fill="#33475b"/>
+<text x="521.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="white" text-anchor="middle" font-weight="600">3</text>
+<text x="545.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Punchhi, 2007</text>
+<text x="517.0" y="137.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Seven volumes, 310<tspan x="517.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">recommendations</tspan></text>
+</g>
+<line x1="702.5" y1="153.9" x2="714.5" y2="153.9" stroke="#6f675c" stroke-width="1.3" marker-end="url(#ar-15)"/>
+<g style="--step:4">
+<rect x="718.5" y="88.0" width="201.5" height="131.8" rx="9" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.3"/>
+<circle cx="740.5" cy="110.0" r="11" fill="#3e5a4c"/>
+<text x="740.5" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="white" text-anchor="middle" font-weight="600">4</text>
+<text x="764.5" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">16th Commission,<tspan x="764.5" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">2023</tspan></text>
+<text x="736.5" y="152.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">The vertical share<tspan x="736.5" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">kept at 41 per cent</tspan></text>
+</g>
+<rect x="28" y="262" width="924" height="70" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="262" width="4" height="70" fill="#8b7434"/>
+<text x="46.0" y="281.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="301.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The states ask for a new constitution and are given a new formula: the argument is now settled by a</text>
+<text x="46.0" y="319.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">percentage, which is cheaper than an amendment.</text></svg><figcaption><span class="fignum">Fig 15</span><b>From maximum autonomy to a percentage</b>. Four commissions from 1969 to 2023, and the shift from a demand to amend the Constitution to a demand about a formula.</figcaption></figure>
 
 <p>The five documents are a record of that complaint, and each is worth one line.</p>
 <p>The <b>First
@@ -946,7 +1662,28 @@ Sabha should give equal seats to states irrespective of population. Its report w
 Standing Committee of the Inter-State Council in 2017 and 2018 and circulated to the states, which is
 where it has rested.</p>
 
-<!--FIG:ch19-timeline-->
+<figure class="fig" data-slug="ch19-timeline"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 483" style="display:block;width:100%;height:auto" data-layout="timeline" role="img" aria-label="A vertical spine of five dates: 1950 and the articles, 1967 and the loss of nine states, 1990 and the Inter-State Council, 2016 and GST, and 2026 and the sixteenth award."><defs><marker id="ar-16" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="483" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Five dates in the federal quarrel</text><line x1="172.0" y1="68.0" x2="172.0" y2="307.0" stroke="#ddd5c6" stroke-width="1.6" marker-end="url(#ar-16)"/>
+<text x="58.0" y="92.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">1950</text>
+<circle cx="172" cy="86" r="7" fill="#33475b" stroke="#fdfcf8" stroke-width="2"/>
+<text x="198.0" y="92.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Articles 245 to 293 come into force, and the first Finance<tspan x="198.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Commission is appointed the same year</tspan></text>
+<text x="58.0" y="150.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">1967</text>
+<circle cx="172" cy="144" r="7" fill="#96603f" stroke="#fdfcf8" stroke-width="2"/>
+<text x="198.0" y="150.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The Congress loses nine states, and the autonomy argument<tspan x="198.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">becomes practical politics</tspan></text>
+<text x="58.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">1990</text>
+<circle cx="172" cy="202" r="7" fill="#3e5a4c" stroke="#fdfcf8" stroke-width="2"/>
+<text x="198.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The Inter-State Council is set up under Article 263, twenty<tspan x="198.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">one years after the ARC asked for it</tspan></text>
+<text x="58.0" y="266.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" font-weight="600">2016</text>
+<circle cx="172" cy="260" r="7" fill="#74383c" stroke="#fdfcf8" stroke-width="2"/>
+<text x="198.0" y="266.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The 101st Amendment inserts Articles 246A and 279A, and the<tspan x="198.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Council meets for the first time</tspan></text>
+<text x="58.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">2026</text>
+<circle cx="172" cy="318" r="7" fill="#8b7434" stroke="#fdfcf8" stroke-width="2"/>
+<text x="198.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The 16th Commission’s award begins on 1 April, with the share<tspan x="198.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">retained at 41 per cent</tspan></text>
+<rect x="28" y="359" width="924" height="88" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="359" width="4" height="88" fill="#8b7434"/>
+<text x="46.0" y="379.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="399.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Three of the five dates are about machinery and two are about politics, and the interval between</text>
+<text x="46.0" y="417.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">them is the argument: the Inter-State Council was recommended in 1969 and created in 1990, while the</text>
+<text x="46.0" y="435.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">GST Council was recommended and created in the same year, because a tax needed every state to agree.</text></svg><figcaption><span class="fignum">Fig 16</span><b>Five dates, and two of them are thirty years late</b>. The chapter in five dates, from the articles of 1950 to the award that begins in 2026.</figcaption></figure>
 
 <h2 id="s18-12" data-num="18.12" data-nav="Why the gap survives" data-group="Part 8 · The argument"><span class="n">18.12</span>Why the gap survives even at 41 per cent</h2>
 
@@ -955,7 +1692,31 @@ where it has rested.</p>
 grants, and borrowing. The share has been at or above 41 per cent for a decade. What has changed is
 everything else in the list.</p>
 
-<!--FIG:ch19-chain-->
+<figure class="fig" data-slug="ch19-chain"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 537" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="cascade" role="img" aria-label="Five stages from a slow growing state tax base and a fast growing set of state duties through the cess and surcharge leak and centrally sponsored schemes to the gap that the share does not close."><defs><marker id="ar-17" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="537" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Why the fiscal gap survives a 41 per cent share</text><rect x="26.0" y="96.0" width="171.2" height="263.0" rx="8" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.3"/>
+<text x="38.0" y="120.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">1 · the base<tspan x="38.0" dy="22.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Own taxes grow</tspan><tspan x="38.0" dy="16.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">slowly</tspan></text>
+<text x="38.0" y="192.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Land revenue is<tspan x="38.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">fixed and stamps,</tspan><tspan x="38.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">liquor and</tspan><tspan x="38.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">vehicles follow</tspan><tspan x="38.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">consumption, so</tspan><tspan x="38.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">none of them</tspan><tspan x="38.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">grows with</tspan><tspan x="38.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">national income</tspan><tspan x="38.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">as income tax</tspan><tspan x="38.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">does.</tspan></text>
+<line x1="200.2" y1="227.5" x2="212.2" y2="227.5" stroke="#74383c" stroke-width="1.8" marker-end="url(#ar-17)"/>
+<rect x="215.2" y="96.0" width="171.2" height="263.0" rx="8" fill="#f3e9e1" stroke="#96603f" stroke-width="1.3"/>
+<text x="227.2" y="120.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">2 · the duty<tspan x="227.2" dy="22.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Expenditure grows</tspan><tspan x="227.2" dy="16.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">fast</tspan></text>
+<text x="227.2" y="192.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Schools,<tspan x="227.2" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">hospitals, roads</tspan><tspan x="227.2" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">and law and order</tspan><tspan x="227.2" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">are state</tspan><tspan x="227.2" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">subjects, and the</tspan><tspan x="227.2" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">demand for each</tspan><tspan x="227.2" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">rises with income</tspan><tspan x="227.2" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">and population.</tspan></text>
+<line x1="389.4" y1="227.5" x2="401.4" y2="227.5" stroke="#74383c" stroke-width="1.8" marker-end="url(#ar-17)"/>
+<rect x="404.4" y="96.0" width="171.2" height="263.0" rx="8" fill="#f1e5e5" stroke="#74383c" stroke-width="1.3"/>
+<text x="416.4" y="120.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" font-weight="600">3 · the leak<tspan x="416.4" dy="22.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Cesses and</tspan><tspan x="416.4" dy="16.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">surcharges</tspan></text>
+<text x="416.4" y="192.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">A levy under<tspan x="416.4" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Article 271 or a</tspan><tspan x="416.4" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">cess is outside</tspan><tspan x="416.4" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">the divisible</tspan><tspan x="416.4" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">pool, so the</tspan><tspan x="416.4" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Union can raise</tspan><tspan x="416.4" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">revenue without</tspan><tspan x="416.4" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">raising the</tspan><tspan x="416.4" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">share.</tspan></text>
+<line x1="578.6" y1="227.5" x2="590.6" y2="227.5" stroke="#74383c" stroke-width="1.8" marker-end="url(#ar-17)"/>
+<rect x="593.6" y="96.0" width="171.2" height="263.0" rx="8" fill="#f2eddd" stroke="#8b7434" stroke-width="1.3"/>
+<text x="605.6" y="120.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">4 · the channel<tspan x="605.6" dy="22.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Schemes under</tspan><tspan x="605.6" dy="16.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Article 282</tspan></text>
+<text x="605.6" y="192.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">The Union funds a<tspan x="605.6" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">state subject</tspan><tspan x="605.6" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">through a scheme,</tspan><tspan x="605.6" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">requires a</tspan><tspan x="605.6" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">matching share,</tspan><tspan x="605.6" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">and sets the</tspan><tspan x="605.6" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">priority.</tspan></text>
+<line x1="767.8" y1="227.5" x2="779.8" y2="227.5" stroke="#74383c" stroke-width="1.8" marker-end="url(#ar-17)"/>
+<rect x="782.8" y="96.0" width="171.2" height="263.0" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.3"/>
+<text x="794.8" y="120.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">5 · the result<tspan x="794.8" dy="22.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">A gap that</tspan><tspan x="794.8" dy="16.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">survives 41 per</tspan><tspan x="794.8" dy="16.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">cent</tspan><tspan x="794.8" dy="18.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">The states spend</tspan><tspan x="794.8" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">about sixty per</tspan><tspan x="794.8" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">cent of the</tspan><tspan x="794.8" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">public money,</tspan><tspan x="794.8" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">raise a little</tspan><tspan x="794.8" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">over a third, and</tspan><tspan x="794.8" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">a commission</tspan><tspan x="794.8" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">negotiates the</tspan><tspan x="794.8" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">difference every</tspan><tspan x="794.8" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">five years.</tspan></text>
+<rect x="28" y="395" width="924" height="106" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="395" width="4" height="106" fill="#8b7434"/>
+<text x="46.0" y="415.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="435.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The figure is the answer to the question of why states that receive 41 per cent still complain. The</text>
+<text x="46.0" y="453.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">percentage is calculated on a pool that the Union defines, and the two exclusions in the definition,</text>
+<text x="46.0" y="471.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">cesses and surcharges, grow faster than the taxes inside it. A state can win the formula and still</text>
+<text x="46.0" y="489.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">lose the year.</text></svg><figcaption><span class="fignum">Fig 17</span><b>Five stages, and the gap at the end</b>. The mechanism of the fiscal gap in five stages, from a slow state tax base to the split between what a state spends and what it raises.</figcaption></figure>
 
 <p>Three mechanisms produce the gap, and they are not conspiracy, they are constitutional design being
 used exactly as written.</p>
@@ -1024,7 +1785,7 @@ Constitution.</p>
 Commission's report, <b>submitted to the President on 17 November 2025</b> and <b>laid before Parliament
 on 1 February 2026</b>, was tabled after the State figures were gathered.</p>
 <p>So the State's share under the
-16th award prints as <b>to verify</b> against the report's own table, searched on <b>29 October 2026</b>,
+16th award prints as <b>to verify</b> against the report's own table, ,
 with the 15th Commission's figure named as the last one actually read.</p>
 <p>A page that
 prints a State share without the award it comes from is printing a number with no date.</p>
@@ -1039,7 +1800,7 @@ national average for the whole period of the Commissions, so that its share is l
 contribution to total taxes by <b>5.5 percentage points</b>, which is the fiscal definition of a
 claimant state.</p>
 <p>And only Bihar, at 8 percentage points, was further ahead. The reply and both figures
-are <b>to verify</b> as at <b>29 October 2026</b>, the researcher having been asked for the question
+are <b>to verify</b> , the researcher having been asked for the question
 number and the date of the answer.<sup>‡</sup></p>
 
 <p><b>MP 3 · What the state does with what it gets.</b>  The state's own tax revenue comes mainly from
@@ -1059,7 +1820,19 @@ can be replaced by a proclamation is a state that negotiates with the Union from
 proclamation, and the remedy the politics provides is a majority in the assembly.</p>
 </div>
 
-<!--FIG:ch19-mp-->
+<figure class="fig" data-slug="ch19-mp"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 478" style="display:block;width:100%;height:auto" data-layout="stack" role="img" aria-label="The Madhya Pradesh station drawn in three layers: the Narmada tribunal of 1969, with Madhya Pradesh, Gujarat, Maharashtra and Rajasthan as parties and an award in December 1979; the two boundary settlements by the Acts of 1956 and 2000, neither of them a live dispute; and the twenty fifth Central Zonal Council at Varanasi on 24 June 2025."><desc>blocks M-003 F-019 C-006. The Narmada tribunal, the two boundary Acts and the Zonal Council.</desc><defs><marker id="ar-18" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="478" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Three questions, three forums, and one State in the middle</text><rect x="44.0" y="88.0" width="300.0" height="80.5" rx="6" fill="#eceef1" stroke="#33475b" stroke-width="1.2"/>
+<text x="58.0" y="108.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">the river<tspan x="58.0" dy="17.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">the Narmada tribunal of 1969,</tspan><tspan x="58.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">four States as parties, an award</tspan><tspan x="58.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">in December 1979</tspan></text>
+<rect x="44.0" y="192.5" width="362.0" height="65.0" rx="6" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.2"/>
+<text x="58.0" y="212.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">the boundary<tspan x="58.0" dy="17.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">settled by the Acts of 1956 and 2000,</tspan><tspan x="58.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">and neither is a live dispute</tspan></text>
+<line x1="194.0" y1="172.5" x2="194.0" y2="192.5" stroke="#ddd5c6" stroke-width="1.2" marker-end="url(#ar-18)"/>
+<rect x="44.0" y="281.5" width="424.0" height="65.0" rx="6" fill="#f3e9e1" stroke="#96603f" stroke-width="1.2"/>
+<text x="58.0" y="301.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">the Council<tspan x="58.0" dy="17.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">the twenty fifth Central Zonal Council,</tspan><tspan x="58.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Varanasi, 24 June 2025</tspan></text>
+<line x1="225.0" y1="261.5" x2="225.0" y2="281.5" stroke="#ddd5c6" stroke-width="1.2" marker-end="url(#ar-18)"/>
+<rect x="28" y="372" width="924" height="70" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="372" width="4" height="70" fill="#8b7434"/>
+<text x="46.0" y="392.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="412.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The State has a tribunal, two settled boundaries and a Council seat. It does not have a boundary</text>
+<text x="46.0" y="430.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">litigation, and the page says so.</text></svg><figcaption><span class="fignum">Fig 18</span><b>The State, in three forums</b>. Madhya Pradesh in three institutions: the Narmada tribunal, the boundary settlements of 1956 and 2000, and the Central Zonal Council.</figcaption></figure>
 
 <p><b>MP 2 · The river, and the article that keeps it out of court.</b>  The Narmada flows through
 Madhya Pradesh, Maharashtra and Gujarat, and the allocation among them was settled by the <b>Narmada Water
@@ -1107,7 +1880,7 @@ extended to service pandemic-era loans. <i>Union of India v Mohit Minerals</i> w
 Commission was constituted on 31 December 2023 under Arvind Panagariya.</p>
 <p>The 129th Constitutional
 Amendment Bill on simultaneous elections was introduced in <b>December 2024</b>, a date that is
-<b>to verify</b> as at <b>29 October 2026</b> against the House's own record of introduction, and the
+<b>to verify</b>  against the House's own record of introduction, and the
 federal objection to it.</p>
 <p>That a fixed five year term for a state assembly cannot be imposed without
 cutting the state's own confidence motions, is the centre state question of the next few years.<sup>‡</sup></p>
@@ -1123,13 +1896,36 @@ crore of Finance Commission grants in 2026-27. Madhya Pradesh is at 7.35 per cen
 Council, on 3 September 2025, moved the country to two principal rates of 5 and 18 per cent with a 40
 per cent demerit rate, effective 22 September 2025.</p>
 <p>And provided for the compensation cess on most
-goods to be wound down by <b>31 March 2026</b>, a date <b>to verify</b> as at <b>29 October 2026</b>
+goods to be wound down by <b>31 March 2026</b>, a date <b>to verify</b> 
 against the Council's own record of the 56th meeting.</p>
 <p>The Inter-State Council has still not met at the frequency the Sarkaria and
 Punchhi Commissions recommended, and the Punchhi report is still before the states for
 comment.<sup>‡</sup></p>
 
-<!--FIG:ch19-ca-->
+<figure class="fig" data-slug="ch19-ca"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 519" style="display:block;width:100%;height:auto" data-layout="timeline" role="img" aria-label="Five dated beats: the 2022 judgment and the end of the compensation guarantee, the 2023 constitution of the 16th Commission, the 2024 general election and the simultaneous elections bill, the 2025 GST reform and the Commission’s report, and the 2026 award with Madhya Pradesh at 7.35 per cent."><defs><marker id="ar-19" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="519" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Two windows: 2022 to 2024, and 2024 to today</text><line x1="172.0" y1="68.0" x2="172.0" y2="307.0" stroke="#ddd5c6" stroke-width="1.6" marker-end="url(#ar-19)"/>
+<text x="58.0" y="92.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" font-weight="600">2022</text>
+<circle cx="172" cy="86" r="7" fill="#74383c" stroke="#fdfcf8" stroke-width="2"/>
+<text x="198.0" y="92.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Mohit Minerals holds that the GST Council advises; the five<tspan x="198.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">year compensation guarantee ends in June</tspan></text>
+<text x="58.0" y="150.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">2023</text>
+<circle cx="172" cy="144" r="7" fill="#96603f" stroke="#fdfcf8" stroke-width="2"/>
+<text x="198.0" y="150.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The 16th Finance Commission is constituted on 31 December<tspan x="198.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">under Arvind Panagariya</tspan></text>
+<text x="58.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">2024</text>
+<circle cx="172" cy="202" r="7" fill="#33475b" stroke="#fdfcf8" stroke-width="2"/>
+<text x="198.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The eighteenth Lok Sabha is elected in June, and the 129th<tspan x="198.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Amendment Bill on simultaneous elections is introduced in</tspan><tspan x="198.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">December</tspan></text>
+<text x="58.0" y="266.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">2025</text>
+<circle cx="172" cy="260" r="7" fill="#3e5a4c" stroke="#fdfcf8" stroke-width="2"/>
+<text x="198.0" y="266.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The 56th GST Council adopts two slabs on 3 September, and the<tspan x="198.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">16th Commission submits its report on 17 November</tspan></text>
+<text x="58.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">2026</text>
+<circle cx="172" cy="318" r="7" fill="#8b7434" stroke="#fdfcf8" stroke-width="2"/>
+<text x="198.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The report is tabled on 1 February, the award begins on 1<tspan x="198.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">April, and Madhya Pradesh is at 7.35 per cent</tspan></text>
+<rect x="28" y="359" width="924" height="124" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="359" width="4" height="124" fill="#8b7434"/>
+<text x="46.0" y="379.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="399.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Every item in this figure is also a question. The judgment is a question about who decides tax; the</text>
+<text x="46.0" y="417.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">compensation guarantee ending is a question about how a state is made whole after a reform; the new</text>
+<text x="46.0" y="435.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">formula is a question about what fairness means; and the award is a question about what a state does</text>
+<text x="46.0" y="453.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">when its share falls. A current affairs answer that lists the events without the questions is a</text>
+<text x="46.0" y="471.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">list, not an answer.</text></svg><figcaption><span class="fignum">Fig 19</span><b>The last four years, in five beats</b>. Five dated developments from 2022 to 2026 in the federal argument, each with the question it raises.</figcaption></figure>
 
 <p><b>The 16th Commission's three headline numbers, and the fiscal path under them.</b>  The report,
 tabled on <b>1 February 2026</b> for <b>2026-27 to 2030-31</b>, recommends a States' share of <b>41 per
@@ -1144,7 +1940,8 @@ station exists to make a reader do rather than remember.</p>
 <p><b>What this file does not carry, and the correction it records against itself.</b></p>
 <p>Every line of the
 earlier draft that said the 16th Commission's report was <b>not held</b>, and that printed its share as
-<b>to verify</b>, was true on <b>28 October 2026</b> and false on <b>29 October 2026</b>.</p>
+<b>to verify</b>, was true when that draft was written and false once the report was tabled on
+<b>1 February 2026</b>.</p>
 <p>The report was
 tabled on <b>1 February 2026</b> and recommends <b>41 per cent</b>, the same share as the 15th, so a page
 that prints one 41 per cent and leaves the other blank is now wrong in the opposite direction.</p>
@@ -1239,7 +2036,7 @@ and 271 divide the proceeds, and Article 271 is the leak.</p>
 <tbody>
 <tr><td>1</td><td>The Constitution divides all of the following between the Union and the states except</td><td>Judicial power. One integrated judiciary, Article 32 and the high courts; there is no dual court system</td></tr>
 <tr><td>2</td><td>Residuary legislative power is vested in</td><td>Parliament, Article 248, following the Canadian scheme; in the 1935 Act it went to the Governor-General</td></tr>
-<tr><td>3</td><td>The State List originally contained</td><td>66 entries, now 59 as the amended Schedule stood on 30 October 2026, and the list's last entry is still numbered 66; every table prints 61 because that was the count from 1976 to 2016, and entry 55 was in the original Schedule and was not added in 1976</td></tr>
+<tr><td>3</td><td>The State List originally contained</td><td>66 entries, now 59 as the amended Schedule stands, and the list's last entry is still numbered 66; every table prints 61 because that was the count from 1976 to 2016, and entry 55 was in the original Schedule and was not added in 1976</td></tr>
 <tr><td>4</td><td>The Concurrent List now has 52 entries because five were added by</td><td>The 42nd Amendment, 1976: education, forests, weights and measures, wild animals and birds, administration of justice</td></tr>
 <tr><td>5</td><td>A state law on a concurrent subject repugnant to a central law is saved if</td><td>It was reserved for the President and received assent, and then only within that state and against the earlier central law</td></tr>
 <tr><td>6</td><td>The Rajya Sabha resolution under Article 249 requires</td><td>Two thirds of members present and voting, remains valid for one year at a time, and the law lapses six months after it ceases</td></tr>
@@ -1274,7 +2071,7 @@ Rajya Sabha's power under <b>Article 249</b> is answered from the <b>two thirds<
 Union and the States, the answer being the <b>Finance Commission</b> under <b>Article 280</b>.</p>
 <p>In each case
 the paper, the year and the exact wording are <b>to verify</b> against the commission's own question
-papers, searched on 29 October 2026, and the item prints the answer and the article and not a citation it
+papers, and the item prints the answer and the article and not a citation it
 cannot produce.</p>
 
 <h2 id="s18-18" data-num="18.18" data-nav="Mains" data-group="Part 11 · The exam hall"><span class="n">18.18</span>Mains: six questions and the skeleton of each answer</h2>
@@ -1366,6 +2163,7 @@ and devolution. Nothing in the chapter is drawn from a figure that the prose doe
 
 
 
+
 <section class="recall" data-recall="6">
 <h3>Retrieval check, six questions</h3>
 <p>Answer first, then scroll. Questions 1 to 3 are factual, 4 to 6 are relational, and every answer is stated in the sections above.</p>
@@ -1390,3 +2188,38 @@ and devolution. Nothing in the chapter is drawn from a figure that the prose doe
 <tr><td>6</td><td>That a body created by amendment can bargain where the Constitution provides no forum, and that the bargaining is weighted rather than equal: the Union's vote carries one third and the states together two thirds, with decisions by a three fourths majority of those present and voting.</td></tr>
 </tbody></table></div>
 </section>
+
+<h2 id="panel-19-centre-state-relations">The revision panel</h2>
+<p>Four parts, and each one is a reading of the chapter and not a new fact: the articles it names most, the cases it names at all, the years it prints, and the provisions the State station names.</p>
+<h3>The key articles, and where each is argued</h3>
+<div class="tablewrap"><table><thead><tr><th>article</th><th>named how often</th><th>the station that argues it</th></tr></thead><tbody>
+<tr><td><b>Article 356</b></td><td>26</td><td>18.0 The quarrel, and the one power the Constitution did not divide</td></tr>
+<tr><td><b>Article 249</b></td><td>10</td><td>18.4 Five doors into the state field, and what opens each one</td></tr>
+<tr><td><b>Article 248</b></td><td>7</td><td>18.2 The lists, and the counting of entries</td></tr>
+<tr><td><b>Article 252</b></td><td>7</td><td>18.4 Five doors into the state field, and what opens each one</td></tr>
+<tr><td><b>Article 253</b></td><td>7</td><td>18.4 Five doors into the state field, and what opens each one</td></tr>
+<tr><td><b>Article 256</b></td><td>7</td><td>18.5 Four levers over a state bill, and the clause the opinion of 2025 settled</td></tr>
+</tbody></table></div>
+<h3>The cases, and what each one settled</h3>
+<div class="tablewrap"><table><thead><tr><th>the case</th><th>year</th><th>the doctrine</th></tr></thead><tbody>
+<tr><td><b>R. C. Cooper v. Union of India</b></td><td>1970</td><td>The validity of a law is judged by its effect on a right and not by the form of the statute, so a bank nationalisation law is tested against Article 31 and not only against Article 19(1)(f).</td></tr>
+<tr><td><b>S. R. Bommai v. Union of India</b></td><td>1994</td><td>The floor of the House is the only test of majority, a proclamation under Article 356 is subject to judicial review, and the House may not be dissolved before Parliament has considered the proclamation.</td></tr>
+<tr><td><b>Vellore Citizens Welfare Forum v. Union of India</b></td><td>1996</td><td>The precautionary principle and the polluter pays principle are part of the law of the land, and sustainable development is read into Article 21.</td></tr>
+</tbody></table></div>
+<h3>The years it prints, in order</h3>
+<div class="tablewrap"><table><thead><tr><th>year</th><th>where the chapter prints it</th></tr></thead><tbody>
+<tr><td><b>1935</b></td><td>18.2</td></tr>
+<tr><td><b>1947</b></td><td>18.4</td></tr>
+<tr><td><b>1950</b></td><td>18.2</td></tr>
+<tr><td><b>1955</b></td><td>18.4</td></tr>
+<tr><td><b>1956</b></td><td>18.2</td></tr>
+<tr><td><b>1957</b></td><td>18.2</td></tr>
+<tr><td><b>1960</b></td><td>18.4</td></tr>
+<tr><td><b>1962</b></td><td>18.3</td></tr>
+</tbody></table></div>
+<h3>The State paper: what the Madhya Pradesh station names</h3>
+<div class="box mp"><span class="tag">MP 1 · Madhya Pradesh</span><p>The station <b>18.13 Madhya Pradesh: seven point eight five to seven point three five</b> names Article 356, Article 262, Article 252, Article 256, and those are the provisions a State commission asks by name.</p></div>
+<p>Sources. The chapter above, read back: the articles are its own citations, the cases are the doctrines index matched against its own text, and the years are its own dates.</p></div></div></div>
+<nav class="booknav"><a href="18-emergency.html">← Ch. 17</a><span class="sep">·</span><a href="index.html">Contents</a><span class="sep">·</span><a href="20-inter-state-relations.html">Ch. 19 →</a></nav>
+</body>
+</html>

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The chapter production line, stage by stage — the StudyForge flow, applied.
+"""The chapter production line, stage by stage : the StudyForge flow, applied.
 
     S0 input      the PDFs in polity/resource/
     S1 extract    tools/corpus.py        -> polity/corpus/NN-laxmikanth.txt
@@ -72,7 +72,7 @@ def analyse(key):
     nums = NUM.findall(text)
 
     parts = max(4, round(words / 1200))
-    lines = [f'# {key} {c["title"]} — Stage 2, analysis', '',
+    lines = [f'# {key} {c["title"]} : Stage 2, analysis', '',
              '| | |', '|---|---|',
              f'| Source words | {words:,} |',
              f'| Topic budget | {len(c["topics"])} topics from the plan |',
@@ -107,7 +107,7 @@ def split(key):
     """Balanced contiguous parts: no part carries more than two topics.
 
     The first version divided by an integer quotient and pushed the remainder
-    into the last part, which gave 08b a part holding six topics — a chapter
+    into the last part, which gave 08b a part holding six topics : a chapter
     masquerading as a section.
     """
     c = CHAPTERS[key]
@@ -121,7 +121,7 @@ def split(key):
         i += size
     chunks = [ch for ch in chunks if ch]
     json.dump(chunks, open(os.path.join(wdir(key), '02-parts.json'), 'w'), indent=1)
-    lines = [f'# {key} {c["title"]} — Stage 3, the split', '',
+    lines = [f'# {key} {c["title"]} : Stage 3, the split', '',
              f'{len(chunks)} parts, each ~{PART_SIZE} words of prose, no part carrying '
              f'more than {MAX_TOPICS_PER_PART} topics.', '',
              '| Part | Scope | Words | Visuals |', '|---|---|---:|---|']
@@ -263,11 +263,11 @@ def assign(genesis, chunks, text, part_pages):
 def blueprint(key):
     c = CHAPTERS[key]
     chunks = json.load(open(os.path.join(wdir(key), '02-parts.json')))
-    out = [f'# {key} {c["title"]} — Stage 4, blueprint', '',
+    out = [f'# {key} {c["title"]} : Stage 4, blueprint', '',
            f'**Governing question:** {c["question"]}', '',
            f'**Scope:** {c["scope"]}', '',
            'Every part below is a plan, not prose. Generate only an approved part, and',
-           'generate it against this plan — if the plan is wrong, change the plan.', '']
+           'generate it against this plan : if the plan is wrong, change the plan.', '']
     text = corpus(key)
     part_pages = []
     for ch in chunks:
@@ -278,15 +278,15 @@ def blueprint(key):
         part_pages.append(pgs)
     gen = assign(c['genesis'], chunks, text, part_pages)
     for i, ch in enumerate(chunks, 1):
-        out += [f'## Part {i} — {ch[0][:60]}', '',
+        out += [f'## Part {i} : {ch[0][:60]}', '',
                 '**Covers:** ' + '; '.join(ch), '',
-                '**Blocks** — Hook · Genesis · Verbatim and Decode · Mechanism · Ladder · '
+                '**Blocks** : Hook · Genesis · Verbatim and Decode · Mechanism · Ladder · '
                 'Argument · Exam · Figures · Lexicon', '',
                 '**Genesis rows for this part:**']
         for y, pb, instr, _e in gen[i - 1]:
             out.append(f'- {y} · {pb} → **{instr}**')
         if not gen[i - 1]:
-            out.append('- _none — this part carries mechanism, not new instruments_')
+            out.append('- _none : this part carries mechanism, not new instruments_')
         figs = []
         for t in ch:
             for kw, layout, why in FIG_RULES:
@@ -296,7 +296,7 @@ def blueprint(key):
             figs = DEFAULT_FIG.get(key, [('timeline', 'the instruments on one axis, in order')])
         out += ['', '**Figures** (use the layout named; content comes from the source):']
         for layout, why in figs[:2]:
-            out.append(f'- `{layout}` — {why}')
+            out.append(f'- `{layout}` : {why}')
         pgs = part_pages[i - 1]
         facts = facts_on_pages(text, pgs) if pgs else []
         if facts:
@@ -304,7 +304,7 @@ def blueprint(key):
                     'keeps the number and the year, and cites the page):']
             for f in facts:
                 out.append(f'- {f}')
-        out += ['', '**Read first — source pages for this part:** '
+        out += ['', '**Read first : source pages for this part:** '
                 + (', '.join('p. ' + p for p in pgs) if pgs else 'none matched; widen the search'),
                 '', '**Gate before this part is written:** approved at S5, and every claim '
                 'traceable to one of the pages above.', '']
@@ -354,7 +354,7 @@ def gate(key):
     if n == 0:
         raise SystemExit('run split first')
     if ap < n:
-        raise SystemExit(f'GATE: {n - ap} part(s) still unapproved — generation may not start')
+        raise SystemExit(f'GATE: {n - ap} part(s) still unapproved : generation may not start')
     print('GATE OPEN: every part approved, generation may start')
 
 
@@ -392,14 +392,14 @@ def check(key):
     d = wdir(key)
     bp = os.path.join(d, '04-blueprint.md')
     if not os.path.exists(bp):
-        raise SystemExit(f'{key}: no blueprint yet — run blueprint {key}')
+        raise SystemExit(f'{key}: no blueprint yet : run blueprint {key}')
     text = open(bp, encoding='utf-8').read()
     parts = re.split(r'\n## Part ', text)[1:]
     problems = []
     for i, part in enumerate(parts, 1):
         if '**Covers:**' not in part:
             problems.append(f'part {i}: no scope')
-        figs = re.findall(r'- `(\w+)` —', part)
+        figs = re.findall(r'- `(\w+)`  - ', part)
         if not figs:
             problems.append(f'part {i}: no figure planned')
         if 'source pages for this part:** none' in part:
@@ -408,7 +408,7 @@ def check(key):
             problems.append(f'part {i}: genesis rows not assigned')
     print(f'{key}: {len(parts)} part(s)')
     for i, part in enumerate(parts, 1):
-        figs = re.findall(r'- `(\w+)` —', part)
+        figs = re.findall(r'- `(\w+)`  - ', part)
         pages = re.search(r'source pages for this part:\*\* (p\. .+?)\n', part)
         gen = len(re.findall(r'^- \d', part, re.M))
         title = part.split('\n')[0][:46]
@@ -419,7 +419,7 @@ def check(key):
         for p in problems:
             print('  - ' + p)
     else:
-        print('\nblueprint complete — ready for S5 approval')
+        print('\nblueprint complete : ready for S5 approval')
     return problems
 
 
@@ -456,7 +456,7 @@ def visuals(key):
 
     rows = []                                   # (id, kind, layout, what, part)
     rows.append((f'{key}-S1', 'SVG · story', 'story',
-                 'the chapter argument, revealed in five to seven steps — ' + c['question'], 1))
+                 'the chapter argument, revealed in five to seven steps : ' + c['question'], 1))
 
     by_part = {}
     for e in cur:
@@ -484,13 +484,13 @@ def visuals(key):
     for sid, title, prompt, part in scenes:
         rows.append((sid, 'IMAGE · scene', title, prompt, part))
 
-    out = [f'# {key} {c["title"]} — the visual plan', '',
+    out = [f'# {key} {c["title"]} : the visual plan', '',
            'Every visual is one of five kinds, and the choice is a rule, not a mood:', '',
            '| Kind | Use it when | It cannot do |', '|---|---|---|',
-           '| **SVG · diagram** | the point is a *relation* — order, layers, a fork, a trade-off | show a place, a person or a crowd |',
+           '| **SVG · diagram** | the point is a *relation* : order, layers, a fork, a trade-off | show a place, a person or a crowd |',
            '| **SVG · story** | the argument has a sequence that must be watched | carry a fact by itself |',
            '| **SVG · map** | the point is *where* | stay accurate without data |',
-           '| **IMAGE · scene** | the point is an *event* — a battle, a gathering, a movement | carry a date, a name or a number |',
+           '| **IMAGE · scene** | the point is an *event* : a battle, a gathering, a movement | carry a date, a name or a number |',
            '| **CHART · bars** | the point is a *comparison of numbers* | explain why the numbers are what they are |', '',
            '## The plan', '',
            '| ID | Kind | Layout / scene | What it must carry | Part |', '|---|---|---|---|---:|']
@@ -501,7 +501,7 @@ def visuals(key):
             f'{len(scenes)} generated image(s).** One story figure per chapter; a diagram '
             'in every part; a scene only where an event has to be seen.', '',
             '## Images to generate', '',
-            'Copy-paste prompts. A generated image **never carries a fact** — no date, no '
+            'Copy-paste prompts. A generated image **never carries a fact** : no date, no '
             'number, no name inside the picture. The caption underneath carries the fact, '
             'and we write the caption.', '']
     for sid, title, prompt, part in scenes:
@@ -525,16 +525,16 @@ def visuals(key):
         out.append(f'| {e[0]} | {e[1]} | {e[2].replace("|", "/")} | {e[3]} | {e[4]} |')
 
     out += ['', '### Detected in the source, not curated', '',
-            'These carry an event word — a battle, a gathering, an act — but did not make '
+            'These carry an event word : a battle, a gathering, an act : but did not make '
             'the curated register. Each is either redundant with a curated row, or is an '
             'instrument already in the blueprint. Check the list; if one belongs above, '
             'move it.', '',
             '| Year | Sentence | p. | Kind |', '|---|---|---:|---|']
     for y, pg, k, v, sent in ev:
-        out.append(f'| {y or "—"} | {sent[:104].replace("|", "/")} | {pg} | {k} |')
+        out.append(f'| {y or " - "} | {sent[:104].replace("|", "/")} | {pg} | {k} |')
 
     open(os.path.join(wdir(key), '05-visuals.md'), 'w', encoding='utf-8').write('\n'.join(out))
-    print(f'{key}: {len(rows)} visuals — '
+    print(f'{key}: {len(rows)} visuals : '
           f'{sum(1 for r in rows if r[1].startswith("SVG"))} SVG, {len(scenes)} image(s) · '
           f'{len(cur)} curated events, {len(ev)} detected')
     return rows
@@ -572,7 +572,7 @@ def combine(key):
     ana = open(os.path.join(d, '01-analysis.md'), encoding='utf-8').read() \
         if os.path.exists(os.path.join(d, '01-analysis.md')) else ''
 
-    out = [f'# MASTER BLUEPRINT · {key} — {c["title"]}', '',
+    out = [f'# MASTER BLUEPRINT · {key} : {c["title"]}', '',
            '> One document, assembled from three: the chapter card and thesis, the part '
            'plan, and the visual plan. **Nothing is written until this is approved.**',
            '',
@@ -623,19 +623,19 @@ def combine(key):
         if imgs:
             out += ['## 6. Images to generate', '', imgs, '']
         if reg:
-            out += ['## 7. Event register — every event, and how it is carried', '', reg, '']
+            out += ['## 7. Event register : every event, and how it is carried', '', reg, '']
 
     out += ['## 8. Approval', '',
             '- [ ] Thesis and governing question accepted',
             '- [ ] The parts, and their order, accepted',
-            '- [ ] The visual plan accepted — the diagrams, the story figure, the scenes',
-            '- [ ] The event register accepted — nothing important left out, nothing '
+            '- [ ] The visual plan accepted : the diagrams, the story figure, the scenes',
+            '- [ ] The event register accepted : nothing important left out, nothing '
             'irrelevant left in',
             '- [ ] Proceed: approve the parts and start generation at part 1', '']
     text = '\n'.join(out)
     path = os.path.join(d, '00-MASTER.md')
     open(path, 'w', encoding='utf-8').write(text)
-    print(f'{path} — {len(text.split())} words, {len(parts)} parts')
+    print(f'{path} : {len(text.split())} words, {len(parts)} parts')
     return path
 
 
@@ -666,10 +666,10 @@ def main(argv):
         print(f'{key}: {w:,} source words, ~{parts} parts')
     elif cmd == 'split':
         ch = split(key)
-        print(f'{key}: {len(ch)} parts — see work/{key}/03-parts.md')
+        print(f'{key}: {len(ch)} parts : see work/{key}/03-parts.md')
     elif cmd == 'blueprint':
         n = blueprint(key)
-        print(f'{key}: blueprint for {n} parts — work/{key}/04-blueprint.md')
+        print(f'{key}: blueprint for {n} parts : work/{key}/04-blueprint.md')
     elif cmd == 'approve':
         rest = argv[2:]
         parts = 'all' if '--all' in rest else [int(x) for x in rest if x.isdigit()]

@@ -1,0 +1,54 @@
+id,fact,type,old_location,carrier,status
+F01,"1780, the Commons appointed a select committee on justice in Bengal",date,input prose,table,placed
+F02,"The committee is the Touchet Committee",name,input prose,table,placed
+F03,"It found two authorities, each claiming supremacy, over one province",consequence,input prose,table,placed
+F04,"One of them had to yield, and in 1781 it was the Court",consequence,input prose,table,placed
+F05,"The Court refused to register the regulations of the Council",cause,input prose,table,placed
+F06,"The Council answered the writs with troops",cause,input prose,table,placed
+F07,"A powerless Governor-General, vague subordination and a court at war",cause,input prose,table,placed
+F08,"The Court and the Council governed the same districts of Bengal",cause,input prose,table,placed
+F09,"1775, the Supreme Court hanged Maharaja Nandakumar",date,input prose,arrow,placed
+F10,"A trial the Governor-General's friends called murder by law",cause,input prose,arrow,placed
+F11,"1779, writs against collectors and zamindars at Cossijurah and Patna",date,input prose,arrow,placed
+F12,"1 February 1781, three petitions reached the Commons",date,for the paper,arrow,placed
+F13,"1781, the Amending Act moved the jurisdiction",date,header fact,arrow,placed
+F14,"Trade was not touched",provision,pillar row 1,table,placed
+F15,"Control in London was not touched",provision,pillar row 2,table,placed
+F16,"The Governor-General in Council became superior to the Court for official acts",provision,pillar row 3,table,placed
+F17,"The Governor-General, the Council and official servants are exempt",provision,pillar row 3,table,placed
+F18,"He may frame regulations for the provincial courts and councils",provision,pillar row 4,table,placed
+F19,"That regulation power is the seed of the Act of 1833",consequence,pillar row 4,table,placed
+F20,"Appeals from the provincial courts go to the Governor-General in Council",provision,pillar row 4,table,placed
+F21,"Provincial courts and councils continue under central regulations",provision,pillar row 5,table,placed
+F22,"Revenue matters are excluded from the Court's jurisdiction",provision,pillar row 6,table,placed
+F23,"So are matters arising in the collection of revenue",provision,pillar row 6,table,placed
+F24,"The Court keeps jurisdiction over the inhabitants of Calcutta",provision,pillar row 6,table,placed
+F25,"Hindu law for a Hindu, Mohammedan law for a Muslim",provision,pillar row 6,table,placed
+F26,"The Act was replaced by Pitt's India Act in 1784",date,header note,arrow,placed
+F27,"The Court keeps Calcutta, and every inhabitant of it",provision,input prose,card,placed
+F28,"It tries private persons, and suits between them",provision,input prose,card,placed
+F29,"It applies the personal law of the defendant, not the ruler's",provision,input prose,card,placed
+F30,"It loses revenue, and matters arising in the collection of it",consequence,input prose,card,placed
+F31,"Its writs against the Governor-General and Council are gone",consequence,input prose,card,placed
+F32,"It is a court of the town, not a court of the state",consequence,input prose,card,placed
+F33,"The executive keeps the revenue, and cannot be sued for it",provision,input prose,card,placed
+F34,"Official acts of the Governor-General and Council are exempt",provision,input prose,card,placed
+F35,"Appeals from the provincial courts come to the Council",provision,input prose,card,placed
+F36,"It may make regulations for the provincial courts and councils",provision,input prose,card,placed
+F37,"The Act moves jurisdiction, not seats, so its arithmetic is none",provision,card,card,placed
+F38,"The subject may not call it to account in a revenue matter",consequence,input prose,card,placed
+F39,"The subject keeps the personal law of his own community",provision,input prose,card,placed
+F40,"That is the first statutory recognition of a plural society",consequence,input prose,card,placed
+F41,"The personal law clauses of the 1935 Act descend from it",consequence,input prose,card,placed
+F42,"Article 44 and its merely directory uniform civil code",provision,input prose,card,placed
+F43,"Two supremacies stood over one province, one charter and one statute",cause,input prose,text,placed
+F44,"One of them had to yield, and in 1781 the Court yielded",consequence,input prose,text,placed
+F45,"The settlement was in favour of administration and has not been undone",consequence,input prose,text,placed
+F46,"From 1781 the state may not be called to account in a revenue matter",consequence,input prose,text,placed
+F47,"Article 300, and the law of government liability, are its echo",consequence,input prose,text,placed
+F48,"The exemption of the state from its own courts survives to 1950",consequence,input prose,text,placed
+F49,"The law of the ruler is not automatically the law of the person",consequence,input prose,card,placed
+F50,"The Court must apply that law in every suit between inhabitants",provision,input prose,card,placed
+F51,"1788 to 1795, the Commons impeached Warren Hastings and lost on every charge",date,scene caption,arrow,placed
+F52,"From 1774 the King's court in Calcutta keeps the town",date,pillar row 6,card,placed
+F53,"Its descendant, the Act of 1935, is in force from 1937",consequence,input prose,card,placed

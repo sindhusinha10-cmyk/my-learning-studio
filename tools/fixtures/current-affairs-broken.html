@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fixture: seven current affairs blocks, each with one fault</title>
+</head>
+<!-- data-fixture="current-affairs-broken". Seven blocks, seven faults, one fault
+     each, so that a finding names the rule it broke and not the block it sat in.
+     check_current_affairs.py must report all seven by name:
+
+       CA-0002  REVIEW EXPIRED      review date before the as-of date
+       CA-0003  SUBJECT HOME        s99-9 is not a station in the book
+       CA-0004  WINDOW              prints A for a date that derives B
+       CA-0005  BILL LANGUAGE       a Bill that says what was held
+       CA-0006  REFERRED LANGUAGE   a referred question printed as decided
+       CA-0007  SOURCE              "media reports" names nothing openable
+       CA-0008  MISSING FIELD       no WHY_IT_CHANGES, and a block without one is
+                                    deleted rather than fixed
+
+     Never served, no register row. Every field not under test is the clean
+     fixture's field, deliberately, so that the one fault is the only fault. -->
+<body>
+
+<h2 id="s17-6">Article 356 in practice</h2>
+
+<article class="ca" data-id="CA-0002" data-date="2025-02-13" data-kind="notification"
+ data-instrument="Article 356(1), notification of 13 February 2025" data-subject-home="s17-6"
+ data-secondary-homes="s17-7" data-digest-home="sA-0" data-older-context-link="none"
+ data-cross-subject="GS-II polity" data-status="in force" data-commenced="13 February 2025"
+ data-as-of="2026-10-31" data-review-by="2026-01-01"
+ data-source="PIB Release 2118913, Ministry of Home Affairs, 4 April 2025"
+ data-why-it-changes="The review date has passed, which is the stale block this gate exists to keep off a printed page."
+ data-later-status="unchanged">
+<p>A proclamation was issued on 13 February 2025 under article 356 and the assembly was kept
+in suspended animation while the statutory resolution was taken through both houses.</p>
+</article>
+
+<article class="ca" data-id="CA-0003" data-date="2025-02-13" data-kind="notification"
+ data-instrument="Article 356(1), notification of 13 February 2025" data-subject-home="s99-9"
+ data-secondary-homes="s17-7" data-digest-home="sA-0" data-older-context-link="none"
+ data-cross-subject="GS-II polity" data-status="in force" data-commenced="13 February 2025"
+ data-as-of="2026-10-31" data-review-by="2027-02-13"
+ data-source="PIB Release 2118913, Ministry of Home Affairs, 4 April 2025"
+ data-why-it-changes="A block whose home station does not exist is a block no reader can reach from the chapter."
+ data-later-status="unchanged">
+<p>A proclamation was issued on 13 February 2025 under article 356 and the assembly was kept
+in suspended animation while the statutory resolution was taken through both houses.</p>
+</article>
+
+<article class="ca" data-id="CA-0004" data-window="A" data-date="2025-02-13" data-kind="notification"
+ data-instrument="Article 356(1), notification of 13 February 2025" data-subject-home="s17-6"
+ data-secondary-homes="s17-7" data-digest-home="sA-0" data-older-context-link="none"
+ data-cross-subject="GS-II polity" data-status="in force" data-commenced="13 February 2025"
+ data-as-of="2026-10-31" data-review-by="2027-02-13"
+ data-source="PIB Release 2118913, Ministry of Home Affairs, 4 April 2025"
+ data-why-it-changes="The window is derived from the date and a hand set window is how the two drift apart."
+ data-later-status="unchanged">
+<p>A proclamation was issued on 13 February 2025 under article 356 and the assembly was kept
+in suspended animation while the statutory resolution was taken through both houses.</p>
+</article>
+
+<article class="ca" data-id="CA-0005" data-date="2025-08-12" data-kind="amendment"
+ data-instrument="The Constitution (One Hundred and Thirty First Amendment) Bill, 2025"
+ data-subject-home="s17-6" data-secondary-homes="s17-7" data-digest-home="sA-0"
+ data-older-context-link="none" data-cross-subject="GS-II polity" data-status="bill"
+ data-commenced="not commenced" data-as-of="2026-10-31" data-review-by="2026-12-10"
+ data-source="Lok Sabha Bill No. 42 of 2025, introduced 12 August 2025"
+ data-why-it-changes="A Bill that is described as decided is the language error this gate is built to catch."
+ data-later-status="unchanged">
+<p>The Bill was held to be within the amending power by the House, and the memorandum
+explains what the new clause would do to the list of matters reserved to the states.</p>
+</article>
+
+<article class="ca" data-id="CA-0006" data-date="2025-09-01" data-kind="report"
+ data-instrument="Reference of 1 September 2025 to the Law Commission"
+ data-subject-home="s17-6" data-secondary-homes="s17-7" data-digest-home="sA-0"
+ data-older-context-link="none" data-cross-subject="GS-II polity" data-status="referred"
+ data-commenced="n.a." data-as-of="2026-10-31" data-review-by="2026-12-30"
+ data-source="Law Commission reference, Ministry of Law and Justice, 1 September 2025"
+ data-why-it-changes="A question sent to a commission is open, and printing it as settled closes it for the reader."
+ data-later-status="unchanged">
+<p>The question of concurrent lists was referred to the commission and has been decided,
+according to the note, in favour of a shorter list than the one the states hold today.</p>
+</article>
+
+<article class="ca" data-id="CA-0007" data-date="2025-02-13" data-kind="notification"
+ data-instrument="Article 356(1), notification of 13 February 2025" data-subject-home="s17-6"
+ data-secondary-homes="s17-7" data-digest-home="sA-0" data-older-context-link="none"
+ data-cross-subject="GS-II polity" data-status="in force" data-commenced="13 February 2025"
+ data-as-of="2026-10-31" data-review-by="2027-02-13"
+ data-source="media reports"
+ data-why-it-changes="A source that names no body, no number and no date cannot be opened by the reader."
+ data-later-status="unchanged">
+<p>A proclamation was issued on 13 February 2025 under article 356 and the assembly was kept
+in suspended animation while the statutory resolution was taken through both houses.</p>
+</article>
+
+<article class="ca" data-id="CA-0008" data-date="2025-02-13" data-kind="notification"
+ data-instrument="Article 356(1), notification of 13 February 2025" data-subject-home="s17-6"
+ data-secondary-homes="s17-7" data-digest-home="sA-0" data-older-context-link="none"
+ data-cross-subject="GS-II polity" data-status="in force" data-commenced="13 February 2025"
+ data-as-of="2026-10-31" data-review-by="2027-02-13"
+ data-source="PIB Release 2118913, Ministry of Home Affairs, 4 April 2025"
+ data-later-status="unchanged">
+<p>A proclamation was issued on 13 February 2025 under article 356 and the assembly was kept
+in suspended animation while the statutory resolution was taken through both houses.</p>
+</article>
+
+</body>
+</html>

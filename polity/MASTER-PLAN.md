@@ -247,7 +247,7 @@ Rules:
 - **6 steps maximum.** Each step is a complete thought — a question asked, a branch taken, a consequence named.
 - **The static frame is the truth.** Print, `prefers-reduced-motion`, and no-JS all show the finished diagram. Animation is never load-bearing.
 - **One runner per figure at most** (a travelling dot on a flow), never decorative motion.
-- **A replay control** is added automatically; it exists because students re-watch, which is the whole point of the Bookstawa manner.
+- **A replay control** is added automatically; it exists because students re-watch, which is the whole point of interactive visual learning.
 - **Animation must survive resvg.** Every figure is rendered with animations disabled and checked as a still — if the still is wrong, the animation is decoration on a broken figure.
 
 **Tier 3 — the case story strip.** Three or four panels that narrate *claim → objection → holding → consequence*, staged like a comic. Used where the doctrine is a story rather than a structure: 08b (Article 21: *Gopalan* → *Maneka* → *Puttaswamy*), 10 (the amendment ladder), 18 (the Emergency of 1975). One per chapter at most.

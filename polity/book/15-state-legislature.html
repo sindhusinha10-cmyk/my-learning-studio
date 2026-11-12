@@ -1,4 +1,237 @@
-<div class="chapopen" data-chapter="14">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The State Legislature</title>
+<style>
+:root{
+  --ink:#14161b; --soft:#3f4551; --mute:#6d7480; --rule:#e0dbd0;
+  --ink-soft:#3f4551; --ink-mute:#6d7480; --rule-strong:#c9c2b2;
+  --font-sans:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --font-mono:ui-monospace,Consolas,Menlo,monospace;
+  --paper:#fffdf9; --panel:#fbf8f1; --saffron:#b3491a; --indigo:#33397f;
+  --green:#14604a; --crimson:#9c1c2b; --gold:#7d6218;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{font-size:19px}
+body{margin:0;background:#efece4;color:var(--ink);font-family:var(--serif);
+     line-height:1.62;-webkit-font-smoothing:antialiased}
+.page{max-width:47rem;margin:0 auto;background:var(--paper);
+      padding:4.5rem 3.4rem 6rem;box-shadow:0 1px 24px rgba(0,0,0,.08)}
+a{color:var(--indigo);text-decoration:none;border-bottom:1px solid rgba(51,57,127,.3)}
+a:hover{border-bottom-color:var(--indigo)}
+
+/* ---------- running head and plates ---------- */
+.runhead{font-family:var(--sans);font-size:.66rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--mute);display:flex;justify-content:space-between;
+  border-bottom:1px solid var(--rule);padding-bottom:.5rem;margin-bottom:3rem}
+.chapopen{margin:0 0 3rem;border-bottom:3px double var(--rule);padding-bottom:2rem}
+.chapno{font-family:var(--sans);font-size:.72rem;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--saffron)}
+.chapopen h1{font-size:2.5rem;line-height:1.13;margin:.7rem 0 1rem;font-weight:600;
+  letter-spacing:-.01em}
+.dek{font-size:1.12rem;color:var(--soft);font-style:italic;margin:0 0 1.4rem;max-width:38rem}
+.settles{font-family:var(--sans);font-size:.86rem;line-height:1.55;color:var(--soft);
+  background:var(--panel);border-left:3px solid var(--gold);padding:.9rem 1.1rem}
+.settles b{color:var(--ink)}
+
+/* ---------- text ---------- */
+h2{font-size:1.36rem;margin:3.2rem 0 .9rem;font-weight:600;line-height:1.28;
+   letter-spacing:-.005em}
+h2 .n{font-family:var(--sans);font-size:.78rem;color:var(--saffron);
+  letter-spacing:.1em;display:block;margin-bottom:.35rem}
+h3{font-size:1.04rem;margin:2rem 0 .5rem;font-weight:600;font-family:var(--sans)}
+p{margin:0 0 1.05rem}
+p.lead{font-size:1.06rem;color:var(--soft)}
+p.lead::first-letter{float:left;font-size:3.1rem;line-height:.86;padding:.18rem .5rem 0 0;
+  color:var(--saffron);font-weight:600}
+em{font-style:italic}
+/* Hindi gloss line on a card: a sentence of terms, not a sentence of prose */
+p.hi{font-family:var(--sans);font-size:.82rem;color:var(--soft);
+  border-left:3px solid rgba(125,98,24,.45);padding:.1rem 0 .1rem .7rem;margin:.7rem 0 0}
+p.hi b{color:var(--ink);font-weight:600}
+.hi{font-family:var(--sans);font-size:.92em;color:var(--soft);
+    background:rgba(125,98,24,.10);padding:0 .18em;border-radius:2px}
+strong{font-weight:600}
+blockquote{margin:1.6rem 0;padding:.2rem 0 .2rem 1.3rem;border-left:3px solid var(--rule);
+  font-style:italic;color:var(--soft)}
+ul,ol{margin:0 0 1.1rem;padding-left:1.4rem}
+li{margin:.3rem 0}
+
+/* ---------- figures: one idea, one figure, one place ---------- */
+figure.fig{margin:2.3rem 0;padding:0;break-inside:avoid;page-break-inside:avoid}
+figure.fig svg{width:100%;height:auto;display:block;background:#fff;
+  border:1px solid var(--rule);border-radius:3px;padding:.6rem}
+figure.fig.scene img{width:100%;height:auto;display:block;border-radius:3px;
+  border:1px solid var(--rule)}
+figure.fig.scene .source{display:block;margin-top:.3rem;color:var(--mute)}
+figcaption{font-family:var(--sans);font-size:.78rem;line-height:1.5;color:var(--soft);
+  margin-top:.7rem;padding-left:.2rem;border-left:2px solid var(--saffron);
+  padding-left:.8rem}
+figcaption b{color:var(--ink);font-weight:600}
+figcaption .fignum{display:block;font-size:.66rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--mute);margin-bottom:.2rem}
+figcaption .what{display:block;margin-top:.35rem;color:var(--mute);font-size:.96em}
+/* a scene plate: the picture, its numbered pins, and the three facts under it */
+figure.fig.sceneplate .plate-img{position:relative;line-height:0}
+figure.fig.sceneplate img{width:100%;height:auto;display:block;border-radius:3px;
+  border:1px solid var(--rule)}
+figure.fig.sceneplate .pin{position:absolute;transform:translate(-50%,-50%);
+  width:1.6rem;height:1.6rem;border-radius:50%;background:var(--paper);
+  border:1px solid var(--ink);color:var(--ink);text-align:center;
+  font-family:var(--sans);font-size:.66rem;line-height:1.5rem;font-weight:600}
+figure.fig.sceneplate .kind{display:block;margin-top:.3rem;color:var(--mute);
+  font-size:.92em}
+figure.fig.sceneplate .pinlegend{font-family:var(--sans);font-size:.74rem;
+  color:var(--soft);margin:.45rem 0 0;padding-left:1.2rem}
+figure.fig.sceneplate .factstrip{display:grid;grid-template-columns:repeat(3,1fr);
+  gap:.6rem;margin-top:.75rem}
+figure.fig.sceneplate .factstrip .fc{font-family:var(--sans);font-size:.74rem;
+  line-height:1.45;color:var(--soft);border-top:2px solid var(--rule);padding-top:.4rem}
+figure.fig.sceneplate .factstrip .fh{display:block;font-size:.6rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--mute)}
+figure.fig.sceneplate .factstrip p{margin:.15rem 0 0}
+
+/* ---------- boxes ---------- */
+.box{font-family:var(--sans);font-size:.87rem;line-height:1.55;margin:1.9rem 0;
+  padding:1.1rem 1.2rem;background:var(--panel);border:1px solid var(--rule);
+  border-top:3px solid var(--indigo);break-inside:avoid}
+.box .tag{display:block;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--indigo);margin-bottom:.45rem}
+.box.trap{border-top-color:var(--crimson)}.box.trap .tag{color:var(--crimson)}
+.box.mp{border-top-color:var(--green)}.box.mp .tag{color:var(--green)}
+.box.arg{border-top-color:var(--gold)}.box.arg .tag{color:var(--gold)}
+.box.def{border-top-color:var(--saffron)}.box.def .tag{color:var(--saffron)}
+.box.card{border-top-color:var(--indigo);background:var(--panel)}
+.box.card .tag{color:var(--indigo)}
+.box.card p{margin:.45rem 0}
+.box.card b{font-family:var(--sans);font-size:.72rem;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--mute)}
+
+
+/* imported: the BY HAND block from assets/notes.css */
+/* ---- BY HAND: the margin sketch, the note card, and the order of the answer ----
+   One block closes every station. It is the part a candidate carries into the
+   hall, so it is set apart from the prose and reads the same in print: a panel
+   with an indigo edge, the sketch at full measure, the card on a dashed box, and
+   the marks in their own column. */
+.byhand{margin:2.4rem 0 2rem;padding:1.1rem 1.25rem 1.25rem;
+  border:1px solid var(--rule-strong);border-left:3px solid var(--indigo);
+  border-radius:6px;background:var(--panel)}
+.byhand h3{margin:0 0 .55rem;font-size:1.02rem;font-weight:600;line-height:1.35;
+  color:var(--ink)}
+.byhand .bh-tag{display:inline-block;margin-right:.5rem;padding:.1rem .42rem;
+  font-family:var(--font-mono);font-size:.66rem;font-weight:700;letter-spacing:.14em;
+  color:var(--panel);background:var(--indigo);border-radius:3px;vertical-align:.08em}
+.byhand .bh-q{margin:0 0 .45rem;font-size:.96rem;line-height:1.5;color:var(--ink)}
+.byhand .bh-q b{font-family:var(--font-mono);font-size:.82rem;letter-spacing:.06em;
+  color:var(--indigo)}
+.byhand .bh-say{margin:0 0 1rem;font-size:.85rem;line-height:1.5;color:var(--ink-mute)}
+.byhand figure.fig{margin:.4rem 0 1.3rem}
+.byhand figure.fig svg{max-width:38rem}
+.byhand .bh-card{margin:0 0 1.1rem;padding:.85rem 1rem .9rem;
+  border:1px dashed var(--rule-strong);border-radius:5px;background:var(--paper)}
+.byhand .bh-cap{margin:0 0 .55rem;font-family:var(--font-mono);font-size:.68rem;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--ink-mute)}
+.byhand .bh-list{margin:0;padding:0;list-style:none;counter-reset:bh;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.32rem 1.6rem;
+  font-size:.9rem;line-height:1.45;color:var(--ink-soft)}
+.byhand .bh-list li{counter-increment:bh;position:relative;padding-left:1.45rem;margin:0}
+.byhand .bh-list li::before{content:counter(bh);position:absolute;left:0;top:.02rem;
+  font-family:var(--font-mono);font-size:.74rem;font-weight:700;color:var(--indigo)}
+.byhand table.bh-order{margin:0;font-size:.88rem}
+.byhand table.bh-order th{font-family:var(--font-mono);font-size:.66rem;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--ink-mute);font-weight:700}
+.byhand table.bh-order td{vertical-align:top;line-height:1.45}
+.byhand table.bh-order td:first-child{white-space:nowrap;font-weight:600;
+  color:var(--ink)}
+.byhand table.bh-order td.n{text-align:right;font-family:var(--font-mono);
+  font-size:.8rem;white-space:nowrap;color:var(--ink-soft)}
+.byhand table.bh-order tr.bh-tot td{border-top:1.5px solid var(--rule-strong);
+  font-weight:700;color:var(--ink)}
+.byhand table.bh-order tr.bh-tot td.n{color:var(--indigo)}
+@media (max-width:720px){.byhand .bh-list{grid-template-columns:1fr}}
+@media print{
+  .byhand{break-inside:auto}
+  .byhand .bh-card,.byhand table.bh-order{break-inside:avoid}
+  .byhand h3,.byhand .bh-q,.byhand .bh-say{break-after:avoid}
+}
+/* imported: the rail block from assets/notes.css */
+ul.rail { list-style: none; margin: 0.1rem 0 0; padding: 0; display: grid; gap: 0.22rem; }
+ul.rail > li { position: relative; margin: 0; padding-left: 0.8rem; line-height: 1.45; }
+ul.rail > li::before { content: ""; position: absolute; left: 0; top: 0.55em;
+  width: 0.3rem; height: 0.3rem; border-radius: 50%; background: var(--saffron); }
+/* imported: the facsimile block from assets/notes.css */
+.facsimile{position:relative;margin:2.3rem 0;padding:34px 150px 40px 96px;
+  background-color:#fbf8f1;color:#1c2b4a;
+  background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 25px,
+    #d9e2ea 25px,#d9e2ea 26px);
+  background-position:0 34px;
+  border:1px solid #d9e2ea;border-radius:2px;
+  font-family:"Kalam","Segoe Print","Bradley Hand",cursive;
+  font-size:18px;line-height:26px;letter-spacing:.005em}
+.facsimile .marginline{position:absolute;left:64px;top:0;bottom:0;width:1px;background:#e0a0a0}
+.facsimile .spine{position:relative;z-index:1;border-bottom:1px dashed #d9e2ea;
+  padding-bottom:6px;margin-bottom:14px;font-size:16px;color:#4a5b7a}
+.facsimile .spine b{color:#1c2b4a;font-weight:400;text-decoration:underline}
+.facsimile .body{position:relative;z-index:1}
+.facsimile .body p{margin:0 0 26px}
+.facsimile .strike{text-decoration:line-through;text-decoration-thickness:1px}
+.facsimile .ins{color:#7a2b2b}
+.facsimile .marginnote{position:absolute;right:14px;top:120px;width:118px;z-index:1;
+  font-size:16px;line-height:26px;color:#4a5b7a}
+.facsimile .corner{position:absolute;right:14px;bottom:10px;font-size:13px;color:#6d7480;
+  z-index:1;text-align:right}
+.facsimile .pagenum{position:absolute;left:14px;bottom:10px;font-size:13px;color:#6d7480;z-index:1}
+.facsimile svg{display:block;margin:6px 0 24px;position:relative;z-index:1}
+.facsimile svg text{font-family:"Kalam","Segoe Print","Bradley Hand",cursive;fill:#1c2b4a}
+.facsimile figcaption{font-family:var(--sans,"Segoe UI",Roboto,sans-serif);font-size:.78rem;
+  line-height:1.5;color:#3f4551;margin-top:.7rem;padding-left:.8rem;border-left:2px solid #b3491a}
+
+.markmap{font-family:var(--sans,"Segoe UI",Roboto,sans-serif);font-size:.8rem;
+  line-height:1.45;border:1px solid #e0dbd0;background:#fffdf9;padding:.8rem 1rem;
+  margin:2.3rem 0;border-radius:2px}
+.markmap h3{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#b3491a;
+  margin:0 0 .5rem}
+.markmap ol{margin:0;padding-left:1.2rem}
+.markmap li{margin:.15rem 0}
+.markmap code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.72rem;color:#33397f}
+@media (max-width:420px){
+  .facsimile{padding:26px 20px 34px 76px;font-size:16px;line-height:26px}
+  .facsimile .marginnote{position:static;width:auto;margin:0 0 26px;font-size:16px}
+  .facsimile .marginline{left:58px}
+}
+/* imported: the two faces from assets/fonts.css */
+/* The handwriting face, per polity/research/FONT-DECISION-01.md section 5.1, pasted
+   and not rewritten except for one thing: the URL prefix is the token {{A}}, because
+   this file is read by two builds that stand in different directories. build_book.py
+   substitutes ../assets/ for the pages in polity/book/; build_polity.py substitutes
+   assets/ for the site pages beside assets/. tools/check_fonts.py resolves every
+   substituted URL against the page that carries it and fails the build on a miss.
+
+   Why this is a separate file and not a block of notes.css: the site build LINKS
+   notes.css rather than inlining it, and a url() inside a linked sheet resolves
+   against the sheet's own directory, so a token written there could not be
+   substituted by any build. A file that is only ever inlined has no such problem. */
+@font-face{
+  font-family:"Kalam";font-style:normal;font-weight:400;font-display:swap;
+  src:url(../assets/fonts/kalam-latin-400-normal.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,
+    U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face{
+  font-family:"Kalam";font-style:normal;font-weight:400;font-display:swap;
+  src:url(../assets/fonts/kalam-devanagari-400-normal.woff2) format("woff2");
+  unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,
+    U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;
+}
+</style>
+</head>
+<body>
+<div class="page"><div class="bookpage"><nav class="booktoc"><h2>On this page</h2><div class="grp">Part 1 · The shape</div><a href="#s14-0"><b>14.0</b>One House or two</a><div class="grp">Part 1 · The shape</div><a href="#s14-1"><b>14.1</b>The Assembly</a><div class="grp">Part 1 · The shape</div><a href="#s14-2"><b>14.2</b>The Council</a><div class="grp">Part 1 · The shape</div><a href="#s14-3"><b>14.3</b>Duration</a><div class="grp">Part 2 · The members</div><a href="#s14-4"><b>14.4</b>Membership</a><div class="grp">Part 2 · The members</div><a href="#s14-5"><b>14.5</b>Officers, sessions</a><div class="grp">Part 3 · The procedure</div><a href="#s14-6"><b>14.6</b>The four months</a><div class="grp">Part 3 · The procedure</div><a href="#s14-7"><b>14.7</b>Money bills</a><div class="grp">Part 3 · The procedure</div><a href="#s14-8"><b>14.8</b>Weighing the Council</a><div class="grp">Part 3 · The procedure</div><a href="#s14-9"><b>14.9</b>Seventy years</a><div class="grp">Part 4 · Madhya Pradesh and the present</div><a href="#s14-10"><b>14.10</b>The Assembly of 230</a><div class="grp">Part 4 · Madhya Pradesh and the present</div><a href="#s14-11"><b>14.11</b>Current affairs</a><div class="grp">Part 4 · Madhya Pradesh and the present</div><a href="#s14-12"><b>14.12</b>The card</a><a href="#panel-15-state-legislature">panel-15-state-legislature</a></nav><div class="bookbody"><div class="runhead"><span>The Constitution and How It Was Made</span><span>Chapter 14</span></div><div class="chapopen" data-chapter="14">
 <span class="chapno">Chapter 14</span>
 <h1>The State Legislature,<br>and the House That Can Abolish Its Own Upper House</h1>
 <p class="dek">Articles 168 to 212 build a legislature for every state, but they do not build the
@@ -65,7 +298,44 @@ the plan.</p>
 
 <p>The Act of 2010 has never been brought into force.</p>
 
-<!--FIG:ch15-twochambers-->
+<figure class="fig" data-slug="ch15-twochambers"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 590" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="tree" role="img" aria-label="A tree of state legislatures: six states with a Legislative Council, the others with a single House, and Jammu and Kashmir, whose Council was abolished in 2019."><defs><marker id="ar-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="590" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Article 168, and the absence of uniformity</text><rect x="44.0" y="82.0" width="206.0" height="62.0" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.4"/>
+<text x="58.0" y="107.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">State legislatures<tspan x="58.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">today</tspan></text>
+<line x1="250.0" y1="109.0" x2="284.0" y2="109.0" stroke="#33475b" stroke-width="1.5"/>
+<line x1="284.0" y1="110.0" x2="310.0" y2="110.0" stroke="#74383c" stroke-width="1.4" marker-end="url(#ar-1)"/>
+<rect x="310.0" y="88.0" width="288.0" height="104.0" rx="7" fill="#f1e5e5" stroke="#74383c" stroke-width="1.1"/>
+<text x="324.0" y="112.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Six with two Houses</text>
+<line x1="600.0" y1="112.0" x2="632.0" y2="132.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-1)"/>
+<circle cx="636" cy="132" r="3" fill="#74383c"/>
+<text x="648.0" y="136.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Andhra Pradesh, Telangana, Uttar<tspan x="648.0" dy="26.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Pradesh</tspan></text>
+<line x1="600.0" y1="112.0" x2="632.0" y2="184.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-1)"/>
+<circle cx="636" cy="184" r="3" fill="#74383c"/>
+<text x="648.0" y="188.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Bihar, Maharashtra, Karnataka</text>
+<line x1="284.0" y1="222.0" x2="310.0" y2="222.0" stroke="#96603f" stroke-width="1.4" marker-end="url(#ar-1)"/>
+<rect x="310.0" y="200.0" width="288.0" height="104.0" rx="7" fill="#f3e9e1" stroke="#96603f" stroke-width="1.1"/>
+<text x="324.0" y="224.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">The rest with one</text>
+<line x1="600.0" y1="224.0" x2="632.0" y2="244.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-1)"/>
+<circle cx="636" cy="244.0" r="3" fill="#96603f"/>
+<text x="648.0" y="248.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Madhya Pradesh has had no Council</text>
+<line x1="600.0" y1="224.0" x2="632.0" y2="270.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-1)"/>
+<circle cx="636" cy="270.0" r="3" fill="#96603f"/>
+<text x="648.0" y="274.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">although the 7th Amendment of 1956<tspan x="648.0" dy="26.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">allowed one</tspan></text>
+<line x1="284.0" y1="334.0" x2="310.0" y2="334.0" stroke="#8b7434" stroke-width="1.4" marker-end="url(#ar-1)"/>
+<rect x="310.0" y="312.0" width="288.0" height="130.0" rx="7" fill="#f2eddd" stroke="#8b7434" stroke-width="1.1"/>
+<text x="324.0" y="336.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">No Council since 2019</text>
+<line x1="600.0" y1="336.0" x2="632.0" y2="356.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-1)"/>
+<circle cx="636" cy="356.0" r="3" fill="#8b7434"/>
+<text x="648.0" y="360.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Jammu and Kashmir, by the<tspan x="648.0" dy="26.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Reorganisation Act</tspan></text>
+<line x1="600.0" y1="336.0" x2="632.0" y2="408.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-1)"/>
+<circle cx="636" cy="408.0" r="3" fill="#8b7434"/>
+<text x="648.0" y="412.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">and Tamil Nadu has never constituted<tspan x="648.0" dy="26.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">one</tspan></text>
+<line x1="284.0" y1="109.0" x2="284.0" y2="444.0" stroke="#33475b" stroke-width="1.5"/>
+<rect x="28" y="448" width="924" height="106" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="448" width="4" height="106" fill="#8b7434"/>
+<text x="46.0" y="468.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="488.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The Constitution does not prescribe one pattern. Article 169 lets a state create or abolish a</text>
+<text x="46.0" y="506.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Council, and the decision is the Assembly resolution plus an Act of Parliament, which is not an</text>
+<text x="46.0" y="524.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">amendment of the Constitution. The shelf gives the figure of six bicameral states and twenty two</text>
+<text x="46.0" y="542.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">with one House.</text></svg><figcaption><span class="fignum">Fig 1</span><b>Six with two Houses, the rest with one</b>. The distribution of the second chamber across the states, which is a question about Article 169 rather than about the Constitution text.</figcaption></figure>
 
 <p>Article 169 is the mechanism, and it is deliberately not an amendment.</p>
 
@@ -140,7 +410,44 @@ two</b></p>
 reading about 1964 and not about today, and a reader who finds six is reading the 1962 figure and not
 the one the arrangement ended on.<sup>‡</sup></p>
 
-<!--FIG:ch15-size-->
+<figure class="fig" data-slug="ch15-size"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 524" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="ch15_size" role="img" aria-label="A ruler of Assembly size from zero to five hundred, with the floor of sixty, the ceiling of five hundred and Madhya Pradesh at two hundred and thirty marked. Below the floor, five chips carry the States the Constitution allows under it: Arunachal Pradesh, Goa and Sikkim at thirty, thirty and thirty two, Mizoram at forty and Nagaland at forty six."><defs><marker id="ar-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="524" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">An Assembly, from the floor to the ceiling</text><text x="40.0" y="96.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" font-weight="600">THE ASSEMBLY, FROM THE FLOOR TO THE CEILING</text>
+<line x1="70.0" y1="190.0" x2="950.0" y2="190.0" stroke="#23211e" stroke-width="2.2"/>
+<line x1="70.0" y1="181.0" x2="70.0" y2="199.0" stroke="#23211e" stroke-width="1.8"/>
+<text x="70.0" y="218.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" text-anchor="middle" font-weight="600">0</text>
+<line x1="175.6" y1="181.0" x2="175.6" y2="199.0" stroke="#23211e" stroke-width="1.8"/>
+<text x="175.6" y="218.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" text-anchor="middle" font-weight="600">60</text>
+<line x1="474.8" y1="181.0" x2="474.8" y2="199.0" stroke="#23211e" stroke-width="1.8"/>
+<text x="474.8" y="218.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" text-anchor="middle" font-weight="600">230</text>
+<line x1="950.0" y1="181.0" x2="950.0" y2="199.0" stroke="#23211e" stroke-width="1.8"/>
+<text x="950.0" y="218.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" text-anchor="middle" font-weight="600">500</text>
+<rect x="175.6" y="128.0" width="132.0" height="42.0" rx="6" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.2"/>
+<text x="185.6" y="155.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">the floor, 60</text>
+<rect x="392.8" y="128.0" width="164.0" height="42.0" rx="6" fill="#eceef1" stroke="#33475b" stroke-width="1.2"/>
+<text x="474.8" y="155.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" text-anchor="middle" font-weight="600">Madhya Pradesh, 230</text>
+<rect x="818.0" y="128.0" width="132.0" height="42.0" rx="6" fill="#f1e5e5" stroke="#74383c" stroke-width="1.2"/>
+<text x="940.0" y="155.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" text-anchor="end" font-weight="600">the ceiling, 500</text>
+<line x1="175.6" y1="170.0" x2="175.6" y2="186.0" stroke="#5a544b" stroke-width="1.4" marker-end="url(#ar-2)"/>
+<line x1="474.8" y1="170.0" x2="474.8" y2="186.0" stroke="#5a544b" stroke-width="1.4" marker-end="url(#ar-2)"/>
+<line x1="950.0" y1="170.0" x2="950.0" y2="186.0" stroke="#5a544b" stroke-width="1.4" marker-end="url(#ar-2)"/>
+<line x1="175.6" y1="214.0" x2="175.6" y2="264.0" stroke="#96603f" stroke-width="1.5" marker-end="url(#ar-2)"/>
+<text x="40.0" y="278.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">FIVE STATES MAY GO BELOW THE FLOOR OF SIXTY</text>
+<rect x="40.0" y="286.0" width="168.0" height="52.0" rx="6" fill="#f3e9e1" stroke="#96603f" stroke-width="1.1"/>
+<text x="50.0" y="308.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Arunachal Pradesh<tspan x="50.0" dy="19.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f">an Assembly of 30</tspan></text>
+<rect x="218.0" y="286.0" width="168.0" height="52.0" rx="6" fill="#f3e9e1" stroke="#96603f" stroke-width="1.1"/>
+<text x="228.0" y="308.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Goa<tspan x="228.0" dy="19.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f">an Assembly of 30</tspan></text>
+<rect x="396.0" y="286.0" width="168.0" height="52.0" rx="6" fill="#f3e9e1" stroke="#96603f" stroke-width="1.1"/>
+<text x="406.0" y="308.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Sikkim<tspan x="406.0" dy="19.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f">an Assembly of 32</tspan></text>
+<rect x="574.0" y="286.0" width="168.0" height="52.0" rx="6" fill="#f3e9e1" stroke="#96603f" stroke-width="1.1"/>
+<text x="584.0" y="308.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Mizoram<tspan x="584.0" dy="19.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f">an Assembly of 40</tspan></text>
+<rect x="752.0" y="286.0" width="168.0" height="52.0" rx="6" fill="#f3e9e1" stroke="#96603f" stroke-width="1.1"/>
+<text x="762.0" y="308.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Nagaland<tspan x="762.0" dy="19.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f">an Assembly of 46</tspan></text>
+<text x="40.0" y="372.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Every Assembly is directly elected. Sikkim alone fills one seat indirectly, the Sangha seat, chosen by the<tspan x="40.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">monasteries.</tspan></text>
+<rect x="28" y="400" width="924" height="88" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="400" width="4" height="88" fill="#8b7434"/>
+<text x="46.0" y="420.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="440.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The floor is a rule about a House and not about a State: a small State with fewer than sixty members</text>
+<text x="46.0" y="458.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">would be an Assembly that could not staff its own committees, which is why the exceptions are named</text>
+<text x="46.0" y="476.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">in the Constitution and not left to Parliament.</text></svg><figcaption><span class="fignum">Fig 2</span><b>An Assembly, from the floor to the ceiling</b>. The 60 to 500 range, Madhya Pradesh at 230, and the five States allowed below the floor.</figcaption></figure>
 
 <p><b>What the ruler says, and why the two ends are not symmetrical.</b></p>
 
@@ -204,7 +511,31 @@ to keep the directly elected House larger than the indirectly elected one.</p>
 
 <p>Within those limits the strength is fixed by Parliament, so that the numbers differ from state to state.</p>
 
-<!--FIG:ch15-council-->
+<figure class="fig" data-slug="ch15-council"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 512" style="display:block;width:100%;height:auto" data-layout="bars" role="img" aria-label="A bar chart of the five electorates of a Legislative Council: a third by local bodies, a third by Assembly members, a twelfth by graduates, a twelfth by teachers and a sixth nominated by the Governor."><defs><marker id="ar-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="512" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Who elects a Legislative Council</text><line x1="336.8" y1="74.0" x2="336.8" y2="328.0" stroke="#6f675c" stroke-width="1.4"/>
+<line x1="336.8" y1="328.0" x2="886.0" y2="328.0" stroke="#6f675c" stroke-width="1.4" marker-end="url(#ar-3)"/>
+<text x="322.8" y="112.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" text-anchor="end">Local bodies, one third</text>
+<rect x="338.8" y="96.0" width="523.2" height="24.0" rx="4" fill="#33475b" stroke="#33475b" stroke-width="0"/>
+<text x="872.0" y="113.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">33.3</text>
+<text x="322.8" y="158.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" text-anchor="end">Assembly members, one third</text>
+<rect x="338.8" y="142.0" width="523.2" height="24.0" rx="4" fill="#96603f" stroke="#96603f" stroke-width="0"/>
+<text x="872.0" y="159.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">33.3</text>
+<text x="322.8" y="204.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" text-anchor="end">Graduates, one twelfth</text>
+<rect x="338.8" y="188.0" width="130.4" height="24.0" rx="4" fill="#3e5a4c" stroke="#3e5a4c" stroke-width="0"/>
+<text x="479.2" y="205.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">8.3</text>
+<text x="322.8" y="250.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" text-anchor="end">Teachers, one twelfth</text>
+<rect x="338.8" y="234.0" width="130.4" height="24.0" rx="4" fill="#8b7434" stroke="#8b7434" stroke-width="0"/>
+<text x="479.2" y="251.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">8.3</text>
+<text x="322.8" y="296.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" text-anchor="end">Nominated by the Governor, one sixth</text>
+<rect x="338.8" y="280.0" width="262.4" height="24.0" rx="4" fill="#74383c" stroke="#74383c" stroke-width="0"/>
+<text x="611.2" y="297.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" font-weight="600">16.7</text>
+<text x="886.0" y="350.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" text-anchor="end">per cent of the House</text>
+<text x="44.0" y="368.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">five electorates, one House</text>
+<rect x="28" y="388" width="924" height="88" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="388" width="4" height="88" fill="#8b7434"/>
+<text x="46.0" y="408.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="428.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Five sixths of the House is indirectly elected and one sixth is nominated, and each of the five</text>
+<text x="46.0" y="446.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">groups is a separate electorate voting by proportional representation with the single transferable</text>
+<text x="46.0" y="464.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">vote. The scheme is tentative: Parliament may modify it, and has not.</text></svg><figcaption><span class="fignum">Fig 3</span><b>Five electorates</b>. The composition of a Legislative Council, in the proportions the Constitution fixes.</figcaption></figure>
 
 <p>The electorates are five.</p>
 
@@ -268,7 +599,32 @@ Assembly.</p>
 <b>six years</b>. The retiring members are eligible for re-election or re-nomination any number of
 times.</p>
 
-<!--FIG:ch15-clocks-->
+<figure class="fig" data-slug="ch15-clocks"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 614" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="ch15_clocks" role="img" aria-label="Two bands. The upper band is the Assembly: five years from its first meeting to an automatic dissolution, extendable in an emergency for a year at a time. The lower band is the Council: a permanent House drawn as three blocks, one third of its members retiring every second year on a six year term, so that two thirds are always sitting."><defs><marker id="ar-4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="614" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Five years against six, and what is re-elected</text><text x="40.0" y="96.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">THE ASSEMBLY · FIVE YEARS, THEN IT ENDS</text>
+<rect x="40.0" y="128.0" width="900.0" height="74.0" rx="7" fill="#eceef1" stroke="#33475b" stroke-width="1.3"/>
+<text x="56.0" y="158.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">first meeting after the election</text>
+<text x="924.0" y="158.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" text-anchor="end">dissolution on expiry</text>
+<line x1="230.0" y1="176.0" x2="740.0" y2="176.0" stroke="#33475b" stroke-width="2.0" marker-end="url(#ar-4)"/>
+<text x="485.0" y="196.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" text-anchor="middle" font-weight="600">five years</text>
+<text x="40.0" y="228.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">An emergency can extend it, one year at a time, and never past six months after the emergency ends.</text>
+<text x="40.0" y="268.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">THE COUNCIL · PERMANENT, ONE THIRD RETIRING EVERY TWO YEARS</text>
+<rect x="40.0" y="300.0" width="900.0" height="74.0" rx="7" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.3"/>
+<rect x="56.0" y="312.0" width="280.0" height="50.0" rx="5" fill="white" stroke="#3e5a4c" stroke-width="1.1"/>
+<text x="196.0" y="340.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" text-anchor="middle" font-weight="600">one third, six year term</text>
+<rect x="352.0" y="312.0" width="280.0" height="50.0" rx="5" fill="white" stroke="#3e5a4c" stroke-width="1.1"/>
+<text x="492.0" y="340.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" text-anchor="middle" font-weight="600">one third, six year term</text>
+<rect x="648.0" y="312.0" width="280.0" height="50.0" rx="5" fill="white" stroke="#3e5a4c" stroke-width="1.1"/>
+<text x="788.0" y="340.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" text-anchor="middle" font-weight="600">one third, six year term</text>
+<line x1="50.0" y1="396.0" x2="930.0" y2="396.0" stroke="#3e5a4c" stroke-width="1.8" marker-end="url(#ar-4)"/>
+<text x="50.0" y="418.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">two years</text>
+<text x="490.0" y="418.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" text-anchor="middle" font-weight="600">two years</text>
+<text x="930.0" y="418.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" text-anchor="end" font-weight="600">two years</text>
+<text x="40.0" y="452.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">It survives the fall of a government and the dissolution of the Assembly, and a retiring member may be<tspan x="40.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">returned any number of times.</tspan></text>
+<rect x="28" y="490" width="924" height="88" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="490" width="4" height="88" fill="#8b7434"/>
+<text x="46.0" y="510.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="530.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The difference that decides the exam answer is not the six years but the dissolution: the Assembly</text>
+<text x="46.0" y="548.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">can be ended, early or on expiry, and the Council cannot be ended at all. That is why a Council</text>
+<text x="46.0" y="566.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">outlives the government that created it, and why Article 169 is the only way out.</text></svg><figcaption><span class="fignum">Fig 4</span><b>Five years against six, and what is re-elected</b>. The Assembly five year band against the Council permanent band, with a third retiring every two years.</figcaption></figure>
 
 <p><b>Why the second clock is the one that matters.</b></p>
 
@@ -474,7 +830,27 @@ Assembly may pass the bill again and send it up a second time.</p>
 insists on unacceptable amendments, or does nothing for <b>one month</b>, the bill is deemed to have
 been passed by both Houses in the form the Assembly gave it on the second passage.</p>
 
-<!--FIG:ch15-delay-->
+<figure class="fig" data-slug="ch15-delay"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 395" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="cascade" role="img" aria-label="Five stages follow an ordinary bill from the Assembly to the Council and back: three months of delay on the first passage, one month on the second, and then the bill is deemed passed in the form the Assembly gave it."><defs><marker id="ar-5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="395" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Four months, and then the Assembly wins</text><rect x="26.0" y="96.0" width="218.5" height="139.0" rx="8" fill="#f3e9e1" stroke="#96603f" stroke-width="1.3"/>
+<text x="38.0" y="120.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">1<tspan x="38.0" dy="22.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">First passage</tspan></text>
+<text x="38.0" y="192.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">The Assembly passes and<tspan x="38.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">sends it up</tspan></text>
+<line x1="247.5" y1="165.5" x2="259.5" y2="165.5" stroke="#74383c" stroke-width="1.8" marker-end="url(#ar-5)"/>
+<rect x="262.5" y="96.0" width="218.5" height="139.0" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.3"/>
+<text x="274.5" y="120.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">2<tspan x="274.5" dy="22.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">First delay</tspan></text>
+<text x="274.5" y="192.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">The Council may hold it<tspan x="274.5" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">three months</tspan></text>
+<line x1="484.0" y1="165.5" x2="496.0" y2="165.5" stroke="#74383c" stroke-width="1.8" marker-end="url(#ar-5)"/>
+<rect x="499.0" y="96.0" width="218.5" height="139.0" rx="8" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.3"/>
+<text x="511.0" y="120.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">3<tspan x="511.0" dy="22.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Second delay</tspan></text>
+<text x="511.0" y="192.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">It is passed again, and<tspan x="511.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">held one month</tspan></text>
+<line x1="720.5" y1="165.5" x2="732.5" y2="165.5" stroke="#74383c" stroke-width="1.8" marker-end="url(#ar-5)"/>
+<rect x="735.5" y="96.0" width="218.5" height="139.0" rx="8" fill="#f1e5e5" stroke="#74383c" stroke-width="1.3"/>
+<text x="747.5" y="120.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" font-weight="600">4<tspan x="747.5" dy="22.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">The outcome</tspan></text>
+<text x="747.5" y="192.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Deemed passed in the<tspan x="747.5" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Assembly form</tspan></text>
+<rect x="28" y="271" width="924" height="88" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="271" width="4" height="88" fill="#8b7434"/>
+<text x="46.0" y="291.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="311.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">There is no joint sitting in a state, because there is no deadlock for one to resolve. The Council</text>
+<text x="46.0" y="329.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">is not even a revising chamber in the sense the Rajya Sabha is: it is a dilatory chamber, and the</text>
+<text x="46.0" y="347.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">four month ceiling is the whole of its power over legislation.</text></svg><figcaption><span class="fignum">Fig 5</span><b>The four month ceiling</b>. How an ordinary bill defeats a hostile Council in two passages, within four months.</figcaption></figure>
 
 <p>Four months is therefore the entire power of the Council over an ordinary bill, three months on the
 first round and one month on the second, and the Assembly's will prevails at the end of it.</p>
@@ -586,7 +962,52 @@ it.</p>
 
 <p>That last one is an equality of tenure and not of power, and it is the one candidates forget.</p>
 
-<!--FIG:ch15-position-->
+<figure class="fig" data-slug="ch15-position"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 734" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="ch15_position" role="img" aria-label="Eight matters set out as two columns, the Council and the Assembly, with a tick for the five matters on which the Council is equal and a cross for the three, the money bill, the no confidence motion and the election of the government, on which it is not."><defs><marker id="ar-6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="734" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">The Council weighed: five and three</text><text x="40.0" y="86.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" font-weight="600">THE MATTER</text>
+<text x="670.0" y="86.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" text-anchor="middle" font-weight="600">THE COUNCIL</text>
+<text x="800.0" y="86.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" text-anchor="middle" font-weight="600">THE ASSEMBLY</text>
+<rect x="40.0" y="108.0" width="560.0" height="36.0" rx="5" fill="#e9eee9" stroke="#ddd5c6" stroke-width="1.0"/>
+<text x="52.0" y="130.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Introduce any bill other than a money bill</text>
+<text x="670.0" y="131.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" text-anchor="middle" font-weight="600">yes</text>
+<text x="800.0" y="131.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" text-anchor="middle" font-weight="600">yes</text>
+<rect x="40.0" y="154.0" width="560.0" height="36.0" rx="5" fill="#e9eee9" stroke="#ddd5c6" stroke-width="1.0"/>
+<text x="52.0" y="176.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Amend an ordinary bill</text>
+<text x="670.0" y="177.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" text-anchor="middle" font-weight="600">yes</text>
+<text x="800.0" y="177.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" text-anchor="middle" font-weight="600">yes</text>
+<rect x="40.0" y="200.0" width="560.0" height="36.0" rx="5" fill="#e9eee9" stroke="#ddd5c6" stroke-width="1.0"/>
+<text x="52.0" y="222.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Move a resolution</text>
+<text x="670.0" y="223.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" text-anchor="middle" font-weight="600">yes</text>
+<text x="800.0" y="223.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" text-anchor="middle" font-weight="600">yes</text>
+<rect x="40.0" y="246.0" width="560.0" height="36.0" rx="5" fill="#e9eee9" stroke="#ddd5c6" stroke-width="1.0"/>
+<text x="52.0" y="268.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Ask a question or move an adjournment motion</text>
+<text x="670.0" y="269.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" text-anchor="middle" font-weight="600">yes</text>
+<text x="800.0" y="269.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" text-anchor="middle" font-weight="600">yes</text>
+<rect x="40.0" y="292.0" width="560.0" height="36.0" rx="5" fill="#e9eee9" stroke="#ddd5c6" stroke-width="1.0"/>
+<text x="52.0" y="314.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Survive the Assembly that elected it: no dissolution</text>
+<text x="670.0" y="315.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" text-anchor="middle" font-weight="600">yes</text>
+<text x="800.0" y="315.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" text-anchor="middle" font-weight="600">yes</text>
+<line x1="40.0" y1="312.0" x2="800.0" y2="312.0" stroke="#ddd5c6" stroke-width="1.2"/>
+<text x="40.0" y="340.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" font-weight="600">AND THE THREE THAT DECIDE WHO GOVERNS</text>
+<rect x="40.0" y="378.0" width="560.0" height="36.0" rx="5" fill="#f1e5e5" stroke="#ddd5c6" stroke-width="1.0"/>
+<text x="52.0" y="400.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Introduce, amend or reject a money bill</text>
+<text x="670.0" y="401.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" text-anchor="middle" font-weight="600">no</text>
+<text x="800.0" y="401.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" text-anchor="middle" font-weight="600">yes</text>
+<rect x="40.0" y="424.0" width="560.0" height="36.0" rx="5" fill="#f1e5e5" stroke="#ddd5c6" stroke-width="1.0"/>
+<text x="52.0" y="446.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Remove a ministry by a no confidence motion</text>
+<text x="670.0" y="447.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" text-anchor="middle" font-weight="600">no</text>
+<text x="800.0" y="447.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" text-anchor="middle" font-weight="600">yes</text>
+<rect x="40.0" y="470.0" width="560.0" height="36.0" rx="5" fill="#f1e5e5" stroke="#ddd5c6" stroke-width="1.0"/>
+<text x="52.0" y="492.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Elect the government on its own floor</text>
+<text x="670.0" y="493.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" text-anchor="middle" font-weight="600">no</text>
+<text x="800.0" y="493.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" text-anchor="middle" font-weight="600">yes</text>
+<line x1="610.0" y1="486.0" x2="610.0" y2="546.0" stroke="#74383c" stroke-width="1.8" marker-end="url(#ar-6)"/>
+<rect x="40.0" y="540.0" width="760.0" height="44.0" rx="6" fill="#f2eddd" stroke="#8b7434" stroke-width="1.2"/>
+<text x="54.0" y="567.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">The five are a second opinion. The three are where a government stands or falls.</text>
+<rect x="28" y="610" width="924" height="88" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="610" width="4" height="88" fill="#8b7434"/>
+<text x="46.0" y="630.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="650.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The five are the Council doing what any second chamber does, and the three are what a government is</text>
+<text x="46.0" y="668.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">made and unmade by. Everything else in this chapter, the four month rule and the fourteen days</text>
+<text x="46.0" y="686.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">included, is procedure inside those eight rows.</text></svg><figcaption><span class="fignum">Fig 6</span><b>The Council weighed: five and three</b>. Eight matters, the Council and the Assembly side by side: five where they are equal, three where the Council has no say.</figcaption></figure>
 
 <p>On <b>three</b> matters it is not equal, and these three decide who governs.</p>
 
@@ -640,7 +1061,47 @@ Constitution therefore gives it the shape of a second chamber and the powers of 
 the House of Lords rather than the Senate: a chamber that can hold a bill for four months and cannot
 stop it.</p>
 
-<!--FIG:ch15-story-->
+<figure class="fig" data-slug="ch15-story"><svg data-story="1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 451" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="story" role="img" aria-label="Four beats follow the Legislative Council through Andhra Pradesh, whose Assembly resolved for one in 1956 and which had it constituted on 1 July 1958, abolished from 31 May 1985 and reconstituted on 30 March 2007, and Jammu and Kashmir, whose Council was abolished by the Reorganisation Act of 2019."><defs><marker id="ar-7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="451" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">A chamber that comes and goes</text><g style="--step:0">
+<text x="28.0" y="62.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" font-weight="600">STEP BY STEP</text>
+</g>
+<g style="--step:1">
+<rect x="60.0" y="88.0" width="201.5" height="178.6" rx="9" fill="#f3e9e1" stroke="#96603f" stroke-width="1.3"/>
+<circle cx="82.0" cy="110.0" r="11" fill="#96603f"/>
+<text x="82.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="white" text-anchor="middle" font-weight="600">1</text>
+<text x="106.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">1 July 1958</text>
+<text x="78.0" y="137.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Andhra Pradesh has<tspan x="78.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">its Council</tspan><tspan x="78.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">constituted, two</tspan><tspan x="78.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">years after the</tspan><tspan x="78.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Assembly resolved</tspan><tspan x="78.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">for one</tspan></text>
+</g>
+<line x1="263.5" y1="177.3" x2="275.5" y2="177.3" stroke="#6f675c" stroke-width="1.3" marker-end="url(#ar-7)"/>
+<g style="--step:2">
+<rect x="279.5" y="88.0" width="201.5" height="178.6" rx="9" fill="#eceef1" stroke="#33475b" stroke-width="1.3"/>
+<circle cx="301.5" cy="110.0" r="11" fill="#33475b"/>
+<text x="301.5" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="white" text-anchor="middle" font-weight="600">2</text>
+<text x="325.5" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">31 May 1985</text>
+<text x="297.5" y="137.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">The same state<tspan x="297.5" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">abolishes the</tspan><tspan x="297.5" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Council it had</tspan><tspan x="297.5" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">created</tspan></text>
+</g>
+<line x1="483.0" y1="177.3" x2="495.0" y2="177.3" stroke="#6f675c" stroke-width="1.3" marker-end="url(#ar-7)"/>
+<g style="--step:3">
+<rect x="499.0" y="88.0" width="201.5" height="178.6" rx="9" fill="#f1e5e5" stroke="#74383c" stroke-width="1.3"/>
+<circle cx="521.0" cy="110.0" r="11" fill="#74383c"/>
+<text x="521.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="white" text-anchor="middle" font-weight="600">3</text>
+<text x="545.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">30 March 2007</text>
+<text x="517.0" y="137.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">It revives the<tspan x="517.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Council, after the</tspan><tspan x="517.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Act of 2005</tspan></text>
+</g>
+<line x1="702.5" y1="177.3" x2="714.5" y2="177.3" stroke="#6f675c" stroke-width="1.3" marker-end="url(#ar-7)"/>
+<g style="--step:4">
+<rect x="718.5" y="88.0" width="201.5" height="178.6" rx="9" fill="#f2eddd" stroke="#8b7434" stroke-width="1.3"/>
+<circle cx="740.5" cy="110.0" r="11" fill="#8b7434"/>
+<text x="740.5" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="white" text-anchor="middle" font-weight="600">4</text>
+<text x="764.5" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">2019</text>
+<text x="736.5" y="137.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Jammu and Kashmir<tspan x="736.5" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">loses its Council to</tspan><tspan x="736.5" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">the Reorganisation</tspan><tspan x="736.5" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Act</tspan></text>
+</g>
+<rect x="28" y="309" width="924" height="106" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="309" width="4" height="106" fill="#8b7434"/>
+<text x="46.0" y="328.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="348.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Why it happened: the Assembly of 1956 wanted the option of a second chamber and objected to the cost</text>
+<text x="46.0" y="366.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">of one, so Article 169 gave every state both. What followed: a chamber abolished and revived inside</text>
+<text x="46.0" y="384.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">one state, and a provision for Madhya Pradesh, made by the 7th Amendment, on which the presidential</text>
+<text x="46.0" y="402.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">notification has never issued.</text></svg><figcaption><span class="fignum">Fig 7</span><b>A chamber that comes and goes</b>. The political history of the Legislative Council in four beats, from 1958 to 2019.</figcaption></figure>
 
 <h2 id="s14-9" data-num="14.9" data-nav="Seventy years" data-group="Part 3 · The procedure"><span class="n">14.9</span>Seventy years of the same argument</h2>
 
@@ -656,7 +1117,28 @@ threatened both, and the states that have never had one have mostly stayed that 
 <p>What has changed is the arithmetic and not the argument: a Council costs money, and the argument for it is a better
 quality of legislation, which is difficult to demonstrate and easy to attack.</p>
 
-<!--FIG:ch15-timeline-->
+<figure class="fig" data-slug="ch15-timeline"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 483" style="display:block;width:100%;height:auto" data-layout="timeline" role="img" aria-label="A vertical timeline of the use of Article 169: the amendment of 1956, the abolition in Andhra Pradesh in 1985 of the Council constituted there in 1958, the unenforced Tamil Nadu Act of 2010, the abolition in Jammu and Kashmir in 2019, and the Madhya Pradesh provision that was never activated."><defs><marker id="ar-8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="483" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Article 169, used and unused</text><line x1="172.0" y1="68.0" x2="172.0" y2="307.0" stroke="#ddd5c6" stroke-width="1.6" marker-end="url(#ar-8)"/>
+<text x="58.0" y="92.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">1956</text>
+<circle cx="172" cy="86" r="7" fill="#96603f" stroke="#fdfcf8" stroke-width="2"/>
+<text x="198.0" y="92.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The 7th Amendment permits one Governor for two states and a<tspan x="198.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Council in Madhya Pradesh</tspan></text>
+<text x="58.0" y="150.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" font-weight="600">1985</text>
+<circle cx="172" cy="144" r="7" fill="#74383c" stroke="#fdfcf8" stroke-width="2"/>
+<text x="198.0" y="150.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Andhra Pradesh abolishes the Council it had constituted in<tspan x="198.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">1958</tspan></text>
+<text x="58.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">2010</text>
+<circle cx="172" cy="202" r="7" fill="#33475b" stroke="#fdfcf8" stroke-width="2"/>
+<text x="198.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Tamil Nadu resolves to revive its Council; the Act of 2010 is<tspan x="198.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">never enforced</tspan></text>
+<text x="58.0" y="266.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">2019</text>
+<circle cx="172" cy="260" r="7" fill="#8b7434" stroke="#fdfcf8" stroke-width="2"/>
+<text x="198.0" y="266.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The Jammu and Kashmir Reorganisation Act abolishes the state<tspan x="198.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Council</tspan></text>
+<text x="58.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">2023</text>
+<circle cx="172" cy="318" r="7" fill="#3e5a4c" stroke="#fdfcf8" stroke-width="2"/>
+<text x="198.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Madhya Pradesh has still had no Council, the notification<tspan x="198.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">never having issued</tspan></text>
+<rect x="28" y="359" width="924" height="88" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="359" width="4" height="88" fill="#8b7434"/>
+<text x="46.0" y="379.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="399.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The dates are the answer to a question that looks like trivia and is not: the Constitution permits a</text>
+<text x="46.0" y="417.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">second chamber in a state, the state has to ask twice, and the record shows how rarely the asking</text>
+<text x="46.0" y="435.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">has been carried through.</text></svg><figcaption><span class="fignum">Fig 8</span><b>Article 169, in five dates</b>. The record of the provision for creating and abolishing Legislative Councils.</figcaption></figure>
 
 <h2 id="s14-10" data-num="14.10" data-nav="The Assembly of 230" data-group="Part 4 · Madhya Pradesh and the present"><span class="n">14.10</span>Madhya Pradesh: the Assembly of 230</h2>
 
@@ -719,7 +1201,256 @@ the reservation of seats, the reason the state has no Council, and the tenure of
 All four are answered above with the state's own numbers.</p>
 </div>
 
-<!--FIG:ch15-mp-->
+<figure class="fig" data-slug="ch15-mp"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 512" style="display:block;width:100%;height:auto" data-layout="seats" role="img" aria-label="A seat by seat grid of the 230 elective seats of the Madhya Pradesh Assembly after the election of November 2023: 163 for the Bharatiya Janata Party, 66 for the Congress and 1 for the Bharat Adivasi Party. The nominated Anglo-Indian seat has not existed since 25 January 2020, so the grid has no twenty third category in it."><defs><marker id="ar-9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="512" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">The Madhya Pradesh Assembly, 2023</text><rect x="54.0" y="96.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="75.0" y="96.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="96.0" y="96.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="117.0" y="96.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="138.0" y="96.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="159.0" y="96.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="180.0" y="96.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="201.0" y="96.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="222.0" y="96.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="243.0" y="96.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="264.0" y="96.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="285.0" y="96.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="306.0" y="96.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="327.0" y="96.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="348.0" y="96.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="369.0" y="96.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="390.0" y="96.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="411.0" y="96.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="432.0" y="96.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="453.0" y="96.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="474.0" y="96.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="495.0" y="96.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="516.0" y="96.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="537.0" y="96.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="558.0" y="96.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="579.0" y="96.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="600.0" y="96.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="621.0" y="96.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="642.0" y="96.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="663.0" y="96.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="684.0" y="96.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="705.0" y="96.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="726.0" y="96.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="747.0" y="96.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="768.0" y="96.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="789.0" y="96.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="810.0" y="96.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="831.0" y="96.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="852.0" y="96.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="873.0" y="96.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="54.0" y="117.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="75.0" y="117.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="96.0" y="117.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="117.0" y="117.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="138.0" y="117.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="159.0" y="117.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="180.0" y="117.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="201.0" y="117.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="222.0" y="117.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="243.0" y="117.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="264.0" y="117.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="285.0" y="117.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="306.0" y="117.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="327.0" y="117.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="348.0" y="117.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="369.0" y="117.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="390.0" y="117.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="411.0" y="117.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="432.0" y="117.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="453.0" y="117.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="474.0" y="117.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="495.0" y="117.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="516.0" y="117.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="537.0" y="117.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="558.0" y="117.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="579.0" y="117.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="600.0" y="117.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="621.0" y="117.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="642.0" y="117.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="663.0" y="117.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="684.0" y="117.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="705.0" y="117.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="726.0" y="117.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="747.0" y="117.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="768.0" y="117.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="789.0" y="117.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="810.0" y="117.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="831.0" y="117.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="852.0" y="117.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="873.0" y="117.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="54.0" y="138.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="75.0" y="138.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="96.0" y="138.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="117.0" y="138.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="138.0" y="138.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="159.0" y="138.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="180.0" y="138.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="201.0" y="138.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="222.0" y="138.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="243.0" y="138.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="264.0" y="138.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="285.0" y="138.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="306.0" y="138.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="327.0" y="138.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="348.0" y="138.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="369.0" y="138.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="390.0" y="138.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="411.0" y="138.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="432.0" y="138.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="453.0" y="138.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="474.0" y="138.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="495.0" y="138.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="516.0" y="138.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="537.0" y="138.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="558.0" y="138.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="579.0" y="138.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="600.0" y="138.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="621.0" y="138.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="642.0" y="138.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="663.0" y="138.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="684.0" y="138.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="705.0" y="138.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="726.0" y="138.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="747.0" y="138.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="768.0" y="138.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="789.0" y="138.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="810.0" y="138.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="831.0" y="138.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="852.0" y="138.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="873.0" y="138.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="54.0" y="159.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="75.0" y="159.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="96.0" y="159.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="117.0" y="159.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="138.0" y="159.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="159.0" y="159.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="180.0" y="159.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="201.0" y="159.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="222.0" y="159.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="243.0" y="159.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="264.0" y="159.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="285.0" y="159.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="306.0" y="159.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="327.0" y="159.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="348.0" y="159.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="369.0" y="159.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="390.0" y="159.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="411.0" y="159.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="432.0" y="159.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="453.0" y="159.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="474.0" y="159.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="495.0" y="159.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="516.0" y="159.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="537.0" y="159.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="558.0" y="159.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="579.0" y="159.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="600.0" y="159.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="621.0" y="159.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="642.0" y="159.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="663.0" y="159.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="684.0" y="159.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="705.0" y="159.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="726.0" y="159.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="747.0" y="159.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="768.0" y="159.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="789.0" y="159.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="810.0" y="159.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="831.0" y="159.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="852.0" y="159.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="873.0" y="159.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="54.0" y="180.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="75.0" y="180.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="96.0" y="180.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="117.0" y="180.0" width="12" height="12" rx="2.5" fill="#33475b" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="138.0" y="180.0" width="12" height="12" rx="2.5" fill="#33475b" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="159.0" y="180.0" width="12" height="12" rx="2.5" fill="#33475b" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="180.0" y="180.0" width="12" height="12" rx="2.5" fill="#33475b" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="201.0" y="180.0" width="12" height="12" rx="2.5" fill="#33475b" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="222.0" y="180.0" width="12" height="12" rx="2.5" fill="#33475b" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="243.0" y="180.0" width="12" height="12" rx="2.5" fill="#33475b" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="264.0" y="180.0" width="12" height="12" rx="2.5" fill="#33475b" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="285.0" y="180.0" width="12" height="12" rx="2.5" fill="#33475b" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="306.0" y="180.0" width="12" height="12" rx="2.5" fill="#33475b" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="327.0" y="180.0" width="12" height="12" rx="2.5" fill="#33475b" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="348.0" y="180.0" width="12" height="12" rx="2.5" fill="#33475b" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="369.0" y="180.0" width="12" height="12" rx="2.5" fill="#33475b" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="390.0" y="180.0" width="12" height="12" rx="2.5" fill="#33475b" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="411.0" y="180.0" width="12" height="12" rx="2.5" fill="#33475b" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="432.0" y="180.0" width="12" height="12" rx="2.5" fill="#33475b" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="453.0" y="180.0" width="12" height="12" rx="2.5" fill="#33475b" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="474.0" y="180.0" width="12" height="12" rx="2.5" fill="#33475b" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="495.0" y="180.0" width="12" height="12" rx="2.5" fill="#33475b" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="516.0" y="180.0" width="12" height="12" rx="2.5" fill="#33475b" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="537.0" y="180.0" width="12" height="12" rx="2.5" fill="#33475b" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="558.0" y="180.0" width="12" height="12" rx="2.5" fill="#33475b" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="579.0" y="180.0" width="12" height="12" rx="2.5" fill="#33475b" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="600.0" y="180.0" width="12" height="12" rx="2.5" fill="#33475b" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="621.0" y="180.0" width="12" height="12" rx="2.5" fill="#33475b" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="642.0" y="180.0" width="12" height="12" rx="2.5" fill="#33475b" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="663.0" y="180.0" width="12" height="12" rx="2.5" fill="#33475b" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="684.0" y="180.0" width="12" height="12" rx="2.5" fill="#33475b" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="705.0" y="180.0" width="12" height="12" rx="2.5" fill="#33475b" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="726.0" y="180.0" width="12" height="12" rx="2.5" fill="#33475b" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="747.0" y="180.0" width="12" height="12" rx="2.5" fill="#33475b" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="768.0" y="180.0" width="12" height="12" rx="2.5" fill="#33475b" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="789.0" y="180.0" width="12" height="12" rx="2.5" fill="#33475b" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="810.0" y="180.0" width="12" height="12" rx="2.5" fill="#33475b" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="831.0" y="180.0" width="12" height="12" rx="2.5" fill="#33475b" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="852.0" y="180.0" width="12" height="12" rx="2.5" fill="#33475b" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="873.0" y="180.0" width="12" height="12" rx="2.5" fill="#33475b" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="54.0" y="201.0" width="12" height="12" rx="2.5" fill="#33475b" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="75.0" y="201.0" width="12" height="12" rx="2.5" fill="#33475b" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="96.0" y="201.0" width="12" height="12" rx="2.5" fill="#33475b" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="117.0" y="201.0" width="12" height="12" rx="2.5" fill="#33475b" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="138.0" y="201.0" width="12" height="12" rx="2.5" fill="#33475b" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="159.0" y="201.0" width="12" height="12" rx="2.5" fill="#33475b" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="180.0" y="201.0" width="12" height="12" rx="2.5" fill="#33475b" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="201.0" y="201.0" width="12" height="12" rx="2.5" fill="#33475b" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="222.0" y="201.0" width="12" height="12" rx="2.5" fill="#33475b" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="243.0" y="201.0" width="12" height="12" rx="2.5" fill="#33475b" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="264.0" y="201.0" width="12" height="12" rx="2.5" fill="#33475b" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="285.0" y="201.0" width="12" height="12" rx="2.5" fill="#33475b" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="306.0" y="201.0" width="12" height="12" rx="2.5" fill="#33475b" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="327.0" y="201.0" width="12" height="12" rx="2.5" fill="#33475b" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="348.0" y="201.0" width="12" height="12" rx="2.5" fill="#33475b" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="369.0" y="201.0" width="12" height="12" rx="2.5" fill="#33475b" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="390.0" y="201.0" width="12" height="12" rx="2.5" fill="#33475b" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="411.0" y="201.0" width="12" height="12" rx="2.5" fill="#33475b" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="432.0" y="201.0" width="12" height="12" rx="2.5" fill="#33475b" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="453.0" y="201.0" width="12" height="12" rx="2.5" fill="#33475b" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="474.0" y="201.0" width="12" height="12" rx="2.5" fill="#33475b" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="495.0" y="201.0" width="12" height="12" rx="2.5" fill="#33475b" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="516.0" y="201.0" width="12" height="12" rx="2.5" fill="#33475b" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="537.0" y="201.0" width="12" height="12" rx="2.5" fill="#33475b" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="558.0" y="201.0" width="12" height="12" rx="2.5" fill="#33475b" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="579.0" y="201.0" width="12" height="12" rx="2.5" fill="#33475b" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="600.0" y="201.0" width="12" height="12" rx="2.5" fill="#33475b" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="621.0" y="201.0" width="12" height="12" rx="2.5" fill="#33475b" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="642.0" y="201.0" width="12" height="12" rx="2.5" fill="#33475b" stroke="#fdfcf8" stroke-width="0.7"/>
+<rect x="663.0" y="201.0" width="12" height="12" rx="2.5" fill="#3e5a4c" stroke="#fdfcf8" stroke-width="0.7"/>
+<line x1="54.0" y1="238.0" x2="884.0" y2="238.0" stroke="#6f675c" stroke-width="1.4" marker-end="url(#ar-9)"/>
+<text x="882.0" y="254.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" text-anchor="end">230 seats, in seating order</text>
+<rect x="54.0" y="263.0" width="12" height="12" rx="2.5" fill="#96603f"/>
+<text x="74.0" y="273.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Bharatiya Janata Party</text>
+<text x="223.7" y="273.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">163</text>
+<rect x="54.0" y="285.0" width="12" height="12" rx="2.5" fill="#33475b"/>
+<text x="74.0" y="295.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Indian National Congress</text>
+<text x="236.6" y="295.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">66</text>
+<rect x="514.0" y="263.0" width="12" height="12" rx="2.5" fill="#3e5a4c"/>
+<text x="534.0" y="273.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Bharat Adivasi Party</text>
+<text x="670.8" y="273.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">1</text>
+<text x="54.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">230 seats, all of them elective since the nominated seat lapsed on 25 January 2020. A majority is 116.<tspan x="54.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The same voters also choose the 11 members of the Rajya Sabha allotted to the state.</tspan></text>
+<rect x="28" y="352" width="924" height="124" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="352" width="4" height="124" fill="#8b7434"/>
+<text x="46.0" y="372.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="392.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The House is unicameral, so these 230 members are the whole legislature. Every one of the 230 is</text>
+<text x="46.0" y="410.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">elected: the nominated Anglo-Indian seat lapsed on 25 January 2020, so the grid draws the elective</text>
+<text x="46.0" y="428.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">House of 2023 and not the 231 a House with that nomination would have had. Of the seats, 35 are</text>
+<text x="46.0" y="446.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">reserved for the Scheduled Castes and 47 for the Scheduled Tribes, and that reservation runs to 2030</text>
+<text x="46.0" y="464.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">under the 104th Amendment.</text></svg><figcaption><span class="fignum">Fig 9</span><b>The House, seat by seat</b>. The composition of the state Assembly as a grid, so that the majority can be counted rather than read.</figcaption></figure>
 
 <h3>The House of 230, counted</h3>
 <p>Madhya Pradesh has <b>230</b> seats, of which <b>35</b> are reserved for the Scheduled Castes and <b>47</b> for the Scheduled Tribes. The general seats are what is left: 230 minus 35 minus 47, which is <b>148</b>.</p>
@@ -791,6 +1522,32 @@ and the consequent changes in Council strength are the other live material, beca
 size of an Assembly changes the ceiling on its Council.<sup>‡</sup></p>
 </article>
 
+<p><b>Two live questions attach to the Assembly itself, and both are dated.</b></p>
+
+<p><b>The first is the reservation of seats for women.</b> Article <b>332A</b>, inserted by the
+Constitution (106th Amendment) Act, 2023, reserves <b>one third</b> of the seats in every State Legislative
+Assembly for women, and one third of the seats reserved for the Scheduled Castes and the Scheduled Tribes
+within that third. The Act received assent on <b>28 September 2023</b> and was brought into force on
+<b>16 April 2026</b>, but the reservation begins only with a <b>delimitation</b> on the figures of the first
+census taken after commencement, which is why the Assembly elected in November 2023 was elected without it.
+The consequence for a State answer is exact: the provision exists, the seats do not, and the two must be
+stated in that order.</p>
+
+<p><b>The second is the machine that counts the vote.</b> On <b>26 April 2024</b>, in
+<i>Association for Democratic Reforms v. Election Commission of India</i>, <b>2024 INSC 341</b>, the
+Supreme Court refused the prayer to return to paper ballots but tightened the audit in two ways. The
+<b>burnt memory</b> of the control unit, the ballot unit and the VVPAT in <b>five per cent</b> of the
+electronic voting machines in each assembly segment may be checked and verified by the manufacturers'
+engineers after the result, on a written request by a candidate who stood <b>second or third</b> and on
+payment of a fee. And the number of machines put through the <b>paper trail</b> verification in each
+assembly segment went up from <b>one</b> to <b>five</b>.</p>
+
+<p>Both directions apply to Assembly elections and not only to the general election, which is the part a
+State paper can use. The trap is the word <b>mandatory</b>: the verification of the burnt memory is
+available <b>on request</b> by the runner up and not as a matter of course, the fee is the applicant's, and
+the Court refused the prayer that the paper ballot be brought back, holding the suspicion of manipulation
+to be unfounded on the record before it.</p>
+
 <h2 id="s14-12" data-num="14.12" data-nav="The card" data-group="Part 4 · Madhya Pradesh and the present"><span class="n">14.12</span>The card, and what this chapter admits</h2>
 
 <div class="box card" data-card="s14-12"><span class="tag">The card · The state legislature</span>
@@ -832,6 +1589,7 @@ sentence says so.</p>
 
 
 
+
 <section class="recall" data-recall="6">
 <h3>Retrieval check, six questions</h3>
 <p>Answer first, then scroll. Questions 1 to 3 are factual, 4 to 6 are relational, and every answer is stated in the sections above.</p>
@@ -856,3 +1614,37 @@ sentence says so.</p>
 <tr><td>6</td><td>The passage of an ordinary bill through a hostile Council: the Council may hold it for three months, the Assembly passes it again, the Council has one month more, and after that the bill is deemed passed by both Houses (section 14.6).</td></tr>
 </tbody></table></div>
 </section>
+
+<h2 id="panel-15-state-legislature">The revision panel</h2>
+<p>Four parts, and each one is a reading of the chapter and not a new fact: the articles it names most, the cases it names at all, the years it prints, and the provisions the State station names.</p>
+<h3>The key articles, and where each is argued</h3>
+<div class="tablewrap"><table><thead><tr><th>article</th><th>named how often</th><th>the station that argues it</th></tr></thead><tbody>
+<tr><td><b>Article 169</b></td><td>8</td><td>14.0 One House or two, and the article that lets a state change its mind</td></tr>
+<tr><td><b>Article 168</b></td><td>3</td><td>14.0 One House or two, and the article that lets a state change its mind</td></tr>
+<tr><td><b>Article 200</b></td><td>3</td><td>14.6 The four month machine: how the Assembly always wins</td></tr>
+<tr><td><b>Article 188</b></td><td>2</td><td>14.4 Membership: the qualifications, the disqualifications and the tenth schedule</td></tr>
+<tr><td><b>Article 14</b></td><td>1</td><td>14.6 The four month machine: how the Assembly always wins</td></tr>
+<tr><td><b>Article 142</b></td><td>1</td><td>14.11 Current affairs: two windows</td></tr>
+</tbody></table></div>
+<h3>The cases, and what each one settled</h3>
+<div class="tablewrap"><table><thead><tr><th>the case</th><th>year</th><th>the doctrine</th></tr></thead><tbody>
+<tr><td><b>R. C. Cooper v. Union of India</b></td><td>1970</td><td>The validity of a law is judged by its effect on a right and not by the form of the statute, so a bank nationalisation law is tested against Article 31 and not only against Article 19(1)(f).</td></tr>
+<tr><td><b>Kihoto Hollohan v. Zachillhu</b></td><td>1992</td><td>The Tenth Schedule is valid, the decision of the presiding officer on a defection is subject to judicial review, and paragraph 7 of the Schedule is struck down for want of ratification.</td></tr>
+</tbody></table></div>
+<h3>The years it prints, in order</h3>
+<div class="tablewrap"><table><thead><tr><th>year</th><th>where the chapter prints it</th></tr></thead><tbody>
+<tr><td><b>1949</b></td><td>14.0</td></tr>
+<tr><td><b>1950</b></td><td>14.1</td></tr>
+<tr><td><b>1951</b></td><td>14.4</td></tr>
+<tr><td><b>1952</b></td><td>14.1</td></tr>
+<tr><td><b>1956</b></td><td>14.0</td></tr>
+<tr><td><b>1958</b></td><td>14.0</td></tr>
+<tr><td><b>1962</b></td><td>14.1</td></tr>
+<tr><td><b>1964</b></td><td>14.1</td></tr>
+</tbody></table></div>
+<h3>The State paper: what the Madhya Pradesh station names</h3>
+<div class="box mp"><span class="tag">MP 1 · Madhya Pradesh</span><p>The station <b>14.10 Madhya Pradesh: the Assembly of 230</b> names Article 174, and those are the provisions a State commission asks by name.</p></div>
+<p>Sources. The chapter above, read back: the articles are its own citations, the cases are the doctrines index matched against its own text, and the years are its own dates.</p></div></div></div>
+<nav class="booknav"><a href="14-state-executive.html">← Ch. 13</a><span class="sep">·</span><a href="index.html">Contents</a><span class="sep">·</span><a href="16-supreme-court.html">Ch. 15 →</a></nav>
+</body>
+</html>

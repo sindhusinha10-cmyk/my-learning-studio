@@ -35,11 +35,11 @@ checks = {
     "15. Examination Drill (True/False, Matching, Chronology, MP MCQs)": all(x in raw_html for x in ["True or False", "Matching", "Chronological", "MP-MCQ"]),
     "16. PYQ Register (UPSC & MPPSC)": ("UPSC Pre 2021" in raw_html and "MPPSC Pre 2022" in raw_html),
     "17. Inline SVG Figures": len(figures) >= 8,
-    "18. Zero Dash Rule (No em/en-dashes used as punctuation)": not bool(re.findall(r'(\w+\s+[—–]\s+\w+)', re.sub(r'<[^>]+>', ' ', raw_html)))
+    "18. Zero Dash Rule (No em/en-dashes used as punctuation)": not bool(re.findall(r'(\w+\s+[ - -]\s+\w+)', re.sub(r'<[^>]+>', ' ', raw_html)))
 }
 
 audit_lines = [
-    "# Comprehensive Audit Report: Chapter 02 (Making of the Constitution, 1946–1950)",
+    "# Comprehensive Audit Report: Chapter 02 (Making of the Constitution, 1946-1950)",
     f"*Audit Date: 24 October 2026 | Target File: 02-making-of-constitution.html | File Size: {file_size / 1024:.2f} KB*",
     "",
     "## 1. Executive Summary",

@@ -1,4 +1,4 @@
-# 01 Historical Background, 1773–1947 — Stage 2, analysis
+# 01 Historical Background, 1773-1947 : Stage 2, analysis
 
 | | |
 |---|---|

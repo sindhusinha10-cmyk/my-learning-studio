@@ -1,0 +1,247 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 642" font-family="DejaVu Sans,Verdana,sans-serif" role="img" aria-label="Fifteen statutes by six pillars: each cell gives the status and the number that moved">
+<rect width="980" height="642" fill="#fdfcf8"/>
+<text x="20" y="30" font-family="Georgia,DejaVu Serif,Palatino,serif" font-size="14" fill="#23211e" font-weight="600">Fifteen statutes by six pillars · what each act did to each pillar, and the number in the cell</text>
+<text x="20" y="46" font-family="DejaVu Sans,Verdana,sans-serif" font-size="9.6" fill="#6f675c">Read a column downwards to see one pillar change over two centuries. Read a row across to see one act whole. Every cell is a status and a value.</text>
+<rect x="20" y="60" width="9" height="9" fill="#3e5a4c"/>
+<text x="33" y="68" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.2" fill="#6f675c" font-weight="600">ADDED</text>
+<rect x="84.092" y="60" width="9" height="9" fill="#33475b"/>
+<text x="97.092" y="68" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.2" fill="#6f675c" font-weight="600">TIGHTENED</text>
+<rect x="168.2576" y="60" width="9" height="9" fill="#8b7434"/>
+<text x="181.258" y="68" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.2" fill="#6f675c" font-weight="600">IN FAVOUR OF INDIA</text>
+<rect x="297.5888" y="60" width="9" height="9" fill="#b4ab99"/>
+<text x="310.589" y="68" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.2" fill="#6f675c" font-weight="600">UNTOUCHED</text>
+<rect x="381.7544" y="60" width="9" height="9" fill="#74383c"/>
+<text x="394.754" y="68" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.2" fill="#6f675c" font-weight="600">CLOSED</text>
+<text x="164" y="90" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.4" fill="#33475b" font-weight="600">P1</text>
+<text x="164" y="102" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.4" fill="#23211e" font-weight="600">Trade and commerce</text>
+<text x="292" y="90" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.4" fill="#33475b" font-weight="600">P2</text>
+<text x="292" y="102" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.4" fill="#23211e" font-weight="600">Home government</text>
+<text x="420" y="90" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.4" fill="#33475b" font-weight="600">P3</text>
+<text x="420" y="102" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.4" fill="#23211e" font-weight="600">Executive council</text>
+<text x="548" y="90" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.4" fill="#33475b" font-weight="600">P4</text>
+<text x="548" y="102" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.4" fill="#23211e" font-weight="600">Legislature and</text>
+<text x="548" y="112" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.4" fill="#23211e" font-weight="600">franchise</text>
+<text x="676" y="90" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.4" fill="#33475b" font-weight="600">P5</text>
+<text x="676" y="102" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.4" fill="#23211e" font-weight="600">Revenue and audit</text>
+<text x="804" y="90" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.4" fill="#33475b" font-weight="600">P6</text>
+<text x="804" y="102" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8.4" fill="#23211e" font-weight="600">Judicature</text>
+<text x="24" y="148" font-family="DejaVu Sans,Verdana,sans-serif" font-size="10.4" fill="#23211e" font-weight="600">1773</text>
+<rect x="158" y="133" width="118" height="22" rx="2" fill="#eceef1" stroke="#33475b" stroke-width="0.8"/>
+<text x="164" y="147" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#33475b">private trade banned</text>
+<rect x="286" y="133" width="118" height="22" rx="2" fill="#e9eee9" stroke="#3e5a4c" stroke-width="0.8"/>
+<text x="292" y="147" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#3e5a4c">reports to Parliament</text>
+<rect x="414" y="133" width="118" height="22" rx="2" fill="#e9eee9" stroke="#3e5a4c" stroke-width="0.8"/>
+<text x="420" y="147" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#3e5a4c">4 + 1</text>
+<rect x="542" y="133" width="118" height="22" rx="2" fill="#f6f3ec" stroke="#b4ab99" stroke-width="0.8"/>
+<text x="548" y="147" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#b4ab99">none</text>
+<rect x="670" y="133" width="118" height="22" rx="2" fill="#eceef1" stroke="#33475b" stroke-width="0.8"/>
+<text x="676" y="147" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#33475b">dividend 6%</text>
+<rect x="798" y="133" width="118" height="22" rx="2" fill="#e9eee9" stroke="#3e5a4c" stroke-width="0.8"/>
+<text x="804" y="147" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#3e5a4c">royal judges 4</text>
+<line x1="20" y1="160" x2="960" y2="160" stroke="#eee8db" stroke-width="0.8"/>
+<rect x="20" y="160" width="940" height="30" fill="#faf8f2"/>
+<text x="24" y="178" font-family="DejaVu Sans,Verdana,sans-serif" font-size="10.4" fill="#23211e" font-weight="600">1781</text>
+<rect x="158" y="163" width="118" height="22" rx="2" fill="#f6f3ec" stroke="#b4ab99" stroke-width="0.8"/>
+<text x="164" y="177" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#b4ab99">none</text>
+<rect x="286" y="163" width="118" height="22" rx="2" fill="#f6f3ec" stroke="#b4ab99" stroke-width="0.8"/>
+<text x="292" y="177" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#b4ab99">none</text>
+<rect x="414" y="163" width="118" height="22" rx="2" fill="#f6f3ec" stroke="#b4ab99" stroke-width="0.8"/>
+<text x="420" y="177" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#b4ab99">4 + 1</text>
+<rect x="542" y="163" width="118" height="22" rx="2" fill="#f6f3ec" stroke="#b4ab99" stroke-width="0.8"/>
+<text x="548" y="177" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#b4ab99">none</text>
+<rect x="670" y="163" width="118" height="22" rx="2" fill="#eceef1" stroke="#33475b" stroke-width="0.8"/>
+<text x="676" y="177" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#33475b">revenue exempt</text>
+<rect x="798" y="163" width="118" height="22" rx="2" fill="#eceef1" stroke="#33475b" stroke-width="0.8"/>
+<text x="804" y="177" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#33475b">revenue exempt</text>
+<line x1="20" y1="190" x2="960" y2="190" stroke="#eee8db" stroke-width="0.8"/>
+<text x="24" y="208" font-family="DejaVu Sans,Verdana,sans-serif" font-size="10.4" fill="#23211e" font-weight="600">1784</text>
+<rect x="158" y="193" width="118" height="22" rx="2" fill="#eceef1" stroke="#33475b" stroke-width="0.8"/>
+<text x="164" y="207" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#33475b">Board sees trade</text>
+<rect x="286" y="193" width="118" height="22" rx="2" fill="#e9eee9" stroke="#3e5a4c" stroke-width="0.8"/>
+<text x="292" y="207" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#3e5a4c">Board of Control</text>
+<rect x="414" y="193" width="118" height="22" rx="2" fill="#f6f3ec" stroke="#b4ab99" stroke-width="0.8"/>
+<text x="420" y="207" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#b4ab99">4 + 1</text>
+<rect x="542" y="193" width="118" height="22" rx="2" fill="#f6f3ec" stroke="#b4ab99" stroke-width="0.8"/>
+<text x="548" y="207" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#b4ab99">none</text>
+<rect x="670" y="193" width="118" height="22" rx="2" fill="#e9eee9" stroke="#3e5a4c" stroke-width="0.8"/>
+<text x="676" y="207" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#3e5a4c">Board sees books</text>
+<rect x="798" y="193" width="118" height="22" rx="2" fill="#f6f3ec" stroke="#b4ab99" stroke-width="0.8"/>
+<text x="804" y="207" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#b4ab99">no change</text>
+<line x1="20" y1="220" x2="960" y2="220" stroke="#eee8db" stroke-width="0.8"/>
+<rect x="20" y="220" width="940" height="30" fill="#faf8f2"/>
+<text x="24" y="238" font-family="DejaVu Sans,Verdana,sans-serif" font-size="10.4" fill="#23211e" font-weight="600">1786</text>
+<rect x="158" y="223" width="118" height="22" rx="2" fill="#f6f3ec" stroke="#b4ab99" stroke-width="0.8"/>
+<text x="164" y="237" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#b4ab99">none</text>
+<rect x="286" y="223" width="118" height="22" rx="2" fill="#f6f3ec" stroke="#b4ab99" stroke-width="0.8"/>
+<text x="292" y="237" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#b4ab99">none</text>
+<rect x="414" y="223" width="118" height="22" rx="2" fill="#eceef1" stroke="#33475b" stroke-width="0.8"/>
+<text x="420" y="237" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#33475b">override</text>
+<rect x="542" y="223" width="118" height="22" rx="2" fill="#f6f3ec" stroke="#b4ab99" stroke-width="0.8"/>
+<text x="548" y="237" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#b4ab99">none</text>
+<rect x="670" y="223" width="118" height="22" rx="2" fill="#f6f3ec" stroke="#b4ab99" stroke-width="0.8"/>
+<text x="676" y="237" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#b4ab99">no change</text>
+<rect x="798" y="223" width="118" height="22" rx="2" fill="#f6f3ec" stroke="#b4ab99" stroke-width="0.8"/>
+<text x="804" y="237" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#b4ab99">no change</text>
+<line x1="20" y1="250" x2="960" y2="250" stroke="#eee8db" stroke-width="0.8"/>
+<text x="24" y="268" font-family="DejaVu Sans,Verdana,sans-serif" font-size="10.4" fill="#23211e" font-weight="600">1793</text>
+<rect x="158" y="253" width="118" height="22" rx="2" fill="#e9eee9" stroke="#3e5a4c" stroke-width="0.8"/>
+<text x="164" y="267" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#3e5a4c">renewed 20 years</text>
+<rect x="286" y="253" width="118" height="22" rx="2" fill="#f6f3ec" stroke="#b4ab99" stroke-width="0.8"/>
+<text x="292" y="267" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#b4ab99">no change</text>
+<rect x="414" y="253" width="118" height="22" rx="2" fill="#eceef1" stroke="#33475b" stroke-width="0.8"/>
+<text x="420" y="267" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#33475b">GG + 3</text>
+<rect x="542" y="253" width="118" height="22" rx="2" fill="#f6f3ec" stroke="#b4ab99" stroke-width="0.8"/>
+<text x="548" y="267" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#b4ab99">none</text>
+<rect x="670" y="253" width="118" height="22" rx="2" fill="#eceef1" stroke="#33475b" stroke-width="0.8"/>
+<text x="676" y="267" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#33475b">Home Charges</text>
+<rect x="798" y="253" width="118" height="22" rx="2" fill="#e9eee9" stroke="#3e5a4c" stroke-width="0.8"/>
+<text x="804" y="267" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#3e5a4c">code of 1793</text>
+<line x1="20" y1="280" x2="960" y2="280" stroke="#eee8db" stroke-width="0.8"/>
+<rect x="20" y="280" width="940" height="30" fill="#faf8f2"/>
+<text x="24" y="298" font-family="DejaVu Sans,Verdana,sans-serif" font-size="10.4" fill="#23211e" font-weight="600">1813</text>
+<rect x="158" y="283" width="118" height="22" rx="2" fill="#f2eddd" stroke="#8b7434" stroke-width="0.8"/>
+<text x="164" y="297" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#8b7434">tea and China only</text>
+<rect x="286" y="283" width="118" height="22" rx="2" fill="#f6f3ec" stroke="#b4ab99" stroke-width="0.8"/>
+<text x="292" y="297" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#b4ab99">no change</text>
+<rect x="414" y="283" width="118" height="22" rx="2" fill="#f6f3ec" stroke="#b4ab99" stroke-width="0.8"/>
+<text x="420" y="297" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#b4ab99">GG + 3</text>
+<rect x="542" y="283" width="118" height="22" rx="2" fill="#f6f3ec" stroke="#b4ab99" stroke-width="0.8"/>
+<text x="548" y="297" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#b4ab99">none</text>
+<rect x="670" y="283" width="118" height="22" rx="2" fill="#f6f3ec" stroke="#b4ab99" stroke-width="0.8"/>
+<text x="676" y="297" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#b4ab99">no change</text>
+<rect x="798" y="283" width="118" height="22" rx="2" fill="#f6f3ec" stroke="#b4ab99" stroke-width="0.8"/>
+<text x="804" y="297" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#b4ab99">no change</text>
+<line x1="20" y1="310" x2="960" y2="310" stroke="#eee8db" stroke-width="0.8"/>
+<text x="24" y="328" font-family="DejaVu Sans,Verdana,sans-serif" font-size="10.4" fill="#23211e" font-weight="600">1833</text>
+<rect x="158" y="313" width="118" height="22" rx="2" fill="#f1e5e5" stroke="#74383c" stroke-width="0.8"/>
+<text x="164" y="327" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#74383c">trade ends</text>
+<rect x="286" y="313" width="118" height="22" rx="2" fill="#eceef1" stroke="#33475b" stroke-width="0.8"/>
+<text x="292" y="327" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#33475b">patronage cut</text>
+<rect x="414" y="313" width="118" height="22" rx="2" fill="#e9eee9" stroke="#3e5a4c" stroke-width="0.8"/>
+<text x="420" y="327" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#3e5a4c">Law Member</text>
+<rect x="542" y="313" width="118" height="22" rx="2" fill="#f6f3ec" stroke="#b4ab99" stroke-width="0.8"/>
+<text x="548" y="327" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#b4ab99">none</text>
+<rect x="670" y="313" width="118" height="22" rx="2" fill="#eceef1" stroke="#33475b" stroke-width="0.8"/>
+<text x="676" y="327" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#33475b">one law-maker</text>
+<rect x="798" y="313" width="118" height="22" rx="2" fill="#e9eee9" stroke="#3e5a4c" stroke-width="0.8"/>
+<text x="804" y="327" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#3e5a4c">Law Commission</text>
+<line x1="20" y1="340" x2="960" y2="340" stroke="#eee8db" stroke-width="0.8"/>
+<rect x="20" y="340" width="940" height="30" fill="#faf8f2"/>
+<text x="24" y="358" font-family="DejaVu Sans,Verdana,sans-serif" font-size="10.4" fill="#23211e" font-weight="600">1853</text>
+<rect x="158" y="343" width="118" height="22" rx="2" fill="#f1e5e5" stroke="#74383c" stroke-width="0.8"/>
+<text x="164" y="357" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#74383c">Company winds down</text>
+<rect x="286" y="343" width="118" height="22" rx="2" fill="#eceef1" stroke="#33475b" stroke-width="0.8"/>
+<text x="292" y="357" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#33475b">open competition</text>
+<rect x="414" y="343" width="118" height="22" rx="2" fill="#eceef1" stroke="#33475b" stroke-width="0.8"/>
+<text x="420" y="357" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#33475b">legislature split</text>
+<rect x="542" y="343" width="118" height="22" rx="2" fill="#e9eee9" stroke="#3e5a4c" stroke-width="0.8"/>
+<text x="548" y="357" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#3e5a4c">12 legislative</text>
+<rect x="670" y="343" width="118" height="22" rx="2" fill="#f6f3ec" stroke="#b4ab99" stroke-width="0.8"/>
+<text x="676" y="357" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#b4ab99">no change</text>
+<rect x="798" y="343" width="118" height="22" rx="2" fill="#f6f3ec" stroke="#b4ab99" stroke-width="0.8"/>
+<text x="804" y="357" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#b4ab99">no change</text>
+<line x1="20" y1="370" x2="960" y2="370" stroke="#eee8db" stroke-width="0.8"/>
+<text x="24" y="388" font-family="DejaVu Sans,Verdana,sans-serif" font-size="10.4" fill="#23211e" font-weight="600">1858</text>
+<rect x="158" y="373" width="118" height="22" rx="2" fill="#f1e5e5" stroke="#74383c" stroke-width="0.8"/>
+<text x="164" y="387" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#74383c">Company dissolved</text>
+<rect x="286" y="373" width="118" height="22" rx="2" fill="#e9eee9" stroke="#3e5a4c" stroke-width="0.8"/>
+<text x="292" y="387" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#3e5a4c">Secretary of State</text>
+<rect x="414" y="373" width="118" height="22" rx="2" fill="#eceef1" stroke="#33475b" stroke-width="0.8"/>
+<text x="420" y="387" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#33475b">Viceroy + 5</text>
+<rect x="542" y="373" width="118" height="22" rx="2" fill="#f6f3ec" stroke="#b4ab99" stroke-width="0.8"/>
+<text x="548" y="387" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#b4ab99">nominated only</text>
+<rect x="670" y="373" width="118" height="22" rx="2" fill="#e9eee9" stroke="#3e5a4c" stroke-width="0.8"/>
+<text x="676" y="387" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#3e5a4c">audit under Secretary</text>
+<rect x="798" y="373" width="118" height="22" rx="2" fill="#f6f3ec" stroke="#b4ab99" stroke-width="0.8"/>
+<text x="804" y="387" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#b4ab99">no change</text>
+<line x1="20" y1="400" x2="960" y2="400" stroke="#eee8db" stroke-width="0.8"/>
+<rect x="20" y="400" width="940" height="30" fill="#faf8f2"/>
+<text x="24" y="418" font-family="DejaVu Sans,Verdana,sans-serif" font-size="10.4" fill="#23211e" font-weight="600">1861</text>
+<rect x="158" y="403" width="118" height="22" rx="2" fill="#f1e5e5" stroke="#74383c" stroke-width="0.8"/>
+<text x="164" y="417" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#74383c">closed</text>
+<rect x="286" y="403" width="118" height="22" rx="2" fill="#f6f3ec" stroke="#b4ab99" stroke-width="0.8"/>
+<text x="292" y="417" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#b4ab99">no change</text>
+<rect x="414" y="403" width="118" height="22" rx="2" fill="#f6f3ec" stroke="#b4ab99" stroke-width="0.8"/>
+<text x="420" y="417" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#b4ab99">Viceroy + 5</text>
+<rect x="542" y="403" width="118" height="22" rx="2" fill="#e9eee9" stroke="#3e5a4c" stroke-width="0.8"/>
+<text x="548" y="417" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#3e5a4c">nominated Indians</text>
+<rect x="670" y="403" width="118" height="22" rx="2" fill="#eceef1" stroke="#33475b" stroke-width="0.8"/>
+<text x="676" y="417" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#33475b">first budget</text>
+<rect x="798" y="403" width="118" height="22" rx="2" fill="#e9eee9" stroke="#3e5a4c" stroke-width="0.8"/>
+<text x="804" y="417" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#3e5a4c">High Courts</text>
+<line x1="20" y1="430" x2="960" y2="430" stroke="#eee8db" stroke-width="0.8"/>
+<text x="24" y="448" font-family="DejaVu Sans,Verdana,sans-serif" font-size="10.4" fill="#23211e" font-weight="600">1892</text>
+<rect x="158" y="433" width="118" height="22" rx="2" fill="#f1e5e5" stroke="#74383c" stroke-width="0.8"/>
+<text x="164" y="447" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#74383c">closed</text>
+<rect x="286" y="433" width="118" height="22" rx="2" fill="#f6f3ec" stroke="#b4ab99" stroke-width="0.8"/>
+<text x="292" y="447" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#b4ab99">no change</text>
+<rect x="414" y="433" width="118" height="22" rx="2" fill="#f6f3ec" stroke="#b4ab99" stroke-width="0.8"/>
+<text x="420" y="447" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#b4ab99">no change</text>
+<rect x="542" y="433" width="118" height="22" rx="2" fill="#e9eee9" stroke="#3e5a4c" stroke-width="0.8"/>
+<text x="548" y="447" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#3e5a4c">indirect election</text>
+<rect x="670" y="433" width="118" height="22" rx="2" fill="#eceef1" stroke="#33475b" stroke-width="0.8"/>
+<text x="676" y="447" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#33475b">discuss, not vote</text>
+<rect x="798" y="433" width="118" height="22" rx="2" fill="#f6f3ec" stroke="#b4ab99" stroke-width="0.8"/>
+<text x="804" y="447" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#b4ab99">no change</text>
+<line x1="20" y1="460" x2="960" y2="460" stroke="#eee8db" stroke-width="0.8"/>
+<rect x="20" y="460" width="940" height="30" fill="#faf8f2"/>
+<text x="24" y="478" font-family="DejaVu Sans,Verdana,sans-serif" font-size="10.4" fill="#23211e" font-weight="600">1909</text>
+<rect x="158" y="463" width="118" height="22" rx="2" fill="#f1e5e5" stroke="#74383c" stroke-width="0.8"/>
+<text x="164" y="477" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#74383c">closed</text>
+<rect x="286" y="463" width="118" height="22" rx="2" fill="#f6f3ec" stroke="#b4ab99" stroke-width="0.8"/>
+<text x="292" y="477" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#b4ab99">no change</text>
+<rect x="414" y="463" width="118" height="22" rx="2" fill="#f2eddd" stroke="#8b7434" stroke-width="0.8"/>
+<text x="420" y="477" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#8b7434">first Indian</text>
+<rect x="542" y="463" width="118" height="22" rx="2" fill="#e9eee9" stroke="#3e5a4c" stroke-width="0.8"/>
+<text x="548" y="477" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#3e5a4c">separate electorates</text>
+<rect x="670" y="463" width="118" height="22" rx="2" fill="#eceef1" stroke="#33475b" stroke-width="0.8"/>
+<text x="676" y="477" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#33475b">resolutions</text>
+<rect x="798" y="463" width="118" height="22" rx="2" fill="#f6f3ec" stroke="#b4ab99" stroke-width="0.8"/>
+<text x="804" y="477" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#b4ab99">no change</text>
+<line x1="20" y1="490" x2="960" y2="490" stroke="#eee8db" stroke-width="0.8"/>
+<text x="24" y="508" font-family="DejaVu Sans,Verdana,sans-serif" font-size="10.4" fill="#23211e" font-weight="600">1919</text>
+<rect x="158" y="493" width="118" height="22" rx="2" fill="#f1e5e5" stroke="#74383c" stroke-width="0.8"/>
+<text x="164" y="507" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#74383c">closed</text>
+<rect x="286" y="493" width="118" height="22" rx="2" fill="#f2eddd" stroke="#8b7434" stroke-width="0.8"/>
+<text x="292" y="507" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#8b7434">control narrows</text>
+<rect x="414" y="493" width="118" height="22" rx="2" fill="#f2eddd" stroke="#8b7434" stroke-width="0.8"/>
+<text x="420" y="507" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#8b7434">3 Indians</text>
+<rect x="542" y="493" width="118" height="22" rx="2" fill="#e9eee9" stroke="#3e5a4c" stroke-width="0.8"/>
+<text x="548" y="507" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#3e5a4c">two houses</text>
+<rect x="670" y="493" width="118" height="22" rx="2" fill="#f2eddd" stroke="#8b7434" stroke-width="0.8"/>
+<text x="676" y="507" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#8b7434">provincial budgets</text>
+<rect x="798" y="493" width="118" height="22" rx="2" fill="#f6f3ec" stroke="#b4ab99" stroke-width="0.8"/>
+<text x="804" y="507" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#b4ab99">no change</text>
+<line x1="20" y1="520" x2="960" y2="520" stroke="#eee8db" stroke-width="0.8"/>
+<rect x="20" y="520" width="940" height="30" fill="#faf8f2"/>
+<text x="24" y="538" font-family="DejaVu Sans,Verdana,sans-serif" font-size="10.4" fill="#23211e" font-weight="600">1935</text>
+<rect x="158" y="523" width="118" height="22" rx="2" fill="#f1e5e5" stroke="#74383c" stroke-width="0.8"/>
+<text x="164" y="537" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#74383c">closed</text>
+<rect x="286" y="523" width="118" height="22" rx="2" fill="#eceef1" stroke="#33475b" stroke-width="0.8"/>
+<text x="292" y="537" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#33475b">to the Viceroy</text>
+<rect x="414" y="523" width="118" height="22" rx="2" fill="#eceef1" stroke="#33475b" stroke-width="0.8"/>
+<text x="420" y="537" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#33475b">council of 3</text>
+<rect x="542" y="523" width="118" height="22" rx="2" fill="#e9eee9" stroke="#3e5a4c" stroke-width="0.8"/>
+<text x="548" y="537" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#3e5a4c">autonomy and lists</text>
+<rect x="670" y="523" width="118" height="22" rx="2" fill="#e9eee9" stroke="#3e5a4c" stroke-width="0.8"/>
+<text x="676" y="537" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#3e5a4c">federal finance</text>
+<rect x="798" y="523" width="118" height="22" rx="2" fill="#e9eee9" stroke="#3e5a4c" stroke-width="0.8"/>
+<text x="804" y="537" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#3e5a4c">Federal Court</text>
+<line x1="20" y1="550" x2="960" y2="550" stroke="#eee8db" stroke-width="0.8"/>
+<text x="24" y="568" font-family="DejaVu Sans,Verdana,sans-serif" font-size="10.4" fill="#23211e" font-weight="600">1947</text>
+<rect x="158" y="553" width="118" height="22" rx="2" fill="#f1e5e5" stroke="#74383c" stroke-width="0.8"/>
+<text x="164" y="567" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#74383c">closed</text>
+<rect x="286" y="553" width="118" height="22" rx="2" fill="#f1e5e5" stroke="#74383c" stroke-width="0.8"/>
+<text x="292" y="567" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#74383c">office ends</text>
+<rect x="414" y="553" width="118" height="22" rx="2" fill="#f6f3ec" stroke="#b4ab99" stroke-width="0.8"/>
+<text x="420" y="567" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#b4ab99">no change</text>
+<rect x="542" y="553" width="118" height="22" rx="2" fill="#f6f3ec" stroke="#b4ab99" stroke-width="0.8"/>
+<text x="548" y="567" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#b4ab99">sovereign Assembly</text>
+<rect x="670" y="553" width="118" height="22" rx="2" fill="#f6f3ec" stroke="#b4ab99" stroke-width="0.8"/>
+<text x="676" y="567" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#b4ab99">no change</text>
+<rect x="798" y="553" width="118" height="22" rx="2" fill="#f2eddd" stroke="#8b7434" stroke-width="0.8"/>
+<text x="804" y="567" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#8b7434">Privy Council ends</text>
+<line x1="20" y1="580" x2="960" y2="580" stroke="#eee8db" stroke-width="0.8"/>
+<line x1="20" y1="616" x2="960" y2="616" stroke="#d8cfbe" stroke-width="1"/>
+<text x="20" y="630" font-family="DejaVu Sans,Verdana,sans-serif" font-size="8" fill="#6f675c">Every cell to be verified against the statute as printed before it is drawn into the chapter. The status vocabulary is fixed, so the same six words are used for all fifteen acts.</text>
+</svg>

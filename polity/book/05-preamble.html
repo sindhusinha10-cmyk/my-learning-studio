@@ -1,4 +1,237 @@
-<div class="chapopen" data-chapter="4">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Preamble (Archive)</title>
+<style>
+:root{
+  --ink:#14161b; --soft:#3f4551; --mute:#6d7480; --rule:#e0dbd0;
+  --ink-soft:#3f4551; --ink-mute:#6d7480; --rule-strong:#c9c2b2;
+  --font-sans:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --font-mono:ui-monospace,Consolas,Menlo,monospace;
+  --paper:#fffdf9; --panel:#fbf8f1; --saffron:#b3491a; --indigo:#33397f;
+  --green:#14604a; --crimson:#9c1c2b; --gold:#7d6218;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{font-size:19px}
+body{margin:0;background:#efece4;color:var(--ink);font-family:var(--serif);
+     line-height:1.62;-webkit-font-smoothing:antialiased}
+.page{max-width:47rem;margin:0 auto;background:var(--paper);
+      padding:4.5rem 3.4rem 6rem;box-shadow:0 1px 24px rgba(0,0,0,.08)}
+a{color:var(--indigo);text-decoration:none;border-bottom:1px solid rgba(51,57,127,.3)}
+a:hover{border-bottom-color:var(--indigo)}
+
+/* ---------- running head and plates ---------- */
+.runhead{font-family:var(--sans);font-size:.66rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--mute);display:flex;justify-content:space-between;
+  border-bottom:1px solid var(--rule);padding-bottom:.5rem;margin-bottom:3rem}
+.chapopen{margin:0 0 3rem;border-bottom:3px double var(--rule);padding-bottom:2rem}
+.chapno{font-family:var(--sans);font-size:.72rem;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--saffron)}
+.chapopen h1{font-size:2.5rem;line-height:1.13;margin:.7rem 0 1rem;font-weight:600;
+  letter-spacing:-.01em}
+.dek{font-size:1.12rem;color:var(--soft);font-style:italic;margin:0 0 1.4rem;max-width:38rem}
+.settles{font-family:var(--sans);font-size:.86rem;line-height:1.55;color:var(--soft);
+  background:var(--panel);border-left:3px solid var(--gold);padding:.9rem 1.1rem}
+.settles b{color:var(--ink)}
+
+/* ---------- text ---------- */
+h2{font-size:1.36rem;margin:3.2rem 0 .9rem;font-weight:600;line-height:1.28;
+   letter-spacing:-.005em}
+h2 .n{font-family:var(--sans);font-size:.78rem;color:var(--saffron);
+  letter-spacing:.1em;display:block;margin-bottom:.35rem}
+h3{font-size:1.04rem;margin:2rem 0 .5rem;font-weight:600;font-family:var(--sans)}
+p{margin:0 0 1.05rem}
+p.lead{font-size:1.06rem;color:var(--soft)}
+p.lead::first-letter{float:left;font-size:3.1rem;line-height:.86;padding:.18rem .5rem 0 0;
+  color:var(--saffron);font-weight:600}
+em{font-style:italic}
+/* Hindi gloss line on a card: a sentence of terms, not a sentence of prose */
+p.hi{font-family:var(--sans);font-size:.82rem;color:var(--soft);
+  border-left:3px solid rgba(125,98,24,.45);padding:.1rem 0 .1rem .7rem;margin:.7rem 0 0}
+p.hi b{color:var(--ink);font-weight:600}
+.hi{font-family:var(--sans);font-size:.92em;color:var(--soft);
+    background:rgba(125,98,24,.10);padding:0 .18em;border-radius:2px}
+strong{font-weight:600}
+blockquote{margin:1.6rem 0;padding:.2rem 0 .2rem 1.3rem;border-left:3px solid var(--rule);
+  font-style:italic;color:var(--soft)}
+ul,ol{margin:0 0 1.1rem;padding-left:1.4rem}
+li{margin:.3rem 0}
+
+/* ---------- figures: one idea, one figure, one place ---------- */
+figure.fig{margin:2.3rem 0;padding:0;break-inside:avoid;page-break-inside:avoid}
+figure.fig svg{width:100%;height:auto;display:block;background:#fff;
+  border:1px solid var(--rule);border-radius:3px;padding:.6rem}
+figure.fig.scene img{width:100%;height:auto;display:block;border-radius:3px;
+  border:1px solid var(--rule)}
+figure.fig.scene .source{display:block;margin-top:.3rem;color:var(--mute)}
+figcaption{font-family:var(--sans);font-size:.78rem;line-height:1.5;color:var(--soft);
+  margin-top:.7rem;padding-left:.2rem;border-left:2px solid var(--saffron);
+  padding-left:.8rem}
+figcaption b{color:var(--ink);font-weight:600}
+figcaption .fignum{display:block;font-size:.66rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--mute);margin-bottom:.2rem}
+figcaption .what{display:block;margin-top:.35rem;color:var(--mute);font-size:.96em}
+/* a scene plate: the picture, its numbered pins, and the three facts under it */
+figure.fig.sceneplate .plate-img{position:relative;line-height:0}
+figure.fig.sceneplate img{width:100%;height:auto;display:block;border-radius:3px;
+  border:1px solid var(--rule)}
+figure.fig.sceneplate .pin{position:absolute;transform:translate(-50%,-50%);
+  width:1.6rem;height:1.6rem;border-radius:50%;background:var(--paper);
+  border:1px solid var(--ink);color:var(--ink);text-align:center;
+  font-family:var(--sans);font-size:.66rem;line-height:1.5rem;font-weight:600}
+figure.fig.sceneplate .kind{display:block;margin-top:.3rem;color:var(--mute);
+  font-size:.92em}
+figure.fig.sceneplate .pinlegend{font-family:var(--sans);font-size:.74rem;
+  color:var(--soft);margin:.45rem 0 0;padding-left:1.2rem}
+figure.fig.sceneplate .factstrip{display:grid;grid-template-columns:repeat(3,1fr);
+  gap:.6rem;margin-top:.75rem}
+figure.fig.sceneplate .factstrip .fc{font-family:var(--sans);font-size:.74rem;
+  line-height:1.45;color:var(--soft);border-top:2px solid var(--rule);padding-top:.4rem}
+figure.fig.sceneplate .factstrip .fh{display:block;font-size:.6rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--mute)}
+figure.fig.sceneplate .factstrip p{margin:.15rem 0 0}
+
+/* ---------- boxes ---------- */
+.box{font-family:var(--sans);font-size:.87rem;line-height:1.55;margin:1.9rem 0;
+  padding:1.1rem 1.2rem;background:var(--panel);border:1px solid var(--rule);
+  border-top:3px solid var(--indigo);break-inside:avoid}
+.box .tag{display:block;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--indigo);margin-bottom:.45rem}
+.box.trap{border-top-color:var(--crimson)}.box.trap .tag{color:var(--crimson)}
+.box.mp{border-top-color:var(--green)}.box.mp .tag{color:var(--green)}
+.box.arg{border-top-color:var(--gold)}.box.arg .tag{color:var(--gold)}
+.box.def{border-top-color:var(--saffron)}.box.def .tag{color:var(--saffron)}
+.box.card{border-top-color:var(--indigo);background:var(--panel)}
+.box.card .tag{color:var(--indigo)}
+.box.card p{margin:.45rem 0}
+.box.card b{font-family:var(--sans);font-size:.72rem;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--mute)}
+
+
+/* imported: the BY HAND block from assets/notes.css */
+/* ---- BY HAND: the margin sketch, the note card, and the order of the answer ----
+   One block closes every station. It is the part a candidate carries into the
+   hall, so it is set apart from the prose and reads the same in print: a panel
+   with an indigo edge, the sketch at full measure, the card on a dashed box, and
+   the marks in their own column. */
+.byhand{margin:2.4rem 0 2rem;padding:1.1rem 1.25rem 1.25rem;
+  border:1px solid var(--rule-strong);border-left:3px solid var(--indigo);
+  border-radius:6px;background:var(--panel)}
+.byhand h3{margin:0 0 .55rem;font-size:1.02rem;font-weight:600;line-height:1.35;
+  color:var(--ink)}
+.byhand .bh-tag{display:inline-block;margin-right:.5rem;padding:.1rem .42rem;
+  font-family:var(--font-mono);font-size:.66rem;font-weight:700;letter-spacing:.14em;
+  color:var(--panel);background:var(--indigo);border-radius:3px;vertical-align:.08em}
+.byhand .bh-q{margin:0 0 .45rem;font-size:.96rem;line-height:1.5;color:var(--ink)}
+.byhand .bh-q b{font-family:var(--font-mono);font-size:.82rem;letter-spacing:.06em;
+  color:var(--indigo)}
+.byhand .bh-say{margin:0 0 1rem;font-size:.85rem;line-height:1.5;color:var(--ink-mute)}
+.byhand figure.fig{margin:.4rem 0 1.3rem}
+.byhand figure.fig svg{max-width:38rem}
+.byhand .bh-card{margin:0 0 1.1rem;padding:.85rem 1rem .9rem;
+  border:1px dashed var(--rule-strong);border-radius:5px;background:var(--paper)}
+.byhand .bh-cap{margin:0 0 .55rem;font-family:var(--font-mono);font-size:.68rem;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--ink-mute)}
+.byhand .bh-list{margin:0;padding:0;list-style:none;counter-reset:bh;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.32rem 1.6rem;
+  font-size:.9rem;line-height:1.45;color:var(--ink-soft)}
+.byhand .bh-list li{counter-increment:bh;position:relative;padding-left:1.45rem;margin:0}
+.byhand .bh-list li::before{content:counter(bh);position:absolute;left:0;top:.02rem;
+  font-family:var(--font-mono);font-size:.74rem;font-weight:700;color:var(--indigo)}
+.byhand table.bh-order{margin:0;font-size:.88rem}
+.byhand table.bh-order th{font-family:var(--font-mono);font-size:.66rem;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--ink-mute);font-weight:700}
+.byhand table.bh-order td{vertical-align:top;line-height:1.45}
+.byhand table.bh-order td:first-child{white-space:nowrap;font-weight:600;
+  color:var(--ink)}
+.byhand table.bh-order td.n{text-align:right;font-family:var(--font-mono);
+  font-size:.8rem;white-space:nowrap;color:var(--ink-soft)}
+.byhand table.bh-order tr.bh-tot td{border-top:1.5px solid var(--rule-strong);
+  font-weight:700;color:var(--ink)}
+.byhand table.bh-order tr.bh-tot td.n{color:var(--indigo)}
+@media (max-width:720px){.byhand .bh-list{grid-template-columns:1fr}}
+@media print{
+  .byhand{break-inside:auto}
+  .byhand .bh-card,.byhand table.bh-order{break-inside:avoid}
+  .byhand h3,.byhand .bh-q,.byhand .bh-say{break-after:avoid}
+}
+/* imported: the rail block from assets/notes.css */
+ul.rail { list-style: none; margin: 0.1rem 0 0; padding: 0; display: grid; gap: 0.22rem; }
+ul.rail > li { position: relative; margin: 0; padding-left: 0.8rem; line-height: 1.45; }
+ul.rail > li::before { content: ""; position: absolute; left: 0; top: 0.55em;
+  width: 0.3rem; height: 0.3rem; border-radius: 50%; background: var(--saffron); }
+/* imported: the facsimile block from assets/notes.css */
+.facsimile{position:relative;margin:2.3rem 0;padding:34px 150px 40px 96px;
+  background-color:#fbf8f1;color:#1c2b4a;
+  background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 25px,
+    #d9e2ea 25px,#d9e2ea 26px);
+  background-position:0 34px;
+  border:1px solid #d9e2ea;border-radius:2px;
+  font-family:"Kalam","Segoe Print","Bradley Hand",cursive;
+  font-size:18px;line-height:26px;letter-spacing:.005em}
+.facsimile .marginline{position:absolute;left:64px;top:0;bottom:0;width:1px;background:#e0a0a0}
+.facsimile .spine{position:relative;z-index:1;border-bottom:1px dashed #d9e2ea;
+  padding-bottom:6px;margin-bottom:14px;font-size:16px;color:#4a5b7a}
+.facsimile .spine b{color:#1c2b4a;font-weight:400;text-decoration:underline}
+.facsimile .body{position:relative;z-index:1}
+.facsimile .body p{margin:0 0 26px}
+.facsimile .strike{text-decoration:line-through;text-decoration-thickness:1px}
+.facsimile .ins{color:#7a2b2b}
+.facsimile .marginnote{position:absolute;right:14px;top:120px;width:118px;z-index:1;
+  font-size:16px;line-height:26px;color:#4a5b7a}
+.facsimile .corner{position:absolute;right:14px;bottom:10px;font-size:13px;color:#6d7480;
+  z-index:1;text-align:right}
+.facsimile .pagenum{position:absolute;left:14px;bottom:10px;font-size:13px;color:#6d7480;z-index:1}
+.facsimile svg{display:block;margin:6px 0 24px;position:relative;z-index:1}
+.facsimile svg text{font-family:"Kalam","Segoe Print","Bradley Hand",cursive;fill:#1c2b4a}
+.facsimile figcaption{font-family:var(--sans,"Segoe UI",Roboto,sans-serif);font-size:.78rem;
+  line-height:1.5;color:#3f4551;margin-top:.7rem;padding-left:.8rem;border-left:2px solid #b3491a}
+
+.markmap{font-family:var(--sans,"Segoe UI",Roboto,sans-serif);font-size:.8rem;
+  line-height:1.45;border:1px solid #e0dbd0;background:#fffdf9;padding:.8rem 1rem;
+  margin:2.3rem 0;border-radius:2px}
+.markmap h3{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#b3491a;
+  margin:0 0 .5rem}
+.markmap ol{margin:0;padding-left:1.2rem}
+.markmap li{margin:.15rem 0}
+.markmap code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.72rem;color:#33397f}
+@media (max-width:420px){
+  .facsimile{padding:26px 20px 34px 76px;font-size:16px;line-height:26px}
+  .facsimile .marginnote{position:static;width:auto;margin:0 0 26px;font-size:16px}
+  .facsimile .marginline{left:58px}
+}
+/* imported: the two faces from assets/fonts.css */
+/* The handwriting face, per polity/research/FONT-DECISION-01.md section 5.1, pasted
+   and not rewritten except for one thing: the URL prefix is the token {{A}}, because
+   this file is read by two builds that stand in different directories. build_book.py
+   substitutes ../assets/ for the pages in polity/book/; build_polity.py substitutes
+   assets/ for the site pages beside assets/. tools/check_fonts.py resolves every
+   substituted URL against the page that carries it and fails the build on a miss.
+
+   Why this is a separate file and not a block of notes.css: the site build LINKS
+   notes.css rather than inlining it, and a url() inside a linked sheet resolves
+   against the sheet's own directory, so a token written there could not be
+   substituted by any build. A file that is only ever inlined has no such problem. */
+@font-face{
+  font-family:"Kalam";font-style:normal;font-weight:400;font-display:swap;
+  src:url(../assets/fonts/kalam-latin-400-normal.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,
+    U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face{
+  font-family:"Kalam";font-style:normal;font-weight:400;font-display:swap;
+  src:url(../assets/fonts/kalam-devanagari-400-normal.woff2) format("woff2");
+  unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,
+    U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;
+}
+</style>
+</head>
+<body>
+<div class="page"><div class="bookpage"><nav class="booktoc"><h2>On this page</h2><div class="grp">Part 0 · The map</div><a href="#s4-0"><b>4.0</b>The map</a><div class="grp">Part 1 · The text</div><a href="#s4-1"><b>4.1</b>The text</a><div class="grp">Part 1 · The text</div><a href="#s4-2"><b>4.2</b>Where the words came from</a><div class="grp">Part 2 · The identity</div><a href="#s4-3"><b>4.3</b>The six words</a><div class="grp">Part 2 · The identity</div><a href="#s4-4"><b>4.4</b>The four promises</a><div class="grp">Part 3 · The doctrine</div><a href="#s4-5"><b>4.5</b>Is it law?</a><div class="grp">Part 3 · The doctrine</div><a href="#s4-6"><b>4.6</b>The one amendment</a><div class="grp">Part 3 · The doctrine</div><a href="#s4-7"><b>4.7</b>The Hindi Preamble</a><div class="grp">Part 4 · The examination</div><a href="#s4-8"><b>4.8</b>The examination</a><div class="grp">Part 5 · Madhya Pradesh and the present</div><a href="#s4-9"><b>4.9</b>Madhya Pradesh</a><div class="grp">Part 5 · Madhya Pradesh and the present</div><a href="#s4-10"><b>4.10</b>Current affairs</a><div class="grp">Part 5 · Madhya Pradesh and the present</div><a href="#s4-11"><b>4.11</b>The ledger</a><a href="#panel-05-preamble">panel-05-preamble</a></nav><div class="bookbody"><div class="runhead"><span>The Constitution and How It Was Made</span><span>Chapter 4</span></div><div class="chapopen" data-chapter="4">
 <span class="chapno">Chapter 4</span>
 <h1>The Preamble</h1>
 <p class="dek">Eleven lines that name the author of the Constitution, describe the state it creates,
@@ -33,7 +266,25 @@ eight Madhya Pradesh items. Facts beyond the shelf carry a ‡, as always.</div>
 <p>The Preamble is the shortest part of the Constitution and the most quoted. It performs five
 jobs, and every question ever asked about it is a question about one of those five.</p>
 
-<!--FIG:ch04-jobs-->
+<figure class="fig" data-slug="ch04-jobs"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 274" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="flow" role="img" aria-label="Five boxes run left to right: the Preamble names the people as author, describes the state in six words, states four objectives, fixes the date of adoption, and guides the interpretation of the rest of the text."><defs><marker id="ar-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="274" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Five jobs of eleven lines</text><rect x="60.0" y="88.0" width="151.2" height="62.0" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.2"/>
+<text x="72.0" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">We, the People</text>
+<line x1="211.2" y1="119.0" x2="233.2" y2="119.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-1)"/>
+<rect x="237.2" y="88.0" width="151.2" height="62.0" rx="8" fill="#f3e9e1" stroke="#96603f" stroke-width="1.2"/>
+<text x="249.2" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Six words</text>
+<line x1="388.4" y1="119.0" x2="410.4" y2="119.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-1)"/>
+<rect x="414.4" y="88.0" width="151.2" height="62.0" rx="8" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.2"/>
+<text x="426.4" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Four promises</text>
+<line x1="565.6" y1="119.0" x2="587.6" y2="119.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-1)"/>
+<rect x="591.6" y="88.0" width="151.2" height="62.0" rx="8" fill="#f2eddd" stroke="#8b7434" stroke-width="1.2"/>
+<text x="603.6" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">One date</text>
+<line x1="742.8" y1="119.0" x2="764.8" y2="119.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-1)"/>
+<rect x="768.8" y="88.0" width="151.2" height="62.0" rx="8" fill="#f1e5e5" stroke="#74383c" stroke-width="1.2"/>
+<text x="780.8" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">A rule of<tspan x="780.8" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">reading</tspan></text>
+<rect x="28" y="168" width="924" height="70" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="168" width="4" height="70" fill="#8b7434"/>
+<text x="46.0" y="188.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Each box is a separate function, and each has its own law. The first three are read by courts, the</text>
+<text x="46.0" y="226.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">fourth is read by historians, and the fifth is the one the basic structure doctrine was built on.</text></svg><figcaption><span class="fignum">Fig 1</span><b>What the Preamble does, in five moves</b>. Authority, description, purpose, date, interpretation. Every question on the Preamble is a question about one of the five.</figcaption></figure>
 
 <p><b>The author is named.</b></p>
 
@@ -83,7 +334,31 @@ Nation;</p>
 GIVE TO OURSELVES THIS CONSTITUTION.</p>
 </blockquote>
 
-<!--FIG:ch04-text-->
+<figure class="fig" data-slug="ch04-text"><svg data-kind="plate" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 584" style="display:block;width:100%;height:auto" data-layout="ch04_text" role="img" aria-label="The Preamble is set in five blocks on the left, and each block is matched on the right with the function it performs: naming the author, describing the state, stating objectives, dating the document and enacting it."><defs><marker id="ar-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="584" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">The Preamble, clause by clause</text><text x="54.0" y="72.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" font-weight="600">THE TEXT</text>
+<text x="560.0" y="72.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" font-weight="600">WHAT IT DOES</text>
+<line x1="50.0" y1="132.0" x2="940.0" y2="132.0" stroke="#ddd5c6" stroke-width="1.0"/>
+<text x="54.0" y="104.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">WE, THE PEOPLE OF INDIA</text>
+<text x="560.0" y="104.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b">the author, and the source of authority</text>
+<line x1="50.0" y1="206.0" x2="940.0" y2="206.0" stroke="#ddd5c6" stroke-width="1.0"/>
+<text x="54.0" y="178.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">having solemnly resolved to constitute India into a<tspan x="54.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">SOVEREIGN SOCIALIST SECULAR DEMOCRATIC REPUBLIC</tspan></text>
+<text x="560.0" y="178.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f">the description of the state</text>
+<line x1="50.0" y1="280.0" x2="940.0" y2="280.0" stroke="#ddd5c6" stroke-width="1.0"/>
+<text x="54.0" y="252.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">to secure to all its citizens JUSTICE, LIBERTY,<tspan x="54.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">EQUALITY, FRATERNITY</tspan></text>
+<text x="560.0" y="252.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c">the four objectives, each with its own<tspan x="560.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c">list</tspan></text>
+<line x1="50.0" y1="354.0" x2="940.0" y2="354.0" stroke="#ddd5c6" stroke-width="1.0"/>
+<text x="54.0" y="326.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">IN OUR CONSTITUENT ASSEMBLY this twenty-sixth day of<tspan x="54.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">November, 1949</tspan></text>
+<text x="560.0" y="326.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434">the body, and the date of adoption</text>
+<line x1="50.0" y1="428.0" x2="940.0" y2="428.0" stroke="#ddd5c6" stroke-width="1.0"/>
+<text x="54.0" y="400.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">do HEREBY ADOPT, ENACT AND GIVE TO OURSELVES THIS<tspan x="54.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">CONSTITUTION</tspan></text>
+<text x="560.0" y="400.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c">the act, and the sovereignty inside it</text>
+<line x1="50.0" y1="460.0" x2="190.0" y2="460.0" stroke="#6f675c" stroke-width="1.4" marker-end="url(#ar-2)"/>
+<text x="200.0" y="464.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">read down the right column: each line has a job</text>
+<rect x="28" y="460" width="924" height="88" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="460" width="4" height="88" fill="#8b7434"/>
+<text x="46.0" y="480.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="500.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The left column is the text as amended in 1976. The right column is the reading a court gives it.</text>
+<text x="46.0" y="518.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The prose of the Preamble is deliberately one sentence: the people resolve, and then secure, and</text>
+<text x="46.0" y="536.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">then enact.</text></svg><figcaption><span class="fignum">Fig 2</span><b>Eleven lines, five jobs</b>. One sentence, five functions. The republic is the means; the four promises are the end.</figcaption></figure>
 
 <p>Six things in that text are worth noticing before any case is cited.</p>
 
@@ -162,7 +437,49 @@ later date, and a question that asks for 17 October is testing exactly that.</p>
 <b>Objectives Resolution</b> turned into a legal sentence and fitted with phrases the Assembly's
 members had learned from four other constitutions.</p>
 
-<!--FIG:ch04-origins-->
+<figure class="fig" data-slug="ch04-origins"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 536" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="tree" role="img" aria-label="A root box for the Preamble branches into five sources, India with the Objectives Resolution, the United States with We the People, France with liberty and equality, Russia with the threefold justice, and Ireland with the directive principles."><defs><marker id="ar-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="536" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">One sentence assembled from five traditions</text><rect x="44.0" y="82.0" width="206.0" height="62.0" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.4"/>
+<text x="58.0" y="107.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">The Preamble</text>
+<line x1="250.0" y1="109.0" x2="284.0" y2="109.0" stroke="#33475b" stroke-width="1.5"/>
+<line x1="284.0" y1="110.0" x2="310.0" y2="110.0" stroke="#96603f" stroke-width="1.4" marker-end="url(#ar-3)"/>
+<rect x="310.0" y="88.0" width="288.0" height="78.0" rx="7" fill="#f3e9e1" stroke="#96603f" stroke-width="1.1"/>
+<text x="324.0" y="112.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">India, 1946 to 1947</text>
+<line x1="600.0" y1="112.0" x2="632.0" y2="132.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-3)"/>
+<circle cx="636" cy="132" r="3" fill="#96603f"/>
+<text x="648.0" y="136.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">the Objectives Resolution</text>
+<line x1="600.0" y1="112.0" x2="632.0" y2="158.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-3)"/>
+<circle cx="636" cy="158" r="3" fill="#96603f"/>
+<text x="648.0" y="162.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">give to ourselves</text>
+<line x1="284.0" y1="196.0" x2="310.0" y2="196.0" stroke="#33475b" stroke-width="1.4" marker-end="url(#ar-3)"/>
+<rect x="310.0" y="174.0" width="288.0" height="52.0" rx="7" fill="#eceef1" stroke="#33475b" stroke-width="1.1"/>
+<text x="324.0" y="198.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">United States, 1787</text>
+<line x1="600.0" y1="198.0" x2="632.0" y2="218.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-3)"/>
+<circle cx="636" cy="218.0" r="3" fill="#33475b"/>
+<text x="648.0" y="222.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">We, the People</text>
+<line x1="284.0" y1="256.0" x2="310.0" y2="256.0" stroke="#74383c" stroke-width="1.4" marker-end="url(#ar-3)"/>
+<rect x="310.0" y="234.0" width="288.0" height="52.0" rx="7" fill="#f1e5e5" stroke="#74383c" stroke-width="1.1"/>
+<text x="324.0" y="258.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">France, 1789</text>
+<line x1="600.0" y1="258.0" x2="632.0" y2="278.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-3)"/>
+<circle cx="636" cy="278.0" r="3" fill="#74383c"/>
+<text x="648.0" y="282.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">liberty, equality, fraternity</text>
+<line x1="284.0" y1="316.0" x2="310.0" y2="316.0" stroke="#8b7434" stroke-width="1.4" marker-end="url(#ar-3)"/>
+<rect x="310.0" y="294.0" width="288.0" height="52.0" rx="7" fill="#f2eddd" stroke="#8b7434" stroke-width="1.1"/>
+<text x="324.0" y="318.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Russia, 1917</text>
+<line x1="600.0" y1="318.0" x2="632.0" y2="338.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-3)"/>
+<circle cx="636" cy="338.0" r="3" fill="#8b7434"/>
+<text x="648.0" y="342.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">justice, social and economic</text>
+<line x1="284.0" y1="376.0" x2="310.0" y2="376.0" stroke="#3e5a4c" stroke-width="1.4" marker-end="url(#ar-3)"/>
+<rect x="310.0" y="354.0" width="288.0" height="52.0" rx="7" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.1"/>
+<text x="324.0" y="378.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Ireland, 1937</text>
+<line x1="600.0" y1="378.0" x2="632.0" y2="398.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-3)"/>
+<circle cx="636" cy="398.0" r="3" fill="#3e5a4c"/>
+<text x="648.0" y="402.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">directive principles, Part IV</text>
+<line x1="284.0" y1="109.0" x2="284.0" y2="408.0" stroke="#33475b" stroke-width="1.5"/>
+<rect x="28" y="412" width="924" height="88" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="412" width="4" height="88" fill="#8b7434"/>
+<text x="46.0" y="432.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="452.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The Indian contribution is the structure: a resolution moved in December 1946 and adopted in January</text>
+<text x="46.0" y="470.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">1947, compressed into one legal sentence. The borrowed parts are phrases and a doctrine, not a plan.</text>
+<text x="46.0" y="488.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">That is why the Preamble reads as one voice.</text></svg><figcaption><span class="fignum">Fig 3</span><b>Where every phrase came from</b>. The Objectives Resolution supplies the plan, America the author, France the three slogans, Russia the order of justice, Ireland the delivery mechanism.</figcaption></figure>
 
 <p><b>The Indian source.</b></p>
 
@@ -233,7 +550,41 @@ never been inserted. That fact is the subject of section 4.6.</p>
 <p>Each word in the description of the state is a promise with a boundary. This is the table to
 learn, because a prelims item on any of the six is a question about the boundary.</p>
 
-<!--FIG:ch04-six-->
+<figure class="fig" data-slug="ch04-six"><svg data-kind="plate" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 536" style="display:block;width:100%;height:auto" data-layout="ch04_six" role="img" aria-label="A six row board gives each word in the description of the state, what it means, and the reading it does not support, from sovereign to integrity."><defs><marker id="ar-4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="536" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">The six words, and the boundary of each</text><text x="54.0" y="72.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" font-weight="600">THE WORD</text>
+<text x="300.0" y="72.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" font-weight="600">WHAT IT MEANS</text>
+<text x="690.0" y="72.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" font-weight="600">WHAT IT DOES NOT MEAN</text>
+<line x1="50.0" y1="124.0" x2="940.0" y2="124.0" stroke="#ddd5c6" stroke-width="1.0"/>
+<text x="54.0" y="110.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">Sovereign</text>
+<text x="300.0" y="100.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">no external authority; can cede territory by<tspan x="300.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">amendment</tspan></text>
+<text x="690.0" y="100.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">not a licence to ignore<tspan x="690.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">treaties</tspan></text>
+<line x1="50.0" y1="176.0" x2="940.0" y2="176.0" stroke="#ddd5c6" stroke-width="1.0"/>
+<text x="54.0" y="162.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" font-weight="600">Socialist</text>
+<text x="300.0" y="152.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">a welfare state; removal of exploitation</text>
+<text x="690.0" y="152.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">not nationalisation or a<tspan x="690.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">command economy</tspan></text>
+<line x1="50.0" y1="228.0" x2="940.0" y2="228.0" stroke="#ddd5c6" stroke-width="1.0"/>
+<text x="54.0" y="214.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">Secular</text>
+<text x="300.0" y="204.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">equal respect; the state has no religion</text>
+<text x="690.0" y="204.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">not a wall between state and<tspan x="690.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">religion</tspan></text>
+<line x1="50.0" y1="280.0" x2="940.0" y2="280.0" stroke="#ddd5c6" stroke-width="1.0"/>
+<text x="54.0" y="266.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">Democratic</text>
+<text x="300.0" y="256.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">adult suffrage, and social and economic<tspan x="300.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">democracy</tspan></text>
+<text x="690.0" y="256.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">not elections alone</text>
+<line x1="50.0" y1="332.0" x2="940.0" y2="332.0" stroke="#ddd5c6" stroke-width="1.0"/>
+<text x="54.0" y="318.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">Republic</text>
+<text x="300.0" y="308.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">an elected head of state, for a fixed term</text>
+<text x="690.0" y="308.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">not a hereditary crown</text>
+<line x1="50.0" y1="384.0" x2="940.0" y2="384.0" stroke="#ddd5c6" stroke-width="1.0"/>
+<text x="54.0" y="370.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">Integrity</text>
+<text x="300.0" y="360.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">not being dismembered</text>
+<text x="690.0" y="360.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">not a freeze on state<tspan x="690.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">boundaries</tspan></text>
+<line x1="50.0" y1="414.0" x2="180.0" y2="414.0" stroke="#6f675c" stroke-width="1.4" marker-end="url(#ar-4)"/>
+<text x="190.0" y="418.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">every word is a promise with a boundary</text>
+<rect x="28" y="412" width="924" height="88" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="412" width="4" height="88" fill="#8b7434"/>
+<text x="46.0" y="432.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="452.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The third column is the examinable one. "Socialist" is a welfare state and not nationalisation,</text>
+<text x="46.0" y="470.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">"secular" is equal respect and not separation, and "integrity" constrains the purpose of redrawing</text>
+<text x="46.0" y="488.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">boundaries and does not freeze them.</text></svg><figcaption><span class="fignum">Fig 4</span><b>Six words, six boundaries</b>. Each word carries a meaning and a limit. The limits are what the courts have actually decided.</figcaption></figure>
 
 <p><b>Sovereign.</b></p>
 
@@ -315,7 +666,27 @@ problem even when Parliament has the power.</p>
 <p>Justice, liberty, equality, fraternity. Most answers treat the four as a list to be recited.
 They are a chain, and the chain is the argument.</p>
 
-<!--FIG:ch04-promises-->
+<figure class="fig" data-slug="ch04-promises"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 488" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="cascade" role="img" aria-label="Four staged cards run left to right: justice, which makes liberty usable; liberty, which makes equality meaningful; equality, which produces fraternity; and fraternity, which assures dignity before unity."><defs><marker id="ar-5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="488" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Four promises, in the order that makes them work</text><rect x="26.0" y="96.0" width="218.5" height="232.0" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.3"/>
+<text x="38.0" y="120.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">1<tspan x="38.0" dy="22.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Justice</tspan></text>
+<text x="38.0" y="192.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Free and equal access<tspan x="38.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">to courts, and to the</tspan><tspan x="38.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">conditions of a decent</tspan><tspan x="38.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">life. Article 32 is the</tspan><tspan x="38.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">machinery, and Ambedkar</tspan><tspan x="38.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">called it the heart of</tspan><tspan x="38.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">the Constitution.</tspan></text>
+<line x1="247.5" y1="212.0" x2="259.5" y2="212.0" stroke="#74383c" stroke-width="1.8" marker-end="url(#ar-5)"/>
+<rect x="262.5" y="96.0" width="218.5" height="232.0" rx="8" fill="#f3e9e1" stroke="#96603f" stroke-width="1.3"/>
+<text x="274.5" y="120.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">2<tspan x="274.5" dy="22.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Liberty</tspan></text>
+<text x="274.5" y="192.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Thought, expression,<tspan x="274.5" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">belief, faith and</tspan><tspan x="274.5" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">worship. Five objects,</tspan><tspan x="274.5" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">in that order,</tspan><tspan x="274.5" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">protected by Articles</tspan><tspan x="274.5" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">19 and 25 and bounded</tspan><tspan x="274.5" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">by reasonable</tspan><tspan x="274.5" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">restriction.</tspan></text>
+<line x1="484.0" y1="212.0" x2="496.0" y2="212.0" stroke="#74383c" stroke-width="1.8" marker-end="url(#ar-5)"/>
+<rect x="499.0" y="96.0" width="218.5" height="232.0" rx="8" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.3"/>
+<text x="511.0" y="120.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">3<tspan x="511.0" dy="22.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Equality</tspan></text>
+<text x="511.0" y="192.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Of status and of<tspan x="511.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">opportunity. The words</tspan><tspan x="511.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">are those of Articles</tspan><tspan x="511.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">15 and 16, which is why</tspan><tspan x="511.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">special provision for</tspan><tspan x="511.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">backward classes does</tspan><tspan x="511.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">not contradict it.</tspan></text>
+<line x1="720.5" y1="212.0" x2="732.5" y2="212.0" stroke="#74383c" stroke-width="1.8" marker-end="url(#ar-5)"/>
+<rect x="735.5" y="96.0" width="218.5" height="232.0" rx="8" fill="#f1e5e5" stroke="#74383c" stroke-width="1.3"/>
+<text x="747.5" y="120.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" font-weight="600">4<tspan x="747.5" dy="22.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Fraternity</tspan></text>
+<text x="747.5" y="192.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Dignity of the<tspan x="747.5" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">individual first, unity</tspan><tspan x="747.5" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">and integrity of the</tspan><tspan x="747.5" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Nation second. The</tspan><tspan x="747.5" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">order is the argument,</tspan><tspan x="747.5" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">and it is the clause</tspan><tspan x="747.5" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">dignity is read from.</tspan></text>
+<rect x="28" y="364" width="924" height="88" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="364" width="4" height="88" fill="#8b7434"/>
+<text x="46.0" y="384.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="404.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Read as a list, the four are recited. Read as a chain, they explain why Part III and Part IV are not</text>
+<text x="46.0" y="422.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">rivals: the rights are the machinery of the first three promises, and the directives are the</text>
+<text x="46.0" y="440.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">machinery of the fourth.</text></svg><figcaption><span class="fignum">Fig 5</span><b>Why justice comes before liberty</b>. Each promise makes the next possible. Fraternity is the outcome, and dignity is named before unity inside it.</figcaption></figure>
 
 <p><b>Justice is placed first because it is the condition of the other three.</b></p>
 
@@ -357,7 +728,32 @@ Supreme Court has said so in the privacy and dignity line of cases.</p>
 It is part of the Constitution. It is not a source of power. It is not enforceable by itself. An
 answer that gives one answer to all three is wrong.</p>
 
-<!--FIG:ch04-doctrine-->
+<figure class="fig" data-slug="ch04-doctrine"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 662" style="display:block;width:100%;height:auto" data-layout="ladder" role="img" aria-label="Five judgments climb a staircase: Berubari in 1960 held the Preamble outside the Constitution, Kesavananda in 1973 brought it inside and made it amendable, Minerva Mills in 1980 read rights and directives together, Bommai in 1994 found secularism in it, and LIC in 1995 called it integral but not enforceable."><defs><marker id="ar-6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="662" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">From "not part of it" to "integral to it", in thirty five years</text><rect x="54.0" y="88.0" width="826.0" height="70.0" rx="8" fill="#f1e5e5" stroke="#74383c" stroke-width="1.2"/>
+<text x="72.0" y="118.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" font-weight="600">1960 <tspan x="136.0" font-size="14.59" fill="#23211e" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Berubari</tspan></text>
+<text x="136.0" y="140.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">not part of the Constitution; no power, no prohibition</text>
+<line x1="84.0" y1="158.0" x2="98.0" y2="180.0" stroke="#6f675c" stroke-width="1.2" marker-end="url(#ar-6)"/>
+<rect x="68.0" y="180.0" width="826.0" height="70.0" rx="8" fill="#f3e9e1" stroke="#96603f" stroke-width="1.2"/>
+<text x="86.0" y="210.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">1973 <tspan x="150.0" font-size="14.59" fill="#23211e" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Kesavananda</tspan></text>
+<text x="150.0" y="232.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">part of it; amendable within the basic structure</text>
+<line x1="98.0" y1="250.0" x2="112.0" y2="272.0" stroke="#6f675c" stroke-width="1.2" marker-end="url(#ar-6)"/>
+<rect x="82.0" y="272.0" width="826.0" height="70.0" rx="8" fill="#f2eddd" stroke="#8b7434" stroke-width="1.2"/>
+<text x="100.0" y="302.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">1980 <tspan x="164.0" font-size="14.59" fill="#23211e" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Minerva Mills</tspan></text>
+<text x="164.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">rights and directives are complementary</text>
+<line x1="112.0" y1="342.0" x2="126.0" y2="364.0" stroke="#6f675c" stroke-width="1.2" marker-end="url(#ar-6)"/>
+<rect x="96.0" y="364.0" width="826.0" height="70.0" rx="8" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.2"/>
+<text x="114.0" y="394.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">1994 <tspan x="178.0" font-size="14.59" fill="#23211e" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Bommai</tspan></text>
+<text x="178.0" y="416.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">secularism is basic structure, read from the Preamble</text>
+<line x1="126.0" y1="434.0" x2="140.0" y2="456.0" stroke="#6f675c" stroke-width="1.2" marker-end="url(#ar-6)"/>
+<rect x="110.0" y="456.0" width="826.0" height="70.0" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.2"/>
+<text x="128.0" y="486.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">1995 <tspan x="192.0" font-size="14.59" fill="#23211e" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">LIC of India</tspan></text>
+<text x="192.0" y="508.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">integral part; still not enforceable</text>
+<path d="M 40 80 L 96 530" fill="none" stroke="#ddd5c6" stroke-width="1.2" stroke-dasharray="5 5"/>
+<text x="36.0" y="548.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">earlier</text>
+<rect x="28" y="556" width="924" height="70" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="556" width="4" height="70" fill="#8b7434"/>
+<text x="46.0" y="576.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="596.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The last step is the one candidates miss. Being part of the Constitution and being enforceable are</text>
+<text x="46.0" y="614.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">different questions.</text></svg><figcaption><span class="fignum">Fig 6</span><b>The doctrine, in five cases</b>. Berubari is overruled on status and still good on power. Both halves of the sentence have to be written.</figcaption></figure>
 
 <p><b>Berubari, 1960.</b></p>
 
@@ -431,7 +827,27 @@ something away. That asymmetry is the whole of the basic structure doctrine in o
 <p>The Preamble has been amended once in seventy six years. The story of that amendment explains
 more about the Indian Constitution than any list of its words.</p>
 
-<!--FIG:ch04-amend-->
+<figure class="fig" data-slug="ch04-amend"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 457" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="cascade" role="img" aria-label="Four staged cards run left to right: Kesavananda in 1973 opens the amending route, the Emergency of 1975 removes the political constraint, the 42nd Amendment of 1976 inserts the three words, and the judgment of November 2024 upholds them."><defs><marker id="ar-7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="457" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">How three words entered the Preamble, and why they stayed</text><rect x="26.0" y="96.0" width="218.5" height="201.0" rx="8" fill="#f3e9e1" stroke="#96603f" stroke-width="1.3"/>
+<text x="38.0" y="120.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">1973<tspan x="38.0" dy="22.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">The door opens</tspan></text>
+<text x="38.0" y="192.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Kesavananda holds that<tspan x="38.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">the Preamble is part of</tspan><tspan x="38.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">the Constitution and</tspan><tspan x="38.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">may be amended,</tspan><tspan x="38.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">provided the basic</tspan><tspan x="38.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">structure survives.</tspan></text>
+<line x1="247.5" y1="196.5" x2="259.5" y2="196.5" stroke="#74383c" stroke-width="1.8" marker-end="url(#ar-7)"/>
+<rect x="262.5" y="96.0" width="218.5" height="201.0" rx="8" fill="#f1e5e5" stroke="#74383c" stroke-width="1.3"/>
+<text x="274.5" y="120.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" font-weight="600">1975<tspan x="274.5" dy="22.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">The Emergency</tspan></text>
+<text x="274.5" y="192.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Ordinary political<tspan x="274.5" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">constraints are</tspan><tspan x="274.5" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">removed, and a</tspan><tspan x="274.5" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">constitutional majority</tspan><tspan x="274.5" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">is available to the</tspan><tspan x="274.5" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">government of the day.</tspan></text>
+<line x1="484.0" y1="196.5" x2="496.0" y2="196.5" stroke="#74383c" stroke-width="1.8" marker-end="url(#ar-7)"/>
+<rect x="499.0" y="96.0" width="218.5" height="201.0" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.3"/>
+<text x="511.0" y="120.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">1976<tspan x="511.0" dy="22.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">The 42nd Amendment</tspan></text>
+<text x="511.0" y="192.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Three changes:<tspan x="511.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">socialist, secular, and</tspan><tspan x="511.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">integrity. The stated</tspan><tspan x="511.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">object is to spell out</tspan><tspan x="511.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">the high ideals behind</tspan><tspan x="511.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">the text.</tspan></text>
+<line x1="720.5" y1="196.5" x2="732.5" y2="196.5" stroke="#74383c" stroke-width="1.8" marker-end="url(#ar-7)"/>
+<rect x="735.5" y="96.0" width="218.5" height="201.0" rx="8" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.3"/>
+<text x="747.5" y="120.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">2024<tspan x="747.5" dy="22.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Upheld</tspan></text>
+<text x="747.5" y="192.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Forty four years later<tspan x="747.5" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">the Supreme Court</tspan><tspan x="747.5" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">refuses to disturb the</tspan><tspan x="747.5" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">words, and defines</tspan><tspan x="747.5" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">them: a welfare state,</tspan><tspan x="747.5" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">and equal respect.</tspan></text>
+<rect x="28" y="333" width="924" height="88" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="333" width="4" height="88" fill="#8b7434"/>
+<text x="46.0" y="353.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="373.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The first card is the cause and the last is the consequence. Without Kesavananda the amendment would</text>
+<text x="46.0" y="391.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">have been incompetent; without the Emergency it would not have been attempted; without the 2024</text>
+<text x="46.0" y="409.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">judgment the argument would still be open.</text></svg><figcaption><span class="fignum">Fig 7</span><b>The one amendment, from cause to consequence</b>. A court decision opened the door, an emergency pushed it, a Parliament walked through, and a later court held the door open.</figcaption></figure>
 
 <p><b>Why it happened.</b></p>
 
@@ -756,7 +1172,40 @@ the one civic ritual built directly on this chapter's text.</p>
 <p>No chapter in this course has a shorter distance between its text and the news. The Preamble's
 words are litigated, and the litigation is recent.</p>
 
-<!--FIG:ch04-75-->
+<figure class="fig" data-slug="ch04-75"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 698" style="display:block;width:100%;height:auto" data-layout="timeline" role="img" aria-label="A vertical spine of nine beats: the Objectives Resolution of 1946 and 1947, the Preamble carried in October 1949 and adopted in November, commencement in 1950, the 42nd Amendment of 1976, the 58th Amendment in force on 9 December 1987, the authoritative Hindi text published in 1988, Constitution Day in 2015 and the judgment of 2024."><defs><marker id="ar-8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="698" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">The Preamble's public life, 1946 to 2024</text><line x1="172.0" y1="68.0" x2="172.0" y2="539.0" stroke="#ddd5c6" stroke-width="1.6" marker-end="url(#ar-8)"/>
+<text x="58.0" y="92.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">1946</text>
+<circle cx="172" cy="86" r="7" fill="#96603f" stroke="#fdfcf8" stroke-width="2"/>
+<text x="198.0" y="92.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">13 December: the Objectives Resolution is moved</text>
+<text x="58.0" y="150.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">1947</text>
+<circle cx="172" cy="144" r="7" fill="#33475b" stroke="#fdfcf8" stroke-width="2"/>
+<text x="198.0" y="150.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">22 January: the Resolution is adopted</text>
+<text x="58.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" font-weight="600">1949</text>
+<circle cx="172" cy="202" r="7" fill="#74383c" stroke="#fdfcf8" stroke-width="2"/>
+<text x="198.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">17 October: the Preamble is carried; 26 November: adopted</text>
+<text x="58.0" y="266.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">1950</text>
+<circle cx="172" cy="260" r="7" fill="#3e5a4c" stroke="#fdfcf8" stroke-width="2"/>
+<text x="198.0" y="266.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">26 January: the Constitution comes into force</text>
+<text x="58.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">1976</text>
+<circle cx="172" cy="318" r="7" fill="#8b7434" stroke="#fdfcf8" stroke-width="2"/>
+<text x="198.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">42nd Amendment: socialist, secular, integrity</text>
+<text x="58.0" y="382.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">1987</text>
+<circle cx="172" cy="376" r="7" fill="#33475b" stroke="#fdfcf8" stroke-width="2"/>
+<text x="198.0" y="382.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">9 December: Article 394A in force</text>
+<text x="58.0" y="440.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#5a544b" font-weight="600">1988</text>
+<circle cx="172" cy="434" r="7" fill="#5a544b" stroke="#fdfcf8" stroke-width="2"/>
+<text x="198.0" y="440.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The President publishes the Hindi text</text>
+<text x="58.0" y="498.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">2015</text>
+<circle cx="172" cy="492" r="7" fill="#96603f" stroke="#fdfcf8" stroke-width="2"/>
+<text x="198.0" y="498.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Constitution Day instituted, on 26 November</text>
+<text x="58.0" y="556.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">2024</text>
+<circle cx="172" cy="550" r="7" fill="#3e5a4c" stroke="#fdfcf8" stroke-width="2"/>
+<text x="198.0" y="556.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">25 November: the words are upheld; 26 November: 75 years</text>
+<rect x="28" y="574" width="924" height="88" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="574" width="4" height="88" fill="#8b7434"/>
+<text x="46.0" y="594.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="614.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The spine is the chapter in one line: a draft in 1946, a text in 1949, two words in 1976, a second</text>
+<text x="46.0" y="632.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">authoritative language in 1987 and 1988, and a civic ritual in 2015 that finally made the adoption</text>
+<text x="46.0" y="650.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">date the one the country marks.</text></svg><figcaption><span class="fignum">Fig 8</span><b>Eighty years of the same eleven lines</b>. Drafted in 1946, carried in 1949, amended in 1976, given a second authoritative text by an amendment of 1987 in force on 9 December 1987 and a published text of 1988, celebrated from 2015 and litigated until 2024.</figcaption></figure>
 
 <div class="gridwrap"><table class="tbl">
 <caption>Window A, 2020 to 2024</caption>
@@ -884,6 +1333,7 @@ within the basic structure. Four clauses, one sentence.</p>
 
 
 
+
 <section class="recall" data-recall="6">
 <h3>Retrieval check, six questions</h3>
 <p>Answer first, then scroll. Questions 1 to 3 are factual, 4 to 6 are relational, and every answer is stated in the sections above.</p>
@@ -908,3 +1358,40 @@ within the basic structure. Four clauses, one sentence.</p>
 <tr><td>6</td><td>The Preamble states the goal and Part IV supplies the methods, which is why the Directives are described as fundamental in the governance of the country and are still not enforceable in court. The Preamble is the promise, Part IV is the programme, and Part III is the part that can be enforced.</td></tr>
 </tbody></table></div>
 </section>
+
+<h2 id="panel-05-preamble">The revision panel</h2>
+<p>Four parts, and each one is a reading of the chapter and not a new fact: the articles it names most, the cases it names at all, the years it prints, and the provisions the State station names.</p>
+<h3>The key articles, and where each is argued</h3>
+<div class="tablewrap"><table><thead><tr><th>article</th><th>named how often</th><th>the station that argues it</th></tr></thead><tbody>
+<tr><td><b>Article 394A</b></td><td>14</td><td>4.7 The Hindi Preamble, and Article 394A</td></tr>
+<tr><td><b>Article 343</b></td><td>7</td><td>4.7 The Hindi Preamble, and Article 394A</td></tr>
+<tr><td><b>Article 368</b></td><td>7</td><td>4.5 The question of law: the doctrine from 1960 to 1995</td></tr>
+<tr><td><b>Article 394</b></td><td>5</td><td>4.0 The map: five jobs, eleven lines</td></tr>
+<tr><td><b>Article 1</b></td><td>3</td><td>4.3 The six words of the identity</td></tr>
+<tr><td><b>Article 19</b></td><td>3</td><td>4.1 The text, clause by clause</td></tr>
+</tbody></table></div>
+<h3>The cases, and what each one settled</h3>
+<div class="tablewrap"><table><thead><tr><th>the case</th><th>year</th><th>the doctrine</th></tr></thead><tbody>
+<tr><td><b>Kesavananda Bharati v. State of Kerala</b></td><td>1973</td><td>Parliament may amend any provision of the Constitution but may not damage its basic structure, and the power under Article 368 is a constituent power within that limit.</td></tr>
+<tr><td><b>Maneka Gandhi v. Union of India</b></td><td>1978</td><td>The procedure under Article 21 must be just, fair and reasonable, and Article 14, 19 and 21 are read together as one guarantee.</td></tr>
+<tr><td><b>Minerva Mills v. Union of India</b></td><td>1980</td><td>The power of judicial review and the balance between Part III and Part IV are parts of the basic structure, so a clause that makes a directive principle law immune from challenge is void.</td></tr>
+<tr><td><b>S. R. Bommai v. Union of India</b></td><td>1994</td><td>The floor of the House is the only test of majority, a proclamation under Article 356 is subject to judicial review, and the House may not be dissolved before Parliament has considered the proclamation.</td></tr>
+<tr><td><b>Justice K. S. Puttaswamy v. Union of India</b></td><td>2017</td><td>Privacy is a fundamental right under Article 21, and a restriction on it must pass the three tests of legality, necessity and proportionality.</td></tr>
+</tbody></table></div>
+<h3>The years it prints, in order</h3>
+<div class="tablewrap"><table><thead><tr><th>year</th><th>where the chapter prints it</th></tr></thead><tbody>
+<tr><td><b>1917</b></td><td>4.2</td></tr>
+<tr><td><b>1946</b></td><td>4.2</td></tr>
+<tr><td><b>1947</b></td><td>4.1</td></tr>
+<tr><td><b>1948</b></td><td>4.2</td></tr>
+<tr><td><b>1949</b></td><td>4.0</td></tr>
+<tr><td><b>1950</b></td><td>4.0</td></tr>
+<tr><td><b>1956</b></td><td>4.9</td></tr>
+<tr><td><b>1960</b></td><td>4.3</td></tr>
+</tbody></table></div>
+<h3>The State paper: what the Madhya Pradesh station names</h3>
+<div class="box mp"><span class="tag">MP 1 · Madhya Pradesh</span><p>The station <b>4.9 Madhya Pradesh</b> names Article 394A, Article 345, Article 343, Article 1, Article 3, and those are the provisions a State commission asks by name.</p></div>
+<p>Sources. The chapter above, read back: the articles are its own citations, the cases are the doctrines index matched against its own text, and the years are its own dates.</p></div></div></div>
+<nav class="booknav"><a href="03c-the-legacy.html">← Ch. 3C</a><span class="sep">·</span><a href="index.html">Contents</a><span class="sep">·</span><a href="06-citizenship.html">Ch. 5 →</a></nav>
+</body>
+</html>

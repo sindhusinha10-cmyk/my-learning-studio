@@ -14,6 +14,14 @@ Three measurements, all reproducible:
     python3 tools/coverage_audit.py               # summary
     python3 tools/coverage_audit.py --articles    # every unmentioned article
     python3 tools/coverage_audit.py --books       # every source chapter
+    python3 tools/coverage_audit.py --gaps         # the 36 rows of the register
+    python3 tools/coverage_audit.py --gaps --strict   # exit 1 while a row is open
+    python3 tools/coverage_audit.py --gaps --selftest # a clean fixture and a drifted one
+
+`--gaps` reads the rows from `polity/work/GAPS.md` and from no list in this file.
+For each row it measures the registered home page first and the whole source
+tree second, prints the pattern it measured with, and returns one of the four
+states of the register's section 0 and no fifth.
 """
 import glob
 import os
@@ -174,30 +182,6 @@ LAXMIKANTH = [
 # two is a passing mention picked up in some other argument, not a treatment.
 # The source column gives the chapter and printed pages of Laxmikanth, 8th
 # edition, as mapped in polity/resource/laxmikanth-index.md.
-GAPS = [
-    ('Indian Parliamentary Group', '13 union-legislature', '25 (396-399)', r'Indian Parliamentary Group'),
-    ('State Human Rights Commission', '24 non-constitutional-bodies', '58 (669-672)', r'State Human Rights Commission'),
-    ('National Commission for Protection of Child Rights', '24 non-constitutional-bodies', '60 (679-686)', r'National Commission for Protection of Child Rights|NCPCR'),
-    ('National Commission for Minorities', '24 non-constitutional-bodies', '61 (687-689)', r'National Commission for Minorities'),
-    ('National Investigation Agency', '24 non-constitutional-bodies', '67 (715-718)', r'National Investigation Agency'),
-    ('National Disaster Management Authority', '24 non-constitutional-bodies', '68 (719-723)', r'National Disaster Management (?:Authority|Act)'),
-    ('Bar Council of India', '25 regulatory-quasi-judicial', '69 (724-730)', r'Bar Council of India'),
-    ('Law Commission of India', '24 non-constitutional-bodies', '70 (731-736)', r'Law Commission of India|Twenty-first Law Commission'),
-    ('National Commission to Review the Working of the Constitution', '27 administration-governance', '90 (853-866)', r'Review of the Working of the Constitution|Venkatachaliah'),
-    ('Role of regional parties', '26 elections-rpa', '80 (796-798)', r'regional part(?:y|ies)'),
-    ('Pressure groups', '27 administration-governance', '87 (835-839)', r'pressure group'),
-    ('Voting behaviour', '26 elections-rpa', '84 (821-824)', r'voting behaviour|voting behavior'),
-    ('National integration', '27 administration-governance', '88 (840-844)', r'national integration'),
-    ('Official language, Part XVII', '27 administration-governance', '74 (756-762)', r'Official Languages? Act|Article 34[4-9]\b|Article 350B'),
-    ('Coalition government', '26 elections-rpa', '85 (825-829)', r'coalition government|coalition politics'),
-    ('Corrupt practices under the Act of 1951', '26 elections-rpa', '82 (807-810)', r'corrupt practice|Section 123'),
-    ('Special provisions, Articles 371A to 371J', '22 uts-scheduled-tribal-areas', '78 (782-789)', r'Article 371[A-J]'),
-    ('Contracts and suits, Articles 299 and 300', '27 administration-governance', '76 (771-776)', r'Article 299|government contract|vicarious liability'),
-    ('Second Schedule: emoluments', '12 union-executive', 'not in Laxmikanth', r'Second Schedule'),
-    ('Consumer commissions', '25 regulatory-quasi-judicial', '37 (516-521)', r'Consumer Protection Act|consumer commission'),
-    ('Co-operative societies, Part IXB', '21 local-government', '73 (750-755)', r'Part IXB|Article 243ZH'),
-]
-
 HTML = re.compile(r'<[^>]+>')
 SVG = re.compile(r'<svg\b.*?</svg>', re.S)
 
@@ -309,6 +293,106 @@ def amendments(text):
     return found
 
 
+def option(argv, name):
+    """The value of a --name=value option, or ''."""
+    for a in argv:
+        if a.startswith(name + '='):
+            return a.split('=', 1)[1]
+    return ''
+
+
+def gap_selftest():
+    """One clean fixture passes and one drifted fixture fails, both committed.
+
+    The fixtures are two small corpora under `tools/fixtures/`, and each holds a
+    four row register and a book of pages shaped like the real ones, with
+    `h2` stations carrying an id and a number.
+
+    The clean one exercises all four states in one run: a station of its own on
+    the home page, a station of its own on a page the register does not name, a
+    passing mention, and a subject the book does not carry at all. It exits 0,
+    because nothing is wrong with the census.
+
+    The drifted one is the same register after the two ways a page can stop
+    carrying a subject: the treatment cut back to a passing mention, and the
+    page that carried the second row deleted outright. The gate has to notice
+    both, has to refuse to call the first row TREATED, and has to fail, because
+    a register row now names a home page that the tree does not have.
+    """
+    import io
+    import gap_gate
+    fix = os.path.join(HERE, 'fixtures')
+    cases = (
+        ('gaps-clean', {'TREATED': 1, 'TREATED ELSEWHERE': 1, 'PARTIAL': 1,
+                        'ABSENT': 1}, 0, False),
+        ('gaps-drifted', {'TREATED': 0, 'TREATED ELSEWHERE': 0, 'PARTIAL': 2,
+                          'ABSENT': 2}, 1, False),
+        ('gaps-drifted', None, 1, True),
+    )
+    ok = True
+    for name, want, want_exit, strict in cases:
+        root = os.path.join(fix, name)
+        register = os.path.join(root, 'GAPS.md')
+        book = os.path.join(root, 'book')
+        if not (os.path.exists(register) and os.path.isdir(book)):
+            print('SELFTEST: the fixture is missing at %s' % root)
+            return 2
+        rows = gap_gate.measure_all(register, book)
+        counts = {state: 0 for state in gap_gate.STATES}
+        detail = []
+        for rid, _subject, _homes, _depth, got in rows:
+            counts[got['state']] += 1
+            detail.append('%s %s' % (rid, got['state']))
+        heard = []
+        got_exit = gap_gate.audit(register, book, strict=strict, out=heard.append)
+        same = got_exit == want_exit
+        if want is not None:
+            same = same and all(counts.get(k, 0) == v for k, v in want.items())
+        ok = ok and same
+        print('SELFTEST %-13s %-7s %d row(s) %s, exit %d, expected %s and exit %d: %s'
+              % (name, 'strict' if strict else 'plain', len(rows),
+                 ', '.join(detail), got_exit,
+                 ', '.join('%s %d' % (k, v) for k, v in want.items()) if want
+                 else 'the same states', want_exit, 'PASS' if same else 'FAIL'))
+        if not same:
+            for line in heard:
+                print('    ' + line)
+    # The fifth state, seeded. The clean fixture's first row is rewritten to a
+    # one word subject, which is the defect G-34 carried: one word matches every
+    # sentence that contains it, so the row has to stop being gradeable rather
+    # than turn green on the word.
+    import shutil
+    import tempfile
+    tmp = tempfile.mkdtemp()
+    loose_root = os.path.join(tmp, 'gaps-loose')
+    shutil.copytree(os.path.join(fix, 'gaps-clean'), loose_root)
+    register = os.path.join(loose_root, 'GAPS.md')
+    lines = open(register, encoding='utf-8').read().splitlines(True)
+    lines = [l.replace('| Consumer commissions |', '| Commissions |', 1)
+             if l.startswith('| G-01') else l for l in lines]
+    open(register, 'w', encoding='utf-8').write(''.join(lines))
+    heard = []
+    got_exit = gap_gate.audit(register, os.path.join(loose_root, 'book'),
+                              strict=True, out=heard.append)
+    rows = gap_gate.measure_all(register, os.path.join(loose_root, 'book'))
+    states = [got['state'] for _r, _s, _h, _d, got in rows]
+    same = got_exit == 1 and states.count('UNMEASURED') == 1
+    ok = ok and same
+    print('SELFTEST %-13s %-7s %d row(s) %s, exit %d, expected UNMEASURED 1 and '
+          'exit 1: %s' % ('gaps-loose', 'strict', len(rows), ', '.join(states),
+                          got_exit, 'PASS' if same else 'FAIL'))
+    if not same:
+        for line in heard:
+            print('    ' + line)
+    shutil.rmtree(tmp, ignore_errors=True)
+    print('SELFTEST: %s'
+          % ('the four states are returned over the clean fixture, the drifted '
+             'fixture is refused, the deleted page is the reason it is refused, '
+             'and a one word subject is refused a grade'
+             if ok else 'THE GATE DOES NOT DISCRIMINATE'))
+    return 0 if ok else 1
+
+
 def main(argv):
     html, files = corpus()
     text = plain(html)
@@ -365,19 +449,15 @@ def main(argv):
         return 0
 
     if '--gaps' in argv:
-        print(f'{"subject":58}{"home page":30}{"source":16}state')
-        open_gaps = 0
-        for subj, home, src, pat in GAPS:
-            n = count(text, pat)
-            state = 'absent' if n == 0 else ('passing mention' if n < 3 else 'TREATED')
-            open_gaps += state != 'TREATED'
-            print(f'{subj:58}{home:30}{src:16}{state}')
-        print(f'\n{len(GAPS) - open_gaps} of {len(GAPS)} treated. A count below three '
-              'is a mention inside another argument, not a treatment.')
-        if '--strict' in argv and open_gaps:
-            print(f'{open_gaps} gap(s) open; the register is polity/work/GAPS.md')
-            return 1
-        return 0
+        import gap_gate
+        if '--selftest' in argv:
+            return gap_selftest()
+        register = option(argv, '--gaps-file') or gap_gate.REGISTER
+        book = option(argv, '--book') or gap_gate.BOOK
+        if not os.path.isdir(book):
+            print(f'the book is not a directory: {book}')
+            return 2
+        return gap_gate.audit(register, book, strict='--strict' in argv)
 
     if '--structure' in argv:
         print(f'{"page":40}{"words":>7}{"figures":>9}  MP   CA   Q&A  Lex')

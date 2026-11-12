@@ -38,7 +38,7 @@ Eight examples from Chapter 1, each with the draft as it stood and the text as i
 
 **A caption**
 
-> Figure 1.3 — The 1773 machine. Note what is missing: any line between the Supreme Court and the
+> Figure 1.3 : The 1773 machine. Note what is missing: any line between the Supreme Court and the
 > Governor-General-in-Council. That missing line produced a decade of jurisdictional warfare.
 
 > Figure 1.3. The machinery established in 1773. No line of authority is drawn between the Supreme Court

@@ -4,7 +4,7 @@
 The prompt protocol lives in polity/prompts/_TEMPLATE.md with @@TOKENS@@.
 The chapter-specific content lives in tools/chapter_data_{a,b,c}.py.
 This script substitutes one into the other, so each output file is a single
-self-contained instruction document — no references to this repository, no
+self-contained instruction document : no references to this repository, no
 cross-references to other files, nothing the reader has to look up.
 
     python3 tools/make_prompts.py
@@ -51,8 +51,7 @@ ANCHOR = {
     '25': 'tribunals India Madras Bar Association',
     '26': 'Election Commission electoral bonds 2024',
     '27': 'civil services India governance reform RTI',
-    '28': 'Constituent Assembly criticism elite',
-    '29': 'UPSC GS Paper 2 answer writing',
+    '28': 'UPSC GS Paper 2 answer writing',
 }
 
 

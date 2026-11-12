@@ -12,12 +12,34 @@ one file that renders the same wherever it is opened.
 
     python3 tools/onepage.py 19-centre-state-relations /tmp/ch19.html
 """
+import base64
 import os
 import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, 'polity')
+FONTS = os.path.join(SITE, 'assets', 'fonts.css')
+
+
+def fonts_inline():
+    """The two @font-face rules with the files carried as data URIs.
+
+    A `url(../assets/fonts/...)` is dead in an export that travels alone, which is
+    the whole point of the export: the reader who opens it has no site around the
+    page. The cost is measured and printed rather than guessed.
+    """
+    css = open(FONTS, encoding='utf-8').read()
+    spent = {'bytes': 0}
+
+    def repl(m):
+        path = os.path.join(SITE, 'assets', m.group(1))
+        raw = open(path, 'rb').read()
+        spent['bytes'] += len(raw)
+        return 'url(data:font/woff2;base64,%s)' % base64.b64encode(raw).decode('ascii')
+
+    out = re.sub(r'url\(\{\{A\}\}([^)]+)\)', repl, css)
+    return out, spent['bytes']
 
 
 def build(slug, out):
@@ -26,9 +48,11 @@ def build(slug, out):
     html = open(page, encoding='utf-8').read()
     css = open(css_path, encoding='utf-8').read()
 
-    # Inline the stylesheet in place of the link.
+    # Inline the stylesheet in place of the link, and the faces as data URIs beside
+    # it, so the file carries its handwriting and fetches nothing at all.
+    faces, face_bytes = fonts_inline()
     html = html.replace('<link rel="stylesheet" href="assets/notes.css">',
-                        '<style>\n' + css + '\n</style>')
+                        '<style>\n' + css + '\n' + faces + '\n</style>')
 
     # Scripts belong to the site's navigation; a single page does not need them
     # and they would only fail on missing neighbours.
@@ -40,6 +64,8 @@ def build(slug, out):
 
     with open(out, 'w', encoding='utf-8') as fh:
         fh.write(html)
+    print('faces: %d byte(s) of woff2 carried as base64, %d character(s) in the page'
+          % (face_bytes, len(html)))
     return out, len(html)
 
 

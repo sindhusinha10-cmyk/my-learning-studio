@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Appendix A part 4: Article 201 to Article 243V</title>
+<style>
+:root{
+  --ink:#14161b; --soft:#3f4551; --mute:#6d7480; --rule:#e0dbd0;
+  --ink-soft:#3f4551; --ink-mute:#6d7480; --rule-strong:#c9c2b2;
+  --font-sans:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --font-mono:ui-monospace,Consolas,Menlo,monospace;
+  --paper:#fffdf9; --panel:#fbf8f1; --saffron:#b3491a; --indigo:#33397f;
+  --green:#14604a; --crimson:#9c1c2b; --gold:#7d6218;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{font-size:19px}
+body{margin:0;background:#efece4;color:var(--ink);font-family:var(--serif);
+     line-height:1.62;-webkit-font-smoothing:antialiased}
+.page{max-width:47rem;margin:0 auto;background:var(--paper);
+      padding:4.5rem 3.4rem 6rem;box-shadow:0 1px 24px rgba(0,0,0,.08)}
+a{color:var(--indigo);text-decoration:none;border-bottom:1px solid rgba(51,57,127,.3)}
+a:hover{border-bottom-color:var(--indigo)}
+
+/* ---------- running head and plates ---------- */
+.runhead{font-family:var(--sans);font-size:.66rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--mute);display:flex;justify-content:space-between;
+  border-bottom:1px solid var(--rule);padding-bottom:.5rem;margin-bottom:3rem}
+.chapopen{margin:0 0 3rem;border-bottom:3px double var(--rule);padding-bottom:2rem}
+.chapno{font-family:var(--sans);font-size:.72rem;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--saffron)}
+.chapopen h1{font-size:2.5rem;line-height:1.13;margin:.7rem 0 1rem;font-weight:600;
+  letter-spacing:-.01em}
+.dek{font-size:1.12rem;color:var(--soft);font-style:italic;margin:0 0 1.4rem;max-width:38rem}
+.settles{font-family:var(--sans);font-size:.86rem;line-height:1.55;color:var(--soft);
+  background:var(--panel);border-left:3px solid var(--gold);padding:.9rem 1.1rem}
+.settles b{color:var(--ink)}
+
+/* ---------- text ---------- */
+h2{font-size:1.36rem;margin:3.2rem 0 .9rem;font-weight:600;line-height:1.28;
+   letter-spacing:-.005em}
+h2 .n{font-family:var(--sans);font-size:.78rem;color:var(--saffron);
+  letter-spacing:.1em;display:block;margin-bottom:.35rem}
+h3{font-size:1.04rem;margin:2rem 0 .5rem;font-weight:600;font-family:var(--sans)}
+p{margin:0 0 1.05rem}
+p.lead{font-size:1.06rem;color:var(--soft)}
+p.lead::first-letter{float:left;font-size:3.1rem;line-height:.86;padding:.18rem .5rem 0 0;
+  color:var(--saffron);font-weight:600}
+em{font-style:italic}
+/* Hindi gloss line on a card: a sentence of terms, not a sentence of prose */
+p.hi{font-family:var(--sans);font-size:.82rem;color:var(--soft);
+  border-left:3px solid rgba(125,98,24,.45);padding:.1rem 0 .1rem .7rem;margin:.7rem 0 0}
+p.hi b{color:var(--ink);font-weight:600}
+.hi{font-family:var(--sans);font-size:.92em;color:var(--soft);
+    background:rgba(125,98,24,.10);padding:0 .18em;border-radius:2px}
+strong{font-weight:600}
+blockquote{margin:1.6rem 0;padding:.2rem 0 .2rem 1.3rem;border-left:3px solid var(--rule);
+  font-style:italic;color:var(--soft)}
+ul,ol{margin:0 0 1.1rem;padding-left:1.4rem}
+li{margin:.3rem 0}
+
+/* ---------- figures: one idea, one figure, one place ---------- */
+figure.fig{margin:2.3rem 0;padding:0;break-inside:avoid;page-break-inside:avoid}
+figure.fig svg{width:100%;height:auto;display:block;background:#fff;
+  border:1px solid var(--rule);border-radius:3px;padding:.6rem}
+figure.fig.scene img{width:100%;height:auto;display:block;border-radius:3px;
+  border:1px solid var(--rule)}
+figcaption{font-family:var(--sans);font-size:.78rem;line-height:1.5;color:var(--soft);
+  margin-top:.7rem;padding-left:.2rem;border-left:2px solid var(--saffron);
+  padding-left:.8rem}
+figcaption b{color:var(--ink);font-weight:600}
+figcaption .fignum{display:block;font-size:.66rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--mute);margin-bottom:.2rem}
+figcaption .what{display:block;margin-top:.35rem;color:var(--mute);font-size:.96em}
+/* a scene plate: the picture, its numbered pins, and the three facts under it */
+figure.fig.sceneplate .plate-img{position:relative;line-height:0}
+figure.fig.sceneplate img{width:100%;height:auto;display:block;border-radius:3px;
+  border:1px solid var(--rule)}
+figure.fig.sceneplate .pin{position:absolute;transform:translate(-50%,-50%);
+  width:1.6rem;height:1.6rem;border-radius:50%;background:var(--paper);
+  border:1px solid var(--ink);color:var(--ink);text-align:center;
+  font-family:var(--sans);font-size:.66rem;line-height:1.5rem;font-weight:600}
+figure.fig.sceneplate .kind{display:block;margin-top:.3rem;color:var(--mute);
+  font-size:.92em}
+figure.fig.sceneplate .pinlegend{font-family:var(--sans);font-size:.74rem;
+  color:var(--soft);margin:.45rem 0 0;padding-left:1.2rem}
+figure.fig.sceneplate .factstrip{display:grid;grid-template-columns:repeat(3,1fr);
+  gap:.6rem;margin-top:.75rem}
+figure.fig.sceneplate .factstrip .fc{font-family:var(--sans);font-size:.74rem;
+  line-height:1.45;color:var(--soft);border-top:2px solid var(--rule);padding-top:.4rem}
+figure.fig.sceneplate .factstrip .fh{display:block;font-size:.6rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--mute)}
+figure.fig.sceneplate .factstrip p{margin:.15rem 0 0}
+
+/* ---------- boxes ---------- */
+.box{font-family:var(--sans);font-size:.87rem;line-height:1.55;margin:1.9rem 0;
+  padding:1.1rem 1.2rem;background:var(--panel);border:1px solid var(--rule);
+  border-top:3px solid var(--indigo);break-inside:avoid}
+.box .tag{display:block;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--indigo);margin-bottom:.45rem}
+.box.trap{border-top-color:var(--crimson)}.box.trap .tag{color:var(--crimson)}
+.box.mp{border-top-color:var(--green)}.box.mp .tag{color:var(--green)}
+.box.arg{border-top-color:var(--gold)}.box.arg .tag{color:var(--gold)}
+.box.def{border-top-color:var(--saffron)}.box.def .tag{color:var(--saffron)}
+.box.card{border-top-color:var(--indigo);background:var(--panel)}
+.box.card .tag{color:var(--indigo)}
+.box.card p{margin:.45rem 0}
+.box.card b{font-family:var(--sans);font-size:.72rem;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--mute)}
+
+
+/* imported: the BY HAND block from assets/notes.css */
+/* ---- BY HAND: the margin sketch, the note card, and the order of the answer ----
+   One block closes every station. It is the part a candidate carries into the
+   hall, so it is set apart from the prose and reads the same in print: a panel
+   with an indigo edge, the sketch at full measure, the card on a dashed box, and
+   the marks in their own column. */
+.byhand{margin:2.4rem 0 2rem;padding:1.1rem 1.25rem 1.25rem;
+  border:1px solid var(--rule-strong);border-left:3px solid var(--indigo);
+  border-radius:6px;background:var(--panel)}
+.byhand h3{margin:0 0 .55rem;font-size:1.02rem;font-weight:600;line-height:1.35;
+  color:var(--ink)}
+.byhand .bh-tag{display:inline-block;margin-right:.5rem;padding:.1rem .42rem;
+  font-family:var(--font-mono);font-size:.66rem;font-weight:700;letter-spacing:.14em;
+  color:var(--panel);background:var(--indigo);border-radius:3px;vertical-align:.08em}
+.byhand .bh-q{margin:0 0 .45rem;font-size:.96rem;line-height:1.5;color:var(--ink)}
+.byhand .bh-q b{font-family:var(--font-mono);font-size:.82rem;letter-spacing:.06em;
+  color:var(--indigo)}
+.byhand .bh-say{margin:0 0 1rem;font-size:.85rem;line-height:1.5;color:var(--ink-mute)}
+.byhand figure.fig{margin:.4rem 0 1.3rem}
+.byhand figure.fig svg{max-width:38rem}
+.byhand .bh-card{margin:0 0 1.1rem;padding:.85rem 1rem .9rem;
+  border:1px dashed var(--rule-strong);border-radius:5px;background:var(--paper)}
+.byhand .bh-cap{margin:0 0 .55rem;font-family:var(--font-mono);font-size:.68rem;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--ink-mute)}
+.byhand .bh-list{margin:0;padding:0;list-style:none;counter-reset:bh;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.32rem 1.6rem;
+  font-size:.9rem;line-height:1.45;color:var(--ink-soft)}
+.byhand .bh-list li{counter-increment:bh;position:relative;padding-left:1.45rem;margin:0}
+.byhand .bh-list li::before{content:counter(bh);position:absolute;left:0;top:.02rem;
+  font-family:var(--font-mono);font-size:.74rem;font-weight:700;color:var(--indigo)}
+.byhand table.bh-order{margin:0;font-size:.88rem}
+.byhand table.bh-order th{font-family:var(--font-mono);font-size:.66rem;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--ink-mute);font-weight:700}
+.byhand table.bh-order td{vertical-align:top;line-height:1.45}
+.byhand table.bh-order td:first-child{white-space:nowrap;font-weight:600;
+  color:var(--ink)}
+.byhand table.bh-order td.n{text-align:right;font-family:var(--font-mono);
+  font-size:.8rem;white-space:nowrap;color:var(--ink-soft)}
+.byhand table.bh-order tr.bh-tot td{border-top:1.5px solid var(--rule-strong);
+  font-weight:700;color:var(--ink)}
+.byhand table.bh-order tr.bh-tot td.n{color:var(--indigo)}
+@media (max-width:720px){.byhand .bh-list{grid-template-columns:1fr}}
+@media print{
+  .byhand{break-inside:auto}
+  .byhand .bh-card,.byhand table.bh-order{break-inside:avoid}
+  .byhand h3,.byhand .bh-q,.byhand .bh-say{break-after:avoid}
+}
+/* imported: the rail block from assets/notes.css */
+ul.rail { list-style: none; margin: 0.1rem 0 0; padding: 0; display: grid; gap: 0.22rem; }
+ul.rail > li { position: relative; margin: 0; padding-left: 0.8rem; line-height: 1.45; }
+ul.rail > li::before { content: ""; position: absolute; left: 0; top: 0.55em;
+  width: 0.3rem; height: 0.3rem; border-radius: 50%; background: var(--saffron); }
+/* imported: the facsimile block from assets/notes.css */
+.facsimile{position:relative;margin:2.3rem 0;padding:34px 150px 40px 96px;
+  background-color:#fbf8f1;color:#1c2b4a;
+  background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 25px,
+    #d9e2ea 25px,#d9e2ea 26px);
+  background-position:0 34px;
+  border:1px solid #d9e2ea;border-radius:2px;
+  font-family:"Kalam","Segoe Print","Bradley Hand",cursive;
+  font-size:18px;line-height:26px;letter-spacing:.005em}
+.facsimile .marginline{position:absolute;left:64px;top:0;bottom:0;width:1px;background:#e0a0a0}
+.facsimile .spine{position:relative;z-index:1;border-bottom:1px dashed #d9e2ea;
+  padding-bottom:6px;margin-bottom:14px;font-size:16px;color:#4a5b7a}
+.facsimile .spine b{color:#1c2b4a;font-weight:400;text-decoration:underline}
+.facsimile .body{position:relative;z-index:1}
+.facsimile .body p{margin:0 0 26px}
+.facsimile .strike{text-decoration:line-through;text-decoration-thickness:1px}
+.facsimile .ins{color:#7a2b2b}
+.facsimile .marginnote{position:absolute;right:14px;top:120px;width:118px;z-index:1;
+  font-size:16px;line-height:26px;color:#4a5b7a}
+.facsimile .corner{position:absolute;right:14px;bottom:10px;font-size:13px;color:#6d7480;
+  z-index:1;text-align:right}
+.facsimile .pagenum{position:absolute;left:14px;bottom:10px;font-size:13px;color:#6d7480;z-index:1}
+.facsimile svg{display:block;margin:6px 0 24px;position:relative;z-index:1}
+.facsimile svg text{font-family:"Kalam","Segoe Print","Bradley Hand",cursive;fill:#1c2b4a}
+.facsimile figcaption{font-family:var(--sans,"Segoe UI",Roboto,sans-serif);font-size:.78rem;
+  line-height:1.5;color:#3f4551;margin-top:.7rem;padding-left:.8rem;border-left:2px solid #b3491a}
+
+.markmap{font-family:var(--sans,"Segoe UI",Roboto,sans-serif);font-size:.8rem;
+  line-height:1.45;border:1px solid #e0dbd0;background:#fffdf9;padding:.8rem 1rem;
+  margin:2.3rem 0;border-radius:2px}
+.markmap h3{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#b3491a;
+  margin:0 0 .5rem}
+.markmap ol{margin:0;padding-left:1.2rem}
+.markmap li{margin:.15rem 0}
+.markmap code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.72rem;color:#33397f}
+@media (max-width:420px){
+  .facsimile{padding:26px 20px 34px 76px;font-size:16px;line-height:26px}
+  .facsimile .marginnote{position:static;width:auto;margin:0 0 26px;font-size:16px}
+  .facsimile .marginline{left:58px}
+}
+/* imported: the two faces from assets/fonts.css */
+/* The handwriting face, per polity/research/FONT-DECISION-01.md section 5.1, pasted
+   and not rewritten except for one thing: the URL prefix is the token {{A}}, because
+   this file is read by two builds that stand in different directories. build_book.py
+   substitutes ../assets/ for the pages in polity/book/; build_polity.py substitutes
+   assets/ for the site pages beside assets/. tools/check_fonts.py resolves every
+   substituted URL against the page that carries it and fails the build on a miss.
+
+   Why this is a separate file and not a block of notes.css: the site build LINKS
+   notes.css rather than inlining it, and a url() inside a linked sheet resolves
+   against the sheet's own directory, so a token written there could not be
+   substituted by any build. A file that is only ever inlined has no such problem. */
+@font-face{
+  font-family:"Kalam";font-style:normal;font-weight:400;font-display:swap;
+  src:url(../assets/fonts/kalam-latin-400-normal.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,
+    U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face{
+  font-family:"Kalam";font-style:normal;font-weight:400;font-display:swap;
+  src:url(../assets/fonts/kalam-devanagari-400-normal.woff2) format("woff2");
+  unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,
+    U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;
+}
+</style>
+</head>
+<body>
+<div class="page"><div class="bookpage"><div class="bookbody"><div class="runhead"><span>The Constitution and How It Was Made</span><span>Appendix A · part 4 of 7</span></div><div class="chapopen">
+<span class="chapno">Appendix A · part 4 of 7</span>
+<h1>Concordance IV:<br>Article 201 to Article 243V</h1>
+<p class="dek">73 articles from Article 201 to Article 243V, with the Part each one sits in and the chapter that reads it.</p>
+</div>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 593" data-kind="plate" data-slots="PART, NAME, ARTICLES, READ, OMITTED" data-entries="5" style="display:block;width:100%;height:auto" data-layout="bars" role="img" aria-label="5 rows, one per Part, giving the Part number, its name, the articles of the range that fall in it, how many of them a chapter of this book reads and how many an amendment omitted. A Part with an omitted article is drawn in crimson because an omitted article is the one a candidate answers from memory."><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="593" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">The Parts of the Constitution between Article 201 and Article 243V</text><text x="32.0" y="78.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" font-weight="600">PART</text>
+<text x="102.0" y="78.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" font-weight="600">THE ARTICLES HERE · HOW MANY A CHAPTER READS · HOW MANY WERE OMITTED</text>
+<rect x="28.0" y="86.0" width="924.0" height="42.0" rx="8" fill="#f1e5e5" stroke="#74383c" stroke-width="1.2"/>
+<circle cx="45.0" cy="107.0" r="13" fill="#74383c"/>
+<text x="45.0" y="110.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#fdfcf8" text-anchor="middle" font-weight="600">VI</text>
+<text x="102.0" y="105.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">The States<tspan x="102.0" dy="15.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">articles 201 to 237, 41 in all, 26 read in a chapter, 3 omitted</tspan></text>
+<rect x="28.0" y="137.0" width="924.0" height="58.0" rx="8" fill="#f1e5e5" stroke="#74383c" stroke-width="1.2"/>
+<circle cx="45.0" cy="158.0" r="13" fill="#74383c"/>
+<text x="45.0" y="161.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#fdfcf8" text-anchor="middle" font-weight="600">VII</text>
+<text x="102.0" y="156.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">The States In Part B Of The First Schedule<tspan x="102.0" dy="15.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">article 238, read in a chapter, no article of this Part omitted</tspan></text>
+<rect x="28.0" y="204.0" width="924.0" height="42.0" rx="8" fill="#f1e5e5" stroke="#74383c" stroke-width="1.2"/>
+<circle cx="45.0" cy="225.0" r="13" fill="#74383c"/>
+<text x="45.0" y="228.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#fdfcf8" text-anchor="middle" font-weight="600">VIII</text>
+<text x="102.0" y="223.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">The Union Territories<tspan x="102.0" dy="15.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">articles 239 to 242, 8 in all, 5 read in a chapter, 1 omitted</tspan></text>
+<rect x="28.0" y="255.0" width="924.0" height="42.0" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.2"/>
+<circle cx="45.0" cy="276.0" r="13" fill="#33475b"/>
+<text x="45.0" y="279.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#fdfcf8" text-anchor="middle" font-weight="600">IX</text>
+<text x="102.0" y="274.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">The Panchayats<tspan x="102.0" dy="15.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">articles 243 to 243-O, 16 in all, 8 read in a chapter, 0 omitted</tspan></text>
+<rect x="28.0" y="306.0" width="924.0" height="42.0" rx="8" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.2"/>
+<circle cx="45.0" cy="327.0" r="13" fill="#3e5a4c"/>
+<text x="45.0" y="330.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#fdfcf8" text-anchor="middle" font-weight="600">IXA</text>
+<text x="102.0" y="325.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">The Municipalities<tspan x="102.0" dy="15.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">articles 243P to 243V, 7 in all, 1 read in a chapter, 0 omitted</tspan></text>
+<line x1="490.0" y1="357.0" x2="490.0" y2="373.0" stroke="#33475b" stroke-width="1.8" marker-end="url(#ar)"/>
+<rect x="40.0" y="379.0" width="900.0" height="58.0" rx="6" fill="#eceef1" stroke="#33475b" stroke-width="1.3"/>
+<text x="56.0" y="403.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">Articles 201 to 243V cross 5 Parts, and every row of the range says whether it is law a candidate<tspan x="56.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">can be asked about.</tspan></text>
+<rect x="28" y="451" width="924" height="106" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="451" width="4" height="106" fill="#8b7434"/>
+<text x="46.0" y="471.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="491.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The counts are of articles and not of Parts: Part IX and Part IXA carry the lettered articles 243A</text>
+<text x="46.0" y="509.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">to 243ZG and 243ZH to 243ZT, and each lettered article is one row of the concordance. The omitted</text>
+<text x="46.0" y="527.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">article is printed in the Constitution with the word Omitted in place of its text, and the row that</text>
+<text x="46.0" y="545.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">carries it says so rather than leaving a gap.</text></svg>
+
+<h3 id="a-201">Article 201 · Bills reserved for consideration</h3>
+<p class="hi"><b>Part VI</b> · in force · tier A, 31 words · read at <a href="../12-union-executive .html#s11-4">12, §s11-4</a></p>
+<p>When a Bill is reserved by a Governor for the consideration of the President, the President shall declare either that he assents to the Bill or that he withholds assent therefrom:</p>
+<h3 id="a-202">Article 202 · Annual financial statement</h3>
+<p class="hi"><b>Part VI</b> · in force · tier A, 63 words · read at <a href="../17-high-courts .html#s16-3">17, §s16-3</a></p>
+<p>(1) The Governor shall in respect of every financial year cause to be laid before the House or Houses of the Legislature of the State a statement of the estimated receipts and expenditure of the State for that year, in this Part referred to as the “annual financial statement”. (2) The estimates of expenditure embodied in the annual financial statement shall show separately:</p>
+<h3 id="a-203">Article 203 · Procedure in Legislature with respect to estimates</h3>
+<p class="hi"><b>Part VI</b> · in force · tier A, 49 words · read at <a href="../17-high-courts .html#s16-3">17, §s16-3</a></p>
+<p>(1) So much of the estimates as relates to expenditure charged upon the Consolidated Fund of a State shall not be submitted to the vote of the Legislative Assembly, but nothing in this clause shall be construed as preventing the discussion in the Legislature of any of those estimates.</p>
+<h3 id="a-204">Article 204 · Appropriation Bills</h3>
+<p class="hi"><b>Part VI</b> · in force · tier B, 82 words</p>
+<p>(1) As soon as may be after the grants under article 203 have been made by the Assembly, there shall be introduced a Bill to provide for the appropriation out of the Consolidated Fund of the State of all moneys required to meet: (a) the grants so made by the Assembly; and (b) the expenditure charged on the Consolidated Fund of the State but not exceeding in any case the amount shown in the statement previously laid before the House or Houses.</p>
+<h3 id="a-205">Article 205 · Supplementary, additional or excess grants</h3>
+<p class="hi"><b>Part VI</b> · in force · tier B, 74 words</p>
+<p>(1) The Governor shall: (a) if the amount authorised by any law made in accordance with the provisions of article 204 to be expended for a particular service for the current financial year is found to be insufficient for the purposes of that year or when a need has arisen during the current financial year for supplementary or additional expenditure upon some new service not contemplated in the annual financial statement for that year;</p>
+<h3 id="a-206">Article 206 · Votes on account, votes of credit and exceptional grants</h3>
+<p class="hi"><b>Part VI</b> · in force · tier B, 118 words</p>
+<p>(1) Notwithstanding anything in the foregoing provisions of this Chapter, the Legislative Assembly of a State shall have power: (a) to make any grant in advance in respect of the estimated expenditure for a part of any financial year pending the completion of the procedure prescribed in article 203 for the voting of such grant and the passing of the law in accordance with the provisions of article 204 in relation to that expenditure; (b) to make a grant for meeting an unexpected demand upon the resources of the State when on account of the magnitude or the indefinite character of the service the demand cannot be stated with the details ordinarily given in an annual financial statement;</p>
+<h3 id="a-207">Article 207 · Special provisions as to financial Bills</h3>
+<p class="hi"><b>Part VI</b> · in force · tier B, 78 words</p>
+<p>(1) A Bill or amendment making provision for any of the matters specified in sub-clauses ( a) to (f) of clause (1) of article 199 shall not be introduced or moved except on the recommendation of the Governor, and a Bill making such provision shall not be introduced in a Legislative Council: Provided that no recommendation shall be required under this clause for the moving of an amendment making provision for the reduction or abolition of any tax.</p>
+<h3 id="a-208">Article 208 · Rules of procedure</h3>
+<p class="hi"><b>Part VI</b> · in force · tier B, 103 words</p>
+<p>(1) A House of the Legislature of a State may make rules for regulating, subject to the provisions of this Constitution, its procedure and the conduct of its business. (2) Until rules are made under clause (1), the rules of procedure and standing orders in force immediately before the commencement of this Constitution with respect to the Legislature for the corresponding Province shall have effect in relation to the Legislature of the State subject to such modifications and adaptations as may be made therein by the Speaker of the Legislative Assembly, or the Chairman of the Legislative Council, as the case may be.</p>
+<h3 id="a-209">Article 209 · Regulation by law of procedure in the Legislature of the State in relation to financial business</h3>
+<p class="hi"><b>Part VI</b> · in force · tier B, 125 words</p>
+<p>The Legislature of a State may, for the purpose of the timely completion of financial business, regulate by law the procedure of, and the conduct of business in, the House or Houses of the Legislature of the State in relation to any financial matter or to any Bill for the appropriation of moneys out of the Consolidated Fund of the State, and, if and so far as any provision of any law so made is inconsistent with any rule made by the House or either House of the Legislature of the State under clause (1) of article 208 or with any rule or standing order having effect in relation to the Legislature of the State under clause (2) of that article, such provision shall prevail.</p>
+<h3 id="a-210">Article 210 · Language to be used in the Legislature</h3>
+<p class="hi"><b>Part VI</b> · in force and amended · tier B, 126 words</p>
+<p>(1) Notwithstanding anything in Part XVII, but subject to the provisions of article 348, business in the Legislature of a State shall be transacted in the official language or languages of the State or in Hindi or in English: Provided that the Speaker of the Legislative Assembly or Chairman of the Legislative Council, or person acting as such, as the case may be, may permit any member who cannot adequately express himself in any of the languages aforesaid to address the House in his mother-tongue. (2) Unless the Legislature of the State by law otherwise provides, this article shall, after the expiration of a period of fifteen years from the commencement of this Constitution, have effect as if the words “or in English” were omitted therefrom:</p>
+<h3 id="a-211">Article 211 · Restriction on discussion in the Legislature</h3>
+<p class="hi"><b>Part VI</b> · in force · tier A, 34 words · read at <a href="../17-high-courts .html#s16-6">17, §s16-6</a></p>
+<p>No discussion shall take place in the Legislature of a State with respect to the conduct of any Judge of the Supreme Court or of a High Court in the discharge of his duties.</p>
+<h3 id="a-212">Article 212 · Courts not to inquire into proceedings of the Legislature</h3>
+<p class="hi"><b>Part VI</b> · in force · tier A, 27 words · read at <a href="../13-union-legislature .html#s12-17">13, §s12-17</a></p>
+<p>(1) The validity of any proceedings in the Legislature of a State shall not be called in question on the ground of any alleged irregularity of procedure.</p>
+<h3 id="a-213">Article 213 · Power of Governor to promulgate Ordinances during recess of Legislature</h3>
+<p class="hi"><b>Part VI</b> · in force · tier A, 66 words · read at <a href="../14-state-executive .html#s13-6">14, §s13-6</a></p>
+<p>(1) If at any time, except when the Legislative Assembly of a State is in session, or where there is a Legislative Council in a State, except when both Houses of the Legislature are in session, the Governor is satisfied that circumstances exist which render it necessary for him to take immediate action, he may promulgate such Ordinances as the circumstances appear to him to require:</p>
+<h3 id="a-214">Article 214 · High Courts for States</h3>
+<p class="hi"><b>Part VI</b> · in force and amended · tier A, 9 words · read at <a href="../17-high-courts .html#s16-0">17, §s16-0</a></p>
+<p>There shall be a High Court for each State.</p>
+<h3 id="a-215">Article 215 · High Courts to be courts of record</h3>
+<p class="hi"><b>Part VI</b> · in force · tier A, 28 words · read at <a href="../16-supreme-court .html#s15-5">16, §s15-5</a></p>
+<p>Every High Court shall be a court of record and shall have all the powers of such a court including the power to punish for contempt of itself.</p>
+<h3 id="a-216">Article 216 · Constitution of High Courts</h3>
+<p class="hi"><b>Part VI</b> · in force · tier B, 26 words</p>
+<p>Every High Court shall consist of a Chief Justice and such other Judges as the President may from time to time deem it necessary to appoint.</p>
+<h3 id="a-217">Article 217 · Appointment and conditions of the office of a Judge of a High Court</h3>
+<p class="hi"><b>Part VI</b> · in force and amended · tier A, 91 words · read at <a href="../17-high-courts .html#s16-2">17, §s16-2</a></p>
+<p>(1) Every Judge of a High Court shall be appointed by the President by warrant under his hand and seal on the recommendation of the National Judicial Appointments Commission referred to in article 124A, and the Governor of the State, and, in the case of appointment of a Judge other than the Chief Justice, the Chief Justice of the High Court, shall hold office, in the case of an additional or acting Judge, as provided in article 224, and in any other case, until he attains the age of sixty-two years:</p>
+<h3 id="a-218">Article 218 · Application of certain provisions relating to Supreme Court to High Courts</h3>
+<p class="hi"><b>Part VI</b> · in force · tier A, 42 words · read at <a href="../17-high-courts .html#s16-6">17, §s16-6</a></p>
+<p>The provisions of clauses (4) and (5) of article 124 shall apply in relation to a High Court as they apply in relation to the Supreme Court with the substitution of references to the High Court for references to the Supreme Court.</p>
+<h3 id="a-219">Article 219 · Oath or affirmation by Judges of High Courts</h3>
+<p class="hi"><b>Part VI</b> · in force and amended · tier B, 53 words</p>
+<p>Every person appointed to be a Judge of a High Court shall, before he enters upon his office, make and subscribe before the Governor of the State, or some person appointed in that behalf by him, an oath or affirmation according to the form set out for the purpose in the Third Schedule.</p>
+<h3 id="a-220">Article 220 · Restriction on practice after being a permanent Judge</h3>
+<p class="hi"><b>Part VI</b> · in force and amended · tier B, 81 words</p>
+<p>No person who, after the commencement of this Constitution, has held office as a permanent Judge of a High Court shall plead or act in any court or before any authority in India except the Supreme Court and the other High Courts. Explanation.: In this article, the expression “High Court” does not include a High Court for a State specified in Part B of the First Schedule as it existed before the commencement 4 of the Constitution (Seventh Amendment) Act, 1956.</p>
+<h3 id="a-221">Article 221 · Salaries, etc., of Judges</h3>
+<p class="hi"><b>Part VI</b> · in force and amended · tier A, 40 words · read at <a href="../13-union-legislature .html#s12-16">13, §s12-16</a></p>
+<p>(1) There shall be paid to the Judges of each High Court such salaries as may be determined by Parliament by law and, until provision in that behalf is so made, such salaries as are specified in the Second Schedule.</p>
+<h3 id="a-222">Article 222 · Transfer of a Judge from one High Court to another</h3>
+<p class="hi"><b>Part VI</b> · in force and amended · tier A, 31 words · read at <a href="../17-high-courts .html#s16-4">17, §s16-4</a></p>
+<p>(1) The President may, on the recommendation of the National Judicial Appointments Commission referred to in article 124A, transfer a Judge from one High Court to any other High Court .</p>
+<h3 id="a-223">Article 223 · Appointment of acting Chief Justice</h3>
+<p class="hi"><b>Part VI</b> · in force · tier A, 59 words · read at <a href="../17-high-courts .html#s16-5">17, §s16-5</a></p>
+<p>When the office of Chief Justice of a High Court is vacant or when any such Chief Justice is, by reason of absence or otherwise, unable to perform the duties of his office, the duties of the office shall be performed by such one of the other Judges of the Court as the President may appoint for the purpose.</p>
+<h3 id="a-224">Article 224 · Appointment of additional and acting Judges</h3>
+<p class="hi"><b>Part VI</b> · in force and amended · tier A, 77 words · read at <a href="../17-high-courts .html#s16-5">17, §s16-5</a></p>
+<p>(1) If by reason of any temporary increase in the business of a High Court or by reason of arrears of work therein, it appears to the President that the number of the Judges of that Court should be for the time being increased, the President may, in consultation with the National Judicial Appointments Commission, appoint duly qualified persons to be additional Judges of the Court for such period not exceeding two years as he may specify.</p>
+<h3 id="a-224A">Article 224A · Appointment of retired Judges at sittings of High Courts</h3>
+<p class="hi"><b>Part VI</b> · in force · tier A, 116 words · read at <a href="../17-high-courts .html#s16-3">17, §s16-3</a></p>
+<p>Notwithstanding anything in this Chapter, 4the National Judicial Appointments Commission on a reference made to it by the Chief Justice of a High Court for any State, may with the previous consent of the President, request any person who has held the office of a Judge of that Court or of any other High Court to sit and act as a Judge of the High Court for that State, and every such person so requested shall, while so sitting and acting, be entitled to such allowances as the President may by order determine and have all the jurisdiction, powers and privileges of, but shall not otherwise be deemed to be, a Judge of that High Court:</p>
+<h3 id="a-225">Article 225 · Jurisdiction of existing High Courts</h3>
+<p class="hi"><b>Part VI</b> · in force and amended · tier A, 98 words · read at <a href="../01c-crown-and-transfer .html#p3-s23">01c, §p3-s23</a></p>
+<p>Subject to the provisions of this Constitution and to the provisions of any law of the appropriate Legislature made by virtue of powers conferred on that Legislature by this Constitution, the jurisdiction of, and the law administered in, any existing High Court, and the respective powers of the Judges thereof in relation to the administration of justice in the Court, including any power to make rules of Court and to regulate the sittings of the Court and of members thereof sitting alone or in Division Courts, shall be the same as immediately before the commencement of this Constitution:</p>
+<h3 id="a-226">Article 226 · Power of High Courts to issue certain writs</h3>
+<p class="hi"><b>Part VI</b> · in force and amended · tier A, 78 words · read at <a href="../08a-architecture-of-rights .html#s7a-5">08a, §s7a-5</a></p>
+<p>(1) Notwithstanding anything in article 32 , every High Court shall have power, throughout the territories in relation to which it exercises jurisdiction, to issue to any person or authority, including in appropriate cases, any Government, within those territories directions, orders or writs, including writs in the nature of habeas corpus, mandamus, prohibition, quo warranto and certiorari, or any of them, for the enforcement of any of the rights conferred by Part III and for any other purpose.</p>
+<h3 id="a-226A">Article 226A · Constitutional validity of Central laws not to be considered in proceedings under article 226</h3>
+<p class="hi"><b>Part VI</b> · omitted · tier C, 21 words</p>
+<p>Omitted by an amendment of the Constitution; the article no longer forms part of the text a reader is examined on.</p>
+<h3 id="a-227">Article 227 · Power of superintendence over all courts by the High Court</h3>
+<p class="hi"><b>Part VI</b> · in force and amended · tier A, 61 words · read at <a href="../16-supreme-court .html#s15-10">16, §s15-10</a></p>
+<p>(1) Every High Court shall have superintendence over all courts and tribunals throughout the territories in relation to which it exercises jurisdiction. (2) Without prejudice to the generality of the foregoing provision, the High Court may: (a) call for returns from such courts; (b) make and issue general rules and prescribe forms for regulating the practice and proceedings of such courts;</p>
+<h3 id="a-228">Article 228 · Transfer of certain cases to High Court</h3>
+<p class="hi"><b>Part VI</b> · in force and amended · tier A, 48 words · read at <a href="../17-high-courts .html#s16-7">17, §s16-7</a></p>
+<p>If the High Court is satisfied that a case pending in a court subordinate to it involves a substantial question of law as to the interpretation of this Constitution the determination of which is necessary for the disposal of the case, it shall withdraw the case and may:</p>
+<h3 id="a-228A">Article 228A · Special provisions as to disposal of questions relating to constitutional validity of State laws</h3>
+<p class="hi"><b>Part VI</b> · omitted · tier C, 21 words</p>
+<p>Omitted by an amendment of the Constitution; the article no longer forms part of the text a reader is examined on.</p>
+<h3 id="a-229">Article 229 · Officers and servants and the expenses of High Courts</h3>
+<p class="hi"><b>Part VI</b> · in force and amended · tier A, 33 words · read at <a href="../17-high-courts .html#s16-7">17, §s16-7</a></p>
+<p>(1) Appointments of officers and servants of a High Court shall be made by the Chief Justice of the Court or such other Judge or officer of the Court as he may direct:</p>
+<h3 id="a-230">Article 230 · Extension of jurisdiction of High Courts to Union territories</h3>
+<p class="hi"><b>Part VI</b> · in force and amended · tier B, 96 words</p>
+<p>(1) Parliament may by law extend the jurisdiction of a High Court to, or exclude the jurisdiction of a High Court from, any Union territory. (2) Where the High Court of a State exercises jurisdiction in relation to a Union territory,: (a) nothing in this Constitution shall be construed as empowering the Legislature of the State to increase, restrict or abolish that jurisdiction; and (b) the reference in article 227 to the Governor shall, in relation to any rules, forms or tables for subordinate courts in that territory, be construed as a reference to the President.</p>
+<h3 id="a-231">Article 231 · Establishment of a common High Court for two or more States</h3>
+<p class="hi"><b>Part VI</b> · in force · tier A, 43 words · read at <a href="../17-high-courts .html#s16-0">17, §s16-0</a></p>
+<p>(1) Notwithstanding anything contained in the preceding provisions of this Chapter, Parliament may by law establish a common High Court for two or more States or for two or more States and a Union territory. (2) In relation to any such High Court,:</p>
+<h3 id="a-232">Article 232 · Articles 230, 231 and 232 substituted by articles 230 and 231</h3>
+<p class="hi"><b>Part VI</b> · omitted · tier C, 21 words</p>
+<p>Omitted by an amendment of the Constitution; the article no longer forms part of the text a reader is examined on.</p>
+<h3 id="a-233">Article 233 · Appointment of district judges</h3>
+<p class="hi"><b>Part VI</b> · in force · tier A, 39 words · read at <a href="../17-high-courts .html#s16-9">17, §s16-9</a></p>
+<p>(1) Appointments of persons to be, and the posting and promotion of, district judges in any State shall be made by the Governor of the State in consultation with the High Court exercising jurisdiction in relation to such State.</p>
+<h3 id="a-233A">Article 233A · Validation of appointments of, and judgments, etc., delivered by, certain district judges</h3>
+<p class="hi"><b>Part VI</b> · in force and amended · tier B, 130 words</p>
+<p>Notwithstanding any judgment, decree or order of any court,: (a) (i) no appointment of any person already in the judicial service of a State or of any person who has been for not less than seven years an advocate or a pleader, to be a district judge in that State, and (ii) no posting, promotion or transfer of any such person as a district judge, made at any time before the commencement of the Constitution (Twentieth Amendment) Act, 1966, otherwise than in accordance with the provisions of article 233 or article 235 shall be deemed to be illegal or void or ever to have become illegal or void by reason only of the fact that such appointment, posting, promotion or transfer was not made in accordance with the said provisions;</p>
+<h3 id="a-234">Article 234 · Recruitment of persons other than district judges to the judicial service</h3>
+<p class="hi"><b>Part VI</b> · in force · tier A, 53 words · read at <a href="../17-high-courts .html#s16-9">17, §s16-9</a></p>
+<p>Appointments of persons other than district judges to the judicial service of a State shall be made by the Governor of the State in accordance with rules made by him in that behalf after consultation with the State Public Service Commission and with the High Court exercising jurisdiction in relation to such State.</p>
+<h3 id="a-235">Article 235 · Control over subordinate courts</h3>
+<p class="hi"><b>Part VI</b> · in force · tier A, 104 words · read at <a href="../17-high-courts .html#s16-9">17, §s16-9</a></p>
+<p>The control over district courts and courts subordinate thereto including the posting and promotion of, and the grant of leave to, persons belonging to the judicial service of a State and holding any post inferior to the post of district judge shall be vested in the High Court, but nothing in this article shall be construed as taking away from any such person any right of appeal which he may have under the law regulating the conditions of his service or as authorising the High Court to deal with him otherwise than in accordance with the conditions of his service prescribed under such law.</p>
+<h3 id="a-236">Article 236 · Interpretation</h3>
+<p class="hi"><b>Part VI</b> · in force · tier A, 47 words · read at <a href="../17-high-courts .html#s16-9">17, §s16-9</a></p>
+<p>In this Chapter: (a) the expression “district judge” includes judge of a city civil court, additional district judge, joint district judge, assistant district judge, chief judge of a small cause court, chief presidency magistrate, additional chief presidency magistrate, sessions judge, additional sessions judge and assistant sessions Judge;</p>
+<h3 id="a-237">Article 237 · Application of the provisions of this Chapter to certain class or classes of magistrates</h3>
+<p class="hi"><b>Part VI</b> · in force · tier A, 75 words · read at <a href="../17-high-courts .html#s16-9">17, §s16-9</a></p>
+<p>The Governor may by public notification direct that the foregoing provisions of this Chapter and any rules made thereunder shall with effect from such date as may be fixed by him in that behalf apply in relation to any class or classes of magistrates in the State as they apply in relation to persons appointed to the judicial service of the State subject to such exceptions and modifications as may be specified in the notification.</p>
+<h3 id="a-238">Article 238 · (no marginal heading)</h3>
+<p class="hi"><b>Part VII</b> · omitted · tier C, 21 words</p>
+<p>Omitted by an amendment of the Constitution; the article no longer forms part of the text a reader is examined on.</p>
+<h3 id="a-239">Article 239 · Administration of Union territories</h3>
+<p class="hi"><b>Part VIII</b> · in force and amended · tier A, 41 words · read at <a href="../22-uts-scheduled-tribal-areas .html#s21-0">22, §s21-0</a></p>
+<p>(1) Save as otherwise provided by Parliament by law, every Union territory shall be administered by the President acting, to such extent as he thinks fit, through an administrator to be appointed by him with such designation as he may specify.</p>
+<h3 id="a-239A">Article 239A · Creation of local Legislatures or Council of Ministers or both for certain Union territories</h3>
+<p class="hi"><b>Part VIII</b> · in force and amended · tier B, 100 words</p>
+<p>(1) Parliament may by law create for the Union territory of Puducherry: (a) a body, whether elected or partly nominated and partly elected, to function as a Legislature for the Union territory, or (b) a Council of Ministers, or both with such constitution, powers and functions, in each case, as may be specified in the law. (2) Any such law as is referred to in clause (1) shall not be deemed to be an amendment of this Constitution for the purposes of article 368 notwithstanding that it contains any provision which amends or has the effect of amending this Constitution.</p>
+<h3 id="a-239AA">Article 239AA · Special provisions with respect to Delhi</h3>
+<p class="hi"><b>Part VIII</b> · in force and amended · tier A, 54 words · read at <a href="../22-uts-scheduled-tribal-areas .html#s21-1">22, §s21-1</a></p>
+<p>(1) As from the date of commencement of the Constitution (Sixty-ninth Amendment) Act, 1991, the Union territory of Delhi shall be called the National Capital Territory of Delhi (hereafter in this Part referred to as the National Capital Territory) and the administrator thereof appointed under article 239 shall be designated as the Lieutenant Governor.</p>
+<h3 id="a-239AB">Article 239AB · Provision in case of failure of constitutional machinery</h3>
+<p class="hi"><b>Part VIII</b> · in force · tier B, 53 words</p>
+<p>If the President, on receipt of a report from the Lieutenant Governor or otherwise, is satisfied: (a) that a situation has arisen in which the administration of the National Capital Territory cannot be carried on in accordance with the provisions of article 239AA or of any law made in pursuance of that article;</p>
+<h3 id="a-239B">Article 239B · Power of administrator to promulgate Ordinances during recess of Legislature</h3>
+<p class="hi"><b>Part VIII</b> · in force and amended · tier A, 70 words · read at <a href="../22-uts-scheduled-tribal-areas .html#s21-2">22, §s21-2</a></p>
+<p>(1) If at any time, except when the Legislature of the Union territory of Puducherry is in session, the administrator thereof is satisfied that circumstances exist which render it necessary for him to take immediate action, he may promulgate such Ordinances as the circumstances appear to him to require: Provided that no such Ordinance shall be promulgated by the administrator except after obtaining instructions from the President in that behalf:</p>
+<h3 id="a-240">Article 240 · Power of President to make regulations for certain Union territories</h3>
+<p class="hi"><b>Part VIII</b> · in force and amended · tier A, 40 words · read at <a href="../22-uts-scheduled-tribal-areas .html#s21-2">22, §s21-2</a></p>
+<p>(1) The President may make regulations for the peace, progress and good government of the Union territory of: (a) the Andaman and Nicobar Islands; (b) Lakshadweep; (c) Dadra and Nagar Haveli and Daman and Diu; (d) ; (e) Puducherry ;</p>
+<h3 id="a-241">Article 241 · High Courts for Union territories</h3>
+<p class="hi"><b>Part VIII</b> · in force and amended · tier A, 36 words · read at <a href="../17-high-courts .html#s16-1">17, §s16-1</a></p>
+<p>(1) Parliament may by law constitute a High Court for a Union territory or declare any court in any such territory to be a High Court for all or any of the purposes of this Constitution.</p>
+<h3 id="a-242">Article 242 · Coorg</h3>
+<p class="hi"><b>Part VIII</b> · omitted · tier C, 21 words</p>
+<p>Omitted by an amendment of the Constitution; the article no longer forms part of the text a reader is examined on.</p>
+<h3 id="a-243">Article 243 · Definitions</h3>
+<p class="hi"><b>Part IX</b> · in force · tier A, 44 words · read at <a href="../21-local-government .html#s20-4">21, §s20-4</a></p>
+<p>In this Part, unless the context otherwise requires,: (a) “district” means a district in a State; (b) “Gram Sabha” means a body consisting of persons registered in the electoral rolls relating to a village comprised within the area of Panchayat at the village level;</p>
+<h3 id="a-243A">Article 243A · Gram Sabha</h3>
+<p class="hi"><b>Part IX</b> · in force · tier A, 25 words · read at <a href="../21-local-government .html#s20-1">21, §s20-1</a></p>
+<p>A Gram Sabha may exercise such powers and perform such functions at the village level as the Legislature of a State may, by law, provide.</p>
+<h3 id="a-243B">Article 243B · Constitution of Panchayats</h3>
+<p class="hi"><b>Part IX</b> · in force · tier A, 49 words · read at <a href="../21-local-government .html#s20-0">21, §s20-0</a></p>
+<p>(1) There shall be constituted in every State, Panchayats at the village, intermediate and district levels in accordance with the provisions of this Part. (2) Notwithstanding anything in clause (1), Panchayats at the intermediate level may not be constituted in a State having a population not exceeding twenty lakhs.</p>
+<h3 id="a-243C">Article 243C · Composition of Panchayats</h3>
+<p class="hi"><b>Part IX</b> · in force · tier B, 134 words</p>
+<p>(1) Subject to the provisions of this Part, the Legislature of a State may, by law, make provisions with respect to the composition of Panchayats: Provided that the ratio between the population of the territorial area of a Panchayat at any level and the number of seats in such Panchayat to be filled by election shall, so far as practicable, be the same throughout the State. (2) All the seats in a Panchayat shall be filled by persons chosen by direct election from territorial constituencies in the Panchayat area and, for this purpose, each Panchayat area shall be divided into territorial constituencies in such manner that the ratio between the population of each constituency and the number of seats allotted to it shall, so far as practicable, be the same throughout the Panchayat area.</p>
+<h3 id="a-243D">Article 243D · Reservation of seats</h3>
+<p class="hi"><b>Part IX</b> · in force · tier A, 10 words · read at <a href="../21-local-government .html#s20-2">21, §s20-2</a></p>
+<p>(1) Seats shall be reserved for: (a) the Scheduled Castes;</p>
+<h3 id="a-243E">Article 243E · Duration of Panchayats, etc</h3>
+<p class="hi"><b>Part IX</b> · in force · tier A, 73 words · read at <a href="../21-local-government .html#s20-2">21, §s20-2</a></p>
+<p>(1) Every Panchayat, unless sooner dissolved under any law for the time being in force, shall continue for five years from the date appointed for its first meeting and no longer. (2) No amendment of any law for the time being in force shall have the effect of causing dissolution of a Panchayat at any level, which is functioning immediately before such amendment, till the expiration of its duration specified in clause (1).</p>
+<h3 id="a-243F">Article 243F · Disqualifications for membership</h3>
+<p class="hi"><b>Part IX</b> · in force · tier B, 94 words</p>
+<p>(1) A person shall be disqualified for being chosen as, and for being, a member of a Panchayat: (a) if he is so disqualified by or under any law for the time being in force for the purposes of elections to the Legislature of the State concerned: Provided that no person shall be disqualified on the ground that he is less than twenty-five years of age, if he has attained the age of twenty- one years; (b) if he is so disqualified by or under any law made by the Legislature of the State.</p>
+<h3 id="a-243G">Article 243G · Powers, authority and responsibilities of Panchayats</h3>
+<p class="hi"><b>Part IX</b> · in force · tier A, 67 words · read at <a href="../21-local-government .html#s20-3">21, §s20-3</a></p>
+<p>Subject to the provisions of this Constitution, the Legislature of a State may, by law, endow the Panchayats with such powers and authority as may be necessary to enable them to function as institutions of self-government and such law may contain provisions for the devolution of powers and responsibilities upon Panchayats at the appropriate level, subject to such conditions as may be specified therein, with respect to:</p>
+<h3 id="a-243H">Article 243H · Powers to impose taxes by, and Funds of, the Panchayats</h3>
+<p class="hi"><b>Part IX</b> · in force · tier B, 114 words</p>
+<p>The Legislature of a State may, by law,: (a) authorise a Panchayat to levy, collect and appropriate such taxes, duties, tolls and fees in accordance with such procedure and subject to such limits; (b) assign to a Panchayat such taxes, duties, tolls and fees levied and collected by the State Government for such purposes and subject to such conditions and limits; (c) provide for making such grants-in-aid to the Panchayats from the Consolidated Fund of the State; and (d) provide for constitution of such Funds for crediting all moneys received, respectively, by or on behalf of the Panchayats and also for the withdrawal of such moneys therefrom, as may be specified in the law.</p>
+<h3 id="a-243-I">Article 243-I · Constitution of Finance Commission to review financial position</h3>
+<p class="hi"><b>Part IX</b> · in force · tier B, 130 words</p>
+<p>(1) The Governor of a State shall, as soon as may be within one year from the commencement of the Constitution (Seventy-third Amendment) Act, 1992, and thereafter at the expiration of every fifth year, constitute a Finance Commission to review the financial position of the Panchayats and to make recommendations to the Governor as to: (a) the principles which should govern: (i) the distribution between the State and the Panchayats of the net proceeds of the taxes, duties, tolls and fees leviable by the State, which may be divided between them under this Part and the allocation between the Panchayats at all levels of their respective shares of such proceeds; (ii) the determination of the taxes, duties, tolls and fees which may be assigned to, or appropriated by, the Panchayats;</p>
+<h3 id="a-243J">Article 243J · Audit of accounts of Panchayats</h3>
+<p class="hi"><b>Part IX</b> · in force · tier B, 26 words</p>
+<p>The Legislature of a State may, by law, make provisions with respect to the maintenance of accounts by the Panchayats and the auditing of such accounts.</p>
+<h3 id="a-243K">Article 243K · Elections to the Panchayats</h3>
+<p class="hi"><b>Part IX</b> · in force · tier A, 42 words · read at <a href="../21-local-government .html#s20-4">21, §s20-4</a></p>
+<p>(1) The superintendence, direction and control of the preparation of electoral rolls for, and the conduct of, all elections to the Panchayats shall be vested in a State Election Commission consisting of a State Election Commissioner to be appointed by the Governor.</p>
+<h3 id="a-243L">Article 243L · Application to Union territories</h3>
+<p class="hi"><b>Part IX</b> · in force · tier B, 110 words</p>
+<p>The provisions of this Part shall apply to the Union territories and shall, in their application to a Union territory, have effect as if the references to the Governor of a State were references to the Administrator of the Union territory appointed under article 239 and references to the Legislature or the legislative Assembly of a State were references, in relation to a Union territory having a Legislative Assembly, to that Legislative Assembly: Provided that the President may, by public notification, direct that the provisions of this Part shall apply to any Union territory or part thereof subject to such exceptions and modifications as he may specify in the notification.</p>
+<h3 id="a-243M">Article 243M · Part not to apply to certain areas</h3>
+<p class="hi"><b>Part IX</b> · in force and amended · tier A, 72 words · read at <a href="../01c-crown-and-transfer .html#p3-s8">01c, §p3-s8</a></p>
+<p>(1) Nothing in this Part shall apply to the Scheduled Areas referred to in clause (1), and the tribal areas referred to in clause (2), of article 244. (2) Nothing in this Part shall apply to: (a) the States of Nagaland, Meghalaya and Mizoram; (b) the hill areas in the State of Manipur for which District Councils exist under any law for the time being in force. (3) Nothing in this Part:</p>
+<h3 id="a-243N">Article 243N · Continuance of existing laws and Panchayats</h3>
+<p class="hi"><b>Part IX</b> · in force · tier B, 124 words</p>
+<p>Notwithstanding anything in this Part, any provision of any law relating to Panchayats in force in a State immediately before the commencement of the Constitution (Seventy-third Amendment) Act, 1992, which is inconsistent with the provisions of this Part, shall continue to be in force until amended or repealed by a competent Legislature or other competent authority or until the expiration of one year from such commencement, whichever is earlier: Provided that all the Panchayats existing immediately before such commencement shall continue till the expiration of their duration, unless sooner dissolved by a resolution passed to that effect by the Legislative Assembly of that State or, in the case of a State having a Legislative Council, by each House of the Legislature of that State.</p>
+<h3 id="a-243-O">Article 243-O · Bar to interference by courts in electoral matters</h3>
+<p class="hi"><b>Part IX</b> · in force · tier B, 83 words</p>
+<p>Notwithstanding anything in this Constitution,: (a) the validity of any law relating to the delimitation of constituencies or the allotment of seats to such constituencies, made or purporting to be made under article 243K, shall not be called in question in any court; (b) no election to any Panchayat shall be called in question except by an election petition presented to such authority and in such manner as is provided for by or under any law made by the Legislature of a State.</p>
+<h3 id="a-243P">Article 243P · Definitions</h3>
+<p class="hi"><b>Part IXA</b> · in force · tier B, 132 words</p>
+<p>In this Part, unless the context otherwise requires,: (a) “Committee” means a Committee constituted under article 243S; (b) “district” means a district in a State; (c) “Metropolitan area” means an area having a population of ten lakhs or more, comprised in one or more districts and consisting of two or more Municipalities or Panchayats or other contiguous areas, specified by the Governor by public notification to be a Metropolitan area for the purposes of this Part; (d) “Municipal area” means the territorial area of a Municipality as is notified by the Governor; (e) “Municipality” means an institution of self-government constituted under article 243Q; (f) “Panchayat” means a Panchayat constituted under article 243B; (g) “population” means the population as ascertained at the last preceding census of which the relevant figures have been published.</p>
+<h3 id="a-243Q">Article 243Q · Constitution of Municipalities</h3>
+<p class="hi"><b>Part IXA</b> · in force · tier A, 63 words · read at <a href="../21-local-government .html#s20-6">21, §s20-6</a></p>
+<p>(1) There shall be constituted in every State,: (a) a Nagar Panchayat (by whatever name called) for a transitional area, that is to say, an area in transition from a rural area to an urban area; (b) a Municipal Council for a smaller urban area; and (c) a Municipal Corporation for a larger urban area, in accordance with the provisions of this Part:</p>
+<h3 id="a-243R">Article 243R · Composition of Municipalities</h3>
+<p class="hi"><b>Part IXA</b> · in force · tier B, 130 words</p>
+<p>(1) Save as provided in clause (2), all the seats in a Municipality shall be filled by persons chosen by direct election from the territorial constituencies in the Municipal area and for this purpose each Municipal area shall be divided into territorial constituencies to be known as wards. (2) The Legislature of a State may, by law, provide: (a) for the representation in a Municipality of: (i) persons having special knowledge or experience in Municipal administration; (ii) the members of the House of the People and the members of the Legislative Assembly of the State representing constituencies which comprise wholly or partly the Municipal area; (iii) the members of the Council of States and the members of the Legislative Council of the State registered as electors within the Municipal area;</p>
+<h3 id="a-243S">Article 243S · Constitution and composition of Wards Committees, etc</h3>
+<p class="hi"><b>Part IXA</b> · in force · tier B, 140 words</p>
+<p>(1) There shall be constituted Wards Committees, consisting of one or more wards, within the territorial area of a Municipality having a population of three lakhs or more. (2) The Legislature of a State may, by law, make provision with respect to: (a) the composition and the territorial area of a Wards Committee; (b) the manner in which the seats in a Wards Committee shall be filled. (3) A member of a Municipality representing a ward within the territorial area of the Wards Committee shall be a member of that Committee. (4) Where a Wards Committee consists of: (a) one ward, the member representing that ward in the Municipality; or (b) two or more wards, one of the members representing such wards in the Municipality elected by the members of the Wards Committee, shall be the Chairperson of that Committee.</p>
+<h3 id="a-243T">Article 243T · Reservation of seats</h3>
+<p class="hi"><b>Part IXA</b> · in force · tier B, 124 words</p>
+<p>(1) Seats shall be reserved for the Scheduled Castes and the Scheduled Tribes in every Municipality and the number of seats so reserved shall bear, as nearly as may be, the same proportion to the total number of seats to be filled by direct election in that Municipality as the population of the Scheduled Castes in the Municipal area or of the Scheduled Tribes in the Municipal area bears to the total population of that area and such seats may be allotted by rotation to different constituencies in a Municipality. (2) Not less than one-third of the total number of seats reserved under clause (1) shall be reserved for women belonging to the Scheduled Castes or, as the case may be, the Scheduled Tribes.</p>
+<h3 id="a-243U">Article 243U · Duration of Municipalities, etc</h3>
+<p class="hi"><b>Part IXA</b> · in force · tier B, 126 words</p>
+<p>(1) Every Municipality, unless sooner dissolved under any law for the time being in force, shall continue for five years from the date appointed for its first meeting and no longer: Provided that a Municipality shall be given a reasonable opportunity of being heard before its dissolution. (2) No amendment of any law for the time being in force shall have the effect of causing dissolution of a Municipality at any level, which is functioning immediately before such amendment, till the expiration of its duration specified in clause (1). (3) An election to constitute a Municipality shall be completed,: (a) before the expiry of its duration specified in clause (1); (b) before the expiration of a period of six months from the date of its dissolution:</p>
+<h3 id="a-243V">Article 243V · Disqualifications for membership</h3>
+<p class="hi"><b>Part IXA</b> · in force · tier B, 93 words</p>
+<p>(1) A person shall be disqualified for being chosen as, and for being, a member of a Municipality: (a) if he is so disqualified by or under any law for the time being in force for the purposes of elections to the Legislature of the State concerned: Provided that no person shall be disqualified on the ground that he is less than twenty-five years of age, if he has attained the age of twenty-one years; (b) if he is so disqualified by or under any law made by the Legislature of the State.</p></div></div></div>
+<nav class="booknav"><a href="04c-concordance-iii.html">← Concordance III</a><span class="sep">·</span><a href="index.html">Contents</a><span class="sep">·</span><a href="04e-concordance-v.html">Concordance V →</a></nav>
+</body>
+</html>

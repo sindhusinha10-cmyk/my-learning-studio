@@ -1,0 +1,155 @@
+station,label,value,file,line,conflict
+p2-s1,rupees,26 lakh,01b-company-rule.html,28,yes
+p2-s1,rupees,50 lakh,01b-company-rule.html,30,yes
+p2-s1,rupees,53 lakh,01b-company-rule.html,41,yes
+p2-s1,rupees,26 lakh,01b-company-rule.html,95,yes
+p2-s1,rupees,26 lakh,01b-company-rule.html,109,yes
+p2-s10,directors,18,01b-company-rule.html,2226,
+p2-s10,directors modified,24,01b-company-rule.html,2191,
+p2-s2,per cent,85 per cent,01b-company-rule.html,200,
+p2-s3,directors,24,01b-company-rule.html,335,
+p2-s3,years armed,13,01b-company-rule.html,309,
+p2-s3,years contested,8,01b-company-rule.html,321,
+p2-s3,years deadlocked,2,01b-company-rule.html,303,
+p2-s3,years starving,3,01b-company-rule.html,297,
+p2-s3,years undefined,11,01b-company-rule.html,315,
+p2-s4,years,3,01b-company-rule.html,590,
+p2-s4,years acquitted,7,01b-company-rule.html,596,
+p2-s4,years murder,2,01b-company-rule.html,572,
+p2-s4,years three,8,01b-company-rule.html,584,
+p2-s4,years writs,6,01b-company-rule.html,578,
+p2-s5,directors,24,01b-company-rule.html,839,
+p2-s5,years charter,7,01b-company-rule.html,825,
+p2-s5,years cornwallis,2,01b-company-rule.html,819,
+p2-s6,governors,3,01b-company-rule.html,1278,
+p2-s6,years,20,01b-company-rule.html,1056,
+p2-s6,years,20,01b-company-rule.html,1062,
+p2-s6,years,20,01b-company-rule.html,1074,
+p2-s6,years one,20,01b-company-rule.html,1068,
+p2-s7,directors proprietors,24,01b-company-rule.html,1332,
+p2-s7,years,20,01b-company-rule.html,1325,
+p2-s8,years,20,01b-company-rule.html,1773,
+p2-s8,years crown,45,01b-company-rule.html,1779,
+p2-s8,years ports,6,01b-company-rule.html,1767,
+p3-s1,classes,148,01c-crown-and-transfer.html,96,
+p3-s1,members,145,01c-crown-and-transfer.html,95,
+p3-s1,schedules,10,01c-crown-and-transfer.html,97,
+p3-s1,seats,205,01c-crown-and-transfer.html,94,
+p3-s1,sections,321,01c-crown-and-transfer.html,97,
+p3-s10,chambers,3,01c-crown-and-transfer.html,1894,
+p3-s10,lists,47,01c-crown-and-transfer.html,2012,
+p3-s10,meetings,13,01c-crown-and-transfer.html,1960,
+p3-s10,members,120,01c-crown-and-transfer.html,1880,yes
+p3-s10,members,12,01c-crown-and-transfer.html,1904,yes
+p3-s10,per,65,01c-crown-and-transfer.html,1915,
+p3-s10,per cent,70 per cent,01c-crown-and-transfer.html,1916,
+p3-s10,princes,108,01c-crown-and-transfer.html,1880,
+p3-s10,provinces,137,01c-crown-and-transfer.html,1989,
+p3-s10,representatives,12,01c-crown-and-transfer.html,1880,
+p3-s10,seats,150,01c-crown-and-transfer.html,1847,yes
+p3-s10,seats,205,01c-crown-and-transfer.html,1888,yes
+p3-s10,seats,30,01c-crown-and-transfer.html,1910,yes
+p3-s10,seats,205,01c-crown-and-transfer.html,1989,yes
+p3-s10,seats,205,01c-crown-and-transfer.html,2015,yes
+p3-s10,seats,41,01c-crown-and-transfer.html,2015,yes
+p3-s10,voters,"17,000",01c-crown-and-transfer.html,1917,
+p3-s10,years,5,01c-crown-and-transfer.html,1894,yes
+p3-s10,years,17,01c-crown-and-transfer.html,1894,yes
+p3-s10,years,3,01c-crown-and-transfer.html,1895,yes
+p3-s10,years,26,01c-crown-and-transfer.html,1895,yes
+p3-s11,delegates,89,01c-crown-and-transfer.html,2181,yes
+p3-s11,delegates,16,01c-crown-and-transfer.html,2181,yes
+p3-s11,delegates,46,01c-crown-and-transfer.html,2181,yes
+p3-s11,meetings,17,01c-crown-and-transfer.html,2218,
+p3-s11,parties,57,01c-crown-and-transfer.html,2181,
+p3-s12,classes,23,01c-crown-and-transfer.html,2304,
+p3-s12,numbers,71,01c-crown-and-transfer.html,2308,
+p3-s12,per cent,18 per cent,01c-crown-and-transfer.html,2302,
+p3-s12,provinces,20,01c-crown-and-transfer.html,2286,
+p3-s12,provinces,20,01c-crown-and-transfer.html,2289,
+p3-s12,seats,34,01c-crown-and-transfer.html,2334,yes
+p3-s12,seats,71,01c-crown-and-transfer.html,2465,yes
+p3-s12,seats,148,01c-crown-and-transfer.html,2510,yes
+p3-s12,seats,71,01c-crown-and-transfer.html,2522,yes
+p3-s12,seats fast,71,01c-crown-and-transfer.html,2507,
+p3-s12,seats out,148,01c-crown-and-transfer.html,2522,
+p3-s12,women,2,01c-crown-and-transfer.html,2330,
+p3-s12,women,2,01c-crown-and-transfer.html,2334,
+p3-s13,cent,4,01c-crown-and-transfer.html,2885,
+p3-s13,lists,59,01c-crown-and-transfer.html,2571,yes
+p3-s13,lists,260,01c-crown-and-transfer.html,2808,yes
+p3-s13,lists,59,01c-crown-and-transfer.html,2870,yes
+p3-s13,lists,59,01c-crown-and-transfer.html,2885,yes
+p3-s13,lists,54,01c-crown-and-transfer.html,2885,yes
+p3-s13,lists,36,01c-crown-and-transfer.html,2885,yes
+p3-s13,members,15,01c-crown-and-transfer.html,2554,
+p3-s13,per,14,01c-crown-and-transfer.html,2874,
+p3-s13,per,14,01c-crown-and-transfer.html,2885,
+p3-s13,per cent,14 per cent,01c-crown-and-transfer.html,2587,
+p3-s13,schedules,10,01c-crown-and-transfer.html,2613,
+p3-s13,seats reserved,151,01c-crown-and-transfer.html,2637,
+p3-s13,sections,321,01c-crown-and-transfer.html,2612,
+p3-s13,voters,3 crore,01c-crown-and-transfer.html,2632,
+p3-s14,members,389,01c-crown-and-transfer.html,2929,yes
+p3-s14,members,296,01c-crown-and-transfer.html,2929,yes
+p3-s14,members,389,01c-crown-and-transfer.html,2973,yes
+p3-s14,members,389,01c-crown-and-transfer.html,2983,yes
+p3-s14,months,3,01c-crown-and-transfer.html,2948,
+p3-s14,states,15,01c-crown-and-transfer.html,3075,
+p3-s15,officers indian,"1,255",01c-crown-and-transfer.html,3214,
+p3-s15,seats,"1,585",01c-crown-and-transfer.html,3190,
+p3-s17,years later,34,01c-crown-and-transfer.html,3507,
+p3-s17,years lower,37,01c-crown-and-transfer.html,3513,
+p3-s18,articles,163,01c-crown-and-transfer.html,3612,yes
+p3-s18,articles,231,01c-crown-and-transfer.html,3613,yes
+p3-s18,articles,226,01c-crown-and-transfer.html,3630,yes
+p3-s18,articles,194,01c-crown-and-transfer.html,3631,yes
+p3-s18,years,3,01c-crown-and-transfer.html,3765,
+p3-s21,members,60,01c-crown-and-transfer.html,4168,yes
+p3-s21,members,120,01c-crown-and-transfer.html,4176,yes
+p3-s21,per,14,01c-crown-and-transfer.html,4079,
+p3-s21,princes,108,01c-crown-and-transfer.html,4176,
+p3-s21,representatives,12,01c-crown-and-transfer.html,4176,
+p3-s21,schedules,10,01c-crown-and-transfer.html,4213,
+p3-s21,seats,60,01c-crown-and-transfer.html,4207,yes
+p3-s21,seats,28,01c-crown-and-transfer.html,4207,yes
+p3-s21,sections,321,01c-crown-and-transfer.html,4186,
+p3-s21,sections,321,01c-crown-and-transfer.html,4213,
+p3-s21,voters,"17,000",01c-crown-and-transfer.html,4211,
+p3-s22,lists,59,01c-crown-and-transfer.html,4312,
+p3-s22,schedules,10,01c-crown-and-transfer.html,4308,
+p3-s22,schedules drawn,10,01c-crown-and-transfer.html,4377,
+p3-s22,sections,321,01c-crown-and-transfer.html,4308,
+p3-s22,sections,321,01c-crown-and-transfer.html,4377,
+p3-s22,subjects,36,01c-crown-and-transfer.html,4377,
+p3-s23,districts,55,01c-crown-and-transfer.html,4641,
+p3-s23,seats,11,01c-crown-and-transfer.html,4639,
+p3-s23,states,1,01c-crown-and-transfer.html,4596,
+p3-s23,years,5,01c-crown-and-transfer.html,4619,
+p3-s24,members,39,01c-crown-and-transfer.html,4761,yes
+p3-s24,members,27,01c-crown-and-transfer.html,4761,yes
+p3-s24,years post,138,01c-crown-and-transfer.html,4740,
+p3-s25,sections,102,01c-crown-and-transfer.html,4937,
+p3-s28,entries,36,01c-crown-and-transfer.html,5525,
+p3-s28,lists,15,01c-crown-and-transfer.html,5474,
+p3-s28,members,389,01c-crown-and-transfer.html,5366,yes
+p3-s28,members,296,01c-crown-and-transfer.html,5440,yes
+p3-s28,members,41,01c-crown-and-transfer.html,5513,yes
+p3-s28,seats,71,01c-crown-and-transfer.html,5336,
+p3-s28,seats had,145,01c-crown-and-transfer.html,5322,
+p3-s28,states,93,01c-crown-and-transfer.html,5368,
+p3-s29,lists,8,01c-crown-and-transfer.html,5658,
+p3-s30,plates,11,01c-crown-and-transfer.html,5730,
+p3-s30,sections,92,01c-crown-and-transfer.html,5721,
+p3-s31,pages,25,01c-crown-and-transfer.html,5960,
+p3-s31,schedules,10,01c-crown-and-transfer.html,5894,
+p3-s31,sections,321,01c-crown-and-transfer.html,5894,
+p3-s31,states,56,01c-crown-and-transfer.html,5964,
+p3-s5,rungs,45,01c-crown-and-transfer.html,619,
+p3-s6,per cent,25 per cent,01c-crown-and-transfer.html,765,
+p3-s6,votes,55,01c-crown-and-transfer.html,1362,
+p3-s8,sections,92,01c-crown-and-transfer.html,1571,
+p3-s8,sections,92,01c-crown-and-transfer.html,1630,
+p3-s9,members,50,01c-crown-and-transfer.html,1720,
+p3-s9,provinces,30,01c-crown-and-transfer.html,1720,
+p3-s9,seats,1,01c-crown-and-transfer.html,1806,

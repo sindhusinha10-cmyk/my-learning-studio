@@ -1,4 +1,4 @@
-# Chapter 01 — the plan, before another line is written
+# Chapter 01 : the plan, before another line is written
 
 *Working plan. Supersedes nothing; §7A of `05-final-blueprint.md` still governs the
 six-pillar tables. This document adds the two things the chapter is still missing:
@@ -7,18 +7,18 @@ a **category spine** (what kind of change each Act makes) and a **story spine**
 
 ---
 
-## 0. Diagnosis — measured, not felt
+## 0. Diagnosis : measured, not felt
 
 Word and apparatus count per section of `book/src/01-historical-background.html`,
 as it stands at `b4a7c6e`:
 
 | Part | Sections | Words | Stories | Traps | Cues | Figures | Plates |
 |---|---|---|---|---|---|---|---|
-| Part 1 · 1773–1793 | 1.1–1.6 | **6,450** | 1 | 6 | 6 | 3 | 5 |
-| Part 2 · 1813–1853 | 1.7–1.9 | **2,499** | 1 | 0 | 0 | 2 | 0 |
-| Part 3 · 1858–1932 | 1.10–1.16 | **5,335** | 0 | 0 | 2 | 1 | 6 |
-| Part 4 · 1935–1947 | 1.17–1.20 | **4,594** | 0 | 0 | 0 | 5 | 0 |
-| Apparatus | 1.21–1.26 | **3,988** | 0 | 0 | 0 | 0 | 0 |
+| Part 1 · 1773-1793 | 1.1-1.6 | **6,450** | 1 | 6 | 6 | 3 | 5 |
+| Part 2 · 1813-1853 | 1.7-1.9 | **2,499** | 1 | 0 | 0 | 2 | 0 |
+| Part 3 · 1858-1932 | 1.10-1.16 | **5,335** | 0 | 0 | 2 | 1 | 6 |
+| Part 4 · 1935-1947 | 1.17-1.20 | **4,594** | 0 | 0 | 0 | 5 | 0 |
+| Apparatus | 1.21-1.26 | **3,988** | 0 | 0 | 0 | 0 | 0 |
 | **Total** | 26 | **~22,900** | **2** | 6 | 8 | 11 | 11 |
 
 Two findings.
@@ -30,12 +30,12 @@ Two findings.
    changed and *what happened* to force it.** Nine of the fifteen instruments have no
    scene, no cue and no conflict hook. That is the gap.
 
-So the plan has one job: **give every instrument the same four things — a category
+So the plan has one job: **give every instrument the same four things : a category
 label, a scene, a cause, and a residue.**
 
 ---
 
-## 1. The comparison engine — four rules, two pillar sets
+## 1. The comparison engine : four rules, two pillar sets
 
 **The ten-category spine is withdrawn.** It was invented when the criteria had already
 been given. The comparison is the six pillars, applied identically to every Act, in
@@ -46,46 +46,46 @@ Bookstawa's four rules:
    alone. What an Act declined to do is usually the more revealing fact.
 3. **The voting math.** Wherever a council changes size, print the arithmetic. 1773:
    five voters, the Governor-General needs two allies. 1784: four voters, one ally
-   forces a 2–2 tie which his casting vote carries. He did not gain power; he lost a
+   forces a 2-2 tie which his casting vote carries. He did not gain power; he lost a
    person to persuade.
 4. **The demand audit (1892 onward).** Number the INC / Muslim League demands first,
    then tick each as accepted, diluted or refused.
 
-### Pillar set A — Company rule, 1773 to 1853
+### Pillar set A : Company rule, 1773 to 1853
 
-1. **Monopoly of trade** — the 1600 charter, Cape of Good Hope to Strait of Magellan,
+1. **Monopoly of trade** : the 1600 charter, Cape of Good Hope to Strait of Magellan,
    twenty-year renewals, 1813 partial break, 1833 abolition.
-2. **Control of the Company in London** — Proprietors, the 24 Directors (18 after 1853),
+2. **Control of the Company in London** : Proprietors, the 24 Directors (18 after 1853),
    the Board of Control of 1784, its restructuring in 1793.
-3. **Administration in India** — Governor of Bengal → Governor-General of Bengal →
+3. **Administration in India** : Governor of Bengal → Governor-General of Bengal →
    Governor-General of India; council 4 → 3 → + Law Member; civil service by nomination
    → open competition.
-4. **Central legislature** — voting math, veto, casting vote, Regulations vs Acts,
+4. **Central legislature** : voting math, veto, casting vote, Regulations vs Acts,
    legislative councillors, the 1853 mini-Parliament.
-5. **Provincial legislature** — the presidencies' law-making, subordination, abolition in
+5. **Provincial legislature** : the presidencies' law-making, subordination, abolition in
    1833, revival in 1861.
-6. **Revenue, judiciary, other** — trade vs territorial revenue, salt, *Maal Adalat*,
+6. **Revenue, judiciary, other** : trade vs territorial revenue, salt, *Maal Adalat*,
    Home Charges, opium, Law Commission, Saint Helena, education and missionaries.
 
-### Pillar set B — Crown rule, 1858 to 1935
+### Pillar set B : Crown rule, 1858 to 1935
 
-1. **Background and demand audit** — revolt, pacts, commissions, Round Tables.
-2. **Control in London** — Secretary of State, India Council 15 → 6 advisers, High
+1. **Background and demand audit** : revolt, pacts, commissions, Round Tables.
+2. **Control in London** : Secretary of State, India Council 15 → 6 advisers, High
    Commissioner, and who pays whose salary.
-3. **Administration in India** — Viceroy, executive council size, portfolios, six-month
+3. **Administration in India** : Viceroy, executive council size, portfolios, six-month
    ordinances, Indians in the executive (0 → 1 → 3).
-4. **Central legislature** — official vs non-official, nominated vs elected, seat math,
+4. **Central legislature** : official vs non-official, nominated vs elected, seat math,
    separate electorates, budget and question rights, the three lists.
-5. **Provincial legislature** — revival, expansion to 11 provinces, dyarchy, autonomy,
+5. **Provincial legislature** : revival, expansion to 11 provinces, dyarchy, autonomy,
    bicameralism in six provinces.
-6. **Assessment and other** — franchise size, Federal Court, RBI, communal impact,
+6. **Assessment and other** : franchise size, Federal Court, RBI, communal impact,
    Preamble or its absence.
 
 The master table for Company rule now sits in the chapter at **§1.6**, six pillars ×
 (baseline + five Acts), with the voting-math block beneath it. The Crown-rule table is
 built the same way when Part 3 is written.
 
-## 3. The story spine — eighteen scenes
+## 3. The story spine : eighteen scenes
 
 One scene per instrument, plus a prologue and an epilogue. Each scene is written to a
 fixed recipe, because a scene without a recipe becomes a paragraph of background:
@@ -109,7 +109,7 @@ fixed recipe, because a scene without a recipe becomes a paragraph of background
 | 10 | **Functions without power** | the nominated member | Calcutta; a budget that may be discussed, not voted | discuss, do not decide | the demand for real budgets |
 | 11 | **The line drawn through the electorate** | Morley & Minto | two ballot boxes | separate electorates | 1919, 1932, 1935, 1947 |
 | 12 | **Two rulers in one province** | Montagu | a provincial secretariat; two sets of keys | divide the subjects, not the power | dyarchy dies of finance |
-| 13 | **Seven Englishmen and no Indian** | the Simon Commission | a station platform, a lathi | nothing — the boycott *is* the answer | three Round Tables, then 1935 |
+| 13 | **Seven Englishmen and no Indian** | the Simon Commission | a station platform, a lathi | nothing : the boycott *is* the answer | three Round Tables, then 1935 |
 | 14 | **The fast unto death** | Gandhi & Ambedkar | Yerwada jail; a prison window | reserved seats in joint electorates | Article 330 |
 | 15 | **The constitution India nearly had** | the draftsmen | Westminster; 451 clauses | federal, responsible, and never fully in force | the 1950 text |
 | 16 | **Nine months, two dominions** | Mountbatten & Radcliffe | a map, five weeks, no survey | partition the province, not just the country | Article 1, and Kashmir |
@@ -123,15 +123,15 @@ refused, and the charge of copying answered with Article 372 and Article 395.
 - **One object per scene.** Readers remember the seal, the writ, the dividend warrant,
   the ballot box, the two keys, the prison window. They do not remember clause numbers.
 - **The decision must have been genuinely open.** If the outcome was inevitable, there
-  is no scene — there is a fact.
+  is no scene : there is a fact.
 - **The residue is mandatory.** A scene that ends in triumph teaches nothing. Every
   Act in this chapter leaves a hole, and the hole is the next Act's Stage A.
-- **No scene runs over 180 words** inside the chapter. The full telling is 90–150
+- **No scene runs over 180 words** inside the chapter. The full telling is 90-150
   words; anything longer is a lecture wearing a costume.
 
 ---
 
-## 4. Story inventory — what exists, what is written new
+## 4. Story inventory : what exists, what is written new
 
 | Status | Item |
 |---|---|
@@ -142,19 +142,19 @@ refused, and the charge of copying answered with Article 372 and Article 395.
 
 ---
 
-## 5. Visual plan — 14 figures, no figure dumping
+## 5. Visual plan : 14 figures, no figure dumping
 
 Existing 11 SVGs, in reading order, each re-tagged with the categories it carries:
 
 | Fig | Figure | Carries | Action |
 |---|---|---|---|
-| 1.1 | The machine of 1772 | C1–C10 baseline | keep |
+| 1.1 | The machine of 1772 | C1-C10 baseline | keep |
 | 1.2 | 1773: one office, one council, one court | C2, C4, C7 | keep |
-| 1.3 | Five renewals, 1793–1858 | C1, C8 | keep |
+| 1.3 | Five renewals, 1793-1858 | C1, C8 | keep |
 | 1.4 | The civil service | C9 | keep |
 | 1.5 | Dyarchy | C5 | keep |
 | 1.6 | The three lists, 59/54/36 | C6 | keep |
-| 1.7 | 1935 | C2–C9 | keep |
+| 1.7 | 1935 | C2-C9 | keep |
 | 1.8 | The transfer of power | C1 | keep |
 | 1.9 | Money | C8 | keep |
 | 1.10 | Emergency | C2 | keep |
@@ -166,7 +166,7 @@ Three new figures, each with its explanatory text **inside the SVG**:
   British India", each spoke naming its category and its one question. This is the
   legend the reader meets before Act 1 and returns to at every table. It makes the
   chapter's structure visible instead of implied.
-- **1.3a · The sovereignty line, 1773–1947.** One horizontal timeline; five `MOVE`
+- **1.3a · The sovereignty line, 1773-1947.** One horizontal timeline; five `MOVE`
   markers (1784, 1833, 1858, 1947, plus 1919 as the first westward move); a second
   line beneath it for `C10` (representation) showing *nothing at all* until 1861 and
   then a thin, late rise. Two lines, one picture, the whole chapter's argument: the
@@ -188,20 +188,20 @@ density.
 
 | Section | Content | Words now | Target |
 |---|---|---|---|
-| 1.0 | **NEW — the ten categories, and how to read this chapter** (wheel figure) | 0 | 600 |
-| 1.1–1.6 | Part 1 (done; add the sovereignty-line figure at 1.6) | 6,450 | 6,500 |
-| 1.7 | 1813 — the bale and the Bible | 736 | **1,700** |
-| 1.8 | 1833 — one government, one law-maker | 1,017 | **1,900** |
-| 1.9 | 1853 — the examination | 746 | **1,600** |
-| 1.10 | 1858 — the Company dies at Allahabad | 807 | **1,900** |
-| 1.11 | 1861 — the first Indian in the room | 690 | **1,300** |
-| 1.12 | 1892 — functions without power | 691 | **1,300** |
-| 1.13 | 1909 — the line through the electorate | 843 | **1,500** |
-| 1.14 | 1919 — two rulers in one province | 1,366 | **2,000** |
+| 1.0 | **NEW : the ten categories, and how to read this chapter** (wheel figure) | 0 | 600 |
+| 1.1-1.6 | Part 1 (done; add the sovereignty-line figure at 1.6) | 6,450 | 6,500 |
+| 1.7 | 1813 : the bale and the Bible | 736 | **1,700** |
+| 1.8 | 1833 : one government, one law-maker | 1,017 | **1,900** |
+| 1.9 | 1853 : the examination | 746 | **1,600** |
+| 1.10 | 1858 : the Company dies at Allahabad | 807 | **1,900** |
+| 1.11 | 1861 : the first Indian in the room | 690 | **1,300** |
+| 1.12 | 1892 : functions without power | 691 | **1,300** |
+| 1.13 | 1909 : the line through the electorate | 843 | **1,500** |
+| 1.14 | 1919 : two rulers in one province | 1,366 | **2,000** |
 | 1.15 | Simon and the Round Tables | 357 | **1,000** |
 | 1.16 | The Award and the Pact | 381 | **1,100** |
-| 1.17 | 1935 — the constitution India nearly had | 1,068 | **2,200** |
-| 1.18 | 1947 — nine months, two dominions | 1,199 | **1,900** |
+| 1.17 | 1935 : the constitution India nearly had | 1,068 | **2,200** |
+| 1.18 | 1947 : nine months, two dominions | 1,199 | **1,900** |
 | 1.19 | What the Constitution took and refused (conduit figure) | 752 | **1,300** |
 | 1.20 | The graft: 372, 395, and the charge of copying | 461 | **1,100** |
 | 1.21 | The examination: fourteen distinctions | 1,946 | 2,000 |
@@ -215,14 +215,14 @@ density.
 Every Act section from 1.7 to 1.18 is written to the same five blocks, in this order,
 and never in another:
 
-1. **`[Scene]`** — 90–150 words, the object, the decision.
-2. **`Stage A · Input`** — the drawbacks of the previous Act, the crisis, and the
+1. **`[Scene]`** : 90-150 words, the object, the decision.
+2. **`Stage A · Input`** : the drawbacks of the previous Act, the crisis, and the
    numbered Indian demands where they exist (1885, 1906, 1916, 1919…).
-3. **`Stage B · Processing`** — the six pillar table (Company set to 1853, Crown set
+3. **`Stage B · Processing`** : the six pillar table (Company set to 1853, Crown set
    from 1858), every row tagged with its category code, every `modified` row given a
    number, a date or a mechanism.
-4. **`Stage C · Output`** — the new reality, the loophole, the feed-forward.
-5. **`[Visual Scene / Diagram Cue]`** — one per instrument, describing a picture that
+4. **`Stage C · Output`** : the new reality, the loophole, the feed-forward.
+5. **`[Visual Scene / Diagram Cue]`** : one per instrument, describing a picture that
    could be drawn, not a subject that could be discussed.
 
 ---
@@ -233,15 +233,15 @@ and never in another:
    paragraph gives the arithmetic and the date.
 2. **No cause without a scene.** Every change traces back to a named event.
 3. **Every instrument gets a category line** in its heading, e.g.
-   *1861 · `C4 EXT` · `C10 EXT` — presence without power*.
-4. **Numbers are the argument.** 4 → 3 with a casting vote; 6–9 months; £5 lakh;
+   *1861 · `C4 EXT` · `C10 EXT` : presence without power*.
+4. **Numbers are the argument.** 4 → 3 with a casting vote; 6-9 months; £5 lakh;
    59/54/36; 451 clauses; 5 weeks. A reader who remembers the number remembers the
    Act.
 5. **Names are the anchor.** Hastings, Impey, Nandakumar, Pitt, Cornwallis, Bentinck,
    Macaulay, Canning, Morley, Minto, Montagu, Simon, Ambedkar, Mountbatten, Radcliffe.
    One name per scene, used exactly once as the protagonist.
 6. **The Indian is never a background.** Where the Act does nothing for him, say so in
-   the `C10` row: `unchanged ✅ — and that is the finding`.
+   the `C10` row: `unchanged ✅ : and that is the finding`.
 7. **No adjective does the work of a fact.** "Draconian", "historic", "landmark" are
    banned unless a number follows.
 
@@ -251,9 +251,9 @@ and never in another:
 
 - [ ] 15 instruments, each with a scene, a cue, a six-pillar table, and a `C10` row.
 - [ ] All 10 categories appear in at least four instruments' tables.
-- [ ] Matrix in §2 matchable line-by-line against the prose — no orphan cells.
+- [ ] Matrix in §2 matchable line-by-line against the prose : no orphan cells.
 - [ ] 14 figures, each legible with the stylesheet removed, each with text inside.
-- [ ] Word count 32,000–36,000; no Act section under 1,300.
+- [ ] Word count 32,000-36,000; no Act section under 1,300.
 - [ ] 14 distinctions intact; 70+ fact-register rows; 19+ sources.
 - [ ] MP section: 1857 centres, Jabalpur flag, 1956 reorganisation, present-day.
 - [ ] `build_book.py`, `build_polity.py`, `check_polity.py` clean; page opens from the

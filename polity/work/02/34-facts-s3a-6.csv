@@ -1,0 +1,4 @@
+id,fact,baseline_text,new_home,kind
+T01,Adoption and signature are 59 days apart,"Adoption and signature are two dates, and they are three months apart","corrected in place, s3a-6, first paragraph",correction
+T02,284 of the 299 appended their names to two calligraphed copies,s3a-6,s3a-6 first paragraph retained,retained
+T03,Second reading 15 November 1948 to 17 October 1949,s3a-6,s3a-6 first paragraph retained,retained

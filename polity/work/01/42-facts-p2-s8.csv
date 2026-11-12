@@ -1,0 +1,49 @@
+id,fact,type,old_location,carrier,status
+F01,"1806 to 1812, Napoleon's Continental System closed the ports of Europe",date,input prose,table,placed
+F02,The Industrial Revolution had produced more cloth than Britain could wear,cause,input prose,table,placed
+F03,The merchants of Manchester and Glasgow needed a market,cause,input prose,table,placed
+F04,The evangelical revival wanted access to Indian souls,cause,input prose,text,placed
+F05,The Utilitarians wanted access to Indian law,cause,input prose,text,placed
+F06,"The renewal of 1813 was a bargain about access, not about government",consequence,input prose,text,placed
+F07,The Company kept its political authority and surrendered its commercial exclusivity,provision,input prose,text,placed
+F08,Indian trade was thrown open to all British merchants,provision,pillar row 1,card,placed
+F09,The monopoly survived only over tea and over trade with China,provision,pillar row 1,table,placed
+F10,Crown sovereignty over the territories is asserted in statute for the first time,provision,pillar row 2,card,placed
+F11,"Sovereignty is asserted, government is not",provision,pillar row 2,card,placed
+F12,Forty five years pass before the Crown takes the administration,number,pillar row 2,card,placed
+F13,"The Governor-General in Council is unchanged, and so is the command",provision,pillar row 3,table,placed
+F14,No new chamber and no new legislative procedure,provision,pillar row 4,table,placed
+F15,The presidency regulations are unchanged,provision,pillar row 5,table,placed
+F16,Revenue accounts are split into commercial and territorial,provision,pillar row 6,table,placed
+F17,One lakh rupees a year is set aside for education in India,number,pillar row 6,table,placed
+F18,Christian missionaries are allowed in,provision,pillar row 6,table,placed
+F19,Indian courts are empowered to try European British subjects,provision,pillar row 6,table,placed
+F20,Local governments may tax persons and punish non payment,provision,pillar row 6,table,placed
+F21,Machine woven cloth from Lancashire cost less than the Indian loom,cause,card,card,placed
+F22,The weaver of Dacca became a customer of Manchester within a generation,consequence,card,card,placed
+F23,The handloom industry was destroyed by price rather than by intention,consequence,card,card,placed
+F24,One lakh rupees a year was a trivial sum and a constitutional seed,provision,card,card,placed
+F25,It financed the English education that produced clerks and lawyers,consequence,card,card,placed
+F26,Those men founded the Congress in 1885,date,card,card,placed
+F27,They used the grammar of British politics to demand British institutions,consequence,card,card,placed
+F28,Crown sovereignty is the most consequential sentence in the Act,consequence,card,text,placed
+F29,1858 is a legal change rather than a revolution,consequence,card,card,placed
+F30,The Revolt of 1857 destroyed the Company's claim to govern,cause,card,card,placed
+F31,1813 had already transferred its title,consequence,card,card,placed
+F32,The Company had given up the trade that justified its existence,consequence,input prose,text,placed
+F33,It kept the government that did not concern its shareholders,consequence,input prose,text,placed
+F34,It acquired an obligation to educate the people it governed,consequence,input prose,text,placed
+F35,Every later Act tries to make that absurdity administrable,consequence,input prose,text,placed
+F36,"Two pressures converge on 1833, the tea and China monopolies and three sets of laws",cause,input prose,text,placed
+F37,A merchant at Agra and a merchant at Bombay are governed by different laws,cause,input prose,text,placed
+F38,The Act replaced the Charter Act of 1793,date,header note,table,placed
+F39,The Act was replaced by the Charter Act of 1833,date,header note,table,placed
+F40,The Anglicist and Orientalist quarrel follows in 1835,date,card,card,placed
+F41,The Company kept the government and lost the shop,consequence,input prose,card,placed
+F42,The handloom towns of Bengal buy Lancashire cloth,consequence,input prose,card,placed
+F43,A legislature funds the education that reads its own constitution,consequence,input prose,card,placed
+F44,The series of statutes runs from 1773 to 1858,provision,byhand sketch caption,table,placed
+F45,Six years from the Continental System to the Act,number,input prose,arrow,placed
+F46,Twenty years the monopoly survived after 1813,number,input prose,arrow,placed
+F47,Forty five years from the assertion of sovereignty to its administration,number,input prose,arrow,placed
+F51,The charter of 1853 opened the civil service to competition,provision,lost in the conversion,rail,restored

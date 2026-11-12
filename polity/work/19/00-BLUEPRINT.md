@@ -1,4 +1,4 @@
-# Chapter 19 · Centre–State Relations
+# Chapter 19 · Centre-State Relations
 
 Blueprint written before prose, as the standing method requires. The chapter file is
 `polity/book/src/19-centre-state-relations.html`; the legacy page stays in `polity/src/`.

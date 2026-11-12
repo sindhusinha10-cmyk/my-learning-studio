@@ -305,6 +305,18 @@ tbody td { padding: 10px 13px; border-bottom: 1px solid var(--rule); vertical-al
 tbody tr:last-child td { border-bottom: none; }
 tbody tr:hover td { background: color-mix(in srgb, var(--rule) 35%, transparent); }
 td.num, th.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* a sheet: the field name down the first column, one field to a row */
+table.sheet th[scope="row"] {
+  text-align: left; vertical-align: top; width: 116px; white-space: normal;
+  font-size: 12px; letter-spacing: .02em; color: var(--ink-mute); font-weight: 700;
+  padding: 10px 13px; border-bottom: 1px solid var(--rule);
+  background: color-mix(in srgb, var(--rule) 30%, transparent);
+}
+table.sheet tbody tr:last-child th { border-bottom: none; }
+table.sheet { font-size: 13.5px; }
+table.sheet td { line-height: 1.55; }
+@media (max-width: 620px) { table.sheet th[scope="row"] { width: 84px; } }
+
 table.compact { font-size: 13px; }
 table.compact td, table.compact th { padding: 7px 11px; }
 
@@ -323,6 +335,13 @@ figure.fig figcaption {
   font-size: 12.5px; color: var(--ink-mute); line-height: 1.5;
 }
 figure.fig figcaption b { color: var(--ink-soft); }
+/* A conversion page (spread 1 of 45 and the pages after it) is a whole A4 of
+   panels. At the width of the text column its nine pixel cells would print at
+   five, so the drawing keeps a floor and the figure scrolls sideways instead
+   of shrinking. On paper and in the book it takes the full measure. */
+figure.fig.page { overflow-x: auto; }
+figure.fig.page svg { min-width: 1080px; }
+@media print { figure.fig.page svg { min-width: 0; } }
 
 /* SVG design language (inline SVGs inherit page CSS) */
 .fig text { font-family: var(--font-sans); fill: var(--ink); }
@@ -875,6 +894,14 @@ ul.defects .d-cat, ul.results .d-cat {
   font-weight: 650;
   color: var(--ink);
 }
+/* A rail: the clause chain of a table cell, one item to a clause */
+/* rail:start */
+ul.rail { list-style: none; margin: 0.1rem 0 0; padding: 0; display: grid; gap: 0.22rem; }
+ul.rail > li { position: relative; margin: 0; padding-left: 0.8rem; line-height: 1.45; }
+ul.rail > li::before { content: ""; position: absolute; left: 0; top: 0.55em;
+  width: 0.3rem; height: 0.3rem; border-radius: 50%; background: var(--saffron); }
+/* rail:end */
+
 .stage-eg {
   display: block;
   font-family: var(--sans);
@@ -1200,3 +1227,112 @@ figure.fig.sceneplate{margin:2rem 0 2.4rem}
 .sceneplate .fc p{margin:0;font-size:.9rem;line-height:1.5}
 @media (max-width:720px){.sceneplate .factstrip{grid-template-columns:1fr}}
 @media print{.sceneplate{break-inside:avoid}}
+
+/* byhand:start */
+/* ---- BY HAND: the margin sketch, the note card, and the order of the answer ----
+   One block closes every station. It is the part a candidate carries into the
+   hall, so it is set apart from the prose and reads the same in print: a panel
+   with an indigo edge, the sketch at full measure, the card on a dashed box, and
+   the marks in their own column. */
+.byhand{margin:2.4rem 0 2rem;padding:1.1rem 1.25rem 1.25rem;
+  border:1px solid var(--rule-strong);border-left:3px solid var(--indigo);
+  border-radius:6px;background:var(--panel)}
+.byhand h3{margin:0 0 .55rem;font-size:1.02rem;font-weight:600;line-height:1.35;
+  color:var(--ink)}
+.byhand .bh-tag{display:inline-block;margin-right:.5rem;padding:.1rem .42rem;
+  font-family:var(--font-mono);font-size:.66rem;font-weight:700;letter-spacing:.14em;
+  color:var(--panel);background:var(--indigo);border-radius:3px;vertical-align:.08em}
+.byhand .bh-q{margin:0 0 .45rem;font-size:.96rem;line-height:1.5;color:var(--ink)}
+.byhand .bh-q b{font-family:var(--font-mono);font-size:.82rem;letter-spacing:.06em;
+  color:var(--indigo)}
+.byhand .bh-say{margin:0 0 1rem;font-size:.85rem;line-height:1.5;color:var(--ink-mute)}
+.byhand figure.fig{margin:.4rem 0 1.3rem}
+.byhand figure.fig svg{max-width:38rem}
+.byhand .bh-card{margin:0 0 1.1rem;padding:.85rem 1rem .9rem;
+  border:1px dashed var(--rule-strong);border-radius:5px;background:var(--paper)}
+.byhand .bh-cap{margin:0 0 .55rem;font-family:var(--font-mono);font-size:.68rem;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--ink-mute)}
+.byhand .bh-list{margin:0;padding:0;list-style:none;counter-reset:bh;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.32rem 1.6rem;
+  font-size:.9rem;line-height:1.45;color:var(--ink-soft)}
+.byhand .bh-list li{counter-increment:bh;position:relative;padding-left:1.45rem;margin:0}
+.byhand .bh-list li::before{content:counter(bh);position:absolute;left:0;top:.02rem;
+  font-family:var(--font-mono);font-size:.74rem;font-weight:700;color:var(--indigo)}
+.byhand table.bh-order{margin:0;font-size:.88rem}
+.byhand table.bh-order th{font-family:var(--font-mono);font-size:.66rem;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--ink-mute);font-weight:700}
+.byhand table.bh-order td{vertical-align:top;line-height:1.45}
+.byhand table.bh-order td:first-child{white-space:nowrap;font-weight:600;
+  color:var(--ink)}
+.byhand table.bh-order td.n{text-align:right;font-family:var(--font-mono);
+  font-size:.8rem;white-space:nowrap;color:var(--ink-soft)}
+.byhand table.bh-order tr.bh-tot td{border-top:1.5px solid var(--rule-strong);
+  font-weight:700;color:var(--ink)}
+.byhand table.bh-order tr.bh-tot td.n{color:var(--indigo)}
+@media (max-width:720px){.byhand .bh-list{grid-template-columns:1fr}}
+@media print{
+  .byhand{break-inside:auto}
+  .byhand .bh-card,.byhand table.bh-order{break-inside:avoid}
+  .byhand h3,.byhand .bh-q,.byhand .bh-say{break-after:avoid}
+}
+/* byhand:end */
+
+/* facsimile:start */
+/* The two @font-face rules live in assets/fonts.css and not here: this sheet is
+   linked by the site build, and a url() inside a linked sheet resolves against the
+   sheet's own directory, so a token written here could never be substituted. The
+   build inlines that file into every page and substitutes the prefix there. */
+
+/* The handwriting face, per polity/research/FONT-DECISION-01.md section 5.1, pasted
+   and not rewritten. The URL prefix is a token because this block is read by two
+   builds that stand in different directories: the book pages are in polity/book/ and
+   reach the files as ../assets/, a page beside assets/ reaches them as assets/. The
+   build substitutes {{A}} with its own prefix and tools/check_fonts.py fails the
+   build if the substituted URL does not resolve from the page's own directory. */
+/* The page a candidate writes in the hall. Cream paper, ruled every 26px in 1px
+   #d9e2ea, a red margin line at 64px, ink #1c2b4a, handwriting at 16 to 19px on a
+   26px pitch. The block sets its own line height, because inheriting the body's 1.6
+   would put the text off the rules. Nothing here is a bitmap: the paper is a CSS
+   gradient and the margin is a border. */
+.facsimile{position:relative;margin:2.3rem 0;padding:34px 150px 40px 96px;
+  background-color:#fbf8f1;color:#1c2b4a;
+  background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 25px,
+    #d9e2ea 25px,#d9e2ea 26px);
+  background-position:0 34px;
+  border:1px solid #d9e2ea;border-radius:2px;
+  font-family:"Kalam","Segoe Print","Bradley Hand",cursive;
+  font-size:18px;line-height:26px;letter-spacing:.005em}
+.facsimile .marginline{position:absolute;left:64px;top:0;bottom:0;width:1px;background:#e0a0a0}
+.facsimile .spine{position:relative;z-index:1;border-bottom:1px dashed #d9e2ea;
+  padding-bottom:6px;margin-bottom:14px;font-size:16px;color:#4a5b7a}
+.facsimile .spine b{color:#1c2b4a;font-weight:400;text-decoration:underline}
+.facsimile .body{position:relative;z-index:1}
+.facsimile .body p{margin:0 0 26px}
+.facsimile .strike{text-decoration:line-through;text-decoration-thickness:1px}
+.facsimile .ins{color:#7a2b2b}
+.facsimile .marginnote{position:absolute;right:14px;top:120px;width:118px;z-index:1;
+  font-size:16px;line-height:26px;color:#4a5b7a}
+.facsimile .corner{position:absolute;right:14px;bottom:10px;font-size:13px;color:#6d7480;
+  z-index:1;text-align:right}
+.facsimile .pagenum{position:absolute;left:14px;bottom:10px;font-size:13px;color:#6d7480;z-index:1}
+.facsimile svg{display:block;margin:6px 0 24px;position:relative;z-index:1}
+.facsimile svg text{font-family:"Kalam","Segoe Print","Bradley Hand",cursive;fill:#1c2b4a}
+.facsimile figcaption{font-family:var(--sans,"Segoe UI",Roboto,sans-serif);font-size:.78rem;
+  line-height:1.5;color:#3f4551;margin-top:.7rem;padding-left:.8rem;border-left:2px solid #b3491a}
+/* The seven marks, listed beside the page so an auditor can find them in under a
+   minute. This panel is proof furniture: it is not part of the page a candidate
+   writes, and it is marked as such so no later build mistakes it for content. */
+.markmap{font-family:var(--sans,"Segoe UI",Roboto,sans-serif);font-size:.8rem;
+  line-height:1.45;border:1px solid #e0dbd0;background:#fffdf9;padding:.8rem 1rem;
+  margin:2.3rem 0;border-radius:2px}
+.markmap h3{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#b3491a;
+  margin:0 0 .5rem}
+.markmap ol{margin:0;padding-left:1.2rem}
+.markmap li{margin:.15rem 0}
+.markmap code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.72rem;color:#33397f}
+@media (max-width:420px){
+  .facsimile{padding:26px 20px 34px 76px;font-size:16px;line-height:26px}
+  .facsimile .marginnote{position:static;width:auto;margin:0 0 26px;font-size:16px}
+  .facsimile .marginline{left:58px}
+}
+/* facsimile:end */

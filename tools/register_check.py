@@ -88,12 +88,18 @@ def prose_of(path):
     """The readable text of a page: no SVG labels, no markup, no attributes.
 
     Three things are removed before scoring, because they are not the author's
-    own prose: the question bank, which is questions by design; the prev/next
+    own prose: the question bank and the retrieval check, which are questions by
+    design; the six field chain, which is a table of fields; the prev/next
     navigation, which prints the next chapter's title; and text inside quotation
     marks, which is a quotation and is reproduced as it stands.
     """
     h = open(path, encoding='utf-8', errors='ignore').read()
     h = re.sub(r'<div class="prevnext".*?</div>', ' ', h, flags=re.S)
+    # The pedagogical apparatus is not prose either. The six field chain is a
+    # table of fields, and the retrieval check is six questions by design, so
+    # scoring them would report the apparatus as a fault in the chapter's voice.
+    h = re.sub(r'<section class="chain".*?</section>', ' ', h, flags=re.S)
+    h = re.sub(r'<section class="recall".*?</section>', ' ', h, flags=re.S)
     h = re.sub(r'<blockquote\b.*?</blockquote>', ' QUOTED ', h, flags=re.S)
     h = mask_reproduced(h)
     h = re.sub(r'<blockquote\b.*?</blockquote>', ' QUOTED ', h, flags=re.S)

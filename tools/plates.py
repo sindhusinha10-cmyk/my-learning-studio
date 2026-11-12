@@ -35,14 +35,14 @@ PLATES = {
         'distance, smoke and a low sky',
         'Plassey, 23 June 1757: a battle won before it was fought, because the commander of the '
         'opposing army had already changed sides',
-        [(30, 66, 'Company sepoys · two battalions of the Madras and Bombay line, behind the '
-                  'earthwork'),
-         (61, 50, 'Robert Clive · Colonel, East India Company, commanding'),
-         (80, 51, 'Mughal cavalry · the army of Siraj ud Daula, much of it standing off')],
-        ('Clive’s 3,000 men met a force of about 50,000 and won in a few hours.',
-         'Mir Jafar, the Nawab’s commander, had agreed not to fight; the battle ratified a '
-         'bargain rather than deciding a contest.',
-         'The Company became the revenue power of Bengal, and the diwani followed in 1765.')),
+        [(30, 66, 'Company sepoys · behind the earthwork'),
+         (61, 50, 'Robert Clive · commanding'),
+         (80, 51, 'Mughal cavalry · the army of Siraj ud Daula')],
+        ('On 23 June 1757 the Company beat Siraj ud Daula at Plassey.',
+         'The battle was won in the nawab’s own court, where a conspiracy had been made '
+         'before it was fought.',
+         'The Company installed Mir Jafar, and still had no legal right to the revenue of '
+         'Bengal until the diwani of 1765.')),
     'Commons 1772': (
         '01-s02-commons-1772.webp',
         'The House of Commons in committee in 1772, members in Georgian dress around a table of '
@@ -61,13 +61,13 @@ PLATES = {
         'elephant with a howdah in the distance',
         'Buxar, 22 October 1764: the battle that made the Company the power in the north, and the '
         'diwani of Bengal a year later',
-        [(22, 62, 'Company infantry · the Bengal brigade, in line behind the earthwork'),
-         (40, 58, 'Artillery · six field guns, the advantage the Company never lost'),
+        [(22, 62, 'Company infantry · in line behind the earthwork'),
+         (40, 58, 'Artillery · a field gun behind the earthwork'),
          (68, 44, 'Mughal cavalry and the elephant · the army of Shuja ud Daula, Nawab of Awadh')],
         ('Major Hector Munro defeated the combined armies of Mir Qasim, Shuja ud Daula and the '
          'emperor Shah Alam II.',
          'The three allies wanted Bengal back; the Company wanted the revenue of Bengal legalised.',
-         'The treaty of Allahabad, 1765: the diwani to the Company, and the emperor a pensioner.')),
+         'The treaty of Allahabad, 1765: the diwani of Bengal, Bihar and Orissa to the Company.')),
     'Nandakumar 1775': (
         '01-s04-nandakumar-1775.webp',
         'A colonial courtroom in Calcutta: four judges on a raised bench, an Indian nobleman in the '
@@ -174,6 +174,27 @@ PLATES = {
 }
 
 
+
+CLAUSE = {
+    'drawn': 'Drawn by this course from public domain geodata.',
+    'photograph': 'Photograph: {archive}, {licence}.',
+    'generated': 'Reconstruction: an illustration, not a photograph; details indicative.',
+}
+PLATE_KIND = {}    # key to 'drawn', 'photograph' or 'generated'
+
+
+def _attrs(stem, prefix):
+    """The img attributes every picture carries: real dimensions, so the page does not jump,
+    and lazy loading, so a long chapter does not cost the reader a minute of waiting."""
+    import sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import imgdim
+    dim = imgdim.size(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'polity',
+                                   'assets', 'img', stem))
+    dims = f' width="{dim[0]}" height="{dim[1]}"' if dim else ''
+    return f'src="{prefix}img/{stem}"{dims} loading="lazy"'
+
+
 def plate_html(key, number='', prefix='assets/'):
     """One scene plate: picture, pins, caption, and the three-cell fact strip."""
     entry = PLATES.get(key)
@@ -188,9 +209,11 @@ def plate_html(key, number='', prefix='assets/'):
     strip = ''.join(
         f'<div class="fc"><span class="fh">{h}</span><p>{esc(t)}</p></div>'
         for h, t in zip(('What happened', 'Why it happened', 'What followed'), facts))
-    return ('<figure class="fig sceneplate">'
-            f'<div class="plate-img"><img src="{prefix}img/{stem}" alt="{esc(alt)}" '
-            f'loading="lazy">{"".join(marks)}</div>'
+    kind = PLATE_KIND.get(key, 'generated')
+    return (f'<figure class="fig sceneplate" data-slug="plate-{key.lower().replace(chr(32), chr(45))}">'
+            f'<div class="plate-img"><img {_attrs(stem, prefix)} alt="{esc(alt)}">'
+            f'{"".join(marks)}</div>'
             f'<figcaption>{num}<b>{esc(caption)}</b>'
+            f'<span class="kind">{CLAUSE[kind]}</span>'
             f'<ol class="pinlegend">{"".join(legends)}</ol></figcaption>'
             f'<div class="factstrip">{strip}</div></figure>')

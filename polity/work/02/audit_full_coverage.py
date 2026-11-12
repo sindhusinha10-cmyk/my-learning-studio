@@ -30,7 +30,7 @@ log(f"- Total Structured Data Tables: **{len(tables)}** -> PASS")
 log(f"- Interactive Reveal Drill Elements: **{len(drills)}** -> PASS")
 
 stripped_text = re.sub(r'<[^>]+>', ' ', html_text)
-em_dashes = len(re.findall(r'—', stripped_text))
+em_dashes = len(re.findall(r' - ', stripped_text))
 log(f"- Zero-Dash Rule Compliance: em-dashes in prose = **{em_dashes}** -> {'PASS' if em_dashes == 0 else 'FAIL'}")
 
 log()

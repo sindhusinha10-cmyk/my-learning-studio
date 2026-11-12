@@ -6,6 +6,31 @@
 <title>Amendment &amp; Basic Structure | Polity Notes</title>
 <meta name="description" content="Article 368, three routes of amendment, and the doctrine that Parliament discovered it could not cross.">
 <link rel="stylesheet" href="assets/notes.css">
+<style>
+/* The handwriting face, per polity/research/FONT-DECISION-01.md section 5.1, pasted
+   and not rewritten except for one thing: the URL prefix is the token {{A}}, because
+   this file is read by two builds that stand in different directories. build_book.py
+   substitutes ../assets/ for the pages in polity/book/; build_polity.py substitutes
+   assets/ for the site pages beside assets/. tools/check_fonts.py resolves every
+   substituted URL against the page that carries it and fails the build on a miss.
+
+   Why this is a separate file and not a block of notes.css: the site build LINKS
+   notes.css rather than inlining it, and a url() inside a linked sheet resolves
+   against the sheet's own directory, so a token written there could not be
+   substituted by any build. A file that is only ever inlined has no such problem. */
+@font-face{
+  font-family:"Kalam";font-style:normal;font-weight:400;font-display:swap;
+  src:url(assets/fonts/kalam-latin-400-normal.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,
+    U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face{
+  font-family:"Kalam";font-style:normal;font-weight:400;font-display:swap;
+  src:url(assets/fonts/kalam-devanagari-400-normal.woff2) format("woff2");
+  unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,
+    U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;
+}
+</style>
 </head>
 <body>
 <div class="readbar"></div>
@@ -45,6 +70,7 @@
     <a href="#s9-9" data-spy="1"><span>9.9</span>Current affairs</a>
     <div class="navgroup">Part 5 · Madhya Pradesh and the present</div>
     <a href="#s9-10" data-spy="1"><span>9.10</span>The card</a>
+    <a href="#panel-amendment-basic-structure" data-spy="1">The revision panel</a>
     <details class="navbox"><summary>Figures and plates · 6</summary>
     <a class="figlink" href="#amendment-basic-structure-fig-1" title="Three routes, three depths . Ordinary law, special majority, and special majority with the"><span>1</span> Three routes, three depths . Ordin…</a>
     <a class="figlink" href="#amendment-basic-structure-fig-2" title="Four subjects, three routes . Federal provisions need the states. Rights need a special ma"><span>2</span> Four subjects, three routes . Fede…</a>
@@ -55,8 +81,9 @@
     </details>
     <details class="navbox"><summary>The course · 27 chapters</summary>
     <div class="modnav"><a href="index.html#M1"><span class="mn">M1</span>Foundations</a>
-    <a href="01-historical-background.html" class="chap"><span>01</span> Historical Background, 1773-1858</a>
-    <a href="01b-crown-rule.html" class="chap"><span>01b</span> Crown Rule and the Republic, 1858-1950</a>
+    <a href="01a-trading-company.html" class="chap"><span>01a</span> Part 1 · A Licence Becomes a Power, 1600-1757</a>
+    <a href="01b-company-rule.html" class="chap"><span>01b</span> Part 2 · A Power Becomes a Government, 1757-1857</a>
+    <a href="01c-crown-and-transfer.html" class="chap"><span>01c</span> Part 3 · A Government Becomes a Constitution, 1857-1947</a>
     <a href="02-making-of-constitution.html" class="chap"><span>02</span> Making of the Constitution, 1946-50</a>
     <a href="03a-the-assembly.html" class="chap"><span>03a</span> The Assembly · Who Was in the Room</a>
     <a href="03b-the-charges.html" class="chap"><span>03b</span> “An Elite Document”? · The Six Charges</a>
@@ -98,8 +125,17 @@
     <a href="25-regulatory-quasi-judicial.html" class="chap"><span>25</span> Regulatory &amp; Quasi-Judicial Bodies</a>
     <a href="26-elections-rpa.html" class="chap"><span>26</span> Elections &amp; Electoral Reforms</a>
     <a href="27-administration-governance.html" class="chap"><span>27</span> Administration &amp; Governance</a>
-    <a href="28-elite-document.html" class="chap"><span>28</span> “An Elite Document”?</a>
-    <a href="29-mains-answer.html" class="chap"><span>29</span> Mains Answer Lab</a>
+    <a href="28a-prelims-how-and-method.html" class="chap"><span>28a</span> Prelims Bank · How It Works</a>
+    <a href="28b-prelims-upsc.html" class="chap"><span>28b</span> Prelims Bank · The UPSC Track</a>
+    <a href="28c-prelims-mppsc.html" class="chap"><span>28c</span> Prelims Bank · The State Tracks</a>
+    <a href="28d-prelims-mocks.html" class="chap"><span>28d</span> Prelims Bank · Two Mocks</a>
+    <a href="28e-prelims-ledger.html" class="chap"><span>28e</span> Prelims Bank · The Ledger</a>
+    <a href="29a-mains-method.html" class="chap"><span>29a</span> Mains Lab · Form and Budget</a>
+    <a href="29b-mains-upsc-bank.html" class="chap"><span>29b</span> Mains Lab · The Union Bank</a>
+    <a href="29c-mains-models.html" class="chap"><span>29c</span> Mains Lab · Twelve Answers</a>
+    <a href="29d-mains-mppsc.html" class="chap"><span>29d</span> Mains Lab · The State Lab</a>
+    <a href="29e-mains-ledger.html" class="chap"><span>29e</span> Mains Lab · The Ledger</a>
+    <a href="28-mains-answer.html" class="chap"><span>28</span> Mains Answer Lab</a>
     </div>
     </details>
     </aside>
@@ -140,26 +176,22 @@ a legislative council or its abolition, the alteration of the First and Fourth S
 4, the administration of scheduled areas, the representation of union territories, the official
 language, delimitation and the lists of Scheduled Castes and Tribes.</p>
 
-<figure id="amendment-basic-structure-fig-1" class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 484" style="display:block;width:100%;height:auto" data-layout="stack" role="img" aria-label="Three stacked bands set out the simple majority route, the special majority route and the route that also needs half the states, with the subjects each can reach."><defs><marker id="ar-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="484" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17" fill="#23211e" font-weight="600">Three routes to a change, and what each one can reach</text><rect x="44.0" y="88.0" width="300.0" height="65.0" rx="6" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.2"/>
-<text x="58.0" y="108.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#3e5a4c" font-weight="600">Simple majority</text>
-<text x="58.0" y="125.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6f675c">outside Article 368: new states, names,</text>
-<text x="58.0" y="140.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6f675c">councils, schedules five and six</text>
-<rect x="44.0" y="177.0" width="362.0" height="65.0" rx="6" fill="#eceef1" stroke="#33475b" stroke-width="1.2"/>
-<text x="58.0" y="197.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#33475b" font-weight="600">Special majority</text>
-<text x="58.0" y="214.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6f675c">Article 368(2): a majority of the House and two</text>
-<text x="58.0" y="229.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6f675c">thirds of those voting</text>
-<line x1="194.0" y1="157.0" x2="194.0" y2="177.0" stroke="#ddd5c6" stroke-width="1.2" marker-end="url(#ar-1)"/>
-<rect x="44.0" y="266.0" width="424.0" height="49.5" rx="6" fill="#f1e5e5" stroke="#74383c" stroke-width="1.2"/>
-<text x="58.0" y="286.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#74383c" font-weight="600">Special majority and ratification</text>
-<text x="58.0" y="303.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6f675c">half the states, for the federal provisions</text>
-<line x1="225.0" y1="246.0" x2="225.0" y2="266.0" stroke="#ddd5c6" stroke-width="1.2" marker-end="url(#ar-1)"/>
-<rect x="28" y="342" width="924" height="106" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
-<rect x="28" y="342" width="4" height="106" fill="#8b7434"/>
-<text x="46.0" y="361.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
-<text x="46.0" y="381.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">The first route is not an amendment at all in the constitutional sense: a law under Article 3 or Article 4 changes the</text>
-<text x="46.0" y="399.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">map and the schedules without touching Article 368. The third route is the one that protects the federal bargain, and</text>
-<text x="46.0" y="417.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">it applies to the election of the President, the powers of the Union, the Supreme Court and the High Courts, the</text>
-<text x="46.0" y="435.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">distribution of legislative power, the Seventh Schedule, the representation of the states and Article 368 itself.</text></svg><figcaption><span class="fignum">Fig 1</span><b>Three routes, three depths</b>. Ordinary law, special majority, and special majority with the states. The deeper the change, the wider the consent.</figcaption></figure>
+<figure id="amendment-basic-structure-fig-1" class="fig" data-slug="ch10-routes"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 532" style="display:block;width:100%;height:auto" data-layout="stack" role="img" aria-label="Three stacked bands set out the simple majority route, the special majority route and the route that also needs half the states, with the subjects each can reach."><defs><marker id="ar-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="532" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Three routes to a change, and what each one can reach</text><rect x="44.0" y="88.0" width="300.0" height="80.5" rx="6" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.2"/>
+<text x="58.0" y="108.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">Simple majority<tspan x="58.0" dy="17.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">outside Article 368: new states,</tspan><tspan x="58.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">names, councils, schedules five</tspan><tspan x="58.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">and six</tspan></text>
+<rect x="44.0" y="192.5" width="362.0" height="80.5" rx="6" fill="#eceef1" stroke="#33475b" stroke-width="1.2"/>
+<text x="58.0" y="212.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">Special majority<tspan x="58.0" dy="17.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Article 368(2): a majority of the total</tspan><tspan x="58.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">membership of the House and two thirds</tspan><tspan x="58.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">of the members present and voting</tspan></text>
+<line x1="194.0" y1="172.5" x2="194.0" y2="192.5" stroke="#ddd5c6" stroke-width="1.2" marker-end="url(#ar-1)"/>
+<rect x="44.0" y="297.0" width="424.0" height="49.5" rx="6" fill="#f1e5e5" stroke="#74383c" stroke-width="1.2"/>
+<text x="58.0" y="317.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" font-weight="600">Special majority and ratification<tspan x="58.0" dy="17.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">half the states, for the federal provisions</tspan></text>
+<line x1="225.0" y1="277.0" x2="225.0" y2="297.0" stroke="#ddd5c6" stroke-width="1.2" marker-end="url(#ar-1)"/>
+<rect x="28" y="372" width="924" height="124" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="372" width="4" height="124" fill="#8b7434"/>
+<text x="46.0" y="392.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="412.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The first route is not an amendment at all in the constitutional sense: a law under Article 3 or</text>
+<text x="46.0" y="430.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Article 4 changes the map and the schedules without touching Article 368. The third route is the one</text>
+<text x="46.0" y="448.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">that protects the federal bargain, and it applies to the election of the President, the powers of</text>
+<text x="46.0" y="466.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">the Union, the Supreme Court and the High Courts, the distribution of legislative power, the Seventh</text>
+<text x="46.0" y="484.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Schedule, the representation of the states and Article 368 itself.</text></svg><figcaption><span class="fignum">Fig 1</span><b>Three routes, three depths</b>. Ordinary law, special majority, and special majority with the states. The deeper the change, the wider the consent.</figcaption></figure>
 
 <p>The <b>special majority</b> route is Article 368(2), and the majority means a majority of the total
 membership of the House <b>and</b> two thirds of the members present and voting. It is this route that
@@ -169,36 +201,28 @@ reserved for the federal provisions: the election of the President, the extent o
 of the Union, the Supreme Court and the High Courts, the distribution of legislative powers, the
 Seventh Schedule, the representation of the states in Parliament and Article 368 itself.</p>
 
-<figure id="amendment-basic-structure-fig-2" class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 578" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="matrix" role="img" aria-label="A matrix sets the subject of a change against the route it requires, placing federal provisions, rights, the map and the rules of procedure in their squares."><defs><marker id="ar-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="578" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17" fill="#23211e" font-weight="600">Which change needs which majority</text><rect x="96.0" y="66.0" width="780.0" height="300.0" rx="6" fill="white" stroke="#ddd5c6" stroke-width="1.2"/>
+<figure id="amendment-basic-structure-fig-2" class="fig" data-slug="ch10-matrix"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 578" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="matrix" role="img" aria-label="A matrix sets the subject of a change against the route it requires, placing federal provisions, rights, the map and the rules of procedure in their squares."><defs><marker id="ar-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="578" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Which change needs which majority</text><rect x="96.0" y="66.0" width="780.0" height="300.0" rx="6" fill="white" stroke="#ddd5c6" stroke-width="1.2"/>
 <rect x="488.0" y="68.0" width="386.0" height="146.0" rx="0" fill="#f1e5e5" stroke="none" stroke-width="0"/>
-<text x="508.0" y="100.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13" fill="#74383c" font-weight="600">The federal bargain</text>
-<text x="508.0" y="124.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211e">- ratification by half the states</text>
-<text x="508.0" y="143.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211e">- the Seventh Schedule, the courts, the states</text>
+<text x="508.0" y="100.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" font-weight="600">The federal bargain<tspan x="508.0" dy="24.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">- ratification by half the states</tspan><tspan x="508.0" dy="19.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">- the Seventh Schedule, the courts, the states</tspan></text>
 <rect x="98.0" y="68.0" width="386.0" height="146.0" rx="0" fill="#eceef1" stroke="none" stroke-width="0"/>
-<text x="118.0" y="100.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13" fill="#33475b" font-weight="600">Rights and directives</text>
-<text x="118.0" y="124.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211e">- special majority only</text>
-<text x="118.0" y="143.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211e">- no state ratification</text>
+<text x="118.0" y="100.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">Rights and directives<tspan x="118.0" dy="24.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">- special majority only</tspan><tspan x="118.0" dy="19.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">- no state ratification</tspan></text>
 <rect x="488.0" y="218.0" width="386.0" height="146.0" rx="0" fill="#e9eee9" stroke="none" stroke-width="0"/>
-<text x="508.0" y="250.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13" fill="#3e5a4c" font-weight="600">The map</text>
-<text x="508.0" y="274.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211e">- simple majority under Article 3</text>
-<text x="508.0" y="293.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211e">- Article 4 keeps it outside 368</text>
+<text x="508.0" y="250.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">The map<tspan x="508.0" dy="24.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">- simple majority under Article 3</tspan><tspan x="508.0" dy="19.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">- Article 4 keeps it outside 368</tspan></text>
 <rect x="98.0" y="218.0" width="386.0" height="146.0" rx="0" fill="#f3e9e1" stroke="none" stroke-width="0"/>
-<text x="118.0" y="250.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13" fill="#96603f" font-weight="600">Procedure inside the House</text>
-<text x="118.0" y="274.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211e">- simple majority, by the rules</text>
-<text x="118.0" y="293.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211e">- not an amendment</text>
+<text x="118.0" y="250.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">Procedure inside the House<tspan x="118.0" dy="24.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">- simple majority, by the rules</tspan><tspan x="118.0" dy="19.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">- not an amendment</tspan></text>
 <line x1="486.0" y1="66.0" x2="486.0" y2="366.0" stroke="#ddd5c6" stroke-width="1.6"/>
 <line x1="96.0" y1="216.0" x2="876.0" y2="216.0" stroke="#ddd5c6" stroke-width="1.6"/>
 <line x1="96.0" y1="406.0" x2="900.0" y2="406.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-2)"/>
 <line x1="56.0" y1="366.0" x2="56.0" y2="50.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-2)"/>
-<text x="876.0" y="394.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#6f675c" text-anchor="end" font-weight="600">what the change touches</text>
-<text x="44.0" y="384.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#6f675c" font-weight="600">which route it needs</text>
+<text x="876.0" y="394.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" text-anchor="end" font-weight="600">what the change touches</text>
+<text x="44.0" y="384.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" font-weight="600">which route it needs</text>
 <rect x="28" y="436" width="924" height="106" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
 <rect x="28" y="436" width="4" height="106" fill="#8b7434"/>
-<text x="46.0" y="456.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
-<text x="46.0" y="476.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">The bottom left square is the one candidates miss. Creating a state, renaming one or altering a boundary is a change</text>
-<text x="46.0" y="494.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">to the First Schedule and the Fourth Schedule, and Article 4 says it is not an amendment, so a simple majority is</text>
-<text x="46.0" y="512.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">enough. The top left square is the one the Constitution protects most heavily, because it is the bargain between the</text>
-<text x="46.0" y="530.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">Union and the states.</text></svg><figcaption><span class="fignum">Fig 2</span><b>Four subjects, three routes</b>. Federal provisions need the states. Rights need a special majority. The map needs a simple one.</figcaption></figure>
+<text x="46.0" y="456.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="476.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The bottom left square is the one candidates miss. Creating a state, renaming one or altering a</text>
+<text x="46.0" y="494.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">boundary is a change to the First Schedule and the Fourth Schedule, and Article 4 says it is not an</text>
+<text x="46.0" y="512.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">amendment, so a simple majority is enough. The top left square is the one the Constitution protects</text>
+<text x="46.0" y="530.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">most heavily, because it is the bargain between the Union and the states.</text></svg><figcaption><span class="fignum">Fig 2</span><b>Four subjects, three routes</b>. Federal provisions need the states. Rights need a special majority. The map needs a simple one.</figcaption></figure>
 
 <p>The matrix shows most directly why the third route exists. A change to the distribution of
 powers alters the bargain between the Union and the states, and a bargain cannot be altered by one
@@ -213,26 +237,23 @@ that a deadlock between the two Houses kills an amendment bill. Where the subjec
 must then be ratified by the legislatures of not less than half the states, by a simple majority in
 each. It then goes to the President, who must assent.</p>
 
-<figure id="amendment-basic-structure-fig-3" class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 292" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="flow" role="img" aria-label="Four boxes give the procedure for an amendment, from introduction in either House to the assent that the Twenty fourth Amendment made obligatory."><defs><marker id="ar-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="292" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17" fill="#23211e" font-weight="600">The Article 368 procedure, step by step</text><rect x="60.0" y="88.0" width="195.5" height="62.0" rx="8" fill="#f2eddd" stroke="#8b7434" stroke-width="1.2"/>
-<text x="72.0" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">A bill in either House</text>
-<line x1="255.5" y1="119.0" x2="277.5" y2="119.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-3)"/>
-<rect x="281.5" y="88.0" width="195.5" height="62.0" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.2"/>
-<text x="293.5" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">Special majority in each</text>
-<text x="293.5" y="130.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">House separately</text>
-<line x1="477.0" y1="119.0" x2="499.0" y2="119.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-3)"/>
-<rect x="503.0" y="88.0" width="195.5" height="62.0" rx="8" fill="#f3e9e1" stroke="#96603f" stroke-width="1.2"/>
-<text x="515.0" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">Half the states, if the</text>
-<text x="515.0" y="130.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">subject is federal</text>
-<line x1="698.5" y1="119.0" x2="720.5" y2="119.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-3)"/>
-<rect x="724.5" y="88.0" width="195.5" height="62.0" rx="8" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.2"/>
-<text x="736.5" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">The President assents,</text>
-<text x="736.5" y="130.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">and must</text>
-<rect x="28" y="168" width="924" height="88" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
-<rect x="28" y="168" width="4" height="88" fill="#8b7434"/>
-<text x="46.0" y="188.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
-<text x="46.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">Two details are examined every year. There is no joint sitting for an amendment bill, so the two Houses must agree</text>
-<text x="46.0" y="226.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">separately, and a deadlock kills the bill. And the President has no power to withhold assent since 1971: the Twenty</text>
-<text x="46.0" y="244.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">fourth Amendment replaced the earlier discretion with a duty.</text></svg><figcaption><span class="fignum">Fig 3</span><b>How an amendment is made</b>. Either House, both Houses separately, the states when the subject is federal, and an assent that cannot be refused.</figcaption></figure>
+<figure id="amendment-basic-structure-fig-3" class="fig" data-slug="ch10-procedure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 304" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="flow" role="img" aria-label="Four boxes give the procedure for an amendment, from introduction in either House to the assent that the Twenty fourth Amendment made obligatory."><defs><marker id="ar-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="304" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">The Article 368 procedure, step by step</text><rect x="60.0" y="88.0" width="195.5" height="74.0" rx="8" fill="#f2eddd" stroke="#8b7434" stroke-width="1.2"/>
+<text x="72.0" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">A bill in either<tspan x="72.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">House</tspan></text>
+<line x1="255.5" y1="125.0" x2="277.5" y2="125.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-3)"/>
+<rect x="281.5" y="88.0" width="195.5" height="74.0" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.2"/>
+<text x="293.5" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Special majority in<tspan x="293.5" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">each House</tspan><tspan x="293.5" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">separately</tspan></text>
+<line x1="477.0" y1="125.0" x2="499.0" y2="125.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-3)"/>
+<rect x="503.0" y="88.0" width="195.5" height="74.0" rx="8" fill="#f3e9e1" stroke="#96603f" stroke-width="1.2"/>
+<text x="515.0" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Half the states, if<tspan x="515.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">the subject is</tspan><tspan x="515.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">federal</tspan></text>
+<line x1="698.5" y1="125.0" x2="720.5" y2="125.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-3)"/>
+<rect x="724.5" y="88.0" width="195.5" height="74.0" rx="8" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.2"/>
+<text x="736.5" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The President<tspan x="736.5" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">assents, and must</tspan></text>
+<rect x="28" y="180" width="924" height="88" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="180" width="4" height="88" fill="#8b7434"/>
+<text x="46.0" y="200.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="220.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Two details are examined every year. There is no joint sitting for an amendment bill, so the two</text>
+<text x="46.0" y="238.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Houses must agree separately, and a deadlock kills the bill. And the President has no power to</text>
+<text x="46.0" y="256.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">withhold assent since 1971: the Twenty fourth Amendment replaced the earlier discretion with a duty.</text></svg><figcaption><span class="fignum">Fig 3</span><b>How an amendment is made</b>. Either House, both Houses separately, the states when the subject is federal, and an assent that cannot be refused.</figcaption></figure>
 
 <p>Two details are asked every year. The first is the absence of a joint sitting: Article 108 does
 not apply to an amendment bill, so the Rajya Sabha has a veto, which is the reason the upper House
@@ -255,59 +276,54 @@ the Ninth Schedule to protect land reform statutes from challenge, and it was ch
 In <i>Golaknath</i> (1967) a bench of six to five disagreed, holding that an amendment which takes
 away a fundamental right is void, and it applied the new rule prospectively.</p>
 
-<figure id="amendment-basic-structure-fig-4" class="fig"><svg data-story="1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 544" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="story" role="img" aria-label="Five numbered panels follow the contest between the Court and Parliament from 1967 to 1980, showing how each side answered the other."><defs><marker id="ar-4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="544" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17" fill="#23211e" font-weight="600">The five moves that produced the basic structure</text><g style="--step:0">
-<text x="28.0" y="62.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#6f675c" font-weight="600">STEP BY STEP</text>
+<figure id="amendment-basic-structure-fig-4" class="fig" data-slug="ch10-story"><svg data-story="1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 576" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="story" role="img" aria-label="Five numbered panels follow the contest between the Court and Parliament from 1967 to 1980, showing how each side answered the other."><defs><marker id="ar-4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="576" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">The five moves that produced the basic structure</text><g style="--step:0">
+<text x="28.0" y="62.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" font-weight="600">STEP BY STEP</text>
 </g>
 <g style="--step:1">
-<rect x="60.0" y="88.0" width="274.7" height="116.2" rx="9" fill="#f3e9e1" stroke="#96603f" stroke-width="1.3"/>
+<rect x="60.0" y="88.0" width="274.7" height="131.8" rx="9" fill="#f3e9e1" stroke="#96603f" stroke-width="1.3"/>
 <circle cx="82.0" cy="110.0" r="11" fill="#96603f"/>
-<text x="82.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="white" text-anchor="middle" font-weight="600">1</text>
-<text x="106.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e" font-weight="600">1967</text>
-<text x="78.0" y="137.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6f675c">Golaknath: an amendment that takes a</text>
-<text x="78.0" y="152.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6f675c">right away is void</text>
+<text x="82.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="white" text-anchor="middle" font-weight="600">1</text>
+<text x="106.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">1967</text>
+<text x="78.0" y="137.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Golaknath: an amendment that<tspan x="78.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">takes a right away is void</tspan></text>
 </g>
-<line x1="336.7" y1="146.1" x2="348.7" y2="146.1" stroke="#6f675c" stroke-width="1.3" marker-end="url(#ar-4)"/>
+<line x1="336.7" y1="153.9" x2="348.7" y2="153.9" stroke="#6f675c" stroke-width="1.3" marker-end="url(#ar-4)"/>
 <g style="--step:2">
-<rect x="352.7" y="88.0" width="274.7" height="116.2" rx="9" fill="#eceef1" stroke="#33475b" stroke-width="1.3"/>
+<rect x="352.7" y="88.0" width="274.7" height="131.8" rx="9" fill="#eceef1" stroke="#33475b" stroke-width="1.3"/>
 <circle cx="374.7" cy="110.0" r="11" fill="#33475b"/>
-<text x="374.7" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="white" text-anchor="middle" font-weight="600">2</text>
-<text x="398.7" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e" font-weight="600">1971</text>
-<text x="370.7" y="137.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6f675c">Parliament replies with the Twenty</text>
-<text x="370.7" y="152.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6f675c">fourth Amendment</text>
+<text x="374.7" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="white" text-anchor="middle" font-weight="600">2</text>
+<text x="398.7" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">1971</text>
+<text x="370.7" y="137.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Parliament replies with the<tspan x="370.7" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Twenty fourth Amendment</tspan></text>
 </g>
-<line x1="629.3" y1="146.1" x2="641.3" y2="146.1" stroke="#6f675c" stroke-width="1.3" marker-end="url(#ar-4)"/>
+<line x1="629.3" y1="153.9" x2="641.3" y2="153.9" stroke="#6f675c" stroke-width="1.3" marker-end="url(#ar-4)"/>
 <g style="--step:3">
-<rect x="645.3" y="88.0" width="274.7" height="116.2" rx="9" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.3"/>
+<rect x="645.3" y="88.0" width="274.7" height="131.8" rx="9" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.3"/>
 <circle cx="667.3" cy="110.0" r="11" fill="#3e5a4c"/>
-<text x="667.3" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="white" text-anchor="middle" font-weight="600">3</text>
-<text x="691.3" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e" font-weight="600">1973</text>
-<text x="663.3" y="137.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6f675c">Kesavananda accepts the power and</text>
-<text x="663.3" y="152.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6f675c">invents the limit</text>
+<text x="667.3" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="white" text-anchor="middle" font-weight="600">3</text>
+<text x="691.3" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">1973</text>
+<text x="663.3" y="137.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Kesavananda accepts the power<tspan x="663.3" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">and invents the limit</tspan></text>
 </g>
 <g style="--step:4">
-<rect x="60.0" y="244.2" width="274.7" height="116.2" rx="9" fill="#f1e5e5" stroke="#74383c" stroke-width="1.3"/>
-<circle cx="82.0" cy="266.2" r="11" fill="#74383c"/>
-<text x="82.0" y="271.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="white" text-anchor="middle" font-weight="600">4</text>
-<text x="106.0" y="271.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e" font-weight="600">1975 and 1976</text>
-<text x="78.0" y="293.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6f675c">The emergency tests the limit, and</text>
-<text x="78.0" y="308.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6f675c">the Forty second amends it away</text>
+<rect x="60.0" y="259.8" width="274.7" height="131.8" rx="9" fill="#f1e5e5" stroke="#74383c" stroke-width="1.3"/>
+<circle cx="82.0" cy="281.8" r="11" fill="#74383c"/>
+<text x="82.0" y="286.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="white" text-anchor="middle" font-weight="600">4</text>
+<text x="106.0" y="286.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">1975 and 1976</text>
+<text x="78.0" y="308.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">The emergency tests the<tspan x="78.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">limit, and the Forty second</tspan><tspan x="78.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">amends it away</tspan></text>
 </g>
-<line x1="336.7" y1="302.3" x2="348.7" y2="302.3" stroke="#6f675c" stroke-width="1.3" marker-end="url(#ar-4)"/>
+<line x1="336.7" y1="325.7" x2="348.7" y2="325.7" stroke="#6f675c" stroke-width="1.3" marker-end="url(#ar-4)"/>
 <g style="--step:5">
-<rect x="352.7" y="244.2" width="274.7" height="116.2" rx="9" fill="#f2eddd" stroke="#8b7434" stroke-width="1.3"/>
-<circle cx="374.7" cy="266.2" r="11" fill="#8b7434"/>
-<text x="374.7" y="271.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="white" text-anchor="middle" font-weight="600">5</text>
-<text x="398.7" y="271.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e" font-weight="600">1980</text>
-<text x="370.7" y="293.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6f675c">Minerva Mills restores it, and the</text>
-<text x="370.7" y="308.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6f675c">doctrine becomes settled</text>
+<rect x="352.7" y="259.8" width="274.7" height="131.8" rx="9" fill="#f2eddd" stroke="#8b7434" stroke-width="1.3"/>
+<circle cx="374.7" cy="281.8" r="11" fill="#8b7434"/>
+<text x="374.7" y="286.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="white" text-anchor="middle" font-weight="600">5</text>
+<text x="398.7" y="286.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">1980</text>
+<text x="370.7" y="308.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Minerva Mills restores it,<tspan x="370.7" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">and the doctrine becomes</tspan><tspan x="370.7" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">settled</tspan></text>
 </g>
-<rect x="28" y="402" width="924" height="106" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
-<rect x="28" y="402" width="4" height="106" fill="#8b7434"/>
-<text x="46.0" y="422.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
-<text x="46.0" y="442.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">No other doctrine in Indian law has this history. It was made against a Parliament that had just amended the</text>
-<text x="46.0" y="460.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">Constitution to remove the basis of the judgment that made it, it was tested during an emergency, and it survived</text>
-<text x="46.0" y="478.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">both. The reason it is examined so often is that it is the one question on which the answer is a story rather than a</text>
-<text x="46.0" y="496.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">section.</text></svg><figcaption><span class="fignum">Fig 4</span><b>Five moves, one doctrine</b>. A judgment, a reply, a compromise, an emergency and a restoration. The doctrine is the compromise.</figcaption></figure>
+<rect x="28" y="434" width="924" height="106" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="434" width="4" height="106" fill="#8b7434"/>
+<text x="46.0" y="453.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="473.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">No other doctrine in Indian law has this history. It was made against a Parliament that had just</text>
+<text x="46.0" y="491.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">amended the Constitution to remove the basis of the judgment that made it, it was tested during an</text>
+<text x="46.0" y="509.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">emergency, and it survived both. The reason it is examined so often is that it is the one question</text>
+<text x="46.0" y="527.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">on which the answer is a story rather than a section.</text></svg><figcaption><span class="fignum">Fig 4</span><b>Five moves, one doctrine</b>. A judgment, a reply, a compromise, an emergency and a restoration. The doctrine is the compromise.</figcaption></figure>
 
 <p>Parliament replied with the <b>Twenty fourth Amendment</b> (1971), which inserted Article 13(4) and
 Article 368(1) and (3), made the President's assent obligatory, and said in terms that nothing in
@@ -332,46 +348,46 @@ the judgments: democracy, including free and fair elections and universal adult 
 law, including judicial review and the supremacy of the Constitution; federalism; secularism; and the
 dignity and freedom of the individual, including the rights that enforce them.</p>
 
-<figure id="amendment-basic-structure-fig-5" class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 586" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="tree" role="img" aria-label="A tree gives the core of the basic structure doctrine in five branches, each with what it protects, as the judgments have described it."><defs><marker id="ar-5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="586" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17" fill="#23211e" font-weight="600">Five things the amending power cannot destroy</text><rect x="44.0" y="82.0" width="206.0" height="62.0" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.4"/>
-<text x="58.0" y="107.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211e" font-weight="600">The basic structure</text>
+<figure id="amendment-basic-structure-fig-5" class="fig" data-slug="ch10-basic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 588" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="tree" role="img" aria-label="A tree gives the core of the basic structure doctrine in five branches, each with what it protects, as the judgments have described it."><defs><marker id="ar-5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="588" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Five things the amending power cannot destroy</text><rect x="44.0" y="82.0" width="206.0" height="62.0" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.4"/>
+<text x="58.0" y="107.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">The basic structure</text>
 <line x1="250.0" y1="109.0" x2="284.0" y2="109.0" stroke="#33475b" stroke-width="1.5"/>
-<line x1="284.0" y1="109.0" x2="284.0" y2="400.0" stroke="#33475b" stroke-width="1.5"/>
 <line x1="284.0" y1="110.0" x2="310.0" y2="110.0" stroke="#3e5a4c" stroke-width="1.4" marker-end="url(#ar-5)"/>
-<rect x="310.0" y="88.0" width="288.0" height="50.0" rx="7" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.1"/>
-<text x="324.0" y="112.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211e" font-weight="600">Democracy</text>
+<rect x="310.0" y="88.0" width="288.0" height="78.0" rx="7" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.1"/>
+<text x="324.0" y="112.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Democracy</text>
 <line x1="600.0" y1="112.0" x2="632.0" y2="132.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-5)"/>
 <circle cx="636" cy="132" r="3" fill="#3e5a4c"/>
-<text x="648.0" y="136.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6f675c">free and fair elections, universal adult franchise</text>
-<line x1="284.0" y1="182.0" x2="310.0" y2="182.0" stroke="#33475b" stroke-width="1.4" marker-end="url(#ar-5)"/>
-<rect x="310.0" y="160.0" width="288.0" height="50.0" rx="7" fill="#eceef1" stroke="#33475b" stroke-width="1.1"/>
-<text x="324.0" y="184.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211e" font-weight="600">The rule of law</text>
-<line x1="600.0" y1="184.0" x2="632.0" y2="204.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-5)"/>
-<circle cx="636" cy="204" r="3" fill="#33475b"/>
-<text x="648.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6f675c">judicial review, supremacy of the Constitution</text>
-<line x1="284.0" y1="254.0" x2="310.0" y2="254.0" stroke="#96603f" stroke-width="1.4" marker-end="url(#ar-5)"/>
-<rect x="310.0" y="232.0" width="288.0" height="50.0" rx="7" fill="#f3e9e1" stroke="#96603f" stroke-width="1.1"/>
-<text x="324.0" y="256.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211e" font-weight="600">Federalism</text>
-<line x1="600.0" y1="256.0" x2="632.0" y2="276.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-5)"/>
-<circle cx="636" cy="276" r="3" fill="#96603f"/>
-<text x="648.0" y="280.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6f675c">the distribution of powers, the states as units</text>
-<line x1="284.0" y1="326.0" x2="310.0" y2="326.0" stroke="#8b7434" stroke-width="1.4" marker-end="url(#ar-5)"/>
-<rect x="310.0" y="304.0" width="288.0" height="50.0" rx="7" fill="#f2eddd" stroke="#8b7434" stroke-width="1.1"/>
-<text x="324.0" y="328.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211e" font-weight="600">Secularism</text>
-<line x1="600.0" y1="328.0" x2="632.0" y2="348.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-5)"/>
-<circle cx="636" cy="348" r="3" fill="#8b7434"/>
-<text x="648.0" y="352.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6f675c">equal respect, no state religion</text>
-<line x1="284.0" y1="398.0" x2="310.0" y2="398.0" stroke="#74383c" stroke-width="1.4" marker-end="url(#ar-5)"/>
-<rect x="310.0" y="376.0" width="288.0" height="50.0" rx="7" fill="#f1e5e5" stroke="#74383c" stroke-width="1.1"/>
-<text x="324.0" y="400.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211e" font-weight="600">The individual</text>
-<line x1="600.0" y1="400.0" x2="632.0" y2="420.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-5)"/>
-<circle cx="636" cy="420" r="3" fill="#74383c"/>
-<text x="648.0" y="424.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6f675c">dignity, the freedoms, and Article 32</text>
-<rect x="28" y="462" width="924" height="88" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
-<rect x="28" y="462" width="4" height="88" fill="#8b7434"/>
-<text x="46.0" y="482.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
-<text x="46.0" y="502.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">The list is not closed and the Court has never closed it, which is both the doctrine strength and its criticism. What</text>
-<text x="46.0" y="520.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">the branches have in common is that they describe the conditions under which the Constitution is a constitution at</text>
-<text x="46.0" y="538.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">all, rather than a particular policy that a majority might prefer.</text></svg><figcaption><span class="fignum">Fig 5</span><b>What cannot be amended away</b>. Democracy, the rule of law, federalism, secularism and the individual. The list is open and the core is not.</figcaption></figure>
+<text x="648.0" y="136.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">free and fair elections, universal<tspan x="648.0" dy="26.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">adult franchise</tspan></text>
+<line x1="284.0" y1="196.0" x2="310.0" y2="196.0" stroke="#33475b" stroke-width="1.4" marker-end="url(#ar-5)"/>
+<rect x="310.0" y="174.0" width="288.0" height="78.0" rx="7" fill="#eceef1" stroke="#33475b" stroke-width="1.1"/>
+<text x="324.0" y="198.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">The rule of law</text>
+<line x1="600.0" y1="198.0" x2="632.0" y2="218.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-5)"/>
+<circle cx="636" cy="218.0" r="3" fill="#33475b"/>
+<text x="648.0" y="222.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">judicial review, supremacy of the<tspan x="648.0" dy="26.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Constitution</tspan></text>
+<line x1="284.0" y1="282.0" x2="310.0" y2="282.0" stroke="#96603f" stroke-width="1.4" marker-end="url(#ar-5)"/>
+<rect x="310.0" y="260.0" width="288.0" height="78.0" rx="7" fill="#f3e9e1" stroke="#96603f" stroke-width="1.1"/>
+<text x="324.0" y="284.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Federalism</text>
+<line x1="600.0" y1="284.0" x2="632.0" y2="304.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-5)"/>
+<circle cx="636" cy="304.0" r="3" fill="#96603f"/>
+<text x="648.0" y="308.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">the distribution of powers, the<tspan x="648.0" dy="26.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">states as units</tspan></text>
+<line x1="284.0" y1="368.0" x2="310.0" y2="368.0" stroke="#8b7434" stroke-width="1.4" marker-end="url(#ar-5)"/>
+<rect x="310.0" y="346.0" width="288.0" height="52.0" rx="7" fill="#f2eddd" stroke="#8b7434" stroke-width="1.1"/>
+<text x="324.0" y="370.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Secularism</text>
+<line x1="600.0" y1="370.0" x2="632.0" y2="390.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-5)"/>
+<circle cx="636" cy="390.0" r="3" fill="#8b7434"/>
+<text x="648.0" y="394.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">equal respect, no state religion</text>
+<line x1="284.0" y1="428.0" x2="310.0" y2="428.0" stroke="#74383c" stroke-width="1.4" marker-end="url(#ar-5)"/>
+<rect x="310.0" y="406.0" width="288.0" height="52.0" rx="7" fill="#f1e5e5" stroke="#74383c" stroke-width="1.1"/>
+<text x="324.0" y="430.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">The individual</text>
+<line x1="600.0" y1="430.0" x2="632.0" y2="450.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-5)"/>
+<circle cx="636" cy="450.0" r="3" fill="#74383c"/>
+<text x="648.0" y="454.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">dignity, the freedoms, and Article 32</text>
+<line x1="284.0" y1="109.0" x2="284.0" y2="460.0" stroke="#33475b" stroke-width="1.5"/>
+<rect x="28" y="464" width="924" height="88" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="464" width="4" height="88" fill="#8b7434"/>
+<text x="46.0" y="484.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="504.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The list is not closed and the Court has never closed it, which is both the doctrine strength and</text>
+<text x="46.0" y="522.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">its criticism. What the branches have in common is that they describe the conditions under which the</text>
+<text x="46.0" y="540.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Constitution is a constitution at all, rather than a particular policy that a majority might prefer.</text></svg><figcaption><span class="fignum">Fig 5</span><b>What cannot be amended away</b>. Democracy, the rule of law, federalism, secularism and the individual. The list is open and the core is not.</figcaption></figure>
 
 <p>The provisions which the doctrine has struck down form a short list, and that list is the examinable part. The
 Thirty ninth Amendment's clause on the Prime Minister's election, in 1975. Article 368(4) and (5), in
@@ -422,31 +438,32 @@ hundred and third</b> (2019) added the economically weaker section quota. And th
 sixth</b> (2023) reserved one third of the seats in the Lok Sabha and the state assemblies for
 women.</p>
 
-<figure id="amendment-basic-structure-fig-6" class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 524" style="display:block;width:100%;height:auto" data-layout="timeline" role="img" aria-label="A spine of six dates runs from the First Amendment to the judgments of 2015 and 2024, naming the change each one made to the amending power."><defs><marker id="ar-6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="524" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17" fill="#23211e" font-weight="600">Six moments in the law of amendment</text><line x1="172.0" y1="68.0" x2="172.0" y2="365.0" stroke="#ddd5c6" stroke-width="1.6" marker-end="url(#ar-6)"/>
-<text x="58.0" y="92.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#96603f" font-weight="600">1951</text>
+<figure id="amendment-basic-structure-fig-6" class="fig" data-slug="ch10-timeline"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 542" style="display:block;width:100%;height:auto" data-layout="timeline" role="img" aria-label="A spine of six dates runs from the First Amendment to the judgments of 2015 and 2024, naming the change each one made to the amending power."><defs><marker id="ar-6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="542" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Six moments in the law of amendment</text><line x1="172.0" y1="68.0" x2="172.0" y2="365.0" stroke="#ddd5c6" stroke-width="1.6" marker-end="url(#ar-6)"/>
+<text x="58.0" y="92.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">1951</text>
 <circle cx="172" cy="86" r="7" fill="#96603f" stroke="#fdfcf8" stroke-width="2"/>
-<text x="198.0" y="92.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211e">The First Amendment and the first land reform cases</text>
-<text x="58.0" y="150.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#33475b" font-weight="600">1971</text>
+<text x="198.0" y="92.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The First Amendment and the first land reform cases</text>
+<text x="58.0" y="150.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">1971</text>
 <circle cx="172" cy="144" r="7" fill="#33475b" stroke="#fdfcf8" stroke-width="2"/>
-<text x="198.0" y="150.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211e">The Twenty fourth Amendment puts amendments outside Article 13</text>
-<text x="58.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#74383c" font-weight="600">1973</text>
+<text x="198.0" y="150.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The Twenty fourth Amendment puts amendments outside Article<tspan x="198.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">13</tspan></text>
+<text x="58.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" font-weight="600">1973</text>
 <circle cx="172" cy="202" r="7" fill="#74383c" stroke="#fdfcf8" stroke-width="2"/>
-<text x="198.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211e">Kesavananda: the basic structure, by seven to six</text>
-<text x="58.0" y="266.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#8b7434" font-weight="600">1976</text>
+<text x="198.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Kesavananda: the basic structure, by seven to six</text>
+<text x="58.0" y="266.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">1976</text>
 <circle cx="172" cy="260" r="7" fill="#8b7434" stroke="#fdfcf8" stroke-width="2"/>
-<text x="198.0" y="266.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211e">The Forty second Amendment tries to end judicial review of amendments</text>
-<text x="58.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#3e5a4c" font-weight="600">1980</text>
+<text x="198.0" y="266.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The Forty second Amendment tries to end judicial review of<tspan x="198.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">amendments</tspan></text>
+<text x="58.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">1980</text>
 <circle cx="172" cy="318" r="7" fill="#3e5a4c" stroke="#fdfcf8" stroke-width="2"/>
-<text x="198.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211e">Minerva Mills restores the review and calls the limit basic</text>
-<text x="58.0" y="382.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#33475b" font-weight="600">2015 and 2024</text>
+<text x="198.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Minerva Mills restores the review and calls the limit basic</text>
+<text x="58.0" y="382.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">2015 and 2024</text>
 <circle cx="172" cy="376" r="7" fill="#33475b" stroke="#fdfcf8" stroke-width="2"/>
-<text x="198.0" y="382.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211e">The NJAC is struck down, and the Preamble is held amendable</text>
-<rect x="28" y="400" width="924" height="88" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
-<rect x="28" y="400" width="4" height="88" fill="#8b7434"/>
-<text x="46.0" y="420.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
-<text x="46.0" y="440.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">The sequence is a contest between two propositions. Parliament says the Constitution can be amended because it is a</text>
-<text x="46.0" y="458.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">living instrument; the Court says the power to amend is itself a provision of the Constitution and cannot be used to</text>
-<text x="46.0" y="476.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">abolish it. The second proposition has survived every attempt to repeal it, including the emergency.</text></svg><figcaption><span class="fignum">Fig 6</span><b>Six moments that made Article 368</b>. A case, an amendment, a judgment, an overreach, a correction, and two later tests.</figcaption></figure>
+<text x="198.0" y="382.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The NJAC is struck down, and the Preamble is held amendable</text>
+<rect x="28" y="400" width="924" height="106" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="400" width="4" height="106" fill="#8b7434"/>
+<text x="46.0" y="420.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="440.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The sequence is a contest between two propositions. Parliament says the Constitution can be amended</text>
+<text x="46.0" y="458.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">because it is a living instrument; the Court says the power to amend is itself a provision of the</text>
+<text x="46.0" y="476.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Constitution and cannot be used to abolish it. The second proposition has survived every attempt to</text>
+<text x="46.0" y="494.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">repeal it, including the emergency.</text></svg><figcaption><span class="fignum">Fig 6</span><b>Six moments that made Article 368</b>. A case, an amendment, a judgment, an overreach, a correction, and two later tests.</figcaption></figure>
 
 <p>The pattern is that the early amendments were about land and the rights, the middle ones about the
 machinery, and the recent ones about representation and welfare. That is a useful line for an
@@ -498,7 +515,15 @@ amendments.</p>
 </div>
 
 <h2 id="s9-9" data-num="9.9" data-nav="Current affairs" data-group="Part 5 · Madhya Pradesh and the present"><span class="n">9.9</span>Current affairs: two windows</h2>
-
+<article class="ca" data-id="CA-0011" data-date="2023-09" data-kind="amendment"
+ data-instrument="the One Hundred and Sixth Amendment Act, 2023" data-subject-home="s9-9"
+ data-secondary-homes="s9-0" data-digest-home="sA-0"
+ data-older-context-link="none" data-cross-subject="GS-II polity"
+ data-status="in force" data-commenced="the One Hundred and Sixth Amendment Act, 2023"
+ data-as-of="2026-11-01" data-review-by="2027-08-28"
+ data-source="The One Hundred and Sixth Amendment, passed in September 2023, as this station states it"
+ data-why-it-changes="It reserves one third of the seats for women, which is a change to the composition of the House and therefore a test of the basic structure argument."
+ data-later-status="unchanged">
 <p><b>Window one, 2020 to 2024.</b> The <b>One hundred and sixth Amendment</b> was passed in September
 2023 and reserved one third of the seats in the Lok Sabha and the state assemblies for women, with
 effect from a delimitation after the next census. The <b>One hundred and fifth Amendment</b> of 2021
@@ -517,6 +542,17 @@ and not by Article 368.</p>
 the composition of the courts or the election machinery. The 2015 judgment on the National Judicial
 Appointments Commission is the precedent, and it is the strongest application of the doctrine since
 1980.</p>
+</article>
+
+<article class="link" data-id="L-0006" data-from="10-amendment-basic-structure.html#s9-9"
+ data-to="05-preamble.html#s4-10" data-relation="doctrine"
+ data-older-context="the Kesavananda Bharati holding of 1973 on the basic structure"
+ data-claim="If the Preamble may be amended under Article 368 without touching the basic structure, the reservation of a third of the seats in 2023 is a test of where that line now sits."
+ data-exam-use="GS2 polity" data-status="held"
+ data-as-of="2026-11-01" data-review-by="2027-01-15"
+ data-source="The One Hundred and Sixth Amendment Act, 2023, and the judgment of 25 November 2024" data-restated-in="s9-9" data-current="CA-0011">
+<p>An amendment is judged against the structure, and the structure is read through the Preamble; the reservation of 2023 is the newest case that asks both questions at once.</p>
+</article>
 
 <h2 id="s9-10" data-num="9.10" data-nav="The card" data-group="Part 5 · Madhya Pradesh and the present"><span class="n">9.10</span>The card</h2>
 
@@ -538,13 +574,47 @@ far more amendments than it has struck down.</p>
 न्यायपालिका की स्वतंत्रता · नवाँ अनुसूची</p>
 </div>
 
+<h2 id="panel-amendment-basic-structure">The revision panel</h2>
+<p>Four parts, and each one is a reading of the chapter and not a new fact: the articles it names most, the cases it names at all, the years it prints, and the provisions the State station names.</p>
+<h3>The key articles, and where each is argued</h3>
+<div class="tablewrap"><table><thead><tr><th>article</th><th>named how often</th><th>the station that argues it</th></tr></thead><tbody>
+<tr><td><b>Article 368</b></td><td>17</td><td>9.0 Two questions, and the one the text answers</td></tr>
+<tr><td><b>Article 13</b></td><td>3</td><td>9.3 The contest that produced the doctrine</td></tr>
+<tr><td><b>Article 329A</b></td><td>2</td><td>9.3 The contest that produced the doctrine</td></tr>
+<tr><td><b>Article 108</b></td><td>1</td><td>9.2 The procedure, and the two details that are always asked</td></tr>
+<tr><td><b>Article 15</b></td><td>1</td><td>9.6 Amendment as an instrument of government</td></tr>
+<tr><td><b>Article 19</b></td><td>1</td><td>9.6 Amendment as an instrument of government</td></tr>
+</tbody></table></div>
+<h3>The cases, and what each one settled</h3>
+<div class="tablewrap"><table><thead><tr><th>the case</th><th>year</th><th>the doctrine</th></tr></thead><tbody>
+<tr><td><b>Shankari Prasad v. Union of India</b></td><td>1951</td><td>A constitutional amendment is not a law within Article 13(2), so an amendment that takes away a fundamental right cannot be challenged as a violation of Part III.</td></tr>
+<tr><td><b>Sajjan Singh v. State of Rajasthan</b></td><td>1965</td><td>The power under Article 368 extends to any provision of the Constitution, and the words amendment of the Constitution are not read down to exclude Part III.</td></tr>
+<tr><td><b>Kesavananda Bharati v. State of Kerala</b></td><td>1973</td><td>Parliament may amend any provision of the Constitution but may not damage its basic structure, and the power under Article 368 is a constituent power within that limit.</td></tr>
+<tr><td><b>Indira Nehru Gandhi v. Raj Narain</b></td><td>1975</td><td>A law that validates an election the court has set aside, and removes the adjudication of it from the courts, damages the basic structure and is void.</td></tr>
+<tr><td><b>Minerva Mills v. Union of India</b></td><td>1980</td><td>The power of judicial review and the balance between Part III and Part IV are parts of the basic structure, so a clause that makes a directive principle law immune from challenge is void.</td></tr>
+<tr><td><b>I. R. Coelho v. State of Tamil Nadu</b></td><td>2007</td><td>A law placed in the Ninth Schedule after 24 April 1973 can be tested against the basic structure, and the rights in Part III are part of that structure.</td></tr>
+</tbody></table></div>
+<h3>The years it prints, in order</h3>
+<div class="tablewrap"><table><thead><tr><th>year</th><th>where the chapter prints it</th></tr></thead><tbody>
+<tr><td><b>1951</b></td><td>9.3</td></tr>
+<tr><td><b>1956</b></td><td>9.6</td></tr>
+<tr><td><b>1965</b></td><td>9.3</td></tr>
+<tr><td><b>1967</b></td><td>9.3</td></tr>
+<tr><td><b>1971</b></td><td>9.2</td></tr>
+<tr><td><b>1973</b></td><td>9.3</td></tr>
+<tr><td><b>1975</b></td><td>9.3</td></tr>
+<tr><td><b>1976</b></td><td>9.5</td></tr>
+</tbody></table></div>
+<h3>The State paper: what the Madhya Pradesh station names</h3>
+<div class="box mp"><span class="tag">MP 1 · Madhya Pradesh</span><p>The station <b>9.8 Madhya Pradesh and the amending power</b> names Article 279A, and those are the provisions a State commission asks by name.</p></div>
+<p>Sources. The chapter above, read back: the articles are its own citations, the cases are the doctrines index matched against its own text, and the years are its own dates.</p>
       <div class="prevnext">
       <a href="09-dpsp.html"><span class="dir">Previous</span><span class="nm">← 09 · Directive Principles &amp; Fundamental Duties</span></a>
       <a href="11-system-of-government.html"><span class="dir">Next</span><span class="nm">11 · System of Government →</span></a>
       </div>
 
       <div class="footer">
-        <p>Source: StudyIQ handout for this topic, expanded with standard Polity references and original diagrams. Every figure is hand-authored SVG and prints at A4.</p>
+        <p>Sources: M. Laxmikanth, Indian Polity, 8th edition; the Constitution of India as printed; D.D. Basu, Introduction to the Constitution of India. Every figure is hand authored SVG and prints at A4.</p>
       </div>
     </div>
   </main>

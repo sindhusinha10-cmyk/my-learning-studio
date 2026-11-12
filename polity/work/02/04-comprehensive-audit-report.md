@@ -1,4 +1,4 @@
-# Comprehensive Audit Report: Chapter 02 (Making of the Constitution, 1946–1950)
+# Comprehensive Audit Report: Chapter 02 (Making of the Constitution, 1946-1950)
 *Audit Date: 24 October 2026 | Target File: 02-making-of-constitution.html | File Size: 106.00 KB*
 
 ## 1. Executive Summary

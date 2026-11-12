@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""figkit — draw diagrams as diagrams, not as paragraphs in a box.
+"""figkit: draw diagrams as diagrams, not as paragraphs in a box.
 
 Every figure is generated from a few words of data by a named layout, so the
 same layout always looks the same and the text can never overflow. Five
@@ -12,7 +12,7 @@ layouts cover the shapes a polity chapter actually needs:
     matrix    2x2 axes, plotted items       (a comparison that has a trade-off)
 
 Rules the renderer enforces, because five rounds of hand-drawn SVG broke them:
-  * a figure must contain a structural mark — an arrow, an axis, or a node link
+  * a figure must contain a structural mark: an arrow, an axis, or a node link
   * no <style>, no CSS variables, no <br>/&nbsp;, no JS, no <image>
   * text is measured and wrapped, never left to overrun its box
   * minimum font size 11px, minimum bottom padding 14px
@@ -41,7 +41,42 @@ C = {'amber': '#96603f', 'indigo': '#33475b', 'green': '#3e5a4c',
 TINT = {'amber': '#f3e9e1', 'indigo': '#eceef1', 'green': '#e9eee9',
         'crimson': '#f1e5e5', 'gold': '#f2eddd', 'slate': '#edebe6'}
 
-W = 980.0
+W = 980.0   # the drawing grid; the page column is 739.0px, and the re-base to it
+
+# The width past which a drawing is shown at its own size in a frame that
+# scrolls rather than squeezed into the column. It is one number in one place:
+# every emitter asks `frame_class()` instead of carrying the threshold itself.
+WIDE = 950.0
+
+            # is row P20. One unit is not yet one rendered pixel at this width.
+
+# The type floor, computed from the canvas. A label renders at
+#
+#     size x display width / viewBox width
+#
+# so a drawing that is printed at 739.0 px needs a size of 11.0 x viewBox width /
+# 739.0 to print at 11.00 px, whatever grid it was drawn on. That is the floor,
+# and it is a function of the drawing's own width instead of a constant:
+#
+#     width  739 gets 11.00 units    one unit is one rendered pixel
+#     width  980 gets 14.59 units    renders at 11.00 px
+#     width 1,240 gets 18.46 units   renders at 11.00 px
+#     width  640 gets  9.53 units    renders above 11.00 px, and is already clear
+#
+# The floor is applied inside the three primitives that set type, wrap(), text()
+# and para(), so a layout cannot forget it, and it is applied to the *measure* as
+# well as the paint: wrapping a sentence at 10.4 and painting it at 14.59 would
+# put the last words of every line outside the box the layout measured. The
+# height of a drawing is free, so the answer to a label that no longer fits is a
+# taller drawing, never a shorter fact.
+FLOOR = 11.0
+FLOOR_AT = 739.0
+
+
+def floor_for(w=None):
+    """The smallest type this canvas may print, in the canvas's own units."""
+    w = W if w is None else float(w)
+    return round(FLOOR * w / FLOOR_AT, 2)
 
 
 # ---------------------------------------------------------------- primitives
@@ -57,6 +92,7 @@ def tw(s, size, bold=False):
 
 
 def wrap(s, size, max_w, bold=False):
+    size = fs(size)
     words, lines, cur = s.split(), [], ''
     for w in words:
         t = (cur + ' ' + w).strip()
@@ -70,21 +106,91 @@ def wrap(s, size, max_w, bold=False):
     return lines
 
 
+def fs(size, w=None):
+    """The type floor for this canvas: a size below floor_for(w) is the floor.
+
+    A drawing is measured against its own width, because the label it prints is
+    scaled into the page column: at 980 a unit is 0.754 of a rendered pixel, so
+    10.4 units of type is 7.84 px on the page, and 14.59 units is 11.00 px.
+    """
+    size = float(size or 0)
+    smallest = floor_for(w)
+    return smallest if size < smallest else size
+
+
 def text(x, y, s, size=13, color=INK, bold=False, anchor='start', italic=False,
-         family=FONT):
+         family=FONT, extra=''):
+    """One label line, or one line carrying a second cell as a tspan.
+
+    `extra` is appended inside the same text element, for a line that holds two
+    cells on one baseline (a year and the case it belongs to). Same line, same
+    font, one node: a reader sees what the two separate texts showed.
+    """
+    size = fs(size)
     a = f' text-anchor="{anchor}"' if anchor != 'start' else ''
     b = ' font-weight="600"' if bold else ''
     i = ' font-style="italic"' if italic else ''
     return (f'<text x="{x:.1f}" y="{y:.1f}" font-family="{family}" font-size="{size}" '
-            f'fill="{color}"{a}{b}{i}>{esc(s)}</text>')
+            f'fill="{color}"{a}{b}{i}>{esc(s)}{extra}</text>')
 
 
 def para(x, y, s, size=13, max_w=200, color=INK, bold=False, anchor='start',
          leading=1.35):
+    size = fs(size)
     out = []
     for i, line in enumerate(wrap(s, size, max_w, bold)):
         out.append(text(x, y + i * size * leading, line, size, color, bold, anchor))
     return '\n'.join(out), len(wrap(s, size, max_w, bold))
+
+
+def card(x, y, w, head, lines, tone='indigo', pad=14.0, head_size=13.0,
+         body_size=12.6, min_h=0.0, head_lc=False):
+    """A tinted card whose height comes from the words it holds.
+
+    A card drawn at a fixed height has to be filled with fixed lines, and at the
+    floor those lines are wider than the card, so the card either overflows or the
+    canvas is widened to hold it. This card is measured: the head and each of the
+    sentences are wrapped to the card's own width and the card grows downward to
+    hold the lines they need. Height is free and width is not.
+
+    Returns (svg, height).
+    """
+    body, n = [], 0
+    yy = y + pad + fs(head_size) * 0.86
+    for ln in wrap(head, head_size, w - 2 * pad, True):
+        body.append(text(x + pad, yy, ln, head_size, C[tone], True))
+        yy += fs(head_size) * 1.3
+    yy += 2.0
+    for sentence in lines:
+        svg_para, n = para(x + pad, yy, sentence, body_size, w - 2 * pad,
+                           MUTE if head_lc else INK)
+        body.append(svg_para)
+        yy += n * fs(body_size) * 1.35 + 2.0
+    h = max(min_h, yy - y + pad - 2.0)
+    out = [rect(x, y, w, h, TINT[tone], C[tone], 7, sw=1.2)] + body
+    return '\n'.join(out), h
+
+
+def notes(x, y, sentences, size=12.6, color=None, width=None, gap=None):
+    """Two or more sentences of prose, each wrapped to the column, stacked down.
+
+    A note written with `text` is one line, so a sentence longer than the column
+    runs past the canvas, and the canvas is then widened to hold it, which lowers
+    every rendered pixel on the drawing. A note written with `notes` takes the
+    lines it needs and grows downward: height is free and width is not.
+
+    Returns (svg, next_y), where next_y is the baseline below the last line.
+    """
+    color = INK if color is None else color
+    width = (W - x - 40.0) if width is None else width
+    gap = (size * 0.55) if gap is None else gap
+    out = []
+    yy = y
+    for sentence in sentences:
+        body, n = para(x, yy, sentence, size, width, color)
+        out.append(body)
+        yy = yy + n * fs(size) * 1.35 + gap
+    return '\n'.join(out), yy - gap
 
 
 def rect(x, y, w, h, fill='white', stroke=RULE, r=8, dash=None, sw=1.2):
@@ -135,7 +241,100 @@ def note_band(y, note, w=W):
     return '\n'.join(out), band_h + 22
 
 
-def frame(h, body, title, aria, w=W, note='', plate=False):
+def _bottom(svg):
+    """The lowest y a drawing actually reaches, in its own units.
+
+    Width is not free: a word that reaches past the right edge widens the canvas
+    and lowers every rendered pixel on it. Height is free, so a drawing whose text
+    was wrapped after its height was computed grows downward here instead of
+    printing outside the frame it was given.
+    """
+    ys = []
+    for m in re.finditer(r'<rect\b[^>]*\by="([\d.]+)"[^>]*\bheight="([\d.]+)"', svg):
+        ys.append(float(m.group(1)) + float(m.group(2)))
+    for m in re.finditer(r'<circle\b[^>]*\bcy="([\d.]+)"[^>]*\br="([\d.]+)"', svg):
+        ys.append(float(m.group(1)) + float(m.group(2)))
+    for m in re.finditer(r'<line\b[^>]*\by1="([\d.]+)"[^>]*\by2="([\d.]+)"', svg):
+        ys.append(max(float(m.group(1)), float(m.group(2))))
+    for m in re.finditer(r'<text\b([^>]*)>(.*?)</text>', svg, re.S):
+        attrs, text_body = m.group(1), m.group(2)
+        y = re.search(r'\by="([\d.]+)"', attrs)
+        size = re.search(r'font-size="([\d.]+)"', attrs)
+        if y:
+            # a paragraph is one text with one tspan per line, so the ink runs to
+            # the last line, not to the first
+            drop = sum(float(d) for d in re.findall(r'\bdy="([\d.]+)"', text_body))
+            ys.append(float(y.group(1)) + drop + (0.32 * float(size.group(1)) if size else 4.0))
+    return max(ys) if ys else 0.0
+
+
+_TEXT_EL = re.compile(r'<text\b([^>]*)>(.*?)</text>', re.S)
+
+
+def _pack_lines(body):
+    """Draw a wrapped label as one text with one tspan per line.
+
+    A line of prose wrapped to the width of its cell is one label, not four, and
+    the kit has always drawn a paragraph that way in K.para. Hand-built labels
+    that emit one text per line read as four labels to anything that counts the
+    text nodes on a drawing, which is how a paragraph became a crowd. This
+    rewrites them, keeping every word and every baseline where it was: the first
+    line stays the text's own y and every later line is a tspan carrying its own
+    x and the dy from the line above it.
+    """
+    found = list(_TEXT_EL.finditer(body))
+    groups, cur = [], []
+    for m in found:
+        attrs = dict(re.findall(r'([\w-]+)="([^"]*)"', m.group(1)))
+        if cur:
+            prev = cur[-1][0]
+            # the stack has to line up and be set in one size; colour and weight
+            # may change line by line, because a heading and the line under it are
+            # one label and the tspan carries its own fill and weight.
+            same = all(attrs.get(k) == prev.get(k) for k in
+                       ('x', 'font-size', 'font-family', 'font-style',
+                        'text-anchor', 'opacity'))
+            try:
+                dy = float(attrs.get('y')) - float(prev.get('y'))
+            except (TypeError, ValueError):
+                dy = 999.0
+            # nothing may stand between two lines of one label: a rule, an arrow
+            # or a box between them makes them two labels and they stay two nodes
+            touching = body[cur[-1][1].end():m.start()].strip() == ''
+            if (same and touching and 10.0 <= dy <= 30.0
+                    and '<tspan' not in cur[-1][1].group(2)
+                    and '<tspan' not in m.group(2)):
+                cur.append((attrs, m, dy))
+                continue
+        cur = [(attrs, m, 0.0)]
+        groups.append(cur)
+    out, pos = [], 0
+    for g in groups:
+        first = g[0][1]
+        out.append(body[pos:first.start()])
+        if len(g) < 2:
+            out.append(first.group(0))
+        else:
+            merged = first.group(2)
+            for attrs, m, dy in g[1:]:
+                # every line keeps its own presentation, so a checker that reads a
+                # tspan finds the size and the colour that line is set in
+                keep = ''.join(' %s="%s"' % (k, v) for k, v in
+                               re.findall(r'([\w-]+)="([^"]*)"', m.group(1))
+                               if k not in ('x', 'y', 'dy'))
+                merged += '<tspan x="%s" dy="%.1f"%s>%s</tspan>' % (
+                    attrs.get('x'), dy, keep, m.group(2))
+            out.append('<text%s>%s</text>' % (first.group(1), merged))
+        pos = g[-1][1].end()
+    out.append(body[pos:])
+    return ''.join(out)
+
+
+def frame(h, body, title, aria, w=W, note='', plate=False, attrs='', layout=None):
+    # 14 units of clearance under the lowest ink, which is the bottom padding the
+    # render gate asks for. A drawing is allowed to be taller than it was drawn.
+    body = _pack_lines(body)
+    h = max(h, _bottom(body) + 14.0)
     band, extra = note_band(h - 26 if note else 0, note, w)
     if extra:
         # the band sits below the drawing; the canvas grows to hold it
@@ -143,7 +342,7 @@ def frame(h, body, title, aria, w=W, note='', plate=False):
         h = h + extra - 12
     # The layout's own name labels the drawing, so a checker can count distinct
     # figure kinds without guessing from the geometry.
-    kind = sys._getframe(1).f_code.co_name
+    kind = layout or sys._getframe(1).f_code.co_name
     # A plate is a drawing meant to be read rather than glanced at, so it is
     # allowed more text than a diagram. A flow of five dated boxes with a
     # sentence inside each is a plate; the ceiling it used to break was written
@@ -151,7 +350,7 @@ def frame(h, body, title, aria, w=W, note='', plate=False):
     is_plate = plate or kind in ('storyboard', 'cascade', 'story', 'actors', 'matrix',
                                  'room', 'bench', 'demand', 'flow', 'tree')
     plate_attr = ' data-kind="plate"' if is_plate else ''
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w:.0f} {h:.0f}"' + plate_attr + ' '
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w:.0f} {h:.0f}"' + plate_attr + attrs + ' '
             # No width/height attributes: the layout must size itself from the
             # viewBox. The inline style keeps the drawing full width even when the
             # page's stylesheet has not loaded, which is how these pages are
@@ -162,6 +361,65 @@ def frame(h, body, title, aria, w=W, note='', plate=False):
             f'<rect x="0" y="0" width="{w:.0f}" height="{h:.0f}" fill="{PAPER}"/>'
             + (text(28, 40, title, 17, INK, bold=True, family=SERIF) if title else '')
             + body + '</svg>')
+
+
+# ---------------------------------------------------------------- name and description
+def titled(svg, title, desc):
+    """Put a real accessible name and a description inside the drawing.
+
+    `frame()` writes one `aria-label`, which is a name and only a name: a screen
+    reader announces the whole sentence as the figure's title and a reader who
+    wants to know what the drawing shows gets nothing further. SVG defines two
+    elements for this and both must be the first children of `<svg>`, `<title>`
+    for the name and `<desc>` for the description, so this moves the long string
+    from the attribute into the element it belongs in.
+
+    The attribute stays. `figcheck.py` fails a figure with no `aria-label` of at
+    least forty characters, so this adds the two elements and removes nothing.
+    An `aria-label` overrides `<title>` as the accessible name, which is why the
+    drawing also carries a linear transcript in the page: the name, the
+    description and the transcript are three ways into the same drawing, and the
+    reader who needs the third is not served by the first two alone.
+
+    Ids are not used: `inline_svg.unique_ids()` suffixes `id="x"` to `id="x-7"`
+    but does not rewrite `aria-labelledby`, so a reference by id would dangle on
+    every page after the first. A `<title>` as the first child needs no id.
+    """
+    m = re.search(r'<svg\b[^>]*>', svg)
+    if not m:
+        return svg
+    head = '<title>%s</title><desc>%s</desc>' % (esc(title), esc(desc))
+    return svg[:m.end()] + head + svg[m.end():]
+
+
+# ---------------------------------------------------------------- the decision band
+def decides(body, h, sentence, tone='gold', x=None, w=None):
+
+    """Close a plate on a decision instead of on a list.
+
+    A plate that sets out a comparison and stops has left the reader to do the
+    work the plate was drawn for. This draws the last step: a rule down from the
+    body into a band carrying the sentence the comparison supports, with an
+    arrow, so the drawing answers as well as compares. It returns the new height,
+    and it appends to `body` in place, so a caller is one line longer and not
+    restructured.
+    """
+    if isinstance(body, str):
+        body = [body]
+    w = w or W
+    left = 40.0
+    inner = w - 80.0
+    y = h - 52
+    cx = x if x is not None else left + inner / 2.0
+    band_h = 20 + 19 * max(1, len(wrap(sentence, 12.4, inner - 34)))
+    # a short arrow, drawn only in the gap the caller left between its last
+    # baseline and the band, so it never strikes through a footnote
+    body.append(line(cx, y - 22, cx, y - 6, C[tone], 1.8, arrow=True))
+    body.append(rect(left, y, inner, band_h, TINT[tone], C[tone], 6, sw=1.3))
+    p, lines = para(left + 16, y + 24, sentence, 12.4, inner - 34, C[tone], bold=True)
+    body.append(p)
+    # clearance for the WHAT THIS SHOWS band, which frame() places at h - 26
+    return body, y + band_h + 40
 
 
 # ---------------------------------------------------------------- the ladder
@@ -204,15 +462,19 @@ def ladder(rungs, title='', aria='', note=''):
     for i, (y, bh, tone, year, name, hold) in enumerate(boxes):
         x = x0 + i * ramp
         body.append(rect(x, y, bw, bh, TINT[tone], C[tone], 8, sw=1.2))
-        body.append(text(x + 18, y + 30, str(year), 13.5, C[tone], True))
-        body.append(text(x + 82, y + 30, name, 13.2, INK, True))
+        body.append(text(x + 18, y + 30, str(year), 13.5, C[tone], True,
+                         extra=' <tspan x="%.1f" font-size="%s" fill="%s">%s</tspan>'
+                               % (x + 82, fs(13.2), INK, esc(name))))
         pp, _ = para(x + 82, y + 52, hold, 11.6, bw - 100, MUTE)
         body.append(pp)
         if i < n - 1:
             body.append(line(x + 30, y + bh, x + 30 + ramp, y + bh + 22,
                              MUTE, 1.2, arrow=True))
-    body.append(path(f'M 40 {top - 8} L {40 + (n - 1) * ramp} {h - 26}', RULE, 1.2, dash='5 5'))
-    body.append(text(36, h - 10, 'earlier', 11, MUTE))
+    # The note band begins 26 units above the drawing's bottom, so the closing
+    # label is placed above that line: it used to be drawn at h - 10, which put
+    # it inside the band on every ladder of five rungs or more that carried a note.
+    body.append(path(f'M 40 {top - 8} L {40 + (n - 1) * ramp} {h - 52}', RULE, 1.2, dash='5 5'))
+    body.append(text(36, h - 34, 'earlier', 11, MUTE))
     return frame(h, '\n'.join(body), title, aria, note=note), h
 
 
@@ -227,9 +489,18 @@ def timeline(steps, title='', aria='', note=''):
     n = len(steps)
     body = []
     if n <= 3:
-        h = 226
-        left, right, axis = 66, W - 66, 128
+        left, right = 66, W - 66
         step = (right - left) / max(n - 1, 1)
+        lw = min(236.0, step + 40.0)
+        lh = fs(11.6) * 1.35
+        lines = [wrap(label, 11.6, lw) for _y, label, _t in steps]
+        above = max([len(ls) for i, ls in enumerate(lines) if i % 2 == 0] or [0])
+        below = max([len(ls) for i, ls in enumerate(lines) if i % 2 == 1] or [0])
+        # the axis moves down far enough for the tallest block above it, and the
+        # canvas grows for the tallest block below it, so an edge beat can wrap
+        # instead of printing half its label outside the frame
+        axis = max(128.0, 62.0 + fs(12.5) + above * lh + 30.0)
+        h = axis + 42.0 + below * lh + 26.0
         body.append(line(left, axis, right + 6, axis, MUTE, 1.6, arrow=True))
         for i, (year, label, tone) in enumerate(steps):
             x = left + i * step
@@ -237,12 +508,21 @@ def timeline(steps, title='', aria='', note=''):
             up = i % 2 == 0
             body.append(f'<circle cx="{x:.1f}" cy="{axis}" r="7" fill="{C[tone]}" '
                         f'stroke="{PAPER}" stroke-width="2"/>')
+            # the label is centred on a box that is kept inside the canvas, and
+            # the pointer jogs to it: at the last beat the beat itself sits 26
+            # units from the edge, which no centred sentence of any length fits in
+            cx = min(max(x, 40 + lw / 2), W - 40 - lw / 2)
             yy = axis - 24 if up else axis + 24
             body.append(line(x, axis, x, yy, C[tone], 1.2))
-            body.append(text(x, yy - 8 if up else yy + 18, str(year), 12.5, C[tone],
+            if abs(cx - x) > 0.5:
+                body.append(line(x, yy, cx, yy, C[tone], 1.2))
+            body.append(text(cx, yy - 8 if up else yy + 18, str(year), 12.5, C[tone],
                              True, 'middle'))
-            pp, _ = para(x, yy - 28 if up else yy + 38, label, 11.6, 236,
-                         INK, anchor='middle')
+            if up:
+                y0 = yy - 28 - (len(lines[i]) - 1) * lh
+            else:
+                y0 = yy + 38
+            pp, _ = para(cx, y0, label, 11.6, lw, INK, anchor='middle')
             body.append(pp)
         return frame(h, '\n'.join(body), title, aria, note=note), h
 
@@ -306,31 +586,49 @@ def flow(boxes, title='', aria='', decision_at=None, note=''):
 
 # ---------------------------------------------------------------- a tree
 def tree(root, branches, title='', aria='', note=''):
-    """root = (label, tone); branches = [(label, [leaves], tone)]."""
-    h = 90 + sum(46 + 26 * max(1, len(l)) for _b, l, _t in branches) + 10
-    body = []
+    """root = (label, tone); branches = [(label, [leaves], tone)].
+
+    A leaf is wrapped to the room that is left on the canvas and the branch grows
+    to hold the lines it takes. A leaf printed as one line ran past the right edge
+    as soon as the floor raised its type, and the canvas was then widened to hold
+    it, which pushed every rendered pixel down again.
+    """
     rx, ry, rw = 44, 82, 206
-    body.append(rect(rx, ry, rw, 62, TINT['indigo'], C['indigo'], 8, sw=1.4))
-    p, _ = para(rx + 14, ry + 25, root[0], 12.6, rw - 30, INK, bold=True)
-    body.append(p)
     spine = rx + rw + 34
+    leaf_x = spine + 364
+    leaf_w = max(120.0, W - 26.0 - leaf_x)
+    body = []
+    body.append(rect(rx, ry, rw, 62, TINT['indigo'], C['indigo'], 8, sw=1.4))
+    p, _n = para(rx + 14, ry + 25, root[0], 12.6, rw - 30, INK, bold=True)
+    body.append(p)
     body.append(line(rx + rw, ry + 27, spine, ry + 27, C['indigo'], 1.5))
-    body.append(line(spine, ry + 27, spine, h - 60, C['indigo'], 1.5))
     y = ry + 6
     for label, leaves, tone in branches:
         tone = tone or 'green'
+        wrapped = [wrap(leaf, 11.5, leaf_w) or [''] for leaf in leaves]
+        head_lines = wrap(label, 12.2, 258, True) or ['']
+        row_h = max(50.0, 24.0 + len(head_lines) * 15.5 + 6.0,
+                    18.0 + sum(len(ls) for ls in wrapped) * 26.0 + 8.0)
         body.append(line(spine, y + 22, spine + 26, y + 22, C[tone], 1.4, arrow=True))
-        body.append(rect(spine + 26, y, 288, 50, TINT[tone], C[tone], 7, sw=1.1))
-        p, _ = para(spine + 40, y + 24, label, 12.2, 258, INK, bold=True)
+        body.append(rect(spine + 26, y, 288, row_h, TINT[tone], C[tone], 7, sw=1.1))
+        p, _n = para(spine + 40, y + 24, label, 12.2, 258, INK, bold=True)
         body.append(p)
         ly = y + 18
-        for leaf in leaves:
-            ly += 26
-            body.append(line(spine + 316, y + 24, spine + 348, ly, RULE, 1.1, arrow=True))
-            body.append(f'<circle cx="{spine + 352}" cy="{ly}" r="3" fill="{C[tone]}"/>')
-            body.append(text(spine + 364, ly + 4, leaf, 11.5, MUTE))
-        y += 46 + 26 * len(leaves)
-    return frame(max(h, y + 40), '\n'.join(body), title, aria, note=note), h
+        for lines in wrapped:
+            first = True
+            for line_text in lines:
+                ly += 26
+                if first:
+                    body.append(line(spine + 316, y + 24, spine + 348, ly, RULE, 1.1,
+                                     arrow=True))
+                    body.append(f'<circle cx="{spine + 352}" cy="{ly}" r="3" '
+                                f'fill="{C[tone]}"/>')
+                    first = False
+                body.append(text(leaf_x, ly + 4, line_text, 11.5, MUTE))
+        y += row_h + 8.0
+    h = max(y + 24, ry + 62 + 24)
+    body.append(line(spine, ry + 27, spine, y - 6, C['indigo'], 1.5))
+    return frame(h, '\n'.join(body), title, aria, note=note), h
 
 
 # ---------------------------------------------------------------- a matrix
@@ -338,7 +636,7 @@ def matrix(xlab, ylab, quads, title='', aria='', note=''):
     """quads = {(x, y): (heading, items, tone)} with x, y in {-1, +1}.
 
     Each quadrant is tinted and carries its own heading, because a label
-    floating near a corner is not a diagram — the reader has to see which
+    floating near a corner is not a diagram; the reader has to see which
     square it belongs to.
     """
     cx, cy, w, ht = 96, 66, 780, 300
@@ -390,24 +688,48 @@ def stack(layers, title='', aria='', note=''):
 
 
 def bars(title, unit, series, caption='', aria='', note=''):
-    """series = [(label, value, tone)] drawn as a bar chart with a real axis."""
+    """series = [(label, value, tone)] drawn as a bar chart with a real axis.
+
+    A bar may carry a fourth element, the value it used to have, and the old
+    figure is then drawn struck through with the new one beside it. A chapter
+    that corrects a count on its own page has to show the correction in the
+    drawing, because the drawing is the thing a reader remembers.
+    """
     top, row = 92, 46
     h = top + row * len(series) + 92
-    mx = max(v for _l, v, _t in series) or 1
-    left, right = 320, W - 120
+    mx = max(v for _s in series for v in [_s[1]]) or 1
+    # The label column is measured from the longest label at the size it prints,
+    # not fixed at 320: at the floor a label of forty characters is 346 units and
+    # an end-anchored one at a fixed 320 began outside the left edge of the plate.
+    lab = max(tw(item[0], fs(12)) for item in series)
+    left, right = max(320.0, min(lab + 40.0, W * 0.52)), W - 120
     axis = top + row * len(series) + 6
     body = [line(left, top - 18, left, axis, MUTE, 1.4),
             line(left, axis, right + 26, axis, MUTE, 1.4, arrow=True)]
-    for i, (label, val, tone) in enumerate(series):
+    for i, item in enumerate(series):
+        label, val, tone = item[0], item[1], item[2]
+        old = item[3] if len(item) > 3 else None
         tone = tone or 'indigo'
         y = top + i * row
         bw = (right - left) * val / mx
         body.append(text(left - 14, y + 20, label, 12, INK, False, 'end'))
         body.append(rect(left + 2, y + 4, max(bw, 2), 24, C[tone], C[tone], 4, sw=0))
-        body.append(text(left + bw + 12, y + 21, f'{val:,}', 11.6, C[tone], True))
+        if old is None:
+            body.append(text(left + bw + 12, y + 21, f'{val:,}', 11.6, C[tone], True))
+        else:
+            old_s = f'{old:,}'
+            ox = left + bw + 12
+            ow = tw(old_s, 11.6, bold=True)
+            body.append(text(ox, y + 21, old_s, 11.6, C['crimson'], True))
+            body.append(line(ox - 1, y + 16, ox + ow + 1, y + 16, C['crimson'], 1.5))
+            body.append(text(ox + ow + 10, y + 21, f'{val:,}', 12.4, C[tone], True))
     body.append(text(right + 26, axis + 22, unit, 11, MUTE, False, 'end'))
     if caption:
-        body.append(text(44, axis + 22, caption, 11.0, MUTE))
+        # the caption is a sentence, so it is wrapped to the canvas and the canvas
+        # grows downward for the lines it takes; printed as one line it reached
+        # past the right edge and the whole plate was widened to hold it
+        for i, ln in enumerate(wrap(caption, 11.0, W - 88)):
+            body.append(text(44, axis + 40 + i * fs(11.0) * 1.35, ln, 11.0, MUTE))
     return frame(h, '\n'.join(body), title, aria, note=note), h
 
 
@@ -462,16 +784,15 @@ def delta(before, after, act, title='', aria='', note=''):
     x1, x2 = 40, W - 40 - bw
     for (head, items), x, tone in ((before, x1, 'gold'), (after, x2, 'green')):
         body.append(rect(x, 74, bw, h - 110, 'white', C[tone], 8, sw=1.3))
-        for hl in wrap(head, 12.5, bw - 32, bold=True)[:2]:
-            body.append(text(x + 16, 98, hl, 12.5, C[tone], True))
-            break
+        for j, hl in enumerate(wrap(head, 12.5, bw - 32, bold=True)):
+            body.append(text(x + 16, 98 + j * 16, hl, 12.5, C[tone], True))
         for i, (item, t) in enumerate(items):
             t = t or tone
             y = 124 + i * 40
             body.append(f'<circle cx="{x + 22}" cy="{y - 4}" r="4" fill="{C[t]}"/>')
             # wrap the item inside its own panel: a long criterion is a line and
             # a half, not a line that runs off the page
-            for j, ln in enumerate(wrap(item, 11.4, bw - 46)[:2]):
+            for j, ln in enumerate(wrap(item, 11.4, bw - 46)):
                 body.append(text(x + 36, y + j * 15, ln, 11.4, INK))
     mx = (x1 + bw + x2) / 2
     gap_w = x2 - x1 - bw - 12
@@ -489,7 +810,7 @@ def delta(before, after, act, title='', aria='', note=''):
 def story(steps, title='', aria='', note=''):
     """A staged sequence: each beat appears in order when the figure is seen.
 
-    steps = [(label, detail, tone)] — drawn as one row of panels, wrapped into
+    steps = [(label, detail, tone)], drawn as one row of panels, wrapped into
     two rows if there are more than four. The <g class="s" style="--step:n">
     wrapper is what notes.js animates; with no JS every step is simply visible.
     """
@@ -833,36 +1154,49 @@ def bench(bench_line, question, parties, holding, dissent='', title='', aria='',
     bx = (W - bw) / 2
     q_w = 520.0
     qx = (W - q_w) / 2
-    y_q = top + 96
+    lead = 1.35
+    # Every band is measured at the size it prints, which is the floor. The bench
+    # caption and each party's name used to be drawn as one line on a pitch of 17
+    # units that the floor outgrew, so a name of forty characters printed past the
+    # right edge of the plate and the canvas was widened to keep it.
+    bench_lines = wrap(bench_line, 12.2, bw - 36)
+    bench_h = 42 + (len(bench_lines) - 1) * fs(12.2) * lead + 16
+    y_q = top + bench_h + 44
     q_lines = wrap(question, 11.6, q_w - 44)
-    q_h = 26 + len(q_lines) * 16
+    q_h = 28 + len(q_lines) * fs(11.6) * lead + 6
     p_w = 410.0
+    who_lines = [wrap(who, 12, p_w - 32, True) for who, _w, _t in parties[:2]]
     p_lines = [wrap(what, 11.4, p_w - 32) for _w, what, _t in parties[:2]]
-    p_h = 40 + 17 * max(len(l) for l in p_lines) if p_lines else 60.0
+    p_h = (40 + max(len(a) * fs(12) * 1.3 + 8 + len(b) * fs(11.4) * lead
+                    for a, b in zip(who_lines, p_lines))) if p_lines else 60.0
     y_p = y_q + q_h + 46
     y_h = y_p + p_h + 40
     hold_lines = wrap(holding, 11.4, W - 150)
-    h_h = 30 + len(hold_lines) * 18.5
+    h_h = 30 + len(hold_lines) * fs(11.4) * lead
     y_d = y_h + h_h + 16
     dis_lines = wrap(dissent, 11.4, W - 150) if dissent else []
-    d_h = 34 + len(dis_lines) * 17 if dissent else 0
+    d_h = 34 + len(dis_lines) * fs(11.4) * lead if dissent else 0
     h = y_d + d_h + (28 if dissent else 22)
 
-    body = [rect(bx, top, bw, 52, TINT['indigo'], C['indigo'], 8, sw=1.3),
-            text(bx + 18, top + 22, 'THE BENCH', 11, C['indigo'], True),
-            text(bx + 18, top + 40, bench_line, 12.2, INK)]
+    body = [rect(bx, top, bw, bench_h, TINT['indigo'], C['indigo'], 8, sw=1.3),
+            text(bx + 18, top + 22, 'THE BENCH', 11, C['indigo'], True)]
+    for i, ln in enumerate(bench_lines):
+        body.append(text(bx + 18, top + 42 + i * fs(12.2) * lead, ln, 12.2, INK))
     # the case rises: question to bench, arguments to question
-    body.append(line(W / 2, y_q - 10, W / 2, top + 56, MUTE, 1.5, arrow=True))
+    body.append(line(W / 2, y_q - 10, W / 2, top + bench_h + 4, MUTE, 1.5, arrow=True))
     body.append(rect(qx, y_q, q_w, q_h, TINT['gold'], C['gold'], 7, sw=1.2))
     body.append(text(qx + 16, y_q + 18, 'THE QUESTION AT THE BAR', 11, C['gold'], True))
     for i, ln in enumerate(q_lines):
-        body.append(text(qx + 16, y_q + 36 + i * 16, ln, 11.6, INK))
+        body.append(text(qx + 16, y_q + 38 + i * fs(11.6) * lead, ln, 11.6, INK))
     for i, (who, what, tone) in enumerate(parties[:2]):
         tone = tone or party_tone[i]
         x = 46 if i == 0 else W - 46 - p_w
         body.append(rect(x, y_p, p_w, p_h, TINT[tone], C[tone], 8, sw=1.2))
-        body.append(text(x + 16, y_p + 22, who, 12, C[tone], True))
-        body.append(para(x + 16, y_p + 44, what, 11.4, p_w - 32, INK)[0])
+        yy = y_p + 22
+        for ln in who_lines[i]:
+            body.append(text(x + 16, yy, ln, 12, C[tone], True))
+            yy += fs(12) * 1.3
+        body.append(para(x + 16, yy + 6, what, 11.4, p_w - 32, INK)[0])
         sx = x + p_w / 2
         ex = qx + 70 if i == 0 else qx + q_w - 70
         body.append(path(f'M {sx} {y_p - 4} C {sx} {y_p - 26}, {ex} {y_q + q_h + 26}, {ex} '
@@ -870,12 +1204,12 @@ def bench(bench_line, question, parties, holding, dissent='', title='', aria='',
     body.append(rect(46, y_h, W - 92, h_h, TINT['green'], C['green'], 8, sw=1.3))
     body.append(text(62, y_h + 20, 'WHAT THE COURT HELD', 11, C['green'], True))
     for i, ln in enumerate(hold_lines):
-        body.append(text(62, y_h + 40 + i * 17, ln, 11.4, INK))
+        body.append(text(62, y_h + 40 + i * fs(11.4) * lead, ln, 11.4, INK))
     if dissent:
         body.append(rect(46, y_d, W - 92, d_h, TINT['crimson'], C['crimson'], 8, sw=1.1))
         body.append(text(62, y_d + 20, 'THE DISSENT', 11, C['crimson'], True))
         for i, ln in enumerate(dis_lines):
-            body.append(text(62, y_d + 40 + i * 17, ln, 11.4, INK))
+            body.append(text(62, y_d + 40 + i * fs(11.4) * lead, ln, 11.4, INK))
     # the dissent band runs into the note band without this padding
     return frame(h + 22, '\n'.join(body), title, aria, note=note), h + 22
 
@@ -927,7 +1261,11 @@ def stat(items, title='', aria='', note='', footer=''):
     gap = 20.0
     cw = (W - 92 - gap * (n - 1)) / n
     top = 92.0
-    ch = 132.0
+    # The card is measured from the sentence under the number, not fixed at a
+    # height that only holds three lines of smaller type: a meaning that needs a
+    # fourth line gets a taller card, because a cut line is a lost fact.
+    deepest = max(len(wrap(m, 11.4, cw - 32)) for _v, _u, m, _t in items)
+    ch = 78 + deepest * 16 + 16
     h = top + ch + 96
     body = []
     for i, (value, unit, meaning, tone) in enumerate(items):
@@ -939,7 +1277,7 @@ def stat(items, title='', aria='', note='', footer=''):
         if unit:
             body.append(text(ux, top + 50, unit, 11.6, MUTE, True))
         lines = wrap(meaning, 11.4, cw - 32)
-        for j, ln in enumerate(lines[:3]):
+        for j, ln in enumerate(lines):
             body.append(text(x + 16, top + 78 + j * 16, ln, 11.4, INK))
     y_axis = top + ch + 26
     body.append(line(46, y_axis, W - 46, y_axis, MUTE, 1.4, arrow=True))
@@ -1049,14 +1387,21 @@ def cascade(stages, title='', aria='', note=''):
     cw = (W - 2 * pad - gap * (n - 1)) / n
     # The card grows to fit its text instead of clipping it. A stage that needs
     # more than ten lines is not a stage, it is a paragraph, and the writer has
-    # to split the event rather than shrink the type.
+    # to split the event rather than shrink the type. The ceiling is a share of
+    # the canvas rather than a count of lines, because a canvas drawn at native
+    # 739 carries the same sentence in a third more lines than the same sentence
+    # did at 980, and the sentence is not the thing that should give way.
     wrapped = []
+    # The ceiling is a share of the page, not a count of lines: the same block of
+    # text takes more lines when the type is larger, and the type is larger on a
+    # wider canvas because the floor is computed from the canvas.
+    ceiling = int(round(10 * floor_for(W) / FLOOR))
     for date, head, what, _tone in stages:
         lines = wrap(what, 11.2, cw - 24)
-        if len(lines) > 10:
+        if len(lines) > ceiling:
             raise ValueError(f'cascade stage {date!r} needs {len(lines)} lines; '
                              'shorten it or split the event')
-        wrapped.append((wrap(head, 12.6, cw - 24)[:2], lines))
+        wrapped.append((wrap(head, 12.6, cw - 24), lines))
     ch = 96 + max(len(l) for _h, l in wrapped) * 15.5 + 12
     body = []
     for i, (date, head, what, tone) in enumerate(stages):
@@ -1080,13 +1425,148 @@ def cascade(stages, title='', aria='', note=''):
 
 
 # ---------------------------------------------------------------- a house of seats
-def seats(groups, title, aria, note='', cols=40, cell=12, gap=9, footer=''):
+def _chiprow(x, y, total_w, items, h=62.0, gap=10.0):
+    """A row of count chips: the number large, its label beneath, the tone on the left."""
+    k = len(items)
+    cw_ = (total_w - gap * (k - 1)) / k
+    out = []
+    for i, (lab, cnt, tone) in enumerate(items):
+        cx = x + i * (cw_ + gap)
+        out.append(rect(cx, y, cw_, h, TINT[tone], RULE, 6, sw=1.0))
+        out.append(f'<rect x="{cx:.1f}" y="{y:.1f}" width="4" height="{h:.1f}" fill="{C[tone]}"/>')
+        out.append(text(cx + 14, y + 30, str(cnt), 21, C[tone], True, family=SERIF))
+        out.append(text(cx + 14, y + 50, lab, 11.0, MUTE))
+    return '\n'.join(out)
+
+
+def seats(groups, title, aria, note='', cols=40, cell=12, gap=9, footer='',
+          arrow=True, subtitle='', chips=(), strip=(), strip_head='', strip_mark='',
+          panel=None, lens=None, ledger=(), attrs='', center=False):
     """A legislature drawn seat by seat, coloured by category.
 
-    groups = [(label, count, tone)] in seating order. The reader can count the
+    groups = [(label, count, tone)] in seating order, or (label, count, tone,
+    'hollow') for a block allotted and never filled. The reader can count the
     blocks, which is the point: a table of 145 numbers tells you nothing about
     who could outvote whom, and a grid tells you at a glance.
+
+    The optional parts (subtitle, chips, strip, panel, lens, ledger) exist for
+    the chapter 02 plate, which has to carry the plan, the election and the
+    first sitting in one drawing. With none of them passed, the drawing is the
+    plain grid it always was, to the coordinate.
     """
+    n = sum(g[1] for g in groups)
+    rows = max(1, math.ceil(n / cols))
+    cw = cell + gap
+    body, idx = [], 0
+    if not (subtitle or chips or strip or panel or lens or ledger or center):
+        return _seats_plain(groups, title, aria, note, cols, cell, gap, footer, arrow)
+    grid_w = cols * cw - gap
+    left = (W - grid_w) / 2.0 if center else 54.0
+    top = 96.0
+    y = top
+    if subtitle:
+        p, k = para(28, 64, subtitle, 12.5, W - 56, MUTE)
+        body.append(p)
+        y = 64 + (k - 1) * 16.9 + 30
+    if chips:
+        body.append(_chiprow(28, y, W - 56, chips))
+        y += 62 + 28
+    top = y
+    for g in groups:
+        label, count, tone = g[0], g[1], g[2]
+        hollow = len(g) > 3 and g[3] == 'hollow'
+        for _ in range(count):
+            r, c = divmod(idx, cols)
+            x, yy = left + c * cw, top + r * cw
+            if hollow:
+                body.append(f'<rect x="{x:.1f}" y="{yy:.1f}" width="{cell}" height="{cell}" '
+                            f'rx="2.5" fill="none" stroke="{C[tone]}" stroke-width="1.4"/>')
+            else:
+                body.append(f'<rect x="{x:.1f}" y="{yy:.1f}" width="{cell}" height="{cell}" '
+                            f'rx="2.5" fill="{C[tone]}" stroke="{PAPER}" stroke-width="0.7"/>')
+            idx += 1
+    grid_h = rows * cw - gap
+    y = top + grid_h + 12
+    right = left + grid_w
+    body.append(line(left, y, right, y, MUTE, 1.4, arrow=True) if arrow
+                else line(left, y, right, y, MUTE, 1.2))
+    body.append(text(right, y + 16, f'{n} seats, in seating order', 11, MUTE, anchor='end'))
+    y += 16
+
+    if lens:
+        lab, tone = lens
+        lx = left + 12
+        body.append(f'<polygon points="{lx:.1f},{y + 16:.1f} {lx + 12:.1f},{y + 16:.1f} '
+                    f'{lx + 6:.1f},{y + 4:.1f}" fill="{C[tone]}"/>')
+        body.append(text(lx + 22, y + 15, lab, 11.2, INK))
+        y += 26
+
+    y += 12
+    per_col = math.ceil(len(groups) / 2)
+    for i, g in enumerate(groups):
+        label, count, tone = g[0], g[1], g[2]
+        hollow = len(g) > 3 and g[3] == 'hollow'
+        col, row = divmod(i, per_col)
+        x = 28 + col * 462
+        yy = y + row * 22
+        if hollow:
+            body.append(f'<rect x="{x:.1f}" y="{yy - 10:.1f}" width="13" height="13" rx="2.5" '
+                        f'fill="none" stroke="{C[tone]}" stroke-width="1.4"/>')
+        else:
+            body.append(f'<rect x="{x:.1f}" y="{yy - 10:.1f}" width="13" height="13" rx="2.5" '
+                        f'fill="{C[tone]}"/>')
+        body.append(text(x + 20, yy + 1, f'{label}', 11.4, INK))
+        body.append(text(x + 20 + tw(label, 11.4) + 8, yy + 1, str(count), 11.4, C[tone], True))
+    y += per_col * 22 + 4
+
+    if panel:
+        head, ptext, tone = panel
+        plines = wrap(ptext, 12.4, W - 100)
+        bh = 42 + len(plines) * 18
+        body.append(rect(28, y + 8, W - 56, bh, TINT[tone], RULE, 7, sw=1.0))
+        body.append(f'<rect x="28" y="{y + 8:.1f}" width="4" height="{bh:.0f}" fill="{C[tone]}"/>')
+        body.append(text(46, y + 30, head, 11.5, C[tone], True))
+        for i, ln in enumerate(plines):
+            body.append(text(46, y + 50 + i * 18, ln, 12.4, INK))
+        y += bh + 8 + 18
+
+    if strip:
+        body.append(text(28, y + 12, strip_head, 11.5, C['gold'], True))
+        if strip_mark:
+            body.append(text(W - 28, y + 12, strip_mark, 11.2, MUTE, anchor='end'))
+        yy = y + 34
+        per = math.ceil(len(strip) / 2)
+        for i, (lab, cnt, pct, tone) in enumerate(strip):
+            col, row = divmod(i, per)
+            x = 28 + col * 462
+            ry = yy + row * 22
+            body.append(f'<rect x="{x:.1f}" y="{ry - 11:.1f}" width="3" height="13" fill="{C[tone]}"/>')
+            body.append(text(x + 12, ry, lab, 11.4, INK))
+            body.append(text(x + 320, ry, str(cnt), 11.4, INK, True, anchor='end'))
+            body.append(text(x + 420, ry, pct, 11.4, MUTE, anchor='end'))
+        y = yy + per * 22 + 4
+
+    if footer:
+        y += 10
+        pp, flines = para(28, y + 10, footer, 11.6, W - 56, INK)
+        body.append(pp)
+        y += 10 + 15.6 * flines
+
+    if ledger:
+        y += 12
+    for lab, txt in ledger:
+        tlines = wrap(txt, 11.6, W - 56 - 152)
+        body.append(text(28, y + 11, lab, 11.2, C['gold'], True))
+        for i, ln in enumerate(tlines):
+            body.append(text(180, y + 11 + i * 15.6, ln, 11.6, INK))
+        y += 11 + 15.6 * (len(tlines) - 1) + 12
+
+    svg = frame(y + 18, '\n'.join(body), title, aria, note=note, plate=True, attrs=attrs)
+    return svg, y + 18
+
+
+def _seats_plain(groups, title, aria, note, cols, cell, gap, footer, arrow):
+    """The original grid, kept to the coordinate for every figure that came first."""
     n = sum(g[1] for g in groups)
     rows = max(1, math.ceil(n / cols))
     left, top = 54.0, 96.0
@@ -1101,10 +1581,9 @@ def seats(groups, title, aria, note='', cols=40, cell=12, gap=9, footer=''):
             idx += 1
     grid_h = rows * cw
     y_axis = top + grid_h + 16
-    body.append(line(left, y_axis, left + cols * cw - 10, y_axis, MUTE, 1.4, arrow=True))
+    body.append(line(left, y_axis, left + cols * cw - 10, y_axis, MUTE, 1.4, arrow=arrow))
     body.append(text(left + cols * cw - 12, y_axis + 16, f'{n} seats, in seating order',
                      11, MUTE, anchor='end'))
-    # the legend: two columns of chips, since six categories is normal
     y = y_axis + 34
     per_col = math.ceil(len(groups) / 2)
     for i, (label, count, tone) in enumerate(groups):
@@ -1120,7 +1599,7 @@ def seats(groups, title, aria, note='', cols=40, cell=12, gap=9, footer=''):
         pp, lines = para(left, y, footer, 11.6, W - 110, INK)
         body.append(pp)
         y += 18 * lines
-    svg = frame(y + 18, '\n'.join(body), title, aria, note=note)
+    svg = frame(y + 18, '\n'.join(body), title, aria, note=note, layout='seats')
     return svg, y + 18
 
 
@@ -1155,7 +1634,7 @@ def demand(rows, title, aria, note='', left_head='WHAT WAS ASKED', right_head='W
         body.append(pg)
         body.append(line(ax + 2, y + bh / 2 - 6, rx - 12, y + bh / 2 - 6, C['crimson'], 1.6,
                          arrow=True))
-        vlines = wrap(verdict, 11.2, cw - 18)[:2]
+        vlines = wrap(verdict, 11.2, cw - 18)
         ch = 16 + len(vlines) * 14
         cy = y + max(0, (bh - ch) / 2)
         body.append(rect(cx - 4, cy, cw, ch, TINT[tone], C[tone], 5, sw=1.1))
@@ -1533,3 +2012,99 @@ def scene(setting, cast, facts, title='', aria='', note='', head='', tone='indig
 
 
 LAYOUTS.update({'scene': scene})
+
+
+# ---------------------------------------------------------------- the canvas
+def _extent(svg):
+    """The widest x a drawing actually reaches, in its own units.
+
+    A layout written against the column uses the column's width and needs no
+    help. A drawing written by hand before the column existed carries absolute
+    coordinates on an older grid, and when the canvas is narrowed under it the
+    surplus is not re-flowed: it is clipped, and clipped text is a lost fact.
+    This reads what the drawing reaches, so the canvas can be the canvas it needs
+    instead of a canvas it overflows.
+    """
+    xs = []
+    for m in re.finditer(r'<rect\b[^>]*\bx="([\d.]+)"[^>]*\bwidth="([\d.]+)"', svg):
+        xs.append(float(m.group(1)) + float(m.group(2)))
+    for m in re.finditer(r'<circle\b[^>]*\bcx="([\d.]+)"[^>]*\br="([\d.]+)"', svg):
+        xs.append(float(m.group(1)) + float(m.group(2)))
+    for m in re.finditer(r'<line\b[^>]*\bx1="([\d.]+)"[^>]*\bx2="([\d.]+)"', svg):
+        xs.append(max(float(m.group(1)), float(m.group(2))))
+    for m in re.finditer(r'<text\b([^>]*)>([^<]*)</text>', svg):
+        attrs, body = m.group(1), m.group(2)
+        x = re.search(r'\bx="([\d.]+)"', attrs)
+        size = re.search(r'font-size="([\d.]+)"', attrs)
+        if not x:
+            continue
+        px = float(x.group(1))
+        size_v = float(size.group(1)) if size else 12.0
+        width = len(body.strip()) * size_v * 0.565
+        anchor = re.search(r'text-anchor="(\w+)"', attrs)
+        anchor = anchor.group(1) if anchor else 'start'
+        if anchor == 'end':
+            xs.append(px)
+        elif anchor == 'middle':
+            xs.append(px + width / 2.0)
+        else:
+            xs.append(px + width)
+    for m in re.finditer(r'<path\b[^>]*\bd="([^"]+)"', svg):
+        nums = [float(v) for v in re.findall(r'-?\d+(?:\.\d+)?', m.group(1))]
+        xs.extend(nums[0::2])
+    return max(xs) if xs else 0.0
+
+
+def frame_class(markup, base='fig'):
+    """The figure class a drawing is shown in, from the width it declares.
+
+    A drawing on a grid wider than the page column has two ways to be shown. It
+    can be squeezed into the column, where its smallest label prints below the
+    type floor and print clips its right edge, or it can be shown at its own
+    width inside a frame that scrolls. `polity/assets/notes.css` is the frame
+    (`figure.fig.page` scrolls, its `svg` has a minimum width, and print drops
+    the minimum back to zero), so the only thing a page has to do is say which
+    drawing is in it.
+
+    The declared width is the signal and the viewBox is not: 980, 1029 and
+    1038.8 are the emitters' own canvases, while the width a drawing declares in
+    its style is what it is shown at. A drawing that declares nothing is shown
+    at the column, which needs no frame.
+
+    Idempotent by construction: a figure that already carries `page` keeps it.
+    """
+    head = re.search(r'<svg\b[^>]*>', markup)
+    if not head:
+        return base
+    own = re.search(r'width:\s*([\d.]+)px', head.group(0))
+    if not own or float(own.group(1)) <= WIDE:
+        return base
+    if 'page' in base.split():
+        return base
+    return base + ' page'
+
+
+def fit_canvas(svg, floor=None):
+    """Give the drawing the canvas it needs, never less than the page column.
+
+    At the page column one unit is one rendered pixel, so a drawing that fits
+    739 is drawn at native and needs nothing. A drawing that reaches past 739 was
+    written on a wider grid: its canvas is widened to what it reaches, which
+    keeps every word on the page and marks the drawing as not yet re-based, and
+    `tools/plate-proof.py` prints it as one. Nothing is scaled, nothing is
+    clipped, and no fact is dropped to make a plate fit.
+    """
+    floor = W if floor is None else floor
+    m = re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)"', svg)
+    if not m:
+        return svg
+    w, h = float(m.group(1)), float(m.group(2))
+    reach = _extent(svg)
+    if reach <= w + 2.0:
+        return svg
+    need = float(int(max(floor, reach + 4.0) + 0.999))
+    svg = svg.replace('viewBox="0 0 %.0f %.0f"' % (w, h),
+                      'viewBox="0 0 %.0f %.0f"' % (need, h), 1)
+    svg = svg.replace('<rect x="0" y="0" width="%.0f" height="%.0f"' % (w, h),
+                      '<rect x="0" y="0" width="%.0f" height="%.0f"' % (need, h), 1)
+    return svg
