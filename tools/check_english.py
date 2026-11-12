@@ -74,6 +74,7 @@ FONT = re.compile(r'font-size\s*=\s*"([\d.]+)"')
 STYLE = re.compile(r'<style\b.*?</style>', re.S | re.I)
 SCRIPT = re.compile(r'<script\b.*?</script>', re.S | re.I)
 SVG = re.compile(r'<svg\b.*?</svg>', re.S | re.I)
+SR_ONLY = re.compile(r'<div\b[^>]*class="[^"]*(?:sr-only|visual-twin)[^"]*"[^>]*>.*?</div>', re.S | re.I)
 COMMENT = re.compile(r'<!--.*?-->', re.S)
 
 VOID = {'br', 'hr', 'img', 'input', 'meta', 'link', 'source', 'path', 'rect',
@@ -86,10 +87,11 @@ BALANCED = {'html', 'head', 'body', 'main', 'header', 'nav', 'section', 'article
 
 
 def text_of(fragment):
-    """The words a reader reads: style, script and svg label text taken out."""
+    """The words a reader reads: style, script, sr-only twin, and svg label text taken out."""
     fragment = STYLE.sub(' ', fragment)
     fragment = SCRIPT.sub(' ', fragment)
     fragment = SVG.sub(' ', fragment)
+    fragment = SR_ONLY.sub(' ', fragment)
     fragment = COMMENT.sub(' ', fragment)
     fragment = TAG.sub(' ', fragment)
     fragment = htmllib.unescape(fragment)
@@ -107,6 +109,7 @@ def prose_blocks(inner):
     one sentence measured the cells end to end and called a nine row table a
     seventy word sentence.
     """
+    inner = SR_ONLY.sub(' ', inner)
     return [text_of(m.group(2)) for m in PROSE.finditer(inner)]
 
 

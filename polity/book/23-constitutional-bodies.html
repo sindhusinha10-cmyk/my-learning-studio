@@ -1,237 +1,4 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Constitutional Bodies</title>
-<style>
-:root{
-  --ink:#14161b; --soft:#3f4551; --mute:#6d7480; --rule:#e0dbd0;
-  --ink-soft:#3f4551; --ink-mute:#6d7480; --rule-strong:#c9c2b2;
-  --font-sans:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  --font-mono:ui-monospace,Consolas,Menlo,monospace;
-  --paper:#fffdf9; --panel:#fbf8f1; --saffron:#b3491a; --indigo:#33397f;
-  --green:#14604a; --crimson:#9c1c2b; --gold:#7d6218;
-  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
-  --sans:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-}
-*{box-sizing:border-box}
-html{font-size:19px}
-body{margin:0;background:#efece4;color:var(--ink);font-family:var(--serif);
-     line-height:1.62;-webkit-font-smoothing:antialiased}
-.page{max-width:47rem;margin:0 auto;background:var(--paper);
-      padding:4.5rem 3.4rem 6rem;box-shadow:0 1px 24px rgba(0,0,0,.08)}
-a{color:var(--indigo);text-decoration:none;border-bottom:1px solid rgba(51,57,127,.3)}
-a:hover{border-bottom-color:var(--indigo)}
-
-/* ---------- running head and plates ---------- */
-.runhead{font-family:var(--sans);font-size:.66rem;letter-spacing:.16em;
-  text-transform:uppercase;color:var(--mute);display:flex;justify-content:space-between;
-  border-bottom:1px solid var(--rule);padding-bottom:.5rem;margin-bottom:3rem}
-.chapopen{margin:0 0 3rem;border-bottom:3px double var(--rule);padding-bottom:2rem}
-.chapno{font-family:var(--sans);font-size:.72rem;letter-spacing:.28em;
-  text-transform:uppercase;color:var(--saffron)}
-.chapopen h1{font-size:2.5rem;line-height:1.13;margin:.7rem 0 1rem;font-weight:600;
-  letter-spacing:-.01em}
-.dek{font-size:1.12rem;color:var(--soft);font-style:italic;margin:0 0 1.4rem;max-width:38rem}
-.settles{font-family:var(--sans);font-size:.86rem;line-height:1.55;color:var(--soft);
-  background:var(--panel);border-left:3px solid var(--gold);padding:.9rem 1.1rem}
-.settles b{color:var(--ink)}
-
-/* ---------- text ---------- */
-h2{font-size:1.36rem;margin:3.2rem 0 .9rem;font-weight:600;line-height:1.28;
-   letter-spacing:-.005em}
-h2 .n{font-family:var(--sans);font-size:.78rem;color:var(--saffron);
-  letter-spacing:.1em;display:block;margin-bottom:.35rem}
-h3{font-size:1.04rem;margin:2rem 0 .5rem;font-weight:600;font-family:var(--sans)}
-p{margin:0 0 1.05rem}
-p.lead{font-size:1.06rem;color:var(--soft)}
-p.lead::first-letter{float:left;font-size:3.1rem;line-height:.86;padding:.18rem .5rem 0 0;
-  color:var(--saffron);font-weight:600}
-em{font-style:italic}
-/* Hindi gloss line on a card: a sentence of terms, not a sentence of prose */
-p.hi{font-family:var(--sans);font-size:.82rem;color:var(--soft);
-  border-left:3px solid rgba(125,98,24,.45);padding:.1rem 0 .1rem .7rem;margin:.7rem 0 0}
-p.hi b{color:var(--ink);font-weight:600}
-.hi{font-family:var(--sans);font-size:.92em;color:var(--soft);
-    background:rgba(125,98,24,.10);padding:0 .18em;border-radius:2px}
-strong{font-weight:600}
-blockquote{margin:1.6rem 0;padding:.2rem 0 .2rem 1.3rem;border-left:3px solid var(--rule);
-  font-style:italic;color:var(--soft)}
-ul,ol{margin:0 0 1.1rem;padding-left:1.4rem}
-li{margin:.3rem 0}
-
-/* ---------- figures: one idea, one figure, one place ---------- */
-figure.fig{margin:2.3rem 0;padding:0;break-inside:avoid;page-break-inside:avoid}
-figure.fig svg{width:100%;height:auto;display:block;background:#fff;
-  border:1px solid var(--rule);border-radius:3px;padding:.6rem}
-figure.fig.scene img{width:100%;height:auto;display:block;border-radius:3px;
-  border:1px solid var(--rule)}
-figure.fig.scene .source{display:block;margin-top:.3rem;color:var(--mute)}
-figcaption{font-family:var(--sans);font-size:.78rem;line-height:1.5;color:var(--soft);
-  margin-top:.7rem;padding-left:.2rem;border-left:2px solid var(--saffron);
-  padding-left:.8rem}
-figcaption b{color:var(--ink);font-weight:600}
-figcaption .fignum{display:block;font-size:.66rem;letter-spacing:.16em;
-  text-transform:uppercase;color:var(--mute);margin-bottom:.2rem}
-figcaption .what{display:block;margin-top:.35rem;color:var(--mute);font-size:.96em}
-/* a scene plate: the picture, its numbered pins, and the three facts under it */
-figure.fig.sceneplate .plate-img{position:relative;line-height:0}
-figure.fig.sceneplate img{width:100%;height:auto;display:block;border-radius:3px;
-  border:1px solid var(--rule)}
-figure.fig.sceneplate .pin{position:absolute;transform:translate(-50%,-50%);
-  width:1.6rem;height:1.6rem;border-radius:50%;background:var(--paper);
-  border:1px solid var(--ink);color:var(--ink);text-align:center;
-  font-family:var(--sans);font-size:.66rem;line-height:1.5rem;font-weight:600}
-figure.fig.sceneplate .kind{display:block;margin-top:.3rem;color:var(--mute);
-  font-size:.92em}
-figure.fig.sceneplate .pinlegend{font-family:var(--sans);font-size:.74rem;
-  color:var(--soft);margin:.45rem 0 0;padding-left:1.2rem}
-figure.fig.sceneplate .factstrip{display:grid;grid-template-columns:repeat(3,1fr);
-  gap:.6rem;margin-top:.75rem}
-figure.fig.sceneplate .factstrip .fc{font-family:var(--sans);font-size:.74rem;
-  line-height:1.45;color:var(--soft);border-top:2px solid var(--rule);padding-top:.4rem}
-figure.fig.sceneplate .factstrip .fh{display:block;font-size:.6rem;letter-spacing:.14em;
-  text-transform:uppercase;color:var(--mute)}
-figure.fig.sceneplate .factstrip p{margin:.15rem 0 0}
-
-/* ---------- boxes ---------- */
-.box{font-family:var(--sans);font-size:.87rem;line-height:1.55;margin:1.9rem 0;
-  padding:1.1rem 1.2rem;background:var(--panel);border:1px solid var(--rule);
-  border-top:3px solid var(--indigo);break-inside:avoid}
-.box .tag{display:block;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;
-  color:var(--indigo);margin-bottom:.45rem}
-.box.trap{border-top-color:var(--crimson)}.box.trap .tag{color:var(--crimson)}
-.box.mp{border-top-color:var(--green)}.box.mp .tag{color:var(--green)}
-.box.arg{border-top-color:var(--gold)}.box.arg .tag{color:var(--gold)}
-.box.def{border-top-color:var(--saffron)}.box.def .tag{color:var(--saffron)}
-.box.card{border-top-color:var(--indigo);background:var(--panel)}
-.box.card .tag{color:var(--indigo)}
-.box.card p{margin:.45rem 0}
-.box.card b{font-family:var(--sans);font-size:.72rem;letter-spacing:.04em;
-  text-transform:uppercase;color:var(--mute)}
-
-
-/* imported: the BY HAND block from assets/notes.css */
-/* ---- BY HAND: the margin sketch, the note card, and the order of the answer ----
-   One block closes every station. It is the part a candidate carries into the
-   hall, so it is set apart from the prose and reads the same in print: a panel
-   with an indigo edge, the sketch at full measure, the card on a dashed box, and
-   the marks in their own column. */
-.byhand{margin:2.4rem 0 2rem;padding:1.1rem 1.25rem 1.25rem;
-  border:1px solid var(--rule-strong);border-left:3px solid var(--indigo);
-  border-radius:6px;background:var(--panel)}
-.byhand h3{margin:0 0 .55rem;font-size:1.02rem;font-weight:600;line-height:1.35;
-  color:var(--ink)}
-.byhand .bh-tag{display:inline-block;margin-right:.5rem;padding:.1rem .42rem;
-  font-family:var(--font-mono);font-size:.66rem;font-weight:700;letter-spacing:.14em;
-  color:var(--panel);background:var(--indigo);border-radius:3px;vertical-align:.08em}
-.byhand .bh-q{margin:0 0 .45rem;font-size:.96rem;line-height:1.5;color:var(--ink)}
-.byhand .bh-q b{font-family:var(--font-mono);font-size:.82rem;letter-spacing:.06em;
-  color:var(--indigo)}
-.byhand .bh-say{margin:0 0 1rem;font-size:.85rem;line-height:1.5;color:var(--ink-mute)}
-.byhand figure.fig{margin:.4rem 0 1.3rem}
-.byhand figure.fig svg{max-width:38rem}
-.byhand .bh-card{margin:0 0 1.1rem;padding:.85rem 1rem .9rem;
-  border:1px dashed var(--rule-strong);border-radius:5px;background:var(--paper)}
-.byhand .bh-cap{margin:0 0 .55rem;font-family:var(--font-mono);font-size:.68rem;
-  letter-spacing:.12em;text-transform:uppercase;color:var(--ink-mute)}
-.byhand .bh-list{margin:0;padding:0;list-style:none;counter-reset:bh;
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.32rem 1.6rem;
-  font-size:.9rem;line-height:1.45;color:var(--ink-soft)}
-.byhand .bh-list li{counter-increment:bh;position:relative;padding-left:1.45rem;margin:0}
-.byhand .bh-list li::before{content:counter(bh);position:absolute;left:0;top:.02rem;
-  font-family:var(--font-mono);font-size:.74rem;font-weight:700;color:var(--indigo)}
-.byhand table.bh-order{margin:0;font-size:.88rem}
-.byhand table.bh-order th{font-family:var(--font-mono);font-size:.66rem;
-  letter-spacing:.1em;text-transform:uppercase;color:var(--ink-mute);font-weight:700}
-.byhand table.bh-order td{vertical-align:top;line-height:1.45}
-.byhand table.bh-order td:first-child{white-space:nowrap;font-weight:600;
-  color:var(--ink)}
-.byhand table.bh-order td.n{text-align:right;font-family:var(--font-mono);
-  font-size:.8rem;white-space:nowrap;color:var(--ink-soft)}
-.byhand table.bh-order tr.bh-tot td{border-top:1.5px solid var(--rule-strong);
-  font-weight:700;color:var(--ink)}
-.byhand table.bh-order tr.bh-tot td.n{color:var(--indigo)}
-@media (max-width:720px){.byhand .bh-list{grid-template-columns:1fr}}
-@media print{
-  .byhand{break-inside:auto}
-  .byhand .bh-card,.byhand table.bh-order{break-inside:avoid}
-  .byhand h3,.byhand .bh-q,.byhand .bh-say{break-after:avoid}
-}
-/* imported: the rail block from assets/notes.css */
-ul.rail { list-style: none; margin: 0.1rem 0 0; padding: 0; display: grid; gap: 0.22rem; }
-ul.rail > li { position: relative; margin: 0; padding-left: 0.8rem; line-height: 1.45; }
-ul.rail > li::before { content: ""; position: absolute; left: 0; top: 0.55em;
-  width: 0.3rem; height: 0.3rem; border-radius: 50%; background: var(--saffron); }
-/* imported: the facsimile block from assets/notes.css */
-.facsimile{position:relative;margin:2.3rem 0;padding:34px 150px 40px 96px;
-  background-color:#fbf8f1;color:#1c2b4a;
-  background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 25px,
-    #d9e2ea 25px,#d9e2ea 26px);
-  background-position:0 34px;
-  border:1px solid #d9e2ea;border-radius:2px;
-  font-family:"Kalam","Segoe Print","Bradley Hand",cursive;
-  font-size:18px;line-height:26px;letter-spacing:.005em}
-.facsimile .marginline{position:absolute;left:64px;top:0;bottom:0;width:1px;background:#e0a0a0}
-.facsimile .spine{position:relative;z-index:1;border-bottom:1px dashed #d9e2ea;
-  padding-bottom:6px;margin-bottom:14px;font-size:16px;color:#4a5b7a}
-.facsimile .spine b{color:#1c2b4a;font-weight:400;text-decoration:underline}
-.facsimile .body{position:relative;z-index:1}
-.facsimile .body p{margin:0 0 26px}
-.facsimile .strike{text-decoration:line-through;text-decoration-thickness:1px}
-.facsimile .ins{color:#7a2b2b}
-.facsimile .marginnote{position:absolute;right:14px;top:120px;width:118px;z-index:1;
-  font-size:16px;line-height:26px;color:#4a5b7a}
-.facsimile .corner{position:absolute;right:14px;bottom:10px;font-size:13px;color:#6d7480;
-  z-index:1;text-align:right}
-.facsimile .pagenum{position:absolute;left:14px;bottom:10px;font-size:13px;color:#6d7480;z-index:1}
-.facsimile svg{display:block;margin:6px 0 24px;position:relative;z-index:1}
-.facsimile svg text{font-family:"Kalam","Segoe Print","Bradley Hand",cursive;fill:#1c2b4a}
-.facsimile figcaption{font-family:var(--sans,"Segoe UI",Roboto,sans-serif);font-size:.78rem;
-  line-height:1.5;color:#3f4551;margin-top:.7rem;padding-left:.8rem;border-left:2px solid #b3491a}
-
-.markmap{font-family:var(--sans,"Segoe UI",Roboto,sans-serif);font-size:.8rem;
-  line-height:1.45;border:1px solid #e0dbd0;background:#fffdf9;padding:.8rem 1rem;
-  margin:2.3rem 0;border-radius:2px}
-.markmap h3{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#b3491a;
-  margin:0 0 .5rem}
-.markmap ol{margin:0;padding-left:1.2rem}
-.markmap li{margin:.15rem 0}
-.markmap code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.72rem;color:#33397f}
-@media (max-width:420px){
-  .facsimile{padding:26px 20px 34px 76px;font-size:16px;line-height:26px}
-  .facsimile .marginnote{position:static;width:auto;margin:0 0 26px;font-size:16px}
-  .facsimile .marginline{left:58px}
-}
-/* imported: the two faces from assets/fonts.css */
-/* The handwriting face, per polity/research/FONT-DECISION-01.md section 5.1, pasted
-   and not rewritten except for one thing: the URL prefix is the token {{A}}, because
-   this file is read by two builds that stand in different directories. build_book.py
-   substitutes ../assets/ for the pages in polity/book/; build_polity.py substitutes
-   assets/ for the site pages beside assets/. tools/check_fonts.py resolves every
-   substituted URL against the page that carries it and fails the build on a miss.
-
-   Why this is a separate file and not a block of notes.css: the site build LINKS
-   notes.css rather than inlining it, and a url() inside a linked sheet resolves
-   against the sheet's own directory, so a token written there could not be
-   substituted by any build. A file that is only ever inlined has no such problem. */
-@font-face{
-  font-family:"Kalam";font-style:normal;font-weight:400;font-display:swap;
-  src:url(../assets/fonts/kalam-latin-400-normal.woff2) format("woff2");
-  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,
-    U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
-}
-@font-face{
-  font-family:"Kalam";font-style:normal;font-weight:400;font-display:swap;
-  src:url(../assets/fonts/kalam-devanagari-400-normal.woff2) format("woff2");
-  unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,
-    U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;
-}
-</style>
-</head>
-<body>
-<div class="page"><div class="bookpage"><nav class="booktoc"><h2>On this page</h2><div class="grp">Part 1 · The board and the grid</div><a href="#s22-0"><b>22.0</b>The test that sorts them</a><div class="grp">Part 1 · The board and the grid</div><a href="#s22-1"><b>22.1</b>Appointment, term, removal</a><div class="grp">Part 2 · The Election Commission</div><a href="#s22-2"><b>22.2</b>The Election Commission</a><div class="grp">Part 3 · Recruitment, audit and revenue</div><a href="#s22-3"><b>22.3</b>The Public Service Commissions</a><div class="grp">Part 3 · Recruitment, audit and revenue</div><a href="#s22-4"><b>22.4</b>The CAG and the Attorney General</a><div class="grp">Part 4 · The Money and the record</div><a href="#s22-5"><b>22.5</b>The Finance Commission</a><div class="grp">Part 4 · The services and the record</div><a href="#s22-20"><b>22.6</b>Article 335 and the claims to services</a><div class="grp">Part 5 · The examination</div><a href="#s22-6"><b>22.7</b>Examination relevance</a><div class="grp">Part 5 · The examination</div><a href="#s22-7"><b>22.8</b>Questions</a><div class="grp">Part 5 · Current affairs</div><a href="#s22-21"><b>22.9</b>Current affairs</a><a href="#panel-23-constitutional-bodies">panel-23-constitutional-bodies</a></nav><div class="bookbody"><div class="runhead"><span>The Constitution and How It Was Made</span><span>Chapter 22</span></div><div class="chapopen" data-chapter="22">
+<div class="chapopen" data-chapter="22">
 <span class="chapno">Chapter 22</span>
 <h1>The Constitutional Bodies,<br>and the Test That Sorts Them</h1>
 <p class="dek">Eight articles in the Constitution name six groups of office, and every one of them
@@ -288,43 +55,7 @@ the government that made it can end it.</p>
 <p>There are therefore <b>three working categories and not two</b>,
 and a page that asks only whether a body is constitutional misses the third.<sup>‡</sup></p>
 
-<figure class="fig" data-slug="ch22-board"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 536" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="board" role="img" aria-label="A board of twelve cards in two rows. The top row is the six groups the Constitution names, each with its article: the Election Commission at Article 324, the Public Service Commissions at Article 315, the Comptroller and Auditor General at Article 148, the Attorney General at Article 76, the Finance Commission at Article 280, and the three commissions at Articles 338, 338A and 338B. A red rule divides the rows, labelled removable only in the manner provided for a judge above and removable by the authority the statute names below. The bottom row is six bodies created by statute or resolution: the National Human Rights Commission under the Act of 1993, the National Commission for Women under the Act of 1990, the information commissions under the Act of 2005, the Central Vigilance Commission under the Act of 2003, the Lokpal under the Act of 2013 and NITI Aayog under the resolution of 1 January 2015."><defs><marker id="ar-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="536" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Twelve bodies, and the line that sorts them</text><text x="40.0" y="92.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">WRITTEN INTO THE CONSTITUTION · SIX GROUPS</text>
-<rect x="40.0" y="102.0" width="143.3" height="96.0" rx="6" fill="#eceef1" stroke="#33475b" stroke-width="1.2"/>
-<text x="49.0" y="119.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">Election<tspan x="49.0" dy="14.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">Commission</tspan><tspan x="49.0" dy="17.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Article 324</tspan></text>
-<rect x="191.3" y="102.0" width="143.3" height="96.0" rx="6" fill="#eceef1" stroke="#33475b" stroke-width="1.2"/>
-<text x="200.3" y="119.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">Public Service<tspan x="200.3" dy="14.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">Commissions</tspan><tspan x="200.3" dy="17.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Article 315</tspan></text>
-<rect x="342.7" y="102.0" width="143.3" height="96.0" rx="6" fill="#eceef1" stroke="#33475b" stroke-width="1.2"/>
-<text x="351.7" y="119.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">Comptroller<tspan x="351.7" dy="14.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">and Auditor</tspan><tspan x="351.7" dy="14.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">General</tspan><tspan x="351.7" dy="17.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Article 148</tspan></text>
-<rect x="494.0" y="102.0" width="143.3" height="96.0" rx="6" fill="#eceef1" stroke="#33475b" stroke-width="1.2"/>
-<text x="503.0" y="119.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">Attorney<tspan x="503.0" dy="14.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">General</tspan><tspan x="503.0" dy="17.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Article 76</tspan></text>
-<rect x="645.3" y="102.0" width="143.3" height="96.0" rx="6" fill="#eceef1" stroke="#33475b" stroke-width="1.2"/>
-<text x="654.3" y="119.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">Finance<tspan x="654.3" dy="14.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">Commission</tspan><tspan x="654.3" dy="17.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Article 280</tspan></text>
-<rect x="796.7" y="102.0" width="143.3" height="96.0" rx="6" fill="#eceef1" stroke="#33475b" stroke-width="1.2"/>
-<text x="805.7" y="119.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">SC, ST and BC<tspan x="805.7" dy="14.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">Commissions</tspan><tspan x="805.7" dy="17.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Articles 338,</tspan><tspan x="805.7" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">338A, 338B</tspan></text>
-<line x1="40.0" y1="214.0" x2="940.0" y2="214.0" stroke="#74383c" stroke-width="2.4"/>
-<text x="40.0" y="231.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" font-weight="600">removable only in the manner provided for a judge</text>
-<text x="940.0" y="231.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" text-anchor="end" font-weight="600">the test that sorts the two rows</text>
-<line x1="946.0" y1="188.0" x2="946.0" y2="240.0" stroke="#74383c" stroke-width="1.5" marker-end="url(#ar-1)"/>
-<text x="40.0" y="258.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">CREATED BY A STATUTE OR A RESOLUTION</text>
-<rect x="40.0" y="268.0" width="143.3" height="96.0" rx="6" fill="#f3e9e1" stroke="#96603f" stroke-width="1.2"/>
-<text x="49.0" y="285.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">National Human<tspan x="49.0" dy="14.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">Rights</tspan><tspan x="49.0" dy="14.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">Commission</tspan><tspan x="49.0" dy="17.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Protection of</tspan><tspan x="49.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Human Rights</tspan><tspan x="49.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Act, 1993</tspan></text>
-<rect x="191.3" y="268.0" width="143.3" height="96.0" rx="6" fill="#f3e9e1" stroke="#96603f" stroke-width="1.2"/>
-<text x="200.3" y="285.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">National<tspan x="200.3" dy="14.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">Commission for</tspan><tspan x="200.3" dy="14.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">Women</tspan><tspan x="200.3" dy="17.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Act of 1990</tspan></text>
-<rect x="342.7" y="268.0" width="143.3" height="96.0" rx="6" fill="#f3e9e1" stroke="#96603f" stroke-width="1.2"/>
-<text x="351.7" y="285.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">Information<tspan x="351.7" dy="14.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">Commissions</tspan><tspan x="351.7" dy="17.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Right to</tspan><tspan x="351.7" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Information</tspan><tspan x="351.7" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Act, 2005</tspan></text>
-<rect x="494.0" y="268.0" width="143.3" height="96.0" rx="6" fill="#f3e9e1" stroke="#96603f" stroke-width="1.2"/>
-<text x="503.0" y="285.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">Central<tspan x="503.0" dy="14.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">Vigilance</tspan><tspan x="503.0" dy="14.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">Commission</tspan><tspan x="503.0" dy="17.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Act of 2003</tspan></text>
-<rect x="645.3" y="268.0" width="143.3" height="96.0" rx="6" fill="#f3e9e1" stroke="#96603f" stroke-width="1.2"/>
-<text x="654.3" y="285.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">Lokpal<tspan x="654.3" dy="17.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Lokpal and</tspan><tspan x="654.3" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Lokayuktas Act,</tspan><tspan x="654.3" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">2013</tspan></text>
-<rect x="796.7" y="268.0" width="143.3" height="96.0" rx="6" fill="#f3e9e1" stroke="#96603f" stroke-width="1.2"/>
-<text x="805.7" y="285.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">NITI Aayog<tspan x="805.7" dy="17.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">resolution of 1</tspan><tspan x="805.7" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">January 2015</tspan></text>
-<text x="40.0" y="390.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">removable by the authority the statute names, on the procedure it fixes</text>
-<rect x="28" y="412" width="924" height="88" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
-<rect x="28" y="412" width="4" height="88" fill="#8b7434"/>
-<text x="46.0" y="432.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
-<text x="46.0" y="452.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The line between the rows is not about importance. It is about removal: above the rule a head can be</text>
-<text x="46.0" y="470.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">removed only in the manner provided for a judge, and below it the statute or the resolution names</text>
-<text x="46.0" y="488.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">the authority that can remove him.</text></svg><figcaption><span class="fignum">Fig 1</span><b>Twelve bodies, and the rule between the two rows</b>. The six groups the Constitution names, with their articles, above the rule; the statutory and executive bodies below it.</figcaption></figure>
+<!--FIG:ch22-board-->
 
 <p><b>The text first.</b></p>
 
@@ -397,84 +128,7 @@ the head can be removed, and <b>what the head may not do afterwards</b>.</p>
 <p>The grid below answers the five
 for eight offices, and it is the table the chapter is built to produce.</p>
 
-<figure class="fig" data-slug="ch22-grid"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 1092" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="matrix" role="img" aria-label="A grid of eight offices against five questions. The Comptroller and Auditor General is appointed by the President by warrant, serves six years or until 65, and can be removed only in the same manner and on the same grounds as a judge of the Supreme Court. The Attorney General serves during pleasure. The chairman of the Union Public Service Commission serves six years or until 65 and the chairman of a State commission six years or until 62, both removable only after a reference to the Supreme Court. The Chief Election Commissioner has the judge’s protection and an Election Commissioner does not. The Finance Commission and the three national commissions have terms in the text and no removal test at all."><defs><marker id="ar-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="1092" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">The grid: who appoints, for how long, and who can remove</text><rect x="40.0" y="96.0" width="900.0" height="53.9" rx="5" fill="#edebe6" stroke="#ddd5c6" stroke-width="1.0"/>
-<text x="47.0" y="114.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" font-weight="600">The office</text>
-<text x="197.0" y="114.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" font-weight="600">Who appoints</text>
-<text x="347.0" y="114.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" font-weight="600">Term</text>
-<text x="465.0" y="114.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" font-weight="600">Retires<tspan x="465.0" dy="19.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" font-weight="600">at</tspan></text>
-<text x="543.0" y="114.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" font-weight="600">How removed</text>
-<text x="751.0" y="114.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" font-weight="600">bar after office</text>
-<rect x="40.0" y="149.9" width="900.0" height="92.8" rx="0" fill="#f1e5e5" stroke="#ddd5c6" stroke-width="0.9"/>
-<line x1="40.0" y1="149.9" x2="940.0" y2="149.9" stroke="#ddd5c6" stroke-width="0.9"/>
-<text x="47.0" y="168.3" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" font-weight="600">Comptroller and<tspan x="47.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" font-weight="600">Auditor General</tspan></text>
-<text x="197.0" y="168.3" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">President, by<tspan x="197.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">warrant</tspan></text>
-<text x="347.0" y="168.3" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">6 years</text>
-<text x="465.0" y="168.3" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">65</text>
-<text x="543.0" y="168.3" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">in the same manner and<tspan x="543.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">on the same grounds as</tspan><tspan x="543.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">a judge of the Supreme</tspan><tspan x="543.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Court, Article 148(2)</tspan></text>
-<text x="751.0" y="168.3" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">no further office<tspan x="751.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">under the Union or a</tspan><tspan x="751.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">State, Article 148(4)</tspan><tspan x="751.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">with the Act of 1971</tspan></text>
-<line x1="40.0" y1="242.7" x2="940.0" y2="242.7" stroke="#ddd5c6" stroke-width="0.9"/>
-<text x="47.0" y="261.1" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Attorney General</text>
-<text x="197.0" y="261.1" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">President</text>
-<text x="347.0" y="261.1" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">during<tspan x="347.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">pleasure</tspan></text>
-<text x="465.0" y="261.1" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">none<tspan x="465.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">fixed</tspan></text>
-<text x="543.0" y="261.1" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">the pleasure of the<tspan x="543.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">President, Article</tspan><tspan x="543.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">76(1)</tspan></text>
-<text x="751.0" y="261.1" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">the Article states<tspan x="751.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">none</tspan></text>
-<line x1="40.0" y1="315.8" x2="940.0" y2="315.8" stroke="#ddd5c6" stroke-width="0.9"/>
-<text x="47.0" y="334.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Chairman, Union<tspan x="47.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Public Service</tspan><tspan x="47.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Commission</tspan></text>
-<text x="197.0" y="334.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">President</text>
-<text x="347.0" y="334.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">6 years</text>
-<text x="465.0" y="334.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">65</text>
-<text x="543.0" y="334.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">misbehaviour, after a<tspan x="543.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">reference to the</tspan><tspan x="543.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Supreme Court reports</tspan><tspan x="543.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">that he ought to be</tspan><tspan x="543.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">removed, Article 317(1)</tspan></text>
-<text x="751.0" y="334.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">no further employment<tspan x="751.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">under the Union or a</tspan><tspan x="751.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">State, Article 319(a)</tspan></text>
-<line x1="40.0" y1="428.3" x2="940.0" y2="428.3" stroke="#ddd5c6" stroke-width="0.9"/>
-<text x="47.0" y="446.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Chairman, State<tspan x="47.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Public Service</tspan><tspan x="47.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Commission</tspan></text>
-<text x="197.0" y="446.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Governor</text>
-<text x="347.0" y="446.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">6 years</text>
-<text x="465.0" y="446.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">62</text>
-<text x="543.0" y="446.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">the same reference<tspan x="543.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">route, Article 317(1)</tspan></text>
-<text x="751.0" y="446.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">only the chairmanship<tspan x="751.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">of the Union</tspan><tspan x="751.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">commission or of</tspan><tspan x="751.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">another State</tspan><tspan x="751.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">commission, Article</tspan><tspan x="751.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">319(d)</tspan></text>
-<rect x="40.0" y="560.5" width="900.0" height="92.8" rx="0" fill="#f2eddd" stroke="#ddd5c6" stroke-width="0.9"/>
-<line x1="40.0" y1="560.5" x2="940.0" y2="560.5" stroke="#ddd5c6" stroke-width="0.9"/>
-<text x="47.0" y="578.9" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">Chief Election<tspan x="47.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">Commissioner</tspan></text>
-<text x="197.0" y="578.9" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">President, on<tspan x="197.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">the committee’s</tspan><tspan x="197.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">recommendation</tspan></text>
-<text x="347.0" y="578.9" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">6 years</text>
-<text x="465.0" y="578.9" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">65</text>
-<text x="543.0" y="578.9" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">in like manner and on<tspan x="543.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">the like grounds as a</tspan><tspan x="543.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">judge of the Supreme</tspan><tspan x="543.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Court, Article 324(5)</tspan></text>
-<text x="751.0" y="578.9" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">the Article states<tspan x="751.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">none</tspan></text>
-<rect x="40.0" y="653.3" width="900.0" height="112.5" rx="0" fill="#f2eddd" stroke="#ddd5c6" stroke-width="0.9"/>
-<line x1="40.0" y1="653.3" x2="940.0" y2="653.3" stroke="#ddd5c6" stroke-width="0.9"/>
-<text x="47.0" y="671.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">Election<tspan x="47.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">Commissioner</tspan></text>
-<text x="197.0" y="671.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">the same<tspan x="197.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">committee</tspan></text>
-<text x="347.0" y="671.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">6 years</text>
-<text x="465.0" y="671.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">65</text>
-<text x="543.0" y="671.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">only on the<tspan x="543.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">recommendation of the</tspan><tspan x="543.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Chief Election</tspan><tspan x="543.0" dy="19.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Commissioner, Article</tspan><tspan x="543.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">324(5) proviso</tspan></text>
-<text x="751.0" y="671.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">the Article states<tspan x="751.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">none</tspan></text>
-<line x1="40.0" y1="765.7" x2="940.0" y2="765.7" stroke="#ddd5c6" stroke-width="0.9"/>
-<text x="47.0" y="784.1" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Finance<tspan x="47.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Commission,</tspan><tspan x="47.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">chairman and 4</tspan><tspan x="47.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">members</tspan></text>
-<text x="197.0" y="784.1" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">President</text>
-<text x="347.0" y="784.1" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">one award</text>
-<text x="465.0" y="784.1" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">none<tspan x="465.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">fixed</tspan></text>
-<text x="543.0" y="784.1" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Article 280 provides no<tspan x="543.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">removal test</tspan></text>
-<text x="751.0" y="784.1" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">the Article states<tspan x="751.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">none</tspan></text>
-<line x1="40.0" y1="858.5" x2="940.0" y2="858.5" stroke="#ddd5c6" stroke-width="0.9"/>
-<text x="47.0" y="876.9" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">National<tspan x="47.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Commissions for</tspan><tspan x="47.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">SCs, STs and BCs</tspan></text>
-<text x="197.0" y="876.9" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">President, by<tspan x="197.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">warrant</tspan></text>
-<text x="347.0" y="876.9" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">3 years</text>
-<text x="465.0" y="876.9" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">none<tspan x="465.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">fixed</tspan></text>
-<text x="543.0" y="876.9" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Article 338, 338A and<tspan x="543.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">338B provide no removal</tspan><tspan x="543.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">test</tspan></text>
-<text x="751.0" y="876.9" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">the Articles state<tspan x="751.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">none</tspan></text>
-<line x1="40.0" y1="931.6" x2="940.0" y2="931.6" stroke="#ddd5c6" stroke-width="0.9"/>
-<line x1="190.0" y1="96.0" x2="190.0" y2="931.6" stroke="#ddd5c6" stroke-width="0.7"/>
-<line x1="340.0" y1="96.0" x2="340.0" y2="931.6" stroke="#ddd5c6" stroke-width="0.7"/>
-<line x1="458.0" y1="96.0" x2="458.0" y2="931.6" stroke="#ddd5c6" stroke-width="0.7"/>
-<line x1="536.0" y1="96.0" x2="536.0" y2="931.6" stroke="#ddd5c6" stroke-width="0.7"/>
-<line x1="744.0" y1="96.0" x2="744.0" y2="931.6" stroke="#ddd5c6" stroke-width="0.7"/>
-<rect x="28" y="968" width="924" height="88" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
-<rect x="28" y="968" width="4" height="88" fill="#8b7434"/>
-<text x="46.0" y="987.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
-<text x="46.0" y="1007.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Two rows carry the marks: the Chief Election Commissioner and the Election Commissioner sit at the</text>
-<text x="46.0" y="1025.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">same table with different protection, and the Comptroller and Auditor General has the strongest</text>
-<text x="46.0" y="1043.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">removal test in the Constitution.</text></svg><figcaption><span class="fignum">Fig 2</span><b>The appointment, term and removal grid</b>. Eight offices and five questions, with the bar after office in the last column, which is where the Public Service Commissions differ most.</figcaption></figure>
+<!--FIG:ch22-grid-->
 
 <p><b>The text first.</b> Three clauses carry most of the grid. <b>Article 316(2)</b> fixes the term:</p>
 
@@ -570,47 +224,7 @@ the like manner and on the like grounds as a judge of the Supreme Court,</p>
 <p>And removes an Election
 Commissioner only on the recommendation of the Chief Election Commissioner.<sup>‡</sup></p>
 
-<figure class="fig" data-slug="ch22-eci"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 566" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="room" role="img" aria-label="A room with a table and three chairs. The chair of the Chief Election Commissioner carries a badge reading removal like a Supreme Court judge. The two chairs of the Election Commissioners carry a badge reading removal on the recommendation of the Chief Election Commissioner. A door on the left is marked Article 324(1) plenary power and stands open. A door on the right is locked and marked no executive direction. A clock on the wall reads 1 October 1993. An output tray holds a notification of election."><defs><marker id="ar-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="566" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">The room where three sit, and only one is hard to remove</text><rect x="40.0" y="82.0" width="888.0" height="376.0" rx="8" fill="#fbfaf6" stroke="#ddd5c6" stroke-width="1.1"/>
-<line x1="52.0" y1="442.0" x2="916.0" y2="442.0" stroke="#ddd5c6" stroke-width="1.6"/>
-<rect x="66.0" y="122.0" width="158.0" height="62.0" rx="5" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.5"/>
-<line x1="72.0" y1="178.0" x2="218.0" y2="178.0" stroke="#3e5a4c" stroke-width="2.0"/>
-<circle cx="210.0" cy="153.0" r="3.0" fill="#3e5a4c"/>
-<text x="75.0" y="142.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Article 324(1)<tspan x="75.0" dy="15.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">plenary power</tspan></text>
-<rect x="756.0" y="122.0" width="158.0" height="62.0" rx="5" fill="#f6f2ee" stroke="#74383c" stroke-width="1.5" stroke-dasharray="5 4"/>
-<line x1="762.0" y1="178.0" x2="908.0" y2="178.0" stroke="#74383c" stroke-width="2.0"/>
-<circle cx="900.0" cy="153.0" r="3.0" fill="#74383c"/>
-<text x="765.0" y="142.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">no executive<tspan x="765.0" dy="15.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">direction</tspan></text>
-<circle cx="490.0" cy="154.0" r="26.0" fill="white" stroke="#8b7434" stroke-width="1.4"/>
-<line x1="490.0" y1="154.0" x2="490.0" y2="134.0" stroke="#8b7434" stroke-width="1.8"/>
-<line x1="490.0" y1="154.0" x2="506.0" y2="154.0" stroke="#8b7434" stroke-width="1.8"/>
-<circle cx="490.0" cy="154.0" r="2.2" fill="#8b7434"/>
-<text x="464.0" y="194.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">1 October<tspan x="464.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">1993</tspan></text>
-<rect x="150.0" y="300.0" width="660.0" height="10.0" rx="3" fill="#e6e1d5" stroke="#ddd5c6" stroke-width="1.0"/>
-<rect x="168.0" y="234.0" width="186.0" height="52.0" rx="7" fill="#f1e5e5" stroke="#74383c" stroke-width="1.4"/>
-<line x1="178.0" y1="225.0" x2="344.0" y2="225.0" stroke="#74383c" stroke-width="3.0"/>
-<text x="177.0" y="251.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Chief Election<tspan x="177.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Commissioner</tspan></text>
-<rect x="392.0" y="234.0" width="186.0" height="52.0" rx="7" fill="#f3e9e1" stroke="#96603f" stroke-width="1.4"/>
-<line x1="402.0" y1="225.0" x2="568.0" y2="225.0" stroke="#96603f" stroke-width="3.0"/>
-<text x="401.0" y="251.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Election<tspan x="401.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Commissioner</tspan></text>
-<rect x="616.0" y="234.0" width="186.0" height="52.0" rx="7" fill="#f3e9e1" stroke="#96603f" stroke-width="1.4"/>
-<line x1="626.0" y1="225.0" x2="792.0" y2="225.0" stroke="#96603f" stroke-width="3.0"/>
-<text x="625.0" y="251.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Election<tspan x="625.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Commissioner</tspan></text>
-<rect x="168.0" y="316.0" width="186.0" height="34.0" rx="5" fill="#f1e5e5" stroke="#74383c" stroke-width="1.0"/>
-<text x="176.0" y="332.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" font-weight="600">removal like a<tspan x="176.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" font-weight="600">Supreme Court judge</tspan></text>
-<rect x="392.0" y="316.0" width="186.0" height="34.0" rx="5" fill="#f3e9e1" stroke="#96603f" stroke-width="1.0"/>
-<text x="400.0" y="332.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">removal on the<tspan x="400.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">CEC’s</tspan><tspan x="400.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">recommendation</tspan></text>
-<rect x="616.0" y="316.0" width="186.0" height="34.0" rx="5" fill="#f3e9e1" stroke="#96603f" stroke-width="1.0"/>
-<text x="624.0" y="332.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">removal on the<tspan x="624.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">CEC’s</tspan><tspan x="624.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">recommendation</tspan></text>
-<line x1="150.0" y1="362.0" x2="810.0" y2="362.0" stroke="#ddd5c6" stroke-width="1.0" stroke-dasharray="5 4"/>
-<text x="150.0" y="380.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" font-weight="600">what the three produce</text>
-<rect x="548.0" y="364.0" width="262.0" height="52.0" rx="5" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.2"/>
-<text x="557.0" y="380.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">OUTPUT<tspan x="557.0" dy="16.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">a notification of election</tspan></text>
-<line x1="462.0" y1="372.0" x2="540.0" y2="378.0" stroke="#6f675c" stroke-width="1.4" marker-end="url(#ar-3)"/>
-<rect x="28" y="460" width="924" height="70" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
-<rect x="28" y="460" width="4" height="70" fill="#8b7434"/>
-<text x="46.0" y="480.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
-<text x="46.0" y="500.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Three people, one table, equal powers at the table and unequal protection from it. The majority</text>
-<text x="46.0" y="518.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">decides, and the Chief Election Commissioner has no veto, which is the holding of the 1995 case.</text></svg><figcaption><span class="fignum">Fig 3</span><b>The Commission room: three chairs, one badge that differs</b>. Article 324(1) on the open door, the locked door that shuts out direction by the executive, and the date the Commission began to sit as three.</figcaption></figure>
+<!--FIG:ch22-eci-->
 
 <p><b>The text first, because the two tests are in one clause.</b></p>
 
@@ -827,26 +441,7 @@ State commission, whichever is earlier;</p>
 President after the <b>Supreme Court</b> has reported, on a reference, that he ought to be
 removed.<sup>‡</sup></p>
 
-<figure class="fig" data-slug="ch22-psc"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 338" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="flow" role="img" aria-label="A flow of five boxes. Article 316(1): the President appoints the Union commission and the Governor a State commission. Article 316(2): six years or 65 in the Union commission and six years or 62 in a State commission. Article 320(3): consultation on a disciplinary matter, and 320(4) makes that no bar to validity. Article 323(1): an annual report to the President or Governor, laid before the legislature. Article 317(1): removal only after the Supreme Court reports on a reference by the President."><defs><marker id="ar-4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="338" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">The Public Service Commission, in five steps</text><rect x="40.0" y="86.0" width="165.6" height="124.0" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.3"/>
-<text x="51.0" y="106.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">Article 316(1)<tspan x="51.0" dy="20.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The President</tspan><tspan x="51.0" dy="14.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">appoints the</tspan><tspan x="51.0" dy="14.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Union commission,</tspan><tspan x="51.0" dy="14.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">the Governor a</tspan><tspan x="51.0" dy="14.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">State commission</tspan></text>
-<line x1="205.6" y1="148.0" x2="219.6" y2="148.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-4)"/>
-<rect x="223.6" y="86.0" width="165.6" height="124.0" rx="8" fill="#f2eddd" stroke="#8b7434" stroke-width="1.3"/>
-<text x="234.6" y="106.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">Article 316(2)<tspan x="234.6" dy="20.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Six years or 65</tspan><tspan x="234.6" dy="14.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">in the Union</tspan><tspan x="234.6" dy="14.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">commission, six</tspan><tspan x="234.6" dy="14.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">years or 62 in a</tspan><tspan x="234.6" dy="14.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">State commission</tspan></text>
-<line x1="389.2" y1="148.0" x2="403.2" y2="148.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-4)"/>
-<rect x="407.2" y="86.0" width="165.6" height="124.0" rx="8" fill="#f3e9e1" stroke="#96603f" stroke-width="1.3"/>
-<text x="418.2" y="106.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">Article 320(3)<tspan x="418.2" dy="20.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Consultation on a</tspan><tspan x="418.2" dy="14.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">disciplinary</tspan><tspan x="418.2" dy="14.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">matter, and</tspan><tspan x="418.2" dy="14.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">320(4) makes it</tspan><tspan x="418.2" dy="14.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">no bar to</tspan><tspan x="418.2" dy="14.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">validity</tspan></text>
-<line x1="572.8" y1="148.0" x2="586.8" y2="148.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-4)"/>
-<rect x="590.8" y="86.0" width="165.6" height="124.0" rx="8" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.3"/>
-<text x="601.8" y="106.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">Article 323(1)<tspan x="601.8" dy="20.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">An annual report</tspan><tspan x="601.8" dy="14.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">to the President</tspan><tspan x="601.8" dy="14.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">or the Governor,</tspan><tspan x="601.8" dy="14.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">laid before the</tspan><tspan x="601.8" dy="14.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">legislature</tspan></text>
-<line x1="756.4" y1="148.0" x2="770.4" y2="148.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-4)"/>
-<rect x="774.4" y="86.0" width="165.6" height="124.0" rx="8" fill="#f1e5e5" stroke="#74383c" stroke-width="1.3"/>
-<text x="785.4" y="106.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" font-weight="600">Article 317(1)<tspan x="785.4" dy="20.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Removal only</tspan><tspan x="785.4" dy="14.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">after the Supreme</tspan><tspan x="785.4" dy="14.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Court reports on</tspan><tspan x="785.4" dy="14.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">a reference by</tspan><tspan x="785.4" dy="14.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">the President</tspan></text>
-<rect x="28" y="214" width="924" height="88" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
-<rect x="28" y="214" width="4" height="88" fill="#8b7434"/>
-<text x="46.0" y="234.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
-<text x="46.0" y="254.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Five steps, five different questions. A question about age is answered at the second box, and a</text>
-<text x="46.0" y="272.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">question about whether the government must obey the commission is answered at the third, where the</text>
-<text x="46.0" y="290.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">answer is that it need not.</text></svg><figcaption><span class="fignum">Fig 4</span><b>The Public Service Commission, in five steps</b>. Appointment, term, consultation, report and removal, with the two retirement ages and the reference to the Supreme Court.</figcaption></figure>
+<!--FIG:ch22-psc-->
 
 <p><b>Step one, who sits and who appoints.</b></p>
 
@@ -1032,30 +627,7 @@ pleasure of the President</b>.</p>
 <p>The first cannot be moved by the government; the second can be, on a
 moment's notice, because his function is to advise that same government.<sup>‡</sup></p>
 
-<figure class="fig" data-slug="ch22-desks"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 494" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="room" role="img" aria-label="A room with two desks. On the left the Comptroller and Auditor General sits, with the Article 148 warrant and the removal test of a Supreme Court judge on his badge, and an output tray carrying the audit report to Parliament under Article 151. On the right the Attorney General sits, appointed under Article 76(1) from among those qualified to be a Supreme Court judge, with an advice tray marked legal opinion, not binding. A dashed line divides the room, and no drawer is shared."><defs><marker id="ar-5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="494" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">One room, two desks: the auditor and the lawyer</text><rect x="40.0" y="82.0" width="888.0" height="290.0" rx="8" fill="#fbfaf6" stroke="#ddd5c6" stroke-width="1.1"/>
-<line x1="52.0" y1="346.0" x2="916.0" y2="346.0" stroke="#ddd5c6" stroke-width="1.6"/>
-<text x="60.0" y="106.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" font-weight="600">TWO OFFICES, TWO DESKS, AND NO SHARED DRAWER</text>
-<rect x="76.0" y="128.0" width="384.0" height="74.0" rx="8" fill="#f1e5e5" stroke="#74383c" stroke-width="1.4"/>
-<text x="88.0" y="150.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" font-weight="600">Comptroller and Auditor General<tspan x="88.0" dy="22.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Article 148(1) by warrant; removal like a</tspan><tspan x="88.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Supreme Court judge, Article 148(2)</tspan></text>
-<rect x="116.0" y="232.0" width="300.0" height="16.0" rx="3" fill="#efece4" stroke="#ddd5c6" stroke-width="1.0"/>
-<line x1="136.0" y1="248.0" x2="136.0" y2="300.0" stroke="#74383c" stroke-width="2.0" marker-end="url(#ar-5)"/>
-<line x1="396.0" y1="248.0" x2="396.0" y2="300.0" stroke="#74383c" stroke-width="2.0" marker-end="url(#ar-5)"/>
-<rect x="116.0" y="300.0" width="300.0" height="52.0" rx="5" fill="#f1e5e5" stroke="#74383c" stroke-width="1.2"/>
-<text x="125.0" y="316.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" font-weight="600">OUTPUT TRAY<tspan x="125.0" dy="16.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">the audit report goes to</tspan><tspan x="125.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Parliament, Article 151</tspan></text>
-<rect x="520.0" y="128.0" width="384.0" height="74.0" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.4"/>
-<text x="532.0" y="150.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">Attorney General<tspan x="532.0" dy="22.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Article 76(1), appointed from among those</tspan><tspan x="532.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">qualified to be a Supreme Court judge</tspan></text>
-<rect x="560.0" y="232.0" width="300.0" height="16.0" rx="3" fill="#efece4" stroke="#ddd5c6" stroke-width="1.0"/>
-<line x1="580.0" y1="248.0" x2="580.0" y2="300.0" stroke="#33475b" stroke-width="2.0" marker-end="url(#ar-5)"/>
-<line x1="840.0" y1="248.0" x2="840.0" y2="300.0" stroke="#33475b" stroke-width="2.0" marker-end="url(#ar-5)"/>
-<rect x="560.0" y="300.0" width="300.0" height="52.0" rx="5" fill="#eceef1" stroke="#33475b" stroke-width="1.2"/>
-<text x="569.0" y="316.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">ADVICE TRAY<tspan x="569.0" dy="16.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">a legal opinion, and it does not</tspan><tspan x="569.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">bind</tspan></text>
-<line x1="480.0" y1="200.0" x2="480.0" y2="360.0" stroke="#ddd5c6" stroke-width="1.0" stroke-dasharray="6 5"/>
-<rect x="28" y="370" width="924" height="88" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
-<rect x="28" y="370" width="4" height="88" fill="#8b7434"/>
-<text x="46.0" y="390.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
-<text x="46.0" y="410.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The Comptroller audits and the Attorney General advises, and the audit report goes to Parliament</text>
-<text x="46.0" y="428.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">rather than to the government being audited. The two offices are confused because both are appointed</text>
-<text x="46.0" y="446.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">by the President and both serve the Union.</text></svg><figcaption><span class="fignum">Fig 5</span><b>Two desks: the auditor and the lawyer</b>. The CAG’s report travels to Parliament under Article 151, and the AG’s opinion is advice that does not bind.</figcaption></figure>
+<!--FIG:ch22-desks-->
 
 <p><b>The audit office, text first.</b></p>
 
@@ -1227,30 +799,7 @@ other members.</p>
 each House of Parliament. The Commission <b>recommends</b>; the government decides; and Parliament is told
 what it did with the advice.<sup>‡</sup></p>
 
-<figure class="fig" data-slug="ch22-ruler"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 486" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="ruler" role="img" aria-label="A ruler from 1951 to 2026, drawn in the order the events happened rather than to scale. Four marks: 1951, the first Commission constituted under Article 280(1); 2023, the sixteenth Commission constituted on 31 December 2023; 2025, its report to the President on 17 November 2025; and 2026, when the award period 2026 to 2031 begins. Two panels sit below: the Fifteenth Commission fixed the States’ share at 41 per cent of the divisible pool and the Sixteenth retained 41 per cent, and Article 280 fixes a chairman and four other members appointed by the President."><defs><marker id="ar-6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="486" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Sixteen Commissions on one ruler, and one share that did not move</text><line x1="70.0" y1="168.0" x2="906.0" y2="168.0" stroke="#6f675c" stroke-width="1.8" marker-end="url(#ar-6)"/>
-<circle cx="90.0" cy="168.0" r="6.5" fill="#33475b" stroke="#fdfcf8" stroke-width="2.0"/>
-<text x="90.0" y="156.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" text-anchor="middle" font-weight="600">1951</text>
-<text x="30.0" y="190.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">the first Commission, under<tspan x="30.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Article 280(1)</tspan></text>
-<circle cx="356.7" cy="168.0" r="6.5" fill="#33475b" stroke="#fdfcf8" stroke-width="2.0"/>
-<text x="356.7" y="156.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" text-anchor="middle" font-weight="600">2023</text>
-<text x="245.3" y="190.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">the sixteenth, constituted<tspan x="245.3" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">on 31 December 2023</tspan></text>
-<circle cx="623.3" cy="168.0" r="6.5" fill="#33475b" stroke="#fdfcf8" stroke-width="2.0"/>
-<text x="623.3" y="156.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" text-anchor="middle" font-weight="600">2025</text>
-<text x="512.0" y="190.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">its report to the<tspan x="512.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">President, 17 November 2025</tspan></text>
-<circle cx="890.0" cy="168.0" r="6.5" fill="#33475b" stroke="#fdfcf8" stroke-width="2.0"/>
-<text x="890.0" y="156.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" text-anchor="middle" font-weight="600">2026</text>
-<text x="727.3" y="190.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">the award period 2026 to<tspan x="727.3" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">2031 begins</tspan></text>
-<text x="70.0" y="244.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">drawn in the order the events happened, not to scale</text>
-<text x="906.0" y="244.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" text-anchor="end">every fifth year, or earlier: Article 280(1)</text>
-<rect x="60.0" y="276.0" width="410.0" height="96.0" rx="7" fill="#f2eddd" stroke="#8b7434" stroke-width="1.3"/>
-<text x="74.0" y="298.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THE SHARE CAME TO<tspan x="74.0" dy="20.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The Fifteenth Commission fixed the States’</tspan><tspan x="74.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">share at 41 per cent of the divisible pool,</tspan><tspan x="74.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">and the Sixteenth retained 41 per cent for</tspan><tspan x="74.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">2026 to 2031.</tspan></text>
-<rect x="500.0" y="276.0" width="420.0" height="96.0" rx="7" fill="#eceef1" stroke="#33475b" stroke-width="1.3"/>
-<text x="514.0" y="298.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">WHAT THE ARTICLE FIXES<tspan x="514.0" dy="20.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">A chairman and 4 other members, appointed by</tspan><tspan x="514.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">the President, and a duty to recommend rather</tspan><tspan x="514.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">than to decide.</tspan></text>
-<rect x="28" y="380" width="924" height="70" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
-<rect x="28" y="380" width="4" height="70" fill="#8b7434"/>
-<text x="46.0" y="400.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
-<text x="46.0" y="420.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The ruler shows a body that is reconstituted rather than continued, which is why Article 280 gives</text>
-<text x="46.0" y="438.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">it no tenure: each Commission ends with its report, and the next one begins with a fresh order.</text></svg><figcaption><span class="fignum">Fig 6</span><b>The Finance Commission on a ruler, 1951 to 2026</b>. The fifth year cycle, the sixteenth Commission, and the 41 per cent share that the fifteenth and the sixteenth both fixed.</figcaption></figure>
+<!--FIG:ch22-ruler-->
 
 <p><b>The clause, quoted.</b></p>
 
@@ -1596,36 +1145,3 @@ this chapter prints as pending and not as decided.</p>
 <tr><td>6</td><td>In March 2023, in Anoop Baranwal v. Union of India, a five judge Bench held that the appointment would be made on the advice of a committee of the Prime Minister, the Leader of the Opposition in the House of the People and the Chief Justice of India until Parliament legislated. In December 2023 Parliament replaced that committee by the Chief Election Commissioner and other Election Commissioners (Appointment, Conditions of Service and Term of Office) Act, 2023, which puts a Union Cabinet Minister nominated by the Prime Minister in the place of the Chief Justice, and the Act is under challenge (section on the Act of 2023).</td></tr>
 </tbody></table></div>
 </section>
-
-<h2 id="panel-23-constitutional-bodies">The revision panel</h2>
-<p>Four parts, and each one is a reading of the chapter and not a new fact: the articles it names most, the cases it names at all, the years it prints, and the provisions the State station names.</p>
-<h3>The key articles, and where each is argued</h3>
-<div class="tablewrap"><table><thead><tr><th>article</th><th>named how often</th><th>the station that argues it</th></tr></thead><tbody>
-<tr><td><b>Article 324</b></td><td>20</td><td>22.0 Twelve bodies, one question, and the answer to it</td></tr>
-<tr><td><b>Article 148</b></td><td>12</td><td>22.0 Twelve bodies, one question, and the answer to it</td></tr>
-<tr><td><b>Article 316</b></td><td>11</td><td>22.1 One grid, five questions, eight offices</td></tr>
-<tr><td><b>Article 280</b></td><td>8</td><td>22.0 Twelve bodies, one question, and the answer to it</td></tr>
-<tr><td><b>Article 281</b></td><td>7</td><td>22.5 The Finance Commission: sixteen of them, and 41 per cent twice</td></tr>
-<tr><td><b>Article 317</b></td><td>7</td><td>22.1 One grid, five questions, eight offices</td></tr>
-</tbody></table></div>
-<h3>The cases, and what each one settled</h3>
-<div class="tablewrap"><table><thead><tr><th>the case</th><th>year</th><th>the doctrine</th></tr></thead><tbody>
-<tr><td><b>Indra Sawhney v. Union of India</b></td><td>1992</td><td>A reservation under Article 16(4) cannot exceed fifty per cent of the posts, the creamy layer must be excluded, and a reservation in promotion is not required by Article 16(4).</td></tr>
-<tr><td><b>Anoop Baranwal v. Union of India</b></td><td>2023</td><td>The appointment of the Election Commissioners is made by a committee of the Prime Minister, the Leader of the Opposition and the Chief Justice of India, until Parliament makes a law.</td></tr>
-</tbody></table></div>
-<h3>The years it prints, in order</h3>
-<div class="tablewrap"><table><thead><tr><th>year</th><th>where the chapter prints it</th></tr></thead><tbody>
-<tr><td><b>1950</b></td><td>22.2</td></tr>
-<tr><td><b>1951</b></td><td>22.5</td></tr>
-<tr><td><b>1963</b></td><td>22.3</td></tr>
-<tr><td><b>1971</b></td><td>22.4</td></tr>
-<tr><td><b>1976</b></td><td>22.3</td></tr>
-<tr><td><b>1978</b></td><td>22.2</td></tr>
-<tr><td><b>1992</b></td><td>22.6</td></tr>
-<tr><td><b>1993</b></td><td>22.0</td></tr>
-</tbody></table></div>
-<h3>The State paper: what the Madhya Pradesh station names</h3><p>This chapter carries no station of its own for Madhya Pradesh; the State provisions it needs are in the chapter that does.</p>
-<p>Sources. The chapter above, read back: the articles are its own citations, the cases are the doctrines index matched against its own text, and the years are its own dates.</p></div></div></div>
-<nav class="booknav"><a href="22-uts-scheduled-tribal-areas.html">← Ch. 21</a><span class="sep">·</span><a href="index.html">Contents</a><span class="sep">·</span><a href="24-non-constitutional-bodies.html">Ch. 23 →</a></nav>
-</body>
-</html>

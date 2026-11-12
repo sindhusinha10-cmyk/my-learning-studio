@@ -99,10 +99,11 @@ def build_volume(subject_key, root_dir):
 
         # Copy to distribution
         try:
-            shutil.copy2(src_path, dist_path)
+            with open(dist_path, "w", encoding="utf-8") as out_f:
+                out_f.write(content)
             success_count += 1
         except Exception as e:
-            print(f"[ERROR] Failed to copy {filename}: {e}")
+            print(f"[ERROR] Failed to write {filename}: {e}")
             fail_count += 1
 
     print(f"\nBuild result for {subject_key.upper()}:")

@@ -1,237 +1,4 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Local Government</title>
-<style>
-:root{
-  --ink:#14161b; --soft:#3f4551; --mute:#6d7480; --rule:#e0dbd0;
-  --ink-soft:#3f4551; --ink-mute:#6d7480; --rule-strong:#c9c2b2;
-  --font-sans:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  --font-mono:ui-monospace,Consolas,Menlo,monospace;
-  --paper:#fffdf9; --panel:#fbf8f1; --saffron:#b3491a; --indigo:#33397f;
-  --green:#14604a; --crimson:#9c1c2b; --gold:#7d6218;
-  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
-  --sans:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-}
-*{box-sizing:border-box}
-html{font-size:19px}
-body{margin:0;background:#efece4;color:var(--ink);font-family:var(--serif);
-     line-height:1.62;-webkit-font-smoothing:antialiased}
-.page{max-width:47rem;margin:0 auto;background:var(--paper);
-      padding:4.5rem 3.4rem 6rem;box-shadow:0 1px 24px rgba(0,0,0,.08)}
-a{color:var(--indigo);text-decoration:none;border-bottom:1px solid rgba(51,57,127,.3)}
-a:hover{border-bottom-color:var(--indigo)}
-
-/* ---------- running head and plates ---------- */
-.runhead{font-family:var(--sans);font-size:.66rem;letter-spacing:.16em;
-  text-transform:uppercase;color:var(--mute);display:flex;justify-content:space-between;
-  border-bottom:1px solid var(--rule);padding-bottom:.5rem;margin-bottom:3rem}
-.chapopen{margin:0 0 3rem;border-bottom:3px double var(--rule);padding-bottom:2rem}
-.chapno{font-family:var(--sans);font-size:.72rem;letter-spacing:.28em;
-  text-transform:uppercase;color:var(--saffron)}
-.chapopen h1{font-size:2.5rem;line-height:1.13;margin:.7rem 0 1rem;font-weight:600;
-  letter-spacing:-.01em}
-.dek{font-size:1.12rem;color:var(--soft);font-style:italic;margin:0 0 1.4rem;max-width:38rem}
-.settles{font-family:var(--sans);font-size:.86rem;line-height:1.55;color:var(--soft);
-  background:var(--panel);border-left:3px solid var(--gold);padding:.9rem 1.1rem}
-.settles b{color:var(--ink)}
-
-/* ---------- text ---------- */
-h2{font-size:1.36rem;margin:3.2rem 0 .9rem;font-weight:600;line-height:1.28;
-   letter-spacing:-.005em}
-h2 .n{font-family:var(--sans);font-size:.78rem;color:var(--saffron);
-  letter-spacing:.1em;display:block;margin-bottom:.35rem}
-h3{font-size:1.04rem;margin:2rem 0 .5rem;font-weight:600;font-family:var(--sans)}
-p{margin:0 0 1.05rem}
-p.lead{font-size:1.06rem;color:var(--soft)}
-p.lead::first-letter{float:left;font-size:3.1rem;line-height:.86;padding:.18rem .5rem 0 0;
-  color:var(--saffron);font-weight:600}
-em{font-style:italic}
-/* Hindi gloss line on a card: a sentence of terms, not a sentence of prose */
-p.hi{font-family:var(--sans);font-size:.82rem;color:var(--soft);
-  border-left:3px solid rgba(125,98,24,.45);padding:.1rem 0 .1rem .7rem;margin:.7rem 0 0}
-p.hi b{color:var(--ink);font-weight:600}
-.hi{font-family:var(--sans);font-size:.92em;color:var(--soft);
-    background:rgba(125,98,24,.10);padding:0 .18em;border-radius:2px}
-strong{font-weight:600}
-blockquote{margin:1.6rem 0;padding:.2rem 0 .2rem 1.3rem;border-left:3px solid var(--rule);
-  font-style:italic;color:var(--soft)}
-ul,ol{margin:0 0 1.1rem;padding-left:1.4rem}
-li{margin:.3rem 0}
-
-/* ---------- figures: one idea, one figure, one place ---------- */
-figure.fig{margin:2.3rem 0;padding:0;break-inside:avoid;page-break-inside:avoid}
-figure.fig svg{width:100%;height:auto;display:block;background:#fff;
-  border:1px solid var(--rule);border-radius:3px;padding:.6rem}
-figure.fig.scene img{width:100%;height:auto;display:block;border-radius:3px;
-  border:1px solid var(--rule)}
-figure.fig.scene .source{display:block;margin-top:.3rem;color:var(--mute)}
-figcaption{font-family:var(--sans);font-size:.78rem;line-height:1.5;color:var(--soft);
-  margin-top:.7rem;padding-left:.2rem;border-left:2px solid var(--saffron);
-  padding-left:.8rem}
-figcaption b{color:var(--ink);font-weight:600}
-figcaption .fignum{display:block;font-size:.66rem;letter-spacing:.16em;
-  text-transform:uppercase;color:var(--mute);margin-bottom:.2rem}
-figcaption .what{display:block;margin-top:.35rem;color:var(--mute);font-size:.96em}
-/* a scene plate: the picture, its numbered pins, and the three facts under it */
-figure.fig.sceneplate .plate-img{position:relative;line-height:0}
-figure.fig.sceneplate img{width:100%;height:auto;display:block;border-radius:3px;
-  border:1px solid var(--rule)}
-figure.fig.sceneplate .pin{position:absolute;transform:translate(-50%,-50%);
-  width:1.6rem;height:1.6rem;border-radius:50%;background:var(--paper);
-  border:1px solid var(--ink);color:var(--ink);text-align:center;
-  font-family:var(--sans);font-size:.66rem;line-height:1.5rem;font-weight:600}
-figure.fig.sceneplate .kind{display:block;margin-top:.3rem;color:var(--mute);
-  font-size:.92em}
-figure.fig.sceneplate .pinlegend{font-family:var(--sans);font-size:.74rem;
-  color:var(--soft);margin:.45rem 0 0;padding-left:1.2rem}
-figure.fig.sceneplate .factstrip{display:grid;grid-template-columns:repeat(3,1fr);
-  gap:.6rem;margin-top:.75rem}
-figure.fig.sceneplate .factstrip .fc{font-family:var(--sans);font-size:.74rem;
-  line-height:1.45;color:var(--soft);border-top:2px solid var(--rule);padding-top:.4rem}
-figure.fig.sceneplate .factstrip .fh{display:block;font-size:.6rem;letter-spacing:.14em;
-  text-transform:uppercase;color:var(--mute)}
-figure.fig.sceneplate .factstrip p{margin:.15rem 0 0}
-
-/* ---------- boxes ---------- */
-.box{font-family:var(--sans);font-size:.87rem;line-height:1.55;margin:1.9rem 0;
-  padding:1.1rem 1.2rem;background:var(--panel);border:1px solid var(--rule);
-  border-top:3px solid var(--indigo);break-inside:avoid}
-.box .tag{display:block;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;
-  color:var(--indigo);margin-bottom:.45rem}
-.box.trap{border-top-color:var(--crimson)}.box.trap .tag{color:var(--crimson)}
-.box.mp{border-top-color:var(--green)}.box.mp .tag{color:var(--green)}
-.box.arg{border-top-color:var(--gold)}.box.arg .tag{color:var(--gold)}
-.box.def{border-top-color:var(--saffron)}.box.def .tag{color:var(--saffron)}
-.box.card{border-top-color:var(--indigo);background:var(--panel)}
-.box.card .tag{color:var(--indigo)}
-.box.card p{margin:.45rem 0}
-.box.card b{font-family:var(--sans);font-size:.72rem;letter-spacing:.04em;
-  text-transform:uppercase;color:var(--mute)}
-
-
-/* imported: the BY HAND block from assets/notes.css */
-/* ---- BY HAND: the margin sketch, the note card, and the order of the answer ----
-   One block closes every station. It is the part a candidate carries into the
-   hall, so it is set apart from the prose and reads the same in print: a panel
-   with an indigo edge, the sketch at full measure, the card on a dashed box, and
-   the marks in their own column. */
-.byhand{margin:2.4rem 0 2rem;padding:1.1rem 1.25rem 1.25rem;
-  border:1px solid var(--rule-strong);border-left:3px solid var(--indigo);
-  border-radius:6px;background:var(--panel)}
-.byhand h3{margin:0 0 .55rem;font-size:1.02rem;font-weight:600;line-height:1.35;
-  color:var(--ink)}
-.byhand .bh-tag{display:inline-block;margin-right:.5rem;padding:.1rem .42rem;
-  font-family:var(--font-mono);font-size:.66rem;font-weight:700;letter-spacing:.14em;
-  color:var(--panel);background:var(--indigo);border-radius:3px;vertical-align:.08em}
-.byhand .bh-q{margin:0 0 .45rem;font-size:.96rem;line-height:1.5;color:var(--ink)}
-.byhand .bh-q b{font-family:var(--font-mono);font-size:.82rem;letter-spacing:.06em;
-  color:var(--indigo)}
-.byhand .bh-say{margin:0 0 1rem;font-size:.85rem;line-height:1.5;color:var(--ink-mute)}
-.byhand figure.fig{margin:.4rem 0 1.3rem}
-.byhand figure.fig svg{max-width:38rem}
-.byhand .bh-card{margin:0 0 1.1rem;padding:.85rem 1rem .9rem;
-  border:1px dashed var(--rule-strong);border-radius:5px;background:var(--paper)}
-.byhand .bh-cap{margin:0 0 .55rem;font-family:var(--font-mono);font-size:.68rem;
-  letter-spacing:.12em;text-transform:uppercase;color:var(--ink-mute)}
-.byhand .bh-list{margin:0;padding:0;list-style:none;counter-reset:bh;
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.32rem 1.6rem;
-  font-size:.9rem;line-height:1.45;color:var(--ink-soft)}
-.byhand .bh-list li{counter-increment:bh;position:relative;padding-left:1.45rem;margin:0}
-.byhand .bh-list li::before{content:counter(bh);position:absolute;left:0;top:.02rem;
-  font-family:var(--font-mono);font-size:.74rem;font-weight:700;color:var(--indigo)}
-.byhand table.bh-order{margin:0;font-size:.88rem}
-.byhand table.bh-order th{font-family:var(--font-mono);font-size:.66rem;
-  letter-spacing:.1em;text-transform:uppercase;color:var(--ink-mute);font-weight:700}
-.byhand table.bh-order td{vertical-align:top;line-height:1.45}
-.byhand table.bh-order td:first-child{white-space:nowrap;font-weight:600;
-  color:var(--ink)}
-.byhand table.bh-order td.n{text-align:right;font-family:var(--font-mono);
-  font-size:.8rem;white-space:nowrap;color:var(--ink-soft)}
-.byhand table.bh-order tr.bh-tot td{border-top:1.5px solid var(--rule-strong);
-  font-weight:700;color:var(--ink)}
-.byhand table.bh-order tr.bh-tot td.n{color:var(--indigo)}
-@media (max-width:720px){.byhand .bh-list{grid-template-columns:1fr}}
-@media print{
-  .byhand{break-inside:auto}
-  .byhand .bh-card,.byhand table.bh-order{break-inside:avoid}
-  .byhand h3,.byhand .bh-q,.byhand .bh-say{break-after:avoid}
-}
-/* imported: the rail block from assets/notes.css */
-ul.rail { list-style: none; margin: 0.1rem 0 0; padding: 0; display: grid; gap: 0.22rem; }
-ul.rail > li { position: relative; margin: 0; padding-left: 0.8rem; line-height: 1.45; }
-ul.rail > li::before { content: ""; position: absolute; left: 0; top: 0.55em;
-  width: 0.3rem; height: 0.3rem; border-radius: 50%; background: var(--saffron); }
-/* imported: the facsimile block from assets/notes.css */
-.facsimile{position:relative;margin:2.3rem 0;padding:34px 150px 40px 96px;
-  background-color:#fbf8f1;color:#1c2b4a;
-  background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 25px,
-    #d9e2ea 25px,#d9e2ea 26px);
-  background-position:0 34px;
-  border:1px solid #d9e2ea;border-radius:2px;
-  font-family:"Kalam","Segoe Print","Bradley Hand",cursive;
-  font-size:18px;line-height:26px;letter-spacing:.005em}
-.facsimile .marginline{position:absolute;left:64px;top:0;bottom:0;width:1px;background:#e0a0a0}
-.facsimile .spine{position:relative;z-index:1;border-bottom:1px dashed #d9e2ea;
-  padding-bottom:6px;margin-bottom:14px;font-size:16px;color:#4a5b7a}
-.facsimile .spine b{color:#1c2b4a;font-weight:400;text-decoration:underline}
-.facsimile .body{position:relative;z-index:1}
-.facsimile .body p{margin:0 0 26px}
-.facsimile .strike{text-decoration:line-through;text-decoration-thickness:1px}
-.facsimile .ins{color:#7a2b2b}
-.facsimile .marginnote{position:absolute;right:14px;top:120px;width:118px;z-index:1;
-  font-size:16px;line-height:26px;color:#4a5b7a}
-.facsimile .corner{position:absolute;right:14px;bottom:10px;font-size:13px;color:#6d7480;
-  z-index:1;text-align:right}
-.facsimile .pagenum{position:absolute;left:14px;bottom:10px;font-size:13px;color:#6d7480;z-index:1}
-.facsimile svg{display:block;margin:6px 0 24px;position:relative;z-index:1}
-.facsimile svg text{font-family:"Kalam","Segoe Print","Bradley Hand",cursive;fill:#1c2b4a}
-.facsimile figcaption{font-family:var(--sans,"Segoe UI",Roboto,sans-serif);font-size:.78rem;
-  line-height:1.5;color:#3f4551;margin-top:.7rem;padding-left:.8rem;border-left:2px solid #b3491a}
-
-.markmap{font-family:var(--sans,"Segoe UI",Roboto,sans-serif);font-size:.8rem;
-  line-height:1.45;border:1px solid #e0dbd0;background:#fffdf9;padding:.8rem 1rem;
-  margin:2.3rem 0;border-radius:2px}
-.markmap h3{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#b3491a;
-  margin:0 0 .5rem}
-.markmap ol{margin:0;padding-left:1.2rem}
-.markmap li{margin:.15rem 0}
-.markmap code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.72rem;color:#33397f}
-@media (max-width:420px){
-  .facsimile{padding:26px 20px 34px 76px;font-size:16px;line-height:26px}
-  .facsimile .marginnote{position:static;width:auto;margin:0 0 26px;font-size:16px}
-  .facsimile .marginline{left:58px}
-}
-/* imported: the two faces from assets/fonts.css */
-/* The handwriting face, per polity/research/FONT-DECISION-01.md section 5.1, pasted
-   and not rewritten except for one thing: the URL prefix is the token {{A}}, because
-   this file is read by two builds that stand in different directories. build_book.py
-   substitutes ../assets/ for the pages in polity/book/; build_polity.py substitutes
-   assets/ for the site pages beside assets/. tools/check_fonts.py resolves every
-   substituted URL against the page that carries it and fails the build on a miss.
-
-   Why this is a separate file and not a block of notes.css: the site build LINKS
-   notes.css rather than inlining it, and a url() inside a linked sheet resolves
-   against the sheet's own directory, so a token written there could not be
-   substituted by any build. A file that is only ever inlined has no such problem. */
-@font-face{
-  font-family:"Kalam";font-style:normal;font-weight:400;font-display:swap;
-  src:url(../assets/fonts/kalam-latin-400-normal.woff2) format("woff2");
-  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,
-    U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
-}
-@font-face{
-  font-family:"Kalam";font-style:normal;font-weight:400;font-display:swap;
-  src:url(../assets/fonts/kalam-devanagari-400-normal.woff2) format("woff2");
-  unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,
-    U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;
-}
-</style>
-</head>
-<body>
-<div class="page"><div class="bookpage"><nav class="booktoc"><h2>On this page</h2><div class="grp">Part 1 · The amendment</div><a href="#s20-0"><b>20.0</b>Three dates</a><div class="grp">Part 1 · The amendment</div><a href="#s20-1"><b>20.1</b>Three tiers</a><div class="grp">Part 2 · The design</div><a href="#s20-2"><b>20.2</b>Reservation and term</a><div class="grp">Part 2 · The design</div><a href="#s20-3"><b>20.3</b>Subjects and money</a><div class="grp">Part 2 · The design</div><a href="#s20-4"><b>20.4</b>The commission and the court</a><div class="grp">Part 3 · The exception</div><a href="#s20-5"><b>20.5</b>PESA</a><div class="grp">Part 4 · Madhya Pradesh and the present</div><a href="#s20-6"><b>20.6</b>The towns and the State</a><div class="grp">Part 5 · The apparatus</div><a href="#s20-7"><b>20.7</b>The card</a><div class="grp">Part 5 · The apparatus</div><a href="#s20-20"><b>20.8</b>Co-operative societies and Part IXB</a><div class="grp">Part 5 · The apparatus</div><a href="#s20-8"><b>20.9</b>Current affairs</a><div class="grp">Part 5 · The apparatus</div><a href="#s20-9"><b>20.10</b>Questions</a><a href="#panel-21-local-government">panel-21-local-government</a></nav><div class="bookbody"><div class="runhead"><span>The Constitution and How It Was Made</span><span>Chapter 20</span></div><div class="chapopen" data-chapter="20">
+<div class="chapopen" data-chapter="20">
 <span class="chapno">Chapter 20</span>
 <h1>Local Government,<br>and the Village That Was Written In</h1>
 <p class="dek">Until 1992 a panchayat existed because a State legislature had made one, and it could be
@@ -329,51 +96,7 @@ level out.</p>
 registered in the electoral rolls of a village, so it is the only constitutional body in India whose membership
 needs no election at all.</p>
 
-<figure class="fig" data-slug="ch20-tiers"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 580" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="tree" role="img" aria-label="A tree of Part IX: Article 243B requires panchayats at the village, intermediate and district levels, the proviso lets a State with a population not exceeding 20 lakh skip the intermediate level, and Article 243A creates the gram sabha, which consists of all registered voters and is therefore not one of the three tiers."><desc>blocks F-003 F-004 V-001 X-002. The structure of Part IX: three tiers, the 20 lakh proviso, and the gram sabha.</desc><defs><marker id="ar-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="580" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Three tiers and one body that is not a tier</text><rect x="44.0" y="82.0" width="206.0" height="62.0" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.4"/>
-<text x="58.0" y="107.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Part IX of the<tspan x="58.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Constitution</tspan></text>
-<line x1="250.0" y1="109.0" x2="284.0" y2="109.0" stroke="#33475b" stroke-width="1.5"/>
-<line x1="284.0" y1="110.0" x2="310.0" y2="110.0" stroke="#3e5a4c" stroke-width="1.4" marker-end="url(#ar-1)"/>
-<rect x="310.0" y="88.0" width="288.0" height="130.0" rx="7" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.1"/>
-<text x="324.0" y="112.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Article 243B: three levels in<tspan x="324.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">every State</tspan></text>
-<line x1="600.0" y1="112.0" x2="632.0" y2="132.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-1)"/>
-<circle cx="636" cy="132" r="3" fill="#3e5a4c"/>
-<text x="648.0" y="136.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Village level: the gram panchayat</text>
-<line x1="600.0" y1="112.0" x2="632.0" y2="158.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-1)"/>
-<circle cx="636" cy="158" r="3" fill="#3e5a4c"/>
-<text x="648.0" y="162.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Intermediate level: the panchayat<tspan x="648.0" dy="26.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">samiti</tspan></text>
-<line x1="600.0" y1="112.0" x2="632.0" y2="210.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-1)"/>
-<circle cx="636" cy="210" r="3" fill="#3e5a4c"/>
-<text x="648.0" y="214.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">District level: the zila panchayat</text>
-<line x1="284.0" y1="248.0" x2="310.0" y2="248.0" stroke="#96603f" stroke-width="1.4" marker-end="url(#ar-1)"/>
-<rect x="310.0" y="226.0" width="288.0" height="104.0" rx="7" fill="#f3e9e1" stroke="#96603f" stroke-width="1.1"/>
-<text x="324.0" y="250.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">The proviso: a State under 20<tspan x="324.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">lakh may skip the middle</tspan></text>
-<line x1="600.0" y1="250.0" x2="632.0" y2="270.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-1)"/>
-<circle cx="636" cy="270.0" r="3" fill="#96603f"/>
-<text x="648.0" y="274.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Article 243B proviso</text>
-<line x1="600.0" y1="250.0" x2="632.0" y2="296.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-1)"/>
-<circle cx="636" cy="296.0" r="3" fill="#96603f"/>
-<text x="648.0" y="300.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Goa and Sikkim run two tiers</text>
-<line x1="600.0" y1="250.0" x2="632.0" y2="322.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-1)"/>
-<circle cx="636" cy="322.0" r="3" fill="#96603f"/>
-<text x="648.0" y="326.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">A Union territory may do the same</text>
-<line x1="284.0" y1="360.0" x2="310.0" y2="360.0" stroke="#74383c" stroke-width="1.4" marker-end="url(#ar-1)"/>
-<rect x="310.0" y="338.0" width="288.0" height="130.0" rx="7" fill="#f1e5e5" stroke="#74383c" stroke-width="1.1"/>
-<text x="324.0" y="362.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Article 243A: the gram sabha,<tspan x="324.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">which is not a tier</tspan></text>
-<line x1="600.0" y1="362.0" x2="632.0" y2="382.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-1)"/>
-<circle cx="636" cy="382.0" r="3" fill="#74383c"/>
-<text x="648.0" y="386.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">All voters registered in the village</text>
-<line x1="600.0" y1="362.0" x2="632.0" y2="408.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-1)"/>
-<circle cx="636" cy="408.0" r="3" fill="#74383c"/>
-<text x="648.0" y="412.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">No election of its own</text>
-<line x1="600.0" y1="362.0" x2="632.0" y2="434.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-1)"/>
-<circle cx="636" cy="434.0" r="3" fill="#74383c"/>
-<text x="648.0" y="438.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Powers that the State legislature<tspan x="648.0" dy="26.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">confers</tspan></text>
-<line x1="284.0" y1="109.0" x2="284.0" y2="470.0" stroke="#33475b" stroke-width="1.5"/>
-<rect x="28" y="474" width="924" height="70" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
-<rect x="28" y="474" width="4" height="70" fill="#8b7434"/>
-<text x="46.0" y="494.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
-<text x="46.0" y="514.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The commonest error on this page is a drawing of four tiers. The gram sabha sits beside the three,</text>
-<text x="46.0" y="532.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">not under them.</text></svg><figcaption><span class="fignum">Fig 1</span><b>Three tiers, and the body that is not one</b>. Part IX in one drawing: three elected tiers, a proviso that removes the middle one in a small State, and a village assembly that is not a tier at all.</figcaption></figure>
+<!--FIG:ch20-tiers-->
 
 <p><b>Why the second tier can vanish.</b></p>
 
@@ -475,21 +198,7 @@ maintenance of community assets.</p>
 <p><b>Article 243I</b> requires the Governor to constitute a
 <b>Finance Commission every 5 years</b> to review the financial position of panchayats.</p>
 
-<figure class="fig" data-slug="ch20-schedules"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 356" style="display:block;width:100%;height:auto" data-layout="bars" role="img" aria-label="A bar chart of the two schedules: the Eleventh Schedule lists 29 subjects for panchayats under Article 243G, and the Twelfth Schedule lists 18 subjects for municipalities under Article 243W."><desc>blocks F-007 F-014. The Eleventh Schedule at 29 subjects and the Twelfth at 18.</desc><defs><marker id="ar-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="356" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Two schedules, and the difference of eleven entries</text><line x1="345.0" y1="74.0" x2="345.0" y2="190.0" stroke="#6f675c" stroke-width="1.4"/>
-<line x1="345.0" y1="190.0" x2="886.0" y2="190.0" stroke="#6f675c" stroke-width="1.4" marker-end="url(#ar-2)"/>
-<text x="331.0" y="112.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" text-anchor="end">Eleventh: panchayats, Article 243G</text>
-<rect x="347.0" y="96.0" width="515.0" height="24.0" rx="4" fill="#3e5a4c" stroke="#3e5a4c" stroke-width="0"/>
-<text x="872.0" y="113.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">29</text>
-<text x="331.0" y="158.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" text-anchor="end">Twelfth: municipalities, Article 243W</text>
-<rect x="347.0" y="142.0" width="319.7" height="24.0" rx="4" fill="#33475b" stroke="#33475b" stroke-width="0"/>
-<text x="676.7" y="159.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">18</text>
-<text x="886.0" y="212.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" text-anchor="end">subjects entrusted, Eleventh Schedule against Twelfth Schedule</text>
-<text x="44.0" y="230.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">A village is entrusted with 29 subjects and a town with 18</text>
-<rect x="28" y="250" width="924" height="70" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
-<rect x="28" y="250" width="4" height="70" fill="#8b7434"/>
-<text x="46.0" y="270.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
-<text x="46.0" y="290.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Agriculture, land improvement and drinking water are village subjects. Fire services, urban forestry</text>
-<text x="46.0" y="308.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">and slum improvement are town subjects.</text></svg><figcaption><span class="fignum">Fig 2</span><b>Twenty nine against eighteen</b>. The two lists of subjects side by side, 29 for the panchayat and 18 for the municipality, which is the arithmetic of what a village does that a town does not.</figcaption></figure>
+<!--FIG:ch20-schedules-->
 
 <blockquote class="box"><p>"Subject to the provisions of this Constitution, the Legislature of a State may, by
 law, endow the Panchayats with such powers and authority as may be necessary to enable them to function as
@@ -617,25 +326,7 @@ consent of the gram sabha was required before the mining lease could go forward.
 <p>It is the leading illustration
 of section 4, and the reason a Scheduled Area answer should cite the statute first and the case second.</p>
 
-<figure class="fig" data-slug="ch20-pesa"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 286" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="flow" role="img" aria-label="A flow of the PESA powers: under section 4 of the 1996 Act the gram sabha of a Scheduled Area must be consulted before land acquisition, before the rehabilitation of displaced persons, before the grant of a mining lease for minor minerals and before the alienation of land, and section 4(m) makes it competent to manage minor water bodies."><desc>blocks F-011 F-012 J-003. The PESA consents of section 4.</desc><defs><marker id="ar-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="286" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Five powers that a State statute cannot take away</text><rect x="60.0" y="88.0" width="151.2" height="74.0" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.2"/>
-<text x="72.0" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Land<tspan x="72.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">acquisition:</tspan><tspan x="72.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">consult first</tspan></text>
-<line x1="211.2" y1="125.0" x2="233.2" y2="125.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-3)"/>
-<rect x="237.2" y="88.0" width="151.2" height="74.0" rx="8" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.2"/>
-<text x="249.2" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Rehabilitation<tspan x="249.2" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">of the</tspan><tspan x="249.2" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">displaced</tspan></text>
-<line x1="388.4" y1="125.0" x2="410.4" y2="125.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-3)"/>
-<rect x="414.4" y="88.0" width="151.2" height="74.0" rx="8" fill="#f3e9e1" stroke="#96603f" stroke-width="1.2"/>
-<text x="426.4" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">A mining lease<tspan x="426.4" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">for minor</tspan><tspan x="426.4" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">minerals</tspan></text>
-<line x1="565.6" y1="125.0" x2="587.6" y2="125.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-3)"/>
-<rect x="591.6" y="88.0" width="151.2" height="74.0" rx="8" fill="#f2eddd" stroke="#8b7434" stroke-width="1.2"/>
-<text x="603.6" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Alienation of<tspan x="603.6" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">land in a</tspan><tspan x="603.6" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Scheduled Area</tspan></text>
-<line x1="742.8" y1="125.0" x2="764.8" y2="125.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-3)"/>
-<rect x="768.8" y="88.0" width="151.2" height="74.0" rx="8" fill="#f1e5e5" stroke="#74383c" stroke-width="1.2"/>
-<text x="780.8" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Minor water<tspan x="780.8" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">bodies: section</tspan><tspan x="780.8" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">4(m)</tspan></text>
-<rect x="28" y="180" width="924" height="70" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
-<rect x="28" y="180" width="4" height="70" fill="#8b7434"/>
-<text x="46.0" y="200.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
-<text x="46.0" y="220.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Article 243M exempts the Fifth Schedule areas from Part IX, so these powers come from Parliament and</text>
-<text x="46.0" y="238.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">not from the State legislature.</text></svg><figcaption><span class="fignum">Fig 3</span><b>The one gram sabha that can refuse</b>. The four consents and the water body power that make a Scheduled Area gram sabha the strongest village assembly in India.</figcaption></figure>
+<!--FIG:ch20-pesa-->
 
 <p class="hi">हिंदी में · अनुसूचित क्षेत्र · ग्राम सभा की सहमति · खनन पट्टा · पंचायत विस्तार अधिनियम</p>
 
@@ -663,25 +354,7 @@ a town does fewer things than a village:</p>
 forestry and attends to slums and urban poverty, and it does not do agriculture, land improvement, minor
 irrigation or rural housing. The comparison is the quickest way to remember both lists.</p>
 
-<figure class="fig" data-slug="ch20-clocks"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 302" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="flow" role="img" aria-label="A flow of the five clocks in Part IX: a panchayat holds office for five years from its first meeting under Article 243E, the election must be held before the term ends, a dissolved panchayat must be replaced within six months, Article 243I requires a Finance Commission every five years, and Article 243K hands the roll and the poll to a State Election Commission."><desc>blocks F-006 V-002 J-001 F-008 F-009. The five clocks of Part IX: term, election, dissolution, finance and poll.</desc><defs><marker id="ar-4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="302" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Five clocks that a State cannot stop</text><rect x="60.0" y="88.0" width="151.2" height="90.0" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.2"/>
-<text x="72.0" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Term: 5 years<tspan x="72.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">from the first</tspan><tspan x="72.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">meeting</tspan></text>
-<line x1="211.2" y1="133.0" x2="233.2" y2="133.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-4)"/>
-<rect x="237.2" y="88.0" width="151.2" height="90.0" rx="8" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.2"/>
-<text x="249.2" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Election before<tspan x="249.2" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">the term ends</tspan></text>
-<line x1="388.4" y1="133.0" x2="410.4" y2="133.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-4)"/>
-<rect x="414.4" y="88.0" width="151.2" height="90.0" rx="8" fill="#f3e9e1" stroke="#96603f" stroke-width="1.2"/>
-<text x="426.4" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Dissolution:<tspan x="426.4" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">new body in 6</tspan><tspan x="426.4" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">months</tspan></text>
-<line x1="565.6" y1="133.0" x2="587.6" y2="133.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-4)"/>
-<rect x="591.6" y="88.0" width="151.2" height="90.0" rx="8" fill="#f2eddd" stroke="#8b7434" stroke-width="1.2"/>
-<text x="603.6" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Commission: a<tspan x="603.6" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Finance</tspan><tspan x="603.6" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Commission each</tspan><tspan x="603.6" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">5 years</tspan></text>
-<line x1="742.8" y1="133.0" x2="764.8" y2="133.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-4)"/>
-<rect x="768.8" y="88.0" width="151.2" height="90.0" rx="8" fill="#f1e5e5" stroke="#74383c" stroke-width="1.2"/>
-<text x="780.8" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Roll and poll:<tspan x="780.8" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">the State</tspan><tspan x="780.8" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Election</tspan><tspan x="780.8" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Commission</tspan></text>
-<rect x="28" y="196" width="924" height="70" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
-<rect x="28" y="196" width="4" height="70" fill="#8b7434"/>
-<text x="46.0" y="216.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
-<text x="46.0" y="236.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Bhanumati v. State of Uttar Pradesh held that Article 243E is mandatory, so none of these clocks can</text>
-<text x="46.0" y="254.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">be paused by an ordinance.</text></svg><figcaption><span class="fignum">Fig 4</span><b>Five clocks, and none of them may be paused</b>. Every clock in Part IX in one line: five years, an election before the end, six months after a dissolution, a Finance Commission every five years, and a commissioner who conducts the poll.</figcaption></figure>
+<!--FIG:ch20-clocks-->
 
 <p><b>The district plan, and the four fifths.</b></p>
 
@@ -714,50 +387,9 @@ panchayats, <b>6,769</b> block panchayats and <b>675</b> district panchayats.</p
 <p>Three documents, three totals, and
 only one thing in common: each is right on its own date.</p>
 
-<figure class="fig" data-slug="ch20-counts"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 410" style="display:block;width:100%;height:auto" data-layout="stat" role="img" aria-label="A panel of four numbers: 2,62,574 panchayats as on 8 November 2024, 31.88 lakh elected members of whom 13.79 lakh are women, 4,979 urban local bodies of which 253 are municipal corporations, and the 313 janpad panchayats of Madhya Pradesh."><desc>blocks F-016 F-017 C-002 M-001. The national and State counts of local bodies.</desc><defs><marker id="ar-5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="410" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Four numbers, and every one of them carries a date</text><rect x="46.0" y="92.0" width="207.0" height="142.0" rx="9" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.3"/>
-<text x="62.0" y="144.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="34.0" fill="#3e5a4c" font-weight="600">2,62,574</text>
-<text x="233.2" y="142.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" font-weight="600">panchayats</text>
-<text x="62.0" y="170.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Gram, block and<tspan x="62.0" dy="16.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">district, as on 8</tspan><tspan x="62.0" dy="16.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">November 2024</tspan></text>
-<rect x="273.0" y="92.0" width="207.0" height="142.0" rx="9" fill="#f3e9e1" stroke="#96603f" stroke-width="1.3"/>
-<text x="289.0" y="144.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="34.0" fill="#96603f" font-weight="600">31.88 lakh</text>
-<text x="501.0" y="142.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" font-weight="600">elected members</text>
-<text x="289.0" y="170.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Of whom 13.79 lakh,<tspan x="289.0" dy="16.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">about 43 per cent,</tspan><tspan x="289.0" dy="16.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">are women</tspan></text>
-<rect x="500.0" y="92.0" width="207.0" height="142.0" rx="9" fill="#eceef1" stroke="#33475b" stroke-width="1.3"/>
-<text x="516.0" y="144.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="34.0" fill="#33475b" font-weight="600">4,979</text>
-<text x="626.0" y="142.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" font-weight="600">urban local bodies</text>
-<text x="516.0" y="170.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Of which 253 are<tspan x="516.0" dy="16.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">municipal</tspan><tspan x="516.0" dy="16.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">corporations</tspan></text>
-<rect x="727.0" y="92.0" width="207.0" height="142.0" rx="9" fill="#f1e5e5" stroke="#74383c" stroke-width="1.3"/>
-<text x="743.0" y="144.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="34.0" fill="#74383c" font-weight="600">313</text>
-<text x="812.2" y="142.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" font-weight="600">janpad panchayats</text>
-<text x="743.0" y="170.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Madhya Pradesh,<tspan x="743.0" dy="16.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">stable for more than</tspan><tspan x="743.0" dy="16.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">a decade</tspan></text>
-<line x1="46.0" y1="260.0" x2="934.0" y2="260.0" stroke="#6f675c" stroke-width="1.4" marker-end="url(#ar-5)"/>
-<rect x="28" y="304" width="924" height="70" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
-<rect x="28" y="304" width="4" height="70" fill="#8b7434"/>
-<text x="46.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
-<text x="46.0" y="344.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The national numbers move with a notification; the State janpad count has not moved in more than a</text>
-<text x="46.0" y="362.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">decade. That difference is the reason the page prints one with a date and one plainly.</text></svg><figcaption><span class="fignum">Fig 5</span><b>Four numbers, four dates</b>. The counts a reader should quote, each with the date that makes it true.</figcaption></figure>
+<!--FIG:ch20-counts-->
 
-<figure class="fig" data-slug="ch20-mp"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 448" style="display:block;width:100%;height:auto" data-layout="timeline" role="img" aria-label="A timeline of local government in Madhya Pradesh: the 1993 State Act, the Gram Swaraj provisions in force on 26 January 2001, the three phase election of 2022 for 52 zila panchayats, 313 janpad panchayats, 22,921 sarpanch posts and 3,63,726 panch posts, the national count of 8 November 2024, and the September 2026 dashboard that changes three of its figures."><desc>blocks M-001 M-002 M-003 F-016 F-017. Local government in Madhya Pradesh from the 1993 Act to September 2026.</desc><defs><marker id="ar-6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="448" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Madhya Pradesh in five beats, and one number that moves</text><line x1="172.0" y1="68.0" x2="172.0" y2="307.0" stroke="#ddd5c6" stroke-width="1.6" marker-end="url(#ar-6)"/>
-<text x="58.0" y="92.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">1993</text>
-<circle cx="172" cy="86" r="7" fill="#33475b" stroke="#fdfcf8" stroke-width="2"/>
-<text x="198.0" y="92.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The State Act gives effect to Part IX</text>
-<text x="58.0" y="150.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">26 January 2001</text>
-<circle cx="172" cy="144" r="7" fill="#3e5a4c" stroke="#fdfcf8" stroke-width="2"/>
-<text x="198.0" y="150.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Gram Swaraj: powers to the gram sabha</text>
-<text x="58.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">2022</text>
-<circle cx="172" cy="202" r="7" fill="#96603f" stroke="#fdfcf8" stroke-width="2"/>
-<text x="198.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Three phase poll: 52 zila, 313 janpad</text>
-<text x="58.0" y="266.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">8 November 2024</text>
-<circle cx="172" cy="260" r="7" fill="#8b7434" stroke="#fdfcf8" stroke-width="2"/>
-<text x="198.0" y="266.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The national count, with the State inside it</text>
-<text x="58.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" font-weight="600">September 2026</text>
-<circle cx="172" cy="318" r="7" fill="#74383c" stroke="#fdfcf8" stroke-width="2"/>
-<text x="198.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The dashboard moves, so the date is printed</text>
-<rect x="28" y="342" width="924" height="70" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
-<rect x="28" y="342" width="4" height="70" fill="#8b7434"/>
-<text x="46.0" y="362.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
-<text x="46.0" y="382.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The janpad count of 313 has been stable for more than a decade; the gram panchayat count is quoted</text>
-<text x="46.0" y="400.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">as 22,824, 22,931 and 23,012 in different documents.</text></svg><figcaption><span class="fignum">Fig 6</span><b>The State in five beats</b>. Madhya Pradesh from its 1993 Act through Gram Swaraj to the 2022 poll, with the two national counts and the reason the gram panchayat figure is never printed without a date.</figcaption></figure>
+<!--FIG:ch20-mp-->
 
 <p><b>Madhya Pradesh, three tiers and one statute.</b></p>
 
@@ -1071,33 +703,3 @@ two stations.</p>
 <tr><td>6</td><td>Article 243M(1) excludes the scheduled areas from Part IX and Article 243M(4)(b) lets Parliament extend the Part to them. PESA extends it by section 3 and sets the standard by section 4, which is why the State's rules of 2022 are the instrument that carries the standard into Madhya Pradesh.</td></tr>
 </tbody></table></div>
 </section>
-
-<h2 id="panel-21-local-government">The revision panel</h2>
-<p>Four parts, and each one is a reading of the chapter and not a new fact: the articles it names most, the cases it names at all, the years it prints, and the provisions the State station names.</p>
-<h3>The key articles, and where each is argued</h3>
-<div class="tablewrap"><table><thead><tr><th>article</th><th>named how often</th><th>the station that argues it</th></tr></thead><tbody>
-<tr><td><b>Article 243M</b></td><td>7</td><td>20.5 The Fifth Schedule, PESA, and the strongest gram sabha in India</td></tr>
-<tr><td><b>Article 243E</b></td><td>6</td><td>20.2 Reservation, the term, and the six month rule</td></tr>
-<tr><td><b>Article 243D</b></td><td>5</td><td>20.2 Reservation, the term, and the six month rule</td></tr>
-<tr><td><b>Article 243K</b></td><td>5</td><td>20.4 The commission that runs the poll, and the door that is shut</td></tr>
-<tr><td><b>Article 243A</b></td><td>4</td><td>20.1 The three tiers, and the body that is not one</td></tr>
-<tr><td><b>Article 243B</b></td><td>4</td><td>20.0 Three dates, and a body that had no constitution</td></tr>
-</tbody></table></div>
-<h3>The cases, and what each one settled</h3><p>This chapter names none of the cases of the doctrines index; its argument runs on the text of the Constitution and on the record, and the cases belong to the chapters that carry them.</p>
-<h3>The years it prints, in order</h3>
-<div class="tablewrap"><table><thead><tr><th>year</th><th>where the chapter prints it</th></tr></thead><tbody>
-<tr><td><b>1957</b></td><td>20.0</td></tr>
-<tr><td><b>1977</b></td><td>20.0</td></tr>
-<tr><td><b>1992</b></td><td>20.0</td></tr>
-<tr><td><b>1993</b></td><td>20.0</td></tr>
-<tr><td><b>1996</b></td><td>20.5</td></tr>
-<tr><td><b>2001</b></td><td>20.6</td></tr>
-<tr><td><b>2010</b></td><td>20.9</td></tr>
-<tr><td><b>2011</b></td><td>20.8</td></tr>
-</tbody></table></div>
-<h3>The State paper: what the Madhya Pradesh station names</h3>
-<div class="box mp"><span class="tag">MP 1 · Madhya Pradesh</span><p>The station <b>20.6 The towns, the district plan, the counts, and Madhya Pradesh</b> names Article 243Q, Article 243W, Article 243ZD, Article 243A, Article 243M, and those are the provisions a State commission asks by name.</p></div>
-<p>Sources. The chapter above, read back: the articles are its own citations, the cases are the doctrines index matched against its own text, and the years are its own dates.</p></div></div></div>
-<nav class="booknav"><a href="20-inter-state-relations.html">← Ch. 19</a><span class="sep">·</span><a href="index.html">Contents</a><span class="sep">·</span><a href="22-uts-scheduled-tribal-areas.html">Ch. 21 →</a></nav>
-</body>
-</html>
