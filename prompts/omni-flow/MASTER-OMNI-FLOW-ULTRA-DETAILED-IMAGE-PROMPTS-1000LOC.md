@@ -23,124 +23,242 @@
 ## SECTION 1: VOLUME 1 (INDIAN POLITY) MASTER SCENE PROMPTS
 
 ### SCENE POL-01: The Inaugural Assembly of the Constituent Assembly (9 December 1946)
-- **Lines of Specification**: 55 lines
-- **Subject**: Historic opening session of the Indian Constituent Assembly in the Constitution Hall (Central Hall of Parliament), New Delhi.
-- **Pedagogical Objective**: Visualizes the birth of Indian constitutional democracy, highlighting the representative diversity and solemn gravity of the founding delegates prior to the partition division.
+- **Lines of Specification**: 67 lines (Standard: 30 to 100 LOC)
+- **Subject**: Constitution Hall Central Hall New Delhi inaugural session with Dr. Sachchidananda Sinha and founding delegates
+- **Aspect Ratio**: 16:9 (Nano Banana 2.1)
 - **Detailed Omni Flow Prompt**:
-```
-A grand cinematic historical oil painting capturing the inaugural meeting of the Indian Constituent Assembly on the morning of 9 December 1946 inside the semicircular Constitution Hall in New Delhi.
+```text
+A monumental academic realist historical oil painting capturing the inaugural
+meeting of the Indian Constituent Assembly on the morning of 9 December 1946
+inside the semicircular Constitution Hall in New Delhi.
 
 ENVIRONMENT AND ARCHITECTURAL SETTING:
-The vast semicircular hall features high wood-panelled walls of deep Burma teak, tall classical clerestory arched windows with cream drapery, and a soaring vaulted domed ceiling with brass colonial pendant fans hanging motionless. Long concentric rows of polished circular mahogany benches with dark green Moroccan leather upholstery curve towards an elevated central presidential podium.
+The vast semicircular parliamentary chamber features tall wood-panelled walls of
+deep Burma teak, high classical clerestory arched windows with heavy cream
+drapery, and a soaring vaulted domed ceiling with brass colonial pendant ceiling
+fans hanging motionless in the winter morning air. Concentric curved rows of
+polished mahogany benches with dark green Moroccan leather upholstery curve
+gracefully toward an elevated presidential dais. Brass table reading lamps with
+green glass shades cast warm amber pools of light on parchment dossiers and
+leather blotters across the concentric desks.
 
-CENTRAL COMPOSITION AND FOREGROUND:
-On the elevated wooden dais, an elderly 75-year-old Dr. Sachchidananda Sinha sits upright in the presiding chair, wearing a cream silk achkan coat, spectacles, and a formal black topi. Standing beside the central wooden lectern is Acharya J.B. Kripalani, dressed in a spotless white khadi dhoti and kurta with a folded shawl over his left shoulder, gesturing with dignified restraint as he proposes the temporary chairmanship.
+CENTRAL COMPOSITION AND PRESIDENCY:
+On the elevated central wooden dais, an elderly 75-year-old Dr. Sachchidananda
+Sinha presides as the provisional chairman, seated upright in a high-backed
+carved teak chair, wearing a cream silk achkan coat, spectacles, and a formal
+black topi. Standing immediately beside the ornate central wooden lectern is
+Acharya J.B. Kripalani, clad in an unadorned white handspun khadi dhoti and
+kurta with a folded cotton shawl over his left shoulder, gesturing with solemn
+restraint as he introduces the inaugural business of the day.
 
-MIDGROUND AND DELEGATE ASSEMBLY:
-Seated throughout the curved rows are prominent founding fathers and mothers of the Indian Republic, depicted with accurate historical likeness:
-- Jawaharlal Nehru, seated in the front row, wearing an impeccably tailored fawn-colored khadi sherwani with a fresh red rose bud tucked into the lapel, chin resting thoughtfully on his hand.
-- Sardar Vallabhbhai Patel, seated adjacent, clad in an unadorned white khadi dhoti and thick handwoven woolen shawl, his face a portrait of stoic fortitude and calm determination.
-- Dr. B.R. Ambedkar, sitting erect with scholarly focus, wearing a dark western three-piece suit with a necktie, studying an open leather-bound portfolio on the desk before him.
-- Dr. Rajendra Prasad, seated nearby in a dark bandhgala and white Gandhi cap.
-- Prominent female delegates including Sarojini Naidu in an elegant handspun silk saree, Hansa Mehta, and Rajkumari Amrit Kaur seated among the assembly.
-Diverse attire fills the chamber: white khadi kurtas, South Indian dhotis with gold angavastrams, Sikh turbans in deep blue and maroon, Parsi traditional dugli coats, and western formal suits, reflecting the pluralistic mosaic of India.
+MIDGROUND DELEGATE ASSEMBLY AND CHARACTER PORTRAITS:
+Seated throughout the curved front rows are key founding fathers and mothers of
+the Indian Republic, depicted with accurate historical likeness and authentic
+posture:
+- Pandit Jawaharlal Nehru, seated in the front row, wearing an impeccably
+tailored fawn-colored khadi sherwani with a single fresh red rose bud tucked
+into the left lapel, resting his chin thoughtfully upon his hand.
+- Sardar Vallabhbhai Patel, seated adjacent, clad in a plain white khadi dhoti
+and a thick handwoven woolen shawl draped over his shoulders, his expression a
+study of granite determination, stoic composure, and administrative mastery.
+- Dr. B.R. Ambedkar, sitting erect with concentrated scholarly gravity, dressed
+in a dark western three-piece wool suit with a neatly tied dark necktie,
+meticulously examining open legal folios and draft documents on the desk.
+- Dr. Rajendra Prasad, seated nearby in a dark charcoal bandhgala coat and white
+Gandhi cap, listening with quiet intensity.
+- Female delegates including Sarojini Naidu in an elegant handspun silk saree,
+Hansa Mehta, and Rajkumari Amrit Kaur seated prominently among the front
+benches.
+The surrounding assembly presents a rich mosaic of regional Indian formal
+attire: spotless white khadi kurtas, South Indian silk dhotis with gold
+angavastrams, Sikh turbans in deep navy blue and crimson, Parsi dugli coats, and
+western formal morning suits.
 
 LIGHTING, ATMOSPHERE AND TEXTURE:
-Soft, cold North Indian winter morning sunlight streams through the high eastern clerestory windows, illuminating airborne dust motes in diagonal shafts of golden haze. The ambient interior illumination blends natural winter morning daylight with the soft amber glow of warm brass table reading lamps. Rich textural contrast between polished dark teakwood desks, matte handspun khadi weaves, heavy wool shawls, and glossy leather upholstery. The atmosphere is thick with quiet intellectual reverence, sovereign responsibility, and profound historical destiny.
+Crisp, cool North Indian winter morning sunlight streams through the high
+eastern clerestory windows, cutting through the hall in dramatic diagonal shafts
+of golden haze that illuminate gently floating dust motes. The ambient
+illumination creates a soft chiaroscuro contrast between deep mahogany shadows,
+warm brass lamplight, and crisp white handspun textiles. The atmosphere conveys
+deep intellectual solemnity, sovereign responsibility, and the momentous birth
+of constitutional democracy.
 
-CAMERA AND RENDERING ATTRIBUTES:
-Wide-angle 24mm lens perspective positioned slightly off-center from the floor looking up toward the dais; f/4 aperture maintaining deep depth of field across both foreground benches and background gallery arches; painted in the master academic realist tradition of 19th-century parliamentary history painters like Anton von Werner and John Trumbull.
+CAMERA AND TECHNICAL PARAMETERS:
+Wide-angle 24mm lens perspective positioned slightly off-center from the floor
+level looking gently upward toward the presidential dais; f/4 aperture
+maintaining crisp clarity across foreground desks and background gallery arches;
+rendered in the classical academic historical tradition of Anton von Werner and
+John Trumbull.
 
-NEGATIVE PROMPTS:
-No modern electric equipment, no microphones, no plastic, no digital screens, no twentieth-century late clothing, no text, no words, no letters, no numbers, no captions, no watermarks, no artist signature, no flags on the dais. --ar 16:9 --style raw --v 6.0
+NEGATIVE CONSTRAINTS:
+Strictly zero text inside the image, no words, no letters, no numbers, no
+banners, no signs, no flags on the dais, no post-1947 national flag, no modern
+electronic microphones, no plastic, no digital screens, no watermarks, no artist
+signatures. --ar 16:9 --style raw --v 6.0
 ```
 
 ---
 
 ### SCENE POL-02: Dr. B.R. Ambedkar Delivering the Draft Constitution Speech (4 November 1948)
-- **Lines of Specification**: 58 lines
-- **Subject**: Dr. Bhimrao Ramji Ambedkar, Chairman of the Drafting Committee, introducing the Draft Constitution to the Constituent Assembly.
-- **Pedagogical Objective**: Anchors the institutional role of Dr. Ambedkar as the chief constitutional architect, emphasizing the intellectual mastery and procedural rigor of the Drafting Committee.
+- **Lines of Specification**: 45 lines (Standard: 30 to 100 LOC)
+- **Subject**: Dr. B.R. Ambedkar introducing the Draft Constitution to the Constituent Assembly
+- **Aspect Ratio**: 16:9 (Nano Banana 2.1)
 - **Detailed Omni Flow Prompt**:
-```
-A monumental historical portrait painting capturing Dr. B.R. Ambedkar standing at the central rostrum of the Indian Constituent Assembly on 4 November 1948, delivering his historic speech introducing the Draft Constitution.
+```text
+A monumental academic history portrait painting capturing Dr. B.R. Ambedkar
+standing at the central rostrum of the Indian Constituent Assembly on 4 November
+1948, delivering his historic address introducing the Draft Constitution.
 
-PRIMARY FOCUS AND CHARACTER STUDY:
-Dr. B.R. Ambedkar stands at the center of the frame at the wooden speaking rostrum, turned three-quarters towards the assembly. He is a commanding intellectual figure in his late fifties, with a high forehead, intelligent penetrating eyes behind round wire-rimmed glasses, and an expression of formidable moral authority and legal precision. He is dressed in a tailored navy-blue three-piece wool suit, white collared shirt, and muted silk necktie. His left hand rests firmly upon the edge of a thick, heavy, leather-bound volume of the Draft Constitution with gilt-edged parchment pages resting on the desk, while his right hand is raised in an emphatic, measured rhetorical gesture.
+PRIMARY SUBJECT AND GESTURE:
+Dr. B.R. Ambedkar stands commandingly at the center of the frame, turned three-
+quarters toward the listening assembly. He is a formidable intellectual
+statesman in his late fifties, with a broad forehead, perceptive eyes behind
+round wire-rimmed spectacles, and an expression of profound constitutional
+mastery and moral rectitude. He wears a tailored navy-blue three-piece worsted
+wool suit, crisp white collared shirt, and muted dark silk tie. His left hand
+rests firmly upon a heavy, leather-bound folio of the Draft Constitution with
+gold-edged parchment leaves, while his right hand is raised in an emphatic,
+measured rhetorical gesture illustrating constitutional balance.
 
-CHAMBER ENVIRONMENT AND BACKGROUND:
-Behind the rostrum rises the ornate teakwood presidential canopy where Assembly President Dr. Rajendra Prasad presides, listening with solemn concentration. In the midground benches, Drafting Committee colleagues (Alladi Krishnaswamy Iyer with white hair and traditional shawl, K.M. Munshi in a bandhgala, N. Gopalaswami Ayyangar) and senior national leaders observe from their assigned seats. The gallery above is populated with journalists and public observers leaning forward over the brass railings.
+CHAMBER ENVIRONMENT AND DELEGATE OBSERVATION:
+Behind the speaker rises the carved Burma teak presidential canopy where
+Assembly President Dr. Rajendra Prasad presides, listening with solemn
+concentration. In the midground benches, Drafting Committee colleagues including
+Alladi Krishnaswamy Iyer with silver hair and traditional south Indian shawl,
+K.M. Munshi in a buttoned bandhgala, and N. Gopalaswami Ayyangar observe with
+focused attention. Above in the visitors' gallery, journalists and public
+citizens lean forward over polished brass railings to hear the historic
+presentation.
 
-LIGHTING AND MOOD:
-A dramatic single-source theatrical shaft of warm afternoon light falls directly upon Dr. Ambedkar and the leather-bound constitution volume, creating sharp rim lighting along his shoulders and face while keeping the surrounding chamber in rich, warm mahogany shadow. The contrast evokes intellectual illumination piercing through historical feudalism and colonial bondage. Warm amber tones dominate the palette: burnished bronze, deep navy blue, warm mahogany, ivory paper, and antique gold.
+LIGHTING, TEXTURE AND PALETTE:
+A dramatic single theatrical shaft of warm late-afternoon sunlight illuminates
+Dr. Ambedkar, the central rostrum, and the draft constitution folio, creating
+brilliant rim highlights along his shoulders while allowing the surrounding
+chamber to recede into rich walnut and sepia shadows. Tactile textures are
+rendered with microscopic fidelity: the fine weave of English wool, the aged
+patina of brass reading lamps, the polished grain of curved mahogany desks, and
+the heavy deckled edges of legal parchment documents.
 
-SURFACE DETAILS AND TEXTURES:
-Exquisite tactile fidelity: the subtle sheen of English worsted wool on Dr. Ambedkar's jacket; the crinkled edges of dense archival parchment paper inside the open draft folio; the deep grain and varnished reflections of the curved rostrum desk; brass fasteners on legal dossiers; the soft woven texture of khadi garments worn by the seated listeners in the background.
-
-ARTISTIC EXECUTION AND TECHNICAL PARAMETERS:
-Painted in the classical chiaroscuro academic realist tradition of Rembrandt and Thomas Eakins; medium shot framed at a 50mm focal length; shallow depth of field softly blurring the background delegates while preserving crystalline sharpness on Dr. Ambedkar's face, spectacles, and the constitution volume; color-graded with rich filmic contrast.
+CAMERA AND TECHNICAL COMPOSITION:
+Medium-wide 35mm lens perspective captured from the aisle between delegate rows;
+f/3.5 aperture offering crisp focal sharpness on Dr. Ambedkar and the draft
+volume while keeping background figures in gentle, painterly focus; classical
+chiaroscuro palette dominated by deep navy blue, burnished mahogany, warm amber,
+ivory parchment, and antique gold.
 
 NEGATIVE CONSTRAINTS:
-Strictly zero text inside the image, no words on the book covers, no letters on papers, no writing on podium, no banners, no watermarks, no logos, no modern accessories, no post-1950 Indian flag. --ar 16:9 --style raw --v 6.0
+Strictly zero typography, zero words, zero letters, zero numbers on paper or
+books, no podium signs, no nameplates, no modern microphones, no loud primary
+colors, no watermarks, no artist signature. --ar 16:9 --style raw --v 6.0
 ```
 
 ---
 
 ### SCENE POL-03: The Thirteen-Judge Bench: Kesavananda Bharati Judgment Day (24 April 1973)
-- **Lines of Specification**: 56 lines
-- **Subject**: Courtroom 1 of the Supreme Court of India on the morning the historic 7 to 6 Basic Structure Doctrine ruling was delivered.
-- **Pedagogical Objective**: Replaces narrative paragraphs on the Basic Structure Doctrine with a vivid judicial scene depicting the apex institutional struggle between parliamentary amending power and constitutional supremacy.
+- **Lines of Specification**: 44 lines (Standard: 30 to 100 LOC)
+- **Subject**: Supreme Court Courtroom 1 full thirteen judge constitutional bench delivering the Basic Structure ruling
+- **Aspect Ratio**: 16:9 (Nano Banana 2.1)
 - **Detailed Omni Flow Prompt**:
-```
-A solemn, hyper-realistic judicial history painting depicting Courtroom Number 1 of the Supreme Court of India on the morning of 24 April 1973, as the largest thirteen-judge constitutional bench delivers the landmark Kesavananda Bharati verdict.
+```text
+A solemn, hyper-realistic judicial history painting depicting Courtroom Number 1
+of the Supreme Court of India on the morning of 24 April 1973, as the largest
+thirteen-judge constitutional bench in Indian history delivers the landmark
+Kesavananda Bharati verdict.
 
-COURTROOM ARCHITECTURE AND BENCH ARRANGEMENT:
-The majestic courtroom features soaring walnut-wood wall paneling reaching up to acoustic baffles, flanked by heavy burgundy velvet curtains. Dominating the upper center is the long, sweeping curved judicial bench of dark polished Indian rosewood set upon a two-step elevated platform. Mounted on the central wall behind the Chief Justice is the large bronze Ashoka Lion Capital emblem. Thirteen high-backed black leather judicial armchairs are occupied by the full bench of Supreme Court Justices.
+COURTROOM ARCHITECTURE AND BENCH STRUCTURE:
+The monumental courtroom features soaring teak and walnut acoustic wall paneling
+rising toward a high coffered ceiling. Behind the judicial dais hang heavy
+pleated burgundy velvet draperies flanking a large cast bronze National Emblem
+of the Ashoka Lion Capital mounted on the central paneled wall. Elevated on a
+two-step mahogany platform is the sweeping semicircular judicial bench of
+polished Indian rosewood, lined with thirteen high-backed black tufted leather
+executive armchairs.
 
-THE JUDICIAL BENCH:
-Chief Justice S.M. Sikri sits in the center chair, an embodiment of judicial serenity and constitutional gravity, flanked by his twelve brother judges (including Justices J.M. Shelat, K.S. Hegde, A.N. Grover, H.R. Khanna, A.N. Ray, P. Jaganmohan Reddy, D.G. Palekar, H.R. Gokhale). The judges wear formal black judicial robes over white high-collared shirts with traditional white stiff wing collars and bifurcated advocate bands. Facial expressions reveal the intense intellectual tension and philosophical divide of a 7 to 6 historic split judgment.
+THE THIRTEEN JUDGES AND COURTROOM TENSION:
+Seated across the curved bench are the thirteen Supreme Court Justices in formal
+black judicial robes, white neck bands, and dark suits. Chief Justice S.M. Sikri
+occupies the center chair on the final day before his retirement, his face lined
+with intellectual exhaustion and supreme dignity as he holds the typed multi-
+volume majority judgment. Flanking him to left and right are Justices J.M.
+Shelat, K.S. Hegde, A.N. Grover, B.J. Diwan, H.R. Khanna, A.K. Mukherjea, P.
+Jaganmohan Reddy, and dissenting Justices A.N. Ray, D.G. Palekar, K.K. Mathew,
+M.H. Beg, and S.N. Dwivedi, each displaying intense, contemplative expressions
+reflecting the historic 7 to 6 constitutional divide.
 
-THE BAR AND ADVOCATES:
-In the foreground facing the bench stand the legal titans of the Republic:
-- Nani A. Palkhivala stands at the central podium on the petitioner's side, sharp, aristocratic, and fiercely articulate, his black barrister gown draping over his shoulders, surrounded by towering stacks of leather-bound All India Reporter volumes and American constitutional law compendiums.
-- On the opposite side stands Attorney General Niren De and H.M. Seervai, defending parliamentary sovereignty with heavy hardbound state files.
-Junior advocates, law clerks, and court stenographers occupy the side tables, penning frantic shorthand notes on legal pads.
+FOREGROUND ADVOCATES AND ATMOSPHERE:
+In the lower foreground, viewed from behind the wooden bar rail, eminent legal
+counsel stand at the advocacy tables covered in towering stacks of legal
+digests, constitutional case law tomes, and handwritten folios. Senior Advocate
+Nani Palkhivala stands poised with an open leather portfolio, surrounded by
+assisting advocates in black robes, listening in breathless silence as the
+doctrine of Basic Structure is declared sovereign.
 
-LIGHTING, COLOR AND COMPOSITION:
-Cool, clear overhead courtroom fluorescent tube lighting mixes with warm daylight filtering through frosted clerestory glass, producing sharp highlights on polished wooden surfaces, crisp white advocate bands, and gleaming spectacles. The color palette is austere and authoritative: charcoal black, deep walnut brown, burgundy red, paper ivory, and antique brass. Wide-angle 35mm lens framing capturing both the majestic arc of the judicial bench and the crowded, expectant energy of the bar below.
+LIGHTING, TONE AND CAMERA:
+Symmetrical wide-angle 28mm camera view looking straight down the central aisle
+toward the full bench; cool natural morning light from tall judicial clerestory
+windows blends with warm overhead bronze chandelier lighting, illuminating dust
+particles hovering over the mahogany tables; solemn palette of dark charcoal
+wool, deep rosewood, burnished bronze, and rich burgundy velvet.
 
 NEGATIVE CONSTRAINTS:
-No text on case files, no legible words on book spines, no watermarks, no digital equipment, no microphones on the bench, no typography of any kind. --ar 16:9 --style raw --v 6.0
+Strictly zero text inside the image, no words on law books, no letters on
+documents, no judge nameplates, no modern computers, no digital clocks, no flags
+on the bench, no watermarks, no artist signature. --ar 16:9 --style raw --v 6.0
 ```
 
 ---
 
 ### SCENE POL-04: The Tribal Gram Sabha Under PESA in the Satpura Forest Hills
-- **Lines of Specification**: 54 lines
-- **Subject**: An open-air assembly of an indigenous Gond and Baiga village council exercising self-governance rights under the PESA Act in Madhya Pradesh.
-- **Pedagogical Objective**: Grounds constitutional decentralized democracy (Articles 243M and Fifth Schedule) in a real-world tribal village setting, replacing textbook jargon with humanized institutional practice.
+- **Lines of Specification**: 45 lines (Standard: 30 to 100 LOC)
+- **Subject**: Participatory grassroots democracy meeting under a sacred Mahua tree in tribal Madhya Pradesh
+- **Aspect Ratio**: 16:9 (Nano Banana 2.1)
 - **Detailed Omni Flow Prompt**:
-```
-A rich, warm documentary-realism oil painting illustrating an open-air tribal Gram Sabha assembly exercising customary forest governance under the PESA framework in a remote hamlet in the Satpura hills of Madhya Pradesh.
+```text
+A rich, atmospheric environmental history painting depicting a participatory
+tribal Gram Sabha assembly convened under the Provisions of the Panchayats
+(Extension to Scheduled Areas) Act (PESA) in a remote Gond and Baiga village in
+the Satpura hill ranges of Madhya Pradesh.
 
-NATURAL AND VILLAGE SETTING:
-The assembly gathers in a circular clearing beneath the expansive canopy of a sacred flowering Mahua tree. Behind the circle sit traditional mud-walled tribal homes washed with natural white chuna and blue-tinted clay, topped with interlocking handmade terracotta tile roofs. In the distance rise the rugged sandstone scarps and dense deciduous teak forests of the Satpura mountains under a hazy golden afternoon sky.
+NATURAL VILLAGE SETTING AND LANDSCAPE:
+The assembly gathers in an open village square beneath the expansive canopy of a
+centuries-old sacred Mahua tree with sprawling moss-covered branches and broad
+golden-green leaves. In the background rise traditional mud and timber houses
+with whitewashed walls decorated with delicate tribal Pithora folk motifs and
+red terracotta tiled sloping roofs. Beyond the settlement, rolling mist-draped
+sandstone hills of the Satpura range and dense sal and teak forests stretch
+toward a pale blue morning horizon.
 
-PARTICIPANTS AND TRIBAL REGALIA:
-Over forty tribal villagers sit on handwoven split-bamboo and jute charpai mats laid over hard-packed, swept red earth:
-- An elderly respected Gond village elder (Patel) with deep weathered facial wrinkles, silver hoop earrings, a rough handspun cotton dhoti, and a white gamcha wrapped around his shoulders, sits cross-legged holding a polished wooden council staff.
-- A young female tribal Sarpanch in her early thirties, dressed in a vibrant yellow and crimson local handloom saree with a traditional silver hansli torque necklace around her neck, stands addressing the gathering with calm leadership, gesturing toward baskets of dried Tendu leaves and Mahua flowers.
-- Gond and Baiga men and women listen with focused attention; women with traditional Godna tattoo motifs on their forearms; young men in cotton shirts and dhotis.
-- In the center of the gathering sit bamboo measuring baskets, weighing scales, and collected forest produce samples, representing community control over minor forest resources.
+CENTRAL GATHERING AND PARTICIPATORY GOVERNANCE:
+The meeting forms a wide, egalitarian circle seated upon woven natural hemp rugs
+and bamboo charpoys laid across clean swept earth. In the center, an elderly
+tribal elder with silver hair tied in a loose traditional knot and a patterned
+cotton gamchha draped over his bare chest holds a carved wooden walking staff,
+speaking with measured dignity. Seated around the perimeter in equal
+representation are Gond and Baiga men and women: women clad in vibrant indigo
+and madder-red handloom lugda sarees with silver coin necklaces and bronze
+armlets, holding forest harvest bamboo baskets filled with Tendu leaves and
+Mahua flowers; young tribal youth and village elders examining forest resource
+boundary maps spread across a low wooden stool.
 
-LIGHTING AND ATMOSPHERIC REALISM:
-Dappled late-afternoon sunlight filters through the green leaves and pale yellow blossoms of the Mahua tree, casting shifting patterns of warm light and soft shadow across the faces of the villagers and the red earth floor. Dust kicked up by cattle returning in the distant background catches the golden sunset backlighting. Warm, organic earth tones: terracotta red, burnt sienna, forest green, warm ochre, and shimmering silver ornaments.
+LIGHTING, TEXTURE AND MOOD:
+Dappled morning sunlight filters through the dense Mahua foliage, scattering
+bright flecks of golden warmth across the clay earth, woven rugs, and weathered
+faces of the villagers. Thin coils of woodsmoke rise lazily from a nearby clay
+hearth, blending with early morning forest mist. The scene exudes authentic
+grassroots self-governance, communal solidarity, deep ecological reverence, and
+the living spirit of constitutional self-rule in Fifth Schedule tribal areas.
 
-COMPOSITION AND STYLE:
-Wide-angle 28mm environmental composition at eye-level with the seated villagers, creating an intimate, participatory perspective; rich naturalistic brushwork reminiscent of Amrita Sher-Gil and Walter Langhammer; vibrant cultural authenticity celebrating indigenous dignity and democratic empowerment.
+CAMERA AND CINEMATOGRAPHY:
+Eye-level medium-wide 35mm lens perspective positioned just inside the outer
+circle, drawing the viewer into the community council; warm earth tones
+dominated by terracotta red, deep forest green, raw ochre, woven hemp straw, and
+weathered timber.
 
-NEGATIVE RESTRICTIONS:
-Strictly zero text, no signage, no political party banners, no modern plastic chairs, no synthetic banners, no watermarks, no typography. --ar 16:9 --style raw --v 6.0
+NEGATIVE CONSTRAINTS:
+Strictly zero text inside the image, no written village signs, no government
+banners, no letters on papers, no plastic chairs, no synthetic nylon tarpaulins,
+no motor vehicles, no electric poles, no watermarks, no signatures. --ar 16:9
+--style raw --v 6.0
 ```
 
 ---
@@ -148,274 +266,435 @@ Strictly zero text, no signage, no political party banners, no modern plastic ch
 ## SECTION 2: VOLUME 2 (INDIAN & MP HISTORY) MASTER SCENE PROMPTS
 
 ### SCENE HIS-01: Emperor Ashoka Erecting the Sarnath Lion Capital (c. 250 BCE)
-- **Lines of Specification**: 60 lines
-- **Subject**: The engineering feat of erecting the monolithic polished sandstone pillar and Lion Capital at the Deer Park in Sarnath under the direction of Emperor Ashoka.
-- **Pedagogical Objective**: Provides visual scaffolding for the Mauryan architectural revolution, stone-polishing metallurgy, and imperial patronage of Buddhist Dhamma.
+- **Lines of Specification**: 43 lines (Standard: 30 to 100 LOC)
+- **Subject**: Emperor Ashoka supervising the erection of the polished sandstone Lion Capital pillar at Sarnath deer park
+- **Aspect Ratio**: 16:9 (Nano Banana 2.1)
 - **Detailed Omni Flow Prompt**:
-```
-An epic cinematic historical painting set in 250 BCE depicting the monumental engineering and ritual installation of the polished Chunar sandstone Ashoka Pillar and Lion Capital at Rishipatana (Deer Park, Sarnath).
+```text
+A monumental historical epic oil painting capturing Emperor Ashoka the Great
+supervising the erection and consecration of the monolithic polished sandstone
+Ashoka Pillar and Lion Capital at the sacred deer park in Sarnath around 250
+BCE.
 
-IMPERIAL ENGINEERING AND MONUMENTAL INSTALLATION:
-In the center of the scene, a colossal monolithic pillar shaft of fine-grained yellowish Chunar sandstone, polished to a mirror-like vitreous luster, is being hoisted upright onto its deep stone foundation. Surrounding the pillar is a massive, multi-tiered timber scaffolding constructed from rough sal logs bound with thick hemp rigging. Dozens of muscular Mauryan stonemasons, master engineers, and laborers work timber winches, tension pulleys, and heavy braided rope lines to guide the pillar into vertical alignment.
+CENTRAL MONUMENT AND ENGINEERING APPARATUS:
+At the center of the frame rises the massive, gleaming 40-foot monolithic pillar
+carved from single-block Chunar buff sandstone, polished to a glass-like mirror
+finish characteristic of Mauryan court masonry. Supported by heavy timber
+scaffolding frames, hemp ropes, and bronze pulleys, master stonecutters and
+royal artisans carefully guide the colossal four-lion capital into place upon
+the abacus, which features intricately carved reliefs of the elephant, bull,
+horse, lion, and 24-spoke wheels above an inverted lotus base.
 
-THE SACRED LION CAPITAL:
-Suspended by reinforced rope cradles at the upper level of the scaffolding is the freshly sculpted capital: four magnificent Asiatic lions carved back-to-back with snarling jaws, stylized manes, and realistic muscular shoulders. Below their paws is the circular abacus carved in high relief with a galloping horse, a striding lion, a charging bull, and an elephant, separated by twenty-four spoke wheels. The polished stone surface gleams with an extraordinary glass-like polish that reflects the bright sky.
+ROYAL PRESENCE AND COURT ENTOURAGE:
+To the right foreground, Emperor Ashoka stands upon an elevated wooden platform
+shaded by a royal silk umbrella with pearl fringes held by an attendant. Ashoka
+is depicted in his late forties, dressed in austere yet dignified royal Buddhist
+garb: an unstitched fine white muslined dhoti with a deep saffron-dyed silk
+utariya draped over his left shoulder, bare arms bearing simple gold armlets,
+and a serene, contemplative countenance reflecting his conversion to Dhamma.
+Beside him stand elder Buddhist monks in saffron-ochre robes with shaven heads,
+holding palm-leaf manuscripts and prayer beads, alongside Mauryan royal
+engineers and armored guards with heavy bronze broadswords.
 
-ROYAL COURT AND MONASTIC ENTOURAGE:
-On a raised stone pavilion overlooking the construction stands Emperor Ashoka Maurya:
-- Draped in flowing unstitched ivory royal silk (uttariya and antaravasiya) with embroidered gold borders, wearing a modest golden armlet and necklace, but devoid of arrogant vanity. His face is serene, reflecting spiritual remorse and philosophical resolve after the Kalinga war.
-- Beside the Emperor stands a senior Buddhist monk in deep saffron patchwork robes holding an alms bowl, alongside royal architects holding rolled architectural scrolls on cloth.
-- In the background, the brick circular core of an early Dharmarajika stupa rises against the horizon, with wild deer resting peacefully in the forest clearing.
+BACKGROUND LANDSCAPE AND PILGRIMS:
+In the background spreads the verdant plain of Sarnath: ancient brick stupas
+under construction, wandering deer in the distance grazing among groves of sal
+and banyan trees, and reverent crowds of common citizens, ascetics, and
+travelers in ancient Mauryan linen garments watching in awe as the Dhamma pillar
+is raised.
 
-ATMOSPHERE AND LIGHTING:
-Brilliant, crystal-clear Indian dry-season morning sunlight floods the landscape, creating dazzling specular highlights on the mirror-polished sandstone pillar and casting intricate latticed geometric shadows from the wooden scaffolding across the golden earth. The atmosphere is charged with civilizational triumph, sacred solemnity, and architectural ambition.
+LIGHTING, PALETTE AND COMPOSITION:
+Golden late-afternoon sunlight bathes the scene in warm amber and bronze hues,
+catching the mirror-like polish of the Chunar sandstone pillar with radiant
+highlights. Master chiaroscuro realism; wide 28mm panoramic view capturing both
+the towering engineering feat and the quiet spiritual transformation of the
+Mauryan empire.
 
-ARTISTIC AND TECHNICAL EXECUTION:
-Panoramic composition executed in classical archaeological realism with the grandeur of historical painter Sir Lawrence Alma-Tadema; 35mm lens perspective capturing both the human scale of the workers and the soaring verticality of the monolithic monument.
-
-NEGATIVE REQUIREMENTS:
-No modern tools, no metal cranes, no iron pulleys, no concrete, strictly zero text on scrolls or stone, no words, no letters, no watermarks, no typography. --ar 16:9 --style raw --v 6.0
+NEGATIVE CONSTRAINTS:
+Strictly zero text inside the image, no modern Brahmi inscriptions legible as
+words, no modern machinery, no iron cranes, no post-ancient artifacts, no
+watermarks, no artist signature. --ar 16:9 --style raw --v 6.0
 ```
 
 ---
 
 ### SCENE HIS-02: Chandragupta II Vikramaditya and the Nine Gems at Ujjayini (c. 400 CE)
-- **Lines of Specification**: 62 lines
-- **Subject**: The intellectual circle of scholars, poets, and scientists (Navratnas) assembled at the royal court of Ujjayini in Malwa during the Gupta Classical Age.
-- **Pedagogical Objective**: Replaces paragraph walls on Gupta classical literature and science with a detailed scene card illustrating the courtly setting of Kalidasa, Varahamihira, Amarasimha, and Dhanvantari.
+- **Lines of Specification**: 47 lines (Standard: 30 to 100 LOC)
+- **Subject**: The Gupta golden age imperial court at Ujjayini with Kalidasa, Varahamihira, and the Navaratnas
+- **Aspect Ratio**: 16:9 (Nano Banana 2.1)
 - **Detailed Omni Flow Prompt**:
-```
-A lavish, atmospheric historical painting depicting the imperial court pavilion of Emperor Chandragupta II Vikramaditya in the ancient cultural capital of Ujjayini (Malwa, Madhya Pradesh) around 400 CE.
+```text
+A magnificent classical Indian history painting depicting Emperor Chandragupta
+II Vikramaditya holding an intellectual assembly with the legendary Nine Gems
+(Navaratnas) in the marble pillared pavilion of the royal palace at Ujjayini
+(Ujjain) around 400 CE.
 
-PALATIAL ARCHITECTURE AND INTERIOR:
-The scene takes place within an expansive pillared open-air royal sabha hall crafted from cream sandstone and white Makrana marble. Slender octagonal columns with pot-and-foliage (ghata-pallava) capitals support carved timber beams draped with fresh jasmine garlands and silk pennants. Through open scalloped marble archways in the background, the sacred Shipra River glistens under the soft golden light of sunset, with temple shikhara spires and bathing ghats visible along the far riverbank.
+PALATIAL ENVIRONMENT AND GUPTA ARCHITECTURE:
+The open royal pavilion overlooks the sacred Shipra River through scalloped
+sandstone arches and fluted marble columns draped with heavy silk curtains in
+deep crimson and saffron. The floor is paved with polished white marble inlaid
+with intricate geometric lotus mosaics, strewn with fresh jasmine and marigold
+petals. Carved sandalwood low tables hold brass incense burners diffusing
+fragrant sandalwood smoke, alongside bronze celestial globes, copper water
+clocks, and stacks of palm-leaf manuscripts tied with red silk cords.
 
-THE MONARCH:
-Reclining upon a broad golden Simhasana (lion-legged throne) lined with crimson silk cushions is Emperor Chandragupta II Vikramaditya:
-- A handsome, mature monarch in his late forties, wearing an elaborate Gupta-style curled hairstyle with pearls woven through his locks, a gold crown band, long gold earrings, and translucent white muslins woven with gold zari thread. His expression is cultured, intellectually curious, and serenely confident.
+THE EMPEROR AND THE SCHOLARS:
+Seated upon a low golden throne cushioned in royal purple silk, Emperor
+Vikramaditya listens intently, depicted as a cultured sovereign in his prime,
+wearing an ornate pearl crown, gold ear pendants, a sheer muslin angavastram
+interwoven with gold zari threads, and a relaxed, aristocratic posture. Gathered
+before him on embroidered silk floor cushions are the master intellectuals of
+the classical golden age:
+- Kalidasa, the supreme poet, seated with an open palm-leaf manuscript,
+gesturing gracefully as he recites verse with expressive poetic devotion.
+- Varahamihira, the astronomer, examining a bronze armillary sphere and
+astronomical star chart.
+- Amarasimha, the lexicographer, surrounded by bundles of tied birch-bark
+manuscripts.
+- Dhanvantari, the master physician, studying medicinal herbs and roots laid out
+on a brass tray.
+- Royal attendants, court musicians with veenas, and chauri bearers standing
+quietly along the columned periphery.
 
-THE NINE SCHOLARS (NAVRATNAS):
-Arranged in an intimate scholarly semicircle around the royal seat on embroidered floor carpets:
-- Kalidasa, the supreme poet, seated with palm-leaf manuscripts (talapatra) and an iron stylus in hand, passionately reciting verse, dressed in elegant silk drapes with a garland of white champaka flowers.
-- Varahamihira, the great astronomer from Kayatha near Ujjain, seated behind a polished bronze celestial globe and armillary sphere, examining star calculations inscribed on birch bark.
-- Dhanvantari, the master physician, examining dried medicinal Himalayan roots and herbal vials resting on a low sandalwood table.
-- Amarasimha, the Buddhist lexicographer, organizing leaf sections of his Sanskrit lexicon (Amarakosha).
-- Shanku the architect holding bronze measuring rods, alongside Vararuchi the grammarian, Kshapanaka the astrologer, Ghatakarpara the sculptor, and Vetala Bhatta the statesman.
+LIGHTING, ATMOSPHERE AND COLOR:
+Warm golden twilight light blends with the soft amber radiance of polished brass
+floor lamps, casting long romantic shadows across the marble floor. Rich
+classical Indian aesthetic inspired by Ajanta frescoes and Gupta sculpture: warm
+saffron, lapis lazuli blue, deep crimson, creamy marble, and luminous gold.
 
-LIGHTING, COLOR AND LUXURY:
-Warm, low-angle sunset rays filter through the marble arches, bathing the scholars in rich amber and rose-gold light, while tall bronze tripod oil lamps (deepastambhas) with fragrant sesame oil cast flickering golden halos on carved stone and silk draperies. Scented smoke curls gracefully from silver frankincense braziers. Rich regal palette: crimson, saffron, emerald green, warm ivory, antique bronze, and gold.
+CAMERA AND TECHNICAL FRAME:
+Cinematic medium-wide 35mm composition; deep depth of field capturing the
+intricate facial expressions of the scholars and the architectural splendor of
+ancient Malwa.
 
-COMPOSITION AND STYLE:
-Masterwork historical realism blending the lyrical elegance of the Ajanta cave frescoes with classical European academic oil painting; 50mm medium lens creating an intimate salon atmosphere among the greatest minds of antiquity.
-
-NEGATIVE ATTRIBUTES:
-Zero modern items, no paper books, no printed text, no words on scrolls, no letters, no typography, no watermarks, no anachronistic architecture. --ar 16:9 --style raw --v 6.0
+NEGATIVE CONSTRAINTS:
+Strictly zero text, no legible scripts on manuscripts, no modern objects, no
+Islamic arches, no late medieval weapons, no watermarks, no signatures. --ar
+16:9 --style raw --v 6.0
 ```
 
 ---
 
 ### SCENE HIS-03: Akbar and Tansen: The Nocturnal Raga Performance at Agra (c. 1585 CE)
-- **Lines of Specification**: 58 lines
-- **Subject**: Mian Tansen (Ramtanu Pandey of Gwalior) performing a nocturnal raga before Emperor Akbar inside the Diwan-i-Khas courtyard.
-- **Pedagogical Objective**: Provides rich visual context for medieval composite culture, royal patronage of Indian classical music, and Madhya Pradesh's musical heritage centered on Gwalior.
+- **Lines of Specification**: 44 lines (Standard: 30 to 100 LOC)
+- **Subject**: Mian Tansen performing nocturnal classical ragas before Emperor Akbar on the terrace of Agra Fort
+- **Aspect Ratio**: 16:9 (Nano Banana 2.1)
 - **Detailed Omni Flow Prompt**:
-```
-A mystical, atmospheric nocturnal historical painting depicting legendary musician Mian Tansen performing for Mughal Emperor Jalal-ud-din Muhammad Akbar in an open marble palace courtyard at Agra around 1585 CE.
+```text
+A breathtaking nocturnal historical painting depicting Mian Tansen performing a
+midnight classical dhrupad raga before Mughal Emperor Akbar on the marble
+riverfront terrace of Agra Fort overlooking the Yamuna River around 1585 CE.
 
-SETTING AND ARCHITECTURE:
-The performance unfolds on a raised white marble platform (chabutra) surrounded by tranquil reflecting pools in a Charbagh palace garden. Intricate red sandstone jali lattice screens and marble pavilions rise in the background under an inky indigo night sky dusted with sharp stars and a crescent moon. Still water channels reflect the moon and flickering garden torches with mirror-like clarity.
+TERRACE ARCHITECTURE AND MOONLIT RIVER:
+The setting is a white marble open pavilion terrace surrounded by delicately
+carved marble jali screens and low balustrades. In the background, the wide
+Yamuna River glimmers under a full silver moon, reflecting misty silver ripples
+against the dark riverbanks. Soft incense smoke curls from filigree silver
+cassolettes, mingling with the cool midnight river mist.
 
-THE MUSICIAN (MIAN TANSEN):
-Seated cross-legged in the center on a Persian silk floral rug is Mian Tansen, the maestro from Gwalior:
-- In his mid-fifties, with a serene ascetic face, deep dark eyes closed in transcendent musical absorption, wearing a simple cream-colored muslin jama tied at the side, a modest cotton turban, and a rudraksha bead bracelet on his right wrist.
-- His fingers delicately pluck the bronze strings of an ancient rudra veena (or early rabab) with two large carved gourd resonators resting across his chest and knee. His entire posture conveys effortless mastery and communion with sound (Nada Brahma).
+TANSEN AND AKBAR COMPOSITION:
+At the center sits Mian Tansen on a fine Persian carpet, cross-legged, holding a
+wooden tanpura inlaid with mother-of-pearl. He is deep in musical ecstasy, eyes
+half-closed in meditative devotion, his fingers plucking the resonant strings.
+He wears a simple ecru muslin jama tied under the left armpit, a dark sash, and
+a modest turban. Reclining nearby against heavy silk bolsters on a low gilded
+couch is Emperor Akbar, dressed in an olive-green silk jama with fine gold
+thread embroidery and an understated royal turban adorned with a single pearl
+aigrette, listening in rapt, transfixed silence.
 
-THE EMPEROR AND AUDIENCE:
-Reclining upon a low royal divan with golden bolsters a short distance away is Emperor Akbar:
-- Clad in a dark emerald green brocade robe embroidered with golden floral scrolls, a feathered imperial turban adorned with a teardrop ruby sarpech, and soft velvet slippers. He leans forward with parted lips, mesmerized and profoundly moved by the melody.
-- Standing slightly behind the throne is Raja Birbal (Mahesh Das of Sidhi, MP) in Rajput court dress, watching the Emperor and musician with knowing appreciation.
-- Attendants holding long peacock-feather fans (morchel) stand like statues, completely immobilized by the enchantment of the music.
+COURT MUSICIANS AND ATTENDANTS:
+Accompanying musicians sit quietly in the shadows: a pakhawaj player with hands
+resting ready on the dual drumheads, and an assistant softly droning a secondary
+stringed instrument. A single young eunuch attendant stands motionless near the
+pavilion arch holding a cooling peacock feather fan, absorbed in the mesmerizing
+performance.
 
-LIGHTING, ATMOSPHERE AND PALETTE:
-The scene is illuminated purely by natural nocturnal sources: silvery blue moonlight washing over the white marble terraces and dark waters, contrasted sharply with the warm, dancing orange and golden light from tall brass floor candelabras (shamadan) and floating terracotta diyas. A thin, delicate veil of fragrant night mist and agarwood incense smoke drifts across the water, catching the torchlight. Palette: midnight indigo, deep emerald, shimmering silver, warm candle amber, and imperial gold.
+LIGHTING AND TONAL RANGE:
+Luminous chiaroscuro contrast between cool silvery blue moonlight washing over
+the marble terrace and warm golden amber glow emanating from silver standing oil
+lamps with glass chimneys placed near the musicians. The palette blends deep
+indigo night, silver moonlit water, ivory marble, warm saffron, and burnished
+gold.
 
-COMPOSITION AND STYLE:
-Masterful chiaroscuro oil painting inspired by Georges de La Tour and Rembrandt, executed with the delicate ornamental refinement of Mughal miniature art; 50mm portrait perspective capturing the deep psychological intimacy of the performance.
+CAMERA SPECIFICATIONS:
+Wide-aperture 50mm portrait lens at f/2.2 creating smooth atmospheric bokeh in
+the moonlit river background while maintaining exquisite sharpness on Tansen's
+hands and Akbar's captivated face.
 
 NEGATIVE CONSTRAINTS:
-Strictly zero text, no musical notations on paper, no letters, no words, no signatures, no watermarks, no anachronisms. --ar 16:9 --style raw --v 6.0
+Strictly zero text inside the image, no modern instruments, no electric
+lighting, no harmoniums, no microphones, no watermarks, no artist signature.
+--ar 16:9 --style raw --v 6.0
 ```
 
 ---
 
 ### SCENE HIS-04: The Royal Coronation of Chhatrapati Shivaji Maharaj at Raigad (6 June 1674)
-- **Lines of Specification**: 60 lines
-- **Subject**: The Vedic Rajyabhisheka ceremony of Chhatrapati Shivaji Maharaj at the hill fortress of Raigad, establishing the Maratha Swarajya.
-- **Pedagogical Objective**: Illustrates the foundation of the Maratha Empire, the institutional role of the Ashtapradhan council, and the revival of indigenous sovereign statecraft.
+- **Lines of Specification**: 43 lines (Standard: 30 to 100 LOC)
+- **Subject**: Coronation of Shivaji Maharaj with Gaga Bhatt consecrating the golden throne at Raigad Fort
+- **Aspect Ratio**: 16:9 (Nano Banana 2.1)
 - **Detailed Omni Flow Prompt**:
-```
-A monumental historical epic oil painting capturing the formal coronation (Rajyabhisheka) of Chhatrapati Shivaji Maharaj on the morning of 6 June 1674 on the summit citadel of Raigad Fort in the Western Ghats.
+```text
+A grand epic historical oil painting capturing the solemn royal coronation
+(Rajyabhishek) of Chhatrapati Shivaji Maharaj at Raigad Fort on 6 June 1674,
+establishing the sovereign Maratha Swarajya.
 
-FORTRESS ARCHITECTURE AND MOUNTAIN VISTA:
-The coronation takes place on the vast stone terrace of the Rajbhavan atop Raigad citadel. The massive black basalt stone battlements and carved stone balconies of the palace overlook a breathtaking panoramic vista of the rugged Sahyadri mountain ranges, with deep valleys blanketed in early morning monsoon mist and dramatic cloud formations catching the radiant rays of dawn.
+MEGHADAMBARI AND GOLDEN THRONE:
+Inside the high stone coronation sabha hall atop the mist-shrouded mountain
+fortress of Raigad, the central focus is the monumental 32-maund solid gold
+throne (Simhasana) crowned with eight carved gold lotus pillars supporting an
+ornate ceremonial canopy (Meghadambari) draped with pearls and emerald tassels.
 
-THE CORONATION DAIS AND CHHATRAPATI:
-In the center of the terrace upon a multi-tiered marble dais sits the magnificent 32-maund golden throne (Sinhasana), supported by eight carved golden pillars shaped like lions and elephants, topped by an embroidered gold parasol (Chhatra) with pearl fringes:
-- Chhatrapati Shivaji Maharaj sits erect upon the throne, a heroic 44-year-old sovereign with a sharp aquiline nose, neatly trimmed pointed beard, intelligent dark eyes radiating supreme determination, and an aura of profound civilizational destiny.
-- He wears a pristine white silk angarkha coat embroidered with gold filigree, crimson silk trousers, an ornate Maratha pagadi (turban) adorned with pearls and an emerald kalgi plume, and the sacred Bhavani Talwar sword resting across his knees.
+SHIVAJI MAHARAJ AND GAGA BHATT:
+Chhatrapati Shivaji Maharaj sits crowned upon the golden throne, radiating
+sovereign power, righteous moral authority, and deep humility. He is in his mid-
+forties, with a noble trimmed beard, penetrating eyes, wearing an unstitched
+saffron silk pitambar, a pearl-encrusted royal turban adorned with a jewel-
+encrusted kalgi, and a heavy gold necklace holding the sacred tiger claw pendant
+(Vagh Nakh). Standing beside the throne on an elevated platform is Pandit Gaga
+Bhatt, the renowned Vedic scholar of Varanasi, pouring holy water from seven
+sacred rivers through a pierced golden vessel over Shivaji's head while chanting
+Vedic consecration mantras.
 
-THE VEDIC RITUAL AND ASHTAPRADHAN COUNCIL:
-- Standing to the right of the throne upon the dais is the venerable 70-year-old scholar Pandit Gaga Bhatt of Varanasi, wearing saffron silk robes and rudraksha malas, holding aloft a golden sacred pitcher (kumbha) filled with holy river waters, chanting Vedic consecration mantras as he sprinkles droplets over the sovereign.
-- Surrounding the throne are the eight newly invested ministers of the Ashtapradhan Council (Peshwa Moropant Pingle, Senapati Hambirrao Mohite in full steel chainmail and helmet, Nyayadhish, Amatya), standing in disciplined order holding royal emblems (the golden staff, the flywhisk, the twin state drums).
-- Maratha Mavali infantrymen and cavalry commanders line the stone ramparts holding high the saffron swallow-tailed Jaripatka flags fluttering fiercely in the mountain breeze.
+ASSEMBLY OF MINISTERS AND WARRIORS:
+Flanking the throne are the eight ministers of the Ashta Pradhan Council,
+including Moropant Trimbak Pingle and Ramchandra Pant Amatya, dressed in white
+dhotis and red Peshwa turbans. Maratha Mavala commanders with curved talwar
+swords and hide shields stand at attention, alongside British envoy Henry
+Oxenden watching from the guest gallery with a small delegation.
 
-LIGHTING, ATMOSPHERE AND EMOTION:
-Radiant golden sunrise breaks through the Sahyadri clouds, illuminating the golden throne and the sovereign in a blaze of brilliant morning light. Incense smoke from Vedic sacrificial fire altars (havan kunds) drifts across the stone floor, mingling with fresh marigold and lotus flower petals strewn across the carpets. A feeling of momentous historical vindication, sovereign self-respect, and martial majesty.
+LIGHTING, ATMOSPHERE AND COLOR:
+Brilliant morning sunbeams break through mountain fog rolling over the Sahyadri
+cliffs, illuminating drifting sandalwood incense smoke and golden saffron powder
+scattered across the stone pavement. Saturated, regal palette of saffron orange,
+burnished gold, crimson silk, natural stone grey, and deep emerald green.
 
-ARTISTIC EXECUTION:
-Grand heroic realism in the style of Vasudeo Kamath and Raja Ravi Varma; wide 28mm dynamic low-angle composition accentuating the architectural height of the throne against the endless Sahyadri sky.
+CAMERA AND TECHNICAL PARAMETERS:
+Wide-angle 28mm lens perspective framed from the main court aisle looking up
+toward the golden throne; master historical realist painting in the tradition of
+Raja Ravi Varma and Horace Vernet.
 
-NEGATIVE DIRECTIVES:
-Zero words, no letters, no written banners, no modern flags, no text on stones, no watermarks, no signatures. --ar 16:9 --style raw --v 6.0
+NEGATIVE CONSTRAINTS:
+Strictly zero text, no modern flags, no post-1947 symbols, no plastic, no
+electric lights, no watermarks, no artist signature. --ar 16:9 --style raw --v
+6.0
 ```
 
 ---
 
 ### SCENE HIS-05: Devi Ahilyabai Holkar Holding Open Court at Maheshwar (c. 1785 CE)
-- **Lines of Specification**: 58 lines
-- **Subject**: Devi Ahilyabai Holkar presiding over the open public darbar on the stone ramparts of Maheshwar Fort overlooking the sacred Narmada River.
-- **Pedagogical Objective**: Scaffolds the eighteenth-century administrative model of Malwa, illustrating Ahilyabai's personal accessibility, separation of civil-military powers, and maternal trusteeship.
+- **Lines of Specification**: 44 lines (Standard: 30 to 100 LOC)
+- **Subject**: Rani Ahilyabai Holkar holding public daily court with Shiva lingam on the banks of the Narmada
+- **Aspect Ratio**: 16:9 (Nano Banana 2.1)
 - **Detailed Omni Flow Prompt**:
-```
-A deeply evocative, serene historical realism painting of Devi Ahilyabai Holkar holding an open public audience (darbar) on the stone riverfront terrace of the Maheshwar Fort overlooking the sacred Narmada River around 1785 CE.
+```text
+A reverent, hyper-detailed historical oil painting portraying Devi Ahilyabai
+Holkar holding her daily open public court (Darbar) inside the riverfront palace
+fort at Maheshwar overlooking the sacred Narmada River around 1785 CE.
 
-RIVERFRONT FORTRESS ARCHITECTURE:
-The assembly gathers on an open stone pavilion of the majestic Ahilya Fort, constructed from warm beige sandstone with intricately carved stone jali railings, ornate corbels, and arched doorways. Below the pavilion, wide, sweeping stone steps (the famous Ahilya Ghats) descend to the broad, shimmering Narmada River, where pilgrims bathe in the holy waters and traditional wooden ferry boats glide across the tranquil current.
+MAHESHWAR FORT PAVILION AND RIVERFRONT:
+The setting is an open stone pavilion of the Maheshwar Fort built from local
+sandstone, featuring intricately carved stone pillars, jharokha balconies, and
+wide steps descending directly to the broad, flowing Narmada River. In the
+background, pilgrims and sadhus bathe peacefully on the ghats, while sacred
+temple spires rise against a golden afternoon sky.
 
-THE QUEEN-TRUSTEE (DEVI AHILYABAI):
-Seated modestly upon a simple white cotton floor bolster (gaddi) laid upon the stone floor is Devi Ahilyabai Holkar:
-- In her early sixties, with a tranquil, deeply compassionate yet authoritative face, marked by inner discipline and pious devotion.
-- She wears an unadorned, pure white handloom cotton saree with a narrow red border, draped over her head according to Maratha tradition, completely free of gold ornaments or royal ostentation.
-- In her lap she cradles a small, black stone Shivalinga (Bana Linga) between both hands, signifying that she rules merely as a humble trustee in the name of Lord Shiva.
+AHILYABAI HOLKAR AND HER COURT:
+Devi Ahilyabai sits simply upon a modest cushioned white gaddi on the stone
+floor, completely devoid of imperial ostentation. She is in her late fifties,
+wearing an austere, unbordered white handspun cotton saree reflecting her life
+as a pious widow and ascetic ruler. In her hands, she reverently cradles a small
+black stone Shiva lingam (Narmadeshwar), through which she dedicated all state
+governance to Lord Shiva. Her face radiates calm judicial wisdom, compassion,
+and uncompromising rectitude.
 
-THE PUBLIC AUDIENCE AND CITIZEN PETITIONERS:
-Before the Queen kneel diverse ordinary subjects of Malwa presenting grievances without fear or barriers:
-- An impoverished Bundelkhand farmer with folded hands explaining a drought tax petition.
-- A Bhil tribal woman from the Vindhyan hills wearing traditional brass bangles and a coarse red wrap, presenting a village forest dispute.
-- A Maheshwari master weaver presenting a bolt of newly woven gossamer silk-cotton fabric featuring the distinctive geometric temple-border design.
-- Sitting nearby on the floor are royal scribes recording decrees on handmade paper rolls, while elderly ministers and female bodyguards in simple uniforms watch over the proceedings with respectful deference.
+PETITIONERS AND MINISTERS:
+Before her sit common citizens presenting petitions without intermediaries: a
+poor Bundelkhand farmer holding crop samples, an elderly weaver woman displaying
+a finely woven Maheshwari cotton-silk saree with geometric borders, and a
+merchant waiting patiently. To her side sit trusted ministers, led by Tukoji Rao
+Holkar in Maratha military attire, and royal scribes recording decrees on
+handmade paper scrolls.
 
-LIGHTING, ATMOSPHERE AND PALETTE:
-Gentle, diffused morning river light washes over the scene, casting soft shadows across the stone floor. Morning mist rising from the Narmada softens the distant opposite riverbank. The atmosphere is one of profound moral calm, incorruptible justice, and maternal benevolent governance. Natural palette: river blues, warm sandstone beige, pure white cotton, deep terracotta red, and dark river stones.
+LIGHTING, TEXTURE AND MOOD:
+Warm golden late-afternoon sunlight reflects off the rippling currents of the
+Narmada River, casting soft shimmering patterns across the carved sandstone
+ceiling of the pavilion. The mood is peaceful, incorruptible, maternal, and
+profoundly just. Soft palette of stone ochre, flowing river grey, white cotton,
+raw linen, and gentle evening amber.
 
-COMPOSITION:
-Eye-level 35mm intimate narrative composition emphasizing the absence of barriers between sovereign and citizen; painted with the sensitive psychological realism and exquisite light handling of Peder Severin Kroyer.
+CAMERA AND TECHNICAL PARAMETERS:
+Medium-wide 35mm lens positioned at floor level to match the seated height of
+the queen, emphasizing accessibility and egalitarian governance; rendered in the
+classical 19th-century academic realism style.
 
-NEGATIVE INVARIANTS:
-No modern objects, no text on paper scrolls, no words, no letters, no signatures, no watermarks, no typography anywhere. --ar 16:9 --style raw --v 6.0
+NEGATIVE CONSTRAINTS:
+Strictly zero text, no writing on petitions, no signs, no modern boats on the
+river, no plastic, no watermarks, no artist signature. --ar 16:9 --style raw --v
+6.0
 ```
 
 ---
 
 ### SCENE HIS-06: The Cannon Martyrdom of Raja Shankar Shah and Kunwar Raghunath Shah (18 September 1857)
-- **Lines of Specification**: 56 lines
-- **Subject**: The supreme anti-colonial sacrifice of the 70-year-old Gond King Raja Shankar Shah and his son Kunwar Raghunath Shah at Jabalpur.
-- **Pedagogical Objective**: Provides visual emotional gravity for the 1857 Revolt in Mahakoshal, commemorating tribal-royal leadership and anti-colonial martyrdom in Madhya Pradesh.
+- **Lines of Specification**: 47 lines (Standard: 30 to 100 LOC)
+- **Subject**: Gond royal martyrs Raja Shankar Shah and Kunwar Raghunath Shah facing British cannon martyrdom at Jabalpur
+- **Aspect Ratio**: 16:9 (Nano Banana 2.1)
 - **Detailed Omni Flow Prompt**:
-```
-A profoundly moving, tragic historical painting capturing the heroic final moments of Gond King Raja Shankar Shah and his son Kunwar Raghunath Shah before two British artillery cannons on the cantonment parade ground at Jabalpur on the morning of 18 September 1857.
+```text
+A poignant, monumental tragic history painting capturing the supreme martyrdom
+of the Gond royal freedom fighters, 73-year-old Raja Shankar Shah and his
+40-year-old son Kunwar Raghunath Shah, at Jabalpur on 18 September 1857.
 
-CANTONMENT SETTING:
-The execution takes place on the vast, dusty, dry parade ground of the British 52nd Native Infantry regiment at Jabalpur. In the background rise the austere brick and stucco barracks of the colonial garrison, flanked by dusty banyan trees under a blazing, dry, pale-yellow Indian late-monsoon sky.
+THE JABALPUR CANTONMENT PARADE GROUND:
+The grim setting is the barren, dust-swept military parade ground of the British
+cantonment at Jabalpur under a heavy, overcast monsoon sky with dark grey storm
+clouds gathering over the distant craggy hills of Garha-Mandla. In the
+background stand red-brick colonial barracks, British regiment cavalry horses,
+and silent crowds of Indian townspeople and tribal citizens held back by armed
+British sentries.
 
-THE MARTYRS:
-Bound securely with thick hemp ropes across the black iron muzzles of two heavy British 9-pounder field artillery guns are father and son:
-- Raja Shankar Shah, the venerable 70-year-old Gond king, descendant of the royal house of Garha-Mandla, stands tall with an untamed silver beard, a regal wrinkled brow, and a magnificent erect posture. His chest is bound to the cannon barrel, yet his head is held defiantly high, his eyes looking up towards the heavens with calm transcendence.
-- Beside him at the second cannon stands his young, athletic son Kunwar Raghunath Shah, mirroring his father's fearless composure, his jaw set in courageous resolve.
-- Both wear simple traditional Gond royal cotton dhotis and torn kurtas; neither flinches nor pleads for mercy. Their lips move softly as they silently recite their patriotic verses invoking the goddess Kali to destroy the foreign oppressors.
+THE MARTYRS AND THE CANNONS:
+In the center foreground, two massive black iron field artillery cannons are
+positioned facing the viewer. Bound firmly to the mouths of the two cannons with
+heavy hemp ropes are the heroic Gond rulers:
+- Raja Shankar Shah, with long silver hair and flowing white beard, stands
+upright and unbent with supreme spiritual defiance and calm courage, looking
+directly toward heaven as he silently recites his devotional anti-colonial
+battle hymn to Goddess Kali.
+- Kunwar Raghunath Shah stands beside his father at the adjacent cannon,
+muscular and resolute, his eyes locked in uncompromising contempt upon the
+British execution officers.
+Both martyrs wear simple traditional Gond royal cotton dhotis, their bare chests
+exposed, radiating absolute dignity and fearlessness in the face of brutal
+colonial vengeance.
 
-THE COLONIAL MILITARY CONTINGENT:
-Behind the cannons stand British colonial officers in scarlet wool tunics, white cross-belts, and dark shako hats with plumes:
-- British Deputy Commissioner Lieutenant-Colonel E. Clarke sits mounted on a black horse, stern, tense, and unnerved by the serene courage of the two condemned royals.
-- A British artillery sergeant stands poised with a smoldering linstock fuse hovering near the cannon touchhole.
-- Surrounding the perimeter of the field are ranks of Indian sepoys with fixed bayonets, their faces betraying suppressed anguish, horror, and boiling rebellion. Beyond them, hundreds of weeping Jabalpur citizens watch in heartbroken reverence.
+BRITISH OFFICERS AND FIRING SQUAD:
+To the side, British colonial artillery officers in scarlet tunics, white
+crossbelts, and dark shakos stand stiffly, with Deputy Commissioner Lieutenant
+Herbert holding the death warrant, while gunners hold smoldering linstocks ready
+to touch the touchholes of the cannons.
 
-LIGHTING, DUST AND EMOTIONAL DRAMA:
-Blinding, harsh September midday sun casts stark, pitch-black shadows upon the dry, cracked red earth. Swirling dust catches the light like gold dust. The emotional atmosphere is electric with agonizing sorrow, sublime heroic dignity, and the imminent explosion of anti-colonial fury. Dramatic chiaroscuro with intense high-key highlights.
+LIGHTING, ATMOSPHERE AND EMOTION:
+Cold, dramatic monsoon chiaroscuro lighting: a solitary shaft of pale silvery
+light breaks through the dark rain clouds, illuminating the two martyrs with
+heroic radiance while leaving the British firing squad in sombre, muted shadow.
+Deeply tragic, heroic, and immortal atmosphere.
 
-STYLE AND PARAMETERS:
-Epic historical tragedy rendered with the uncompromising realism of Francisco Goya's Third of May 1808 and Vasily Vereshchagin; wide 35mm composition emphasizing both the isolation of the martyrs and the vast imperial machinery arrayed against them.
+CAMERA SPECIFICATIONS:
+Low-angle 35mm lens perspective looking up at the martyrs, emphasizing their
+moral supremacy and eternal sacrifice; historical academic realism style in the
+tradition of Vasily Vereshchagin's Suppression of the Indian Mutiny.
 
-NEGATIVE RESTRICTIONS:
-Strictly zero text, no words, no letters on cannons, no unit banners, no typography, no watermarks, no signatures. --ar 16:9 --style raw --v 6.0
+NEGATIVE CONSTRAINTS:
+Strictly zero text, no labels, no signs, no modern elements, no flags, no
+watermarks, no artist signature. --ar 16:9 --style raw --v 6.0
 ```
 
 ---
 
 ### SCENE HIS-07: Tantia Bhil: Guerrilla Operations in the Satpura Ravines (c. 1885 CE)
-- **Lines of Specification**: 55 lines
-- **Subject**: Tribal freedom fighter Tantia Bhil (Tantia Mama) operating across the rugged Satpura forests and distributing confiscated provisions to rural villagers.
-- **Pedagogical Objective**: Visualizes the subaltern tribal resistance in Nimar, highlighting guerrilla tactics, terrain mastery, and the folk-hero status of the Robin Hood of India.
+- **Lines of Specification**: 42 lines (Standard: 30 to 100 LOC)
+- **Subject**: Tantia Mama and tribal freedom fighters planning guerrilla ambush in the ravines of Nimar
+- **Aspect Ratio**: 16:9 (Nano Banana 2.1)
 - **Detailed Omni Flow Prompt**:
-```
-A gritty, dynamic frontier-realism historical painting depicting tribal hero Tantia Bhil (Tantia Mama) in the rugged sandstone ravines and teak forests of the Satpura mountains in Nimar, Madhya Pradesh, around 1885 CE.
+```text
+A dynamic, dramatic historical oil painting depicting the legendary tribal
+freedom fighter Tantia Bhil (Tantia Mama) and his guerrilla company planning an
+ambush against British colonial forces in the rugged sandstone ravines of the
+Satpura hills near Nimar around 1885 CE.
 
-RUGGED SATPURA FRONTIER LANDSCAPE:
-The scene is set on a rocky sandstone escarpment overlooking a deep, shadow-drenched gorge along the Khandwa-Mhow border. Dense monsoon foliage, thorny babool thickets, and giant teak trees with broad green leaves frame the mountain crags. Far below in the gorge, a dusty wagon trail winds through the river bed.
+RUGGED SATPURA WILDERNESS SETTING:
+The setting is a narrow, rocky gorge flanked by sheer basalt and sandstone cliff
+faces overgrown with thorny acacia, dry bamboo thickets, and towering teak
+trees. Dry autumn leaves litter the ravine floor, where a small mountain stream
+trickles through smooth granite boulders. In the distance, the rugged peaks of
+the Satpura and Vindhya mountains meet under a fiery sunset.
 
-THE HERO (TANTIA BHIL):
-Standing atop a prominent rock outcrop is Tantia Bhil:
-- An athletic, wiry, muscular Bhil warrior in his early forties, with sun-darkened copper skin, high cheekbones, intense intelligent dark eyes, and a prominent dark mustache.
-- He wears a short coarse cotton dhoti tied tightly above the knees, a rough dark-red turban cloth wrapped around his head, and a bandolier of cartridges across his chest alongside a traditional leather quiver.
-- Across his shoulder rests a heavy bamboo recurve bow, while his hand rests on the hilt of a traditional curved hunting dagger (katar) tucked into his waist cloth. His posture is alert, coiled, and master of the wilderness.
+TANTIA BHIL AND TRIBAL COMRADES:
+Perched alertly atop a flat sandstone outcrop in the center foreground, Tantia
+Bhil is depicted in his prime, a lean, muscular warrior in his forties with
+sharp, intelligent eyes, a rugged sunburnt face, and a determined jawline. He
+wears a coarse dark cotton loincloth, a red turban twisted around his head, and
+a brass-buckled leather cartridge belt across his chest. He holds a captured
+British Martini-Henry rifle with casual familiarity, while his traditional Bhil
+bow and a quiver of barbed arrows rest against the boulder beside him.
 
-THE TRIBAL GUERRILLA BAND AND VILLAGERS:
-In the shaded clearing behind the rock crag:
-- Fellow Bhil warriors in traditional tribal attire are unloading sacks of wheat grain, lentils, and bolts of cotton cloth from a captured British supply wagon that sits halted on the mountain track.
-- Impoverished tribal women, elderly villagers, and children gathered from nearby forest hamlets receive the provisions with tears of relief and reverence.
-- Lookouts perched high in nearby teak trees scan the distant horizon with bamboo signaling pipes, guarding against British mounted police patrols.
+GUERRILLA GROUP AND VILLAGE SOLIDARITY:
+Surrounding him are trusted Bhil comrades crouched in camouflage among the
+rocks: young warriors armed with bamboo bows and spears, and an alert scout
+signaling from a high ridge. A local tribal villager quietly delivers a basket
+of roasted forest grains and information on British troop movements,
+highlighting Tantia's popular role as the beloved Robin Hood of the Masses.
 
-LIGHTING, COLOR AND ATMOSPHERE:
-Dramatic late-afternoon golden hour illumination washes the sandstone cliff faces in fiery ochre, copper, and amber tones. Sunbeams pierce through the thick forest canopy, creating dramatic diagonal shafts of dust and pollen. The atmosphere is raw, heroic, deeply protective, and fiercely independent. Palette: rich earthy ochre, deep forest green, raw sienna, weathered granite gray, and warm skin tones.
+LIGHTING, PALETTE AND MOOD:
+Dramatic golden-hour twilight illumination: fiery orange and crimson rays from
+the setting sun strike the upper cliff edges, casting long deep violet and amber
+shadows across the gorge. The scene conveys vigilant intelligence, untamed
+forest freedom, and resolute anti-colonial guerrilla resistance.
 
-COMPOSITION AND TECHNICAL EXECUTION:
-Low-angle heroic 35mm composition framing Tantia against the soaring sky and cliffs; executed in the rugged realism of Howard Pyle and N.C. Wyeth, with crisp detail on musculature, weaponry, and botanical textures.
+CAMERA SPECIFICATIONS:
+Wide-angle 28mm dynamic composition from low in the ravine looking upward toward
+the cliff ledges; crisp rendering of rocky textures, coarse handloom textiles,
+and dense scrub foliage.
 
-NEGATIVE INVARIANTS:
-No modern firearms, no post-1900 items, strictly zero text on grain sacks, no words, no letters, no signage, no watermarks, no typography. --ar 16:9 --style raw --v 6.0
+NEGATIVE CONSTRAINTS:
+Strictly zero text, no written signs, no modern clothes, no synthetic materials,
+no watermarks, no artist signature. --ar 16:9 --style raw --v 6.0
 ```
 
 ---
 
 ### SCENE HIS-08: Netaji Subhas Chandra Bose Reviewing the INA and Rani of Jhansi Regiment (Singapore, 1943)
-- **Lines of Specification**: 56 lines
-- **Subject**: Netaji Subhas Chandra Bose inspecting the soldiers of the Indian National Army (Azad Hind Fauj) and the women soldiers of the Rani of Jhansi Regiment on the Padang in Singapore.
-- **Pedagogical Objective**: Replaces dense narrative text on the INA with an inspiring historical scene plate depicting gender-inclusive anti-colonial armed struggle and Netaji's supreme military command.
+- **Lines of Specification**: 44 lines (Standard: 30 to 100 LOC)
+- **Subject**: Netaji reviewing the Indian National Army and Captain Lakshmi Swaminathan in Singapore
+- **Aspect Ratio**: 16:9 (Nano Banana 2.1)
 - **Detailed Omni Flow Prompt**:
-```
-A stirring, monumental historical oil painting capturing Netaji Subhas Chandra Bose reviewing troops of the Azad Hind Fauj (Indian National Army) and the women soldiers of the Rani of Jhansi Regiment on the sunlit Padang in Singapore in late October 1943.
+```text
+A stirring, monumental historical painting depicting Netaji Subhas Chandra Bose
+reviewing the soldiers of the Indian National Army (Azad Hind Fauj) and the
+women's Rani of Jhansi Regiment on the Padang parade grounds in Singapore in
+late 1943.
 
 PARADE GROUND AND TROPICAL ENVIRONMENT:
-The vast green expanse of the Padang parade ground stretches under an intense, bright tropical equatorial sky with towering cumulus clouds. In the background rise colonial stone civic buildings, lush coconut palms, and the sparkling blue waters of Singapore harbor. Flying proudly from a tall central flagpole is the 1931 Swaraj flag (saffron, white, green horizontal tricolor) emblazoned with the leaping tiger emblem of the Azad Hind movement.
+The setting is the vast grassy Padang field flanked by colonial palm trees under
+a bright equatorial tropical sky with high white cirrus clouds. In the
+background stands the historic Singapore municipal building with tall
+neoclassical columns, draped with the 1931 Indian National Congress Swaraj flag
+(horizontal tricolor of saffron, white, and green with the dark blue spinning
+wheel / charkha in the center).
 
-THE SUPREME COMMANDER (NETAJI):
-Standing at the salute in the back of an open military command vehicle is Netaji Subhas Chandra Bose:
-- A charismatic, commanding figure in his mid-forties, with a resolute square jaw, piercing determined gaze behind circular wire-rimmed spectacles, and an expression of burning patriotic will.
-- He wears an impeccably tailored khaki military service uniform with buttoned collar, Sam Browne leather belt, officer field cap with Azad Hind cockade, and tall polished black leather riding boots. His right hand is raised in a crisp, unwavering military salute.
+NETAJI IN COMMAND:
+At the center of the frame, Netaji Subhas Chandra Bose stands in commanding
+military posture, striding forward during the inspection. He is in his mid-
+forties, wearing an impeccably tailored khaki military uniform with brass
+buttons, high-necked tunic, riding breeches, polished black leather boots, and a
+matching khaki military side cap, his round wire-rimmed spectacles glinting in
+the sunlight. His face radiates supreme charismatic authority, iron resolve, and
+revolutionary vision.
 
-THE SOLDIERS AND RANI OF JHANSI REGIMENT:
-Marching past the review stand in tight, disciplined company formation:
-- In the foreground ranks march the young Indian women soldiers of the Rani of Jhansi Regiment, led by a determined Captain Lakshmi Sahgal with drawn officer sword. The women wear matching khaki bush shirts, pleated trousers, webbing belts, and side caps, holding Lee-Enfield .303 rifles with fixed bayonets at the slope with fierce military pride.
-- Behind them march companies of seasoned INA infantrymen, drawn from former POWs and civilian rubber plantation workers from Malaya, marching in rhythmic unison with high marching steps.
+THE RANI OF JHANSI REGIMENT AND INA COLUMNS:
+Marching past at strict attention to his left is the women's Rani of Jhansi
+Regiment, led by Captain Lakshmi Swaminathan in sharp khaki drill uniform with
+side cap, carrying a slung rifle and looking forward with fierce pride. Beyond
+them, concentric ranks of disciplined INA soldiers, comprising former British
+Indian Army soldiers and expatriate Indian plantation workers, stand in
+immaculate formation with bayonets fixed to their rifles.
 
-LIGHTING, COLOR AND MOOD:
-Blazing tropical morning sunlight illuminates the parade ground, glinting off polished bayonets, brass buttons, and leather belts, casting sharp dark shadows across the emerald green grass. The mood is electrifying: total dedication, military discipline, anti-imperial defiance, and national liberation. Warm cinematic color grading with rich khakis, brilliant green turf, crisp white shirts, and vibrant tricolor flags.
+LIGHTING, TEXTURE AND CINEMATOGRAPHY:
+Bright, crisp tropical morning sunlight produces razor-sharp shadows on the
+grass and brilliant metallic reflections on rifle barrels and brass belt
+buckles. Rich military palette of khaki drab, polished black leather, lush
+tropical green, saffron-white-green tricolor, and deep sky blue.
 
-COMPOSITION AND STYLE:
-Dynamic diagonal composition at a 35mm wide-angle focal length capturing both the commanding presence of Netaji and the infinite perspective of marching troops; rendered in the heroic socialist-realist tradition of Norman Rockwell and official wartime history painters.
+CAMERA SPECIFICATIONS:
+Low-angle 35mm lens perspective looking up toward Netaji, creating a powerful
+heroic composition reminiscent of 20th-century monumental history painting.
 
-NEGATIVE RESTRICTIONS:
-Strictly zero text, no unit banners with letters, no writing on uniforms, no post-1947 flags, no watermarks, no typography, no artist signature. --ar 16:9 --style raw --v 6.0
+NEGATIVE CONSTRAINTS:
+Strictly zero text, no signs, no post-1947 Ashoka Chakra flag (must be 1931
+Charkha flag only), no modern microphones, no watermarks, no artist signature.
+--ar 16:9 --style raw --v 6.0
 ```
 
 ---
@@ -423,58 +702,105 @@ Strictly zero text, no unit banners with letters, no writing on uniforms, no pos
 ## SECTION 3: VOLUME 3 (INDIAN & MP ECONOMY) MASTER SCENE PROMPTS
 
 ### SCENE ECO-01: The Agricultural Mandi and Digital Quality Discovery in Malwa
-- **Lines of Specification**: 54 lines
-- **Subject**: A modern agricultural produce marketing yard (mandi) in Madhya Pradesh illustrating the convergence of traditional agrarian toil with scientific grain assaying and electronic auctioning.
-- **Pedagogical Objective**: Provides visual scaffolding for the agricultural marketing chain, e-NAM digital trading, MSP procurement, and post-harvest quality testing in MP.
+- **Lines of Specification**: 43 lines (Standard: 30 to 100 LOC)
+- **Subject**: Modern agricultural market mandi in Madhya Pradesh with farmers, electronic assaying, and e-NAM auctions
+- **Aspect Ratio**: 16:9 (Nano Banana 2.1)
 - **Detailed Omni Flow Prompt**:
-```
-A luminous contemporary realism oil painting illustrating a modern, bustling agricultural produce market yard (Krishi Upaj Mandi) in the fertile Malwa plateau of Madhya Pradesh on a bright post-harvest morning.
+```text
+A vibrant, highly detailed contemporary economic documentary painting capturing
+the bustling morning activity inside an agricultural mandi (APMC market yard) in
+the rich black-soil Malwa plateau region of Madhya Pradesh.
 
-MANDI INFRASTRUCTURE AND LOGISTICS:
-The scene is set beneath the soaring steel-truss roof of a vast, clean, covered auction shed with polished concrete flooring. In the background, brightly painted rural transport trucks loaded with jute sacks are parked along loading bays. Stacks of gunny bags filled with harvested golden wheat and dark-brown soybeans are arranged in neat rectangular mounds along designated auction lots.
+MANDI YARD ARCHITECTURE AND ENVIRONMENT:
+The setting is a vast open-sided market shed with a high vaulted corrugated
+steel canopy supported by yellow painted industrial steel trusses. Beyond the
+roofline stretches a wide paved yard filled with colorful tractor-trolleys
+loaded with golden wheat grain and black soybean sacks under a clear blue
+morning sky. Morning sunlight filters between the steel trusses, casting
+geometric light beams across the concrete auction floor.
 
-CENTRAL AGRARIAN INTERACTION:
-In the center foreground, a multi-generational group of farmers and agricultural scientists conduct grain inspection:
-- A weathered, dignified Malwa farmer in his late fifties, with a mustache, colorful orange cotton turban, white kurta, and leather jutti shoes, pours a double handful of clean golden Sharbati wheat grains from one palm to another with proud, experienced care.
-- Beside him stands a young female agricultural assaying technician in a clean apron, using a modern stainless steel grain moisture meter and mechanical separation tray to grade the grain kernel size and moisture percentage.
-- Other farmers, grain commission agents in traditional attire, and logistics handlers observe the grading process with engaged interest around a stainless-steel sample table.
+FARMERS, TRADERS AND QUALITY ASSAYING:
+In the center foreground, a group of diverse farmers and licensed traders gather
+around an open burlap sack of premium Sharbati wheat. An experienced Malwa
+farmer wearing a white kurta and a saffron turban lets a handful of gleaming
+golden wheat grains spill through his weathered fingers. Standing beside him, an
+agricultural assaying technician in a clean blue coat uses a stainless steel
+grain moisture meter and a digital digital scale on a portable rolling testing
+cart to verify grain moisture and protein content.
 
-LIGHTING AND SENSORY TEXTURES:
-Brilliant, clean morning daylight streams in through the open sides of the warehouse, illuminating the golden dust rising from poured grain kernels in radiant shafts of light. Golden wheat grains sparkle like polished beads. Tactile fidelity: the coarse texture of woven jute gunny sacks; the mirror finish of stainless-steel testing trays; the rough, soil-stained hands of farmers contrasting with smooth mechanical instruments. Warm golden and amber tones dominate the color palette.
+AUCTION PLATFORM AND DIGITAL TRADE:
+In the background, licensed commission agents and mandi officials gather around
+an electronic auction display board on the shed wall, where bid prices are being
+updated in real time. Nearby, a farmer checks his smartphone with a smile of
+satisfaction upon receiving an instant direct bank transfer confirmation for his
+produce.
 
-COMPOSITION AND STYLE:
-Humanist social realism painted with the rich atmospheric dignity of Jean-Francois Millet and Diego Rivera; medium-wide 35mm lens framing capturing both human livelihood and technological modernization in Indian agriculture.
+LIGHTING, TEXTURE AND REALISM:
+Warm golden morning sunlight contrasts with cool blue canopy shadows,
+highlighting the tactile textures of burlap sacks, shimmering golden wheat
+grains, polished steel scales, and weathered farmer hands. Palette of golden
+wheat amber, deep terracotta soil, steel blue, and crisp white cotton.
+
+CAMERA SPECIFICATIONS:
+Medium 35mm lens perspective capturing the intersection of traditional
+agricultural hard work with modern transparent digital price discovery;
+photographic realism style.
 
 NEGATIVE CONSTRAINTS:
-Strictly zero text on screens, no numbers on digital displays, no writing on sacks, no signage on trucks, no words, no letters, no watermarks, no logos, no typography. --ar 16:9 --style raw --v 6.0
+Strictly zero text, no legible numbers on digital screens, no readable words on
+sacks or signboards, no brand logos, no watermarks, no artist signature. --ar
+16:9 --style raw --v 6.0
 ```
 
 ---
 
 ### SCENE ECO-02: Reserve Bank of India: Institutional Architecture and Monetary Vault
-- **Lines of Specification**: 52 lines
-- **Subject**: The classical institutional grandeur of the Reserve Bank of India headquarters, contrasting external stone sovereignty with subterranean bullion security.
-- **Pedagogical Objective**: Replaces dry institutional text on central banking with a powerful architectural visualization of monetary sovereignty, gold reserves, and currency integrity.
+- **Lines of Specification**: 41 lines (Standard: 30 to 100 LOC)
+- **Subject**: Historic RBI headquarters Mumbai with Yaksha statues and gold bullion vault reserves
+- **Aspect Ratio**: 16:9 (Nano Banana 2.1)
 - **Detailed Omni Flow Prompt**:
-```
-A grand architectural and institutional realism painting capturing the symbolic and physical majesty of India's central banking authority.
+```text
+A majestic architectural and institutional history painting depicting the
+Reserve Bank of India (RBI) headquarters at Mint Road in Mumbai, blending
+classical institutional architecture with the inner subterranean security of the
+national gold and currency vault.
 
-ARCHITECTURAL SPLIT-LEVEL COMPOSITION:
-The painting utilizes an artistic cross-sectional architectural perspective:
-- The upper two-thirds depicts the monumental stone facade and classical entrance of the Reserve Bank of India headquarters. Massive dressed granite ashlar blocks and soaring neoclassical pilasters frame the entrance. Flanking the imposing bronze entrance doors are the iconic monumental stone sculptures of the Yaksha (holding a bag of wealth) and Yakshini (holding a wheel of industry and grains), sculpted in the ancient classical style of the Didarganj Yakshi, representing eternal guardians of national prosperity.
-- The lower one-third reveals an artistic subterranean cutaway into the high-security monetary bullion vaults beneath the bedrock.
+SPLIT INSTITUTIONAL COMPOSITION:
+The composition features an artistic cross-sectional view: the upper two-thirds
+captures the grand neoclassical exterior of the historic RBI building at dusk,
+while the lower third reveals the reinforced subterranean monetary vault deep
+below.
 
-THE SUBTERRANEAN BULLION VAULT:
-Within the vault chamber, guarded by an open colossal circular stainless-steel bank vault door with polished gear teeth and massive locking bolts, rows of gleaming pure gold bullion ingots are stacked in interlocking brick formations upon heavy reinforced steel pallets. A high-security banking official in a tailored suit and security officers in formal uniform inspect the gold inventory with clipboards under cool, recessed security lighting.
+UPPER FAÇADE AND YAKSHA SCULPTURES:
+The upper exterior showcases the monumental grey stone façade of the Reserve
+Bank building, framed by massive neoclassical fluted columns and soaring stone
+arches. Flanking the grand main entrance are the colossal, iconic stone statues
+of the Yaksha and Yakshini sculpted by Ramkinkar Baij, representing divine
+guardianship of wealth and material prosperity. Warm amber light glows from the
+tall arched executive windows where the Monetary Policy Committee meets.
 
-LIGHTING, COLOR AND INSTITUTIONAL GRAVITY:
-The exterior street level is bathed in warm, early morning Mumbai coastal light, casting deep architectural shadows within the recessed stone porticos. In contrast, the subterranean vault glows with the rich, deep, hypnotic yellow radiance of pure gold bullion contrasting against cold gunmetal steel and dark granite. The total impression is one of unshakeable institutional stability, monetary sovereignty, and macroeconomic permanence.
+LOWER VAULT AND MONETARY RESERVES:
+Below the street level, the subterranean vault is protected by a massive
+circular steel blast door with heavy polished chrome locking bolts. Inside the
+secure vault chamber, endless steel racks hold gleaming stacks of standardized
+24-karat gold bullion bars and sealed currency chests under bright security
+lighting, watched over by formal central bank guards.
 
-TECHNICAL PARAMETERS:
-Low-angle 24mm architectural perspective conveying immense mass and weight; rendered with the precise architectural draftsmanship of Giovanni Battista Piranesi combined with modern photorealistic oil painting techniques.
+LIGHTING, ATMOSPHERE AND MOOD:
+Dusk exterior lighting: deep indigo evening sky over south Mumbai with warm
+tungsten illumination lighting up the stone arches and Yaksha sculptures,
+contrasting with the clinical, brilliant gold and chrome reflections inside the
+subterranean vault. Atmosphere of unshakable institutional stability, sovereign
+monetary trust, and macroeconomic security.
 
-NEGATIVE RESTRICTIONS:
-Strictly zero text, no currency symbols, no rupee signs, no numbers on gold bars, no letters on walls, no watermarks, no typography anywhere in the image. --ar 16:9 --style raw --v 6.0
+CAMERA AND TECHNICAL COMPOSITION:
+Architectural 24mm tilt-shift lens perspective maintaining perfectly straight
+vertical lines; academic realism style in the tradition of institutional
+architectural illustration.
+
+NEGATIVE CONSTRAINTS:
+Strictly zero text, no bank names, no currency serial numbers, no legible words
+on seals, no watermarks, no artist signature. --ar 16:9 --style raw --v 6.0
 ```
 
 ---
@@ -482,61 +808,101 @@ Strictly zero text, no currency symbols, no rupee signs, no numbers on gold bars
 ## SECTION 4: VOLUME 4 (GENERAL ENGLISH PAPER V) MASTER SCENE PROMPTS
 
 ### SCENE ENG-01: The Botanical Root-Morpheme Tree of the English Language
-- **Lines of Specification**: 50 lines
-- **Subject**: An elaborate vintage botanical illustration conceptualizing the etymological growth of English vocabulary from classical Latin and Greek roots into prefixes, suffixes, and compound word leaves.
-- **Pedagogical Objective**: Replaces memorization tables with an intuitive visual metaphor for morphological word formation in MPPSC Paper V.
+- **Lines of Specification**: 39 lines (Standard: 30 to 100 LOC)
+- **Subject**: Allegorical botanical tree showing Latin, Greek, Germanic roots branching into modern vocabulary
+- **Aspect Ratio**: 16:9 (Nano Banana 2.1)
 - **Detailed Omni Flow Prompt**:
-```
-An exquisite vintage 19th-century scientific botanical illustration depicting a grand, sprawling ancient deciduous tree that visually symbolizes the morphological architecture of the English language.
+```text
+A rich, allegorical natural history painting depicting the English vocabulary as
+a monumental botanical ancient oak tree, visualizing the etymological roots and
+morphological branches of language evolution.
 
-BOTANICAL AND LINGUISTIC ANATOMY:
-- The subterranean root system delves deep into dark, mineral-rich earth, with thick, gnarled roots dividing into two primary networks (one representing ancient Classical Greek, the other representing Imperial Latin origins).
-- The massive, sturdy central timber trunk represents foundational root morphemes (words of structure, speech, and thought), covered in rough, textured oak-like bark with deep vertical fissures.
-- The canopy divides into two balanced master boughs: the left boughs branch out into hundreds of curved structural limbs representing prefixes; the right boughs branch into complementary limbs representing suffixes.
-- Blooming from the smallest twigs are thousands of delicate, vibrant emerald-green leaves and pale-cream blossoms representing fully formed derivative words, with dew drops glistening on their tips.
+THE ANCIENT TREE AND ROOT SYSTEM:
+A colossal, ancient oak tree rises in the center of a pastoral landscape. Its
+deep, powerful underground root network is visibly exposed through an earthen
+embankment cutaway: three massive taproots descend deep into the fertile soil,
+representing the ancient linguistic foundations (Germanic Old English, Classical
+Latin, and Ancient Greek). Smaller fibrous rootlets absorb nutrients from
+Sanskrit, Celtic, and Norse strata.
 
-ARTISTIC AND ENGRAVING STYLE:
-Executed entirely in the classical aesthetic of 19th-century natural history plates by Ernst Haeckel and John James Audubon:
-- Fine, hand-engraved copperplate linework with delicate cross-hatching and stippling defining bark, root fibers, and leaf veins.
-- Rendered on heavy, aged cream vellum parchment with subtle natural watermarks and foxing along the outer margins.
-- Soft watercolor washes in muted sepia, raw umber, olive green, celadon, and dusty gold.
+THE TRUNK AND MORPHEME CANOPY:
+The massive, gnarled tree trunk represents core grammar and syntactic structure,
+rising upward into expansive spreading boughs. From these boughs sprout dense
+clusters of leafy branches representing morphological prefixes and suffixes,
+which blossom into lush flowers and fruits representing modern English words.
+Leaves of different varieties (acorns, figs, laurels) symbolize borrowed
+vocabulary from global cultures across centuries.
 
-COMPOSITION AND ATMOSPHERE:
-Centered vertical composition at a 4:3 educational ratio; perfectly balanced symmetrical growth conveying rational linguistic order, etymological depth, and intellectual beauty.
+SCHOLARLY OBSERVERS IN THE LANDSCAPE:
+In the foreground meadow beside the great tree, classical and modern scholars in
+period robes and Victorian coats sit with open botanical folios, magnifying
+glasses, and compasses, examining fallen leaves and root specimens with
+intellectual wonder. A gentle river flows past the base of the hill, symbolizing
+the fluid, living nature of human speech.
+
+LIGHTING, COLOR AND STYLE:
+Soft, warm Renaissance botanical illustration lighting reminiscent of Leonardo
+da Vinci's nature studies and John James Audubon's plates; palette of rich moss
+green, earthy umber, bark brown, parchment ivory, and warm sky blue.
+
+CAMERA SPECIFICATIONS:
+Full-length panoramic 28mm landscape perspective capturing the entire tree from
+underground root tips to the highest canopy twigs against a serene sky.
 
 NEGATIVE CONSTRAINTS:
-Strictly zero text on the tree, no letters on leaves, no words on roots, no grammar labels, no typography, no watermarks, no signatures. --ar 16:9 --style raw --v 6.0
+Strictly zero text, no written labels on roots, no words on leaves, no letters
+on tree trunk, no watermarks, no artist signature. --ar 16:9 --style raw --v 6.0
 ```
 
 ---
 
 ### SCENE ENG-02: The Syntactic Transposition Bridge: Hindi to English
-- **Lines of Specification**: 52 lines
-- **Subject**: An allegorical architectural scene depicting an ornate stone bridge spanning a river between an Indian heritage shore and a classical collegiate library shore, representing the translation bridge from SOV to SVO grammar.
-- **Pedagogical Objective**: Visually models the translation bridge for Paper V, showing how meaning is preserved across different syntactic structures without word-for-word distortion.
+- **Lines of Specification**: 41 lines (Standard: 30 to 100 LOC)
+- **Subject**: Metaphorical architectural bridge showing SOV Hindi transforming into SVO English grammar
+- **Aspect Ratio**: 16:9 (Nano Banana 2.1)
 - **Detailed Omni Flow Prompt**:
-```
-A luminous allegorical architectural landscape painting depicting a magnificent double-span classical stone bridge connecting two culturally distinct riverbanks across a wide, peaceful river at sunrise.
+```text
+A surreal yet structured allegorical architectural painting depicting an ornate
+stone bridge across a misty river, symbolizing the syntactic translation and
+grammatical transposition from Hindi (Subject-Object-Verb) to English (Subject-
+Verb-Object).
 
-THE TWO SHORES:
-- On the left riverbank rises an ornate ancient Indian sandstone pavilion (representing the Devanagari linguistic world), with scalloped arched balconies, stone jali screens, and domed chhatris carved from golden Bundelkhand sandstone.
-- On the right riverbank stands a classical collegiate library hall (representing the English linguistic world), featuring soaring pointed Gothic windows, buttressed stone towers, and arched timber doorways.
-- Between them flows a broad, serene river of clear reflective water, mist hovering gently over the current in the early morning dawn.
+THE DUAL RIVERBANKS AND ARCHITECTURAL BRIDGE:
+A broad, majestic river flowing with morning mist separates two distinct
+cultural landscapes. On the left riverbank stands an ancient Indian sandstone
+pavilion with lotus domes, representing Hindi and classical Indian languages. On
+the right riverbank stands a classical European stone library with columned
+porticos, representing English literature and administration. Connecting the two
+shores is a grand triple-arched stone bridge with sculpted balustrades.
 
-THE TRANSLATION BRIDGE:
-Connecting the two shores is an elegant, multi-arched bridge of cream stone:
-- Along the balustrades of the bridge hang ornate bronze lanterns at regular intervals, glowing with equal, warm golden light, symbolizing identical semantic weight and conceptual equivalence across languages.
-- In the center of the bridge stands a monumental balance scale made of bronze, its twin pans perfectly level, symbolizing the preservation of meaning and register without mechanical distortion.
-- Silhouetted scholars walk across the bridge carrying rolled parchment folios, facilitating cultural and intellectual exchange.
+ALLEGORICAL CARAVAN AND STRUCTURAL TRANSPOSITION:
+Crossing the bridge from left to right is an intellectual caravan of scholars,
+scribes, and symbolic vessels. Three primary sculpted stone figures or wagons
+cross the three bridge spans in distinct order: on the left entrance, they stand
+in Subject-Object-Verb sequence; as they cross the central keystones, the
+figures gracefully interchange positions along paved tracks, emerging on the
+right bank rearranged into Subject-Verb-Object sequence.
 
-LIGHTING, COLOR AND MOOD:
-Radiant early dawn sunlight rises behind the Gothic towers, casting long golden reflections across the river and bathing the Indian sandstone pavilion in warm rose-gold hues. The atmosphere is one of profound philosophical harmony, intellectual bridge-building, and linguistic synthesis. Palette: soft rose, warm sandstone ochre, misty river blue, antique bronze, and pale gold.
+WATER, LIGHT AND SCHOLARLY HARMONY:
+Beneath the bridge arches, the flowing water carries gentle ripples reflecting
+both rising dawn sunlight from the left and clear morning blue sky from the
+right. Scholars in traditional Indian angavastrams and Victorian tweed coats
+meet at the central bridge pavilion, exchanging leather-bound books and scrolls
+in mutual understanding.
 
-COMPOSITION AND STYLE:
-Masterwork allegorical realism in the tradition of Claude Lorrain and Thomas Cole; panoramic 16:9 ratio framed with high atmospheric depth and crystalline architectural detail.
+PALETTE AND ARTISTIC EXECUTION:
+Atmospheric academic allegorical style inspired by Renaissance frescoes like
+Raphael's School of Athens; warm terracotta, sand yellow, deep indigo water,
+aged marble white, and luminous morning amber.
 
-NEGATIVE DIRECTIVES:
-Strictly zero text on monuments, no letters on scrolls, no scripts, no typography, no words, no watermarks, no signatures. --ar 16:9 --style raw --v 6.0
+CAMERA SPECIFICATIONS:
+Wide-angle 24mm panoramic composition capturing the full expanse of the bridge
+and both riverbanks in perfect symmetrical perspective.
+
+NEGATIVE CONSTRAINTS:
+Strictly zero text, no letters on scrolls, no linguistic acronyms like SOV or
+SVO written anywhere, no watermarks, no artist signature. --ar 16:9 --style raw
+--v 6.0
 ```
 
 ---
@@ -544,143 +910,239 @@ Strictly zero text on monuments, no letters on scrolls, no scripts, no typograph
 ---
 
 ### SCENE HIS-09: The Great Bath and Granary Citadel at Mohenjo-daro (c. 2600 BCE)
-- Lines of Specification: 54 lines
-- Subject: The mature Harappan urban civilization featuring the water-tight brick Great Bath, citadel platform, and town planning.
-- Pedagogical Objective: Scaffolds Indus Valley hydraulic engineering, public hygiene infrastructure, and civic governance.
-- Detailed Omni Flow Prompt:
-```
-A magnificent archaeological historical realism painting recreating the Great Bath and upper citadel complex of ancient Mohenjo-daro during the mature Harappan civilization around 2600 BCE.
+- **Lines of Specification**: 37 lines (Standard: 30 to 100 LOC)
+- **Subject**: Indus Valley Civilization Great Bath, drainage system, and bustling citadel at Mohenjo-daro
+- **Aspect Ratio**: 16:9 (Nano Banana 2.1)
+- **Detailed Omni Flow Prompt**:
+```text
+A breathtaking, archaeological-grade historical reconstruction painting
+portraying the Great Bath and elevated citadel complex of Mohenjo-daro during
+the mature Harappan civilization around 2600 BCE.
 
-ARCHITECTURAL GRID AND HYDRAULIC ENGINEERING:
-In the center of the citadel platform sits the rectangular Great Bath:
-- Constructed from precision-milled fired terracotta bricks joined with fine gypsum mortar and lined with a thick layer of natural bitumen asphalt sealant.
-- Wide brick staircases with rounded stone edging descend into the pristine emerald water from the northern and southern ends.
-- Surrounding the bath is a colonnaded brick portico opening onto dressing cubicles and a well room. In the background rises the massive brick podium of the Great Granary with ventilation channels, and the high defensive mud-brick ramparts of the citadel overlooking the lower residential city grid.
+THE GREAT BATH ARCHITECTURE AND WATER ENGINEERING:
+In the center foreground is the famous rectangular Great Bath, constructed of
+finely fitted baked bricks lined with bitumen (natural asphalt) sealant to make
+it completely waterproof. Wide, gentle brick steps descend into the pool from
+north and south ends. The bath is surrounded by a colonnaded brick courtyard
+with individual changing rooms and sophisticated brick-lined corbelled drainage
+channels leading water away.
 
-HARAPPAN CITIZENS AND CIVIC LIFE:
-Diverse inhabitants of the metropolis populate the scene:
-- A bearded Harappan elder resembling the famous steatite Priest-King bust, with a trimmed beard, a headband holding a circular jewel on his brow, and an embroidered trefoil-patterned red shawl draped over his left shoulder leaving the right arm bare, watches over the ablution rites.
-- Bronze-smiths and shell-workers wearing woven cotton loincloths and terracotta bead necklaces.
-- Harappan women wearing knee-length pleated skirts, bronze arm bangles running from wrist to shoulder, and fan-shaped terracotta headdresses.
-- Children playing with wheeled terracotta animal carts along the paved brick drainage walkways.
+CITADEL COMPLEX AND URBAN LIFE:
+Behind the bath rise the massive multi-story brick foundations of the Great
+Granary and the collegiate residential complex atop the elevated artificial mud-
+brick citadel platform. Below the citadel, straight grid-pattern streets and
+orderly two-story residential brick houses stretch toward the fertile Indus
+River floodplains. Citizens in period-accurate Harappan unstitched cotton
+garments walk along the brick walkways: women with terracotta-beaded necklaces
+and distinctive fan-shaped headdresses, and bearded men wearing one-shoulder
+embroidered shawls reminiscent of the famous Priest-King sculpture.
 
-LIGHTING, SENSORY TEXTURES AND ATMOSPHERE:
-Brilliant, clean desert morning sunshine illuminates the warm reddish-orange fired brickwork, with golden light reflecting off the ripples of the turquoise water pool. The distant Indus river valley shimmers in morning heat haze. The atmosphere is one of supreme civic hygiene, urban peace, and sophisticated municipal planning.
+LIGHTING, TEXTURE AND ARCHIVAL REALISM:
+Clear, golden morning sunlight washes over the red baked-brick structures,
+highlighting the precision masonry, damp sheen on the water's surface, and fine
+dust motes in the dry river breeze. Palette of terracotta red, sandy ochre,
+river mud grey, clean pool water blue, and crisp white cotton.
 
-NEGATIVE DIRECTIVES:
-Strictly zero text, no Indus script glyphs, no words, no letters on seals, no typography, no watermarks, no artist signature. --ar 16:9 --style raw --v 6.0
+CAMERA AND TECHNICAL PARAMETERS:
+Elevated 28mm wide-angle perspective looking down into the Great Bath courtyard
+while capturing the sprawling urban grid of the city beyond; master
+architectural realist style.
+
+NEGATIVE CONSTRAINTS:
+Strictly zero text, no Indus script seals depicted as readable writing, no
+modern tools, no anachronisms, no watermarks, no artist signature. --ar 16:9
+--style raw --v 6.0
 ```
 
 ---
 
 ### SCENE HIS-10: The Vedic Sabha and Samiti Assembly in the Punjab Plains (c. 1200 BCE)
-- Lines of Specification: 52 lines
-- Subject: An early Vedic popular folk assembly (Samiti) debating community security and pastoral welfare around a sacred sacrificial fire.
-- Pedagogical Objective: Illustrates early democratic and deliberative institutions in Vedic India, forming the ancient antecedent to modern parliamentary assemblies.
-- Detailed Omni Flow Prompt:
-```
-An evocative, sun-drenched historical painting depicting an early Vedic popular assembly (Samiti) gathered in a vast grassy river meadow in the Punjab plains around 1200 BCE.
+- **Lines of Specification**: 37 lines (Standard: 30 to 100 LOC)
+- **Subject**: Early Vedic pastoral assembly gathered around the sacred yajna fire in the Sapta Sindhu plains
+- **Aspect Ratio**: 16:9 (Nano Banana 2.1)
+- **Detailed Omni Flow Prompt**:
+```text
+A vibrant, authentic historical painting depicting an Early Vedic tribal
+assembly (Sabha and Samiti) gathered around a sacred sacrificial altar (Yajna
+kunda) in an open settlement in the fertile Sapta Sindhu (Punjab) river plains
+around 1200 BCE.
 
-NATURAL MEADOW SETTING:
-The assembly meets in an expansive open circular clearing flanked by flowering wild grasses, sacred Kusa reeds, and ancient banyan trees near the tranquil banks of a wide, braided river. In the background, grazing herds of humped zebu cattle with painted horns graze quietly under the watch of young pastoral boys holding wooden cowherd crooks.
+PASTORAL LANDSCAPE AND VEDIC SETTLEMENT:
+The setting is a wide, open grassy clearing bordered by sacred Ashvattha
+(peepal) and banyan trees near the sparkling Saraswati or Ravi riverbanks under
+a vast azure sky with gentle morning clouds. In the background graze herds of
+humped indigenous Zebu cattle with curved horns, guarded by young cowherds with
+wooden staves. Thatched round huts with wattle-and-daub walls dot the edge of
+the settlement.
 
-THE ASSEMBLY OF CLANS:
-Over sixty elders, warrior-herders, and matriarchs of the Vedic clan (Vis) sit in a wide circle:
-- In the center burns an earthen altar fire (havan vedi), with fragrant smoke of ghee, barley, and samidha timber rising into the clear blue sky.
-- The elected tribal chieftain (Rajan), an athletic warrior in his forties with braided dark hair, wearing a bleached wool wrap and a hammered gold pectoral torque (Nishka), stands listening respectfully to an elderly speaker.
-- An elderly poet-priest (Rishi) chanting rhythmic verses from the Rigveda, holding a dried grass sprig.
-- Both men and women participate actively in the council; elder women wearing hand-spun wool wraps adorned with bone beads and copper ear rings, affirming the inclusive character of early Vedic deliberative assemblies.
+THE SACRED FIRE AND ASSEMBLY:
+At the center of the gathering, a geometric brick Yajna altar burns with bright,
+clean flames fed by dry samidha twigs and ladles of clarified butter (ghee).
+Around the fire sits the Rajan (tribal chief) alongside elder village leaders,
+warriors, and learned women (Brahmavadinis). Vedic priests (Hotri and Adhvaryu)
+chant solemn hymns with raised hands, while community members in unstitched
+linen and wool garments participate actively in political debate and consensus
+decision-making.
 
-LIGHTING, COLOR AND MOOD:
-Crisp, golden morning sunlight illuminates the lush green river plains, glinting off copper spear points, golden ornaments, and the clear river waters. Fragrant woodsmoke curls against the deep azure sky. Atmosphere of pastoral innocence, democratic consultation, and sacred communion.
+LIGHTING, TEXTURE AND MOOD:
+Golden early-morning sunlight blends harmoniously with the warm, dancing glow of
+the sacred fire, casting radiant amber highlights on bronzed faces, simple
+copper and gold ornaments, and woven reed mats. Atmosphere of pastoral
+innocence, democratic tribal equality, spiritual devotion, and pastoral
+vitality.
 
-NEGATIVE INVARIANTS:
-Zero text, no Devanagari script, no letters, no words on scrolls, no typography, no watermarks, no modern breeds of cattle. --ar 16:9 --style raw --v 6.0
+CAMERA AND TECHNICAL FRAME:
+Eye-level medium-wide 35mm composition drawing the viewer directly into the
+circle of elders; classical realist oil painting style.
+
+NEGATIVE CONSTRAINTS:
+Strictly zero text, no written scripts, no temple structures, no iron weapons,
+no horse-shoe stirrups, no watermarks, no artist signature. --ar 16:9 --style
+raw --v 6.0
 ```
 
 ---
 
 ### SCENE HIS-11: Kautilya Instructing Chandragupta Maurya at Taxila University (c. 325 BCE)
-- Lines of Specification: 54 lines
-- Subject: Acharya Chanakya (Kautilya) tutoring young Chandragupta Maurya in the strategic statecraft of the Arthashastra inside a brick pavilion at Taxila.
-- Pedagogical Objective: Scaffolds the founding intellectual dynamic of the Mauryan Empire, the genesis of Indian political realism (Mandala theory, Saptanga).
-- Detailed Omni Flow Prompt:
-```
-A masterwork intellectual historical painting depicting Acharya Chanakya (Kautilya) tutoring a youthful Chandragupta Maurya within a secluded scholarly stone courtyard of the ancient university of Taxila (Takshashila) around 325 BCE.
+- **Lines of Specification**: 37 lines (Standard: 30 to 100 LOC)
+- **Subject**: Acharya Chanakya teaching young Chandragupta statecraft in a Taxila garden pavilion
+- **Aspect Ratio**: 16:9 (Nano Banana 2.1)
+- **Detailed Omni Flow Prompt**:
+```text
+An intimate, intense intellectual history painting depicting Acharya Chanakya
+(Kautilya) instructing young Chandragupta Maurya in the strategic principles of
+statecraft (Arthashastra) inside a stone garden pavilion of Taxila University
+around 325 BCE.
 
-ANCIENT UNIVERSITY COURTYARD:
-The setting is an open-air stone and brick academic vihara with carved stone pillars, timber-trussed tile eaves, and gravel courtyards dotted with pomegranate trees. In the background, other student scholars sit in small circles debating philosophy, while distant snow-capped Himalayan foothills rise beyond the Taxila valley.
+TAXILA UNIVERSITY GROUNDS AND ARCHITECTURE:
+The setting is an open Gandharan stone pavilion built of dressed rubble masonry
+and timber pillars, overlooking the lush olive and pine-covered hills of the
+Taxila valley. Low wooden study tables hold bundles of palm-leaf manuscripts
+tied with leather strings, stone ink pots, bamboo quills, and a carved sandbox
+displaying diagrams of royal forts and military mandala deployments.
 
-CHID-MASTER AND YOUNG KING:
-In the shaded portico, seated on split-reed mats around a low sandalwood planning table:
-- Acharya Chanakya, a lean, austere Brahmin philosopher in his late forties, with a shaven head featuring a prominent knotted sikha (tuft of hair), a sharp penetrating hawkish profile, piercing intellectual dark eyes, and a simple coarse white cotton dhoti. His right hand holds a wooden pointer directing attention to a strategic geopolitical map incised on a clay tablet.
-- Young Chandragupta Maurya, an athletic 18-year-old prince with aristocratic Rajput-like features, intense ambitious eyes, and royal carriage, dressed in a warrior's simple tunic, listening with rapt, total absorption as he absorbs the statecraft of the Mandala theory.
-- On the table sit terracotta ink pots, iron styluses, birch-bark (bhojpatra) scrolls tied with hemp strings, and bronze compasses.
+CHANAKYA AND CHANDRAGUPTA:
+Chanakya is depicted in his late forties, a gaunt, fierce intellectual ascetic
+with an intense, penetrating gaze, a high shaven forehead with a traditional
+shikha knot, wearing a simple coarse white cotton dhoti with bare shoulders. He
+leans forward, his hand tracing tactical troop formations in the sandbox as he
+delivers profound strategic doctrine. Sitting attentively opposite him is young
+Chandragupta in his early twenties, athletic and disciplined, wearing a prince's
+simple linen tunic, listening with razor-sharp concentration, his hand resting
+instinctively near the pommel of his dagger.
 
-LIGHTING AND ATMOSPHERIC REALISM:
-Dappled late-morning sunlight filters through the pomegranate leaves, casting sharp geometric highlights and soft cool shadows across the sandstone flagstones. Dust motes dance in the breeze. The atmosphere crackles with clandestine strategic ambition, philosophical depth, and the dawn of India's first subcontinental empire.
+LIGHTING, TEXTURE AND ATMOSPHERE:
+Late afternoon sunlight streams through the pavilion pillars, casting long,
+sharp diagonal shadows across the stone floor. Tactile fidelity across rough
+stone surfaces, smooth bamboo manuscripts, and weathered wooden furniture. The
+atmosphere is charged with intellectual genius, geopolitical destiny, and the
+impending birth of an empire.
+
+CAMERA SPECIFICATIONS:
+Medium 50mm portrait perspective capturing the dynamic intellectual connection
+and eye contact between master and disciple; classical chiaroscuro palette.
 
 NEGATIVE CONSTRAINTS:
-Strictly zero text on scrolls or tablets, no readable inscriptions, no words, no letters, no watermarks, no typography anywhere. --ar 16:9 --style raw --v 6.0
+Strictly zero text, no readable writing on manuscripts, no modern objects, no
+Islamic arches, no stirrups, no watermarks, no artist signature. --ar 16:9
+--style raw --v 6.0
 ```
 
 ---
 
 ### SCENE HIS-12: Raja Bhoja Presiding Over the Scholars at Bhojshala (Dhar, c. 1035 CE)
-- Lines of Specification: 56 lines
-- Subject: The polymath Paramara ruler Raja Bhoja holding an assembly of Sanskrit and Prakrit scholars at the Saraswati Temple college (Bhojshala) in Dhar, Madhya Pradesh.
-- Pedagogical Objective: Enriches medieval Madhya Pradesh intellectual history, illustrating Bhoja's patronage of architectural treatises (Samaranganasutradhara) and linguistics.
-- Detailed Omni Flow Prompt:
-```
-A grand classical historical realism painting capturing Paramara King Raja Bhoja presiding over an assembly of master scholars, architects, and poets inside the colonnaded hall of the Bhojshala Sanskrit academy at Dhar, Malwa, around 1035 CE.
+- **Lines of Specification**: 36 lines (Standard: 30 to 100 LOC)
+- **Subject**: Polymath King Bhoja Paramara surrounded by scholars and poets in the collegiate Bhojshala hall of Dhar
+- **Aspect Ratio**: 16:9 (Nano Banana 2.1)
+- **Detailed Omni Flow Prompt**:
+```text
+A magnificent academic history painting depicting the celebrated polymath
+monarch Raja Bhoja Paramara presiding over a great assembly of scholars, poets,
+and architects in the grand collegiate hall of the Bhojshala at Dhar around 1035
+CE.
 
-ACADEMIC ARCHITECTURE OF DHAR:
-The vast scholastic hall features soaring octagonal pillars of yellow-brown Malwa sandstone, intricately carved with geometric friezes, lotus medallions, and miniature deity figures. In a central niche stands a magnificent white marble statue of Vagdevi (Saraswati), goddess of learning, draped in fresh lotus garlands. Sunlight pours through open stone jali screens, casting intricate floral lace patterns across the polished stone floor.
+BHOJSHALA ARCHITECTURE AND LEARNING ENVIRONMENT:
+The monumental hall features exquisitely carved sandstone pillars, ornate
+brackets with dancing celestial figures, and high corbelled ceilings
+characteristic of medieval Malwa architecture. In a central niche stands a
+finely sculpted marble statue of Saraswati (Vagdvi), adorned with fresh lotus
+garlands. Sandalwood tables hold astronomical instruments, architectural
+blueprints drawn on silk, and musical instruments.
 
-KING RAJA BHOJA:
-Seated upon an elevated carved wooden throne draped in saffron silk is Raja Bhoja:
-- A dignified 50-year-old monarch and polymath, with an intelligent cultured countenance, neat dark beard, wearing a jeweled gold crown with pearl pendants, fine chanderi silk robes, and ruby necklaces.
-- In his hands he examines an architectural blueprint drawing on silk representing temple elevations from his famous work Samaranganasutradhara.
+RAJA BHOJA AND THE POLYMATH ASSEMBLY:
+Seated upon a carved stone throne cushioned in saffron velvet, Raja Bhoja is
+depicted in his early forties as both a valiant Paramara warrior and supreme
+scholar. He wears an ornate gold crown, delicate pearl necklaces, a fine silk
+angavastram, and holds a rolled manuscript of his architectural treatise
+Samaranganasutradhara. Grouped around him on floor rugs are renowned poets,
+grammarians, mechanical engineers demonstrating miniature mechanical fountains
+(yantras), and court scholars debating literary aesthetics.
 
-THE GATHERING OF INTELLECTUALS:
-Surrounding the royal platform:
-- The renowned Jain poet Dhanapala, dressed in spotless unstitched white robes, reciting verses from his romance Tilakamanjari.
-- Royal architects and stonemasons unrolling engineering drawings of the massive Bhojpur Shiva temple dam and hydraulic works.
-- Commentators and Sanskrit grammarians seated with birch-bark codices and palm-leaf manuscripts tied with silk cords.
-- Attendants burning fragrant camphor and sandalwood incense in bronze burners.
+LIGHTING, PALETTE AND ARTISTIC STYLE:
+Warm golden daylight filters through stone jali screens, casting intricate lace-
+like geometric shadows across the polished sandstone floor. Rich medieval Indian
+aesthetic: deep saffron, warm sandstone ochre, marble white, lapis lazuli
+accents, and radiant gold.
 
-ATMOSPHERE AND LIGHTING:
-Radiant afternoon sunlight creates brilliant highlights on polished marble, golden ornaments, and silk fabrics. The mood is one of extraordinary intellectual flourishing, royal patronage, and aesthetic sophistication, epitomizing the cultural summit of the Paramara dynasty in Central India.
+CAMERA SPECIFICATIONS:
+Wide-angle 28mm composition capturing the grandeur of the collegiate assembly
+and the architectural mastery of the Paramara dynasty.
 
-NEGATIVE REQUIREMENTS:
-No legible script on manuscripts, no Devanagari text, no letters, no words, no watermarks, no typography. --ar 16:9 --style raw --v 6.0
+NEGATIVE CONSTRAINTS:
+Strictly zero text, no legible inscriptions, no Islamic architectural elements,
+no modern items, no watermarks, no artist signature. --ar 16:9 --style raw --v
+6.0
 ```
 
 ---
 
 ### SCENE HIS-13: Raja Bir Singh Deo Receiving Emperor Jahangir at Orchha (1606 CE)
-- Lines of Specification: 56 lines
-- Subject: Raja Bir Singh Deo Bundela welcoming Mughal Emperor Jahangir inside the newly completed Jahangir Mahal at the river fortress of Orchha.
-- Pedagogical Objective: Illustrates the Bundela-Mughal diplomatic alliance, the hybrid architectural synthesis of Bundelkhand, and the Betwa river fortification landscape.
-- Detailed Omni Flow Prompt:
-```
-A lavish, highly detailed historical epic painting depicting Bundela King Raja Bir Singh Deo welcoming Mughal Emperor Nur-ud-din Muhammad Jahangir to the magnificent Jahangir Mahal inside the river fortress of Orchha in 1606 CE.
+- **Lines of Specification**: 41 lines (Standard: 30 to 100 LOC)
+- **Subject**: Bundela King Bir Singh Deo welcoming Mughal Emperor Jahangir into the newly built Jahangir Mahal at Orchha
+- **Aspect Ratio**: 16:9 (Nano Banana 2.1)
+- **Detailed Omni Flow Prompt**:
+```text
+A breathtaking historical pageantry painting depicting Bundela ruler Raja Bir
+Singh Deo formally receiving Mughal Emperor Jahangir at the monumental stone
+gateway of the newly completed Jahangir Mahal at Orchha overlooking the Betwa
+River in 1606 CE.
 
-BUNDELA PALACE ARCHITECTURE:
-The meeting takes place on the grand multi-tiered stone courtyard terrace of Jahangir Mahal. Soaring three stories high around the courtyard are yellow sandstone balconies with carved stone brackets, turquoise-glazed ceramic tile friezes, projecting chhatri pavilions, and open stone jali screens. In the distance beyond the battlements flows the rocky, turquoise Betwa River, with the soaring stone shikharas of the Chaturbhuj Temple visible on the Orchha skyline.
+JAHANGIR MAHAL ARCHITECTURAL SPLENDOR:
+The setting is the grand stone courtyard of Jahangir Mahal, a crowning
+masterpiece of Bundela architecture featuring soaring chhatris, domed kiosks,
+turquoise and yellow glazed tilework, and tiered jharokha balconies. Below the
+fort cliffs, the clear waters of the Betwa River flow around rocky granite
+islands fringed with dhak and palash trees.
 
-THE TWO SOVEREIGNS:
-- Raja Bir Singh Deo stands on the right, a powerful martial figure in his early forties, with a broad chest, prominent Rajput mustache, wearing a saffron silk Bundela jama with gold brocade, a distinctive Bundeli turban, and a jeweled talwar sword at his sash. He bows with regal hospitality and folded hands.
-- Emperor Jahangir stands on the left, an imperial figure in his late thirties with aristocratic Mughal features, wearing a pearl-embroidered imperial coat of crimson velvet, an elaborate turban with a black heron feather and emerald sarpech, and gold-worked boots. He warmly clasps Bir Singh Deo's arm in royal brotherhood.
+THE ROYAL MEETING AND ENTOURAGE:
+At the center of the courtyard, Raja Bir Singh Deo steps forward in humble yet
+regal greeting, dressed in traditional Rajput royal warrior attire: a brocade
+jama tied with a jewel-encrusted cummerbund, a curved Bundela talwar at his hip,
+and a feathered turban. Opposite him, Emperor Jahangir arrives in imperial
+Mughal magnificence, wearing a crimson silk robe embroidered with gold and
+pearls, a jeweled turban with a heron plume, surrounded by royal guards carrying
+golden maces and silk parasols.
 
-RETINUE AND FESTIVE GRANDEUR:
-Behind the rulers stand Mughal nobles in brocaded jamas, Bundela chieftains with curved shields, and retainers bearing golden gifts: enameled falcon perches, fine Arab horses with silver bridles, and trays of jewels. Festive marigold flower garlands decorate the stone balustrades.
+CEREMONIAL PROCESSION AND ELEPHANTS:
+In the background, caparisoned royal elephants with gilded howdahs stand at the
+gateway, alongside Bundela and Mughal cavalry with pennants fluttering in the
+afternoon breeze. Court musicians sound long brass trumpets (karna) from the
+upper ramparts.
 
-LIGHTING, COLOR AND LUXURY:
-Warm, clear autumn morning sunlight floods the sandstone courtyard, creating dazzling highlights on gold embroidery, polished steel weapons, and glazed turquoise tiles. Rich regal color palette: saffron, turquoise, imperial crimson, deep gold, and sandstone ochre.
+LIGHTING, TEXTURE AND REALISM:
+Rich late-afternoon sunlight illuminates the warm golden sandstone of Orchha
+Fort and the vivid turquoise ceramic tiles. Master academic realist history
+painting with exquisite detail on brocades, armor, stone carving, and elephant
+trappings.
 
-NEGATIVE ATTRIBUTES:
-Strictly zero text, no Persian calligraphy on banners, no words, no letters, no watermarks, no signatures. --ar 16:9 --style raw --v 6.0
+CAMERA SPECIFICATIONS:
+Cinematic wide 28mm lens perspective capturing the architectural scale of
+Jahangir Mahal and the dramatic diplomatic encounter between Bundelkhand and the
+Mughal Empire.
+
+NEGATIVE CONSTRAINTS:
+Strictly zero text, no signs, no readable letters on banners, no modern
+elements, no watermarks, no artist signature. --ar 16:9 --style raw --v 6.0
 ```
 
 ---
