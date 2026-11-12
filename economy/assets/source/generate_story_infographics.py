@@ -1022,7 +1022,9 @@ E05_P01_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" 
 
 
 
-E03_P01_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+E03_P01_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-labelledby="infog-e03-p01-title infog-e03-p01-desc">
+  <title id="infog-e03-p01-title">Structural Shift in Indian Planning: Mahalanobis Heavy Industrialization vs 1991 LPG Reforms</title>
+  <desc id="infog-e03-p01-desc">Comparative visual matrix contrasting the state-led import-substitution industrialization model of the Second Five Year Plan with the post-1991 market-oriented Liberalisation, Privatisation, and Globalisation architecture.</desc>
   <defs>
     <linearGradient id="bg-sky-e03" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#F8FAFC"/>
@@ -1135,7 +1137,9 @@ E03_P01_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" 
   <text x="50" y="634" fill="#475569" font-family="Arial, sans-serif" font-size="13">2. The 1991 reforms removed industrial licensing under IDRA 1951 for all but 4 to 5 hazardous and defense lines.</text>
 </svg>"""
 
-E04_P01_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+E04_P01_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-labelledby="infog-e04-p01-title infog-e04-p01-desc">
+  <title id="infog-e04-p01-title">NITI Aayog National Multidimensional Poverty Index: Three Dimensions and Twelve Indicators</title>
+  <desc id="infog-e04-p01-desc">Decomposition of the Alkire-Foster MPI methodology illustrating the weighted deprivation indicators across Health, Education, and Standard of Living in India and Madhya Pradesh.</desc>
   <defs>
     <linearGradient id="bg-sky-e04" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#F8FAFC"/>
@@ -1251,7 +1255,9 @@ E04_P01_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" 
   <text x="50" y="634" fill="#475569" font-family="Arial, sans-serif" font-size="13">2. Madhya Pradesh achieved one of India's steepest MPI declines between NFHS-4 and NFHS-5, lifting ~1.35 crore individuals out of multidimensional poverty.</text>
 </svg>"""
 
-E13_P01_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+E13_P01_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-labelledby="infog-e13-p01-title infog-e13-p01-desc">
+  <title id="infog-e13-p01-title">Revised Composite MSME Classification: Investment and Turnover Thresholds under Udyam</title>
+  <desc id="infog-e13-p01-desc">Statutory criteria established under the MSMED Act 2006 revised in 2020 defining Micro, Small, and Medium Enterprises based on dual investment and annual turnover ceilings.</desc>
   <defs>
     <linearGradient id="bg-sky-e13" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#F8FAFC"/>
@@ -1357,7 +1363,9 @@ E13_P01_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" 
   <text x="50" y="634" fill="#475569" font-family="Arial, sans-serif" font-size="13">2. Export turnover is completely exempted from classification thresholds to encourage MSMEs to build global scale without losing domestic benefits.</text>
 </svg>"""
 
-E14_P01_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+E14_P01_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-labelledby="infog-e14-p01-title infog-e14-p01-desc">
+  <title id="infog-e14-p01-title">PM Gati Shakti National Master Plan: Integrated Multi-Modal Logistics Infrastructure</title>
+  <desc id="infog-e14-p01-desc">Synchronised infrastructure planning framework connecting seven economic engines: roads, railways, airports, ports, mass transport, waterways, and logistics nodes.</desc>
   <defs>
     <linearGradient id="bg-sky-e14" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#F8FAFC"/>
@@ -1478,7 +1486,9 @@ E14_P01_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" 
   <text x="50" y="634" fill="#475569" font-family="Arial, sans-serif" font-size="13">2. National Logistics Policy (NLP 2022) complements Gati Shakti through soft infrastructure: ULIP, ELOG, and Multi-Modal Logistics Parks (MMLPs).</text>
 </svg>"""
 
-E21_P01_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+E21_P01_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-labelledby="infog-e21-p01-title infog-e21-p01-desc">
+  <title id="infog-e21-p01-title">Madhya Pradesh Tribal Economy: Forest Produce Rights and Gram Sabha Empowerment under PESA</title>
+  <desc id="infog-e21-p01-desc">Institutional structure of customary tribal economic rights in 89 development blocks covering minor forest produce collection, Tendu leaf marketing, and local mineral governance.</desc>
   <defs>
     <linearGradient id="bg-sky-e21" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#F8FAFC"/>
@@ -1581,7 +1591,9 @@ E21_P01_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" 
   <text x="50" y="634" fill="#475569" font-family="Arial, sans-serif" font-size="13">2. Van Dhan Vikas Kendras integrate tribal collectors into cooperative processing hubs, enhancing profit margins on non-timber forest produce.</text>
 </svg>"""
 
-E23_P01_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+E23_P01_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-labelledby="infog-e23-p01-title infog-e23-p01-desc">
+  <title id="infog-e23-p01-title">Madhya Pradesh Public Finance: Fiscal Consolidation and Debt Trajectory under MP FRBM Act</title>
+  <desc id="infog-e23-p01-desc">Analysis of Madhya Pradesh state finances illustrating revenue surplus trends, capital expenditure priorities, and fiscal deficit limits compliance.</desc>
   <defs>
     <linearGradient id="bg-sky-e23" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#F8FAFC"/>
