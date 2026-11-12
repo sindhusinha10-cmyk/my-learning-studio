@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1120" role="img" aria-labelledby="title desc">
+<title id="title">Display 14: LOGISTICS: CONNECTIVITY IS A NETWORK</title>
+<desc id="desc">Infographic on PM Gati Shakti, National Logistics Policy and multimodal freight. Includes a four-stage visual flow, four explanatory panels, an illustrative vector scene and source cautions.</desc>
+<defs><marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#198f8a"/></marker></defs>
+<rect width="1600" height="1120" fill="#f7f5ef"/>
+<rect x="0" y="0" width="1600" height="150" fill="#17324d"/>
+<text x="62" y="45" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#9fd7d1">VOLUME 4  |  DISPLAY 14</text>
+<text x="62" y="91" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" fill="white">LOGISTICS: CONNECTIVITY IS A NETWORK</text>
+<text x="62" y="126" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#e4edf3">PM Gati Shakti, National Logistics Policy and multimodal freight</text>
+
+<rect x="68" y="174" width="350" height="82" rx="18" fill="#ffffff" stroke="#198f8a" stroke-width="3"/>
+<circle cx="102" cy="215" r="22" fill="#198f8a"/>
+<text x="102" y="222" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<text x="140" y="223" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#17324d" text-anchor="start">Road and rail</text>
+<path d="M422 215 H439" stroke="#198f8a" stroke-width="5" marker-end="url(#arrow)"/>
+<rect x="444" y="174" width="350" height="82" rx="18" fill="#ffffff" stroke="#198f8a" stroke-width="3"/>
+<circle cx="478" cy="215" r="22" fill="#198f8a"/>
+<text x="478" y="222" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+<text x="516" y="223" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#17324d" text-anchor="start">Freight node</text>
+<path d="M798 215 H815" stroke="#198f8a" stroke-width="5" marker-end="url(#arrow)"/>
+<rect x="820" y="174" width="350" height="82" rx="18" fill="#ffffff" stroke="#198f8a" stroke-width="3"/>
+<circle cx="854" cy="215" r="22" fill="#198f8a"/>
+<text x="854" y="222" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+<text x="892" y="223" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#17324d" text-anchor="start">Port or market</text>
+<path d="M1174 215 H1191" stroke="#198f8a" stroke-width="5" marker-end="url(#arrow)"/>
+<rect x="1196" y="174" width="350" height="82" rx="18" fill="#ffffff" stroke="#198f8a" stroke-width="3"/>
+<circle cx="1230" cy="215" r="22" fill="#198f8a"/>
+<text x="1230" y="222" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+<text x="1268" y="223" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#17324d" text-anchor="start">Reliable delivery</text>
+<rect x="68" y="205" width="330" height="430" rx="24" fill="#eaf1f6"/>
+<path d="M105 500 H355" stroke="#17324d" stroke-width="7"/>
+<path d="M115 515 H355" stroke="#198f8a" stroke-width="4" stroke-dasharray="15 10"/>
+<rect x="130" y="405" width="135" height="75" rx="10" fill="#2364aa"/>
+<path d="M265 430 H315 L345 465 V480 H265 Z" fill="#e5a62b" stroke="#17324d" stroke-width="4"/>
+<circle cx="170" cy="490" r="19" fill="#17324d"/><circle cx="302" cy="490" r="19" fill="#17324d"/>
+<path d="M145 385 V310 H325 V385" fill="none" stroke="#198f8a" stroke-width="6"/>
+<text x="235" y="285" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#17324d" text-anchor="middle">MULTIMODAL NODE</text>
+<text x="233" y="680" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#198f8a" text-anchor="middle">VISUAL MODEL</text>
+<rect x="430" y="285" width="530" height="250" rx="18" fill="#ffffff" stroke="#d4dde4" stroke-width="2"/>
+<circle cx="461" cy="319" r="19" fill="#198f8a"/>
+<text x="461" y="326" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<text x="493" y="326" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#17324d" text-anchor="start">7 GATI SHAKTI ENGINES</text>
+<text x="454" y="362" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">Roads, railways, airports, ports, mass transport,</text>
+<text x="454" y="386" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">waterways and logistics infrastructure. GIS layers</text>
+<text x="454" y="410" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">allow ministries and States to coordinate projects,</text>
+<text x="454" y="434" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">identify gaps and sequence connectivity.</text>
+<rect x="1005" y="285" width="530" height="250" rx="18" fill="#ffffff" stroke="#d4dde4" stroke-width="2"/>
+<circle cx="1036" cy="319" r="19" fill="#198f8a"/>
+<text x="1036" y="326" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+<text x="1068" y="326" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#17324d" text-anchor="start">THREE COMPLEMENTARY TOOLS</text>
+<text x="1029" y="362" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">PM Gati Shakti coordinates planning. Bharatmala</text>
+<text x="1029" y="386" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">develops road and economic corridors. Sagarmala</text>
+<text x="1029" y="410" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">promotes port-led connectivity. Dedicated Freight</text>
+<text x="1029" y="434" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">Corridors add rail freight capacity. They are distinct</text>
+<text x="1029" y="458" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">programmes, not one scheme.</text>
+<rect x="430" y="565" width="530" height="250" rx="18" fill="#ffffff" stroke="#d4dde4" stroke-width="2"/>
+<circle cx="461" cy="599" r="19" fill="#198f8a"/>
+<text x="461" y="606" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+<text x="493" y="606" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#17324d" text-anchor="start">COST LEVERS</text>
+<text x="454" y="642" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">Better first and last mile links, fewer transfers,</text>
+<text x="454" y="666" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">reliable schedules, warehousing and digital</text>
+<text x="454" y="690" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">documentation can reduce avoidable transit time and</text>
+<text x="454" y="714" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">inventory costs. A map alone cannot solve land</text>
+<text x="454" y="738" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">acquisition, financing, construction or service</text>
+<text x="454" y="762" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">quality.</text>
+<rect x="1005" y="565" width="530" height="250" rx="18" fill="#ffffff" stroke="#d4dde4" stroke-width="2"/>
+<circle cx="1036" cy="599" r="19" fill="#198f8a"/>
+<text x="1036" y="606" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+<text x="1068" y="606" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#17324d" text-anchor="start">MEASURE, DO NOT ASSUME</text>
+<text x="1029" y="642" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">Logistics cost estimates vary by scope and method. The</text>
+<text x="1029" y="666" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">often-quoted 14 percent of GDP and single-digit</text>
+<text x="1029" y="690" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">ambition must be labelled as an estimate and policy</text>
+<text x="1029" y="714" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">objective, not a universally agreed baseline and</text>
+<text x="1029" y="738" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">guaranteed outcome. Track cost, time, reliability and</text>
+<text x="1029" y="762" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">tonne-kilometres.</text>
+<rect x="68" y="855" width="1467" height="105" rx="18" fill="#fff2d6" stroke="#e5a62b" stroke-width="2"/>
+<text x="94" y="888" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#17324d" text-anchor="start">REAL-WORLD STORY</text>
+<text x="94" y="920" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">MP node logic: connect Pithampur-Indore, Bhopal, Jabalpur and Ratlam to rail freight, highways and markets. Verify each corridor's</text>
+<text x="94" y="945" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">operational status.</text>
+<rect x="68" y="978" width="1467" height="85" rx="14" fill="#e9eef2"/>
+<text x="92" y="1010" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#17324d" text-anchor="start">SOURCE AND CAUTION</text>
+<text x="92" y="1037" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#536575" text-anchor="start">Source: DPIIT PM Gati Shakti and National Logistics Policy; MoRTH, MoPSW and DFCCIL status dashboards.</text>
+<text x="1533" y="1092" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#536575" text-anchor="end">Static print-ready SVG | Verify the latest official series before quoting figures</text>
+</svg>

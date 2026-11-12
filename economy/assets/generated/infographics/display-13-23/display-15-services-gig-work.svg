@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1120" role="img" aria-labelledby="title desc">
+<title id="title">Display 15: SERVICES AND PLATFORM WORK</title>
+<desc id="desc">Infographic on IT-BPM, finance, startups and social protection architecture. Includes a four-stage visual flow, four explanatory panels, an illustrative vector scene and source cautions.</desc>
+<defs><marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#198f8a"/></marker></defs>
+<rect width="1600" height="1120" fill="#f7f5ef"/>
+<rect x="0" y="0" width="1600" height="150" fill="#17324d"/>
+<text x="62" y="45" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#9fd7d1">VOLUME 4  |  DISPLAY 15</text>
+<text x="62" y="91" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" fill="white">SERVICES AND PLATFORM WORK</text>
+<text x="62" y="126" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#e4edf3">IT-BPM, finance, startups and social protection architecture</text>
+
+<rect x="68" y="174" width="350" height="82" rx="18" fill="#ffffff" stroke="#198f8a" stroke-width="3"/>
+<circle cx="102" cy="215" r="22" fill="#198f8a"/>
+<text x="102" y="222" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<text x="140" y="223" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#17324d" text-anchor="start">Digital platform</text>
+<path d="M422 215 H439" stroke="#198f8a" stroke-width="5" marker-end="url(#arrow)"/>
+<rect x="444" y="174" width="350" height="82" rx="18" fill="#ffffff" stroke="#198f8a" stroke-width="3"/>
+<circle cx="478" cy="215" r="22" fill="#198f8a"/>
+<text x="478" y="222" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+<text x="516" y="223" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#17324d" text-anchor="start">Worker accepts task</text>
+<path d="M798 215 H815" stroke="#198f8a" stroke-width="5" marker-end="url(#arrow)"/>
+<rect x="820" y="174" width="350" height="82" rx="18" fill="#ffffff" stroke="#198f8a" stroke-width="3"/>
+<circle cx="854" cy="215" r="22" fill="#198f8a"/>
+<text x="854" y="222" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+<text x="892" y="223" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#17324d" text-anchor="start">Service delivered</text>
+<path d="M1174 215 H1191" stroke="#198f8a" stroke-width="5" marker-end="url(#arrow)"/>
+<rect x="1196" y="174" width="350" height="82" rx="18" fill="#ffffff" stroke="#198f8a" stroke-width="3"/>
+<circle cx="1230" cy="215" r="22" fill="#198f8a"/>
+<text x="1230" y="222" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+<text x="1268" y="223" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#17324d" text-anchor="start">Protection follows</text>
+<rect x="68" y="205" width="330" height="430" rx="24" fill="#eaf1f6"/>
+<circle cx="230" cy="357" r="78" fill="#ffffff" stroke="#17324d" stroke-width="6"/>
+<rect x="185" y="305" width="90" height="112" rx="12" fill="#2364aa"/>
+<circle cx="230" cy="402" r="7" fill="#ffffff"/>
+<path d="M130 490 C145 440 315 440 330 490" fill="none" stroke="#198f8a" stroke-width="9"/>
+<circle cx="145" cy="516" r="24" fill="#e5a62b"/><circle cx="315" cy="516" r="24" fill="#e5a62b"/>
+<text x="230" y="565" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#17324d" text-anchor="middle">WORKER + PLATFORM</text>
+<text x="233" y="680" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#198f8a" text-anchor="middle">VISUAL MODEL</text>
+<rect x="430" y="285" width="530" height="250" rx="18" fill="#ffffff" stroke="#d4dde4" stroke-width="2"/>
+<circle cx="461" cy="319" r="19" fill="#198f8a"/>
+<text x="461" y="326" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<text x="493" y="326" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#17324d" text-anchor="start">SERVICES IN GVA</text>
+<text x="454" y="362" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">Services contribute more than half of India's GVA.</text>
+<text x="454" y="386" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">Share varies by year, price basis and denominator.</text>
+<text x="454" y="410" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">Economic Survey 2024-25 reports about 55 percent for</text>
+<text x="454" y="434" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">FY25; the 2025-26 Survey reports 53.6 percent in H1</text>
+<text x="454" y="458" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">FY26. These are different periods and measures.</text>
+<rect x="1005" y="285" width="530" height="250" rx="18" fill="#ffffff" stroke="#d4dde4" stroke-width="2"/>
+<circle cx="1036" cy="319" r="19" fill="#198f8a"/>
+<text x="1036" y="326" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+<text x="1068" y="326" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#17324d" text-anchor="start">DIVERSE ENGINE</text>
+<text x="1029" y="362" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">IT-BPM and professional services support exports;</text>
+<text x="1029" y="386" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">finance and fintech use regulated institutions and</text>
+<text x="1029" y="410" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">digital rails; transport, health, tourism and</text>
+<text x="1029" y="434" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">education support domestic markets. Startup</text>
+<text x="1029" y="458" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">recognition is not a guarantee of finance, survival or</text>
+<text x="1029" y="482" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">jobs.</text>
+<rect x="430" y="565" width="530" height="250" rx="18" fill="#ffffff" stroke="#d4dde4" stroke-width="2"/>
+<circle cx="461" cy="599" r="19" fill="#198f8a"/>
+<text x="461" y="606" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+<text x="493" y="606" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#17324d" text-anchor="start">SOCIAL SECURITY CODE</text>
+<text x="454" y="642" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">The Code on Social Security, 2020 recognizes gig</text>
+<text x="454" y="666" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">workers, platform workers and aggregators. Section 114</text>
+<text x="454" y="690" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">enables schemes. The Code provides a framework for</text>
+<text x="454" y="714" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">aggregator contributions and possible benefits,</text>
+<text x="454" y="738" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">subject to commencement, rules and scheme design.</text>
+<rect x="1005" y="565" width="530" height="250" rx="18" fill="#ffffff" stroke="#d4dde4" stroke-width="2"/>
+<circle cx="1036" cy="599" r="19" fill="#198f8a"/>
+<text x="1036" y="606" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+<text x="1068" y="606" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#17324d" text-anchor="start">TRIPARTITE DELIVERY</text>
+<text x="1029" y="642" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">Government, aggregators and worker representatives</text>
+<text x="1029" y="666" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">need to connect registration, contributions, benefit</text>
+<text x="1029" y="690" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">portability and grievance redress. Measure workers</text>
+<text x="1029" y="714" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">covered, contributions collected, claims settled and</text>
+<text x="1029" y="738" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">access. Enacted provisions should not be presented as</text>
+<text x="1029" y="762" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">universal operational coverage without checking</text>
+<text x="1029" y="786" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">notifications.</text>
+<rect x="68" y="855" width="1467" height="105" rx="18" fill="#fff2d6" stroke="#e5a62b" stroke-width="2"/>
+<text x="94" y="888" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#17324d" text-anchor="start">REAL-WORLD STORY</text>
+<text x="94" y="920" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">Story: a platform delivery worker links app, customer, merchant and payment. The same chain must also make safety, insurance and</text>
+<text x="94" y="945" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">grievance access visible.</text>
+<rect x="68" y="978" width="1467" height="85" rx="14" fill="#e9eef2"/>
+<text x="92" y="1010" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#17324d" text-anchor="start">SOURCE AND CAUTION</text>
+<text x="92" y="1037" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#536575" text-anchor="start">Source: Economic Survey 2024-25 and 2025-26; Code on Social Security, 2020, India Code.</text>
+<text x="1533" y="1092" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#536575" text-anchor="end">Static print-ready SVG | Verify the latest official series before quoting figures</text>
+</svg>

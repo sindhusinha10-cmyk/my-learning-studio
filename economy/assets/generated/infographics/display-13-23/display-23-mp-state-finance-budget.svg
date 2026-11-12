@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1120" role="img" aria-labelledby="title desc">
+<title id="title">Display 23: MP BUDGET: WHERE THE RUPEE COMES FROM AND GOES</title>
+<desc id="desc">Infographic on Own revenue, Union transfers, borrowing and expenditure quality. Includes a four-stage visual flow, four explanatory panels, an illustrative vector scene and source cautions.</desc>
+<defs><marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#198f8a"/></marker></defs>
+<rect width="1600" height="1120" fill="#f7f5ef"/>
+<rect x="0" y="0" width="1600" height="150" fill="#17324d"/>
+<text x="62" y="45" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#9fd7d1">VOLUME 4  |  DISPLAY 23</text>
+<text x="62" y="91" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" fill="white">MP BUDGET: WHERE THE RUPEE COMES FROM AND GOES</text>
+<text x="62" y="126" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#e4edf3">Own revenue, Union transfers, borrowing and expenditure quality</text>
+
+<rect x="68" y="174" width="350" height="82" rx="18" fill="#ffffff" stroke="#198f8a" stroke-width="3"/>
+<circle cx="102" cy="215" r="22" fill="#198f8a"/>
+<text x="102" y="222" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<text x="140" y="223" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#17324d" text-anchor="start">Own taxes</text>
+<path d="M422 215 H439" stroke="#198f8a" stroke-width="5" marker-end="url(#arrow)"/>
+<rect x="444" y="174" width="350" height="82" rx="18" fill="#ffffff" stroke="#198f8a" stroke-width="3"/>
+<circle cx="478" cy="215" r="22" fill="#198f8a"/>
+<text x="478" y="222" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+<text x="516" y="223" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#17324d" text-anchor="start">Union transfers</text>
+<path d="M798 215 H815" stroke="#198f8a" stroke-width="5" marker-end="url(#arrow)"/>
+<rect x="820" y="174" width="350" height="82" rx="18" fill="#ffffff" stroke="#198f8a" stroke-width="3"/>
+<circle cx="854" cy="215" r="22" fill="#198f8a"/>
+<text x="854" y="222" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+<text x="892" y="223" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#17324d" text-anchor="start">Borrowing</text>
+<path d="M1174 215 H1191" stroke="#198f8a" stroke-width="5" marker-end="url(#arrow)"/>
+<rect x="1196" y="174" width="350" height="82" rx="18" fill="#ffffff" stroke="#198f8a" stroke-width="3"/>
+<circle cx="1230" cy="215" r="22" fill="#198f8a"/>
+<text x="1230" y="222" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+<text x="1268" y="223" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#17324d" text-anchor="start">Public services</text>
+<rect x="68" y="205" width="330" height="430" rx="24" fill="#eaf1f6"/>
+<path d="M225 300 C150 300 135 370 155 415 C170 450 195 465 230 510 C265 465 290 450 305 415 C325 370 310 300 235 300 Z" fill="#e7b657" stroke="#17324d" stroke-width="5"/>
+<path d="M230 315 V480 M170 390 H290" stroke="#ffffff" stroke-width="8"/>
+<path d="M125 535 H335" stroke="#198f8a" stroke-width="8"/>
+<text x="230" y="575" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#17324d" text-anchor="middle">PUBLIC RUPEE</text>
+<text x="233" y="680" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#198f8a" text-anchor="middle">VISUAL MODEL</text>
+<rect x="430" y="285" width="530" height="250" rx="18" fill="#ffffff" stroke="#d4dde4" stroke-width="2"/>
+<circle cx="461" cy="319" r="19" fill="#198f8a"/>
+<text x="461" y="326" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<text x="493" y="326" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#17324d" text-anchor="start">REVENUE SOURCES</text>
+<text x="454" y="362" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">Own tax and non-tax revenue, Union tax devolution,</text>
+<text x="454" y="386" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">grants-in-aid and non-debt capital receipts are</text>
+<text x="454" y="410" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">distinct. Borrowing finances a fiscal gap and is not</text>
+<text x="454" y="434" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">revenue. Article 280 Finance Commission</text>
+<text x="454" y="458" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">recommendations inform devolution.</text>
+<rect x="1005" y="285" width="530" height="250" rx="18" fill="#ffffff" stroke="#d4dde4" stroke-width="2"/>
+<circle cx="1036" cy="319" r="19" fill="#198f8a"/>
+<text x="1036" y="326" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+<text x="1068" y="326" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#17324d" text-anchor="start">FISCAL DEFICIT</text>
+<text x="1029" y="362" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">Fiscal deficit equals total expenditure minus revenue</text>
+<text x="1029" y="386" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">receipts and non-debt capital receipts. It indicates</text>
+<text x="1029" y="410" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">borrowing requirement. State FRBM law and Union</text>
+<text x="1029" y="434" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">borrowing permissions govern the applicable annual</text>
+<text x="1029" y="458" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">ceiling.</text>
+<rect x="430" y="565" width="530" height="250" rx="18" fill="#ffffff" stroke="#d4dde4" stroke-width="2"/>
+<circle cx="461" cy="599" r="19" fill="#198f8a"/>
+<text x="461" y="606" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+<text x="493" y="606" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#17324d" text-anchor="start">DO NOT FREEZE 3.5%</text>
+<text x="454" y="642" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">A 3.5 percent GSDP figure can refer to a particular</text>
+<text x="454" y="666" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">year's borrowing limit or conditional headroom. It is</text>
+<text x="454" y="690" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">not an evergreen universal MP ceiling. Check current</text>
+<text x="454" y="714" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">State FRBM provisions, Union conditions and Finance</text>
+<text x="454" y="738" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">Commission period.</text>
+<rect x="1005" y="565" width="530" height="250" rx="18" fill="#ffffff" stroke="#d4dde4" stroke-width="2"/>
+<circle cx="1036" cy="599" r="19" fill="#198f8a"/>
+<text x="1036" y="606" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+<text x="1068" y="606" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#17324d" text-anchor="start">QUALITY OF SPENDING</text>
+<text x="1029" y="642" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">Compare budget estimates with revised estimates and</text>
+<text x="1029" y="666" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">audited actuals. Track interest burden, guarantees,</text>
+<text x="1029" y="690" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">subsidies, capital outlay and service outcomes.</text>
+<text x="1029" y="714" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">Borrowing for productive assets can support growth,</text>
+<text x="1029" y="738" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">but persistent debt service crowds out future choices.</text>
+<rect x="68" y="855" width="1467" height="105" rx="18" fill="#fff2d6" stroke="#e5a62b" stroke-width="2"/>
+<text x="94" y="888" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#17324d" text-anchor="start">REAL-WORLD STORY</text>
+<text x="94" y="920" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">Sankey width should use one consistent fiscal year and budget stage. Label every flow in rupees and as a share. Do not mix actual and</text>
+<text x="94" y="945" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203040" text-anchor="start">budget estimates.</text>
+<rect x="68" y="978" width="1467" height="85" rx="14" fill="#e9eef2"/>
+<text x="92" y="1010" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#17324d" text-anchor="start">SOURCE AND CAUTION</text>
+<text x="92" y="1037" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#536575" text-anchor="start">Source: MP Budget, MP FRBM Act, Union Finance Commission documents and PRS budget analysis.</text>
+<text x="1533" y="1092" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#536575" text-anchor="end">Static print-ready SVG | Verify the latest official series before quoting figures</text>
+</svg>
