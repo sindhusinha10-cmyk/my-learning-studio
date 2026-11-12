@@ -466,16 +466,18 @@
 <tr><th>Measure</th><th>Definition</th><th>Formula</th><th>What it captures</th></tr>
 </thead>
 <tbody>
-<tr><td>GDP at Market Prices</td><td>Market value of all final goods and services produced within the domestic territory</td><td>GVA at Market Prices + Net Product Taxes</td><td>Domestic production</td></tr>
-<tr><td>GVA at Factor Cost</td><td>Value of output minus intermediate consumption, valued at factor cost</td><td>GDP at Market Prices - Net Product Taxes</td><td>Value added by factors</td></tr>
+<tr><td>GDP at Market Prices</td><td>Market value of all final goods and services produced within the domestic territory</td><td>GVA at Basic Prices + Product Taxes - Product Subsidies</td><td>Domestic production at market prices</td></tr>
+<tr><td>GVA at Basic Prices</td><td>Value of output less intermediate consumption, valued at basic prices</td><td>GDP at Market Prices - Product Taxes + Product Subsidies</td><td>Value added by domestic producers</td></tr>
+<tr><td>GVA at Factor Cost</td><td>Value added after removing net other taxes on production</td><td>GVA at Basic Prices - Other Production Taxes + Other Production Subsidies</td><td>Value added attributed to production factors</td></tr>
 <tr><td>NDP at Factor Cost</td><td>GDP at factor cost minus depreciation</td><td>GDP at FC - Depreciation</td><td>Net output after capital consumption</td></tr>
-<tr><td>GNP at Factor Cost</td><td>GDP at factor cost plus net factor income from abroad</td><td>GDP at FC + NFIA</td><td>Income of nationals worldwide</td></tr>
+<tr><td>GNP at Factor Cost</td><td>GDP at factor cost plus net factor income from abroad</td><td>GDP at FC + NFIA</td><td>Gross factor income accruing to residents</td></tr>
 <tr><td>NNP at Factor Cost</td><td>GNP at factor cost minus depreciation</td><td>GNP at FC - Depreciation</td><td>Net national income</td></tr>
 </tbody>
 </table>
 <p class="d2-twin">Data twin: table + formula card + numeric example. Grayscale/print plan: @media print retains table structure; formula-card uses #000 on #FFF. Rejected alternative: double-depreciation deduction (GNP = NDP + NFIA then NNP = GNP - D would count depreciation twice). Component IDs: GDP_MP, GVA_MP, Net_Product_Taxes, NFIA, Depreciation, GNP_FC, NNP_FC. Mobile: formulas reformatted to single-line for narrow screens.</p>
-<p class="note">Numeric example (eliminating double-depreciation deduction): GDP at Factor Cost = 100, Depreciation = 10, Net Factor Income from Abroad (NFIA) = 5 → Gross National Product at Factor Cost = 105, Net National Product at Factor Cost = 95.</p>
-<p class="source">MOSPI National Accounts Statistics, Table 2.3 (latest released edition); IMF BOP/MF-DSGE India model validation; RBI Statistical Supplement, 2023-24. Opened: 2024-03-15, pages 42-48. Denominator: All-India state domestic product, FY23 constant prices. Revision status: Revised 2022 figures, first advance 2023 estimates.</p>
+<p class="note"><b>Illustrative valuation bridge:</b> Suppose domestic producers add Rs 200 at basic prices. Product taxes are Rs 25 and product subsidies are Rs 5. GDP at market prices is Rs 200 + Rs 25 - Rs 5 = Rs 220. If other production taxes are Rs 8 and other production subsidies are Rs 3, GVA at factor cost is Rs 200 - Rs 8 + Rs 3 = Rs 195.</p>
+<p class="note"><b>Gross to net:</b> In a separate illustration, GDP at factor cost is 100, depreciation is 10 and net factor income from abroad is 5. Gross national product at factor cost is 105, and net national product at factor cost is 95. Deduct depreciation once.</p>
+<p class="source">For the market-price to basic-price bridge, see MoSPI, <a href="https://www.mospi.gov.in/sites/default/files/press_release/PressNote_onGDP_SAE_Q3_FRE_SRE_TRE01032024.pdf">national accounts press note, 1 March 2024</a>. The values above are illustrative, not official estimates.</p>
 <p class="hindi"><b>Gross Domestic Product</b> - Sakal Gharelu Utpad. <b>Gross Value Added</b> - Sakal Mulya Vardhan.</p>
 </section>
 
