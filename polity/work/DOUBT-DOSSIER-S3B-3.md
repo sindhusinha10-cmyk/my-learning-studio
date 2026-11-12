@@ -22,18 +22,18 @@ stops at the contents, so the operative Part III text above comes from the copy 
 named. **Provenance is stated this way because it matters: the wording is identical in
 both, and only one of them could be read through to the article.**
 
-> **23. Prohibition of traffic in human beings and forced labour.**—(1) Traffic in human
+> **23. Prohibition of traffic in human beings and forced labour.** - (1) Traffic in human
 > beings and *begar* and other similar forms of forced labour are prohibited and any
 > contravention of this provision shall be an offence punishable in accordance with law.
 > (2) Nothing in this article shall prevent the State from imposing compulsory service for
 > public purposes, and in imposing such service the State shall not make any discrimination
 > on grounds only of religion, race, caste or class or any of them.
 
-> **24. Prohibition of employment of children in factories, etc.**—No child below the age
+> **24. Prohibition of employment of children in factories, etc.** - No child below the age
 > of fourteen years shall be employed to work in any factory or mine or engaged in any
 > other hazardous employment.
 
-> **32. Remedies for enforcement of rights conferred by this Part.**—(1) The right to move
+> **32. Remedies for enforcement of rights conferred by this Part.** - (1) The right to move
 > the Supreme Court by appropriate proceedings for the enforcement of the rights conferred
 > by this Part is guaranteed. (2) The Supreme Court shall have power to issue directions or
 > orders or writs, including writs in the nature of *habeas corpus, mandamus, prohibition,

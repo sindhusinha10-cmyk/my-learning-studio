@@ -10,9 +10,9 @@ filed in `polity/resource/`.*
 
 | File | Pages | Text layer | Use for chapter 1 |
 |---|---|---|---|
-| Indian Polity 8e (M Laxmikanth) | 1198 | yes | the base text, ch. 1 pp. 25–35 |
+| Indian Polity 8e (M Laxmikanth) | 1198 | yes | the base text, ch. 1 pp. 25-35 |
 | Laxmikant 8th edition (second copy) | 1186 | yes | duplicate of the above |
-| Vision Polity 2021 (1).pdf | 263 | yes | constitutional development section, pp. 54–58 |
+| Vision Polity 2021 (1).pdf | 263 | yes | constitutional development section, pp. 54-58 |
 | SAMPOORNA Indian Polity 1 (onlyIAS) | 322 | yes | chapters on Company and Crown rule |
 | SAMPOORNA Indian Polity 2 (onlyIAS) | 222 | yes | same, second volume |
 | Polity Notes Manuj Jindal AIR 53 | 250 | yes | condensed constitutional history |
@@ -28,8 +28,8 @@ filed in `polity/resource/`.*
 | 7. Polity complete Hand Written | 96 | no, images | not machine readable |
 | Khan sir_Polity | 96 | no, images | duplicate of the handwritten file |
 | M Laxmikanth Notes by Raj Holkar | 64 | no, images | not machine readable |
-| Polity Notes.docx | — | 151 characters | content sits in tables or images |
-| Polity short Notes.docx | — | 5,111 characters | same |
+| Polity Notes.docx | : | 151 characters | content sits in tables or images |
+| Polity short Notes.docx | : | 5,111 characters | same |
 
 **Nine of the twenty-three files can be read by machine.** The rest are scans, images or
 encrypted. This limits what an automated audit can honestly claim, and the limits are set

@@ -11,7 +11,7 @@ rule.
     python3 tools/figcheck.py --selftest # exit 1 unless four seeded defects fail
 
 The rules, in the order the report shows them:
-  structure   at least one arrow, axis or node link — otherwise it is a panel
+  structure   at least one arrow, axis or node link : otherwise it is a panel
   prose       no more than 22 text nodes at the standard 980 canvas; a figure
               is not a paragraph. A drawing is measured at the canvas it was
               drawn on: the book draws at 739 native, where a unit is a rendered
@@ -352,7 +352,7 @@ def main(argv):
     for f, n, bad in rows:
         if not bad:
             continue
-        print(f'\n{f}  — {len(bad)} of {n} figures fail')
+        print(f'\n{f}  : {len(bad)} of {n} figures fail')
         for i, probs in bad:
             print(f'  fig {i}: ' + '; '.join(probs))
     print(f'\n{total} figures · {fail} fail · {total - fail} pass')

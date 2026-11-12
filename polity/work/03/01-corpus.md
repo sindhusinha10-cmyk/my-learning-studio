@@ -185,7 +185,7 @@ Ranked so that the passages fewest books carry come first: a passage in one book
   <sub>Indian Constitution  Indain Polity p22</sub>
 - Criticism of the Constituent Assembly Not a Representative Body:  
   <sub>22.)  Polity Part-1  (Vision-2021) p62, Vision Polity 2021 (1).pdf p62</sub>
-- Although the Constituent Assembly was not directly elected by the people of India on the basis of adult franchise, the Assembly comprised representatives of all sections of Indian society—Hindus, Muslims, Sikhs, Parsis, Anglo–Indians, Indian Christians, SCs, STs including women of all these sections.  
+- Although the Constituent Assembly was not directly elected by the people of India on the basis of adult franchise, the Assembly comprised representatives of all sections of Indian society - Hindus, Muslims, Sikhs, Parsis, Anglo-Indians, Indian Christians, SCs, STs including women of all these sections.  
   <sub>Indian Polity  8e (M Laxmikanth) ( p40, Indian Polity (M Laxmikanth) (z-li p51, Laxmikant 8th edition (M. Laxmikan p27</sub>
 - The critics have argued that the Constituent Assembly was not a representative body as its members were not directly elected by the people of India on the basis of universal adult franchise.  
   <sub>Indian Polity  8e (M Laxmikanth) ( p46, Indian Polity (M Laxmikanth) (z-li p61, Laxmikant 8th edition (M. Laxmikan p33</sub>
@@ -220,7 +220,7 @@ Ranked so that the passages fewest books carry come first: a passage in one book
   <sub>Indian Constitution  Indain Polity p41</sub>
 - The constituent assembly formulated the Indian constitution by borrowing from ideas and principles of various constitutions of the world in order to get the benefit of the experiences of those constitu­ tions.  
   <sub>Indian Constitution  Indain Polity p25</sub>
-- The framers of the Constitution of India borrowed the concept of the Concurrent List described in the Seventh Schedule from the Constitution of – (a) Canada (b) Australia (c) Italy (d) South Africa U.P.  
+- The framers of the Constitution of India borrowed the concept of the Concurrent List described in the Seventh Schedule from the Constitution of - (a) Canada (b) Australia (c) Italy (d) South Africa U.P.  
   <sub>Ghatna Chakra Preview Purvavlokan  p34</sub>
 - One of the major factors was that the framers of the Constitution borrowed provisions from several sources and several other constitutions of the world.  
   <sub>22.)  Polity Part-1  (Vision-2021) p64, Vision Polity 2021 (1).pdf p64</sub>
@@ -314,7 +314,7 @@ Ranked so that the passages fewest books carry come first: a passage in one book
 **Ghatna Chakra Preview Purvavlokan Polity 2026 Indian Polity and Governance (Ghatna Chakra) (z-library.sk, 1lib.sk, z-lib.sk).pdf** · 169 unique
 
 - Constituent Assembly and D19-D30 Making of the Constitution 3.
-- D–19 Constituent Assembly and making of the Constitution *The first formal demand for the Constituent Assembly was made by the Swaraj Party at a conference in Ranchi held in May, 1934.
+- D-19 Constituent Assembly and making of the Constitution *The first formal demand for the Constituent Assembly was made by the Swaraj Party at a conference in Ranchi held in May, 1934.
 - *The idea of a Constituent Assembly was put forward for the first time by M.N.
 - *The Indian National Congress officially demanded (after the Swaraj Party) a Constituent Assembly to frame the Constitution of India for the first time in May 1934, at Patna.
 - *The Constituent Assembly was constituted under the scheme formulated by the Cabinet Mission Plan 1946.
@@ -322,8 +322,8 @@ Ranked so that the passages fewest books carry come first: a passage in one book
 
 **Indian Constitution  Indain Polity For Civil Service Preliminary  Main Examinations (S. G. Subramanian) (z-library.sk, 1lib.sk, z-lib.sk).pdf** · 76 unique
 
-- An Overview 1.1 Introduction to Constitution 1.1 Importance of Constitution 1.2 Constituent Assembly of India 1.3 Making of the Constitution– A Historical Note 1.6 Need for Reviewing the Constitution[8] 1.13 Practice Questions 1.15 Answer Key 1.17 Chapter 2 Indian Constitution:
-- AN OVERVIEW 2014 What is a Constitution? 2005, 2013 Constituent Assembly of India 2012 Making of the Constitution – A Historical Note 2005 Constitution of India CHAPTER 2 INDIAN CONSTITUTION:
+- An Overview 1.1 Introduction to Constitution 1.1 Importance of Constitution 1.2 Constituent Assembly of India 1.3 Making of the Constitution- A Historical Note 1.6 Need for Reviewing the Constitution[8] 1.13 Practice Questions 1.15 Answer Key 1.17 Chapter 2 Indian Constitution:
+- AN OVERVIEW 2014 What is a Constitution? 2005, 2013 Constituent Assembly of India 2012 Making of the Constitution - A Historical Note 2005 Constitution of India CHAPTER 2 INDIAN CONSTITUTION:
 - • Understand the constitution, its types and its importance • Know the composition and functioning of constituent assembly of India • Explain the evolution of Indian constitution from the period of British rule to Indian independence • Discuss whether the Indian constitution needs to be further reviewed or not
 - These conditions presented a baffling political entity before the constituent assembly.
 - The constituent assembly was a representative body elected by the people and the legislatures are also elected by the people.
@@ -389,7 +389,7 @@ Ranked so that the passages fewest books carry come first: a passage in one book
 - Assemblies, it put forth a scheme for the Constituent Assembly which more or less satisfied the Muslim League.
 - Consequently, the total strength of the Assembly came down to 299 as against 389 originally fixed in 1946 under the Cabinet Mission Plan.
 - In addition to the making of the Constitution and enacting of ordinary laws, the Constituent Assembly also performed the following functions:
-- Chief Commissioners’ Provinces (4) 4 Total 389 Table 2.2 Results of the Elections to the Constituent Assembly (July–August 1946) Sl.
+- Chief Commissioners’ Provinces (4) 4 Total 389 Table 2.2 Results of the Elections to the Constituent Assembly (July-August 1946) Sl.
 - Sikhs (Non-Congress) 1 9 C i t P t 1 Table 2.3 Community-wise Representation in the Constituent Assembly (1946)
 
 **UPSC CSE Smash Mains 2026 X-Factor Notes Indian Polity (CivilsDaily IAS) (z-library.sk, 1lib.sk, z-lib.sk).pdf** · 12 unique

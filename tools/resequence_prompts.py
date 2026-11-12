@@ -10,7 +10,7 @@ if os.path.exists(elite_src):
     with open(elite_src, "r", encoding="utf-8") as f:
         c = f.read()
     c = c.replace("Chapter 03: “An Elite Document”?", "Chapter 28: “An Elite Document”?")
-    c = c.replace("03 — “An Elite Document”?", "28 — “An Elite Document”?")
+    c = c.replace("03 : “An Elite Document”?", "28 : “An Elite Document”?")
     with open(elite_dst, "w", encoding="utf-8") as f:
         f.write(c)
     os.remove(elite_src)
@@ -23,7 +23,7 @@ if os.path.exists(mains_src):
     with open(mains_src, "r", encoding="utf-8") as f:
         c = f.read()
     c = c.replace("Chapter 04: Mains Answer Lab", "Chapter 29: Mains Answer Lab")
-    c = c.replace("04 — Mains Answer Lab", "29 — Mains Answer Lab")
+    c = c.replace("04 : Mains Answer Lab", "29 : Mains Answer Lab")
     with open(mains_dst, "w", encoding="utf-8") as f:
         f.write(c)
     os.remove(mains_src)

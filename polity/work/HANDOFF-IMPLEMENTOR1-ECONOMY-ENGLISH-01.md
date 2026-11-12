@@ -65,8 +65,8 @@ is on**, and the session's own rule forbids switching. Reported rather than reco
 | Thing | State measured this session |
 |---|---|
 | This session's branch | `arena/fee670f7-mp`, head `f5333d9`, status `pr_open` |
-| The branch named in the brief | `arena/edcf8c4f-mp`, head `89174e4` — the **planner and auditor** branch (`polity/audit/`, `polity/blueprints/`) |
-| Where Economy lives | `arena/861081c9-mp`, head `a749ce3` — `economy/`, `english/`, `language/english/` |
+| The branch named in the brief | `arena/edcf8c4f-mp`, head `89174e4` : the **planner and auditor** branch (`polity/audit/`, `polity/blueprints/`) |
+| Where Economy lives | `arena/861081c9-mp`, head `a749ce3` : `economy/`, `english/`, `language/english/` |
 | Where English lives | the same branch, `861081c9` |
 
 **Recommended assignment: `arena/861081c9-mp`.** It is the only branch that carries the Economy and
@@ -74,7 +74,7 @@ English production trees, and the brief's own instruction is that Implementor 1 
 units are. The `edcf8c4f` checkout the brief describes is the planner's, and an Implementor must not
 commit production into it.
 
-**If the missing order names a different branch, the order wins and this recommendation is void** —
+**If the missing order names a different branch, the order wins and this recommendation is void**  - 
 which is a second reason to supply it.
 
 Rules that travel with the assignment, from the brief and standing practice:
@@ -97,7 +97,7 @@ implementor's trees was edited.**
 | `english/` present | yes, 2 pages under `english/book/src/` (`01-grammar-foundations`, `01-tenses-and-aspect`) |
 | `language/english/` present | yes, the Aman forensic logs and analyses |
 | Economy test suite | `economy/work/tests/`, 5 test modules; Auditor 1 measured **21 tests, exit 0**, and `audit_economy.py` **exit 1 with 12 gate failures** |
-| English validation harness | `english/work/validate.ps1`, `check_dashes.ps1`, `check_sentences.ps1` — **PowerShell, and `validate.ps1` hardcodes `f:\Code by Akshat\mppsc\english\book\src\...`** |
+| English validation harness | `english/work/validate.ps1`, `check_dashes.ps1`, `check_sentences.ps1` : **PowerShell, and `validate.ps1` hardcodes `f:\Code by Akshat\mppsc\english\book\src\...`** |
 | Shared gates | **`tools/run_all_gates.sh` does not exist on `861081c9`**; only `check_chapter.py`, `check_english.py`, `check_polity.py` are there. The twelve-gate routine lives on `fee670f7` |
 
 **Finding: the English unit's acceptance harness cannot run as it stands.** It is Windows-written,

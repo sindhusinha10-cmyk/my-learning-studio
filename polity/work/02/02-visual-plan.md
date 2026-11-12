@@ -1,4 +1,4 @@
-# Visual & Story Architecture: Chapter 02 (Making of the Constitution, 1946–1950)
+# Visual & Story Architecture: Chapter 02 (Making of the Constitution, 1946-1950)
 
 Every visual element in Chapter 02 is designed to combine historical atmosphere with precise constitutional analysis. We pair atmospheric generated scenes with analytical SVG overlays ("WHAT THIS SHOWS" / "CASCADING CONSTITUTIONAL IMPACT") and structural architectural diagrams.
 
@@ -23,7 +23,7 @@ Every visual element in Chapter 02 is designed to combine historical atmosphere 
 | **02-D1** | **SVG · Flow** | **The Arithmetic of Representation: Cabinet Mission (1946) to Sovereign Assembly (1947)** | 389 seats (292 Prov + 4 Comm + 93 Princely) $\to$ Partition Drop $\to$ 299 seats (229 Prov + 70 Princely). |
 | **02-D2** | **SVG · Matrix** | **The Five Pillars of Borrowed Features** | Government of India Act 1935 (Bedrock), UK (Parliamentary), USA (Rights/Judiciary), Ireland/Canada/Australia (Federal/Socio-economic), Weimar/SA/USSR/France/Japan (Procedural/Crisis). |
 | **02-D3** | **SVG · Network** | **The Drafting Committee & Drafting Secretariat** | Chairman Ambedkar + 6 members (with Mitter $\to$ Rau and Khaitan $\to$ Krishnamachari substitutions) + B.N. Rau & S.N. Mukherjee. |
-| **02-D4** | **SVG · Timeline** | **The Crucible of Dates: Key Milestones (1946–1950)** | 9 Dec 1946 $\to$ 13 Dec 1946 $\to$ 22 Jan 1947 $\to$ 3 June 1947 $\to$ 29 Aug 1947 $\to$ 26 Nov 1949 $\to$ 26 Jan 1950. |
+| **02-D4** | **SVG · Timeline** | **The Crucible of Dates: Key Milestones (1946-1950)** | 9 Dec 1946 $\to$ 13 Dec 1946 $\to$ 22 Jan 1947 $\to$ 3 June 1947 $\to$ 29 Aug 1947 $\to$ 26 Nov 1949 $\to$ 26 Jan 1950. |
 | **02-D5** | **SVG · Map/Chart** | **Central India & MP Regional Footprint in the Assembly** | 28 delegates total: CP & Berar (17), Gwalior (4), Bhopal (1), Indore (1), Rewa (2), Central India States (3). |
 
 ---

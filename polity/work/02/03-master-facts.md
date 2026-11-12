@@ -1,9 +1,9 @@
-# Master Knowledge & Fact Base: Chapter 02 (Making of the Constitution, 1946–1950)
+# Master Knowledge & Fact Base: Chapter 02 (Making of the Constitution, 1946-1950)
 Compiled from: M. Laxmikanth (8th Ed), Ghatna Chakra Purvavlokan (2026), Vision IAS Polity Notes (2021), OnlyIAS Sampoorna, Manuj Jindal AIR 53, D.D. Basu, J.N. Pandey, PW Udaan 2026, and MPPSC PYQ Archive.
 
 ---
 
-## 1. Demand Evolution & Imperial Concessions (1895–1946)
+## 1. Demand Evolution & Imperial Concessions (1895-1946)
 * **1895 (Constitution of India Bill / Swaraj Bill)**: Prepared under inspiration of Bal Gangadhar Tilak; first articulated fundamental individual freedoms (speech, equality, inviolability of home).
 * **1922 (Mahatma Gandhi in Young India)**: Declared that Swaraj will not be a free gift of the British Parliament; it will be an Indian declaration expressed through elected representatives.
 * **1925 (Commonwealth of India Bill)**: Drafted under Annie Besant and Sir Tej Bahadur Sapru; outlined fundamental rights and bicameral legislature.
@@ -13,8 +13,8 @@ Compiled from: M. Laxmikanth (8th Ed), Ghatna Chakra Purvavlokan (2026), Vision 
 * **May 1934 (Patna AICC Session) & 1935**: Indian National Congress officially adopted the Constituent Assembly demand into its working program.
 * **1938 (Jawaharlal Nehru)**: Historic declaration: "The Constitution of free India must be framed, without outside interference, by a Constituent Assembly elected on the basis of adult franchise."
 * **August Offer (8 August 1940)**: Viceroy Lord Linlithgow officially accepted in principle that framing of a new constitution should be primarily the responsibility of Indians themselves post-war.
-* **Cripps Mission (March–April 1942)**: Sir Stafford Cripps proposed a post-war Constituent Assembly consisting solely of Indians; rejected by Congress (objected to provincial right to opt out and princely state nomination) and Muslim League (demanded two autonomous states with two separate assemblies).
-* **Wavell Plan & Simla Conference (June–July 1945)**: Attempt to reconstitute Viceroy's Executive Council with parity between caste Hindus and Muslims; broke down over League's claim to sole Muslim representation.
+* **Cripps Mission (March-April 1942)**: Sir Stafford Cripps proposed a post-war Constituent Assembly consisting solely of Indians; rejected by Congress (objected to provincial right to opt out and princely state nomination) and Muslim League (demanded two autonomous states with two separate assemblies).
+* **Wavell Plan & Simla Conference (June-July 1945)**: Attempt to reconstitute Viceroy's Executive Council with parity between caste Hindus and Muslims; broke down over League's claim to sole Muslim representation.
 
 ---
 
@@ -28,7 +28,7 @@ Compiled from: M. Laxmikanth (8th Ed), Ghatna Chakra Purvavlokan (2026), Vision 
 * **Population Ratio**: 1 seat per approximately 1 million (10 lakh) people.
 * **Three Communal Categories (Provincial)**: General, Muslims, Sikhs (Sikhs recognized as separate category only in Punjab).
 * **Mode of Election**: Indirect election by members of Provincial Legislative Assemblies (elected under GoI Act 1935 on property/education/tax franchise of ~14% adult population) using proportional representation by single transferable vote. Princely representatives determined by consultation between Negotiating Committee and Assembly States Committee.
-* **Elections (July–August 1946)**:
+* **Elections (July-August 1946)**:
   * Total British Indian Seats contested: 296.
   * Congress won: **208**.
   * Muslim League won: **73**.

@@ -3,11 +3,11 @@
 
 Answers three questions in one run:
 
-  1. BLOCK COVERAGE — which of the twelve required blocks does each chapter
+  1. BLOCK COVERAGE : which of the twelve required blocks does each chapter
      actually have? (A chapter is not 'written' because it has words.)
-  2. SOURCE COVERAGE — how much of Laxmikanth's 1,186 pages is claimed by a
+  2. SOURCE COVERAGE : how much of Laxmikanth's 1,186 pages is claimed by a
      chapter, and which page ranges are still orphaned?
-  3. SCALE — words, figures, animated story figures, current-affairs items
+  3. SCALE : words, figures, animated story figures, current-affairs items
      and MP items per chapter, against the v2 targets.
 
 Exit code 0 always: this is a dashboard, not a gate. check_polity.py gates.
@@ -78,7 +78,7 @@ def lax_coverage():
         return {}, 0, 0
     md = open(INDEX, encoding='utf-8').read()
     ranges, total = {}, 0
-    for m in re.finditer(r'^\|\s*(\d+)\s*\|\s*([^|]+?)\s*\|\s*(\d+)–(\d+)\s*\|$',
+    for m in re.finditer(r'^\|\s*(\d+)\s*\|\s*([^|]+?)\s*\|\s*(\d+)-(\d+)\s*\|$',
                          md, re.M):
         a, b = int(m.group(3)), int(m.group(4))
         ranges[int(m.group(1))] = (a, b)
@@ -152,7 +152,7 @@ def main():
         for k, (n, e, g) in res.items():
             print(f'  {k:<6} {n:>4} claims · {e} error(s) · gaps {"reported" if g else "not reported"}')
     else:
-        print('\nRESEARCH INGESTED: none yet — run a prompt from polity/prompts/ '
+        print('\nRESEARCH INGESTED: none yet : run a prompt from polity/prompts/ '
               'and ingest the answer.')
 
     claimed, total, nchap = lax_coverage()

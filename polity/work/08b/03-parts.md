@@ -1,4 +1,4 @@
-# 08b Rights II · Equality and Freedom — Stage 3, the split
+# 08b Rights II · Equality and Freedom : Stage 3, the split
 
 7 parts, each ~550 words of prose, no part carrying more than 2 topics.
 

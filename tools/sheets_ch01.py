@@ -262,7 +262,7 @@ def khilafat():
                  'its withdrawal on 12 February 1922, with the four boycotts, the two '
                  'conferences and the treaty that kept the grievance alive')
     p.box(0, 0, W, 54, 'slate')
-    p.label(PK.MARGIN, 34, 'Khilafat and non-cooperation: four boycotts, one withdrawal',
+    p.label(PK.MARGIN, 34, 'Khilafat and non cooperation: four boycotts, one withdrawal',
             15.0, bold=True)
 
     _band(p, 60, 250, 'amber', 'NINETEEN MONTHS, ONE CELL TO A MONTH, AUGUST 1920 TO '

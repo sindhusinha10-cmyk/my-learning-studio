@@ -5,8 +5,8 @@ with open('polity/scenes.html', 'r', encoding='utf-8') as f:
     scenes_html = f.read()
 
 if '02-making-of-constitution.html' not in scenes_html and 'The Constituent Assembly Convenes' not in scenes_html:
-    new_scene_entry = '''<h2 id="ch02"><span class="num">02</span>Making of the Constitution, 1946–1950</h2>
-<figure class="fig scene" id="02-i1"><img src="assets/img/08b-i1-constituent-assembly.webp" alt="The Constituent Assembly Convenes, 9 December 1946" loading="lazy"><figcaption><span class="fignum">02-I1</span><b>The Constituent Assembly Convenes, 9 December 1946</b><span class="what"><b>9 Dec 1946</b> — Dr. Sachchidananda Sinha presides as temporary Chairman with Frank Anthony as Deputy; 211 members assemble while the Muslim League boycotts, initiating the constitutional journey.</span></figcaption></figure>
+    new_scene_entry = '''<h2 id="ch02"><span class="num">02</span>Making of the Constitution, 1946-1950</h2>
+<figure class="fig scene" id="02-i1"><img src="assets/img/08b-i1-constituent-assembly.webp" alt="The Constituent Assembly Convenes, 9 December 1946" loading="lazy"><figcaption><span class="fignum">02-I1</span><b>The Constituent Assembly Convenes, 9 December 1946</b><span class="what"><b>9 Dec 1946</b> : Dr. Sachchidananda Sinha presides as temporary Chairman with Frank Anthony as Deputy; 211 members assemble while the Muslim League boycotts, initiating the constitutional journey.</span></figcaption></figure>
 '''
     # Insert before <h2 id="ch08b">
     scenes_html = scenes_html.replace('<h2 id="ch08b">', new_scene_entry + '<h2 id="ch08b">')
@@ -29,7 +29,7 @@ if 'id="making-of-constitution"' not in figs_html:
     figs = re.findall(r'<figure id="making-of-constitution-fig-[^"]*" class="fig">[\s\S]*?</figure>', ch2_html)
     print(f"Extracted {len(figs)} figures from Chapter 2")
     
-    ch2_figs_block = '\n<h2 id="making-of-constitution"><span class="num">02</span><a href="02-making-of-constitution.html">Making of the Constitution, 1946–50</a></h2>\n'
+    ch2_figs_block = '\n<h2 id="making-of-constitution"><span class="num">02</span><a href="02-making-of-constitution.html">Making of the Constitution, 1946-50</a></h2>\n'
     ch2_figs_block += '\n'.join(figs) + '\n'
     
     # Locate where to insert: before the first h2 that is > 02 or at suitable place

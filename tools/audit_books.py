@@ -227,7 +227,7 @@ def main():
             if key in seen:
                 continue
             seen.add(key)
-            lines.append(f'- **{y}** ({score:.2f}) missing: `{", ".join(miss)}` — {sent}')
+            lines.append(f'- **{y}** ({score:.2f}) missing: `{", ".join(miss)}` : {sent}')
         lines.append('')
 
     os.makedirs(os.path.dirname(OUT), exist_ok=True)

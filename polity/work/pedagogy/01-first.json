@@ -1,0 +1,548 @@
+{
+ "01a-trading-company": {
+  "chain": {
+   "Demand": "Trading terms and not territory: a chartered monopoly of English trade east of the Cape of Good Hope, and ports secure enough to buy pepper and calico. For a hundred and fifty years the Company asked for concessions and nothing else.",
+   "Actor": "The East India Company, incorporated on 31 December 1600 by a charter of Elizabeth I, dealing with the Mughal court and, after 1717, with the Nawabs of Bengal.",
+   "Forum": "The charter and the farman: a grant from the English Crown on one side and a royal order from an Indian ruler on the other, with no court common to both.",
+   "Instrument": "The charter of 1600; the farmans that held Surat from 1613, Madras from 1639 and Calcutta from 1690; and the farman of Farrukhsiyar in 1717, which exempted the Company's Bengal trade from duty for a fixed annual payment.",
+   "Outcome": "By 1757 the Company held ports, a mint, an army and a treasury, and it held them on documents granted by Indian rulers. That is power without a title.",
+   "Gap": "No title of empire and no legal authority to govern. The Crown had granted trade and the Mughal had granted revenue, and neither had granted sovereignty. That vacuum is what Parliament entered in 1773 with the Regulating Act, and it is why the next chapter begins with a statute rather than a battle."
+  },
+  "questions": [
+   [
+    "F",
+    "On what date, and by whose charter, was the East India Company incorporated?",
+    "31 December 1600, by a charter of Elizabeth I, with a monopoly of English trade east of the Cape of Good Hope (section 1.1)."
+   ],
+   [
+    "F",
+    "Which farman exempted the Company's Bengal trade from duty for a fixed annual payment, and who issued it?",
+    "The farman of 1717, issued by the Mughal emperor Farrukhsiyar (section 1.1)."
+   ],
+   [
+    "F",
+    "What were the three parts of a factory in 1613 to 1690?",
+    "A warehouse, a governor and a garrison, and each was held on a document granted by an Indian ruler (section 1.1)."
+   ],
+   [
+    "A",
+    "Why did a single farman produce a war?",
+    "Because the Nawabs of Bengal construed the duty exemption narrowly and the Company construed it widely, and there was no court common to a Mughal grant and an English charter that could settle the construction. The dispute was resolved by force at Plassey rather than by interpretation."
+   ],
+   [
+    "A",
+    "Why is Plassey in 1757 a victory and not a title?",
+    "The Company won a battle and acquired the disposal of a treasury and a revenue, but the legal authority to collect that revenue came from the grant of the diwani in 1765. In 1757 it had power without a title, which is the point the chapter's title makes."
+   ],
+   [
+    "A",
+    "What did the Company's own structure lack by 1772, and why did that hand the matter to Parliament?",
+    "A head. Bengal, Bombay and Madras were separate governments, a council could outvote its governor, the revenue of Bengal had no audit, and an order from the Court of Directors took six to nine months to arrive. An organisation that could not audit itself had to be audited from London, and the auditor was Parliament."
+   ]
+  ]
+ },
+ "01b-company-rule": {
+  "chain": {
+   "Demand": "A revenue in the hands of a trading company with no audit: Bengal's revenue held since 1765, the famine of 1769 and 1770 destroying the base it was drawn from, and a company asking Parliament for a loan in 1772.",
+   "Actor": "The Court of Directors and the proprietors on one side, and the Crown and Parliament on the other, with the Nawab's diwani as the thing being administered.",
+   "Forum": "Parliament, first through a select committee and then through a statute every few years, which is the instrument that turned a commercial charter into a constitution.",
+   "Instrument": "The Regulating Act 1773, the Amending Act 1781, Pitt's India Act 1784, and the Charter Acts of 1793, 1813, 1833 and 1853.",
+   "Outcome": "A Governor General with a council and a supreme court at Calcutta in 1773, a board of control over the directors in 1784, the end of the trade monopoly in 1813, the end of the Company's commercial character in 1833, and a service thrown open to competition in 1853.",
+   "Gap": "The Company kept the territory and lost the trade, while the Crown kept the appointment and lost the revenue. No Act before 1858 made the Crown responsible for the government of India, and that is the gap the Act of 1858 closed after the revolt: the Company governed in name until the Crown took the name away."
+  },
+  "questions": [
+   [
+    "F",
+    "Which Act created the office of Governor General of Bengal, and in what year?",
+    "The Regulating Act 1773, with Warren Hastings as the first holder (section on the Regulating Act 1773)."
+   ],
+   [
+    "F",
+    "Which Charter Act ended the Company's trade monopoly, and which ended its commercial character altogether?",
+    "The Charter Act 1813 ended the monopoly except for tea and the China trade; the Charter Act 1833 ended the Company's commercial character (sections on 1813 and 1833)."
+   ],
+   [
+    "F",
+    "Which Act opened the civil service to competitive examination?",
+    "The Charter Act 1853, which threw the service open to competition (section on the Charter Act 1853)."
+   ],
+   [
+    "A",
+    "Why did Parliament legislate in 1773 rather than leave the Company to its charter?",
+    "Because a chartered company was collecting revenue without an audit, the revenue base had been destroyed by the famine of 1769 and 1770, and the company came to Parliament for a loan. A body that asks the legislature for money is a body the legislature can govern."
+   ],
+   [
+    "A",
+    "What did Pitt's India Act 1784 change in the relationship between the Company and the Crown?",
+    "It separated the political from the commercial: a board of control supervised the political decisions while the Court of Directors kept patronage. The government of India was divided in London between a board and a company, which is the arrangement the Act of 1858 finally ended."
+   ],
+   [
+    "A",
+    "Why is 1833 a turning point rather than 1858?",
+    "Because 1833 turned the Company into a trustee. It ended commerce, added a law member for legislation, and declared that Indian interests were not subordinate to British ones. The Act of 1858 transferred the administration that 1833 had already separated from trade, which is why the chapter reads 1858 as a change of hand and 1833 as a change of purpose."
+   ]
+  ]
+ },
+ "01c-crown-and-transfer": {
+  "chain": {
+   "Demand": "Indian opinion, organised after 1885, asking for a share in the government the Crown had taken over in 1858: representation on the councils first, then election, then responsibility, then independence.",
+   "Actor": "The Indian National Congress from 1885, the Muslim League from 1906, the Home Rule Leagues, and the Congress Working Committee, with the British Indian Association and the Poona Sarvajanik Sabha before them.",
+   "Forum": "The Governor General's council and the Imperial Legislative Council, then the Round Table Conferences of 1930 to 1932 and the joint select committee on the bill of 1935.",
+   "Instrument": "The Act of 1858, the Councils Acts of 1861, 1892, 1909 and 1919, the Act of 1935 and the Independence Act of 1947.",
+   "Outcome": "Nominated councils became elective, the elective principle was divided by separate electorates in 1909, dyarchy arrived in the provinces in 1919 and provincial autonomy in 1935, and the Constituent Assembly was convened under the Cabinet Mission plan of 1946.",
+   "Gap": "Responsibility at the centre was refused every time. Dyarchy was given in the provinces in 1919 and withdrawn in 1935 before it had been tested, and dominion status was promised in 1942 and granted in 1947 only with partition. That refusal is why the Assembly wrote a fresh constitution instead of amending the framework of 1935, and why the last section of this chapter can list what the Constitution took from that framework and what it refused."
+  },
+  "questions": [
+   [
+    "F",
+    "In which Act did separate electorates first appear, and in what year?",
+    "The Indian Councils Act 1909, the Morley-Minto reforms (section on the Councils Act 1909)."
+   ],
+   [
+    "F",
+    "Which Act introduced dyarchy in the provinces, and which Act abolished it?",
+    "The Government of India Act 1919 introduced dyarchy in the provinces; the Act of 1935 abolished it and put provincial autonomy in its place (sections on the Act of 1919 and the Act of 1935)."
+   ],
+   [
+    "F",
+    "What did the Act of 1935 give the provinces, and what did it keep at the centre?",
+    "Provincial autonomy: an elected ministry responsible to a provincial legislature. At the centre it kept the framework of 1919, with a Governor General holding reserve powers and no responsible government."
+   ],
+   [
+    "A",
+    "Why did the elective principle, once conceded in 1892, not lead to responsibility?",
+    "Because it was conceded as a right to advise and not a right to decide. The councils could discuss and vote on the budget without any power to remove the executive, and the executive remained responsible to the Governor General. A vote that cannot dismiss a government is a consultation."
+   ],
+   [
+    "A",
+    "Why is 1909 the hinge for partition rather than for self-government?",
+    "Because separate electorates institutionalised a division among Indians and gave it a legal arithmetic. That arithmetic ran through the Communal Award of 1932, the Poona Pact, and the elections of 1946, and it is what made a single constitution for a divided electorate so difficult that partition became the answer."
+   ],
+   [
+    "A",
+    "What did the Constitution of 1950 take from the Act of 1935?",
+    "The machinery rather than the purpose: the distribution of powers in three lists, the office of Governor, the emergency provisions, the public services and the bicameral legislature. The chapter calls this the graft, and the examination section asks a candidate to name what was kept and what was reversed."
+   ]
+  ]
+ },
+ "02-making-of-constitution": {
+  "chain": {
+   "Demand": "A constitution made by Indians. The demand for a constituent assembly was raised from 1895, repeated by Nehru in 1938, and conceded in the Cabinet Mission plan of 1946.",
+   "Actor": "The Indian National Congress and the Muslim League, whose members in the provincial assemblies elected the Assembly in 1946, sitting from 9 December 1946.",
+   "Forum": "The Constituent Assembly: eleven sessions, 165 days of sitting, the Objectives Resolution moved on 13 December 1946 and adopted on 22 January 1947.",
+   "Instrument": "The Cabinet Mission plan of 16 May 1946, the Objectives Resolution, the draft of 21 February 1948, and the three readings that ended on 26 November 1949.",
+   "Outcome": "A constitution adopted on 26 November 1949, signed on 24 January 1950 and commenced on 26 January 1950, with a parliamentary executive, a federal division of powers and a bill of rights.",
+   "Gap": "The Assembly was not sovereign in form. Its authority came from a British plan and, through the Independence Act of 1947, from the British Parliament. The sovereignty it exercised had to be asserted rather than received, which is what the words We, the people in the Preamble do. The gap between the plan that convened the Assembly and the claim the Assembly made for itself is the constitutional question this chapter exists to answer."
+  },
+  "questions": [
+   [
+    "F",
+    "On what date did the Constituent Assembly first sit, and on what date was the Constitution adopted?",
+    "First sitting 9 December 1946; adopted 26 November 1949; commenced 26 January 1950 (section on the three dates)."
+   ],
+   [
+    "F",
+    "How many seats did the Cabinet Mission plan allot to the Constituent Assembly?",
+    "389 (section on the design)."
+   ],
+   [
+    "F",
+    "Who moved the Objectives Resolution, and when was it adopted?",
+    "Jawaharlal Nehru moved it on 13 December 1946 and the Assembly adopted it on 22 January 1947 (section on the Objectives Resolution)."
+   ],
+   [
+    "A",
+    "Why did the Assembly meet before independence?",
+    "Because the Cabinet Mission plan of 1946 provided for a constitution making body elected by the provincial assemblies, and that body was convened while the British still governed. It began as an assembly under a plan and ended as a sovereign constituent body after the Independence Act of 1947."
+   ],
+   [
+    "A",
+    "What did the Objectives Resolution commit the Assembly to?",
+    "To proclaim India an independent sovereign republic; to a union of the territories with autonomous units holding residuary powers; to power derived from the people; to justice, equality and freedom; to safeguards for minorities and backward classes; and to a place for the ancient land in the world. The Preamble is that resolution in the language of a statute."
+   ],
+   [
+    "A",
+    "How did the Assembly's authority change between December 1946 and November 1949?",
+    "It moved from a body created by a British plan to a body acting after the Indian Independence Act 1947, which removed the British Parliament from the chain. That change is what allowed the claim of popular sovereignty to be made, and it is the difference the chapter marks between the design of 1946 and the signature of 1950."
+   ]
+  ]
+ },
+ "03a-the-assembly": {
+  "chain": {
+   "Demand": "A body that could claim to speak for India at a time when nobody had been elected by universal franchise.",
+   "Actor": "Members chosen by the provincial legislative assemblies under the Cabinet Mission scheme, with representatives of the princely states and, after partition, the members from the areas that remained in India.",
+   "Forum": "The Assembly itself: its committees, its eleven sessions, and the 165 days on which it sat.",
+   "Instrument": "The scheme of indirect election in the Cabinet Mission plan, the Assembly's own rules of procedure, and the committee system that turned reports into a draft.",
+   "Outcome": "A house drawn largely from the professions, with the Congress holding a large majority, a Drafting Committee under Ambedkar, and a procedure that routed every clause through a committee before it reached the floor.",
+   "Gap": "The Assembly was never elected by the people it governed, and the League's members did not sit after partition. A democratic constitution was written by a body that was not itself chosen democratically. That is the charge answered in the next chapter, and it is a gap the Assembly could not close by any procedure of its own."
+  },
+  "questions": [
+   [
+    "F",
+    "By whom were the members of the Constituent Assembly chosen?",
+    "By the members of the provincial legislative assemblies, under the scheme in the Cabinet Mission plan, and not by the general electorate (section on the mandate and the arithmetic)."
+   ],
+   [
+    "F",
+    "Who chaired the Drafting Committee?",
+    "Dr B.R. Ambedkar (section on the committees)."
+   ],
+   [
+    "F",
+    "How many sessions did the Assembly hold, and over how many days?",
+    "Eleven sessions, 165 days of sitting (section on the eleven sessions)."
+   ],
+   [
+    "A",
+    "Why was indirect election chosen rather than a general election?",
+    "Because the provinces themselves had restricted franchises and the plan worked through the bodies that existed. A general election on adult franchise would have taken longer than the transfer of power allowed, so the plan used the assemblies as electors."
+   ],
+   [
+    "A",
+    "What did the committee system do that the floor could not?",
+    "It reduced a mass of competing proposals to a text with named authors and a single reporting line, so that the drafting committee received a settled set of recommendations. The floor could debate a clause; only a committee could produce one."
+   ],
+   [
+    "A",
+    "Who was not in the room, and what did their absence cost?",
+    "The League's members after partition, and the electorate itself. The cost is legitimacy rather than accuracy: the Assembly's work is careful and its mandate is thin, which is why the charges in the next chapter are answered on composition and not on drafting."
+   ]
+  ]
+ },
+ "03b-the-charges": {
+  "chain": {
+   "Demand": "Six charges against the Assembly's legitimacy, made at the time and repeated since: not elected, one party, a lawyers' document, hurried, the League absent, no social revolution.",
+   "Actor": "The critics, from the charge of one party rule to the charge that the Constitution protected property, and the members who answered each charge on the floor.",
+   "Forum": "The Assembly itself, where the charges were met as amendments and divisions, and the scholarship that has tested them since.",
+   "Instrument": "The record: the composition of the house, the committee reports, the amendments that were moved and defeated, and the enforcement of the Constitution after 1950.",
+   "Outcome": "Some charges survive and some do not. The Assembly was not directly elected and the Constitution is a lawyers' text; but it was not hurried in the sense alleged, its social programme was real when tested, and the defeated amendments are on the record for anyone to read.",
+   "Gap": "The charge that the Constitution produced no social revolution could not be answered by the text, only by what came after it: the First Amendment within eighteen months, zamindari abolition, and the reservation amendments. The gap is between what the Assembly wrote and what a state could enforce, and it is the honest answer to the sharpest of the six."
+  },
+  "questions": [
+   [
+    "F",
+    "Which of the six charges does the chapter accept as true?",
+    "That the Assembly was not elected, since its members were chosen by the provincial assemblies and not by the people (charge 1)."
+   ],
+   [
+    "F",
+    "What is the answer to the charge that the Constitution was hurried?",
+    "The clock: the Assembly sat for two years and eleven months, from December 1946 to November 1949, with eleven sessions and 165 days of sitting, a draft published in February 1948, and three readings before the adoption (charges 4 and section 3A on the eleven sessions)."
+   ],
+   [
+    "F",
+    "What happened to the amendments moved in the Assembly?",
+    "They were debated and put to division, and most were defeated. The record of the defeated amendments is itself the answer to the charge that the house was a rubber stamp (section on the defeated amendments)."
+   ],
+   [
+    "A",
+    "Why do some of the six charges survive?",
+    "Because they describe the composition of the body rather than the quality of its work. No procedure can make an indirectly elected house directly elected after the fact, so the charge is true and the constitution it produced can still be sound."
+   ],
+   [
+    "A",
+    "How does the chapter test the charge that there was no social revolution?",
+    "By looking at enforcement rather than at the text: zamindari abolition, the First Amendment of 1951, and the reservation amendments. The test is whether the Constitution was used, and the record says it was, immediately and against the interests of the propertied."
+   ],
+   [
+    "A",
+    "Which charge is the strongest, and why?",
+    "The absence of the League. It turned a constitution making body into a house with one dominant party and made partition the arithmetic within which the rest was written, which no amount of drafting could undo."
+   ]
+  ]
+ },
+ "03c-the-legacy": {
+  "chain": {
+   "Demand": "What a constitution should do for a poor and unequal country: the Assembly's promise of justice, liberty, equality and fraternity, set against a society of hierarchy and illiteracy.",
+   "Actor": "The Assembly that wrote the text, and after 1950 the courts, the Parliament and the Election Commission that had to make it operate.",
+   "Forum": "The Assembly's own record, and the institutions the text created: Parliament, the Supreme Court, the Election Commission.",
+   "Instrument": "The Constitution of 1950 and its amendments, the first of them in 1951, with the first general election held in 1951 and 1952.",
+   "Outcome": "A working democracy with universal adult franchise at its first election, judicial review of legislation, and amendments used for land reform, language and reservation.",
+   "Gap": "The promise ran ahead of the social base. The chapter records what remained undone in 1950 and what the amendments had to add, and that distance between the text and the society it was written for is the subject of the rest of this book."
+  },
+  "questions": [
+   [
+    "F",
+    "When was the first general election held, and on what franchise?",
+    "In 1951 and 1952, on universal adult franchise (section on what it became)."
+   ],
+   [
+    "F",
+    "How soon after commencement was the Constitution first amended, and for what?",
+    "The First Amendment came in 1951, to protect land reform laws and to add grounds of reasonable restriction to the freedoms (section on what it became)."
+   ],
+   [
+    "F",
+    "Which four promises does the Preamble name, and which does the chapter test?",
+    "Justice, liberty, equality and fraternity; the chapter tests them against what the state was able to deliver after 1950."
+   ],
+   [
+    "A",
+    "What is the difference between a constitution that is enforced and one that is merely adopted?",
+    "Enforcement requires institutions: a court that will strike down a law, an election commission that will run a poll, and a parliament that will legislate. The chapter's test of the legacy is institutional and not textual."
+   ],
+   [
+    "A",
+    "Why did the first amendment arrive so quickly?",
+    "Because the courts applied the fundamental rights to land reform legislation and the government's programme depended on those laws surviving. The amendment is the first evidence that the text and the programme were in tension, and that the tension would be resolved by amending the text."
+   ],
+   [
+    "A",
+    "What does the chapter mean by legacy, as distinct from effect?",
+    "Effect is what the text did in its own terms; legacy is what later actors did with it. The chapter reads the legacy through the amendments and the cases, because those are the places where the Constitution was used rather than merely cited."
+   ]
+  ]
+ },
+ "05-preamble": {
+  "chain": {
+   "Demand": "A statement of why the Constitution exists, before any of its machinery: the promise that the Objectives Resolution made, moved by Nehru on 13 December 1946.",
+   "Actor": "Nehru, who moved the resolution; the Drafting Committee, which turned it into the Preamble; and the members who moved amendments to the words.",
+   "Forum": "The Constituent Assembly, on 13 December 1946 for the resolution and in the closing months of 1949 for the Preamble itself.",
+   "Instrument": "The Objectives Resolution, adopted on 22 January 1947; the Preamble as adopted on 26 November 1949; and the Forty Second Amendment of 1976, which inserted socialist and secular and changed the unity of the nation to unity and integrity.",
+   "Outcome": "A Preamble that names the source of authority, the nature of the state and the four promises: a sovereign socialist secular democratic republic, securing justice, liberty, equality and fraternity.",
+   "Gap": "The Preamble gives no remedy. Until 1973 the courts read it as an aid and not as a part of the Constitution, and even as a part it cannot be pleaded for relief. The words promise what the articles must deliver, and the gap between a promise and an enforceable right is filled by Article 32, which is why the two sections belong to each other."
+  },
+  "questions": [
+   [
+    "F",
+    "When was the Preamble adopted, and when did the words socialist and secular enter it?",
+    "Adopted on 26 November 1949; the words socialist and secular were inserted by the Forty Second Amendment in 1976 (section on the one amendment)."
+   ],
+   [
+    "F",
+    "What else did the Forty Second Amendment change in the Preamble?",
+    "It changed the unity of the Nation to the unity and integrity of the Nation (section on the one amendment)."
+   ],
+   [
+    "F",
+    "Which case treated the Preamble as part of the Constitution and usable in interpretation?",
+    "Kesavananda Bharati in 1973, which reversed the reading of Berubari Union in 1960 and made the Preamble a guide to the meaning of the articles (section on whether it is law)."
+   ],
+   [
+    "A",
+    "Why does the Preamble's claim about the people matter to the Assembly's authority?",
+    "Because the Assembly was convened by a British plan and had no electoral mandate of its own. Locating sovereignty in the people rather than in the plan is what converts an appointed body's text into a constitution, and it is the answer to the first charge in chapter 3B."
+   ],
+   [
+    "A",
+    "Is the Preamble enforceable, and what follows from the answer?",
+    "It is not: it creates no right and supports no writ on its own. What follows is that it works as an interpretive key and, after Kesavananda, as a statement of the basic structure that no amendment may destroy, which is a limit on power rather than a source of remedy."
+   ],
+   [
+    "A",
+    "What is the relation between the Preamble's promise of justice and the Directive Principles?",
+    "The Preamble states the goal and Part IV supplies the methods, which is why the Directives are described as fundamental in the governance of the country and are still not enforceable in court. The Preamble is the promise, Part IV is the programme, and Part III is the part that can be enforced."
+   ]
+  ]
+ },
+ "06-citizenship": {
+  "chain": {
+   "Demand": "A single citizenship for a country that had just been partitioned, with millions moving across a line drawn in a few weeks.",
+   "Actor": "The Assembly in Part II of the Constitution, and after 1950 the Parliament legislating on acquisition, naturalisation and the overseas card.",
+   "Forum": "The Assembly's debates on Part II and, after 1950, Parliament through the Citizenship Act 1955 and its amendments.",
+   "Instrument": "Articles 5 to 11, the Citizenship Act 1955, its amendments of 1986, 2003 and 2019, and the rules made under it.",
+   "Outcome": "One citizenship instead of a dual one, five ways to acquire it at commencement, three ways to lose it, an overseas citizen card, and a 2019 amendment creating a route for named minorities from three neighbouring states.",
+   "Gap": "Part II sets a principle and delegates the detail: Article 11 gives Parliament the power to regulate citizenship by law. The hardest questions, the register, the cut off dates and the 2019 amendment, are therefore statutory and administrative rather than constitutional, and the absence of a constitutional standard for belonging is why each amendment reopens the argument."
+  },
+  "questions": [
+   [
+    "F",
+    "Which articles deal with citizenship, and what does Article 11 do?",
+    "Articles 5 to 11; Article 11 gives Parliament the power to regulate the right of citizenship by law (section on Part II, article by article)."
+   ],
+   [
+    "F",
+    "In which year was the Citizenship Act passed?",
+    "1955 (section on the statute)."
+   ],
+   [
+    "F",
+    "What does an overseas citizen card give, and what does it withhold?",
+    "It gives a foreign national of Indian origin rights of residence and work in India; it withholds the political rights of a citizen, including the vote and public office (section on the OCI card)."
+   ],
+   [
+    "A",
+    "Why did the Constitution choose a single citizenship rather than a dual one?",
+    "Because a dual citizenship would have allowed the states to hold a competing allegiance, and the Assembly had just watched a partition produced by competing allegiances. One citizenship was the answer to that history."
+   ],
+   [
+    "A",
+    "Why is the 2019 amendment contested?",
+    "Because it makes religion a criterion of a fast route to citizenship for named minorities from three neighbouring states. The objection is not to naturalisation as such but to a religious classification that Article 14 has to test."
+   ],
+   [
+    "A",
+    "Where in the Constitution is the standard for who is a citizen?",
+    "Nowhere beyond Article 11's delegation. The consequence is that citizenship in India is a statutory status that Parliament may alter, which is why the register, the cut off dates and the amendment are all ordinary law questions and all politically live."
+   ]
+  ]
+ },
+ "07-union-and-territories": {
+  "chain": {
+   "Demand": "A claim that a state cannot be converted into a union territory without its consent and without an amendment, raised by the petitioners who challenged the reorganisation of Jammu and Kashmir in 2019.",
+   "Actor": "The petitioners before the Constitution Bench, and the Union of India defending the reorganisation through the Solicitor General.",
+   "Forum": "The Supreme Court, five judges, judgment of 11 December 2023, reported as 2023 INSC 1058.",
+   "Instrument": "Article 3 with its first proviso and Explanations I and II, and sections 3 and 4 of the Jammu and Kashmir Reorganisation Act 2019.",
+   "Outcome": "Section 3 was upheld. The first proviso requires views and not consent, and views could not be taken while the state was under President's rule and Parliament was exercising the functions of the legislature. Section 4 was not decided.",
+   "Gap": "Whether Article 3 permits Parliament to extinguish statehood by converting a state into one or more union territories was left open. The Court gave that reason: the Solicitor General had assured it that statehood would be restored after elections, and Ladakh would not be affected. A demand that failed, and a door left ajar, is the examinable gap in this chapter."
+  },
+  "questions": [
+   [
+    "F",
+    "On what date was In re Article 370 delivered, and by what bench?",
+    "11 December 2023, by a Constitution Bench of five judges (section on the 2023 judgment)."
+   ],
+   [
+    "F",
+    "What does Explanation I to Article 3 provide about a union territory?",
+    "That in clauses (a) to (e) the word State includes a union territory, but that in the proviso it does not (section on Articles 2 and 3)."
+   ],
+   [
+    "F",
+    "Does a law under Article 3 require a constitutional amendment?",
+    "No. Article 4 provides that a law made under articles 2 and 3 is not an amendment of the Constitution for the purposes of Article 368."
+   ],
+   [
+    "A",
+    "Why did the Court not decide whether Parliament may extinguish statehood?",
+    "Because it did not have to. The Solicitor General's assurance that statehood would be restored after elections allowed the Court to decide the procedural challenge to section 3 and leave the substantive question of the reach of Article 3 for a future case."
+   ],
+   [
+    "A",
+    "What is the difference between the territory of India and the Union of India?",
+    "Article 1 makes India a Union of States, while the territory of India includes the states, the union territories and any territory that may be acquired. The Union is the federal arrangement; the territory is the physical and legal extent."
+   ],
+   [
+    "A",
+    "Why does the distinction between views and consent decide the case?",
+    "Because consent would give a state a veto over its own reorganisation, and the Constitution gives the states no such guarantee. The proviso secures a hearing and a period for the expression of views, and the Court held that when no legislature exists to give them, the function passes to Parliament."
+   ]
+  ]
+ },
+ "08a-architecture-of-rights": {
+  "chain": {
+   "Demand": "A guarantee that a citizen could enforce against the state, written against a history of imperial legislation that conferred rights without providing a remedy.",
+   "Actor": "The Assembly's fundamental rights committee and the members who pressed for a remedy, with Ambedkar as the draftsman of the enforcement provisions.",
+   "Forum": "The Constituent Assembly, and after 1950 the courts in the Article 13 and Article 32 litigation.",
+   "Instrument": "Articles 12 to 35, and especially Article 12 for the meaning of the state, Article 13 for the invalidity of inconsistent law, Article 32 for the remedy and Article 226 for the writ jurisdiction of the High Courts.",
+   "Outcome": "A bill of rights enforceable against the state, with the Supreme Court as the guarantor of a fundamental right to a remedy, which Ambedkar called the heart and soul of the Constitution.",
+   "Gap": "Article 13 gives the courts the power to strike a law down and not to make one. A right is therefore met only when the state legislates or a court remedies, and the distance between a declared right and an available remedy is what produced public interest litigation and the use of Article 142."
+  },
+  "questions": [
+   [
+    "F",
+    "What does Article 12 define, and why does the definition matter?",
+    "It defines the State for Part III, including the government, Parliament, the state legislatures, local authorities and other authorities. It matters because a right binds only the bodies the definition reaches (section on Article 12)."
+   ],
+   [
+    "F",
+    "Which article did Ambedkar call the heart and soul of the Constitution?",
+    "Article 32, the right to move the Supreme Court for the enforcement of the rights in Part III (section on Article 32)."
+   ],
+   [
+    "F",
+    "What does Article 13(2) prohibit?",
+    "The state may not make any law which takes away or abridges the rights in Part III, and a law made in contravention is void to the extent of the contravention (section on Article 13)."
+   ],
+   [
+    "A",
+    "Why does the definition of the state matter more than the list of rights?",
+    "Because a right that binds only the government leaves the same power unregulated when it is exercised through a company, a society or a body the definition does not reach. The reach of Article 12 decides the reach of every right in the Part."
+   ],
+   [
+    "A",
+    "What is the difference between Article 32 and Article 226?",
+    "Article 32 is itself a fundamental right to move the Supreme Court for the enforcement of Part III; Article 226 is a High Court's wider power to issue writs for those rights and for other legal purposes, which is why 226 is broader and 32 is higher in status."
+   ],
+   [
+    "A",
+    "Why did the Assembly make the remedy a fundamental right?",
+    "Because a right without a remedy is a declaration. Making the remedy fundamental made the courts, and not the legislature, the guarantor of the rest, and it is the structural reason the judiciary became the institution the other chapters of this book argue about."
+   ]
+  ]
+ },
+ "08b-equality-and-freedom": {
+  "chain": {
+   "Demand": "A society organised by caste, and an imperial law that treated subjects unequally, met by a demand for equality of status and of opportunity.",
+   "Actor": "The Assembly, with Ambedkar drafting Article 14 and the members who carried reservation into Article 16, and after 1950 the courts and the amending Parliament.",
+   "Forum": "The Constituent Assembly, then the courts: the first reservation case of 1951, the First Amendment, the reservation litigation of 1992, and the sub-classification judgment of 2024.",
+   "Instrument": "Articles 14 to 18 for equality and Articles 19 to 22 for the freedoms, with Article 15(4) and Article 16(4) inserted by the First Amendment in 1951 as the machinery for reservation.",
+   "Outcome": "Equality before the law and the equal protection of the laws, a bar on discrimination on five grounds, reservation for backward classes, the abolition of untouchability and of titles, and six freedoms subject to reasonable restrictions.",
+   "Gap": "Formal equality and substantive equality pull in opposite directions and the text contains both. The Constitution does not say which prevails, so every reservation case reopens the question, from the first judgment of 1951 to the seven judge sub-classification judgment of 2024, and the gap is a permanent feature of the chapter rather than a defect in it."
+  },
+  "questions": [
+   [
+    "F",
+    "How many grounds does Article 15(1) prohibit discrimination on, and what are they?",
+    "Five: religion, race, caste, sex and place of birth (section on Article 15)."
+   ],
+   [
+    "F",
+    "Which amendment inserted Article 15(4), and in what year?",
+    "The First Amendment, 1951. Article 15 carries four enabling clauses added in four decades: clause (3) for women and children from 1950, clause (4) by the First Amendment in 1951, clause (5) by the Ninety-third Amendment in 2005, and clause (6) by the One Hundred and Third Amendment in 2019 (section 7.15)."
+   ],
+   [
+    "F",
+    "What did Article 17 abolish?",
+    "Untouchability, and it forbade its practice in any form, with the enforcement of the article left to law made by Parliament (section on Articles 17 and 18)."
+   ],
+   [
+    "A",
+    "What is the difference between equality before the law and the equal protection of the laws?",
+    "The first is negative and addresses privilege: no one is above the law. The second is positive and addresses classification: like must be treated alike, which permits a reasonable classification that has a rational relation to the object of the law."
+   ],
+   [
+    "A",
+    "Why did the First Amendment follow so quickly after the first reservation judgment?",
+    "Because the Supreme Court struck down a communal reservation scheme in the first year of the Constitution, and the Assembly's social programme could not survive a reading of equality that ignored the difference in starting points. The amendment converted an equality of treatment into an equality of result where backwardness was shown."
+   ],
+   [
+    "A",
+    "What does the sub-classification judgment of 2024 change?",
+    "It permits a state to sub-classify within the Scheduled Castes and to distribute a quota among the sub-groups, overruling the reading that the Scheduled Castes are one indivisible class, and it requires empirical material to justify the distribution. The formal and the substantive readings of equality are both still in the text, and the case is the latest settlement between them."
+   ]
+  ]
+ },
+ "08c-exploitation-religion-minorities": {
+  "chain": {
+   "Demand": "The exploitation of labour and of the child; a demand for freedom of religion in a country of many faiths; and minorities asking for protection against the majority.",
+   "Actor": "The Assembly, the minorities' representatives who had put their claims to the Cabinet Mission, and the members who argued for and against state regulation of religious institutions.",
+   "Forum": "The Assembly's advisory committee on fundamental rights and minorities, and after 1950 the courts through the essential practices test.",
+   "Instrument": "Articles 23 and 24 on exploitation, Articles 25 to 28 on religion, and Articles 29 and 30 on minorities and their educational institutions.",
+   "Outcome": "A bar on traffic in human beings and forced labour, a bar on the employment of children below fourteen in hazardous work, freedom of conscience and of the profession, practice and propagation of religion subject to public order, morality and health, and the right of minorities to conserve their culture and to establish and administer institutions of their choice.",
+   "Gap": "The Assembly refused a minority veto and separate electorates, and it accepted that the state may regulate the secular parts of religion. Where religion ends and the secular begins is a question the text does not answer, so the essential practices test has answered it case by case, and the uniform civil code debate keeps reopening it."
+  },
+  "questions": [
+   [
+    "F",
+    "What does Article 24 prohibit, and below what age?",
+    "The employment of children below fourteen years in a factory or mine or in other hazardous employment (section on Articles 23 and 24)."
+   ],
+   [
+    "F",
+    "What limits does Article 25(1) itself put on the freedom of religion?",
+    "Public order, morality and health, and the other provisions of Part III (section on Article 25)."
+   ],
+   [
+    "F",
+    "What does Article 30(1) confer on minorities?",
+    "The right to establish and administer educational institutions of their choice (section on Articles 29 and 30)."
+   ],
+   [
+    "A",
+    "Why did the Assembly reject separate electorates for minorities?",
+    "Because it had seen them produce division rather than protection, and because the Poona Pact of 1932 had already replaced separate electorates with reserved seats in a joint electorate. The Assembly kept the reserved seat and refused the separate roll."
+   ],
+   [
+    "A",
+    "What is the essential practices test, and why was it needed?",
+    "It is the judicial method of separating the practices a religion regards as essential from its secular or incidental activities, so that the state can regulate the second without violating the first. It was needed because Article 25 protects the practice of religion without defining what belongs to religion."
+   ],
+   [
+    "A",
+    "How does Article 29 differ from Article 30?",
+    "Article 29 protects the culture, language and script of any section of citizens and bars discrimination in admission to institutions maintained or aided by the state; Article 30 is specific to minorities and protects the right to establish and administer their own institutions."
+   ]
+  ]
+ }
+}

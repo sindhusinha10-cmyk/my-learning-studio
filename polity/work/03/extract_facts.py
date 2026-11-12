@@ -92,7 +92,7 @@ def main():
     pdf_files = sorted(list(set(pdf_files)))
     print(f"Total PDFs found: {len(pdf_files)}")
 
-    audit_lines = ["# Comprehensive Audit: Chapter 03 — The Preamble across Workspace PDFs\n\n"]
+    audit_lines = ["# Comprehensive Audit: Chapter 03 : The Preamble across Workspace PDFs\n\n"]
     audit_lines.append("| # | PDF Document | Total Pages | Status | Matches Found |\n")
     audit_lines.append("|---|---|---|---|---|\n")
 

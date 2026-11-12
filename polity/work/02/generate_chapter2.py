@@ -28,8 +28,8 @@ html_content = """<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Making of the Constitution, 1946–1950 | Polity Notes</title>
-<meta name="description" content="Exhaustive study compendium on the Constituent Assembly of India (1946–1950), its design, arithmetic, committees, borrowed features, key debates, and Central India state footprint for UPSC and MPPSC.">
+<title>Making of the Constitution, 1946-1950 | Polity Notes</title>
+<meta name="description" content="Exhaustive study compendium on the Constituent Assembly of India (1946-1950), its design, arithmetic, committees, borrowed features, key debates, and Central India state footprint for UPSC and MPPSC.">
 <link rel="stylesheet" href="assets/notes.css">
 </head>
 <body>
@@ -38,7 +38,7 @@ html_content = """<!DOCTYPE html>
 <header class="topbar">
   <button class="iconbtn" data-nav-toggle aria-label="Open contents">☰</button>
   <a class="brand" href="index.html"><b>Polity</b><span>Notes</span></a>
-  <nav class="crumb" aria-label="Breadcrumb"><span class="sep">/</span><a href="index.html#M1">Foundations</a><span class="sep">/</span><b>Making of the Constitution, 1946–1950</b></nav>
+  <nav class="crumb" aria-label="Breadcrumb"><span class="sep">/</span><a href="index.html#M1">Foundations</a><span class="sep">/</span><b>Making of the Constitution, 1946-1950</b></nav>
   <div class="spacer"></div>
   <nav class="toplinks"><a href="book/index.html">Book</a><a href="figures.html">Figures</a><a href="scenes.html">Scenes</a><a href="index.html#M1">Foundations</a><a href="index.html#M2">The Constitutional Core</a><a href="index.html#M3">Government Machinery</a><a href="index.html#M4">Judiciary &amp; Emergency</a><a href="index.html#M5">Federalism &amp; Local Government</a><a href="index.html#M6">Bodies, Elections &amp; Governance</a></nav>
   <button class="iconbtn" data-theme-toggle aria-label="Toggle theme">◐</button>
@@ -49,7 +49,7 @@ html_content = """<!DOCTYPE html>
   <aside class="sidebar">
     <h4>On this page</h4>
     <div class="navgroup">Part 1 · Demand and Design</div>
-    <a href="#s2-1" data-spy="1"><span>2.1</span>The Demand Evolution, 1895–1946</a>
+    <a href="#s2-1" data-spy="1"><span>2.1</span>The Demand Evolution, 1895-1946</a>
     <a href="#s2-2" data-spy="1"><span>2.2</span>Cabinet Mission Plan &amp; Composition</a>
     <a href="#s2-3" data-spy="1"><span>2.3</span>The 1946 Elections &amp; Interim Cabinet</a>
     <div class="navgroup">Part 2 · The Assembly at Work</div>
@@ -71,7 +71,7 @@ html_content = """<!DOCTYPE html>
     <a href="#s2-17" data-spy="1"><span>2.17</span>PYQ Archive: UPSC &amp; MPPSC</a>
 
     <details class="navbox"><summary>Figures and plates · 8</summary>
-    <a class="figlink" href="#making-of-constitution-fig-2-1"><span>2.1</span> The demand chain, 1895–1946</a>
+    <a class="figlink" href="#making-of-constitution-fig-2-1"><span>2.1</span> The demand chain, 1895-1946</a>
     <a class="figlink" href="#making-of-constitution-fig-2-2"><span>2.2</span> Assembly arithmetic: 389 to 299</a>
     <a class="figlink" href="#making-of-constitution-fig-2-3"><span>2.3</span> Objectives Resolution structure</a>
     <a class="figlink" href="#making-of-constitution-fig-2-4"><span>2.4</span> Major &amp; minor committees roster</a>
@@ -83,8 +83,8 @@ html_content = """<!DOCTYPE html>
 
     <details class="navbox"><summary>The course · 27 chapters</summary>
     <div class="modnav"><a href="index.html#M1"><span class="mn">M1</span>Foundations</a>
-    <a href="01-historical-background.html" class="chap"><span>01</span> Historical Background, 1773–1947</a>
-    <a href="02-making-of-constitution.html" class="chap active"><span>02</span> Making of the Constitution, 1946–50</a>
+    <a href="01-historical-background.html" class="chap"><span>01</span> Historical Background, 1773-1947</a>
+    <a href="02-making-of-constitution.html" class="chap active"><span>02</span> Making of the Constitution, 1946-50</a>
     <a href="03-elite-document.html" class="chap"><span>03</span> “An Elite Document”?</a>
     <a href="04-mains-answer.html" class="chap"><span>04</span> Mains Answer Lab</a>
     </div>
@@ -111,7 +111,7 @@ html_content = """<!DOCTYPE html>
     <a href="18-emergency.html" class="chap"><span>18</span> Emergency Provisions</a>
     </div>
     <div class="modnav"><a href="index.html#M5"><span class="mn">M5</span>Federalism &amp; Local Government</a>
-    <a href="19-centre-state-relations.html" class="chap"><span>19</span> Centre–State Relations</a>
+    <a href="19-centre-state-relations.html" class="chap"><span>19</span> Centre-State Relations</a>
     <a href="20-inter-state-relations.html" class="chap"><span>20</span> Inter-State Relations</a>
     <a href="21-local-government.html" class="chap"><span>21</span> Local Government</a>
     <a href="22-uts-scheduled-tribal-areas.html" class="chap"><span>22</span> UTs, Scheduled &amp; Tribal Areas</a>
@@ -130,7 +130,7 @@ html_content = """<!DOCTYPE html>
     <div class="wrap">
       <div class="chapopen" data-chapter="2">
         <span class="chapno">Chapter Two</span>
-        <h1>Making of the Constitution,<br>1946–1950</h1>
+        <h1>Making of the Constitution,<br>1946-1950</h1>
         <p class="dek">Eleven sessions, 165 sitting days, 7,635 amendments, and the supreme act of popular sovereignty: how an indirectly elected assembly transformed an imperial dependency into an indissoluble democratic republic.</p>
         <div class="settles"><b>What this chapter settles.</b> How the demand for an indigenous constitution evolved from Tilak and Roy to the Cabinet Mission Plan; the exact mathematical formula of provincial and princely representation; why the trauma of Partition transformed a decentralized confederation into a Union with a strong unitary tilt; the complete roster of all eight major committees; the seven members of the Drafting Committee and their replacements; the five functional pillars of borrowed provisions; how Central India delegates shaped the national charter; and the fourteen distinctions examiners test. Derived directly from M. Laxmikanth 8th Edition, Dr. D.D. Basu, Constituent Assembly Debates, Ghatna Chakra Purvavlokan 2026, and primary state archives.</div>
       </div>
@@ -148,7 +148,7 @@ html_content = """<!DOCTYPE html>
       </div>
 
       <!-- SECTION 2.1 -->
-      <h2 id="s2-1"><span class="num">2.1</span>The Demand Evolution, 1895–1946</h2>
+      <h2 id="s2-1"><span class="num">2.1</span>The Demand Evolution, 1895-1946</h2>
 
       <p class="lead">The Constitution of India was not conceded as a gracious imperial gift. It was extracted across a half-century of continuous political contestation, moving through twelve distinct milestones from an unofficial draft to a sovereign constituent reality.</p>
 
@@ -162,7 +162,7 @@ html_content = """<!DOCTYPE html>
             <tr><td class="num">1928</td><td><b>Nehru Committee Report</b></td><td>Motilal Nehru (Chairman)</td><td>The first full-scale indigenous draft constitution prepared in response to Lord Birkenhead's challenge; proposed Dominion Status, 19 Fundamental Rights, adult franchise, and rejection of separate electorates.</td></tr>
             <tr><td class="num">1934 (May)</td><td><b>Formal Idea of Constituent Assembly</b></td><td>M.N. Roy</td><td>First explicit articulation by an individual that an elected Constituent Assembly alone possessed the moral and legal authority to frame India's fundamental law.</td></tr>
             <tr><td class="num">1934 (May)</td><td><b>Swaraj Party Ranchi Resolution</b></td><td>Swaraj Party (Dr. M.A. Ansari)</td><td>First political party resolution claiming the right to frame a constitution through a Constituent Assembly based on adult suffrage; endorsed shortly after by the AICC at Patna.</td></tr>
-            <tr><td class="num">1935–36</td><td><b>Official Adoption by Congress</b></td><td>Indian National Congress</td><td>INC officially incorporated the demand into its formal platform at the Lucknow Session (1936), declaring that outside imperial interference was intolerable.</td></tr>
+            <tr><td class="num">1935-36</td><td><b>Official Adoption by Congress</b></td><td>Indian National Congress</td><td>INC officially incorporated the demand into its formal platform at the Lucknow Session (1936), declaring that outside imperial interference was intolerable.</td></tr>
             <tr><td class="num">1938</td><td><b>Declaration of Universal Adult Franchise</b></td><td>Jawaharlal Nehru</td><td>Nehru declared on behalf of the Congress that the constitution of free India must be framed by an assembly elected on the basis of universal adult franchise without external interference.</td></tr>
             <tr><td class="num">1940 (Aug)</td><td><b>The August Offer</b></td><td>Lord Linlithgow (Viceroy)</td><td>First official imperial concession accepting in principle that the framing of a new constitution should be primarily the responsibility of Indians themselves after the war.</td></tr>
             <tr><td class="num">1942</td><td><b>Cripps Mission</b></td><td>Sir Stafford Cripps</td><td>Proposed an elected constitution-making body composed solely of Indians post-war; rejected by Congress over provincial opt-out clauses and by Muslim League over non-creation of Pakistan.</td></tr>
@@ -176,7 +176,7 @@ html_content = """<!DOCTYPE html>
       <figure id="making-of-constitution-fig-2-1" class="fig">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 280" role="img" aria-label="Timeline of the Demand Evolution from 1895 to 1946">
           <rect x="0" y="0" width="980" height="280" fill="#fbf7ef"/>
-          <text x="28" y="34" font-family="'DejaVu Sans',Segoe UI,Roboto,sans-serif" font-size="16" fill="#23211d" font-weight="700">The Demand Evolution: From Imperial Protest to Constitutional Mandate (1895–1946)</text>
+          <text x="28" y="34" font-family="'DejaVu Sans',Segoe UI,Roboto,sans-serif" font-size="16" fill="#23211d" font-weight="700">The Demand Evolution: From Imperial Protest to Constitutional Mandate (1895-1946)</text>
           
           <line x1="40" y1="120" x2="940" y2="120" stroke="#cfc7b4" stroke-width="2.5"/>
           
@@ -300,7 +300,7 @@ html_content = """<!DOCTYPE html>
         </table>
       </div>
 
-      <h3>The Interim Government (1946–1947)</h3>
+      <h3>The Interim Government (1946-1947)</h3>
       <p>Pending the drafting of the Constitution, Viceroy Lord Wavell invited Jawaharlal Nehru to form an Interim Government, which was sworn in on <b>2 September 1946</b>. After intense negotiations, the Muslim League joined the Executive Council on <b>26 October 1946</b>, creating an unstable administration marked by bitter jurisdictional conflict.</p>
 
       <div class="tbl-wrap">
@@ -683,14 +683,14 @@ html_content = """<!DOCTYPE html>
 
           <!-- 2nd Reading -->
           <circle cx="360" cy="120" r="8" fill="#c2410c"/>
-          <text x="360" y="95" text-anchor="middle" font-family="'DejaVu Sans Mono',monospace" font-size="11" font-weight="700" fill="#c2410c">15 NOV 1948 – 17 OCT 1949</text>
+          <text x="360" y="95" text-anchor="middle" font-family="'DejaVu Sans Mono',monospace" font-size="11" font-weight="700" fill="#c2410c">15 NOV 1948 - 17 OCT 1949</text>
           <text x="360" y="148" text-anchor="middle" font-family="'DejaVu Sans',sans-serif" font-size="12" font-weight="700" fill="#23211d">2nd Reading</text>
           <text x="360" y="166" text-anchor="middle" font-family="'DejaVu Sans',sans-serif" font-size="10.5" fill="#6b6558">Clause-by-clause scrutiny</text>
           <text x="360" y="182" text-anchor="middle" font-family="'DejaVu Sans',sans-serif" font-size="10.5" fill="#6b6558">2,473 of 7,635 amendments moved</text>
 
           <!-- 3rd Reading -->
           <circle cx="680" cy="120" r="8" fill="#3b3b98"/>
-          <text x="680" y="95" text-anchor="middle" font-family="'DejaVu Sans Mono',monospace" font-size="11" font-weight="700" fill="#3b3b98">14–26 NOV 1949</text>
+          <text x="680" y="95" text-anchor="middle" font-family="'DejaVu Sans Mono',monospace" font-size="11" font-weight="700" fill="#3b3b98">14-26 NOV 1949</text>
           <text x="680" y="148" text-anchor="middle" font-family="'DejaVu Sans',sans-serif" font-size="12" font-weight="700" fill="#23211d">3rd Reading</text>
           <text x="680" y="166" text-anchor="middle" font-family="'DejaVu Sans',sans-serif" font-size="10.5" fill="#6b6558">Motion to pass passed</text>
           <text x="680" y="182" text-anchor="middle" font-family="'DejaVu Sans',sans-serif" font-size="10.5" fill="#6b6558">Adopted on 26 Nov 1949</text>
@@ -716,7 +716,7 @@ html_content = """<!DOCTYPE html>
           <thead><tr><th>Article</th><th>Constitutional Title &amp; Exact Legal Text</th><th>Legal Meaning, Operational Effect &amp; Exam Traps</th></tr></thead>
           <tbody>
             <tr><td class="num"><b>Article 393</b></td><td><b>Short Title</b>: <i>"This Constitution may be called the Constitution of India."</i></td><td>Provides the formal statutory name by which the document is cited in judicial proceedings and legislative acts.</td></tr>
-            <tr><td class="num"><b>Article 394</b></td><td><b>Commencement</b>: Mandates that Article 394 itself, together with <b>Articles 5, 6, 7, 8, 9, 60, 324, 366, 367, 379, 380, 388, 391, 392, and 393</b>, shall come into force at once (<b>26 November 1949</b>). The remaining provisions come into force on <b>26 January 1950</b>.</td><td><b>Essential Distinction</b>: Immediate enforcement was restricted to citizenship (Articles 5–9 to manage the partition refugee crisis), presidential oath (Article 60), the Election Commission (Article 324 to prepare electoral rolls), interpretation clauses, and provisional parliament mechanics.</td></tr>
+            <tr><td class="num"><b>Article 394</b></td><td><b>Commencement</b>: Mandates that Article 394 itself, together with <b>Articles 5, 6, 7, 8, 9, 60, 324, 366, 367, 379, 380, 388, 391, 392, and 393</b>, shall come into force at once (<b>26 November 1949</b>). The remaining provisions come into force on <b>26 January 1950</b>.</td><td><b>Essential Distinction</b>: Immediate enforcement was restricted to citizenship (Articles 5-9 to manage the partition refugee crisis), presidential oath (Article 60), the Election Commission (Article 324 to prepare electoral rolls), interpretation clauses, and provisional parliament mechanics.</td></tr>
             <tr><td class="num"><b>Article 394A</b></td><td><b>Authoritative Text in the Hindi Language</b>: Inserted by the <b>58th Constitutional Amendment Act, 1987</b> under Part XXII.</td><td>Empowered the President to publish the authoritative text of the Constitution in Hindi, giving it the same legal sanctity and authoritative standing as the original English text.</td></tr>
             <tr><td class="num"><b>Article 395</b></td><td><b>Repeals</b>: <i>"The Indian Independence Act, 1947, and the Government of India Act, 1935, together with all enactments amending or supplementing the latter Act, but not including the Abolition of Privy Council Jurisdiction Act, 1949, are hereby repealed."</i></td><td>Terminated imperial legal continuity, ensuring that independent India derived its constitutional authority purely from the sovereign will of the Indian people rather than imperial statutes. It explicitly preserved the 1949 Privy Council Abolition Act to safeguard the final appellate authority of the Supreme Court.</td></tr>
           </tbody>
@@ -813,7 +813,7 @@ html_content = """<!DOCTYPE html>
             <tr><td class="num">3</td><td>Chief Commissioners allocation</td><td><b>4 members</b> (one each from Delhi, Ajmer-Merwara, Coorg, British Baluchistan).</td></tr>
             <tr><td class="num">4</td><td>Princely states allocation</td><td><b>93 members</b> allocated to native princely states.</td></tr>
             <tr><td class="num">5</td><td>Population ratio</td><td>Roughly <b>one representative per million (10 lakh) people</b>.</td></tr>
-            <tr><td class="num">6</td><td>Congress election tally</td><td>Won <b>208 seats</b> in the July–August 1946 elections.</td></tr>
+            <tr><td class="num">6</td><td>Congress election tally</td><td>Won <b>208 seats</b> in the July-August 1946 elections.</td></tr>
             <tr><td class="num">7</td><td>Muslim League tally</td><td>Won <b>73 seats</b> in the 1946 elections.</td></tr>
             <tr><td class="num">8</td><td>Independents tally</td><td>Won <b>8 seats</b> in the provincial elections.</td></tr>
             <tr><td class="num">9</td><td>Other minor groups</td><td>Won <b>7 seats</b> (Unionist 1, Unionist Muslim 1, Unionist SC 1, Krishak Praja 1, SC Federation 1, Sikh Non-Congress 1, Communist 1).</td></tr>
@@ -986,7 +986,7 @@ html_content = """<!DOCTYPE html>
             <tr><td><b>UPSC Pre 2021</b></td><td>What was the exact constitutional status of India on 26th January, 1950?</td><td><b>A Sovereign Democratic Republic.</b> (The terms 'Socialist', 'Secular', and 'Integrity' were added later by the 42nd Amendment Act 1976).</td></tr>
             <tr><td><b>UPSC Pre 2018</b></td><td>Who among the following was the Chairman of the Drafting Committee of the Constituent Assembly?</td><td><b>Dr. B.R. Ambedkar.</b> Appointed on 29 August 1947.</td></tr>
             <tr><td><b>UPSC Pre 2015</b></td><td>The idea of a Constituent Assembly for India was put forward for the first time by whom?</td><td><b>M.N. Roy in 1934.</b> Followed by the Swaraj Party at Ranchi in May 1934 and INC in 1935.</td></tr>
-            <tr><td><b>UPSC Mains 2022 (GS-II)</b></td><td><i>"The Indian Constitution is not a mere borrowing of foreign provisions, but a creative adaptation suited to Indian soil."</i> Discuss with examples.</td><td>Structure: (1) Administrative bedrock from 1935 Act modified by democratic franchise; (2) US Fundamental Rights modified by permissible restriction clauses (Article 19(2)–(6)); (3) UK Parliamentary model modified by written fundamental law and republican presidency; (4) Irish DPSP integrated with socio-economic transformation.</td></tr>
+            <tr><td><b>UPSC Mains 2022 (GS-II)</b></td><td><i>"The Indian Constitution is not a mere borrowing of foreign provisions, but a creative adaptation suited to Indian soil."</i> Discuss with examples.</td><td>Structure: (1) Administrative bedrock from 1935 Act modified by democratic franchise; (2) US Fundamental Rights modified by permissible restriction clauses (Article 19(2)-(6)); (3) UK Parliamentary model modified by written fundamental law and republican presidency; (4) Irish DPSP integrated with socio-economic transformation.</td></tr>
           </tbody>
         </table>
       </div>
@@ -1005,12 +1005,12 @@ html_content = """<!DOCTYPE html>
       </div>
 
       <div class="prevnext">
-        <a href="01-historical-background.html"><span class="dir">Previous</span><span class="nm">← 01 · Historical Background, 1773–1947</span></a>
+        <a href="01-historical-background.html"><span class="dir">Previous</span><span class="nm">← 01 · Historical Background, 1773-1947</span></a>
         <a href="03-elite-document.html"><span class="dir">Next</span><span class="nm">03 · “An Elite Document”? →</span></a>
       </div>
 
       <div class="footer">
-        <p>Polity Notes · Chapter 02: Making of the Constitution (1946–1950) · Authored according to verified primary constitutional records, Constituent Assembly Debates (CAD), M. Laxmikanth 8th Edition, and State PSC Syllabi.</p>
+        <p>Polity Notes · Chapter 02: Making of the Constitution (1946-1950) · Authored according to verified primary constitutional records, Constituent Assembly Debates (CAD), M. Laxmikanth 8th Edition, and State PSC Syllabi.</p>
       </div>
 
     </div>

@@ -101,7 +101,7 @@ The Preamble is constructed upon four distinct constitutional dimensions:
 
 ## 6. Central India & Madhya Pradesh Footprint
 * **Illumination & Calligraphy**:
-  * **Beohar Rammanohar Sinha (1929–1999)**: Born in **Jabalpur, Madhya Pradesh**. At age 20, as an art student at Kala Bhavana (Santiniketan) under master artist Nandalal Bose, he designed and illustrated the border, corners, and emblem of the original Preamble page.
+  * **Beohar Rammanohar Sinha (1929-1999)**: Born in **Jabalpur, Madhya Pradesh**. At age 20, as an art student at Kala Bhavana (Santiniketan) under master artist Nandalal Bose, he designed and illustrated the border, corners, and emblem of the original Preamble page.
   * He embedded his initials **"राम" (Ram)** into the lower-right corner artwork of the Preamble page.
   * Calligraphy was penned by **Prem Behari Narain Raizada** in flowing English italic script using 303 pen nibs.
 * **State Policy & Educational Directives**:

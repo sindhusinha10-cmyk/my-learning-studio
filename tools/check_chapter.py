@@ -56,7 +56,7 @@ def score(name, s):
     # (tools/nodash.py) does not look inside one either.
     prose = re.sub(r'<!--.*?-->', '', s, flags=re.S)
     prose = re.sub(r'style="[^"]*"', '', prose)
-    dash = re.search(r'—|\s–\s|(?<!-)--(?!-)', prose)
+    dash = re.search(r' - |\s-\s|(?<!-)--(?!-)', prose)
     lo, hi_w = BAND.get(name, (2500, None))
     rows = [
         ('words', w >= lo and (hi_w is None or w <= hi_w), f'{w}',

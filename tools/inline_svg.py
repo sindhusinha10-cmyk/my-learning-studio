@@ -248,7 +248,7 @@ def anchor_figures(html, slug=''):
         if 'id=' not in block.split('>')[0]:
             block = block.replace('<figure', f'<figure id="{fid}"', 1)
         # short caption: first sentence after the dash
-        short = re.split(r'[—–-]\s', text, maxsplit=1)
+        short = re.split(r'[ - --]\s', text, maxsplit=1)
         brief = (short[1] if len(short) > 1 else text)
         brief = re.sub(r'^Figure\s*[\d.]+\s*', '', brief).strip()
         found.append((fid, label, brief[:90]))

@@ -30,7 +30,7 @@ Primary text first, in the order it was read.
 | Article 117 | `indiankanoon.org/doc/1704729/` | 117(1) President's recommendation and "shall not be introduced in the Council of States", with the proviso for an amendment reducing or abolishing a tax; 117(3) expenditure from the Consolidated Fund |
 | Article 199 | `indiankanoon.org/doc/1862193/` | 199(1)(a) to (g) for a State; 199(2); 199(3) the Speaker of the Assembly final where there is a Council; 199(4) the certificate under art 198 and art 200 |
 | Article 204 | `indiankanoon.org/doc/547986/` | appropriation after grants under art 203; no amendment varying amount or destination; no withdrawal except under appropriation made by law |
-| Constitution (One Hundred and Sixth Amendment) Act, 2023 | `legislative.gov.in/static/uploads/2025/08/415c4ac11019eeed37d4e87e4e8a6831.pdf`, Gazette of 28 September 2023 | s.1(2) commencement by notification; arts 239AA(ba)–(bc), 330A(1)–(3), 332A(1)–(3), 334A(1)–(4); s.6. "As nearly as may be" is the operative phrase three times |
+| Constitution (One Hundred and Sixth Amendment) Act, 2023 | `legislative.gov.in/static/uploads/2025/08/415c4ac11019eeed37d4e87e4e8a6831.pdf`, Gazette of 28 September 2023 | s.1(2) commencement by notification; arts 239AA(ba)-(bc), 330A(1)-(3), 332A(1)-(3), 334A(1)-(4); s.6. "As nearly as may be" is the operative phrase three times |
 | *I.R. Coelho (Dead) by LRs v State of Tamil Nadu*, 11 January 2007, nine judges | `api.sci.gov.in/jonew/judis/28469.pdf`, chunks 0, 10, 11 | The Waman Rao recital; "post-Kesavananda Bharati's case or after 24th April, 1973, the Ninth Schedule laws will not have the full protection"; the rights test, "tested on the touchstone of the basic or essential features of the Constitution as reflected in Article 21 read with Article 14, Article 19 and the principles underlying them"; paras 13 to 284 and the absence of guidelines |
 | *Supreme Court Advocates-on-Record Association v Union of India*, 16 October 2015, Khehar J. | `api.sci.gov.in/jonew/judis/43070.pdf`, chunk 0 | The bench, the date, WP(C) 13 of 2015, and the challenge as framed: the 99th Amendment and the NJAC Act alter the basic structure |
 
@@ -55,7 +55,7 @@ Primary text first, in the order it was read.
 
 ## 2. The seven corrections
 
-### 1. `s9-12`, Article 3 and the Article 368 routes — figure `ch09-routes-fork` and the prose
+### 1. `s9-12`, Article 3 and the Article 368 routes : figure `ch09-routes-fork` and the prose
 
 The drawing's root was "an amendment under Article 368" with ordinary law beneath it, and its
 transcript read "not Article 368 at all, and no state is consulted".

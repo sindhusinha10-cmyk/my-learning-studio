@@ -1,4 +1,4 @@
-# 08b Rights II · Equality and Freedom — Stage 2, analysis
+# 08b Rights II · Equality and Freedom : Stage 2, analysis
 
 | | |
 |---|---|

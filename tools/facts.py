@@ -5,7 +5,7 @@ This is the front end of the fact register: it does not decide what is true, it
 makes sure nothing is missed. Every sentence in the corpus that carries a
 number, a date, an Article, a case name or a membership is lifted out with the
 printed page it came from, then grouped so the writer can turn each one into a
-register row — or dismiss it, on the record.
+register row : or dismiss it, on the record.
 
     python3 tools/facts.py 08          # one chapter
     python3 tools/facts.py             # all chapters
@@ -88,7 +88,7 @@ def main(argv):
         if only and key not in only:
             continue
         picks = build(key) or []
-        lines = [f'# Chapter {key} — fact candidates from the source', '',
+        lines = [f'# Chapter {key} : fact candidates from the source', '',
                  f'{len(picks)} sentences carry a number, a date, an Article or a named body.',
                  'Each is a candidate register row. Turn it into one line with a value and',
                  'an `As of` year, or record why it is not being used.', '',

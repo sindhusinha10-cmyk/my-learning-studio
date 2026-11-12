@@ -68,7 +68,7 @@ to be committed on a branch this session can reach. This is a routing problem, n
 
 **Zero-dash compliance verified by codepoint scan, not by grep.** Reading every character against
 U+2012, U+2013, U+2014, U+2015 and U+2212 returns an empty set on both files. One correction to my own
-method, recorded because it nearly produced a false finding: a shell `grep -c "[—–]"` reported 14
+method, recorded because it nearly produced a false finding: a shell `grep -c "[ - -]"` reported 14
 hits on the English file, all of them byte-wise artefacts of matching multi-byte characters in the C
 locale against Devanagari and IPA text. The codepoint scan is the measurement; the grep was not.
 
