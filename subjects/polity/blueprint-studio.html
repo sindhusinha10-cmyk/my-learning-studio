@@ -1,25 +1,33 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>StudyForge: Sovereign Blueprint & Pedagogy Review Studio</title>
-<style>
 :root {
-  --navy: #0f172a;
-  --navy-light: #1e293b;
-  --primary: #1e3a8a;
-  --primary-light: #3b82f6;
-  --crimson: #991b1b;
-  --emerald: #065f46;
-  --amber: #d97706;
-  --parchment: #fcfbf7;
-  --card-bg: #ffffff;
+  --navy: #1e293b;
+  --navy-light: #334155;
+  --slate: #475569;
+  --bg: #f8fafc;
+  --card: #ffffff;
   --border: #e2e8f0;
-  --text-dark: #0f172a;
-  --text-muted: #64748b;
+  --border-strong: #cbd5e1;
   --radius: 8px;
-  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  
+  /* Calm, Matte, Editorial Accent Palette (No Neon, No Harsh Black) */
+  --matte-slate-bg: #f1f5f9;
+  --matte-slate-border: #94a3b8;
+  --matte-slate-text: #1e293b;
+  
+  --matte-amber-bg: #fffbeb;
+  --matte-amber-border: #fcd34d;
+  --matte-amber-text: #92400e;
+  
+  --matte-rose-bg: #fff1f2;
+  --matte-rose-border: #fda4af;
+  --matte-rose-text: #9f1239;
+  
+  --matte-emerald-bg: #f0fdf4;
+  --matte-emerald-border: #86efac;
+  --matte-emerald-text: #166534;
+  
+  --matte-blue-bg: #eff6ff;
+  --matte-blue-border: #93c5fd;
+  --matte-blue-text: #1e40af;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
@@ -839,34 +847,54 @@ const visualPreviews = {
       <div style="padding: 1rem; background: #ffffff; border-radius: 6px;">
         <h4 style="color: #1e3a8a; margin-bottom: 0.75rem; font-size: 1.05rem;">Option B (Recommended): The Mercantile-to-Territorial Transition Stepper SVG</h4>
         <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 1rem;">Ascending 5-step infographic tracing the transition from mercantile corporate charter to military sovereignty.</p>
-        <svg viewBox="0 0 950 400" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: auto; max-height: 440px;">
-          <rect x="10" y="10" width="930" height="380" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-          <line x1="60" y1="200" x2="890" y2="200" stroke="#cbd5e1" stroke-width="4"/>
+        <svg viewBox="0 0 950 400" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: auto; max-height: 440px; font-family: system-ui, -apple-system, sans-serif;">
+          <!-- Soft neutral canvas border -->
+          <rect x="5" y="5" width="940" height="390" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
 
-          <circle cx="100" cy="200" r="18" fill="#1e3a8a"/>
-          <text x="100" y="165" fill="#1e3a8a" font-size="12" font-weight="800" text-anchor="middle">1600</text>
-          <text x="100" y="240" fill="#0f172a" font-size="11" font-weight="700" text-anchor="middle">Royal Charter</text>
-          <text x="100" y="260" fill="#64748b" font-size="10" text-anchor="middle">15-Year Monopoly</text>
+          <!-- UPPER TRACK: East India Company Diwani Authority (Soft Matte Slate) -->
+          <rect x="30" y="30" width="560" height="135" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+          <rect x="30" y="30" width="560" height="30" rx="6" fill="#e2e8f0"/>
+          <text x="45" y="50" fill="#1e293b" font-size="11" font-weight="800" letter-spacing="0.5">UPPER TRACK: EAST INDIA COMPANY (DIWANI AUTHORITY)</text>
+          
+          <text x="45" y="85" fill="#0f172a" font-size="14" font-weight="700">Treaty of Allahabad (August 1765) : Clive Acquires Diwani</text>
+          <text x="45" y="110" fill="#475569" font-size="11">Territorial Scope: Bengal, Bihar, Orissa | Revenue Control + Civil Judicature</text>
+          <rect x="45" y="125" width="530" height="26" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+          <text x="55" y="142" fill="#1e293b" font-size="11" font-weight="700">Fiscal Extraction: Over 2.5 Crore Rupees net surplus siphoned to London shareholders</text>
 
-          <circle cx="280" cy="200" r="18" fill="#1e3a8a"/>
-          <text x="280" y="165" fill="#1e3a8a" font-size="12" font-weight="800" text-anchor="middle">1661</text>
-          <text x="280" y="240" fill="#0f172a" font-size="11" font-weight="700" text-anchor="middle">Factory Law</text>
-          <text x="280" y="260" fill="#64748b" font-size="10" text-anchor="middle">Presidency Judicial</text>
+          <!-- FRICTION CONNECTOR: Power Divorced from Duty -->
+          <line x1="310" y1="165" x2="310" y2="235" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,4"/>
+          <rect x="200" y="185" width="220" height="30" rx="4" fill="#fffbeb" stroke="#fcd34d" stroke-width="1"/>
+          <text x="310" y="205" fill="#92400e" font-size="11" font-weight="700" text-anchor="middle">Power Divorced from Responsibility</text>
 
-          <circle cx="475" cy="200" r="18" fill="#1e3a8a"/>
-          <text x="475" y="165" fill="#1e3a8a" font-size="12" font-weight="800" text-anchor="middle">1726</text>
-          <text x="475" y="240" fill="#0f172a" font-size="11" font-weight="700" text-anchor="middle">Mayor's Courts</text>
-          <text x="475" y="260" fill="#64748b" font-size="10" text-anchor="middle">Common Law Intro</text>
+          <!-- LOWER TRACK: Nawab of Bengal Nizamat Duty (Soft Matte Amber/Sand) -->
+          <rect x="30" y="235" width="560" height="135" rx="6" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
+          <rect x="30" y="235" width="560" height="30" rx="6" fill="#fef3c7"/>
+          <text x="45" y="255" fill="#78350f" font-size="11" font-weight="800" letter-spacing="0.5">LOWER TRACK: NAWAB OF BENGAL (NIZAMAT DUTY)</text>
+          
+          <text x="45" y="290" fill="#451a03" font-size="14" font-weight="700">Administration, Police &amp; Criminal Judicature (Faujdari)</text>
+          <text x="45" y="315" fill="#78350f" font-size="11">Nominal Sovereignty: Sole legal responsibility for public welfare and famine protection</text>
+          <rect x="45" y="330" width="530" height="26" rx="4" fill="#ffffff" stroke="#fde68a"/>
+          <text x="55" y="347" fill="#92400e" font-size="11" font-weight="700">Bankrupted Treasury: Annual stipend slashed from 53L to 32L to 16L with zero famine relief funds</text>
 
-          <circle cx="670" cy="200" r="18" fill="#b45309"/>
-          <text x="670" y="165" fill="#b45309" font-size="12" font-weight="800" text-anchor="middle">1757</text>
-          <text x="670" y="240" fill="#0f172a" font-size="11" font-weight="700" text-anchor="middle">Plassey Victory</text>
-          <text x="670" y="260" fill="#64748b" font-size="10" text-anchor="middle">24 Parganas</text>
+          <!-- RIGHT SHOCKWAVE PANEL: 1770 Bengal Famine (Soft Matte Rose) -->
+          <rect x="620" y="30" width="300" height="210" rx="6" fill="#fff1f2" stroke="#fda4af" stroke-width="1.5"/>
+          <rect x="620" y="30" width="300" height="30" rx="6" fill="#ffe4e6"/>
+          <text x="770" y="50" fill="#9f1239" font-size="11" font-weight="800" text-anchor="middle" letter-spacing="0.5">STRUCTURAL CRISIS</text>
+          
+          <text x="770" y="95" fill="#881337" font-size="17" font-weight="800" text-anchor="middle">1770 Bengal Famine</text>
+          <rect x="640" y="115" width="260" height="40" rx="4" fill="#ffffff" stroke="#fecdd3"/>
+          <text x="770" y="133" fill="#9f1239" font-size="12" font-weight="700" text-anchor="middle">10 Million Peasant Deaths</text>
+          <text x="770" y="148" fill="#713f12" font-size="10" text-anchor="middle">(One-third of total Bengal population)</text>
+          
+          <text x="770" y="180" fill="#475569" font-size="11" font-weight="700" text-anchor="middle">Company Bankruptcy</text>
+          <text x="770" y="200" fill="#64748b" font-size="10" text-anchor="middle">EIC appeals to British Crown for 1 Million Pound bailout</text>
 
-          <circle cx="850" cy="200" r="18" fill="#065f46"/>
-          <text x="850" y="165" fill="#065f46" font-size="12" font-weight="800" text-anchor="middle">1764</text>
-          <text x="850" y="240" fill="#0f172a" font-size="11" font-weight="700" text-anchor="middle">Buxar Hegemony</text>
-          <text x="850" y="260" fill="#065f46" font-size="10" font-weight="700" text-anchor="middle">Military Master</text>
+          <!-- CONSTITUTIONAL CATALYST (Soft Matte Sage) -->
+          <rect x="620" y="260" width="300" height="110" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+          <rect x="620" y="260" width="300" height="26" rx="6" fill="#dcfce7"/>
+          <text x="770" y="278" fill="#166534" font-size="10" font-weight="800" text-anchor="middle" letter-spacing="0.5">CONSTITUTIONAL CATALYST</text>
+          <text x="770" y="315" fill="#14532d" font-size="14" font-weight="800" text-anchor="middle">Regulating Act of 1773</text>
+          <text x="770" y="340" fill="#166534" font-size="11" text-anchor="middle">First Parliamentary Statute Governing British India</text>
         </svg>
       </div>
     `,
@@ -2539,6 +2567,53 @@ function renderAtom() {
         <div class="model-content">${data.models.m11}</div>
       </div>
 
+      <!-- INTERACTIVE AI PROMPT & QUICK FEEDBACK DESK (OPENROUTER & KILO) -->
+      <div style="background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: var(--radius); padding: 1.25rem; margin-top: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+          <div>
+            <h4 style="font-size: 1rem; font-weight: 700; color: #1e293b; margin-bottom: 0.2rem;">
+              ⚡ AI Co-Worker &amp; RAG Desk (OpenRouter &amp; Kilo Free Models)
+            </h4>
+            <p style="font-size: 0.8rem; color: #64748b; margin: 0;">
+              Queries extracted textbook PDFs (Laxmikanth 8e, D.D. Basu) and updates blueprint data in real time.
+            </p>
+          </div>
+          <div style="display: flex; gap: 0.5rem; align-items: center;">
+            <select id="ai-model-select" style="font-size: 0.8rem; padding: 0.35rem 0.5rem; border: 1px solid #cbd5e1; border-radius: 4px; background: #f8fafc; color: #334155;">
+              <option value="particle-ai/particle-1:free">Auto-Fallback Free Models (Recommended)</option>
+              <option value="google/gemma-4-31b-it:free">Gemma 4 31B (Free)</option>
+              <option value="liquid/lfm-3-1.7b:free">LiquidAI LFM-3 1.7B (Free)</option>
+              <option value="inclusionai/ling-3.2-flash:free">Ling 3.2 Flash (Free)</option>
+              <option value="openrouter/free">OpenRouter Router (Free)</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 0.75rem;">
+          <textarea id="ai-user-prompt" rows="3" placeholder="Enter instructions or comment (e.g. 'Add 5-marker nuance on the Sunset Law' or 'Refine the Accessible Text Twin with matte tone')..." style="width: 100%; padding: 0.6rem; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 0.9rem; line-height: 1.4; color: #1e293b;"></textarea>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <button class="btn btn-primary" id="ai-submit-btn" onclick="submitToAIEngine()" style="background: #2563eb; color: #ffffff; font-weight: 700; border: none; padding: 0.5rem 1.1rem; border-radius: 5px; cursor: pointer; display: flex; align-items: center; gap: 0.4rem;">
+            <span>🚀 Submit to Kilo / OpenRouter</span>
+          </button>
+          <span id="ai-status-indicator" style="font-size: 0.82rem; color: #64748b;">Ready</span>
+        </div>
+
+        <!-- AI Response & Changes Output Box -->
+        <div id="ai-response-container" style="display: none; margin-top: 1rem; padding: 1rem; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+            <div style="font-size: 0.85rem; font-weight: 700; color: #1e293b;">
+              AI Execution Output <span id="ai-response-model" style="font-weight: 400; color: #64748b; font-size: 0.75rem;"></span>
+            </div>
+            <button class="btn btn-secondary" onclick="copyAIPromptAndOutput()" style="font-size: 0.78rem; padding: 0.3rem 0.7rem; background: #0f172a; color: #ffffff; border: none; border-radius: 4px; cursor: pointer;">
+              📋 Copy Prompt &amp; Changes
+            </button>
+          </div>
+          <div id="ai-response-text" style="font-size: 0.85rem; color: #334155; line-height: 1.5; max-height: 240px; overflow-y: auto; white-space: pre-wrap; background: #ffffff; padding: 0.75rem; border: 1px solid #e2e8f0; border-radius: 4px;"></div>
+        </div>
+      </div>
+
       <!-- AUDITOR REVIEW & COMMENT BOX -->
       <div class="review-panel">
         <h3>Auditor & User Review Feedback</h3>
@@ -2683,6 +2758,77 @@ function markApproved() {
   const newText = (existing ? existing + "\n" : "") + "[AUDITOR VERDICT: APPROVED]";
   document.getElementById('comment-input').value = newText;
   saveComment();
+}
+
+let lastAIPrompt = "";
+let lastAIResponse = "";
+let lastAIModel = "";
+
+async function submitToAIEngine() {
+  const promptInput = document.getElementById('ai-user-prompt');
+  const statusEl = document.getElementById('ai-status-indicator');
+  const btn = document.getElementById('ai-submit-btn');
+  const modelSelect = document.getElementById('ai-model-select');
+  const respContainer = document.getElementById('ai-response-container');
+  const respText = document.getElementById('ai-response-text');
+  const respModel = document.getElementById('ai-response-model');
+
+  const prompt = promptInput.value.trim();
+  if (!prompt) {
+    alert('Please enter a comment or instruction first.');
+    return;
+  }
+
+  const activeData = atomData[currentAtomKey] || {};
+  const atomContext = `Atom: ${currentAtomKey} | Title: ${activeData.title || ''} | Facts: ${(activeData.facts || []).join(', ')}`;
+
+  statusEl.innerHTML = '⏳ Querying textbook vault &amp; OpenRouter...';
+  btn.disabled = true;
+  btn.style.opacity = '0.6';
+
+  try {
+    const res = await fetch('/api/query-rag', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        prompt: prompt,
+        atomContext: atomContext,
+        preferredModel: modelSelect.value
+      })
+    });
+
+    const data = await res.json();
+    if (data.success && data.response) {
+      lastAIPrompt = prompt;
+      lastAIResponse = data.response;
+      lastAIModel = data.model_used;
+
+      respContainer.style.display = 'block';
+      respText.textContent = data.response;
+      respModel.textContent = `[Via: ${data.model_used}]`;
+      statusEl.innerHTML = '✅ Completed and logged in workspace!';
+    } else {
+      statusEl.innerHTML = '❌ ' + (data.error || 'Failed to get AI response');
+    }
+  } catch (err) {
+    statusEl.innerHTML = '❌ Network error: ' + err.message;
+  } finally {
+    btn.disabled = false;
+    btn.style.opacity = '1';
+  }
+}
+
+function copyAIPromptAndOutput() {
+  if (!lastAIPrompt && !lastAIResponse) {
+    alert('No AI output to copy yet.');
+    return;
+  }
+  const formatted = `=== USER PROMPT ===\n${lastAIPrompt}\n\n=== MODEL USED ===\n${lastAIModel}\n\n=== AI OUTPUT & CHANGES ===\n${lastAIResponse}\n\n=== ACTIVE ATOM ===\n${currentAtomKey}`;
+  navigator.clipboard.writeText(formatted).then(() => {
+    alert('Copied prompt and changes to clipboard! You can now paste directly into chat.');
+  }).catch(() => {
+    alert('Clipboard write failed, please copy manually from the box.');
+  });
 }
 
 function exportFeedback() {
