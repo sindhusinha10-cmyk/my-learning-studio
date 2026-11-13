@@ -1,6 +1,8 @@
 # CROSS-BOOK KEY COVERAGE MAP: CHAPTER 01A THE TRADING COMPANY (1600 TO 1757)
 ## Exhaustive Multi-Book Resource Concordance for Indian Polity & Governance
 
+**Working caution:** A subsequent independent source-access check identified unsupported page attributions and document-identity issues. Treat the assertions below as leads, not verified cross-book coverage or source pins. See `polity-New/02-research-and-data/pilot-01A/01A-source-key-map.md` and the gap analysis for inspected sources and corrections.
+
 **Chapter Identifier**: Chapter 01A  
 **Module Title**: The Trading Company (1600 to 1757)  
 **Parent Volume**: Part 1: Constitutional History and Evolution (1600 to 1947)  

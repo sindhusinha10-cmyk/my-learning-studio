@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "description": "JSON syntax is valid YAML 1.2. Pilot catalog, not a complete inventory.",
+  "checked_on": "2026-10-22",
+  "sources": [
+    {
+      "id": "LK8",
+      "title": "Indian Polity 8e, local named PDF",
+      "type": "secondary book",
+      "path": "polity/resource/Indian Polity  8e (M Laxmikanth) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+      "sha256": "b399e02193b787c06125c66f81a9498bb3c32d9c3f787351b00b40efa948a510",
+      "access": "opened PDF p25, printed p25",
+      "use": "paraphrase and pinpoint; respect rights"
+    },
+    {
+      "id": "BASU-A",
+      "title": "Introduction to the Constitution of India, named local PDF",
+      "type": "secondary book",
+      "path": "polity/resource/Introduction To The Constitution Of India (Dr. Durga Das Basu) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+      "sha256": "625dee01354bff17d21bc222ed388fd5a1757bcbda8d20013a31ee1e5c8de302",
+      "access": "PDF pp2-5 text extraction empty; relevant chapter not examined",
+      "use": "inspect images or quality-checked OCR before claiming coverage"
+    },
+    {
+      "id": "PANDEY-NAMED",
+      "title": "JN Pandey named local PDF, identity to be confirmed",
+      "type": "unconfirmed document",
+      "path": "polity/resource/JN Pandey - constitution (JN Pandey) (Z-Library).pdf",
+      "sha256": "25d86f1f3c7f9723771fbe396cab1682506bbadf2281226ec2861cd1995c95d1",
+      "access": "PDF pp1-5 sampled; Hindi constitutional publication and encoding issue",
+      "use": "identify actual document before attribution"
+    },
+    {
+      "id": "OLD",
+      "title": "Existing 01a source page",
+      "type": "prior book",
+      "path": "polity/book/src/01a-trading-company.html",
+      "sha256": "35a30eebc18d0001b456bf4d02c16f8c4c7d653410d2053e8ca8664401bc1b66",
+      "access": "key sections inspected",
+      "use": "coverage lead only"
+    },
+    {
+      "id": "BL-A",
+      "title": "British Library catalogue IOR/A/1/2",
+      "type": "archival catalogue",
+      "url": "https://searcharchives.bl.uk/?f%5Broot_ancestor_reference_ssi%5D%5B%5D=IOR%2FA&sort=date",
+      "access": "catalogue entry opened; charter copy not opened",
+      "use": "catalogue metadata and archival lead"
+    },
+    {
+      "id": "BL-G",
+      "title": "British Library factory records IOR/G",
+      "type": "archival catalogue history",
+      "url": "https://searcharchives.bl.uk/catalog/032-000173250",
+      "access": "administrative context opened",
+      "use": "archivist overview; original documents not opened"
+    },
+    {
+      "id": "ROE-F",
+      "title": "Foster ed. Embassy of Sir Thomas Roe vol 1",
+      "type": "edited historical edition",
+      "url": "https://archive.org/stream/embassysirthoma02roegoog/embassysirthoma02roegoog_djvu.txt",
+      "access": "editor introduction pp i-ii xiv-xv opened",
+      "use": "historical commentary; journal entries not yet opened"
+    },
+    {
+      "id": "official MPPSC",
+      "title": "Official MPPSC exam papers",
+      "type": "official examinations",
+      "url": "https://mppsc.mp.gov.in/",
+      "access": "not opened for this pilot",
+      "use": "open actual paper before attributing questions"
+    }
+  ]
+}

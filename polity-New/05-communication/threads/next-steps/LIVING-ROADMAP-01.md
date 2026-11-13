@@ -88,3 +88,9 @@ A content review packet is prepared at `orchestrator/docs/communications/threads
 A 03B master and 03B.1 working draft now exist in `polity-New/01-blueprints/parts/part-02-constituent-assembly/`. The source and old-book coverage ledger is `polity-New/02-research-and-data/cad-debates/CHAPTER-03B-SOURCE-AND-COVERAGE-01.md`. The original statement attributed to Churchill and primary Assembly records have not been opened, so the historical critique and any definitive response remain unverified.
 
 At this snapshot, 28 chapter masters and 51 atomic blueprints remain unstarted. None of the working drafts has passed all acceptance criteria. Continue unrelated unblocked work without an approval pause.
+
+## 10. One-chapter pilot and portable skills
+
+`polity-New/00-specs/ONE-CHAPTER-RESEARCH-TO-VALIDATION-OPERATING-MODEL-01.md` combines concept-level source mapping, three competing teaching approaches, independent selection, production and comprehension testing. `polity-New/04-analysis-and-audits/ONE-CHAPTER-GAP-ANALYSIS-AND-VERSION-DECISION-01.md` documents inspected StudyForge pages and specific gaps. The 01A pilot under `polity-New/02-research-and-data/pilot-01A/` has actual source access records and a partial machine-readable crosswalk; its 01A.1 draft and three author-generated approaches are under `polity-New/01-blueprints/parts/part-01-constitutional-history/pilot-01A/`. No independent selection, factual disposition or comprehension result is implied. Complete 01A.2 and all mapped chapter units next; do not pretend 01A is finished.
+
+Six shared instruction skills live in `.agents/skills/` using the portable skill layout. The Cline and Kilo documentation describes that location, but tool discovery has not been tested in either app; iCline behavior is not established. They are instructions, not MCP servers or automatically executed agents. Handoffs in `01A-PILOT-COPY-READY-HANDOFFS-01.md` are prepared, not dispatched.

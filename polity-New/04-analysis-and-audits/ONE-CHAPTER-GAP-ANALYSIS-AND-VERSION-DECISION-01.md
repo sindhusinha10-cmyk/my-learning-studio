@@ -1,0 +1,40 @@
+# Gap Analysis and Version Decision: One Chapter at a Time
+
+**Nature:** Implementor 1 working analysis, not an Auditor finding or a publication certificate. Inspected on 2026-10-22; source code and text were inspected, but no rendered visual or student test was run.
+
+## What the actual repository shows
+
+| Inspected artifact | What helps learning | What needs correction before reuse |
+|---|---|---|
+| `economy/book/01-national-income-aggregates.html`, sections 1 and 1a | It relates households, firms, government and the rest of the world, gives a text twin, and uses a wheat-to-flour-to-bakery value-added example. The example ties a numerical calculation to an everyday process. | In the first SVG, inline `style` declares font sizes such as 153px while corresponding `font-size` attributes say 35.7, in a 1200 by 675 viewBox. Inline style wins in normal CSS, so rendered overlap is a concrete risk. Rendering and factual review are still required; the presence of a twin alone does not prove accessibility or accuracy. |
+| `economy/book/07-money-inflation-rbi.html`, sections 1b and 3 | Distinguishes a transmission mechanism from the fact of a rate decision and uses a process structure suited to the topic. | It is a design lead, not a verified current monetary-policy reference; data and visual reading order require independent checking. |
+| `history/book/16-advent-europeans-expansion.html`, sections 1 to 3 | It separates context, mechanism, outcome and exam trap; compares annexation instruments in an SVG and text. | Section 1 groups trading posts under Mughal farmans, including Madras and Bombay. The opened British Library factory catalogue describes the Madras local grant and Bombay Crown grant separately, so that grouping cannot be copied as a factual authority. The twin near the annexation diagram is short relative to the details on the figure. |
+| `polity/book/src/01a-trading-company.html`, `p1-s1`, `p1-s2`, by-hand sections and retrieval check | It provides a thesis, timeline, historical instruments, explanations and exam practice worth mapping into the reconstruction. Source file figure markers are production hooks, not necessarily missing output: `polity/book/01a-trading-company.html` contains 14 inline SVGs. | The source says Roe came home with no firman, while the opened British Library factory catalogue reports permission obtained during his mission in 1616. The account of a single dispute producing later battles oversimplifies causation. Inspect rendered labels and source claims before retaining either. |
+| `polity-New/01-blueprints/parts/part-01-constitutional-history/01A.1-royal-charter-1600.md` | Substantially more detailed than the earlier sparse draft: chronology, text, intended visuals, MP connection and practice. | Several exact claims lack a demonstrated source-to-claim trail. It says Basu pp. 1-5 establish a detailed comparison; this pass found PDF pages 2-5 of that named file had no extractable text, not proof of what they contain. It calls old source markers empty visual diagrams without accounting for the rendered book. Treat the draft as material to repair, not verified coverage. |
+| `polity-New/02-research-and-data/CROSS-BOOK-KEYMAP-CHAPTER-01A.md` | Organizes sources by topic and attempts to identify distinct contributions. | It reports precise Basu, Pandey and exam-bank coverage without an opened-range and page-verification record. The named Pandey PDF's first pages extract as an official Hindi Constitution publication with broken text encoding, not a confirmed Pandey textbook. A filename alone is insufficient. The map also relies on excluded coaching material, contrary to current Polity source restrictions. Do not use its absence claims or page pins as proven. |
+| `polity-New/04-analysis-and-audits/peer-reviews/THREE-WAY-TRIAGE-AND-SELECTION-SUBTOPIC-01A2.md` | Provides three distinct teaching designs and describes a useful hybrid. | Its claimed independent roles, exact source checks and 100/100 score lack separate reviewer returns and opened document pinpoints in the artifact. Claims such as a single cause of Plassey, definitive treasury collapse and precise rates need primary or permitted source support. Do not treat its score as production authorization. Auditor 1 disposition is needed for new content findings. |
+
+## Comparison of the three proposals
+
+| Proposal | Keep | Change |
+|---|---|---|
+| One-atom 12-section model | A focused first atom, complete answers, source crosswalk, practical skills and accessible graphics. | Do not mandate an SVG, a scene, a palette, a particular flag, exact word lengths or a current-affairs insert for every concept. Claimed exam frequencies and historical details require actual evidence. |
+| Source lock plus comprehension gate | Open sources before extracting claims, distinguish coverage from depth, test transfer and diagram explain-back, preserve a fact audit. | Do not require inaccessible source chunks before all drafting, or claim an AI pretending to forget is a real blind student. Summarise rather than bulk-copy protected PDFs. Make question selection and isolation auditable. |
+| Architect's three-layer approach | Coverage map, three competing teaching approaches, selection rationale and production specification. This best captures the requested authoring design. | Three independently generated options are preferable where available, but one author's three options are still useful if clearly labelled. Do not invent Auditor 2 selection, independent fact review or a score. Do not force predetermined themes and visual archetypes across all subjects. |
+
+**Recommended version:** Combine the second proposal's evidence and comprehension loop with the architect's three layers, using the first proposal's single-atom pilot and operational skills. Develop 01A.1 fully as a candidate, then complete 01A.2 and reconcile the chapter. Subject-specific facts and visual language change, not the evidence and comprehension principles.
+
+## Why the current process lags
+
+1. Existing source lists do not reliably say what was actually opened and at which location. This permits invented page ranges and prevents an author from knowing which claims are supported.
+2. The old book, richer new draft and multiple reference books are not reconciled concept by concept. A longer blueprint can repeat an old error or drop an existing example.
+3. Some output is procedural language rather than direct teaching. Conversely, removing all uncertainty by decree can turn missing evidence into confident errors.
+4. Diagrams can specify shapes without specifying one relationship, eye path, readable text, source-backed labels and a usable text equivalent.
+5. A simulated reviewer or an unsubstantiated score has been treated as a real independent audit. There is no recorded isolated comprehension test in the inspected artifacts.
+6. The six-station and scene requirements can encourage filling unrelated MP, case or visual fields instead of choosing what explains the concept.
+
+## Corrections to example claims
+
+The quoted proposal that Roe secured the first Surat factory in 1615 is incompatible with a Surat foothold before his mission. British Library catalogue IOR/G places establishment of factories during the 1612 voyage and the wider Roe permission in 1616; Foster's 1899 edition introduction places a local agreement and imperial confirmation before Roe. Distinguish the 1612 voyage, early 1613 departure, 1615 mission and 1616 permission rather than forcing them into one date. The British Library catalogue and Foster's introduction are secondary descriptions of records; the underlying farmans have not been inspected here.
+
+Do not repeat the old Roe statement, the claim that Plassey alone conferred the 1765 diwani, a modern judgment as a forced historical causal link, or invented MPPSC past-paper labels. The pilot evidence pack supplies exact opened locations and identifies the remaining research without placing a question mark in the student narrative.

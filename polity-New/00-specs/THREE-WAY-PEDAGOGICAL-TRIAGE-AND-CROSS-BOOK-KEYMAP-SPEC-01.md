@@ -1,6 +1,8 @@
 # MULTI-SUBJECT OPERATIONAL SPECIFICATION: 3-WAY PEDAGOGICAL TRIAGE & CROSS-BOOK KEY MAP
 ## The Universal StudyForge Collaboration Protocol across Economy, Geography, History, and Polity
 
+**Current operating model:** Read `ONE-CHAPTER-RESEARCH-TO-VALIDATION-OPERATING-MODEL-01.md` first. Three options may be authored by one person but selection and factual review must actually be independent to be described as such. Predetermined archetypes, irrelevant facts and a numerical score are not sufficient for review or publication certification. Topic-appropriate representation and verified evidence govern the pilot.
+
 **Document Identifier**: `THREE-WAY-PEDAGOGICAL-TRIAGE-AND-CROSS-BOOK-KEYMAP-SPEC-01`  
 **Applies To**: All Subjects (`polity-New/`, `economy/`, `history/`, `geography/`, `language/`)  
 **Target Agents**: Authoring Tier (Kilo, Cline, Icline), Reviewing Tier (Auditor 2, Peer Reviewers), Validation Tier (Auditor 1, Chief Antigravity)  

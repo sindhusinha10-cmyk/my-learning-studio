@@ -1,6 +1,7 @@
 # Polity Blueprint Coverage and Teaching Specification
 
 **Status:** Work specification, not evidence that any chapter has passed.
+**Current pilot workflow:** Read `ONE-CHAPTER-RESEARCH-TO-VALIDATION-OPERATING-MODEL-01.md` first. It permits topic-appropriate blueprint structure and representation instead of compulsory stations, SVGs or historical scenes. The static book, source, ownership and independent review constraints continue to apply.
 **Scope:** Polity chapter and subtopic blueprints, source coverage, pedagogy, visual planning and review.
 **Acceptance criteria:** [POLITY-BLUEPRINT-COVERAGE-AC-01.md](POLITY-BLUEPRINT-COVERAGE-AC-01.md).
 **Execution and evidence contract:** [POLITY-BLUEPRINT-COVERAGE-EXECUTION-01.md](POLITY-BLUEPRINT-COVERAGE-EXECUTION-01.md).
