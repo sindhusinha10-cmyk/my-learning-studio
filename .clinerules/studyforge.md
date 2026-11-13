@@ -24,3 +24,7 @@ Before marking any build task complete, run:
   python tools/nodash.py <path-to-html-file>
 If any dash is reported, fix it immediately.
 
+
+## 4. Project workflow integration
+
+For GSD and Spec Kit, follow `orchestrator/GSD-SPEC-KIT.md` and `.specify/memory/constitution.md`. Keep the current assigned branch and never run workflow steps that create or switch branches. Existing subject-owned specifications and auditor artifacts stay protected. Builder output paths are assignment-specific; this file does not designate a draft as the served book.

@@ -1,0 +1,25 @@
+{
+  "version": "1.2.2",
+  "integration_state_schema": 1,
+  "installed_integrations": [
+    "cline",
+    "kilocode",
+    "agy"
+  ],
+  "integration_settings": {
+    "cline": {
+      "script": "sh",
+      "invoke_separator": "-"
+    },
+    "kilocode": {
+      "script": "sh",
+      "invoke_separator": "."
+    },
+    "agy": {
+      "script": "sh",
+      "invoke_separator": "-"
+    }
+  },
+  "integration": "cline",
+  "default_integration": "cline"
+}

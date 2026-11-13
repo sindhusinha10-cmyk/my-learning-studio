@@ -12,3 +12,13 @@ Oct 26 - 01_03/
 # Large reference PDF archives preserved locally on disk
 *.pdf
 *.docx
+
+# Keep only the project-managed Spec Kit command definitions in Kilo's folder.
+!.kilo/
+.kilo/*
+!.kilo/commands/
+.kilo/commands/*
+!.kilo/commands/speckit.*.md
+
+# Local Python tooling environment
+.venv/

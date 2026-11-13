@@ -1,0 +1,17 @@
+{
+  "integration": "kilocode",
+  "version": "1.2.2",
+  "installed_at": "2026-11-13T19:54:57.820979+00:00",
+  "files": {
+    ".kilo/commands/speckit.analyze.md": "767cbbde5dc45147eb45154df0f28c438c0c0b91caf0ca9cc24689541ba0f1cf",
+    ".kilo/commands/speckit.clarify.md": "f6fe04c19c6d79384b1436e6abbcaabdd616f148c1199bacca90656b0abe2b0e",
+    ".kilo/commands/speckit.constitution.md": "9526698bd5444c288764123d038f3214dbe86e79a9b59404080b6eca6917488c",
+    ".kilo/commands/speckit.implement.md": "7a9342a5af1046420bd235ba633b5881b0043c42b912b03953f01632c0a0b05b",
+    ".kilo/commands/speckit.converge.md": "cff55e6a99032508cee61a26c3e6efc95971188370eea970a3e5472d5095fdb1",
+    ".kilo/commands/speckit.plan.md": "79bfb7ecd82a9b9186ae72f4849d34cf79f77d4b73151b1cb2590ec0501cc0f2",
+    ".kilo/commands/speckit.checklist.md": "5785fd96688eae57467358d96a15044ef49b4e6025dc34f7df810f3a53e23684",
+    ".kilo/commands/speckit.specify.md": "c9e0b5a9676a4b3ac4b923ad9661210f62c24eb2ef327dd86b5d3141171c5361",
+    ".kilo/commands/speckit.tasks.md": "087005c5faf03889ee27aa37196ab49fdc45428883c34196252c08d741ffb385",
+    ".kilo/commands/speckit.taskstoissues.md": "114c6e6040cd3d09d1ccf377ce63d8e4649bef10e1642e595512ed74da8596b0"
+  }
+}

@@ -65,3 +65,7 @@ To eliminate circular revisions, hallucination, and scope fatigue, all chapter c
 - Master blueprints, gap analyses, and prompts reside in `polity/prompts/`.
 - Generated visual assets reside in `image repo/` and `polity/assets/img/`.
 - Rendered production textbook modules reside in `polity/book/`.
+
+## 6. GSD and Spec Kit interoperability
+
+For bounded changes, read `orchestrator/GSD-SPEC-KIT.md` and `.specify/memory/constitution.md`. The installed GSD project state and subject-owned specifications remain intact. Spec Kit feature artifacts do not authorize a new Git branch, protected-file edits, autonomous agent dispatch, or publication. Use the current assigned branch, stage only task-specific files, and continue through routine workflow decisions without approval pauses.

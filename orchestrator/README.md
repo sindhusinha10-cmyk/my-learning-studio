@@ -31,3 +31,7 @@ Start with [`docs/README.md`](docs/README.md). It links to:
 ## Readiness
 
 The app docs are proposals prepared for review by Auditor 1, Auditor 2, and Kilo. Review requests are Markdown packets. This session cannot send messages to other AI sessions. A reviewer must return an evidence-based report before the implementation plan is treated as reviewed.
+
+## GSD and Spec Kit
+
+See [GSD and Spec Kit in this project](GSD-SPEC-KIT.md) for the installed integrations, safe branch rules, bounded workflow and local setup. The framework files are not evidence of independent fact review or automatic agent dispatch.
