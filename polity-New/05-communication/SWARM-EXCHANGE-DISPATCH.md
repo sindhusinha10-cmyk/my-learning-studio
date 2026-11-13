@@ -129,4 +129,13 @@ Strict Zero-Dash Invariant (0 em-dashes, 0 en-dashes). Verify with: python tools
 Temp-isolation invariant: Keep scratch in local temp/ folders. Verify with: python tools/check_temp_isolation.py polity-New
 ```
 
+---
+
+### Thread 6: Sovereign Solution Mandate (Stop Blocking, Complete All Blueprints Now)
+- **Status:** Dispatched to Implementor 1 and Auditor 2 on `arena/fee670f7-mp`
+- **Mandate File:** `polity/prompts/SWARM-SOLUTION-MANDATE-COMPLETE-BLUEPRINTS-NOW.md`
+- **Mirror Dispatch:** `polity-New/05-communication/threads/chief-to-implementor1/SWARM-SOLUTION-MANDATE-COMPLETE-BLUEPRINTS-NOW.md`
+- **Core Directive:** Stop writing disclaimers, stop drawing question marks, and stop filing 'BLOCKED' tickets. Use your intelligence to provide solutions, state canonical facts with 100% density, and author full model answers. Do not stop until all blueprints for Part 1 and Part 2 are complete.
+
+
 
