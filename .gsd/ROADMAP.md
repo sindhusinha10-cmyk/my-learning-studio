@@ -23,7 +23,7 @@ updated: 2026-11-14T00:43:00+05:30
 ## Phases
 
 ### Phase 1: Polity Part 1: Constitutional History (1600 to 1947)
-**Status:** In Progress  
+**Status:** 🔄 In Progress  
 **Objective:** Deliver the foundational trilogy of British constitutional expansion in India.  
 **Requirements:** REQ-01, REQ-02, REQ-03, REQ-04, REQ-05, REQ-06
 
@@ -35,7 +35,7 @@ updated: 2026-11-14T00:43:00+05:30
 ---
 
 ### Phase 2: Polity Part 2: The Making of the Constitution & Preamble
-**Status:** Queued  
+**Status:** ⬜ Not Started  
 **Objective:** Build Chapters 02, 03A, 03B covering the Constituent Assembly, Committees, Drafting Process, and Preamble philosophy.  
 **Depends on:** Phase 1
 
@@ -47,12 +47,21 @@ updated: 2026-11-14T00:43:00+05:30
 ---
 
 ### Phase 3: Economics Volume Consolidation
-**Status:** In Progress (Kilo branch)  
+**Status:** 🔄 In Progress (Kilo branch)  
 **Objective:** Finalize all 23 core displays and 26 textbook chapters into production HTML.  
 **Depends on:** Milestone 1 infrastructure
 
 ---
 
 ### Phase 4: English Language Volume (Aman Vashisht Pedagogy)
-**Status:** In Progress  
+**Status:** ⬜ Not Started  
 **Objective:** Deploy rule-first contrast tables, error spotting grids, and MPPSC pattern modules.
+**Depends on:** Milestone 1 infrastructure
+
+---
+
+### Phase 5: History & Geography Volume Integration
+**Status:** ⬜ Not Started  
+**Objective:** Reverse-blueprint and quality-audit 28 History chapters and Geography modules.
+**Depends on:** Phase 1 and Phase 3
+
