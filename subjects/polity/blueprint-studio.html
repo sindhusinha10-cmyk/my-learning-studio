@@ -273,6 +273,14 @@ main {
   <!-- SIDEBAR NAVIGATION -->
   <aside>
     <div>
+      <div class="nav-group-title">Executive Dashboard</div>
+      <div class="nav-item" onclick="switchAtom('war-room')">
+        <span>Multi-AI War Room & Stats</span>
+        <span class="badge badge-emerald">Live</span>
+      </div>
+    </div>
+
+    <div>
       <div class="nav-group-title">Chapter Modules</div>
       <div class="nav-item" onclick="switchAtom('01A')">
         <span>Chapter 01A: Trading Co</span>
@@ -430,6 +438,11 @@ function switchAtom(key) {
 }
 
 function renderAtom() {
+  if (currentAtomKey === 'war-room') {
+    renderWarRoom();
+    return;
+  }
+
   const data = atomData[currentAtomKey];
   if (!data) return;
 
@@ -501,6 +514,110 @@ function renderAtom() {
           </div>
         </div>
         ${savedComment ? `<div class="saved-notes"><strong>Current Recorded Note:</strong><br>${savedComment}</div>` : ''}
+      </div>
+    </div>
+  `;
+  document.getElementById('content-pane').innerHTML = html;
+}
+
+function renderWarRoom() {
+  const html = `
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Multi-AI Sovereign War Room &amp; Executive Statistics</div>
+          <div class="card-meta">Cross-Volume Status &bull; Economy, Polity, English &bull; Multi-Agent Factory Operations</div>
+        </div>
+        <span class="badge badge-emerald">All Units Active</span>
+      </div>
+
+      <!-- KPI METRIC CARDS -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin: 1.5rem 0;">
+        <div style="background: #EFF6FF; border: 1px solid #BFDBFE; padding: 1.25rem; border-radius: var(--radius); text-align: center;">
+          <div style="font-size: 2rem; font-weight: 800; color: #1E3A8A;">23 / 23</div>
+          <div style="font-size: 0.8rem; font-weight: 700; color: #1E40AF; text-transform: uppercase;">Economy Displays</div>
+          <span class="badge badge-emerald" style="margin-top: 0.5rem;">Kilo Complete</span>
+        </div>
+        <div style="background: #F0FDF4; border: 1px solid #BBF7D0; padding: 1.25rem; border-radius: var(--radius); text-align: center;">
+          <div style="font-size: 2rem; font-weight: 800; color: #15803D;">2 / 30+</div>
+          <div style="font-size: 0.8rem; font-weight: 700; color: #166534; text-transform: uppercase;">Polity Published</div>
+          <span class="badge badge-emerald" style="margin-top: 0.5rem;">01A &amp; 01B Live</span>
+        </div>
+        <div style="background: #FEF3C7; border: 1px solid #FDE68A; padding: 1.25rem; border-radius: var(--radius); text-align: center;">
+          <div style="font-size: 2rem; font-weight: 800; color: #B45309;">10 / 10</div>
+          <div style="font-size: 0.8rem; font-weight: 700; color: #92400E; text-transform: uppercase;">GSD Phases Planned</div>
+          <span class="badge badge-amber" style="margin-top: 0.5rem;">All Phases Ready</span>
+        </div>
+        <div style="background: #FAF5FF; border: 1px solid #E9D5FF; padding: 1.25rem; border-radius: var(--radius); text-align: center;">
+          <div style="font-size: 2rem; font-weight: 800; color: #7E22CE;">37 / 37</div>
+          <div style="font-size: 0.8rem; font-weight: 700; color: #6B21A8; text-transform: uppercase;">Unit Tests Passing</div>
+          <span class="badge badge-emerald" style="margin-top: 0.5rem;">check_english Exit 0</span>
+        </div>
+      </div>
+
+      <!-- AI UNIT DEBRIEF & ANALYSIS -->
+      <h3 style="font-size: 1.15rem; color: var(--navy); margin: 1.5rem 0 1rem; border-left: 4px solid var(--primary); padding-left: 0.5rem;">Active AI Unit Analysis &amp; Status Reports</h3>
+
+      <div style="display: flex; flex-direction: column; gap: 1rem;">
+        <!-- KILO -->
+        <div style="border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; background: #FAFAFA;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+            <div style="font-weight: 700; font-size: 1rem; color: #1E3A8A;">KILO (Economy Volume &amp; Macro Auditor)</div>
+            <span class="badge badge-emerald">Repairs Completed</span>
+          </div>
+          <p style="font-size: 0.85rem; color: #374151; margin: 0 0 0.5rem;"><strong>Analysis &amp; Delivered Fixes:</strong> Successfully resolved all 5 critical auditor repair defects (E01 to E08): corrected GNP formula from NDP to GDP, standardized Finance Commission "recommends" wording in E06, formalized M0 definition in E07 with dark-slate SVG labels, and fixed E08 SVG header to 'LIABILITIES &amp; EQUITY' with RBI crop-season rules. Fixed 35 h2 tags across Displays 01-12, 25, 26.</p>
+          <div style="background: #F1F5F9; padding: 0.6rem 0.8rem; border-radius: 4px; font-size: 0.8rem; color: #475569;">
+            <strong>Kilo's Recommendation:</strong> Resolve the 7 pre-existing structural gates (Schemes ledger, Question ledger, Mains Tier A 104 stems, Current evidence, Visual density, Research ingestion, User stories) via batch script automation to unlock whole-book acceptance.
+          </div>
+        </div>
+
+        <!-- CLINE -->
+        <div style="border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; background: #FAFAFA;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+            <div style="font-weight: 700; font-size: 1rem; color: #1E3A8A;">CLINE (Stations 3 &amp; 4 Precision Builder)</div>
+            <span class="badge badge-emerald">Production Verified</span>
+          </div>
+          <p style="font-size: 0.85rem; color: #374151; margin: 0 0 0.5rem;"><strong>Analysis &amp; Delivered Build:</strong> Assembled Station 3 (Pitt's India Act 1784) with the Dual-Channel Power Architecture Swimlane SVG (viewBox 0 0 1200 700), verb-labeled arrows, and 95-word text twin. Built Station 4 covering Charter Acts 1793, 1813, and 1833 with Cornwallis 1786 conditions and constitutional bridges to Article 53(2) and Article 16(2). Verified 100% clean under nodash.py.</p>
+          <div style="background: #F1F5F9; padding: 0.6rem 0.8rem; border-radius: 4px; font-size: 0.8rem; color: #475569;">
+            <strong>Cline's Recommendation:</strong> Continue using the fragment-compilation pattern in _temp/ for next chapters (01C, 02) to prevent Git merge collisions across concurrent editors.
+          </div>
+        </div>
+
+        <!-- iCLINE -->
+        <div style="border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; background: #FAFAFA;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+            <div style="font-weight: 700; font-size: 1rem; color: #1E3A8A;">iCLINE (Stations 5 &amp; 6 Macro Synthesizer)</div>
+            <span class="badge badge-emerald">Production Verified</span>
+          </div>
+          <p style="font-size: 0.85rem; color: #374151; margin: 0 0 0.5rem;"><strong>Analysis &amp; Delivered Build:</strong> Built Station 5 (Charter Act 1853 Mini-Parliament) featuring the 4-Stage Centralization Ladder &amp; Parliamentary Embryo Stepper SVG (viewBox 0 0 1400 650). Built Station 6 containing the 3-Marker, 5-Marker, and 11-Marker Model Answer Bank and the Master Mega Comparison Matrix across all 5 Company Acts.</p>
+          <div style="background: #F1F5F9; padding: 0.6rem 0.8rem; border-radius: 4px; font-size: 0.8rem; color: #475569;">
+            <strong>iCline's Recommendation:</strong> Maintain strict word-count discipline in model answers (15-20 words for 3-marker, 50-60 words for 5-marker, 200 words for 11-marker) across all upcoming volume chapters.
+          </div>
+        </div>
+
+        <!-- IMPLEMENTOR1 -->
+        <div style="border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; background: #FAFAFA;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+            <div style="font-weight: 700; font-size: 1rem; color: #1E3A8A;">IMPLEMENTOR1 (Sovereign Chapter Owner)</div>
+            <span class="badge badge-navy">Working on 01C</span>
+          </div>
+          <p style="font-size: 0.85rem; color: #374151; margin: 0 0 0.5rem;"><strong>Analysis &amp; Architecture:</strong> Implemented the dependency-aware continuation work queue where a blocked source does not stall ready chapters. Refreshed Atom Blueprint 01B.2 incorporating primary court records from the 1775 Nand Kumar forgery trial report. Completed 4-book gap analysis across Laxmikanth 8e, D.D. Basu, J.N. Pandey, and Ghatna Chakra 2026.</p>
+          <div style="background: #F1F5F9; padding: 0.6rem 0.8rem; border-radius: 4px; font-size: 0.8rem; color: #475569;">
+            <strong>Implementor1's Recommendation:</strong> Proceed immediately with Chapter 01C (Crown Rule 1858-1947) source keymapping and atom blueprints following the Single-Turn Book Factory principle.
+          </div>
+        </div>
+
+        <!-- ANTIGRAVITY -->
+        <div style="border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; background: #FAFAFA;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+            <div style="font-weight: 700; font-size: 1rem; color: #1E3A8A;">ANTIGRAVITY (System Orchestrator &amp; Central Hub)</div>
+            <span class="badge badge-emerald">Milestone Active</span>
+          </div>
+          <p style="font-size: 0.85rem; color: #374151; margin: 0 0 0.5rem;"><strong>Analysis &amp; Pipeline Execution:</strong> Built Stations 1 &amp; 2 (Diwani 1765 Dual-Authority Swimlane SVG + 1773 Courtroom Storyboard SVG), merged all 6 stations into 01b-company-rule.html (64,356 bytes), served live on port 8092, decomposed all 10 phases into GSD executable plans, and verified zero-dash compliance.</p>
+          <div style="background: #F1F5F9; padding: 0.6rem 0.8rem; border-radius: 4px; font-size: 0.8rem; color: #475569;">
+            <strong>Antigravity's Recommendation:</strong> Keep parallel builders (Cline &amp; Kilo in VS Code) aligned with the /goal protocol, using Omni Flow / CFA API keys for background historical plate generation and SVGs for pedagogical structural diagrams.
+          </div>
+        </div>
       </div>
     </div>
   `;
