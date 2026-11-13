@@ -61,6 +61,12 @@ They require source-level reconciliation of the prior book and selected uploaded
 
 `polity-New/01-blueprints/BLUEPRINT-COVERAGE-MANIFEST-01.json` records all 34 chapter IDs and 64 subtopic IDs against the frozen inventory. It is a path and progress manifest, not proof of coverage or a validator.
 
-`polity-New/01-blueprints/parts/part-01-constitutional-history/01A-chapter-blueprint.md` and the two 01A atomic files are partial working drafts. The source register, old-book coverage map, findings and blockers are in `polity-New/02-research-and-data/statutory-acts/CHAPTER-01A-SOURCE-AND-COVERAGE-01.md`. The opened Laxmikanth reference supports only a limited portion of the chapter; the prior book and inherited research remain leads. The 1717 atomic draft and complete factual answers remain blocked. All other chapter and subtopic blueprint files remain unstarted at this snapshot.
+`polity-New/01-blueprints/parts/part-01-constitutional-history/01A-chapter-blueprint.md` and the two 01A atomic files are partial working drafts. The source register, old-book coverage map, findings and blockers are in `polity-New/02-research-and-data/statutory-acts/CHAPTER-01A-SOURCE-AND-COVERAGE-01.md`. The opened Laxmikanth reference supports only a limited portion of the chapter; the prior book and inherited research remain leads. The 1717 atomic draft and complete factual answers remain blocked.
 
-The 01A gaps, source-selection dependency, missing primary evidence and criteria conflict need resolution. Auditor 1 disposition and independent review have not been requested or received. Keep these items blocked; do not count the 01A draft or the manifest as a passed blueprint.
+## 6. Blueprint implementation: 01B and prior chapter plan index
+
+The 01B chapter master and its three atomic files now exist as working drafts in `polity-New/01-blueprints/parts/part-01-constitutional-history/`. The 01B.2 and 01B.3 drafts contain sourced secondary-reference summaries, visual plans and practice answers. 01B.1 remains blocked on primary sources. Their source and coverage ledger is `polity-New/02-research-and-data/statutory-acts/CHAPTER-01B-SOURCE-AND-COVERAGE-01.md`.
+
+`polity-New/01-blueprints/CHAPTER-BLUEPRINT-REFERENCE-INDEX-01.md` connects all 34 inventory chapters and 64 subtopics to the earlier 42 chapter-level planning aids in `polity/work/IMPLEMENTOR-1-42-CHAPTER-BLUEPRINTS/`. The earlier aids are not completed source audits, atomic blueprints or reviewed answers. Chapters other than 01A and 01B still have no new master or atomic blueprint files in the specified output tree.
+
+The 01A and 01B gaps, source-selection dependency, missing primary evidence and criteria conflict need resolution. Auditor 1 disposition and independent review have not been requested or received. Do not count working drafts, prior plans or the manifest as passed blueprints.

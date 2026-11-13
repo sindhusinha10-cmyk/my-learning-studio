@@ -6,8 +6,8 @@
   "note": "Path manifest only; does not prove content coverage, acceptance, or review. Reconcile paths if inventory changes.",
   "collection_blockers": [
     "primary uploaded reference set not identified",
-    "independent review not received",
-    "coverage validator not implemented"
+    "coverage validator not implemented",
+    "independent review not received"
   ],
   "chapters": [
     {
@@ -50,28 +50,28 @@
       "book_source_path_exists_at_input": true,
       "output_path": "polity-New/01-blueprints/parts/part-01-constitutional-history/01B-chapter-blueprint.md",
       "owner": "Implementor 1",
-      "status": "not started",
+      "status": "in progress",
       "subtopics": [
         {
           "sub_id": "01B.1",
           "title": "The 1765 Treaty of Allahabad, Diwani Settlement and Dual Government",
           "output_path": "polity-New/01-blueprints/parts/part-01-constitutional-history/01B.1-blueprint.md",
           "owner": "Implementor 1",
-          "status": "not started"
+          "status": "blocked"
         },
         {
           "sub_id": "01B.2",
           "title": "The Regulating Act of 1773 and The Crisis of 1774 to 1781",
           "output_path": "polity-New/01-blueprints/parts/part-01-constitutional-history/01B.2-blueprint.md",
           "owner": "Implementor 1",
-          "status": "not started"
+          "status": "in progress"
         },
         {
           "sub_id": "01B.3",
           "title": "Pitt's India Act of 1784 to Charter Act of 1853: Progressive Centralization",
           "output_path": "polity-New/01-blueprints/parts/part-01-constitutional-history/01B.3-blueprint.md",
           "owner": "Implementor 1",
-          "status": "not started"
+          "status": "in progress"
         }
       ]
     },
@@ -968,5 +968,6 @@
         }
       ]
     }
-  ]
+  ],
+  "last_update_input_revision": "5ec9340"
 }
