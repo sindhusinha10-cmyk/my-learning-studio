@@ -79,7 +79,17 @@
     }
   },
 
-  "active_research_requests": [],
+  "active_research_requests": [
+    {
+      "ticket_id": "RES-POL-01B-MAINS-AND-ARCHIVES",
+      "assigned_to": "Researcher",
+      "subject": "polity",
+      "chapter": "01B",
+      "status": "OPEN",
+      "request_file": "subjects/polity/04-research/requests/RES-01B-MAINS-AND-ARCHIVES.md",
+      "response_dir": "subjects/polity/04-research/responses/RES-01B-MAINS-AND-ARCHIVES/"
+    }
+  ],
   "active_task_cards": [
     {
       "task_id": "TASK-002",

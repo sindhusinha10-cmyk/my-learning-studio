@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyForge: Sovereign Blueprint & Pedagogy Review Studio</title>
+<style>
+:root {
+  --navy: #0f172a;
+  --navy-light: #1e293b;
+  --primary: #1e3a8a;
+  --primary-light: #3b82f6;
+  --crimson: #991b1b;
+  --emerald: #065f46;
+  --amber: #d97706;
+  --parchment: #fcfbf7;
+  --card-bg: #ffffff;
+  --border: #e2e8f0;
+  --text-dark: #0f172a;
+  --text-muted: #64748b;
+  --radius: 8px;
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--parchment);
+  color: var(--text-dark);
+  line-height: 1.6;
+}
+header {
+  background: var(--navy);
+  color: white;
+  padding: 1.25rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 3px solid var(--primary-light);
+}
+.header-title h1 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em; }
+.header-title p { font-size: 0.85rem; color: #94a3b8; }
+.header-actions { display: flex; gap: 0.75rem; align-items: center; }
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 9999px;
+  text-transform: uppercase;
+}
+.badge-emerald { background: #d1fae5; color: #065f46; }
+.badge-navy { background: #e0e7ff; color: #1e3a8a; }
+.badge-amber { background: #fef3c7; color: #92400e; }
+.btn {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn:hover { background: var(--primary-light); }
+.btn-secondary { background: var(--navy-light); color: #cbd5e1; }
+.btn-secondary:hover { background: #334155; }
+.layout { display: flex; min-height: calc(100vh - 75px); }
+
+/* SIDEBAR */
+aside {
+  width: 280px;
+  background: white;
+  border-right: 1px solid var(--border);
+  padding: 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  flex-shrink: 0;
+}
+.nav-group-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+  padding-left: 0.5rem;
+}
+.nav-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--radius);
+  color: var(--navy-light);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.nav-item:hover { background: #f1f5f9; color: var(--primary); }
+.nav-item.active { background: #eff6ff; color: var(--primary); font-weight: 600; }
+.nav-count { font-size: 0.75rem; background: #f1f5f9; padding: 0.15rem 0.4rem; border-radius: 4px; }
+
+/* MAIN CONTENT */
+main {
+  flex: 1;
+  padding: 2rem;
+  overflow-y: auto;
+  max-width: 1200px;
+}
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow);
+}
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.75rem;
+}
+.card-title { font-size: 1.25rem; font-weight: 700; color: var(--navy); }
+.card-meta { font-size: 0.8rem; color: var(--text-muted); }
+
+/* VISUAL OPTIONS SELECTOR */
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+.option-card {
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: #fafafa;
+}
+.option-card:hover { border-color: var(--primary-light); }
+.option-card.selected {
+  border-color: var(--primary);
+  background: #eff6ff;
+  box-shadow: 0 0 0 1px var(--primary);
+}
+.option-badge { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; color: var(--primary); }
+.option-title { font-size: 0.95rem; font-weight: 700; margin: 0.25rem 0; color: var(--navy); }
+.option-desc { font-size: 0.8rem; color: var(--text-muted); line-height: 1.4; }
+
+/* SVG CONTAINER */
+.svg-preview {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  margin: 1.5rem 0;
+  overflow-x: auto;
+}
+.text-twin {
+  background: #f8fafc;
+  border-left: 4px solid var(--primary);
+  padding: 0.75rem 1rem;
+  font-size: 0.85rem;
+  color: var(--navy-light);
+  margin-top: 1rem;
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+.sketch-box {
+  background: #fefce8;
+  border: 1px dashed #ca8a04;
+  padding: 0.75rem 1rem;
+  font-size: 0.85rem;
+  color: #713f12;
+  margin-top: 0.75rem;
+  border-radius: var(--radius);
+}
+
+/* COMMENTS & REVIEW SECTION */
+.review-panel {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  margin-top: 1.5rem;
+}
+.review-panel h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--navy); }
+.review-textarea {
+  width: 100%;
+  height: 90px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.75rem;
+  font-size: 0.875rem;
+  font-family: inherit;
+  margin: 0.5rem 0;
+  resize: vertical;
+}
+.review-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.saved-notes {
+  margin-top: 1rem;
+  font-size: 0.8rem;
+  background: white;
+  padding: 0.75rem;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+}
+
+/* MODEL ANSWERS TABLE */
+.model-box {
+  margin-top: 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.model-header {
+  background: #f1f5f9;
+  padding: 0.5rem 1rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--navy);
+  border-bottom: 1px solid var(--border);
+}
+.model-content {
+  padding: 0.75rem 1rem;
+  font-size: 0.85rem;
+  color: var(--navy-light);
+}
+
+/* FACT PILLS */
+.fact-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.75rem 0; }
+.fact-pill {
+  font-size: 0.7rem;
+  padding: 0.2rem 0.5rem;
+  background: #e2e8f0;
+  border-radius: 4px;
+  font-weight: 600;
+  color: #334155;
+}
+.fact-pill.a { background: #dcfce7; color: #166534; }
+.fact-pill.b { background: #fef9c3; color: #854d0e; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-title">
+    <h1>StudyForge: Sovereign Blueprint & Pedagogy Review Studio</h1>
+    <p>Constitutional History Module | Chapter 01B: Company Rule 1765 to 1853</p>
+  </div>
+  <div class="header-actions">
+    <span class="badge badge-emerald">Gate 1: Blueprint Locked</span>
+    <button class="btn btn-secondary" onclick="exportFeedback()">Export All Auditor Notes</button>
+    <a href="/subjects/polity/02-production/_temp/01b-station-3-4.html" target="_blank" class="btn">Live Station 3-4</a>
+    <a href="/subjects/polity/02-production/_temp/01b-station-5-6.html" target="_blank" class="btn">Live Station 5-6</a>
+  </div>
+</header>
+
+<div class="layout">
+  <!-- SIDEBAR NAVIGATION -->
+  <aside>
+    <div>
+      <div class="nav-group-title">Chapter Modules</div>
+      <div class="nav-item" onclick="switchAtom('01A')">
+        <span>Chapter 01A: Trading Co</span>
+        <span class="badge badge-emerald">Live</span>
+      </div>
+      <div class="nav-item active" onclick="switchAtom('01B-master')">
+        <span>Chapter 01B: Master Map</span>
+        <span class="badge badge-navy">Review</span>
+      </div>
+      <div class="nav-item" onclick="switchAtom('01C')">
+        <span>Chapter 01C: Crown Rule</span>
+        <span class="badge badge-amber">Queue</span>
+      </div>
+    </div>
+
+    <div>
+      <div class="nav-group-title">Chapter 01B Atoms</div>
+      <div class="nav-item" onclick="switchAtom('01B.1')">
+        <span>01B.1: Diwani Grant 1765</span>
+        <span class="nav-count">F-001..004</span>
+      </div>
+      <div class="nav-item" onclick="switchAtom('01B.2')">
+        <span>01B.2: Regulating Act 1773</span>
+        <span class="nav-count">F-005..024</span>
+      </div>
+      <div class="nav-item" onclick="switchAtom('01B.3')">
+        <span>01B.3: Pitt's India Act 1784</span>
+        <span class="nav-count">F-025..036</span>
+      </div>
+      <div class="nav-item" onclick="switchAtom('01B.4')">
+        <span>01B.4: Charter Acts 1793-1853</span>
+        <span class="nav-count">F-037..063</span>
+      </div>
+    </div>
+
+    <div>
+      <div class="nav-group-title">System Links</div>
+      <a class="nav-item" href="/subjects/polity/00-source-vault/chapter-01b-cross-book-gap-analysis.md" target="_blank">
+        <span>Cross-Book Gap Map</span>
+        <span>&rarr;</span>
+      </a>
+      <a class="nav-item" href="/subjects/polity/03-handoffs/HANDOFF-01B-GATE1.md" target="_blank">
+        <span>Gate 1 Handoff</span>
+        <span>&rarr;</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- MAIN ATOM REVIEW WORKSPACE -->
+  <main id="content-pane">
+    <!-- Populated dynamically by JavaScript -->
+  </main>
+</div>
+
+<script>
+const atomData = {
+  "01B.1": {
+    title: "Atom 01B.1: Diwani Grant 1765 & Dual Government (1765 to 1772)",
+    facts: ["F-01B-001 (Diwani Grant)", "F-01B-002 (Revenue + Civil Justice)", "F-01B-003 (Clive Dual Govt)", "F-01B-004 (1770 Famine & Bankruptcy)"],
+    narrative: "Following victory at Buxar (1764), Robert Clive concluded the Treaty of Allahabad in August 1765 with Shah Alam II. For 26 Lakh rupees annual tribute, the Company obtained the Diwani of Bengal, Bihar, and Orissa. Clive instituted Dual Government: Company held revenue (Diwani), Nawab held administration (Nizamat). This power without responsibility caused the 1770 Bengal famine and forced Parliament to pass the Regulating Act of 1773.",
+    options: [
+      { id: "A", title: "Option A: Side-by-Side Asymmetry Table", desc: "Comparative 4-column matrix of powers, responsibilities, and funds." },
+      { id: "B", title: "Option B (Selected): Dual-Authority Friction Swimlane SVG", desc: "Horizontal authority tracks (Company Navy vs Nawab Crimson) showing revenue extraction flowing up and public duties collapsing down." },
+      { id: "C", title: "Option C: Geographic Territory Radial", desc: "Territorial nodes mapping Calcutta, Murshidabad, and London trade." }
+    ],
+    selectedOption: "B",
+    textTwin: "Under the 1765 Treaty of Allahabad, the East India Company acquired Diwani rights over Bengal, Bihar, and Orissa from Mughal Emperor Shah Alam II. Clive designed the Dual Government where the Company held all revenue collection and armed force without public accountability, while the Nawab held criminal administration without funds. This separation crippled Bengal, causing the 1770 famine and forcing parliamentary regulation.",
+    sketch: "Draw two side-by-side boxes: 'EIC (Diwani - Revenue/Army)' and 'Nawab (Nizamat - Administration)'. Draw arrow between them labeled 'Power Without Responsibility'. Lower bracket: 'Result: 1770 Famine & 1773 Act'.",
+    models: {
+      m3: "Rights over revenue collection and civil justice in Bengal, Bihar, and Orissa, granted to EIC by Mughal Emperor Shah Alam II via Treaty of Allahabad (1765).",
+      m5: "Instituted by Robert Clive (1765), Dual Government divided Bengal: Company took Diwani (revenue without responsibility), Nawab kept Nizamat (administration without funds). Resulted in administrative breakdown, extortion, and the 1770 famine, prompting the 1773 Regulating Act.",
+      m11: "Comprehensive 200-word model answer tracing Buxar (1764), Allahabad Treaty (1765), structural mechanics of Dual Government, revenue extraction, and the birth of territorial sovereignty."
+    }
+  },
+  "01B.2": {
+    title: "Atom 01B.2: Regulating Act of 1773 & Judicial Crisis (1773 to 1781)",
+    facts: ["F-01B-005 (1st Parliamentary Act)", "F-01B-008 (Warren Hastings GG)", "F-01B-009 (4 Councilors)", "F-01B-013 (Calcutta SC 1774)", "F-01B-014 (Impey + 3 Judges)", "F-01B-018 (Nand Kumar Trial)", "F-01B-020 (Act of Settlement 1781)"],
+    narrative: "In 1772, EIC asked for a 1 Million Pound loan. Lord North passed the Regulating Act of 1773. Created Governor-General of Bengal (Warren Hastings) and 4-member council with majority voting rule. Established Supreme Court at Calcutta (1774) under Sir Elijah Impey. Clashes erupted in the trial of Raja Nand Kumar (1775) and Kasijora Case (1779). Act of Settlement 1781 resolved the deadlock by granting official immunity to Hastings and Council and excluding revenue from judicial interference.",
+    options: [
+      { id: "A", title: "Option A: Tabular Provisions vs Defects", desc: "Structured listing of statutory clauses against administrative failures." },
+      { id: "B", title: "Option B (Selected): Courtroom Clash Storyboard SVG", desc: "Divided view of Council Chamber vs Supreme Court Bench with 3 flashpoints: Nand Kumar trial, revenue collector arrest, and 1781 Act of Settlement immunity shield." },
+      { id: "C", title: "Option C: Organogram of Central Administration", desc: "Hierarchical command tree from British Parliament down to Presidencies." }
+    ],
+    selectedOption: "B",
+    textTwin: "The Regulating Act of 1773 established two rival authorities in Calcutta: Governor-General in Council (Hastings with majority voting rule) and Supreme Court of Judicature (Sir Elijah Impey). Unclear jurisdictional boundaries caused violent conflicts over revenue collection and court jurisdiction, highlighted by the execution of Raja Nand Kumar. Parliament resolved this deadlock via the Act of Settlement 1781, granting official immunity to executive officials and excluding revenue matters from judicial scrutiny.",
+    sketch: "Draw two squares: 'Gov-Gen in Council (Hastings)' and 'Supreme Court 1774 (Impey)'. Draw lightning bolts: 'Revenue Clash' and 'Nand Kumar (1775)'. Draw horizontal shield below: 'Act of Settlement 1781 (Official Immunity + Revenue Exclusion)'.",
+    models: {
+      m3: "Established under the Regulating Act of 1773, comprising Chief Justice Sir Elijah Impey and three puisne judges, exercising crown judicial authority at Fort William.",
+      m5: "Defects: Council majority rule paralyzed Hastings; Supreme Court interfered in revenue collection and provincial courts. Rectification (1781): Granted official immunity to GG and Council; barred SC from revenue matters; protected indigenous personal laws.",
+      m11: "Critical analysis of parliamentary assertion, central administration foundations, executive deadlock, and the judicial conflict resolved by the 1781 settlement."
+    }
+  },
+  "01B.3": {
+    title: "Atom 01B.3: Pitt's India Act 1784 & Act of 1786 (Double Government)",
+    facts: ["F-01B-025 (William Pitt)", "F-01B-026 (Commercial vs Political)", "F-01B-028 (Board of Control 6)", "F-01B-031 (British Possessions)", "F-01B-033 (Council Reduced to 3)", "F-01B-035 (Cornwallis Veto 1786)"],
+    narrative: "William Pitt the Younger introduced Pitt's India Act of 1784, creating the System of Double Government: Court of Directors handled commerce; 6-member Board of Control handled political/military/revenue affairs. Indian territories termed 'British possessions in India'. Council reduced from 4 to 3 members. In 1786, Lord Cornwallis demanded overriding power and appointment as Commander-in-Chief, establishing imperial executive supremacy.",
+    options: [
+      { id: "A", title: "Option A: 3-Act Tabular Matrix", desc: "Columns: 1773 vs 1784 vs 1786 comparison of council size and executive power." },
+      { id: "B", title: "Option B (Selected): Dual-Channel Power Architecture Swimlane", desc: "Parallel London tracks (Board of Control on top track, Court of Directors on bottom track) converging at Calcutta onto Governor-General." },
+      { id: "C", title: "Option C: Imperial Hierarchy Circles", desc: "Concentric rings from Cabinet to Governor-General." }
+    ],
+    selectedOption: "B",
+    textTwin: "Pitt's India Act of 1784 established Double Government over British India. Political and military oversight was assigned to the Crown Board of Control, while trade and patronage stayed with the Court of Directors. Both converged on the Governor-General in Calcutta, whose council was reduced to 3 members. In 1786, Lord Cornwallis gained powers to override his council and was appointed Commander-in-Chief.",
+    sketch: "Two left boxes: 'Board of Control (Crown - Political)' and 'Court of Directors (EIC - Trade)'. Arrows converge to 'Gov-Gen (Calcutta)'. Lower bracket: '1786 Veto + Commander-in-Chief'.",
+    models: {
+      m3: "A 6-member crown body created by Pitt's India Act of 1784 to supervise political, military, and revenue affairs of British India.",
+      m5: "Bifurcated governance: Court of Directors (commercial operations and appointments) vs Board of Control (Crown supervision of civil, military, and revenue affairs). Established Crown supremacy.",
+      m11: "Detailed assessment of the transformation from commercial monopoly to department of British imperial state under Pitt and Cornwallis."
+    }
+  },
+  "01B.4": {
+    title: "Atom 01B.4: Charter Acts (1793, 1813, 1833, 1853)",
+    facts: ["F-01B-039 (1793 Board Salaries)", "F-01B-040 (1813 Trade Monopoly End)", "F-01B-044 (1 Lakh Education)", "F-01B-047 (GG of India Bentinck)", "F-01B-052 (Commercial End 1833)", "F-01B-054 (Macaulay Law Member)", "F-01B-060 (1853 Mini-Parliament)", "F-01B-062 (1854 Open Civil Service)"],
+    narrative: "Successive 20-year charter acts transformed governance. 1813 Act broke trade monopoly except tea and China; granted 1 Lakh rupees for education. 1833 Act created Governor-General of India (William Bentinck), ended commercial activities (pure administrative trustee), added Law Member Macaulay, and initiated First Law Commission 1834. 1853 Act separated executive and legislative functions, creating 12-member Indian Central Legislative Council with local representation and open competitive civil service exams.",
+    options: [
+      { id: "A", title: "Option A: 4-Column Statutory Evolution Grid", desc: "Comparison across trade, law, civil services, and native welfare." },
+      { id: "B", title: "Option B (Selected): 4-Stage Centralization Ladder & Parliamentary Embryo Stepper", desc: "Ascending staircase: 1793 Fiscal Drain -> 1813 Free Trade Breach -> 1833 Centralization Zenith -> 1853 Mini-Parliament & Open Meritocracy." },
+      { id: "C", title: "Option C: Council Geometry Network", desc: "Diagram tracking council expansion from 3 to 4 to 12 members." }
+    ],
+    selectedOption: "B",
+    textTwin: "Between 1793 and 1853, four Charter Acts centralized power. 1813 ended the trade monopoly except in tea and China. 1833 designated William Bentinck as Governor-General of India, abolished Company trading, and added Law Member Macaulay. 1853 separated executive and legislative functions, establishing a 12-member Indian Central Legislative Council with provincial representation and competitive civil service examinations.",
+    sketch: "Draw 4 ascending stairs: 1793 (Monopoly 20yr), 1813 (Monopoly broken + 1 Lakh education), 1833 (GG of India + Law Member + Trade ends), 1853 (Mini-Parliament + Open civil service).",
+    models: {
+      m3: "Statute creating Governor-General of India (Lord William Bentinck), centralizing law-making, and terminating East India Company commercial operations.",
+      m5: "Significance of 1853: Separation of executive and legislative functions; creation of 12-member Legislative Council with local representation; introduction of open civil service examinations.",
+      m11: "Tracing legislative and administrative centralization from 1793 to 1853, connecting Section 87 to Article 16, 1853 council to Indian Parliament, and Macaulay committee to UPSC."
+    }
+  },
+  "01B-master": {
+    title: "Chapter 01B Master Blueprint & Synthesis",
+    facts: ["All 63 Fact IDs F-01B-001 through F-01B-063 covered"],
+    narrative: "Chapter 01B spans 1765 (Diwani Grant) to 1853 (Charter Act), covering the institutional journey from Clive's failed Dual Government to Dalhousie's centralized bureaucratic state. This chapter establishes the structural foundations for the Indian Penal Code (1834), Indian Parliament (1853), and Union Public Service Commission (1854).",
+    options: [
+      { id: "A", title: "Master Timeline Stepper", desc: "1765 to 1853 chronological milestone stepper with 12 institutional cards." },
+      { id: "B", title: "Mega Comparison Matrix", desc: "6-feature comparison across all statutes: Head, Council, Oversight, Trade, Legislation, Civil Service." }
+    ],
+    selectedOption: "B",
+    textTwin: "Synthesis of Chapter 01B establishing the unbroken chain of constitutional development from the Treaty of Allahabad (1765) to the Charter Act of 1853.",
+    sketch: "Draw a horizontal timeline ribbon with 6 key statutory flags: 1765, 1773, 1784, 1813, 1833, 1853.",
+    models: {
+      m3: "Master chapter synthesis of British Parliamentary Control over the East India Company.",
+      m5: "Summary of 6 constitutional acts and their modern article ancestors (Articles 16, 50, 53, 79, 315, 361).",
+      m11: "The complete 200-word essay synthesizing the transition from merchant trading guild to imperial sovereign state."
+    }
+  }
+};
+
+let currentAtomKey = "01B.1";
+
+function switchAtom(key) {
+  currentAtomKey = key;
+  document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+  renderAtom();
+}
+
+function renderAtom() {
+  const data = atomData[currentAtomKey];
+  if (!data) return;
+
+  const savedComment = localStorage.getItem('review_' + currentAtomKey) || '';
+
+  const html = `
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">${data.title}</div>
+          <div class="card-meta">Authority: Laxmikanth 8e &bull; D.D. Basu &bull; Ghatna Chakra 2026</div>
+        </div>
+        <span class="badge badge-emerald">Blueprint Locked</span>
+      </div>
+
+      <div class="fact-pills">
+        ${data.facts.map(f => `<span class="fact-pill a">${f}</span>`).join('')}
+      </div>
+
+      <p style="margin: 0.75rem 0; font-size: 0.9rem; color: var(--navy-light);">${data.narrative}</p>
+
+      <h4 style="margin-top: 1.5rem; font-size: 0.95rem; color: var(--navy);">Visual Representation Options (Select to inspect):</h4>
+      <div class="options-grid">
+        ${data.options.map(opt => `
+          <div class="option-card ${opt.id === data.selectedOption ? 'selected' : ''}" onclick="selectVisualOption('${opt.id}')">
+            <span class="option-badge">Option ${opt.id} ${opt.id === data.selectedOption ? '(Selected)' : ''}</span>
+            <div class="option-title">${opt.title}</div>
+            <div class="option-desc">${opt.desc}</div>
+          </div>
+        `).join('')}
+      </div>
+
+      <div class="text-twin">
+        <strong>Accessible Text Twin (80 to 100 words):</strong><br>
+        ${data.textTwin}
+      </div>
+
+      <div class="sketch-box">
+        <strong>45-Second Ballpoint Exam Sketch Instructions:</strong><br>
+        ${data.sketch}
+      </div>
+
+      <h4 style="margin-top: 1.5rem; font-size: 0.95rem; color: var(--navy);">MPPSC Model Answers (Full Prose):</h4>
+      <div class="model-box">
+        <div class="model-header">3-Marker Model Answer (15 to 20 words)</div>
+        <div class="model-content">${data.models.m3}</div>
+      </div>
+      <div class="model-box">
+        <div class="model-header">5-Marker Model Answer (50 to 60 words)</div>
+        <div class="model-content">${data.models.m5}</div>
+      </div>
+      <div class="model-box">
+        <div class="model-header">11-Marker Model Answer (200 words)</div>
+        <div class="model-content">${data.models.m11}</div>
+      </div>
+
+      <!-- AUDITOR REVIEW & COMMENT BOX -->
+      <div class="review-panel">
+        <h3>Auditor & User Review Feedback</h3>
+        <p style="font-size: 0.8rem; color: var(--text-muted);">Leave specific suggestions, visual corrections, or factual additions for this atom.</p>
+        <textarea id="comment-input" class="review-textarea" placeholder="Type your review comments, visual improvements, or approvals here...">${savedComment}</textarea>
+        <div class="review-controls">
+          <div>
+            <button class="btn" onclick="saveComment()">Save Feedback</button>
+            <span id="save-status" style="font-size: 0.75rem; color: var(--emerald); margin-left: 0.5rem; display: none;">Saved to Local State!</span>
+          </div>
+          <div>
+            <button class="btn btn-secondary" onclick="markApproved()">Approve Atom</button>
+          </div>
+        </div>
+        ${savedComment ? `<div class="saved-notes"><strong>Current Recorded Note:</strong><br>${savedComment}</div>` : ''}
+      </div>
+    </div>
+  `;
+  document.getElementById('content-pane').innerHTML = html;
+}
+
+function selectVisualOption(optId) {
+  atomData[currentAtomKey].selectedOption = optId;
+  renderAtom();
+}
+
+function saveComment() {
+  const text = document.getElementById('comment-input').value;
+  localStorage.setItem('review_' + currentAtomKey, text);
+  const status = document.getElementById('save-status');
+  status.style.display = 'inline';
+  setTimeout(() => { status.style.display = 'none'; }, 2000);
+  renderAtom();
+}
+
+function markApproved() {
+  const existing = document.getElementById('comment-input').value;
+  const newText = (existing ? existing + "\n" : "") + "[AUDITOR VERDICT: APPROVED]";
+  document.getElementById('comment-input').value = newText;
+  saveComment();
+}
+
+function exportFeedback() {
+  let report = "# StudyForge Chapter 01B Auditor Review Notes\n\n";
+  for (const key in atomData) {
+    const note = localStorage.getItem('review_' + key);
+    if (note) {
+      report += `## ${atomData[key].title}\nSelected Visual: Option ${atomData[key].selectedOption}\nNotes:\n${note}\n\n`;
+    }
+  }
+  const blob = new Blob([report], { type: 'text/markdown' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = "AUDITOR-FEEDBACK-01B.md";
+  a.click();
+}
+
+// Initial render
+renderAtom();
+</script>
+
+</body>
+</html>
