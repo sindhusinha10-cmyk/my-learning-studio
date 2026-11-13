@@ -39,7 +39,7 @@ SURFACES = [
     '01a-trading-company.html', '01b-company-rule.html', '01c-crown-and-transfer.html',
     'figures.html', 'scenes.html',
     'book/01a-trading-company.html', 'book/01b-company-rule.html',
-    'book/01c-crown-and-transfer.html', 'book/read.html',
+    'book/01c-crown-and-transfer.html', 'book/02-making-of-constitution.html', 'book/read.html',
 ]
 
 

@@ -305,3 +305,4 @@ with open(os.path.join(out_dir, '02-005-partition-and-sovereign-reconstitution.m
     f.write(atom_02_005)
 
 print("Generated 02-004 and 02-005!")
+

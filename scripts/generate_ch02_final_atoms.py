@@ -473,3 +473,4 @@ with open(os.path.join(out_dir, '02-008-symbols-calligraphy-criticisms-and-mp.md
     f.write(atom_02_008)
 
 print("Generated 02-006, 02-007, and 02-008!")
+
