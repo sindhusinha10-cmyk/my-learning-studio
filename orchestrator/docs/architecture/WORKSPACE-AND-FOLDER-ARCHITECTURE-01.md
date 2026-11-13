@@ -89,4 +89,5 @@ Every active pillar and working subfolder gets a direct `temp/` directory. A `te
 - Software acceptance criteria: `orchestrator/docs/specs/ORCHESTRATOR-WEBAPP-AC-01.md`
 - GSD plan: `orchestrator/docs/plans/ORCHESTRATOR-WEBAPP-GSD-PLAN-01.md`
 - AI collaboration protocol: `orchestrator/docs/communications/AI-COLLABORATION-PROTOCOL-01.md`
+- Assessment of external platform proposals: `orchestrator/docs/architecture/PLATFORM-SUGGESTIONS-ASSESSMENT-01.md`
 - Existing subject-level rules: `polity-New/00-specs/MASTER-SWARM-ORCHESTRATION-AND-CONSOLIDATION-SPEC-01.md`
