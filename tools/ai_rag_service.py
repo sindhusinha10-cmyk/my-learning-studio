@@ -21,13 +21,18 @@ VAULT_DIR = os.path.join(BASE_DIR, 'subjects', 'polity', '00-source-vault')
 TEMP_WORKSPACE_DIR = os.path.join(BASE_DIR, '_temp', 'ai_workspaces')
 os.makedirs(TEMP_WORKSPACE_DIR, exist_ok=True)
 
-# Free models hierarchy with automatic fallback
+# Free models hierarchy with automatic fallback (including enabled free models)
 FREE_MODELS = [
+    'deepseek-v4.1-flash-free',
+    'glm-5.3-flash-free',
+    'flint-40b-free',
+    'beam-free',
+    'big-pickle',
+    'iceman-free',
     'particle-ai/particle-1:free',
     'google/gemma-4-31b-it:free',
     'liquid/lfm-3-1.7b:free',
     'inclusionai/ling-3.2-flash:free',
-    'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free',
     'openrouter/free'
 ]
 
@@ -190,3 +195,4 @@ if __name__ == '__main__':
         print(json.dumps(result, indent=2))
     else:
         print("AI RAG Service ready. Usage: python tools/ai_rag_service.py <query>")
+
