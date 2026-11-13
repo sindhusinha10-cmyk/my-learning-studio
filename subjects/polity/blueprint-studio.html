@@ -317,6 +317,30 @@ main {
     </div>
 
     <div>
+      <div class="nav-group-title">Chapter 01C Atoms (Crown Rule)</div>
+      <div class="nav-item" onclick="switchAtom('01C-master')">
+        <span>01C Master Blueprint</span>
+        <span class="badge badge-navy">Map</span>
+      </div>
+      <div class="nav-item" onclick="switchAtom('01C.1')">
+        <span>01C.1: Act of 1858 &amp; 1861</span>
+        <span class="nav-count">F-001..012</span>
+      </div>
+      <div class="nav-item" onclick="switchAtom('01C.2')">
+        <span>01C.2: Councils 1892 &amp; 1909</span>
+        <span class="nav-count">F-013..022</span>
+      </div>
+      <div class="nav-item" onclick="switchAtom('01C.3')">
+        <span>01C.3: GOI 1919 Dyarchy</span>
+        <span class="nav-count">F-023..041</span>
+      </div>
+      <div class="nav-item" onclick="switchAtom('01C.4')">
+        <span>01C.4: GOI 1935 &amp; 1947</span>
+        <span class="nav-count">F-042..060</span>
+      </div>
+    </div>
+
+    <div>
       <div class="nav-group-title">System Links</div>
       <a class="nav-item" href="/subjects/polity/00-source-vault/chapter-01b-cross-book-gap-analysis.md" target="_blank">
         <span>Cross-Book Gap Map</span>
@@ -424,6 +448,95 @@ const atomData = {
       m3: "Master chapter synthesis of British Parliamentary Control over the East India Company.",
       m5: "Summary of 6 constitutional acts and their modern article ancestors (Articles 16, 50, 53, 79, 315, 361).",
       m11: "The complete 200-word essay synthesizing the transition from merchant trading guild to imperial sovereign state."
+    }
+  },
+  "01C.1": {
+    title: "Atom 01C.1: Act of 1858 & Indian Councils Act 1861",
+    facts: ["F-01C-001 (1857 Revolt & EIC Ended)", "F-01C-002 (Viceroy Canning)", "F-01C-004 (Sec of State + 15 Council)", "F-01C-007 (Representative Institutions)", "F-01C-008 (Benaras, Patiala, Dinkar Rao)", "F-01C-009 (Bombay/Madras Devolution)", "F-01C-011 (Portfolio System)", "F-01C-012 (Ordinance Power)"],
+    narrative: "Enacted after the 1857 Revolt, the Government of India Act 1858 liquidated Company rule and transferred sovereignty to Queen Victoria. It abolished the Board of Control and Court of Directors, created the Secretary of State for India in London with a 15-member advisory Council, and redesignated the Governor-General as Viceroy (Lord Canning first). The Indian Councils Act 1861 initiated representative institutions by nominating three Indians (Benaras, Patiala, Dinkar Rao), gave statutory sanction to the Portfolio System, restored law-making devolution to Bombay and Madras, and granted the Viceroy 6-month emergency ordinance-making powers.",
+    options: [
+      { id: "A", title: "Option A: 1858 vs 1861 Authority Contrast Table", desc: "Comparative columns of administrative structures vs legislative participation." },
+      { id: "B", title: "Option B (Selected): Imperial Crown Command Architecture SVG", desc: "Two-level flow: London Crown Tier (Cabinet -> Secretary of State -> 15 Council) connected to Calcutta Executive Tier (Viceroy Canning -> Portfolio System -> Legislative Council with 3 non-official Indians) and Bombay/Madras devolution wings." },
+      { id: "C", title: "Option C: Council Geometry Network", desc: "Radial expansion of the Viceroy Executive and Legislative councils." }
+    ],
+    selectedOption: "B",
+    textTwin: "The Government of India Act 1858 transferred sovereign governance from the East India Company to the British Crown, abolishing the Court of Directors and Board of Control. It established the Secretary of State for India in London, assisted by a 15-member advisory council, and redesignated the Governor-General as Viceroy, with Lord Canning as the first appointee. The Indian Councils Act 1861 introduced nominated Indian members (Benaras, Patiala, Dinkar Rao), gave legal sanction to the cabinet-style Portfolio System, restored legislative autonomy to Bombay and Madras, and granted the Viceroy emergency ordinance-making authority.",
+    sketch: "Top box: 'London: Sec of State + 15 Council'. Middle box: 'Calcutta: Viceroy (Canning) + Portfolio'. Right branch: '1861 Council: Benaras, Patiala, Dinkar Rao'. Bottom wings: 'Devolution: Bombay & Madras'.",
+    models: {
+      m3: "British Cabinet minister created by the 1858 Act, directly responsible to Parliament, exercising complete superintendence over Indian administration with a 15-member advisory council.",
+      m5: "Initiated representative governance by associating nominated non-official Indians (Benaras, Patiala, Dinkar Rao) with law-making. Began legislative decentralization by restoring law-making powers to Bombay and Madras. Accorded statutory recognition to Lord Canning's portfolio system and conferred emergency ordinance-making powers on the Viceroy.",
+      m11: "Comprehensive 200-word analysis contrasting the administrative centralization of 1858 with the legislative beginnings of 1861, evaluating the bureaucratic autocracy of the Secretary of State and the limited nature of nominated representation."
+    }
+  },
+  "01C.2": {
+    title: "Atom 01C.2: Indian Councils Act 1892 & 1909 Morley-Minto Reforms",
+    facts: ["F-01C-013 (Additional Council Members)", "F-01C-014 (Budget Discussion & Questions)", "F-01C-015 (Indirect Recommendation)", "F-01C-017 (Central Council 16 to 60)", "F-01C-018 (Provincial Non-Official Majority)", "F-01C-020 (S.P. Sinha Executive Council)", "F-01C-021 (Muslim Separate Electorates)"],
+    narrative: "The 1892 Councils Act expanded non-official seats and allowed members to discuss the annual budget and address questions to the executive, introducing an indirect election mechanism via recommendation by municipalities, district boards, and trade bodies. The 1909 Morley-Minto Reforms enlarged the Central Council from 16 to 60, introduced non-official majorities in provinces, allowed supplementary questions and budget resolutions, appointed Satyendra Prasad Sinha as the first Indian to the Viceroy Executive Council, and legalised separate communal electorates for Muslims.",
+    options: [
+      { id: "A", title: "Option A: 1892 vs 1909 Tabular Comparison", desc: "Detailed breakdown of franchise, composition, and deliberative rights." },
+      { id: "B", title: "Option B (Selected): Separate Electorates & Deliberative Expansion Matrix SVG", desc: "Parallel tracks showing the expansion of deliberative rights alongside the institutional fracture of communal electorates." },
+      { id: "C", title: "Option C: Provincial vs Central Council Circle Hierarchy", desc: "Concentric representations of central official control versus provincial concessions." }
+    ],
+    selectedOption: "B",
+    textTwin: "The Indian Councils Act 1892 enlarged council memberships and introduced indirect election by allowing universities, municipalities, and trade chambers to recommend non-official members, while permitting budget discussion and questions. The Indian Councils Act 1909 (Morley-Minto Reforms) dramatically expanded the Central Council from 16 to 60, permitted supplementary questions, and appointed Satyendra Prasad Sinha as the first Indian to the Viceroy Executive Council. Critically, it introduced separate communal electorates for Muslims, establishing religion as a basis of political citizenship and earning Lord Minto the title of Father of Communal Electorate.",
+    sketch: "Draw timeline from 1892 to 1909. At 1892: write 'Budget discussion + Indirect recommendation'. At 1909: draw two diverging arrows. Left: 'Expansion: 16 to 60 members + SP Sinha in Viceroy Council'. Right: 'Communal Electorate: Muslims separate vote (Minto)'.",
+    models: {
+      m3: "Reforms enacting Indian Councils Act 1909, expanding central/provincial councils, admitting S.P. Sinha to Viceroy Executive Council, and introducing separate electorates for Muslims.",
+      m5: "1892: Conferred budget discussion and question powers; introduced nomination on recommendation. 1909: Expanded Central Council to 60; allowed supplementary questions; appointed first Indian to Viceroy Executive Council; introduced separate Muslim electorates.",
+      m11: "Critical evaluation of the dual character of the Morley-Minto Reforms: parliamentary deliberative expansion paired with institutionalized communal division in the Indian polity."
+    }
+  },
+  "01C.3": {
+    title: "Atom 01C.3: GOI Act 1919 (Dyarchy) & Inter-War Deadlock (1919 to 1932)",
+    facts: ["F-01C-023 (August 1917 Declaration)", "F-01C-024 (Central vs Provincial Subjects)", "F-01C-025 (Provincial Dyarchy: Transferred vs Reserved)", "F-01C-028 (Central Bicameralism)", "F-01C-029 (Direct Elections)", "F-01C-030 (3 of 6 Indian Members in Viceroy Council)", "F-01C-034 (Central PSC 1926)", "F-01C-037 (Simon Commission 1927)", "F-01C-040 (Communal Award 1932)", "F-01C-041 (Poona Pact 1932)"],
+    narrative: "The Government of India Act 1919 introduced Dyarchy in the provinces, dividing provincial subjects into Transferred (education, health, local government administered by ministers responsible to the council) and Reserved (police, justice, land revenue administered by the Governor and non-responsible executive council). At the centre, it created a bicameral legislature (Council of State and Legislative Assembly) with direct elections, separated provincial budgets, established the Central Public Service Commission in 1926, and extended communal representation. Opposition led to the Simon Commission (1927), Round Table Conferences (1930 to 1932), Ramsay MacDonald Communal Award, and the historic Poona Pact (1932) between Gandhi and Ambedkar.",
+    options: [
+      { id: "A", title: "Option A: Transferred vs Reserved Subject Matrix", desc: "Detailed 2-column breakdown of portfolios and accountability paths." },
+      { id: "B", title: "Option B (Selected): Provincial Dyarchy Two-Track Friction Swimlane SVG", desc: "Two horizontal tracks: Transferred Track (Ministers with responsibility but starved of finance) vs Reserved Track (Governor and Executive Council with full purse control). Inset shows Poona Pact 1932 resolution." },
+      { id: "C", title: "Option C: Central Bicameral Stepper", desc: "Council of State and Legislative Assembly composition and voting power." }
+    ],
+    selectedOption: "B",
+    textTwin: "The Government of India Act 1919 enacted Montagu-Chelmsford reforms, establishing provincial dyarchy by dividing provincial subjects into Transferred (managed by popular ministers responsible to the legislature) and Reserved (managed by the Governor and non-responsible executive council). At the centre, it created a bicameral legislature with direct elections and mandated three Indian members in the Viceroy Executive Council. It separated provincial budgets, established the Central Public Service Commission in 1926, and extended communal electorates. Opposition to the Simon Commission and Ramsay MacDonald Communal Award culminated in the 1932 Poona Pact, replacing separate electorates for Depressed Classes with reserved seats.",
+    sketch: "Draw two horizontal tracks labeled 'Transferred (Ministers - Education/Health)' and 'Reserved (Governor - Police/Finance)'. Arrow between them: 'Administrative Deadlock'. Bottom box: 'Poona Pact 1932: Joint Electorates + Reserved Seats'.",
+    models: {
+      m3: "System of dual provincial administration introduced by GOI Act 1919 dividing subjects into Transferred (ministers) and Reserved (governor in council).",
+      m5: "Mechanisms of 1919 Dyarchy: Transferred subjects administered by ministers responsible to legislature; Reserved subjects administered by Governor without legislative accountability. Created continuous financial friction as finance was reserved while public welfare was transferred.",
+      m11: "Detailed assessment of the Montagu-Chelmsford Reforms: provincial dyarchy experiments, structural flaws, central bicameralism, and the political transition to the Poona Pact."
+    }
+  },
+  "01C.4": {
+    title: "Atom 01C.4: GOI Act 1935 & Indian Independence Act 1947",
+    facts: ["F-01C-042 (321 Sections, 10 Schedules)", "F-01C-043 (All-India Federation Proposed)", "F-01C-044 (Federation Aborted)", "F-01C-045 (Three Legislative Lists)", "F-01C-046 (Provincial Autonomy 1937-39)", "F-01C-047 (Central Dyarchy Unimplemented)", "F-01C-052 (Reserve Bank of India)", "F-01C-053 (Federal Court 1937)", "F-01C-055 (Mountbatten Plan)", "F-01C-056 (Partition & 2 Dominions)", "F-01C-059 (Sovereign Constituent Assembly)"],
+    narrative: "The Government of India Act 1935 provided the structural chassis of the modern Indian Republic. It proposed an All-India Federation and central dyarchy (both unimplemented), abolished provincial dyarchy in favor of Provincial Autonomy (operational 1937 to 1939), divided powers across Federal (59), Provincial (54), and Concurrent (36) lists with residuary powers in the Viceroy, and established the Reserve Bank of India (1935) and Federal Court (1937). Following the Mountbatten Plan, the Indian Independence Act 1947 terminated British rule, partitioned British India into two independent dominions, abolished the Viceroyalty and Secretary of State, lapsed British paramountcy, and conferred full sovereign constituent authority on the Constituent Assembly.",
+    options: [
+      { id: "A", title: "Option A: 1935 vs 1947 Statutory Comparison Grid", desc: "Detailed comparison of federal features, provincial powers, and sovereign status." },
+      { id: "B", title: "Option B (Selected): The 1935 Federal Chassis to 1950 Republic Blueprint Stepper SVG", desc: "4-stage horizontal evolution: 1935 Structural Base (3 Lists, RBI, Federal Court, Autonomy) -> 1937 Elections -> 1947 Independence Partition -> 1950 Sovereign Constitution." },
+      { id: "C", title: "Option C: Partition Boundary & Dominion Flowchart", desc: "Territorial redistribution and dominion governance." }
+    ],
+    selectedOption: "B",
+    textTwin: "The Government of India Act 1935 proposed an All-India Federation and central dyarchy (both unimplemented) while abolishing provincial dyarchy in favor of Provincial Autonomy, operating from 1937 to 1939. It divided legislative authority across Federal, Provincial, and Concurrent Lists, vesting residuary powers in the Viceroy, and established the Reserve Bank of India and Federal Court. Following the Mountbatten Plan, the Indian Independence Act 1947 partitioned British India into two independent dominions, abolished the Viceroyalty and Secretary of State, lapsed British paramountcy, and empowered the Constituent Assembly as a sovereign legislative body.",
+    sketch: "Draw 4 horizontal milestone blocks: '1935 GOI Act (3 Lists, RBI, Fed Court, Autonomy)' -> '1937 Ministries' -> '1947 Independence (2 Dominions + Sovereign CA)' -> '1950 Constitution (60% 1935 Chassis)'.",
+    models: {
+      m3: "Monumental statute providing 3 legislative lists, provincial autonomy, Federal Court (1937), and serving as the primary structural chassis for the 1950 Indian Constitution.",
+      m5: "Salient features of 1935 Act: Abolition of provincial dyarchy in favor of provincial autonomy; three-fold division of legislative powers; establishment of Federal Court and Reserve Bank of India; proposed All-India Federation that never commenced.",
+      m11: "Critically examine the statement: 'The Constitution of India of 1950 is largely an amended edition of the Government of India Act 1935.' Analyze the structural, administrative, and federal continuities alongside republican departures."
+    }
+  },
+  "01C-master": {
+    title: "Chapter 01C Master Blueprint & Synthesis (1858 to 1947)",
+    facts: ["All 60 Fact IDs F-01C-001 through F-01C-060 covered"],
+    narrative: "Chapter 01C spans ninety years of Crown Rule from the 1858 Act for Better Government following the 1857 Mutiny to the midnight transfer of power in 1947. It traces the transition from bureaucratic autocracy through progressive representative concessions (1861, 1892, 1909), experimental provincial dyarchy (1919), and federal constitutional structuring (1935) to sovereign dominion independence (1947).",
+    options: [
+      { id: "A", title: "Master Crown Rule Timeline Stepper", desc: "1858 to 1947 chronological milestone stepper with 14 institutional flags." },
+      { id: "B", title: "Master Crown Comparison Matrix", desc: "7-feature comparison across 1858, 1861, 1909, 1919, 1935, and 1947 statutes." }
+    ],
+    selectedOption: "B",
+    textTwin: "Comprehensive synthesis of Chapter 01C tracing ninety years of statutory evolution from Queen Victoria 1858 Proclamation to the Indian Independence Act of 1947.",
+    sketch: "Draw a master horizontal timeline from 1858 to 1947 with statutory badges: 1858 (Crown), 1861 (Devolution), 1892 (Budget), 1909 (Minto), 1919 (Dyarchy), 1935 (Chassis), 1947 (Independence).",
+    models: {
+      m3: "Master chapter synthesis of direct British Crown governance over India from 1858 to 1947.",
+      m5: "Evolution of legislative devolution from the unitary autocracy of 1858 to the provincial autonomy of 1935.",
+      m11: "The comprehensive 200-word essay synthesizing the constitutional journey from the Crown Proclamation of 1858 to the Indian Independence Act of 1947."
     }
   }
 };
