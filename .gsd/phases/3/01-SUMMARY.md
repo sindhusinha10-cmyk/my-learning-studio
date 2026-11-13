@@ -35,3 +35,4 @@
 - **Zero-Dash Compliance:** Verified across all files via `python tools/nodash.py`.
 - **Palette Standards:** Calm matte editorial palette enforced (`#f8fafc`, `#eff6ff`, `#f0fdf4`, `#fffbeb`, `#fff1f2` with `#0f172a` text).
 - **Pedagogical 4 Pillars:** Trigger, Mechanism, Outcome, Trap present across every subtopic.
+

@@ -2,7 +2,7 @@
 
 **Topic ID:** POL-CH01B-ST56
 **Subject:** Polity · Part 1: Constitutional History
-**Chapter:** 01B — Company Rule and Parliamentary Control (1765 to 1853)
+**Chapter:** 01B  -  Company Rule and Parliamentary Control (1765 to 1853)
 **Canonical File:** `subjects/polity/02-production/_temp/01b-station-5-6.html`
 **Status:** APPROVED (SpecKit + GSD enabled)
 **Governing Authorities:** Laxmikanth 8e (pp. 27-29), D.D. Basu (Ch. 2), Bare Acts 1793-1853, Constituent Assembly Debates, M. Laxmikanth, D.D. Basu, J.N. Pandey, Granville Austin
@@ -26,23 +26,23 @@
 
 Every station subdivides into four pillars: Trigger (catalyst), Mechanism (institution), Outcome (result), Exam Trap (negative marking pitfalls). Station 5 uses the completion pattern (cause → rule → result → trap); Station 6 uses the rubric pattern (question → full prose answer → word-limit discipline).
 
-### Station 5 — The Parliamentary Embryo (1853)
+### Station 5  -  The Parliamentary Embryo (1853)
 
 | Pillar | Content |
 |---|---|
 | **Trigger** | Dalhousie's rapid annexations (Doctrine of Lapse, Punjab, Sindh) created an empire that could no longer be administered as a private preserve. Indian associations (British Indian Association, Bombay Association) petitioned Parliament for separation of legislative powers and open entry to the civil service. |
 | **Mechanism** | Section 37 of the Charter Act 1853 added six members to the council (12 total); executive and legislative functions bifurcated for the first time; four members appointed by Madras, Bombay, Bengal, Agra; competitive examinations introduced, ending corporate patronage (Macaulay Committee 1854). |
 | **Outcome** | The Indian Central Legislative Council became the embryonic parliamentary chamber (Articles 79-122); open competitive entry to civil services (Articles 315-323). |
-| **Exam Trap** | Open competition was proposed in 1833 (Section 87) but blocked by the Court of Directors; the 1853 Act actually implemented it. The 12-member council was not fully elected — the four provincial nominations were direct appointees. |
+| **Exam Trap** | Open competition was proposed in 1833 (Section 87) but blocked by the Court of Directors; the 1853 Act actually implemented it. The 12-member council was not fully elected  -  the four provincial nominations were direct appointees. |
 
-### Station 6 — Model Answer Cards
+### Station 6  -  Model Answer Cards
 
 | Pillar | Content |
 |---|---|
-| **Trigger** | Mains examiners test the same content at three depths — recall, analysis, synthesis. |
+| **Trigger** | Mains examiners test the same content at three depths  -  recall, analysis, synthesis. |
 | **Mechanism** | 3-markers (15-20 words), 5-markers (50-60 words), 11-markers (200 words) with a bold lead-in for every sub-part. |
 | **Outcome** | Candidates can answer any depth of the Charter Acts in the prescribed word limit. |
-| **Exam Trap** | Never write the 3/5/11 markers as bullet lists — full prose with a bold lead-in; keep the 1833 attempt vs 1853 success distinction clear. |
+| **Exam Trap** | Never write the 3/5/11 markers as bullet lists  -  full prose with a bold lead-in; keep the 1833 attempt vs 1853 success distinction clear. |
 
 ## Section 3: Forensic Statutory, Doctrinal & Data Register
 
@@ -56,7 +56,7 @@ Every station subdivides into four pillars: Trigger (catalyst), Mechanism (insti
 
 ## Section 4: Two-Tier Visual Scaffolding Specification
 
-### Tier 1 — 4-Stage Centralization Ladder & Parliamentary Embryo Stepper (Figure 01B-S5)
+### Tier 1  -  4-Stage Centralization Ladder & Parliamentary Embryo Stepper (Figure 01B-S5)
 
 - **File:** inline SVG in `subjects/polity/02-production/_temp/01b-station-5-6.html`
 - **viewBox:** `0 0 1400 650`
@@ -66,7 +66,7 @@ Every station subdivides into four pillars: Trigger (catalyst), Mechanism (insti
 - **Accessible text twin:** 97 words, immediately below the SVG
 - **45-second ballpoint sketch:** stairs + brace ("Modern Roots: IPC (1834) & Parliament (1853)")
 
-### Tier 2 — Model Answer Cards (Figure 01B-S6)
+### Tier 2  -  Model Answer Cards (Figure 01B-S6)
 
 - **File:** HTML tables inside Station 6
 - **Content:** 3-marker, 5-marker, 11-marker cards in full prose; mini revision bank of 5 ready stems with word limits
@@ -98,7 +98,7 @@ Every station subdivides into four pillars: Trigger (catalyst), Mechanism (insti
 | **AC-7** | Text Twin Completeness | \`<div class="text-twin"\> immediately after each SVG | Every SVG has a text twin |
 | **AC-8** | 45-Second Sketch | Sketch box present with the redraw instruction | Every visual has a sketch block |
 
-**Result on this station:** ALL 6 acceptance criteria passed (verified by \`python tools/verify_topic_acceptance.py --file subjects/polity/02-production/_temp/01b-station-5-6.html\` — exit 0).
+**Result on this station:** ALL 6 acceptance criteria passed (verified by \`python tools/verify_topic_acceptance.py --file subjects/polity/02-production/_temp/01b-station-5-6.html\`  -  exit 0).
 
 ## Section 7: Master One-Page Revision Card (Mega Comparison Matrix)
 

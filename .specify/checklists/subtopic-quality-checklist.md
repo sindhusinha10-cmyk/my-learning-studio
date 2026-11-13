@@ -75,3 +75,4 @@
 - [ ] Are automated AI revisions staged in an isolated candidate directory (`_candidate/` or `_temp/ai_workspaces/`) rather than overwriting production files directly?
 - [ ] Does the review packet provide a clear side-by-side diff, primary source citations, and copy-ready feedback text?
 - [ ] Is final promotion to production guarded by automated verification checks?
+

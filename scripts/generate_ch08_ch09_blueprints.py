@@ -711,3 +711,4 @@ with open("subjects/polity/01-blueprints/part-01/ch-09/09-001-fundamental-duties
     f.write(ch09_atom_01)
 
 print("Chapter 09 blueprints written successfully!")
+

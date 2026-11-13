@@ -798,3 +798,4 @@ with open("subjects/polity/01-blueprints/part-01/ch-06/06-002-citizenship-act-an
     f.write(ch06_atom_02)
 
 print("Chapter 06 blueprints generated successfully!")
+

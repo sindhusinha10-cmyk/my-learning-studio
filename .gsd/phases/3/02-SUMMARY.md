@@ -29,3 +29,4 @@
 
 - **Zero-Dash Compliance:** Verified across all files via `python tools/nodash.py`.
 - **Triple Visuals & Sketches:** Included calm matte SVGs, accessible text twins, 45-second ballpoint sketches, and ready-to-memorize model answers.
+

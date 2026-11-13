@@ -259,3 +259,4 @@ with open(studio_path, "w", encoding="utf-8") as f:
     f.write(html)
 
 print("Blueprint studio updated successfully!")
+

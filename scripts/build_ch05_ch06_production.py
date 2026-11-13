@@ -668,3 +668,4 @@ with open("subjects/polity/02-production/06-citizenship.html", "w", encoding="ut
 
 shutil.copyfile("subjects/polity/02-production/06-citizenship.html", "polity/book/06-citizenship.html")
 print("Chapter 06 Production HTML compiled!")
+

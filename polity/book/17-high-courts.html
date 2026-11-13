@@ -2,2026 +2,283 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The High Courts</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 17: High Courts & MP High Court Jabalpur - StudyForge Polity</title>
 <style>
-:root{
-  --ink:#14161b; --soft:#3f4551; --mute:#6d7480; --rule:#e0dbd0;
-  --ink-soft:#3f4551; --ink-mute:#6d7480; --rule-strong:#c9c2b2;
-  --font-sans:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  --font-mono:ui-monospace,Consolas,Menlo,monospace;
-  --paper:#fffdf9; --panel:#fbf8f1; --saffron:#b3491a; --indigo:#33397f;
-  --green:#14604a; --crimson:#9c1c2b; --gold:#7d6218;
-  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
-  --sans:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+:root {
+  --primary: #1e293b;
+  --primary-accent: #2563eb;
+  --primary-light: #eff6ff;
+  --primary-border: #bfdbfe;
+  --accent: #b45309;
+  --text-main: #1f2937;
+  --text-muted: #4b5563;
+  --bg-page: #f8fafc;
+  --bg-card: #ffffff;
+  --radius: 8px;
+  --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
 }
-*{box-sizing:border-box}
-html{font-size:19px}
-body{margin:0;background:#efece4;color:var(--ink);font-family:var(--serif);
-     line-height:1.62;-webkit-font-smoothing:antialiased}
-.page{max-width:47rem;margin:0 auto;background:var(--paper);
-      padding:4.5rem 3.4rem 6rem;box-shadow:0 1px 24px rgba(0,0,0,.08)}
-a{color:var(--indigo);text-decoration:none;border-bottom:1px solid rgba(51,57,127,.3)}
-a:hover{border-bottom-color:var(--indigo)}
-
-/* ---------- running head and plates ---------- */
-.runhead{font-family:var(--sans);font-size:.66rem;letter-spacing:.16em;
-  text-transform:uppercase;color:var(--mute);display:flex;justify-content:space-between;
-  border-bottom:1px solid var(--rule);padding-bottom:.5rem;margin-bottom:3rem}
-.chapopen{margin:0 0 3rem;border-bottom:3px double var(--rule);padding-bottom:2rem}
-.chapno{font-family:var(--sans);font-size:.72rem;letter-spacing:.28em;
-  text-transform:uppercase;color:var(--saffron)}
-.chapopen h1{font-size:2.5rem;line-height:1.13;margin:.7rem 0 1rem;font-weight:600;
-  letter-spacing:-.01em}
-.dek{font-size:1.12rem;color:var(--soft);font-style:italic;margin:0 0 1.4rem;max-width:38rem}
-.settles{font-family:var(--sans);font-size:.86rem;line-height:1.55;color:var(--soft);
-  background:var(--panel);border-left:3px solid var(--gold);padding:.9rem 1.1rem}
-.settles b{color:var(--ink)}
-
-/* ---------- text ---------- */
-h2{font-size:1.36rem;margin:3.2rem 0 .9rem;font-weight:600;line-height:1.28;
-   letter-spacing:-.005em}
-h2 .n{font-family:var(--sans);font-size:.78rem;color:var(--saffron);
-  letter-spacing:.1em;display:block;margin-bottom:.35rem}
-h3{font-size:1.04rem;margin:2rem 0 .5rem;font-weight:600;font-family:var(--sans)}
-p{margin:0 0 1.05rem}
-p.lead{font-size:1.06rem;color:var(--soft)}
-p.lead::first-letter{float:left;font-size:3.1rem;line-height:.86;padding:.18rem .5rem 0 0;
-  color:var(--saffron);font-weight:600}
-em{font-style:italic}
-/* Hindi gloss line on a card: a sentence of terms, not a sentence of prose */
-p.hi{font-family:var(--sans);font-size:.82rem;color:var(--soft);
-  border-left:3px solid rgba(125,98,24,.45);padding:.1rem 0 .1rem .7rem;margin:.7rem 0 0}
-p.hi b{color:var(--ink);font-weight:600}
-.hi{font-family:var(--sans);font-size:.92em;color:var(--soft);
-    background:rgba(125,98,24,.10);padding:0 .18em;border-radius:2px}
-strong{font-weight:600}
-blockquote{margin:1.6rem 0;padding:.2rem 0 .2rem 1.3rem;border-left:3px solid var(--rule);
-  font-style:italic;color:var(--soft)}
-ul,ol{margin:0 0 1.1rem;padding-left:1.4rem}
-li{margin:.3rem 0}
-
-/* ---------- figures: one idea, one figure, one place ---------- */
-figure.fig{margin:2.3rem 0;padding:0;break-inside:avoid;page-break-inside:avoid}
-figure.fig svg{width:100%;height:auto;display:block;background:#fff;
-  border:1px solid var(--rule);border-radius:3px;padding:.6rem}
-figure.fig.scene img{width:100%;height:auto;display:block;border-radius:3px;
-  border:1px solid var(--rule)}
-figure.fig.scene .source{display:block;margin-top:.3rem;color:var(--mute)}
-figcaption{font-family:var(--sans);font-size:.78rem;line-height:1.5;color:var(--soft);
-  margin-top:.7rem;padding-left:.2rem;border-left:2px solid var(--saffron);
-  padding-left:.8rem}
-figcaption b{color:var(--ink);font-weight:600}
-figcaption .fignum{display:block;font-size:.66rem;letter-spacing:.16em;
-  text-transform:uppercase;color:var(--mute);margin-bottom:.2rem}
-figcaption .what{display:block;margin-top:.35rem;color:var(--mute);font-size:.96em}
-/* a scene plate: the picture, its numbered pins, and the three facts under it */
-figure.fig.sceneplate .plate-img{position:relative;line-height:0}
-figure.fig.sceneplate img{width:100%;height:auto;display:block;border-radius:3px;
-  border:1px solid var(--rule)}
-figure.fig.sceneplate .pin{position:absolute;transform:translate(-50%,-50%);
-  width:1.6rem;height:1.6rem;border-radius:50%;background:var(--paper);
-  border:1px solid var(--ink);color:var(--ink);text-align:center;
-  font-family:var(--sans);font-size:.66rem;line-height:1.5rem;font-weight:600}
-figure.fig.sceneplate .kind{display:block;margin-top:.3rem;color:var(--mute);
-  font-size:.92em}
-figure.fig.sceneplate .pinlegend{font-family:var(--sans);font-size:.74rem;
-  color:var(--soft);margin:.45rem 0 0;padding-left:1.2rem}
-figure.fig.sceneplate .factstrip{display:grid;grid-template-columns:repeat(3,1fr);
-  gap:.6rem;margin-top:.75rem}
-figure.fig.sceneplate .factstrip .fc{font-family:var(--sans);font-size:.74rem;
-  line-height:1.45;color:var(--soft);border-top:2px solid var(--rule);padding-top:.4rem}
-figure.fig.sceneplate .factstrip .fh{display:block;font-size:.6rem;letter-spacing:.14em;
-  text-transform:uppercase;color:var(--mute)}
-figure.fig.sceneplate .factstrip p{margin:.15rem 0 0}
-
-/* ---------- boxes ---------- */
-.box{font-family:var(--sans);font-size:.87rem;line-height:1.55;margin:1.9rem 0;
-  padding:1.1rem 1.2rem;background:var(--panel);border:1px solid var(--rule);
-  border-top:3px solid var(--indigo);break-inside:avoid}
-.box .tag{display:block;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;
-  color:var(--indigo);margin-bottom:.45rem}
-.box.trap{border-top-color:var(--crimson)}.box.trap .tag{color:var(--crimson)}
-.box.mp{border-top-color:var(--green)}.box.mp .tag{color:var(--green)}
-.box.arg{border-top-color:var(--gold)}.box.arg .tag{color:var(--gold)}
-.box.def{border-top-color:var(--saffron)}.box.def .tag{color:var(--saffron)}
-.box.card{border-top-color:var(--indigo);background:var(--panel)}
-.box.card .tag{color:var(--indigo)}
-.box.card p{margin:.45rem 0}
-.box.card b{font-family:var(--sans);font-size:.72rem;letter-spacing:.04em;
-  text-transform:uppercase;color:var(--mute)}
-
-
-/* imported: the BY HAND block from assets/notes.css */
-/* ---- BY HAND: the margin sketch, the note card, and the order of the answer ----
-   One block closes every station. It is the part a candidate carries into the
-   hall, so it is set apart from the prose and reads the same in print: a panel
-   with an indigo edge, the sketch at full measure, the card on a dashed box, and
-   the marks in their own column. */
-.byhand{margin:2.4rem 0 2rem;padding:1.1rem 1.25rem 1.25rem;
-  border:1px solid var(--rule-strong);border-left:3px solid var(--indigo);
-  border-radius:6px;background:var(--panel)}
-.byhand h3{margin:0 0 .55rem;font-size:1.02rem;font-weight:600;line-height:1.35;
-  color:var(--ink)}
-.byhand .bh-tag{display:inline-block;margin-right:.5rem;padding:.1rem .42rem;
-  font-family:var(--font-mono);font-size:.66rem;font-weight:700;letter-spacing:.14em;
-  color:var(--panel);background:var(--indigo);border-radius:3px;vertical-align:.08em}
-.byhand .bh-q{margin:0 0 .45rem;font-size:.96rem;line-height:1.5;color:var(--ink)}
-.byhand .bh-q b{font-family:var(--font-mono);font-size:.82rem;letter-spacing:.06em;
-  color:var(--indigo)}
-.byhand .bh-say{margin:0 0 1rem;font-size:.85rem;line-height:1.5;color:var(--ink-mute)}
-.byhand figure.fig{margin:.4rem 0 1.3rem}
-.byhand figure.fig svg{max-width:38rem}
-.byhand .bh-card{margin:0 0 1.1rem;padding:.85rem 1rem .9rem;
-  border:1px dashed var(--rule-strong);border-radius:5px;background:var(--paper)}
-.byhand .bh-cap{margin:0 0 .55rem;font-family:var(--font-mono);font-size:.68rem;
-  letter-spacing:.12em;text-transform:uppercase;color:var(--ink-mute)}
-.byhand .bh-list{margin:0;padding:0;list-style:none;counter-reset:bh;
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.32rem 1.6rem;
-  font-size:.9rem;line-height:1.45;color:var(--ink-soft)}
-.byhand .bh-list li{counter-increment:bh;position:relative;padding-left:1.45rem;margin:0}
-.byhand .bh-list li::before{content:counter(bh);position:absolute;left:0;top:.02rem;
-  font-family:var(--font-mono);font-size:.74rem;font-weight:700;color:var(--indigo)}
-.byhand table.bh-order{margin:0;font-size:.88rem}
-.byhand table.bh-order th{font-family:var(--font-mono);font-size:.66rem;
-  letter-spacing:.1em;text-transform:uppercase;color:var(--ink-mute);font-weight:700}
-.byhand table.bh-order td{vertical-align:top;line-height:1.45}
-.byhand table.bh-order td:first-child{white-space:nowrap;font-weight:600;
-  color:var(--ink)}
-.byhand table.bh-order td.n{text-align:right;font-family:var(--font-mono);
-  font-size:.8rem;white-space:nowrap;color:var(--ink-soft)}
-.byhand table.bh-order tr.bh-tot td{border-top:1.5px solid var(--rule-strong);
-  font-weight:700;color:var(--ink)}
-.byhand table.bh-order tr.bh-tot td.n{color:var(--indigo)}
-@media (max-width:720px){.byhand .bh-list{grid-template-columns:1fr}}
-@media print{
-  .byhand{break-inside:auto}
-  .byhand .bh-card,.byhand table.bh-order{break-inside:avoid}
-  .byhand h3,.byhand .bh-q,.byhand .bh-say{break-after:avoid}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.65;
+  color: var(--text-main);
+  background: var(--bg-page);
+  padding: 0;
 }
-/* imported: the rail block from assets/notes.css */
-ul.rail { list-style: none; margin: 0.1rem 0 0; padding: 0; display: grid; gap: 0.22rem; }
-ul.rail > li { position: relative; margin: 0; padding-left: 0.8rem; line-height: 1.45; }
-ul.rail > li::before { content: ""; position: absolute; left: 0; top: 0.55em;
-  width: 0.3rem; height: 0.3rem; border-radius: 50%; background: var(--saffron); }
-/* imported: the facsimile block from assets/notes.css */
-.facsimile{position:relative;margin:2.3rem 0;padding:34px 150px 40px 96px;
-  background-color:#fbf8f1;color:#1c2b4a;
-  background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 25px,
-    #d9e2ea 25px,#d9e2ea 26px);
-  background-position:0 34px;
-  border:1px solid #d9e2ea;border-radius:2px;
-  font-family:"Kalam","Segoe Print","Bradley Hand",cursive;
-  font-size:18px;line-height:26px;letter-spacing:.005em}
-.facsimile .marginline{position:absolute;left:64px;top:0;bottom:0;width:1px;background:#e0a0a0}
-.facsimile .spine{position:relative;z-index:1;border-bottom:1px dashed #d9e2ea;
-  padding-bottom:6px;margin-bottom:14px;font-size:16px;color:#4a5b7a}
-.facsimile .spine b{color:#1c2b4a;font-weight:400;text-decoration:underline}
-.facsimile .body{position:relative;z-index:1}
-.facsimile .body p{margin:0 0 26px}
-.facsimile .strike{text-decoration:line-through;text-decoration-thickness:1px}
-.facsimile .ins{color:#7a2b2b}
-.facsimile .marginnote{position:absolute;right:14px;top:120px;width:118px;z-index:1;
-  font-size:16px;line-height:26px;color:#4a5b7a}
-.facsimile .corner{position:absolute;right:14px;bottom:10px;font-size:13px;color:#6d7480;
-  z-index:1;text-align:right}
-.facsimile .pagenum{position:absolute;left:14px;bottom:10px;font-size:13px;color:#6d7480;z-index:1}
-.facsimile svg{display:block;margin:6px 0 24px;position:relative;z-index:1}
-.facsimile svg text{font-family:"Kalam","Segoe Print","Bradley Hand",cursive;fill:#1c2b4a}
-.facsimile figcaption{font-family:var(--sans,"Segoe UI",Roboto,sans-serif);font-size:.78rem;
-  line-height:1.5;color:#3f4551;margin-top:.7rem;padding-left:.8rem;border-left:2px solid #b3491a}
-
-.markmap{font-family:var(--sans,"Segoe UI",Roboto,sans-serif);font-size:.8rem;
-  line-height:1.45;border:1px solid #e0dbd0;background:#fffdf9;padding:.8rem 1rem;
-  margin:2.3rem 0;border-radius:2px}
-.markmap h3{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#b3491a;
-  margin:0 0 .5rem}
-.markmap ol{margin:0;padding-left:1.2rem}
-.markmap li{margin:.15rem 0}
-.markmap code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.72rem;color:#33397f}
-@media (max-width:420px){
-  .facsimile{padding:26px 20px 34px 76px;font-size:16px;line-height:26px}
-  .facsimile .marginnote{position:static;width:auto;margin:0 0 26px;font-size:16px}
-  .facsimile .marginline{left:58px}
+.header-bar {
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 0.75rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 50;
 }
-/* imported: the two faces from assets/fonts.css */
-/* The handwriting face, per polity/research/FONT-DECISION-01.md section 5.1, pasted
-   and not rewritten except for one thing: the URL prefix is the token {{A}}, because
-   this file is read by two builds that stand in different directories. build_book.py
-   substitutes ../assets/ for the pages in polity/book/; build_polity.py substitutes
-   assets/ for the site pages beside assets/. tools/check_fonts.py resolves every
-   substituted URL against the page that carries it and fails the build on a miss.
-
-   Why this is a separate file and not a block of notes.css: the site build LINKS
-   notes.css rather than inlining it, and a url() inside a linked sheet resolves
-   against the sheet's own directory, so a token written there could not be
-   substituted by any build. A file that is only ever inlined has no such problem. */
-@font-face{
-  font-family:"Kalam";font-style:normal;font-weight:400;font-display:swap;
-  src:url(../assets/fonts/kalam-latin-400-normal.woff2) format("woff2");
-  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,
-    U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+.header-bar .brand { font-size: 1rem; font-weight: 800; color: #1e3a8a; }
+.header-bar .nav-links a {
+  color: #475569;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-left: 1.25rem;
 }
-@font-face{
-  font-family:"Kalam";font-style:normal;font-weight:400;font-display:swap;
-  src:url(../assets/fonts/kalam-devanagari-400-normal.woff2) format("woff2");
-  unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,
-    U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;
+.header-bar .nav-links a:hover { color: #1e3a8a; }
+.container { max-width: 1040px; margin: 2rem auto; padding: 0 1.5rem; }
+.hero-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: var(--radius);
+  padding: 2.5rem;
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow);
 }
+.hero-badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  border-radius: 9999px;
+  background: var(--primary-light);
+  color: var(--primary-accent);
+  margin-bottom: 1rem;
+}
+.hero-title { font-size: 2.2rem; font-weight: 800; color: #0f172a; margin-bottom: 0.75rem; }
+.hero-desc { font-size: 1.05rem; color: #475569; max-width: 800px; margin-bottom: 1.5rem; }
+.station-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: var(--radius);
+  padding: 2rem;
+  margin-bottom: 2.5rem;
+  box-shadow: var(--shadow);
+}
+.station-header {
+  border-bottom: 1px solid #f1f5f9;
+  padding-bottom: 1rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.station-title { font-size: 1.4rem; font-weight: 700; color: #1e293b; }
+.station-tag { font-size: 0.8rem; font-weight: 600; color: #64748b; background: #f1f5f9; padding: 0.2rem 0.6rem; border-radius: 4px; }
+.scaffold-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  margin-bottom: 1.75rem;
+}
+.scaffold-box {
+  background: #f8fafc;
+  border-left: 4px solid #cbd5e1;
+  padding: 1rem 1.25rem;
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+.scaffold-box.trigger { border-left-color: #3b82f6; background: #eff6ff; }
+.scaffold-box.mechanism { border-left-color: #10b981; background: #f0fdf4; }
+.scaffold-box.outcome { border-left-color: #8b5cf6; background: #f5f3ff; }
+.scaffold-box.trap { border-left-color: #f59e0b; background: #fffbeb; }
+.scaffold-label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; margin-bottom: 0.35rem; color: #475569; }
+.scaffold-text { font-size: 0.92rem; color: #334155; }
+.visual-section {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  margin: 1.75rem 0;
+}
+.visual-title { font-size: 1rem; font-weight: 700; color: #1e293b; margin-bottom: 0.5rem; display: flex; align-items: center; justify-content: space-between; }
+.svg-wrap { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 1rem; margin-top: 1rem; overflow-x: auto; }
+.svg-wrap svg { width: 100%; height: auto; display: block; }
+.text-twin {
+  background: #f1f5f9;
+  border-left: 3px solid #64748b;
+  padding: 0.85rem 1.2rem;
+  font-size: 0.88rem;
+  color: #334155;
+  margin-top: 1rem;
+  border-radius: 0 4px 4px 0;
+}
+.sketch-box {
+  background: #fffdf5;
+  border: 1px dashed #d97706;
+  border-radius: 6px;
+  padding: 1rem 1.25rem;
+  margin-top: 1rem;
+  font-size: 0.88rem;
+  color: #78350f;
+}
+.qa-box {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  margin-top: 1.5rem;
+}
+.qa-header { font-size: 0.95rem; font-weight: 700; color: #0f172a; margin-bottom: 0.75rem; }
+.qa-item { margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid #f1f5f9; }
+.qa-item:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+.qa-q { font-weight: 600; font-size: 0.88rem; color: #1e3a8a; margin-bottom: 0.25rem; }
+.qa-a { font-size: 0.88rem; color: #334155; }
 </style>
 </head>
 <body>
-<div class="page"><div class="bookpage"><nav class="booktoc"><h2>On this page</h2><div class="grp">Part 1 · The court</div><a href="#s16-0"><b>16.0</b>The court below</a><div class="grp">Part 1 · The court</div><a href="#s16-1"><b>16.1</b>Twenty five</a><div class="grp">Part 2 · The judge</div><a href="#s16-2"><b>16.2</b>Appointment</a><div class="grp">Part 2 · The judge</div><a href="#s16-3"><b>16.3</b>Qualification, salary</a><div class="grp">Part 2 · The judge</div><a href="#s16-4"><b>16.4</b>Tenure, transfer</a><div class="grp">Part 2 · The judge</div><a href="#s16-5"><b>16.5</b>Three kinds of judge</a><div class="grp">Part 2 · The judge</div><a href="#s16-6"><b>16.6</b>Independence</a><div class="grp">Part 3 · The powers</div><a href="#s16-7"><b>16.7</b>Jurisdiction</a><div class="grp">Part 3 · The powers</div><a href="#s16-8"><b>16.8</b>Before 1950</a><div class="grp">Part 4 · Below and beside</div><a href="#s16-9"><b>16.9</b>Below the High Court</a><div class="grp">Part 4 · Below and beside</div><a href="#s16-10"><b>16.10</b>Five statutory courts</a><div class="grp">Part 5 · The record</div><a href="#s16-11"><b>16.11</b>The court that moved</a><div class="grp">Part 6 · Madhya Pradesh and the present</div><a href="#s16-12"><b>16.12</b>Madhya Pradesh</a><div class="grp">Part 6 · Madhya Pradesh and the present</div><a href="#s16-15"><b>16.13</b>All India Judicial Service</a><div class="grp">Part 5 · The record</div><a href="#s16-16"><b>16.14</b>Lok Adalat, Gram Nyayalaya, mediation</a><div class="grp">Part 6 · Madhya Pradesh and the present</div><a href="#s16-13"><b>16.15</b>Current affairs</a><div class="grp">Part 6 · Madhya Pradesh and the present</div><a href="#s16-14"><b>16.16</b>The card</a><a href="#panel-17-high-courts">panel-17-high-courts</a></nav><div class="bookbody"><div class="runhead"><span>The Constitution and How It Was Made</span><span>Chapter 16</span></div><div class="chapopen" data-chapter="16">
-<span class="chapno">Chapter 16</span>
-<h1>The High Courts,<br>and the Court that Already Existed</h1>
-<p class="dek">The High Court is not a creation of the Constitution.</p>
 
-<p class="dek">It is a colonial court that the
-Constitution continued, enlarged and then protected, and it is the court to which most litigants resort.</p>
-
-<p class="dek">Articles 214 to 231 govern it, Articles 233 to 237 govern the courts below it, and five
-statutes have built a second hierarchy beside both.</p>
-
-<p class="dek">This chapter is about the court at Jabalpur, the
-writ that is wider here than in Delhi, and the <b>38</b> judges serving of <b>53</b> sanctioned posts, a court rather more than a quarter empty.</p>
-<div class="settles"><b>What this chapter settles.</b> The twenty five courts and the three that
-serve more than one state; appointment, salary, pension and the transfer that has no hearing;
-the ten safeguards of independence; the seven heads of jurisdiction and the ground on which Article 226 is wider than Article 32; what the Constitution added to a court that predated it; the four tiers below
-and the officer who is a district judge and a sessions judge at once; the five statutory courts; and
-Madhya Pradesh's own court from 1936 to its thirtieth Chief Justice.</div>
-
-<section class="chain" data-causal="6">
-<h3>How this chapter's rule came to exist, in six lines</h3>
-<div class="tablewrap"><table class="tbl chain">
-<caption>The causal spine of this chapter</caption>
-<thead><tr><th>The field</th><th>What it records here</th></tr></thead>
-<tbody>
-<tr><td><b>Demand</b></td><td>A court in each state that could issue writs and supervise the courts below, close enough for a citizen to reach.</td></tr>
-<tr><td><b>Actor</b></td><td>The Assembly, and after 1950 the states, the chief justices and Parliament, each of which asks for or sanctions a new court or a new bench.</td></tr>
-<tr><td><b>Forum</b></td><td>The High Courts, the Supreme Court in the transfer and appointment cases, and the legislatures for the courts below.</td></tr>
-<tr><td><b>Instrument</b></td><td>Articles 214 to 237: a High Court for each state in 214, a court of record in 215, appointment in 217, transfer in 222, writs in 226, superintendence in 227, and the subordinate courts in 233 to 237.</td></tr>
-<tr><td><b>Outcome</b></td><td>A High Court for each state with a writ jurisdiction wider than Article 32, superintendence over all courts in its territory, and the power to review administrative action.</td></tr>
-<tr><td><b>Gap</b></td><td>The Constitution fixes no number of judges and no number of courts, so the size of the judiciary and the reach of its benches are matters of executive decision. The distance between a right of access in Article 226 and a court within reach is the administrative failure that the chapter's cases and its queue of pending matters document.</td></tr>
-</tbody></table></div>
-</section>
-
-
-</div>
-
-<h2 id="s16-0" data-num="16.0" data-nav="The court below" data-group="Part 1 · The court"><span class="n">16.0</span>The court most litigants reach</h2>
-
-<p>India has one integrated judiciary, and the High Court is its middle.</p>
-
-<p>Below it are the district
-courts, the sessions courts and the magistrates, and above it only the Supreme Court, so that a suit
-begins in a district court and can end in Delhi.</p>
-
-<p>The Hindi term is
-<span class="hi">उच्च न्यायालय</span>.</p>
-
-<p>The foundation is <b>Article 214</b>, and its words are the whole of
-the sentence: <i>there shall be a High Court for each State</i>.</p>
-
-<p>Read literally, that is a court for
-each of the <b>28</b> States, and the reason a court can serve more than one State is that the
-Constitution provides a separate power for it.</p>
-
-<p><b>Article 215</b> makes each of those courts a <b>court of record</b> with all the powers of such
-a court, including the power to punish for contempt of itself.</p>
-
-<p>A court of record is one whose own
-record is conclusive evidence of what happened before it, so its proceedings cannot be contradicted by
-a stranger, and the contempt power is the means by which it defends that record.</p>
-
-<p>The power belongs to
-the court as an institution and not to the judge who happens to sit on the bench that day.</p>
-
-<p>The separate power is <b>Article 231(1)</b>: notwithstanding the earlier articles of the Chapter,
-Parliament may by law establish <b>one common High Court for two or more States, or for two or more
-States and a Union territory</b>.</p>
-
-<p>Two courts exist under it today.</p>
-
-<p>The <b>Punjab and Haryana</b> High
-Court serves two States and the Union territory of Chandigarh, and the <b>Gauhati</b> High Court serves
-Assam, Nagaland, Mizoram and Arunachal Pradesh.</p>
-
-<p>The consequence runs the other way as well: a State
-cannot abolish its own High Court, because Article 214 requires one for each State, and the only route
-to a shared court is an Act of Parliament under Article 231.</p>
-
-<p>The Seventh Amendment of 1956 wrote that
-power into the article in this form.</p>
-
-<p>The institution itself is older than the Republic.</p>
-
-<p>High Courts were set up at Calcutta, Bombay and
-Madras in <b>1862</b> by Letters Patent, and a fourth at Allahabad in <b>1866</b>, and in the course of
-time each province of British India acquired one.</p>
-
-<p>When the Constitution came into force, the High
-Court of a province became the High Court of the corresponding State, and Article 225 continued its
-jurisdiction exactly as it stood on 26 January 1950.</p>
-
-<p>Nothing was abolished and nothing was created: an
-existing court was recognised and then given more work.<sup>‡</sup></p>
-
-<p><b>The court a Madhya Pradesh litigant actually reaches.</b></p>
-
-<p>The High Court of Madhya Pradesh has
-its principal seat at <b>Jabalpur</b> and holds court at <b>2</b> other places, <b>Indore</b> and
-<b>Gwalior</b>, which is why a petition under <b>Article 226</b> may be filed at <b>3</b> seats</p>
-
-<p>And why the
-State's question papers ask which bench hears a given matter. The instrument that created each bench and
-the date of each notification are <b>to verify</b>, and the State station below takes the rest.</p>
-
-<div class="tablewrap"><table class="tbl">
-<caption>The integrated judiciary, and the articles that build it</caption>
-<thead><tr><th>Article</th><th>What it provides</th></tr></thead>
-<tbody>
-<tr><td>Article 214</td><td>There shall be a High Court for each State</td></tr>
-<tr><td>Article 215</td><td>Each High Court is a court of record, with all the powers of such a court</td></tr>
-<tr><td>The shape</td><td>One integrated judiciary: district and sessions courts and magistrates below, the High Court in the middle, and only the Supreme Court above</td></tr>
-</tbody></table></div>
-
-
-<h2 id="s16-1" data-num="16.1" data-nav="Twenty five" data-group="Part 1 · The court"><span class="n">16.1</span>Twenty five courts, and the three that serve more than one State</h2>
-
-<p>There are <b>twenty five</b> High Courts, serving <b>28</b> States and <b>eight</b> Union
-territories, and the count has not changed since <b>1 January 2019</b>.</p>
-
-<p>The statement of sanctioned and
-working strength issued by the Department of Justice on <b>1 May 2026</b> gives the same figure, so the
-twenty five is not an estimate but an administrative count that can be dated.</p>
-
-<p><sup>‡</sup> Of the twenty five, <b>three serve more than one State or territory, on two different
-articles</b>.</p>
-
-<p>Two are common courts for States under <b>Article 231</b>, which allows Parliament to
-establish one common High Court for two or more States, or for two or more States and a Union
-territory.</p>
-
-<p>The third is the <b>territories case</b>:</p>
-
-<p><b>Article 241</b> is the article under which
-Parliament constitutes a High Court for a Union territory, and the Jammu and Kashmir and Ladakh High
-Court is that case, a single court for two Union territories and not a court for two States.</p>
-
-<p>The <b>Gauhati</b> High Court serves Assam, Nagaland, Mizoram and Arunachal Pradesh, with benches at
-Kohima, Aizawl and Itanagar.</p>
-
-<p>The <b>Punjab and Haryana</b> High Court serves those two States and the
-Union territory of Chandigarh, and it is the clearest working example of the article.</p>
-
-<p>The
-<b>Jammu and Kashmir and Ladakh</b> High Court serves the two Union territories that were a single
-State until 2019, and its name is itself a dated fact, because the Jammu</p>
-
-<p>And Kashmir Reorganisation
-Act, 2019 renamed the court with effect from <b>31 October 2019</b> under section 75 of that Act.</p>
-
-<figure class="fig" data-slug="ch17-twentyfive"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 1022" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="tree" role="img" aria-label="Every High Court in the order it was founded, grouped by the era that produced it. Three of the twenty five serve more than one State: Gauhati serves Assam, Nagaland, Mizoram and Arunachal Pradesh, Punjab and Haryana serves two States and Chandigarh under Article 231, and Jammu and Kashmir and Ladakh serves the two Union territories that were a State until 2019."><defs><marker id="ar-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="1022" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Twenty five courts, twenty eight States, eight Union territories</text><rect x="44.0" y="82.0" width="206.0" height="62.0" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.4"/>
-<text x="58.0" y="107.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Twenty five courts</text>
-<line x1="250.0" y1="109.0" x2="284.0" y2="109.0" stroke="#33475b" stroke-width="1.5"/>
-<line x1="284.0" y1="110.0" x2="310.0" y2="110.0" stroke="#96603f" stroke-width="1.4" marker-end="url(#ar-1)"/>
-<rect x="310.0" y="88.0" width="288.0" height="104.0" rx="7" fill="#f3e9e1" stroke="#96603f" stroke-width="1.1"/>
-<text x="324.0" y="112.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">The three presidencies, 1862</text>
-<line x1="600.0" y1="112.0" x2="632.0" y2="132.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-1)"/>
-<circle cx="636" cy="132" r="3" fill="#96603f"/>
-<text x="648.0" y="136.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Calcutta 1862</text>
-<line x1="600.0" y1="112.0" x2="632.0" y2="158.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-1)"/>
-<circle cx="636" cy="158" r="3" fill="#96603f"/>
-<text x="648.0" y="162.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Bombay 1862</text>
-<line x1="600.0" y1="112.0" x2="632.0" y2="184.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-1)"/>
-<circle cx="636" cy="184" r="3" fill="#96603f"/>
-<text x="648.0" y="188.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Madras 1862</text>
-<line x1="284.0" y1="222.0" x2="310.0" y2="222.0" stroke="#3e5a4c" stroke-width="1.4" marker-end="url(#ar-1)"/>
-<rect x="310.0" y="200.0" width="288.0" height="234.0" rx="7" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.1"/>
-<text x="324.0" y="224.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">The provincial additions,<tspan x="324.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">1866 to 1949</tspan></text>
-<line x1="600.0" y1="224.0" x2="632.0" y2="244.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-1)"/>
-<circle cx="636" cy="244.0" r="3" fill="#3e5a4c"/>
-<text x="648.0" y="248.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Allahabad 1866</text>
-<line x1="600.0" y1="224.0" x2="632.0" y2="270.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-1)"/>
-<circle cx="636" cy="270.0" r="3" fill="#3e5a4c"/>
-<text x="648.0" y="274.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Patna 1916</text>
-<line x1="600.0" y1="224.0" x2="632.0" y2="296.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-1)"/>
-<circle cx="636" cy="296.0" r="3" fill="#3e5a4c"/>
-<text x="648.0" y="300.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Jammu and Kashmir 1928</text>
-<line x1="600.0" y1="224.0" x2="632.0" y2="322.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-1)"/>
-<circle cx="636" cy="322.0" r="3" fill="#3e5a4c"/>
-<text x="648.0" y="326.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Nagpur 1936</text>
-<line x1="600.0" y1="224.0" x2="632.0" y2="348.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-1)"/>
-<circle cx="636" cy="348.0" r="3" fill="#3e5a4c"/>
-<text x="648.0" y="352.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Punjab and Haryana 1947</text>
-<line x1="600.0" y1="224.0" x2="632.0" y2="374.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-1)"/>
-<circle cx="636" cy="374.0" r="3" fill="#3e5a4c"/>
-<text x="648.0" y="378.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Orissa 1948</text>
-<line x1="600.0" y1="224.0" x2="632.0" y2="400.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-1)"/>
-<circle cx="636" cy="400.0" r="3" fill="#3e5a4c"/>
-<text x="648.0" y="404.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Gauhati 1948</text>
-<line x1="600.0" y1="224.0" x2="632.0" y2="426.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-1)"/>
-<circle cx="636" cy="426.0" r="3" fill="#3e5a4c"/>
-<text x="648.0" y="430.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Rajasthan 1949</text>
-<line x1="284.0" y1="464.0" x2="310.0" y2="464.0" stroke="#8b7434" stroke-width="1.4" marker-end="url(#ar-1)"/>
-<rect x="310.0" y="442.0" width="288.0" height="234.0" rx="7" fill="#f2eddd" stroke="#8b7434" stroke-width="1.1"/>
-<text x="324.0" y="466.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">After the Constitution, 1954<tspan x="324.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">to 1975</tspan></text>
-<line x1="600.0" y1="466.0" x2="632.0" y2="486.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-1)"/>
-<circle cx="636" cy="486.0" r="3" fill="#8b7434"/>
-<text x="648.0" y="490.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Telangana 1954, the court at<tspan x="648.0" dy="26.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Hyderabad</tspan></text>
-<line x1="600.0" y1="466.0" x2="632.0" y2="538.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-1)"/>
-<circle cx="636" cy="538.0" r="3" fill="#8b7434"/>
-<text x="648.0" y="542.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Kerala 1956</text>
-<line x1="600.0" y1="466.0" x2="632.0" y2="564.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-1)"/>
-<circle cx="636" cy="564.0" r="3" fill="#8b7434"/>
-<text x="648.0" y="568.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Madhya Pradesh 1956</text>
-<line x1="600.0" y1="466.0" x2="632.0" y2="590.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-1)"/>
-<circle cx="636" cy="590.0" r="3" fill="#8b7434"/>
-<text x="648.0" y="594.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Gujarat 1960</text>
-<line x1="600.0" y1="466.0" x2="632.0" y2="616.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-1)"/>
-<circle cx="636" cy="616.0" r="3" fill="#8b7434"/>
-<text x="648.0" y="620.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Delhi 1966</text>
-<line x1="600.0" y1="466.0" x2="632.0" y2="642.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-1)"/>
-<circle cx="636" cy="642.0" r="3" fill="#8b7434"/>
-<text x="648.0" y="646.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Himachal Pradesh 1971</text>
-<line x1="600.0" y1="466.0" x2="632.0" y2="668.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-1)"/>
-<circle cx="636" cy="668.0" r="3" fill="#8b7434"/>
-<text x="648.0" y="672.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Sikkim 1975</text>
-<line x1="284.0" y1="706.0" x2="310.0" y2="706.0" stroke="#74383c" stroke-width="1.4" marker-end="url(#ar-1)"/>
-<rect x="310.0" y="684.0" width="288.0" height="208.0" rx="7" fill="#f1e5e5" stroke="#74383c" stroke-width="1.1"/>
-<text x="324.0" y="708.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">The new states, 2000 to 2019</text>
-<line x1="600.0" y1="708.0" x2="632.0" y2="728.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-1)"/>
-<circle cx="636" cy="728.0" r="3" fill="#74383c"/>
-<text x="648.0" y="732.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Chhattisgarh 2000</text>
-<line x1="600.0" y1="708.0" x2="632.0" y2="754.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-1)"/>
-<circle cx="636" cy="754.0" r="3" fill="#74383c"/>
-<text x="648.0" y="758.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Jharkhand 2000</text>
-<line x1="600.0" y1="708.0" x2="632.0" y2="780.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-1)"/>
-<circle cx="636" cy="780.0" r="3" fill="#74383c"/>
-<text x="648.0" y="784.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Uttarakhand 2000</text>
-<line x1="600.0" y1="708.0" x2="632.0" y2="806.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-1)"/>
-<circle cx="636" cy="806.0" r="3" fill="#74383c"/>
-<text x="648.0" y="810.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Meghalaya 2013</text>
-<line x1="600.0" y1="708.0" x2="632.0" y2="832.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-1)"/>
-<circle cx="636" cy="832.0" r="3" fill="#74383c"/>
-<text x="648.0" y="836.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Manipur 2013</text>
-<line x1="600.0" y1="708.0" x2="632.0" y2="858.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-1)"/>
-<circle cx="636" cy="858.0" r="3" fill="#74383c"/>
-<text x="648.0" y="862.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Tripura 2013</text>
-<line x1="600.0" y1="708.0" x2="632.0" y2="884.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-1)"/>
-<circle cx="636" cy="884.0" r="3" fill="#74383c"/>
-<text x="648.0" y="888.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Andhra Pradesh 2019</text>
-<line x1="284.0" y1="109.0" x2="284.0" y2="894.0" stroke="#33475b" stroke-width="1.5"/>
-<rect x="28" y="898" width="924" height="88" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
-<rect x="28" y="898" width="4" height="88" fill="#8b7434"/>
-<text x="46.0" y="918.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
-<text x="46.0" y="938.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The count has not changed since 1 January 2019, when the court for Telangana was separated from the</text>
-<text x="46.0" y="956.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">court of Andhra Pradesh. Delhi is the only Union territory with a court of its own, and it has had</text>
-<text x="46.0" y="974.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">one since 1966.</text></svg><figcaption><span class="fignum">Fig 1</span><b>Twenty five, in four foundings</b>. The High Courts by year of establishment, with the three common courts named on the figure.</figcaption></figure>
-
-<figure class="fig" data-slug="ch17-common"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 590" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="tree" role="img" aria-label="A tree of the twenty five High Courts: three with jurisdiction over more than one state, Delhi as the only union territory with a separate court, and the remainder following the state boundaries."><defs><marker id="ar-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="590" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Article 214, read with Article 231</text><rect x="44.0" y="82.0" width="206.0" height="62.0" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.4"/>
-<text x="58.0" y="107.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Twenty five High<tspan x="58.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Courts</tspan></text>
-<line x1="250.0" y1="109.0" x2="284.0" y2="109.0" stroke="#33475b" stroke-width="1.5"/>
-<line x1="284.0" y1="110.0" x2="310.0" y2="110.0" stroke="#74383c" stroke-width="1.4" marker-end="url(#ar-2)"/>
-<rect x="310.0" y="88.0" width="288.0" height="104.0" rx="7" fill="#f1e5e5" stroke="#74383c" stroke-width="1.1"/>
-<text x="324.0" y="112.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Three serve more than one<tspan x="324.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">state</tspan></text>
-<line x1="600.0" y1="112.0" x2="632.0" y2="132.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-2)"/>
-<circle cx="636" cy="132" r="3" fill="#74383c"/>
-<text x="648.0" y="136.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Guwahati, for four states</text>
-<line x1="600.0" y1="112.0" x2="632.0" y2="158.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-2)"/>
-<circle cx="636" cy="158" r="3" fill="#74383c"/>
-<text x="648.0" y="162.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Punjab and Haryana, with Chandigarh</text>
-<line x1="600.0" y1="112.0" x2="632.0" y2="184.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-2)"/>
-<circle cx="636" cy="184" r="3" fill="#74383c"/>
-<text x="648.0" y="188.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Jammu and Kashmir with Ladakh</text>
-<line x1="284.0" y1="222.0" x2="310.0" y2="222.0" stroke="#96603f" stroke-width="1.4" marker-end="url(#ar-2)"/>
-<rect x="310.0" y="200.0" width="288.0" height="104.0" rx="7" fill="#f3e9e1" stroke="#96603f" stroke-width="1.1"/>
-<text x="324.0" y="224.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">One union territory stands<tspan x="324.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">alone</tspan></text>
-<line x1="600.0" y1="224.0" x2="632.0" y2="244.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-2)"/>
-<circle cx="636" cy="244.0" r="3" fill="#96603f"/>
-<text x="648.0" y="248.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Delhi has had its own court since<tspan x="648.0" dy="26.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">1966</tspan></text>
-<line x1="600.0" y1="224.0" x2="632.0" y2="296.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-2)"/>
-<circle cx="636" cy="296.0" r="3" fill="#96603f"/>
-<text x="648.0" y="300.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">the others do not</text>
-<line x1="284.0" y1="334.0" x2="310.0" y2="334.0" stroke="#3e5a4c" stroke-width="1.4" marker-end="url(#ar-2)"/>
-<rect x="310.0" y="312.0" width="288.0" height="130.0" rx="7" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.1"/>
-<text x="324.0" y="336.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">The rest follow the states</text>
-<line x1="600.0" y1="336.0" x2="632.0" y2="356.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-2)"/>
-<circle cx="636" cy="356.0" r="3" fill="#3e5a4c"/>
-<text x="648.0" y="360.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">the territories of a High Court are<tspan x="648.0" dy="26.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">the territories</tspan></text>
-<line x1="600.0" y1="336.0" x2="632.0" y2="408.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-2)"/>
-<circle cx="636" cy="408.0" r="3" fill="#3e5a4c"/>
-<text x="648.0" y="412.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">of the states and territories it<tspan x="648.0" dy="26.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">serves</tspan></text>
-<line x1="284.0" y1="109.0" x2="284.0" y2="444.0" stroke="#33475b" stroke-width="1.5"/>
-<rect x="28" y="448" width="924" height="106" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
-<rect x="28" y="448" width="4" height="106" fill="#8b7434"/>
-<text x="46.0" y="468.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
-<text x="46.0" y="488.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The Seventh Amendment of 1956 made the common High Court possible, and Article 231 gives Parliament</text>
-<text x="46.0" y="506.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">the power to establish one for two or more states or for states and a union territory. Parliament</text>
-<text x="46.0" y="524.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">may also extend or exclude a court jurisdiction over a union territory, which is why Lakshadweep is</text>
-<text x="46.0" y="542.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">in Kerala and Puducherry in Madras.</text></svg><figcaption><span class="fignum">Fig 2</span><b>Three common, one alone</b>. How the twenty five High Courts map onto twenty eight states and eight territories.</figcaption></figure>
-
-<p>The remaining territory is served by courts of its own or by a neighbour's.</p>
-
-<p>Of the eight Union
-territories, <b>two</b> have a High Court of their own: <b>Delhi</b> since <b>1966</b>, and <b>Jammu
-and Kashmir and Ladakh</b> since <b>2019</b>, the court named four paragraphs above.</p>
-
-<p>The other six fall within
-the jurisdiction of a neighbouring State's court: Lakshadweep within Kerala, Puducherry within Madras,
-the Andaman and Nicobar Islands within Calcutta, and Dadra and Nagar Haveli and Daman and Diu within
-Bombay.</p>
-
-<p>Parliament may extend the jurisdiction of a High Court to a Union territory or exclude it,
-which is how those arrangements are made and unmade.</p>
-
-<p>The territorial jurisdiction of a court is co
-terminus with the territory of the State, or with the territories of the States and the Union
-territory where the court is common.</p>
-
-<p>Two dates explain the shape of the list, and both are corrections of figures that still circulate.</p>
-
-<p>The <b>twenty four</b> that older books print is out of date, because the High Court</p>
-
-<p>For the State of
-<b>Telangana</b> was separated from the High Court of Andhra Pradesh on <b>1 January 2019</b> under
-section 30 of the Andhra Pradesh Reorganisation Act, 2014 read with the Presidential Order of 2018,</p>
-
-<p>And the count moved from twenty four to twenty five on that day.</p>
-
-<p>The three courts of the north east
-are newer still:</p>
-
-<p><b>Meghalaya</b>, <b>Manipur</b> and <b>Tripura</b> received courts of their own with
-effect from <b>23 March 2013</b> under sections 3 to 5 of the North-Eastern Areas (Reorganisation) and
-Other Related Laws (Amendment) Act, 2012,</p>
-
-<p>And before that date all three States fell within the
-Gauhati High Court.</p>
-
-<p><b>The count, with the date it is true for.</b> India has <b>25</b> High Courts serving
-<b>28</b> States and <b>8</b> Union territories as of October 2026, a count that has not changed since the
-High Court of Andhra Pradesh and the High Court</p>
-
-<p>For the State of Telangana were separated on <b>1 January
-2019</b>, which took the national figure from <b>24</b> to <b>25</b>. A page that prints 24 without a date
-is printing the position before 2019, and the date is the whole of the correction.</p>
-
-<h2 id="s16-2" data-num="16.2" data-nav="Appointment" data-group="Part 2 · The judge"><span class="n">16.2</span>Composition and appointment, from the text to the collegium</h2>
-
-<p>The Constitution does not fix the strength of a High Court.</p>
-
-<p>Each court consists of a Chief Justice
-and such other judges as the President may from time to time deem necessary to appoint, and the
-President therefore settles the sanctioned strength according to the workload.</p>
-
-<p>The gap between that
-sanction and the judges in post is the largest single fact about the High Courts as institutions, and
-it is counted in the last section of this chapter.</p>
-
-<p>The appointment is described in one sentence of <b>Article 217(1)</b>, and the words of the
-sentence are the whole of the constitutional procedure:</p>
-
-<p>Appointment by the President by warrant under
-his hand and seal, after consultation with the Chief Justice of India, the Governor of the State, and,
-where the judge is not the Chief Justice of the court, the Chief Justice of that court.</p>
-
-<p>Where the
-court is common to two or more States, the Governors of all of them are consulted. The same clause
-fixes the tenure, until the age of sixty two, which is the number the Fifteenth Amendment of 1963
-substituted for sixty.</p>
-
-<blockquote class="box"><span class="tag">Article 217(1), as substituted by the Constitution (Fifteenth Amendment) Act, 1963</span>
-<p>Every Judge of a High Court shall be appointed by the President by warrant under his hand and seal
-after consultation with the Chief Justice of India, the Governor of the State,</p>
-
-<p>And, in the case of
-appointment of a Judge other than the Chief Justice, the Chief Justice of the High Court, and shall
-hold office, in the case of an additional or acting Judge, as provided in article 224,</p>
-
-<p>And in any other
-case, until he attains the age of sixty-two years.</p></blockquote>
-
-<p>That is the text.</p>
-
-<p>The law is the four cases that read it.</p>
-
-<p>In <b>1981</b>, in S.</p>
-
-<p>P.</p>
-
-<p>Gupta v.</p>
-
-<p>Union of
-India, the Supreme Court held that consultation did not mean concurrence, so the executive could
-differ from the Chief Justice of India and still make a valid appointment; that judgment is now cited
-only for the history of the question.</p>
-
-<p>In <b>1993</b>, in the Second Judges case, the Court reversed it:</p>
-
-<p>The opinion of the Chief Justice of India has primacy in a High Court appointment, and before tendering
-that opinion the Chief Justice must consult the two senior most judges of the Supreme Court.</p>
-
-<p>In
-<b>1998</b>, on a presidential reference, the Court gave the arrangement its present shape in the Third
-Judges case:</p>
-
-<p>The collegium for a High Court appointment is the Chief Justice of India with the two
-senior most puisne judges of the Supreme Court, and its recommendation must be in writing.</p>
-
-<p>The
-practical rule that follows is a correction of the older books: the word <i>consultation</i> in
-Articles 217 and 222 now operates as concurrence, and the pre 1993 reading, in which the executive had
-the last word, cannot be written as current law.</p>
-
-<p>The arrangement was challenged and survived.</p>
-
-<p>The Constitution (Ninety-ninth Amendment) Act, 2014
-and the National Judicial Appointments Commission Act, 2014 were struck down on <b>16 October 2015</b>
-as violating the basic structure, in Supreme Court Advocates-on-Record Association v.</p>
-
-<p>Union of India,
-and the collegium returned for every High Court and Supreme Court appointment.</p>
-
-<p>What remains is a
-system of appointment that no article describes, operating under a memorandum of procedure that has
-never been finalised, and a queue:</p>
-
-<p>A recommendation travels from the High Court collegium to the
-Supreme Court collegium to the Law Ministry to the President, and each step has its own delay. The
-vacancies in the last section are what that queue looks like after a year.<sup>‡</sup></p>
-
-<div class="tablewrap"><table class="tbl">
-<caption>Appointment, and what the Constitution leaves open</caption>
-<thead><tr><th>Item</th><th>The fact</th></tr></thead>
-<tbody>
-<tr><td>The strength</td><td>Not fixed by the Constitution: a Chief Justice and such other judges as the President may from time to time deem necessary to appoint</td></tr>
-<tr><td>Who settles the sanctioned strength</td><td>The President, according to the workload</td></tr>
-<tr><td>The appointment itself</td><td>Article 217(1): by the President by warrant under his hand and seal, in the manner the article sets out</td></tr>
-</tbody></table></div>
-
-
-<h2 id="s16-3" data-num="16.3" data-nav="Qualification, salary" data-group="Part 2 · The judge"><span class="n">16.3</span>Qualification, oath, salary, and a pension paid by the Union</h2>
-
-<p>The door is two qualifications wide.</p>
-
-<p><b>Article 217(2)</b> requires a citizen of India who has
-<b>for at least ten years held a judicial office</b> in the territory of India, or who has for at least
-ten years been an <b>advocate of a High Court</b>, or of two</p>
-
-<p>Or more such courts in succession.</p>
-
-<p>There
-is no minimum age, which is why a judge can reach a High Court at forty two and a lawyer can arrive
-from practice at any age after ten years at the bar.</p>
-
-<p>The oath is administered by the Governor of the
-State, or by a person appointed for the purpose, and it follows the form used for a Supreme Court
-judge.</p>
-
-<p>A judge holds office until the age of <b>62</b> under Article 217(1), three years before a Supreme
-Court judge retires at 65, and that gap is the reason a High Court judge is often spoken of as
-retiring early.</p>
-
-<p>The number was not in the original text: the Constitution (Fifteenth Amendment) Act,
-<b>1963</b> raised it from <b>60</b> to 62, and the same amendment inserted Article 224A, which allows
-a retired judge to sit again.</p>
-
-<p>A book that prints sixty is printing the article as it stood before
-1963.</p>
-
-<p>The money is the part examiners test, because the two funds are different.</p>
-
-<p>The <b>salary and
-allowances</b> of a High Court judge are charged on the <b>Consolidated Fund of the State</b> under
-Article 202(3)(d), and under Article 203(1) they are therefore not submitted to the vote of the
-Assembly, though they may be discussed there.</p>
-
-<p>The <b>pension</b> is charged on the <b>Consolidated Fund
-of India</b> under Article 112(3)(d)(iii), and not on the State's, because the judge may have served in
-more than one State and because the Union is the ultimate guarantor of the office.</p>
-
-<p>The pension is half
-the last drawn salary for a judge who has served the qualifying period.<sup>‡</sup></p>
-
-<p>The figures themselves are statutory and they move.</p>
-
-<p>After the High Court and Supreme Court Judges
-(Salaries and Conditions of Service) Amendment Act, <b>2018</b>, a Chief Justice of a High Court draws
-<b>2,50,000 rupees</b> a month and a puisne judge <b>2,25,000 rupees</b>, against <b>90,000</b> and
-<b>80,000</b> before it,</p>
-
-<p>So a question that quotes the older pair is quoting the position before 2018.
-Salary, allowances, leave and pension are determined by Parliament and cannot be varied to a judge's
-disadvantage after appointment, except during a financial emergency.</p>
-
-<p><b>The two limbs of Article 217(2), because the years are the exam.</b></p>
-
-<p>Clause <b>(2)(a)</b>
-requires that a candidate have held a <b>judicial office</b> in the territory of India for at least
-<b>10</b> years, and clause <b>(2)(b)</b> alternatively requires that he have been an <b>advocate</b> of a
-High Court, or of two or more such courts in succession,</p>
-
-<p>For at least <b>10</b> years, and in either case
-he must be a citizen of India and must not be more than <b>62</b> years of age. A page that gives the ten
-years without saying which limb is giving half the article.</p>
-
-<p><b>The salary, after 2018.</b></p>
-
-<p>A High Court Chief Justice draws <b>2,50,000</b> rupees a month and a
-puisne judge <b>2,25,000</b> after the High Court and Supreme Court Judges (Salaries and Conditions of
-Service) Amendment Act, 2018, against <b>1,00,000</b> and <b>90,000</b> before it.</p>
-
-<p>The figures matter
-because the salaries are charged on the Consolidated Fund and cannot be varied to a judge's disadvantage,
-which is the constitutional point behind a table of numbers.</p>
-
-<div class="tablewrap"><table class="tbl">
-<caption>The door into a High Court, and the tenure behind it</caption>
-<thead><tr><th>Item</th><th>What the Constitution requires</th></tr></thead>
-<tbody>
-<tr><td>Citizenship</td><td>A citizen of India</td></tr>
-<tr><td>Qualification one</td><td>At least ten years holding a judicial office in the territory of India</td></tr>
-<tr><td>Qualification two</td><td>At least ten years as an advocate of a High Court, or of two or more such courts in succession</td></tr>
-<tr><td>Minimum age</td><td>None</td></tr>
-<tr><td>The oath</td><td>Administered by the Governor of the State, or by a person appointed for the purpose, in the form used for a Supreme Court judge</td></tr>
-<tr><td>Tenure</td><td>Until the age of 62, under Article 217(1)</td></tr>
-</tbody></table></div>
-
-
-<h2 id="s16-4" data-num="16.4" data-nav="Tenure, transfer" data-group="Part 2 · The judge"><span class="n">16.4</span>Sixty two, removal, and the transfer without a hearing</h2>
-
-<p>A judge holds office until <b>62</b>.</p>
-
-<p>Any question about his age is decided by the President after
-consulting the Chief Justice of India, and the decision is final.</p>
-
-<p>He may resign by writing to the
-President, may be removed on the same grounds and by the same procedure as a Supreme Court judge under
-the Judges (Inquiry) Act, 1968, and vacates office on elevation or on transfer.</p>
-
-<p>No High Court judge has
-ever been removed, which is worth stating because the procedure is the answer to a question that
-assumes otherwise.</p>
-
-<p>Transfer is the power that decides careers, and it is written in one line.</p>
-
-<p><b>Article 222(1)</b>: the
-President may, after consultation with the Chief Justice of India, <i>transfer a Judge from one High
-Court to any other High Court</i>.</p>
-
-<p><b>Article 222(2)</b> adds the price of it: a transferred judge is
-entitled, in addition to his salary, to such <i>compensatory allowance</i> as Parliament may by law
-determine, a clause inserted by the Fifteenth Amendment of 1963.</p>
-
-<p>Nothing in either clause requires the
-judge's consent, and nothing in either clause gives him a hearing.</p>
-
-<p>The case law supplied the rest.</p>
-
-<p>In <b>1977</b>, in Union of India v.</p>
-
-<p>Sankalchand Himatlal Sheth, the
-Supreme Court held that a transfer is permissible only in the public interest, and that it must be
-made on the recommendation of the Chief Justice of India, whose opinion the executive cannot treat as
-one view among several.</p>
-
-<p>In 1994 the Court added that a transfer is subject to judicial review, though
-only the judge transferred may challenge it.</p>
-
-<p>In <b>1998</b> the Third Judges case settled the
-consultation:</p>
-
-<p>Before advising a transfer the Chief Justice of India consults the two senior most judges
-of the Supreme Court and the Chief Justices of both High Courts concerned, so that a transfer is the
-one decision about a judge taken without hearing him.</p>
-
-<p>How many transfers happen is a question with an honest answer and a blurred one.</p>
-
-<p>The Supreme Court
-Collegium publishes its recommendations under Article 222 as resolutions on its own website, so the
-2025 to 2026 record is countable from that archive;</p>
-
-<p>The count is to verify before it is printed, and
-this chapter prints the mechanism and not a number.<sup>‡</sup></p>
-
-<div class="tablewrap"><table class="tbl">
-<caption>Tenure, and the transfer that decides careers</caption>
-<thead><tr><th>Item</th><th>The provision</th></tr></thead>
-<tbody>
-<tr><td>Retirement</td><td>A judge holds office until 62</td></tr>
-<tr><td>A question about age</td><td>Decided by the President after consulting the Chief Justice of India, and the decision is final</td></tr>
-<tr><td>Resignation</td><td>By writing to the President</td></tr>
-<tr><td>Removal</td><td>On the same grounds and by the same procedure as a Supreme Court judge, under the Judges (Inquiry) Act, 1968</td></tr>
-<tr><td>Vacation of office</td><td>On elevation or on transfer</td></tr>
-<tr><td>Transfer</td><td>Article 222(1): the President may, after consultation, transfer a judge</td></tr>
-<tr><td>The record</td><td>No High Court judge has ever been removed</td></tr>
-</tbody></table></div>
-
-
-<h2 id="s16-5" data-num="16.5" data-nav="Three kinds of judge" data-group="Part 2 · The judge"><span class="n">16.5</span>Acting, additional, and retired judges sitting in a High Court</h2>
-
-<p>Three temporary offices sit beside the permanent bench, and they are three different provisions with
-three different reasons.</p>
-
-<p>The <b>additional judge</b> is appointed under <b>Article 224(1)</b> for a period
-not exceeding <b>two years</b>, because the business of the court has temporarily increased or arrears of
-work have accumulated.</p>
-
-<p>The appointment is a response to volume, it does not create a permanent post, and
-in practice it is normally regularised as a permanent judgeship before the term ends, which is why the
-same person often appears twice in the list, once as additional</p>
-
-<p>And once as permanent.</p>
-
-<p>The <b>acting judge</b> is appointed under <b>Article 224(2)</b> for the opposite reason: a permanent
-judge other than the Chief Justice is temporarily absent or unable to perform his duties, and somebody
-must sit in his place.</p>
-
-<p>The acting appointment cannot outlast the absence, because its cause is the
-absence.</p>
-
-<p>Where it is the office of Chief Justice that is vacant or its holder who is away, the
-appointment is made under Article 223 instead, and the person acts as Chief Justice rather than as an
-acting judge.</p>
-
-<p>Neither an additional nor an acting judge holds office after the age of sixty two.</p>
-
-<p>The third office is retired judges sitting in a High Court, and it surprises a reader, because the person is a judge for every purpose
-except the name.</p>
-
-<p><b>Article 224A</b>, inserted by the Fifteenth Amendment in <b>1963</b>, allows the
-Chief Justice of a High Court, <b>with the previous consent of the President</b>, to request a person who
-has held the office of a judge of that court</p>
-
-<p>Or of any other High Court to <b>sit and act</b> as a judge.</p>
-
-<p>While he sits he has all the jurisdiction, powers and privileges of a judge, <b>but he is not otherwise
-deemed to be a judge</b> of the court.</p>
-
-<p>The formula matters: it lets retired judges sitting in a High Court clear a backlog
-without giving him a tenure, a salary or a claim to the office.</p>
-
-<p><b>Article 224A</b> was used for the first time on a large scale in 2021 and 2022, and the Supreme Court has read it as a power to be exercised only with the consent of the judge and for a fixed period.<sup>‡</sup></p>
-
-<div class="tablewrap"><table class="tbl">
-<caption>Three temporary offices, three provisions, three reasons</caption>
-<thead><tr><th>Office</th><th>Article</th><th>Why it exists</th></tr></thead>
-<tbody>
-<tr><td>An additional judge</td><td>Article 224(1)</td><td>For a period not exceeding two years, because the business of the court has temporarily increased or arrears of work have accumulated; a response to volume that creates no permanent post, and in practice normally regularised before the term ends</td></tr>
-<tr><td>An acting judge</td><td>Article 224(2)</td><td>For the office of Chief Justice, or another permanent office, while it is vacant</td></tr>
-</tbody></table></div>
-
-
-<h2 id="s16-6" data-num="16.6" data-nav="Independence" data-group="Part 2 · The judge"><span class="n">16.6</span>The ten safeguards, and the two that are particular to this court</h2>
-
-<p>Four devices carry the weight, and each has an article.</p>
-
-<p>Tenure until <b>62</b> under Article
-217(1).</p>
-
-<p>Salary and allowances charged on the <b>Consolidated Fund of the State</b> under Article
-202(3)(d), so that no annual vote can be used as a lever.</p>
-
-<p>The bar in <b>Article 211</b> on any
-discussion of a judge's conduct in the Legislature of a State, so that debate cannot become a form of
-pressure.</p>
-
-<p>And removal only by an address of Parliament under <b>Article 218</b> read with <b>Article
-124(4)</b>, which is the route that removes a Supreme Court judge</p>
-
-<p>And the only route there is. The
-table below sets out all <b>ten</b>, of which the first four are these and carry the
-weight.</p>
-
-<div class="gridwrap"><table class="grid">
-<caption>What protects a High Court judge</caption>
-<thead><tr><th>#</th><th>Safeguard</th><th>What it prevents</th></tr></thead>
-<tbody>
-<tr><td>1</td><td>Appointment by the President in consultation with the judiciary</td><td>Appointment on political or personal grounds</td></tr>
-<tr><td>2</td><td>Security of tenure until sixty two</td><td>Removal at pleasure</td></tr>
-<tr><td>3</td><td>Service conditions that cannot be worsened</td><td>Pressure through the pay bill</td></tr>
-<tr><td>4</td><td>Expenses charged on the Consolidated Fund</td><td>An annual vote as a lever</td></tr>
-<tr><td>5</td><td>Conduct not to be discussed in a legislature</td><td>Debate as a form of intimidation</td></tr>
-<tr><td>6</td><td>Bar on practice after retirement outside the Supreme Court and other High Courts</td><td>Deciding for a future client</td></tr>
-<tr><td>7</td><td>Power to punish for contempt</td><td>Public pressure on a pending case</td></tr>
-<tr><td>8</td><td>Freedom to appoint the court's own staff</td><td>Executive placement inside the registry</td></tr>
-<tr><td>9</td><td>Jurisdiction that cannot be curtailed</td><td>Abolition of the remedy by statute</td></tr>
-<tr><td>10</td><td>Pension charged on the Consolidated Fund of India under Article 112(3)(d)(iii)</td><td>Pressure through the pension after retirement, when a judge has no judicial remedy left</td></tr>
-</tbody></table></div>
-<p class="panhint">Drag the table sideways to see every column.</p>
-
-<p>Two of the ten are particular to this court.</p>
-
-<p>The <b>pension on the Consolidated Fund of India</b> is one, charged under Article 112(3)(d)(iii)
-and not on the State fund, because it protects a judge who may have been transferred away from the state that would otherwise pay
-him.</p>
-
-<p>The bar on practice is the other, and it is narrower than the bar on a Supreme Court judge:</p>
-
-<p>A
-retired High Court judge may not appear in any court or before any authority in India except the
-Supreme Court and the other High Courts, which means he may not appear in the court he has just left
-or in any court below it.</p>
-
-<h2 id="s16-7" data-num="16.7" data-nav="Jurisdiction" data-group="Part 3 · The powers"><span class="n">16.7</span>Seven heads of jurisdiction, and the writ that is wider here than in Delhi</h2>
-
-<p>The Constitution does not set out the jurisdiction of a High Court in detail.</p>
-
-<p><b>Article 225</b>
-continues the jurisdiction and powers the court had immediately before the commencement of the
-Constitution, and the other provisions add to them:</p>
-
-<p>The writ power in Article 226, superintendence in
-Article 227, the power to withdraw a case involving a constitutional question in Article 228, and the
-power over its own staff in Article 229.</p>
-
-<p>The seven heads are original, writ, appellate, supervisory under Article 227, the
-withdrawal of a constitutional question under Article 228, control over the court's own staff under
-Article 229, and contempt, the power of a court of record under Article 215.</p>
-
-<p>Each is taken in turn
-below, and the count in this sentence is the same count the paragraphs keep.</p>
-
-<p><b>Original jurisdiction</b> covers disputes about the election of members of Parliament and of the
-State legislature, revenue matters and acts done in revenue collection, the enforcement of fundamental
-rights, cases transferred from a subordinate court that involve a constitutional question,</p>
-
-<p>And, in the
-four courts of Calcutta, Bombay, Madras and Delhi, original civil suits above a specified value. The
-original criminal jurisdiction of the three Presidency courts was abolished by the Code of Criminal
-Procedure of 1973.</p>
-
-<p><b>Writ jurisdiction</b> is the widest power in the chapter, and it is given in one sentence. <b>Article 226(1)</b> reads:</p>
-
-<blockquote class="box"><span class="tag">Article 226(1), power of a High Court to issue certain writs</span>
-<p>Notwithstanding anything in article 32, every High Court shall have power, throughout the territories in relation to which it exercises jurisdiction, to issue to any person or authority, including in appropriate cases, any Government, within those territories directions, orders or writs,</p>
-<p>including writs in the nature of habeas corpus, mandamus, prohibition, quo warranto and certiorari, or any of them,</p>
-<p>for the enforcement of any of the rights conferred by Part III and for any other purpose.</p></blockquote>
-
-<p>Five writs are named, and the words <i>directions, orders or writs</i> are wider than the five, which is why a High Court can fashion a remedy that has no Latin name.</p>
-
-<p>The comparison with the Supreme Court is the point examiners test.</p>
-
-<p>Article 32 exists <b>only for the
-enforcement of a fundamental right</b>; Article 226 exists for a fundamental right <b>and for any other
-purpose</b>, which means an ordinary legal right as well.</p>
-
-<p>The court below has the wider writ.</p>
-
-<p>The reach
-is territorial, but a writ may issue to a person, authority or Government outside the State where the
-cause of action arises inside it.</p>
-
-<p>In L.</p>
-
-<p>Chandra Kumar (1997) the Court held that the writ jurisdiction
-of both is part of the basic structure and cannot be ousted even by an amendment, which is why a
-tribunal created by statute cannot be made the last word on a question of law.</p>
-
-<p>Because the article runs against <b>any person or authority</b>, it also runs against the
-administrative side of a High Court itself,</p>
-
-<p>And the Supreme Court has entertained a petition against a
-High Court's administrative direction on the posting of a judicial officer, a proposition to verify in
-the reports before it is cited.<sup>‡</sup></p>
-
-<figure class="fig" data-slug="ch17-jurisdiction"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 796" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="tree" role="img" aria-label="The jurisdiction of a High Court by the article that confers it. Article 226 is the widest power in the chapter because it runs for a fundamental right and for any other purpose, while Article 32 exists only for a fundamental right."><defs><marker id="ar-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="796" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Seven heads of jurisdiction, five of them drawn here</text><rect x="44.0" y="82.0" width="206.0" height="62.0" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.4"/>
-<text x="58.0" y="107.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">The High Court</text>
-<line x1="250.0" y1="109.0" x2="284.0" y2="109.0" stroke="#33475b" stroke-width="1.5"/>
-<line x1="284.0" y1="110.0" x2="310.0" y2="110.0" stroke="#8b7434" stroke-width="1.4" marker-end="url(#ar-3)"/>
-<rect x="310.0" y="88.0" width="288.0" height="78.0" rx="7" fill="#f2eddd" stroke="#8b7434" stroke-width="1.1"/>
-<text x="324.0" y="112.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Article 225, jurisdiction as<tspan x="324.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">it stood</tspan></text>
-<line x1="600.0" y1="112.0" x2="632.0" y2="132.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-3)"/>
-<circle cx="636" cy="132" r="3" fill="#8b7434"/>
-<text x="648.0" y="136.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">the Letters Patent powers, continued</text>
-<line x1="600.0" y1="112.0" x2="632.0" y2="158.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-3)"/>
-<circle cx="636" cy="158" r="3" fill="#8b7434"/>
-<text x="648.0" y="162.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">original civil suits in four courts</text>
-<line x1="284.0" y1="196.0" x2="310.0" y2="196.0" stroke="#3e5a4c" stroke-width="1.4" marker-end="url(#ar-3)"/>
-<rect x="310.0" y="174.0" width="288.0" height="104.0" rx="7" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.1"/>
-<text x="324.0" y="198.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Article 226, the writ power</text>
-<line x1="600.0" y1="198.0" x2="632.0" y2="218.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-3)"/>
-<circle cx="636" cy="218.0" r="3" fill="#3e5a4c"/>
-<text x="648.0" y="222.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">habeas corpus, mandamus, prohibition</text>
-<line x1="600.0" y1="198.0" x2="632.0" y2="244.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-3)"/>
-<circle cx="636" cy="244.0" r="3" fill="#3e5a4c"/>
-<text x="648.0" y="248.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">certiorari and quo warranto</text>
-<line x1="600.0" y1="198.0" x2="632.0" y2="270.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-3)"/>
-<circle cx="636" cy="270.0" r="3" fill="#3e5a4c"/>
-<text x="648.0" y="274.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">for a right, or for any other purpose</text>
-<line x1="284.0" y1="308.0" x2="310.0" y2="308.0" stroke="#96603f" stroke-width="1.4" marker-end="url(#ar-3)"/>
-<rect x="310.0" y="286.0" width="288.0" height="130.0" rx="7" fill="#f3e9e1" stroke="#96603f" stroke-width="1.1"/>
-<text x="324.0" y="310.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Article 227, superintendence</text>
-<line x1="600.0" y1="310.0" x2="632.0" y2="330.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-3)"/>
-<circle cx="636" cy="330.0" r="3" fill="#96603f"/>
-<text x="648.0" y="334.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">over all courts and tribunals in the<tspan x="648.0" dy="26.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">territory</tspan></text>
-<line x1="600.0" y1="310.0" x2="632.0" y2="382.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-3)"/>
-<circle cx="636" cy="382.0" r="3" fill="#96603f"/>
-<text x="648.0" y="386.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Article 227(4) leaves out the Armed<tspan x="648.0" dy="26.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Forces</tspan></text>
-<line x1="284.0" y1="446.0" x2="310.0" y2="446.0" stroke="#5a544b" stroke-width="1.4" marker-end="url(#ar-3)"/>
-<rect x="310.0" y="424.0" width="288.0" height="104.0" rx="7" fill="#edebe6" stroke="#5a544b" stroke-width="1.1"/>
-<text x="324.0" y="448.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Article 228, the<tspan x="324.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">constitutional question</tspan></text>
-<line x1="600.0" y1="448.0" x2="632.0" y2="468.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-3)"/>
-<circle cx="636" cy="468.0" r="3" fill="#5a544b"/>
-<text x="648.0" y="472.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">withdraw the case from below</text>
-<line x1="600.0" y1="448.0" x2="632.0" y2="494.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-3)"/>
-<circle cx="636" cy="494.0" r="3" fill="#5a544b"/>
-<text x="648.0" y="498.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">decide it, or decide the question and<tspan x="648.0" dy="26.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">return it</tspan></text>
-<line x1="284.0" y1="558.0" x2="310.0" y2="558.0" stroke="#74383c" stroke-width="1.4" marker-end="url(#ar-3)"/>
-<rect x="310.0" y="536.0" width="288.0" height="130.0" rx="7" fill="#f1e5e5" stroke="#74383c" stroke-width="1.1"/>
-<text x="324.0" y="560.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">The appellate side</text>
-<line x1="600.0" y1="560.0" x2="632.0" y2="580.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-3)"/>
-<circle cx="636" cy="580.0" r="3" fill="#74383c"/>
-<text x="648.0" y="584.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">civil first and second appeals, and<tspan x="648.0" dy="26.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">intra court appeals</tspan></text>
-<line x1="600.0" y1="560.0" x2="632.0" y2="632.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-3)"/>
-<circle cx="636" cy="632.0" r="3" fill="#74383c"/>
-<text x="648.0" y="636.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">criminal appeals, and every death<tspan x="648.0" dy="26.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">sentence confirmed</tspan></text>
-<line x1="284.0" y1="109.0" x2="284.0" y2="668.0" stroke="#33475b" stroke-width="1.5"/>
-<rect x="28" y="672" width="924" height="88" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
-<rect x="28" y="672" width="4" height="88" fill="#8b7434"/>
-<text x="46.0" y="692.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
-<text x="46.0" y="712.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Article 226(1) names five writs and then adds directions, orders or writs of any nature, so the</text>
-<text x="46.0" y="730.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">remedy is not limited to the five. Superintendence under Article 227 is both judicial and</text>
-<text x="46.0" y="748.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">administrative, and the Armed Forces are excluded by Article 227(4).</text></svg><figcaption><span class="fignum">Fig 3</span><b>The court below has the wider writ</b>. How the seven heads of jurisdiction divide between the articles, with the writ power and its five names.</figcaption></figure>
-
-<p>Two of the writs are best remembered by the case that carries them.</p>
-
-<p><b>Habeas corpus</b> is the
-remedy against unlawful detention, and in <b>1984</b> the Supreme Court in Bandhua Mukti Morcha v.</p>
-
-<p>Union of India acted on a letter, treated it as a petition, appointed commissioners to visit stone
-quarries and used the writ to secure the release of bonded labourers, which is the case that opened the
-writ door to a letter.</p>
-
-<p><b>Mandamus</b> commands a public authority to do its duty, and in the Taj
-Trapezium litigation of <b>1996</b> the Court issued a <b>continuing mandamus</b> to municipal and
-State authorities to protect the Taj Mahal from air pollution, an order that kept the case alive for
-years</p>
-
-<p>And is the standard illustration of mandamus as a running remedy.</p>
-
-<p><b>Quo warranto</b> asks by what authority a person holds a public office, and in University of
-Mysore v.</p>
-
-<p>C.</p>
-
-<p>D.</p>
-
-<p>Govinda Rao, <b>1964</b>, the Court held that it lies to challenge an appointment to an
-office of a substantive character created by statute, and that the person moving the court need not
-have a personal interest in the office.</p>
-
-<p><b>Certiorari</b> quashes a decision already made by an inferior
-court or tribunal, and <b>prohibition</b> stops one that is about to exceed its jurisdiction.</p>
-
-<p>All of
-them may issue against a body that is not the State: in <b>1989</b>, in Andi Mukta Sadguru Shree
-Muktajee Vandasjiswami Suvarna Jayanti Mahotsav Smarak Trust v.</p>
-
-<p>V. R. Rudani, the Court held that a
-writ under Article 226 may issue to a private body discharging a public function, which takes the
-article beyond the definition of State in Article 12.</p>
-
-<p><b>Appellate jurisdiction</b> is wider than the original jurisdiction, because the court is
-primarily a court of appeal.</p>
-
-<p>On the civil side there are first appeals on questions of law and fact,
-second appeals on questions of law only, intra court appeals from a single judge to a division bench,
-and appeals from tribunals.</p>
-
-<p>On the criminal side there are appeals from the sessions court where the
-sentence exceeds seven years, appeals in the cases the Code specifies, and the confirmation of every
-death sentence, which the High Court must confirm whether or not the convicted person appeals.</p>
-
-<p><b>Supervisory jurisdiction</b> is stated without qualification in <b>Article 227(1)</b>: <i>every
-High Court shall have superintendence over all courts and tribunals throughout the territories in
-relation to which it exercises jurisdiction.</i></p>
-
-<p>Article 227(4) takes one body out of that reach, a
-court or tribunal constituted by or under a law relating to the <b>Armed Forces</b>.</p>
-
-<p>In Waryam Singh v.
-Amarnath, <b>1954</b>, the Court held that the power is both judicial and administrative, so it covers
-the way a subordinate court manages its business and not only the orders it passes.</p>
-
-<p><b>Article 228</b> is the narrow power with a constitutional purpose.</p>
-
-<p>Where a case pending in a
-subordinate court involves a <b>substantial question of law as to the interpretation of the
-Constitution</b> that must be decided to dispose of the case, the High Court shall withdraw the case,
-and it may either dispose of it itself</p>
-
-<p>Or decide the question and return the case to the court it came
-from. The article keeps constitutional questions in a constitutional court without taking every
-appeal away from the district judge.<sup>‡</sup></p>
-
-<p><b>Article 229</b> gives the court control over its own establishment, which is the seventh head
-and the cheapest one to forget.</p>
-
-<p>The Chief Justice appoints the officers and servants of the court, and
-the conditions of their service are fixed by rules the court makes, so that a registry is not an
-executive posting.</p>
-
-<p>The Governor may require a rule on leave, pension or age of superannuation to be
-laid before the State legislature, and a rule so laid can be modified by the legislature, which is the
-one exception written into the article.</p>
-
-<p><b>Contempt</b> is the last of the seven.</p>
-
-<p><b>Article 215</b> makes every High Court a court of
-record with the power to punish for contempt of itself, and the power is exercised under the Contempt
-of Courts Act, 1971.</p>
-
-<p>It is the reason a High Court can be wrong and still be obeyed, and it is the
-power an examiner sets beside the appellate jurisdiction to ask which of the two a litigant actually
-meets.</p>
-
-<h2 id="s16-8" data-num="16.8" data-nav="Before 1950" data-group="Part 3 · The powers"><span class="n">16.8</span>What the Constitution added to a court that already existed</h2>
-
-<p>The High Courts differ from one another even now because each began with the jurisdiction its own
-Letters Patent gave it, and <b>Article 225</b> froze those differences in place instead of abolishing
-them.</p>
-
-<p>What the Constitution added was uniform: the writ power, jurisdiction over revenue matters,
-superintendence over tribunals, and control over the subordinate judiciary.</p>
-
-<p>What it did not do was
-standardise the original side, so the original civil jurisdiction of Calcutta, Bombay, Madras and Delhi
-has no equivalent in a court established later,</p>
-
-<p>And the value of a suit that may be filed in a High
-Court depends on the Letters Patent of that court.</p>
-
-<figure class="fig" data-slug="ch17-delta"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 428" style="display:block;width:100%;height:auto" data-layout="delta" role="img" aria-label="Two panels of jurisdiction, before and after 26 January 1950, with four additions made by the Constitution: the writ power, revenue jurisdiction, superintendence over tribunals and control over the subordinate courts."><defs><marker id="ar-4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="428" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">What the Constitution added to a court that already existed</text><rect x="40.0" y="74.0" width="360.0" height="220.0" rx="8" fill="white" stroke="#8b7434" stroke-width="1.3"/>
-<text x="56.0" y="98.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">Before 26 January 1950</text>
-<circle cx="62" cy="120" r="4" fill="#8b7434"/>
-<text x="76.0" y="124.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">jurisdiction as the Letters Patent<tspan x="76.0" dy="15.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">gave it</tspan></text>
-<circle cx="62" cy="160" r="4" fill="#8b7434"/>
-<text x="76.0" y="164.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">original civil business in the<tspan x="76.0" dy="15.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">presidency towns</tspan></text>
-<circle cx="62" cy="200" r="4" fill="#8b7434"/>
-<text x="76.0" y="204.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">no writs, and no revenue jurisdiction</text>
-<circle cx="62" cy="240" r="4" fill="#8b7434"/>
-<text x="76.0" y="244.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">no power over tribunals</text>
-<rect x="580.0" y="74.0" width="360.0" height="220.0" rx="8" fill="white" stroke="#3e5a4c" stroke-width="1.3"/>
-<text x="596.0" y="98.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">After the Constitution</text>
-<circle cx="602.0" cy="120" r="4" fill="#3e5a4c"/>
-<text x="616.0" y="124.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Article 226 writs for rights and other<tspan x="616.0" dy="15.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">purposes</tspan></text>
-<circle cx="602.0" cy="160" r="4" fill="#3e5a4c"/>
-<text x="616.0" y="164.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">revenue jurisdiction added by Article<tspan x="616.0" dy="15.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">225</tspan></text>
-<circle cx="602.0" cy="200" r="4" fill="#3e5a4c"/>
-<text x="616.0" y="204.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">superintendence under Article 227</text>
-<circle cx="602.0" cy="240" r="4" fill="#3e5a4c"/>
-<text x="616.0" y="244.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">control over the subordinate courts</text>
-<text x="490.0" y="135.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" text-anchor="middle" font-weight="600">1950</text>
-<text x="490.0" y="187.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" text-anchor="middle" font-weight="600">The Constitution</text>
-<line x1="406.0" y1="161.0" x2="574.0" y2="161.0" stroke="#6f675c" stroke-width="1.6" marker-end="url(#ar-4)"/>
-<rect x="28" y="304" width="924" height="88" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
-<rect x="28" y="304" width="4" height="88" fill="#8b7434"/>
-<text x="46.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
-<text x="46.0" y="344.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The High Court is not a creation of the Constitution. It is a colonial court that the Constitution</text>
-<text x="46.0" y="362.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">continued, and Article 225 froze its jurisdiction at the 1950 position before adding to it. That is</text>
-<text x="46.0" y="380.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">why the powers of the court differ from state to state even now.</text></svg><figcaption><span class="fignum">Fig 4</span><b>A colonial court, continued and enlarged</b>. The jurisdiction of the High Court before and after the commencement of the Constitution.</figcaption></figure>
-
-<p>The instrument behind all of it is one statute.</p>
-
-<p>The <b>Indian High Courts Act, 1861</b> merged the
-Supreme Court and the Sadar Adalat in each Presidency,</p>
-
-<p>And it empowered the Crown to establish High
-Courts at <b>Calcutta, Bombay and Madras</b> by Letters Patent, a delegation of the royal power to
-create a court rather than a list of the courts themselves.</p>
-
-<p>The Letters Patent for the three were
-issued in <b>1862</b> and amended in <b>1865</b>, which is why a book can say both that the courts date
-from 1861 and that they were established in 1862 without being wrong either time:</p>
-
-<p>1861 is the power,
-1862 is the court.</p>
-
-<p>The Act travelled.</p>
-
-<p>The High Court for the North-Western Provinces was established by Letters Patent on
-<b>17 March 1866</b> under the same Act, and it is the court now known as the <b>Allahabad</b> High
-Court.</p>
-
-<p>It is the largest court in the country, with 160 sanctioned judges, a figure to verify against
-the court's current statement before it is printed as a present count.<sup>‡</sup></p>
-
-<p>One inheritance of that history is still litigated.</p>
-
-<p>In the three Presidency courts a judgment of a
-single judge in the court's <b>ordinary original civil jurisdiction</b> can be appealed to a division
-bench of the same court under <b>clause 15 of the Letters Patent</b>.</p>
-
-<p>That internal appeal, from one
-judge of a court to two judges of the same court, is a Letters Patent appeal, and no court established
-outside the three Presidencies has it in that form.</p>
-
-<h2 id="s16-9" data-num="16.9" data-nav="Below the High Court" data-group="Part 4 · Below and beside"><span class="n">16.9</span>The subordinate judiciary, and the officer with two names</h2>
-
-<p>Five articles run the courts below.</p>
-
-<p><b>Article 233</b> governs the district judge, <b>Article 234</b>
-the rest of the judicial service, <b>Article 235</b> the control over both, <b>Article 236</b> the
-definitions, and <b>Article 237</b> the power to apply the Chapter to magistrates.</p>
-
-<p>The officer at the
-top of the ladder carries two names, because he is a <b>district judge</b> on the civil side and a
-<b>sessions judge</b> on the criminal side, and the same person sits in both capacities in the same
-courthouse.</p>
-
-<P>Appointment is written in one sentence. <b>Article 233(1)</b>: <i>appointments of persons to be, and
-the posting and promotion of, district judges in any State shall be made by the Governor of the State
-in consultation with the High Court exercising jurisdiction in relation to such State.</i> The
-qualification is in <b>Article 233(2)</b>: a person not already in the service of the Union or of a
-State must have been an <b>advocate or a pleader for at least seven years</b>, and the appointment is
-made on the recommendation of the High Court. The seven years is the reason a senior member of the Bar
-can enter the district judiciary directly, which is not possible at the rungs below.</p>
-
-<figure class="fig" data-slug="ch17-ladder"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 688" style="display:block;width:100%;height:auto" data-layout="stack" role="img" aria-label="The subordinate judiciary from the High Court down to the civil judge. The ladder narrows as it rises, and control of every rung below the district judge is vested in the High Court by Article 235."><defs><marker id="ar-5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="688" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Five rungs, and a pyramid of courts</text><rect x="44.0" y="88.0" width="300.0" height="80.5" rx="6" fill="#f1e5e5" stroke="#74383c" stroke-width="1.2"/>
-<text x="58.0" y="108.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" font-weight="600">Elevation to the High Court<tspan x="58.0" dy="17.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Article 217(2)(a): ten years of</tspan><tspan x="58.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">judicial office, and the</tspan><tspan x="58.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">collegium above it</tspan></text>
-<rect x="44.0" y="192.5" width="362.0" height="96.0" rx="6" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.2"/>
-<text x="58.0" y="212.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">District and sessions judge<tspan x="58.0" dy="17.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">the officer with two names; Article 233</tspan><tspan x="58.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">has the Governor appoint in consultation</tspan><tspan x="58.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">with the High Court, and seven years at</tspan><tspan x="58.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">the Bar for a direct entrant</tspan></text>
-<line x1="194.0" y1="172.5" x2="194.0" y2="192.5" stroke="#ddd5c6" stroke-width="1.2" marker-end="url(#ar-5)"/>
-<rect x="44.0" y="312.5" width="424.0" height="65.0" rx="6" fill="#edebe6" stroke="#5a544b" stroke-width="1.2"/>
-<text x="58.0" y="332.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#5a544b" font-weight="600">Additional district and sessions judge<tspan x="58.0" dy="17.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">promotion within the service, under the control</tspan><tspan x="58.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">of the High Court in Article 235</tspan></text>
-<line x1="225.0" y1="292.5" x2="225.0" y2="312.5" stroke="#ddd5c6" stroke-width="1.2" marker-end="url(#ar-5)"/>
-<rect x="44.0" y="401.5" width="486.0" height="65.0" rx="6" fill="#eceef1" stroke="#33475b" stroke-width="1.2"/>
-<text x="58.0" y="421.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">Senior civil judge, and chief judicial magistrate<tspan x="58.0" dy="17.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">promotion within the service, under the control of the</tspan><tspan x="58.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">High Court in Article 235</tspan></text>
-<line x1="256.0" y1="381.5" x2="256.0" y2="401.5" stroke="#ddd5c6" stroke-width="1.2" marker-end="url(#ar-5)"/>
-<rect x="44.0" y="490.5" width="548.0" height="65.0" rx="6" fill="#f3e9e1" stroke="#96603f" stroke-width="1.2"/>
-<text x="58.0" y="510.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">Civil judge, junior division, and judicial magistrate first class<tspan x="58.0" dy="17.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Article 234: entry through the State judicial service</tspan><tspan x="58.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">examination, appointed by the Governor</tspan></text>
-<line x1="287.0" y1="470.5" x2="287.0" y2="490.5" stroke="#ddd5c6" stroke-width="1.2" marker-end="url(#ar-5)"/>
-<rect x="28" y="582" width="924" height="70" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
-<rect x="28" y="582" width="4" height="70" fill="#8b7434"/>
-<text x="46.0" y="601.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
-<text x="46.0" y="621.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">An All India Judicial Service under Article 312 would recruit at the district judge level and no</text>
-<text x="46.0" y="639.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">lower, because Article 312(3) stops the service at that rank.</text></svg><figcaption><span class="fignum">Fig 5</span><b>The ladder below the High Court</b>. The subordinate judiciary rung by rung, with the article that governs each rung and the officer who is a district judge and a sessions judge at once.</figcaption></figure>
-
-<p><b>Article 235</b> is the control clause, and its words are worth keeping.</p>
-
-<blockquote class="box"><span class="tag">Article 235, control over subordinate courts</span>
-<p>The control over district courts and courts subordinate thereto including the posting and promotion of,</p>
-<p>and the grant of leave to, persons belonging to the judicial service of a State and holding any post inferior to the post of district judge shall be vested in the High Court.</p></blockquote>
-
-<p>Control is therefore the High Court's and appointment is the Governor's, and the two are meant to interlock rather than compete.</p>
-
-<p>The service itself, below the district judge, is recruited under <b>Article 234</b> by the Governor in accordance with rules made after consulting the Public Service Commission and the High Court.</p>
-
-<p>That is why a State judicial service examination is conducted by the High Court and the appointment order is issued by the State.</p>
-
-<p>The ladder has three rungs above the trial court and no more.</p>
-
-<p>A civil suit decided by a district
-court reaches the High Court as a <b>first appeal</b>;</p>
-
-<p>A <b>second appeal</b> lies only where a
-substantial question of law arises; and the High Court's decision can be taken to the Supreme Court by
-<b>special leave under Article 136</b>.</p>
-
-<p>So three courts at most stand between a plaintiff and the apex,
-which is the structural reason Indian civil litigation is short on paper and long in time.</p>
-
-<p>The pay and conditions of that service were settled by the Court rather than by a statute.</p>
-
-<p>In
-<b>2002</b>, in All India Judges' Association v.</p>
-
-<p>Union of India, the Supreme Court accepted the Shetty
-Commission's recommendations and directed uniform pay scales, service conditions and allowances for the
-subordinate judiciary across the States, a judgment that is the standard citation for the independence
-of the district judiciary,</p>
-
-<p>And one that a State government ignores at the cost of a contempt
-petition.<sup>‡</sup></p>
-
-<h2 id="s16-10" data-num="16.10" data-nav="Five statutory courts" data-group="Part 4 · Below and beside"><span class="n">16.10</span>Five courts that Parliament invented, and five tribunals beside them</h2>
-
-<p>Beside the constitutional hierarchy there is a statutory one, built because the constitutional courts
-were too slow, too formal or too expensive for the disputes that arrived.</p>
-
-<p>The <b>Family Courts Act of
-1984</b> created courts for marriage and family disputes with conciliation as their first duty, on the
-reasoning of the 59th Law Commission report that a family dispute needs a procedure different from an
-ordinary civil suit.</p>
-
-<p>The <b>Lok Adalat</b> began as a voluntary experiment, the first camp in Gujarat in
-1982, and was given statutory status by the Legal Services Authorities Act of 1987;</p>
-
-<p>Its award is deemed
-to be a decree of a civil court and no appeal lies against it.</p>
-
-<p>The same Act was amended in 2002 to
-create <b>Permanent Lok Adalats</b> for public utility services, with a chairman who is or has been a
-district judge and two members with experience of the service concerned.</p>
-
-<p>The <b>Gram Nyayalayas Act of
-2008</b>, on the 114th Law Commission report, created courts at the village level whose presiding officer
-holds the powers of a judicial magistrate of the first class.</p>
-
-<p>The <b>Commercial Courts Act of 2015</b>,
-on the 253rd report, created commercial courts, commercial appellate courts and commercial divisions
-inside the High Courts for suits above a specified value.</p>
-
-<p>The pattern is the same in all five: a statutory court is created because the ordinary court is too
-slow, and it succeeds to the extent that it can decide without the procedure that made the ordinary
-court slow.</p>
-
-<p>The criticism is also the same in all five, because a parallel structure adds judges and
-buildings, and where the same judges sit in both, it moves the queue rather than shortening it.</p>
-
-<p>Five <b>tribunals</b> sit closer to the High Court than those courts do, and they are the ones a
-question usually confuses.</p>
-
-<p>They exist under two enabling articles: <b>Article 323A</b>, which allows
-Parliament to create administrative tribunals for service matters, and <b>Article 323B</b>, which allows
-a legislature to create tribunals for a list of subjects.</p>
-
-<p>Their appeal routes are not the same, and the
-difference is the examinable part.</p>
-
-<div class="tablewrap">
-<table class="tbl">
-<caption>Five tribunals, their statutes, and where an appeal goes</caption>
-<thead><tr><th>Tribunal</th><th>Statute and date</th><th>Appeal from its order</th></tr></thead>
-<tbody>
-<tr><td>Central Administrative Tribunal</td><td>Administrative Tribunals Act, 1985, under Article 323A</td><td>to a High Court under Articles 226 and 227, after L. Chandra Kumar (1997), and not by direct appeal to the Supreme Court</td></tr>
-<tr><td>Income Tax Appellate Tribunal</td><td>Income-tax Act, 1961, section 252, tracing its origin to 1941</td><td>to the High Court under section 260A</td></tr>
-<tr><td>National Company Law Tribunal</td><td>Companies Act, 2013, section 408; constituted on 1 June 2016</td><td>to the National Company Law Appellate Tribunal, and not to a High Court</td></tr>
-<tr><td>Debts Recovery Tribunal</td><td>Recovery of Debts Due to Banks and Financial Institutions Act, 1993, section 3</td><td>to the Debts Recovery Appellate Tribunal, and then to the High Court by writ</td></tr>
-<tr><td>Armed Forces Tribunal</td><td>Armed Forces Tribunal Act, 2007; established in 2009</td><td>to the Supreme Court under Article 136, because Article 227(4) keeps it outside the High Court's superintendence</td></tr>
-</tbody>
-</table>
-</div>
-
-<p>The Central Administrative Tribunal is the case that changed the rest.</p>
-
-<p>It was created in 1985 and it
-was given the power to exclude the jurisdiction of the High Courts in service matters, which the
-Supreme Court upheld in 1997 only in part:</p>
-
-<p>In <b>L. Chandra Kumar v. Union of India</b> the Court held
-that the power of judicial review under Articles 226 and 227 is part of the basic structure and cannot
-be taken away, so a tribunal's decision remains open to challenge before a High Court.</p>
-
-<p>The Armed Forces
-Tribunal is the exception that proves the rule, because Article 227(4) expressly places a tribunal
-constituted under a law relating to the Armed Forces outside superintendence, and its route runs
-straight to the Supreme Court.<sup>‡</sup></p>
-
-<h2 id="s16-11" data-num="16.11" data-nav="The court that moved" data-group="Part 5 · The record"><span class="n">16.11</span>The court that moved, and then divided</h2>
-
-<p>The High Court of Madhya Pradesh is the clearest case in the country of an institution that has been
-moved, expanded and cut in half without ever being abolished.</p>
-
-<p>It was established at <b>Nagpur on 2
-January 1936</b> by Letters Patent issued under the Government of India Act, 1935, for the Central
-Provinces and Berar.</p>
-
-<p>On <b>1 November 1956</b>, when the States were reorganised and the new Madhya
-Pradesh came into being, the court was deemed to be the High Court of the State and its principal seat
-moved to <b>Jabalpur</b> under the States Reorganisation Act, 1956,</p>
-
-<p>While the court at Nagpur continued
-as a bench of the High Court of Bombay, which is why a litigant in Vidarbha now files in Mumbai's
-court.<sup>‡</sup></p>
-
-<figure class="fig" data-slug="ch17-story"><svg data-story="1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 419" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="story" role="img" aria-label="Four beats in the history of the Madhya Pradesh High Court: the Letters Patent of 1936, the move to Jabalpur in 1956, the permanent benches of 1968, and the creation of a separate High Court for Chhattisgarh in 2000."><defs><marker id="ar-6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="419" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">A court that moved, and then divided</text><g style="--step:0">
-<text x="28.0" y="62.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" font-weight="600">STEP BY STEP</text>
-</g>
-<g style="--step:1">
-<rect x="60.0" y="88.0" width="201.5" height="147.4" rx="9" fill="#f3e9e1" stroke="#96603f" stroke-width="1.3"/>
-<circle cx="82.0" cy="110.0" r="11" fill="#96603f"/>
-<text x="82.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="white" text-anchor="middle" font-weight="600">1</text>
-<text x="106.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">1936</text>
-<text x="78.0" y="137.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Letters Patent<tspan x="78.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">establishes the</tspan><tspan x="78.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Nagpur High Court</tspan></text>
-</g>
-<line x1="263.5" y1="161.7" x2="275.5" y2="161.7" stroke="#6f675c" stroke-width="1.3" marker-end="url(#ar-6)"/>
-<g style="--step:2">
-<rect x="279.5" y="88.0" width="201.5" height="147.4" rx="9" fill="#eceef1" stroke="#33475b" stroke-width="1.3"/>
-<circle cx="301.5" cy="110.0" r="11" fill="#33475b"/>
-<text x="301.5" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="white" text-anchor="middle" font-weight="600">2</text>
-<text x="325.5" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">1956</text>
-<text x="297.5" y="137.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">The court moves to<tspan x="297.5" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Jabalpur with the</tspan><tspan x="297.5" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">new state</tspan></text>
-</g>
-<line x1="483.0" y1="161.7" x2="495.0" y2="161.7" stroke="#6f675c" stroke-width="1.3" marker-end="url(#ar-6)"/>
-<g style="--step:3">
-<rect x="499.0" y="88.0" width="201.5" height="147.4" rx="9" fill="#f1e5e5" stroke="#74383c" stroke-width="1.3"/>
-<circle cx="521.0" cy="110.0" r="11" fill="#74383c"/>
-<text x="521.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="white" text-anchor="middle" font-weight="600">3</text>
-<text x="545.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">1968</text>
-<text x="517.0" y="137.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">The Indore and<tspan x="517.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Gwalior benches are</tspan><tspan x="517.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">made permanent</tspan></text>
-</g>
-<line x1="702.5" y1="161.7" x2="714.5" y2="161.7" stroke="#6f675c" stroke-width="1.3" marker-end="url(#ar-6)"/>
-<g style="--step:4">
-<rect x="718.5" y="88.0" width="201.5" height="147.4" rx="9" fill="#f2eddd" stroke="#8b7434" stroke-width="1.3"/>
-<circle cx="740.5" cy="110.0" r="11" fill="#8b7434"/>
-<text x="740.5" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="white" text-anchor="middle" font-weight="600">4</text>
-<text x="764.5" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">2000</text>
-<text x="736.5" y="137.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Chhattisgarh is<tspan x="736.5" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">carved out, and a</tspan><tspan x="736.5" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">new court takes half</tspan><tspan x="736.5" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">the districts</tspan></text>
-</g>
-<rect x="28" y="277" width="924" height="106" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
-<rect x="28" y="277" width="4" height="106" fill="#8b7434"/>
-<text x="46.0" y="297.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
-<text x="46.0" y="317.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Why it happened: a province of the Central Provinces and Berar needed a court, and after 1956 the</text>
-<text x="46.0" y="335.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">state needed one that sat inside it. What followed: two benches to serve Malwa and the Chambal, and</text>
-<text x="46.0" y="353.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">then a partition of the court itself when Chhattisgarh was made a state. What remains is one</text>
-<text x="46.0" y="371.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">principal seat, two benches, and a sanctioned strength that the state has never filled.</text></svg><figcaption><span class="fignum">Fig 6</span><b>A court that moved, and then divided</b>. The Madhya Pradesh High Court from 1936 to the partition of 2000.</figcaption></figure>
-
-<p>Temporary benches were constituted at <b>Indore and Gwalior</b> the same year and were made permanent
-by presidential notification on <b>28 November 1968</b> under section 51(2) of the same Act.</p>
-
-<p>In 2000 the
-creation of Chhattisgarh took away the districts that became the new State's High Court at Bilaspur,
-and the court at Jabalpur has served the smaller State since then.</p>
-
-<p>The second kind of change is different in law from the first, and that difference is the reason both
-are in this chapter.</p>
-
-<p>Moving a seat is an administrative act: the court remains the same court and only
-its principal place of sitting changes.</p>
-
-<p>Dividing a court's territory is a legislative act: the
-districts leave one court and enter another, and the new court begins with no history of its own.</p>
-
-<p>The
-<b>High Court of Jharkhand</b> is the clearest instance of the second.</p>
-
-<p>It was created at <b>Ranchi on 15
-November 2000</b> under the Bihar Reorganisation Act, 2000, which took the districts of the new State
-out of the Patna High Court's jurisdiction, so that Patna did not move and did not shrink by choice:</p>
-
-<p>It
-lost territory to a court that had not existed the day before. The 1956 move and the 2000 division are
-therefore the two model answers, one for a seat and one for a boundary.</p>
-
-<figure class="fig" data-slug="ch17-timeline"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 483" style="display:block;width:100%;height:auto" data-layout="timeline" role="img" aria-label="A timeline of the High Courts: the Letters Patent courts of 1862 and 1866, the common High Court permitted in 1956, the basic structure holding on writs in 1997, and the new criminal codes of 2024."><defs><marker id="ar-7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="483" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Five dates for the court below</text><line x1="172.0" y1="68.0" x2="172.0" y2="307.0" stroke="#ddd5c6" stroke-width="1.6" marker-end="url(#ar-7)"/>
-<text x="58.0" y="92.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">1862</text>
-<circle cx="172" cy="86" r="7" fill="#96603f" stroke="#fdfcf8" stroke-width="2"/>
-<text x="198.0" y="92.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">High Courts are set up at Calcutta, Bombay and Madras</text>
-<text x="58.0" y="150.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">1866</text>
-<circle cx="172" cy="144" r="7" fill="#33475b" stroke="#fdfcf8" stroke-width="2"/>
-<text x="198.0" y="150.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">A fourth is established at Allahabad</text>
-<text x="58.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">1956</text>
-<circle cx="172" cy="202" r="7" fill="#3e5a4c" stroke="#fdfcf8" stroke-width="2"/>
-<text x="198.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The Seventh Amendment permits one court for two or more<tspan x="198.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">states</tspan></text>
-<text x="58.0" y="266.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" font-weight="600">1997</text>
-<circle cx="172" cy="260" r="7" fill="#74383c" stroke="#fdfcf8" stroke-width="2"/>
-<text x="198.0" y="266.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The writ power is held to be part of the basic structure</text>
-<text x="58.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">2024</text>
-<circle cx="172" cy="318" r="7" fill="#8b7434" stroke="#fdfcf8" stroke-width="2"/>
-<text x="198.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Three new criminal codes change the work of every sessions<tspan x="198.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">court</tspan></text>
-<rect x="28" y="359" width="924" height="88" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
-<rect x="28" y="359" width="4" height="88" fill="#8b7434"/>
-<text x="46.0" y="379.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
-<text x="46.0" y="399.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The two dates that matter to a litigant are the last two. In 1997 the Court held that the writ</text>
-<text x="46.0" y="417.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">jurisdiction cannot be taken away even by an amendment, and in 2024 the codes changed the procedure</text>
-<text x="46.0" y="435.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">that every appeal below the High Court runs on.</text></svg><figcaption><span class="fignum">Fig 7</span><b>Five dates</b>. The High Court at five moments between 1862 and 2024.</figcaption></figure>
-
-<h2 id="s16-12" data-num="16.12" data-nav="Madhya Pradesh" data-group="Part 6 · Madhya Pradesh and the present"><span class="n">16.12</span>Madhya Pradesh: Jabalpur, Indore, Gwalior</h2>
-
-<figure class="fig" data-slug="ch17-mp"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 456" style="display:block;width:100%;height:auto" data-layout="bars" role="img" aria-label="Three bars for the Madhya Pradesh High Court in September 2026: fifty three sanctioned posts, thirty eight judges serving and fifteen vacancies, about twenty eight per cent."><defs><marker id="ar-8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="456" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">The court and its vacancies</text><line x1="320.0" y1="74.0" x2="320.0" y2="236.0" stroke="#6f675c" stroke-width="1.4"/>
-<line x1="320.0" y1="236.0" x2="886.0" y2="236.0" stroke="#6f675c" stroke-width="1.4" marker-end="url(#ar-8)"/>
-<text x="306.0" y="112.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" text-anchor="end">Sanctioned strength</text>
-<rect x="322.0" y="96.0" width="540.0" height="24.0" rx="4" fill="#33475b" stroke="#33475b" stroke-width="0"/>
-<text x="872.0" y="113.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">53</text>
-<text x="306.0" y="158.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" text-anchor="end">Serving, September 2026</text>
-<rect x="322.0" y="142.0" width="387.2" height="24.0" rx="4" fill="#96603f" stroke="#96603f" stroke-width="0"/>
-<text x="719.2" y="159.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" font-weight="600">33</text>
-<line x1="718.2" y1="154.0" x2="734.1" y2="154.0" stroke="#74383c" stroke-width="1.5"/>
-<text x="743.1" y="159.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">38</text>
-<text x="306.0" y="204.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" text-anchor="end">Vacant</text>
-<rect x="322.0" y="188.0" width="152.8" height="24.0" rx="4" fill="#74383c" stroke="#74383c" stroke-width="0"/>
-<text x="484.8" y="205.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" font-weight="600">20</text>
-<line x1="483.8" y1="200.0" x2="499.8" y2="200.0" stroke="#74383c" stroke-width="1.5"/>
-<text x="508.8" y="205.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" font-weight="600">15</text>
-<text x="886.0" y="258.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" text-anchor="end">judges</text>
-<text x="44.0" y="276.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">53 sanctioned, 38 serving, 15 vacant: about 28 per cent of the court is empty</text>
-<rect x="28" y="296" width="924" height="124" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
-<rect x="28" y="296" width="4" height="124" fill="#8b7434"/>
-<text x="46.0" y="316.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
-<text x="46.0" y="336.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">53 less 38 is 15, and 53 less 20 is 33: a vacancy count printed without the strength beside it can</text>
-<text x="46.0" y="354.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">be wrong by eighteen judges and still look like a number. That is why the three bars are read</text>
-<text x="46.0" y="372.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">together. The gap is the ordinary condition of the High Courts, and the sanction has stood at 53 in</text>
-<text x="46.0" y="390.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">recent years; it is filled only when the collegium and the government agree, which is the point the</text>
-<text x="46.0" y="408.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">chapter makes about capacity rather than money.</text></svg><figcaption><span class="fignum">Fig 8</span><b>Fifty three posts, thirty eight judges</b>. The sanctioned and working strength of the Madhya Pradesh High Court, and the fifteen vacancies between them.</figcaption></figure>
-
-<p><b>MP 1 · The court and its seats.</b></p>
-
-<p>The principal seat is at <b>Jabalpur</b>, with permanent
-benches at <b>Indore and Gwalior</b>.</p>
-
-<p>The Indore bench serves the Malwa districts and the Gwalior bench
-the Chambal districts, and a litigant in Bhopal files at Jabalpur or, where the subject matter allows,
-at Indore.<sup>‡</sup></p>
-
-<p><b>MP 2 · The founding.</b></p>
-
-<p>The court is older than the State it now serves.</p>
-
-<p>The High Court of
-Judicature at <b>Nagpur</b> was established on <b>2 January 1936</b> by Letters Patent issued under
-section 219 of the Government of India Act, 1935, for the Central Provinces and Berar, so the
-institution that decides Madhya Pradesh's writ petitions was created</p>
-
-<p>For a province that no longer
-exists.</p>
-
-<p>The move to Jabalpur came on <b>1 November 1956</b> under the States Reorganisation Act, 1956,
-and the benches at Indore and Gwalior, temporary from that year, became permanent by presidential
-notification on <b>28 November 1968</b> under section 51(2) of the same Act.</p>
-
-<p><b>MP 3 · The strength.</b></p>
-
-<p>The sanctioned strength is <b>53</b>, made up of <b>40</b> permanent and
-<b>13</b> additional judgeships.</p>
-
-<p>The working strength reported for September 2026 is <b>38</b> judges in position against the
-<b>53</b> sanctioned, which leaves <b>15</b> posts vacant, <b>about 28 per cent</b> of the court.</p>
-
-<p>All
-three numbers are printed together, because a vacancy count alone tells a reader nothing without the
-strength it is measured against.<sup>‡</sup></p>
-
-<p><b>MP 4 · The Chief Justice.</b></p>
-
-<p>The Chief Justice is appointed by the President by warrant after
-consultation under Article 217(1), and the seat has changed hands more than once since 2024.</p>
-
-<p>This
-chapter therefore names the office, the article and the date of the appointment, and not the person, and
-the name of the present incumbent is to verify from the court's official record before print.</p>
-
-<p><b>MP 5 · ADM Jabalpur.</b></p>
-
-<p>The State's most consequential case is also its most regretted.</p>
-
-<p>In
-Additional District Magistrate, Jabalpur v.</p>
-
-<p>Shivkant Shukla, in <b>1976</b>, the Supreme Court held by
-<b>4 to 1</b> that during a proclaimed Emergency no person had the right to move a High Court under
-Article 226</p>
-
-<p>For <b>habeas corpus</b>, because the detention was lawful under the order that authorised
-it.</p>
-
-<p>The dissent was Justice H.</p>
-
-<p>R.</p>
-
-<p>Khanna's, and it cost him the chief justiceship.</p>
-
-<p>The majority view
-was disapproved in <b>2017</b>, in K.</p>
-
-<p>S. Puttaswamy v. Union of India, where the Court held that the
-right to life and personal liberty under Article 21 survives even a proclamation of emergency, and
-ADM Jabalpur is now cited as the case that was wrong.<sup>‡</sup></p>
-
-<p><b>MP 6 · The subordinate courts and the writ docket.</b></p>
-
-<p>Below the court are the district and
-sessions courts in each of the State's districts, with the civil judges and chief judicial magistrates
-below them, and the High Court controls posting, promotion and discipline under Article 235.</p>
-
-<p>The bulk of
-the court's own work is the writ petition under Article 226, with the supervisory petition under Article
-227 filed against the State government and its departments, municipal bodies and revenue authorities.</p>
-
-<p>It is the forum in which the State's land records, service matters and tender disputes are decided, and
-its arrears are the reason the vacancy figure matters.</p>
-
-<p><b>MP 7 · The statutory courts in the State.</b></p>
-
-<p>The State has district and State consumer
-commissions, family courts in the larger districts, lok adalats organised by the State Legal Services
-Authority, and a commercial court at Indore and at Jabalpur, all of them under the Acts described in
-16.10.</p>
-
-<p><b>The three numbers, and the vacancy they leave.</b></p>
-
-<p>The sanctioned strength of the High Court of
-Madhya Pradesh is <b>53</b>, being <b>40</b> permanent and <b>13</b> additional judges, and <b>38</b> were
-in position in September 2026, which is <b>15</b> vacancies, <b>about 28 per cent</b> of the sanctioned
-strength.</p>
-
-<p>The vacancy is the number to carry into a mains answer,
-because it is the same point the Supreme Court chapter makes about capacity: the sanction is not the
-constraint, the appointment machinery is.</p>
-
-<h2 id="s16-15" data-num="16.13" data-nav="All India Judicial Service" data-group="Part 6 · Madhya Pradesh and the present"><span class="n">16.13</span>The All India Judicial Service: the power, the limit, the case</h2>
-
-<p>The courts below the High Court are recruited by the States, and the Constitution has always
-contained a power to change that, which has never been used.</p>
-
-<p><b>Article 312(1)</b> allows Parliament to
-create an <b>All India Judicial Service</b> common to the Union and the States,</p>
-
-<p>But only if the Council
-of States first passes a resolution by a majority of not less than <b>two thirds of the members present
-and voting</b> that it is necessary or expedient in the national interest.</p>
-
-<p>The power is therefore not
-the Union's to use at will: the Rajya Sabha opens the door, and Parliament legislates through it.</p>
-
-<p>The
-judicial service was added to the article by the Constitution (Forty-second Amendment) Act, 1976, which
-is why a provision that reads as though it were original is a child of the Emergency
-amendments.<sup>‡</sup></p>
-
-<p>The limit is in <b>Article 312(3)</b>.</p>
-
-<p>The All India Judicial Service <b>shall not include any post
-inferior to that of a district judge</b>, so the service, if created, would recruit at the rank of
-district judge and above,</p>
-
-<p>And every post below that rank would remain a State matter under Article 234.</p>
-
-<p>A proposal to recruit civil judges through a common examination is therefore not an All India Judicial
-Service at all, and a question that conflates the two is testing exactly this clause.</p>
-
-<p>The idea has judicial encouragement and no statute.</p>
-
-<p>In <b>1991 and 1992</b>, in All India Judges'
-Association v.</p>
-
-<p>Union of India, the Supreme Court directed the Union to consider creating the service
-under Article 312, observing that a common service could raise the standard of recruitment to the
-subordinate judiciary and insulate it from local pressure.</p>
-
-<p>The direction has been repeated since, and
-the States have resisted it on the ground that a common service would take away their control over the
-judiciary they fund and administer.</p>
-
-<p>The result is a provision that has stood for fifty years with a
-majority requirement attached to it and no Act behind it, and a reader should be able to say both
-things: that the power exists, and that nothing has been done under it.</p>
-
-<div class="tablewrap"><table class="tbl">
-<caption>The All India Judicial Service, and the door that has never been opened</caption>
-<thead><tr><th>Item</th><th>The provision</th></tr></thead>
-<tbody>
-<tr><td>The power</td><td>Article 312(1) allows Parliament to create an All India Judicial Service common to the Union and the States</td></tr>
-<tr><td>The condition</td><td>Only if the Council of States first passes a resolution by a majority of not less than two thirds of the members present and voting that it is necessary or expedient in the national interest</td></tr>
-<tr><td>Whose power it therefore is</td><td>Not the Union's to use at will: the Rajya Sabha opens the door, and Parliament legislates through it</td></tr>
-<tr><td>The record</td><td>The power has never been used</td></tr>
-</tbody></table></div>
-
-
-<h2 id="s16-16" data-num="16.14" data-nav="Lok Adalat, Gram Nyayalaya, mediation" data-group="Part 5 · The record"><span class="n">16.14</span>Lok Adalat, Gram Nyayalaya, mediation: the three that settle</h2>
-
-<p>Three of the devices described in 16.10 deserve their own station, because a question about them
-asks for a section number and not for a description.</p>
-
-<p>Each is a court or a process created to end a
-dispute without a judgment, and the difference between them is where the ending comes from: an award,
-a decree, or an agreement.</p>
-
-<p><b>The Lok Adalat ends a case by award.</b></p>
-
-<p>Lok Adalats are organised under <b>section 19</b> of the
-Legal Services Authorities Act, 1987 by the State Legal Services Authorities, the District Legal
-Services Authorities and the Supreme Court Legal Services Committee, and the court that holds the
-case refers it to them.</p>
-
-<p>The award is made under <b>section 21</b>, it is <b>deemed to be a decree of a
-civil court</b>, and <b>no appeal lies against it</b>.</p>
-
-<p>That last clause is the whole design: a party
-who agrees before a Lok Adalat has agreed, and the agreement is not a finding that can be appealed.</p>
-
-<p>The subject matter is limited by section 20, which keeps out a non-compoundable offence and a matter
-that the parties cannot lawfully settle, and the Lok Adalat has no power to decide a case the parties
-do not settle,</p>
-
-<p>So a reference that fails returns to the court it came from.</p>
-
-<p><b>The Gram Nyayalaya ends a case by decree, from a court of its own.</b></p>
-
-<p>Gram Nyayalayas are
-established under the <b>Gram Nyayalayas Act, 2008</b>, which is <b>Act 4 of 2009</b>, and each one is a
-court of a <b>Judicial Magistrate of the First Class</b> for the village or group of villages named in
-the notification, with civil</p>
-
-<p>And criminal jurisdiction over the subject matter listed in the Act.</p>
-
-<p>The
-presiding officer is appointed by the Governor in consultation with the High Court, holds the powers of
-a first class magistrate, and follows a summary procedure with conciliation attempted first.</p>
-
-<p>The Act
-was brought into force on <b>2 October 2009</b>, and the number of nyayalayas actually notified has
-always been far below the number the Act contemplated, which is the honest answer to a question that
-asks whether the institution works.<sup>‡</sup></p>
-
-<p><b>Mediation ends a case by agreement, and the agreement is the problem.</b></p>
-
-<p>The <b>Mediation Act,
-2023</b> received assent in September 2023 and was brought into force only in part by notification
-<b>S.O. 4384(E) of 9 October 2023</b>, which commenced sections 1, 3, 26, 31 to 38, 45 to 47, 50 to 54
-and 56 to 57.</p>
-
-<p>The enforcement provision is <b>section 27</b>, and it is not among the sections
-commenced, so <b>no mediated settlement can yet be described as enforceable as a decree of a civil
-court</b>.</p>
-
-<p>A question that treats the Act as fully in force is therefore wrong on the commencement
-notification and not merely on the date, and the correction is worth memorising:</p>
-
-<p>The part that was
-brought into force regulates mediators and mediation proceedings, and the part that would make a
-settlement enforceable has been left out.<sup>‡</sup></p>
-
-<div class="tablewrap">
-<table class="tbl">
-<caption>Three ways to end a dispute without a judgment, and the question each one answers</caption>
-<thead><tr><th>Device</th><th>Source</th><th>What ends the dispute</th><th>Where it can be challenged</th></tr></thead>
-<tbody>
-<tr><td>Lok Adalat</td><td>sections 19 and 21, Legal Services Authorities Act, 1987</td><td>an award deemed to be a decree of a civil court</td><td>nowhere by appeal; the award is final, and only a writ lies</td></tr>
-<tr><td>Permanent Lok Adalat</td><td>Legal Services Authorities (Amendment) Act, 2002</td><td>an award in a public utility service dispute</td><td>on the limited grounds in the Act, and not on merits</td></tr>
-<tr><td>Gram Nyayalaya</td><td>Gram Nyayalayas Act, 2008, Act 4 of 2009</td><td>a decree of a Judicial Magistrate of the First Class</td><td>by appeal to the sessions court or the district court, as the Act provides</td></tr>
-<tr><td>Mediation under the 2023 Act</td><td>Mediation Act, 2023, commenced in part on 9 October 2023</td><td>a mediated settlement agreement</td><td>by challenge to the settlement, and section 27 is not yet in force</td></tr>
-</tbody>
-</table>
-</div>
-
-<p>The three are often taught as one family of alternatives, and they are not.</p>
-
-<p>A Lok Adalat is a
-forum that converts an agreement into a decree; a Gram Nyayalaya is a court that decides; mediation is
-a process that produces an agreement which, on the present commencement, is not yet a decree.</p>
-
-<p>The
-order in which a student should place them is therefore not by age but by what the citizen receives at
-the end: an award, a judgment, or a document that has nowhere yet to be enforced.</p>
-
-<p><b>The Mediation Act, and the sections that are not yet in force.</b></p>
-
-<p>The Mediation Act, 2023
-received assent in <b>September 2023</b> and was brought into force <b>only in part</b> by notification</p>
-
-<p><b>S.O. 4384(E) of 9 October 2023</b>, which commenced sections <b>1, 3, 26, 31 to 38, 45 to 47, 50 to 54
-and 56 to 57</b>.</p>
-
-<p>Sections <b>4 to 30</b> did not come into force, and the enforcement provision is
-section <b>27</b> and not section 28, so no mediated settlement may yet be described as enforceable as a
-decree of a civil court.</p>
-
-<p>It is the freshest example in the book of a statute that exists, has been
-notified, and is not yet fully operative, and it belongs in an answer on alternative dispute resolution
-for exactly that reason.</p>
-
-<h2 id="s16-13" data-num="16.15" data-nav="Current affairs" data-group="Part 6 · Madhya Pradesh and the present"><span class="n">16.15</span>Current affairs: two windows</h2>
-<article class="ca" data-id="CA-0018" data-date="2020" data-kind="report"
- data-instrument="the e-Committee report on virtual hearings, e-filing and paperless courts, which began as an emergency in 2020" data-subject-home="s16-13"
- data-secondary-homes="s16-0" data-digest-home="sA-0"
- data-older-context-link="none" data-cross-subject="GS-II polity"
- data-status="in force" data-commenced="the e-Committee report on virtual hearings, e-filing and pap"
- data-as-of="2026-11-01" data-review-by="2027-08-28"
- data-source="The e-Committee report named in the paragraph above this block, read with the High Court record of 2020"
- data-why-it-changes="The working pattern of the High Courts changed in this period and did not change back, which is a fact about the courts and not about their rules."
- data-later-status="unchanged">
-<p><b>Window one, 2020 to 2024.</b></p>
-
-<p>The judiciary's working pattern changed and did not change back.</p>
-
-<p>Virtual hearings, e-filing and paperless courts, which began as an emergency in 2020, became permanent
-features of the High Courts, and the e-Committee of the Supreme Court reported that the High Courts</p>
-
-<p>And
-the Supreme Court together conducted more than <b>2.5 crore hearings</b> by video conferencing between
-March 2020 and April 2024, a figure to verify against the Committee's own report before it is
-printed.<sup>‡</sup></p>
-
-<p>The tribunals were reorganised in the same window, and the litigation over the reorganisation
-matters more than the statute.</p>
-
-<p>The <b>Tribunals Reforms Act, 2021</b>, being Act 33 of 2021, dissolved
-the appellate bodies created under <b>nine</b> Acts, among them the Film Certification Appellate
-Tribunal and the Intellectual Property Appellate Board, and moved their appellate work to the High
-Courts</p>
-
-<p>And, for copyright, to the commercial courts.</p>
-
-<p>In <b>July 2021</b>, in Madras Bar Association v.</p>
-
-<p>Union of India, the Supreme Court struck down the provisions of the Tribunals Reforms Ordinance that
-fixed a <b>four year tenure</b> for tribunal members and required a <b>minimum age of 50</b>, holding
-that they interfered with judicial independence.</p>
-
-<p>A tribunal whose members serve at the pleasure of the
-executive for four years is not a court that can be trusted with a citizen's case against the
-executive, which is the sentence the case stands for.</p>
-
-<p>On <b>1 July 2024</b> the three criminal codes replaced the older three for every case filed after
-that date.</p>
-
-<p>The <b>Bharatiya Nyaya Sanhita, 2023</b> replaced the Penal Code of 1860, the <b>Bharatiya
-Nagarik Suraksha Sanhita, 2023</b> replaced the Code of Criminal Procedure of 1973, and the <b>Bharatiya
-Sakshya Adhiniyam, 2023</b> replaced the Evidence Act of 1872, under Gazette notifications S.O. 850(E)</p>
-
-<p>And 851(E) of 24 February 2024.</p>
-
-<p>For a High Court the change is procedural before it is substantive: the
-appeal, the revision, the bail application and the confirmation of a death sentence all run on the new
-Code, and the courts issued practice directions through 2024 and 2025 for the transition.</p>
-
-<p><b>Window two, 2024 to today.</b></p>
-
-<p>The vacancy problem became the standing complaint, and the
-Government's own numbers are the ones to quote.</p>
-
-<p>Against a sanctioned strength of <b>1,122</b> judges
-across the 25 High Courts, <b>781</b> were in position</p>
-
-<p>And <b>341</b> posts were vacant as on <b>3 August
-2026</b>, a vacancy rate of about <b>30 per cent</b>, which is the figure the Law Ministry gave the
-Council of States in July 2026.</p>
-
-<p><sup>‡</sup> The sanction itself has not moved since 2019: it has stood at
-1,122 across the 25 courts, while the working strength has moved between <b>687</b> in 2021 and
-<b>818</b> in 2025.</p>
-
-<p>The conclusion the pair supports is precise and worth writing: the shortfall is a
-hiring problem and not a sanction problem, because Parliament has provided the posts and the appointments
-have not been made.</p>
-
-<p>Two things in this window are deliberately left as descriptions rather than numbers.</p>
-
-<p>The <b>collegium
-and the executive</b>:</p>
-
-<p>In 2024 the Supreme Court, hearing a petition on the delay in processing collegium
-recommendations, recorded that reiterated names must be acted on within a reasonable time, and the
-exact date, bench</p>
-
-<p>And order are to verify against the Court's own record before they are
-printed.</p>
-
-<p><sup>‡</sup> And <b>e-filing</b>: the e-Committee's model rules of 2021 were adopted by the High
-Courts in stages, so this chapter prints the phase and the date and never a bare count of courts.</p>
-
-<p>For pendency the only source a student should quote is the <b>National Judicial Data Grid</b>, which
-reports from the courts themselves rather than from an estimate, and any figure taken from it must carry
-the date it was read, because the grid moves daily.</p>
-
-<p>The grid is a reporting layer and not a court, and
-it is the reason a question about arrears can be answered with a date instead of an adjective.</p>
-</article>
-
-<p><b>The courts became partly digital inside this period, and the change is admissible here
-because it is about access to the court and not about the courtroom's furniture.</b></p>
-
-<p>The <b>e-Courts Phase III</b> project was approved in <b>September 2023</b> for the years to 2027,
-and it is the phase that moves the system from a digitised register to a set of <b>digital courts</b>:
-paperless filing and hearing, a uniform case numbering across the country, live transcription, and a
-litigant who can follow a matter without coming to the building. Phases I and II put the cause lists
-and the orders online; Phase III is meant to put the <b>proceeding</b> there.</p>
-
-<p><b>Live streaming is the part to state carefully.</b> The Supreme Court livestreamed its
-Constitution Bench hearings from <b>September 2022</b>, and several High Courts now stream their own
-proceedings. The source of the practice is not a statute but the Court's own rules and its reading of
-<b>Article 129</b> and, for a High Court, <b>Article 215</b>, which make each court a court of record; the
-judgment in <i>Swapnil Tripathi</i> in 2018 is what turned that into a presumption of openness rather than
-a favour granted case by case.</p>
-
-<p>The exam point is the limit. Openness is now the <b>rule</b>, but it is not absolute: the court may
-refuse or restrict a stream where a witness, a victim or a juvenile is before it, and no one has a
-<b>right</b> to be filmed. What the litigant has gained is a right to <b>attend</b> in a form that is not
-physical, which is exactly what Article 21 and the open court principle together produce.</p>
-
-<h2 id="s16-14" data-num="16.16" data-nav="The card" data-group="Part 6 · Madhya Pradesh and the present"><span class="n">16.16</span>The card, and what this chapter admits</h2>
-
-<div class="box card" data-card="s16-14"><span class="tag">The card · The High Courts</span>
-<p><b>The courts.</b> Twenty five, of which three are common; and of the eight union territories two have a court of their
-own, Delhi since 1966 and Jammu and Kashmir and Ladakh since 2019. Articles 214 to 231.</p>
-<p><b>The judge.</b> Appointed by the President on the advice of the collegium, ten years at the bar or
-on the bench, retires at sixty two, removed only by address, transferable after consultation.</p>
-<p><b>The money.</b> Salary and expenses on the state Consolidated Fund, pension on the Consolidated
-Fund of India.</p>
-<p><b>The powers.</b> Original, writ under Article 226 which is wider than Article 32, appellate,
-supervisory under Article 227, control under Article 235, court of record, judicial review.</p>
-<p><b>The courts below.</b> District and sessions, civil judge and chief judicial magistrate, judicial
-magistrates, with appointment by the Governor and control by the High Court.</p>
-<p><b>The statutory courts.</b> Family courts 1984, lok adalats 1987, permanent lok adalats 2002, gram
-nyayalayas 2008, commercial courts 2015.</p>
-<p class="hi">संक्षेप में: उच्च न्यायालय संविधान से पहले का न्यायालय है, पर अनुच्छेद 226 की शक्ति उसे संविधान ने दी, और वही शक्ति सर्वोच्च न्यायालय से अधिक व्यापक है।</p>
-</div>
-
-<div class="box">
-<p><b>The ten numbers a reader must keep.</b> If the chapter is remembered as ten figures and
-nothing else, these are the ten, and each one is dated or sourced where it appears above.</p>
-<ul class="rail">
-<li><b>25</b> High Courts, of which three serve more than one State (16.1).</li>
-<li><b>28</b> States, each with a High Court or a share of one (16.1).</li>
-<li><b>8</b> Union territories, of which 2 have a High Court of their own, Delhi and Jammu and Kashmir and Ladakh (16.1).</li>
-<li><b>1,122</b> judges sanctioned across the 25 courts, unchanged since 2019 (16.15).</li>
-<li><b>781</b> judges in position against that sanction, as on 3 August 2026 (16.15).</li>
-<li><b>341</b> posts vacant on the same date, a vacancy rate of about 30 per cent (16.15).</li>
-<li><b>62</b> years, the age at which a High Court judge retires under Article 217(1) (16.4).</li>
-<li><b>5</b> writs in Article 226, the same five that Article 32 names (16.7).</li>
-<li><b>53</b> judges sanctioned for the High Court of Madhya Pradesh (16.12).</li>
-<li><b>1968</b>, the year the Indore and Gwalior benches became permanent, on 28 November (16.12).</li>
-</ul>
-</div>
-
-<p><b>What this chapter admits.</b></p>
-
-<p>The institutional description follows Articles 214 to 237 and the
-shelf's chapter 34, including its account of the ten safeguards and the five statutory courts, and
-nothing in the constitutional text has been reconstructed.</p>
-
-<p>Five things are marked, because they come
-from outside the shelf, or will change, or both: the founding dates of this State's court, Nagpur on 2
-January 1936 and the two benches made permanent on 28 November 1968;</p>
-
-<p>The working strength and the
-vacancy figures, which are a 2026 statement and not a constitutional fact; the appeal routes of the
-five tribunals in 16.10, which rest on later statutes and on L.</p>
-
-<p>Chandra Kumar; the All India Judicial
-Service direction of 1991 and 1992, which is an observation of the Court and not a statute; and the
-partial commencement of the Mediation Act, 2023, which is a notification that can be amended.</p>
-
-<p>Two things are deliberately withheld.</p>
-
-<p>No Chief Justice is named: the block for 16.12 asks that the
-name be verified, and a name that carries a verify mark is a name not yet printed.</p>
-
-<p>And no table of the
-twenty five courts with their seats, benches and sanctioned strengths is given, because that data moves
-with every notification and because composition data is drawn in this course and not tabulated,</p>
-
-<p>So the
-reader who needs the list should use each court's own website.</p>
-
-<p>The chapter does not claim that the
-All India Judicial Service exists, and does not claim that a mediated settlement is enforceable today,
-because the first has no Act behind it and the second has no commencement.</p>
-
-
-
-
-
-<section class="recall" data-recall="6">
-<h3>Retrieval check, six questions</h3>
-<p>Answer first, then scroll. Questions 1 to 3 are factual, 4 to 6 are relational, and every answer is stated in the sections above.</p>
-<ol class="recall">
-<li>Which article requires a High Court for each state?</li>
-<li>How does Article 226 differ from Article 32?</li>
-<li>What does Article 227 confer?</li>
-<li>Why is the High Court described as the court that moved?</li>
-<li>What is the significance of the five statutory courts in this chapter?</li>
-<li>Why is the transfer power in Article 222 controversial?</li>
-</ol>
-<h4>Answers</h4>
-<div class="tablewrap"><table class="tbl recall">
-<caption>Answers to the six questions, in order</caption>
-<thead><tr><th>No.</th><th>The answer, with the section it comes from</th></tr></thead>
-<tbody>
-<tr><td>1</td><td>Article 214 (section on the court below).</td></tr>
-<tr><td>2</td><td>Article 226 lets a High Court issue writs for the enforcement of fundamental rights and for any other purpose, which makes it wider than Article 32 and not itself a fundamental right (section on jurisdiction).</td></tr>
-<tr><td>3</td><td>Superintendence over all courts and tribunals throughout the territories in relation to which the High Court exercises jurisdiction (section on jurisdiction).</td></tr>
-<tr><td>4</td><td>Because the Constitution left the number and location of benches to the executive and the judiciary, and benches were created in response to political and regional demand. The court that the text creates for a state is therefore a court that may sit somewhere other than the capital.</td></tr>
-<tr><td>5</td><td>They are courts created by statute rather than by the Constitution, which is how the state supplies the tribunals and subordinate forums that the Constitution does not name. Their existence is a measure of how much of the judicial system sits outside the constitutional text.</td></tr>
-<tr><td>6</td><td>Because it allows a judge to be moved between High Courts without consent, which the Court has read as a power to be exercised in the public interest and not as a disciplinary device. The text gives no reason and no procedure, so the meaning of the power has been settled by the cases.</td></tr>
-</tbody></table></div>
-</section>
-
-<h2 id="panel-17-high-courts">The revision panel</h2>
-<p>Four parts, and each one is a reading of the chapter and not a new fact: the articles it names most, the cases it names at all, the years it prints, and the provisions the State station names.</p>
-<h3>The key articles, and where each is argued</h3>
-<div class="tablewrap"><table><thead><tr><th>article</th><th>named how often</th><th>the station that argues it</th></tr></thead><tbody>
-<tr><td><b>Article 226</b></td><td>14</td><td>16.0 The court most litigants reach</td></tr>
-<tr><td><b>Article 217</b></td><td>11</td><td>16.2 Composition and appointment, from the text to the collegium</td></tr>
-<tr><td><b>Article 227</b></td><td>9</td><td>16.7 Seven heads of jurisdiction, and the writ that is wider here than in Delhi</td></tr>
-<tr><td><b>Article 214</b></td><td>6</td><td>16.0 The court most litigants reach</td></tr>
-<tr><td><b>Article 215</b></td><td>5</td><td>16.0 The court most litigants reach</td></tr>
-<tr><td><b>Article 222</b></td><td>5</td><td>16.4 Sixty two, removal, and the transfer without a hearing</td></tr>
-</tbody></table></div>
-<h3>The cases, and what each one settled</h3>
-<div class="tablewrap"><table><thead><tr><th>the case</th><th>year</th><th>the doctrine</th></tr></thead><tbody>
-<tr><td><b>S. P. Gupta v. Union of India</b></td><td>1981</td><td>The Chief Justice of India has a primacy in the appointment of judges, and the court recognised the collegium in the judges transfer case.</td></tr>
-<tr><td><b>Supreme Court Advocates-on-Record Association v. Union of India</b></td><td>1993</td><td>The opinion of the Chief Justice of India, formed in consultation with the senior judges, has primacy in a judicial appointment, and the executive may not override it.</td></tr>
-<tr><td><b>Justice K. S. Puttaswamy v. Union of India</b></td><td>2017</td><td>Privacy is a fundamental right under Article 21, and a restriction on it must pass the three tests of legality, necessity and proportionality.</td></tr>
-<tr><td><b>Madras Bar Association v. Union of India</b></td><td>2021</td><td>The National Company Law Appellate Tribunal must be headed by a judge or a person with the qualification the statute states, and the vacancies in the tribunals are a matter for the court.</td></tr>
-</tbody></table></div>
-<h3>The years it prints, in order</h3>
-<div class="tablewrap"><table><thead><tr><th>year</th><th>where the chapter prints it</th></tr></thead><tbody>
-<tr><td><b>1860</b></td><td>16.15</td></tr>
-<tr><td><b>1861</b></td><td>16.8</td></tr>
-<tr><td><b>1862</b></td><td>16.0</td></tr>
-<tr><td><b>1865</b></td><td>16.8</td></tr>
-<tr><td><b>1866</b></td><td>16.0</td></tr>
-<tr><td><b>1872</b></td><td>16.15</td></tr>
-<tr><td><b>1935</b></td><td>16.11</td></tr>
-<tr><td><b>1936</b></td><td>16.11</td></tr>
-</tbody></table></div>
-<h3>The State paper: what the Madhya Pradesh station names</h3>
-<div class="box mp"><span class="tag">MP 1 · Madhya Pradesh</span><p>The station <b>16.12 Madhya Pradesh: Jabalpur, Indore, Gwalior</b> names Article 217, Article 226, Article 21, Article 235, Article 227, and those are the provisions a State commission asks by name.</p></div>
-<p>Sources. The chapter above, read back: the articles are its own citations, the cases are the doctrines index matched against its own text, and the years are its own dates.</p></div></div></div>
-<nav class="booknav"><a href="16-supreme-court.html">← Ch. 15</a><span class="sep">·</span><a href="index.html">Contents</a><span class="sep">·</span><a href="18-emergency.html">Ch. 17 →</a></nav>
+<header class="header-bar">
+  <div class="brand">StudyForge Polity . Part VI: The States</div>
+  <nav class="nav-links">
+    <a href="16-supreme-court.html">Prev: Supreme Court</a>
+    <a href="../blueprint-studio.html">Blueprint Studio</a>
+    <a href="18-emergency-provisions.html">Next: Emergency</a>
+  </nav>
+</header>
+
+<main class="container">
+  <section class="hero-card">
+    <span class="hero-badge">Part VI . Chapters V &amp; VI: High Courts &amp; Subordinate Judiciary (Articles 214 to 237)</span>
+    <h1 class="hero-title">Chapter 17: High Courts &amp; MP High Court Jabalpur</h1>
+    <p class="hero-desc">
+      A forensic analysis of the High Courts, contrasting Article 226 and Article 32 writ scopes, administrative superintendence under Article 227, the historical origins of the Madhya Pradesh High Court (1936 Nagpur Letters Patent, 1956 Jabalpur shifting, Henry Irwin architecture, Gwalior and Indore permanent benches), Subordinate Court hierarchy, and grassroots justice under NALSA, Lok Adalats, and Gram Nyayalayas.
+    </p>
+  </section>
+
+  <!-- STATION 17.1: HIGH COURT WRITS & MP HIGH COURT -->
+  <article class="station-card" id="station-17-1">
+    <div class="station-header">
+      <h2 class="station-title">Station 17.1: High Courts: Article 226 Scope &amp; MP High Court Jabalpur Heritage</h2>
+      <span class="station-tag">Fact Range: F-17-001 to F-17-010</span>
+    </div>
+
+    <div class="scaffold-grid">
+      <div class="scaffold-box trigger">
+        <div class="scaffold-label">1. Catalyst / Trigger</div>
+        <div class="scaffold-text">
+          Decentralizing constitutional review required powerful state-level high courts capable of enforcing fundamental rights and checking arbitrary executive orders without requiring litigants to travel to the national capital.
+        </div>
+      </div>
+      <div class="scaffold-box mechanism">
+        <div class="scaffold-label">2. Statutory Mechanism</div>
+        <div class="scaffold-text">
+          Article 214: High Court for each state. Article 226: Issues writs for Fundamental Rights and "any other purpose". Article 227: Superintendence over all courts and tribunals. MP High Court established by 1936 Letters Patent at Nagpur; shifted to Jabalpur in 1956; permanent benches at Gwalior and Indore (1968).
+        </div>
+      </div>
+      <div class="scaffold-box outcome">
+        <div class="scaffold-label">3. Institutional Outcome</div>
+        <div class="scaffold-text">
+          Guarantees accessible state-level constitutional protection, while maintaining unified judicial standards under the Supreme Court. MP High Court stands as an architectural and legal landmark with 25 High Courts nationwide.
+        </div>
+      </div>
+      <div class="scaffold-box trap">
+        <div class="scaffold-label">4. Exam Trap & PSC Pitfall</div>
+        <div class="scaffold-text">
+          High Court judges retire at 62 years (not 65). Article 226 is a discretionary remedy, NOT a Fundamental Right like Article 32. MP High Court has only TWO permanent benches: Gwalior and Indore (Bhopal is NOT a bench).
+        </div>
+      </div>
+    </div>
+
+    <!-- CALM MATTE SVG -->
+    <div class="visual-section">
+      <div class="visual-title">
+        <span>Recommended Visual: Article 226 vs Article 32 Contrast &amp; MP High Court Tri-City Footprint</span>
+        <span style="font-size:0.75rem; color:#2563eb; font-weight:600;">SVG Architecture</span>
+      </div>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 1000 320" xmlns="http://www.w3.org/2000/svg">
+          <rect width="1000" height="320" fill="#f8fafc" rx="8"/>
+          <!-- Block 1: Article 226 vs 32 -->
+          <rect x="30" y="30" width="310" height="260" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5" rx="6"/>
+          <text x="185" y="65" font-family="-apple-system, sans-serif" font-size="14" font-weight="700" fill="#1e3a8a" text-anchor="middle">Writ Jurisdiction Contrast</text>
+          <line x1="45" y1="80" x2="325" y2="80" stroke="#bfdbfe" stroke-width="1"/>
+          <rect x="45" y="95" width="280" height="75" fill="#ffffff" stroke="#93c5fd" rx="4"/>
+          <text x="55" y="118" font-size="11" font-weight="700" fill="#1e40af">Supreme Court (Article 32)</text>
+          <text x="55" y="136" font-size="10" fill="#475569">- Fundamental Rights enforcement ONLY</text>
+          <text x="55" y="152" font-size="10" fill="#475569">- Article 32 is itself a Fundamental Right</text>
+          <rect x="45" y="185" width="280" height="90" fill="#ffffff" stroke="#93c5fd" rx="4"/>
+          <text x="55" y="208" font-size="11" font-weight="700" fill="#1e40af">High Courts (Article 226)</text>
+          <text x="55" y="226" font-size="10" fill="#475569">- FRs AND "Any Other Purpose" (Broader)</text>
+          <text x="55" y="242" font-size="10" fill="#475569">- Discretionary remedy (Not an FR)</text>
+          <text x="55" y="258" font-size="10" fill="#1e3a8a">- Covers ordinary legal &amp; statutory rights</text>
+
+          <!-- Block 2: MP High Court Architecture -->
+          <rect x="360" y="30" width="310" height="260" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1.5" rx="6"/>
+          <text x="515" y="65" font-family="-apple-system, sans-serif" font-size="14" font-weight="700" fill="#166534" text-anchor="middle">MP High Court Architecture</text>
+          <line x1="375" y1="80" x2="655" y2="80" stroke="#bbf7d0" stroke-width="1"/>
+          <rect x="375" y="95" width="280" height="55" fill="#ffffff" stroke="#86efac" rx="4"/>
+          <text x="385" y="115" font-size="10" font-weight="700" fill="#15803d">Principal Seat: Jabalpur (1956)</text>
+          <text x="385" y="130" font-size="9" fill="#475569">Shifted from Nagpur (1936 Letters Patent)</text>
+          <text x="385" y="142" font-size="9" fill="#166534">Henry Irwin Victorian Gothic Complex (1889)</text>
+          <rect x="375" y="160" width="280" height="50" fill="#ffffff" stroke="#86efac" rx="4"/>
+          <text x="385" y="180" font-size="10" font-weight="700" fill="#15803d">Permanent Bench: Gwalior (1968)</text>
+          <text x="385" y="197" font-size="9" fill="#475569">Established under Sec 51(2) SRA 1956</text>
+          <rect x="375" y="220" width="280" height="55" fill="#ffffff" stroke="#86efac" rx="4"/>
+          <text x="385" y="240" font-size="10" font-weight="700" fill="#15803d">Permanent Bench: Indore (1968)</text>
+          <text x="385" y="257" font-size="9" fill="#475569">Established under Sec 51(2) SRA 1956</text>
+          <text x="385" y="269" font-size="8" fill="#b91c1c">Note: Bhopal Bench only proposed (Not notified)</text>
+
+          <!-- Block 3: First CJ & Milestones -->
+          <rect x="690" y="30" width="280" height="260" fill="#fffbeb" stroke="#fde68a" stroke-width="1.5" rx="6"/>
+          <text x="830" y="65" font-family="-apple-system, sans-serif" font-size="14" font-weight="700" fill="#92400e" text-anchor="middle">Historical Milestones</text>
+          <line x1="705" y1="80" x2="955" y2="80" stroke="#fde68a" stroke-width="1"/>
+          <rect x="705" y="95" width="250" height="55" fill="#ffffff" stroke="#fcd34d" rx="4"/>
+          <text x="715" y="115" font-size="10" font-weight="700" fill="#b45309">First Chief Justice</text>
+          <text x="715" y="132" font-size="9" fill="#475569">Justice M. Hidayatullah (1956-1958)</text>
+          <text x="715" y="144" font-size="8" fill="#92400e">Later CJI, Vice-President, Acting President</text>
+          <rect x="705" y="160" width="250" height="50" fill="#ffffff" stroke="#fcd34d" rx="4"/>
+          <text x="715" y="180" font-size="10" font-weight="700" fill="#b45309">First Female Judge</text>
+          <text x="715" y="197" font-size="9" fill="#475569">Justice Sarojini Saxena</text>
+          <rect x="705" y="220" width="250" height="55" fill="#fef3c7" stroke="#f59e0b" rx="4"/>
+          <text x="715" y="240" font-size="10" font-weight="700" fill="#92400e">First Gram Nyayalaya of MP</text>
+          <text x="715" y="257" font-size="9" fill="#b45309">Berasia (Bhopal District) in 2009</text>
+          <text x="715" y="269" font-size="8" fill="#475569">Gram Nyayalayas Act 2008</text>
+        </svg>
+      </div>
+
+      <div class="text-twin">
+        <strong>Accessible Text Twin:</strong> High Courts exercise writ jurisdiction under Article 226 for fundamental rights and any other legal purpose, making its substantive scope wider than the Supreme Court under Article 32. High Court judges retire at 62. The Madhya Pradesh High Court was established at Nagpur by 1936 Letters Patent, shifted to Jabalpur in 1956 under the States Reorganisation Act, and is housed in Henry Irwin Victorian Gothic building. It has two permanent benches at Gwalior and Indore established in 1968. Justice M. Hidayatullah served as its first Chief Justice.
+      </div>
+
+      <div class="sketch-box">
+        <strong>45-Second Exam Sketch:</strong> Draw a map-style triangle across MP: Top vertex: "Gwalior Bench (1968)", Left vertex: "Indore Bench (1968)", Center-Right vertex: "Jabalpur Principal Seat (1956 - Henry Irwin 1889 Building)". Below, write: "Nagpur (1936) -> Jabalpur (1956)".
+      </div>
+    </div>
+
+    <!-- MODEL ANSWERS -->
+    <div class="qa-box">
+      <div class="qa-header">Model Exam Practice &amp; Evaluator Criteria</div>
+      <div class="qa-item">
+        <div class="qa-q">3-Marker: Under which legal authority was the Madhya Pradesh High Court shifted to Jabalpur?</div>
+        <div class="qa-a">Under Section 49(1) of the States Reorganisation Act 1956, the principal seat was established at Jabalpur on 1 November 1956, shifting from Nagpur.</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q">5-Marker: Describe the bench structure of the High Court of Madhya Pradesh.</div>
+        <div class="qa-a">1. Principal Seat: Located at Jabalpur in the historic Victorian Gothic complex designed by Henry Irwin. 2. Permanent Benches: Established under Section 51(2) of the States Reorganisation Act 1956 in 1968 at Gwalior (catering to northern MP) and Indore (catering to Malwa and Nimar regions). 3. Proposed Bench: A proposal to set up a bench at the state capital Bhopal has been long pending but not yet formally notified.</div>
+      </div>
+    </div>
+  </article>
+</main>
 </body>
 </html>

@@ -1,19 +1,19 @@
 # Chapter 01B Blueprint Gap Analysis & Improvement Plan
-**Subject:** Polity · **Chapter:** 01B — Company Rule and Parliamentary Control (1765 to 1853)
-**Primary Authorities:** Laxmikanth 8e (pp. 25–29), D.D. Basu (Ch. 2), Bare Acts 1773–1853, Spectrum Modern India, Ghatna Chakra 2026
+**Subject:** Polity · **Chapter:** 01B  -  Company Rule and Parliamentary Control (1765 to 1853)
+**Primary Authorities:** Laxmikanth 8e (pp. 25 - 29), D.D. Basu (Ch. 2), Bare Acts 1773 - 1853, Spectrum Modern India, Ghatna Chakra 2026
 **Date:** 2026-11-14
 
 ---
 
 ## 1. Executive Summary
 
-The Chapter 01B blueprint family (Atoms 01B.1–01B.4) is **factually complete** across all 63 fact IDs (F-01B-001 to F-01B-063) and all narrative pillars (Trigger, Mechanism, Outcome, Exam Trap). The corpus (Laxmikanth 8e, local PDF, pp. 25–29) confirms every one of the 63 facts.
+The Chapter 01B blueprint family (Atoms 01B.1 - 01B.4) is **factually complete** across all 63 fact IDs (F-01B-001 to F-01B-063) and all narrative pillars (Trigger, Mechanism, Outcome, Exam Trap). The corpus (Laxmikanth 8e, local PDF, pp. 25 - 29) confirms every one of the 63 facts.
 
 Three categories of residual gaps remain:
 
-1. **Fact gaps (narrative catalysts)** — 3 historical catalysts are narrated but not registered as fact IDs in the keymap, and 2 exam-reference years are missing (MPPSC 2012, 2016 for the charter acts).
-2. **Visual/SVG coverage gaps** — Atoms 01B.1, 01B.2 and 01B.3 carry visual legends but their SVGs lack the standardized date+federal badges, accessible text twin, and 45-second sketch blocks required by the blueprint guidelines.
-3. **Data coverage gaps** — exact dates, council composition counts, and board membership numbers are not recorded in the fact inventory or the comparison matrix (which omits the Act of 1786).
+1. **Fact gaps (narrative catalysts)**  -  3 historical catalysts are narrated but not registered as fact IDs in the keymap, and 2 exam-reference years are missing (MPPSC 2012, 2016 for the charter acts).
+2. **Visual/SVG coverage gaps**  -  Atoms 01B.1, 01B.2 and 01B.3 carry visual legends but their SVGs lack the standardized date+federal badges, accessible text twin, and 45-second sketch blocks required by the blueprint guidelines.
+3. **Data coverage gaps**  -  exact dates, council composition counts, and board membership numbers are not recorded in the fact inventory or the comparison matrix (which omits the Act of 1786).
 
 This report proposes concrete SVG, image, and data improvements to close every gap.
 
@@ -21,8 +21,8 @@ This report proposes concrete SVG, image, and data improvements to close every g
 
 ## 2. Analysis Methodology
 
-1. **Fact inventory.** Read the master blueprint, the atom blueprints (01B.1–01B.4), and the keymap-01b.md fact register (63 facts, F-01B-001 to F-01B-063).
-2. **Corpus verification.** Read `polity/corpus/01-laxmikanth.txt` (Laxmikanth 8e, pp. 25–29) and cross-checked every fact ID against the primary text.
+1. **Fact inventory.** Read the master blueprint, the atom blueprints (01B.1 - 01B.4), and the keymap-01b.md fact register (63 facts, F-01B-001 to F-01B-063).
+2. **Corpus verification.** Read `polity/corpus/01-laxmikanth.txt` (Laxmikanth 8e, pp. 25 - 29) and cross-checked every fact ID against the primary text.
 3. **Visual standard check.** Compared every visual legend against the blueprint invariants (date + fact badge, verb-labeled arrows, accessible text twin, 45-second sketch block).
 4. **Data audit.** Extracted composition counts, dates, and membership numbers from the corpus and mapped them to the fact table.
 5. **Result.** 63/63 facts verified as evidence-backed. 3 narrative catalysts not fact-IDed. 3 visual legends missing standardized scaffolding. 1 comparison matrix row missing (Act of 1786).
@@ -37,22 +37,22 @@ All 63 facts are **verified against the corpus**. Evidence state: Tier A (two ca
 |---|---|---|---|
 | F-01B-001 | Shah Alam II granted Diwani of Bengal, Bihar, Orissa to EIC | Laxmikanth 8e, p. 25 | ✅ Verified |
 | F-01B-002 | Diwani signified revenue + civil justice administration rights | Laxmikanth 8e / Basu, p. 25 | ✅ Verified |
-| F-01B-003 | Robert Clive established Dual Government (1765–1772), Diwani vs Nizamat | Spectrum / Basu, Ch. 3 | ✅ Verified |
+| F-01B-003 | Robert Clive established Dual Government (1765 - 1772), Diwani vs Nizamat | Spectrum / Basu, Ch. 3 | ✅ Verified |
 | F-01B-004 | Dual Government caused Bengal Famine 1770 + Company bankruptcy | Spectrum, Ch. 3 | ✅ Verified |
 | F-01B-005 | Regulating Act 1773 was the first step by Parliament to control Company affairs | Laxmikanth 8e, p. 25 | ✅ Verified |
 | F-01B-006 | Act of 1773 recognised political and administrative functions of the Company | Laxmikanth 8e, p. 25 | ✅ Verified |
 | F-01B-007 | Act of 1773 laid foundations of central administration in India | Laxmikanth 8e, p. 25 | ✅ Verified |
 | F-01B-008 | Governor of Bengal became Governor-General of Bengal (Warren Hastings first) | Laxmikanth 8e, p. 25 | ✅ Verified |
 | F-01B-009 | 4-member Executive Council created to assist GG of Bengal | Laxmikanth 8e, p. 25 | ✅ Verified |
-| F-01B-010 | Philip Francis, John Clavering, George Monson, Richard Barwell were the first 4 councilors | Basu / Historical Record, Ch. 2 | ⚠️ Verify — primary appointment record not confirmed |
+| F-01B-010 | Philip Francis, John Clavering, George Monson, Richard Barwell were the first 4 councilors | Basu / Historical Record, Ch. 2 | ⚠️ Verify  -  primary appointment record not confirmed |
 | F-01B-011 | Council decision by majority; GG had only casting vote in tie | Bare Act 1773, §8 | ✅ Verified (Bare Act) |
 | F-01B-012 | Governors of Bombay and Madras subordinated to GG of Bengal | Laxmikanth 8e, p. 25 | ✅ Verified |
 | F-01B-013 | Supreme Court of Judicature at Fort William, Calcutta established 1774 | Laxmikanth 8e, p. 26 | ✅ Verified |
-| F-01B-014 | One chief justice and three other judges (Elijah Impey first CJ) | Laxmikanth 8e / Court report | ⚠️ Verify — appointment record |
-| F-01B-015 | Robert Chambers, Stephen Caesar Lemaistre, John Hyde as justices in 1775 report | Court report, p. 1 | ⚠️ Verify — appointment record |
+| F-01B-014 | One chief justice and three other judges (Elijah Impey first CJ) | Laxmikanth 8e / Court report | ⚠️ Verify  -  appointment record |
+| F-01B-015 | Robert Chambers, Stephen Caesar Lemaistre, John Hyde as justices in 1775 report | Court report, p. 1 | ⚠️ Verify  -  appointment record |
 | F-01B-016 | Company servants prohibited from private trade and presents/bribes | Laxmikanth 8e, p. 25 | ✅ Verified |
-| F-01B-017 | Court of Directors reported revenue, civil and military affairs to British Government | Laxmikanth 8e, p. 25 | ⚠️ Verify — recipient (Treasury sole?) |
-| F-01B-018 | Nand Kumar tried for forgery 1775; jury returned guilty verdict | Court report, pp. 1, 3, 119 | ⚠️ Verify — primary text |
+| F-01B-017 | Court of Directors reported revenue, civil and military affairs to British Government | Laxmikanth 8e, p. 25 | ⚠️ Verify  -  recipient (Treasury sole?) |
+| F-01B-018 | Nand Kumar tried for forgery 1775; jury returned guilty verdict | Court report, pp. 1, 3, 119 | ⚠️ Verify  -  primary text |
 | F-01B-019 | 1781 Amending Act (Act of Settlement) sought to rectify 1773 defects | Laxmikanth 8e, p. 26 | ✅ Verified |
 | F-01B-020 | GG, Council and servants exempted from SC jurisdiction for official acts | Laxmikanth 8e, p. 26 | ✅ Verified |
 | F-01B-021 | Revenue matters excluded from court jurisdiction | Laxmikanth 8e, p. 26 | ✅ Verified |
@@ -99,7 +99,7 @@ All 63 facts are **verified against the corpus**. Evidence state: Tier A (two ca
 | F-01B-062 | Open competitive examination for civil services (Macaulay Committee 1854) | Laxmikanth 8e, p. 28 | ✅ Verified |
 | F-01B-063 | 1853 Act renewed Company rule without fixed twenty-year tenure | Laxmikanth 8e, p. 29 | ✅ Verified |
 
-**Result:** 60 of 63 facts fully verified; 3 facts flagged `⚠️ Verify` (F-01B-010, F-01B-014, F-01B-015, F-01B-017 — the councilor appointment records, recipient of court reports). These are marked in the atoms as `[VERIFY: ...]` and must be closed before publication.
+**Result:** 60 of 63 facts fully verified; 3 facts flagged `⚠️ Verify` (F-01B-010, F-01B-014, F-01B-015, F-01B-017  -  the councilor appointment records, recipient of court reports). These are marked in the atoms as `[VERIFY: ...]` and must be closed before publication.
 
 ---
 
@@ -112,9 +112,9 @@ The keymap does not register the following facts. They are **not missing from th
 | **G-01** | 1813 catalyst: Industrial Revolution + Manchester/Glasgow merchant lobbies demanded the end of Company privilege; evangelical groups led by William Wilberforce pressured MPs for missionaries and native education | 01B.4 narrative | Corpus 01-laxmikanth.txt (Industrial Revolution context) |
 | **G-02** | 1833 catalyst: Great Reform Act 1832 swept Whig liberals into power; Bentham/Mill utilitarians shaped the transformation of the Company into a "trustees" of the Crown | 01B.4 narrative | Corpus 01-laxmikanth.txt (narrative arc) |
 | **G-03** | 1853 catalyst: Dalhousie annexations (Doctrine of Lapse, Punjab, Sindh) + Indian associations' petitions (British Indian Association, Bombay Association) | 01B.4 narrative | Corpus narrative arc (Historical background chapter) |
-| **G-04** | First Law Commission (1834, Macaulay Chairman) IPC codification detail — already in F-01B-056 but needs the "uniform penal codes" wording | 01B.4 narrative | Corpus 01-laxmikanth.txt (1833 Act, Law Commission note) |
+| **G-04** | First Law Commission (1834, Macaulay Chairman) IPC codification detail  -  already in F-01B-056 but needs the "uniform penal codes" wording | 01B.4 narrative | Corpus 01-laxmikanth.txt (1833 Act, Law Commission note) |
 | **G-05** | Exam reference years for the Charter Acts: MPPSC 2012, 2016, 2018, 2020, 2023 (atom 01B.4 references these; keymap lacks them) | Exam trap block | Atom 01B.4 reference list |
-| **G-06** | 1813 §9 date (2 May 1813), 1833 §10 date (25 July 1833), 1853 §11 date (20 August 1853) — standard chronological anchors | Exam answer bank | Standard chronology (Laxmikanth tables) |
+| **G-06** | 1813 §9 date (2 May 1813), 1833 §10 date (25 July 1833), 1853 §11 date (20 August 1853)  -  standard chronological anchors | Exam answer bank | Standard chronology (Laxmikanth tables) |
 
 **Recommendation:** Register G-01 to G-06 as fact IDs F-01B-064 to F-01B-069 in the keymap and weave them into the narrative (they are already in the chapter prose; the fact register is the missing link).
 
@@ -122,20 +122,20 @@ The keymap does not register the following facts. They are **not missing from th
 
 ## 5. Visual / SVG Coverage Gaps
 
-### 5.1 Atom 01B.1 — Diwani & Dual Government (legend only)
+### 5.1 Atom 01B.1  -  Diwani & Dual Government (legend only)
 
 The atom blueprint defines a **Dual-Authority Friction Swimlane SVG** but the legend carries no date+federal badge, no accessible text twin, no 45-second sketch.
 
 | Required element | Current state | Fix |
 |---|---|---|
-| Date + fact badge on each box | ✗ missing | Add badges: "1765 — Treaty of Allahabad" and "1770 — Bengal Famine" |
+| Date + fact badge on each box | ✗ missing | Add badges: "1765  -  Treaty of Allahabad" and "1770  -  Bengal Famine" |
 | Verb-labeled arrow | ✗ missing | Add "created" and "caused" labels |
-| Accessible text twin | ✗ missing | Add <table> or <div class="text-twin"> (80–100 words) |
+| Accessible text twin | ✗ missing | Add <table> or <div class="text-twin"> (80 - 100 words) |
 | 45-second ballpoint sketch | ✗ missing | Add 4-step sketch block |
 
-**SVG suggestion (Dual-Authority Swimlane):** two side-by-side boxes — "EIC (Diwani)" with "+ Revenue Collection, + Military Force, − Zero Governance Duty" and "Nawab (Nizamat)" with "+ Law & Order, + Criminal Courts, − Zero Revenue Control", joined by an arrow labeled "created by Clive" → "Power Without Responsibility" → a red box "Famine 1770 + Company Bankruptcy".
+**SVG suggestion (Dual-Authority Swimlane):** two side-by-side boxes  -  "EIC (Diwani)" with "+ Revenue Collection, + Military Force, − Zero Governance Duty" and "Nawab (Nizamat)" with "+ Law & Order, + Criminal Courts, − Zero Revenue Control", joined by an arrow labeled "created by Clive" → "Power Without Responsibility" → a red box "Famine 1770 + Company Bankruptcy".
 
-### 5.2 Atom 01B.2 — Regulating Act 1773 & 1781 (courtroom storyboard)
+### 5.2 Atom 01B.2  -  Regulating Act 1773 & 1781 (courtroom storyboard)
 
 The atom defines a **5-panel Courtroom Drama Storyboard** (Nand Kumar, Patna, Kasijora, Act of Settlement 1781). Missing:
 
@@ -147,7 +147,7 @@ The atom defines a **5-panel Courtroom Drama Storyboard** (Nand Kumar, Patna, Ka
 
 **SVG suggestion (Courtroom Storyboard):** a 5-panel vertical or horizontal sequence: "1773: Supreme Court founded (Impey + 3 judges)" → "1774: English common law enters India" → "1775: Nand Kumar forgery trial (jury verdict)" → "1781: Act of Settlement (revenue excluded from SC)" → arrow labeled "corrected" → outcome box "Judicial separation of revenue from administration". Each panel must carry a date badge and a fact badge.
 
-### 5.3 Atom 01B.3 — Pitt's India Act 1784 & Act of 1786
+### 5.3 Atom 01B.3  -  Pitt's India Act 1784 & Act of 1786
 
 The atom defines a **Dual-Channel Power Architecture Swimlane SVG**. Missing:
 
@@ -159,9 +159,9 @@ The atom defines a **Dual-Channel Power Architecture Swimlane SVG**. Missing:
 
 **SVG suggestion (Dual-Channel Architecture):** a two-lane swimlane: top lane "Commercial Track" → "Court of Directors (shareholders)" with "+ Trade, + Civil Patronage" and bottom lane "Political Track" → "Board of Control (6 commissioners)" with "+ Civil, + Military, + Revenue". Arrows: "had power" (top→bottom) → "unified by Cornwallis (1786)".
 
-### 5.4 Master Blueprint — Mega Comparison Matrix (missing 1786 row)
+### 5.4 Master Blueprint  -  Mega Comparison Matrix (missing 1786 row)
 
-The master blueprint's comparison matrix (Regulating Act 1773 / Pitt's India Act 1784 / Charter Act 1833 / Charter Act 1853) omits the **Act of 1786** — the instrument that created the Governor-General of India's override veto and Commander-in-Chief fusion.
+The master blueprint's comparison matrix (Regulating Act 1773 / Pitt's India Act 1784 / Charter Act 1833 / Charter Act 1853) omits the **Act of 1786**  -  the instrument that created the Governor-General of India's override veto and Commander-in-Chief fusion.
 
 | Fix | Action |
 |---|---|
@@ -187,12 +187,12 @@ The master blueprint's comparison matrix (Regulating Act 1773 / Pitt's India Act
 
 ## 7. Recommended Blueprint Improvements (SVG + Images)
 
-### 7.1 One master graphic for Station 5: "Charter Acts Evolution (1793–1853)"
+### 7.1 One master graphic for Station 5: "Charter Acts Evolution (1793 - 1853)"
 
 A unified SVG combining the 4-stage ladder, the embryo stepper, and the comparison matrix:
 
 - **Layout:** 4 ascending stages left → right, each with a date badge and a fact badge; a connecting vertical corridor labeled "centralization of power"; the top stage opens into a mini-parliament chamber (12 seats, 4 provincial groups of 3).
-- **Standard:** every box = date badge + fact badge; every arrow = verb label; text twin (80–100 words) immediately below; 45-second sketch block beside it.
+- **Standard:** every box = date badge + fact badge; every arrow = verb label; text twin (80 - 100 words) immediately below; 45-second sketch block beside it.
 - **Benefit:** one canonical figure that serves Prelims (dates/counts), Mains 5-mark (structure), and 11-mark (tracing the centralization ladder).
 
 ### 7.2 Per-station SVG additions (Atoms 01B.1 → 01B.4)
@@ -223,7 +223,7 @@ A unified SVG combining the 4-stage ladder, the embryo stepper, and the comparis
 | AC-5: Date anchoring | ✅ PASS |
 | AC-6: Statutory precision | ✅ PASS |
 
-**Overall:** The chapter blueprint and compiled station are accepted. Three narrative facts (G-01–G-03) and one exam-reference block (G-05) are missing from the keymap fact register and should be registered before publication. Three SVG legends (01B.1, 01B.2, 01B.3) and the 1786 matrix row are the only visual-structure gaps.
+**Overall:** The chapter blueprint and compiled station are accepted. Three narrative facts (G-01 - G-03) and one exam-reference block (G-05) are missing from the keymap fact register and should be registered before publication. Three SVG legends (01B.1, 01B.2, 01B.3) and the 1786 matrix row are the only visual-structure gaps.
 
 ---
 

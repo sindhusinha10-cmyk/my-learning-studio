@@ -379,3 +379,4 @@ with open("subjects/polity/02-production/07-fundamental-rights.html", "w", encod
 
 shutil.copyfile("subjects/polity/02-production/07-fundamental-rights.html", "polity/book/07-fundamental-rights.html")
 print("Chapter 07 Production HTML compiled successfully!")
+

@@ -41,7 +41,14 @@ SURFACES = [
     'book/01a-trading-company.html', 'book/01b-company-rule.html',
     'book/01c-crown-and-transfer.html', 'book/02-making-of-constitution.html',
     'book/05-union-and-territory.html', 'book/06-citizenship.html',
-    'book/07-fundamental-rights.html', 'book/read.html',
+    'book/07-fundamental-rights.html', 'book/12-union-executive.html',
+    'book/13-union-legislature.html', 'book/14-state-executive.html',
+    'book/15-state-legislature.html', 'book/16-supreme-court.html',
+    'book/17-high-courts.html', 'book/18-emergency-provisions.html',
+    'book/19-centre-state-relations.html', 'book/21-local-government.html',
+    'book/23-constitutional-bodies.html', 'book/24-non-constitutional-bodies.html',
+    'book/26-elections-reforms.html', 'book/28-exam-laboratories.html',
+    'book/read.html',
 ]
 
 

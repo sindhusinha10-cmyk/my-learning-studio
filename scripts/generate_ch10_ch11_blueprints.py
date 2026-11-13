@@ -536,3 +536,4 @@ with open("subjects/polity/01-blueprints/part-01/ch-11/11-001-basic-structure-do
     f.write(ch11_atom_01)
 
 print("Chapter 11 blueprints written successfully!")
+

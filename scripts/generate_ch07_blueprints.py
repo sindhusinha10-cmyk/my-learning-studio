@@ -193,3 +193,4 @@ with open("subjects/polity/01-blueprints/part-01/ch-07/overview.md", "w", encodi
     f.write(ch07_overview)
 
 print("Chapter 07 Master Blueprint & Overview written!")
+

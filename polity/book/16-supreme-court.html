@@ -2,2229 +2,283 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Supreme Court</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 16: The Supreme Court of India (Articles 124 to 147) - StudyForge Polity</title>
 <style>
-:root{
-  --ink:#14161b; --soft:#3f4551; --mute:#6d7480; --rule:#e0dbd0;
-  --ink-soft:#3f4551; --ink-mute:#6d7480; --rule-strong:#c9c2b2;
-  --font-sans:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  --font-mono:ui-monospace,Consolas,Menlo,monospace;
-  --paper:#fffdf9; --panel:#fbf8f1; --saffron:#b3491a; --indigo:#33397f;
-  --green:#14604a; --crimson:#9c1c2b; --gold:#7d6218;
-  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
-  --sans:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+:root {
+  --primary: #1e293b;
+  --primary-accent: #2563eb;
+  --primary-light: #eff6ff;
+  --primary-border: #bfdbfe;
+  --accent: #b45309;
+  --text-main: #1f2937;
+  --text-muted: #4b5563;
+  --bg-page: #f8fafc;
+  --bg-card: #ffffff;
+  --radius: 8px;
+  --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
 }
-*{box-sizing:border-box}
-html{font-size:19px}
-body{margin:0;background:#efece4;color:var(--ink);font-family:var(--serif);
-     line-height:1.62;-webkit-font-smoothing:antialiased}
-.page{max-width:47rem;margin:0 auto;background:var(--paper);
-      padding:4.5rem 3.4rem 6rem;box-shadow:0 1px 24px rgba(0,0,0,.08)}
-a{color:var(--indigo);text-decoration:none;border-bottom:1px solid rgba(51,57,127,.3)}
-a:hover{border-bottom-color:var(--indigo)}
-
-/* ---------- running head and plates ---------- */
-.runhead{font-family:var(--sans);font-size:.66rem;letter-spacing:.16em;
-  text-transform:uppercase;color:var(--mute);display:flex;justify-content:space-between;
-  border-bottom:1px solid var(--rule);padding-bottom:.5rem;margin-bottom:3rem}
-.chapopen{margin:0 0 3rem;border-bottom:3px double var(--rule);padding-bottom:2rem}
-.chapno{font-family:var(--sans);font-size:.72rem;letter-spacing:.28em;
-  text-transform:uppercase;color:var(--saffron)}
-.chapopen h1{font-size:2.5rem;line-height:1.13;margin:.7rem 0 1rem;font-weight:600;
-  letter-spacing:-.01em}
-.dek{font-size:1.12rem;color:var(--soft);font-style:italic;margin:0 0 1.4rem;max-width:38rem}
-.settles{font-family:var(--sans);font-size:.86rem;line-height:1.55;color:var(--soft);
-  background:var(--panel);border-left:3px solid var(--gold);padding:.9rem 1.1rem}
-.settles b{color:var(--ink)}
-
-/* ---------- text ---------- */
-h2{font-size:1.36rem;margin:3.2rem 0 .9rem;font-weight:600;line-height:1.28;
-   letter-spacing:-.005em}
-h2 .n{font-family:var(--sans);font-size:.78rem;color:var(--saffron);
-  letter-spacing:.1em;display:block;margin-bottom:.35rem}
-h3{font-size:1.04rem;margin:2rem 0 .5rem;font-weight:600;font-family:var(--sans)}
-p{margin:0 0 1.05rem}
-p.lead{font-size:1.06rem;color:var(--soft)}
-p.lead::first-letter{float:left;font-size:3.1rem;line-height:.86;padding:.18rem .5rem 0 0;
-  color:var(--saffron);font-weight:600}
-em{font-style:italic}
-/* Hindi gloss line on a card: a sentence of terms, not a sentence of prose */
-p.hi{font-family:var(--sans);font-size:.82rem;color:var(--soft);
-  border-left:3px solid rgba(125,98,24,.45);padding:.1rem 0 .1rem .7rem;margin:.7rem 0 0}
-p.hi b{color:var(--ink);font-weight:600}
-.hi{font-family:var(--sans);font-size:.92em;color:var(--soft);
-    background:rgba(125,98,24,.10);padding:0 .18em;border-radius:2px}
-strong{font-weight:600}
-blockquote{margin:1.6rem 0;padding:.2rem 0 .2rem 1.3rem;border-left:3px solid var(--rule);
-  font-style:italic;color:var(--soft)}
-ul,ol{margin:0 0 1.1rem;padding-left:1.4rem}
-li{margin:.3rem 0}
-
-/* ---------- figures: one idea, one figure, one place ---------- */
-figure.fig{margin:2.3rem 0;padding:0;break-inside:avoid;page-break-inside:avoid}
-figure.fig svg{width:100%;height:auto;display:block;background:#fff;
-  border:1px solid var(--rule);border-radius:3px;padding:.6rem}
-figure.fig.scene img{width:100%;height:auto;display:block;border-radius:3px;
-  border:1px solid var(--rule)}
-figure.fig.scene .source{display:block;margin-top:.3rem;color:var(--mute)}
-figcaption{font-family:var(--sans);font-size:.78rem;line-height:1.5;color:var(--soft);
-  margin-top:.7rem;padding-left:.2rem;border-left:2px solid var(--saffron);
-  padding-left:.8rem}
-figcaption b{color:var(--ink);font-weight:600}
-figcaption .fignum{display:block;font-size:.66rem;letter-spacing:.16em;
-  text-transform:uppercase;color:var(--mute);margin-bottom:.2rem}
-figcaption .what{display:block;margin-top:.35rem;color:var(--mute);font-size:.96em}
-/* a scene plate: the picture, its numbered pins, and the three facts under it */
-figure.fig.sceneplate .plate-img{position:relative;line-height:0}
-figure.fig.sceneplate img{width:100%;height:auto;display:block;border-radius:3px;
-  border:1px solid var(--rule)}
-figure.fig.sceneplate .pin{position:absolute;transform:translate(-50%,-50%);
-  width:1.6rem;height:1.6rem;border-radius:50%;background:var(--paper);
-  border:1px solid var(--ink);color:var(--ink);text-align:center;
-  font-family:var(--sans);font-size:.66rem;line-height:1.5rem;font-weight:600}
-figure.fig.sceneplate .kind{display:block;margin-top:.3rem;color:var(--mute);
-  font-size:.92em}
-figure.fig.sceneplate .pinlegend{font-family:var(--sans);font-size:.74rem;
-  color:var(--soft);margin:.45rem 0 0;padding-left:1.2rem}
-figure.fig.sceneplate .factstrip{display:grid;grid-template-columns:repeat(3,1fr);
-  gap:.6rem;margin-top:.75rem}
-figure.fig.sceneplate .factstrip .fc{font-family:var(--sans);font-size:.74rem;
-  line-height:1.45;color:var(--soft);border-top:2px solid var(--rule);padding-top:.4rem}
-figure.fig.sceneplate .factstrip .fh{display:block;font-size:.6rem;letter-spacing:.14em;
-  text-transform:uppercase;color:var(--mute)}
-figure.fig.sceneplate .factstrip p{margin:.15rem 0 0}
-
-/* ---------- boxes ---------- */
-.box{font-family:var(--sans);font-size:.87rem;line-height:1.55;margin:1.9rem 0;
-  padding:1.1rem 1.2rem;background:var(--panel);border:1px solid var(--rule);
-  border-top:3px solid var(--indigo);break-inside:avoid}
-.box .tag{display:block;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;
-  color:var(--indigo);margin-bottom:.45rem}
-.box.trap{border-top-color:var(--crimson)}.box.trap .tag{color:var(--crimson)}
-.box.mp{border-top-color:var(--green)}.box.mp .tag{color:var(--green)}
-.box.arg{border-top-color:var(--gold)}.box.arg .tag{color:var(--gold)}
-.box.def{border-top-color:var(--saffron)}.box.def .tag{color:var(--saffron)}
-.box.card{border-top-color:var(--indigo);background:var(--panel)}
-.box.card .tag{color:var(--indigo)}
-.box.card p{margin:.45rem 0}
-.box.card b{font-family:var(--sans);font-size:.72rem;letter-spacing:.04em;
-  text-transform:uppercase;color:var(--mute)}
-
-
-/* imported: the BY HAND block from assets/notes.css */
-/* ---- BY HAND: the margin sketch, the note card, and the order of the answer ----
-   One block closes every station. It is the part a candidate carries into the
-   hall, so it is set apart from the prose and reads the same in print: a panel
-   with an indigo edge, the sketch at full measure, the card on a dashed box, and
-   the marks in their own column. */
-.byhand{margin:2.4rem 0 2rem;padding:1.1rem 1.25rem 1.25rem;
-  border:1px solid var(--rule-strong);border-left:3px solid var(--indigo);
-  border-radius:6px;background:var(--panel)}
-.byhand h3{margin:0 0 .55rem;font-size:1.02rem;font-weight:600;line-height:1.35;
-  color:var(--ink)}
-.byhand .bh-tag{display:inline-block;margin-right:.5rem;padding:.1rem .42rem;
-  font-family:var(--font-mono);font-size:.66rem;font-weight:700;letter-spacing:.14em;
-  color:var(--panel);background:var(--indigo);border-radius:3px;vertical-align:.08em}
-.byhand .bh-q{margin:0 0 .45rem;font-size:.96rem;line-height:1.5;color:var(--ink)}
-.byhand .bh-q b{font-family:var(--font-mono);font-size:.82rem;letter-spacing:.06em;
-  color:var(--indigo)}
-.byhand .bh-say{margin:0 0 1rem;font-size:.85rem;line-height:1.5;color:var(--ink-mute)}
-.byhand figure.fig{margin:.4rem 0 1.3rem}
-.byhand figure.fig svg{max-width:38rem}
-.byhand .bh-card{margin:0 0 1.1rem;padding:.85rem 1rem .9rem;
-  border:1px dashed var(--rule-strong);border-radius:5px;background:var(--paper)}
-.byhand .bh-cap{margin:0 0 .55rem;font-family:var(--font-mono);font-size:.68rem;
-  letter-spacing:.12em;text-transform:uppercase;color:var(--ink-mute)}
-.byhand .bh-list{margin:0;padding:0;list-style:none;counter-reset:bh;
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.32rem 1.6rem;
-  font-size:.9rem;line-height:1.45;color:var(--ink-soft)}
-.byhand .bh-list li{counter-increment:bh;position:relative;padding-left:1.45rem;margin:0}
-.byhand .bh-list li::before{content:counter(bh);position:absolute;left:0;top:.02rem;
-  font-family:var(--font-mono);font-size:.74rem;font-weight:700;color:var(--indigo)}
-.byhand table.bh-order{margin:0;font-size:.88rem}
-.byhand table.bh-order th{font-family:var(--font-mono);font-size:.66rem;
-  letter-spacing:.1em;text-transform:uppercase;color:var(--ink-mute);font-weight:700}
-.byhand table.bh-order td{vertical-align:top;line-height:1.45}
-.byhand table.bh-order td:first-child{white-space:nowrap;font-weight:600;
-  color:var(--ink)}
-.byhand table.bh-order td.n{text-align:right;font-family:var(--font-mono);
-  font-size:.8rem;white-space:nowrap;color:var(--ink-soft)}
-.byhand table.bh-order tr.bh-tot td{border-top:1.5px solid var(--rule-strong);
-  font-weight:700;color:var(--ink)}
-.byhand table.bh-order tr.bh-tot td.n{color:var(--indigo)}
-@media (max-width:720px){.byhand .bh-list{grid-template-columns:1fr}}
-@media print{
-  .byhand{break-inside:auto}
-  .byhand .bh-card,.byhand table.bh-order{break-inside:avoid}
-  .byhand h3,.byhand .bh-q,.byhand .bh-say{break-after:avoid}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.65;
+  color: var(--text-main);
+  background: var(--bg-page);
+  padding: 0;
 }
-/* imported: the rail block from assets/notes.css */
-ul.rail { list-style: none; margin: 0.1rem 0 0; padding: 0; display: grid; gap: 0.22rem; }
-ul.rail > li { position: relative; margin: 0; padding-left: 0.8rem; line-height: 1.45; }
-ul.rail > li::before { content: ""; position: absolute; left: 0; top: 0.55em;
-  width: 0.3rem; height: 0.3rem; border-radius: 50%; background: var(--saffron); }
-/* imported: the facsimile block from assets/notes.css */
-.facsimile{position:relative;margin:2.3rem 0;padding:34px 150px 40px 96px;
-  background-color:#fbf8f1;color:#1c2b4a;
-  background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 25px,
-    #d9e2ea 25px,#d9e2ea 26px);
-  background-position:0 34px;
-  border:1px solid #d9e2ea;border-radius:2px;
-  font-family:"Kalam","Segoe Print","Bradley Hand",cursive;
-  font-size:18px;line-height:26px;letter-spacing:.005em}
-.facsimile .marginline{position:absolute;left:64px;top:0;bottom:0;width:1px;background:#e0a0a0}
-.facsimile .spine{position:relative;z-index:1;border-bottom:1px dashed #d9e2ea;
-  padding-bottom:6px;margin-bottom:14px;font-size:16px;color:#4a5b7a}
-.facsimile .spine b{color:#1c2b4a;font-weight:400;text-decoration:underline}
-.facsimile .body{position:relative;z-index:1}
-.facsimile .body p{margin:0 0 26px}
-.facsimile .strike{text-decoration:line-through;text-decoration-thickness:1px}
-.facsimile .ins{color:#7a2b2b}
-.facsimile .marginnote{position:absolute;right:14px;top:120px;width:118px;z-index:1;
-  font-size:16px;line-height:26px;color:#4a5b7a}
-.facsimile .corner{position:absolute;right:14px;bottom:10px;font-size:13px;color:#6d7480;
-  z-index:1;text-align:right}
-.facsimile .pagenum{position:absolute;left:14px;bottom:10px;font-size:13px;color:#6d7480;z-index:1}
-.facsimile svg{display:block;margin:6px 0 24px;position:relative;z-index:1}
-.facsimile svg text{font-family:"Kalam","Segoe Print","Bradley Hand",cursive;fill:#1c2b4a}
-.facsimile figcaption{font-family:var(--sans,"Segoe UI",Roboto,sans-serif);font-size:.78rem;
-  line-height:1.5;color:#3f4551;margin-top:.7rem;padding-left:.8rem;border-left:2px solid #b3491a}
-
-.markmap{font-family:var(--sans,"Segoe UI",Roboto,sans-serif);font-size:.8rem;
-  line-height:1.45;border:1px solid #e0dbd0;background:#fffdf9;padding:.8rem 1rem;
-  margin:2.3rem 0;border-radius:2px}
-.markmap h3{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#b3491a;
-  margin:0 0 .5rem}
-.markmap ol{margin:0;padding-left:1.2rem}
-.markmap li{margin:.15rem 0}
-.markmap code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.72rem;color:#33397f}
-@media (max-width:420px){
-  .facsimile{padding:26px 20px 34px 76px;font-size:16px;line-height:26px}
-  .facsimile .marginnote{position:static;width:auto;margin:0 0 26px;font-size:16px}
-  .facsimile .marginline{left:58px}
+.header-bar {
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 0.75rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 50;
 }
-/* imported: the two faces from assets/fonts.css */
-/* The handwriting face, per polity/research/FONT-DECISION-01.md section 5.1, pasted
-   and not rewritten except for one thing: the URL prefix is the token {{A}}, because
-   this file is read by two builds that stand in different directories. build_book.py
-   substitutes ../assets/ for the pages in polity/book/; build_polity.py substitutes
-   assets/ for the site pages beside assets/. tools/check_fonts.py resolves every
-   substituted URL against the page that carries it and fails the build on a miss.
-
-   Why this is a separate file and not a block of notes.css: the site build LINKS
-   notes.css rather than inlining it, and a url() inside a linked sheet resolves
-   against the sheet's own directory, so a token written there could not be
-   substituted by any build. A file that is only ever inlined has no such problem. */
-@font-face{
-  font-family:"Kalam";font-style:normal;font-weight:400;font-display:swap;
-  src:url(../assets/fonts/kalam-latin-400-normal.woff2) format("woff2");
-  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,
-    U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+.header-bar .brand { font-size: 1rem; font-weight: 800; color: #1e3a8a; }
+.header-bar .nav-links a {
+  color: #475569;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-left: 1.25rem;
 }
-@font-face{
-  font-family:"Kalam";font-style:normal;font-weight:400;font-display:swap;
-  src:url(../assets/fonts/kalam-devanagari-400-normal.woff2) format("woff2");
-  unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,
-    U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;
+.header-bar .nav-links a:hover { color: #1e3a8a; }
+.container { max-width: 1040px; margin: 2rem auto; padding: 0 1.5rem; }
+.hero-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: var(--radius);
+  padding: 2.5rem;
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow);
 }
+.hero-badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  border-radius: 9999px;
+  background: var(--primary-light);
+  color: var(--primary-accent);
+  margin-bottom: 1rem;
+}
+.hero-title { font-size: 2.2rem; font-weight: 800; color: #0f172a; margin-bottom: 0.75rem; }
+.hero-desc { font-size: 1.05rem; color: #475569; max-width: 800px; margin-bottom: 1.5rem; }
+.station-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: var(--radius);
+  padding: 2rem;
+  margin-bottom: 2.5rem;
+  box-shadow: var(--shadow);
+}
+.station-header {
+  border-bottom: 1px solid #f1f5f9;
+  padding-bottom: 1rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.station-title { font-size: 1.4rem; font-weight: 700; color: #1e293b; }
+.station-tag { font-size: 0.8rem; font-weight: 600; color: #64748b; background: #f1f5f9; padding: 0.2rem 0.6rem; border-radius: 4px; }
+.scaffold-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  margin-bottom: 1.75rem;
+}
+.scaffold-box {
+  background: #f8fafc;
+  border-left: 4px solid #cbd5e1;
+  padding: 1rem 1.25rem;
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+.scaffold-box.trigger { border-left-color: #3b82f6; background: #eff6ff; }
+.scaffold-box.mechanism { border-left-color: #10b981; background: #f0fdf4; }
+.scaffold-box.outcome { border-left-color: #8b5cf6; background: #f5f3ff; }
+.scaffold-box.trap { border-left-color: #f59e0b; background: #fffbeb; }
+.scaffold-label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; margin-bottom: 0.35rem; color: #475569; }
+.scaffold-text { font-size: 0.92rem; color: #334155; }
+.visual-section {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  margin: 1.75rem 0;
+}
+.visual-title { font-size: 1rem; font-weight: 700; color: #1e293b; margin-bottom: 0.5rem; display: flex; align-items: center; justify-content: space-between; }
+.svg-wrap { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 1rem; margin-top: 1rem; overflow-x: auto; }
+.svg-wrap svg { width: 100%; height: auto; display: block; }
+.text-twin {
+  background: #f1f5f9;
+  border-left: 3px solid #64748b;
+  padding: 0.85rem 1.2rem;
+  font-size: 0.88rem;
+  color: #334155;
+  margin-top: 1rem;
+  border-radius: 0 4px 4px 0;
+}
+.sketch-box {
+  background: #fffdf5;
+  border: 1px dashed #d97706;
+  border-radius: 6px;
+  padding: 1rem 1.25rem;
+  margin-top: 1rem;
+  font-size: 0.88rem;
+  color: #78350f;
+}
+.qa-box {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  margin-top: 1.5rem;
+}
+.qa-header { font-size: 0.95rem; font-weight: 700; color: #0f172a; margin-bottom: 0.75rem; }
+.qa-item { margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid #f1f5f9; }
+.qa-item:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+.qa-q { font-weight: 600; font-size: 0.88rem; color: #1e3a8a; margin-bottom: 0.25rem; }
+.qa-a { font-size: 0.88rem; color: #334155; }
 </style>
 </head>
 <body>
-<div class="page"><div class="bookpage"><nav class="booktoc"><h2>On this page</h2><div class="grp">Part 1 · The office</div><a href="#s15-0"><b>15.0</b>The Court&#x27;s place</a><div class="grp">Part 1 · The office</div><a href="#s15-1"><b>15.1</b>Thirty eight judges</a><div class="grp">Part 1 · The office</div><a href="#s15-2"><b>15.2</b>Consultation</a><div class="grp">Part 2 · The judge</div><a href="#s15-3"><b>15.3</b>Qualification, removal</a><div class="grp">Part 2 · The judge</div><a href="#s15-4"><b>15.4</b>Acting, ad hoc, retired</a><div class="grp">Part 2 · The judge</div><a href="#s15-5"><b>15.5</b>Seat, record and Article 129</a><div class="grp">Part 3 · The powers</div><a href="#s15-6"><b>15.6</b>Jurisdiction</a><div class="grp">Part 3 · The powers</div><a href="#s15-7"><b>15.7</b>Review, activism, PIL</a><div class="grp">Part 3 · The powers</div><a href="#s15-8"><b>15.8</b>Independence</a><div class="grp">Part 4 · The record</div><a href="#s15-9"><b>15.9</b>The year of the Commission</a><div class="grp">Part 3 · The powers</div><a href="#s15-13"><b>15.10</b>Judicial review, 1967 to 2007</a><div class="grp">Part 3 · The powers</div><a href="#s15-14"><b>15.11</b>Public interest litigation</a><div class="grp">Part 3 · The powers</div><a href="#s15-15"><b>15.12</b>Six doctrines</a><div class="grp">Part 5 · Madhya Pradesh and the present</div><a href="#s15-10"><b>15.13</b>Madhya Pradesh</a><div class="grp">Part 5 · Madhya Pradesh and the present</div><a href="#s15-11"><b>15.14</b>Current affairs</a><div class="grp">Part 4 · The record</div><a href="#s15-16"><b>15.16</b>The case law</a><div class="grp">Part 4 · The record</div><a href="#s15-17"><b>15.17</b>The case law</a><div class="grp">Part 5 · Madhya Pradesh and the present</div><a href="#s15-12"><b>15.15</b>The card</a><a href="#panel-16-supreme-court">panel-16-supreme-court</a></nav><div class="bookbody"><div class="runhead"><span>The Constitution and How It Was Made</span><span>Chapter 15</span></div><div class="chapopen" data-chapter="15">
-<span class="chapno">Chapter 15</span>
-<h1>The Supreme Court,<br>and the Word the Constitution Does Not Use</h1>
-<p class="dek">Articles 124 to 147 create one court for the whole country, give it the last word on
-the Constitution, and say nothing about how its judges are chosen beyond the word consultation.</p>
 
-<p class="dek">This
-chapter follows the office, the four cases that turned consultation into a collegium, the seven
-jurisdictions, the three ideas that are always confused with one another, and the state that keeps
-arriving at the Court's door from Bhopal.</p>
-<div class="settles"><b>What this chapter settles.</b> The composition of the Court and the seven
-statutes that raised it; the First, Second, Third and Fourth Judges cases and the Commission that
-lasted a year; the removal procedure and the reason it has never been completed; the difference
-between an acting, an ad hoc and a retired judge; the jurisdictions sorted by who else may act; the
-narrowness of Article 32 against the width of Article 226; judicial review, activism and public
-interest litigation as three separate things; the five safeguards of independence; and the state's own
-record before the Court.</div>
-
-<section class="chain" data-causal="6">
-<h3>How this chapter's rule came to exist, in six lines</h3>
-<div class="tablewrap"><table class="tbl chain">
-<caption>The causal spine of this chapter</caption>
-<thead><tr><th>The field</th><th>What it records here</th></tr></thead>
-<tbody>
-<tr><td><b>Demand</b></td><td>A final court for a federation, able to decide disputes between the Union and the states and to enforce the rights against both.</td></tr>
-<tr><td><b>Actor</b></td><td>The Assembly, which inherited the Federal Court's jurisdiction, and after 1950 the Court itself through its own doctrines.</td></tr>
-<tr><td><b>Forum</b></td><td>The Supreme Court, and in appointments the Court and the executive together through the collegium and the litigation over it.</td></tr>
-<tr><td><b>Instrument</b></td><td>Articles 124 to 147: appointment and removal in 124, original jurisdiction in 131, appeals in 132 to 136, review in 137, precedent in 141, complete justice in 142, advisory jurisdiction in 143, with 32 and 226 supplying the writs.</td></tr>
-<tr><td><b>Outcome</b></td><td>A court with original, appellate, advisory and writ jurisdiction, a power of judicial review over legislation and administration, and a precedent that binds every court in India.</td></tr>
-<tr><td><b>Gap</b></td><td>The Constitution does not say how judges are to be chosen beyond consultation, and it does not define the limits of complete justice under Article 142. The first silence produced the collegium and the judgment that struck down the commission intended to replace it; the second produces the argument about judicial legislation. Both are silences, and both are now governed by case law rather than by text.</td></tr>
-</tbody></table></div>
-</section>
-
-
-</div>
-
-<h2 id="s15-0" data-station="s15-0" data-num="15.0" data-nav="The Court's place" data-group="Part 1 · The office"><span class="n">15.0</span>One court, one Constitution, and a remark that is quoted every year</h2>
-
-<p>India has a single judicial system and not a dual one.</p>
-
-<p>There is one hierarchy of courts, applying
-one body of law, with the Supreme Court at the top, and a High Court for each state or group of states
-below it.</p>
-
-<p>The American arrangement, in which a federal court system and a state court system run in
-parallel, was considered and rejected.</p>
-
-<p>The reasons were practical: a country that had just been
-united needed one law of procedure and one final authority, and the framers were unwilling to leave
-the interpretation of a new Constitution to fifty courts.</p>
-
-<p>Alladi Krishnaswamy Ayyar, a member of the
-Drafting Committee, said in the Assembly that the Supreme Court of India has more powers than any other
-Supreme Court in any part of the world,</p>
-
-<p>And the remark is quoted in every textbook because it is
-accurate as a description of the paper powers.<sup>‡</sup></p>
-
-<p>The Court is a federal court, a final court of appeal, the guardian of the fundamental rights and
-the final interpreter of the Constitution, and it has advisory and supervisory powers as well.</p>
-
-<p>No other
-court in the world combines those five functions in one body. The Hindi terms are
-<span class="hi">उच्चतम न्यायालय</span> for the Court and
-<span class="hi">न्यायिक पुनरावलोकन</span> for judicial review.</p>
-
-<p><b>What Article 124(1) actually says, because the number is not in it.</b></p>
-
-<p>The article reads:
-"There shall be a Supreme Court of India consisting of a Chief Justice of India and, until Parliament by
-law prescribes a larger number, of not more than <b>seven</b> other Judges."</p>
-
-<p>Three things follow from
-that sentence and each is worth a mark.</p>
-
-<p>The strength of the Court is a <b>statute</b> and not a
-constitutional constant, which is why it has moved seven times.</p>
-
-<p>The ceiling of seven was a
-<b>temporary</b> number, written for a court that was expected to be small. And the Chief Justice is
-named <b>in the Constitution</b> while the puisne judges are counted by Parliament, so the office and the
-number have different sources.</p>
-
-<div class="tablewrap"><table class="tbl">
-<caption>One judiciary, and the arguments that made it</caption>
-<thead><tr><th>Item</th><th>The fact</th></tr></thead>
-<tbody>
-<tr><td>The choice</td><td>A single judicial system, not a dual one: one hierarchy of courts, applying one body of law</td></tr>
-<tr><td>The top</td><td>The Supreme Court</td></tr>
-<tr><td>Below it</td><td>A High Court for each State or group of States</td></tr>
-<tr><td>The model rejected</td><td>The American arrangement, in which a federal court system and a State court system run in parallel</td></tr>
-<tr><td>Why</td><td>A country that had just been united needed one law of procedure and one final authority, and the framers were unwilling to leave the interpretation of a new Constitution to fifty courts</td></tr>
-</tbody></table></div>
-
-
-<h2 id="s15-1" data-station="s15-1" data-num="15.1" data-nav="Thirty eight judges" data-group="Part 1 · The office"><span class="n">15.1</span>Thirty eight judges, one Act and no constitutional number</h2>
-
-<p>The Constitution does not fix the strength of the Court.</p>
-
-<p>Article 124 says there shall be a Chief
-Justice of India and such number of other judges as Parliament may by law prescribe, and Parliament has
-prescribed eight times.</p>
-
-<p>The Court began in 1950 with <b>eight</b> judges, one Chief Justice and seven
-others.</p>
-
-<p>Section 2 of the 1956 Act counts the judges <b>other than</b> the Chief Justice, and it has been
-amended to ten in <b>1956</b>, thirteen in <b>1960</b>, seventeen in <b>1978</b>, twenty five in
-<b>1986</b>, thirty in <b>2009</b></p>
-
-<p>And thirty three in <b>2019</b>, which is a Court of <b>11</b> in
-1956, <b>14</b> in 1960, <b>18</b> in 1978, <b>26</b> in 1986, <b>31</b> in 2009 and <b>34</b> in 2019,
-the Chief Justice counted in each figure.</p>
-
-<p>The seventh increase came in <b>2026</b>:</p>
-
-<p>The Supreme Court (Number of
-Judges) Amendment Ordinance, promulgated on <b>16 May 2026</b>, replaced thirty three with thirty seven
-in section 2 of the Act of 1956,</p>
-
-<p>And the <b>Supreme Court (Number of Judges) Amendment Act, 2026</b>,
-being <b>Act 14 of 2026</b>, which received assent on <b>11 August 2026</b></p>
-
-<p>And was published the same
-day in the Gazette of India, Extraordinary, Part II, Section 1, gave that change the force of an Act,
-repealed the ordinance and protected what had been done under it,</p>
-
-<p>And was deemed to have come into
-force on 16 May 2026.</p>
-
-<p>The Court is therefore of <b>thirty eight</b> judges: the Chief Justice and thirty
-seven others, and the sequence has <b>eight strengths and seven increases</b>, because the eight of 1950
-is where the count starts and not an increase.</p>
-
-<p>The two dates that are printed wrongly in most notes are <b>1978</b> and <b>2009</b>, and not 1977 and
-2008.</p>
-
-<p>A reader who writes 1977 and 2008 is a year out twice, and a reader who ends the list at 34 in
-2019 is one entry short.</p>
-
-<p><b>The 2026 Act, traced to the Gazette, because its number was the weak point in the record.</b></p>
-
-<p>The
-amending statute is printed in the <i>Gazette of India, Extraordinary</i>, <b>Part II, Section 1</b>, of
-<b>Tuesday, 11 August 2026</b>, as <b>No. 29</b>, file <b>CG-DL-E-11082026-275379</b>,</p>
-
-<p>And it calls
-itself <b>the Supreme Court (Number of Judges) Amendment Act, 2026, No. 14 of 2026</b>.</p>
-
-<p>The number is
-not taken from a report:</p>
-
-<p>It is the bill's own print line, <b>Bill No. 128-F of 2026</b>, under the
-masthead of the Gazette of 11 August 2026, signed by the Secretary to the Government of India in the
-Legislative Department,</p>
-
-<p>So a reader who wants the primary document can name the file
-<b>CG-DL-E-11082026-275379</b> and be handed it.</p>
-
-<p>Three of its
-sections do the work a reader needs:</p>
-
-<p>Section 2 substitutes <b>thirty seven</b> for <b>thirty three</b>
-in section 2 of the Act of 1956, section 3 repeals the <b>Supreme Court (Number of Judges) Amendment
-Ordinance, 2026</b>, which was <b>Ordinance 1 of 2026</b>, and saves everything done under it,</p>
-
-<p>And
-section 1(2) deems the Act to have come into force on <b>16 May 2026</b>.</p>
-
-<p>The Bill had been passed by
-the House of the People on <b>3 August 2026</b>, returned by the Council of States on <b>5 August</b>,
-and certified as a <b>Money Bill</b> under Article 110 before assent.<sup>‡</sup></p>
-
-<p><b>The ordinance date, where the reports differ, and why the page prints both.</b></p>
-
-<p>Most accounts place
-the promulgation on <b>16 May 2026</b>, and the Act itself supports them, because a statute that deems
-itself in force on a date is naming the day the ordinance it replaces took effect.</p>
-
-<p>At least one
-account places the ordinance on <b>17 May</b>.</p>
-
-<p>The difference is one day and it does not touch the
-strength, but a candidate asked for the date should give <b>16 May 2026</b> as the date the Act itself
-fixes, and add that some reports give 17 May.</p>
-
-<p>The number that matters is the strength and not the day:
-<b>34 to 38</b>, the puisne judges moving from <b>33 to 37</b>.<sup>‡</sup></p>
-
-<figure class="fig" data-slug="ch16-strength"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 650" style="display:block;width:100%;height:auto" data-layout="bars" role="img" aria-label="Eight bars show the strength of the Supreme Court as Parliament fixed it: eight in 1950, eleven in 1956, fourteen in 1960, eighteen in 1978, twenty six in 1986, thirty one in 2009, thirty four in 2019 and thirty eight in 2026, which is eight strengths and seven increases."><defs><marker id="ar-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="650" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">The Court grows by statute</text><line x1="320.0" y1="74.0" x2="320.0" y2="466.0" stroke="#6f675c" stroke-width="1.4"/>
-<line x1="320.0" y1="466.0" x2="886.0" y2="466.0" stroke="#6f675c" stroke-width="1.4" marker-end="url(#ar-1)"/>
-<text x="306.0" y="112.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" text-anchor="end">1950, the original eight</text>
-<rect x="322.0" y="96.0" width="113.7" height="24.0" rx="4" fill="#33475b" stroke="#33475b" stroke-width="0"/>
-<text x="445.7" y="113.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">8</text>
-<text x="306.0" y="158.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" text-anchor="end">1956</text>
-<rect x="322.0" y="142.0" width="156.3" height="24.0" rx="4" fill="#96603f" stroke="#96603f" stroke-width="0"/>
-<text x="488.3" y="159.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">11</text>
-<text x="306.0" y="204.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" text-anchor="end">1960</text>
-<rect x="322.0" y="188.0" width="198.9" height="24.0" rx="4" fill="#3e5a4c" stroke="#3e5a4c" stroke-width="0"/>
-<text x="530.9" y="205.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">14</text>
-<text x="306.0" y="250.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" text-anchor="end">1978</text>
-<rect x="322.0" y="234.0" width="255.8" height="24.0" rx="4" fill="#8b7434" stroke="#8b7434" stroke-width="0"/>
-<text x="587.8" y="251.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">18</text>
-<text x="306.0" y="296.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" text-anchor="end">1986</text>
-<rect x="322.0" y="280.0" width="369.5" height="24.0" rx="4" fill="#74383c" stroke="#74383c" stroke-width="0"/>
-<text x="701.5" y="297.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" font-weight="600">26</text>
-<text x="306.0" y="342.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" text-anchor="end">2009</text>
-<rect x="322.0" y="326.0" width="440.5" height="24.0" rx="4" fill="#33475b" stroke="#33475b" stroke-width="0"/>
-<text x="772.5" y="343.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">31</text>
-<text x="306.0" y="388.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" text-anchor="end">2019</text>
-<rect x="322.0" y="372.0" width="483.2" height="24.0" rx="4" fill="#96603f" stroke="#96603f" stroke-width="0"/>
-<text x="815.2" y="389.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">34</text>
-<text x="306.0" y="434.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" text-anchor="end">2026, where it stands</text>
-<rect x="322.0" y="418.0" width="540.0" height="24.0" rx="4" fill="#3e5a4c" stroke="#3e5a4c" stroke-width="0"/>
-<text x="872.0" y="435.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">38</text>
-<text x="886.0" y="488.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" text-anchor="end">judges, including the Chief Justice</text>
-<text x="44.0" y="506.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Eight strengths, and seven increases, with no decrease</text>
-<rect x="28" y="526" width="924" height="88" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
-<rect x="28" y="526" width="4" height="88" fill="#8b7434"/>
-<text x="46.0" y="546.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
-<text x="46.0" y="566.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The number is a parliamentary decision and not a constitutional one, which is why the Court has</text>
-<text x="46.0" y="584.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">grown faster than the Constitution says anything about it. The two dates a reader gets wrong are</text>
-<text x="46.0" y="602.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">1978 and 2009, because the increases came in those years and not in 1977 and 2008.</text></svg><figcaption><span class="fignum">Fig 1</span><b>Eight strengths, seven increases</b>. The authorised strength of the Supreme Court at each increase since 1950, eight strengths in all.</figcaption></figure>
-
-<p>Two conclusions follow from the fact that the number is a statute.</p>
-
-<p>The first is that the size of
-the Court is a political decision, taken in response to arrears, and can be changed again without an
-amendment.</p>
-
-<p>The second is that the Court's capacity is not a matter of its own choice: a Chief Justice
-who wants more benches has to ask Parliament for more judges, and the request has usually been granted
-late.</p>
-
-<p><b>The 2019 step, and the two numbers a reader should carry into 2026.</b></p>
-
-<p>The increase of 2019
-was made by the Supreme Court (Number of Judges) Amendment Act, 2019, which substituted
-<b>thirty three</b> for thirty in section 2 of the 1956 Act</p>
-
-<p>And took the sanctioned strength, the Chief
-Justice included, from <b>31 to 34</b> with effect from <b>9 August 2019</b>.</p>
-
-<p>Every increase since 1956
-has been made the same way, by amending that single section of that single Act, so the correct sentence
-is <b>one Act amended seven times</b> and not eight statutes.</p>
-
-<p>In October 2026 the sanctioned strength is
-<b>38</b>, of whom <b>37</b> are puisne judges; the working strength when the ordinance was promulgated
-was <b>32</b> judges including the Chief Justice, and more than <b>92,000</b> matters were pending
-before the Court.</p>
-
-<p>Print the <b>sanctioned</b> figure as the fact and mark any working figure as
-<b>to verify</b> against the Department of Justice statement, because a working strength is a number that
-moves every month.</p>
-
-<h3>The numbers this chapter moves, and the traps in them</h3>
-<p><b>The trap in the strength.</b> Not a number the Constitution fixes. Article 124 leaves the strength to Parliament, and section 2 of the Act of 1956 carries it.</p>
-<p>The number the station prints is 38, the Chief Justice and 37 others, and it comes from Act 14 of 2026 and not from the Constitution. That is the reason an ordinance could change it.</p>
-<p><b>The trap in the retirement age.</b> Not 65 for every judge. A Supreme Court judge holds office until 65 and a High Court judge until 62, the three years being the reason an elevation is accepted.</p>
-<p><b>The trap in the removal.</b> Not a simple majority. Article 124(4) needs an address of each House in the same session, by a majority of the total membership and two thirds of the members present and voting.</p>
-<p><b>The trap in the numbers of increases.</b> Not seven strengths. The Court has had eight strengths and seven increases, because 8 in 1950 is where the count starts.</p>
-<p><b>The sequence, worked.</b> The strengths have been 8, 11, 14, 18, 26, 31, 34 and 38. The step of 2026 is 38 minus 34, which is <b>4</b> more judges, and 38 is 34 plus 4.</p>
-<p>Each earlier step is read the same way: 11 against 8 is 3 more, and 26 against 18 is 8 more. The examination use is the direction, which is always up and never down.</p>
-<p><b>Sources.</b> Constitution of India, Articles 124, 124(4), 125 and 145; Supreme Court (Number of Judges) Act, 1956, section 2; the Supreme Court (Number of Judges) Amendment Ordinance of 16 May 2026 and Act 14 of 2026.</p>
-
-<h2 id="s15-2" data-station="s15-2" data-num="15.2" data-nav="Consultation" data-group="Part 1 · The office"><span class="n">15.2</span>Consultation: four cases and one word</h2>
-
-<p>Judges of the Supreme Court are appointed by the President under <b>Article 124(2)</b>.</p>
-
-<p>The Chief Justice is appointed after
-consultation with such judges of the Supreme Court and the High Courts as the President deems
-necessary, and the other judges after consultation with the Chief Justice and such other judges as the
-President deems necessary.</p>
-
-<p>Consultation with the Chief Justice is obligatory in the case of every
-appointment other than his own. That is the entire constitutional text, and everything that
-follows is a reading of it.</p>
-
-<p>For thirty years the government treated consultation as a formality.</p>
-
-<p>From 1950 to 1973 the
-seniormost judge succeeded to the office of Chief Justice as a matter of convention, and the convention
-was broken in <b>1973</b>, when A. N.</p>
-
-<p>Ray was appointed over three judges senior to him, and broken
-again in 1977, when M.</p>
-
-<p>U. Beg was appointed over the seniormost judge. Both appointments are treated in
-the Court's own history as the moment at which the executive discovered that the office could be used.
-The Court's answer came in stages.</p>
-
-<figure class="fig" data-slug="ch16-consultation"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 410" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="cascade" role="img" aria-label="Four stages in the meaning of consultation: the First Judges case of 1981 read it as exchange of views, the Second Judges case of 1993 as concurrence, the Third Judges case of 1998 as the opinion of a collegium of four, and the Fourth Judges case of 2015 restored the collegium by striking down the National Judicial Appointments Commission."><defs><marker id="ar-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="410" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Four readings of one word</text><rect x="26.0" y="96.0" width="218.5" height="154.5" rx="8" fill="#f3e9e1" stroke="#96603f" stroke-width="1.3"/>
-<text x="38.0" y="120.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">1981<tspan x="38.0" dy="22.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Exchange of views</tspan></text>
-<text x="38.0" y="192.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">consultation does not<tspan x="38.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">mean concurrence</tspan></text>
-<line x1="247.5" y1="173.2" x2="259.5" y2="173.2" stroke="#74383c" stroke-width="1.8" marker-end="url(#ar-2)"/>
-<rect x="262.5" y="96.0" width="218.5" height="154.5" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.3"/>
-<text x="274.5" y="120.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">1993<tspan x="274.5" dy="22.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Concurrence</tspan></text>
-<text x="274.5" y="192.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">the Chief Justice<tspan x="274.5" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">advice binds the</tspan><tspan x="274.5" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">President</tspan></text>
-<line x1="484.0" y1="173.2" x2="496.0" y2="173.2" stroke="#74383c" stroke-width="1.8" marker-end="url(#ar-2)"/>
-<rect x="499.0" y="96.0" width="218.5" height="154.5" rx="8" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.3"/>
-<text x="511.0" y="120.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">1998<tspan x="511.0" dy="22.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">A plurality</tspan></text>
-<text x="511.0" y="192.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">a collegium of four,<tspan x="511.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">not one man</tspan></text>
-<line x1="720.5" y1="173.2" x2="732.5" y2="173.2" stroke="#74383c" stroke-width="1.8" marker-end="url(#ar-2)"/>
-<rect x="735.5" y="96.0" width="218.5" height="154.5" rx="8" fill="#f1e5e5" stroke="#74383c" stroke-width="1.3"/>
-<text x="747.5" y="120.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" font-weight="600">2015<tspan x="747.5" dy="22.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">The collegium survives</tspan></text>
-<text x="747.5" y="192.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">the Commission is<tspan x="747.5" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">struck down</tspan></text>
-<rect x="28" y="286" width="924" height="88" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
-<rect x="28" y="286" width="4" height="88" fill="#8b7434"/>
-<text x="46.0" y="306.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
-<text x="46.0" y="326.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Article 124 says the President appoints after consultation. Everything that follows, including the</text>
-<text x="46.0" y="344.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">word collegium and the entire quarrel between the judiciary and the executive, is a judicial reading</text>
-<text x="46.0" y="362.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">of four syllables that the Constitution does not use.</text></svg><figcaption><span class="fignum">Fig 2</span><b>What consultation came to mean</b>. The four judicial readings of the word consultation in Article 124.</figcaption></figure>
-
-<p>In the <b>First Judges case</b> of 1981 the Court held that consultation does not mean concurrence
-and implies only an exchange of views, which left the last word with the executive.</p>
-
-<p>In the
-<b>Second Judges case</b> of 1993 a nine judge bench reversed that reading and held that the advice of
-the Chief Justice is binding on the President, subject to the Chief Justice consulting his two
-seniormost colleagues.</p>
-
-<p>In the <b>Third Judges case</b>, decided on <b>28 October 1998</b>, a reference by the President under
-Article 143, the Court held that the Chief Justice must consult a collegium of the four seniormost judges.</p>
-
-<p>It held further that the opinion of the Chief Justice alone is not consultation at all, and that a
-recommendation made without the collegium is not binding on the government.</p>
-
-<p>The <b>99th Amendment</b> of 2014 and the National Judicial Appointments Commission Act of 2014
-replaced the collegium with a six member Commission:</p>
-
-<p>The Chief Justice, the two seniormost judges of
-the Supreme Court, the Union Minister of Law, and two eminent persons chosen by a committee of the
-Chief Justice, the Prime Minister</p>
-
-<p>And the Leader of the Opposition, one of them to be from a Scheduled
-Caste, a Scheduled Tribe, a minority or a woman.</p>
-
-<p>The amendment was ratified by the states and received
-assent in December 2014.</p>
-
-<p>In <b>October 2015</b>, in the <b>Fourth Judges case</b>, a five judge bench
-held by four to one that both the amendment and the Act were unconstitutional, on the ground that
-executive participation of that kind would compromise the independence of the judiciary,</p>
-
-<p>And the
-collegium returned.<sup>‡</sup></p>
-
-<p>The collegium is therefore a judicial creation with no article of its own.</p>
-
-<p>Its working rules are
-supposed to be in a memorandum of procedure that the Court and the government have negotiated since
-2015 without agreeing, so that every vacancy now produces the same exchange:</p>
-
-<p>The collegium
-recommends, the government sits on the file, the Court records its displeasure in an order, and the
-appointment is made or the file is returned. The chapter states the mechanism and the deadlock; it does
-not pretend that either side has won.</p>
-
-<h2 id="s15-3" data-station="s15-3" data-num="15.3" data-nav="Qualification, removal" data-group="Part 2 · The judge"><span class="n">15.3</span>Who can be a judge, what a judge is paid, and how a judge is removed</h2>
-
-<p>The qualifications are three alternatives behind one citizenship requirement.</p>
-
-<p>A person must be a
-citizen of India and must have been a judge of a High Court for <b>five</b> years, or an advocate of a
-High Court for <b>ten</b> years, or a distinguished jurist in the opinion of the President.</p>
-
-<p>No minimum
-age is prescribed, and there is no requirement that a judge of the Supreme Court should have been a
-judge at all, which is how a distinguished jurist and, in principle, a senior advocate can come
-straight to the Court.</p>
-
-<p>The oath is administered by the President or by a person appointed for the purpose, and it includes
-the promise to perform the duties of the office without fear or favour, affection or ill will.</p>
-
-<p>The
-salary in 2018 was raised from one lakh to <b>2.80 lakh</b> rupees a month for the Chief Justice and
-from ninety thousand to <b>2.50 lakh</b> for a judge, and the pension for a retiring judge is half of
-the last drawn salary.</p>
-
-<p>The salary cannot be varied to a judge's disadvantage after appointment except
-during a financial emergency.<sup>‡</sup></p>
-
-<p>The tenure is fixed in age and not in years.</p>
-
-<p>A judge holds office until <b>sixty five</b>, may
-resign by writing to the President, and may be removed for <b>proved misbehaviour or incapacity</b>.</p>
-
-<p>Removal requires an address of each House of Parliament passed in the same session by a special
-majority, that is a majority of the total membership of the House and a majority of not less than two
-thirds of members present and voting,</p>
-
-<p>And the President then passes the order. The Judges Enquiry Act
-of 1968 supplies the procedure that the Constitution does not.</p>
-
-<figure class="fig" data-slug="ch16-removal"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 304" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="flow" role="img" aria-label="A five step flow for the removal of a Supreme Court judge: a motion signed by 100 members of the Lok Sabha or 50 of the Rajya Sabha, admission by the presiding officer, a three member inquiry committee, a special majority in each House, and an address to the President."><defs><marker id="ar-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="304" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Impeachment, in five steps</text><rect x="60.0" y="88.0" width="151.2" height="74.0" rx="8" fill="#f3e9e1" stroke="#96603f" stroke-width="1.2"/>
-<text x="72.0" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">A motion of 100<tspan x="72.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">or 50</tspan></text>
-<line x1="211.2" y1="125.0" x2="233.2" y2="125.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-3)"/>
-<polygon points="312.79999999999995,91.0 356.79999999999995,125.0 312.79999999999995,159.0 268.79999999999995,125.0" fill="#f1e5e5" stroke="#74383c" stroke-width="1.3"/>
-<text x="312.8" y="121.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" text-anchor="middle">Admitted?</text>
-<line x1="388.4" y1="125.0" x2="410.4" y2="125.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-3)"/>
-<rect x="414.4" y="88.0" width="151.2" height="74.0" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.2"/>
-<text x="426.4" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">A committee<tspan x="426.4" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">reports</tspan></text>
-<line x1="565.6" y1="125.0" x2="587.6" y2="125.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-3)"/>
-<rect x="591.6" y="88.0" width="151.2" height="74.0" rx="8" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.2"/>
-<text x="603.6" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Special<tspan x="603.6" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">majority in</tspan><tspan x="603.6" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">both</tspan></text>
-<line x1="742.8" y1="125.0" x2="764.8" y2="125.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-3)"/>
-<rect x="768.8" y="88.0" width="151.2" height="74.0" rx="8" fill="#f2eddd" stroke="#8b7434" stroke-width="1.2"/>
-<text x="780.8" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Address to the<tspan x="780.8" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">President</tspan></text>
-<rect x="28" y="180" width="924" height="88" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
-<rect x="28" y="180" width="4" height="88" fill="#8b7434"/>
-<text x="46.0" y="200.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
-<text x="46.0" y="220.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The barrier is the second step. There is no appeal against a refusal to admit the motion, and no</text>
-<text x="46.0" y="238.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">judge of the Supreme Court has been removed, in one attempt, that of Justice V. Ramaswami, whose</text>
-<text x="46.0" y="256.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">motion failed in the Lok Sabha in 1993.</text></svg><figcaption><span class="fignum">Fig 3</span><b>The motion that has never succeeded</b>. The procedure for removing a Supreme Court judge, with the admission of the motion as the gate.</figcaption></figure>
-
-<p>The procedure has one feature that decides every case: the motion must be admitted by the Speaker
-or the Chairman, and a refusal cannot be appealed.</p>
-
-<p>A motion needs one hundred members in the Lok Sabha
-or fifty in the Rajya Sabha.</p>
-
-<p>If admitted, a committee of three, a Supreme Court judge or the Chief
-Justice, a Chief Justice of a High Court and a distinguished jurist, inquires into the charges.</p>
-
-<p>If it
-finds the judge guilty, the House takes up the motion, and if both Houses pass it the address goes to
-the President.</p>
-
-<p>No judge of the Supreme Court has ever been removed. The single attempt, against Justice
-V. Ramaswami between 1991 and 1993, ended with the motion defeated in the Lok Sabha after the enquiry
-committee had found him guilty.<sup>‡</sup></p>
-
-<p><b>The one motion that has gone the distance, and what it settles.</b></p>
-
-<p>The accurate sentence
-about removal is two part, because the two halves are confused.</p>
-
-<p><b>No judge of the Supreme Court or of a
-High Court has ever been removed</b> under Article 124(4).</p>
-
-<p>And it is no longer true that no motion has
-been admitted, because the motion against <b>Justice Yashwant Varma</b> of the Allahabad High Court was
-admitted.</p>
-
-<p>On <b>21 July 2025</b> notices were given in both Houses, <b>146</b> members signing in the
-House of the People and <b>63</b> in the Council of States;</p>
-
-<p>On <b>12 August 2025</b> the Speaker admitted
-the notice and constituted the <b>three member committee</b> that section 3 of the Judges (Inquiry) Act,
-1968 requires.</p>
-
-<p>The judge challenged the committee on the ground that the notices had been given in both
-Houses on the same day,</p>
-
-<p>And on <b>16 January 2026</b> the Court dismissed the petition, holding that a
-joint committee is needed only where the motion is admitted in both Houses.</p>
-
-<p>He resigned in
-<b>April 2026</b> and the committee's report was laid before both Houses in <b>August 2026</b>, so the
-proceeding ended without an address and without an order.</p>
-
-<p>Before that, the closest a motion came was
-against <b>Justice V. Ramaswami</b> in <b>1993</b>, when it was defeated in the House of the People, and
-two judges resigned while proceedings were pending, <b>Justice Soumitra Sen</b> in <b>2011</b> and
-Justice Varma in 2026.</p>
-
-<h2 id="s15-4" data-station="s15-4" data-num="15.4" data-nav="Acting, ad hoc, retired" data-group="Part 2 · The judge"><span class="n">15.4</span>Three temporary judges, three different articles</h2>
-
-<p>An <b>acting Chief Justice</b> is a sitting judge of the Supreme Court appointed by the President to
-act when the office of Chief Justice is vacant, or the Chief Justice is temporarily absent, or he is
-unable to perform his duties.</p>
-
-<p>An <b>ad hoc judge</b> is a judge of a High Court appointed by the Chief
-Justice, with the consent of the President and after consulting the Chief Justice of that High Court,
-when there is a lack of quorum;</p>
-
-<p>While sitting he has all the powers of a Supreme Court judge, and the
-appointment is temporary.</p>
-
-<p>A <b>retired judge</b> may be requested by the Chief Justice, with the consent
-of the President and of the judge himself, to sit again for a temporary period;</p>
-
-<p>He then has the powers
-of a judge but is not deemed to be one, which matters for pension, for precedence and for the bar on
-practice.</p>
-
-<p>The three are examined as a set because the differences are only three: who appoints, whose consent
-is needed, and whether the person becomes a judge of the Court for the period.</p>
-
-<p>The answer is: the
-President for the acting Chief Justice, the Chief Justice with the President's consent for the other
-two, and only the acting Chief Justice is a judge of the Court already.</p>
-
-<p><b>The three articles, in the order a question asks for them.</b></p>
-
-<p><b>Article 126</b> is the
-acting Chief Justice: the President appoints a sitting judge of the Court to act when the office falls
-vacant or the Chief Justice is absent or unable to perform his duties.</p>
-
-<p><b>Article 127</b> is the ad hoc
-judge:</p>
-
-<p>The Chief Justice may, with the consent of the President and after consulting the Chief Justice of
-the High Court concerned, request a High Court judge to attend sittings of the Supreme Court when there
-is a lack of quorum,</p>
-
-<p>And while so sitting he has all the powers of a Supreme Court judge.</p>
-
-<p><b>Article
-128</b> is the retired judge:</p>
-
-<p>The Chief Justice may, with the consent of the President and of the judge,
-request a retired judge of the Supreme Court or of a High Court who is qualified for appointment to sit
-again, and he then has the powers of a judge</p>
-
-<p>But is <b>not deemed to be a judge</b> of the Court, which
-is why the pension, the precedence and the bar on practice all stay where they were.</p>
-
-<div class="tablewrap"><table class="tbl">
-<caption>Three temporary offices at the Supreme Court</caption>
-<thead><tr><th>Office</th><th>Appointed by</th><th>When, and on what terms</th></tr></thead>
-<tbody>
-<tr><td>An acting Chief Justice</td><td>The President</td><td>A sitting judge of the Supreme Court, to act when the office of Chief Justice is vacant, or the Chief Justice is temporarily absent, or unable to perform his duties</td></tr>
-<tr><td>An ad hoc judge</td><td>The Chief Justice, with the consent of the President and after consulting the Chief Justice of that High Court</td><td>A judge of a High Court, when there is a lack of quorum; while sitting he has all the powers of a Supreme Court judge, and the appointment is temporary</td></tr>
-<tr><td>A retired judge</td><td>The Chief Justice, with the consent of the President and of the judge himself</td><td>Requested to sit again</td></tr>
-</tbody></table></div>
-
-
-<h2 id="s15-5" data-station="s15-5" data-num="15.5" data-nav="Seat, record and Article 129" data-group="Part 2 · The judge"><span class="n">15.5</span>Delhi, a court of record, and the contempt power under Article 129</h2>
-
-<p>Delhi is the seat of the Court, and the Chief Justice may appoint another place with the approval
-of the President, a power that is permissive and has never been exercised and cannot be compelled by
-any court.</p>
-
-<p>The Court makes its own rules of practice with the approval of the President.</p>
-
-<p>Constitutional
-cases and references under Article 143 are heard by a bench of at least <b>five</b> judges, and every
-other case by a single judge or a division bench.</p>
-
-<p>Judgments are delivered in open court, by majority,
-and a dissenting judge may write separately, which is how the nine judge bench in the Second Judges
-case produced a majority view, a concurring view and a dissent at the same time.</p>
-
-<p>The Court is a <b>court of record</b>.</p>
-
-<p>Its proceedings are kept for perpetual memory and cannot be
-questioned when produced before another court.</p>
-
-<p><b>Article 129</b> makes the Supreme Court a court of record and gives it the power to punish for contempt of itself, and <b>Article 215</b> gives the same power to every High Court.</p>
-
-<p>The contempt jurisdiction named by <b>Article 129</b> is the reason a court can act against a person who defies an order without a fresh proceeding between the parties, and Article 142 adds the power to make any order necessary</p>
-
-<p>For complete justice, which is the wider and rarer of the two.</p>
-
-<p>In 1991 the Court held that this power extends to contempt of High Courts, subordinate courts and
-tribunals throughout the country.</p>
-
-<p>The Contempt of Courts Act of 1971 defines civil contempt as wilful
-disobedience of an order and criminal contempt as an act that scandalises a court, prejudices a
-proceeding or obstructs the administration of justice, provides for simple imprisonment up to six
-months</p>
-
-<p>Or a fine up to two thousand rupees, and bars proceedings begun more than a year after the
-contempt. Innocent publication, a fair and accurate report of proceedings and fair criticism of
-judicial acts are not contempt.</p>
-
-<p><b>The three articles the station rests on.</b> <b>Article 130</b> fixes the seat:</p>
-
-<p>The Court
-sits in <b>Delhi</b>, or at such other place or places as the Chief Justice may appoint with the approval
-of the President, and no sitting outside Delhi has ever been notified as a permanent bench, so the words
-are wide and unused.</p>
-
-<p><b>Article 129</b> makes the Court a <b>court of record</b> with power to punish for
-contempt of itself, and <b>Article 142(2)</b> gives it the same power in respect of any court in India,
-which is why the contempt jurisdiction is constitutional and not merely statutory,</p>
-
-<p>And why the 1971 Act
-supplies the procedure without creating the power.</p>
-
-<div class="tablewrap"><table class="tbl">
-<caption>The seat, the record and the benches</caption>
-<thead><tr><th>Item</th><th>The provision</th></tr></thead>
-<tbody>
-<tr><td>The seat</td><td>Delhi, and the Chief Justice may appoint another place with the approval of the President, a power that is permissive and has never been exercised</td></tr>
-<tr><td>The rules of practice</td><td>Made by the Court with the approval of the President</td></tr>
-<tr><td>Constitutional cases, and references under Article 143</td><td>A bench of at least five judges</td></tr>
-<tr><td>Every other case</td><td>A single judge or a division bench</td></tr>
-<tr><td>The judgment</td><td>Delivered in open court, by majority, and a dissenting judge may write separately</td></tr>
-</tbody></table></div>
-
-
-<h2 id="s15-6" data-station="s15-6" data-num="15.6" data-nav="Jurisdiction" data-group="Part 3 · The powers"><span class="n">15.6</span>The jurisdictions, sorted by who else may act</h2>
-
-<p><b>Original jurisdiction</b> under Article 131 is the only jurisdiction that is both original and
-exclusive.</p>
-
-<p>It covers a dispute between the Union and one or more states, between the Union and some
-states on one side and other states on the other, and between two or more states, provided the dispute
-involves a question of law</p>
-
-<p>Or fact on which the existence or extent of a legal right depends.</p>
-
-<p>Political
-questions are outside it, a private citizen cannot sue the Union or a state under it, and it does not
-extend to disputes arising from pre constitutional treaties, to inter state river water disputes, to
-matters referred to the Finance Commission,</p>
-
-<p>Or to the adjustment of certain expenses and pensions. The
-first such suit was filed by West Bengal against the Union in 1961, and it failed: the Coal Bearing
-Areas (Acquisition and Development) Act of 1957 was upheld.</p>
-
-<figure class="fig" data-slug="ch16-jurisdiction"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 572" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="tree" role="img" aria-label="A tree sorting the Supreme Court jurisdictions into the exclusive original jurisdiction over federal disputes, the appellate jurisdiction including special leave, and the advisory and review powers, with the writ jurisdiction held concurrently with the High Courts."><defs><marker id="ar-4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="572" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Seven jurisdictions in three groups</text><rect x="44.0" y="82.0" width="206.0" height="62.0" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.4"/>
-<text x="58.0" y="107.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">The Supreme Court</text>
-<line x1="250.0" y1="109.0" x2="284.0" y2="109.0" stroke="#33475b" stroke-width="1.5"/>
-<line x1="284.0" y1="110.0" x2="310.0" y2="110.0" stroke="#74383c" stroke-width="1.4" marker-end="url(#ar-4)"/>
-<rect x="310.0" y="88.0" width="288.0" height="104.0" rx="7" fill="#f1e5e5" stroke="#74383c" stroke-width="1.1"/>
-<text x="324.0" y="112.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Where it is the only court</text>
-<line x1="600.0" y1="112.0" x2="632.0" y2="132.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-4)"/>
-<circle cx="636" cy="132" r="3" fill="#74383c"/>
-<text x="648.0" y="136.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">disputes between the Union and the<tspan x="648.0" dy="26.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">states</tspan></text>
-<line x1="600.0" y1="112.0" x2="632.0" y2="184.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-4)"/>
-<circle cx="636" cy="184" r="3" fill="#74383c"/>
-<text x="648.0" y="188.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">and between states, under Article 131</text>
-<line x1="284.0" y1="222.0" x2="310.0" y2="222.0" stroke="#96603f" stroke-width="1.4" marker-end="url(#ar-4)"/>
-<rect x="310.0" y="200.0" width="288.0" height="104.0" rx="7" fill="#f3e9e1" stroke="#96603f" stroke-width="1.1"/>
-<text x="324.0" y="224.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Where it hears appeals</text>
-<line x1="600.0" y1="224.0" x2="632.0" y2="244.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-4)"/>
-<circle cx="636" cy="244.0" r="3" fill="#96603f"/>
-<text x="648.0" y="248.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">constitutional, civil and criminal<tspan x="648.0" dy="26.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">appeals</tspan></text>
-<line x1="600.0" y1="224.0" x2="632.0" y2="296.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-4)"/>
-<circle cx="636" cy="296.0" r="3" fill="#96603f"/>
-<text x="648.0" y="300.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">and special leave under Article 136</text>
-<line x1="284.0" y1="334.0" x2="310.0" y2="334.0" stroke="#3e5a4c" stroke-width="1.4" marker-end="url(#ar-4)"/>
-<rect x="310.0" y="312.0" width="288.0" height="130.0" rx="7" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.1"/>
-<text x="324.0" y="336.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Where it answers</text>
-<line x1="600.0" y1="336.0" x2="632.0" y2="356.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-4)"/>
-<circle cx="636" cy="356.0" r="3" fill="#3e5a4c"/>
-<text x="648.0" y="360.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">a reference by the President under<tspan x="648.0" dy="26.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Article 143</tspan></text>
-<line x1="600.0" y1="336.0" x2="632.0" y2="408.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-4)"/>
-<circle cx="636" cy="408.0" r="3" fill="#3e5a4c"/>
-<text x="648.0" y="412.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">and review of its own judgments under<tspan x="648.0" dy="26.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Article 137</tspan></text>
-<line x1="284.0" y1="109.0" x2="284.0" y2="444.0" stroke="#33475b" stroke-width="1.5"/>
-<rect x="28" y="448" width="924" height="88" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
-<rect x="28" y="448" width="4" height="88" fill="#8b7434"/>
-<text x="46.0" y="468.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
-<text x="46.0" y="488.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The grouping is the exam answer. Exclusive original jurisdiction is the only place where no other</text>
-<text x="46.0" y="506.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">court can act. Writ jurisdiction under Article 32 is original but not exclusive, because Article 226</text>
-<text x="46.0" y="524.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">gives the High Courts the same power in wider terms.</text></svg><figcaption><span class="fignum">Fig 4</span><b>Exclusive, appellate, advisory</b>. The jurisdictions of the Supreme Court sorted by who else may act.</figcaption></figure>
-
-<p><b>Writ jurisdiction</b> under Article 32 is original but <b>not exclusive</b>, and it is
-<b>narrower</b> than the writ jurisdiction of a High Court.</p>
-
-<p>The Supreme Court may issue the five writs,
-habeas corpus, mandamus, prohibition, quo warranto and certiorari, only for the enforcement of
-fundamental rights.</p>
-
-<p>A High Court under Article 226 may issue them for fundamental rights and for any
-other legal right as well.</p>
-
-<p>The common assumption that the higher court has the wider writ power is
-wrong, and it is wrong because Article 32 is itself a fundamental right while Article 226 is a power,</p>
-
-<p>And the remedy was not intended to be limited to the Court at the top.</p>
-
-<p><b>Appellate jurisdiction</b> has four heads.</p>
-
-<p>In <b>constitutional</b> matters an appeal lies from
-a High Court judgment if the High Court certifies that the case involves a substantial question of law
-requiring the interpretation of the Constitution.</p>
-
-<p>In <b>civil</b> matters the certificate is that the
-case involves a substantial question of law of general importance that needs to be decided by the
-Supreme Court, and the old monetary threshold of twenty thousand rupees was removed by the 30th
-Amendment in 1972.</p>
-
-<p>In <b>criminal</b> matters an appeal lies as of right where a High Court has
-reversed an acquittal and sentenced to death, or has withdrawn a case and sentenced to death, and by
-certificate in other cases;</p>
-
-<p>A 1970 statute extended the right to sentences of life imprisonment or ten
-years, and there is no appeal where a High Court has reversed a conviction into an acquittal.</p>
-
-<p><b>Special leave</b> under Article 136 is different in kind from all three:</p>
-
-<p>It is a discretionary
-power to be exercised sparingly, it lies against any judgment of any court or tribunal except a court
-martial, it may be final or interlocutory, and it covers any subject matter.</p>
-
-<p><b>Advisory jurisdiction</b> under Article 143 allows the President to refer a question of law or
-fact of public importance that has arisen or is likely to arise, and the Court may answer or decline;</p>
-
-<p>Or a dispute arising from a pre constitutional treaty, and there the Court must answer.</p>
-
-<p>The opinion is
-advisory in both cases and not binding on the President.</p>
-
-<p>The shelf counts fifteen references up to
-2012, beginning with the Delhi Laws Act in 1951 and ending with the 2G reference in 2012; the reference
-of May 2025 on timelines for assent is the latest, and it is marked.</p>
-
-<p><sup>‡</sup> <b>Review</b> under
-Article 137 lies to the same bench that decided the case and must be filed within thirty days,</p>
-
-<p>And a
-<b>curative petition</b>, which has no article of its own, was invented by the Court in 2002 to hear a
-last plea where review has failed and a grave miscarriage of justice is shown.</p>
-
-<p>The Court also decides disputes about the election of the President and the Vice-President, inquires
-into the conduct of members of the Public Service Commissions on a reference from the President and
-advises removal, withdraws cases from High Courts</p>
-
-<p>And transfers them between High Courts, binds all
-courts under Article 141, and supervises all courts and tribunals in the country.</p>
-
-<p>Its jurisdiction over
-Union List matters may be enlarged by Parliament, and over other matters by agreement between the Union
-and the states. Article 144 adds the duty that all authorities, civil and judicial, shall act in aid of
-the Court.</p>
-
-<p><b>The articles on the doors, so the answer can cite them while it argues.</b></p>
-
-<p><b>Article
-131</b> is the exclusive original door.</p>
-
-<p><b>Article 132</b> is the constitutional appeal, which needs a
-High Court certificate that a substantial question of law as to the interpretation of the Constitution
-arises;</p>
-
-<p><b>Article 133</b> is the civil appeal on a certificate of a substantial question of law of
-general importance;</p>
-
-<p><b>Article 134</b> is the criminal appeal, as of right where a death sentence is
-passed and on certificate otherwise;</p>
-
-<p><b>Article 134A</b> governs the grant of those certificates; and
-<b>Article 136</b> is the discretionary special leave, which reaches any judgment, decree, determination,
-sentence or order of any court or tribunal in India <b>except a court martial</b> and on which most of the
-docket arrives.</p>
-
-<p><b>Article 143</b> is the advisory door.</p>
-
-<p><b>Article 141</b> makes the law declared
-binding on every court, and <b>Article 142(1)</b> is the complete justice power, whose words are "such
-decree or make such order as is necessary for doing complete justice in any cause or matter pending
-before it", enforceable throughout India.</p>
-
-<p><b>Article 32(1)</b> guarantees the right to move the Court
-and <b>Article 32(2)</b> gives it the power to issue the five writs, <b>habeas corpus, mandamus,
-prohibition, quo warranto and certiorari</b>, for the enforcement of a fundamental right alone.</p>
-
-<h2 id="s15-7" data-station="s15-7" data-num="15.7" data-nav="Review, activism, PIL" data-group="Part 3 · The powers"><span class="n">15.7</span>Three things that are not one thing</h2>
-
-<p><b>Judicial review</b> is the power to examine the constitutionality of a legislative enactment or
-an executive order and to declare it void if it violates the Constitution.</p>
-
-<p>It is a power of the Court
-over other organs, and it is distributed across the text:</p>
-
-<p>Article 13 makes a law inconsistent with
-fundamental rights void, Articles 32 and 226 give the remedy, Articles 131 to 136 give the appellate
-route, Article 143 gives the advisory route, and Articles 246, 251 and 254 settle the federal
-boundaries.</p>
-
-<p>The Ninth Schedule, which was meant to be immune from review, was held in
-<i>I. R. Coelho</i> (2007) to be open to challenge on the ground that a law placed in it destroys the
-basic structure.</p>
-
-<figure class="fig" data-slug="ch16-coelho"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 693" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="bench" role="img" aria-label="A petitioner against the State of Tamil Nadu, the question whether the Ninth Schedule bars review, and the holding that it does not for laws after 1973."><defs><marker id="ar-5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="693" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">The schedule is not a shelter</text><rect x="160.0" y="78.0" width="660.0" height="58.0" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.3"/>
-<text x="178.0" y="100.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">THE BENCH<tspan x="178.0" dy="20.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Nine judges, 2007</tspan></text>
-<line x1="490.0" y1="170.0" x2="490.0" y2="140.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-5)"/>
-<rect x="230.0" y="180.0" width="520.0" height="53.7" rx="7" fill="#f2eddd" stroke="#8b7434" stroke-width="1.2"/>
-<text x="246.0" y="198.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">THE QUESTION AT THE BAR<tspan x="246.0" dy="20.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Can a law be put beyond the Constitution?</tspan></text>
-<rect x="46.0" y="279.7" width="410.0" height="126.1" rx="8" fill="#f3e9e1" stroke="#96603f" stroke-width="1.2"/>
-<text x="62.0" y="301.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">I. R. Coelho<tspan x="62.0" dy="25.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">a law placed in the Ninth Schedule takes away</tspan><tspan x="62.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">fundamental rights and cannot be challenged</tspan><tspan x="62.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">at all</tspan></text>
-<path d="M 251.0 275.6965 C 251.0 253.69650000000001, 300.0 259.6965, 300.0 237.69650000000001" fill="none" stroke="#6f675c" stroke-width="1.4" marker-end="url(#ar-5)"/>
-<rect x="524.0" y="279.7" width="410.0" height="126.1" rx="8" fill="#f1e5e5" stroke="#74383c" stroke-width="1.2"/>
-<text x="540.0" y="301.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" font-weight="600">State of Tamil Nadu<tspan x="540.0" dy="25.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">the Ninth Schedule is a constitutional</tspan><tspan x="540.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">protection and courts cannot reopen it</tspan></text>
-<path d="M 729.0 275.6965 C 729.0 253.69650000000001, 680.0 259.6965, 680.0 237.69650000000001" fill="none" stroke="#6f675c" stroke-width="1.4" marker-end="url(#ar-5)"/>
-<rect x="46.0" y="445.8" width="888.0" height="89.1" rx="8" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.3"/>
-<text x="62.0" y="465.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">WHAT THE COURT HELD<tspan x="62.0" dy="20.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">There is no blanket immunity. Laws placed in the Ninth Schedule after 24 April 1973 are open to</tspan><tspan x="62.0" dy="19.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">challenge where they violate Articles 14, 15, 19 or 21, or the basic structure. Judicial review is</tspan><tspan x="62.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">itself a basic feature.</tspan></text>
-<rect x="28" y="569" width="924" height="88" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
-<rect x="28" y="569" width="4" height="88" fill="#8b7434"/>
-<text x="46.0" y="588.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
-<text x="46.0" y="608.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The date in the holding is the date of the Kesavananda judgment, which is why the Waman Rao case of</text>
-<text x="46.0" y="626.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">1980 matters: it fixed the line between laws placed before the basic structure doctrine and laws</text>
-<text x="46.0" y="644.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">placed after it.</text></svg><figcaption><span class="fignum">Fig 5</span><b>No shelter in the Ninth Schedule</b>. I. R. Coelho, 2007: laws after 24 April 1973 remain open to challenge.</figcaption></figure>
-
-<p><b>Judicial activism</b> is a disposition and not a power: the readiness of a court to intervene in
-matters that another court would leave to the executive or the legislature.</p>
-
-<p>Its activators are the
-failure of the other branches, the poverty of the litigant, the technicality of the ordinary procedure,
-and the Court's own conviction that a right without a remedy is a formality.</p>
-
-<p>Its apprehensions are
-equally real: activism becomes legislation, the Court lacks the machinery to administer what it orders,
-and there is no appeal against a bench that has decided to act.</p>
-
-<p>The Court's own answer is that it acts
-where the other branches have failed and withdraws when they act.</p>
-
-<p><b>Public interest litigation</b> is the procedural device by which activism reaches the courtroom.</p>
-
-<p>It relaxes the rule of <i>locus standi</i>, so that a public spirited citizen or an organisation may
-move the Court for a person or group unable to move it, on the principle of sufficient interest.</p>
-
-<p>It is
-cooperative rather than adversarial: the petitioner, the state and the Court are supposed to work
-towards compliance rather than victory.</p>
-
-<p>It began in the late 1970s, with cases on undertrial prisoners
-and bonded labour, and it produced the epistolary jurisdiction, in which a letter to a judge can become
-a writ petition.</p>
-
-<p>Its abuses are as well known as its successes, and the Court has laid down guidelines
-for admitting a PIL:</p>
-
-<p>The petitioner must show sufficient interest and must not be a busybody, the
-grievance must be public rather than private, and the Court may impose costs for a frivolous one.</p>
-
-<div class="gridwrap"><table class="grid">
-<caption>The three, separated</caption>
-<thead><tr><th>Point</th><th>Judicial review</th><th>Judicial activism</th><th>Public interest litigation</th></tr></thead>
-<tbody>
-<tr><td>What it is</td><td>A power to declare a law or order void</td><td>A disposition to intervene</td><td>A procedural device</td></tr>
-<tr><td>Source</td><td>Articles 13, 32, 131 to 136, 226</td><td>No article; a practice</td><td>Articles 32 and 226, read with relaxed locus standi</td></tr>
-<tr><td>Who begins it</td><td>A party affected by the law</td><td>The Court itself, often on a letter</td><td>A public spirited person or organisation</td></tr>
-<tr><td>Risk</td><td>Conflict with the legislature</td><td>Administration by order</td><td>Frivolous and publicity seeking petitions</td></tr>
-</tbody></table></div>
-<p class="panhint">Drag the table sideways to see every column.</p>
-
-<p><b>The article behind the review power.</b></p>
-
-<p><b>Article 137</b> gives the Supreme Court the
-power to review any judgment pronounced or order made by it, and the review is heard <b>in chambers</b>
-by the same bench unless the Court directs otherwise.</p>
-
-<p>That is why a <b>curative petition</b> is a
-judicial invention and not an article: it exists because a review heard by the same bench that decided
-the case can fail, and the Court needed a second door inside the first.</p>
-
-<h2 id="s15-8" data-station="s15-8" data-num="15.8" data-nav="Independence" data-group="Part 3 · The powers"><span class="n">15.8</span>The five locks, and the one that does not hold</h2>
-
-<figure class="fig" data-slug="ch16-independence"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 674" style="display:block;width:100%;height:auto" data-layout="stack" role="img" aria-label="Five bands set out the safeguards of judicial independence: appointment through consultation, tenure to sixty five, salary charged on the Consolidated Fund, removal only by a parliamentary address, and a bar on practice after retirement."><defs><marker id="ar-6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="674" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Five locks on the door</text><rect x="44.0" y="88.0" width="300.0" height="80.5" rx="6" fill="#eceef1" stroke="#33475b" stroke-width="1.2"/>
-<text x="58.0" y="108.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">Appointment<tspan x="58.0" dy="17.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">by the President after</tspan><tspan x="58.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">consultation, which the Court</tspan><tspan x="58.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">reads as the collegium</tspan></text>
-<rect x="44.0" y="192.5" width="362.0" height="65.0" rx="6" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.2"/>
-<text x="58.0" y="212.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">Tenure<tspan x="58.0" dy="17.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">until sixty five, with no renewal and no</tspan><tspan x="58.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">further office</tspan></text>
-<line x1="194.0" y1="172.5" x2="194.0" y2="192.5" stroke="#ddd5c6" stroke-width="1.2" marker-end="url(#ar-6)"/>
-<rect x="44.0" y="281.5" width="424.0" height="65.0" rx="6" fill="#f3e9e1" stroke="#96603f" stroke-width="1.2"/>
-<text x="58.0" y="301.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">Salary<tspan x="58.0" dy="17.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">charged on the Consolidated Fund and not</tspan><tspan x="58.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">variable to disadvantage</tspan></text>
-<line x1="225.0" y1="261.5" x2="225.0" y2="281.5" stroke="#ddd5c6" stroke-width="1.2" marker-end="url(#ar-6)"/>
-<rect x="44.0" y="370.5" width="486.0" height="65.0" rx="6" fill="#f1e5e5" stroke="#74383c" stroke-width="1.2"/>
-<text x="58.0" y="390.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" font-weight="600">Removal<tspan x="58.0" dy="17.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">only by address of both Houses on proved misbehaviour</tspan><tspan x="58.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">or incapacity</tspan></text>
-<line x1="256.0" y1="350.5" x2="256.0" y2="370.5" stroke="#ddd5c6" stroke-width="1.2" marker-end="url(#ar-6)"/>
-<rect x="44.0" y="459.5" width="548.0" height="65.0" rx="6" fill="#f2eddd" stroke="#8b7434" stroke-width="1.2"/>
-<text x="58.0" y="479.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">Conduct<tspan x="58.0" dy="17.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">no practice after retirement in the courts of the Union or the</tspan><tspan x="58.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">states</tspan></text>
-<line x1="287.0" y1="439.5" x2="287.0" y2="459.5" stroke="#ddd5c6" stroke-width="1.2" marker-end="url(#ar-6)"/>
-<rect x="28" y="550" width="924" height="88" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
-<rect x="28" y="550" width="4" height="88" fill="#8b7434"/>
-<text x="46.0" y="570.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
-<text x="46.0" y="590.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The fifth lock is the weakest in practice, because the bar applies to the Supreme Court and the High</text>
-<text x="46.0" y="608.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Courts and not to tribunals and commissions, which is why retired judges are found in both. The</text>
-<text x="46.0" y="626.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">first is the most contested, because appointment is where independence is either secured or lost.</text></svg><figcaption><span class="fignum">Fig 6</span><b>Five locks, one of them loose</b>. The five constitutional safeguards of the independence of the judiciary.</figcaption></figure>
-
-<p>Independence is secured by five devices and compromised by one gap.</p>
-
-<p>Appointment through
-consultation protects the judge from the executive that would otherwise appoint him.</p>
-
-<p>Tenure to sixty
-five, with no renewal and no prospect of further office, protects him from the hope of promotion.</p>
-
-<p>Salary charged on the Consolidated Fund and not variable to his disadvantage protects him from the
-purse.</p>
-
-<p>Removal only by an address of both Houses on proved misbehaviour or incapacity protects him from
-a vindictive majority, since the majority required is larger than the one that makes a government.</p>
-
-<p>The
-bar on practice after retirement protects him from the temptation to decide in favour of a future
-client.</p>
-
-<p>The gap is that the bar applies to the Supreme Court and the High Courts and not to tribunals and commissions, so that retired judges sit in both,</p>
-
-<p>And the further gap is that appointment,
-which is the lock that matters most, is now controlled by the judges themselves, which is either the
-guarantee of independence or the absence of accountability depending on who is speaking.</p>
-
-<p><b>The four devices, with the article each one sits in.</b> The package is written into the
-text and not left to convention.</p>
-
-<p>Salaries and allowances of a judge are <b>charged on the Consolidated
-Fund</b> under <b>Article 112(3)</b>, so they are not voted each year.</p>
-
-<p>A judge of the Supreme Court is
-<b>barred from practice</b> after retirement by <b>Article 124(7)</b>.</p>
-
-<p>Removal needs the <b>Article
-124(4)</b> majority described at 15.3, which is larger than the majority that keeps a government in
-office.</p>
-
-<p>And the Court frames its own <b>rules of practice and procedure</b> under <b>Article 145</b>,
-with the approval of the President, which is the lock that lets the Court decide how it hears.</p>
-
-<p>The ages
-differ for a reason that a question tests:</p>
-
-<p>A Supreme Court judge holds office until <b>65</b> and a High
-Court judge until <b>62</b>,</p>
-
-<p>So the three extra years are the reason a High Court judge will accept
-elevation at an age when he would otherwise be retiring, a difference the 2015 judgment treated as part
-of the appointment question.</p>
-
-<h2 id="s15-9" data-station="s15-9" data-num="15.9" data-nav="The year of the Commission" data-group="Part 4 · The record"><span class="n">15.9</span>The amendment that lasted a year</h2>
-<p><b>The arrangement the Commission left behind, and its two sizes.</b></p>
-
-<p>Since <b>1998</b> the collegium
-that recommends appointments to the <b>Supreme Court</b> consists of the Chief Justice of India and the
-<b>four</b> senior most puisne judges, and the collegium for <b>High Court</b> appointments and
-transfers consists of the Chief Justice and the <b>two</b> senior most.</p>
-
-<p>The judgment of <b>16 October
-2015</b> directed that the <b>memorandum of procedure</b> be revised to include eligibility criteria and
-reasons for rejection, and the memorandum has never been finalised, so the collegium still works on the
-1998 arrangement without a settled written procedure.</p>
-
-
-<figure class="fig" data-slug="ch16-story"><svg data-story="1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 437" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="story" role="img" aria-label="Four beats trace the National Judicial Appointments Commission: the 99th Amendment and the Act of 2014, the constitution of the Commission, the judgment of October 2015 that struck both down, and the return of the collegium with the memorandum of procedure still unsettled."><defs><marker id="ar-7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="437" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">The amendment that lasted a year</text><g style="--step:0">
-<text x="28.0" y="62.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" font-weight="600">STEP BY STEP</text>
-</g>
-<g style="--step:1">
-<rect x="60.0" y="88.0" width="201.5" height="147.4" rx="9" fill="#f3e9e1" stroke="#96603f" stroke-width="1.3"/>
-<circle cx="82.0" cy="110.0" r="11" fill="#96603f"/>
-<text x="82.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="white" text-anchor="middle" font-weight="600">1</text>
-<text x="106.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Aug 2014</text>
-<text x="78.0" y="137.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Parliament passes<tspan x="78.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">the 99th Amendment</tspan><tspan x="78.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">and the Commission</tspan><tspan x="78.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Act</tspan></text>
-</g>
-<line x1="263.5" y1="161.7" x2="275.5" y2="161.7" stroke="#6f675c" stroke-width="1.3" marker-end="url(#ar-7)"/>
-<g style="--step:2">
-<rect x="279.5" y="88.0" width="201.5" height="147.4" rx="9" fill="#eceef1" stroke="#33475b" stroke-width="1.3"/>
-<circle cx="301.5" cy="110.0" r="11" fill="#33475b"/>
-<text x="301.5" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="white" text-anchor="middle" font-weight="600">2</text>
-<text x="325.5" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Oct 2014</text>
-<text x="297.5" y="137.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">The Acts receive<tspan x="297.5" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">assent and the</tspan><tspan x="297.5" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Commission is</tspan><tspan x="297.5" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">constituted</tspan></text>
-</g>
-<line x1="483.0" y1="161.7" x2="495.0" y2="161.7" stroke="#6f675c" stroke-width="1.3" marker-end="url(#ar-7)"/>
-<g style="--step:3">
-<rect x="499.0" y="88.0" width="201.5" height="147.4" rx="9" fill="#f1e5e5" stroke="#74383c" stroke-width="1.3"/>
-<circle cx="521.0" cy="110.0" r="11" fill="#74383c"/>
-<text x="521.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="white" text-anchor="middle" font-weight="600">3</text>
-<text x="545.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Oct 2015</text>
-<text x="517.0" y="137.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">A five judge bench<tspan x="517.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">strikes both down by</tspan><tspan x="517.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">four to one</tspan></text>
-</g>
-<line x1="702.5" y1="161.7" x2="714.5" y2="161.7" stroke="#6f675c" stroke-width="1.3" marker-end="url(#ar-7)"/>
-<g style="--step:4">
-<rect x="718.5" y="88.0" width="201.5" height="147.4" rx="9" fill="#f2eddd" stroke="#8b7434" stroke-width="1.3"/>
-<circle cx="740.5" cy="110.0" r="11" fill="#8b7434"/>
-<text x="740.5" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="white" text-anchor="middle" font-weight="600">4</text>
-<text x="764.5" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">2015 to today</text>
-<text x="736.5" y="137.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">The collegium<tspan x="736.5" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">returns, and the</tspan><tspan x="736.5" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">memorandum stays</tspan><tspan x="736.5" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">unwritten</tspan></text>
-</g>
-<rect x="28" y="277" width="924" height="124" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
-<rect x="28" y="277" width="4" height="124" fill="#8b7434"/>
-<text x="46.0" y="297.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
-<text x="46.0" y="317.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Why it happened: Parliament and every state legislature ratified an amendment that would have given</text>
-<text x="46.0" y="335.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">the executive three of six votes on judicial appointments. What followed: the Court held that the</text>
-<text x="46.0" y="353.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Commission would compromise independence, the amendment was voided, and the system it replaced came</text>
-<text x="46.0" y="371.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">back with no statutory basis at all. What remains is a collegium that no text mentions and a</text>
-<text x="46.0" y="389.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">memorandum of procedure that has been negotiated for a decade.</text></svg><figcaption><span class="fignum">Fig 7</span><b>The amendment that lasted a year</b>. The National Judicial Appointments Commission from enactment to annulment.</figcaption></figure>
-
-<p>The Commission of 2014 is the only occasion on which an amendment ratified by the states and passed
-by both Houses was struck down in its entirety.</p>
-
-<p>In <b>Supreme Court Advocates-on-Record Association v.
-Union of India</b> a bench of <b>five</b> judges held by <b>four to one</b> on <b>16 October 2015</b> that
-the Constitution (Ninety-ninth Amendment) Act, 2014 and the National Judicial Appointments Commission
-Act, 2014 were void</p>
-
-<p>For violating the basic structure, with <b>Justice Chelameswar</b> dissenting, so the
-result was four to one and not unanimous.</p>
-
-<p>The reasoning matters more than the result:</p>
-
-<p>The Court
-held that judicial primacy in appointments is part of the basic structure, that the presence of the Law
-Minister and of two persons chosen through a political committee would give the executive a decisive
-voice,</p>
-
-<p>And that the independence of the judiciary is a right of the litigant and not a privilege of the judges. The consequence is the arrangement described in 15.2, a collegium without a statute and a
-memorandum of procedure without an agreement.</p>
-
-<figure class="fig" data-slug="ch16-timeline"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 483" style="display:block;width:100%;height:auto" data-layout="timeline" role="img" aria-label="A timeline of the Supreme Court: the Court opens in 1950 with eight judges, the supersession of 1973, the Second Judges case of 1993, the striking down of the Commission in 2015, and the appointment of the fifty third Chief Justice in November 2025."><defs><marker id="ar-8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="483" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Five dates that changed the Court</text><line x1="172.0" y1="68.0" x2="172.0" y2="307.0" stroke="#ddd5c6" stroke-width="1.6" marker-end="url(#ar-8)"/>
-<text x="58.0" y="92.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">1950</text>
-<circle cx="172" cy="86" r="7" fill="#96603f" stroke="#fdfcf8" stroke-width="2"/>
-<text x="198.0" y="92.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The Court opens in Delhi with eight judges</text>
-<text x="58.0" y="150.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" font-weight="600">1973</text>
-<circle cx="172" cy="144" r="7" fill="#74383c" stroke="#fdfcf8" stroke-width="2"/>
-<text x="198.0" y="150.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">A. N. Ray is appointed over three senior judges</text>
-<text x="58.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">1993</text>
-<circle cx="172" cy="202" r="7" fill="#33475b" stroke="#fdfcf8" stroke-width="2"/>
-<text x="198.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Consultation is read as concurrence</text>
-<text x="58.0" y="266.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">2015</text>
-<circle cx="172" cy="260" r="7" fill="#8b7434" stroke="#fdfcf8" stroke-width="2"/>
-<text x="198.0" y="266.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The Commission is struck down and the collegium returns</text>
-<text x="58.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">2025</text>
-<circle cx="172" cy="318" r="7" fill="#3e5a4c" stroke="#fdfcf8" stroke-width="2"/>
-<text x="198.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Surya Kant becomes the fifty third Chief Justice on 24<tspan x="198.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">November</tspan></text>
-<rect x="28" y="359" width="924" height="88" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
-<rect x="28" y="359" width="4" height="88" fill="#8b7434"/>
-<text x="46.0" y="379.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
-<text x="46.0" y="399.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The supersession of 1973 is the date the Court itself treats as its lowest point, and the Second</text>
-<text x="46.0" y="417.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Judges case is its answer to it. Twenty two years separate the injury from the remedy, which is the</text>
-<text x="46.0" y="435.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">ordinary speed of constitutional correction.</text></svg><figcaption><span class="fignum">Fig 8</span><b>Five dates</b>. The Supreme Court at five moments between 1950 and 2025.</figcaption></figure>
-
-<h2 id="s15-13" data-station="s15-13" data-num="15.10" data-nav="Judicial review, 1967 to 2007" data-group="Part 3 · The powers"><span class="n">15.10</span>Judicial review: from Golaknath to the Ninth Schedule</h2>
-
-<p>Station 15.7 gave the three ideas; this station gives the road they travelled, because the road is
-what a question asks about.</p>
-
-<p><b>Judicial review</b> rests on four textual hooks and one consequence.</p>
-
-<p><b>Article 13</b> declares a law inconsistent with Part III void, <b>Article 32</b> gives the Supreme
-Court's remedy and <b>Article 226</b> the High Court's wider one, <b>Article 245</b> read with
-<b>Article 246</b> lets the Court ask whether the legislature had the competence at all,</p>
-
-<p>And
-<b>Article 141</b> makes the law declared in the judgment binding on every court in India. Review is
-therefore not a doctrine imported from America: it is a set of provisions, and the great cases are
-arguments about how far those provisions reach.</p>
-
-<p><b>The first question was whether the rights were one right or several.</b></p>
-
-<p>In A.K. Gopalan v.</p>
-
-<p>State
-of Madras, in <b>1950</b>, the Court read the fundamental rights as separate compartments, so that a
-detention law was tested only against Article 22 and not against Article 19 or Article 21, and
-preventive detention survived.</p>
-
-<p>In <b>Maneka Gandhi v. Union of India</b>, in <b>1978</b>, the Court
-overruled that approach and held that Articles 14, 19 and 21 must be read together,</p>
-
-<p>And that the
-procedure established by law under Article 21 must be a procedure that is fair, just and reasonable.</p>
-
-<p>That single move turned Article 21 from a guarantee of procedure into a guarantee of substance, and
-almost every rights case decided since rests on it.</p>
-
-<figure class="fig" data-slug="ch16-review"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 426" style="display:block;width:100%;height:auto" data-layout="timeline" role="img" aria-label="A timeline of four judgments: Golaknath in 1967 held that a constitutional amendment is a law within Article 13, Kesavananda in 1973 held by seven to six that Parliament may not destroy the basic structure, Minerva Mills in 1980 struck down the clauses that had made an amendment immune from review, and I. R. Coelho in 2007 held that a law placed in the Ninth Schedule after 24 April 1973 can be tested against the basic structure."><defs><marker id="ar-9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="426" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Four cases, and the road from Article 13 to the Ninth Schedule</text><line x1="172.0" y1="68.0" x2="172.0" y2="249.0" stroke="#ddd5c6" stroke-width="1.6" marker-end="url(#ar-9)"/>
-<text x="58.0" y="92.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">1967</text>
-<circle cx="172" cy="86" r="7" fill="#96603f" stroke="#fdfcf8" stroke-width="2"/>
-<text x="198.0" y="92.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Golaknath: an amendment is law, and Article 13 reaches it</text>
-<text x="58.0" y="150.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">1973</text>
-<circle cx="172" cy="144" r="7" fill="#33475b" stroke="#fdfcf8" stroke-width="2"/>
-<text x="198.0" y="150.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Kesavananda: the basic structure, 7 to 6</text>
-<text x="58.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">1980</text>
-<circle cx="172" cy="202" r="7" fill="#3e5a4c" stroke="#fdfcf8" stroke-width="2"/>
-<text x="198.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Minerva Mills: the amending power is not unlimited</text>
-<text x="58.0" y="266.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" font-weight="600">2007</text>
-<circle cx="172" cy="260" r="7" fill="#74383c" stroke="#fdfcf8" stroke-width="2"/>
-<text x="198.0" y="266.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">I. R. Coelho: the Ninth Schedule is not a shelter</text>
-<rect x="28" y="284" width="924" height="106" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
-<rect x="28" y="284" width="4" height="106" fill="#8b7434"/>
-<text x="46.0" y="304.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
-<text x="46.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Each case answers the case before it. Golaknath told Parliament that Article 13 reaches an</text>
-<text x="46.0" y="342.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">amendment, Kesavananda answered that Parliament may amend but not destroy, Minerva Mills closed the</text>
-<text x="46.0" y="360.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">route of making an amendment immune, and Coelho closed the last route, which was to put a law in the</text>
-<text x="46.0" y="378.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Ninth Schedule and call it protected.</text></svg><figcaption><span class="fignum">Fig 9</span><b>How the Court reached the Ninth Schedule</b>. Four judgments between 1967 and 2007 that built the review of constitutional amendments.</figcaption></figure>
-
-<p><b>The second question was whether an amendment is a law.</b></p>
-
-<p>In <b>Golaknath v. State of
-Punjab</b>, in <b>1967</b>, an eleven judge bench held by <b>six to five</b> that a constitutional
-amendment is a law within Article 13 and cannot take away a fundamental right, and it introduced
-<b>prospective overruling</b> into Indian law</p>
-
-<p>So that the decision would not unsettle transactions
-already completed. Parliament answered with the Twenty fourth Amendment, which inserted Article 13(4)
-and Article 368(3) to put an amendment beyond Article 13, and the Twenty fifth Amendment, which
-inserted Article 31C.</p>
-
-<p><b>The third question was whether the amending power has a limit.</b></p>
-
-<p>In <b>Kesavananda Bharati v.
-State of Kerala</b>, in <b>1973</b>, a thirteen judge bench held by <b>seven to six</b> on <b>24 April
-1973</b> that Parliament may amend any part of the Constitution but may not destroy its <b>basic
-structure</b>.</p>
-
-<p>The rule was applied to strike down a constitutional amendment for the first time in
-<b>Indira Nehru Gandhi v. Raj Narain</b>, in <b>1975</b>, where the clause that had validated the Prime
-Minister's election was held void.</p>
-
-<p>In <b>Minerva Mills Ltd. v. Union of India</b>, in <b>1980</b>, the
-Court struck down the clauses inserted by the Forty second Amendment that had made an amendment immune
-from review</p>
-
-<p>And had given the directive principles precedence over fundamental rights, holding that the
-balance between the two is itself part of the basic structure. A Constitution that can amend itself out
-of review, the Court said, has repealed the Constitution while appearing to amend it.</p>
-
-<p><b>The fourth question was whether a statute could be sheltered by the Constitution.</b></p>
-
-<p>The Ninth
-Schedule was created in 1951 so that land reform laws could not be challenged, and by 2007 it held more
-than two hundred and eighty laws, some of them placed there long after the basic structure had been
-declared.</p>
-
-<p>In <b>I. R. Coelho v. State of Tamil Nadu</b>, in <b>2007</b>, a nine judge bench held that a
-law placed in the Ninth Schedule <b>after 24 April 1973</b> can be tested against the basic structure,</p>
-
-<p>So the protection of the Schedule is not absolute and the date of Kesavananda is the line.</p>
-
-<p>The station
-ends where review met the tribunals:</p>
-
-<p>In <b>L. Chandra Kumar v. Union of India</b>, in <b>1997</b>, a
-seven judge bench held that the power of judicial review vested in the Supreme Court under Article 32
-and in the High Courts under Article 226 is part of the basic structure</p>
-
-<p>And cannot be taken away, so a
-tribunal's decision remains open to a High Court.</p>
-
-<div class="tablewrap">
-<table class="tbl">
-<caption>Seven cases, and the sentence each one is remembered by</caption>
-<thead><tr><th>Year</th><th>Case</th><th>The holding</th></tr></thead>
-<tbody>
-<tr><td class="n">1950</td><td>A.K. Gopalan v. State of Madras</td><td>the rights are separate compartments, and detention is tested only against Article 22</td></tr>
-<tr><td class="n">1967</td><td>Golaknath v. State of Punjab</td><td>an amendment is a law within Article 13, by six to five, and prospective overruling enters Indian law</td></tr>
-<tr><td class="n">1973</td><td>Kesavananda Bharati v. State of Kerala</td><td>Parliament may amend any part but may not destroy the basic structure, by seven to six</td></tr>
-<tr><td class="n">1975</td><td>Indira Nehru Gandhi v. Raj Narain</td><td>the basic structure strikes down a constitutional amendment for the first time</td></tr>
-<tr><td class="n">1978</td><td>Maneka Gandhi v. Union of India</td><td>Articles 14, 19 and 21 are read together, and procedure must be fair, just and reasonable</td></tr>
-<tr><td class="n">1980</td><td>Minerva Mills Ltd. v. Union of India</td><td>an amendment cannot make itself immune from review, and the balance with the directive principles is basic structure</td></tr>
-<tr><td class="n">2007</td><td>I. R. Coelho v. State of Tamil Nadu</td><td>a law placed in the Ninth Schedule after 24 April 1973 can be tested against the basic structure</td></tr>
-</tbody>
-</table>
-</div>
-
-<p><b>The cases on the ladder, with the year and the court's own words.</b></p>
-
-<p><b>1967</b>,
-<b>Golaknath</b>: an eleven judge bench held by six to five that a constitutional amendment is law within
-<b>Article 13</b> and cannot take away a fundamental right, and it introduced <b>prospective
-overruling</b> into Indian law.</p>
-
-<p><b>1973</b>, <b>Kesavananda Bharati</b>: thirteen judges, seven to six,
-Parliament may amend any part of the Constitution but not its <b>basic structure</b>.</p>
-
-<p><b>1975</b>,
-<b>Indira Nehru Gandhi v. Raj Narain</b>: the basic structure is applied to strike down a constitutional
-amendment for the first time.</p>
-
-<p><b>1980</b>, <b>Minerva Mills</b>: the clauses of the Forty-second
-Amendment that made an amendment immune from review, and that gave the directive principles precedence
-over fundamental rights, are void.</p>
-
-<p><b>1997</b>, <b>L. Chandra Kumar</b>:</p>
-
-<p>A seven judge bench held that
-the power of judicial review under <b>Article 32</b> and <b>Article 226</b> is part of the basic
-structure and cannot be taken away by a tribunal, so the tribunals created under <b>Article 323A</b>
-became subject to the High Court's supervision.</p>
-
-<p><b>2007</b>, <b>I.R. Coelho</b>: nine judges, and a law
-put in the Ninth Schedule after <b>24 April 1973</b> can be tested against the basic structure.</p>
-
-<p><b>And the amendment that was struck down for the second time.</b></p>
-
-<p>In <b>P. Sambamurthy v. State
-of Andhra Pradesh</b>, in <b>1986</b>, the Court struck down clause 5 of <b>Article 371D</b></p>
-
-<p>And its
-proviso, which the <b>Thirty-second Amendment</b> of 1973 had inserted, because the clause let the State
-government override an order of the Administrative Tribunal and so excluded the jurisdiction of the High
-Court of Andhra Pradesh.</p>
-
-<p>The case belongs here and not only in the amendment chapter because it is the
-second occasion on which judicial review cut down a provision the amending power had inserted:</p>
-
-<p>The first
-was Indira Nehru Gandhi in 1975, and the sequence is the reason a reader should not think of Minerva
-Mills as the only amendment struck down.<sup>‡</sup></p>
-
-<p><b>And the two cases that changed the method rather than the result.</b></p>
-
-<p>In <b>A.K. Gopalan</b> the
-Court read the fundamental rights as separate compartments, each with its own article, and upheld
-preventive detention;</p>
-
-<p>In <b>Maneka Gandhi</b>, in <b>1978</b>, it overruled that approach and held that
-<b>Articles 14, 19 and 21</b> must be read together and that the procedure must be fair and just.</p>
-
-<p>Every
-expansion of Article 21 in chapter 7B depends on that change of method, which is why the two cases are
-named here as well.</p>
-
-<h2 id="s15-14" data-station="s15-14" data-num="15.11" data-nav="Public interest litigation" data-group="Part 3 · The powers"><span class="n">15.11</span>Public interest litigation: four cases that made the door</h2>
-
-<p>Station 15.7 described the device. This station gives the four cases that built it, because the
-questions set on PIL are almost always questions about a case name and a year. The device began with
-a newspaper and it grew into a jurisdiction.</p>
-
-<p><b>It began with a report.</b></p>
-
-<p>In <b>Hussainara Khatoon v.</b></p>
-
-<p><b>State of Bihar</b>, in <b>1979</b>, the
-Court took up a newspaper account of undertrial prisoners who had been in jail longer than the maximum
-sentence for the offence they were charged with, treated it as a petition, and ordered their release.</p>
-
-<p>The consequence was a Bihar scheme of legal aid and the beginning of the rule that a person too poor
-to reach the Court does not thereby lose the right to be heard.</p>
-
-<p>In <b>Fertilizer Corporation Kamgar
-Union v.</b></p>
-
-<p><b>Union of India</b>, in <b>1981</b>, the Court set out who may bring such a petition, holding
-that a worker's association had the standing to challenge the sale of public property, because standing
-follows a genuine interest in the subject</p>
-
-<p>And not a formal title to the cause of action.</p>
-
-<p><b>It learned to read a letter.</b></p>
-
-<p>In <b>Sunil Batra v. Delhi Administration</b>, in <b>1978</b>,
-the Court acted on a letter written by a prisoner about the treatment of undertrials,</p>
-
-<p>And in
-<b>Bandhua Mukti Morcha v. Union of India</b>, in <b>1984</b>, it acted on a letter about bonded labour
-in stone quarries and laid down that a public interest petition must rest on a genuine public interest
-and not on personal gain,</p>
-
-<p>And that the Court may appoint commissioners to find the facts for itself.
-That last device is the one to remember: in PIL the Court does not wait for the parties to prove the
-facts, it sends its own officer to see them.</p>
-
-<p><b>It made law where there was none.</b></p>
-
-<p>In <b>M.C. Mehta v. Union of India</b>, after the oleum
-gas leak in Delhi in <b>1985</b>, the Court held that an enterprise engaged in a hazardous industry
-owes an <b>absolute duty</b> to the community,</p>
-
-<p>And laid down the principle of absolute liability, which
-later became the statutory environment regime.</p>
-
-<p>In <b>Vishaka v. State of Rajasthan</b>, in <b>1997</b>,
-the Court framed guidelines against sexual harassment at the workplace in the absence of legislation,
-and those guidelines operated as law under Article 141 until the Act of 2013 replaced them.</p>
-
-<p>Vishaka is
-the cleanest illustration of the whole argument about PIL: the Court legislated, it said so, it fixed a
-time until Parliament acted, and Parliament eventually did.</p>
-
-<div class="tablewrap">
-<table class="tbl">
-<caption>Four cases, the device each added, and the criticism each invited</caption>
-<thead><tr><th>Case</th><th>Year</th><th>What it added</th><th>The criticism</th></tr></thead>
-<tbody>
-<tr><td>Hussainara Khatoon v. State of Bihar</td><td class="n">1979</td><td>a newspaper report can begin a case, and undertrials were released</td><td>the Court ordered a scheme it could not administer</td></tr>
-<tr><td>Sunil Batra v. Delhi Administration</td><td class="n">1978</td><td>a prisoner's letter is a petition, and prison conditions are justiciable</td><td>the epistolary door is open to any correspondent</td></tr>
-<tr><td>Bandhua Mukti Morcha v. Union of India</td><td class="n">1984</td><td>the Court may appoint its own commissioners to find facts</td><td>a commissioner's report is not tested by cross examination</td></tr>
-<tr><td>Vishaka v. State of Rajasthan</td><td class="n">1997</td><td>guidelines that operate as law until a statute replaces them</td><td>the Court legislated, which is the legislature's function</td></tr>
-</tbody>
-</table>
-</div>
-
-<p>The doctrine the four cases produced is short enough to memorise.</p>
-
-<p>The petitioner needs a
-<b>sufficient interest</b> and not a title;</p>
-
-<p>The grievance must be <b>public</b> and not private;</p>
-
-<p>A
-letter may be read as a petition but a busybody's letter will not be; the Court may appoint
-commissioners and expert committees because it is deciding about people who cannot instruct counsel;
-and a frivolous petition may attract costs.</p>
-
-<p>None of this is in the Constitution. It is all Article 32
-read generously, which is the honest answer to a question that asks for the source of PIL.</p>
-
-<p><b>The case that turned a public interest petition into a principle.</b></p>
-
-<p>In <b>M.C. Mehta v.
-Union of India</b> the Court heard a petition after the <b>oleum gas</b> leak in Delhi in <b>1985</b>,
-held that an enterprise in a hazardous industry owes an <b>absolute duty</b> to the community it may
-injure,</p>
-
-<p>And laid down the rule of <b>absolute liability</b>, which no exception of the kind the English
-rule of strict liability allows can excuse.</p>
-
-<p>The statutory environment regime that followed rests on that
-sentence, and it is the clearest example of a petition producing a rule that the legislature then
-adopted.</p>
-
-<h2 id="s15-15" data-station="s15-15" data-num="15.12" data-nav="Six doctrines" data-group="Part 3 · The powers"><span class="n">15.12</span>Six doctrines the Court uses when it reads a statute</h2>
-
-<p>Six doctrines appear in almost every constitutional challenge, and each one answers a different
-question. They are best learned as a set, because a question that asks which doctrine applies is
-usually testing only the question, not the answer.</p>
-
-<figure class="fig" data-slug="ch16-doctrines"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 624" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="tree" role="img" aria-label="A tree of six doctrines in three pairs: severability and eclipse about the statute, waiver and prospective overruling about the person, and pith and substance and colourable legislation about the legislative list, with the year of the case that states each."><defs><marker id="ar-10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="624" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Three questions, two doctrines each, and the year that states it</text><rect x="44.0" y="82.0" width="206.0" height="62.0" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.4"/>
-<text x="58.0" y="107.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Six doctrines, one<tspan x="58.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">question each</tspan></text>
-<line x1="250.0" y1="109.0" x2="284.0" y2="109.0" stroke="#33475b" stroke-width="1.5"/>
-<line x1="284.0" y1="110.0" x2="310.0" y2="110.0" stroke="#3e5a4c" stroke-width="1.4" marker-end="url(#ar-10)"/>
-<rect x="310.0" y="88.0" width="288.0" height="130.0" rx="7" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.1"/>
-<text x="324.0" y="112.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">About the statute</text>
-<line x1="600.0" y1="112.0" x2="632.0" y2="132.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-10)"/>
-<circle cx="636" cy="132" r="3" fill="#3e5a4c"/>
-<text x="648.0" y="136.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">severability: the bad clause is cut<tspan x="648.0" dy="26.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">out, 1957</tspan></text>
-<line x1="600.0" y1="112.0" x2="632.0" y2="184.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-10)"/>
-<circle cx="636" cy="184" r="3" fill="#3e5a4c"/>
-<text x="648.0" y="188.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">eclipse: the law sleeps while the<tspan x="648.0" dy="26.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">right stands, 1955</tspan></text>
-<line x1="284.0" y1="248.0" x2="310.0" y2="248.0" stroke="#96603f" stroke-width="1.4" marker-end="url(#ar-10)"/>
-<rect x="310.0" y="226.0" width="288.0" height="130.0" rx="7" fill="#f3e9e1" stroke="#96603f" stroke-width="1.1"/>
-<text x="324.0" y="250.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">About the person</text>
-<line x1="600.0" y1="250.0" x2="632.0" y2="270.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-10)"/>
-<circle cx="636" cy="270.0" r="3" fill="#96603f"/>
-<text x="648.0" y="274.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">waiver: a right cannot be given up,<tspan x="648.0" dy="26.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">1959</tspan></text>
-<line x1="600.0" y1="250.0" x2="632.0" y2="322.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-10)"/>
-<circle cx="636" cy="322.0" r="3" fill="#96603f"/>
-<text x="648.0" y="326.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">prospective overruling: the past is<tspan x="648.0" dy="26.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">left alone, 1967</tspan></text>
-<line x1="284.0" y1="386.0" x2="310.0" y2="386.0" stroke="#74383c" stroke-width="1.4" marker-end="url(#ar-10)"/>
-<rect x="310.0" y="364.0" width="288.0" height="130.0" rx="7" fill="#f1e5e5" stroke="#74383c" stroke-width="1.1"/>
-<text x="324.0" y="388.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">About the list</text>
-<line x1="600.0" y1="388.0" x2="632.0" y2="408.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-10)"/>
-<circle cx="636" cy="408.0" r="3" fill="#74383c"/>
-<text x="648.0" y="412.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">pith and substance: what the law is<tspan x="648.0" dy="26.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">really about, 1947</tspan></text>
-<line x1="600.0" y1="388.0" x2="632.0" y2="460.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-10)"/>
-<circle cx="636" cy="460.0" r="3" fill="#74383c"/>
-<text x="648.0" y="464.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">colourable legislation: the form<tspan x="648.0" dy="26.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">hides the subject, 1953</tspan></text>
-<line x1="284.0" y1="109.0" x2="284.0" y2="496.0" stroke="#33475b" stroke-width="1.5"/>
-<rect x="28" y="500" width="924" height="88" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
-<rect x="28" y="500" width="4" height="88" fill="#8b7434"/>
-<text x="46.0" y="520.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
-<text x="46.0" y="540.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">A challenge usually needs one doctrine from each branch. A land law challenged for entering the</text>
-<text x="46.0" y="558.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">state list needs pith and substance, a land law that conflicts with a right needs eclipse, and a</text>
-<text x="46.0" y="576.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">land law with one bad clause needs severability.</text></svg><figcaption><span class="fignum">Fig 10</span><b>Six doctrines, in three pairs</b>. The six doctrines of constitutional interpretation, grouped by the question each answers.</figcaption></figure>
-
-<p><b>Severability</b> answers what happens to the rest of a statute when one part is void.</p>
-
-<p>Since
-<b>R.M.D.C. v. Union of India</b>, in <b>1957</b>, where a statute mixes valid and invalid provisions,
-the Court strikes down only the invalid part if the two can be separated, and the valid part survives.</p>
-
-<p>The rule is what keeps a single bad clause from taking a whole Act with it.</p>
-
-<p><b>Eclipse</b> answers what happens to a pre-Constitution law that conflicts with a right.</p>
-
-<p>In
-<b>Bhikaji Narain Dhakras v. State of Madhya Pradesh</b>, in <b>1955</b>, the Court held that such a law
-is not dead but <b>dormant</b>:</p>
-
-<p>It is overborne by the right while the conflict lasts, and it revives if
-the right is amended so that the conflict ends. The case arose in Madhya Pradesh, on a law regulating
-transport, which is why this chapter's own State is the example.</p>
-
-<p><b>Waiver</b> answers whether a person can give up a fundamental right.</p>
-
-<p>Since <b>Basheshar Nath v.
-Commissioner of Income Tax</b>, in <b>1959</b>, a fundamental right cannot be waived by the person
-entitled to it, so a consent order cannot validate a violation and a taxpayer cannot contract out of
-Article 14.</p>
-
-<p><b>Prospective overruling</b> answers what happens to transactions completed before the law changed.</p>
-
-<p>The device was adopted in <b>Golaknath</b>, in <b>1967</b>, and used again in the Article 370 reference
-in <b>2023</b>: the Court overrules a precedent for the future and leaves the past undisturbed, which
-is a judicial choice to pay for stability with inconsistency.</p>
-
-<p><b>Pith and substance</b> answers whether a law has trespassed into another legislature's list.</p>
-
-<p>Since
-<b>Prafulla Kumar Mukherjee v. Bank of Commerce</b>, in <b>1947</b>, the Court asks what the law is
-really about, and a law substantially within its own list survives an incidental entry into another.</p>
-
-<p><b>Colourable legislation</b> is the same question asked about motive:</p>
-
-<p>Since <b>K.C. Gajapati Narayan
-Deo v. State of Orissa</b>, in <b>1953</b>, a legislature may not do indirectly what it cannot do
-directly, and the Court asks whether the legislature has in truth legislated on a subject outside its
-list.</p>
-
-<p>The two are a pair: pith and substance asks what the law does, colourable legislation asks
-whether the form was chosen to hide it.</p>
-
-<div class="tablewrap">
-<table class="tbl">
-<caption>Six doctrines, the question each answers, and the case that states it</caption>
-<thead><tr><th>Doctrine</th><th>The question it answers</th><th>The authority</th></tr></thead>
-<tbody>
-<tr><td>Severability</td><td>what survives when one part of a statute is void</td><td>R.M.D.C. v. Union of India, AIR 1957 SC 628</td></tr>
-<tr><td>Eclipse</td><td>what happens to a pre-Constitution law that conflicts with a right</td><td>Bhikaji Narain Dhakras v. State of Madhya Pradesh, AIR 1955 SC 781</td></tr>
-<tr><td>Waiver</td><td>whether a fundamental right can be given up</td><td>Basheshar Nath v. Commissioner of Income Tax, AIR 1959 SC 149</td></tr>
-<tr><td>Prospective overruling</td><td>what happens to transactions already completed</td><td>Golaknath v. State of Punjab, AIR 1967 SC 1643</td></tr>
-<tr><td>Pith and substance</td><td>whether a law has entered another list</td><td>Prafulla Kumar Mukherjee v. Bank of Commerce, AIR 1947 PC 60</td></tr>
-<tr><td>Colourable legislation</td><td>whether the form was chosen to hide the subject</td><td>K.C. Gajapati Narayan Deo v. State of Orissa, AIR 1953 SC 375</td></tr>
-</tbody>
-</table>
-</div>
-
-<p>Two of the six are often confused in answers, and the confusion is worth naming.</p>
-
-<p><b>Eclipse</b> is
-about time: the law exists and is suspended while the right stands in its way, and it can return.</p>
-
-<p><b>Severability</b> is about space: the invalid portion is cut out and does not return. And a candidate
-who writes that a pre-Constitution law was repealed by the Constitution has used the wrong verb, which
-is exactly what the 1955 case was written to prevent.</p>
-
-<p><b>Three cases that make the list usable in an answer.</b></p>
-
-<p>On <b>waiver</b> the rule has two steps:</p>
-
-<p><b>Behram Khurshid Pesikaka v. State of Bombay</b>, in <b>1954</b>, held that in a criminal prosecution an
-accused cannot waive his fundamental rights and consent to be convicted, and Basheshar Nath carried the
-rule into a civil matter.</p>
-
-<p>On <b>pith and substance</b>, <b>M. Ismail Faruqui v. Union of India</b>, in
-<b>1994</b>, upheld the Acquisition of Certain Area at Ayodhya Act, 1993 because the pith and substance of
-the Act was <b>acquisition of property</b></p>
-
-<p>And not public order, which is the clearest Indian example of a
-law upheld by asking what it is really about rather than what it touches.</p>
-
-<p>And the doctrine of
-<b>incidental and ancillary powers</b> sits beside them:</p>
-
-<p><b>Chaturbhuj v. Union of India</b>, in
-<b>1959</b>, held that a power to tax includes the power to raise revenue by a licence fee,</p>
-
-<p>And
-<b>Rai Ramkrishna v. State of Bihar</b>, in <b>1963</b>, that a power to legislate on a subject includes
-the power to legislate retrospectively where the circumstances justify it.<sup>‡</sup></p>
-
-<p><b>The year each doctrine was stated, because a list without years is a list without
-marks.</b></p>
-
-<p><b>Severability</b>, <b>1957</b>, R.M.D.C. v.</p>
-
-<p>Union of India: where a statute mixes valid and
-invalid provisions the Court strikes down only the invalid part if the two can be separated.</p>
-
-<p><b>Eclipse</b>, <b>1955</b>, Bhikaji Narain Dhakras v.</p>
-
-<p>State of Madhya Pradesh: a pre-Constitution law
-that conflicts with a fundamental right is dormant, not dead, and revives if the right is amended.</p>
-
-<p><b>Waiver</b>, <b>1959</b>, Basheshar Nath v.</p>
-
-<p>Commissioner of Income Tax: a fundamental right cannot be
-waived, which is why a consent order cannot validate a violation.</p>
-
-<p><b>Prospective overruling</b>,
-<b>1967</b>, Golaknath, and used again in the <b>2023</b> Article 370 reference: a precedent may be
-overruled for the future only.</p>
-
-<p><b>Pith and substance</b>, <b>1947</b>, Prafulla Kumar Mukherjee v.</p>
-
-<p>Bank
-of Commerce: the Court asks what the law is really about and a law substantially within its own list
-survives an incidental entry into another.</p>
-
-<p><b>Colourable legislation</b>, <b>1953</b>, K.C. Gajapati
-Narayan Deo v. State of Orissa: a legislature may not do indirectly what it cannot do directly. The
-remaining two, harmonious construction and territorial nexus, are read with those six and not separately
-from them.</p>
-
-<h2 id="s15-10" data-station="s15-10" data-num="15.13" data-nav="Madhya Pradesh" data-group="Part 5 · Madhya Pradesh and the present"><span class="n">15.13</span>Madhya Pradesh in the Supreme Court</h2>
-
-<div class="box mp"><span class="tag">Madhya Pradesh</span>
-<p><b>MP 1 · The route.</b></p>
-
-<p>A case from Madhya Pradesh reaches the Supreme Court from the High Court of
-Madhya Pradesh at <b>Jabalpur</b>, which has benches at Indore and Gwalior, and the route is usually
-special leave under Article 136 rather than appeal as of right.</p>
-<p><b>MP 2 · Bhopal, 1984 and after.</b></p>
-
-<p>The gas tragedy litigation ran for a quarter of a century in
-the Court, which fixed compensation in 1989, enhanced it in <b>2010</b> to ten lakh rupees for the
-dead and three lakh for the permanently disabled,</p>
-
-<p>And then heard a curative petition against its own
-order. The case is the standard Indian example of a curative petition and of the Court's power over its
-own judgments.<sup>‡</sup></p>
-<p><b>MP 3 · The recruitment scandal.</b></p>
-
-<p>From <b>2013</b> the Court monitored the investigation into
-the state's recruitment examinations, and the monitoring produced a special investigation team, a
-series of status reports and a trial that is still running.</p>
-
-<p>The chapter states the supervision because
-it is the clearest case of judicial activism in the state's recent history.<sup>‡</sup></p>
-<p><b>MP 4 · March 2020.</b></p>
-
-<p>When the government lost its majority in the Assembly, the Court ordered a
-floor test and fixed the hour at which it was to be held, which is the situational discretion of the
-Governor and the Speaker meeting a timetable set by the Court.</p>
-
-<p>The order came on <b>19 March 2020</b>
-and the test was held the next day.<sup>‡</sup></p>
-<p><b>MP 5 · Raj Bhavan, 2026.</b></p>
-
-<p>A writ petition in the High Court on the continuance of the
-Governor beyond five years is the state's current constitutional case, and it is before the High Court and not before the Supreme Court,</p>
-
-<p>So that the chapter discusses it at 15.12 rather than here.<sup>‡</sup></p>
-<p><b>MP 6 · The High Court's own writ power.</b></p>
-
-<p>A litigant in Bhopal who alleges a violation of a
-fundamental right may go to the High Court under Article 226 or to the Supreme Court under Article 32,
-and the High Court's power is wider, because it covers legal rights that are not fundamental.</p>
-
-<p>The
-practical result is that the state's constitutional litigation begins at Jabalpur and reaches Delhi
-only where the question is one of general importance.</p>
-<p><b>MP 7 · The Court's seat.</b></p>
-
-<p>Delhi is the seat of the Supreme Court and no sitting of the Court has been held in Bhopal, so that the lawyers of the state maintain a practice in Delhi and the question of regional benches is raised after every long cause list.</p>
-<p><b>MP 8 · What the exam asks.</b></p>
-
-<p>The MPPSC papers ask the number of judges, the qualification of a
-judge, the removal procedure, the difference between Article 32 and Article 226, and the meaning of
-judicial review. All five are answered in this chapter with the state's own examples attached.</p>
-</div>
-
-<figure class="fig" data-slug="ch16-mp"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 471" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="demand" role="img" aria-label="Four rows of matters from Madhya Pradesh that reached the Supreme Court or the High Court: the Bhopal compensation, the recruitment scandal, the floor test of 2020, and the petition on the Governor continuance, with the outcome of each."><defs><marker id="ar-11" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="471" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Madhya Pradesh in the Supreme Court</text><text x="46.0" y="80.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" font-weight="600">THE MATTER</text>
-<text x="462.0" y="80.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" font-weight="600">WHAT THE COURT DID</text>
-<text x="794.0" y="80.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" font-weight="600">VERDICT</text>
-<rect x="40.0" y="90.0" width="372.0" height="68.2" rx="6" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1.0"/>
-<rect x="456.0" y="90.0" width="320.0" height="68.2" rx="6" fill="#eceef1" stroke="#ddd5c6" stroke-width="1.0"/>
-<text x="48.0" y="108.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">Bhopal</text>
-<text x="52.0" y="126.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Compensation for the gas tragedy of 1984<tspan x="52.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">to be raised</tspan></text>
-<text x="468.0" y="112.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">The Court enhanced it in 2010 and<tspan x="468.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">heard a curative petition after that</tspan></text>
-<line x1="434.0" y1="124.1" x2="450.0" y2="124.1" stroke="#74383c" stroke-width="1.6" marker-end="url(#ar-11)"/>
-<rect x="790.0" y="115.1" width="144.0" height="30.0" rx="5" fill="#f3e9e1" stroke="#96603f" stroke-width="1.1"/>
-<text x="801.0" y="130.1" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">partly</text>
-<rect x="40.0" y="176.2" width="372.0" height="68.2" rx="6" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1.0"/>
-<rect x="456.0" y="176.2" width="320.0" height="68.2" rx="6" fill="#eceef1" stroke="#ddd5c6" stroke-width="1.0"/>
-<text x="48.0" y="194.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">Examinations</text>
-<text x="52.0" y="212.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">A court monitored investigation into the<tspan x="52.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">recruitment scandal</tspan></text>
-<text x="468.0" y="198.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">The Court supervised the<tspan x="468.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">investigation from 2013</tspan></text>
-<line x1="434.0" y1="210.3" x2="450.0" y2="210.3" stroke="#74383c" stroke-width="1.6" marker-end="url(#ar-11)"/>
-<rect x="790.0" y="201.3" width="144.0" height="30.0" rx="5" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.1"/>
-<text x="801.0" y="216.3" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">done</text>
-<rect x="40.0" y="262.4" width="372.0" height="52.8" rx="6" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1.0"/>
-<rect x="456.0" y="262.4" width="320.0" height="52.8" rx="6" fill="#eceef1" stroke="#ddd5c6" stroke-width="1.0"/>
-<text x="48.0" y="280.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">Assembly 2020</text>
-<text x="52.0" y="298.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">A floor test within a fixed time</text>
-<text x="468.0" y="284.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">The Court ordered the test and fixed<tspan x="468.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">the hour</tspan></text>
-<line x1="434.0" y1="288.8" x2="450.0" y2="288.8" stroke="#74383c" stroke-width="1.6" marker-end="url(#ar-11)"/>
-<rect x="790.0" y="279.8" width="144.0" height="30.0" rx="5" fill="#eceef1" stroke="#33475b" stroke-width="1.1"/>
-<text x="801.0" y="294.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">done</text>
-<rect x="40.0" y="333.2" width="372.0" height="68.2" rx="6" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1.0"/>
-<rect x="456.0" y="333.2" width="320.0" height="68.2" rx="6" fill="#eceef1" stroke="#ddd5c6" stroke-width="1.0"/>
-<text x="48.0" y="351.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" font-weight="600">Raj Bhavan 2026</text>
-<text x="52.0" y="369.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">A decision on a Governor serving past five<tspan x="52.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">years</tspan></text>
-<text x="468.0" y="355.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">A writ petition is pending in the<tspan x="468.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">High Court</tspan></text>
-<line x1="434.0" y1="367.3" x2="450.0" y2="367.3" stroke="#74383c" stroke-width="1.6" marker-end="url(#ar-11)"/>
-<rect x="790.0" y="358.3" width="144.0" height="30.0" rx="5" fill="#f1e5e5" stroke="#74383c" stroke-width="1.1"/>
-<text x="801.0" y="373.3" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" font-weight="600">pending</text>
-<line x1="40.0" y1="427.4" x2="196.0" y2="427.4" stroke="#6f675c" stroke-width="1.3" marker-end="url(#ar-11)"/>
-<text x="206.0" y="431.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">read down: each row is one matter from the state and what came of it</text></svg><figcaption><span class="fignum">Fig 11</span><b>Four matters from the state</b>. What Madhya Pradesh has asked of the higher judiciary, and what it received.</figcaption></figure>
-
-<p><b>The State's own court, in the numbers the record gives.</b></p>
-
-<p>The High Court of Madhya
-Pradesh was established on <b>2 January 1936</b> as the Nagpur High Court under the Government of India
-Act, 1935, and moved its principal seat to <b>Jabalpur</b> on <b>1 November 1956</b> when the State was
-reorganised.</p>
-
-<p>Its sanctioned strength is <b>53</b> judges, <b>40</b> permanent and <b>13</b> additional,
-of whom <b>38</b> were in position in <b>2026</b>, and its permanent benches at <b>Indore</b> and
-<b>Gwalior</b> sit by presidential notification.</p>
-
-<p>Those are the numbers a Madhya Pradesh answer uses, and
-the two that this book may not print, the exact notification date of each bench, are marked
-<b>to verify</b> at the State station of chapter 16.</p>
-
-<p><b>The route out of the State, in three steps.</b></p>
-
-<p>A civil appeal from a district court in Madhya
-Pradesh goes to the High Court at Jabalpur, Indore or Gwalior, whose supervisory and appellate reach over
-subordinate courts is <b>Article 227</b>;</p>
-
-<p>From there it reaches the Supreme Court either by special leave
-under <b>Article 136</b>, which is discretionary, or by certificate under <b>Article 134A</b>.</p>
-
-<p>The State's
-litigant therefore meets the discretionary door far more often than any other, which is why the pendency
-figure in the current affairs station is a Madhya Pradesh figure as much as a national one.</p>
-
-<p><b>The three cases the State gave the Constitution.</b></p>
-
-<p>The <b>eclipse</b> doctrine came from here:</p>
-
-<p>A
-pre-Constitution law that conflicts with a fundamental right is not dead but dormant</p>
-
-<p>And revives if the
-right is amended, laid down in <b>Bhikaji Narain Dhakras v. State of Madhya Pradesh</b> in <b>1955</b>,
-four years before the First Amendment's effect on the same question was tested.</p>
-
-<p>The <b>Narmada</b>
-litigation put the State's rehabilitation record before the Court for two decades and was decided in
-<b>2000</b>, with resettlement treated as a condition of the project.</p>
-
-<p>And <b>Bhopal</b> reached the Court
-twice, in <b>1991</b> when the settlement of <b>470 million dollars</b> was upheld in Union Carbide
-Corporation v. Union of India, and in <b>2010</b> when a five judge bench dismissed the curative petition
-that asked for it to be reopened.</p>
-
-<h2 id="s15-11" data-station="s15-11" data-num="15.14" data-nav="Current affairs" data-group="Part 5 · Madhya Pradesh and the present"><span class="n">15.14</span>Current affairs: two windows</h2>
-<article class="ca" data-id="CA-0017" data-date="2023-12-11" data-kind="judgment"
- data-instrument="In re Article 370, decided on 11 December 2023" data-subject-home="s15-11"
- data-secondary-homes="s15-0" data-digest-home="sA-0"
- data-older-context-link="none" data-cross-subject="GS-II polity"
- data-status="held" data-commenced="In re Article 370, decided on 11 December 2023"
- data-as-of="2026-11-01" data-review-by="2027-08-28"
- data-source="In re Article 370, Supreme Court of India, 11 December 2023, and the stations written at 15.16 and 15.17 of this chapter"
- data-why-it-changes="It is the Court reviewing the terms on which a State is part of the Union, which is the power this chapter exists to describe."
- data-later-status="unchanged">
-<p><b>Window one, 2020 to 2024.</b></p>
-
-<p>Three appointments and one judgment.</p>
-
-<p>The Court sat through the
-pandemic by video and decided the Article 370 references in December 2023, upholding the abrogation and
-directing elections in Jammu and Kashmir,</p>
-
-<p>And it decided the sub classification of Scheduled Castes in
-August 2024, holding by six to one that states may sub classify within the Scheduled Castes for the
-purpose of reservation.</p>
-
-<p>Sanjiv Khanna became the fifty first Chief Justice in November 2024, and the
-Court's strength of <b>34</b>, fixed in 2019, remained unchanged through the period, and was raised
-to <b>38</b> in <b>2026</b> by Act 14 of 2026, assented on 11 August</p>
-
-<p>And deemed in force from 16 May,
-after the ordinance of that date had already made the change.<sup>‡</sup></p>
-
-<p><b>Window two, 2024 to today.</b></p>
-
-<p>B.</p>
-
-<p>R.</p>
-
-<p>Gavai became the fifty second Chief Justice in May 2025 and
-retired in November, and <b>Surya Kant</b> took office as the <b>fifty third</b> Chief Justice on
-<b>24 November 2025</b>, with a term to <b>9 February 2027</b>.</p>
-
-<p><sup>‡</sup> The Court decided the Tamil
-Nadu case on the Governor's assent in April 2025 and heard the reference arising from it under Article
-143.</p>
-
-<p>In <b>September 2026</b> a seven judge bench reserved judgment on the state's power to levy a
-surcharge or cess on turnover, a reference pending for twenty seven years,</p>
-
-<p>And on <b>23 September
-2026</b> a division bench delivered a split verdict on the challenge to the Chief Election Commissioner
-and Other Election Commissioners Act of 2023, both judges asking the Chief Justice to consider a
-<b>permanent five judge bench</b> for pure constitutional questions.</p>
-
-<p><sup>‡</sup> On <b>1 September
-2026</b> the Court used Article 142 to quash the criminal cases arising from the NEET protests and
-directed a compensation policy, which is the activism of 15.7 in its current form.</p>
-
-<p>The seven judge
-bench on the privileges of legislators began hearings on <b>6 October 2026</b>.<sup>‡</sup></p>
-
-<p><b>The five decisions of the window, each with the date and the division.</b></p>
-
-<p>On <b>11 December
-2023</b> a five judge bench in <b>In re Article 370</b> upheld the abrogation, holding that Article 370
-was a temporary provision and that the Union's power under <b>Article 356</b> could be used to amend it,</p>
-
-<p>And it used <b>prospective overruling</b> on the question of statehood.</p>
-
-<p>On <b>15 February 2024</b> the
-Court struck down the electoral bond scheme and the amendments that had allowed anonymous corporate
-funding, holding that the right to information under <b>Article 19(1)(a)</b> includes information about
-political funding.</p>
-
-<p>On <b>1 August 2024</b> a seven judge bench held by <b>six to one</b> in State of
-Punjab v.</p>
-
-<p>Davinder Singh that States may <b>sub classify</b> Scheduled Castes for reservation, overruling
-the rule that the Presidential list under <b>Article 341</b> could not be opened in that way.</p>
-
-<p>In the
-<b>2023</b> winter session <b>146</b> members were suspended.</p>
-
-<p>And the increase to <b>38</b> was justified
-by a pendency of more than <b>92,000</b> cases, at a working strength of <b>32</b> against a sanctioned
-<b>34</b> at that date, so the increase added capacity without a new courtroom.</p>
-
-<p><b>The appointment machinery, which is the real constraint.</b></p>
-
-<p>High Court vacancies in 2026 run into
-the thousands against a sanctioned strength of about <b>1,100</b> judges across <b>25</b> High Courts, so
-the binding constraint on the judiciary's capacity is the <b>appointment machinery</b></p>
-
-<p>And not the
-sanction, which is the sentence a mains answer should carry out of this chapter.</p>
-</article>
-
-<h2 id="s15-16" data-station="s15-16" data-num="15.16" data-nav="The case law" data-group="Part 4 · The record"><span class="n">15.16</span>Two judgments of 2024: the money and the bribe</h2>
-
-<p><b>The Electoral Bonds judgment.</b></p>
-
-<p>On <b>15 February 2024</b> a five judge Constitution Bench
-decided <i>Association for Democratic Reforms v. Union of India</i>, and it struck down the
-<b>Electoral Bond Scheme, 2018</b> together with the four amendments that had carried the scheme into
-the statute book:</p>
-
-<p>Section 31(3) of the Reserve Bank of India Act, which permitted the scheme;</p>
-
-<p>Section
-182 of the Companies Act, which had removed the cap on corporate donations and the duty to disclose
-them;</p>
-
-<p>Section 13A of the Income Tax Act; and section 29C of the Representation of the People Act, which
-had exempted the bonds from the reporting that every other donation carries.</p>
-
-<p><sup>‡</sup> The scheme
-had allowed a company to buy a bond from a bank and give it to a party, with the donor's name known only
-to the bank.</p>
-
-<p><b>What the Electoral Bonds judgment held, and on which article.</b></p>
-
-<p>The voter's right to
-information is part of the freedom of speech and expression under <b>Article 19(1)(a)</b>, and the
-source of a party's money is information a voter needs in order to vote.</p>
-
-<p>Anonymous and unlimited
-corporate funding defeated that right, and the Union had not shown that the scheme was the least
-restrictive way of meeting any ground in <b>Article 19(2)</b>.</p>
-
-<p>The Court directed the State Bank of
-India to stop issuing bonds and to give the Election Commission the details of every bond purchased and
-encashed since April 2019, and it held the scheme unconstitutional from the beginning, not from the
-date of the judgment,</p>
-
-<p>So that bonds encashed after that morning were spent without authority.</p>
-
-<p>What the
-judgment voided was the scheme and the four amendments, and not the practice of corporate giving: a
-company may still give, but it must say so, within the limits the Companies Act sets.<sup>‡</sup></p>
-
-<p><b>The Sita Soren judgment.</b></p>
-
-<p>On <b>4 March 2024</b> a seven judge bench decided <i>Sita Soren v.
-Union of India</i>.</p>
-
-<p>The case began in 2012, when a member of the Jharkhand Mukti Morcha was accused of
-taking money to vote for a particular candidate in a Rajya Sabha election.</p>
-
-<p>She claimed the immunity that
-<b>Article 194(2)</b> gives a member of a State legislature for anything said,</p>
-
-<p>Or any vote given, in the
-House, on the authority of <i>P.V. Narasimha Rao v. State</i> (1998), where a five judge bench had held
-by three to two that a member who takes a bribe</p>
-
-<p>For a vote is immune because the vote is a proceeding of
-the House.<sup>‡</sup></p>
-
-<p><b>What Sita Soren overruled.</b></p>
-
-<p>The seven judge bench held that the immunity in <b>Articles 105(2)
-and 194(2)</b> protects the essential business of legislating and not the taking of a bribe, and it
-<b>overruled</b> the 1998 reading of those clauses.</p>
-
-<p>Two tests carried the reasoning: the immunity has to
-be read as necessary to the independence of the House, and it cannot be stretched to cover an act that is
-itself an offence.</p>
-
-<p>Bribery is complete when the money is accepted, whether or not the vote is later given
-as agreed, so a member who takes a bribe for a vote may be tried, and the claim of privilege is no answer
-to the charge.<sup>‡</sup></p>
-
-<p class="small"><b>Sources.</b></p>
-
-<p class="small"><i>Association for Democratic Reforms v. Union of India</i>, the
-<b>Electoral Bonds</b> judgment, Supreme Court of India, five judge Constitution Bench, 15 February
-2024:</p>
-
-<p class="small">The scheme, the four amendments,
-articles 19(1)(a) and 19(2), and the directions to the bank and the Commission are as the judgment states
-them.</p>
-
-<p class="small"><i>Sita Soren v. Union of India</i>, seven judge bench, 4 March 2024: articles 105(2) and 194(2),
-the bench strength, the 2012 facts and the overruling of <i>P.V. Narasimha Rao v. State</i> (1998) are as
-the judgment states them.</p>
-
-<p class="small">Both are cited here by name, date and bench, which is the form the shelf's
-citation rule allows where the report is read from the court's own text; neither is a previous year's
-question paper and nothing here is presented as an official key.</p>
-
-<div class="tablewrap"><table class="tbl">
-<caption>The two 2024 judgments, and what each settled</caption>
-<thead><tr><th>Judgment and provision</th><th>What it did or held</th></tr></thead>
-<tbody>
-<tr><td>Electoral Bonds · Section 31(3), Reserve Bank of India Act</td><td>Permitted the scheme, and was struck down with it</td></tr>
-<tr><td>Electoral Bonds · Section 182, Companies Act</td><td>Had removed the cap on corporate donations and the duty to disclose them</td></tr>
-<tr><td>Electoral Bonds · Section 13A, Income Tax Act</td><td>The income tax provision that carried the scheme into the statute book</td></tr>
-<tr><td>Electoral Bonds · Section 29C, Representation of the People Act</td><td>Had exempted the bonds from the reporting that every other donation carries</td></tr>
-<tr><td>Electoral Bonds · Article 19(1)(a)</td><td>The voter's right to information is part of the freedom of speech and expression, and the source of a party's money is information a voter needs in order to vote</td></tr>
-<tr><td>Electoral Bonds · the direction</td><td>The State Bank of India to stop issuing bonds, and to give the Election Commission the details of every bond purchased and encashed since April 2019</td></tr>
-<tr><td>Electoral Bonds · the date of the void</td><td>Unconstitutional from the beginning, not from the date of the judgment, so that bonds encashed after that morning were spent without authority</td></tr>
-<tr><td>Sita Soren · Articles 105(2) and 194(2)</td><td>The immunity protects the essential business of legislating and not the taking of a bribe; P.V. Narasimha Rao v. State (1998) was overruled</td></tr>
-<tr><td>Sita Soren · the test</td><td>Bribery is complete when the money is accepted, whether or not the vote is later given as agreed</td></tr>
-</tbody></table></div>
-
-
-<h2 id="s15-17" data-station="s15-17" data-num="15.17" data-nav="The case law" data-group="Part 4 · The record"><span class="n">15.17</span>The December 2023 affirmation: Article 370 upheld</h2>
-
-<p><b>In re Article 370.</b></p>
-
-<p>On <b>11 December 2023</b> a five judge Constitution Bench answered the
-references on the orders of <b>5 and 6 August 2019</b>, which had made <b>Article 370</b> inoperative and
-had reorganised the State into the two Union Territories of Jammu and Kashmir and Ladakh.</p>
-
-<p>The bench upheld
-the abrogation, and it divided on parts of the reasoning rather than on the result.<sup>‡</sup></p>
-
-<p><b>The first holding, that Article 370 was temporary.</b></p>
-
-<p>The Court held that <b>Article 370</b> was a
-temporary provision, made for the transition of a State that had acceded on defence, foreign affairs and
-communications, and that its purpose was spent when the State's Constituent Assembly finished its work.</p>
-
-<p>It followed that the State retained no internal sovereignty of its own: sovereignty lay with the Union,
-and the article was a device of transition and not a charter of autonomy.<sup>‡</sup></p>
-
-<p><b>The second holding, and the one most often misstated.</b></p>
-
-<p>The Court held that the President could
-declare <b>Article 370</b> inoperative under clause (3) of the article without the recommendation the
-proviso to that clause had required, because the body that was to make the recommendation, the State's
-Constituent Assembly, no longer existed.</p>
-
-<p>It held at the same time that the 2019 order could not amend
-clause (3) itself, so one paragraph of the order was held beyond the power that made it while the
-declaration that followed stood.</p>
-
-<p>The distinction is the sentence a mains answer should carry out of this
-case: the abrogation was upheld on the article as it stood, and not on the words the order had put into
-it.<sup>‡</sup></p>
-
-<p><b>The third holding, the reorganisation, and the direction.</b></p>
-
-<p>The Court upheld the use of
-<b>Article 356</b> to assume the functions of the State legislature in 2018 and 2019, it upheld the
-reorganisation under <b>Article 3</b> while holding that statehood was to be restored,</p>
-
-<p>And it directed
-that elections to the Assembly be held by <b>30 September 2024</b>.</p>
-
-<p>Ladakh remained a Union Territory
-without a legislature.</p>
-
-<p>The judgment is the affirmation the register of this chapter records: the
-abrogation of <b>Article 370</b> stands, the Court's review reached the terms on which a State is part of
-the Union, and it did not decline the question as political.<sup>‡</sup></p>
-
-<p class="small"><b>Sources.</b></p>
-
-<p class="small"><i>In re Article 370</i>, Supreme Court of India, five judge
-Constitution Bench, 11 December 2023:</p>
-
-<p class="small">The date, the bench, the orders of 5 and 6 August 2019, the
-reasoning on clause (3) of article 370 and on article 356, the holding on article 3, and the direction on
-elections are as the judgment</p>
-
-<p class="small">And the report of the day state them. The account of the reorganisation
-follows the Jammu and Kashmir Reorganisation Act, 2019 for the two Union Territories and their
-legislatures. The elections directed for 30 September 2024 are the Court's own direction and not a
-forecast.</p>
-
-<div class="tablewrap"><table class="tbl">
-<caption>In re Article 370, holding by holding</caption>
-<thead><tr><th>The question</th><th>What the Court held</th></tr></thead>
-<tbody>
-<tr><td>Was Article 370 temporary?</td><td>Yes: a provision made for the transition of a State that had acceded on defence, foreign affairs and communications, its purpose spent when the State's Constituent Assembly finished its work</td></tr>
-<tr><td>Did the State retain internal sovereignty?</td><td>No: sovereignty lay with the Union, and the article was a device of transition and not a charter of autonomy</td></tr>
-<tr><td>Could clause (3) be used without the recommendation the proviso required?</td><td>Yes: the body that was to make the recommendation, the State's Constituent Assembly, no longer existed</td></tr>
-<tr><td>Could the 2019 order amend clause (3) itself?</td><td>No: one paragraph of the order was held beyond the power that made it, while the declaration that followed stood</td></tr>
-<tr><td>Article 356 and Article 3</td><td>The use of Article 356 in 2018 and 2019 was upheld, and the reorganisation under Article 3 was upheld while holding that statehood was to be restored</td></tr>
-<tr><td>The direction</td><td>Elections to the Assembly by 30 September 2024; Ladakh remained a Union Territory without a legislature</td></tr>
-</tbody></table></div>
-
-
-<h2 id="s15-12" data-station="s15-12" data-num="15.15" data-nav="The card" data-group="Part 5 · Madhya Pradesh and the present"><span class="n">15.15</span>The card, and what this chapter admits</h2>
-
-<div class="box card" data-card="s15-12"><span class="tag">The card · The Supreme Court</span>
-<p><b>The composition.</b> Thirty eight judges since 2026, up from eight in 1950, eight strengths and seven increases, every one of them made by amending section 2 of the
-Supreme Court (Number of Judges) Act, 1956, and never lowered.</p>
-<p><b>The appointment.</b> President appoints after consultation; the word became concurrence in 1993
-and a collegium of four in 1998; the Commission of 2014 was struck down in 2015.</p>
-<p><b>The qualifications.</b> Citizen, plus five years as a High Court judge, or ten years as an
-advocate, or a distinguished jurist. Retirement at sixty five. Removal only by address on proved
-misbehaviour or incapacity, never yet completed.</p>
-<p><b>The jurisdictions.</b> Exclusive original under Article 131, concurrent writ under Article 32,
-appellate under Articles 132 to 134, special leave under Article 136, advisory under Article 143,
-review under Article 137, and the curative petition with no article at all.</p>
-<p><b>The three ideas.</b> Review is a power, activism is a disposition, PIL is a procedure.</p>
-<p><b>The independence.</b> Five locks, and appointment is the one that is contested.</p>
-<p class="hi">संक्षेप में: अनुच्छेद 124 से 147 तक एक ही न्यायालय है, पर उसके न्यायाधीशों की नियुक्ति की प्रक्रिया संविधान में नहीं, न्यायालय के निर्णयों में है।</p>
-</div>
-
-<p><b>What this chapter admits.</b></p>
-
-<p>The description of the office follows Articles 124 to 147 and the
-shelf's chapter 26, including its account of the four judges cases and the fifteen references to 2012.</p>
-
-<p>The current strength, the salary figures and the dates of the Chief Justices are marked where they come
-from outside the shelf.</p>
-
-<p>The chapter gives the reference of May 2025 and the matters of 2026 as they were
-reported in October 2026, and the reference itself was answered on 20 November 2025 as Special Reference
-No. 1 of 2025, which is stated at 15.14 and not left open.</p>
-
-<p>The Madhya Pradesh block states the Bhopal, recruitment and floor test matters
-without attributing motives and without the figures that would turn a summary into a judgment of its
-own. No part of the chapter is a reconstruction.</p>
-
-
-
-
-
-<section class="recall" data-recall="6">
-<h3>Retrieval check, six questions</h3>
-<p>Answer first, then scroll. Questions 1 to 3 are factual, 4 to 6 are relational, and every answer is stated in the sections above.</p>
-<ol class="recall">
-<li>What is the sanctioned strength of the Supreme Court, and by what authority was it raised?</li>
-<li>Which article gives the Supreme Court original jurisdiction in a dispute between the Union and a state?</li>
-<li>What does Article 141 provide?</li>
-<li>Why does the appointment process matter more than the qualifications in the text?</li>
-<li>What is the difference between Article 32 and the appellate jurisdiction?</li>
-<li>Why is Article 142 the most argued provision in this chapter?</li>
-</ol>
-<h4>Answers</h4>
-<div class="tablewrap"><table class="tbl recall">
-<caption>Answers to the six questions, in order</caption>
-<thead><tr><th>No.</th><th>The answer, with the section it comes from</th></tr></thead>
-<tbody>
-<tr><td>1</td><td>Thirty eight, the Chief Justice and thirty seven other judges. The strength rose from 31 to 34 in 2019 and from 34 to 38 by Act 14 of 2026 (section on thirty eight judges).</td></tr>
-<tr><td>2</td><td>Article 131 (section on jurisdiction).</td></tr>
-<tr><td>3</td><td>That the law declared by the Supreme Court is binding on all courts within the territory of India (section on jurisdiction).</td></tr>
-<tr><td>4</td><td>Because Article 124 sets a floor of experience and says only that the president shall consult such judges as he thinks necessary. Everything that decides who sits therefore lives in the practice of consultation rather than in the text.</td></tr>
-<tr><td>5</td><td>Article 32 is a right to move the Court for enforcement of Part III and needs no other basis; the appeals under 132 to 136 require a judgment of a court below and a question of law or a certificate. One is a right of the citizen, the other is a jurisdiction of the Court.</td></tr>
-<tr><td>6</td><td>Because complete justice is undefined. It allows the Court to pass any order necessary to do justice in a cause before it, which is the source of much that is praised in public interest litigation and much that is criticised as legislation from the bench.</td></tr>
-</tbody></table></div>
-</section>
-
-<h2 id="panel-16-supreme-court">The revision panel</h2>
-<p>Four parts, and each one is a reading of the chapter and not a new fact: the articles it names most, the cases it names at all, the years it prints, and the provisions the State station names.</p>
-<h3>The key articles, and where each is argued</h3>
-<div class="tablewrap"><table><thead><tr><th>article</th><th>named how often</th><th>the station that argues it</th></tr></thead><tbody>
-<tr><td><b>Article 370</b></td><td>18</td><td>15.12 Six doctrines the Court uses when it reads a statute</td></tr>
-<tr><td><b>Article 32</b></td><td>15</td><td>15.6 The jurisdictions, sorted by who else may act</td></tr>
-<tr><td><b>Article 124</b></td><td>12</td><td>15.0 One court, one Constitution, and a remark that is quoted every year</td></tr>
-<tr><td><b>Article 13</b></td><td>8</td><td>15.7 Three things that are not one thing</td></tr>
-<tr><td><b>Article 143</b></td><td>8</td><td>15.2 Consultation: four cases and one word</td></tr>
-<tr><td><b>Article 226</b></td><td>7</td><td>15.6 The jurisdictions, sorted by who else may act</td></tr>
-</tbody></table></div>
-<h3>The cases, and what each one settled</h3>
-<div class="tablewrap"><table><thead><tr><th>the case</th><th>year</th><th>the doctrine</th></tr></thead><tbody>
-<tr><td><b>A. K. Gopalan v. State of Madras</b></td><td>1950</td><td>Article 21 is read as a guarantee of procedure established by law and nothing more, so a detention under a law that prescribes a procedure is lawful however unfair the procedure.</td></tr>
-<tr><td><b>R. C. Cooper v. Union of India</b></td><td>1970</td><td>The validity of a law is judged by its effect on a right and not by the form of the statute, so a bank nationalisation law is tested against Article 31 and not only against Article 19(1)(f).</td></tr>
-<tr><td><b>Kesavananda Bharati v. State of Kerala</b></td><td>1973</td><td>Parliament may amend any provision of the Constitution but may not damage its basic structure, and the power under Article 368 is a constituent power within that limit.</td></tr>
-<tr><td><b>Indira Nehru Gandhi v. Raj Narain</b></td><td>1975</td><td>A law that validates an election the court has set aside, and removes the adjudication of it from the courts, damages the basic structure and is void.</td></tr>
-<tr><td><b>Maneka Gandhi v. Union of India</b></td><td>1978</td><td>The procedure under Article 21 must be just, fair and reasonable, and Article 14, 19 and 21 are read together as one guarantee.</td></tr>
-<tr><td><b>Sunil Batra v. Delhi Administration</b></td><td>1978</td><td>A prisoner retains the rights that are not taken from him by the sentence, and Article 21 follows him into the cell.</td></tr>
-</tbody></table></div>
-<h3>The years it prints, in order</h3>
-<div class="tablewrap"><table><thead><tr><th>year</th><th>where the chapter prints it</th></tr></thead><tbody>
-<tr><td><b>1935</b></td><td>15.13</td></tr>
-<tr><td><b>1936</b></td><td>15.13</td></tr>
-<tr><td><b>1947</b></td><td>15.12</td></tr>
-<tr><td><b>1950</b></td><td>15.1</td></tr>
-<tr><td><b>1951</b></td><td>15.6</td></tr>
-<tr><td><b>1953</b></td><td>15.12</td></tr>
-<tr><td><b>1954</b></td><td>15.12</td></tr>
-<tr><td><b>1955</b></td><td>15.12</td></tr>
-</tbody></table></div>
-<h3>The State paper: what the Madhya Pradesh station names</h3>
-<div class="box mp"><span class="tag">MP 1 · Madhya Pradesh</span><p>The station <b>15.13 Madhya Pradesh in the Supreme Court</b> names Article 136, Article 226, Article 32, Article 227, Article 134A, and those are the provisions a State commission asks by name.</p></div>
-<p>Sources. The chapter above, read back: the articles are its own citations, the cases are the doctrines index matched against its own text, and the years are its own dates.</p></div></div></div>
-<nav class="booknav"><a href="15-state-legislature.html">← Ch. 14</a><span class="sep">·</span><a href="index.html">Contents</a><span class="sep">·</span><a href="17-high-courts.html">Ch. 16 →</a></nav>
+<header class="header-bar">
+  <div class="brand">StudyForge Polity . Part V: The Union</div>
+  <nav class="nav-links">
+    <a href="15-state-legislature.html">Prev: State Legislature</a>
+    <a href="../blueprint-studio.html">Blueprint Studio</a>
+    <a href="17-high-courts.html">Next: High Courts</a>
+  </nav>
+</header>
+
+<main class="container">
+  <section class="hero-card">
+    <span class="hero-badge">Part V . Chapter IV: The Union Judiciary (Articles 124 to 147)</span>
+    <h1 class="hero-title">Chapter 16: The Supreme Court of India</h1>
+    <p class="hero-desc">
+      A forensic examination of the apex constitutional court of India. Covers the 4-phase Collegium lineage (First Judges 1981 to NJAC strike down 2015), the removal procedure under the Judges (Inquiry) Act 1968, Original Federal Jurisdiction (Article 131), Special Leave Petitions (Article 136), Complete Justice (Article 142), and Curative Petitions (Rupa Ashok Hurra 2002).
+    </p>
+  </section>
+
+  <!-- STATION 16.1: SUPREME COURT JURISDICTION & COLLEGIUM -->
+  <article class="station-card" id="station-16-1">
+    <div class="station-header">
+      <h2 class="station-title">Station 16.1: Collegium Lineage &amp; Supreme Court Jurisdictional Architecture</h2>
+      <span class="station-tag">Fact Range: F-16-001 to F-16-013</span>
+    </div>
+
+    <div class="scaffold-grid">
+      <div class="scaffold-box trigger">
+        <div class="scaffold-label">1. Catalyst / Trigger</div>
+        <div class="scaffold-text">
+          Preserving constitutional supremacy in a federal republic required an insulated apex court with final interpretive authority, free from executive packing and political retribution.
+        </div>
+      </div>
+      <div class="scaffold-box mechanism">
+        <div class="scaffold-label">2. Statutory Mechanism</div>
+        <div class="scaffold-text">
+          Article 124(2): Appointed after consultation with CJI. In Second (1993) and Third (1998) Judges Cases, consultation equated to concurrence, forming the CJI + 4 senior judges Collegium. 99th Amendment (NJAC) struck down in 2015. Article 131 covers federal disputes. Article 136 grants discretionary leave. Article 142 provides complete justice.
+        </div>
+      </div>
+      <div class="scaffold-box outcome">
+        <div class="scaffold-label">3. Institutional Outcome</div>
+        <div class="scaffold-text">
+          Establishes judicial independence as a non-negotiable basic feature, vesting exclusive appointment authority in the judiciary and guaranteeing constitutional review over all organs of state.
+        </div>
+      </div>
+      <div class="scaffold-box trap">
+        <div class="scaffold-label">4. Exam Trap & PSC Pitfall</div>
+        <div class="scaffold-text">
+          Article 131 original jurisdiction excludes private citizen suits against the Union, pre-constitution treaties, and inter-state river disputes (Article 262). Article 136 SLP does NOT apply to military tribunals.
+        </div>
+      </div>
+    </div>
+
+    <!-- CALM MATTE SVG -->
+    <div class="visual-section">
+      <div class="visual-title">
+        <span>Recommended Visual: Supreme Court Jurisdictional Pyramid &amp; Four Judges Cases Timeline</span>
+        <span style="font-size:0.75rem; color:#2563eb; font-weight:600;">SVG Architecture</span>
+      </div>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 1000 320" xmlns="http://www.w3.org/2000/svg">
+          <rect width="1000" height="320" fill="#f8fafc" rx="8"/>
+          <!-- Block 1: Collegium Evolution -->
+          <rect x="30" y="30" width="310" height="260" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5" rx="6"/>
+          <text x="185" y="65" font-family="-apple-system, sans-serif" font-size="14" font-weight="700" fill="#1e3a8a" text-anchor="middle">Collegium System Evolution</text>
+          <line x1="45" y1="80" x2="325" y2="80" stroke="#bfdbfe" stroke-width="1"/>
+          <text x="50" y="105" font-size="10" font-weight="700" fill="#1e40af">1. First Judges Case (1981):</text>
+          <text x="50" y="120" font-size="9" fill="#475569">Consultation != Concurrence (Exec Primacy)</text>
+          <text x="50" y="145" font-size="10" font-weight="700" fill="#1e40af">2. Second Judges Case (1993):</text>
+          <text x="50" y="160" font-size="9" fill="#475569">Consultation = Concurrence; CJI + 2 Collegium</text>
+          <text x="50" y="185" font-size="10" font-weight="700" fill="#1e40af">3. Third Judges Case (1998):</text>
+          <text x="50" y="200" font-size="9" fill="#475569">Expanded to CJI + 4 senior-most judges</text>
+          <text x="50" y="225" font-size="10" font-weight="700" fill="#b91c1c">4. Fourth Judges Case (2015):</text>
+          <text x="50" y="240" font-size="9" fill="#991b1b">99th Am &amp; NJAC Struck Down (Basic Structure)</text>
+          <text x="50" y="265" font-size="9" fill="#1e3a8a">Judicial Primacy Non-Negotiable</text>
+
+          <!-- Block 2: Jurisdictional Matrix -->
+          <rect x="360" y="30" width="310" height="260" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1.5" rx="6"/>
+          <text x="515" y="65" font-family="-apple-system, sans-serif" font-size="14" font-weight="700" fill="#166534" text-anchor="middle">Jurisdictional Spectrum</text>
+          <line x1="375" y1="80" x2="655" y2="80" stroke="#bbf7d0" stroke-width="1"/>
+          <rect x="375" y="95" width="280" height="38" fill="#ffffff" stroke="#86efac" rx="4"/>
+          <text x="385" y="115" font-size="10" font-weight="700" fill="#15803d">Original Jurisdiction (Art 131)</text>
+          <text x="385" y="127" font-size="9" fill="#475569">Centre vs States, State vs State (Federal disputes)</text>
+          <rect x="375" y="140" width="280" height="38" fill="#ffffff" stroke="#86efac" rx="4"/>
+          <text x="385" y="160" font-size="10" font-weight="700" fill="#15803d">Writ Jurisdiction (Art 32)</text>
+          <text x="385" y="172" font-size="9" fill="#475569">Enforcement of Fundamental Rights</text>
+          <rect x="375" y="185" width="280" height="42" fill="#ffffff" stroke="#86efac" rx="4"/>
+          <text x="385" y="205" font-size="10" font-weight="700" fill="#15803d">Appellate &amp; SLP (Arts 132-136)</text>
+          <text x="385" y="219" font-size="9" fill="#475569">Plenary review; excludes Military Courts</text>
+          <rect x="375" y="235" width="280" height="42" fill="#dcfce7" stroke="#22c55e" rx="4"/>
+          <text x="385" y="255" font-size="10" font-weight="700" fill="#166534">Advisory &amp; Complete Justice</text>
+          <text x="385" y="269" font-size="9" fill="#14532d">Art 143 Advisory (Non-binding); Art 142 Decrees</text>
+
+          <!-- Block 3: Removal Procedure -->
+          <rect x="690" y="30" width="280" height="260" fill="#fffbeb" stroke="#fde68a" stroke-width="1.5" rx="6"/>
+          <text x="830" y="65" font-family="-apple-system, sans-serif" font-size="14" font-weight="700" fill="#92400e" text-anchor="middle">Judges Removal (Art 124(4))</text>
+          <line x1="705" y1="80" x2="955" y2="80" stroke="#fde68a" stroke-width="1"/>
+          <text x="710" y="105" font-size="10" fill="#475569">- Ground: Proved misbehavior / incapacity</text>
+          <text x="710" y="130" font-size="10" fill="#475569">- Notice: 100 LS MPs or 50 RS MPs</text>
+          <text x="710" y="155" font-size="10" fill="#475569">- 3-Member Judicial Committee inquiry</text>
+          <rect x="705" y="175" width="250" height="55" fill="#ffffff" stroke="#fcd34d" rx="4"/>
+          <text x="715" y="195" font-size="10" font-weight="700" fill="#92400e">Special Majority Requirement</text>
+          <text x="715" y="210" font-size="9" fill="#b45309">Majority of total membership AND 2/3rd</text>
+          <text x="715" y="222" font-size="9" fill="#b45309">of members present and voting</text>
+          <rect x="705" y="240" width="250" height="40" fill="#fef3c7" stroke="#f59e0b" rx="4"/>
+          <text x="715" y="258" font-size="9" font-weight="700" fill="#92400e">Pres Address in same session</text>
+          <text x="715" y="271" font-size="8" fill="#475569">No SC judge has been removed to date.</text>
+        </svg>
+      </div>
+
+      <div class="text-twin">
+        <strong>Accessible Text Twin:</strong> The Supreme Court of India consists of 34 judges who retire at 65. The Collegium system evolved through three Judges Cases (1981, 1993, 1998), establishing that consultation means concurrence by the CJI and four senior judges. In 2015, the Supreme Court struck down the NJAC Act to protect judicial independence. The Court possesses exclusive original jurisdiction under Article 131 over federal disputes, writ jurisdiction under Article 32, discretionary appellate leave under Article 136 excluding courts-martial, non-binding advisory jurisdiction under Article 143, and complete justice power under Article 142.
+      </div>
+
+      <div class="sketch-box">
+        <strong>45-Second Exam Sketch:</strong> Draw a pyramid divided into 4 horizontal tiers: Base: "Appellate &amp; SLP (Arts 132-136)". Tier 2: "Original Federal Disputes (Art 131)". Tier 3: "Writ Jurisdiction (Art 32)". Apex: "Complete Justice &amp; Basic Structure (Arts 141, 142)". On the side, sketch a 4-step staircase labeled "1981 -> 1993 -> 1998 -> 2015 (NJAC Invalidated)".
+      </div>
+    </div>
+
+    <!-- MODEL ANSWERS -->
+    <div class="qa-box">
+      <div class="qa-header">Model Exam Practice &amp; Evaluator Criteria</div>
+      <div class="qa-item">
+        <div class="qa-q">3-Marker: Define the scope of Article 142 of the Constitution of India.</div>
+        <div class="qa-a">Empowers the Supreme Court to pass any decree or order necessary for doing complete justice in any cause or matter pending before it, enforceable throughout India.</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q">5-Marker: What are the exclusions from the Supreme Court original jurisdiction under Article 131?</div>
+        <div class="qa-a">1. Pre-Constitution Treaties: Disputes arising out of any treaty, agreement, covenant, or engagement entered into before the commencement of the Constitution. 2. Commercial / Private Disputes: Suits brought by private individuals or commercial bodies against the Union or States. 3. Inter-State River Water Disputes: Disputes regarding the use, distribution, or control of inter-state rivers excluded by Parliament under Article 262. 4. Finance Commission Matters: Matters referred to the Finance Commission under Article 280.</div>
+      </div>
+    </div>
+  </article>
+</main>
 </body>
 </html>
