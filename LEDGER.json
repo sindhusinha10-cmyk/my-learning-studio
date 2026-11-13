@@ -21,15 +21,16 @@
         },
         "01B": {
           "title": "Company Rule and Parliamentary Control 1765-1853",
-          "status": "BLUEPRINT_IN_PROGRESS",
+          "status": "BLUEPRINT_LOCKED",
           "owner": "Implementor1",
-          "current_atom": "01B.2",
-          "completed_atoms": ["01B.1"],
-          "gate1": "IN_PROGRESS",
-          "gate2": "NOT_STARTED",
+          "current_atom": "ALL_ATOMS_BLUEPRINTED",
+          "completed_atoms": ["01B.1", "01B.2", "01B.3", "01B.4"],
+          "gate1": "DONE",
+          "gate2": "DONE",
           "production_file": "subjects/polity/02-production/01b-company-rule.html",
-          "next_action": "Author atom blueprint 01B.2 (Regulating Act 1773 & Amending Act 1781)",
-          "last_commit": "41e3832",
+          "next_action": "Compile production HTML in subjects/polity/02-production/01b-company-rule.html",
+          "last_commit": "c0de1a1",
+          "master_blueprint": "subjects/polity/01-blueprints/part-01/ch-01b/00-chapter-01b-master-blueprint.md",
           "atoms": {
             "01B.1": {
               "title": "Diwani Grant 1765 and Dual Government",
@@ -39,18 +40,21 @@
             },
             "01B.2": {
               "title": "Regulating Act 1773 and Amending Act 1781",
-              "status": "NEXT",
-              "facts_range": "F-01B-005 to F-01B-024"
+              "status": "BLUEPRINT_DONE",
+              "facts_range": "F-01B-005 to F-01B-024",
+              "blueprint_file": "subjects/polity/01-blueprints/part-01/ch-01b/atoms/01B.2-regulating-act-1773.md"
             },
             "01B.3": {
-              "title": "Pitt's India Act 1784",
-              "status": "NOT_STARTED",
-              "facts_range": "F-01B-023 to F-01B-035"
+              "title": "Pitt's India Act 1784 and Act of 1786",
+              "status": "BLUEPRINT_DONE",
+              "facts_range": "F-01B-025 to F-01B-036",
+              "blueprint_file": "subjects/polity/01-blueprints/part-01/ch-01b/atoms/01B.3-pitts-india-act-1784.md"
             },
             "01B.4": {
-              "title": "Act of 1786 and Charter Acts 1793-1853",
-              "status": "NOT_STARTED",
-              "facts_range": "F-01B-036 to F-01B-060"
+              "title": "Charter Acts 1793, 1813, 1833, 1853",
+              "status": "BLUEPRINT_DONE",
+              "facts_range": "F-01B-037 to F-01B-063",
+              "blueprint_file": "subjects/polity/01-blueprints/part-01/ch-01b/atoms/01B.4-charter-acts-1793-1853.md"
             }
           }
         },
