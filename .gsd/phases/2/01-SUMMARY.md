@@ -35,3 +35,4 @@ Plan 2.1 delivered the complete, authoritative, and visually scaffolded module f
 6. **Punctuation & Invariant Verification:**
    - Permanent inclusion in `tools/nodash.py`.
    - 100% clean of em-dashes and en-dashes (`python tools/nodash.py` exits 0).
+

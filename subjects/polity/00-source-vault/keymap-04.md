@@ -66,3 +66,4 @@
 - **F-04-040:** 42nd Amendment Act 1976: The Preamble has been amended only once till date, adding three new words: "Socialist", "Secular", and "Integrity".
 - **F-04-041:** Preamble as Part of Basic Structure: In *S.R. Bommai v. Union of India (1994)*, the Supreme Court declared that Secularism and Democracy, as stated in the Preamble, are part of the inviolable Basic Structure of the Constitution.
 - **F-04-042:** Madhya Pradesh Artistic Landmark: The original calligraphy of the Preamble page was illuminated and illustrated by Beohar Rammanohar Sinha of Jabalpur under the guidance of Nandalal Bose.
+
