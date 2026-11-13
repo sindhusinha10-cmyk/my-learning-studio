@@ -21,25 +21,26 @@
         },
         "01B": {
           "title": "Company Rule and Parliamentary Control 1765-1853",
-          "status": "NOT_STARTED",
+          "status": "BLUEPRINT_IN_PROGRESS",
           "owner": "Implementor1",
-          "current_atom": null,
-          "completed_atoms": [],
-          "gate1": "NOT_STARTED",
+          "current_atom": "01B.2",
+          "completed_atoms": ["01B.1"],
+          "gate1": "IN_PROGRESS",
           "gate2": "NOT_STARTED",
           "production_file": "subjects/polity/02-production/01b-company-rule.html",
-          "next_action": "Create source-keymap and fact inventory from Laxmikanth Ch1 p7-15",
-          "last_commit": null,
+          "next_action": "Author atom blueprint 01B.2 (Regulating Act 1773 & Amending Act 1781)",
+          "last_commit": "41e3832",
           "atoms": {
             "01B.1": {
               "title": "Diwani Grant 1765 and Dual Government",
-              "status": "NOT_STARTED",
-              "facts_range": "F-01B-001 to F-01B-009"
+              "status": "BLUEPRINT_DONE",
+              "facts_range": "F-01B-001 to F-01B-004",
+              "blueprint_file": "subjects/polity/01-blueprints/part-01/ch-01b/atoms/01B.1-diwani-and-dual-government.md"
             },
             "01B.2": {
-              "title": "Regulating Act 1773",
-              "status": "NOT_STARTED",
-              "facts_range": "F-01B-010 to F-01B-022"
+              "title": "Regulating Act 1773 and Amending Act 1781",
+              "status": "NEXT",
+              "facts_range": "F-01B-005 to F-01B-024"
             },
             "01B.3": {
               "title": "Pitt's India Act 1784",
