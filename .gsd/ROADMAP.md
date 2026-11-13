@@ -1,67 +1,118 @@
 ---
-milestone: Milestone 1: Constitutional History Foundations
+milestone: Polity Master Blueprint Architecture (All Chapters)
 version: 1.0.0
-updated: 2026-11-14T00:43:00+05:30
+updated: 2026-11-14T01:08:00+05:30
 ---
 
-# ROADMAP.md
+# ROADMAP.md: Polity Master Blueprint Architecture
 
-> **Current Phase:** Phase 1: Constitutional History (1600 to 1947)  
-> **Status:** Executing (Chapter 01B Production Assembly)
-
----
-
-## Must-Haves (from PROJECT.md)
-- [x] Zero-Dash enforcement tool active and passing across all surfaces.
-- [x] Canonical source key-map linking every statutory fact to physical book pages.
-- [x] Interactive Blueprint Studio live on local port 8092.
-- [ ] Chapter 01B merged and published as standalone production HTML.
-- [ ] Chapter 01C blueprinted and published to conclude Part 1.
+> **Current Milestone:** Polity Master Blueprint Architecture (All Chapters)  
+> **Goal:** Deploy evidence-grounded, coaching-crushing blueprints across all 10 thematic parts and 30+ chapters of Indian Polity, integrating canonical authorities (Laxmikanth 8e, D.D. Basu, CAD, Bare Acts), the 4-pillar pedagogical architecture, 3 visual options per subtopic, accessible text twins, 45-second exam sketches, and full model answers.
 
 ---
 
-## Phases
+## Must-Haves (Non-Negotiable Deliverables)
+- [ ] 100% Chapter Coverage: Every chapter mapped with an atomic Fact Inventory (`F-{CH}-{001..n}`).
+- [ ] Four-Pillar Pedagogical Scaffolding: Trigger, Mechanism, Outcome, Exam Trap across every subtopic.
+- [ ] Visual Scaffolding: 3 visual representation options evaluated; 1 selected with SVG spec, accessible text twin, and 45-second ballpoint sketch.
+- [ ] Strict Zero-Dash Rule: `python tools/nodash.py` must pass on every blueprint and production file.
+- [ ] Canonical Source Attribution: Facts grounded in Bare Acts, CAD, Laxmikanth, D.D. Basu, and state examination archives. Zero informal YouTube coaching citations.
+- [ ] Complete Model Answers: Full prose answers for 3-markers (15 to 20 words), 5-markers (50 to 60 words), and 11-markers (200 words).
+- [ ] Interactive Review Studio: Real-time visual inspection and feedback enabled on `blueprint-studio.html`.
 
-### Phase 1: Polity Part 1: Constitutional History (1600 to 1947)
+---
+
+## Phase Breakdown
+
+### Phase 1: Constitutional History Foundations (Chapters 01A, 01B, 01C)
 **Status:** 🔄 In Progress  
-**Objective:** Deliver the foundational trilogy of British constitutional expansion in India.  
-**Requirements:** REQ-01, REQ-02, REQ-03, REQ-04, REQ-05, REQ-06
-
-**Plans:**
-- [x] **Plan 1.1:** Chapter 01A: Trading Company (1600 to 1765) -> PUBLISHED (`01a-trading-company.html`)
-- [ ] **Plan 1.2:** Chapter 01B: Company Rule & Parliamentary Control (1765 to 1853) -> Blueprints 100% Locked; Stations 3 to 6 Compiled; Station 1-2 build and final merge pending.
-- [ ] **Plan 1.3:** Chapter 01C: Crown Rule and Transfer of Power (1858 to 1947) -> Task dispatched to Implementor1.
+**Objective:** Complete British colonial statutory evolution from mercantile trading guild to sovereign transfer of power.
+- [x] **Plan 1.1:** Chapter 01A: Trading Company (1600 to 1765) -> [✅ PUBLISHED]
+- [x] **Plan 1.2:** Chapter 01B: Company Rule (1765 to 1853) -> [✅ BLUEPRINT 100% LOCKED] (Stations 3 to 6 compiled, Station 1-2 build pending)
+- [ ] **Plan 1.3:** Chapter 01C: Crown Rule & Transfer of Power (1858 to 1947) -> [🔄 BLUEPRINTING] (GOI 1858, Councils Acts 1861/1892/1909, GOI 1919/1935, Independence Act 1947)
 
 ---
 
-### Phase 2: Polity Part 2: The Making of the Constitution & Preamble
+### Phase 2: The Making of the Constitution & Constitutional Philosophy (Chapters 02, 03, 04)
 **Status:** ⬜ Not Started  
-**Objective:** Build Chapters 02, 03A, 03B covering the Constituent Assembly, Committees, Drafting Process, and Preamble philosophy.  
-**Depends on:** Phase 1
-
-**Plans:**
-- [ ] Plan 2.1: Chapter 02: Making of the Constitution (Cabinet Mission, Assembly elections, Objectives Resolution).
-- [ ] Plan 2.2: Chapter 03A: Preamble: Sovereign, Socialist, Secular, Democratic, Republic.
-- [ ] Plan 2.3: Chapter 03B: Preamble: Justice, Liberty, Equality, Fraternity & Basic Structure.
+**Objective:** Blueprint the Constituent Assembly, Committees, Drafting Process, Salient Features, and Preamble doctrines.
+- [ ] **Plan 2.1:** Chapter 02: Making of the Constitution (Cabinet Mission, Assembly elections, Committees, Drafting).
+- [ ] **Plan 2.2:** Chapter 03: Salient Features of the Constitution (Sources, Nature, Structural pillars).
+- [ ] **Plan 2.3:** Chapter 04: Preamble to the Constitution (Sovereign, Socialist, Secular, Democratic, Republic, Basic Structure doctrine).
 
 ---
 
-### Phase 3: Economics Volume Consolidation
-**Status:** 🔄 In Progress (Kilo branch)  
-**Objective:** Finalize all 23 core displays and 26 textbook chapters into production HTML.  
-**Depends on:** Milestone 1 infrastructure
-
----
-
-### Phase 4: English Language Volume (Aman Vashisht Pedagogy)
+### Phase 3: Rights, Duties, and State Directives (Chapters 05, 06, 07, 08, 09)
 **Status:** ⬜ Not Started  
-**Objective:** Deploy rule-first contrast tables, error spotting grids, and MPPSC pattern modules.
-**Depends on:** Milestone 1 infrastructure
+**Objective:** Blueprint individual rights, citizenship mechanisms, and state social policy directives.
+- [ ] **Plan 3.1:** Chapter 05: Union and its Territory (Articles 1 to 4, Integration of princely states, Reorganization).
+- [ ] **Plan 3.2:** Chapter 06: Citizenship (Articles 5 to 11, Citizenship Act 1955, CAA 2019, NRC).
+- [ ] **Plan 3.3:** Chapter 07: Fundamental Rights (Articles 12 to 35, 6 Rights categories, Writs, Exceptions).
+- [ ] **Plan 3.4:** Chapter 08: Directive Principles of State Policy (Articles 36 to 51, Socialistic, Gandhian, Liberal-Intellectual).
+- [ ] **Plan 3.5:** Chapter 09: Fundamental Duties (Article 51A, Swaran Singh Committee, 86th Amendment).
 
 ---
 
-### Phase 5: History & Geography Volume Integration
+### Phase 4: The Union Government (Executive & Parliament) (Chapters 17 to 22)
 **Status:** ⬜ Not Started  
-**Objective:** Reverse-blueprint and quality-audit 28 History chapters and Geography modules.
-**Depends on:** Phase 1 and Phase 3
+**Objective:** Blueprint the central institutional machinery of the Indian Republic.
+- [ ] **Plan 4.1:** Chapter 17: President of India (Election, Powers, Veto, Ordinance, Clemency, Impeachment).
+- [ ] **Plan 4.2:** Chapter 18: Vice-President of India (Functions, Election, Removal).
+- [ ] **Plan 4.3:** Chapter 19: Prime Minister & Central Council of Ministers (Cabinet system, Collective responsibility).
+- [ ] **Plan 4.4:** Chapter 20: Parliament of India Part 1 (Composition, Officers, Sessions, Motions, Questions).
+- [ ] **Plan 4.5:** Chapter 21: Parliament of India Part 2 (Legislative Procedure, Money Bills, Financial Bills, Budget).
+- [ ] **Plan 4.6:** Chapter 22: Parliamentary Committees & Forums (PAC, Estimates, Committee on Public Undertakings).
 
+---
+
+### Phase 5: State Government & Administration (Chapters 30 to 33)
+**Status:** ⬜ Not Started  
+**Objective:** Blueprint state constitutional organs with MP-specific institutional context.
+- [ ] **Plan 5.1:** Chapter 30: Governor (Appointment, Powers, Discretionary authority, Sarkaria/Punchhi recommendations).
+- [ ] **Plan 5.2:** Chapter 31: Chief Minister & State Council of Ministers (State governance mechanics).
+- [ ] **Plan 5.3:** Chapter 32: State Legislature (Vidhan Sabha & Vidhan Parishad, Powers, MP Legislative Assembly context).
+- [ ] **Plan 5.4:** Chapter 33: Special Provisions for Some States (Article 371 series).
+
+---
+
+### Phase 6: The Indian Judiciary (Chapters 26, 34, 35)
+**Status:** ⬜ Not Started  
+**Objective:** Blueprint the unified judicial pyramid from Subordinate Courts to the Supreme Court.
+- [ ] **Plan 6.1:** Chapter 26: Supreme Court of India (Composition, Collegium system, Original, Appellate, Advisory, Review powers).
+- [ ] **Plan 6.2:** Chapter 34: High Courts (Jurisdiction, Writs, Comparison with Supreme Court).
+- [ ] **Plan 6.3:** Chapter 35: Subordinate Courts, Tribunals & Alternative Dispute Resolution (Lok Adalats, Gram Nyayalayas).
+
+---
+
+### Phase 7: Federal Dynamics & Emergency Provisions (Chapters 14, 15, 16)
+**Status:** ⬜ Not Started  
+**Objective:** Blueprint the balance of power between the Centre and States.
+- [ ] **Plan 7.1:** Chapter 14: Centre-State Relations (Legislative, Administrative, and Financial devolution).
+- [ ] **Plan 7.2:** Chapter 15: Inter-State Relations (Inter-State Council, Zonal Councils, River Water Disputes).
+- [ ] **Plan 7.3:** Chapter 16: Emergency Provisions (National Emergency Article 352, President's Rule Article 356, Financial Emergency Article 360).
+
+---
+
+### Phase 8: Constitutional & Non-Constitutional Bodies (Chapters 42 to 57)
+**Status:** ⬜ Not Started  
+**Objective:** Blueprint independent constitutional watchdogs and statutory regulators.
+- [ ] **Plan 8.1:** Constitutional Bodies: Election Commission, UPSC & MPPSC, Finance Commission, CAG, Attorney General.
+- [ ] **Plan 8.2:** Statutory Bodies: NITI Aayog, NHRC, CIC, CVC, Lokpal & Lokayukta, CBI.
+
+---
+
+### Phase 9: Local Governance & Special Territories (Chapters 38, 39, 40, 41)
+**Status:** ⬜ Not Started  
+**Objective:** Blueprint democratic decentralization and tribal area governance.
+- [ ] **Plan 9.1:** Chapter 38: Panchayati Raj (73rd Amendment, PESA Act 1996, MP Panchayati Raj Act).
+- [ ] **Plan 9.2:** Chapter 39: Municipalities (74th Amendment, Urban local bodies in MP).
+- [ ] **Plan 9.3:** Chapters 40 & 41: Union Territories and Scheduled and Tribal Areas (Fifth & Sixth Schedules).
+
+---
+
+### Phase 10: Constitutional Amendments & Judicial Review (Chapters 10, 11, 12, 13)
+**Status:** ⬜ Not Started  
+**Objective:** Blueprint amendment mechanisms, landmark Supreme Court cases, and basic structure doctrine.
+- [ ] **Plan 10.1:** Chapter 10: Amendment of the Constitution (Article 368 procedures, types of majorities).
+- [ ] **Plan 10.2:** Chapter 11: Basic Structure Doctrine (Shankari Prasad, Golaknath, Kesavananda, Minerva Mills).
+- [ ] **Plan 10.3:** Major Constitutional Amendments (1st to 106th Amendments chronologically mapped).
