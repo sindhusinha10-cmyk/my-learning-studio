@@ -24,3 +24,4 @@ for p in inv:
                 print(f"[{sub['sub_id']}] {sub['title'][:40]}... (CF:{cf_len}, DI:{di_len}, SVG:{svg_len}, IMG:{img_len}, CA:{ca_len}, MA:{ma_len})")
 
 print(f"Verified {sub_count} subtopics have complete data structures.")
+

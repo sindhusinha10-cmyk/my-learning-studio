@@ -13,3 +13,4 @@ classes = re.findall(r'class=["\'](.*?)["\']', text)
 from collections import Counter
 c = Counter(classes)
 print("Top classes:", c.most_common(15))
+

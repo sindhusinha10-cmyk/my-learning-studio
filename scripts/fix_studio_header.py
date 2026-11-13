@@ -13,3 +13,4 @@ if not content.startswith('<!DOCTYPE'):
     print("Prepend successful. File starts with DOCTYPE.")
 else:
     print("Already has DOCTYPE.")
+

@@ -56,3 +56,4 @@ for mc in missing_chapters:
 print(f'\nMissing Subtopic Blueprints ({len(missing_subtopics)} of 64):')
 for ms in missing_subtopics:
     print('  -', ms)
+
