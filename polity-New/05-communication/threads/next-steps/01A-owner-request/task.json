@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "id": "polity-owner-01",
+  "subject": "Polity",
+  "chapter": "01A",
+  "owner": "Implementor 1",
+  "recipient": "Implementor 1",
+  "mode": "manual",
+  "objective": "Own 01A end to end, continue chapter by chapter, and request focused research and independent reviews without routine approval pauses.",
+  "repo": "https://github.com/sindhusinha10-cmyk/mp.git",
+  "requester_branch": "arena/fee670f7-mp",
+  "input_commit": "a4064bbfd1aa82ef6515b9fd612c25d113f67c95",
+  "recipient_branch": null,
+  "inputs": [
+    {
+      "path": "polity-New/02-research-and-data/pilot-01A/01A-source-key-map.md",
+      "sha256": "dc2e1d0811966ecd104d54fc2e82da22741c538ab75bdb2b645b8daf7ec03889",
+      "tracked": true,
+      "matches_input_commit": true
+    },
+    {
+      "path": "polity-New/01-blueprints/parts/part-01-constitutional-history/pilot-01A/01A.1-three-designs-and-blueprint.md",
+      "sha256": "c4d851f3751667dca8523ab38ee327bcda67a7327595655bc75da9e80681397f",
+      "tracked": true,
+      "matches_input_commit": true
+    },
+    {
+      "path": "polity-New/02-research-and-data/statutory-acts/CHAPTER-01B-SOURCE-AND-COVERAGE-01.md",
+      "sha256": "f058dfeb6d618ccc49d9911c3031e554cefa1c3843d1f07fdaebc511fd2ac541",
+      "tracked": true,
+      "matches_input_commit": true
+    },
+    {
+      "path": "polity/book/src/01a-trading-company.html",
+      "sha256": "35a30eebc18d0001b456bf4d02c16f8c4c7d653410d2053e8ca8664401bc1b66",
+      "tracked": true,
+      "matches_input_commit": true
+    }
+  ],
+  "task_directory": "polity-New/05-communication/threads/next-steps/01A-owner-request",
+  "state": "prepared"
+}

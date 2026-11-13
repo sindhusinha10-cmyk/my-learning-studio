@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "id": "economy-intake-01",
+  "subject": "Economy",
+  "chapter": "First chapter to be selected by owner",
+  "owner": "Auditor 2",
+  "recipient": "Auditor 2",
+  "mode": "manual",
+  "objective": "Inventory all available coaching notes and existing Economy materials, identify access gaps, select and map a first chapter, and propose a subject-owned implementation plan.",
+  "repo": "https://github.com/sindhusinha10-cmyk/mp.git",
+  "requester_branch": "arena/fee670f7-mp",
+  "input_commit": "a4064bbfd1aa82ef6515b9fd612c25d113f67c95",
+  "recipient_branch": null,
+  "inputs": [
+    {
+      "path": "economy/research/auditor2-source-study/ECONOMY-PDF-INVENTORY-01.tsv",
+      "sha256": "e718e0fba3c77ba5f963e8bc5a92d667d64538ceed24560d36b42a03417921a2",
+      "tracked": true,
+      "matches_input_commit": true
+    },
+    {
+      "path": "economy/research/auditor2-source-study/MRUNAL-AND-ECONOMY-SOURCE-FORENSIC-PLAN-01.md",
+      "sha256": "e94d11184da255fc7c81d8e69f7d43efb1c78cc162877e61e9920db9d022fbad",
+      "tracked": true,
+      "matches_input_commit": true
+    }
+  ],
+  "task_directory": "orchestrator/docs/communications/threads/economy-intake-request",
+  "state": "prepared"
+}

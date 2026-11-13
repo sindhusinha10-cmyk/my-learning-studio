@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "subject": "Polity",
+  "chapter": "01A - Trading Company",
+  "owner": "Implementor 1",
+  "steps": [
+    {
+      "id": "recover-page",
+      "status": "blocked",
+      "action": "Locate the claimed new production page and compare it with the existing book and evidence before adopting it.",
+      "note": "The reported Windows file and localhost server are inaccessible here; the claimed file is absent from this branch. Ask for its branch and commit or the file itself.",
+      "evidence": []
+    },
+    {
+      "id": "map-01a2",
+      "status": "active",
+      "action": "Continue Laxmikanth-led 01A chapter mapping: reconcile existing 01A units and opened sources, research 01A.2 and record unresolved claims without inventing facts.",
+      "note": "01A.1 is partially mapped and drafted; 01A.2 and chapter-wide coverage remain open.",
+      "evidence": [
+        "polity-New/02-research-and-data/pilot-01A/01A-source-key-map.md"
+      ]
+    },
+    {
+      "id": "request-research",
+      "status": "todo",
+      "action": "Send the prepared 01A researcher packet or assign a real Arena branch, then record the request as waiting.",
+      "note": "Prompt prepared, not sent.",
+      "evidence": [
+        "polity-New/05-communication/threads/next-steps/01A-research-request/prompt.md"
+      ]
+    },
+    {
+      "id": "blueprint-chapter",
+      "status": "todo",
+      "action": "Complete a substantive chapter blueprint and topic-level teaching and visual decisions, using the mapped sources and existing book.",
+      "note": "The 01A.1 pilot blueprint is not a complete chapter blueprint.",
+      "evidence": []
+    },
+    {
+      "id": "build-chapter",
+      "status": "todo",
+      "action": "Build or repair the chapter in the permitted draft location, then reconcile it to the canonical book build after checking the integration rules.",
+      "note": "Work on verified portions can proceed while research is pending; do not present incomplete portions as complete.",
+      "evidence": []
+    },
+    {
+      "id": "chief-review",
+      "status": "todo",
+      "action": "Send completed chapter and source map to Chief for independent architecture, learning and coverage review; repair concrete findings.",
+      "note": "Not requested.",
+      "evidence": []
+    },
+    {
+      "id": "auditor-review",
+      "status": "todo",
+      "action": "Send completed chapter and source map to Auditor 1 for independent factual, source and governing-rule review; obtain disposition of content findings.",
+      "note": "Not requested.",
+      "evidence": []
+    },
+    {
+      "id": "researcher-review",
+      "status": "todo",
+      "action": "Ask an independent researcher to check the completed chapter against cited evidence and identify disputed or missing material.",
+      "note": "Not requested. The earlier research request is not a completed-chapter review.",
+      "evidence": []
+    },
+    {
+      "id": "chapter-close",
+      "status": "todo",
+      "action": "Run structural, rendering and comprehension checks, resolve review findings and move to 01B when 01A is ready or explicitly record its outstanding blockers.",
+      "note": "Do not claim certification or complete coverage without the necessary checks.",
+      "evidence": []
+    },
+    {
+      "id": "continue-01b",
+      "status": "todo",
+      "action": "Use the existing 01B source work and repeat the chapter cycle; parallelize only independent mapping or research, not a mass draft.",
+      "note": "Keep 01A blockers visible.",
+      "evidence": [
+        "polity-New/02-research-and-data/statutory-acts/CHAPTER-01B-SOURCE-AND-COVERAGE-01.md"
+      ]
+    }
+  ]
+}
