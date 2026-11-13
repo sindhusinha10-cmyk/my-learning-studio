@@ -497,3 +497,4 @@ with open(os.path.join(CH01C_DIR, '00-chapter-01c-master-blueprint.md'), 'w', en
     f.write(master_blueprint)
 
 print("Generated all 8 Atom Blueprints and Master Blueprint successfully!")
+

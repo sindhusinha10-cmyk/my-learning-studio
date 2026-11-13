@@ -114,3 +114,4 @@ with open(os.path.join(CH01C_DIR, '01c-001-goi-1858.md'), 'w', encoding='utf-8')
     f.write(atom_01c_001)
 
 print("Generated Atom 01C.1 successfully!")
+
