@@ -1,0 +1,972 @@
+{
+  "status": "in progress",
+  "inventory_path": "polity-New/01-blueprints/master-inventory.json",
+  "inventory_sha256": "8e539d1f558e91de0ffb484035e733d7befead31e92ea15549fefd78cf3b5ea6",
+  "input_revision": "ea2f3a1bf28e5083fe0b7891b5bcf79b8c9d7d4b",
+  "note": "Path manifest only; does not prove content coverage, acceptance, or review. Reconcile paths if inventory changes.",
+  "collection_blockers": [
+    "primary uploaded reference set not identified",
+    "independent review not received",
+    "coverage validator not implemented"
+  ],
+  "chapters": [
+    {
+      "chapter_id": "01A",
+      "part_id": "PART-1",
+      "title": "The Trading Company (1600 to 1757)",
+      "chapter_file": "01a-trading-company.html",
+      "book_path": "polity/book/01a-trading-company.html",
+      "book_path_exists_at_input": true,
+      "book_source_path": "polity/book/src/01a-trading-company.html",
+      "book_source_path_exists_at_input": true,
+      "output_path": "polity-New/01-blueprints/parts/part-01-constitutional-history/01A-chapter-blueprint.md",
+      "owner": "Implementor 1",
+      "status": "in progress",
+      "subtopics": [
+        {
+          "sub_id": "01A.1",
+          "title": "The Royal Charter of 1600 and The Surat Mercantile Foothold (1600-1615)",
+          "output_path": "polity-New/01-blueprints/parts/part-01-constitutional-history/01A.1-royal-charter-1600.md",
+          "owner": "Implementor 1",
+          "status": "in progress"
+        },
+        {
+          "sub_id": "01A.2",
+          "title": "The Farrukhsiyar Farman of 1717 and The Dastak Friction (1717-1757)",
+          "output_path": "polity-New/01-blueprints/parts/part-01-constitutional-history/01A.2-farrukhsiyar-farman-1717.md",
+          "owner": "Implementor 1",
+          "status": "blocked"
+        }
+      ]
+    },
+    {
+      "chapter_id": "01B",
+      "part_id": "PART-1",
+      "title": "Company Rule and Parliamentary Control (1765 to 1853)",
+      "chapter_file": "01b-company-rule.html",
+      "book_path": "polity/book/01b-company-rule.html",
+      "book_path_exists_at_input": true,
+      "book_source_path": "polity/book/src/01b-company-rule.html",
+      "book_source_path_exists_at_input": true,
+      "output_path": "polity-New/01-blueprints/parts/part-01-constitutional-history/01B-chapter-blueprint.md",
+      "owner": "Implementor 1",
+      "status": "not started",
+      "subtopics": [
+        {
+          "sub_id": "01B.1",
+          "title": "The 1765 Treaty of Allahabad, Diwani Settlement and Dual Government",
+          "output_path": "polity-New/01-blueprints/parts/part-01-constitutional-history/01B.1-blueprint.md",
+          "owner": "Implementor 1",
+          "status": "not started"
+        },
+        {
+          "sub_id": "01B.2",
+          "title": "The Regulating Act of 1773 and The Crisis of 1774 to 1781",
+          "output_path": "polity-New/01-blueprints/parts/part-01-constitutional-history/01B.2-blueprint.md",
+          "owner": "Implementor 1",
+          "status": "not started"
+        },
+        {
+          "sub_id": "01B.3",
+          "title": "Pitt's India Act of 1784 to Charter Act of 1853: Progressive Centralization",
+          "output_path": "polity-New/01-blueprints/parts/part-01-constitutional-history/01B.3-blueprint.md",
+          "owner": "Implementor 1",
+          "status": "not started"
+        }
+      ]
+    },
+    {
+      "chapter_id": "01C",
+      "part_id": "PART-1",
+      "title": "Crown Rule and Constitutional Devolution (1858 to 1947)",
+      "chapter_file": "01c-crown-and-transfer.html",
+      "book_path": "polity/book/01c-crown-and-transfer.html",
+      "book_path_exists_at_input": true,
+      "book_source_path": "polity/book/src/01c-crown-and-transfer.html",
+      "book_source_path_exists_at_input": true,
+      "output_path": "polity-New/01-blueprints/parts/part-01-constitutional-history/01C-chapter-blueprint.md",
+      "owner": "Implementor 1",
+      "status": "not started",
+      "subtopics": [
+        {
+          "sub_id": "01C.1",
+          "title": "The Government of India Act 1858 and The Indian Councils Acts of 1861 and 1892",
+          "output_path": "polity-New/01-blueprints/parts/part-01-constitutional-history/01C.1-blueprint.md",
+          "owner": "Implementor 1",
+          "status": "not started"
+        },
+        {
+          "sub_id": "01C.2",
+          "title": "Morley-Minto Reforms 1909 to Montagu-Chelmsford Reforms 1919 (Dyarchy)",
+          "output_path": "polity-New/01-blueprints/parts/part-01-constitutional-history/01C.2-blueprint.md",
+          "owner": "Implementor 1",
+          "status": "not started"
+        },
+        {
+          "sub_id": "01C.3",
+          "title": "The Government of India Act 1935 and Indian Independence Act 1947",
+          "output_path": "polity-New/01-blueprints/parts/part-01-constitutional-history/01C.3-blueprint.md",
+          "owner": "Implementor 1",
+          "status": "not started"
+        }
+      ]
+    },
+    {
+      "chapter_id": "02",
+      "part_id": "PART-2",
+      "title": "Making of the Constitution (1946 to 1949)",
+      "chapter_file": "02-making-of-constitution.html",
+      "book_path": "polity/book/02-making-of-constitution.html",
+      "book_path_exists_at_input": true,
+      "book_source_path": "polity/book/src/02-making-of-constitution.html",
+      "book_source_path_exists_at_input": true,
+      "output_path": "polity-New/01-blueprints/parts/part-02-constituent-assembly/02-chapter-blueprint.md",
+      "owner": "Implementor 1",
+      "status": "not started",
+      "subtopics": [
+        {
+          "sub_id": "02.1",
+          "title": "Cabinet Mission Plan to Assembly Elections: Representation Mathematics",
+          "output_path": "polity-New/01-blueprints/parts/part-02-constituent-assembly/02.1-blueprint.md",
+          "owner": "Implementor 1",
+          "status": "not started"
+        },
+        {
+          "sub_id": "02.2",
+          "title": "The Drafting Process, Committees and Enactment (1947-1949)",
+          "output_path": "polity-New/01-blueprints/parts/part-02-constituent-assembly/02.2-blueprint.md",
+          "owner": "Implementor 1",
+          "status": "not started"
+        }
+      ]
+    },
+    {
+      "chapter_id": "03A",
+      "part_id": "PART-2",
+      "title": "The Assembly Architecture and Debates",
+      "chapter_file": "03a-the-assembly.html",
+      "book_path": "polity/book/03a-the-assembly.html",
+      "book_path_exists_at_input": true,
+      "book_source_path": "polity/book/src/03a-the-assembly.html",
+      "book_source_path_exists_at_input": true,
+      "output_path": "polity-New/01-blueprints/parts/part-02-constituent-assembly/03A-chapter-blueprint.md",
+      "owner": "Implementor 1",
+      "status": "not started",
+      "subtopics": [
+        {
+          "sub_id": "03A.1",
+          "title": "Key Personalities, Philosophical Anchors and Major Committees",
+          "output_path": "polity-New/01-blueprints/parts/part-02-constituent-assembly/03A.1-blueprint.md",
+          "owner": "Implementor 1",
+          "status": "not started"
+        },
+        {
+          "sub_id": "03A.2",
+          "title": "Debates on National Language, Secularism and Uniform Civil Code",
+          "output_path": "polity-New/01-blueprints/parts/part-02-constituent-assembly/03A.2-blueprint.md",
+          "owner": "Implementor 1",
+          "status": "not started"
+        }
+      ]
+    },
+    {
+      "chapter_id": "03B",
+      "part_id": "PART-2",
+      "title": "Charges, Criticisms and Forensic Defense",
+      "chapter_file": "03b-the-charges.html",
+      "book_path": "polity/book/03b-the-charges.html",
+      "book_path_exists_at_input": true,
+      "book_source_path": "polity/book/src/03b-the-charges.html",
+      "book_source_path_exists_at_input": true,
+      "output_path": "polity-New/01-blueprints/parts/part-02-constituent-assembly/03B-chapter-blueprint.md",
+      "owner": "Implementor 1",
+      "status": "not started",
+      "subtopics": [
+        {
+          "sub_id": "03B.1",
+          "title": "Churchill Charges and The Forensic Assembly Defense",
+          "output_path": "polity-New/01-blueprints/parts/part-02-constituent-assembly/03B.1-blueprint.md",
+          "owner": "Implementor 1",
+          "status": "not started"
+        }
+      ]
+    },
+    {
+      "chapter_id": "03C",
+      "part_id": "PART-2",
+      "title": "The Constitutional Legacy and Living Document",
+      "chapter_file": "03c-the-legacy.html",
+      "book_path": "polity/book/03c-the-legacy.html",
+      "book_path_exists_at_input": true,
+      "book_source_path": "polity/book/src/03c-the-legacy.html",
+      "book_source_path_exists_at_input": true,
+      "output_path": "polity-New/01-blueprints/parts/part-02-constituent-assembly/03C-chapter-blueprint.md",
+      "owner": "Implementor 1",
+      "status": "not started",
+      "subtopics": [
+        {
+          "sub_id": "03C.1",
+          "title": "The Living Constitution and Transformative Constitutionalism",
+          "output_path": "polity-New/01-blueprints/parts/part-02-constituent-assembly/03C.1-blueprint.md",
+          "owner": "Implementor 1",
+          "status": "not started"
+        }
+      ]
+    },
+    {
+      "chapter_id": "05",
+      "part_id": "PART-2",
+      "title": "The Preamble",
+      "chapter_file": "05-preamble.html",
+      "book_path": "polity/book/05-preamble.html",
+      "book_path_exists_at_input": true,
+      "book_source_path": "polity/book/src/05-preamble.html",
+      "book_source_path_exists_at_input": true,
+      "output_path": "polity-New/01-blueprints/parts/part-02-constituent-assembly/05-chapter-blueprint.md",
+      "owner": "Implementor 1",
+      "status": "not started",
+      "subtopics": [
+        {
+          "sub_id": "05.1",
+          "title": "Textual Architecture, Sovereign Values and 42nd Amendment",
+          "output_path": "polity-New/01-blueprints/parts/part-02-constituent-assembly/05.1-blueprint.md",
+          "owner": "Implementor 1",
+          "status": "not started"
+        },
+        {
+          "sub_id": "05.2",
+          "title": "The Legal Status of the Preamble: Berubari to Kesavananda and Beyond",
+          "output_path": "polity-New/01-blueprints/parts/part-02-constituent-assembly/05.2-blueprint.md",
+          "owner": "Implementor 1",
+          "status": "not started"
+        }
+      ]
+    },
+    {
+      "chapter_id": "06",
+      "part_id": "PART-3",
+      "title": "Citizenship (Articles 5 to 11)",
+      "chapter_file": "06-citizenship.html",
+      "book_path": "polity/book/06-citizenship.html",
+      "book_path_exists_at_input": true,
+      "book_source_path": "polity/book/src/06-citizenship.html",
+      "book_source_path_exists_at_input": true,
+      "output_path": "polity-New/01-blueprints/parts/part-03-citizenship-territory/06-chapter-blueprint.md",
+      "owner": "Implementor 1",
+      "status": "not started",
+      "subtopics": [
+        {
+          "sub_id": "06.1",
+          "title": "Constitutional Provisions at Commencement (Articles 5 to 11)",
+          "output_path": "polity-New/01-blueprints/parts/part-03-citizenship-territory/06.1-blueprint.md",
+          "owner": "Implementor 1",
+          "status": "not started"
+        },
+        {
+          "sub_id": "06.2",
+          "title": "Citizenship Act 1955, CAA 2019 and The 2024 Rules Implementation",
+          "output_path": "polity-New/01-blueprints/parts/part-03-citizenship-territory/06.2-blueprint.md",
+          "owner": "Implementor 1",
+          "status": "not started"
+        }
+      ]
+    },
+    {
+      "chapter_id": "07",
+      "part_id": "PART-3",
+      "title": "Union and its Territory (Articles 1 to 4)",
+      "chapter_file": "07-union-and-territories.html",
+      "book_path": "polity/book/07-union-and-territories.html",
+      "book_path_exists_at_input": true,
+      "book_source_path": "polity/book/src/07-union-and-territories.html",
+      "book_source_path_exists_at_input": true,
+      "output_path": "polity-New/01-blueprints/parts/part-03-citizenship-territory/07-chapter-blueprint.md",
+      "owner": "Implementor 1",
+      "status": "not started",
+      "subtopics": [
+        {
+          "sub_id": "07.1",
+          "title": "Territorial Organization, Cession and Article 3 Safeguards",
+          "output_path": "polity-New/01-blueprints/parts/part-03-citizenship-territory/07.1-blueprint.md",
+          "owner": "Implementor 1",
+          "status": "not started"
+        },
+        {
+          "sub_id": "07.2",
+          "title": "State Reorganization: 1956 to J&K Reorganization and 2023 SC Verdict",
+          "output_path": "polity-New/01-blueprints/parts/part-03-citizenship-territory/07.2-blueprint.md",
+          "owner": "Implementor 1",
+          "status": "not started"
+        }
+      ]
+    },
+    {
+      "chapter_id": "08A",
+      "part_id": "PART-4",
+      "title": "Architecture of Rights (Articles 12 and 13)",
+      "chapter_file": "08a-architecture-of-rights.html",
+      "book_path": "polity/book/08a-architecture-of-rights.html",
+      "book_path_exists_at_input": true,
+      "book_source_path": "polity/book/src/08a-architecture-of-rights.html",
+      "book_source_path_exists_at_input": true,
+      "output_path": "polity-New/01-blueprints/parts/part-04-rights-and-principles/08A-chapter-blueprint.md",
+      "owner": "Implementor 1",
+      "status": "not started",
+      "subtopics": [
+        {
+          "sub_id": "08A.1",
+          "title": "Definition of State under Article 12 and Judicial Expansion",
+          "output_path": "polity-New/01-blueprints/parts/part-04-rights-and-principles/08A.1-blueprint.md",
+          "owner": "Implementor 1",
+          "status": "not started"
+        },
+        {
+          "sub_id": "08A.2",
+          "title": "Judicial Review, Doctrine of Eclipse and Severability under Article 13",
+          "output_path": "polity-New/01-blueprints/parts/part-04-rights-and-principles/08A.2-blueprint.md",
+          "owner": "Implementor 1",
+          "status": "not started"
+        }
+      ]
+    },
+    {
+      "chapter_id": "08B",
+      "part_id": "PART-4",
+      "title": "Equality and Freedom (Articles 14 to 22)",
+      "chapter_file": "08b-equality-and-freedom.html",
+      "book_path": "polity/book/08b-equality-and-freedom.html",
+      "book_path_exists_at_input": true,
+      "book_source_path": "polity/book/src/08b-equality-and-freedom.html",
+      "book_source_path_exists_at_input": true,
+      "output_path": "polity-New/01-blueprints/parts/part-04-rights-and-principles/08B-chapter-blueprint.md",
+      "owner": "Implementor 1",
+      "status": "not started",
+      "subtopics": [
+        {
+          "sub_id": "08B.1",
+          "title": "Right to Equality (Articles 14 to 18) and Affirmative Action",
+          "output_path": "polity-New/01-blueprints/parts/part-04-rights-and-principles/08B.1-blueprint.md",
+          "owner": "Implementor 1",
+          "status": "not started"
+        },
+        {
+          "sub_id": "08B.2",
+          "title": "Six Fundamental Freedoms (Article 19) and Reasonable Restrictions",
+          "output_path": "polity-New/01-blueprints/parts/part-04-rights-and-principles/08B.2-blueprint.md",
+          "owner": "Implementor 1",
+          "status": "not started"
+        },
+        {
+          "sub_id": "08B.3",
+          "title": "Protection of Life, Liberty and Due Process (Articles 20, 21, 22)",
+          "output_path": "polity-New/01-blueprints/parts/part-04-rights-and-principles/08B.3-blueprint.md",
+          "owner": "Implementor 1",
+          "status": "not started"
+        }
+      ]
+    },
+    {
+      "chapter_id": "08C",
+      "part_id": "PART-4",
+      "title": "Exploitation, Religion, Culture and Remedies (Articles 23 to 35)",
+      "chapter_file": "08c-exploitation-religion-minorities.html",
+      "book_path": "polity/book/08c-exploitation-religion-minorities.html",
+      "book_path_exists_at_input": true,
+      "book_source_path": "polity/book/src/08c-exploitation-religion-minorities.html",
+      "book_source_path_exists_at_input": true,
+      "output_path": "polity-New/01-blueprints/parts/part-04-rights-and-principles/08C-chapter-blueprint.md",
+      "owner": "Implementor 1",
+      "status": "not started",
+      "subtopics": [
+        {
+          "sub_id": "08C.1",
+          "title": "Anti-Exploitation and Freedom of Religion (Articles 23 to 28)",
+          "output_path": "polity-New/01-blueprints/parts/part-04-rights-and-principles/08C.1-blueprint.md",
+          "owner": "Implementor 1",
+          "status": "not started"
+        },
+        {
+          "sub_id": "08C.2",
+          "title": "Cultural Rights, Minority Rights and Constitutional Remedies (Articles 29 to 32)",
+          "output_path": "polity-New/01-blueprints/parts/part-04-rights-and-principles/08C.2-blueprint.md",
+          "owner": "Implementor 1",
+          "status": "not started"
+        }
+      ]
+    },
+    {
+      "chapter_id": "09",
+      "part_id": "PART-4",
+      "title": "Directive Principles of State Policy (Part IV)",
+      "chapter_file": "09-dpsp.html",
+      "book_path": "polity/book/09-dpsp.html",
+      "book_path_exists_at_input": true,
+      "book_source_path": "polity/book/src/09-dpsp.html",
+      "book_source_path_exists_at_input": true,
+      "output_path": "polity-New/01-blueprints/parts/part-04-rights-and-principles/09-chapter-blueprint.md",
+      "owner": "Implementor 1",
+      "status": "not started",
+      "subtopics": [
+        {
+          "sub_id": "09.1",
+          "title": "Classification, Philosophical Triad and Non-Justiciable Primacy",
+          "output_path": "polity-New/01-blueprints/parts/part-04-rights-and-principles/09.1-blueprint.md",
+          "owner": "Implementor 1",
+          "status": "not started"
+        },
+        {
+          "sub_id": "09.2",
+          "title": "Fundamental Rights vs DPSP: Harmonious Construction Odyssey",
+          "output_path": "polity-New/01-blueprints/parts/part-04-rights-and-principles/09.2-blueprint.md",
+          "owner": "Implementor 1",
+          "status": "not started"
+        }
+      ]
+    },
+    {
+      "chapter_id": "10",
+      "part_id": "PART-4",
+      "title": "Amendment of the Constitution and Basic Structure (Article 368)",
+      "chapter_file": "10-amendment-basic-structure.html",
+      "book_path": "polity/book/10-amendment-basic-structure.html",
+      "book_path_exists_at_input": true,
+      "book_source_path": "polity/book/src/10-amendment-basic-structure.html",
+      "book_source_path_exists_at_input": true,
+      "output_path": "polity-New/01-blueprints/parts/part-04-rights-and-principles/10-chapter-blueprint.md",
+      "owner": "Implementor 1",
+      "status": "not started",
+      "subtopics": [
+        {
+          "sub_id": "10.1",
+          "title": "Article 368 Procedure, Special Majorities and Federal Ratification",
+          "output_path": "polity-New/01-blueprints/parts/part-04-rights-and-principles/10.1-blueprint.md",
+          "owner": "Implementor 1",
+          "status": "not started"
+        },
+        {
+          "sub_id": "10.2",
+          "title": "The Basic Structure Odyssey: Shankari Prasad to Kesavananda and 2024 Benches",
+          "output_path": "polity-New/01-blueprints/parts/part-04-rights-and-principles/10.2-blueprint.md",
+          "owner": "Implementor 1",
+          "status": "not started"
+        }
+      ]
+    },
+    {
+      "chapter_id": "11",
+      "part_id": "PART-5",
+      "title": "System of Government (Westminster vs Presidential)",
+      "chapter_file": "11-system-of-government.html",
+      "book_path": "polity/book/11-system-of-government.html",
+      "book_path_exists_at_input": true,
+      "book_source_path": "polity/book/src/11-system-of-government.html",
+      "book_source_path_exists_at_input": true,
+      "output_path": "polity-New/01-blueprints/parts/part-05-system-and-executive/11-chapter-blueprint.md",
+      "owner": "Implementor 1",
+      "status": "not started",
+      "subtopics": [
+        {
+          "sub_id": "11.1",
+          "title": "Parliamentary vs Presidential Architecture (Westminster Adaptation)",
+          "output_path": "polity-New/01-blueprints/parts/part-05-system-and-executive/11.1-blueprint.md",
+          "owner": "Implementor 1",
+          "status": "not started"
+        },
+        {
+          "sub_id": "11.2",
+          "title": "Federal vs Unitary Dynamics (Quasi-Federal Matrix and Cooperative Federalism)",
+          "output_path": "polity-New/01-blueprints/parts/part-05-system-and-executive/11.2-blueprint.md",
+          "owner": "Implementor 1",
+          "status": "not started"
+        }
+      ]
+    },
+    {
+      "chapter_id": "12",
+      "part_id": "PART-5",
+      "title": "Union Executive (President, VP, PM and Council)",
+      "chapter_file": "12-union-executive.html",
+      "book_path": "polity/book/12-union-executive.html",
+      "book_path_exists_at_input": true,
+      "book_source_path": "polity/book/src/12-union-executive.html",
+      "book_source_path_exists_at_input": true,
+      "output_path": "polity-New/01-blueprints/parts/part-05-system-and-executive/12-chapter-blueprint.md",
+      "owner": "Implementor 1",
+      "status": "not started",
+      "subtopics": [
+        {
+          "sub_id": "12.1",
+          "title": "The President of India: Election Mathematics, Pardoning and Ordinance Powers",
+          "output_path": "polity-New/01-blueprints/parts/part-05-system-and-executive/12.1-blueprint.md",
+          "owner": "Implementor 1",
+          "status": "not started"
+        },
+        {
+          "sub_id": "12.2",
+          "title": "Prime Minister, Council of Ministers and Real Executive Authority",
+          "output_path": "polity-New/01-blueprints/parts/part-05-system-and-executive/12.2-blueprint.md",
+          "owner": "Implementor 1",
+          "status": "not started"
+        }
+      ]
+    },
+    {
+      "chapter_id": "13",
+      "part_id": "PART-5",
+      "title": "Union Legislature (Two Houses, Lawmaking and Committees)",
+      "chapter_file": "13-union-legislature.html",
+      "book_path": "polity/book/13-union-legislature.html",
+      "book_path_exists_at_input": true,
+      "book_source_path": "polity/book/src/13-union-legislature.html",
+      "book_source_path_exists_at_input": true,
+      "output_path": "polity-New/01-blueprints/parts/part-05-system-and-executive/13-chapter-blueprint.md",
+      "owner": "Implementor 1",
+      "status": "not started",
+      "subtopics": [
+        {
+          "sub_id": "13.1",
+          "title": "Two Houses of Parliament: Composition, Representation and Federal Balance",
+          "output_path": "polity-New/01-blueprints/parts/part-05-system-and-executive/13.1-blueprint.md",
+          "owner": "Implementor 1",
+          "status": "not started"
+        },
+        {
+          "sub_id": "13.2",
+          "title": "Parliamentary Lawmaking, Money Bills and Budgetary Procedure",
+          "output_path": "polity-New/01-blueprints/parts/part-05-system-and-executive/13.2-blueprint.md",
+          "owner": "Implementor 1",
+          "status": "not started"
+        },
+        {
+          "sub_id": "13.3",
+          "title": "Parliamentary Committees and Tenth Schedule Anti-Defection Machinery",
+          "output_path": "polity-New/01-blueprints/parts/part-05-system-and-executive/13.3-blueprint.md",
+          "owner": "Implementor 1",
+          "status": "not started"
+        }
+      ]
+    },
+    {
+      "chapter_id": "14",
+      "part_id": "PART-5",
+      "title": "State Executive (Governor, CM and Advocate General)",
+      "chapter_file": "14-state-executive.html",
+      "book_path": "polity/book/14-state-executive.html",
+      "book_path_exists_at_input": true,
+      "book_source_path": "polity/book/src/14-state-executive.html",
+      "book_source_path_exists_at_input": true,
+      "output_path": "polity-New/01-blueprints/parts/part-05-system-and-executive/14-chapter-blueprint.md",
+      "owner": "Implementor 1",
+      "status": "not started",
+      "subtopics": [
+        {
+          "sub_id": "14.1",
+          "title": "The Governor: Constitutional Role, Discretionary Powers and Bill Assent Stand-offs",
+          "output_path": "polity-New/01-blueprints/parts/part-05-system-and-executive/14.1-blueprint.md",
+          "owner": "Implementor 1",
+          "status": "not started"
+        },
+        {
+          "sub_id": "14.2",
+          "title": "Chief Minister, State Council of Ministers and Advocate General",
+          "output_path": "polity-New/01-blueprints/parts/part-05-system-and-executive/14.2-blueprint.md",
+          "owner": "Implementor 1",
+          "status": "not started"
+        }
+      ]
+    },
+    {
+      "chapter_id": "15",
+      "part_id": "PART-5",
+      "title": "State Legislature (Vidhan Sabha and Vidhan Parishad)",
+      "chapter_file": "15-state-legislature.html",
+      "book_path": "polity/book/15-state-legislature.html",
+      "book_path_exists_at_input": true,
+      "book_source_path": "polity/book/src/15-state-legislature.html",
+      "book_source_path_exists_at_input": true,
+      "output_path": "polity-New/01-blueprints/parts/part-05-system-and-executive/15-chapter-blueprint.md",
+      "owner": "Implementor 1",
+      "status": "not started",
+      "subtopics": [
+        {
+          "sub_id": "15.1",
+          "title": "Vidhan Sabha vs Vidhan Parishad: Creation, Abolition and Power Imbalance",
+          "output_path": "polity-New/01-blueprints/parts/part-05-system-and-executive/15.1-blueprint.md",
+          "owner": "Implementor 1",
+          "status": "not started"
+        }
+      ]
+    },
+    {
+      "chapter_id": "16",
+      "part_id": "PART-6",
+      "title": "The Supreme Court of India",
+      "chapter_file": "16-supreme-court.html",
+      "book_path": "polity/book/16-supreme-court.html",
+      "book_path_exists_at_input": true,
+      "book_source_path": "polity/book/src/16-supreme-court.html",
+      "book_source_path_exists_at_input": true,
+      "output_path": "polity-New/01-blueprints/parts/part-06-judiciary/16-chapter-blueprint.md",
+      "owner": "Implementor 1",
+      "status": "not started",
+      "subtopics": [
+        {
+          "sub_id": "16.1",
+          "title": "Composition, Appointment (Collegium vs NJAC) and Removal of Judges",
+          "output_path": "polity-New/01-blueprints/parts/part-06-judiciary/16.1-blueprint.md",
+          "owner": "Implementor 1",
+          "status": "not started"
+        },
+        {
+          "sub_id": "16.2",
+          "title": "Jurisdictional Matrix: Original, Appellate, Advisory and Curative Jurisdiction",
+          "output_path": "polity-New/01-blueprints/parts/part-06-judiciary/16.2-blueprint.md",
+          "owner": "Implementor 1",
+          "status": "not started"
+        }
+      ]
+    },
+    {
+      "chapter_id": "17",
+      "part_id": "PART-6",
+      "title": "High Courts and Subordinate Courts",
+      "chapter_file": "17-high-courts.html",
+      "book_path": "polity/book/17-high-courts.html",
+      "book_path_exists_at_input": true,
+      "book_source_path": "polity/book/src/17-high-courts.html",
+      "book_source_path_exists_at_input": true,
+      "output_path": "polity-New/01-blueprints/parts/part-06-judiciary/17-chapter-blueprint.md",
+      "owner": "Implementor 1",
+      "status": "not started",
+      "subtopics": [
+        {
+          "sub_id": "17.1",
+          "title": "High Courts: Writ Jurisdiction (Art 226 vs Art 32) and Supervisory Control",
+          "output_path": "polity-New/01-blueprints/parts/part-06-judiciary/17.1-blueprint.md",
+          "owner": "Implementor 1",
+          "status": "not started"
+        }
+      ]
+    },
+    {
+      "chapter_id": "18",
+      "part_id": "PART-7",
+      "title": "Emergency Provisions (Articles 352, 356 and 360)",
+      "chapter_file": "18-emergency.html",
+      "book_path": "polity/book/18-emergency.html",
+      "book_path_exists_at_input": true,
+      "book_source_path": "polity/book/src/18-emergency.html",
+      "book_source_path_exists_at_input": true,
+      "output_path": "polity-New/01-blueprints/parts/part-07-federalism-emergency/18-chapter-blueprint.md",
+      "owner": "Implementor 1",
+      "status": "not started",
+      "subtopics": [
+        {
+          "sub_id": "18.1",
+          "title": "National Emergency (Article 352) and The 44th Amendment Firewall",
+          "output_path": "polity-New/01-blueprints/parts/part-07-federalism-emergency/18.1-blueprint.md",
+          "owner": "Implementor 1",
+          "status": "not started"
+        },
+        {
+          "sub_id": "18.2",
+          "title": "President's Rule (Article 356) and The S.R. Bommai Landmark Shield",
+          "output_path": "polity-New/01-blueprints/parts/part-07-federalism-emergency/18.2-blueprint.md",
+          "owner": "Implementor 1",
+          "status": "not started"
+        }
+      ]
+    },
+    {
+      "chapter_id": "19",
+      "part_id": "PART-7",
+      "title": "Centre-State Relations (Legislative, Administrative and Financial)",
+      "chapter_file": "19-centre-state-relations.html",
+      "book_path": "polity/book/19-centre-state-relations.html",
+      "book_path_exists_at_input": true,
+      "book_source_path": "polity/book/src/19-centre-state-relations.html",
+      "book_source_path_exists_at_input": true,
+      "output_path": "polity-New/01-blueprints/parts/part-07-federalism-emergency/19-chapter-blueprint.md",
+      "owner": "Implementor 1",
+      "status": "not started",
+      "subtopics": [
+        {
+          "sub_id": "19.1",
+          "title": "Legislative Relations and Seventh Schedule Subject Distribution",
+          "output_path": "polity-New/01-blueprints/parts/part-07-federalism-emergency/19.1-blueprint.md",
+          "owner": "Implementor 1",
+          "status": "not started"
+        },
+        {
+          "sub_id": "19.2",
+          "title": "Financial Relations: GST Council and 16th Finance Commission Dynamics",
+          "output_path": "polity-New/01-blueprints/parts/part-07-federalism-emergency/19.2-blueprint.md",
+          "owner": "Implementor 1",
+          "status": "not started"
+        }
+      ]
+    },
+    {
+      "chapter_id": "20",
+      "part_id": "PART-7",
+      "title": "Inter-State Relations and Zonal Councils",
+      "chapter_file": "20-inter-state-relations.html",
+      "book_path": "polity/book/20-inter-state-relations.html",
+      "book_path_exists_at_input": true,
+      "book_source_path": "polity/book/src/20-inter-state-relations.html",
+      "book_source_path_exists_at_input": true,
+      "output_path": "polity-New/01-blueprints/parts/part-07-federalism-emergency/20-chapter-blueprint.md",
+      "owner": "Implementor 1",
+      "status": "not started",
+      "subtopics": [
+        {
+          "sub_id": "20.1",
+          "title": "Inter-State Water Disputes and Zonal Councils",
+          "output_path": "polity-New/01-blueprints/parts/part-07-federalism-emergency/20.1-blueprint.md",
+          "owner": "Implementor 1",
+          "status": "not started"
+        }
+      ]
+    },
+    {
+      "chapter_id": "21",
+      "part_id": "PART-8",
+      "title": "Local Government (Panchayats, Municipalities and PESA)",
+      "chapter_file": "21-local-government.html",
+      "book_path": "polity/book/21-local-government.html",
+      "book_path_exists_at_input": true,
+      "book_source_path": "polity/book/src/21-local-government.html",
+      "book_source_path_exists_at_input": true,
+      "output_path": "polity-New/01-blueprints/parts/part-08-local-tribal-governance/21-chapter-blueprint.md",
+      "owner": "Implementor 1",
+      "status": "not started",
+      "subtopics": [
+        {
+          "sub_id": "21.1",
+          "title": "The 73rd Amendment Act 1992: Three-Tier Panchayati Raj Architecture",
+          "output_path": "polity-New/01-blueprints/parts/part-08-local-tribal-governance/21.1-blueprint.md",
+          "owner": "Implementor 1",
+          "status": "not started"
+        },
+        {
+          "sub_id": "21.2",
+          "title": "74th Amendment Act Municipalities and PESA Act 1996 (MP PESA Rules 2022)",
+          "output_path": "polity-New/01-blueprints/parts/part-08-local-tribal-governance/21.2-blueprint.md",
+          "owner": "Implementor 1",
+          "status": "not started"
+        }
+      ]
+    },
+    {
+      "chapter_id": "22",
+      "part_id": "PART-8",
+      "title": "Union Territories and Scheduled/Tribal Areas",
+      "chapter_file": "22-uts-scheduled-tribal-areas.html",
+      "book_path": "polity/book/22-uts-scheduled-tribal-areas.html",
+      "book_path_exists_at_input": true,
+      "book_source_path": "polity/book/src/22-uts-scheduled-tribal-areas.html",
+      "book_source_path_exists_at_input": true,
+      "output_path": "polity-New/01-blueprints/parts/part-08-local-tribal-governance/22-chapter-blueprint.md",
+      "owner": "Implementor 1",
+      "status": "not started",
+      "subtopics": [
+        {
+          "sub_id": "22.1",
+          "title": "Fifth and Sixth Schedules: Tribal Advisory Councils vs Autonomous District Councils",
+          "output_path": "polity-New/01-blueprints/parts/part-08-local-tribal-governance/22.1-blueprint.md",
+          "owner": "Implementor 1",
+          "status": "not started"
+        }
+      ]
+    },
+    {
+      "chapter_id": "23",
+      "part_id": "PART-9",
+      "title": "Constitutional Bodies (ECI, CAG, UPSC, Finance Commission, SPSC)",
+      "chapter_file": "23-constitutional-bodies.html",
+      "book_path": "polity/book/23-constitutional-bodies.html",
+      "book_path_exists_at_input": true,
+      "book_source_path": "polity/book/src/23-constitutional-bodies.html",
+      "book_source_path_exists_at_input": true,
+      "output_path": "polity-New/01-blueprints/parts/part-09-constitutional-bodies/23-chapter-blueprint.md",
+      "owner": "Implementor 1",
+      "status": "not started",
+      "subtopics": [
+        {
+          "sub_id": "23.1",
+          "title": "Election Commission of India (Article 324) and The 2023 Appointment Act",
+          "output_path": "polity-New/01-blueprints/parts/part-09-constitutional-bodies/23.1-blueprint.md",
+          "owner": "Implementor 1",
+          "status": "not started"
+        },
+        {
+          "sub_id": "23.2",
+          "title": "Comptroller and Auditor General of India (Articles 148 to 151)",
+          "output_path": "polity-New/01-blueprints/parts/part-09-constitutional-bodies/23.2-blueprint.md",
+          "owner": "Implementor 1",
+          "status": "not started"
+        },
+        {
+          "sub_id": "23.3",
+          "title": "UPSC, MP SPSC (Articles 315 to 323) and National Commissions (SC, ST, BC)",
+          "output_path": "polity-New/01-blueprints/parts/part-09-constitutional-bodies/23.3-blueprint.md",
+          "owner": "Implementor 1",
+          "status": "not started"
+        }
+      ]
+    },
+    {
+      "chapter_id": "24",
+      "part_id": "PART-9",
+      "title": "Non-Constitutional and Statutory Bodies (NITI, NHRC, CIC, CVC, Lokpal)",
+      "chapter_file": "24-non-constitutional-bodies.html",
+      "book_path": "polity/book/24-non-constitutional-bodies.html",
+      "book_path_exists_at_input": true,
+      "book_source_path": "polity/book/src/24-non-constitutional-bodies.html",
+      "book_source_path_exists_at_input": true,
+      "output_path": "polity-New/01-blueprints/parts/part-09-constitutional-bodies/24-chapter-blueprint.md",
+      "owner": "Implementor 1",
+      "status": "not started",
+      "subtopics": [
+        {
+          "sub_id": "24.1",
+          "title": "NITI Aayog: Cooperative Federalism, Team India and Think Tank Architecture",
+          "output_path": "polity-New/01-blueprints/parts/part-09-constitutional-bodies/24.1-blueprint.md",
+          "owner": "Implementor 1",
+          "status": "not started"
+        },
+        {
+          "sub_id": "24.2",
+          "title": "Anti-Corruption and Rights Machinery: Lokpal, CVC, CIC and NHRC",
+          "output_path": "polity-New/01-blueprints/parts/part-09-constitutional-bodies/24.2-blueprint.md",
+          "owner": "Implementor 1",
+          "status": "not started"
+        }
+      ]
+    },
+    {
+      "chapter_id": "25",
+      "part_id": "PART-9",
+      "title": "Regulatory and Quasi-Judicial Bodies (CCI, NGT, TRAI, SEBI)",
+      "chapter_file": "25-regulatory-quasi-judicial.html",
+      "book_path": "polity/book/25-regulatory-quasi-judicial.html",
+      "book_path_exists_at_input": true,
+      "book_source_path": "polity/book/src/25-regulatory-quasi-judicial.html",
+      "book_source_path_exists_at_input": true,
+      "output_path": "polity-New/01-blueprints/parts/part-09-constitutional-bodies/25-chapter-blueprint.md",
+      "owner": "Implementor 1",
+      "status": "not started",
+      "subtopics": [
+        {
+          "sub_id": "25.1",
+          "title": "Regulatory Authorities: CCI, SEBI, TRAI and The National Green Tribunal (NGT)",
+          "output_path": "polity-New/01-blueprints/parts/part-09-constitutional-bodies/25.1-blueprint.md",
+          "owner": "Implementor 1",
+          "status": "not started"
+        }
+      ]
+    },
+    {
+      "chapter_id": "26",
+      "part_id": "PART-10",
+      "title": "Elections, RPA and Electoral Reforms",
+      "chapter_file": "26-elections-rpa.html",
+      "book_path": "polity/book/26-elections-rpa.html",
+      "book_path_exists_at_input": true,
+      "book_source_path": "polity/book/src/26-elections-rpa.html",
+      "book_source_path_exists_at_input": true,
+      "output_path": "polity-New/01-blueprints/parts/part-10-elections-and-labs/26-chapter-blueprint.md",
+      "owner": "Implementor 1",
+      "status": "not started",
+      "subtopics": [
+        {
+          "sub_id": "26.1",
+          "title": "Representation of the People Acts (RPA 1950 vs RPA 1951) and Disqualifications",
+          "output_path": "polity-New/01-blueprints/parts/part-10-elections-and-labs/26.1-blueprint.md",
+          "owner": "Implementor 1",
+          "status": "not started"
+        },
+        {
+          "sub_id": "26.2",
+          "title": "Electoral Reforms, Simultaneous Elections (Kovind Committee) and Electoral Bonds",
+          "output_path": "polity-New/01-blueprints/parts/part-10-elections-and-labs/26.2-blueprint.md",
+          "owner": "Implementor 1",
+          "status": "not started"
+        }
+      ]
+    },
+    {
+      "chapter_id": "27",
+      "part_id": "PART-10",
+      "title": "Public Administration, Good Governance and DPI",
+      "chapter_file": "27-administration-governance.html",
+      "book_path": "polity/book/27-administration-governance.html",
+      "book_path_exists_at_input": true,
+      "book_source_path": "polity/book/src/27-administration-governance.html",
+      "book_source_path_exists_at_input": true,
+      "output_path": "polity-New/01-blueprints/parts/part-10-elections-and-labs/27-chapter-blueprint.md",
+      "owner": "Implementor 1",
+      "status": "not started",
+      "subtopics": [
+        {
+          "sub_id": "27.1",
+          "title": "Citizen's Charter, Sevottam Model and Digital Public Infrastructure (DPI)",
+          "output_path": "polity-New/01-blueprints/parts/part-10-elections-and-labs/27.1-blueprint.md",
+          "owner": "Implementor 1",
+          "status": "not started"
+        },
+        {
+          "sub_id": "27.2",
+          "title": "Right to Information (RTI Act 2005) and The DPDP Act 2023 Interface",
+          "output_path": "polity-New/01-blueprints/parts/part-10-elections-and-labs/27.2-blueprint.md",
+          "owner": "Implementor 1",
+          "status": "not started"
+        }
+      ]
+    },
+    {
+      "chapter_id": "28",
+      "part_id": "PART-10",
+      "title": "Prelims Exam Laboratory (Methodology and PYQ Trends)",
+      "chapter_file": "28-prelims-lab.html",
+      "book_path": "polity/book/28-prelims-lab.html",
+      "book_path_exists_at_input": false,
+      "book_source_path": "polity/book/src/28-prelims-lab.html",
+      "book_source_path_exists_at_input": false,
+      "output_path": "polity-New/01-blueprints/parts/part-10-elections-and-labs/28-chapter-blueprint.md",
+      "owner": "Implementor 1",
+      "status": "not started",
+      "subtopics": [
+        {
+          "sub_id": "28.1",
+          "title": "Prelims Elimination Architecture and MPPSC Past 15-Year Trend Matrix",
+          "output_path": "polity-New/01-blueprints/parts/part-10-elections-and-labs/28.1-blueprint.md",
+          "owner": "Implementor 1",
+          "status": "not started"
+        }
+      ]
+    },
+    {
+      "chapter_id": "29",
+      "part_id": "PART-10",
+      "title": "Mains Answer Writing Laboratory (3, 5 and 11 Markers)",
+      "chapter_file": "29-mains-lab.html",
+      "book_path": "polity/book/29-mains-lab.html",
+      "book_path_exists_at_input": false,
+      "book_source_path": "polity/book/src/29-mains-lab.html",
+      "book_source_path_exists_at_input": false,
+      "output_path": "polity-New/01-blueprints/parts/part-10-elections-and-labs/29-chapter-blueprint.md",
+      "owner": "Implementor 1",
+      "status": "not started",
+      "subtopics": [
+        {
+          "sub_id": "29.1",
+          "title": "3-Marker, 5-Marker and 11-Marker Execution Frameworks with Strict Word Limits",
+          "output_path": "polity-New/01-blueprints/parts/part-10-elections-and-labs/29.1-blueprint.md",
+          "owner": "Implementor 1",
+          "status": "not started"
+        }
+      ]
+    }
+  ]
+}

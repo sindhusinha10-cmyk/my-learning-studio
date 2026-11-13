@@ -55,4 +55,12 @@ The blueprint coverage specification, measurable acceptance criteria and executi
 - `polity-New/00-specs/POLITY-BLUEPRINT-COVERAGE-AC-01.md`
 - `polity-New/00-specs/POLITY-BLUEPRINT-COVERAGE-EXECUTION-01.md`
 
-They require source-level reconciliation of the prior book and selected uploaded references, a master blueprint for every inventory chapter, an atomic blueprint for every subtopic, independent review and explicit blocker tracking. Part 2 includes chapter 05. The primary uploaded book has not yet been identified, so collection-level source coverage is blocked until the selection is recorded. The handoff in the execution contract is prepared, not dispatched. No new blueprints or reviews are implied by these requirements.
+They require source-level reconciliation of the prior book and selected uploaded references, a master blueprint for every inventory chapter, an atomic blueprint for every subtopic, independent review and explicit blocker tracking. Part 2 includes chapter 05. The primary uploaded book has not yet been identified, so collection-level source coverage is blocked until the selection is recorded. The handoff in the execution contract is prepared, not dispatched.
+
+## 5. Blueprint implementation: initial 01A slice
+
+`polity-New/01-blueprints/BLUEPRINT-COVERAGE-MANIFEST-01.json` records all 34 chapter IDs and 64 subtopic IDs against the frozen inventory. It is a path and progress manifest, not proof of coverage or a validator.
+
+`polity-New/01-blueprints/parts/part-01-constitutional-history/01A-chapter-blueprint.md` and the two 01A atomic files are partial working drafts. The source register, old-book coverage map, findings and blockers are in `polity-New/02-research-and-data/statutory-acts/CHAPTER-01A-SOURCE-AND-COVERAGE-01.md`. The opened Laxmikanth reference supports only a limited portion of the chapter; the prior book and inherited research remain leads. The 1717 atomic draft and complete factual answers remain blocked. All other chapter and subtopic blueprint files remain unstarted at this snapshot.
+
+The 01A gaps, source-selection dependency, missing primary evidence and criteria conflict need resolution. Auditor 1 disposition and independent review have not been requested or received. Keep these items blocked; do not count the 01A draft or the manifest as a passed blueprint.
