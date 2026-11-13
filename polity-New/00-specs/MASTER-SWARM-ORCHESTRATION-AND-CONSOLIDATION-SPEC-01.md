@@ -159,3 +159,4 @@ The centralized Swarm Orchestrator WebApp (`orchestrator/MASTER-ORCHESTRATOR.htm
 2. **Static Publication Invariant:** Pure HTML5 with `@media print` CSS. Zero dynamic JavaScript carrying teaching content.
 3. **Canonical Sources Invariant:** Constituent Assembly Debates, official Ministry of Law publications, Granville Austin, D.D. Basu, Dr. Ambedkar, J.N. Pandey, Laxmikanth, MPPSC 15-year archives. Zero informal coaching handles.
 4. **Universal Temp Isolation:** All scratch files restricted to `temp/` folders.
+

@@ -524,3 +524,4 @@ with open('polity/work/polity_master_blueprint_inventory.json', 'w', encoding='u
     json.dump(ALL_PARTS, f, indent=2)
 
 print("Saved polity/work/polity_master_blueprint_inventory.json successfully.")
+

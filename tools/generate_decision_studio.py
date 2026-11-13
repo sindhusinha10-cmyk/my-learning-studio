@@ -871,3 +871,4 @@ with open(output_path, 'w', encoding='utf-8') as out:
     out.write(html)
 
 print(f"Successfully generated {output_path} with 7 questions, recommendations, and examples.")
+

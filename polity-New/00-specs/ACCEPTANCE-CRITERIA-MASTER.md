@@ -33,3 +33,4 @@ Every chapter blueprint, visual asset, and production HTML page must satisfy all
 - **MP Nuance & 45-Second Exam Hall Sketches:** 10 Marks
 
 **Passing Threshold:** 100/100. Any score below 100 triggers an immediate patch directive.
+

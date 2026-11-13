@@ -450,3 +450,4 @@ PARTS_DATA = [
 ]
 
 print(f"Loaded {len(PARTS_DATA)} master parts covering core curriculum.")
+

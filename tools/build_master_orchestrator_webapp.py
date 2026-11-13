@@ -1274,3 +1274,4 @@ with open(output_path, "w", encoding="utf-8") as f:
     f.write(html_content)
 
 print(f"Generated {output_path} successfully. Total subtopics: {total_subtopics}")
+
