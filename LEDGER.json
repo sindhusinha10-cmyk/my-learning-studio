@@ -82,14 +82,44 @@
   "active_research_requests": [],
   "active_task_cards": [
     {
-      "task_id": "TASK-001",
-      "assigned_to": "Implementor1",
+      "task_id": "TASK-002",
+      "assigned_to": "Kilo",
       "subject": "polity",
       "chapter": "01B",
-      "phase": "GATE_1_BLUEPRINT",
-      "task_file": "subjects/polity/03-handoffs/TASK-001-implementor1-ch01b.md",
-      "status": "DISPATCHED",
-      "created_at": "2026-11-13T21:46:00+05:30"
+      "scope": "Stations 1 & 2 (Diwani + 1773 Regulating Act)",
+      "target_file": "subjects/polity/02-production/_temp/01b-station-1-2.html",
+      "task_file": "subjects/polity/03-handoffs/TASK-002-kilo-ch01b-stations-1-2.md",
+      "status": "DISPATCHED"
+    },
+    {
+      "task_id": "TASK-003",
+      "assigned_to": "Cline",
+      "subject": "polity",
+      "chapter": "01B",
+      "scope": "Stations 3 & 4 (1784 Pitt's + 1833 Charter)",
+      "target_file": "subjects/polity/02-production/_temp/01b-station-3-4.html",
+      "task_file": "subjects/polity/03-handoffs/TASK-003-cline-ch01b-stations-3-4.md",
+      "status": "DISPATCHED"
+    },
+    {
+      "task_id": "TASK-004",
+      "assigned_to": "iCline",
+      "subject": "polity",
+      "chapter": "01B",
+      "scope": "Stations 5 & 6 (1853 Mini-Parliament + Model Answers)",
+      "target_file": "subjects/polity/02-production/_temp/01b-station-5-6.html",
+      "task_file": "subjects/polity/03-handoffs/TASK-004-icline-ch01b-stations-5-6.md",
+      "status": "DISPATCHED"
+    },
+    {
+      "task_id": "TASK-005",
+      "assigned_to": "Implementor1",
+      "subject": "polity",
+      "chapter": "01C",
+      "scope": "Chapter 01C Blueprint (Crown Rule 1858-1947)",
+      "target_file": "subjects/polity/01-blueprints/part-01/ch-01c/",
+      "task_file": "subjects/polity/03-handoffs/TASK-005-implementor1-ch01c-blueprint.md",
+      "status": "DISPATCHED"
     }
   ],
   "gate_queue": {
