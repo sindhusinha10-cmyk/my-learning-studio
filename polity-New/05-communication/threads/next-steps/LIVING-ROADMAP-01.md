@@ -71,8 +71,20 @@ The 01B chapter master and its three atomic files now exist as working drafts in
 
 ## 7. Blueprint implementation: 01C and platform proposal assessment
 
-A 01C master and its three atomic drafts now exist in `polity-New/01-blueprints/parts/part-01-constitutional-history/`. Their secondary-source register, old-book section-level mapping and unresolved gaps are in `polity-New/02-research-and-data/statutory-acts/CHAPTER-01C-SOURCE-AND-COVERAGE-01.md`. The earlier book contains movement, MP, tribal-area, exercise and visual material that still needs detailed reconciliation. No chapter or atomic blueprint has passed all coverage criteria; the remaining 31 chapter masters and 56 atomic blueprints in the inventory have not been started in the new output tree.
+A 01C master and its three atomic drafts now exist in `polity-New/01-blueprints/parts/part-01-constitutional-history/`. Their secondary-source register, old-book section-level mapping and unresolved gaps are in `polity-New/02-research-and-data/statutory-acts/CHAPTER-01C-SOURCE-AND-COVERAGE-01.md`. The earlier book contains movement, MP, tribal-area, exercise and visual material that still needs detailed reconciliation. No chapter or atomic blueprint has passed all coverage criteria.
 
 The Chief working assessment of the proposed platform architectures is `orchestrator/docs/architecture/PLATFORM-SUGGESTIONS-ASSESSMENT-01.md`. It recommends adapting evidence catalogs and safer coordination to the existing architecture, not copying or moving the Polity book. It is not an Auditor report.
 
 The 01A, 01B and 01C gaps, source-selection dependency, missing primary evidence and criteria conflict need resolution. Auditor 1 disposition and independent review have not been received. A review packet for 01A and 01B was prepared but not dispatched; no 01C reviewer request is implied. Do not count working drafts, prior plans or the manifest as passed blueprints.
+
+## 8. Blueprint implementation: 02 and 03A
+
+Chapter masters and atomic drafts for 02 and 03A are in `polity-New/01-blueprints/parts/part-02-constituent-assembly/`. Their evidence and initial old-book mappings are `polity-New/02-research-and-data/cad-debates/CHAPTER-02-SOURCE-AND-COVERAGE-01.md` and `CHAPTER-03A-SOURCE-AND-COVERAGE-01.md`. The 03A.2 debate draft is blocked until official Assembly proceedings are opened. The 02 ledger records an apparent signing-date conflict in the opened secondary reference; do not silently resolve it.
+
+A content review packet is prepared at `orchestrator/docs/communications/threads/chief-to-auditor1/POLITY-02-03A-CONTENT-REVIEW-01.md`; it has not been sent and no review has been received.
+
+## 9. Blueprint implementation: 03B
+
+A 03B master and 03B.1 working draft now exist in `polity-New/01-blueprints/parts/part-02-constituent-assembly/`. The source and old-book coverage ledger is `polity-New/02-research-and-data/cad-debates/CHAPTER-03B-SOURCE-AND-COVERAGE-01.md`. The original statement attributed to Churchill and primary Assembly records have not been opened, so the historical critique and any definitive response remain unverified.
+
+At this snapshot, 28 chapter masters and 51 atomic blueprints remain unstarted. None of the working drafts has passed all acceptance criteria. Continue unrelated unblocked work without an approval pause.

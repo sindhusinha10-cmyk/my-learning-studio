@@ -122,21 +122,21 @@
       "book_source_path_exists_at_input": true,
       "output_path": "polity-New/01-blueprints/parts/part-02-constituent-assembly/02-chapter-blueprint.md",
       "owner": "Implementor 1",
-      "status": "not started",
+      "status": "in progress",
       "subtopics": [
         {
           "sub_id": "02.1",
           "title": "Cabinet Mission Plan to Assembly Elections: Representation Mathematics",
           "output_path": "polity-New/01-blueprints/parts/part-02-constituent-assembly/02.1-blueprint.md",
           "owner": "Implementor 1",
-          "status": "not started"
+          "status": "in progress"
         },
         {
           "sub_id": "02.2",
           "title": "The Drafting Process, Committees and Enactment (1947-1949)",
           "output_path": "polity-New/01-blueprints/parts/part-02-constituent-assembly/02.2-blueprint.md",
           "owner": "Implementor 1",
-          "status": "not started"
+          "status": "in progress"
         }
       ]
     },
@@ -151,21 +151,21 @@
       "book_source_path_exists_at_input": true,
       "output_path": "polity-New/01-blueprints/parts/part-02-constituent-assembly/03A-chapter-blueprint.md",
       "owner": "Implementor 1",
-      "status": "not started",
+      "status": "in progress",
       "subtopics": [
         {
           "sub_id": "03A.1",
           "title": "Key Personalities, Philosophical Anchors and Major Committees",
           "output_path": "polity-New/01-blueprints/parts/part-02-constituent-assembly/03A.1-blueprint.md",
           "owner": "Implementor 1",
-          "status": "not started"
+          "status": "in progress"
         },
         {
           "sub_id": "03A.2",
           "title": "Debates on National Language, Secularism and Uniform Civil Code",
           "output_path": "polity-New/01-blueprints/parts/part-02-constituent-assembly/03A.2-blueprint.md",
           "owner": "Implementor 1",
-          "status": "not started"
+          "status": "blocked"
         }
       ]
     },
@@ -180,14 +180,14 @@
       "book_source_path_exists_at_input": true,
       "output_path": "polity-New/01-blueprints/parts/part-02-constituent-assembly/03B-chapter-blueprint.md",
       "owner": "Implementor 1",
-      "status": "not started",
+      "status": "in progress",
       "subtopics": [
         {
           "sub_id": "03B.1",
           "title": "Churchill Charges and The Forensic Assembly Defense",
           "output_path": "polity-New/01-blueprints/parts/part-02-constituent-assembly/03B.1-blueprint.md",
           "owner": "Implementor 1",
-          "status": "not started"
+          "status": "in progress"
         }
       ]
     },
@@ -969,5 +969,5 @@
       ]
     }
   ],
-  "last_update_input_revision": "4c316c5"
+  "last_update_input_revision": "bd38957"
 }
