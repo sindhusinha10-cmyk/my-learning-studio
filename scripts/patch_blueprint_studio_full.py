@@ -314,3 +314,4 @@ with open(STUDIO_PATH, 'w', encoding='utf-8') as f:
     f.write(studio_html)
 
 print("Patch complete! Blueprint studio successfully updated.")
+

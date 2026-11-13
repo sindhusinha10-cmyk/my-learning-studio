@@ -408,3 +408,4 @@ with open(OUTPUT_JSON, 'w', encoding='utf-8') as f:
     json.dump(SUBTOPICS, f, indent=2)
 
 print(f"COMPLETE TAXONOMY SAVED: Total {len(SUBTOPICS)} subtopics in {OUTPUT_JSON}")
+
