@@ -66,3 +66,4 @@ Load these files for context:
 - [ ] Chapter 01C published and accessible on port 8092.
 - [ ] Phase 1 sign-off matrix signed by Chief, Auditor, and Researcher.
 - [ ] Constitutional History trilogy 100% complete.
+

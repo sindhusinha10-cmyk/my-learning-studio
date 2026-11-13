@@ -93,3 +93,4 @@ Load these files for context:
 - [ ] Chapter 01B production HTML file published with all 4 inline SVGs functioning.
 - [ ] Zero dashes on all output surfaces.
 - [ ] LEDGER.json updated with Chapter 01B PUBLISHED.
+

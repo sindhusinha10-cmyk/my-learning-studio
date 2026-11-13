@@ -90,3 +90,4 @@ Load these files for context:
 - [ ] Chapter 02 source keymap and all 3 atom blueprints complete.
 - [ ] MP regional delegates from Central Provinces cataloged.
 - [ ] All files pass nodash check.
+
