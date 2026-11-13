@@ -1,12 +1,22 @@
 # Master Swarm Exchange Dispatch Ledger
-**Repository:** `sindhusinha10-cmyk/mp`  
-**Execution Branch:** `arena/861081c9-mp`  
-**Hub:** `polity-New/05-communication/`  
+**Repository:** `sindhusinha10-cmyk/mp`
+**Execution Branch:** `arena/861081c9-mp`
+**Hub:** `polity-New/05-communication/`
 **Punctuation Rule:** Strict Zero-Dash Invariant (0 em-dashes, 0 en-dashes).
 
 ---
 
 ## 1. Active In-Flight Communications
+
+### Orchestrator WebApp Planning Bundle on the Implementor 1 Branch
+
+- **Branch:** `arena/fee670f7-mp`
+- **Current code reality:** `orchestrator/MASTER-ORCHESTRATOR.html` is a single-column prototype with localStorage, prompt copy, and JSON export. A three-pane UI, backend API, and durable multi-agent threads are specified but not implemented.
+- **Global docs:** `orchestrator/docs/README.md`
+- **Spec and software AC:** `orchestrator/docs/specs/ORCHESTRATOR-WEBAPP-SPEC-01.md` and `orchestrator/docs/specs/ORCHESTRATOR-WEBAPP-AC-01.md`
+- **Plan:** `orchestrator/docs/plans/ORCHESTRATOR-WEBAPP-GSD-PLAN-01.md`
+- **Copy-ready review packets:** `orchestrator/docs/communications/THREAD-INDEX.md`
+- **Dispatch status:** Packets prepared for Auditor 2, Auditor 1, and Kilo. No external AI response has been received in this session.
 
 ### Thread 1: Chief to Auditor 2 (Orchestration Architecture Plan)
 - **Status:** Dispatched (Pending Auditor 2 Analysis)

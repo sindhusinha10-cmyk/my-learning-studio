@@ -1,7 +1,7 @@
 # Living Swarm Roadmap and Backlog (What To Do Further)
-**Repository:** `sindhusinha10-cmyk/mp`  
-**Execution Branch:** `arena/861081c9-mp`  
-**Current Phase:** Phase 1 (Swarm Architecture, Multi-Subject Isolation & Auditor 2 Co-Planning)  
+**Repository:** `sindhusinha10-cmyk/mp`
+**Execution Branch:** `arena/861081c9-mp`
+**Current Phase:** Phase 1 (Swarm Architecture, Multi-Subject Isolation & Auditor 2 Co-Planning)
 **Punctuation Rule:** Strict Zero-Dash Invariant (0 em-dashes, 0 en-dashes).
 
 ---
@@ -30,4 +30,20 @@
 3. **Step 3:** Dispatch task packet to Kilo to review blueprints for Part 1 (01A, 01B, 01C) and Part 2 (02, 03A, 03B, 03C, 05).
 4. **Step 4:** Auditor 2 audits Kilo's review against AC-1 to AC-7.
 5. **Step 5:** Present ratified blueprints in the webapp for user review and approval.
+
+## 3. Reconciled Orchestrator WebApp status
+
+The original rows above record the earlier launch plan. Current code inspection on `arena/fee670f7-mp` confirms that `orchestrator/MASTER-ORCHESTRATOR.html` is a single-column prototype with 34 chapter records, 64 subtopic records, localStorage, a prompt copy action, and JSON export. It is not yet the specified three-pane app, has no backend API, and has no durable multi-agent thread model. Do not describe a port 8092 deployment as currently verified without a live check.
+
+A versioned app planning bundle is now maintained outside the subject content tree:
+
+- `orchestrator/docs/architecture/WORKSPACE-AND-FOLDER-ARCHITECTURE-01.md`
+- `orchestrator/docs/specs/ORCHESTRATOR-WEBAPP-SPEC-01.md`
+- `orchestrator/docs/specs/ORCHESTRATOR-WEBAPP-AC-01.md`
+- `orchestrator/docs/plans/ORCHESTRATOR-WEBAPP-GSD-PLAN-01.md`
+- `orchestrator/docs/communications/THREAD-INDEX.md`
+
+Auditor 2 already has `AUDITOR2-SWARM-ORCHESTRATION-PLAN-01.md` and `AUDITOR2-WEBAPP-STATE-REVIEW-02.md`. A new source-evidence review packet is prepared at `orchestrator/docs/communications/threads/chief-to-auditor2/AUDITOR2-WEBAPP-IMPLEMENTATION-REVIEW-02.md`. Auditor 1 and Kilo have separate copy-ready review requests in the same communications folder. These requests have not been sent by this session.
+
+**Immediate next action:** copy and dispatch the reviewer packets, receive each response on its named return path, record branch and commit metadata, then reconcile findings before selecting the first app implementation slice. No reviewer report or user decision is implied by the prepared packets.
 
