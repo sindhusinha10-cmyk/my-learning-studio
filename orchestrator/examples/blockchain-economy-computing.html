@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A hash link: an Economy and computing bridge</title>
+<style>
+body { font: 1rem/1.6 system-ui, sans-serif; color: #192632; max-width: 54rem; margin: 2rem auto; padding: 0 1rem; }
+h1, h2 { line-height: 1.2; } figure { margin: 1.5rem 0; } svg { display: block; width: 100%; height: auto; }
+.notice { background: #eff6fa; border-left: .3rem solid #246184; padding: .7rem 1rem; }
+code { background: #edf2f4; padding: .1rem .2rem; } @media screen { figure { overflow-x: auto; } svg { min-width: 650px; } } @media print { body { margin: 0; } figure { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<main>
+<h1>One idea, two subjects: a hash-linked record</h1>
+<p class="notice">This is an illustrative teaching prototype, not a real currency, investment advice, a finished chapter or an independently reviewed explanation.</p>
+<p><strong>Economy asks:</strong> who can transfer a digital asset, and how can others trust a record of transfers? <strong>Computing asks:</strong> how can data be linked so an unnoticed edit becomes easier to detect?</p>
+<h2>Imagine two entries in a small ledger</h2>
+<p>These are invented example tokens, not rupees or Bitcoin. A first record says A gives B two tokens. A second says B gives C one. We have not checked whether A owned any tokens or whether the transfers were authorised.</p>
+<figure>
+<svg viewBox="0 0 800 330" role="img" aria-labelledby="fig-title fig-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="fig-title">A record changes but the next record retains its old link</title>
+<desc id="fig-desc">First row shows two records linked by the hash of record one. Second row shows an edited first record and a mismatch with the old hash stored in record two.</desc>
+<rect x="10" y="10" width="780" height="310" rx="15" fill="#f1f7fa" stroke="#b4cbd6"/>
+<text x="32" y="40" font-size="19" font-family="sans-serif" font-weight="bold" fill="#17384b">1. Before an edit: the link matches</text>
+<rect x="38" y="55" width="270" height="86" rx="10" fill="#fff" stroke="#246184" stroke-width="2"/>
+<text x="56" y="81" font-family="sans-serif" font-size="17" fill="#17384b">Record 1: A gives B 2</text>
+<text x="56" y="109" font-family="sans-serif" font-size="16" fill="#17384b">Its hash: H1</text>
+<path d="M 310 98 H 408" stroke="#246184" stroke-width="3" fill="none"/><path d="M 397 91 L 408 98 L 397 105" fill="none" stroke="#246184" stroke-width="3"/>
+<rect x="410" y="55" width="340" height="86" rx="10" fill="#fff" stroke="#246184" stroke-width="2"/>
+<text x="428" y="81" font-family="sans-serif" font-size="17" fill="#17384b">Record 2: B gives C 1</text>
+<text x="428" y="109" font-family="sans-serif" font-size="16" fill="#17384b">Stored previous hash: H1</text>
+<text x="32" y="180" font-size="19" font-family="sans-serif" font-weight="bold" fill="#723b22">2. After editing record 1: the link no longer matches</text>
+<rect x="38" y="195" width="270" height="86" rx="10" fill="#fff" stroke="#b45b34" stroke-width="2"/>
+<text x="56" y="221" font-family="sans-serif" font-size="17" fill="#472b20">Record 1: A gives B 20</text>
+<text x="56" y="249" font-family="sans-serif" font-size="16" fill="#472b20">Its new hash: H2</text>
+<text x="325" y="244" font-family="sans-serif" font-size="17" font-weight="bold" fill="#a4372c">H2 != H1</text>
+<rect x="410" y="195" width="340" height="86" rx="10" fill="#fff" stroke="#246184" stroke-width="2"/>
+<text x="428" y="221" font-family="sans-serif" font-size="17" fill="#17384b">Record 2 still says:</text>
+<text x="428" y="249" font-family="sans-serif" font-size="16" fill="#17384b">Stored previous hash: H1</text>
+<text x="38" y="306" font-family="sans-serif" font-size="14" fill="#17384b">H1 and H2 are labels for hashes, not the actual values.</text>
+</svg>
+<figcaption>Figure 1. A later record stores a reference to the earlier record. This example illustrates a changed link, not a complete security system.</figcaption>
+</figure>
+<h2>Follow the mechanism</h2>
+<ol><li>A hash function calculates a fixed-size digest from data. A different input will generally produce a different digest.</li><li>Record 2 keeps the digest calculated from record 1. If someone changes record 1 without updating record 2, the stored digest no longer matches the recalculated digest.</li><li>The small Python example <code>toy_chain.py</code> performs these steps with SHA-256. Run <code>python3 orchestrator/examples/toy_chain.py</code> from the repository root.</li></ol>
+<h2>What the picture does not prove</h2>
+<p>A person who can change both records can also calculate a new matching link in this toy. Hashes alone do not prove ownership or prevent rewriting. A real blockchain system needs additional rules, including how transactions are authorised, how records are validated and how participants agree on a history. Different systems use different rules; this toy does not implement them.</p>
+<h2>Where the subjects connect</h2>
+<p>Economy can examine the role, risks and regulation of digital assets. Computing can examine data structures, cryptography and consensus. A future bridge must teach each on its own terms, distinguish a blockchain from a cryptocurrency, use current jurisdiction-specific sources for regulation and avoid turning a technical explanation into an investment recommendation.</p>
+<p>For the Python hashing API, see <a href="https://github.com/python/cpython/blob/3.13/Doc/library/hashlib.rst">Python's hashlib documentation</a>. The source describes the API; it does not validate the toy as a financial system.</p>
+</main>
+</body>
+</html>
