@@ -45,3 +45,4 @@ Auditor 2 must execute the exact same inventory protocol for the entire **Econom
 python -m unittest discover -s economy/work/tests/
 python tools/nodash.py .forge/tasks/AI-GOAL-AUDITOR2.md
 ```
+

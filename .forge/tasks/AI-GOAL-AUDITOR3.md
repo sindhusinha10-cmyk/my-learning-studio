@@ -32,3 +32,4 @@ Auditor 3 must independently audit the complete inventory of history and tribal 
 ```powershell
 python tools/nodash.py .forge/tasks/AI-GOAL-AUDITOR3.md
 ```
+

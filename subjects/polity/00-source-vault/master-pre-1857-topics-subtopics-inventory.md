@@ -350,3 +350,4 @@ MODULE 7: THE PARLIAMENTARY EMBRYO, MERITOCRACY & THE IMPERIAL PRECIPICE (1853 t
 | **7.1** | Charter Act 1853 Mini-Parliament | Section 1.12 | pp. 28-29 | Ch. 3 | 16 & 17 Vict., c. 95 | **100% Captured** (F-111..115) |
 | **7.2** | Open Civil Service 1854 Macaulay | Brief | p. 29 | Ch. 3 | 1854 Committee Report | **100% Captured** (F-116..121) |
 | **7.3** | Doctrine of Lapse to 1857 Revolt | Omitted | Omitted | Detailed Ch. 5 | Dalhousie Gazettes | **100% Captured** (F-122..127) |
+
